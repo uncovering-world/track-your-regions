@@ -41,6 +41,10 @@
  */
 
 import { pool } from '../../../db/index.js';
+import {
+  liveShapesJoinSql, liveShapeSql, liveShapesParam, liveViewStandsSql, pointOnlyObjects, recordsScopeSql,
+  type LiveRead, type PointOnlyObject,
+} from '../../../db/liveShapes.js';
 import { membershipAdmittedInKindSql, MEMBERSHIPS, refusedKeepsGroundSql, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
 import { placesScopeSql, writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
 import { SQUARES_SOURCE_ID } from '../squares/source.js';
@@ -124,32 +128,54 @@ function squareGroundSql(o: string): string {
                    OR COALESCE(${o}.tags->>'place' IN ${DISTRICTS_SQL}, false)))`;
 }
 
+/** The records whose place takes a square's outline from the source `source`: admitted in the kind, and known by an item. */
+function squareRecordsSql(alias: string, source: string): string {
+  return `${alias}.source_id = ${source} AND ${alias}.type = 'square' AND ${membershipAdmittedInKindSql(alias)}
+       AND ${alias}.external_id ~ '${ITEM}'`;
+}
+
+/** The layer object `o` may be a square's surface once its shape is known: its tags say an area's, and its own ground. */
+function mayDrawASquareSql(o: string): string {
+  return `((${o}.osm_type = 'W' OR COALESCE(${o}.tags->>'type', '') IN ('multipolygon', 'boundary')) AND ${squareGroundSql(o)})`;
+}
+
 /**
- * The squares the layer outlines, by record: `$2` is Squares & streets, `$3`
- * the reach in metres, measured from the place's coordinate, else from the
+ * The squares the layer outlines, by record: `params` names the parameters
+ * holding Squares & streets and the reach in metres, measured from the place's coordinate, else from the
  * point it would take back, else from its pin; a square with none of them
  * has no surface, since nothing says which of its item's areas is its own.
- * `scope` is a condition on the square's record `m`, as for the sites.
+ * `scope` is a condition on the square's record `m`, as for the sites. With
+ * `live`, the shapes read live, the parameter of that number, stand in for
+ * the layer's points (ADR-0278).
  */
-function squareAreasSql(scope: string): string {
+function squareAreasSql(params: { source: string; reach: string }, scope: string, live?: number): string {
+  const geom = live ? liveShapeSql('o') : 'o.geom';
+  const shapes = live ? liveShapesJoinSql('o', live) : '';
   return `
   squares AS MATERIALIZED (
     SELECT m.id AS record_id, m.external_id AS item,
            COALESCE(e.location, place_reference_point(e.id, e.claimed_location), e.pin) AS location
       FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id
-     WHERE m.source_id = $2 AND m.type = 'square' AND ${membershipAdmittedInKindSql('m')}
-       AND m.external_id ~ '${ITEM}' AND e.merged_into_id IS NULL AND ${scope}),
+     WHERE ${squareRecordsSql('m', params.source)} AND e.merged_into_id IS NULL AND ${scope}),
   square_objects AS (
-    SELECT squares.record_id, squares.location, o.osm_type, o.osm_id, o.tags, o.geom
-      FROM squares JOIN osm_objects o ON o.wikidata = squares.item
+    SELECT squares.record_id, squares.location, o.osm_type, o.osm_id, o.tags, ${geom} AS geom
+      FROM squares JOIN osm_objects o ON o.wikidata = squares.item ${shapes}
     UNION
-    SELECT squares.record_id, squares.location, o.osm_type, o.osm_id, o.tags, o.geom
-      FROM squares JOIN osm_objects o ON o.street_item = squares.item),
+    SELECT squares.record_id, squares.location, o.osm_type, o.osm_id, o.tags, ${geom}
+      FROM squares JOIN osm_objects o ON o.street_item = squares.item ${shapes}),
   square_areas AS (
     SELECT s.record_id, ${objectRefSql('s')} AS ref, s.geom, NULL::text AS tag
       FROM square_objects s
      WHERE ${isAreaSql('s')} AND ${squareGroundSql('s')}
-       AND ST_DWithin(s.geom::geography, s.location::geography, $3))`;
+       AND ST_DWithin(s.geom::geography, s.location::geography, ${params.reach}))`;
+}
+
+/** The areas of the relation `areas`, joined into one outline per record. */
+function joinedAreasSql(areas: string): string {
+  return `SELECT areas.record_id, ST_Union(areas.geom) AS geom,
+         array_agg(DISTINCT areas.ref ORDER BY areas.ref) AS object_refs, min(areas.tag) AS tag_read
+    FROM ${areas} areas
+   GROUP BY areas.record_id`;
 }
 
 /**
@@ -159,12 +185,9 @@ function squareAreasSql(scope: string): string {
  */
 function siteOutlinesSql(scope: string): string {
   return `
-  WITH ${siteAreasSql(scope)}, ${squareAreasSql(scope)},
-  areas AS (SELECT * FROM site_areas UNION ALL SELECT * FROM square_areas)
-  SELECT areas.record_id, ST_Union(areas.geom) AS geom,
-         array_agg(DISTINCT areas.ref ORDER BY areas.ref) AS object_refs, min(areas.tag) AS tag_read
-    FROM areas
-   GROUP BY areas.record_id`;
+  WITH ${siteAreasSql(scope)}, ${squareAreasSql({ source: '$2', reach: '$3' }, scope)},
+  every_area AS (SELECT * FROM site_areas UNION ALL SELECT * FROM square_areas)
+  ${joinedAreasSql('every_area')}`;
 }
 
 /**
@@ -174,7 +197,9 @@ function siteOutlinesSql(scope: string): string {
  * record whose place another kind admits is left as it stands, its outline
  * the one last read (ADR-0236). Answers the places whose outline changed.
  * With `places`, only the records of those places are read and written
- * (#3293): every other record keeps the outline it holds.
+ * (#3293): every other record keeps the outline it holds. A square's outline
+ * read live for an item the layer was not cut for stands until a build cuts it
+ * (`liveViewStandsSql`).
  */
 export function writeSiteOutlines(layerInstant: Date, places?: readonly number[]): Promise<ViewsWritten> {
   return writeRecordViews(pool, {
@@ -182,10 +207,28 @@ export function writeSiteOutlines(layerInstant: Date, places?: readonly number[]
     viewsSql: siteOutlinesSql(places ? placesScopeSql('m', 4) : 'TRUE'),
     ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
                 WHERE r.source_id IN ($1, $2) AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}
+                  AND NOT (${squareRecordsSql('r', '$2')} AND ${liveViewStandsSql('r', 'outline', mayDrawASquareSql)})
                   AND ${places ? placesScopeSql('r', 4) : 'TRUE'}`,
     params: [WORLD_HERITAGE_SOURCE_ID, SQUARES_SOURCE_ID, SURFACE_REACH_M, ...(places ? [[...places]] : [])],
     door: 'local',
     readAt: layerInstant,
+  });
+}
+
+/** The objects that may be the surface of a square among `places` and that the layer holds as a point only. */
+export function pointOnlySquareObjects(places: readonly number[]): Promise<PointOnlyObject[]> {
+  return pointOnlyObjects(places, alias => squareRecordsSql(alias, '$1'), mayDrawASquareSql, [SQUARES_SOURCE_ID]);
+}
+
+/** Write the outlines of the squares in `live`, their objects' shapes read live through QLever at `readAt` (ADR-0278). */
+export function writeLiveSquareOutlines(live: LiveRead, readAt: Date): Promise<ViewsWritten> {
+  return writeRecordViews(pool, {
+    role: 'outline',
+    viewsSql: `WITH ${squareAreasSql({ source: '$1', reach: '$2' }, recordsScopeSql('m', 3), 4)} ${joinedAreasSql('square_areas')}`,
+    ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r WHERE ${squareRecordsSql('r', '$1')} AND ${recordsScopeSql('r', 3)}`,
+    params: [SQUARES_SOURCE_ID, SURFACE_REACH_M, [...live.records], liveShapesParam(live.shapes)],
+    door: 'qlever',
+    readAt,
   });
 }
 

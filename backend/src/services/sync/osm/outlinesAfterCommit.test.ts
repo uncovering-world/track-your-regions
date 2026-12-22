@@ -17,7 +17,7 @@ const hold = vi.mocked(holdCopiesForReading);
 const read = vi.mocked(readPlacesOutlines);
 const release = vi.fn(async () => undefined);
 const BRITZ = 2914;
-const outlined: PlacesOutlinesRead = { sites: [], parts: [BRITZ], lines: [], placed: [BRITZ] };
+const outlined: PlacesOutlinesRead = { sites: [], parts: [BRITZ], lines: [], placed: [BRITZ], waiting: [] };
 
 /** A read that ends when the test says so. */
 function heldRead(): () => void {
@@ -48,7 +48,7 @@ describe('the outlines a curator\'s answer asks for', () => {
     expect(read).not.toHaveBeenCalled();
 
     await outlinesSettled();
-    expect(read).toHaveBeenCalledWith([BRITZ]);
+    expect(read).toHaveBeenCalledWith([BRITZ], expect.anything());
     expect(hold.mock.invocationCallOrder[0]).toBeLessThan(read.mock.invocationCallOrder[0]);
     expect(release).toHaveBeenCalledTimes(1);
     expect(release.mock.invocationCallOrder[0]).toBeGreaterThan(read.mock.invocationCallOrder[0]);
@@ -56,13 +56,13 @@ describe('the outlines a curator\'s answer asks for', () => {
 
   it('logs a bridge whose line alone the answer changed, and nothing where nothing changed', async () => {
     const BRIDGE = 21702;
-    read.mockResolvedValueOnce({ sites: [], parts: [], lines: [BRIDGE], placed: [BRIDGE] });
+    read.mockResolvedValueOnce({ sites: [], parts: [], lines: [BRIDGE], placed: [BRIDGE], waiting: [] });
     readOutlinesAfterCommit([BRIDGE]);
     await outlinesSettled();
-    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('and the lines of %s'), String(BRIDGE), 'none', 'none', String(BRIDGE));
+    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('and the lines of %s'), String(BRIDGE), 'none', 'none', String(BRIDGE), 'none');
 
     vi.mocked(console.log).mockClear();
-    read.mockResolvedValueOnce({ sites: [], parts: [], lines: [], placed: [] });
+    read.mockResolvedValueOnce({ sites: [], parts: [], lines: [], placed: [], waiting: [] });
     readOutlinesAfterCommit([BRIDGE]);
     await outlinesSettled();
     expect(console.log).not.toHaveBeenCalled();
@@ -87,7 +87,7 @@ describe('the outlines a curator\'s answer asks for', () => {
     await outlinesSettled();
 
     expect(read).toHaveBeenCalledTimes(2);
-    expect(read).toHaveBeenLastCalledWith([7, 31, BRITZ]);
+    expect(read).toHaveBeenLastCalledWith([7, 31, BRITZ], expect.anything());
   });
 
   it('waits for a layer swap under way, and reads from the layer it swapped in', async () => {
@@ -99,7 +99,7 @@ describe('the outlines a curator\'s answer asks for', () => {
 
     swapped();
     await outlinesSettled();
-    expect(read).toHaveBeenCalledWith([BRITZ]);
+    expect(read).toHaveBeenCalledWith([BRITZ], expect.anything());
   });
 
   it('logs a failed read, lets the lock go, and reads the next places asked', async () => {
@@ -114,7 +114,7 @@ describe('the outlines a curator\'s answer asks for', () => {
 
     readOutlinesAfterCommit([31]);
     await outlinesSettled();
-    expect(read).toHaveBeenLastCalledWith([31]);
+    expect(read).toHaveBeenLastCalledWith([31], expect.anything());
   });
 
   it('logs a lock it could not take, reading nothing', async () => {

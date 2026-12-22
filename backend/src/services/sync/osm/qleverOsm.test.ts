@@ -9,7 +9,7 @@
  */
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import {
-  OSM_ENDPOINT, OSM_ENUMERATION_TIMEOUT_MS, OSM_TIMEOUT_MS, osmBatchQuery, osmDigsQueries, qleverOsmDoor, questionBudgetMs,
+  OSM_ENDPOINT, OSM_ENUMERATION_TIMEOUT_MS, OSM_TIMEOUT_MS, osmBatchQuery, osmDigsQueries, osmShapesOf, osmShapesQuery, qleverOsmDoor, questionBudgetMs,
 } from './qleverOsm.js';
 import type { DigTags, KeepWkt } from './types.js';
 import { WaitBudget } from '../sourceRetry.js';
@@ -21,6 +21,28 @@ const KEEP: KeepWkt = {
   manMade: ['tell'],
   boundary: ['protected_area', 'national_park'],
 };
+
+describe('osmShapesQuery', () => {
+  it('asks the shape of each object by its own address, and nothing by an item', () => {
+    const query = osmShapesQuery([{ osmType: 'R', osmId: '15699602' }, { osmType: 'W', osmId: '8994290' }]);
+    expect(query).toContain('VALUES ?s { <https://www.openstreetmap.org/relation/15699602> <https://www.openstreetmap.org/way/8994290> }');
+    expect(query).toContain('?s geo:hasGeometry/geo:asWKT ?wkt');
+    expect(query).not.toContain('wikidata');
+  });
+
+  it('refuses an id that is not a number, which would be written into the question', () => {
+    expect(() => osmShapesQuery([{ osmType: 'W', osmId: '1> <x' }])).toThrow('is not an OpenStreetMap id');
+  });
+
+  it('reads an answer back by object, and leaves out a row that names none', () => {
+    const cell = (value: string) => ({ type: 'literal', value });
+    expect(osmShapesOf([
+      { s: cell('https://www.openstreetmap.org/relation/15699602'), wkt: cell('POLYGON((0 0,1 0,1 1,0 0))') },
+      { s: cell('https://www.openstreetmap.org/node/7'), wkt: cell('POINT(1 1)') },
+      { s: cell('https://www.openstreetmap.org/way/8') },
+    ] as SparqlBinding[])).toEqual([{ osmType: 'R', osmId: '15699602', wkt: 'POLYGON((0 0,1 0,1 1,0 0))' }]);
+  });
+});
 
 describe('osmBatchQuery', () => {
   it('asks by the wikidata tag, as a literal, for every item of the batch', () => {

@@ -25,12 +25,16 @@
 import { withRetries, abortOn, WaitBudget, type SourceWait } from '../sourceRetry.js';
 import { isQid, waitMessage, type SparqlBinding } from '../wikidataUtils.js';
 import { userAgent } from '../../../config/userAgent.js';
+import type { LiveShape, OsmObjectKey } from '../../../db/liveShapes.js';
 import type { OsmDoor } from './readOsmObjects.js';
 import { classifyOsmError, OSM_MAX_RETRIES, refuseOrRetry } from './retry.js';
 import { assertTagValues, OSM_TAG_KEYS, type DigTags, type KeepWkt } from './types.js';
 import { assertRobotsAllow } from '../../robots/robotsSignals.js';
 
 export const OSM_ENDPOINT = 'https://qlever.dev/api/osm-planet';
+
+/** What the mirror names an object by. */
+const OSM_OBJECT_PREFIX = 'https://www.openstreetmap.org/';
 
 /** What every OSM read tells the mirror it is. Built once (#864), never spelled at a call site. */
 const OSM_USER_AGENT = userAgent({ bot: true });
@@ -150,6 +154,35 @@ ${byKey.map((clause) => `  UNION\n${clause}`).join('\n')}
   OPTIONAL { ?s osmkey:name ?name }
   FILTER(BOUND(?q) || BOUND(?wp))
 }`];
+}
+
+/**
+ * The shapes of the objects named, and nothing else of them (ADR-0278): the
+ * ways and relations the layer holds as a point only, whose tags it already
+ * has. Asked by the object's own address, so nothing else carrying the same
+ * item, a city's outline, crosses the wire.
+ */
+export function osmShapesQuery(objects: readonly OsmObjectKey[]): string {
+  const named = objects.map(({ osmType, osmId }) => {
+    if (!/^\d+$/.test(osmId)) throw new Error(`${osmId} is not an OpenStreetMap id`);
+    return `<${OSM_OBJECT_PREFIX}${osmType === 'W' ? 'way' : 'relation'}/${osmId}>`;
+  });
+  return `PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+SELECT ?s ?wkt WHERE {
+  VALUES ?s { ${named.join(' ')} }
+  ?s geo:hasGeometry/geo:asWKT ?wkt
+}`;
+}
+
+/** The shapes `osmShapesQuery` was answered with, one per object; a row naming no way or relation is left out. */
+export function osmShapesOf(rows: readonly SparqlBinding[]): LiveShape[] {
+  const shapes = new Map<string, LiveShape>();
+  for (const row of rows) {
+    const named = /^https:\/\/www\.openstreetmap\.org\/(way|relation)\/(\d+)$/.exec(row.s?.value ?? '');
+    const wkt = row.wkt?.value;
+    if (named && wkt) shapes.set(row.s!.value, { osmType: named[1] === 'way' ? 'W' : 'R', osmId: named[2], wkt });
+  }
+  return [...shapes.values()];
 }
 
 async function askQlever(

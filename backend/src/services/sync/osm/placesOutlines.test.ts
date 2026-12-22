@@ -30,6 +30,8 @@ import { writeStreetLines } from './streetLines.js';
 const query = pool.query as unknown as ReturnType<typeof vi.fn>;
 const views = vi.mocked(writeRecordViews);
 const AT = new Date('2026-12-14T00:00:00Z');
+/** The mirror's door, which none of these reads needs: the layer was cut for their items. */
+const SILENT = { send: vi.fn(async () => { throw new Error('nothing is asked live here'); }) };
 
 /** What the writer was asked of its `n`th call: the statement it reads views by, the records it owns, and their parameters. */
 const asked = (n = 0) => views.mock.calls[n][1];
@@ -135,7 +137,7 @@ describe('a read kept to some places', () => {
 describe('the read of the moved places\' outlines', () => {
   it('reads nothing where no layer was ever swapped in', async () => {
     vi.mocked(layerState).mockResolvedValue(null);
-    expect(await readPlacesOutlines([2914])).toBeNull();
+    expect(await readPlacesOutlines([2914], SILENT)).toBeNull();
     expect(views).not.toHaveBeenCalled();
     expect(query).not.toHaveBeenCalled();
   });
@@ -143,7 +145,7 @@ describe('the read of the moved places\' outlines', () => {
   it('reads nothing where the layer in place holds no object', async () => {
     vi.mocked(layerState).mockResolvedValue({ buildId: 12, currentTo: AT, drawn: null, selection: null, streets: null });
     query.mockResolvedValueOnce({ rowCount: 0, rows: [] });
-    expect(await readPlacesOutlines([2914])).toBeNull();
+    expect(await readPlacesOutlines([2914], SILENT)).toBeNull();
     expect(views).not.toHaveBeenCalled();
   });
 
@@ -155,8 +157,10 @@ describe('the read of the moved places\' outlines', () => {
       .mockResolvedValueOnce({ changed: [2914], held: 7 })
       .mockResolvedValueOnce({ changed: [], held: 7 });
     query.mockResolvedValueOnce({ rows: [{ whole_id: 2908, parts: [2914] }] });
+    // The objects the layer holds as points: none.
+    query.mockResolvedValue({ rows: [] });
 
-    expect(await readPlacesOutlines([2914, 4100])).toEqual({ sites: [4100], parts: [2914], lines: [], placed: [2914, 4100] });
+    expect(await readPlacesOutlines([2914, 4100], SILENT)).toEqual({ sites: [4100], parts: [2914], lines: [], placed: [2914, 4100], waiting: [] });
     for (const [, write] of views.mock.calls) expect(write.readAt).toBe(AT);
     expect(asked(0).params).toContainEqual([2914, 4100]);
     expect(asked(1).params).toEqual([[2914, 4100]]);
@@ -180,7 +184,7 @@ describe('the read of the moved places\' outlines', () => {
       .mockResolvedValueOnce({ changed: [5200], held: 1 })
       .mockResolvedValueOnce({ changed: [5100], held: 1 });
 
-    expect(await readPlacesOutlines([5100, 5200])).toEqual({ sites: [], parts: [], lines: [5100, 5200], placed: [5100, 5200] });
+    expect(await readPlacesOutlines([5100, 5200], SILENT)).toEqual({ sites: [], parts: [], lines: [5100, 5200], placed: [5100, 5200], waiting: [] });
     expect(assignRegionsForExperiences).toHaveBeenCalledWith([5100, 5200], 1);
     expect(assignRegionsForExperiences).toHaveBeenCalledWith([5100, 5200], 7);
   });
@@ -188,7 +192,7 @@ describe('the read of the moved places\' outlines', () => {
   it('places nothing where no outline or line changed', async () => {
     vi.mocked(layerState).mockResolvedValue({ buildId: 12, currentTo: AT, drawn: null, selection: null, streets: null });
     query.mockResolvedValue({ rowCount: 1, rows: [] });
-    expect(await readPlacesOutlines([2914])).toEqual({ sites: [], parts: [], lines: [], placed: [] });
+    expect(await readPlacesOutlines([2914], SILENT)).toEqual({ sites: [], parts: [], lines: [], placed: [], waiting: [] });
     expect(assignRegionsForExperiences).not.toHaveBeenCalled();
   });
 });
@@ -200,14 +204,21 @@ describe('what the closing line says of the read', () => {
   });
 
   it('counts the outlines and the lines that changed, and says nothing where none did', () => {
-    expect(placesOutlinesSentence({ sites: [4100], parts: [2914, 2915], lines: [], placed: [2914, 2915, 4100] }))
-      .toBe('3 outlines read again from the OpenStreetMap layer');
-    expect(placesOutlinesSentence({ sites: [], parts: [2914], lines: [], placed: [2914] }))
-      .toBe('1 outline read again from the OpenStreetMap layer');
-    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [5100], placed: [5100] }))
-      .toBe('1 line read again from the OpenStreetMap layer');
-    expect(placesOutlinesSentence({ sites: [4100], parts: [], lines: [5100, 5200], placed: [4100, 5100, 5200] }))
-      .toBe('1 outline and 2 lines read again from the OpenStreetMap layer');
-    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [], placed: [] })).toBeNull();
+    expect(placesOutlinesSentence({ sites: [4100], parts: [2914, 2915], lines: [], placed: [2914, 2915, 4100], waiting: [] }))
+      .toBe('3 outlines read again from OpenStreetMap');
+    expect(placesOutlinesSentence({ sites: [], parts: [2914], lines: [], placed: [2914], waiting: [] }))
+      .toBe('1 outline read again from OpenStreetMap');
+    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [5100], placed: [5100], waiting: [] }))
+      .toBe('1 line read again from OpenStreetMap');
+    expect(placesOutlinesSentence({ sites: [4100], parts: [], lines: [5100, 5200], placed: [4100, 5100, 5200], waiting: [] }))
+      .toBe('1 outline and 2 lines read again from OpenStreetMap');
+    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [], placed: [], waiting: [] })).toBeNull();
+  });
+
+  it('says which places wait for a build since the map did not answer, beside what was read', () => {
+    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [5100], placed: [5100], waiting: [5200] }))
+      .toBe('1 line read again from OpenStreetMap; 1 place waits for the next OpenStreetMap layer build, since its line or outline could not be read from OpenStreetMap');
+    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [], placed: [], waiting: [5100, 5200] }))
+      .toBe('2 places wait for the next OpenStreetMap layer build, since their line or outline could not be read from OpenStreetMap');
   });
 });

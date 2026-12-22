@@ -267,7 +267,10 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
 - *Rules* ([usage information](https://github.com/ad-freiburg/qlever/wiki/Usage-and-privacy-information-for-the-QLever-SPARQL-endpoints)):
   no formal limit, heavy users asked to run their own, addresses logged a week. `robots.txt` answers
   404. Its source record is `docs/sources/global/openstreetmap-qlever.md`.
-- *Code:* batches of 100 with a pause, bot UA, a day's cache.
+- *Code:* batches of 100 with a pause, bot UA, a day's cache. The shapes of the objects the layer was
+  not cut for (`services/sync/osm/liveOutlines.ts`, ADR-0278) are asked by object, only for the
+  bridges, streets and squares a run admitted or a curator moved, in the same batches; they are not
+  cached, since each becomes its record's view at once.
 - *Complies.*
 
 **tile.openstreetmap.org** (the raster source in `frontend/src/constants/mapStyles.ts`, and

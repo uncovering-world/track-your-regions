@@ -115,7 +115,7 @@ describe("the outline a curator's answer about a part's item asks for (#3293)", 
     expect(answered.result).toMatchObject({ accepted: 1, refused: 0 });
     await outlinesSettled();
 
-    expect(readPlacesOutlines).toHaveBeenCalledWith([part]);
+    expect(readPlacesOutlines).toHaveBeenCalledWith([part], expect.anything());
     expect(await outline()).toEqual([{ object_refs: [`way/${AREA}`], tag_read: `wikidata=${ITEM}` }]);
   });
 

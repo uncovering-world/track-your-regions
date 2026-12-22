@@ -28,7 +28,8 @@
  *    they stand on; each bridge's, street's and promenade's line among them,
  *    by the rules the layer was cut by; and the places whose outline or line
  *    changed placed again. A place moved after the layer's build no longer
- *    waits for the next build, where the layer was cut for its item.
+ *    waits for the next build, and a bridge, a street or a square the layer was
+ *    not cut for is read live (`liveOutlines.ts`, ADR-0278).
  *    After the search, whose items tier 4 reads, and before the pairing,
  *    since a part may move onto its outline. No layer held, nothing is read.
  * 4. The places whose pairing inputs the run changed — created, renamed,
@@ -73,6 +74,7 @@ import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
 import { runComponentItemSearch, type AcceptExact, type ReadOpen } from '../../services/sync/componentItemJob.js';
 import { jevComponentRunsOn } from '../../services/ai/aiSettingsService.js';
 import { crowdingSentence, refreshCrowding } from '../../services/sync/crowding.js';
+import { liveDoor } from '../../services/sync/osm/liveOutlines.js';
 import { placesOutlinesSentence, readPlacesOutlines } from '../../services/sync/osm/placesOutlines.js';
 import { drainPairing, pairingSentence } from '../../services/sync/mergeProposalFinder.js';
 import { PLACE_KIND_SOURCES } from '../../services/sync/passes.js';
@@ -174,12 +176,12 @@ async function readMovedOutlines(
   }
   if (shown.cancel) return 'the outlines and lines of the places that moved or took an item wait for the next layer build';
   shown.statusMessage = 'Reading the outlines and lines of the places that moved or took an item...';
-  const read = await readPlacesOutlines(places);
+  const read = await readPlacesOutlines(places, liveDoor(shown));
   operation.advance();
   if (read === null) operation.note('No OpenStreetMap layer is held: no outline or line read');
   else {
     operation.note(`Read the outlines and lines of ${places.length} places: ${read.sites.length + read.parts.length} outlines `
-      + `and ${read.lines.length} lines changed, ${read.placed.length} placed again`);
+      + `and ${read.lines.length} lines changed, ${read.placed.length} placed again, ${read.waiting.length} wait for the next layer build`);
   }
   return placesOutlinesSentence(read);
 }

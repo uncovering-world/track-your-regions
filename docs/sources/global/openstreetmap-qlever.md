@@ -31,7 +31,7 @@ access:
   format: "SPARQL (osm2rdf's RDF of the OSM planet), JSON results"
   cadence: continuous
   volume: "1,544 objects carrying `wikidata=<item>` for 885 of the 1,126 world-tier site candidates (2026-09-14); fifteen questions of 100 items for every candidate at the line, the second entrance's rows included (1,471 items on dry run 137); one question a run for the enumeration — 63,630 rows folding to 41,163 objects tagged as a dig or as ruins carrying an item, 38,753 items, beside the objects carrying only an article (2026-09-15)"
-  rate: "no published numeric limit; the usage page asks a heavy user to run their own endpoint. This connector sends one batch of 100 at a time, pauses a second between batches, and caches every answer for a day; the site pool's enumeration is one more question a run, planet-wide over the dig tags and answered without a geometry, cached the same day"
+  rate: "no published numeric limit; the usage page asks a heavy user to run their own endpoint. This connector sends one batch of 100 at a time, pauses a second between batches, and caches every answer for a day; the site pool's enumeration is one more question a run, planet-wide over the dig tags and answered without a geometry, cached the same day; the shapes of a new bridge's, street's or square's objects are asked by object in the same batches, a few a week, and not cached (ADR-0278)"
 scorecard:
   date: 2026-09-14
   completeness: 2

@@ -46,6 +46,10 @@
  */
 
 import { pool } from '../../../db/index.js';
+import {
+  liveShapesJoinSql, liveShapeSql, liveShapesParam, liveViewStandsSql, pointOnlyObjects, recordsScopeSql,
+  type LiveRead, type PointOnlyObject,
+} from '../../../db/liveShapes.js';
 import { membershipAdmittedInKindSql, MEMBERSHIPS, refusedKeepsGroundSql } from '../../../db/membership.js';
 import { placesScopeSql, writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
 import { SQUARES_SOURCE_ID } from '../squares/source.js';
@@ -79,6 +83,24 @@ function streetRecordsSql(alias: string): string {
           AND ${alias}.external_id ~ '${ITEM}'`;
 }
 
+/** The highway types a street's line is drawn with, as the statement's parameter `$2`. */
+const STREET_TYPES = '$2::text[]';
+
+/** The layer object `o` groups the ways of a street: its open linear members are the line. */
+function streetRelationSql(o: string): string {
+  return `(${o}.osm_type = 'R' AND COALESCE(${o}.tags->>'type', '') IN ('route', 'street', 'associatedStreet'))`;
+}
+
+/** The layer object `o` is a way or an area of a street itself, not a thing drawn beside it. */
+function streetWaySql(o: string): string {
+  return `((${o}.osm_type = 'W' OR COALESCE(${o}.tags->>'type', '') = 'multipolygon')
+           AND (COALESCE(${o}.tags->>'highway', '') = ANY(${STREET_TYPES}) OR ${o}.tags ? 'area:highway')
+           AND COALESCE(${o}.tags->>'footway', '') NOT IN ${BESIDE})`;
+}
+
+/** The layer object `o` draws a street: its relation, or one of its ways or areas. */
+const drawsAStreetSql = (o: string) => `(${streetRelationSql(o)} OR ${streetWaySql(o)})`;
+
 /**
  * Every street's line as the layer in place draws it, keyed by record: the
  * statement the writer runs, over every street, or with `scope` over those of
@@ -86,9 +108,13 @@ function streetRecordsSql(alias: string): string {
  * types, `$3` the reach in metres, `$4` the gap in degrees. The reach is
  * measured from the place's coordinate, else from the point it would take
  * back, else from its pin, as a bridge's is (`linesSql`). The items are
- * handed to the layer's indexes as one array, as the bridges' are.
+ * handed to the layer's indexes as one array, as the bridges' are. With
+ * `live`, the shapes read live, the parameter of that number, stand in for
+ * the layer's points (ADR-0278).
  */
-function streetLinesSql(scope: string): string {
+function streetLinesSql(scope: string, live?: number): string {
+  const geom = live ? liveShapeSql('o') : 'o.geom';
+  const shapes = live ? liveShapesJoinSql('o', live) : '';
   return `
   WITH streets AS MATERIALIZED (
     SELECT m.id AS record_id, m.external_id AS item,
@@ -96,20 +122,18 @@ function streetLinesSql(scope: string): string {
       FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id
      WHERE ${streetRecordsSql('m')} AND e.merged_into_id IS NULL AND ${scope}),
   carried AS (
-    SELECT s.record_id, s.location, o.osm_type, o.osm_id, o.tags, o.geom, true AS tagged
-      FROM streets s JOIN osm_objects o ON o.wikidata = s.item
+    SELECT s.record_id, s.location, o.osm_type, o.osm_id, o.tags, ${geom} AS geom, true AS tagged
+      FROM streets s JOIN osm_objects o ON o.wikidata = s.item ${shapes}
      WHERE o.wikidata = ANY(ARRAY(SELECT item FROM streets))
     UNION
-    SELECT s.record_id, s.location, o.osm_type, o.osm_id, o.tags, o.geom, o.wikidata IS NOT DISTINCT FROM s.item
-      FROM streets s JOIN osm_objects o ON o.street_item = s.item
+    SELECT s.record_id, s.location, o.osm_type, o.osm_id, o.tags, ${geom}, o.wikidata IS NOT DISTINCT FROM s.item
+      FROM streets s JOIN osm_objects o ON o.street_item = s.item ${shapes}
      WHERE o.street_item = ANY(ARRAY(SELECT item FROM streets))),
   own AS (
     SELECT c.record_id, c.location, c.geom, c.tagged,
            CASE c.osm_type WHEN 'W' THEN 'way/' ELSE 'relation/' END || c.osm_id AS ref,
-           CASE WHEN c.osm_type = 'R' AND c.tags->>'type' IN ('route', 'street', 'associatedStreet') THEN 'relation'
-                WHEN (c.osm_type = 'W' OR c.tags->>'type' = 'multipolygon')
-                     AND (c.tags->>'highway' = ANY($2::text[]) OR c.tags ? 'area:highway')
-                     AND COALESCE(c.tags->>'footway', '') NOT IN ${BESIDE} THEN 'way' END AS what,
+           CASE WHEN ${streetRelationSql('c')} THEN 'relation'
+                WHEN ${streetWaySql('c')} THEN 'way' END AS what,
            COALESCE(c.tags->>'highway' IN ${PATH_HIGHWAYS}, false) AS path
       FROM carried c),
   pieces AS (
@@ -160,7 +184,8 @@ export interface StreetCut {
  * line type. A refused record whose place another kind admits is left as it
  * stands, its line the one last read (ADR-0236). With `places`, only those
  * places' streets are read and written (#3293): what a run's after-step reads
- * for the places it created or moved. Answers the places whose line changed;
+ * for the places it created or moved. A line read live for an item the layer
+ * was not cut for stands until a build cuts it (`liveViewStandsSql`). Answers the places whose line changed;
  * placing them is `placedByLines`'s after a build, as for the bridges, and
  * the after-step's for the places it read.
  */
@@ -170,10 +195,28 @@ export function writeStreetLines(layerInstant: Date, cut: StreetCut, places?: re
     viewsSql: streetLinesSql(places ? placesScopeSql('m', 5) : 'TRUE'),
     ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
                 WHERE r.source_id = $1 AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}
+                  AND NOT (${streetRecordsSql('r')} AND ${liveViewStandsSql('r', 'line', drawsAStreetSql)})
                   AND ${places ? placesScopeSql('r', 5) : 'TRUE'}`,
     params: [SQUARES_SOURCE_ID, [...cut.highways], cut.reachM, STREET_GAP_DEG, ...(places ? [[...places]] : [])],
     door: 'local',
     readAt: layerInstant,
+  });
+}
+
+/** The objects that draw the street or promenade of one of `places` and that the layer holds as a point only. */
+export function pointOnlyStreetObjects(cut: StreetCut, places: readonly number[]): Promise<PointOnlyObject[]> {
+  return pointOnlyObjects(places, streetRecordsSql, drawsAStreetSql, [SQUARES_SOURCE_ID, [...cut.highways]]);
+}
+
+/** Write the lines of the streets in `live`, by the rules of `cut`, their objects' shapes read live through QLever at `readAt` (ADR-0278). */
+export function writeLiveStreetLines(live: LiveRead, cut: StreetCut, readAt: Date): Promise<ViewsWritten> {
+  return writeRecordViews(pool, {
+    role: 'line',
+    viewsSql: streetLinesSql(recordsScopeSql('m', 5), 6),
+    ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r WHERE ${streetRecordsSql('r')} AND ${recordsScopeSql('r', 5)}`,
+    params: [SQUARES_SOURCE_ID, [...cut.highways], cut.reachM, STREET_GAP_DEG, [...live.records], liveShapesParam(live.shapes)],
+    door: 'qlever',
+    readAt,
   });
 }
 
