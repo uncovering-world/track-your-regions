@@ -3023,6 +3023,14 @@ CREATE TABLE IF NOT EXISTS source_records (
     reported_location geometry(Point, 4326),
     reported_image_credit JSONB,
     reported_wikipedia_url TEXT,
+    -- What of that view is accepted: written by a run the gate does not hold,
+    -- or by a curator's answer (ADR-0287).
+    accepted_name TEXT,
+    accepted_subtitle TEXT,
+    accepted_image_url TEXT,
+    accepted_location geometry(Point, 4326),
+    accepted_image_credit JSONB,
+    accepted_wikipedia_url TEXT,
     -- The label the source sent, before a twin's suffix (#1967).
     reported_label TEXT,
     wikidata_items TEXT[],
@@ -3057,6 +3065,12 @@ CREATE INDEX IF NOT EXISTS idx_source_records_rough ON source_records(experience
     WHERE reported_location_rough IS NOT NULL;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_image_credit JSONB;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_wikipedia_url TEXT;
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS accepted_name TEXT;
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS accepted_subtitle TEXT;
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS accepted_image_url TEXT;
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS accepted_location geometry(Point, 4326);
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS accepted_image_credit JSONB;
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS accepted_wikipedia_url TEXT;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_label TEXT;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS wikidata_items TEXT[];
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_verdict VARCHAR(10);
@@ -3116,6 +3130,12 @@ COMMENT ON COLUMN source_records.reported_image_credit IS 'The credit of reporte
 COMMENT ON COLUMN source_records.reported_wikipedia_url IS 'The Wikipedia article this membership''s source last reported for the place, the shape of metadata.wikipediaUrl (its view, #1975): two sources of one place under different ids that link different articles are asked about, as for the picture.';
 COMMENT ON COLUMN source_records.reported_label IS 'The label this membership''s source last sent for the place, before a twin''s suffix (#1967): a label another standing place of the catalogue carries is named apart, so every source of one item names it alike.';
 COMMENT ON COLUMN source_records.reported_location IS 'The coordinate this membership''s source last reported for the place (its view, #1246). Two views within ten metres agree (ADR-0027).';
+COMMENT ON COLUMN source_records.accepted_name IS 'The name of this record''s source that is accepted (ADR-0287): reported_name as a run the gate did not hold brought it, or as a curator accepted it. A held run leaves it as it was, so it is the name before the change while a curator is asked. NULL where no name of the source is accepted. An acceptance is written on every record of the place under the same Wikidata item (ADR-0085); two such records brought together by a merge may differ until the next one. Written by acceptReadings (backend/src/db/acceptedReadings.ts) and the writers of a record in a whole.';
+COMMENT ON COLUMN source_records.accepted_subtitle IS 'The subtitle of this record''s source that is accepted (ADR-0287), beside reported_subtitle as accepted_name is beside reported_name.';
+COMMENT ON COLUMN source_records.accepted_image_url IS 'The picture of this record''s source that is accepted (ADR-0287), beside reported_image_url as accepted_name is beside reported_name; a picture an admin''s repair put on the place is accepted before the source''s next run reports it. Its credit is accepted_image_credit.';
+COMMENT ON COLUMN source_records.accepted_image_credit IS 'The credit of accepted_image_url (ADR-0287), in the shape of reported_image_credit: it is accepted with its picture, or read again for the same one.';
+COMMENT ON COLUMN source_records.accepted_location IS 'The coordinate of this record''s source that is accepted (ADR-0287), beside reported_location as accepted_name is beside reported_name.';
+COMMENT ON COLUMN source_records.accepted_wikipedia_url IS 'The Wikipedia article of this record''s source that is accepted (ADR-0287), beside reported_wikipedia_url as accepted_name is beside reported_name.';
 COMMENT ON COLUMN source_records.reported_location_rough IS 'How roughly the list placed the line this record stands for, on a record of World Heritage components (#1853, ADR-0213): whole-minute, a coordinate to the whole minute (the Longmen Grottoes, 10 km off), or shared, one another line of the site under another reference also stands on (Echmiatsin''s cathedral, church and cemetery). Written with reported_location by the site''s run (approximateReasons, @tyr/shared/precision) whatever a curator made of the place; NULL where the list gives the line to the second, where it no longer gives the line, and where the line stands for its whole site of an area ten cells of its minute or more (listingRoughSql, partFieldsWriter.ts, #1903), resolved by the run that knows the area. Whether the place stands only roughly is read from it by recordRoughSql (placePins.ts), never stored.';
 COMMENT ON COLUMN source_records.listing_ordinal IS 'Where the line this record stands for comes in its source''s list, on a record of World Heritage components (ADR-0200): the ordinal the run paired the line''s point by, written with the record''s view. NULL on a record in a kind, and where the list gives the line no point.';
 COMMENT ON COLUMN source_records.admission IS 'admitted or refused. Whether this kind accepts the place, independent of whether the source still lists it (ADR-0024). The machine sets this one: a refusal is our own rule applied to an object the run named, not an observation. A place with no admitted membership is hidden from every read that offers somewhere to go, and from none that records a visit.';
