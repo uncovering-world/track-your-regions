@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: great-sphinx-of-giza
+ids: {wikidata: Q130958}
+statements:
+  name: Great Sphinx of Giza
+  alias: ["The Sphinx", "Abu al-Hol", "أبو الهول"]
+  shape: point
+  location: {lat: 29.97527, lon: 31.13768}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: giza-pyramid-complex, role: feature, source: "https://egymonuments.gov.eg/en/monuments/the-great-sphinx/", note: "on the plateau, beside the lower end of Khafre's causeway; the site's opening fee is asked"}
+  construction: {from: "-2600~", until: "-2500~", source: "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza", note: "bounds: created between 2600 and 2500 BC for Khufu or Khafre; the Arabic article says about 2500 BC under Khafre"}
+  stood: {from: "-2500~", source: "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/the-great-sphinx/", note: "seen from the plateau with the area ticket; by the page of 13 May 2025, private visits only plus the site's opening fees, the enclosure in front of its paws, for which Wikivoyage has a payment of its own"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/the-great-sphinx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+  picture: "Great Sphinx of Giza May 2015.JPG"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+  - "https://egymonuments.gov.eg/en/monuments/the-great-sphinx/"
+  - "https://ar.wikipedia.org/wiki/أبو_الهول"
+  - "https://en.wikivoyage.org/wiki/Cairo/Giza"
+unmodelled:
+  - fact: "The Great Sphinx of Giza was carved at some time between 2600 and 2500 BC"
+    missing: "a work known only to fall within a century: construction would read the bounds as the years it was carved in"
+  - fact: "The Great Sphinx is thought to have been carved for Khafre, and by some scholars for Khufu or Djedefre"
+    missing: "the ruler a monument was made for, held as probable among several: no field holds a patron, and none holds doubt"
+notes: |
+  A lion with a king's head, carved from the bedrock of the plateau, facing east: 73 m long from paw to tail, 20 m
+  high and 19 m wide at the haunches. The ministry holds that it was carved in the reign of Khafre, after his valley
+  temple was finished; some scholars give it to Khufu or Djedefre. The nose was already gone before Napoleon's day,
+  as older drawings show, and the body has been restored several times with layers of limestone blocks.
+  Between its paws stands the Dream Stela of Thutmose IV. No page read calls the statue a ruin, so none is written.

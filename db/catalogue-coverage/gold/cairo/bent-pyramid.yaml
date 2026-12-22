@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bent-pyramid
+ids: {wikidata: Q459608}
+statements:
+  name: Bent Pyramid
+  alias: ["Bent Pyramid of Sneferu", "هرم سنفرو المائل"]
+  shape: area
+  location: {lat: 29.79028, lon: 31.20917}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: dahshur, role: feature, source: "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid/", note: "on Dahshur's ticket"}
+  construction: {from: "-2613~", until: "-2589~", source: "https://en.wikipedia.org/wiki/Dahshur", note: "2613-2589 BC, the bounds of Sneferu's reign; the pyramid's infobox says c. 2600 BC. Built in three phases, its angle lowered part way up"}
+  stood: {from: "-2589~", source: "https://en.wikipedia.org/wiki/Dahshur"}
+  closure: {from: "1965", until: "2019-07", source: "https://en.wikipedia.org/wiki/Bent_Pyramid", note: "opened for tourism in July 2019 for the first time since 1965"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid/", note: "every day 08:00-17:00 by the page of 29 March 2026, and to 16:00 by that of Dahshur of 30 November 2026; entered by modern wooden stairs on the north side"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bent_Pyramid"
+  picture: "Bent Pyramid 曲折金字塔 - panoramio.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bent_Pyramid"
+  - "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid/"
+  - "https://en.wikipedia.org/wiki/Dahshur"
+  - "https://ar.wikipedia.org/wiki/هرم_سنفرو_المائل"
+  - "https://en.wikivoyage.org/wiki/Dahshur"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/"
+unmodelled:
+  - fact: "The Bent Pyramid was built in Sneferu's reign, 2613-2589 BC, before the Red Pyramid, about 2600 BC by its infobox"
+    missing: "the years of building inside a reign that raised several pyramids: construction would read the reign's bounds as one pyramid's"
+notes: |
+  King Sneferu's second pyramid, whose sides rise at about 54 degrees and then, from 47 m up, at 43 degrees. It is
+  104.7 m high on a base of 189.4 m, some 3.6 ha, so it is an area; the Arabic infobox gives 101.1 m. Most of its
+  smooth casing is still on, which no other great pyramid can show, so it is no ruin. A narrow passage of 79 m leads
+  down to its chambers, and the small satellite pyramid to its south, 18 m high, was opened with it in 2019.

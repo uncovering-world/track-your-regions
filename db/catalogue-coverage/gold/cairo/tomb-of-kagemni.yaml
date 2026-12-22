@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-kagemni
+ids: {wikidata: Q99913494}
+statements:
+  name: Tomb of Kagemni
+  alias: ["Mastaba of Kagemni"]
+  shape: point
+  location: {lat: 29.87588, lon: 31.22113}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/", note: "in the cemetery of officials before the pyramid of Teti"}
+  construction: {from: "-2345~", until: "-2323~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/", note: "bounds: the reign of Teti, c. 2345-2323 BC, whose vizier Kagemni was"}
+  stood: {from: "-2323~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Saqqara", note: "listed among the site's sights with no ticket of its own; the ministry has no page on it. The head of the antiquities council showed it to the King of Belgium in November 2025"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kagemni"
+  picture: "Kagemni titles in the mastaba door lintel.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kagemni"
+  - "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/"
+  - "https://en.wikivoyage.org/wiki/Saqqara"
+  - "https://ar.wikipedia.org/wiki/كاجمني"
+  - "https://www.egypttoday.com/Article/4/143258/King-of-Belgium-Explores-Saqqara-and-Abu-Sir-Following-the"
+unmodelled:
+  - fact: "The tomb of Kagemni was built when he was vizier in Teti's reign, c. 2345-2323 BC; no page gives the years of its building"
+    missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"
+notes: |
+  The mastaba of Kagemni, vizier early in the reign of Teti, beside Mereruka's: 32 m square, of large limestone
+  blocks. Its chapel has six rooms and a pillared hall, with reliefs of dancers, fishing on water with crocodiles
+  and frogs, cows milked, and geese and hyenas force-fed. The English article calls it the largest of the Teti
+  cemetery.
+  The article is the person's, which describes the tomb.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pyramid-of-neferirkare
+ids: {wikidata: Q1609149}
+statements:
+  name: Pyramid of Neferirkare
+  alias: ["Pyramid of Neferirkare Kakai", "هرم نفر إر كارع كاكاي"]
+  shape: area
+  location: {lat: 29.89503, lon: 31.20244}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: abusir, role: feature, source: "https://en.wikivoyage.org/wiki/Abusir", note: "listed among the pyramids of the site"}
+  construction: {from: "-24XX", until: "-24XX", source: "https://en.wikipedia.org/wiki/Pyramid_of_Neferirkare", note: "in the 25th century BC; left unfinished at the king's death, and the complex completed under Nyuserre"}
+  stood: {from: "-24XX", source: "https://en.wikipedia.org/wiki/Pyramid_of_Neferirkare"}
+  ruined: {source: "https://en.wikivoyage.org/wiki/Abusir", note: "in a partially ruined state, by Wikivoyage; the English article has its chambers badly damaged by collapse"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Abusir", note: "Abusir is closed to visitors as of November 2024"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Neferirkare"
+  picture: "Abousir Neferirkare 04.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Neferirkare"
+  - "https://en.wikivoyage.org/wiki/Abusir"
+  - "https://ar.wikipedia.org/wiki/هرم_نفر_إر_كارع_كاكاي"
+unmodelled:
+  - fact: "The Pyramid of Neferirkare was built in his reign in the 25th century BC, and no page read dates it closer"
+    missing: "a building known only to fall within a century: construction would read the century as the years of building"
+notes: |
+  The tallest pyramid of Abusir, on its highest ground. It was begun as a step pyramid, then enlarged into a true
+  one with a base of 105 m, about 1.1 ha, so it is an area, and an intended height of about 72 m; the king's death
+  stopped the casing after its lowest courses. It stands about 45 m high now by Wikivoyage. The Abusir papyri, the
+  accounts of the priests who served the dead king, were found in its temple, which was finished in mudbrick and
+  wood.

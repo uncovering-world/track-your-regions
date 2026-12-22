@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pyramid-of-neferefre
+ids: {wikidata: Q240579}
+statements:
+  name: Pyramid of Neferefre
+  alias: ["Pyramid of Raneferef", "هرم نفر ف رع"]
+  shape: point
+  location: {lat: 29.89381, lon: 31.20167}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: abusir, role: feature, source: "https://en.wikivoyage.org/wiki/Abusir", note: "listed among the pyramids of the site"}
+  construction: {from: "-24XX", until: "-24XX", source: "https://en.wikipedia.org/wiki/Pyramid_of_Neferefre", note: "in the 25th century BC; only the lowest step was built before the king died young, and it was closed as a square mound, with a temple added under Nyuserre"}
+  stood: {from: "-24XX", source: "https://en.wikipedia.org/wiki/Pyramid_of_Neferefre"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Pyramid_of_Neferefre", note: "one of the Abusir pyramids left in ruins once stripped of their casing; at a date no page gives"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Abusir", note: "Abusir is closed to visitors as of November 2024"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Neferefre"
+  picture: "Abousir Neferefre 01.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Neferefre"
+  - "https://en.wikivoyage.org/wiki/Abusir"
+  - "https://ar.wikipedia.org/wiki/هرم_نفر_ف_رع"
+unmodelled:
+  - fact: "The unfinished Pyramid of Neferefre was built in his short reign in the 25th century BC, and no page read dates it closer"
+    missing: "a building known only to fall within a century: construction would read the century as the years of building"
+notes: |
+  The unfinished pyramid of Neferefre, or Raneferef, of the Fifth Dynasty (the 2645 BC of the Arabic infobox does not
+  fit that dynasty): a single step about 7 m high on a base of 65 m, turned into a square mastaba when the king died
+  at some 20 to 23 years of age. Parts of his mummy and red granite coffin lay inside. The Czech team that dug it from
+  1974 found a hall of wooden lotus columns, statues of the king and an archive of papyri in its temple.

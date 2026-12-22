@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pyramid-of-unas
+ids: {wikidata: Q1478801}
+statements:
+  name: Pyramid of Unas
+  alias: ["هرم أوناس"]
+  shape: point
+  location: {lat: 29.86833, lon: 31.21472}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/monuments/pyramid-of-unas/", note: "its valley temple stands at the modern entrance of the site"}
+  construction: {from: "-2375~", until: "-2345~", source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/", note: "the bounds of Unas's reign, c. 2375-2345 BC; the English article says the 24th century BC"}
+  stood: {from: "-2345~", source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Pyramid_of_Unas", note: "\"has since been ruined\", by its poor building and materials, at a date no page gives"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/pyramid-of-unas/", note: "on the site's ticket; the page of 29 March 2026 lists opening hours and no ticket for it, and does not say whether the burial chamber may be entered. Daily News Egypt tells of visitors going down to it in July 2020; no page of 2026 read confirms it"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/pyramid-of-unas/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Unas"
+  picture: "Unas-Pyramide (Sakkara) 08.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Unas"
+  - "https://egymonuments.gov.eg/en/monuments/pyramid-of-unas/"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/"
+  - "https://ar.wikipedia.org/wiki/هرم_أوناس"
+unmodelled:
+  - fact: "The Pyramid of Unas was built in Unas's reign, c. 2375-2345 BC; no page gives the years of its building"
+    missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+notes: |
+  The pyramid of Unas, last king of the Fifth Dynasty, the smallest of the Old Kingdom: 43 m high when built, on a
+  base of 57.75 m, and now a low mound. It is known for its burial chambers, whose walls carry the oldest Pyramid
+  Texts, the spells for the king's life after death; Gaston Maspero entered them in 1881.
+  Its causeway, 720 to 750 m long and once roofed and carved throughout, runs down to the valley temple, which was
+  restored in 1999-2001. The tombs beside the causeway have a file of their own.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pyramid-of-djoser
+ids: {wikidata: Q192418}
+statements:
+  name: Pyramid of Djoser
+  alias: ["Step Pyramid", "Step Pyramid of Djoser", "هرم زوسر"]
+  shape: area
+  location: {lat: 29.87111, lon: 31.21667}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/", note: "entered through Saqqara's gate, with a ticket of its own to go inside"}
+  construction: {from: "-2667~", until: "-2648~", source: "https://egymonuments.gov.eg/en/monuments/the-step-pyramid-complex-of-djoser/", note: "the bounds of Djoser's reign, c. 2667-2648 BC; the English infobox gives the same years for the building"}
+  maker: {value: Imhotep, role: architect, source: "https://egymonuments.gov.eg/en/monuments/the-step-pyramid-complex-of-djoser/"}
+  stood: {from: "-2648~", source: "https://egymonuments.gov.eg/en/monuments/the-step-pyramid-complex-of-djoser/"}
+  closure: {until: "2020-03", source: "https://en.wikipedia.org/wiki/Pyramid_of_Djoser", note: "reopened for visitors in March 2020 after a restoration of 14 years begun in 2006; the page does not say when in it the closure began"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/", note: "the inside for EGP 280 beside the site's ticket, by the page of 4 August 2026; the Southern Tomb in its court has another ticket, EGP 300"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/the-step-pyramid-complex-of-djoser/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Djoser"
+  picture: "Sakkara 01.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Djoser"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/"
+  - "https://egymonuments.gov.eg/en/monuments/the-step-pyramid-complex-of-djoser/"
+  - "https://ar.wikipedia.org/wiki/هرم_زوسر"
+  - "https://egymonuments.gov.eg/en/monuments/the-southern-tomb/"
+unmodelled:
+  - fact: "The Pyramid of Djoser was built in Djoser's reign, c. 2667-2648 BC; no page gives the years of its building closer"
+    missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+notes: |
+  The first pyramid of Egypt, tomb of King Djoser of the Third Dynasty: six stepped mastabas one on another, designed
+  by Imhotep. It stands 62.5 m high on a base of 109 by 121 m, some 1.3 ha, so it is an area; the Arabic article gives
+  62 m. Its court, with the entrance colonnade and the dummy shrines of the king's jubilee, fills some 15 ha inside a
+  wall that was 10.5 m high. Jean-Philippe Lauer spent his life rebuilding parts of it.
+  Its restoration, begun in 2006, ended in March 2020. The Southern Tomb in its court opened on 14 September 2021
+  after 15 years shut. No page read calls it a ruin, so none is written.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: great-pyramid-of-giza
+ids: {wikidata: Q37200}
+statements:
+  name: Great Pyramid of Giza
+  alias: ["Pyramid of Khufu", "Pyramid of Cheops", "الهرم الأكبر", "هرم خوفو"]
+  shape: area
+  location: {lat: 29.97915, lon: 31.13422}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: giza-pyramid-complex, role: feature, source: "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/", note: "the area's entry ticket is required, and its own beside it to go inside"}
+  construction: {from: "-2580~", until: "-2560~", source: "https://en.wikipedia.org/wiki/Giza_pyramid_complex", note: "constructed c. 2580 - c. 2560 BC; the pyramid's own article says c. 2600 BC, over about 26 years, and the Arabic one completes it about 2560 BC after 20 years"}
+  stood: {from: "-2560~", source: "https://en.wikipedia.org/wiki/Giza_pyramid_complex"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/", note: "every day 07:00-17:00; the inside by a ticket of its own, EGP 1000 for foreigners on the page of 29 March 2026 and EGP 1500 by Wikivoyage in April 2026, with the area ticket"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+  picture: "Great Pyramid of Giza - Pyramid of Khufu.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+  - "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/"
+  - "https://en.wikipedia.org/wiki/Giza_pyramid_complex"
+  - "https://ar.wikipedia.org/wiki/الهرم_الأكبر"
+  - "https://en.wikivoyage.org/wiki/Cairo/Giza"
+  - "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/"
+unmodelled:
+  - fact: "Hemiunu, Khufu's vizier, is presumed to be the architect of the Great Pyramid"
+    missing: "an architect held as presumed: a maker is stated as certain or left out"
+notes: |
+  The tomb of King Khufu of the Fourth Dynasty, the oldest of the Seven Wonders of the Ancient World and the only
+  one largely intact. It rose to 146.6 m and now stands 138.5 m high, with a base of about 230.3 m a side, some 5.3
+  ha, so it is an area. It has lost its white casing, stripped in the Middle Ages, and its tip; no page read calls
+  it a ruin, so none is written.
+  Visitors go in on the north side by the Robbers' Tunnel, which tradition gives to al-Ma'mun's workmen about 820
+  AD, and climb the Grand Gallery to the King's Chamber with its granite sarcophagus. Wikipedia's infobox calls
+  Hemiunu its presumed architect, while the ministry says only that he oversaw the building; he is not written as
+  its maker.

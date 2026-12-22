@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sun-temple-of-userkaf
+ids: {wikidata: Q2301943}
+statements:
+  name: Sun Temple of Userkaf
+  alias: ["Nekhen-Re", "معبد الشمس لأوسكارف"]
+  shape: point
+  location: {lat: 29.90004, lon: 31.19904}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: abusir, role: feature, source: "https://en.wikipedia.org/wiki/Sun_Temple_of_Userkaf", note: "between the Abusir pyramids and Abu Gorab; counted with Abusir by judgement, as no page names a gate of its own"}
+  construction: {from: "-24XX", until: "-24XX", source: "https://en.wikipedia.org/wiki/Sun_Temple_of_Userkaf", note: "at the beginning of the 25th century BC, most likely in Userkaf's fifth or sixth year; an obelisk was added later, perhaps under Neferirkare"}
+  stood: {from: "-24XX", source: "https://en.wikipedia.org/wiki/Sun_Temple_of_Userkaf"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Sun_Temple_of_Userkaf", note: "found heavily destroyed; at a date no page gives"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Abusir", note: "judged with Abusir, closed to visitors as of November 2024; no page read speaks of a visit to the temple"}
+  visible: something
+  dedicated_to: [Q1252904]
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sun_Temple_of_Userkaf"
+  picture: {rule: "The low rubble mound of the temple in the desert north of the Abusir pyramids", note: "no photograph of it was found on Commons in December 2026; its category holds a reconstruction, plans and finds"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Sun_Temple_of_Userkaf"
+  - "https://en.wikivoyage.org/wiki/Abusir"
+  - "https://ar.wikipedia.org/wiki/معبد_الشمس_لأوسكارف"
+unmodelled:
+  - fact: "The Sun Temple of Userkaf was built at the beginning of the 25th century BC, most likely in the fifth or sixth year of his reign"
+    missing: "a building dated within a century and by a regnal year whose own year is not given: construction would read the century as the years of building"
+notes: |
+  The first of the Fifth Dynasty's temples of the sun, called Nekhen-Re, the Stronghold of Ra: a mound-like building
+  with a mast, later an obelisk, in a walled court on a low hill, joined by a causeway to a valley temple. Little of
+  it is left. Lepsius listed it as a pyramid in 1842, and Herbert Ricke's team dug it in 1954-1957. A stone head of
+  a king, most likely Userkaf's, was found in the debris.

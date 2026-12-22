@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pyramid-of-teti
+ids: {wikidata: Q1278166}
+statements:
+  name: Pyramid of Teti
+  alias: ["هرم تتي"]
+  shape: point
+  location: {lat: 29.87528, lon: 31.22161}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/", note: "filed under Saqqara by the ministry; the page lists no ticket of its own"}
+  construction: {from: "-2345~", until: "-2323~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/", note: "the bounds of Teti's reign, c. 2345-2323 BC; the English infobox says c. 2340 BC"}
+  stood: {from: "-2323~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/"}
+  ruined: {source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/", note: "its casing was taken in antiquity and the core slumped until it looks little different from a natural hill; the chambers beneath are intact"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/", note: "on the site's ticket, by the page of 29 March 2026"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Teti"
+  picture: "Pyramid of Teti 2010.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Teti"
+  - "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/"
+  - "https://ar.wikipedia.org/wiki/هرم_تتي"
+  - "https://en.wikivoyage.org/wiki/Saqqara"
+unmodelled:
+  - fact: "The Pyramid of Teti was built in Teti's reign, c. 2345-2323 BC, about 2340 BC by its infobox"
+    missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+notes: |
+  The pyramid of Teti, first king of the Sixth Dynasty: 52.5 m high when built, on a base of 78.5 m, and a sandy
+  hill today. Under it a sloping passage leads to the burial chamber, with gold stars on a dark blue ceiling and
+  Pyramid Texts on the walls. Gaston Maspero opened it in 1882. The large mastabas of his viziers Mereruka and
+  Kagemni stand beside it and have files of their own.

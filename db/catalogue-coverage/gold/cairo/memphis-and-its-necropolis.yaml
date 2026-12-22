@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: memphis-and-its-necropolis
+ids: {wikidata: Q1175856, whc: "86"}
+statements:
+  name: "Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur"
+  alias: ["Pyramid Fields from Giza to Dahshur", "Memphis and its Necropolis"]
+  shape: none
+  placed_in: Egypt > Giza Governorate
+  website: "https://egymonuments.gov.eg/en/world-heritage/memphis-and-its-necropolis/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Memphis_and_its_Necropolis_–_the_Pyramid_Fields_from_Giza_to_Dahshur"
+  picture: "Khafre South and Khufu pyrs.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1979", source: "https://egymonuments.gov.eg/en/world-heritage/memphis-and-its-necropolis/", note: "added to the World Heritage List in 1979"}
+    criterion: [i, iii, vi]
+    area_ha: {value: 16358.52, source: "https://www.wikidata.org/wiki/Q1175856", note: "the whole property: 16203.36 ha of 86-002 by the infobox of the Giza pyramid complex, and 155.16 ha of 86-001 by Wikidata's item of Memphis"}
+sources:
+  - "https://en.wikipedia.org/wiki/Memphis_and_its_Necropolis_–_the_Pyramid_Fields_from_Giza_to_Dahshur"
+  - "https://egymonuments.gov.eg/en/world-heritage/memphis-and-its-necropolis/"
+  - "https://en.wikipedia.org/wiki/Giza_pyramid_complex"
+  - "https://en.wikipedia.org/wiki/Memphis,_Egypt"
+  - "https://en.wikipedia.org/wiki/Saqqara"
+  - "https://en.wikipedia.org/wiki/Dahshur"
+  - "https://en.wikipedia.org/wiki/Abusir"
+notes: |
+  World Heritage property 86, inscribed in 1979 on criteria (i), (iii) and (vi). It has two components: 86-001, the
+  site of Memphis, and 86-002, the pyramid fields from Giza to Dahshur. A traveller meets it only at its parts, so
+  its shape is none: the Giza pyramid complex, Saqqara, Abusir, Dahshur and Memphis name it from their files with
+  the role component.
+  The ministry's page names the cemeteries from north to south as Abu Rawash, Giza, Zawyet al-Aryan, Abu Ghurab,
+  Abusir, Saqqara, Mit Rahina and Dahshur; the survey has no line for Abu Rawash or Zawyet al-Aryan. No page read
+  gives a buffer zone, so none is written.

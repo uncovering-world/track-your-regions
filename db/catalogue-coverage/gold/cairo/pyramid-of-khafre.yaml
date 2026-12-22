@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pyramid-of-khafre
+ids: {wikidata: Q208358}
+statements:
+  name: Pyramid of Khafre
+  alias: ["Pyramid of Chephren", "هرم خفرع"]
+  shape: area
+  location: {lat: 29.976, lon: 31.13097}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: giza-pyramid-complex, role: feature, source: "https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau/", note: "entered through the plateau's gates; its inside is not covered by the area ticket"}
+  construction: {from: "-2558~", until: "-2532~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/", note: "the bounds of Khafre's reign, c. 2558-2532 BC; the English infobox says c. 2550 BC"}
+  stood: {from: "-2532~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/"}
+  access: {value: open, source: "https://www.egyptindependent.com/egypt-announces-closure-of-the-pyramid-of-menkaure/", note: "reopened to visitors in September 2026, when Menkaure's was closed in its turn; EGP 280 for foreigners beside the area ticket, by the ministry's page of 30 November 2026"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Khafre"
+  picture: "Khafre Pyramid Giza.JPG"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Khafre"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau/"
+  - "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/"
+  - "https://www.egyptindependent.com/egypt-announces-closure-of-the-pyramid-of-menkaure/"
+  - "https://en.wikivoyage.org/wiki/Cairo/Giza"
+unmodelled:
+  - fact: "The Pyramid of Khafre was built in Khafre's reign, c. 2558-2532 BC, about 2550 BC by its infobox"
+    missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+notes: |
+  The second pyramid of Giza, tomb of Khafre, son of Khufu. It was 143.5 m high and stands 136.4 m now, on a base of
+  about 215 m a side, some 4.6 ha, so it is an area; on higher ground, it looks as tall as the Great Pyramid. It
+  alone keeps its smooth casing at the top. Giovanni Belzoni opened it on 2 March 1818.
+  The insides of Khafre's and Menkaure's pyramids are open by turns, as the Supreme Council of Antiquities rotates
+  them for maintenance; Khafre's is the open one since September 2026. The pyramid's valley temple and the Sphinx
+  beside it have files of their own.

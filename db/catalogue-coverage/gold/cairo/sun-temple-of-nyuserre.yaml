@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sun-temple-of-nyuserre
+ids: {wikidata: Q2009417}
+statements:
+  name: Sun Temple of Nyuserre
+  alias: ["Sun Temple of Niuserre", "معبد ني وسر رع"]
+  shape: point
+  location: {lat: 29.90417, lon: 31.19417}
+  placed_in: {value: Egypt > Giza Governorate, source: "https://en.wikipedia.org/wiki/Abusir", note: "Abu Gorab is on the desert edge about 1 km north of Abusir; the infobox of the English article on Abu Gorab says Cairo Governorate, which lies across the Nile"}
+  part_of: {value: abusir, role: feature, source: "https://en.wikipedia.org/wiki/Abu_Gorab", note: "closely linked with the Abusir necropolis, as the page puts it; counted with it by judgement, as no page names a gate of its own"}
+  construction: {from: "-2455~", until: "-2420~", source: "https://de.wikipedia.org/wiki/Sonnenheiligtum_des_Niuserre", note: "the bounds of Nyuserre's reign, about 2455 to 2420 BC; probably built late in it by the English article"}
+  stood: {from: "-2420~", source: "https://de.wikipedia.org/wiki/Sonnenheiligtum_des_Niuserre"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Abu_Gorab", note: "the ruins of its great stone obelisk stand at the west end of the court; at a date no page gives"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Abusir", note: "judged with Abusir, closed to visitors as of November 2024; no page read speaks of a visit to the temple"}
+  visible: something
+  dedicated_to: [Q1252904]
+  wikipedia_url: "https://en.wikipedia.org/wiki/Abu_Gorab"
+  picture: "AbuGhurabSunNiuserre.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Abu_Gorab"
+  - "https://en.wikipedia.org/wiki/Abusir"
+  - "https://de.wikipedia.org/wiki/Sonnenheiligtum_des_Niuserre"
+  - "https://en.wikivoyage.org/wiki/Abusir"
+  - "https://ar.wikipedia.org/wiki/معبد_ني_وسر_رع"
+  - "https://fr.wikipedia.org/wiki/Temple_solaire_d'Abou_Ghorab"
+unmodelled:
+  - fact: "The Sun Temple of Nyuserre was built in his reign, about 2455 to 2420 BC, probably late in it"
+    missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+notes: |
+  One of the best preserved temples of the sun of ancient Egypt, at Abu Gorab, about 1 km north of the Abusir
+  pyramids, built by King Nyuserre for the sun god Ra. A walled court of 100 by 76 m on a raised hill holds the stump
+  of a colossal obelisk, an altar of alabaster and a row of alabaster basins. Ludwig Borchardt dug it in 1898-1901. It
+  is not the king's pyramid at Abusir, which has a file of its own. The French and German articles put the temple
+  northeast of the pyramids; its coordinates lie northwest of them.

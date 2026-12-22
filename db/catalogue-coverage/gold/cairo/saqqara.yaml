@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saqqara
+ids: {wikidata: Q192134}
+statements:
+  name: Saqqara
+  alias: ["Sakkara", "Saqqara necropolis", "سقارة"]
+  shape: area
+  location: {lat: 29.87111, lon: 31.21639}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: memphis-and-its-necropolis, role: component, source: "https://en.wikipedia.org/wiki/Saqqara", note: "the infobox: the pyramid fields from Giza to Dahshur, 86-002"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Pyramid_of_Unas", note: "in part, at a date no page gives: the pyramid of Unas is ruined, as are all the others of the Fifth Dynasty; Djoser's pyramid and the decorated mastabas stand"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/", note: "every day 08:00-16:00, EGP 600 for foreigners by the page of 4 August 2026; Djoser's pyramid, the Southern Tomb, the Serapeum, the tomb of Mereruka and the nobles' and New Kingdom tombs take tickets of their own, or one inclusive ticket of EGP 1400"}
+  visible: something
+  stood: true
+  website: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Saqqara"
+  picture: "Egypt.Saqqara.Panorama.01.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Saqqara"
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Unas"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/"
+  - "https://ar.wikipedia.org/wiki/سقارة"
+  - "https://en.wikivoyage.org/wiki/Saqqara"
+unmodelled:
+  - fact: "The part of Saqqara around the pyramids of Pepi I and Pepi II was closed to visitors in November 2024, while the rest of the site was open"
+    missing: "a closure of a stretch of a site that has no file of its own: closure would say the whole site is shut"
+notes: |
+  The great necropolis of Memphis on the desert edge, 40 km southwest of Cairo, with burials from the First Dynasty
+  on: Djoser's Step Pyramid, the pyramids of Unas and Teti, the painted mastabas of their officials, the New Kingdom
+  tombs and the Serapeum. It is an area of many structures, so it has no construction of its own.
+  Everything entered on the site's ticket is written as its feature, a second ticket or not. Wikidata's point, 29.85
+  N 31.2333 E, is the village in the valley; the point here is the article's, at the necropolis. The ticket booth
+  stands at the foot of the plateau, by Wikivoyage at 29.86575 N 31.22361 E.

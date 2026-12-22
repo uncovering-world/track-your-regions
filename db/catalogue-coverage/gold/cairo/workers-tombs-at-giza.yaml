@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: workers-tombs-at-giza
+statements:
+  name: Tombs of the pyramid builders at Giza
+  alias: ["Workers' Cemetery", "Tombs of the Laborers"]
+  shape: area
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: giza-pyramid-complex, role: feature, source: "https://egymonuments.gov.eg/en/monuments/workers-town-and-cemetery/", note: "at the southeast of the plateau; the area's entry ticket is required beside its own"}
+  construction: {from: "-2589~", until: "-2345~", source: "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza", note: "bounds: the cemetery was used at least from Khufu's reign to the end of the Fifth Dynasty, by the ministry's years of those kings; the ministry ties it to the town of those who built the complexes of Khafre and Menkaure"}
+  stood: {from: "-2345~", source: "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/workers-town-and-cemetery/", note: "every day 07:00-17:00, EGP 700 for foreigners with the area ticket, by the page of 29 March 2026"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/workers-town-and-cemetery/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Giza_pyramid_complex"
+  picture: {rule: "The small mudbrick and stone tombs on the hillside of the workers' cemetery southeast of the pyramids", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Giza_pyramid_complex"
+  - "https://egymonuments.gov.eg/en/monuments/workers-town-and-cemetery/"
+  - "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+  - "https://en.wikivoyage.org/wiki/Cairo/Giza"
+unmodelled:
+  - fact: "The tombs of the pyramid builders at Giza were built at some time between Khufu's reign and the end of the Fifth Dynasty, c. 2589-2345 BC"
+    missing: "tombs dated only by the reigns their town was lived in: construction would read the reigns' bounds as the building's"
+notes: |
+  The cemetery of the people who built the pyramids, on the hillside west of their town, Heit al-Ghurab. Overseers
+  lie in modest mudbrick mastabas low on the slope, with small domed tombs about them, and higher overseers and
+  craftsmen in stone mastabas above, among them the decorated tomb of Nefertheith. Zahi Hawass found it in 1990,
+  south of the Wall of the Crow. Most of the bodies show signs of hard labour, many of them broken bones.
+  A ground of many tombs, so it is an area. No Wikidata item was found and no page read gives its coordinates, so no
+  location is written.

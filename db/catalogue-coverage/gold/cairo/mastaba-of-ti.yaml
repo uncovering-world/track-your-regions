@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mastaba-of-ti
+ids: {wikidata: Q1907814}
+statements:
+  name: Mastaba of Ti
+  alias: ["Tomb of Ti", "مصطبة تي"]
+  shape: point
+  location: {lat: 29.87725, lon: 31.21175}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: saqqara, role: feature, source: "https://en.wikivoyage.org/wiki/Saqqara", note: "listed among the sights of the site"}
+  construction: {from: "-2400~", until: "-2400~", source: "https://en.wikipedia.org/wiki/Mastaba_of_Ti", note: "the infobox; by the text the building went on from at least Neferirkare's reign to Nyuserre's"}
+  stood: {from: "-2400~", source: "https://en.wikipedia.org/wiki/Mastaba_of_Ti"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Saqqara", note: "Wikivoyage lists it among the site's sights and names no ticket of its own; the ministry has no page on it, and no page of 2025 or 2026 read says that it is open"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mastaba_of_Ti"
+  picture: "Mastaba of Ti 10.JPG"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mastaba_of_Ti"
+  - "https://en.wikivoyage.org/wiki/Saqqara"
+  - "https://ar.wikipedia.org/wiki/مصطبة_تي"
+  - "https://fr.wikipedia.org/wiki/Mastaba_de_Ti"
+notes: |
+  The tomb of Ti, an official of the Fifth Dynasty who oversaw pyramids and sun temples at Abusir. It is one of the
+  richest of Saqqara, with reliefs of farming, fishing, boat building and a hunt in the marshes. A slit in the wall
+  looks into a closed chamber with his statue. Auguste Mariette found it, in 1865 by the English infobox and in 1860
+  by the French article.
