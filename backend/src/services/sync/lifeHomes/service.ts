@@ -50,10 +50,11 @@ import {
 import { typeValues } from '@tyr/shared/placeTypes';
 import { placesOfSource, type House, type JoinMarkers, type LifePlace } from '../lifeMarkers/houses.js';
 import { heldLifePlace, livesAfter, madeOf } from '../lifeMarkers/lifePlace.js';
+import { studiedOnly } from '../lifeMarkers/studies.js';
 import { ArticleReader } from './articles.js';
 import { articleOf, databaseArticles, type ArticleStore } from './articleStore.js';
 import { homePool } from './candidates.js';
-import { chooseHomes, type ChosenHome, type HomeChoice, type HomeLife, type HomePlace } from './choice.js';
+import { chooseHomes, isTheirMuseum, type ChosenHome, type HomeChoice, type HomeLife, type HomePlace } from './choice.js';
 import { homeKey, type HomePair } from './homeText.js';
 import { homePlaces } from './places.js';
 import { readHomeActs } from './reading.js';
@@ -170,6 +171,22 @@ export async function withFacts(chosen: readonly ChosenHome[]): Promise<WrittenH
   });
 }
 
+/**
+ * The houses but those where the people only studied (ADR-0294 decision 6): a
+ * school stays only as the museum of somebody who went to it. A curator's own
+ * word on the acts, and the acts a held place keeps, are weighed as the write
+ * weighs them.
+ */
+export async function withoutStudies(homes: readonly WrittenHome[], acts: RunState['acts']): Promise<WrittenHome[]> {
+  const left: WrittenHome[] = [];
+  for (const home of homes) {
+    const held = await heldLifePlace(pool, { sourceId: LIFE_HOMES_SOURCE_ID, ref: home.place.item });
+    const lives = livesAfter(held, { via: LIFE_HOUSE, subjects: subjectsOfHome(home, { acts, who: new Map() }) });
+    if (!studiedOnly(lives) || isTheirMuseum(home)) left.push(home);
+  }
+  return left;
+}
+
 function runOf(progress: SyncProgress): HomeRun {
   const live = liveSparql(progress);
   return {
@@ -205,14 +222,16 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
     onAsked: (asked, of) => run.onPhase(`Reading what each person did there: ${asked} of ${of}`),
   });
   if (progress.cancel) throw new Error('Sync cancelled');
-  const items = await withFacts(chosen);
   state.acts = acts.byPair;
+  const homes = await withFacts(chosen);
+  const items = await withoutStudies(homes, state.acts);
   state.who = await whoTheyWere(items.flatMap(({ lives }) => lives.map(({ person }) => person)));
   state.markers = await placesOfSource(LIFE_MARKERS_SOURCE_ID);
   state.stored = await readStoredCredits(LIFE_HOMES_SOURCE_ID);
   state.credits = await creditsOf(items, progress);
   progress.lifeHomes = {
     articles, standing: standing.length, waiting, why: unreadWhy, articlesFailed, actsUnread: acts.unread, actsWhy: acts.why,
+    studied: homes.length - items.length,
   };
   return {
     items,

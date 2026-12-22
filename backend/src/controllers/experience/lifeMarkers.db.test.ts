@@ -548,6 +548,27 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     expect(await place()).toEqual([]);
   }, 30_000);
 
+  it('leaves out a place where the person only studied, but not the house beside it, nor one where a curator knows more (ADR-0294)', async () => {
+    vi.mocked(askJevChoice).mockResolvedValue({ choice: 'life', confidence: 0.9, probabilities: { life: 0.9 }, model: JEV_MODEL, inputTokens: 600 });
+    const school = (words: string): Mapped => [KAFKA_HOME, plaque('Q905', { inscription: words }), 14.42, 50.087];
+    const house: Mapped = [KAFKA_BESIDE, plaque('Q905', { inscription: 'Franz Kafka lived in this house' }), 14.4204, 50.087];
+    await layerOf([school('Franz Kafka studied and worked here')]);
+    await run();
+    expect(await held()).toEqual({ [refOf(KAFKA_HOME)]: 'admitted' });
+
+    await layerOf([school('Franz Kafka studied here')]);
+    await edit((await called(KAFKA_HOME)).id, kafkaDid('lived', 'studied'));
+    await run();
+    expect(await held()).toEqual({ [refOf(KAFKA_HOME)]: 'admitted' });
+
+    await clearPlaces();
+    await layerOf([school('Franz Kafka studied and worked here')]);
+    await run();
+    await layerOf([school('Franz Kafka studied here'), house]);
+    expect((await run()).line).toContain('Places where the person only studied, left out: 1');
+    expect(await held()).toEqual({ [refOf(KAFKA_HOME)]: 'refused', [refOf(KAFKA_BESIDE)]: 'admitted' });
+  });
+
   it('fails by name and removes nothing without a layer, or with one that names nobody listed', async () => {
     await run();
     const before = await held();

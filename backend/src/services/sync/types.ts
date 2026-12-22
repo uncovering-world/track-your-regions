@@ -174,6 +174,8 @@ export interface LifeMarkersTally {
   photosStanding: number;
   /** New ones left for the next run for the same reason. */
   photosWaiting: number;
+  /** Markers left out because the person only studied there (ADR-0294). */
+  studied: number;
   /** Held markers left as they are, their inscription unread. */
   standing: number;
   /** New markers left for the next run, their inscription unread. */
@@ -197,6 +199,8 @@ export interface LifeHomesTally {
   standing: number;
   /** New places left for the next run, unread. */
   waiting: number;
+  /** Houses left out because the person only studied there (ADR-0294). */
+  studied: number;
   /** Whether Wikipedia left any article, or whom one links, unread. */
   articlesFailed: boolean;
   /** Why Jev left any unread; null where it answered of every person. */

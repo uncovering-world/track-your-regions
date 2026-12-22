@@ -15,21 +15,24 @@ const PLACES_AN_ASK = 2000;
 
 /** Tomb and mausoleum, whose person never lived there. */
 const TOMBS = ['Q381885', 'Q162875'];
-/** Museum, house and historic house museum: a place of one of these is more than a tomb. */
-const LIVED_IN = ['Q33506', 'Q3947', 'Q2087181'];
+/** Museum and historic house museum. */
+const MUSEUMS = ['Q33506', 'Q2087181'];
+/** What makes a place more than a tomb: a museum or a house. */
+const LIVED_IN = [...MUSEUMS, 'Q3947'];
 
-/** Which of the items are tombs and nothing a person could have lived in. */
-async function tombsAmong(items: readonly string[]): Promise<Set<string>> {
-  const { rows } = await pool.query<{ item: string }>(
-    `SELECT c.subject AS item
+/** Which of the items are museums, and which are tombs and nothing a person could have lived in. */
+async function classesOf(items: readonly string[]): Promise<Map<string, Pick<HomePlace, 'tomb' | 'museum'>>> {
+  const { rows } = await pool.query<{ item: string; tomb: boolean; museum: boolean }>(
+    `SELECT c.subject AS item,
+            bool_or(k.ancestor = ANY($2::text[])) AND NOT bool_or(k.ancestor = ANY($3::text[])) AS tomb,
+            bool_or(k.ancestor = ANY($4::text[])) AS museum
        FROM wikidata_claims c JOIN wikidata_class_closure k ON k.class = c.value_item
       WHERE c.subject = ANY($1::text[]) AND c.property = 'P31' AND c.rank >= 0
         AND k.ancestor = ANY($2::text[] || $3::text[])
-      GROUP BY c.subject
-     HAVING bool_or(k.ancestor = ANY($2::text[])) AND NOT bool_or(k.ancestor = ANY($3::text[]))`,
-    [items, TOMBS, LIVED_IN],
+      GROUP BY c.subject`,
+    [items, TOMBS, LIVED_IN, MUSEUMS],
   );
-  return new Set(rows.map(({ item }) => item));
+  return new Map(rows.map(({ item, tomb, museum }) => [item, { tomb, museum }]));
 }
 
 /** Each of the items as a place that may be a home. */
@@ -38,9 +41,9 @@ export async function homePlaces(
 ): Promise<HomePlace[]> {
   const places: HomePlace[] = [];
   for (const batch of chunk([...new Set(items)].sort(), PLACES_AN_ASK)) {
-    const [titles, tombs] = [await subsetWikipediaArticles(batch), await tombsAmong(batch)];
+    const [titles, classes] = [await subsetWikipediaArticles(batch), await classesOf(batch)];
     places.push(...batch.map(item => ({
-      item, titles: titles.get(item) ?? {}, tomb: tombs.has(item), statements: statements.get(item) ?? [],
+      item, titles: titles.get(item) ?? {}, ...(classes.get(item) ?? { tomb: false, museum: false }), statements: statements.get(item) ?? [],
     })));
   }
   return places;

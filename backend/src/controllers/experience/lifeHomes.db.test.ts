@@ -83,16 +83,17 @@ vi.mock('../../services/sync/lifeHomes/wikipedia.js', async importOriginal => ({
 
 const textOf = (state: Record<string, unknown>) => String(state.inscription ?? state.text);
 
-/** A life where the text says the person lived there, by its own word. */
+/** A life where the text says the person lived or studied there, by its own word. */
 async function answerByWord({ state }: JevChoiceQuestion) {
-  const choice = textOf(state).includes('lived') ? 'life' : 'none';
+  const choice = /lived|studied/.test(textOf(state)) ? 'life' : 'none';
   return { choice, confidence: 0.9, probabilities: { [choice]: 0.9 }, model: JEV_MODEL, inputTokens: 600 };
 }
 
 /** A yes to each act the text holds the word of, and no year. */
 async function actsByWord(state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>) {
   const answers = Object.fromEntries(Object.keys(questions).map((key) => {
-    const said = textOf(state).includes(key) ? 'yes' : 'no';
+    // By the whole word: "studied" holds "died".
+    const said = textOf(state).split(/\W+/).includes(key) ? 'yes' : 'no';
     const choice = ['from', 'until'].includes(key) ? 'none' : said;
     return [key, { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } }];
   }));
@@ -247,6 +248,20 @@ describe("a run of famous people's houses (ADR-0293)", () => {
       { item: GAGARIN, article_url: 'https://en.wikipedia.org/wiki/Yuri_Gagarin', description: 'Soviet cosmonaut (1934–1968)' },
       { item: DAUGHTER, article_url: 'https://da.wikipedia.org/wiki/Greta_Holm', description: 'Danish painter (1880–1950)' },
     ]);
+  });
+
+  it('leaves out a school the person only studied at, and keeps their museum in one (ADR-0294)', async () => {
+    const [SCHOOL, SCHOOL_MUSEUM] = ['Q990033493', 'Q990033494'];
+    const at = { words: 'where Yuri Gagarin went to school', lat: 51.53, lon: 46.03, opening: 'The school where Yuri Gagarin studied until 1955.' };
+    const houses = [...HOUSES,
+      { ...at, item: SCHOOL, label: 'Industrial School', titles: { enwiki: 'Saratov Industrial School' } },
+      { ...at, item: SCHOOL_MUSEUM, label: 'Gagarin Museum', titles: { enwiki: 'Gagarin Museum (Saratov)' } }];
+    await subsetOf(houses);
+    vi.mocked(readOpenings).mockImplementation(async (_door, wiki, titles) => new Map(titles.map(title =>
+      [title, { revision: 1, opening: houses.find(house => house.titles[wiki] === title)?.opening ?? '' }])));
+    expect(await runHomes()).toContain('Places where the person only studied, left out: 1');
+    expect(Object.keys(await kindHolds())).toEqual([CASA_AZUL, FINCA, KLUSHINO, SCHOOL_MUSEUM]);
+    expect((await card(await placeOf(SCHOOL_MUSEUM))).commemorates).toMatchObject([{ qid: GAGARIN, acts: ['studied'] }]);
   });
 
   it('asks nothing it has asked and changes nothing the second time', async () => {
