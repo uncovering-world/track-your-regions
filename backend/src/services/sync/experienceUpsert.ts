@@ -38,12 +38,15 @@
  * source of one kind meeting the first's membership is #628's design, not
  * this statement's.
  *
- * **No source owns the name, subtitle, picture, coordinate or Wikipedia
- * article** (ADR-0084, #1246, #1975). The membership records the run's view of them as the
- * source reported them, and a field another source of the place contradicts is
- * bound as the place already holds it (`sourceView.ts`), so the arms below, the
- * diff and the hold never see it as a proposal: neither source overwrites the
- * other.
+ * **No run writes the name, subtitle, picture, coordinate or Wikipedia
+ * article of a place that is there** (ADR-0287). The membership records the
+ * run's view of them as the source reported it, what of that nobody has to be
+ * asked about is accepted (`acceptedRunWrite.ts`), and the database derives
+ * what the place shows from what is accepted of all its sources
+ * (`db/init/17-shown-values.sql`). The diff and the hold are asked of what the
+ * place would show with the run's view accepted (`asShown`), so a value another
+ * source comes before is no proposal. The insert of a new place writes them,
+ * since a place is never without a name.
  *
  * **And the outline is the source's own.** A run that reads extents (the
  * Archaeology site door, ADR-0059 decision 2) writes the outline it read on
@@ -78,10 +81,9 @@ import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import {
-  MEMBERSHIPS, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql, placeVisibleSql, sourcePlacesSql,
+  MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql, placeVisibleSql, sourcePlacesSql,
   withTypeClaim,
 } from '../../db/membership.js';
-import { shownByPartsSql } from '../../db/readerPredicates.js';
 import { pointHeldProposalAt } from './heldProposalPointer.js';
 import {
   nobodyStandsBehind, previewSubjects, writeSubjects, type SubjectDecision, type SubjectReading,
@@ -95,7 +97,7 @@ import {
 } from './changeSet.js';
 import { tidiedParams } from './upsertParamsTidy.js';
 import { shortMovePasses } from './shortMovePasses.js';
-import { acceptRunReadings } from './acceptedRunWrite.js';
+import { acceptRunReadings, asItsSourceReads, asShown } from './acceptedRunWrite.js';
 import {
   holdPairingShared, lockExperience, lockIdentifiedPlace, lockSourcedExperience, type LockedExperience,
 } from '../../db/experienceWriter.js';
@@ -105,13 +107,12 @@ import {
 } from './lifetimeWrites.js';
 import { entersGone, logEnteredGone } from './goneArrival.js';
 import { decideSpot, openTheSpot } from './spotStanding.js';
-import { keptForFamilies, otherFamiliesFields } from './fieldFamilies.js';
+import { keptForFamilies, otherFamiliesFields, type StoredFamilyFields } from './fieldFamilies.js';
 import { writeRuleReads, type AdmittedFor, type RuleReads } from './ruleReads.js';
 import { heritageOf } from '../../db/heritageWriter.js';
 import { reopenDropped } from '../../db/listingWriter.js';
 import { decideHeritage, writeHeritage, type HeritageDecision, type HeritageReading } from './heritageWrites.js';
-import { fieldsKeptAsStored, keptAsStored, reportedArticle, reportedCreditOf } from './sourceView.js';
-import { onItsNamedObject } from './partNamedGround.js';
+import { reportedArticle, reportedCreditOf } from './sourceView.js';
 import { catalogueName, type NamedRecord } from './nameTwins.js';
 import { withChosenCoordinate } from './itemCoordinate.js';
 import { claimedSql } from '../../db/claims.js';
@@ -155,8 +156,8 @@ export interface ExperienceUpsertParams {
   imageUrl: string | null;
   /**
    * Every picture the item carries at its best rank, `imageUrl` among them, from a
-   * source that reads a Wikidata item: a place holding another of them keeps it
-   * (`keepsItsPicture`, ADR-0130). Absent from a source with no item to read.
+   * source that reads a Wikidata item: the one accepted of the item before is the one
+   * reported while it is among them (`withItsAcceptedPicture`, ADR-0130). Absent from a source with no item to read.
    */
   itemPictures?: readonly string[];
   metadata: Record<string, unknown>;
@@ -298,11 +299,11 @@ const HELD = '(SELECT held FROM hold)';
  * A new membership waits for a curator: one a curator must see first (`$33`,
  * `arrivesHeld`) whatever the source, and any other under a gated source,
  * but for an arrival whose place no longer stands and whose end its source
- * dates (`$36`, `entersGone`, ADR-0228).
+ * dates (`$25`, `entersGone`, ADR-0228).
  */
-const ARRIVES_HELD = '($33::boolean OR ((SELECT requires_curation FROM gate) AND NOT $36::boolean))';
+const ARRIVES_HELD = '($33::boolean OR ((SELECT requires_curation FROM gate) AND NOT $25::boolean))';
 /** A membership the statement inserted that the gate would have held, let in because its source dates its end. */
-const ENTERED_GONE = '(xmax = 0 AND $36::boolean AND (SELECT requires_curation FROM gate) AND NOT $33::boolean)';
+const ENTERED_GONE = '(xmax = 0 AND $25::boolean AND (SELECT requires_curation FROM gate) AND NOT $33::boolean)';
 
 /**
  * The part of the incoming metadata this run owns outright, as an object to
@@ -322,23 +323,29 @@ const SYNC_OWNED_SLICE = `COALESCE((
                ), '{}'::jsonb)`;
 
 /**
- * The keys of the incoming metadata a held row takes all the same (#1353): a
- * credit re-read for the same picture or arriving for it where the place holds
- * none (ADR-0151), a number re-measured by a little
- * (`passingMetadataKeys`, `changeSet.ts`). `$26`, worked out in TS from the
- * stored row read under the lock and filed by the diff with the same rule.
- */
-/**
  * Whether a held row takes the incoming value of a column all the same
  * (#1834): `$29`, the columns `passingColumns` (`changeSet.ts`) answers for the
  * stored row read under the lock, by the rule the diff files them with.
  */
 const PASSES = (column: string): string => `('${column}' = ANY($29::text[]))`;
 
+/**
+ * The keys of the incoming metadata a held row takes all the same (#1353): a
+ * number re-measured by a little (`passingMetadataKeys`, `changeSet.ts`).
+ * `$26`, worked out in TS from the stored row read under the lock and filed by
+ * the diff with the same rule.
+ */
 const PASSING_SLICE = `COALESCE((
                  SELECT jsonb_object_agg(passed.k, EXCLUDED.metadata -> passed.k)
                  FROM unnest($26::text[]) AS passed(k)
                  WHERE EXCLUDED.metadata ? passed.k
+               ), '{}'::jsonb)`;
+
+/** The metadata keys of the shown picture's credit and the shown article, as the place holds them: the derivation writes them. */
+const SHOWN_SLICE = `COALESCE((
+                 SELECT jsonb_object_agg(shown.k, experiences.metadata -> shown.k)
+                 FROM unnest(ARRAY['imageCredit', 'wikipediaUrl']) AS shown(k)
+                 WHERE experiences.metadata ? shown.k
                ), '{}'::jsonb)`;
 
 /** Columns the diff reads. Declared once; the SQL below is built from them. */
@@ -381,12 +388,19 @@ function storedPlaceSql(place: string, externalId: string): string {
          (SELECT requires_curation FROM experience_sources WHERE id = $1) AS gated,
          ST_X(e.location) AS lon, ST_Y(e.location) AS lat,
          ST_X(sm.reported_location) AS reported_lon, ST_Y(sm.reported_location) AS reported_lat,
-         sm.accepted_name, sm.accepted_subtitle, sm.accepted_image_url, sm.accepted_image_credit, sm.accepted_wikipedia_url,
+         pictured.accepted_image_url, pictured.accepted_image_credit,
          ST_X(sm.accepted_location) AS accepted_lon, ST_Y(sm.accepted_location) AS accepted_lat,
          ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer,
          ${REFUSED_VALUES} AS refused
     FROM experiences e
     LEFT JOIN ${MEMBERSHIPS} sm ON sm.experience_id = e.id AND sm.source_id = $1 AND sm.external_id = ${externalId}
+    -- The picture accepted of the run's item, on its own record or, before it has one, on another reading that item.
+    LEFT JOIN LATERAL (
+      SELECT same.accepted_image_url, same.accepted_image_credit FROM ${MEMBERSHIPS} same
+       WHERE same.experience_id = e.id AND ${kindRecordSql('same')} AND same.external_id = ${externalId}
+         AND same.accepted_image_url IS NOT NULL
+       ORDER BY same.source_id = $1 DESC, same.id
+       LIMIT 1) pictured ON true
    WHERE e.id = ${place}`;
 }
 
@@ -635,7 +649,9 @@ async function previewHeritage(
   return withFiled(changeSet, decideHeritage(stored, reading, { gated, held, claimed: record?.curated_fields ?? [] }));
 }
 
-async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeView | undefined, heritage: HeritageReading | undefined): Promise<UpsertOutcome> {
+async function previewUpsert(
+  sent: ExperienceUpsertParams, lifetime: LifetimeView | undefined, { heritage, arrivesHeld = false }: UpsertOptions,
+): Promise<UpsertOutcome> {
   // The place the run would write: its own membership's, or else the one an
   // item identifies, as the run finds it (unlocked, since nothing is written).
   const result = await pool.query(
@@ -652,10 +668,12 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
     [sent.sourceId, sent.externalId, identifyingItems(sent)],
   );
   // Named as the run would name it (#1967), at the coordinate it would choose (ADR-0204).
-  const { record: params } = await withChosenCoordinate(
+  const { record: read } = await withChosenCoordinate(
     pool, result.rows[0]?.id ?? null,
     { ...sent, name: await catalogueName(pool, namedRecord(sent), result.rows[0]?.id ?? null) }, choosesItsCoordinate(sent),
   );
+
+  const params = asItsSourceReads(read, result.rows[0] ?? null);
 
   if (result.rows.length === 0) {
     const incoming = snapshotFromParams(params, await incomingOutline(pool, params, null));
@@ -676,12 +694,11 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
 
   const row = result.rows[0];
   const curatedFields = claimsOnOwnOutline(withTypeClaim(row.curated_fields, row.type_claimed), row);
-  // What another source of the place contradicts is no proposal of this run's,
-  // asked of the same views the run would ask (`sourceView.ts`).
-  const { written, onNamedObject } = await onItsNamedObject(pool, row.id, withKeptOutlineSource(keptForFamilies(
-    keptAsStored(params, row, await fieldsKeptAsStored(pool, row.id, params, row)),
-    row, await otherFamiliesFields(pool, row.id, params.sourceId),
-  ), row), params);
+  // The run's record as the place would show it, asked of the same derivation the run's write goes through.
+  const goneSince = await entersGone(pool, { id: row.id as number }, storedPlaceGate(params.sourceId, row), lifetime);
+  const { written, onNamedObject } = await writtenOver(
+    pool, params, row, arrivesHeld || (Boolean(row.gated) && goneSince === null),
+  );
   const incoming = snapshotFromParams(
     written, await incomingOutline(pool, params, row),
     !onNamedObject && await shortMovePasses(pool, row.id, row, written, Boolean(row.was_held)), onNamedObject,
@@ -842,7 +859,7 @@ export async function upsertExperienceRecord(
   if (params.lon === 0 && params.lat === 0) throw new UnplaceableRecord('The source puts this record at 0°, 0°');
   const lifetime = options.lifetimes?.get(params.externalId);
   // Every field the outcome proposes carries what the run read it from (`fieldEvidence.ts`).
-  if (options.dryRun) return withReadings(await previewUpsert(params, lifetime, options.heritage), params, options.readAt);
+  if (options.dryRun) return withReadings(await previewUpsert(params, lifetime, options), params, options.readAt);
 
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -918,6 +935,20 @@ function passingMetadataOf(written: ExperienceUpsertParams, held: HeldMetadata |
   return passingMetadataKeys(held.metadata, written.metadata, held.curated_fields ?? [], held.image_url === written.imageUrl, held.refused);
 }
 
+/**
+ * The run's record as the stored place would take it: its view fields as the
+ * place would show them, another family's as it holds them. A new place takes
+ * the record as it is.
+ */
+async function writtenOver(
+  query: Pick<PoolClient, 'query'>, params: ExperienceUpsertParams, stored: Record<string, unknown> | null, arrivesPending: boolean,
+): Promise<{ written: ExperienceUpsertParams; onNamedObject: boolean }> {
+  if (stored === null) return { written: params, onNamedObject: false };
+  const { written, onNamedObject } = await asShown(query, params, stored, arrivesPending);
+  const others = await otherFamiliesFields(query, stored.id as number, params.sourceId);
+  return { written: withKeptOutlineSource(keptForFamilies(written, stored as unknown as StoredFamilyFields, others), stored), onNamedObject };
+}
+
 async function writeUnderLock(
   client: PoolClient,
   sent: ExperienceUpsertParams,
@@ -941,11 +972,11 @@ async function writeUnderLock(
   // whole catalogue (#1967); the label as sent is recorded on the membership.
   // Its coordinate is the item's the place's outline or other views pick
   // (ADR-0204), read under the lock like the rest of the place.
-  const { record: params } = await withChosenCoordinate(
+  const { record: read } = await withChosenCoordinate(
     client, locked?.id ?? null,
     { ...sent, name: await catalogueName(client, namedRecord(sent), locked?.id ?? null) }, choosesItsCoordinate(sent),
   );
-  const redirectedFrom = await moveMembershipKey(client, locked, params);
+  const redirectedFrom = await moveMembershipKey(client, locked, read);
   // The row as it stands under that lock, and the hold decided on the same
   // snapshot. A second statement rather than columns of the locking one: a
   // statement's snapshot is taken before it waits for the lock, and once the
@@ -954,26 +985,22 @@ async function writeUnderLock(
   // during the wait (`db/locks.ts`). This statement starts with the lock held,
   // so its snapshot has that publish in it.
   const stored = locked === null ? null : (await client.query(
-    storedPlaceSql('$2', '$3'), [params.sourceId, locked.id, params.externalId],
+    storedPlaceSql('$2', '$3'), [read.sourceId, locked.id, read.externalId],
   )).rows[0] ?? null;
+  const params = asItsSourceReads(read, stored);
   const held = Boolean(stored?.was_held);
-  // The run's record as the place will take it: a field another source of the
-  // place contradicts is kept as the place holds it (`sourceView.ts`), and so is
-  // a field another family of sources brings (`fieldFamilies.ts`). The run's own
-  // view is still recorded on its membership, from `params`.
-  const { written, onNamedObject } = locked === null || stored === null
-    ? { written: params, onNamedObject: false }
-    // A part stands on the object its own outline was read from (`partNamedGround.ts`).
-    : await onItsNamedObject(client, locked.id, withKeptOutlineSource(keptForFamilies(
-      keptAsStored(params, stored, await fieldsKeptAsStored(client, locked.id, params, stored)),
-      stored, await otherFamiliesFields(client, locked.id, params.sourceId),
-    ), stored), params);
+  const goneSince = await entersGone(client, locked, storedPlaceGate(params.sourceId, stored), lifetime);
+  // The run's record as the place would show it with the run's view accepted, but
+  // for a field another family of sources brings (`fieldFamilies.ts`), kept as the
+  // place holds it. The view itself is recorded on the membership, from `params`.
+  const { written, onNamedObject } = await writtenOver(
+    client, params, stored, options.arrivesHeld === true || (Boolean(stored?.gated) && goneSince === null),
+  );
 
   const shortMove = stored !== null && !onNamedObject
     && await shortMovePasses(client, stored.id as number, stored, written, held);
   const passing = passingMetadataOf(written, held ? stored : null);
   const admittedWhy = params.admissionWhy ?? null;
-  const goneSince = await entersGone(client, locked, storedPlaceGate(params.sourceId, stored), lifetime);
 
   const result = await client.query(
     `WITH gate AS (
@@ -997,16 +1024,13 @@ async function writeUnderLock(
         NOW(), NOW()
       )
       ON CONFLICT (id) DO UPDATE SET
+        -- The name, subtitle, picture and coordinate are derived from what is accepted of
+        -- the place's sources (shown_reading(), ADR-0287), so no arm writes one.
         -- A held row keeps each of these unless its rewrite passes the gate:
-        -- typesetting alone for the texts, a subtitle where the place holds none
-        -- (ADR-0133), and every rewrite of a field no reader is shown, the local
-        -- names (ADR-0139). A curator's claim keeps it always.
-        name = CASE WHEN ${claimedSql('experiences', 'name')} OR (${HELD} AND NOT ${PASSES('name')})
-                    THEN experiences.name ELSE EXCLUDED.name END,
+        -- typesetting alone for the text, and every rewrite of a field no reader is
+        -- shown, the local names (ADR-0139). A curator's claim keeps it always.
         name_local = CASE WHEN ${claimedSql('experiences', 'name_local')} OR (${HELD} AND NOT ${PASSES('name_local')})
                           THEN experiences.name_local ELSE EXCLUDED.name_local END,
-        subtitle = CASE WHEN ${claimedSql('experiences', 'subtitle')} OR (${HELD} AND NOT ${PASSES('subtitle')})
-                        THEN experiences.subtitle ELSE EXCLUDED.subtitle END,
         description = CASE WHEN ${claimedSql('experiences', 'description')} OR (${HELD} AND NOT ${PASSES('description')})
                            THEN experiences.description ELSE EXCLUDED.description END,
         -- Behind a claim but not behind the gate. Tags are labels the import
@@ -1020,23 +1044,6 @@ async function writeUnderLock(
         -- computeChangeSet reports tags nowhere, so nothing written here waits
         -- on anybody.
         tags = CASE WHEN ${claimedSql('experiences', 'tags')} THEN experiences.tags ELSE EXCLUDED.tags END,
-        -- A record shown by its parts holds no point (ADR-0218): the run's coordinate
-        -- for it is its record's view alone (reported_location below), a work
-        -- cast more than once's too (ADR-0232 decision 4). An anchor derived
-        -- from a site's points is written past the gate, since a curator can
-        -- decide nothing by answering it (ADR-0095). A curator's claim still keeps it.
-        -- A short move passes the gate too (ADR-0140, the diff's 'short-move').
-        -- A record that reports no coordinate leaves the place where it stands, and
-        -- a place of shape none that has no part yet, a site sent with no point,
-        -- takes the first point its record reports (#3068).
-        location = CASE WHEN ${shownByPartsSql('experiences')}
-                              AND EXISTS (SELECT 1 FROM experience_parts held_part WHERE held_part.whole_id = experiences.id)
-                         THEN NULL
-                        WHEN $9::float8 IS NULL THEN experiences.location
-                        WHEN ${claimedSql('experiences', 'location')} THEN experiences.location
-                        WHEN $25::boolean THEN EXCLUDED.location
-                        WHEN ${HELD} AND NOT ${PASSES('location')} THEN experiences.location ELSE EXCLUDED.location END,
-        image_url = CASE WHEN ${claimedSql('experiences', 'image_url')} OR ${HELD} THEN experiences.image_url ELSE EXCLUDED.image_url END,
         -- A claim on this column is always per key -- 'metadata.website',
         -- 'metadata.wikipediaUrl' -- and re-applies just that key over whatever the
         -- source sent, so an unclaimed key still updates (#488). No claim holds
@@ -1057,17 +1064,13 @@ async function writeUnderLock(
         -- re-application below leaves it alone. computeChangeSet keeps the
         -- identical keys out of the diff, so nothing written here is reported as
         -- a change or waits on anybody.
-        metadata = CASE
+        --
+        -- The credit of the shown picture and the shown article are the
+        -- derivation's, as the columns above are, and stay as the place has them.
+        metadata = ((CASE
           WHEN ${HELD}
             THEN COALESCE(experiences.metadata, '{}'::jsonb) || ${SYNC_OWNED_SLICE} || ${PASSING_SLICE}
-          -- No credit beside no picture, whatever the params say: a run's
-          -- credit is decided by creditToWrite, which sends none for a picture
-          -- it may not write, and this is the column holding that line for a
-          -- collector that did not go through it. A claimed picture's credit is
-          -- put back by the last arm, since the claimed picture stays.
-          ELSE (CASE WHEN EXCLUDED.image_url IS NULL
-                     THEN COALESCE(EXCLUDED.metadata, '{}'::jsonb) - 'imageCredit'
-                     ELSE COALESCE(EXCLUDED.metadata, '{}'::jsonb) END) || COALESCE((
+          ELSE COALESCE(EXCLUDED.metadata, '{}'::jsonb) || COALESCE((
                  SELECT jsonb_object_agg(claimed.k, experiences.metadata -> claimed.k)
                  FROM unnest($27::text[]) AS claimed(k)
                  -- The keys the curator's per-key claims hold: worked out in
@@ -1075,19 +1078,7 @@ async function writeUnderLock(
                  -- the list the diff files as the curator's, so the two cannot
                  -- disagree about a key (ADR-0077 decision 2).
                ), '{}'::jsonb)
-               -- The credit follows the picture, and a claimed picture is the
-               -- curator's: whatever a run says about who took a photograph, the
-               -- row keeps the name under the one the curator chose. creditToWrite
-               -- resends the stored credit for that case in TypeScript, from a
-               -- claim set read before the collection; this is the same rule
-               -- where the column is written, so a claim made while the run was
-               -- collecting — which that snapshot cannot see — still keeps its
-               -- credit, as the treasures upsert keeps a work's for the same window.
-               || CASE WHEN ${claimedSql('experiences', 'image_url')}
-                        AND experiences.metadata ? 'imageCredit'
-                       THEN jsonb_build_object('imageCredit', experiences.metadata -> 'imageCredit')
-                       ELSE '{}'::jsonb END
-        END,
+        END) - ARRAY['imageCredit', 'wikipediaUrl']) || ${SHOWN_SLICE},
         updated_at = NOW()
       RETURNING id, (xmax = 0) AS inserted, curated_fields,
                 ${snapshotSelect()},
@@ -1206,7 +1197,7 @@ async function writeUnderLock(
       // (`creditToWrite`), which is not this picture's.
       reportedCreditOf(params, stored?.curated_fields),
       params.wikidataItems ?? null,
-      params.locationIsAnchor ?? false,
+      goneSince !== null,
       passing,
       // The metadata keys the claims hold, off the locked row: the declaration
       // the diff below reads too (ADR-0077 decision 2).
@@ -1223,7 +1214,6 @@ async function writeUnderLock(
       options.arrivesHeld ?? false,
       admittedWhy?.code ?? null,
       admittedWhy ? JSON.stringify(admittedWhy.evidence) : null,
-      goneSince !== null,
     ]
   );
 
@@ -1240,7 +1230,11 @@ async function writeUnderLock(
   await writeRuleReads(client, row.membership_id as number, params.ruleReads, params.admittedFor);
   // A refusing run proposes none of its subject lines, makers or held periods either (#2391): they are the place's fields.
   const own = computeChangeSet(before, incoming, claimsOnOwnOutline(withTypeClaim(row.curated_fields, stored?.type_claimed), stored ?? {}), held);
-  await acceptRunReadings(client, locked, row, params, { stored, held, heldFields: own.heldFields, onNamedObject });
+  await acceptRunReadings(client, locked, row, params, { stored, held, heldFields: own.heldFields, would: written });
+  // What the place shows of it now, derived as the readings were accepted.
+  const shows = (await client.query<{ name: string; lon: number | null; lat: number | null }>(
+    'SELECT name, ST_X(location) AS lon, ST_Y(location) AS lat FROM experiences WHERE id = $1', [row.id],
+  )).rows[0];
   const changeSet = withFiled(proposedBy(stored, withDates(withFiled(withFiled(own, subjects), makers), dates)), heritage);
   fileKeyMove(changeSet, redirectedFrom, params.externalId);
 
@@ -1346,14 +1340,13 @@ async function writeUnderLock(
   return {
     experienceId: row.id,
     changeSet,
-    // RETURNING carries the name after the curated_fields guards, so a
-    // protected name labels the changeset row with what is actually stored.
-    nameSnapshot: (row.name as string) ?? written.name,
+    // The name the place shows after the write labels the changeset row.
+    nameSnapshot: shows.name,
     // A curator's verdict takes the row out of `missing_since`, so the flag
     // alone would miss the return of an object someone had already called
     // former — which is the only reason it stopped being flagged.
     returnedFromMissing: stored != null
       && (stored.missing_since != null || stored.source_membership === 'former'),
-    groundMoved: groundMoved(stored, row, params),
+    groundMoved: groundMoved(stored, { inserted: row.inserted, lon: shows.lon, lat: shows.lat }, params),
   };
 }

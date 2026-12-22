@@ -15,7 +15,8 @@
  * - a record whose item is claimed, by a curator's choice or by an answer of
  *   the catalogue recorded as one, with everything the part shows;
  * - a field a curator claimed on the part;
- * - what a kind brought to a part that holds one, and the kind's record itself:
+ * - what a kind brought to a part that holds one, which the part goes on showing
+ *   by the order of its sources, and the kind's record itself:
  *   Roccia dell'Elefante keeps Archaeology's record of Su Crucifissu Mannu,
  *   which joined it by the wrong item, and the run does not separate the two;
  * - everything the part shows, where another of its records in another site
@@ -32,7 +33,7 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { claimedSql } from '../../db/claims.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import {
-  COMPONENT_SOURCE_ID, MEMBERSHIPS, componentRecordSql, kindRecordSql, membershipVisibleSql, partRecordSql, placeHoldsKindSql,
+  COMPONENT_SOURCE_ID, MEMBERSHIPS, componentRecordSql, membershipVisibleSql, partRecordSql, placeHoldsKindSql,
 } from '../../db/membership.js';
 import {
   lockPartRows, writeItemReadings, writePartPlaceFields, type ItemReading, type PartField, type PartPlaceWrite,
@@ -67,19 +68,17 @@ const NO_READING: ItemReading = { image_url: null, 'metadata.imageCredit': null,
 
 /**
  * The value `shown` of the part, where the item is what gave it: no claim on
- * `claim`, no other record of the part with an item or a choice of its own,
- * and, on a part in a kind, the record's own reading of its item and no kind's
- * (`column` after `reported_` and `accepted_`).
+ * `claim`, and no other record of the part with an item or a choice of its own.
+ * Null on a part in a kind: it shows what the database derives from its
+ * records' accepted readings (`shown_reading()`, ADR-0287), so it lets go of
+ * the item's values as soon as the record's readings of the item are gone.
  */
-function givenByItemSql(shown: string, claim: string, column: string): string {
-  const kindBrought = `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} brought
-                                WHERE brought.experience_id = part.id AND ${kindRecordSql('brought')}
-                                  AND ${shown} IN (brought.reported_${column}, brought.accepted_${column}))`;
+function givenByItemSql(shown: string, claim: string): string {
   return `CASE WHEN NOT ${claimedSql('part', claim)}
                 AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} other
                                  WHERE other.experience_id = part.id AND other.id <> rec.id AND ${componentRecordSql('other')}
                                    AND (other.wikidata_items[1] IS NOT NULL OR ${claimedSql('other', 'wikidata_items')}))
-                AND (NOT ${placeHoldsKindSql('part.id')} OR (${shown} = rec.reported_${column} AND NOT ${kindBrought}))
+                AND NOT ${placeHoldsKindSql('part.id')}
                THEN ${shown} END`;
 }
 
@@ -87,10 +86,10 @@ const HELD_BY_NUMBER = `
   SELECT held.*, CASE WHEN held.image IS NOT NULL THEN held.shown_credit END AS credit
     FROM (SELECT rec.id AS record_id, part.id AS part_id, rec.reported_name AS name, rec.external_id AS external_ref,
                  ((SELECT requires_curation FROM experience_sources WHERE id = $5) AND ${membershipVisibleSql('rec')}) AS gated_visible,
-                 ${givenByItemSql("NULLIF(part.image_url, '')", 'image_url', 'image_url')} AS image,
+                 ${givenByItemSql("NULLIF(part.image_url, '')", 'image_url')} AS image,
                  CASE WHEN jsonb_typeof(part.metadata -> 'imageCredit') = 'object' THEN part.metadata -> 'imageCredit' END AS shown_credit,
-                 ${givenByItemSql("NULLIF(part.subtitle, '')", 'subtitle', 'subtitle')} AS subtitle,
-                 ${givenByItemSql("NULLIF(part.metadata ->> 'wikipediaUrl', '')", 'metadata.wikipediaUrl', 'wikipedia_url')} AS article
+                 ${givenByItemSql("NULLIF(part.subtitle, '')", 'subtitle')} AS subtitle,
+                 ${givenByItemSql("NULLIF(part.metadata ->> 'wikipediaUrl', '')", 'metadata.wikipediaUrl')} AS article
             FROM unnest($2::text[], $3::int[], $4::text[]) AS n(ref, ordinal, item)
             JOIN ${MEMBERSHIPS} rec ON ${lineOfRecordSql('rec', 'n')}
             JOIN experiences part ON part.id = rec.experience_id

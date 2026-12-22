@@ -4,9 +4,9 @@ import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienc
 import { writeComponentLines } from './componentLineWriter.js';
 
 /**
- * A serial site's part keeps what UNESCO says of it when a kind's run reaches
- * it (#2061), against PostgreSQL: the part's record in its site is UNESCO's
- * view of the part, and the views that contradict a field are decided in SQL.
+ * A serial site's part shows what UNESCO says of it until a kind that holds it
+ * is shown to readers, and then the kind's name and Wikidata's point before the
+ * list's (#2061, ADR-0287), against PostgreSQL.
  *
  * The fixture is the Roman Cologne components of the Lower German Limes
  * (1631-076 and 1631-077 on the list, here under the fixture's own numbers)
@@ -14,8 +14,8 @@ import { writeComponentLines } from './componentLineWriter.js';
  * and the Deutz fort, the Praetorium's record bound to the item of Roman
  * Cologne as a whole. An Archaeology run then reads that item, with the
  * city's name and a coordinate 140 m away. Ids and items are the fixture's
- * own, deleted before and after. Which view the part then shows is a
- * curator's question (`viewChoices.part.db.test.ts`, #2063). A part that
+ * own, deleted before and after. That the two differ is a curator's question
+ * (`viewChoices.part.db.test.ts`, #2063). A part that
  * stands on its own outline holds no coordinate to keep against UNESCO's
  * (#2766).
  */
@@ -96,8 +96,8 @@ afterAll(async () => {
   await pool.end();
 });
 
-describe("a serial site's part keeps UNESCO's view of it (#2061)", () => {
-  it("keeps the component's name and point when a kind's run joins the part, and records the run's view", async () => {
+describe("a serial site's part a kind's run joins (#2061)", () => {
+  it("keeps the component's name and point while nobody has read the arrival, and records the run's view", async () => {
     const part = await praetorium();
 
     const outcome = await upsertExperienceRecord(record(), { syncLogId: null });
@@ -121,7 +121,7 @@ describe("a serial site's part keeps UNESCO's view of it (#2061)", () => {
     expect(view.rows[0].name).toBe('Colonia Claudia Ara Agrippinensium');
   });
 
-  it('keeps them once the membership is published, while the fields UNESCO does not hold reach the part', async () => {
+  it("takes the kind's name and Wikidata's point once the membership is published, and the next run proposes nothing", async () => {
     const part = await praetorium();
     await upsertExperienceRecord(record(), { syncLogId: null });
     await pool.query(
@@ -133,13 +133,11 @@ describe("a serial site's part keeps UNESCO's view of it (#2061)", () => {
     const outcome = await upsertExperienceRecord(record(), { syncLogId: null });
 
     const stored = await praetorium();
-    expect(stored.name).toBe('Köln-Praetorium');
-    expect(stored.lon).toBeCloseTo(PRAETORIUM.lon, 6);
+    expect(stored.name).toBe('Colonia Claudia Ara Agrippinensium');
+    expect(stored.lon).toBeCloseTo(PRAETORIUM.lon + 0.002, 6);
     expect(stored.subtitle).toBe('Roman colony on the Rhine');
     expect(stored.image_url).toBe(PICTURE);
-    const proposed = [...outcome.changeSet.changedFields, ...outcome.changeSet.heldFields].map(f => f.field);
-    expect(proposed).not.toContain('name');
-    expect(proposed).not.toContain('location');
+    expect(outcome.changeSet).toMatchObject({ changedFields: [], heldFields: [] });
   });
 });
 

@@ -11,7 +11,7 @@
  * while that family has a standing membership on the place, and UNESCO's page
  * about a site whatever memberships stand (ADR-0138). A field listed for no family follows the gate and
  * the claims as before, and the fields of a source's view (`VIEW_FIELDS`)
- * follow the source views (`sourceView.ts`, ADR-0084).
+ * follow what the place would show (`sourceView.ts`, ADR-0287).
  *
  * A kind's own field needs none of this: UNESCO's facts about an inscription
  * are tables of their own (#2648), where no other run writes. What is left

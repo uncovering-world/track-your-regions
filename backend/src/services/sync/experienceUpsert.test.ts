@@ -101,6 +101,22 @@ function writtenRow(overrides: Record<string, unknown> = {}) {
   };
 }
 
+/**
+ * What the derivation answers for a place the run's source alone stands behind:
+ * the reading the run brings (`shown_reading()`, whose own rules
+ * `db/shownValues.db.test.ts` states against PostgreSQL).
+ */
+function shownAsBrought(args: unknown[]): Record<string, unknown> {
+  const brought = JSON.parse(String(args[3])) as Record<string, string | null>;
+  const at = /POINT\((\S+) (\S+)\)/.exec(brought.accepted_location ?? '');
+  return {
+    name: brought.accepted_name, subtitle: brought.accepted_subtitle, image_url: brought.accepted_image_url,
+    image_credit: brought.accepted_image_credit, wikipedia_url: brought.accepted_wikipedia_url, on_outline: false,
+    lon: at ? Number(at[1]) : null, lat: at ? Number(at[2]) : null,
+  };
+}
+const ASKS_WHAT_WOULD_SHOW = /CROSS JOIN LATERAL shown_reading\(/;
+
 const client = { query: vi.fn(), release: vi.fn() };
 
 /**
@@ -109,7 +125,9 @@ const client = { query: vi.fn(), release: vi.fn() };
  */
 function given(stored: Record<string, unknown> | null, written: Record<string, unknown> = writtenRow()) {
   let inserted = false;
-  client.query.mockImplementation(async (sql: string) => {
+  client.query.mockImplementation(async (sql: string, args: unknown[] = []) => {
+    if (ASKS_WHAT_WOULD_SHOW.test(sql)) return { rows: [shownAsBrought(args)] };
+    if (/^SELECT name, ST_X\(location\) AS lon/.test(sql)) return { rows: [written] };
     if (/INSERT INTO experiences/.test(sql)) {
       inserted = true;
       return { rows: [written] };
@@ -218,8 +236,9 @@ function membershipCteOf(sql: string): string {
 
 beforeEach(() => {
   mockedQuery.mockReset();
-  // What a preview reads after its row: no other source's view of the place.
-  mockedQuery.mockResolvedValue({ rows: [] });
+  // What a preview reads after its row: what the place would show, and no other source of it.
+  mockedQuery.mockImplementation(async (sql: string, args: unknown[] = []) =>
+    ({ rows: ASKS_WHAT_WOULD_SHOW.test(sql) ? [shownAsBrought(args)] : [] }));
   mockedConnect.mockReset();
   mockedRollback.mockReset();
   client.query.mockReset();
@@ -562,7 +581,9 @@ describe('one transaction per object, the row locked first', () => {
     expect(snapshot).not.toContain('FOR NO KEY UPDATE');
     // The run's own membership joined, not required: a place the run joins by
     // its item has none yet (ADR-0143 decision 3).
-    expect(collapse(snapshot)).toContain('LEFT JOIN source_records sm ON sm.experience_id = e.id AND sm.source_id = $1 AND sm.external_id = $3 WHERE e.id = $2');
+    expect(collapse(snapshot)).toContain('LEFT JOIN source_records sm ON sm.experience_id = e.id AND sm.source_id = $1 AND sm.external_id = $3 ');
+    // So is the picture accepted of its item, one at most; the place alone decides the row.
+    expect(collapse(snapshot)).toMatch(/LEFT JOIN LATERAL \( SELECT same\.accepted_image_url, .* LIMIT 1\) pictured ON true WHERE e\.id = \$2$/);
     // Whether the source had stopped listing the place is its own membership's.
     expect(snapshot).toContain('sm.missing_since, sm.source_membership');
     expect(snapshotParams).toEqual([PARAMS.sourceId, 501, PARAMS.externalId]);
@@ -619,11 +640,13 @@ describe('metadata is guarded per claimed key, not per column', () => {
     // No claim holds the whole column (ADR-0077 decision 3): the arm that keeps
     // the stored object is the gate's hold alone...
     expect(text).not.toMatch(/\('metadata' = ANY\((?:experiences\.)?curated_fields\)\)/);
-    expect(assignmentsOf(text).get('metadata')).toMatch(/^CASE\s+WHEN \(SELECT held FROM hold\)\s+THEN/);
+    const metadata = assignmentsOf(text).get('metadata') ?? '';
+    expect(metadata).toMatch(/^\(\(CASE\s+WHEN \(SELECT held FROM hold\)\s+THEN/);
+    expect(metadata.match(/\bWHEN\b/g)).toHaveLength(1);
     // ...and a per-key claim re-applies just the keys bound as $27 —
     // `claimedMetadataKeys`, the list the diff reads too — over the source
     // object, which is the LEFT operand of `||` so the claim wins for its key.
-    expect(text).toMatch(/ELSE COALESCE\(EXCLUDED\.metadata, '\{\}'::jsonb\) END\) \|\| COALESCE\(\(\s*SELECT jsonb_object_agg\(claimed\.k, experiences\.metadata -> claimed\.k\)\s*FROM unnest\(\$27::text\[\]\) AS claimed\(k\)/);
+    expect(text).toMatch(/ELSE COALESCE\(EXCLUDED\.metadata, '\{\}'::jsonb\) \|\| COALESCE\(\(\s*SELECT jsonb_object_agg\(claimed\.k, experiences\.metadata -> claimed\.k\)\s*FROM unnest\(\$27::text\[\]\) AS claimed\(k\)/);
     expect(text).not.toMatch(/unnest\(experiences\.curated_fields\)/);
   });
 
@@ -673,16 +696,18 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // $14, which is what the refusing metadata arm reads it as; then the hold, the
     // membership's work and the place the lock found, which
     // are this statement's own, and the run's view of the place with its
-    // picture's credit (#1246), and the items another id resolves to (#1248).
+    // picture's credit (#1246), the items another id resolves to (#1248), and
+    // whether the place arrives gone at a dated end, which it does not (#2682).
     // Then the claims' metadata keys, the kind's words (`typeVocabulary`, #1807),
     // the columns a held row takes (`passingColumns`, #1834), and the article the
     // run reports, its view's (#1975), and the label it sent, before a twin's
     // suffix (#1967), the run's view of the makers, none here (#2651), and
     // whether a new membership waits for a curator whatever the gate (#2648),
-    // the code and figures of the door that alone admitted it, none here (#2650), and whether the
-    // place arrives gone at a dated end, which it does not (#2682).
-    expect(params).toHaveLength(36);
-    expect(params.slice(28)).toEqual([[], null, PARAMS.name, null, false, null, null, false]);
+    // and the code and figures of the door that alone admitted it, none here (#2650).
+    expect(params).toHaveLength(35);
+    expect(params[24]).toBe(false);
+    expect(params.slice(28)).toEqual([[], null, PARAMS.name, null, false, null, null]);
+    expect(sql).toContain('FROM unnest($14::text[]) AS owned(k)');
     expect(sql).not.toContain("'sitelinksCount'");
   });
 
@@ -748,12 +773,12 @@ describe('the membership the run writes beside the place', () => {
     // and an auto one's publication moment is now. Anchored on the gate, so
     // neither can be written without the other having been decided.
     // A delisted site taken in from Wikidata waits whatever the gate ($33, #2648); an arrival gone at
-    // a dated end passes it ($36, #2682).
-    const waits = '($33::boolean OR ((SELECT requires_curation FROM gate) AND NOT $36::boolean))';
+    // a dated end passes it ($25, #2682).
+    const waits = '($33::boolean OR ((SELECT requires_curation FROM gate) AND NOT $25::boolean))';
     expect(cte).toContain(`CASE WHEN ${waits} THEN 'pending' ELSE 'auto' END`);
     expect(cte).toContain(`CASE WHEN ${waits} THEN NULL ELSE NOW() END`);
     // The run logs the act only for a membership the statement inserted under a gate (`goneArrival.test.ts`).
-    expect(upsert()[0]).toContain('(xmax = 0 AND $36::boolean AND (SELECT requires_curation FROM gate) AND NOT $33::boolean) AS entered_gone');
+    expect(upsert()[0]).toContain('(xmax = 0 AND $25::boolean AND (SELECT requires_curation FROM gate) AND NOT $33::boolean) AS entered_gone');
     // And on the membership alone: the place no longer carries a state.
     const placeInsert = upsert()[0].slice(0, upsert()[0].indexOf('ON CONFLICT (id)'));
     expect(placeInsert).not.toContain('curation_state');
@@ -798,8 +823,7 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
     // `tags` is not in this list, and its absence is the point of the test
     // below this one: derived labels nobody reads are written past the gate.
     for (const column of [
-      'name', 'name_local', 'subtitle', 'description',
-      'location', 'image_url', 'metadata',
+      'name_local', 'description', 'metadata',
       // `boundary` and `area_km2` are deliberately **not** here — the extent
       // follows the source through the gate, and the test below says why. Every
       // other content column a run writes belongs on this list the moment it
@@ -808,11 +832,13 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
     ]) {
       const arm = assigned.get(column);
       expect(arm, `${column} is not assigned`).toBeDefined();
-      expect(arm, `${column} has no CASE arm`).toMatch(/^CASE/);
+      expect(arm, `${column} has no CASE arm`).toMatch(/^(\(\()?CASE/);
       expect(arm, `${column} is not held`).toContain(HOLD);
       // Unless its rewrite passes the gate, by the columns the run binds (#1834).
-      if (!['location', 'image_url', 'metadata'].includes(column)) expect(arm).toContain(`NOT ('${column}' = ANY($29::text[]))`);
+      if (column !== 'metadata') expect(arm).toContain(`NOT ('${column}' = ANY($29::text[]))`);
     }
+    // What the place shows of its sources' views is the database's to derive (ADR-0287).
+    for (const column of ['name', 'subtitle', 'location', 'image_url']) expect(assigned.has(column), `${column} is assigned`).toBe(false);
     // The type within the kind is the membership's (ADR-0084), held and
     // claimed there, and the place carries none.
     expect(assigned.has('type')).toBe(false);
@@ -1128,19 +1154,18 @@ describe('a picture a run may not store', () => {
   it('leaves the credit to creditToWrite, which is where the claim is visible', async () => {
     // A credit arriving beside a refused picture is, for a claimed picture, the
     // curator's own photographer resent on purpose; stripped here, the change
-    // set would report its removal on every run. creditToWrite already sends
-    // none for an unclaimed refused picture, and the statement re-applies a
-    // claimed picture's stored credit whatever the params say.
-    given(storedRow({ image_url: null }), writtenRow({ image_url: null }));
+    // set would report its removal on every run.
+    const imageCredit = { author: 'Thomas Wolf' };
+    const claimed = { curated_fields: ['image_url'], metadata: { ...PARAMS.metadata, imageCredit } };
+    given(storedRow(claimed), writtenRow(claimed));
 
-    await upsertExperienceRecord({
-      ...PARAMS,
-      imageUrl: UNSHOWABLE,
-      metadata: { ...PARAMS.metadata, imageCredit: { author: 'Thomas Wolf' } },
+    const { changeSet } = await upsertExperienceRecord({
+      ...PARAMS, imageUrl: UNSHOWABLE, metadata: { ...PARAMS.metadata, imageCredit },
     }, { syncLogId: 42 });
 
     // $12, the place's metadata.
     expect(JSON.parse(String(upsert()[1][11]))).toHaveProperty('imageCredit');
+    expect(changeSet.changedFields).toEqual([]);
   });
 
   it('is refused in a dry run too, so a preview says what the run would do', async () => {
@@ -1171,34 +1196,12 @@ describe('a picture a run may not store', () => {
   });
 });
 
-describe('a credit beside no picture', () => {
-  it('is taken off by the statement when the incoming picture is null', async () => {
-    // creditToWrite sends no credit for a picture the run may not write, and
-    // the writer nulls the url; this arm is the column holding that line for a
-    // collector that did not go through creditToWrite — no photographer is
-    // named beside a frame the run just emptied. The claimed-picture arm puts
-    // the curator's own credit back, since that picture stays.
-    given(storedRow({ image_url: null }), writtenRow({ image_url: null }));
-
+describe('the credit of the shown picture and the shown article', () => {
+  it('stay as the place has them in both arms, since the derivation writes them', async () => {
     await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
-    const metadata = /metadata = CASE[\s\S]*?END,/.exec(upsert()[0])?.[0] ?? '';
-    expect(metadata).toMatch(/EXCLUDED\.image_url IS NULL[\s\S]*?- 'imageCredit'/);
-  });
-});
-
-describe('the credit under a picture a curator owns', () => {
-  it('is re-applied by the statement, whatever the run sent about it', async () => {
-    // creditToWrite resends the stored credit for a claimed picture, from a
-    // claim set read before the collection — so a curator claiming the picture
-    // while the run collects is a claim that snapshot cannot see, and the run
-    // would reach the column with the source's credit for a photograph the row
-    // keeps. The statement holds the line itself: a claimed picture keeps its
-    // stored credit, whatever the params say.
-    await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
-
-    const metadata = /metadata = CASE[\s\S]*?END,/.exec(upsert()[0])?.[0] ?? '';
-    expect(metadata).toMatch(/\('image_url' = ANY\(experiences\.curated_fields\)\)[\s\S]*metadata \? 'imageCredit'[\s\S]*jsonb_build_object\('imageCredit'/);
+    const metadata = collapse(assignmentsOf(upsert()[0]).get('metadata') ?? '');
+    expect(metadata).toMatch(/END\) - ARRAY\['imageCredit', 'wikipediaUrl'\]\) \|\| COALESCE\(\( SELECT jsonb_object_agg\(shown\.k, experiences\.metadata -> shown\.k\)/);
   });
 });
 
@@ -1210,16 +1213,13 @@ describe('the extent a run writes', () => {
   const viewWrites = () => client.query.mock.calls.filter(c => /INSERT INTO record_geometries/.test(String(c[0])));
 
   /** The place the lock finds stored as `stored`, and the incoming outline measured as a second tracing. */
-  const storedAs = (stored: Record<string, unknown>) => client.query.mockImplementation(async (sql: string) => {
-    if (/INSERT INTO experiences/.test(sql)) return { rows: [writtenRow()] };
-    if (/SELECT m\.experience_id AS id, m\.external_id AS "from" FROM source_records m/.test(sql)) {
-      return { rows: [{ id: stored.id, from: PARAMS.externalId }] };
-    }
-    if (/FOR NO KEY UPDATE/.test(sql)) return { rows: [{ id: stored.id }] };
-    if (/AS was_held/.test(sql)) return { rows: [stored] };
-    if (/md5\(ST_AsBinary\(geom\)\)/.test(sql)) return { rows: [{ hash: 'a-second-tracing', area_km2: '0.061' }] };
-    return { rows: [] };
-  });
+  const storedAs = (stored: Record<string, unknown>) => {
+    given(stored);
+    const answers = client.query.getMockImplementation()!;
+    client.query.mockImplementation(async (sql: string, args: unknown[] = []) => (
+      /md5\(ST_AsBinary\(geom\)\)/.test(sql) ? { rows: [{ hash: 'a-second-tracing', area_km2: '0.061' }] } : answers(sql, args)
+    ));
+  };
 
   it("writes no outline in the place's own statement: the place's outline is a copy of a record's (ADR-0232 decision 2)", async () => {
     await upsertExperienceRecord({ ...PARAMS, boundaryWkt: WKT, readsExtents: true }, { syncLogId: 42 });

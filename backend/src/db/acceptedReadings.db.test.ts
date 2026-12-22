@@ -250,33 +250,35 @@ describe("a source's reading is accepted (ADR-0287)", () => {
       expect(await accepted(WORSHIP, ITEM[COLOGNE])).toEqual(firstOf(COLOGNE));
     }
 
-    it('not by the run that brings it, though nothing is held: the cathedral renamed "Kölner Dom" and moved', async () => {
+    it('by the run that brings it where the list comes first, and not where the source does: the cathedral renamed "Kölner Dom" and moved', async () => {
       await cologne();
       const { held } = await run(WORSHIP, COLOGNE, {
         name: 'Kölner Dom', subtitle: 'Roman Catholic cathedral', lon: 6.9683, metadata: { wikipediaUrl: article('Second') },
       });
 
-      expect(held).toEqual([]);
-      expect(await accepted(WORSHIP, ITEM[COLOGNE])).toEqual(firstOf(COLOGNE));
+      expect(held).toEqual(['location']);
+      expect(await accepted(WORSHIP, ITEM[COLOGNE])).toEqual({
+        ...firstOf(COLOGNE), name: 'Kölner Dom', subtitle: 'Roman Catholic cathedral', article: article('Second'),
+      });
       // The World Heritage list's own reading is its own.
       expect(await accepted(HERITAGE, COLOGNE_SITE)).toEqual(firstOf(COLOGNE));
     });
 
-    it('where its rewrite would pass the gate by itself, or the place shows it', async () => {
+    it('where its rewrite of the value shown passes the gate by itself', async () => {
       await place(COLOGNE, [[HERITAGE, COLOGNE_SITE, 'auto'], [WORSHIP, ITEM[COLOGNE], 'pending']]);
       await run(HERITAGE, COLOGNE, {}, COLOGNE_SITE);
       await run(WORSHIP, COLOGNE, { name: "Cologne's Dom", subtitle: 'Church', lon: 6.9683 });
       await publishUnderLock(COLOGNE, curatorId, null, { membershipId: (await record(WORSHIP, ITEM[COLOGNE])).id });
       expect(await accepted(WORSHIP, ITEM[COLOGNE])).toMatchObject({ name: "Cologne's Dom", subtitle: 'Church', lon: 6.9683 });
 
-      // A curly apostrophe and a move of 40 m from what is accepted; the list's subtitle, which the place shows.
+      // A move of 40 m from where the place stands, and texts the list's come before.
       const { held } = await run(WORSHIP, COLOGNE, { name: 'Cologne’s Dom', lon: 6.9689 });
       expect(held).toEqual([]);
       expect(await accepted(WORSHIP, ITEM[COLOGNE])).toEqual({ ...firstOf(COLOGNE), name: 'Cologne’s Dom', lon: 6.9689 });
 
-      // Within the distance two sources are asked about, of where the place stands.
-      await run(WORSHIP, COLOGNE, { name: 'Cologne’s Dom', lon: 6.959 });
-      expect(await accepted(WORSHIP, ITEM[COLOGNE])).toEqual({ ...firstOf(COLOGNE), name: 'Cologne’s Dom', lon: 6.959 });
+      // Farther, it waits.
+      expect((await run(WORSHIP, COLOGNE, { name: 'Cologne’s Dom', lon: 6.959 })).held).toEqual(['location']);
+      expect(await accepted(WORSHIP, ITEM[COLOGNE])).toEqual({ ...firstOf(COLOGNE), name: 'Cologne’s Dom', lon: 6.9689 });
     });
 
     it('not where a curator refused that very value, though its rewrite would pass the gate', async () => {
@@ -292,7 +294,7 @@ describe("a source's reading is accepted (ADR-0287)", () => {
       await refuse('location', { lon: 6.9689, lat: START[COLOGNE].lat });
 
       const { held } = await run(WORSHIP, COLOGNE, { name: 'Cologne’s Dom', lon: 6.9689 });
-      expect(held).toEqual([]);
+      expect(held).toEqual(['location']);
       expect(await accepted(WORSHIP, ITEM[COLOGNE])).toEqual({ ...firstOf(COLOGNE), name: "Cologne's Dom", lon: 6.9683 });
     });
 
@@ -310,7 +312,7 @@ describe("a source's reading is accepted (ADR-0287)", () => {
 
     it('by the curator who chooses the source, that field alone', async () => {
       await cologne();
-      await run(WORSHIP, COLOGNE, { name: 'Kölner Dom', subtitle: 'Roman Catholic cathedral' });
+      await run(WORSHIP, COLOGNE, { name: 'Kölner Dom', lon: 6.9683 });
       const { result, refusal } = await chooseViewsUnderLock(
         COLOGNE, curatorId, null, [{ field: 'name', membershipId: (await record(WORSHIP, ITEM[COLOGNE])).id }],
         [sources[HERITAGE], sources[WORSHIP]],
@@ -352,11 +354,11 @@ describe("a source's reading is accepted (ADR-0287)", () => {
       expect(await accepted(MONUMENTS, ITEM[MARBLE_ARCH])).toEqual({ ...firstOf(MARBLE_ARCH), ...RENAMED });
     });
 
-    it('who publishes an arrival: a second kind of a place readers see, whose readings waited', async () => {
+    it('who publishes an arrival: a second kind of a place readers see, whose readings changed nothing shown', async () => {
       await place(COLOGNE, [[HERITAGE, COLOGNE_SITE, 'auto'], [WORSHIP, ITEM[COLOGNE], 'pending']]);
       await run(HERITAGE, COLOGNE, {}, COLOGNE_SITE);
       await run(WORSHIP, COLOGNE, { name: 'Kölner Dom', lon: 6.9683 });
-      expect(await accepted(WORSHIP, ITEM[COLOGNE])).toMatchObject({ name: null, lon: null });
+      expect(await accepted(WORSHIP, ITEM[COLOGNE])).toMatchObject({ name: 'Kölner Dom', lon: 6.9683 });
 
       const { id } = await record(WORSHIP, ITEM[COLOGNE]);
       const { refusal } = await publishUnderLock(COLOGNE, curatorId, null, { membershipId: id });

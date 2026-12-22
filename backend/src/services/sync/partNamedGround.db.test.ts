@@ -6,7 +6,7 @@ import { writeComponentLines } from './componentLineWriter.js';
 
 /**
  * A part of a serial site stands on the object its own outline was read from
- * when a kind's run writes it (`partNamedGround.ts`, #2652, #2816), against
+ * when a kind's run writes it (`shown_reading()`, #2652, #2816), against
  * PostgreSQL.
  *
  * The fixture is Panagia Chalkeon as the development catalogue held it: a part
@@ -21,6 +21,8 @@ const SITE = 9456;
 const ITEM = 'Q9456007';
 const CHURCH = { lon: 22.943665, lat: 40.63679 };
 const CHALKEON = { name: 'Church of Panagia Chalkeon', ref: '9456-007', lon: 22.9576666667, lat: 40.6444444444 };
+/** A point the item states 5 km from the church. */
+const FAR = { lon: CHURCH.lon + 0.06, lat: CHURCH.lat };
 const ROTUNDA = { name: 'Rotunda', ref: '9456-001', lon: 22.9527, lat: 40.6333 };
 
 let heritage = 0;
@@ -47,6 +49,11 @@ async function partId(): Promise<number> {
     [SITE, CHALKEON.ref],
   )).rows[0].id;
 }
+
+/** A curator passed the part's Places of worship record. */
+const passed = (part: number) => pool.query(
+  `UPDATE source_records SET curation_state = 'verified', published_at = NOW() WHERE experience_id = $1 AND source_id = $2`, [part, worship],
+);
 
 /** The church's walls as OpenStreetMap draws them, about 40 m across, read by the tags `tagRead`. */
 async function outline(tagRead: string): Promise<void> {
@@ -114,35 +121,29 @@ afterAll(async () => {
 });
 
 describe('a part stands on the object its own outline was read from (#2652, #2816)', () => {
-  it('stands on the church its Places of worship record and the object agree on, with no curator question', async () => {
-    // The church's record arrived and a curator passed it while the layer
-    // held no outline: the part stood at the list's point, and readers saw it.
+  it('stands on the church as soon as the layer draws the object, and the next run finds it there', async () => {
+    // A curator passed the church's record while the layer held no outline: its
+    // point is 5 km from the list's, so the part stood at the list's.
     const part = await partId();
-    await upsertExperienceRecord(record(), { syncLogId: null });
-    await pool.query(
-      `UPDATE source_records SET curation_state = 'verified', published_at = NOW() WHERE experience_id = $1 AND source_id = $2`,
-      [part, worship],
-    );
+    await upsertExperienceRecord(record(FAR), { syncLogId: null });
+    await passed(part);
     expect((await ground(part)).from_church).toBeGreaterThan(1_000);
+
     await outline(`ref:whc=${CHALKEON.ref} wikidata=${ITEM}`);
-
-    const outcome = await upsertExperienceRecord(record(), { syncLogId: null });
-
-    expect(outcome.experienceId).toBe(part);
     const after = await ground(part);
     expect(after.from_church).toBeLessThan(25);
     expect(after.on_walls).toBe(true);
-    // The record keeps the run's own view, and the gated source's move asks nobody.
-    expect(after.reported_from_church).toBeLessThan(1);
-    expect(outcome.changeSet.heldFields.map(field => field.field)).not.toContain('location');
-    const moved = outcome.changeSet.changedFields.find(field => field.field === 'location');
-    expect(moved).toMatchObject({ passedTheGate: 'named-object' });
-    expect(outcome.groundMoved).toBe(true);
+    // The record keeps the run's own view.
+    expect(after.reported_from_church).toBeGreaterThan(4_000);
 
-    // The next run finds it standing there and moves nothing.
-    const again = await upsertExperienceRecord(record(), { syncLogId: null });
-    expect(again.changeSet.changedFields.map(field => field.field)).not.toContain('location');
+    const again = await upsertExperienceRecord(record(FAR), { syncLogId: null });
+    expect(again.experienceId).toBe(part);
+    expect([...again.changeSet.changedFields, ...again.changeSet.heldFields].map(field => field.field)).not.toContain('location');
     expect((await ground(part)).from_church).toBeLessThan(25);
+
+    // The layer takes the object away: the part is at the list's point again.
+    await pool.query('DELETE FROM record_geometries WHERE experience_id = $1', [part]);
+    expect((await ground(part)).from_church).toBeGreaterThan(1_000);
   });
 
   it('stands on the church on its arrival too, when the object is held already', async () => {
@@ -160,9 +161,8 @@ describe('a part stands on the object its own outline was read from (#2652, #281
     // Suyab: the item states a point 5 km from the ruins the object outlines.
     const part = await partId();
     await outline(`ref:whc=${CHALKEON.ref} wikidata=${ITEM}`);
-    const far = { lon: CHURCH.lon + 0.06, lat: CHURCH.lat };
 
-    await upsertExperienceRecord(record(far), { syncLogId: null });
+    await upsertExperienceRecord(record(FAR), { syncLogId: null });
 
     const after = await ground(part);
     expect(after.on_walls).toBe(true);
@@ -170,31 +170,25 @@ describe('a part stands on the object its own outline was read from (#2652, #281
     expect(after.reported_from_church).toBeGreaterThan(4_000);
 
     // On a part readers see, a point the item moves farther still asks nobody, so it is accepted as the record's own (ADR-0287).
-    await pool.query(
-      `UPDATE source_records SET curation_state = 'verified', published_at = NOW() WHERE experience_id = $1 AND source_id = $2`,
-      [part, worship],
-    );
-    await upsertExperienceRecord(record({ ...far, lon: far.lon + 0.01 }), { syncLogId: null });
+    await passed(part);
+    await upsertExperienceRecord(record({ ...FAR, lon: FAR.lon + 0.01 }), { syncLogId: null });
     const { rows } = await pool.query(
       `SELECT ST_X(accepted_location) AS lon FROM source_records WHERE experience_id = $1 AND source_id = $2`, [part, worship],
     );
-    expect(rows).toEqual([{ lon: far.lon + 0.01 }]);
+    expect(rows).toEqual([{ lon: FAR.lon + 0.01 }]);
   });
 
   it("stands on the church where an object names it by one id and the run's own view lies on its walls", async () => {
-    // Nereditsa: the list's point 985 m off, the Places of worship record 17 m
-    // from the church the object carrying the part's item outlines. The place
-    // keeps the list's point against the contradicting view, and stands on the
-    // walls by the view that agrees with the object, unasked though a reader
-    // sees it.
+    // Nereditsa: the list's point far off, the Places of worship record on the
+    // church the object carrying the part's item outlines. The list's point comes
+    // first past 3 km, and the part stands on the walls by the view that agrees with
+    // the object, unasked though a reader sees it.
+    await writeComponentLines(SITE, [{ ...CHALKEON, lon: CHURCH.lon + 0.06 }, ROTUNDA], { syncLogId: null, sourceId: heritage });
     const part = await partId();
-    await upsertExperienceRecord(record(), { syncLogId: null });
-    await pool.query(
-      `UPDATE source_records SET curation_state = 'verified', published_at = NOW() WHERE experience_id = $1 AND source_id = $2`,
-      [part, worship],
-    );
-    expect((await ground(part)).from_church).toBeGreaterThan(1_000);
+    await upsertExperienceRecord(record(FAR), { syncLogId: null });
+    await passed(part);
     await outline(`ref:whc=${CHALKEON.ref}`);
+    expect((await ground(part)).from_church).toBeGreaterThan(4_000);
 
     const outcome = await upsertExperienceRecord(record(), { syncLogId: null });
 
@@ -203,6 +197,7 @@ describe('a part stands on the object its own outline was read from (#2652, #281
     expect(after.from_church).toBeLessThan(1);
     expect(outcome.changeSet.changedFields.find(field => field.field === 'location'))
       .toMatchObject({ passedTheGate: 'named-object' });
+    expect(outcome.groundMoved).toBe(true);
     expect((await pool.query(PART_POINTS_HELD_SQL)).rows.filter(row => row.part_id === part)).toEqual([]);
   });
 
@@ -210,9 +205,8 @@ describe('a part stands on the object its own outline was read from (#2652, #281
     // Binarowa: the church lies 907 m from the list's point and 592 m from its item's.
     const part = await partId();
     await outline(`ref:whc=${CHALKEON.ref}`);
-    const far = { lon: CHURCH.lon + 0.06, lat: CHURCH.lat };
 
-    const outcome = await upsertExperienceRecord(record(far), { syncLogId: null });
+    const outcome = await upsertExperienceRecord(record(FAR), { syncLogId: null });
 
     expect((await ground(part)).from_church).toBeGreaterThan(1_000);
     expect(outcome.changeSet.changedFields.map(field => field.field)).not.toContain('location');

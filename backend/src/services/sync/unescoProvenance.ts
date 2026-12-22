@@ -13,8 +13,8 @@
  * its credit (`description_source`, `DescriptionText`).
  *
  * The mark names what the run read, not what the row holds: a field in the
- * row's `curated_fields` keeps the curator's value, and a field the sources
- * contradict keeps the place's own (`keptAsStored`), so the UNESCO-derived part
+ * row's `curated_fields` keeps the curator's value, and a field another source
+ * comes before shows that source's (`shown_reading()`), so the UNESCO-derived part
  * is the mark less the claims and less what differs from the UNESCO
  * membership's `reported_*` view, except for a description the curator said is
  * an edit of UNESCO's text (`descriptionSourceSql`).

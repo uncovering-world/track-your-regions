@@ -39,22 +39,22 @@ describe('indexOfWhatIsStored', () => {
   });
 
   it("offers back the picture UNESCO's view reported, never the place's (#2049)", async () => {
-    // Monte San Giorgio (WHC 1090): the place shows a Pachypleurosaurus fossil,
-    // while UNESCO's view reports the lake. The row the query answers is the view's.
+    // Monte San Giorgio (WHC 1090): a Pachypleurosaurus fossil is accepted of
+    // UNESCO's view, which now reports the lake. The row the query answers is the view's.
     const lake = 'http://commons.wikimedia.org/wiki/Special:FilePath/Lake%20Lugano.jpg';
     const fossil = 'http://commons.wikimedia.org/wiki/Special:FilePath/Pachypleurosaurus%20edwardsii.jpg';
     const lakeCredit = { author: 'A photographer', license: 'CC BY-SA 4.0' };
     mockedQuery.mockResolvedValueOnce({ rows: [
-      { external_id: '1090', image_url: lake, image_credit: lakeCredit, place_image_url: fossil, article: null },
+      { external_id: '1090', image_url: lake, image_credit: lakeCredit, accepted_image_url: fossil, article: null },
     ] });
 
     const { facts, credits } = await indexOfWhatIsStored();
     const picture = factsForSite(facts, '1090').picture;
     expect(picture?.url).toBe(lake);
     expect(mockedQuery.mock.calls[0][0]).toContain('sm.reported_image_url AS image_url');
-    // The place's picture is another picture of the item, as an answered run
-    // sends it, so the run keeps the fossil on the card rather than swapping in
-    // the lake (`keepsItsPicture`).
+    // The accepted picture is another picture of the item, as an answered run
+    // sends it, so the run keeps the fossil rather than swapping in the lake
+    // (`withItsAcceptedPicture`).
     expect(picture?.itemPictures).toEqual([fossil, lake].sort());
     // And the lake keeps the credit the view recorded for it.
     expect(credits.get(lake)).toEqual(lakeCredit);

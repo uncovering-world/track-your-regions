@@ -27,10 +27,11 @@ import {
  * curator's periods keep it standing, or whose end is held back for a
  * curator, waits as any arrival does. The kind's rule has admitted it
  * already: a run upserts only what its rule admits. Asked under the place's
- * lock, of the periods it holds then; a place the run creates holds none.
+ * lock, of the periods it holds then, and by a dry run of the place as it finds
+ * it; a place the run creates holds none.
  */
 export async function entersGone(
-  client: PoolClient,
+  client: Pick<PoolClient, 'query'>,
   locked: Pick<LockedExperience, 'id'> | null,
   gate: LifetimeGate,
   lifetime: LifetimeView | undefined,

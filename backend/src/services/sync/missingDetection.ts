@@ -16,7 +16,7 @@
  */
 
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { OBJECT_LOCK, placeLockOrderSql } from '../../db/locks.js';
+import { lockPlacesOfRecords } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS, membershipAdmittedSql, sourcePlacesSql } from '../../db/membership.js';
 import type { ChangeRecord } from './changeRecorder.js';
 
@@ -133,12 +133,13 @@ export async function countSeenAmongActive(
 /**
  * Mark the memberships `flagged` names, under their places' locks.
  *
- * The places first, in one statement and in the place order
- * (`placeLockOrderSql`, a whole before its parts), then the memberships:
+ * The places and their parts first, in one statement and in the place order
+ * (`lockPlacesOfRecords`), then the memberships:
  * the order a curator's write takes (the place's `OBJECT_LOCK`, then its
  * membership), so this many-row write and a curator's one-row write cannot
  * each hold what the other waits for. Marking the membership writes the place
- * as well — its derived flag — which is the second half of that order.
+ * as well — its derived flag and what it shows — which is the second half of
+ * that order.
  */
 async function markMemberships(
   flagged: string,
@@ -149,10 +150,7 @@ async function markMemberships(
   let unusable: Error | undefined;
   try {
     await client.query('BEGIN');
-    const locked = await client.query(
-      `SELECT id FROM experiences WHERE id IN (SELECT id FROM (${flagged}) f) ORDER BY ${placeLockOrderSql('id')} ${OBJECT_LOCK}`,
-      [sourceId, seenExternalIds],
-    );
+    const locked = await lockPlacesOfRecords(client, `SELECT f.id FROM (${flagged}) f`, [sourceId, seenExternalIds]);
     // Only the places just locked: the next statement reads a newer snapshot,
     // and a membership a curator restored in between would otherwise be
     // marked under no lock of its place.
@@ -163,7 +161,7 @@ async function markMemberships(
           AND m.experience_id = ANY($3::int[])
           AND m.missing_since IS NULL
        RETURNING f.id, f.external_id, f.name`,
-      [sourceId, seenExternalIds, locked.rows.map((row: { id: number }) => row.id)],
+      [sourceId, seenExternalIds, locked],
     );
     await client.query('COMMIT');
     return marked.rows;
