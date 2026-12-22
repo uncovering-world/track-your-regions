@@ -76,6 +76,16 @@
  * Coventry shows Lady Godiva as an equestrian. The role item's English label
  * goes on that figure, on whichever line it stands (`withRoles`).
  *
+ * Every line these steps name is then checked against the lead of the place's
+ * English article by the same two models (`lineCheck.ts`, #3365, ADR-0295),
+ * where the run has their keys. A subject the check drops is no value of the
+ * place's line at any step: the line keeps the others, and one left with
+ * nobody is read again as though its step had named nobody, narrowed and
+ * checked the same way (`checkReadings`). *Depicts* is read by its own rule and
+ * is not checked, so a person the work's `P180` shows and the line lost is
+ * named there: Napoleon, who raised the Vendôme Column to the battle of
+ * Austerlitz and stands on top of it.
+ *
  * Statements are read at their best rank, in the item's order; a category's
  * subjects by item id. A person is `P31` human (Q5); an event carries a point
  * in time (`P585`), a start (`P580`) or an end (`P582`). A value with no label
@@ -114,6 +124,7 @@ import { articleItemsOfRun } from './articleItems.js';
 import { openingsOfRun, plainOpeningsOfRun } from './articleOpenings.js';
 import { narrowWarReadings, type Lead, type Span } from './warNarrowing.js';
 import type { PlainLeads } from '../plainLeads.js';
+import { checkLines, type LineCheck } from './lineCheck.js';
 import { namedInPlace } from './placeNames.js';
 import { readLeadDedications, type LeadDedicationReader } from './leadDedication.js';
 import { fetchOwnLanguageArticles } from './ownLanguage.js';
@@ -372,16 +383,78 @@ const WIDENING_STEPS: ReadonlySet<CommemorationStep> = new Set<CommemorationStep
  */
 function widenedCategory(
   category: Commemorates, steps: readonly Step[], kinds: ReadonlyMap<string, SubjectKind>, articles: ReadonlyMap<string, string>,
+  dropped: ReadonlySet<string>,
 ): Commemorates {
   const named = category.subjects.map((subject) => subject.item);
   for (const [via, lists, ofGroup] of steps) {
     if (!WIDENING_STEPS.has(via)) continue;
     // Read within what the line keeps, so a subject the category named is never cut off by the limit.
-    const kept = ofGroup(subjectsOfStep(lists, SHOWS.has(via), kinds, articles)).dedicated.slice(0, MAX_COMMEMORATED_SUBJECTS);
+    const kept = ofGroup(subjectsOfStep(lists, SHOWS.has(via), kinds, articles)).dedicated
+      .filter((subject) => !dropped.has(subject.item)).slice(0, MAX_COMMEMORATED_SUBJECTS);
     const items = new Set(kept.map((subject) => subject.item));
     if (items.size > named.length && named.every((item) => items.has(item))) return { via, subjects: kept };
   }
   return category;
+}
+
+/** The six steps over one place's claims and categories, in the order they answer. */
+function stepsOf(claims: SubjectClaims, filed: FiledSubjects, kinds: ReadonlyMap<string, SubjectKind>, placeName?: string): readonly Step[] {
+  // A war or an event a category names that began after the place did is a
+  // later dedication, which may not stand today (#2707): the Congress Column,
+  // raised in 1850 for the National Congress, is filed under World War I
+  // memorials for the tomb at its foot. Where the category also names one the
+  // place began after, the place was raised for that one and the later one
+  // extends it: the Shrine of Remembrance, begun in 1918, commemorates World
+  // War I and World War II. Where a later one is all it names, the later steps
+  // and the lead answer.
+  const raisedFor = [...filed.memorials, ...filed.concerning].some((item) => earlierThan(kinds.get(item), claims.began));
+  const before = (accepts: Accepts): Accepts => (kind) => accepts(kind) && (raisedFor || !laterThan(kind, claims.began));
+  return [
+    ['commemorates', [[claims.commemorates, anyone]], asFound],
+    ['memorials-category', [[filed.memorials, before(anyone)], [filed.concerning, before(humanOrEvent)]], asFound],
+    ['main-subject', [[claims.mainSubjects, humanEventOrHoly]], asFound],
+    ['named-after', [[claims.namedAfter, humanOrEvent]], asFound],
+    ['statues-category', [[filed.statues, anyone]], (found) => (filed.statueCategories > 1 ? { dedicated: [], holy: [] } : found)],
+    ['depicts', [[claims.depicts, human]], ({ dedicated, holy }) => ({
+      dedicated: dedicated.length > MAX_DEDICATED_FIGURES ? namedInPlace(dedicated, placeName) : dedicated, holy,
+    })],
+  ];
+}
+
+const NOBODY: ReadonlySet<string> = new Set();
+
+/**
+ * Whom the first step that names a dedication names. A subject the check
+ * dropped is taken off after the step has counted its group, so a scene of
+ * five is no dedication of the four left.
+ */
+function dedicationOf(
+  steps: readonly Step[], kinds: ReadonlyMap<string, SubjectKind>, articles: ReadonlyMap<string, string>, dropped: ReadonlySet<string>,
+): Commemorates | null {
+  for (const [via, lists, ofGroup] of steps) {
+    const dedicated = ofGroup(subjectsOfStep(lists, SHOWS.has(via), kinds, articles)).dedicated.filter((subject) => !dropped.has(subject.item));
+    if (!dedicated.length) continue;
+    const line: Commemorates = { via, subjects: dedicated.slice(0, MAX_COMMEMORATED_SUBJECTS) };
+    return via === 'memorials-category' ? widenedCategory(line, steps, kinds, articles, dropped) : line;
+  }
+  return null;
+}
+
+/** The holy figures of the first step reading what a work shows that names one. */
+function holyShown(steps: readonly Step[], kinds: ReadonlyMap<string, SubjectKind>, articles: ReadonlyMap<string, string>): Depicts | null {
+  for (const [via, lists, ofGroup] of steps) {
+    const { holy } = ofGroup(subjectsOfStep(lists, SHOWS.has(via), kinds, articles));
+    if (holy.length) return { via: via as DepictionStep, subjects: holy };
+  }
+  return null;
+}
+
+/** What the check said of a place's line, as its reading takes it. */
+export interface CheckedLine {
+  /** The items it dropped, which no step names a dedication for. */
+  dropped?: ReadonlySet<string>;
+  /** The place's line where it is decided already, null for none: *Depicts* is read beside it. */
+  line?: Commemorates | null;
 }
 
 /**
@@ -397,51 +470,26 @@ export function readingOfPlace(
   kinds: ReadonlyMap<string, SubjectKind>,
   articles: ReadonlyMap<string, string>,
   placeName?: string,
+  { dropped = NOBODY, line }: CheckedLine = {},
 ): PlaceReading {
-  // A war or an event a category names that began after the place did is a
-  // later dedication, which may not stand today (#2707): the Congress Column,
-  // raised in 1850 for the National Congress, is filed under World War I
-  // memorials for the tomb at its foot. Where the category also names one the
-  // place began after, the place was raised for that one and the later one
-  // extends it: the Shrine of Remembrance, begun in 1918, commemorates World
-  // War I and World War II. Where a later one is all it names, the later steps
-  // and the lead answer.
-  const raisedFor = [...filed.memorials, ...filed.concerning].some((item) => earlierThan(kinds.get(item), claims.began));
-  const before = (accepts: Accepts): Accepts => (kind) => accepts(kind) && (raisedFor || !laterThan(kind, claims.began));
-  const steps: readonly Step[] = [
-    ['commemorates', [[claims.commemorates, anyone]], asFound],
-    ['memorials-category', [[filed.memorials, before(anyone)], [filed.concerning, before(humanOrEvent)]], asFound],
-    ['main-subject', [[claims.mainSubjects, humanEventOrHoly]], asFound],
-    ['named-after', [[claims.namedAfter, humanOrEvent]], asFound],
-    ['statues-category', [[filed.statues, anyone]], (found) => (filed.statueCategories > 1 ? { dedicated: [], holy: [] } : found)],
-    ['depicts', [[claims.depicts, human]], ({ dedicated, holy }) => ({
-      dedicated: dedicated.length > MAX_DEDICATED_FIGURES ? namedInPlace(dedicated, placeName) : dedicated, holy,
-    })],
-  ];
-  const reading: PlaceReading = { commemorates: null, depicts: null };
-  for (const [via, lists, ofGroup] of steps) {
-    const { dedicated, holy } = ofGroup(subjectsOfStep(lists, SHOWS.has(via), kinds, articles));
-    if (!reading.commemorates && dedicated.length) {
-      reading.commemorates = { via, subjects: dedicated.slice(0, MAX_COMMEMORATED_SUBJECTS) };
-    }
-    if (!reading.depicts && holy.length) reading.depicts = { via: via as DepictionStep, subjects: holy };
-  }
-  if (reading.commemorates?.via === 'memorials-category') reading.commemorates = widenedCategory(reading.commemorates, steps, kinds, articles);
+  const steps = stepsOf(claims, filed, kinds, placeName);
+  const commemorates = line === undefined ? dedicationOf(steps, kinds, articles, dropped) : line;
+  const holy = holyShown(steps, kinds, articles);
   // Everyone `P180` names follows the holy figures, the people of a scene
   // among them (#2436): the Republic Monument shows its five founders, though
   // it commemorates none of them.
   const seen = new Set<string>();
-  const figures = [...(reading.depicts?.subjects ?? []), ...subjectsOfStep([[claims.depicts, someone]], false, kinds, articles).dedicated]
+  const figures = [...(holy?.subjects ?? []), ...subjectsOfStep([[claims.depicts, someone]], false, kinds, articles).dedicated]
     .filter((subject) => !seen.has(subject.item) && seen.add(subject.item));
   // A figure the dedication already names is not said twice: Nelson's Column
   // commemorates Horatio Nelson, and depicting him adds nothing.
-  const dedicatedTo = new Set(reading.commemorates?.subjects.map((subject) => subject.item));
+  const dedicatedTo = new Set(commemorates?.subjects.map((subject) => subject.item));
   const shown = figures.filter((subject) => !dedicatedTo.has(subject.item));
-  const holyFigures = (reading.depicts?.subjects ?? []).map((subject) => subject.item).filter((item) => !dedicatedTo.has(item));
+  const holyFigures = (holy?.subjects ?? []).map((subject) => subject.item).filter((item) => !dedicatedTo.has(item));
   // The step that named the first figure kept, which is `P180` where no holy figure a step named is left.
-  const via = holyFigures.length && reading.depicts ? reading.depicts.via : 'depicts';
+  const via = holyFigures.length && holy ? holy.via : 'depicts';
   return {
-    commemorates: reading.commemorates,
+    commemorates,
     depicts: shown.length ? { via, subjects: shown.slice(0, MAX_COMMEMORATED_SUBJECTS) } : null,
     ...(holyFigures.length ? { holyFigures } : {}),
   };
@@ -656,19 +704,91 @@ const NONE: FiledSubjects = { memorials: [], concerning: [], statues: [], statue
  */
 export class CommemorationReadings extends Map<string, PlaceReading> {
   readonly unread = new Set<string>();
-  /** The places among `unread` the dedication reader left unread, its leads unasked or unagreed: what a run left for its next pass of the leads. */
+  /** The places among `unread` the two models left unread, a lead unasked or unagreed or a line unchecked: what a run left for its next pass of the leads. */
   readonly unreadLeads = new Set<string>();
+}
+
+/** Reads a place's two values again, from what the pass knows. */
+type ReadPlace = (place: CommemorationPlace, checked?: CheckedLine) => void;
+
+/** English Wikipedia, whose articles the steps' lines are checked against. */
+const ENGLISH = { wiki: 'enwiki' };
+
+/**
+ * The steps' lines checked against the places' English articles
+ * (`lineCheck.ts`), and each place read again by what the check says: a line
+ * that lost a subject keeps the others, and one that lost them all is read as
+ * though its step named nobody, `narrow` taking its war again, and checked in
+ * its turn. The Tomb of the Unknown Soldier in Moscow, narrowed to an Eastern
+ * Front its lead does not name, is asked about World War II next. Every round
+ * drops a subject of each place it reads again, so the rounds end. Answers the
+ * places whose line could not be checked, which hold no line of this pass, and
+ * those whose war's lead could not be read on a later round.
+ */
+async function checkReadings(
+  places: readonly CommemorationPlace[], out: CommemorationReadings, wiki: CommemorationWiki, check: LineCheck,
+  read: ReadPlace, narrow: (asked: readonly CommemorationPlace[]) => Promise<ReadonlySet<string>>,
+): Promise<{ unchecked: Set<string>; unreadWars: Set<string> }> {
+  const unchecked = new Set<string>();
+  const unreadWars = new Set<string>();
+  let asked = places;
+  try {
+    while (asked.length) {
+      const again = await checkRound(asked, out, wiki, check, read, unchecked);
+      const unread = await narrow(again);
+      for (const qid of unread) unreadWars.add(qid);
+      asked = again.filter(({ qid }) => !unread.has(qid));
+    }
+  } finally {
+    // A cancelled pass has paid for the calls it made too; the lead step logs its own.
+    await Promise.all(check.reader.models.map((model) => model.logUsage(`Commemorates lines of ${check.checked.size} places checked against their articles`)));
+  }
+  return { unchecked, unreadWars };
+}
+
+/**
+ * One round of `checkReadings` over the places whose line is still to check:
+ * the places left with nobody, read again. A place whose line could not be
+ * checked is added to `unchecked` and holds none.
+ */
+async function checkRound(
+  asked: readonly CommemorationPlace[], out: CommemorationReadings, wiki: CommemorationWiki, check: LineCheck, read: ReadPlace, unchecked: Set<string>,
+): Promise<CommemorationPlace[]> {
+  const outcomes = await checkLines(asked.flatMap(({ qid, label, articleUrl: url }) => {
+    const title = enwikiTitleOf(url);
+    const subjects = out.get(qid)?.commemorates?.subjects;
+    return title && subjects ? [{ qid, name: label ?? title, title, subjects }] : [];
+  }), ENGLISH, false, wiki, check);
+  const again: CommemorationPlace[] = [];
+  for (const place of asked) {
+    const outcome = outcomes.get(place.qid);
+    const line = out.get(place.qid)?.commemorates;
+    if (!outcome || !line || (outcome.read && !outcome.dropped.size)) continue;
+    if (!outcome.read) {
+      unchecked.add(place.qid);
+      read(place, { line: null });
+      // Its step named a dedication, so the work is no religious statue for want of an answer (`PlaceReading.religious`).
+      delete out.get(place.qid)?.religious;
+      continue;
+    }
+    const left = line.subjects.filter((subject) => !outcome.dropped.has(subject.item));
+    read(place, left.length ? { line: { ...line, subjects: left } } : { dropped: check.dropped.get(place.qid) });
+    if (!left.length) again.push(place);
+  }
+  return again;
 }
 
 /**
  * The reading of every place asked about, by its item; a place no step
  * answers has no entry. `sparql` is the run's door to Wikidata, `wiki` its
- * door to English Wikipedia's categories (`commemorationWiki`), and `leads`
+ * door to English Wikipedia's categories (`commemorationWiki`), `leads`
  * the two models that read a dedication from a lead, null where the
- * deployment has no key for one (`leadDedicationReader`).
+ * deployment has no key for one (`leadDedicationReader`), and `check` what the
+ * same models check every line with, null where nothing is checked.
  */
 export async function readCommemorates(
-  places: readonly CommemorationPlace[], sparql: SparqlFn, wiki: CommemorationWiki, leads: LeadDedicationReader | null = null,
+  places: readonly CommemorationPlace[], sparql: SparqlFn, wiki: CommemorationWiki,
+  leads: LeadDedicationReader | null = null, check: LineCheck | null = null,
 ): Promise<CommemorationReadings> {
   const out = new CommemorationReadings();
   if (!places.length) return out;
@@ -683,24 +803,31 @@ export async function readCommemorates(
   const articles = new Map([...resolved, ...sitelinks]);
   const known = new Map(kinds);
   withoutLooseRedirects(filed, redirectedTo, known);
-  for (const { qid, label } of places) {
-    const reading = readingOfPlace(claims.get(qid) ?? NO_CLAIMS, filed.get(qid) ?? NONE, known, articles, label);
+  const read: ReadPlace = ({ qid, label }, checked) => {
+    const reading = readingOfPlace(claims.get(qid) ?? NO_CLAIMS, filed.get(qid) ?? NONE, known, articles, label, checked);
     // A holy figure the reading's own steps named that no classical myth holds, never one `P180` adds.
     const religious = !reading.commemorates && Boolean(reading.holyFigures?.some((item) => !known.get(item)?.classical));
     if (reading.commemorates || reading.depicts) out.set(qid, religious ? { ...reading, religious } : reading);
-  }
+    else out.delete(qid);
+  };
+  for (const place of places) read(place);
   const kindsOf = (items: string[]) => fetchSubjectKinds(sparql, items);
-  const unreadWars = await narrowWarReadings(places, out, claims, { kinds: known, articles }, wiki, kindsOf);
+  const narrow = (asked: readonly CommemorationPlace[]) =>
+    narrowWarReadings(asked, out, claims, { kinds: known, articles }, wiki, kindsOf, check?.dropped);
+  const unreadWars = await narrow(places);
+  const checked = check && await checkReadings(places.filter(({ qid }) => !unreadWars.has(qid)), out, wiki, check, read, narrow);
+  const unchecked = checked?.unchecked ?? new Set<string>();
   const unreadLeads = leads
-    ? await readLeadDedications(places, out, { kinds: known, articles }, wiki, {
+    // A line that could not be checked answers nothing yet, so no later step answers for it.
+    ? await readLeadDedications(places.filter(({ qid }) => !unchecked.has(qid)), out, { kinds: known, articles }, wiki, {
       kindsOf,
       ownArticles: (qids) => fetchOwnLanguageArticles(sparql, qids),
       englishArticles: (items) => fetchEnglishArticles(sparql, items),
-    }, leads)
+    }, leads, check)
     // ADR-0201 decision 7: without both keys no lead is read, and nothing it would have read changes.
     : places.map(({ qid }) => qid).filter((qid) => !out.get(qid)?.commemorates);
-  for (const qid of [...unreadWars, ...unreadLeads]) out.unread.add(qid);
-  for (const qid of unreadLeads) out.unreadLeads.add(qid);
+  for (const qid of [...unreadWars, ...checked?.unreadWars ?? [], ...unchecked, ...unreadLeads]) out.unread.add(qid);
+  for (const qid of [...unchecked, ...unreadLeads]) out.unreadLeads.add(qid);
   // An unread place's Commemorates is not this pass's to change, so its Depicts is read against the stored line, by the gate.
   for (const [qid, reading] of out) if (!out.unread.has(qid)) withoutDedicated(reading);
   for (const [qid, reading] of out) out.set(qid, withProvenance(withRoles(reading, claims.get(qid)?.roles), claims.get(qid)?.statements));

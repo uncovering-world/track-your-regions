@@ -169,12 +169,14 @@ export interface TimeProposalTally {
 export interface LineCheckTally {
   /** Both models answered about the line. */
   checked: number;
-  /** The line lost a subject. */
+  /** The check refused a name of the line, or one a step would have put on it. */
   dropped: number;
   /** The lead could not be fetched, or a model gave no answer: the place's line stands as it was. */
   unread: number;
   /** The AI spending limit that stopped the run's calls, where one did. */
   limited?: 'day' | 'month';
+  /** The run asked the most questions one may (`LINE_CALLS_PER_RUN`) and left lines for the next. */
+  spent?: true;
 }
 
 /** The markers of famous people a run knows nothing of (ADR-0277): none of them is read as a no. */
@@ -540,6 +542,8 @@ export interface WikidataLandmark {
    * Absent where the run checks no line.
    */
   commemoratesDropped?: readonly string[];
+  /** Both models answered about the line as it is read (`LineCheck.checked`); absent where the check does not ask about it. */
+  commemoratesChecked?: true;
   /**
    * The people and figures a work depicts, read with `commemorates`: the
    * holy figures a step reading what the work shows names (#2404), then

@@ -171,6 +171,116 @@ describe('a line the pass could not read', () => {
   });
 });
 
+describe('a line the check against the article decided (#3365, ADR-0295 decision 8)', () => {
+  // The Vaillancourt Fountain (Q3076099) is named after Armand Vaillancourt (Q2861981), who made it.
+  const SCULPTOR = stated('Q2861981', 'Armand Vaillancourt', 'Q3076099$0a1b2c3d-0000-4000-8000-000000000004');
+  // The Vendôme Column (Q1111051) shows Napoleon (Q517) and commemorates the battle of Austerlitz (Q134114).
+  const NAPOLEON = stated('Q517', 'Napoleon', 'Q1111051$0a1b2c3d-0000-4000-8000-000000000005');
+  const AUSTERLITZ: CommemoratedSubject = { item: 'Q134114', label: 'Battle of Austerlitz', articleUrl: null, readFrom: 'lead-reading' };
+  const checked = (commemorates: Commemorates | null, depicts: Depicts | null = null, dropped: string[] = []) => ({ commemorates, depicts, dropped, checked: true });
+  const filed = (decision: ReturnType<typeof decideSubjects>) =>
+    [...decision.written, ...decision.held].map((change) => [change.field, change.passedTheGate ?? (change.held ? 'held' : 'written')]);
+
+  it('writes a first line on a place a reader sees, named so, and asks nobody', () => {
+    const decision = decideSubjects({}, checked(line('commemorates', LINCOLN)), gated);
+    expect(decision.write.commemorates).toEqual({ value: line('commemorates', LINCOLN), sourceId: MONUMENTS });
+    expect(filed(decision)).toEqual([['subjects.commemorates', 'first-commemorates']]);
+    // Off the gate it is written as any line is.
+    expect(filed(decideSubjects({}, checked(line('commemorates', LINCOLN)), open))).toEqual([['subjects.commemorates', 'written']]);
+  });
+
+  it('holds a first line where the run checks none, and one a curator has refused', () => {
+    expect(filed(decideSubjects({}, { commemorates: line('commemorates', LINCOLN), depicts: null }, gated))).toEqual([['subjects.commemorates', 'held']]);
+    const refused = { ...gated, answer: { answer: 'refused' as const, value: line('named-after', LINCOLN), sinceWritten: false } };
+    expect(filed(decideSubjects({}, checked(line('commemorates', LINCOLN)), refused))).toEqual([['subjects.commemorates', 'held']]);
+    // Another line than the one refused is a new one.
+    expect(filed(decideSubjects({}, checked(line('commemorates', GARUDA)), refused))).toEqual([['subjects.commemorates', 'first-commemorates']]);
+    // They took the line off themselves: nobody is their answer.
+    const removed = { ...gated, answer: { answer: 'published' as const, value: null, sinceWritten: false } };
+    expect(filed(decideSubjects({}, checked(line('commemorates', LINCOLN)), removed))).toEqual([['subjects.commemorates', 'held']]);
+  });
+
+  it('holds a name the check was not asked about, on a first line and on one that replaces a dropped subject', () => {
+    const unasked = (next: Commemorates | null, dropped: string[] = []) => ({ commemorates: next, depicts: null, dropped });
+    expect(filed(decideSubjects({}, unasked(line('commemorates', LINCOLN)), gated))).toEqual([['subjects.commemorates', 'held']]);
+    const stored: HeldLines = { commemorates: held(line('named-after', SCULPTOR, LINCOLN)) };
+    expect(filed(decideSubjects(stored, unasked(line('lead', AUSTERLITZ), [SCULPTOR.item, LINCOLN.item]), gated))).toEqual([['subjects.commemorates', 'held']]);
+    // The line less what was dropped puts no new name on the card.
+    expect(filed(decideSubjects(stored, unasked(line('named-after', LINCOLN), [SCULPTOR.item]), gated))).toEqual([['subjects.commemorates', 'commemorates-checked']]);
+  });
+
+  it('takes off a line whose subject the check dropped, and writes what replaces it', () => {
+    const stored: HeldLines = { commemorates: held(line('named-after', SCULPTOR)) };
+    const off = decideSubjects(stored, checked(null, null, [SCULPTOR.item]), gated);
+    expect(off.write).toEqual({ commemorates: { value: null, sourceId: MONUMENTS } });
+    expect(filed(off)).toEqual([['subjects.commemorates', 'commemorates-checked']]);
+    const replaced = decideSubjects(stored, checked(line('lead', AUSTERLITZ), null, [SCULPTOR.item]), gated);
+    expect(replaced.write.commemorates?.value).toEqual(line('lead', AUSTERLITZ));
+  });
+
+  it('holds a change the check did not make', () => {
+    const stored: HeldLines = { commemorates: held(line('named-after', SCULPTOR, LINCOLN)) };
+    // Lincoln goes too, whom nothing dropped.
+    expect(filed(decideSubjects(stored, checked(null, null, [SCULPTOR.item]), gated))).toEqual([['subjects.commemorates', 'held']]);
+    // A subject gained and none lost is no correction.
+    expect(filed(decideSubjects(stored, checked(line('named-after', SCULPTOR, LINCOLN, GARUDA)), gated))).toEqual([['subjects.commemorates', 'held']]);
+  });
+
+  it('touches no line a curator wrote or confirmed', () => {
+    const stored: HeldLines = { commemorates: held(line('named-after', SCULPTOR)) };
+    const claimed = decideSubjects(stored, checked(null, null, [SCULPTOR.item]), { ...gated, claimed: ['subjects.commemorates'] });
+    expect([claimed.write, claimed.claimed.length]).toEqual([{}, 1]);
+    const confirmed = { ...gated, answer: { answer: 'published' as const, value: line('named-after', SCULPTOR), sinceWritten: true } };
+    const kept = decideSubjects(stored, checked(null, null, [SCULPTOR.item]), confirmed);
+    expect([kept.write, filed(kept)]).toEqual([{}, [['subjects.commemorates', 'held']]]);
+    // Written again since: the answer was about a line that is gone.
+    const earlier = { ...gated, answer: { ...confirmed.answer, sinceWritten: false } };
+    expect(filed(decideSubjects(stored, checked(null, null, [SCULPTOR.item]), earlier))).toEqual([['subjects.commemorates', 'commemorates-checked']]);
+  });
+
+  it('moves the subject it lost to what the work shows, in the same write', () => {
+    const stored: HeldLines = { commemorates: held(line('depicts', NAPOLEON)) };
+    const decision = decideSubjects(stored, checked(line('lead', AUSTERLITZ), shows('depicts', NAPOLEON), [NAPOLEON.item]), gated);
+    expect(decision.write.depicts).toEqual({ value: shows('depicts', NAPOLEON), sourceId: MONUMENTS });
+    expect(filed(decision)).toEqual([['subjects.commemorates', 'commemorates-checked'], ['subjects.depicts', 'commemorates-checked']]);
+  });
+
+  it('takes whom a first line names off what the work shows, and leaves any other change of that line as it stands', () => {
+    const stored: HeldLines = { depicts: held(shows('depicts', NAPOLEON, GARUDA)) };
+    const decision = decideSubjects(stored, checked(line('commemorates', NAPOLEON), shows('depicts', VISHNU)), gated);
+    // One subject on both lines is refused by the one-line index, so the write gives him up; Vishnu waits for the next run's question.
+    expect(decision.write.depicts?.value).toEqual(shows('depicts', GARUDA));
+    expect(filed(decision)).toEqual([['subjects.commemorates', 'first-commemorates'], ['subjects.depicts', 'first-commemorates']]);
+    // A claimed Depicts keeps him, and the first line leaves him out.
+    const claimed = decideSubjects(stored, checked(line('commemorates', NAPOLEON, LINCOLN), shows('depicts', VISHNU)), { ...gated, claimed: ['subjects.depicts'] });
+    expect(claimed.write).toEqual({ commemorates: { value: line('commemorates', LINCOLN), sourceId: MONUMENTS } });
+  });
+
+  it('takes a dropped subject off a line no later step could be read for, and leaves one it did not drop', () => {
+    const stored: HeldLines = { commemorates: held(line('named-after', SCULPTOR, LINCOLN)) };
+    const unread = { ...checked(null, shows('depicts', LINCOLN, GARUDA), [SCULPTOR.item]), unread: ['commemorates'] as const };
+    const decision = decideSubjects(stored, unread, gated);
+    expect(decision.write.commemorates?.value).toEqual(line('named-after', LINCOLN));
+    // Lincoln stands on the line that is kept, so he is not proposed as shown.
+    expect(decision.held.map((change) => change.new)).toEqual([shows('depicts', GARUDA)]);
+    expect(decideSubjects(stored, { ...unread, dropped: [GARUDA.item] }, gated).write).toEqual({});
+  });
+
+  it('files no earlier proposal again that names a subject the check dropped', () => {
+    const unread = { ...checked(null, null, [SCULPTOR.item]), unread: ['commemorates'] as const };
+    expect(decideSubjects({}, unread, gated, { commemorates: line('lead', SCULPTOR) }).held).toEqual([]);
+    expect(decideSubjects({}, unread, gated, { commemorates: line('lead', LINCOLN) }).held).toHaveLength(1);
+  });
+
+  it('leaves a famous person\'s marker to its own source', () => {
+    const marker = line('map-subject', { ...LINCOLN, readFrom: 'map-tag', statement: undefined });
+    expect(filed(decideSubjects({}, checked(marker), gated))).toEqual([['subjects.commemorates', 'held']]);
+    expect(filed(decideSubjects({ commemorates: held(marker, 14) }, checked(null, null, [LINCOLN.item]), gated))).toEqual([['subjects.commemorates', 'held']]);
+    // Unread by a run whose check dropped him from what its own steps named: the marker is another source's word.
+    expect(filed(decideSubjects({ commemorates: held(marker, 14) }, { ...checked(null, null, [LINCOLN.item]), unread: ['commemorates'] }, gated))).toEqual([]);
+  });
+});
+
 describe('a line no reader stands behind (ADR-0190)', () => {
   it('is read as nobody, and taken off through the gate', () => {
     const stored: HeldLines = { commemorates: held(line('commemorates', LINCOLN)) };

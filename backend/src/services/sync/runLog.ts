@@ -13,7 +13,7 @@ import { sentenceFor } from '../../api/readerFacingError.js';
 import { recordSyncChanges, type ChangeRecord } from './changeRecorder.js';
 import { CHANGESET_LOST_MARKER } from './syncLogMarkers.js';
 import type { SyncServiceConfig } from './syncContract.js';
-import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeHomesTally, LifeMarkersTally, TimeProposalTally } from './types.js';
+import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeHomesTally, LifeMarkersTally, LineCheckTally, TimeProposalTally } from './types.js';
 
 /**
  * Persist the per-object changeset, or leave a marker saying it was lost.
@@ -138,6 +138,7 @@ export function completionMessage(
     + timeProposalsSentence(progress.timeProposals, progress.dryRun)
     + lifeMarkersSentence(progress.lifeMarkers)
     + lifeHomesSentence(progress.lifeHomes)
+    + lineChecksSentence(progress.lineChecks)
     + (progress.alone ? '; run alone, from the pass\'s whole gather: the pass\'s other kinds did not run' : '')
     + keptGatherSentence(progress.keptGather)
     + unavailableModelSentence(progress.unavailableModel)
@@ -220,6 +221,22 @@ export function unavailableModelSentence(unavailable: SyncProgress['unavailableM
     : `Pick another model for "${unavailable.setting}" in AI Settings.`;
   return `. The provider no longer serves ${unavailable.model}, so ${unavailable.unread} ${left} left for the next run`
     + ` of ${unavailable.step}. ${another}`;
+}
+
+/**
+ * What the check of the run's *Commemorates* lines against their articles came
+ * to (#3365), for its closing line: nothing where it checked none.
+ */
+export function lineChecksSentence(tally: LineCheckTally | undefined): string {
+  if (!tally || (tally.checked === 0 && tally.unread === 0)) return '';
+  return `. Commemorates lines: ${tally.checked} checked against their articles, ${tally.dropped} had a name refused`
+    + (tally.unread ? `, ${tally.unread} left as they were, as ${whyUnread(tally)}` : '');
+}
+
+/** Why a run left lines unchecked. */
+function whyUnread({ limited, spent }: LineCheckTally): string {
+  if (limited) return `${limited === 'day' ? 'today' : 'this month'}'s AI spending limit was reached`;
+  return spent ? 'this run had asked the most questions one may, and the next asks about them' : 'Wikipedia or a model did not answer';
 }
 
 /**

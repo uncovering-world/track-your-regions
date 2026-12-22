@@ -63,6 +63,10 @@ vi.mock('./places/gone.js', () => ({ refuseNeverBuilt: vi.fn(async () => 0), wor
 const readingsOf = vi.hoisted(() => (entries: Array<[string, unknown]> = [], unread: string[] = []) =>
   Object.assign(new Map(entries), { unread: new Set(unread) }));
 const readCommemorates = vi.hoisted(() => vi.fn(async () => readingsOf()));
+// The two models' reader: none, as where a deployment has no keys.
+const leadDedicationReader = vi.hoisted(() => vi.fn(async (): Promise<unknown> => null));
+vi.mock('./places/leadDedication.js', async (importOriginal) => ({ ...(await importOriginal<object>()), leadDedicationReader, settleUnavailableMark: vi.fn(async () => {}) }));
+vi.mock('./curatorLines.js', () => ({ settledLines: vi.fn(async () => new Set(['Q82425'])) }));
 vi.mock('./places/commemorates.js', () => ({ readCommemorates, commemorationWiki: vi.fn(async () => ({})) }));
 // The museum tree joins the pool's classes (ADR-0171); the spec asks Wikidata nothing.
 vi.mock('./wikidataQueries.js', async (importOriginal) => ({ ...(await importOriginal<typeof import('./wikidataQueries.js')>()), fetchClassTree: vi.fn(async () => new Set<string>()) }));
@@ -158,6 +162,7 @@ vi.mock('./imageCredit.js', () => ({
 }));
 
 import { pool } from '../../db/index.js';
+import type { LineCheck } from './places/lineCheck.js';
 import { orchestrateSync } from './syncOrchestrator.js';
 import type { SyncServiceConfig, SyncRunContext } from './syncContract.js';
 import { upsertExperienceRecord } from './syncUtils.js';
@@ -501,6 +506,24 @@ describe('public art in the place pass', () => {
     const context: SyncRunContext = { dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null };
     await config.processItem(fetched.items[0], progress(), context);
     expect(mockedUpsert.mock.calls[0][0].subjects).toEqual({ commemorates: null, depicts: null, unread: ['commemorates'] });
+  });
+
+  it('sends what the check dropped of a line, and says on the run how many it checked (#3365)', async () => {
+    leadDedicationReader.mockResolvedValueOnce({ models: [], store: {} });
+    readCommemorates.mockImplementationOnce((async (...[, , , , check]: unknown[]) => {
+      const { settled, dropped, checked } = check as LineCheck;
+      expect([...settled]).toEqual(['Q82425']);
+      dropped.set('Q337179', new Set(['Q2861981']));
+      checked.add('Q337179');
+      return readingsOf();
+    }) as unknown as () => Promise<ReturnType<typeof readingsOf>>);
+    const config = await configOf();
+    const run = progress();
+    const fetched = await config.fetchItems(run, []);
+    expect(run.lineChecks).toEqual({ checked: 1, dropped: 1, unread: 0 });
+    const context: SyncRunContext = { dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null };
+    await config.processItem(fetched.items[0], run, context);
+    expect(mockedUpsert.mock.calls[0][0].subjects).toEqual({ commemorates: null, depicts: null, dropped: ['Q2861981'], checked: true });
   });
 
   it('writes the holy figure a religious work depicts beside whom it commemorates, never as it (#2404)', async () => {
