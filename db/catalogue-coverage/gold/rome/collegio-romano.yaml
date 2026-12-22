@@ -28,6 +28,8 @@ sources:
 unmodelled:
   - fact: "The Roman College was founded by Ignatius of Loyola on 18 February 1551 and taught in rented houses before its building on Piazza del Collegio Romano was built in 1582-1584"
     missing: "an institution's founding, apart from the construction of the building it is in"
+  - fact: "The east wing of the Collegio Romano is the seat of the Ministry of Culture, and the west wing holds the Liceo Visconti"
+    missing: "the use of a part of a place: a use speaks of the whole"
 notes: |
   The block in the rione Pigna between Piazza del Collegio Romano and Piazza Sant'Ignazio built for the Jesuits'
   Roman College under Gregory XIII: the first stone was laid on 11 January 1582, the rooms were ready in 1584 and

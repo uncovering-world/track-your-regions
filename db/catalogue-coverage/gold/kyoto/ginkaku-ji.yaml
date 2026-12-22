@@ -38,6 +38,8 @@ sources:
 unmodelled:
   - fact: "Ginkaku-ji's middle gate is dated only to the Kan'ei era (1624-1644)"
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "The fire of 1550 burned all the buildings of Ginkaku-ji's villa but the Silver Pavilion and the Tōgu-dō"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   A sub-temple of Shōkoku-ji outside its precinct (Rinzai, Shōkoku-ji school), the Ashikaga shogun Yoshimasa's
   retreat at the foot of the Higashiyama, begun in 1482. Its Kannon-den, the Silver Pavilion, had its pillars and

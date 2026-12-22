@@ -12,7 +12,7 @@ statements:
   use:
     - {value: historical park, from: "2018-03-24", source: https://ja.wikipedia.org/wiki/平城宮, note: "parts of the Heijō Palace Site Historical Park, a national park, opened on 24 March 2018"}
     - {value: imperial palace of Heijō-kyō, from: "0710", until: "0784", source: https://ja.wikipedia.org/wiki/平城宮, note: "the capital moved to Heijō-kyō in 710 and to Nagaoka-kyō in 784"}
-  ruined: {source: https://ja.wikipedia.org/wiki/平城宮, note: "abandoned after the capital moved and gradually turned into farmland, at a date no page gives"}
+  ruined: {source: https://ja.wikipedia.org/wiki/平城宮, note: "abandoned after the capital moved and gradually turned into farmland, at a date no page gives; the palace is remains but for the gates, the hall and the garden rebuilt on it"}
   construction:
     - {until: "1998", source: https://ja.wikipedia.org/wiki/平城宮, note: "the Suzaku Gate, the palace's main gate, rebuilt in wood on its site (朱雀門 1998年竣工)"}
     - {until: "2001", source: https://ja.wikipedia.org/wiki/平城宮, note: "the Imperial Household Ministry quarter and the East Palace Garden rebuilt (宮内省地区・東院庭園地区の復元（2001年）); the English page has the garden restored and opened in 1998"}

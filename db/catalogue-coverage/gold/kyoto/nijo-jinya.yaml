@@ -28,6 +28,8 @@ sources:
 unmodelled:
   - fact: "Nijō Jinya's main house was built after the great fire of 1788, towards the end of the 18th century"
     missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+  - fact: "The shop wing of Nijō Jinya was pulled down for the Taishō enthronement"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   One of the largest machiya of Kyoto, south of Nijō Castle: a merchant's house that also lodged daimyo, with
   plastered fireproof walls, a warriors' loft over the great room, hidden stairs and trap doors, which the tours

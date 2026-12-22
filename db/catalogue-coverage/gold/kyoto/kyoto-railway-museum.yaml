@@ -34,6 +34,8 @@ sources:
 unmodelled:
   - fact: "The Kyoto Railway Museum's exit building, closed for repairs from October 2026 to about January 2028, is the old station building of Nijō Station, used there until March 1996, then taken down and re-erected at the museum in 1997, first as its entrance"
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "The Kyoto Railway Museum's exit through the old Nijō Station building is shut from October 2026 to about January 2028, while the museum is open"
+    missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   JR West's railway museum in Umekōji Park, opened on 29 April 2016 by enlarging the Umekoji Steam
   Locomotive Museum (opened 10 October 1972) and taking in part of the collection of the Modern Transportation
