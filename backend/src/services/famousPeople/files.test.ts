@@ -8,17 +8,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { repoFile } from '../../testSupport/repoFile.js';
+import { listedPersonSchema as listed, peopleOf, personSchema as person, readFamousPeople } from './people.js';
 
 /** The day the lists were computed: a new computation moves it with the files. */
 const COMPUTED = '2026-12-22';
 /** Two years before `COMPUTED`: whoever died on that day or earlier waits no longer (ADR-0277 decision 3). */
 const WAITED_ENOUGH = `${Number(COMPUTED.slice(0, 4)) - 2}${COMPUTED.slice(4)}`;
 
-const person = z.strictObject({
-  wikidata: z.string().regex(/^Q[1-9]\d*$/),
-  name: z.string().min(1).refine(name => name === name.trim(), 'has spaces around it'),
-});
-const listed = person.extend({ list: z.enum(['world', 'local']) });
 const leftOutPerson = person.extend({ reason: z.enum(['crime', 'no-place-to-visit', 'honoured-nowhere']) });
 const waitingPerson = person.extend({
   died: z.iso.date().refine(died => died > WAITED_ENOUGH && died <= COMPUTED, 'is not within the two years before the lists were computed'),
@@ -69,5 +65,21 @@ describe('the lists of famous people', () => {
   it('keeps out of the world list whoever still waits two years after their death', () => {
     const world = items(people().filter(line => line.list === 'world'));
     expect(rawLines('waiting').map(line => waitingPerson.parse(line)).filter(line => world.has(line.wikidata))).toEqual([]);
+  });
+});
+
+describe('the reader a run takes the people by', () => {
+  it('answers everyone listed, by their item', () => {
+    expect(readFamousPeople().size).toBe(people().length);
+    expect(readFamousPeople().get('Q23')).toEqual({ wikidata: 'Q23', name: 'George Washington', list: 'world' });
+  });
+
+  it('refuses a file with a wrong line, naming each', () => {
+    const text = ['{"wikidata":"Q23","name":"George Washington","list":"world"}', '{"wikidata":"23","name":"","list":"world"}', 'Q937'].join('\n');
+    expect(() => peopleOf(text)).toThrow(/people\.jsonl is not in its form: line 2: wikidata .*name .*\| line 3: is not JSON/);
+  });
+
+  it('refuses an empty file', () => {
+    expect(() => peopleOf('')).toThrow(/line 1: is not JSON/);
   });
 });
