@@ -18,16 +18,14 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import { useAuth } from '../../hooks/useAuth';
-import { LoginDialog } from './LoginDialog';
-import { RegisterDialog } from './RegisterDialog';
+import { SignInDialogs, type SignInDialog } from './SignInDialogs';
 import { displayNameOf } from '../../utils/displayName';
 
 export function UserMenu() {
   const { user, isAuthenticated, isAdmin, isLoading, logout } = useAuth();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const [loginOpen, setLoginOpen] = useState(false);
-  const [registerOpen, setRegisterOpen] = useState(false);
+  const [signInDialog, setSignInDialog] = useState<SignInDialog | null>(null);
 
   const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -59,29 +57,13 @@ export function UserMenu() {
       <>
         <Button
           color="inherit"
-          onClick={() => setLoginOpen(true)}
+          onClick={() => setSignInDialog('login')}
           startIcon={<PersonIcon />}
         >
           Sign In
         </Button>
 
-        <LoginDialog
-          open={loginOpen}
-          onClose={() => setLoginOpen(false)}
-          onSwitchToRegister={() => {
-            setLoginOpen(false);
-            setRegisterOpen(true);
-          }}
-        />
-
-        <RegisterDialog
-          open={registerOpen}
-          onClose={() => setRegisterOpen(false)}
-          onSwitchToLogin={() => {
-            setRegisterOpen(false);
-            setLoginOpen(true);
-          }}
-        />
+        <SignInDialogs showing={signInDialog} onShow={setSignInDialog} />
       </>
     );
   }

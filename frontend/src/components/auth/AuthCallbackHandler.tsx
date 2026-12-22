@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { Box, CircularProgress, Typography, Alert } from '@mui/material';
-import { AuthError, exchangeAuthCode } from '../../api/auth';
+import { exchangeAuthCode, type DeletionPending } from '../../api/auth';
+import { SignInDialogs, type SignInDialog } from './SignInDialogs';
 
 /**
  * Handles OAuth callback by exchanging the authorization code for tokens.
  * The code exchange sets the refresh token as an httpOnly cookie and returns
  * the access token. Then AuthProvider's handleOAuthResult updates React state.
+ * An account that waits to be erased answers no session: the sign-in dialog
+ * opens on that (#1176), and closing it leads home.
  *
  * Uses a ref guard to prevent StrictMode's double-effect from consuming the
  * one-time auth code twice (second attempt would 401 and flash an error).
@@ -14,6 +17,8 @@ import { AuthError, exchangeAuthCode } from '../../api/auth';
 export function AuthCallbackHandler() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const [waiting, setWaiting] = useState<DeletionPending | null>(null);
+  const [signInDialog, setSignInDialog] = useState<SignInDialog>('login');
   const [error, setError] = useState<string | null>(null);
   const exchangeStarted = useRef(false);
 
@@ -38,7 +43,11 @@ export function AuthCallbackHandler() {
 
       try {
         // Exchange the one-time code for tokens (sets refresh cookie)
-        const { accessToken } = await exchangeAuthCode(code);
+        const answer = await exchangeAuthCode(code);
+        if ('deletionToken' in answer) {
+          setWaiting(answer);
+          return;
+        }
 
         // After the await, AuthProvider's effects have fired and
         // window.handleOAuthResult is available to update React state
@@ -47,7 +56,7 @@ export function AuthCallbackHandler() {
         ).handleOAuthResult;
 
         if (handleOAuthResult) {
-          const success = await handleOAuthResult(accessToken);
+          const success = await handleOAuthResult(answer.accessToken);
           if (success) {
             navigate('/', { replace: true });
             return;
@@ -57,11 +66,6 @@ export function AuthCallbackHandler() {
         // Fallback: cookie is set, reload to let AuthProvider pick up session
         window.location.replace('/');
       } catch (err) {
-        // Trying again gives the same answer, so the person reads what it is (#1176).
-        if (err instanceof AuthError && err.code === 'ACCOUNT_DELETION_PENDING') {
-          setError(err.message);
-          return;
-        }
         console.error('Auth callback error:', err);
         setError('Authentication failed. Please try again.');
       }
@@ -69,6 +73,15 @@ export function AuthCallbackHandler() {
 
     handleCallback();
   }, [searchParams, navigate]);
+
+  if (waiting) {
+    return (
+      <SignInDialogs
+        showing={signInDialog} waiting={waiting}
+        onShow={(dialog) => { if (dialog) setSignInDialog(dialog); else navigate('/', { replace: true }); }}
+      />
+    );
+  }
 
   if (error) {
     return (
