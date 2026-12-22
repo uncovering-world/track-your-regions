@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taylor-square
+ids: {wikidata: Q7690134}
+statements:
+  name: Taylor Square
+  alias: ["Gilligan's Island"]
+  shape: area
+  location: {value: {lat: -33.88093, lon: 151.21664}, source: "https://www.openstreetmap.org/relation/19387054", note: "inside OpenStreetMap's outline of the square; Wikidata's point lies 3 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: darlinghurst, source: "https://en.wikipedia.org/wiki/Taylor_Square", note: "on its border"}
+    - {value: surry-hills, source: "https://en.wikipedia.org/wiki/Taylor_Square", note: "on its border"}
+  construction: {until: "2003", source: "https://en.wikipedia.org/wiki/Taylor_Square", note: "a fountain let into the pavement, lamps and a terrace of grass, for over five million dollars"}
+  stood: true
+  access: {value: open, source: judgement, note: "a square, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taylor_Square"
+  picture: "Taylor Square, Sydney.jpg"
+  outline: {osm: relation/19387054}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Taylor_Square"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/darlinghurst/events/oxford-street-market"
+  - "https://www.openstreetmap.org/relation/19387054"
+notes: |
+  The square where Oxford Street meets Bourke, Flinders and Forbes Streets, a centre of the city's gay nightlife, with a rainbow flag of 2014 and a rainbow crossing of 2019. The sandstone Darlinghurst Courthouse stands on it, and two parts of the Qtopia museum are at its northern end, one of them in an old underground toilet.
+  It was named after Sir Allen Taylor, the mayor who had Oxford Street widened. A market is held on it every Saturday.

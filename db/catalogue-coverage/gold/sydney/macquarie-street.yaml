@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: macquarie-street
+ids: {wikidata: Q6725008}
+statements:
+  name: Macquarie Street
+  shape: line
+  location: {value: {lat: -33.86521, lon: 151.2126}, source: "https://www.wikidata.org/wiki/Q6725008"}
+  placed_in: Australia > New South Wales > Sydney
+  length_km: {value: 1.2, source: "https://en.wikipedia.org/wiki/Macquarie_Street,_Sydney"}
+  stood: {from: "1810", source: "https://en.wikipedia.org/wiki/Macquarie_Street,_Sydney", note: "laid out by Governor Macquarie"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Macquarie_Street,_Sydney"
+  picture: "AUS Sydney, Central Business District, Macquarie Street 018.jpg"
+  line: [{osm: way/3188073}, {osm: way/151559215}, {osm: way/333018551}, {osm: way/333018552}, {osm: way/398295483}, {osm: way/416645424}, {osm: way/435287619}, {osm: way/702236995}, {osm: way/702236996}, {osm: way/702236997}, {osm: way/702236998}, {osm: way/702236999}, {osm: way/753455241}, {osm: way/785914649}, {osm: way/785917939}, {osm: way/785918400}, {osm: way/1186153499}, {osm: way/1186153500}, {osm: way/1211718077}, {osm: way/1431437175}, {osm: way/1431437176}, {osm: way/1539010768}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Macquarie_Street,_Sydney"
+notes: |
+  The street of government, from Hyde Park to the Opera House, laid out by Governor Lachlan Macquarie as a ceremonial
+  way with the town on one side and the green of the Domain on the other. Its northern end was a path through the
+  governor's Domain, widened later; the land beside it was sold in the 1840s and 1850s. Along the street are Hyde Park
+  Barracks, St James' Church, the Mint, Parliament House, Sydney Hospital and the State Library. The Mint and the
+  front of Parliament House are what is left of the Rum Hospital, whose builders were paid in part with the sole right
+  to import rum. From the late 19th century it was also the street of doctors.

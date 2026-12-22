@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yck-laneways
+statements:
+  name: YCK Laneways
+  shape: area
+  location: {value: {lat: -33.871887, lon: 151.205201}, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/yck-laneways", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  use: {value: district of small bars, from: "2021-04", source: "https://concreteplayground.com/sydney/arts-entertainment/yck-is-the-new-cbd-dining-and-cultural-precinct-thats-launching-with-a-six-week-block-party", note: "since the owners of its bars joined under the name; the bars had come over the ten years before"}
+  access: {value: open, source: judgement, note: "streets, open at any time; the bars in their hours"}
+  visible: something
+  website: {value: "https://www.ycklaneways.com.au/", source: "https://www.neonmarketplace.nsw.gov.au/district/yck-laneways"}
+  picture: "Clarence Street Sydney - Flickr - Simon sees.jpg"
+kinds:
+  squares-and-streets: {type: street}
+  neighbourhoods: {}
+sources:
+  - "https://concreteplayground.com/sydney/arts-entertainment/yck-is-the-new-cbd-dining-and-cultural-precinct-thats-launching-with-a-six-week-block-party"
+  - "https://www.neonmarketplace.nsw.gov.au/district/yck-laneways"
+  - "https://www.nsw.gov.au/business-and-economy/office-of-24-hour-economy-commissioner/purple-flag/yck-laneways"
+  - "https://concreteplayground.com/sydney/feature/yck-laneways"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/yck-laneways"
+notes: |
+  The lanes off York, Clarence and Kent Streets, from Jamison Street to Druitt Street, where the city's small bars have gathered in old industrial buildings; Baxters Inn is among them. In February 2023 it became Australia's first district with a Purple Flag, given for a safe and lively night.
+  Wynyard and Town Hall stations are close by.

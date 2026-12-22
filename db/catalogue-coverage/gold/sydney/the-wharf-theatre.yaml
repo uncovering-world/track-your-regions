@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-wharf-theatre
+ids: {wikidata: Q7774368}
+statements:
+  name: The Wharf Theatre
+  alias: [Wharf Theatres, "Pier 4/5", "Wharf 4/5"]
+  shape: point
+  location: {lat: -33.855087, lon: 151.205757}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: walsh-bay, source: "https://en.wikipedia.org/wiki/Wharf_Theatre"}
+  construction:
+    - {from: "2018-06", until: "2021-02", source: "https://en.wikipedia.org/wiki/Wharf_Theatre", note: "the theatres and workshops within the wharf built anew; the month of the start is the company's page's"}
+    - {from: "1983", until: "1984-12-13", source: "https://www.sydneytheatre.com.au/about/company-history", note: "the empty wharf turned into theatres, from the government's grant of 12 September 1983 to the handing over; the article has the opening in November 1984"}
+    - {until: "1919", source: "https://en.wikipedia.org/wiki/Wharf_Theatre", note: "the wharf"}
+  maker:
+    - {value: Vivian Fraser, role: architect, source: "https://www.sydneytheatre.com.au/about/company-history", note: "the theatres of 1984"}
+    - {value: J. W. Thomson, role: architect, source: "https://www.sydneytheatre.com.au/about/company-history", note: "the government's architect, with Fraser"}
+    - {value: H. D. Walsh, role: builder, source: "https://en.wikipedia.org/wiki/Wharf_Theatre", note: "the wharf; the article says that he completed it"}
+    - {value: Hassell, role: architect, source: "https://en.wikipedia.org/wiki/Wharf_Theatre", note: "the works ended in 2021"}
+  use:
+    - {value: theatre, from: "1984-12-13", source: "https://www.sydneytheatre.com.au/about/company-history", note: "the home of the Sydney Theatre Company; the first play opened on 17 January 1985"}
+    - {value: cargo wharf, from: "1919", until: "", source: "https://en.wikipedia.org/wiki/Wharf_Theatre", note: "it stood derelict when the company found it in 1979"}
+  closure: {from: "2018-06", until: "2021-02", source: "https://en.wikipedia.org/wiki/Wharf_Theatre", note: "for the works; the month of the start is the company's page's"}
+  stood: {from: "1919", source: "https://en.wikipedia.org/wiki/Wharf_Theatre"}
+  access: {value: open, source: "https://www.sydneytheatre.com.au/whats-on/2027-season", note: "by ticket, on show days; plays of the 2027 season are on in Wharf 1 from 5 February (page of December 2026)"}
+  visible: something
+  address: "Wharf 4/5, 15 Hickson Road, Walsh Bay NSW 2000"
+  website: https://www.sydneytheatre.com.au/your-visit/the-wharf-theatres
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wharf_Theatre"
+  picture: "The Wharf Theatre at The Rocks.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wharf_Theatre"
+  - "https://www.sydneytheatre.com.au/about/company-history"
+  - "https://www.sydneytheatre.com.au/whats-on/2027-season"
+  - "https://www.sydneytheatre.com.au/your-visit/the-wharf-theatres"
+  - "https://www.infrastructure.nsw.gov.au/projects-nsw/completed/walsh-bay-arts-precinct/"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/sydney-theatre-company"
+unmodelled:
+  - fact: "The Sydney Theatre Company was formed in December 1978 and played in rented houses and at the Opera House before the Wharf Theatre became its home in 1984"
+    missing: "an institution's founding and its earlier house, apart from the building it is in"
+  - fact: "The wharf of The Wharf Theatre is a part of the Walsh Bay Wharves Precinct in Sydney, which was put on the New South Wales State Heritage Register on 2 April 1999, number 559"
+    missing: "a state's listing of a wharf precinct and its year"
+notes: |
+  Two theatres at the far end of a timber wharf over the harbour, reached by a wooden walkway of 200 metres lined with posters of old plays, with a bar that looks at the Harbour Bridge and Luna Park. Vivian Fraser won the argument for putting the stage at the water's end, not at the street.
+  Wharf 1 has 339 seats and Wharf 2 has 205 by the article's text, 330 and 200 by its infobox. The conversion won the Sulman Medal in 1985. The company also plays at the Roslyn Packer Theatre across the road and in the Drama Theatre of the Opera House.

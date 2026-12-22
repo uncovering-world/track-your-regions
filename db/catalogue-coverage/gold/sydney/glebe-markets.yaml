@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: glebe-markets
+statements:
+  name: Glebe Markets
+  shape: area
+  location: {value: {lat: -33.883398, lon: 151.190991}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/events/glebe-markets", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: glebe, source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/events/glebe-markets"}
+  season_rule: {value: "On Saturdays", source: "https://glebemarkets.com.au/"}
+  use: {value: market, source: "https://glebemarkets.com.au/"}
+  stood: true
+  access: {value: open, source: "https://glebemarkets.com.au/", note: "Saturdays 10:00 to 16:00; no dogs, as it is a school's ground. Read in December 2026"}
+  visible: something
+  address: "Glebe Public School, Glebe Point Road, Glebe NSW 2037"
+  website: https://glebemarkets.com.au/
+  picture: "Glebe Markets.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/events/glebe-markets"
+  - "https://glebemarkets.com.au/"
+  - "https://glebemarkets.com.au/faq"
+  - "https://www.sydney.com/articles/top-weekend-markets"
+notes: |
+  A Saturday market of some 200 stalls in the yard of a school on Glebe Point Road: old clothes and second-hand things, young designers, jewellery and crafts, with food and live music. The tourist office says that it has gone on for over 30 years.

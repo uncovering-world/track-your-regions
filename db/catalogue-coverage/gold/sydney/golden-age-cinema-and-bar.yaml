@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: golden-age-cinema-and-bar
+statements:
+  name: Golden Age Cinema and Bar
+  alias: Golden Age Cinema
+  shape: point
+  location: {value: {lat: -33.879361, lon: 151.211057}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/attractions/golden-age-cinema-and-bar", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: surry-hills, source: "https://concreteplayground.com/sydney/bars/golden-age-cinema-and-bar"}
+  construction:
+    - {until: "2013", source: "https://thedesignfiles.net/2013/10/paramount-house-golden-age-cinema-bar", note: "the old house restored and the cinema put in"}
+    - {until: "1940", source: "https://thedesignfiles.net/2013/10/paramount-house-golden-age-cinema-bar"}
+  maker: {value: Fox Johnston, role: architect, source: "https://thedesignfiles.net/2013/10/paramount-house-golden-age-cinema-bar", note: "the restoration"}
+  use:
+    - {value: cinema and bar, from: "2013", source: "https://thedesignfiles.net/2013/10/paramount-house-golden-age-cinema-bar", note: "called newly opened in October of that year"}
+    - {value: "head office and distribution centre of Paramount Pictures, with a screening room", from: "1940", until: "196X", source: "https://thedesignfiles.net/2013/10/paramount-house-golden-age-cinema-bar"}
+  stood: {from: "1940", source: "https://thedesignfiles.net/2013/10/paramount-house-golden-age-cinema-bar"}
+  access: {value: open, source: "https://concreteplayground.com/sydney/bars/golden-age-cinema-and-bar", note: "Wednesdays to Fridays 17:30 to 23:30, Saturdays and Sundays from 14:00; films by ticket (page of September 2026)"}
+  visible: something
+  address: "80 Commonwealth Street, Surry Hills NSW 2010"
+  website: {value: "https://www.ourgoldenage.com.au/", source: "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/attractions/golden-age-cinema-and-bar"}
+  picture: {rule: "The screening room of the Golden Age in the basement of Paramount House", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/173172999}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://concreteplayground.com/sydney/bars/golden-age-cinema-and-bar"
+  - "https://thedesignfiles.net/2013/10/paramount-house-golden-age-cinema-bar"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/attractions/golden-age-cinema-and-bar"
+unmodelled:
+  - fact: "Paramount House in Sydney's Surry Hills, where the Golden Age Cinema is, is listed as heritage"
+    missing: "a council's, a trust's or an institute's listing of a building, and its year"
+notes: |
+  A small cinema and a bar in the basement of the Art Deco house from which Paramount Pictures sent out its films, whose screening room was there too. It plays old and new films, and on Saturday nights there is free live music in the bar.
+  The tourist office calls it Sydney's only underground film theatre.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blak-markets
+statements:
+  name: Blak Markets
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: judgement, note: "it moves about the city"}
+  held_at:
+    - {value: bare-island, source: "https://www.blakmarkets.com.au/about-us", note: "four times a year, by its own page"}
+    - {value: the-rocks, source: "https://www.blakmarkets.com.au/about-us", note: "on the lawn of Tallawoladah, four times a year"}
+    - {value: hazelhurst-arts-centre, source: "https://www.blakmarkets.com.au/event", note: "the next one, on 16 January 2027"}
+  season_rule: {value: "On set days of the year, about eight", source: "https://www.blakmarkets.com.au/about-us"}
+  access: {value: open, source: "https://www.blakmarkets.com.au/event", note: "free; the next one on Saturday 16 January 2027, 11:00 to 16:00, at Hazelhurst in Gymea (page of December 2026)"}
+  website: https://www.blakmarkets.com.au/
+  picture: {rule: "A stall of Aboriginal art at the Blak Markets", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.blakmarkets.com.au/about-us"
+  - "https://www.blakmarkets.com.au/event"
+  - "https://www.blakmarkets.com.au/"
+  - "https://www.therocks.com/editorials/8-reasons-to-visit-the-blak-markets-in-the-rocks"
+notes: |
+  A market where Aboriginal artists and small firms sell their own art, jewellery, clothes, skin care and food made with bush plants. All the profit goes back to the community. It opens with a smoking ceremony, song and dance.
+  It is run by First Hand Solutions, an Aboriginal corporation. It has no fixed house, so look up the next date and place before going.

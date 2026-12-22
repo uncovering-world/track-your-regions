@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: state-theatre
+ids: {wikidata: Q7603582}
+statements:
+  name: State Theatre
+  shape: point
+  location: {lat: -33.87096, lon: 151.20739}
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1927", until: "1929-06-07", source: "https://en.wikipedia.org/wiki/State_Theatre_(Sydney)", note: "from the start of the works to the opening; the article's infobox begins in 1926, when the site was bought"}
+  maker:
+    - {value: Henry Eli White, role: architect, source: "https://en.wikipedia.org/wiki/State_Theatre_(Sydney)"}
+    - {value: John Eberson, role: architect, source: "https://en.wikipedia.org/wiki/State_Theatre_(Sydney)", note: "the first ideas of the design"}
+    - {value: John Grant and Sons, role: builder, source: "https://en.wikipedia.org/wiki/State_Theatre_(Sydney)"}
+  use: {value: "cinema, theatre and concert hall", from: "1929-06-07", source: "https://en.wikipedia.org/wiki/State_Theatre_(Sydney)", note: "films with a stage show at first; since the 1980s mostly live"}
+  stood: {from: "1929-06-07", source: "https://en.wikipedia.org/wiki/State_Theatre_(Sydney)"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/state-theatre", note: "by ticket, on show days and on guided tours; the main house of the film festival of June 2026, by the festival's page"}
+  visible: something
+  address: "49 Market Street, Sydney NSW 2000"
+  website: {value: "https://www.statetheatre.com.au/", source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/state-theatre"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/State_Theatre_(Sydney)"
+  picture: "State thearte front2.JPG"
+  outline: {osm: way/387743064}
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/State_Theatre_(Sydney)"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/state-theatre"
+  - "https://www.sff.org.au/about/our-organisation/"
+unmodelled:
+  - fact: "The State Theatre in Sydney, with the State Building and its Wurlitzer organ, was put on the New South Wales State Heritage Register on 2 April 1999, number 446"
+    missing: "a state's listing of a building and its year"
+notes: |
+  A picture palace of 1929 with 2,034 seats, where one goes from a Gothic lobby through a domed stair hall to a
+  Baroque auditorium. Its Koh-i-Noor chandelier weighs over four tonnes and is called the second largest in the world.
+  The Sydney Film Festival has been held here every June since 1974. It was restored in 1980 and again in the early
+  1990s. A newsreel theatre, the first in Australia, was opened in its basement in 1932. The floors above were a tower
+  of 150 shops and are offices now. It was the scene of one of the city's battles over old buildings in the early
+  1970s. The article's point is 30 metres off the item's, which is stated.

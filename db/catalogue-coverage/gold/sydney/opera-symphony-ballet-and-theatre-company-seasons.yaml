@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: opera-symphony-ballet-and-theatre-company-seasons
+statements:
+  name: "The seasons of the opera, the symphony, the ballet and the theatre company"
+  alias: [Opera Australia, Sydney Symphony Orchestra, Australian Ballet, Sydney Theatre Company]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: judgement, note: "the houses'"}
+  held_at:
+    - {value: sydney-opera-house, from: "1973", source: "https://en.wikipedia.org/wiki/Sydney_Symphony_Orchestra", note: "the home of the symphony since then; the opera, the ballet and the theatre company play in it too"}
+    - {value: the-wharf-theatre, from: "1985-01-17", source: "https://www.sydneytheatre.com.au/about/company-history", note: "the theatre company"}
+    - {value: sydney-town-hall, until: "1973", source: "https://en.wikipedia.org/wiki/Sydney_Symphony_Orchestra", note: "the symphony, until the Opera House was opened"}
+  access: {value: open, source: "https://www.sydneytheatre.com.au/whats-on/2027-season", note: "by ticket; the seasons of 2027 of all four are on sale (pages of December 2026)"}
+  website: https://www.sydneysymphony.com/
+  picture: "Opera Australia's Pirates of Penzance.jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Symphony_Orchestra"
+  - "https://www.sydneytheatre.com.au/about/company-history"
+  - "https://www.sydneytheatre.com.au/whats-on/2027-season"
+  - "https://en.wikipedia.org/wiki/Opera_Australia"
+  - "https://en.wikipedia.org/wiki/The_Australian_Ballet"
+  - "https://en.wikipedia.org/wiki/Sydney_Theatre_Company"
+  - "https://opera.org.au/events/season-2027/sydney-season-2027/"
+  - "https://www.sydneysymphony.com/about-us/who-we-are"
+  - "https://www.sydneysymphony.com/concert-tickets/welcome-to-the-season"
+  - "https://australianballet.com.au/season-packages/sydney"
+unmodelled:
+  - fact: "The companies whose seasons fill Sydney's stages were formed apart from the houses they play in: the symphony in 1932, the opera in 1956, the ballet in 1962 and the theatre company in 1978"
+    missing: "an institution's founding and its earlier house, apart from the building it is in"
+notes: |
+  Sydney's four large companies. The Sydney Symphony gives up to 150 concerts a year under Simone Young, the first woman to be its chief conductor. Opera Australia plays at the Opera House for about eight months of the year and is in Melbourne for the rest. The Australian Ballet lives in Melbourne and comes for seasons. The Sydney Theatre Company plays at its own Wharf, at the Roslyn Packer Theatre across the road and in the Opera House's Drama Theatre.
+  The picture shows Opera Australia in The Pirates of Penzance.

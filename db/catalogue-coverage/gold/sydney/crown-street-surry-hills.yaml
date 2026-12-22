@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: crown-street-surry-hills
+ids: {wikidata: Q5189466}
+statements:
+  name: Crown Street
+  shape: line
+  location: {value: {lat: -33.8836, lon: 151.214}, source: "https://www.wikidata.org/wiki/Q5189466"}
+  placed_in: Australia > New South Wales > Sydney
+  length_km: {value: 2.3, source: "https://en.wikipedia.org/wiki/Crown_Street,_Sydney", note: "2.4 by the article's infobox"}
+  stood: true
+  within:
+    - {value: woolloomooloo, source: "https://en.wikipedia.org/wiki/Crown_Street,_Sydney", note: "where it begins"}
+    - {value: darlinghurst, source: "https://en.wikipedia.org/wiki/Crown_Street,_Sydney"}
+    - {value: surry-hills, source: "https://en.wikipedia.org/wiki/Crown_Street,_Sydney"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Crown_Street,_Sydney"
+  picture: "Sydney Crown Street.jpg"
+  line: [{osm: way/71883602}, {osm: way/97039304}, {osm: way/97336307}, {osm: way/97336308}, {osm: way/183759870}, {osm: way/224563990}, {osm: way/244268597}, {osm: way/252129992}, {osm: way/270298785}, {osm: way/271093094}, {osm: way/271093110}, {osm: way/271093114}, {osm: way/384808427}, {osm: way/408755124}, {osm: way/408755125}, {osm: way/912227889}, {osm: way/912229853}, {osm: way/930479076}, {osm: way/1002466990}, {osm: way/1008276429}, {osm: way/1008276430}, {osm: way/1008276436}, {osm: way/1008276437}, {osm: way/1008276438}, {osm: way/1008276439}, {osm: way/1008276440}, {osm: way/1008276441}, {osm: way/1008276442}, {osm: way/1008276443}, {osm: way/1008276444}, {osm: way/1008276445}, {osm: way/1008276446}, {osm: way/1008276447}, {osm: way/1008276448}, {osm: way/1008276452}, {osm: way/1008276453}, {osm: way/1008276454}, {osm: way/1008276455}, {osm: way/1082315167}, {osm: way/1545600890}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Crown_Street,_Sydney"
+  - "https://www.sydney.com/articles/the-tastiest-eat-streets-in-sydney"
+  - "https://www.sydney.com/articles/best-shopping-streets-in-sydney"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills"
+notes: |
+  The street of restaurants, bars and small shops of Surry Hills. It begins in Woolloomooloo and crosses East Sydney and Darlinghurst first; visitors come above all for its southern part, which ends at Cleveland Street.
+  Trams ran down it from Oxford Street until the late 1950s. The picture shows the street in East Sydney.

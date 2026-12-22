@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: martin-place
+ids: {wikidata: Q761633}
+statements:
+  name: Martin Place
+  alias: [Moore Street]
+  shape: line
+  location: {value: {lat: -33.86769, lon: 151.20982}, source: "https://www.wikidata.org/wiki/Q761633"}
+  placed_in: Australia > New South Wales > Sydney
+  length_km: {value: 0.473, source: "https://en.wikipedia.org/wiki/Martin_Place"}
+  construction:
+    - {from: "1971", until: "1979-05-07", source: "https://en.wikipedia.org/wiki/Martin_Place", note: "closed to cars in stages, the first opened on 10 September 1971"}
+    - {until: "1935", source: "https://en.wikipedia.org/wiki/Martin_Place", note: "carried on east to Macquarie Street"}
+    - {from: "1890", until: "1892", source: "https://en.wikipedia.org/wiki/Martin_Place", note: "a lane beside the General Post Office widened into a street"}
+  stood: {from: "1892", source: "https://en.wikipedia.org/wiki/Martin_Place", note: "the part between George and Pitt Streets; Moore Street, now its next part, was older"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Martin_Place"
+  picture: "Martin Place, Feb 2023.jpg"
+  line: [{osm: way/3188360}, {osm: way/252133054}, {osm: way/524527022}, {osm: way/1218920587}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Martin_Place"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/events/martin-place-christmas-markets-0"
+unmodelled:
+  - fact: "Several buildings on Sydney's Martin Place, among them the General Post Office, Challis House and the Reserve Bank, are listed as heritage"
+    missing: "a state's listing of a building and its year"
+notes: |
+  The civic heart of the city, a street without cars from George Street to Macquarie Street, between the old Post Office and the great banks. The Cenotaph of 1927 stands in it, and a fountain and a small amphitheatre. In November and December it has Sydney's largest Christmas tree, and in 2026 a Christmas market on 23 and 24 December.
+  It was named after Sir James Martin, three times premier; Moore Street took the name too in 1921. Trains and the metro stop beneath it.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-fish-market
+ids: {wikidata: Q139327973}
+statements:
+  name: Sydney Fish Market
+  alias: [Sydney Fish Markets, New Sydney Fish Market]
+  shape: area
+  location: {value: {lat: -33.87472, lon: 151.19046}, source: "https://www.openstreetmap.org/way/1361888445", note: "inside OpenStreetMap's outline of the new market; Wikidata's point lies 160 m off, at the old one"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: glebe, source: "https://en.wikipedia.org/wiki/Sydney_Fish_Market"}
+  construction: {until: "2026-01-19", source: "https://www.infrastructure.nsw.gov.au/projects-nsw/completed/new-sydney-fish-market/", note: "the plans were passed in June 2020, by the article"}
+  maker:
+    - {value: 3XN, role: architect, source: "https://www.infrastructure.nsw.gov.au/projects-nsw/completed/new-sydney-fish-market/", note: "with its studio GXN"}
+    - {value: BVN, role: architect, source: "https://www.infrastructure.nsw.gov.au/projects-nsw/completed/new-sydney-fish-market/"}
+    - {value: Aspect Studios, role: designer, source: "https://www.sydneyfishmarket.com.au/new-sydney-fish-market/", note: "the open spaces"}
+    - {value: Multiplex, role: builder, source: "https://www.infrastructure.nsw.gov.au/projects-nsw/completed/new-sydney-fish-market/"}
+  use: {value: fish market, from: "2026-01-19", source: "https://www.infrastructure.nsw.gov.au/projects-nsw/completed/new-sydney-fish-market/"}
+  stood: {from: "2026-01-19", source: "https://www.infrastructure.nsw.gov.au/projects-nsw/completed/new-sydney-fish-market/"}
+  access: {value: open, source: "https://www.sydneyfishmarket.com.au/", note: "daily 7:00 to 22:00, each shop in its own hours, shut on Christmas Day; the fishmongers without a break from 5:00 on 23 December to 17:00 on 24 December (page of November 2026)"}
+  visible: something
+  address: "1 Bridge Road, Glebe NSW 2037"
+  website: https://www.sydneyfishmarket.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Fish_Market"
+  picture: "SydneyFishMarket2026.jpg"
+  outline: {osm: way/1361888445}
+kinds:
+  markets: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Fish_Market"
+  - "https://www.infrastructure.nsw.gov.au/projects-nsw/completed/new-sydney-fish-market/"
+  - "https://www.sydneyfishmarket.com.au/new-sydney-fish-market/"
+  - "https://www.sydneyfishmarket.com.au/"
+  - "https://www.sydneyfishmarket.com.au/about-us/"
+  - "https://www.sydneyfishmarket.com.au/plan-your-visit/"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/attractions/sydney-fish-market"
+  - "https://www.openstreetmap.org/way/1361888445"
+unmodelled:
+  - fact: "Sydney's fish market was at Woolloomooloo from 1871, at Haymarket from 1911 and at Blackwattle Bay in Pyrmont from 1966 until it moved to its new house at Glebe on 19 January 2026"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  The fish market of the city, since January 2026 in a new house over the water of Blackwattle Bay with a roof shaped like a wave, 200 metres long. The boats and the auction are still at work in it, and visitors look down on both from above; round them are fishmongers, food shops and restaurants. The article calls it the third largest fish market in the world.
+  Old guides send visitors to the former market at Pyrmont, next to it, where homes are to be built. The light rail stops at Wentworth Park, 400 metres away.

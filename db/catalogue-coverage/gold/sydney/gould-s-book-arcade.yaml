@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gould-s-book-arcade
+statements:
+  name: Gould's Book Arcade
+  alias: [Goulds Books, Gould's Books]
+  shape: point
+  location: {value: {lat: -33.9029, lon: 151.1796}, source: "https://en.wikivoyage.org/wiki/Sydney's_Inner_West", note: "the guide's point"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: newtown, source: "https://gouldsbooks.com/"}
+  use: {value: bookshop, from: "2018", source: "https://gouldsbooks.com/", note: "at this address"}
+  stood: true
+  access: {value: open, source: "https://gouldsbooks.com/", note: "10:30 to 19:00, shut on Tuesdays; until 16:00 on 24 December, shut on 25 December (page of December 2026)"}
+  visible: something
+  address: "536 King Street, Newtown NSW 2042"
+  website: https://gouldsbooks.com/
+  picture: {rule: "The shelves of Gould's Book Arcade on King Street", note: "the pictures on Commons are of its former house"}
+kinds:
+  shops: {}
+sources:
+  - "https://gouldsbooks.com/"
+  - "https://www.neighbourhoodmedia.com.au/post/as-good-as-gould-s-the-legend-of-gould-s-book-arcade"
+  - "https://www.wheelercentre.com/news-stories/2011/vale-bob-gould/"
+unmodelled:
+  - fact: "Gould's Book Arcade was at the city end of King Street in Newtown from 1989 until it moved in late 2018 to number 536"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  A second-hand bookshop of the family of Bob Gould, a bookseller and campaigner against the Vietnam War who opened his first shop in 1967 and died in 2011. In his day it was a legend for its toppling stacks.
+  The shop of the legend was at the other end of the street; the present one is in the south of Newtown, near the New Theatre.

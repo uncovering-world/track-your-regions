@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-coast-day-trip
+statements:
+  name: Day trip to the Central Coast
+  alias: [Central Coast]
+  shape: line
+  placed_in: {value: Australia > New South Wales > Central Coast, source: "https://www.visitnsw.com/articles/day-trip-to-the-central-coast-from-sydney"}
+  access: {value: open, source: "https://www.visitnsw.com/articles/day-trip-to-the-central-coast-from-sydney", note: "by car, about 90 minutes on the M1; trains go to Gosford and buses from there to the beaches, but this round needs a car (page of July 2025)"}
+  visible: something
+  website: {value: "https://www.visitnsw.com/articles/day-trip-to-the-central-coast-from-sydney", source: "https://www.visitnsw.com/articles/day-trip-to-the-central-coast-from-sydney"}
+  picture: "Norah Head Lighthouse (15842553442).jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.visitnsw.com/articles/day-trip-to-the-central-coast-from-sydney"
+notes: |
+  A day north of the Hawkesbury River: a walk of 800 metres there and back to Somersby Falls in the rainforest, cheese and chocolate at the Wyong Milk Factory, the climb of Norah Head Lighthouse of 1903, lunch and a swim or a surf lesson at Avoca Beach, and a beer in Gosford on the way home.
+  The stops are not in the survey of Sydney and have no file. The Central Coast itself, the region, is another thing.

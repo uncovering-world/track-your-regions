@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manly-ferry
+ids: {wikidata: Q16927312}
+statements:
+  name: Manly Ferry
+  alias: [F1 Manly, Ferry to Manly, Manly ferry service]
+  shape: line
+  placed_in: Australia > New South Wales > Sydney
+  length_km: {value: 11.3, source: "https://en.wikipedia.org/wiki/Manly_ferry_service"}
+  access: {value: open, source: "https://www.sydney.com/articles/best-ferry-trips-in-sydney", note: "every 20 minutes on weekdays from 5:30 to 0:20, every half hour at weekends from 5:50, in 25 to 30 minutes. A trip costs 9.20 dollars, and a day of travel at most 19.30, from Friday to Sunday 9.65 (the fares from Transport for NSW's page of Opal fares; pages of December 2026)"}
+  visible: something
+  website: {value: "https://transportnsw.info/routes/details/sydney-ferries-network/f1/09F1", source: "https://transportnsw.info/routes/details/sydney-ferries-network/f1/09F1"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manly_ferry_service"
+  picture: "Manly Ferry Freshwater 2025.jpg"
+  line: {osm: relation/3781117}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Manly_ferry_service"
+  - "https://www.sydney.com/articles/best-ferry-trips-in-sydney"
+  - "https://transportnsw.info/routes/details/sydney-ferries-network/f1/09F1"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/transport/circular-quay-manly-ferry"
+  - "https://transportnsw.info/tickets-fares/fares/adult-opal-fares"
+unmodelled:
+  - fact: "A ferry has run between Sydney and Manly since the 1850s: Henry Gilbert Smith chartered a paddle steamer in 1853, and by 1855 there were two trips each weekday"
+    missing: "the date an activity or a line began; a line that is no building states no stood"
+notes: |
+  The public ferry from Circular Quay past the Opera House and across the open mouth of the harbour to the wharf at Manly. The big green and yellow boats of the Freshwater class, of the 1980s, share the line with smaller ones of the Emerald class.
+  A private fast ferry runs to Manly as well.

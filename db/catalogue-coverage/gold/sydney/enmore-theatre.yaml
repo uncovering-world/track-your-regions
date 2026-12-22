@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: enmore-theatre
+ids: {wikidata: Q5379114}
+statements:
+  name: Enmore Theatre
+  alias: [The Enmore, Finos Theatre]
+  shape: point
+  location: {value: {lat: -33.89891, lon: 151.17424}, source: "https://www.openstreetmap.org/way/175699808", note: "inside OpenStreetMap's outline of the theatre; Wikidata's point lies 9 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: enmore, source: "https://en.wikipedia.org/wiki/Enmore_Theatre"}
+    - {value: newtown, source: "https://www.enmoretheatre.com.au/about/", note: "by its address, 118-132 Enmore Road, Newtown"}
+  construction:
+    - {from: "2020", until: "2022", source: "https://www.enmoretheatre.com.au/about/", note: "the balconies of the side wings built again as in 1936, the ceiling and its lamps renewed"}
+    - {from: "1991", source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "redesigned inside with more space, for over two million dollars"}
+    - {until: "1985", source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "restored and extended for live shows by the Australian Elizabethan Theatre Trust"}
+    - {from: "1937", source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "wholly rebuilt and enlarged in Art Deco for the Hoyts chain, the house one sees; the theatre's own page speaks of the architecture of 1936"}
+    - {from: "1920", until: "1920-07-01", source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "from an open-air picture theatre to a house in the Spanish Mission style; the theatre's page puts the works after the influenza of 1918"}
+    - {until: "1908", source: "https://en.wikipedia.org/wiki/Enmore_Theatre"}
+  maker:
+    - {value: "Kaberry & Chard", role: architect, source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "1920"}
+    - {value: Charles Bohringer, role: architect, source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "1937"}
+    - {value: J. Marron, role: builder, source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "1937"}
+    - {value: "T. Franklin & Sons", role: builder, source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "the auditorium, by the article's infobox"}
+    - {value: Daniel Guida, role: designer, source: "https://www.enmoretheatre.com.au/about/", note: "and builder; the works of 2020 to 2022"}
+  use:
+    - {value: concert hall and theatre, from: "1985", source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "the theatre's own page has it made a house for live music from 1986, when the Eliades family bought it"}
+    - {value: cinema, from: "1969", until: "", source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "Greek films, as the Finos Theatre"}
+    - {value: cinema, from: "1912", until: "1967", source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "silent films with an orchestra at first, talking ones from 1928"}
+  closure:
+    - {from: "2020-03", until: "", source: "https://www.enmoretheatre.com.au/about/", note: "in the pandemic; no page read gives the day it opened again"}
+    - {from: "1967", until: "1969", source: "https://en.wikipedia.org/wiki/Enmore_Theatre"}
+  stood: {from: "1908", source: "https://en.wikipedia.org/wiki/Enmore_Theatre", note: "built in that year and opened to the public in 1912"}
+  access: {value: open, source: "https://www.enmoretheatre.com.au/", note: "by ticket, on show days (page of December 2026)"}
+  visible: something
+  address: "118-132 Enmore Road, Newtown NSW 2042"
+  website: https://www.enmoretheatre.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Enmore_Theatre"
+  picture: "Enmore Theatre.JPG"
+  outline: {osm: way/175699808}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Enmore_Theatre"
+  - "https://www.enmoretheatre.com.au/about/"
+  - "https://www.enmoretheatre.com.au/"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/attractions/the-enmore"
+  - "https://www.openstreetmap.org/way/175699808"
+unmodelled:
+  - fact: "The Enmore Theatre was put on the local heritage list, now that of the Inner West Council, on 12 December 2011, and is classified by the National Trust and listed by the Australian Institute of Architects"
+    missing: "a council's, a trust's or an institute's listing of a building, and its year"
+notes: |
+  Sydney's longest-running live theatre, a picture palace of the suburbs that became a house for bands and comedians. It holds 1,700 seated or 2,500 with the seats out. The Rolling Stones, Bob Dylan and Coldplay have played it. On 3 March 2022 the dance floor gave way during a concert; nobody was hurt and the shows went on.
+  Its own page calls it one of only two Art Deco theatres left in Sydney. It is about five minutes on foot from Newtown station. The street address is of Newtown, and the article puts the theatre in Enmore.

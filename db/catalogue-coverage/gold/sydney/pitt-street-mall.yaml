@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pitt-street-mall
+ids: {wikidata: Q7199088}
+statements:
+  name: Pitt Street Mall
+  shape: line
+  location: {value: {lat: -33.869783, lon: 151.208248}, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/pitt-street-mall", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  length_km: {value: 0.2, source: "https://en.wikipedia.org/wiki/Pitt_Street_Mall"}
+  construction:
+    - {from: "2010", until: "2011", source: "https://en.wikipedia.org/wiki/Pitt_Street_Mall", note: "new paving, seats and hanging lamps"}
+    - {from: "1987-02", until: "1987-09-19", source: "https://fabsydneyflashbacks.blogspot.com/2017/09/pittstreetmallopens1987.html", note: "the block closed to cars and paved"}
+  stood: {from: "1987-09-19", source: "https://fabsydneyflashbacks.blogspot.com/2017/09/pittstreetmallopens1987.html", note: "opened as a street without cars by the state's premier; the article puts the closing in the 1990s"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pitt_Street_Mall"
+  picture: "Pitt Street Mall, Sydney.jpg"
+  line: {osm: way/3987217}
+kinds:
+  squares-and-streets: {type: street}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pitt_Street_Mall"
+  - "https://fabsydneyflashbacks.blogspot.com/2017/09/pittstreetmallopens1987.html"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/pitt-street-mall"
+notes: |
+  One block of Pitt Street between Market Street and King Street, without cars and with the dearest shop rents in the country. Westfield Sydney, the Strand Arcade, MidCity and the Glasshouse open on it, and it is a stage of Sydney's fashion week in May.

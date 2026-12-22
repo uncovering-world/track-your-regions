@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-olympic-park
+ids: {wikidata: Q1196395}
+statements:
+  name: Sydney Olympic Park
+  alias: [Olympic Park, Homebush Bay, Homebush]
+  shape: area
+  location: {lat: -33.8475, lon: 151.065}
+  placed_in: Australia > New South Wales > Sydney
+  construction: {until: "2000", source: "https://en.wikipedia.org/wiki/Sydney_Olympic_Park", note: "made over for the Olympic and Paralympic Games; Sydney was given them on 23 September 1993"}
+  maker: {value: PWP Landscape Architecture, role: designer, source: "https://en.wikipedia.org/wiki/Sydney_Olympic_Park", note: "the landscape"}
+  use: {value: sports and events district, from: "2000", source: "https://en.wikipedia.org/wiki/Sydney_Olympic_Park"}
+  stood: {from: "2000", source: "https://en.wikipedia.org/wiki/Sydney_Olympic_Park", note: "as the park of the Games; the suburb of that name was made in 2009"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-west/sydney-olympic-park/attractions/sydney-olympic-park", note: "the streets and parks at any time of day; the stadiums and the pool by ticket or on tours (page of November 2026)"}
+  visible: something
+  website: https://www.sydneyolympicpark.nsw.gov.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Olympic_Park"
+  picture: "Sydney Olympic Park (7373562696).jpg"
+  outline: {osm: relation/5638545}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Olympic_Park"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/sydney-olympic-park/attractions/sydney-olympic-park"
+  - "https://www.sydneyolympicpark.nsw.gov.au/about-us"
+unmodelled:
+  - fact: "The ground of Sydney Olympic Park held brickworks from 1910 and the State Abattoir from 1913 to 1988 before it was made over for the Games of 2000"
+    missing: "what the ground was before the place, a use older than the place's own start"
+  - fact: "Several sites of Sydney Olympic Park are listed as heritage, among them the cauldron of the Games of 2000"
+    missing: "a council's, a trust's or an institute's listing of a building, and its year"
+notes: |
+  The ground of the Games of 2000, some 20 kilometres west of the city. In the stadium Cathy Freeman won her gold medal, and in the pool, where anyone may swim, Ian Thorpe won his medals. Matches, concerts and the Royal Easter Show fill it still.
+  Large parklands with mangroves and an old brick pit lie round it. The suburb covers 6.63 square kilometres, and nearly five thousand people lived in it in 2021. The article is of the suburb and the park together.

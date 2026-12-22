@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: penrith-whitewater-stadium
+ids: {wikidata: Q1354174}
+statements:
+  name: Penrith Whitewater Stadium
+  alias: Penrith Whitewater
+  shape: area
+  location: {lat: -33.7205, lon: 150.6835}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: penrith, source: "https://www.sydney.com/destinations/sydney/sydney-west/penrith/attractions/penrith-whitewater-stadium", note: "filed under it by the tourist office; the address is in Cranebrook"}
+  construction: {until: "1999-03", source: "https://en.wikipedia.org/wiki/Penrith_Whitewater_Stadium"}
+  maker: {value: Hydrostadium, role: designer, source: "https://en.wikipedia.org/wiki/Penrith_Whitewater_Stadium"}
+  use: {value: "whitewater course for races, rafting and kayaking", from: "1999-03", source: "https://en.wikipedia.org/wiki/Penrith_Whitewater_Stadium"}
+  stood: {from: "1999-03", source: "https://en.wikipedia.org/wiki/Penrith_Whitewater_Stadium"}
+  access: {value: open, source: "https://www.nsw.gov.au/sport-and-recreation/olympic-sport-venues/penrith-whitewater-stadium", note: "rafting by booking; shut on 25, 26 and 28 December 2026 and on 1 January 2027 (page of December 2026)"}
+  visible: something
+  address: "McCarthys Lane, Cranebrook NSW 2749"
+  website: https://www.penrithwhitewater.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Penrith_Whitewater_Stadium"
+  picture: "Penrith Whitewater Course Aerial.jpg"
+  outline: {osm: way/8083110}
+kinds:
+  sports-venues: {}
+  outdoor-activities: {}
+sources:
+  - "https://www.nsw.gov.au/sport-and-recreation/olympic-sport-venues/penrith-whitewater-stadium"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/penrith/attractions/penrith-whitewater-stadium"
+  - "https://en.wikipedia.org/wiki/Penrith_Whitewater_Stadium"
+notes: |
+  A river made by pumps for the canoe races of the Olympic Games of 2000, 320 metres long in the shape of a U, with a drop of five and a half metres. Visitors go down it on rafts, and a conveyor belt carries the boats and those in them back to the start.
+  The world championships in canoe slalom were held on it in 2005 and in 2025. It is about an hour west of the city, near the foot of the Blue Mountains.

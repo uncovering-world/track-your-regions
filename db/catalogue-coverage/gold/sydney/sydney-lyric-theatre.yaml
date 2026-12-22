@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-lyric-theatre
+ids: {wikidata: Q6709996}
+statements:
+  name: Sydney Lyric Theatre
+  alias: [Sydney Lyric, Lyric Theatre]
+  shape: point
+  location: {lat: -33.868625, lon: 151.195795}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: the-star, source: "https://en.wikipedia.org/wiki/Sydney_Lyric", note: "part of the casino's complex"}
+    - {value: pyrmont, source: "https://en.wikipedia.org/wiki/Sydney_Lyric"}
+  construction:
+    - {from: "2017-02", until: "2018", source: "https://en.wikipedia.org/wiki/Sydney_Lyric", note: "the auditorium rebuilt with walls that move, for 1,350 to 2,000 seats; the end is the theatre's own page's"}
+    - {until: "1997-09", source: "https://en.wikipedia.org/wiki/Sydney_Lyric", note: "with the casino, then called Star City"}
+  use: {value: theatre, from: "1997-09", source: "https://en.wikipedia.org/wiki/Sydney_Lyric"}
+  stood: {from: "1997-09", source: "https://en.wikipedia.org/wiki/Sydney_Lyric"}
+  access: {value: open, source: "https://www.sydneylyric.com.au/", note: "by ticket, on show days (page of December 2026)"}
+  visible: something
+  address: "55 Pirrama Road, Pyrmont NSW 2009"
+  website: https://www.sydneylyric.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Lyric"
+  picture: "Pyrmont NSW 2009, Australia - panoramio (23).jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Lyric"
+  - "https://www.sydneylyric.com.au/"
+  - "https://www.sydneylyric.com.au/about"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/pyrmont/attractions/sydney-lyric-theatre"
+notes: |
+  The second of the city's two houses for big musicals, inside The Star at Pyrmont. It was the Lyric Theatre until
+  late 2011, after Foundation Theatres, who also own the Capitol, had bought it. The walls of the hall move in less
+  than a minute to make it smaller or larger. The foyers and bars were renewed in 2014. A second stage, the Foundry
+  Theatre, with 360 seats, was opened in its rear dock in February 2025.
+  The article has the works of 2017 cost 18 million dollars and the theatre's page 25 million.

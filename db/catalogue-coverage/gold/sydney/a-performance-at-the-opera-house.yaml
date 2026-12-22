@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: a-performance-at-the-opera-house
+statements:
+  name: A performance at the Sydney Opera House
+  alias: [An opera at the Sydney Opera House, A concert at the Sydney Opera House]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: judgement, note: "the house's"}
+  held_at: {value: sydney-opera-house, from: "1973", source: "https://en.wikipedia.org/wiki/Sydney_Opera_House"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/opera-sydney-opera-house", note: "by ticket; a concert of famous arias lasts 90 minutes. In the summer of 2026 it runs from 24 December to 21 March, beside La Bohème and The Magic Flute (the opera company's page of December 2026)"}
+  website: https://www.sydneyoperahouse.com/whats-on
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  picture: "Sydney Opera House concert hall October 2018.jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/opera-sydney-opera-house"
+  - "https://opera.org.au/whats-on/sydney"
+  - "https://www.sydneytheatre.com.au/your-visit/sydney-opera-house"
+notes: |
+  An evening inside the building everyone photographs from outside: opera and ballet in the Joan Sutherland Theatre, orchestras in the Concert Hall, plays in the Drama Theatre and smaller shows in the other halls. The house opened in 1973 with Prokofiev's War and Peace.
+  For a first visit the opera company offers a concert of the best-known arias. The companies that play here through the year are a subject of their own.

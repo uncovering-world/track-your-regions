@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paddington-markets
+statements:
+  name: Paddington Markets
+  alias: [Paddington Bazaar]
+  shape: area
+  location: {value: {lat: -33.88735, lon: 151.229664}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/paddington/events/paddington-markets", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: paddington, source: "https://www.sydney.com/destinations/sydney/inner-sydney/paddington/events/paddington-markets"}
+  season_rule: {value: "On Saturdays", source: "https://www.paddingtonmarkets.com.au/"}
+  use: {value: market, from: "1973", source: "https://www.paddingtonmarkets.com.au/about"}
+  stood: true
+  access: {value: open, source: "https://www.paddingtonmarkets.com.au/", note: "Saturdays 10:00 to 16:00, rain or shine; read in December 2026"}
+  visible: something
+  address: "395 Oxford Street, Paddington NSW 2021"
+  website: https://www.paddingtonmarkets.com.au/
+  picture: "Part of Paddington Markets April 2026.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/paddington/events/paddington-markets"
+  - "https://www.paddingtonmarkets.com.au/"
+  - "https://www.paddingtonmarkets.com.au/about"
+  - "https://www.sydney.com/articles/top-weekend-markets"
+  - "https://en.wikipedia.org/wiki/Oxford_Street,_Sydney"
+notes: |
+  A Saturday market of over 150 stalls round the Uniting Church on Oxford Street, which runs it. It was begun in 1973 so that craftspeople, artists and young fashion designers could sell their own work, and that is still what one finds, with food under the trees.
+  The article on Oxford Street calls it Paddington Bazaar.

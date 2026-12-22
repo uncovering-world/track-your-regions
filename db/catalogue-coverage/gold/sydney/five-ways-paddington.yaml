@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: five-ways-paddington
+ids: {wikidata: Q5456187}
+statements:
+  name: Five Ways
+  alias: [Fiveways, Paddo Fiveways]
+  shape: area
+  location: {value: {lat: -33.8823, lon: 151.228}, source: "https://www.wikidata.org/wiki/Q5456187"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: paddington, source: "https://en.wikipedia.org/wiki/Five_Ways,_Paddington"}
+  stood: true
+  access: {value: open, source: judgement, note: "a crossing of streets, open at any time"}
+  visible: something
+  picture: "Fiveways, Paddington, New South Wales 01.jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Five_Ways,_Paddington"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/paddington"
+notes: |
+  A crossing of streets on the harbour side of Paddington with the feel of a village: places to eat with tables
+  outside, St George's church and the Royal Hotel on Glenmore Road. A tram line ran through it until 1960.

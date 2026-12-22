@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-brass-monkey
+statements:
+  name: The Brass Monkey
+  alias: [Brass Monkey, Brass Monkey Cronulla]
+  shape: point
+  location: {value: {lat: -34.05499, lon: 151.151625}, source: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/brass-monkey-cronulla", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: cronulla, source: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/brass-monkey-cronulla"}
+  use: {value: live music venue, from: "1999", source: "https://www.brassmonkey.com.au/"}
+  stood: true
+  access: {value: open, source: "https://www.brassmonkey.com.au/f-a-q", note: "only when a show is on: as a rule from 18:30, and from 12:30 for lunch shows; by ticket. Read in December 2026"}
+  visible: something
+  address: "115A Cronulla Street, Cronulla NSW 2230"
+  website: https://www.brassmonkey.com.au/
+  picture: {rule: "A band playing close to the tables of the Brass Monkey", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/brass-monkey-cronulla"
+  - "https://www.brassmonkey.com.au/history"
+  - "https://www.brassmonkey.com.au/f-a-q"
+  - "https://www.brassmonkey.com.au/"
+  - "https://www.brassmonkey.com.au/events"
+notes: |
+  A small supper club at Cronulla, where one eats at tables close to the stage and hears blues, jazz, folk or rock. Posters of old shows cover the walls. The station is a minute's walk away.

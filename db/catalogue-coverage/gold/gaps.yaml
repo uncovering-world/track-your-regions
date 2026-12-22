@@ -5791,3 +5791,135 @@
   subject: sydney/manly-wharf-bar
   class: founding
   missing: "a place's founding before what stands today"
+- fact: "Eight buildings and groups on Sydney's Oxford Street, among them Victoria Barracks and Paddington Town Hall, are on the Register of the National Estate"
+  subject: sydney/oxford-street
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "The Queen Victoria Building in Sydney was classified by the National Trust in 1974 and put on the New South Wales State Heritage Register on 5 March 2010, number 1814"
+  subject: sydney/queen-victoria-building
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "A produce market and the Central Police Court stood on the ground of the Queen Victoria Building in Sydney until 1891"
+  subject: sydney/queen-victoria-building
+  class: founding
+  missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
+- fact: "A ferry has run between Sydney and Manly since the 1850s: Henry Gilbert Smith chartered a paddle steamer in 1853, and by 1855 there were two trips each weekday"
+  subject: sydney/manly-ferry
+  class: first-date
+  missing: "the date an activity or a line began; a line that is no building states no stood"
+- fact: "The Strand Arcade in Sydney was put on the New South Wales State Heritage Register on 13 December 2011, number 1864"
+  subject: sydney/the-strand-arcade
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "The Enmore Theatre was put on the local heritage list, now that of the Inner West Council, on 12 December 2011, and is classified by the National Trust and listed by the Australian Institute of Architects"
+  subject: sydney/enmore-theatre
+  class: designation
+  missing: "a council's, a trust's or an institute's listing of a building, and its year"
+- fact: "Several buildings on Sydney's Martin Place, among them the General Post Office, Challis House and the Reserve Bank, are listed as heritage"
+  subject: sydney/martin-place
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "The companies whose seasons fill Sydney's stages were formed apart from the houses they play in: the symphony in 1932, the opera in 1956, the ballet in 1962 and the theatre company in 1978"
+  subject: sydney/opera-symphony-ballet-and-theatre-company-seasons
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the building it is in"
+- fact: "Sydney's Paddy's Markets grew up beside the cattle, hay and grain markets moved to Campbell Street in 1834 and were in several halls of Haymarket, and for a time in Redfern, before Market City"
+  subject: sydney/paddy-s-markets
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "Sydney's fish market was at Woolloomooloo from 1871, at Haymarket from 1911 and at Blackwattle Bay in Pyrmont from 1966 until it moved to its new house at Glebe on 19 January 2026"
+  subject: sydney/sydney-fish-market
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "The ground of Sydney Olympic Park held brickworks from 1910 and the State Abattoir from 1913 to 1988 before it was made over for the Games of 2000"
+  subject: sydney/sydney-olympic-park
+  class: founding
+  missing: "what the ground was before the place, a use older than the place's own start"
+- fact: "The Capitol Theatre in Sydney was put on the New South Wales State Heritage Register on 2 April 1999, number 391, and is on the Register of the National Estate"
+  subject: sydney/capitol-theatre
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "The Eveleigh Railway Workshops in Sydney, of which Carriageworks is a part, were put on the Register of the National Estate on 26 April 1988 and on the New South Wales State Heritage Register on 2 April 1999, number 1140"
+  subject: sydney/carriageworks
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "A ferry first ran between Sydney and Parramatta on 2 June 1831; it stopped short of Parramatta from 1928 until December 1993"
+  subject: sydney/parramatta-river-ferry
+  class: first-date
+  missing: "the date an activity or a line began; a line that is no building states no stood"
+- fact: "The Members' and Ladies' Pavilions of the Sydney Cricket Ground are listed as heritage"
+  subject: sydney/sydney-cricket-ground
+  class: designation
+  missing: "a council's, a trust's or an institute's listing of a building, and its year"
+- fact: "The food courts of Sydney's Chinatown are several halls in different buildings, not one place"
+  subject: sydney/chinatown-food-courts
+  class: one-of-many-places
+  missing: "a subject that is several places of one sort in one quarter; the gold can name it only as an area"
+- fact: "David Jones, the department store of Sydney, was founded by a Welsh draper in 1838 at the corner of George Street and Barrack Street"
+  subject: sydney/david-jones-department-store
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the building it is in"
+- fact: "Gleebooks, a bookshop of Sydney, opened on 26 January 1975 at 191 Glebe Point Road and moved to number 49 in 1990"
+  subject: sydney/gleebooks
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "Paramount House in Sydney's Surry Hills, where the Golden Age Cinema is, is listed as heritage"
+  subject: sydney/golden-age-cinema-and-bar
+  class: designation
+  missing: "a council's, a trust's or an institute's listing of a building, and its year"
+- fact: "Gould's Book Arcade was at the city end of King Street in Newtown from 1989 until it moved in late 2018 to number 536"
+  subject: sydney/gould-s-book-arcade
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "More than four fifths of the bricks and the barn doors of the Stables Theatre in Sydney, demolished in 2025, go into the front of the Griffin Theatre being built in its place"
+  subject: sydney/sbw-stables-theatre
+  class: reused-part
+  missing: "an old part taken into a new building, which keeps no date and no place of its own"
+- fact: "An IMAX cinema of its own stood at Darling Harbour in Sydney from 26 September 1996 to 25 September 2016, when it was shut and demolished for The Ribbon, which holds the new one"
+  subject: sydney/imax-sydney
+  class: founding
+  missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
+- fact: "The Sydney Convention and Exhibition Centre of 1988 stood on the ground of the International Convention Centre Sydney until it was demolished from December 2013"
+  subject: sydney/international-convention-centre-sydney
+  class: founding
+  missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
+- fact: "The New Theatre of Sydney was founded in 1932 as the Workers' Art Club and played in Pitt Street, Castlereagh Street, Sussex Street and Darlinghurst before it moved to Newtown in 1973"
+  subject: sydney/new-theatre
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the building it is in"
+- fact: "The Riverside Theatres of Parramatta stand where a public bath house stood"
+  subject: sydney/riverside-theatres-parramatta
+  class: founding
+  missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
+- fact: "The State Theatre in Sydney, with the State Building and its Wurlitzer organ, was put on the New South Wales State Heritage Register on 2 April 1999, number 446"
+  subject: sydney/state-theatre
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "The Sydney Theatre Company was formed in December 1978 and played in rented houses and at the Opera House before the Wharf Theatre became its home in 1984"
+  subject: sydney/the-wharf-theatre
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the building it is in"
+- fact: "The Imperial Arcade of 1891 and its successor of 1965, the Centrepoint centre of 1972 and the Skygarden of 1988 were on the ground of Westfield Sydney: the arcade was demolished for it and the other two were refurbished into it"
+  subject: sydney/westfield-sydney
+  class: founding
+  missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
+- fact: "Westfield Sydney reaches across Pitt Street Mall into the old store of Farmer & Company, built in 1874"
+  subject: sydney/westfield-sydney
+  class: reused-part
+  missing: "an older part taken into a new building, which keeps no date of its own"
+- fact: "Several sites of Sydney Olympic Park are listed as heritage, among them the cauldron of the Games of 2000"
+  subject: sydney/sydney-olympic-park
+  class: designation
+  missing: "a council's, a trust's or an institute's listing of a building, and its year"
+- fact: "King Street Wharf in Sydney was a row of industrial wharves in the early and middle 20th century"
+  subject: sydney/king-street-wharf
+  class: founding
+  missing: "what the ground was before the place, a use older than the place's own start"
+- fact: "The ground of Calmsley Hill City Farm in Sydney was a farm for cattle and sheep from 1806 and a training farm for young British migrants from 1947 to 1972"
+  subject: sydney/calmsley-hill-city-farm
+  class: founding
+  missing: "what the ground was before the place, a use older than the place's own start"
+- fact: "The wharf of The Wharf Theatre is a part of the Walsh Bay Wharves Precinct in Sydney, which was put on the New South Wales State Heritage Register on 2 April 1999, number 559"
+  subject: sydney/the-wharf-theatre
+  class: designation
+  missing: "a state's listing of a wharf precinct and its year"

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hordern-pavilion
+ids: {wikidata: Q5902970}
+statements:
+  name: Hordern Pavilion
+  alias: The Hordern
+  shape: point
+  location: {lat: -33.89389, lon: 151.22417}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: entertainment-quarter, source: "https://en.wikipedia.org/wiki/Hordern_Pavilion"}
+    - {value: moore-park, source: "https://en.wikipedia.org/wiki/Hordern_Pavilion"}
+  construction:
+    - {until: "1924-04-02", source: "https://en.wikipedia.org/wiki/Hordern_Pavilion"}
+  maker: {value: "Trenchard Smith & Maisey", role: architect, source: "https://en.wikipedia.org/wiki/Hordern_Pavilion"}
+  use:
+    - {value: concert hall and dance hall, source: "https://en.wikipedia.org/wiki/Hordern_Pavilion"}
+    - {value: exhibition hall, from: "1924-04-02", until: "1997", source: "https://en.wikipedia.org/wiki/Hordern_Pavilion", note: "of the Royal Easter Show; the end is the show's move to Homebush, by the Entertainment Quarter's page"}
+  stood: {from: "1924-04-02", source: "https://en.wikipedia.org/wiki/Hordern_Pavilion"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-east/moore-park/attractions/hordern-pavilion", note: "by ticket, on show days"}
+  visible: something
+  address: "1 Driver Avenue, Moore Park NSW 2021"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hordern_Pavilion"
+  picture: "Entertainment Quarter Hordern Pavilion.JPG"
+  outline: {osm: way/37596767}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hordern_Pavilion"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/moore-park/attractions/hordern-pavilion"
+  - "https://playbillvenues.com.au/"
+notes: |
+  A hall of fluted Doric columns under a vaulted roof, built for the Royal Agricultural Society's Easter Show and
+  named after the Hordern family of shopkeepers. It was renovated in 1972 and 1999. It holds 5,500 people for
+  concerts, dance parties and the Mardi Gras Party.

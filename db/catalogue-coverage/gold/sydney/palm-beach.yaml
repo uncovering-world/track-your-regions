@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {value: {lat: -33.58377, lon: 151.32879}, source: "https://www.openstreetmap.org/relation/2978551", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 6 m outside it"}
   placed_in: Australia > New South Wales > Sydney
+  part_of: {value: northern-beaches-day-trip, role: member, ordinal: 2, source: "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/palm-beach", note: "page of November 2026; patrolled from September to April, by sydney.com's list of the best beaches"}
   visible: something
   picture: "Palm Beach from the Barrenjoey Lighthouse.jpg"
@@ -21,6 +22,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Palm_Beach,_New_South_Wales"
   - "https://beachsafe.org.au/beach/nsw/pittwater/palm-beach/palm"
   - "https://www.openstreetmap.org/relation/2978551"
+  - "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"
 notes: |
   A gentle curve of 2.3 kilometres that faces east, from Little Head to Barrenjoey Head, the northernmost beach of Sydney. The
   lighthouse stands on the head, and dunes with dense plants lie behind the northern part. Waves are larger to the north;

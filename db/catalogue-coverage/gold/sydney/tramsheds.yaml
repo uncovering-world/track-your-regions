@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tramsheds
+ids: {wikidata: Q7375346}
+statements:
+  name: Tramsheds
+  alias: [Rozelle Tram Depot, Tramsheds Harold Park]
+  shape: point
+  location: {lat: -33.87644, lon: 151.17819}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: glebe, source: "https://en.wikipedia.org/wiki/Rozelle_Tram_Depot"}
+  construction:
+    - {from: "2015", until: "2016-09", source: "https://en.wikipedia.org/wiki/Rozelle_Tram_Depot", note: "begun after the last tram had been taken out in January 2015; the old depot made into a food hall and shops"}
+    - {from: "1907", source: "https://en.wikipedia.org/wiki/Rozelle_Tram_Depot", note: "the second half"}
+    - {until: "1904-04-17", source: "https://en.wikipedia.org/wiki/Rozelle_Tram_Depot"}
+  use:
+    - {value: food hall and shops, from: "2016-09", source: "https://en.wikipedia.org/wiki/Rozelle_Tram_Depot"}
+    - {value: store and workshop, from: "1959", until: "2004", source: "https://en.wikipedia.org/wiki/Rozelle_Tram_Depot", note: "old trams stood in it until 2015"}
+    - {value: tram depot, from: "1904-04-17", until: "1958-11-22", source: "https://en.wikipedia.org/wiki/Rozelle_Tram_Depot"}
+  closure: {from: "2004", until: "2012", source: "https://en.wikipedia.org/wiki/Rozelle_Tram_Depot", note: "empty"}
+  stood: {from: "1904-04-17", source: "https://en.wikipedia.org/wiki/Rozelle_Tram_Depot"}
+  access: {value: open, source: "https://tramshedssydney.com.au/hours/", note: "daily 7:00 to 22:00, each house in its own hours; a market of growers and makers on Saturdays and Sundays 9:00 to 15:00 (pages of December 2026)"}
+  visible: something
+  address: "1 Dalgal Way, Forest Lodge NSW 2037"
+  website: https://tramshedssydney.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rozelle_Tram_Depot"
+  picture: "Tramsheds interior with number 1995 tram car.jpg"
+  outline: {osm: way/296607322}
+kinds:
+  markets: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rozelle_Tram_Depot"
+  - "https://tramshedssydney.com.au/hours/"
+  - "https://tramshedssydney.com.au/"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/events/tramsheds-growers-artisan-market"
+notes: |
+  The largest of Sydney's old tram depots still standing, made into a hall of restaurants, cafes and shops. The last tram to run on the city's old network, number 1995, in 1961, stands restored inside.
+  Before that it stood empty for years, and the old trams left in it were stripped and painted with graffiti. The Jubilee Park stop of the light rail is next to it.

@@ -9,6 +9,7 @@ statements:
   location: {value: {lat: -33.71389, lon: 151.30111}, source: "https://beachsafe.org.au/beach/nsw/pittwater/north-narrabeen/narrabeen", note: "on the sand"}
   address: "Ocean Street, Narrabeen NSW 2101"
   placed_in: Australia > New South Wales > Sydney
+  part_of: {value: northern-beaches-day-trip, role: member, ordinal: 1, source: "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/narrabeen-beach", note: "patrolled by the volunteers of four surf clubs (page of 2026)"}
   visible: something
   picture: "Narrabeen to Long Reef Aerial.jpg"
@@ -21,6 +22,7 @@ sources:
   - "https://www.sydney.com/articles/best-surf-beaches-in-sydney"
   - "https://oceanpoolsnsw.net.au/north-narrabeen-rock-pool-nsw-2101/"
   - "https://beachsafe.org.au/beach/nsw/pittwater/north-narrabeen/narrabeen"
+  - "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"
 unmodelled:
   - fact: "The rock pool at North Narrabeen, at the northern end of Narrabeen Beach, was opened in March 1934"
     missing: "the building of a part of a natural place, which states no construction of its own"

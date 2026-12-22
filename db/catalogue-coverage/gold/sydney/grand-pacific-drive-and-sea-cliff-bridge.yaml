@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-pacific-drive-and-sea-cliff-bridge
+ids: {wikidata: Q48769645}
+statements:
+  name: Grand Pacific Drive
+  alias: Grand Pacific Drive and Sea Cliff Bridge
+  shape: line
+  placed_in: {value: Australia > New South Wales, source: "https://en.wikipedia.org/wiki/Grand_Pacific_Drive", note: "from the edge of Sydney by Wollongong and Kiama to Nowra"}
+  length_km: {value: 140, source: "https://en.wikipedia.org/wiki/Grand_Pacific_Drive", note: "from the Royal National Park to Nowra"}
+  access: {value: open, source: "https://www.visitnsw.com/destinations/south-coast/wollongong-and-surrounds/stanwell-park/attractions/grand-pacific-drive-sydney-wollongong-and-beyond", note: "a signed drive on public roads, at any time"}
+  visible: something
+  website: https://www.grandpacificdrive.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Pacific_Drive"
+  picture: "Bald Hill Lookout with views of the Sea Cliff Bridge on Lawrence Hargrave Drive.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Grand_Pacific_Drive"
+  - "https://www.visitnsw.com/destinations/south-coast/wollongong-and-surrounds/stanwell-park/attractions/grand-pacific-drive-sydney-wollongong-and-beyond"
+notes: |
+  The coast road south, from the Royal National Park by Wollongong and Kiama to Nowra. Its best known part is the Sea
+  Cliff Bridge, which has a file of its own. The bridge is about an hour from Sydney.

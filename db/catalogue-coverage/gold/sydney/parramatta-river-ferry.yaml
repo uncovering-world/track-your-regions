@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parramatta-river-ferry
+ids: {wikidata: Q7139744}
+statements:
+  name: Parramatta River ferry
+  alias: [F3 Parramatta River, RiverCat, Parramatta River ferry service]
+  shape: line
+  placed_in: Australia > New South Wales > Sydney
+  length_km: {value: 27, source: "https://en.wikipedia.org/wiki/Parramatta_River_ferry_service"}
+  access: {value: open, source: "https://www.sydney.com/articles/best-ferry-trips-in-sydney", note: "about every 20 minutes from 6:47 on weekdays and from 7:07 on Saturdays, until 23:37, and on Sundays every half hour from 7:07 to 21:37, in 85 minutes to Parramatta. A trip of more than nine kilometres costs 9.20 dollars, and a day of travel at most 19.30, from Friday to Sunday 9.65 (the fares from Transport for NSW's page of Opal fares; pages of December 2026)"}
+  visible: something
+  website: {value: "https://transportnsw.info/routes/details/sydney-ferries-network/f3/090f3", source: "https://transportnsw.info/routes/details/sydney-ferries-network/f3/090f3"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parramatta_River_ferry_service"
+  picture: "Parramatta River Class ferry MV Isobel Bennett at Gladesville Bridge (cropped).jpg"
+  line: {osm: relation/3781118}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Parramatta_River_ferry_service"
+  - "https://www.sydney.com/articles/best-ferry-trips-in-sydney"
+  - "https://transportnsw.info/routes/details/sydney-ferries-network/f3/090f3"
+  - "https://transportnsw.info/tickets-fares/fares/adult-opal-fares"
+unmodelled:
+  - fact: "A ferry first ran between Sydney and Parramatta on 2 June 1831; it stopped short of Parramatta from 1928 until December 1993"
+    missing: "the date an activity or a line began; a line that is no building states no stood"
+notes: |
+  A long quiet ride up the river from Circular Quay to Parramatta, with 18 wharves in all, past Cockatoo Island, Drummoyne, Meadowbank and Sydney Olympic Park.
+  The RiverCats that gave it its old name were taken off on 9 March 2026; new low boats of the Parramatta River class, all in service by January 2026, go on to Parramatta.

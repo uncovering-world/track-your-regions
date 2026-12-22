@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chinatown-friday-night-market
+statements:
+  name: Chinatown Night Market
+  alias: [Chinatown Night Markets, Chinatown Market, Friday Night Market]
+  shape: area
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: haymarket, source: "https://www.sydney.com/events/chinatown-night-market"}
+    - {value: chinatown, source: "https://www.sydneytourism.org/sydney-chinatown-food-guide/"}
+  season_rule: {value: "On Fridays", source: "https://www.sydney.com/events/chinatown-night-market"}
+  use: {value: night market, source: "https://www.sydney.com/events/chinatown-night-market", note: "no page read gives the year it began"}
+  stood: true
+  access: {value: open, source: "https://www.sydneytourism.org/sydney-chinatown-food-guide/", note: "free, Fridays 17:00 to 22:00, for the time being at the corner of Hay and Harbour Streets, beside the Paddy's Markets stop of the light rail (page of November 2026)"}
+  visible: something
+  website: https://www.sydney.com/events/chinatown-night-market
+  picture: "Chinatown Night Market, Sydney.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.sydney.com/events/chinatown-night-market"
+  - "https://www.sydneytourism.org/sydney-chinatown-food-guide/"
+  - "https://www.nsw.gov.au/visiting-and-exploring-nsw/nsw-events/chinatown-market"
+  - "https://en.wikipedia.org/wiki/Chinatown,_Sydney"
+notes: |
+  Each Friday evening more than 30 stalls sell street food of all Asia by Chinatown, with sweets such as dragon beard candy, and clothes and gifts by young designers.
+  Its home was Dixon Street, closed to cars for it on Fridays, and the picture shows it there. In 2026 it stood for the time being at the corner of Hay and Harbour Streets, by the light rail stop at Paddy's Markets.

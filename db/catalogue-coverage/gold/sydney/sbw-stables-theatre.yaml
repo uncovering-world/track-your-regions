@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sbw-stables-theatre
+ids: {wikidata: Q85803078}
+statements:
+  name: SBW Stables Theatre
+  alias: [Stables Theatre, The Stables, Nimrod Street Theatre, Griffin Theatre]
+  shape: point
+  location: {value: {lat: -33.87653, lon: 151.22236}, source: "https://www.openstreetmap.org/way/607379151", note: "inside OpenStreetMap's outline of the old theatre; no page read gives its coordinates"}
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "2025", source: "https://griffintheatre.com.au/griffin-redevelopment/", note: "a new house from the ground up, with 136 seats and the old kite-shaped stage; it is to open in 2027"}
+    - {from: "1983~", until: "1995~", source: "https://griffintheatre.com.au/griffin-redevelopment/", note: "the roof raised, and the pillar in the middle of the stage taken out"}
+    - {from: "1970", source: "https://griffintheatre.com.au/griffin-redevelopment/", note: "the old stables turned into a theatre"}
+    - {until: "1896", source: "https://griffintheatre.com.au/griffin-redevelopment/", note: "a two-storey brick house of three rooms in place of a timber stable of 1888 to 1891"}
+  maker:
+    - {value: Larry Eastwood, role: designer, source: "https://griffintheatre.com.au/griffin-redevelopment/", note: "the stage and the seats of 1970"}
+    - {value: Tim Greer, role: architect, source: "https://griffintheatre.com.au/griffin-redevelopment/", note: "of Tonkin Zulaikha Greer, the new house"}
+  use:
+    - {value: theatre, from: "1970", until: "2024", source: "https://griffintheatre.com.au/griffin-redevelopment/", note: "of the Nimrod company until 1974, and the home of Griffin from 1 April 1980"}
+    - {value: "garage, Sunday school, gymnasium, taxi office and printing studio", until: "1970", source: "https://griffintheatre.com.au/griffin-redevelopment/", note: "in turn"}
+    - {value: stables, until: "", source: "https://griffintheatre.com.au/griffin-redevelopment/"}
+  stood: {from: "1896", until: "2025", reason: demolished, source: "https://griffintheatre.com.au/griffin-redevelopment/", note: "the end by the middle of the year; four fifths of its bricks and the barn doors were kept for the front of the new house"}
+  access: {value: none, source: "https://griffintheatre.com.au/griffin-redevelopment/", note: "a building site behind a hoarding; the new theatre is to open in 2027 (page of December 2026)"}
+  visible: something
+  address: "10 Nimrod Street, Darlinghurst NSW 2010"
+  within:
+    - {value: darlinghurst, source: "https://en.wikipedia.org/wiki/Stables_Theatre,_Sydney"}
+    - {value: kings-cross, source: "https://en.wikipedia.org/wiki/Griffin_Theatre_Company"}
+  website: https://griffintheatre.com.au/griffin-redevelopment/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Stables_Theatre,_Sydney"
+  picture: {rule: "The brick front of the old Stables Theatre on Nimrod Street", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/607379151}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://griffintheatre.com.au/griffin-redevelopment/"
+  - "https://en.wikipedia.org/wiki/Stables_Theatre,_Sydney"
+  - "https://griffintheatre.com.au/about/visiting-griffin/"
+  - "https://griffintheatre.com.au/next-season/"
+  - "https://limelight-arts.com.au/news/griffin-theatre-company-announces-intimate-2026/"
+  - "https://en.wikipedia.org/wiki/Griffin_Theatre_Company"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/darlinghurst/attractions/griffin-theatre-company-0"
+  - "https://www.openstreetmap.org/way/607379151"
+unmodelled:
+  - fact: "More than four fifths of the bricks and the barn doors of the Stables Theatre in Sydney, demolished in 2025, go into the front of the Griffin Theatre being built in its place"
+    missing: "an old part taken into a new building, which keeps no date and no place of its own"
+notes: |
+  The theatre of 105 seats on a hill of Kings Cross where Australian playwriting was launched, by Nimrod and then by Griffin, which plays nothing but new Australian plays. The house no longer stands. Griffin bought it in November 2022, and builds in its place a larger one, to be named the Griffin Theatre.
+  Until then the company plays in other houses: at Belvoir and Carriageworks in 2026, and at the Wharf in January 2027. The Seaborn, Broughton & Walford Foundation, whose letters the name bears, bought it in 1986 when it was to be demolished.

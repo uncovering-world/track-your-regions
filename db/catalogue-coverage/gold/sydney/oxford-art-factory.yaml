@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oxford-art-factory
+ids: {wikidata: Q135916349}
+statements:
+  name: Oxford Art Factory
+  alias: OAF
+  shape: point
+  location: {lat: -33.87791, lon: 151.21392}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darlinghurst, source: "https://www.sydney.com/destinations/sydney/inner-sydney/darlinghurst/attractions/oxford-art-factory"}
+  use: {value: live music venue and art space, from: "2007~", source: "https://oxfordartfactory.com/", note: "reckoned: its 20th birthday was announced in November 2026"}
+  stood: true
+  access: {value: open, source: "https://oxfordartfactory.com/", note: "by ticket, on show nights, as a rule from the age of 18; a market on the first Saturday of the month, by the tourist office (pages of December 2026)"}
+  visible: something
+  address: "Basement, 38-46 Oxford Street, Darlinghurst NSW 2010"
+  website: https://oxfordartfactory.com/
+  picture: "Oxford Art Factory (5438161141).jpg"
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/darlinghurst/attractions/oxford-art-factory"
+  - "https://oxfordartfactory.com/venue/"
+  - "https://oxfordartfactory.com/"
+  - "https://oxfordartfactory.com/faq/"
+  - "https://oxfordartfactory.com/contact/"
+  - "https://concreteplayground.com/sydney/bars/oxford-art-factory"
+  - "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/oxford-art-factory"
+notes: |
+  A basement of two rooms for bands and art, named after Andy Warhol's Factory in New York. The main room is for touring acts and has a mezzanine; the Gallery Bar is for new local ones, with a wall that guest artists paint afresh. Between them stands a glass cube for performance art.

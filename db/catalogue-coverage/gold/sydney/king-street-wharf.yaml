@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: king-street-wharf
+ids: {wikidata: Q6412096}
+statements:
+  name: King Street Wharf
+  shape: area
+  location: {lat: -33.86737, lon: 151.20172}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://en.wikipedia.org/wiki/King_Street_Wharf", note: "on its eastern shore"}
+  use: {value: "waterfront of restaurants, flats and offices, with nine wharves", from: "2000~", source: "https://en.wikipedia.org/wiki/King_Street_Wharf"}
+  stood: {from: "2000~", source: "https://en.wikipedia.org/wiki/King_Street_Wharf", note: "as it is now"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/king-street-wharf-darling-harbour", note: "the waterside at any time, the restaurants and bars until late every night"}
+  visible: something
+  address: "Lime Street, Sydney NSW 2000"
+  website: https://kingstreetwharf.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/King_Street_Wharf"
+  picture: "King Street Wharf.JPG"
+kinds:
+  squares-and-streets: {type: promenade}
+sources:
+  - "https://en.wikipedia.org/wiki/King_Street_Wharf"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/king-street-wharf-darling-harbour"
+  - "https://kingstreetwharf.com.au/getting-here/"
+unmodelled:
+  - fact: "King Street Wharf in Sydney was a row of industrial wharves in the early and middle 20th century"
+    missing: "what the ground was before the place, a use older than the place's own start"
+notes: |
+  A waterfront of restaurants and bars on the city side of Darling Harbour, with flats and offices behind. Captain Cook Cruises' boats to Circular Quay and to Manly go from wharves 1 and 2. The public ferries used wharf 3 from October 2010 until 26 June 2017, when the wharf at Barangaroo was opened.

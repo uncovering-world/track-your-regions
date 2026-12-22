@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-strand-arcade
+ids: {wikidata: Q7766877}
+statements:
+  name: The Strand Arcade
+  alias: [Strand Arcade, City Arcade]
+  shape: point
+  location: {lat: -33.8694, lon: 151.2076}
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1980", source: "https://en.wikipedia.org/wiki/The_Strand_Arcade", note: "repaired after another fire"}
+    - {from: "1976", until: "1978", source: "https://en.wikipedia.org/wiki/The_Strand_Arcade", note: "restored after the fire of 25 May 1976, much of the inside made again after the old designs"}
+    - {from: "1890", until: "1892-04-01", source: "https://en.wikipedia.org/wiki/The_Strand_Arcade"}
+  maker:
+    - {value: John B. Spencer, role: architect, source: "https://en.wikipedia.org/wiki/The_Strand_Arcade"}
+    - {value: Charles E. Fairfax, role: architect, source: "https://en.wikipedia.org/wiki/The_Strand_Arcade", note: "Spencer's assistant"}
+    - {value: Bignell and Clark, role: builder, source: "https://en.wikipedia.org/wiki/The_Strand_Arcade"}
+    - {value: "Stephenson & Turner", source: "https://en.wikipedia.org/wiki/The_Strand_Arcade", note: "completed the restoration begun in 1976; the article counts the firm among the builders"}
+  use: {value: shopping arcade, from: "1892-04-01", source: "https://en.wikipedia.org/wiki/The_Strand_Arcade"}
+  stood: {from: "1892-04-01", source: "https://en.wikipedia.org/wiki/The_Strand_Arcade"}
+  access: {value: open, source: "https://www.strandarcade.com.au/opening-hours", note: "Mondays to Fridays 9:00 to 17:30, Thursdays to 21:00, Saturdays to 16:00, Sundays 11:00 to 16:00; until 20:00 on 21 to 23 December, shut on Christmas Day (page of December 2026)"}
+  visible: something
+  address: "412-414A George Street, Sydney NSW 2000"
+  website: https://www.strandarcade.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Strand_Arcade"
+  picture: "(1) The Strand (c).JPG"
+  outline: {osm: way/195460154}
+kinds:
+  markets: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Strand_Arcade"
+  - "https://www.strandarcade.com.au/opening-hours"
+  - "https://www.strandarcade.com.au/centre-info"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/the-strand-arcade"
+unmodelled:
+  - fact: "The Strand Arcade in Sydney was put on the New South Wales State Heritage Register on 13 December 2011, number 1864"
+    missing: "a state's listing of a building and its year"
+notes: |
+  The last of the five arcades of Victorian Sydney and the only one left in its old form: three storeys of iron galleries and cedar stairs under a tinted glass roof, 104 metres from George Street to Pitt Street Mall. The Nut Shop opened in it in 1939 and is there still.
+  Part of David Bowie's film for Let's Dance was made in it.

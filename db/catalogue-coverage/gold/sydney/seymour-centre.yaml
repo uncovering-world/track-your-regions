@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seymour-centre
+ids: {wikidata: Q7459144}
+statements:
+  name: Seymour Centre
+  shape: point
+  location: {lat: -33.8886, lon: 151.1935}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: chippendale, source: "https://en.wikipedia.org/wiki/Seymour_Centre"}
+  construction:
+    - {from: "2000", source: "https://en.wikipedia.org/wiki/Seymour_Centre", note: "renewed inside"}
+    - {until: "1975", source: "https://en.wikipedia.org/wiki/Seymour_Centre"}
+  maker:
+    - {value: Allen Jack+Cottier, role: architect, source: "https://en.wikipedia.org/wiki/Seymour_Centre"}
+    - {value: Lahz Nimmo Architects, role: architect, source: "https://en.wikipedia.org/wiki/Seymour_Centre", note: "the works of 2000"}
+  use: {value: theatre, from: "1975", source: "https://en.wikipedia.org/wiki/Seymour_Centre"}
+  stood: {from: "1975", source: "https://en.wikipedia.org/wiki/Seymour_Centre"}
+  access: {value: open, source: "https://www.seymourcentre.com/", note: "by ticket, on show days (page of December 2026)"}
+  visible: something
+  address: "Corner of City Road and Cleveland Street, Chippendale NSW 2008"
+  website: https://www.seymourcentre.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Seymour_Centre"
+  picture: "Seymour Centre.JPG"
+  outline: {osm: way/45777490}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Seymour_Centre"
+  - "https://www.seymourcentre.com/"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/chippendale/attractions/seymour-centre"
+notes: |
+  The University of Sydney's theatre centre, built with money left by the businessman Everest York Seymour, who died in 1966. The York Theatre seats 780 round a thrust stage, the Everest 605 and the Reginald 200, and there is a small lounge for cabaret.
+  It shows Australian independent companies and takes part in the Sydney Festival, Mardi Gras and the Fringe. The Wiggles gave their December concerts here in the 1990s.

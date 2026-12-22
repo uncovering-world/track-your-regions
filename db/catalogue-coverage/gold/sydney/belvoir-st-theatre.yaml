@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: belvoir-st-theatre
+ids: {wikidata: Q4884930}
+statements:
+  name: Belvoir St Theatre
+  alias: [Belvoir Street Theatre, Belvoir, Nimrod Theatre]
+  shape: point
+  location: {lat: -33.8889, lon: 151.2092}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: surry-hills, source: "https://en.wikipedia.org/wiki/Belvoir_(theatre_company)"}
+  construction:
+    - {until: "1974", source: "https://en.wikipedia.org/wiki/Belvoir_(theatre_company)", note: "an old factory turned into a theatre"}
+  use:
+    - {value: theatre, from: "1974", source: "https://en.wikipedia.org/wiki/Belvoir_(theatre_company)", note: "of the Nimrod company until 1984; the theatre's own page puts the conversion in 1970, when Nimrod opened its first house in Darlinghurst"}
+    - {value: factory, until: "", source: "https://en.wikipedia.org/wiki/Belvoir_(theatre_company)", note: "of tomato sauce; the theatre's own page has a garage and a factory"}
+  closure:
+    - {from: "2020", until: "2020-09-16", source: "https://en.wikipedia.org/wiki/Belvoir_(theatre_company)", note: "in the pandemic"}
+    - {from: "2005", until: "2006-10", source: "https://en.wikipedia.org/wiki/Belvoir_(theatre_company)", note: "for works of 11.6 million dollars, held up by asbestos in the roof; the company played at the Seymour Centre"}
+  stood: true
+  access: {value: open, source: "https://belvoir.com.au/visit/plan-your-visit/", note: "by ticket, on show days; five minutes on foot from Central station (page of 2026)"}
+  visible: something
+  address: "25 Belvoir Street, Surry Hills NSW 2010"
+  website: https://belvoir.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Belvoir_(theatre_company)"
+  picture: {rule: "The corner front of the Belvoir St Theatre on Belvoir Street", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Belvoir_(theatre_company)"
+  - "https://belvoir.com.au/visit/plan-your-visit/"
+  - "https://belvoir.com.au/about/this-is-belvoir/"
+  - "https://belvoir.com.au/about/our-home-a-future-plan/"
+notes: |
+  A theatre of Surry Hills with a corner stage, 330 seats upstairs and 80 downstairs. In 1984 some 600 theatre-lovers, among them actors and writers, bought it to save it from being made into flats, and the company that plays in it, first called Company B, was launched in February 1985.
+  The article is of the company and the house together. Griffin, whose own theatre is being rebuilt, played its 2026 season downstairs here.
