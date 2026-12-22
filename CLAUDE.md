@@ -220,7 +220,7 @@ The repository's workflows are skills, one `SKILL.md` each in `.claude/skills/<n
 - **Arguments.** `$ARGUMENTS` in a skill is the text the user gave after the skill's name; an agent that does not substitute it reads it that way. A skill's text never holds `$` followed by a digit, which Claude Code would replace with an argument.
 - **Claude Code tools.** Where a skill names one, another agent does the equivalent:
   - the Skill tool: run the named skill;
-  - the Agent tool, a subagent or one of the helpers defined in `.claude/agents/` (`slice-builder`, `change-reviewer`, `task-runner`): do the step in-line, keeping the rules the definition's body states;
+  - the Agent tool, a subagent or one of the helpers defined in `.claude/agents/` (`slice-builder`, `change-reviewer`, `task-runner`): do the step in-line, keeping the rules the definition's body states. `plain-reader` is the exception: it is of use only as somebody who has not read this file, so give its text to a new session outside the checkout, or say that nobody read it;
   - plan mode: present the plan in chat and wait for approval;
   - `AskUserQuestion`: ask in chat;
   - `ListAgents`: nothing to call, so every other session reads as unknown;

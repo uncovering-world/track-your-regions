@@ -36,7 +36,7 @@ import { READ_EXTENSIONS } from './lint-line-pointers.mjs';
 const TOOL_SCRIPTS = [
   'adr-issues.sh', 'affected-specs.mjs', 'board.sh', 'catalogue-coverage.sh', 'check-commit-message.mjs', 'check-screen-allowance.mjs', 'check-shrunk-files.mjs', 'ci-graph-measure.mjs', 'db-cli.sh', 'db-migrate.sh',
   'db-types.sh', 'gate-cache.mjs', 'gates.mjs', 'gates-base.mjs', 'gates-run.mjs', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs',
-  'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
+  'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'pr-description.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
   'require-python-312.sh', 'retired-model.json', 'review-surface.mjs', 'scan-image.sh', 'scan-secrets.sh', 'setup.sh',
   'setup-integrations.sh', 'test-db-migrate.sh', 'test-migrate-on-rows.sh',
   // The commit-msg hook git runs and the script that installs it, never a lane (#3190).

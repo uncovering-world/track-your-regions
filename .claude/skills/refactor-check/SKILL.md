@@ -43,7 +43,7 @@ For each item found:
 - **Blocked** → name the follow-up issue that owns the removal and the dependency that prevents it now (a consumer not yet migrated, a route still outside the registry). No issue yet → file it with `/issue-create` before reporting. "Later" without an issue and a dependency is not an answer.
 - **Nothing found at all** → say so plainly and flag it to the user: a new owner that retires nothing is a new layer beside the old copies, which the guide rejects.
 
-End the step with the paragraph the pull request's Description will carry:
+End the step with the paragraph the pull request will carry in its folded part, under *How it works*:
 
 ```
 Deleted with the new owner: `backend/src/db/curationLogActionLabels.test.ts` (compared the schema's CHECK list with the frontend's labels as text),

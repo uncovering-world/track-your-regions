@@ -1,11 +1,11 @@
 ---
 name: pr-create
-description: "Create Pull Request: Create a pull request for a branch, filling in the PR template based on the actual changes."
+description: "Create Pull Request: Create a pull request for a branch, writing its description from the actual changes."
 ---
 
 # Create Pull Request
 
-Create a pull request for a branch, filling in the PR template based on the actual changes.
+Create a pull request for a branch, writing its description from the actual changes.
 
 ## Arguments
 
@@ -121,7 +121,7 @@ proposed halves, measured.
   to which PR, in which order, and which one the other depends on. The user
   decides; do not split a branch unasked.
 - **Over budget and inherently one change** — record the reason. Put one line in
-  the PR body's **Additional Comments** section, written for the reviewer who is
+  the description's folded part, under *How it works*, written for the reviewer who is
   about to open a large diff:
 
   ```
@@ -178,54 +178,65 @@ From this, determine:
 - **Files changed**: list of modified/added/deleted files
 - **Type of change**: feature, bug fix, refactoring, docs, etc.
 
-### 4. Fill in the PR template
+### 4. Write the description
 
-Use the project's PR template (`.github/PULL_REQUEST_TEMPLATE.md`) and fill each section:
+`docs/tech/development-guide.md` § The description of a pull request is the rule, and `.github/PULL_REQUEST_TEMPLATE.md` has the sections in their order. Write it from the diff once the branch is done, never from the plan or the commit titles, into a file outside the checkout. Take the template's comments out.
 
-#### Description
-Write a clear summary of what the branch does and why. Derive this from the commit messages and the actual diff — don't just repeat commit titles. Group related changes if there are multiple commits.
+#### The part for a person
 
-When the branch gives a rule a new owner (a shared module, a route declaration, a writer module, a generated type, a trigger — every slice of #788), the Description names what the branch **deleted** as part of the result, beside what it added: the parity test, duplicated constant or type, handwritten adapter, lint rule or review-bot twin line the owner made obsolete (`/refactor-check` drafts the paragraph). A guard kept on purpose is named with the follow-up issue that owns its removal and the dependency that blocks it now. If the branch establishes an owner and the Description can name neither a deletion nor such an issue, stop and tell the user before opening — the development guide rejects a new layer beside copies that stay authoritative (`docs/tech/development-guide.md` § A migration deletes what its owner replaced).
+Write it first, for somebody who knows the product and has never opened this repository. Start from the person: what could they do yesterday, what can they do after the merge? Take one real place or screen from the branch's own data as the example, and check it there. Then the title, by the same rule.
 
-When the branch shows a reader a new field of a place (a line, a chip, a link or a list on its card), the Description says how a curator corrects it: the dialog field or the editor it ships, stored as the curator's and kept from the next run. A field the guide says needs none of its own (one worked out from another field, corrected through that field; a fact the World Heritage List states) needs neither, and the Description says which it is. Where the branch does not build a correction a field needs, the Description names the issue that will. If it can name neither, stop and tell the user before opening (`docs/tech/development-guide.md` § A field a reader is shown is a field a curator corrects).
-
-When the branch touches an ADR (§ 2.7), the Description lists the issues found in disagreement with it and how each was settled: the issue, the two sentences in short, which side changed and why ("#2009 asked for a virtual kind; ADR-0217 decision 7 makes it a section of each list; the maintainer kept the ADR, body corrected"). It then names the issues that only gained their `**Built to:**` line. "None in disagreement" is written only after every issue in the field was read.
-
-When the branch adds a place kind to the pass, or changes the classes of one, the Description carries the table of the surroundings dry run (`npm --prefix backend run surroundings:dry-run`, `docs/tech/filling-a-kind.md` § 11.3). It takes 19 minutes and 2.3 GB against the development database, so ask the dev stack's keeper to run it before the PR opens (ADR-0223 decision 2), and put the table it prints into the PR. The table lists the places of other kinds the change moves in or out of the surroundings tier. If a row shows a city losing a sight a traveller would expect, such as its cathedral or main square, put it to the user before opening.
+*What is left to do* holds a question for the maintainer only where the merge waits on the answer.
 
 #### Screenshots
+
 `docs/tech/development-guide.md` § Screenshots in a pull request says when the section is owed, what the pictures show, how they are taken and what must not be in them. Decide it from its table and the branch's file list, never by asking. Take the pictures that are missing, open each one and compare it with the line above it. A *before* that was not kept is taken from the stack's own frontend, which serves `main`. Where no picture can be taken now (the stack is down, or held for a measurement), open the PR without them, say so under *Screenshots*, and add them before the merge.
 
-#### Related Issues
-- If commit messages reference issues, include them with `Closes #N` / `Fixes #N` (the merge closes the issue) or `Part of #N` (partial progress — the issue stays open). Use `Relates to #N` only for a loose association that should not drive the issue's board status.
-- Also search open issues for matches: `gh issue list --state open --limit 500 --json number,title` (the default `--limit` is 30, far below this repo's open count) — look for issues related to the branch's changes by title/keyword
-- If no issues are referenced and none found, write "None"
+#### The folded part
 
-#### How Was This Tested?
-- If the branch includes test files, mention the tests added/modified
-- If it's a config/docs/tooling change that doesn't need tests, say "N/A — configuration/documentation change"
-- If it's code without tests, note "Manual testing" or flag that tests are needed
+The first line links the issue:
 
-#### Checklist
-Fill in the checklist based on actual state:
-- Check commit messages: are they well-formatted with title + body?
-- Check signatures: `git log main..<branch> --format='%G?'` or look for `Signed-off-by`
-- Check for related issues (already gathered above)
-- Lint status: run `npm run check` — it runs the fast gates this branch's diff asks for and names the ones it skipped, so a docs-only branch needs no judgement call about whether to run it
+- `Fixes #N` where the merge closes it, `Part of #N` where it stays open, `Relates to #N` for a loose association that should not drive the issue's board status. The commit messages name them.
+- Search the open issues for ones the branch also touches: `gh issue list --state open --limit 500 --json number,title` (the default `--limit` is 30, far below this repo's open count).
+- No line where there is no issue.
 
-#### Additional Comments
-Add any notable context: migration notes, deployment considerations, or things the reviewer should pay attention to. Leave empty if nothing special.
+When the branch gives a rule a new owner (a shared module, a route declaration, a writer module, a generated type, a trigger — every slice of #788), *How it works* names what the branch **deleted** as part of the result, beside what it added: the parity test, duplicated constant or type, handwritten adapter, lint rule or review-bot twin line the owner made obsolete (`/refactor-check` drafts the paragraph). A guard kept on purpose is named with the follow-up issue that owns its removal and the dependency that blocks it now. If the branch establishes an owner and the section can name neither a deletion nor such an issue, stop and tell the user before opening — the development guide rejects a new layer beside copies that stay authoritative (`docs/tech/development-guide.md` § A migration deletes what its owner replaced).
+
+When the branch shows a reader a new field of a place (a line, a chip, a link or a list on its card), *How it works* says how a curator corrects it: the dialog field or the editor it ships, stored as the curator's and kept from the next run. A field the guide says needs none of its own (one worked out from another field, corrected through that field; a fact the World Heritage List states) needs neither, and the section says which it is. Where the branch does not build a correction a field needs, it names the issue that will. If it can name neither, stop and tell the user before opening (`docs/tech/development-guide.md` § A field a reader is shown is a field a curator corrects).
+
+When the branch touches an ADR (§ 2.7), *How it works* lists the issues found in disagreement with it and how each was settled: the issue, the two sentences in short, which side changed and why ("#2009 asked for a virtual kind; ADR-0217 decision 7 makes it a section of each list; the maintainer kept the ADR, body corrected"). It then names the issues that only gained their `**Built to:**` line. "None in disagreement" is written only after every issue in the field was read.
+
+When the branch adds a place kind to the pass, or changes the classes of one, *How it works* carries the table of the surroundings dry run (`npm --prefix backend run surroundings:dry-run`, `docs/tech/filling-a-kind.md` § 11.3). It takes 19 minutes and 2.3 GB against the development database, so ask the dev stack's keeper to run it before the PR opens (ADR-0223 decision 2), and put the table it prints into the PR. The table lists the places of other kinds the change moves in or out of the surroundings tier. If a row shows a city losing a sight a traveller would expect, such as its cathedral or main square, put it to the user before opening.
+
+*After the merge* is read off the file list:
+
+| The branch changes | Step |
+|---|---|
+| `db/migrations/` | the migration's number, and whether it rewrites rows |
+| `db/init/` and no migration | `npm run db:migrate`, before the backend restarts where the code reads what it brings |
+| code the `dump-worker` runs | `docker compose restart dump-worker` |
+| what a source's run or a build writes | the run or the build by name, and what to see when it worked |
+| a lane `npm run gates -- run stack` names | that lane |
+| `.env.example`, `docker-compose.yml` | the variable to set |
+
+*Answers*: go through the plan, the issue and the commits for each thing decided without asking, each departure and each thing left out, with the issue that holds it. Say what was not checked, even where it costs the branch.
+
+#### Before it is published
+
+Run the script from a checkout of the branch (a worktree of it, where another branch is checked out here): it reads the template beside itself.
+
+1. `node scripts/pr-description.mjs <file> --title "<title>"` until it finds nothing.
+2. Give the title and the output of `node scripts/pr-description.mjs <file> --person` to a new `plain-reader`, with no word about the change. Rewrite until its account of the change is right and its lists of words and contradictions are empty, each time with a new reader.
+3. Hold the reader's account to the diff: would somebody who knows the code recognise this change in it, and no other? Where the account gives the effect and not what was done, a detail that matters was left out. Put it back in plain words.
+4. Read the whole description once against the diff: every change it claims is in the branch, and every change a person will notice is in the first part.
 
 ### 5. Create the PR
 
 ```bash
-gh pr create --base main --head <branch> --title "<title>" --body "$(cat <<'EOF'
-<filled template>
-EOF
-)"
+gh pr create --base main --head <branch> --title "<title>" --body-file <file>
 ```
 
-With pictures, write the body to a file beside them, name each one in it as `![what it shows](./after.png)`, and attach it. `--attach` uploads the file and rewrites that reference:
+With pictures, keep the file beside them, name each one in it as `![what it shows](./after.png)`, and attach it. `--attach` uploads the file and rewrites that reference:
 
 ```bash
 gh pr create --base main --head <branch> --title "<title>" --body-file <scratch>/pr.md --attach <scratch>/before.png --attach <scratch>/after.png
@@ -277,7 +288,7 @@ Creating the PR is not the end of the job — an open PR is unfinished work. Sta
 
 **Checks.** `gh pr checks <number>`. CI binds the branch, not the round (#920): a job already red when the round ends (*The next round* below) is fixed in the same wave, and one first seen after the round ends — while the wave is being assembled or after its push — opens a wave of its own — never a wait on the full run before a wave starts. A wave's push owes the per-commit tier locally, measured against the pushed head (`/commit` § 4: `npm run check -- --base <head>` and `TEST_REPORT_LOCAL=1 npm run gates -- run test --affected --base <head>`); the slow lanes are CI's on every pushed head (`/commit` § 8). What the wave owes by hand is read **before the fold**, while the pushed head is still an ancestor of the local branch and before any rebase onto main: `npm run gates -- run stack --base $(gh pr view <number> --json headRefOid --jq .headRefOid)` measures the wave's own edits, committed or not, `fixup!` or not, and the commands it marks `run here` — a measurement CI cannot hold, owed by a class or by a runner file the wave touched — are what the round comment's `Touched:` line says (*Dispositions* below, `/commit` § 8). Read after a fold onto an unmoved main, it still lists the wave alone: a pushed head the branch was rewritten past is compared by its tree (`listFrom`, #1391). A fold that also moved the branch onto a newer main (`git rebase --autosquash main`, `/pr-changes-amend` § 4, when main has moved) adds main's churn, which over-reports; reading before the fold avoids that. The one wave that *is* a rebase — a conflict-resolving one, a round of its own (*The next round* below) — reads the files its resolutions edited, the ones the rebase reported in conflict; a reading that also counts what main moved over-reports, which is the safe direction. On a failure, read the actual failing log (`gh run view <run-id> --log-failed`), reproduce locally, and fix. A fix is folded into the commit that owns the broken code — run `/pr-changes-amend` (for a dependent member of a stacked chain, pass its dependency branch as the base: `/pr-changes-amend <dependency-branch>` — the default `main` base would let the mapping reach the root's commits and rewrite them inside the dependent; and when the amended commit belongs to a chain member that itself **has** dependents, create the `fixup!` on the chain's top branch and fold from there with `git rebase --autosquash --update-refs origin/main`, so the rewrite carries into every dependent and all refs move together — then force-push each branch of the chain) — never appended as an "address review" commit; then `git push --force-with-lease` (see "Conflicts and staleness" below for the one rule that keeps that safe). Pushing its own amends unattended is this loop's normal operation (the carve-out is stated in `/pr-changes-amend` and `/commit` too): the branch is under this loop's stewardship, `--force-with-lease` refuses to clobber anything it has not seen, every amend answers a review thread that gets a reply naming the fix, and parking each wave for a manual push would defeat "stay on it until it is mergeable".
 
-**Screenshots.** A wave that changes a screen the description shows renews that picture in the same wave: `gh pr edit <number> --body-file <file> --attach <picture>`, from the body as it stands on GitHub, with the new file named where the old picture was.
+**The description.** A wave that changed what the description says corrects it in the same wave, by § 4. It says what the branch holds now, never how a round changed it. A picture of a screen the wave changed is renewed: `gh pr edit <number> --body-file <file> --attach <picture>`, from the body as it stands on GitHub, with the new file named where the old picture was.
 
 **The next round.** A push brings no review on its own — the bot reviews a pull request when it is opened or marked ready, and after that only when asked (`claude-review.yml`, #796). So once the wave has landed — its `git push --force-with-lease`, or, for a wave with no push because every finding was declined with a reason, its last reply — comment `/review` on the PR:
 

@@ -1,20 +1,51 @@
-## Description
-Briefly describe the changes made and the issues they address.
+<!--
+The part above the fold is for a person: somebody who knows the product, or any programmer, and has never
+opened this repository. No file, function or table names, no bare issue numbers, no words of our own.
+How each part is written: docs/tech/development-guide.md § The description of a pull request.
+Remove these comments, and Screenshots where the guide's table asks for no such section.
+-->
+
+## What changes
+
+<!-- What a person could do before, what they can do now, and why. One real place or screen as the example.
+Where nobody will see it: say so, and say what it is good for. -->
 
 ## Screenshots
-What a changed screen of the web app looked like before, and what it looks like now. Remove this section where the branch leaves the web app alone.
 
-## Related Issues
-<Closes|Fixes|Part of|Relates to>: #<Issue Number>
+<!-- Before and after. They are public. -->
 
-## How Was This Tested?
-Provide a brief explanation of the tests conducted to validate your changes.
+## Who will notice
 
-## Checklist
-Before submitting your PR, please review the following:
-- [ ] Commit messages follow the standard template.
-- [ ] All commits are signed.
-- [ ] Related issues are mentioned in the description above.
-- [ ] Linter checks have been passed.
+<!-- A visitor, a curator or an admin, and where. Or: nobody. -->
 
-## Additional Comments (if any):
+## What is left to do
+
+<!-- A question for the maintainer, or "Nothing to decide". Then what has to be done afterwards, if anything. -->
+
+<details>
+<summary>Technical details for reviewers and agents</summary>
+
+<!-- Fixes #N where the merge closes the issue, Part of #N where it stays open, Relates to #N for a loose
+tie. No line where there is no issue. -->
+
+### Where to start
+
+<!-- The file or the rule to read first, and what is easy to misread. -->
+
+### How it works
+
+<!-- What the diff does not show: the reasons, the measurements, what was deleted. -->
+
+### After the merge
+
+<!-- The steps for a running copy, in order, each with its command. Remove where there is none. -->
+
+### Answers
+
+- **Looked at in the running app:** <!-- what, and what was seen -->
+- **Not checked:** <!-- what, and what will show it -->
+- **Different from the issue:** <!-- where, and why -->
+- **Decided without asking:** <!-- each choice that could have gone another way -->
+- **If it is wrong:** <!-- what breaks, and how it is undone -->
+
+</details>
