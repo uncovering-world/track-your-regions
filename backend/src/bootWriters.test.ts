@@ -2,7 +2,8 @@
  * A read-only preview of a branch starts none of the boot's writers (#2966),
  * where an ordinary boot starts every one: the closers of what a previous
  * process left running, the pairing drain, the search over a new Wikidata
- * copy, the standing sweep and the timers.
+ * copy, the standing sweep and the timers. The test stack's boot writes once
+ * and starts no timer (#2780).
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -72,5 +73,14 @@ describe('the boot writers', () => {
     expect(writers.findUserByEmail).toHaveBeenCalledWith('admin@example.test');
     // The drain, the look for a new Wikidata copy, the standing sweep and the token cleanup keep running.
     expect(vi.getTimerCount()).toBe(4);
+  });
+
+  it('write once and start no timer where the timers are off, as on the test stack', async () => {
+    await startBootWriters(pool, { BOOT_TIMERS: 'off' });
+    expect(writers.closeOrphanedSyncLogs).toHaveBeenCalled();
+    expect(writers.drainPairing).toHaveBeenCalledTimes(1);
+    expect(writers.searchComponentsOfNewCopy).toHaveBeenCalledTimes(1);
+    expect(writers.sweepStanding).toHaveBeenCalledTimes(1);
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

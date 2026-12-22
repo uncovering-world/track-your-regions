@@ -7,6 +7,11 @@
  * (`isReadOnlyPreview`): against the dev stack's database, a second process
  * would close the runs, builds and computations the stack's own processes are
  * running, and drain the stack's pairing with the branch's code.
+ *
+ * With `BOOT_TIMERS=off` the boot writes once and starts no timer (#2780).
+ * The test stack sets it (`docker-compose.test.yml`): the database specs run
+ * beside its backend on one database, and a drain on a timer would pair a
+ * spec's places again and delete the pairs the spec wrote by hand.
  */
 
 import type { Pool } from 'pg';
@@ -65,6 +70,10 @@ export async function startBootWriters(pool: Pool, env: NodeJS.ProcessEnv = proc
     console.log(`🧹 Marked ${staleImportResult.rowCount} stale import run(s) as failed`);
   }
 
+  const repeat = (work: () => Promise<void>, everyMs: number) => {
+    if (env.BOOT_TIMERS !== 'off') setInterval(() => { void work(); }, everyMs);
+  };
+
   // The places whose names, points or standing changed since the last drain are
   // paired with near places again, at startup and every few minutes, so a change
   // no run or publish drained — a curator's edit, a merge, a separation, a
@@ -78,14 +87,14 @@ export async function startBootWriters(pool: Pool, env: NodeJS.ProcessEnv = proc
     if (drain === null || drain.places > 0 || drain.wholeCatalogue) console.log(`🔗 ${pairingSentence(drain)}`);
   };
   void drainAndSay();
-  setInterval(() => { void drainAndSay(); }, PAIRING_DRAIN_MS);
+  repeat(drainAndSay, PAIRING_DRAIN_MS);
 
   // A new Wikidata copy the dump worker swapped in is searched for the
   // components still without an item, once a copy (#3138). Not awaited, and
   // the search logs its own failure.
   const { NEW_COPY_EVERY_MS, searchComponentsOfNewCopy } = await import('./controllers/admin/newCopySearch.js');
   void searchComponentsOfNewCopy();
-  setInterval(() => { void searchComponentsOfNewCopy(); }, NEW_COPY_EVERY_MS);
+  repeat(searchComponentsOfNewCopy, NEW_COPY_EVERY_MS);
 
   // Promote the ADMIN_EMAIL account to admin on startup if it already exists.
   // This is also the backstop for accounts that predate ADMIN_EMAIL or that only
@@ -110,10 +119,10 @@ export async function startBootWriters(pool: Pool, env: NodeJS.ProcessEnv = proc
   // waits on it, and a failure is the sweep's to log.
   const { STANDING_SWEEP_MS, sweepStanding } = await import('./services/standingSweep.js');
   void sweepStanding();
-  setInterval(() => { void sweepStanding(); }, STANDING_SWEEP_MS);
+  repeat(sweepStanding, STANDING_SWEEP_MS);
 
   // Schedule periodic cleanup of expired/revoked tokens (every 6 hours)
-  setInterval(async () => {
+  repeat(async () => {
     try {
       await pool.query('SELECT cleanup_refresh_tokens()');
       await pool.query('SELECT cleanup_verification_tokens()');
