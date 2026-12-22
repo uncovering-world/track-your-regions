@@ -49,3 +49,32 @@ CREATE TABLE IF NOT EXISTS workbench.life_marker_readings (
     asked_at      timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS life_marker_readings_person ON workbench.life_marker_readings (person, asked_at DESC);
+
+-- What Jev read a listed person did at the place their marker marks, for a pair life_marker_readings
+-- holds as life: which of the five acts the inscription says, and whether it speaks of a house or a
+-- site near the marker rather than at it. Ada Lovelace's plaque at Fordhook in London says she lived
+-- near it. One row per call, which asks the six questions together, found and asked again by the rule
+-- of life_marker_readings. Writer and reader: services/sync/lifeMarkers/actsStore.ts, for the run of
+-- source 14; services/jev/jevSpend.ts sums what the calls cost.
+CREATE TABLE IF NOT EXISTS workbench.life_act_readings (
+    id            integer GENERATED ALWAYS AS IDENTITY CONSTRAINT life_act_readings_pkey PRIMARY KEY,
+    -- the person the questions name: Ada Lovelace's item
+    person        varchar(16) NOT NULL CONSTRAINT life_act_readings_person_check CHECK (person ~ '^Q[1-9][0-9]*$'),
+    -- the inscription as Jev was sent it, on one line
+    inscription   text NOT NULL CONSTRAINT life_act_readings_inscription_check CHECK (inscription <> ''),
+    -- the version of the questions asked (ACTS_QUESTION_VERSION in services/jev/actsQuestion.ts)
+    question      smallint NOT NULL CONSTRAINT life_act_readings_question_check CHECK (question > 0),
+    model         varchar(40) NOT NULL,
+    -- the acts answered yes surely enough (ACT_COUNTS_AT), in the order of a life, and empty where none
+    -- was; NULL for an ask with an answer the client refused, which was paid for and is asked again
+    acts          varchar(8)[]
+        CONSTRAINT life_act_readings_acts_check CHECK (acts <@ ARRAY['born', 'lived', 'studied', 'worked', 'died']::varchar[]),
+    -- whether the inscription was answered, surely enough, to speak of somewhere near
+    near          boolean,
+    -- each question's answer as Jev gave it: {"born": {"choice": "no", "confidence": 1, "probabilities": {"yes": 0, "no": 1}}}
+    answers       jsonb NOT NULL,
+    input_tokens  integer NOT NULL CONSTRAINT life_act_readings_input_tokens_check CHECK (input_tokens >= 0),
+    asked_at      timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT life_act_readings_read_whole CHECK ((acts IS NULL) = (near IS NULL))
+);
+CREATE INDEX IF NOT EXISTS life_act_readings_person ON workbench.life_act_readings (person, asked_at DESC);

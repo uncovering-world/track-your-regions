@@ -81,6 +81,10 @@ describe('whose each field is', () => {
     expect(placeFieldMark('makers')).toBe('shown');
   });
 
+  it('marks what a marker says shown, its card quoting it (ADR-0277)', () => {
+    expect(placeFieldMark('metadata.inscription')).toBe('shown');
+  });
+
   it('marks the listing and the stays shown, and the criteria and the area unseen (#2648)', () => {
     expect(Object.values(HERITAGE_FIELDS).map(field => [field, placeFieldMark(field)])).toEqual([
       ['heritage.criteria', 'unseen'], ['heritage.area', 'unseen'], ['heritage.danger', 'shown'], ['heritage.listing', 'shown'],

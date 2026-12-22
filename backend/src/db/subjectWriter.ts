@@ -51,10 +51,13 @@ function rowOf(line: SubjectLine, subject: CommemoratedSubject, ordinal: number,
     throw new RangeError(`subjectWriter: a run's subject ${subject.item} names where it was read`);
   }
   const readFrom = byCurator ? 'curator' : subject.readFrom;
+  // A curator's list says whom, never what they did there; a marker's acts are null until a run reads them.
+  const acts = readFrom === 'map-tag' ? subject.acts ?? null : null;
   return {
     line, ordinal, item: subject.item, label: subject.label, article_url: subject.articleUrl,
     role: subject.role ?? null,
     source_id: sourceId, read_from: readFrom, statement: readFrom === 'statement' ? subject.statement ?? null : null,
+    acts, near: acts === null ? null : acts.length > 0 && subject.near === true,
   };
 }
 
@@ -82,11 +85,11 @@ export async function writeSubjectLines(
   const rows = written.flatMap(({ line, write }) => write.value.subjects.map((subject, index) => rowOf(line, subject, index, write.sourceId)));
   if (rows.length === 0) return;
   await client.query(
-    `INSERT INTO experience_subjects (experience_id, line, ordinal, item, label, article_url, role, source_id, read_from, statement)
-     SELECT $1, s.line, s.ordinal, s.item, s.label, s.article_url, s.role, s.source_id, s.read_from, s.statement
+    `INSERT INTO experience_subjects (experience_id, line, ordinal, item, label, article_url, role, source_id, read_from, statement, acts, near)
+     SELECT $1, s.line, s.ordinal, s.item, s.label, s.article_url, s.role, s.source_id, s.read_from, s.statement, s.acts, s.near
        FROM jsonb_to_recordset($2::jsonb)
             AS s(line text, ordinal smallint, item text, label text, article_url text, role text,
-                 source_id integer, read_from text, statement text)`,
+                 source_id integer, read_from text, statement text, acts text[], near boolean)`,
     [lock.id, JSON.stringify(rows)],
   );
 }
@@ -96,7 +99,7 @@ interface LineRow {
   via: string;
   subjects: Array<{
     item: string; label: string; article_url: string | null; role: string | null;
-    source_id: number; read_from: string; statement: string | null;
+    source_id: number; read_from: string; statement: string | null; acts: string[] | null; near: boolean | null;
   }>;
 }
 
@@ -107,6 +110,7 @@ function heldOf(row: LineRow): HeldLine | null {
     subjects: row.subjects.map((s) => ({
       item: s.item, label: s.label, articleUrl: s.article_url, ...(s.role ? { role: s.role } : {}),
       ...(s.read_from === 'curator' ? {} : { readFrom: s.read_from }), ...(s.statement ? { statement: s.statement } : {}),
+      ...(s.acts ? { acts: s.acts, near: s.near } : {}),
     })),
   };
   const read = row.line === 'commemorates' ? commemoratesOf(value) : depictsOf(value);
@@ -126,7 +130,8 @@ export async function subjectLinesOf(client: Pick<PoolClient, 'query'>, placeIds
     `SELECT l.experience_id, l.line, l.via,
             COALESCE(jsonb_agg(jsonb_build_object(
               'item', s.item, 'label', s.label, 'article_url', s.article_url, 'role', s.role,
-              'source_id', s.source_id, 'read_from', s.read_from, 'statement', s.statement) ORDER BY s.ordinal)
+              'source_id', s.source_id, 'read_from', s.read_from, 'statement', s.statement,
+              'acts', s.acts, 'near', s.near) ORDER BY s.ordinal)
               FILTER (WHERE s.item IS NOT NULL), '[]'::jsonb) AS subjects
        FROM experience_subject_lines l
        LEFT JOIN experience_subjects s ON s.experience_id = l.experience_id AND s.line = l.line

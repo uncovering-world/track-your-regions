@@ -80,8 +80,8 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   // with the outline it describes (ADR-0146).
   'metadata.osm': place('unseen'),
   // What a marker of a famous person's life says, as the map writes it
-  // (ADR-0277). No surface draws it.
-  'metadata.inscription': place('unseen'),
+  // (ADR-0277), quoted on its card in Map mode and in Discover (`MarkedLives`).
+  'metadata.inscription': place('shown'),
   // The OpenStreetMap object that marker was read from, its tag and the day
   // (ADR-0059 decision 2).
   'metadata.markerObject': place('unseen'),

@@ -69,6 +69,22 @@ CREATE TABLE IF NOT EXISTS experience_subjects (
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_read_from_check;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_read_from_check
     CHECK (read_from IN ('statement', 'category', 'lead-reading', 'map-tag', 'curator'));
+-- What the inscription of a famous person's marker says they did there (ADR-0279), a list of
+-- LIFE_ACTS of @tyr/shared/commemorates in the order of a life: {lived,worked,died} on Elin Pelin's
+-- stele in Sofia. Empty where the inscription says none of the five: J. R. R. Tolkien's in Oxford.
+-- NULL on every other subject, a curator's list included, and on a marker whose acts no run has
+-- read yet. The run of source 14 writes them with the line and leaves the ones the place holds
+-- where no answer came.
+ALTER TABLE experience_subjects ADD COLUMN IF NOT EXISTS acts varchar(8)[];
+-- Whether they did it near the marker and not at it: Charles Dickens lived near his plaque in Portsmouth.
+-- NULL where the acts are.
+ALTER TABLE experience_subjects ADD COLUMN IF NOT EXISTS near boolean;
+ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_acts_check;
+ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_acts_check
+    CHECK (acts <@ ARRAY['born', 'lived', 'studied', 'worked', 'died']::varchar[]);
+ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_acts_read;
+ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_acts_read
+    CHECK ((acts IS NULL) = (near IS NULL) AND (acts IS NULL OR read_from = 'map-tag') AND NOT (near AND acts = '{}'));
 -- A subject stands on one line only (#2421): Big Vishnu's Garuda is whom it commemorates or what
 -- it depicts, never both. A curator's edit that would list one twice is refused by this index.
 CREATE UNIQUE INDEX IF NOT EXISTS experience_subjects_one_line ON experience_subjects (experience_id, item);
