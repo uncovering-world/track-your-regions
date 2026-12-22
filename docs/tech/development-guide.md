@@ -49,6 +49,7 @@ Exceptions: files with dense, non-decomposable JSX can exceed the ~500 target if
 | A call the product makes to a language model: a new one, or its prompt, tools, parser or where its answer goes | its row in `docs/security/llm-threat-model.md` and its surface's rows in `docs/security/llm-checklist.yaml` (#1059) |
 | A `Dockerfile`, a service of a compose file: its user, its limits, its ports | its rows in `docs/security/container-checklist.yaml` (#3013) |
 | A workflow, an action, a secret CI reads, an app or a webhook on the repository, a setting that decides a merge | its rows in `docs/security/cicd-checklist.yaml` (#3012) |
+| A new kind of dependency, a package repository, a way of installing one | its rows in `docs/security/scvs-checklist.yaml` (#3014) |
 | A PR that carries a local plan merges | File what the plan holds and the branch did not build as issues, then delete or archive `docs/local/plans/<N>-*.md` (`docs/README.md` § Where things live) |
 | New tech doc | Add it to `docs/README.md` index table |
 | A line pointer, a count of places or a tally in living prose | Replace it with the symbol, the names or the class (§ What a living document may not say, below) |

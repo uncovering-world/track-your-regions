@@ -108,6 +108,7 @@ decided. § Where things live says what goes where.
 | [api-checklist.yaml](security/api-checklist.yaml) | OWASP API Security Top 10 2023 checklist of the REST API, the tile server and the CV service, with the list of every door a request can knock on (machine-readable, #3011) |
 | [container-checklist.yaml](security/container-checklist.yaml) | OWASP Docker Security Cheat Sheet checklist of every image the stack builds or pulls (machine-readable, #3013) |
 | [cicd-checklist.yaml](security/cicd-checklist.yaml) | OWASP Top 10 CI/CD Security Risks checklist of how a change is built, checked and merged, GitHub's settings included (machine-readable, #3012) |
+| [scvs-checklist.yaml](security/scvs-checklist.yaml) | OWASP SCVS 1.0 checklist of the third-party components: what they are, where they come from and how they are checked (machine-readable, #3014) |
 
 Security audits are run via Claude Code slash commands (`/security-audit`, `/security-check`, `/security-review`).
 Audit reports are saved to `docs/security/audit-YYYY-MM-DD.md`, or `audit-YYYY-MM-DD-<name>.md` for an audit of one checklist (`/security-audit` step 4).

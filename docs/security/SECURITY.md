@@ -15,7 +15,7 @@ The product and its delivery are also held to these. The [standards register](st
 - the OWASP API Security Top 10 2023, for the REST API with the paths served beside it, the tile server and the CV service ([`api-checklist.yaml`](api-checklist.yaml));
 - the OWASP Top 10 CI/CD Security Risks, for the delivery pipeline ([`cicd-checklist.yaml`](cicd-checklist.yaml));
 - the OWASP Docker Security Cheat Sheet, for every image the stack builds or pulls ([`container-checklist.yaml`](container-checklist.yaml));
-- OWASP SCVS 1.0 Level 2, with a CycloneDX SBOM, for third-party components (#3014);
+- OWASP SCVS 1.0 Level 2, with a CycloneDX SBOM, for third-party components ([`scvs-checklist.yaml`](scvs-checklist.yaml));
 - OWASP SAMM 2.0, for the development process (#3015);
 - OWASP MASVS 2.1, profile MAS-L1 with MASVS-PRIVACY, for the planned native apps (#1182).
 
@@ -33,7 +33,7 @@ A checklist **owed** is one its issue has not written yet. The commands name it 
 | `api` | [`api-checklist.yaml`](api-checklist.yaml) | API Security Top 10 2023 | `backend/src/routes/`, `backend/src/api/`, `backend/src/middleware/`, `backend/src/controllers/`, `backend/src/index.ts`, `packages/shared/src/openapi.generated.json`, `martin/`, the `tile_*` functions of `db/init/`, `cv-python/app/routes/`, `cv-python/app/main.py`, `docker-compose.yml` for the ports it publishes, `backend/src/services/outsideAnswer.ts`, and any file that calls an outside service | written |
 | `cicd` | [`cicd-checklist.yaml`](cicd-checklist.yaml) | Top 10 CI/CD Security Risks | `.github/`, `scripts/gates.mjs`, which decides the gates a change is held to, and `scripts/pr-enqueue.sh`. Its rows on GitHub's settings follow no file, and only `/security-audit` reads those again | written |
 | `container` | [`container-checklist.yaml`](container-checklist.yaml) | Docker Security Cheat Sheet, with the NodeJS one | every `Dockerfile`, `docker-compose*.yml`, `.dockerignore`, `scripts/scan-image.sh` | written |
-| `scvs` | `scvs-checklist.yaml` | SCVS 1.0, Level 2 | every `package.json` and `package-lock.json`, `cv-python/requirements*.txt`, `db/requirements.txt`, every `Dockerfile`, `.github/dependabot.yml`, `.github/workflows/` | owed, #3014 |
+| `scvs` | [`scvs-checklist.yaml`](scvs-checklist.yaml) | SCVS 1.0, Level 2 | every `package.json` and `package-lock.json`, `cv-python/requirements*.txt`, `db/requirements.txt`, every `Dockerfile`, `.github/dependabot.yml`, `.github/workflows/` | written |
 | `samm` | `samm-assessment-YYYY-MM.md` | SAMM 2.0 | no path: it assesses the process, and only `/security-audit` reads it | owed, #3015 |
 | `masvs` | `masvs-checklist.yaml` | MASVS 2.1, MAS-L1 with MASVS-PRIVACY | the native apps, which hold no path in this repository yet | owed, #1182's first slice |
 
@@ -223,6 +223,7 @@ settings through the public `GET /api/site`, which answers those four and no oth
 | Dependency scanning (Node) | `npm run security:deps` — npm audit for backend + frontend (production deps only, `--omit=dev`) |
 | Dependency scanning (Python) | `npm run security:py:deps` — pip-audit on `cv-python/requirements.txt`, and on `db/requirements.txt`, which pins what the GADM loader image carries (GDAL and numpy from its base image, psycopg2 and shapely from Ubuntu's packages) and is read with `--no-deps --disable-pip`, since GDAL has no wheel to resolve (#1782). torch and torchvision are pinned in `cv-python/requirements.txt` as the PyPI release, which pip-audit can look up, and every install — the image, `setup:py:dev`, CI's Python job — takes the same release's CPU build from PyTorch's index through `cv-python/constraints-cpu.txt` (#1453): pip-audit cannot look up a `+cpu` version and would skip it, and an advisory against a torch release applies to its CPU build alike. That second index is read for every package of the install, not only torch's: a pinned package resolves to its pin, an unpinned transitive one to the highest version either index holds |
 | Container CVE scanning | `npm run security:image` — Trivy scans every image the stack builds (backend, dump worker, frontend, cv-python, the GADM loader), and CI's job runs the same script. It fails on HIGH/CRITICAL **that have a fix available** (`--ignore-unfixed`): a CVE with no released patch cannot be acted on in a Dockerfile, so blocking on one would stop every unrelated PR until the distribution catches up. The actionable half is the Dockerfiles' own: each takes its distribution's patches at build time (`apt-get upgrade`, `apk upgrade`), and the scan reruns that step (`--pull`, `PATCHES_AS_OF`), so it never reports a CVE a cached layer kept after the archive fixed it (#565). It reads each image's system packages, and cv-python's libraries too; the other images' libraries are the two rows above. PostGIS and Martin, which the stack only pulls, are not scanned: [`container-checklist.yaml`](container-checklist.yaml), D09 |
+| What each image holds (SBOM) | `npm run security:sbom` builds and scans the backend, dump-worker, frontend and cv-python images and writes what each holds, base and development packages included, as CycloneDX files in `sbom/` (gitignored). CI's image scan writes the same for all five images and keeps them as the run's `sbom` artifact for seven days. The list is read from the image the scan read, so the two are about one build ([scvs-checklist.yaml](scvs-checklist.yaml), #3014) |
 | Gate tooling provenance | Every tool the **Node and Docker** half of `npm run check` runs is pinned by identity rather than resolved at run time. `madge` is a root devDependency installed from the tracked root `package-lock.json` — integrity-hashed, `npm ci` in CI — and the shellcheck and hadolint images carry an `@sha256:` digest beside their tag, as the Semgrep image already did. Until #490, `lint:circular` ran `npx --yes madge@8.0.0`, which resolved madge's entire transitive tree from the registry on every invocation: the code that executed in CI was whatever the registry served that minute, unrecorded and unrepeatable, and a resolution failure inside it read as a dependency problem in this repo. **The Python half is weaker, and this row does not claim otherwise**: `cv-python/requirements-dev.txt` pins each tool's own version (ruff, mypy, Bandit, pip-audit, each with `==`) and nothing beneath it — there is no lock file and no `--require-hashes`, so those transitive trees resolve fresh from PyPI on every `setup:py:dev`, which is the shape `npx --yes madge@8.0.0` had |
 | Static analysis (semantic) | CodeQL (JS+Python) via GitHub default-setup code scanning |
 | Secret detection | **gitleaks** (`npm run security:secrets`, a check-tier gate, [ADR-0108](../decisions/0108-gitleaks-reads-every-tracked-file-for-a-generic-credential.md)) reads every file git tracks, any type, with its default keyword-and-entropy rules and the repository's own `password-in-connection-uri` (`.gitleaks.toml`); untracked files (a local `.env`, `data/`) never reach it, and findings print redacted. A false positive is allowed on its line with `gitleaks:allow` and a reason. GitHub native secret scanning and **push protection** (on since 2026-10-15) read every file server-side but match **known provider patterns only**; their generic patterns are not available on the organisation's plan. Semgrep `p/secrets` (CI) adds provider patterns over source, bounded by `.semgrepignore` |
@@ -322,6 +323,30 @@ protection stops a provider's key at the push itself, and nothing in this
 repository can skip them. Every skip the map does make is printed with the input class that
 did not move, locally and in the CI run summary alike, so "that scan did not
 run" is a checkable sentence rather than an absence.
+
+### How soon a component is fixed
+
+The time runs from the day the advisory reaches us: a gate goes red, the weekly run does, or
+Dependabot opens an alert (ASVS V15.1.1, V15.2.1, SCVS 5.4). Where no version is fixed yet, the
+table's days are for the answer below it, and they run again from the day a fix is released.
+
+| The advisory | In what the app runs | In a development or build tool |
+|---|---|---|
+| critical, or known to be exploited | 2 days | 7 days |
+| high | 7 days | 30 days |
+| medium | 30 days | 90 days |
+| low | 90 days | with the next update of that package |
+
+- **No fixed version yet.** The weekly run asks again. Where the app reaches the vulnerable code,
+  the call is switched off or the component replaced within the table's time. Where it does not, the
+  reason stands beside the exception (`--ignore-vuln` in `package.json`, § Accepted suppressions).
+- **A gate that is red holds every pull request that touches its inputs**, so most fixes come
+  sooner than the table asks.
+- **An update with no advisory behind it** has no date of its own while the publisher still fixes
+  the version in use. A runtime, a base image or a framework leaves a version before its
+  publisher stops fixing it, and the move is an issue at least three months ahead. Of the
+  runtimes and base images read on 2026-12-22, the first to end is Node 22, on 2027-04-30.
+- **`/security-audit scvs` holds the past alerts to the table.**
 
 ## Semgrep Ruleset Composition
 

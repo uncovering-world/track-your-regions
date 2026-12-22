@@ -462,8 +462,20 @@ jobs:
 
       # The script a machine runs by hand, so the two cannot drift: it builds
       # each image and scans it (scripts/scan-image.sh, #3013).
+      # SBOM_DIR has it also write down what each image holds (#3014).
       - name: Build and scan every image (HIGH, CRITICAL)
+        env:
+          SBOM_DIR: sbom
         run: npm run security:image
+
+      - name: Upload what each image holds
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom
+          retention-days: 7
+          if-no-files-found: ignore
 
   e2e-smoke:
     # A required check (docs/tech/gates.md § How CI applies the map). It starts
