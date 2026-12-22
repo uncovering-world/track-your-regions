@@ -16,10 +16,13 @@ statements:
   address: Piazza di Spagna 26, Rome
   stood: true
 kinds:
-  famous-peoples-places: {}
+  famous-peoples-places: {type: place-of-death}
   history-museums: {}
 sources:
   - https://en.wikipedia.org/wiki/Keats%E2%80%93Shelley_Memorial_House
+unmodelled:
+  - fact: "John Keats died in the apartment of the Keats–Shelley House on 23 February 1821"
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   The second-floor apartment beside the foot of the Spanish Steps where John Keats died on 23 February 1821,
   nursed by Joseph Severn. Bought in 1906 and dedicated in April 1909 by the Keats–Shelley Memorial

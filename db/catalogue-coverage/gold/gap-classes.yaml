@@ -85,3 +85,10 @@
     Where an institution works while its own house is shut: an opera that plays in another theatre until its
     stage is rebuilt. The file is of the house, whose closure is stated, and use, held_at and replaced_by say
     nothing of where the company is to be found meanwhile.
+- class: person-tie
+  definition: >-
+    A person's tie to a place that is not its making, its owning or its remembering: who was born, lived,
+    studied, worked or died there, from when until when, and whether what they knew still stands. The model
+    holds the act and the years for a place of Famous people's places found by its marker (ADR-0280), and nothing for
+    a place that is in the catalogue for another reason; the gold has no field for either. A use says what the
+    place was for, and names a person only in prose. A ruler's palace as a residence is a use.

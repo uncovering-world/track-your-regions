@@ -39,6 +39,8 @@ unmodelled:
     missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
   - fact: "Alexander VII's completion of the Papal Palace of Castel Gandolfo is dated only by his pontificate, 1655-1667"
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "The popes Pius XII and Paul VI died in the Papal Palace of Castel Gandolfo"
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   The popes' summer palace over Lake Albano, in a complex of about 55 ha with Villa Cybo, Villa Barberini and its
   gardens, and a farm. The castle came to the Holy See in 1596; Carlo Maderno designed the palace for Urban VIII
