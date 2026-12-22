@@ -6289,7 +6289,9 @@ it; no screen draws it. The picture is the first Commons file the object's `wiki
 `image` names (`picture.ts`), and is written only with its credit. A category or an image on another
 host is none. The membership, never the place, keeps why the marker is in (ADR-0153): the admission
 code `famous-life`, with the people and their list (`world` where any of them is on it). How sure a
-reading was stays in `workbench.life_marker_readings`.
+reading was stays in `workbench.life_marker_readings`. The place's card and Discover's panel show
+"© OpenStreetMap contributors", since its name and point are read from the map (`PlaceMapCredit`,
+ADR-0059 decision 3).
 
 **Leaving.** A marker gone from the map, or whose person left the lists, leaves by the ordinary
 admission sweep. A curator refuses a marker as any place, and the refusal stands on later runs. The
@@ -6860,8 +6862,9 @@ offered under ODbL (ADR-0059 decisions 2 and 3).
 **What a reader sees.** Map mode draws the outline of whichever site is hovered, else whichever
 is selected — a 2 px line and a 15% fill in the kind's colour, under the markers so nothing
 clickable is hidden — from the detail read the open card already issues. The card and Discover's
-panel both carry `ExtentLine`: `Extent 5.7 ha · © OpenStreetMap contributors`, rendered together
+panel both carry `ExtentLine` (through `PlaceMapCredit`): `Extent 5.7 ha · © OpenStreetMap contributors`, rendered together
 or not at all, because the credit is a licence term and a credit beside nothing credits nobody.
+A site with no outline that the map named a dig or a ruin, as Cliff Palace, carries the credit alone.
 Hectares below a square kilometre, square kilometres above, one decimal below ten in either unit;
 a site is something you walk across, and Troy's excavations measure 5.7 ha (Machu Picchu's 11.5),
 both read off OpenStreetMap's polygons on 2026-09-14 with the expression the writer stores them

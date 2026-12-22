@@ -3,10 +3,12 @@
  * again, rather than drawing a place with nothing to say (#657): its paragraph
  * is the place's own read's, and its list of places the object's own read of
  * them. The Prehistoric Pile Dwellings around the Alps, opened over Switzerland.
+ * A place read from an OpenStreetMap object carries the map's credit from the
+ * same read, as Map mode's card does.
  */
 
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fetchExperience, fetchExperienceLocations, type Experience } from '../../api/experiences';
@@ -119,5 +121,26 @@ describe("Discover's panel when an own read fails (#657)", () => {
     panel(client);
     expect(await screen.findByText('Locations (2)')).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByText(/did not load/)).not.toBeInTheDocument());
+  });
+});
+
+describe('what the panel owes OpenStreetMap (ADR-0059, ADR-0277)', () => {
+  const credits = (details: object) => {
+    const client = newClient();
+    client.setQueryData(queryKeys.experience.one(SITE), { ...DETAILS, ...details });
+    client.setQueryData(queryKeys.experience.locationsIn(SITE, SWITZERLAND), PLACES);
+    panel(client);
+    return screen.queryAllByRole('link', { name: '© OpenStreetMap contributors' });
+  };
+
+  it('credits a place that is itself an object of the map, once, with an extent line or without', () => {
+    expect(credits({ external_id: 'node/12853567920' })).toHaveLength(1);
+    cleanup();
+    expect(credits({ external_id: 'node/12853567920', area_km2: 0.056761 })).toHaveLength(1);
+    expect(screen.getByText(/Extent 5.7 ha/)).toBeInTheDocument();
+  });
+
+  it('credits nothing on a place read from elsewhere', () => {
+    expect(credits({ external_id: '1363' })).toEqual([]);
   });
 });

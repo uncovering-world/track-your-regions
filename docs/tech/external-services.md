@@ -340,7 +340,8 @@ diffs, `dumps/osm/planetCurrent.ts`).
   (`db/pathWriter.ts`, `services/sync/osm/streetLines.ts`, `services/sync/osm/siteOutlines.ts`,
   ADR-0232 decision 2, ADR-0240), read after each build from `osm_objects` with no request; an
   outline is credited by `ExtentLine` on a card, and an outline or a line drawn on the map by
-  `GroundCredit`.
+  `GroundCredit`. A marker of a famous person's life, read from `osm_objects` the same way, is
+  credited on its card by `PlaceMapCredit`.
 
 ## Other services
 

@@ -50,7 +50,7 @@ import { ApproximateLocationNote } from '../shared/ApproximateLocationNote';
 import { NoPlaceShownNote } from '../shared/NoPlaceShownNote';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { ReadFailedNote } from '../shared/ReadFailedNote';
-import { ExtentLine } from '../shared/ExtentLine';
+import { PlaceMapCredit } from '../shared/PlaceMapCredit';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
 import { DescriptionText } from '../shared/DescriptionText';
 import { DatesLine } from '../shared/DatesLine';
@@ -334,7 +334,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
 
         {/* The same line Map mode's card carries: one place described two ways
             is two claims about one thing (#731's rule, one level up). */}
-        <ExtentLine areaKm2={details?.area_km2} />
+        <PlaceMapCredit details={details} />
 
         {/* Regions */}
         {regions.length > 0 && (
