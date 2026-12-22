@@ -222,16 +222,20 @@ export function ownPartSql(a: string, b: string): string {
  * section of it, and may hold the site's components: the Upper
  * Germanic-Rhaetian Limes, a part of the Frontiers of the Roman Empire by a
  * statement, holds the Frontiers' watchtowers along it.
+ *
+ * The walk up from the whole and the walk down from the part are each read once
+ * into an array, which the index on a part answers. A walk asked inside the
+ * self-join runs again for every two components of every site (#3382).
  */
 export function componentsOfOneSiteSql(whole: string, part: string): string {
   return `EXISTS (SELECT 1 FROM experience_parts comp_up
                     JOIN experience_parts comp_down
                       ON comp_down.whole_id = comp_up.whole_id AND comp_down.part_id <> comp_up.part_id
                    WHERE comp_up.reason = 'component' AND comp_down.reason = 'component'
-                     AND (comp_up.part_id = (${whole})::int
-                          OR comp_up.part_id IN (SELECT place_ancestors(ARRAY[(${whole})::int])))
-                     AND (comp_down.part_id = (${part})::int
-                          OR comp_down.part_id IN (SELECT place_descendants(ARRAY[(${part})::int]))))`;
+                     AND comp_up.part_id = ANY (ARRAY[(${whole})::int]
+                                                || ARRAY(SELECT place_ancestors(ARRAY[(${whole})::int])))
+                     AND comp_down.part_id = ANY (ARRAY[(${part})::int]
+                                                  || ARRAY(SELECT place_descendants(ARRAY[(${part})::int]))))`;
 }
 
 /**
