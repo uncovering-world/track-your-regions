@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: egyptian-national-military-museum
+ids: {wikidata: Q6631337}
+statements:
+  name: Egyptian National Military Museum
+  alias: [Military Museum, Harem Palace, المتحف الحربي القومي, المتحف الحربي المصري, قصر الحرم]
+  shape: point
+  location: {lat: 30.0294, lon: 31.2614}
+  placed_in: Egypt > Cairo Governorate
+  part_of: {value: cairo-citadel, role: feature, source: "https://egymonuments.gov.eg/en/archaeological-sites/cairo-citadel", note: "one of the museums inside the Citadel"}
+  construction: {from: "1812~", until: "1827~", source: "https://ar.wikipedia.org/wiki/المتحف_الحربي_المصري", note: "the three Harem Palaces of Muhammad Ali, ordered in 1812, the middle one first; the Arabic article on the Citadel writes 1827"}
+  use:
+    - {value: museum, from: "1949-11", source: "https://en.wikipedia.org/wiki/Egyptian_National_Military_Museum", note: "founded in 1937 in the old Ministry of War downtown, and moved here in November 1949"}
+    - {value: palace, until: "", source: "https://ar.wikipedia.org/wiki/المتحف_الحربي_المصري", note: "of Muhammad Ali's household"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/museums/national-military-museum/", note: "08:00-16:00, on the Citadel's ticket; the page still prints an older price for it, EGP 200"}
+  closure: {from: "2020~", until: "2021-10-21", source: "https://ar.wikipedia.org/wiki/المتحف_الحربي_المصري", note: "its halls were renewed from 2020, and it was reopened on 21 October 2021"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Egyptian_National_Military_Museum"
+  stood: {from: "1827~", source: "https://ar.wikipedia.org/wiki/قلعة_صلاح_الدين_الأيوبي_(القاهرة)"}
+  picture: "Cytadela w Kairze.jpg"
+kinds:
+  history-museums: {}
+  palaces-and-residences: {}
+sources:
+  - "https://egymonuments.gov.eg/en/archaeological-sites/cairo-citadel"
+  - "https://ar.wikipedia.org/wiki/المتحف_الحربي_المصري"
+  - "https://en.wikipedia.org/wiki/Egyptian_National_Military_Museum"
+  - "https://shbabbek.com/show/284171"
+  - "https://ar.wikipedia.org/wiki/قلعة_صلاح_الدين_الأيوبي_(القاهرة)"
+  - "https://egymonuments.gov.eg/en/museums/national-military-museum/"
+unmodelled:
+  - fact: "The Egyptian National Military Museum was founded in 1937 in the old Ministry of War, and stood in Garden City from 1938 to 1949"
+    missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
+notes: |
+  The army's museum in Muhammad Ali's Harem Palace, in the northern enclosure of the Citadel, with tanks and aircraft
+  of the wars of 1948 to 1973 in the yard. It was renewed in 1982, 1988, 1993, 2011 and 2020-2021. Entry was free on
+  3-6 October 2026 (https://shbabbek.com/show/284171). The point of the item and of the English article is the
+  Citadel's own, word for word; no page read gives the museum's, which is north of it. The palace's date: 1812 in both
+  articles on the museum, 1827 in the Arabic article on the Citadel; so the phase runs from the one to the other.

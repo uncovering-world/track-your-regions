@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bayt-al-suhaymi
+ids: {wikidata: Q3280142}
+statements:
+  name: Bayt al-Suhaymi
+  alias: [Al-Suhaymi House, Beit El-Suhaymi, House of Suhaymi, بيت السحيمي]
+  shape: point
+  location: {lat: 30.0522, lon: 31.2625}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Bayt_al-Suhaymi", note: "in Darb al-Asfar, a lane off al-Muizz Street in Islamic Cairo"}
+  construction:
+    - {from: "1648", until: "1648", source: "https://en.wikipedia.org/wiki/Bayt_al-Suhaymi", note: "the southern part, by Sheikh Abd al-Wahhab al-Tablawi"}
+    - {from: "1797", until: "1797", source: "https://ar.wikipedia.org/wiki/بيت_السحيمي", note: "the northern part, 1211 AH, by Hajj Isma'il Shalabi, who joined the two"}
+  use:
+    - {value: museum, source: "https://en.wikipedia.org/wiki/Bayt_al-Suhaymi", note: "of the house itself; open since the restoration of 1996-2000, by the pages, which give no day"}
+    - {value: arts centre, source: "https://ar.wikipedia.org/wiki/بيت_السحيمي", note: "evenings of folk music and shadow plays"}
+    - {value: residence, from: "1648", until: "1931", source: "https://en.wikipedia.org/wiki/Bayt_al-Suhaymi", note: "until the Suhaymi family sold it to the Comité"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street", note: "by a ticket of its own, not on the street's; EGP 220 for foreigners in November 2024 by Wikivoyage"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bayt_al-Suhaymi"
+  stood: {from: "1648", source: "https://en.wikipedia.org/wiki/Bayt_al-Suhaymi"}
+  picture: "El Suheimi House 04.jpg"
+kinds:
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bayt_al-Suhaymi"
+  - "https://ar.wikipedia.org/wiki/بيت_السحيمي"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street"
+  - "https://de.wikivoyage.org/wiki/Kairo/Islamische_Altstadt"
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+notes: |
+  An Ottoman merchant's house, two houses joined round a court and a garden, among the best kept in Cairo. The
+  English article has Sheikh Ahmad al-Suhaymi buy it in 1796, and the Arabic has the northern part built in 1211
+  AH/1797 before him: both cannot be exact, and the building date is the Arabic article's. The builders of its
+  two parts are owners and not makers. It was restored with the Arab Fund's money from 1996 to 2000. The price is
+  of https://de.wikivoyage.org/wiki/Kairo/Islamische_Altstadt; https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo
+  writes EGP 180 in July 2024.

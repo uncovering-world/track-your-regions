@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gayer-anderson-museum
+ids: {wikidata: Q2190649}
+statements:
+  name: Gayer-Anderson Museum
+  alias: [Bayt al-Kritliyya, Gayer-Anderson House, House of the Cretan Woman, متحف جاير أندرسون, بيت الكريتلية]
+  shape: point
+  location: {lat: 30.0284, lon: 31.2507}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: judgement, note: "two houses against the outer wall of the Mosque of Ibn Tulun, which the property names; they have their own door and ticket, so they are no part of the mosque"}
+  construction:
+    - {from: "1540", until: "1540", source: "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum", note: "the western house, Bayt Amna bint Salim, 947 AH; the ministry writes 1545 for the same year"}
+    - {from: "1631", until: "1632", source: "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum", note: "the eastern house, of Hajj Muhammad ibn Salim al-Gazzar; 1041 AH, which the ministry writes as 1631"}
+  maker: {value: Abd al-Qadir al-Haddad, role: builder, source: "https://ar.wikipedia.org/wiki/متحف_جاير_أندرسون", note: "of the western house: the infobox names him, a master craftsman (mu'allim), as its architect"}
+  use:
+    - {value: museum, from: "1942~", source: "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum", note: "when Gayer-Anderson left Egypt, the houses and his collection passed to the state, which made the museum of them"}
+    - {value: residence, from: "1540", until: "1942", source: "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum", note: "at last of Major Gayer-Anderson, from 1935"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum", note: "EGP 100 for foreigners, 09:00-17:00, the last ticket at 16:00; in Ramadan until 15:00"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum"
+  stood: {from: "1540", source: "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum"}
+  picture: "CairoGayerCelebrationHall.jpg"
+kinds:
+  historic-houses: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum"
+  - "https://ar.wikipedia.org/wiki/متحف_جاير_أندرسون"
+  - "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum"
+unmodelled:
+  - fact: "The Damascus Room of the Gayer-Anderson Museum was made in Damascus in 1691 and set up here in 1937"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "The two houses of the Gayer-Anderson Museum were joined by a bridge at the third floor at a time that no page knows"
+    missing: "a construction of unknown date: construction holds a start and an end, and neither is known"
+notes: |
+  Two Ottoman houses joined by a bridge, furnished by the British army doctor and collector Robert Gayer-Anderson, who
+  lived in them from 1935 and gave his collection to Egypt in 1942. The Spy Who Loved Me was partly shot here. The
+  museum lists a fountain-room, a women's gallery over the hall of feasts, and rooms in the Persian, Chinese, Turkish
+  and Damascene manner.
+  The man who had the eastern house built is written as an owner; al-Haddad is a master and the architect in the
+  Arabic infobox, but a scholar who built it in the ministry's text; he alone is written as a maker, a doubtful
+  judgement. The ticket of EGP 100 is also in the Arabic article, as of April 2026; the German Wikivoyage had one
+  ticket for it and the mosque in December 2023.

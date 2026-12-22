@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: naguib-mahfouz-cafe
+statements:
+  name: Naguib Mahfouz Café
+  alias: [Naguib Mahfouz Restaurant, Khan el-Khalili Restaurant, مقهى نجيب محفوظ]
+  shape: point
+  location: {value: {lat: 30.04803, lon: 31.26159}, source: "https://de.wikivoyage.org/wiki/Kairo/Chān_el-Chalīlī"}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: khan-el-khalili, source: "https://de.wikivoyage.org/wiki/Kairo/Chān_el-Chalīlī", note: "in the lane Sekket al-Badistan"}
+  use:
+    - {value: restaurant, from: "1989", source: "https://www.cairo360.com/article/sights-travel/naguib-mahfouz-cafe-a-relic-of-the-past-standing-tall", note: "opened as the Khan El Khalili restaurant, and later named for the writer"}
+    - {value: café, from: "1989", source: "https://www.cairo360.com/article/sights-travel/naguib-mahfouz-cafe-a-relic-of-the-past-standing-tall"}
+  access: {value: open, source: "https://de.wikivoyage.org/wiki/Kairo/Chān_el-Chalīlī", note: "daily 10:00-02:00"}
+  visible: something
+  address: {value: "5 Sekket al-Badistan, Khan el-Khalili, Cairo", source: "https://de.wikivoyage.org/wiki/Kairo/Chān_el-Chalīlī"}
+  stood: true
+  picture: "Naguib Mahfouz Cafe.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://de.wikivoyage.org/wiki/Kairo/Chān_el-Chalīlī"
+  - "https://www.cairo360.com/article/sights-travel/naguib-mahfouz-cafe-a-relic-of-the-past-standing-tall"
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+notes: |
+  The restaurant and café of the Oberoi company inside the bazaar, with oriental music from 21:00. It is named for the
+  novelist, who by Cairo 360 came often and had a table of his own here. Wikivoyage lists it as open
+  (https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo). It is a new house in an old lane, and the survey files it with
+  the historic restaurants for what it is to a visitor.
+  No Wikidata item and no article. The page of Cairo 360 is of December 2018; no page of 2026 read tells of a closing.

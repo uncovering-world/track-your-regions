@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: al-azhar-mosque
+ids: {wikidata: Q312342}
+statements:
+  name: Al-Azhar Mosque
+  alias: [Al-Azhar Mosque and University, Al-Azhar, الجامع الأزهر]
+  shape: area
+  location: {lat: 30.04573, lon: 31.2627}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "the infobox names the World Heritage property 89"}
+  construction:
+    - {from: "0970-04-04", until: "0972-06-22", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "ordered by Jawhar al-Siqilli for the caliph al-Mu'izz; the end is the day of the first Friday prayer"}
+    - {from: "1009", until: "1010", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "the paved central courtyard"}
+    - {from: "1138", until: "1138", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "al-Hafiz's refurbishment: the keel arches of the courtyard and the dome at the entrance of the prayer hall"}
+    - {from: "1309", until: "1309", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "the Madrasa al-Taybarsiyya"}
+    - {from: "1339", until: "1339", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "the Madrasa al-Aqbughawiyya"}
+    - {from: "1440", until: "1440", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "the Madrasa al-Gawhariyya"}
+    - {from: "1495", until: "1495", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "the gate of Qaytbay, Bab al-Gindi; the minaret over it is of 1483 or of 1495"}
+    - {from: "1509", until: "1509", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "the minaret of al-Ghuri with two finials"}
+    - {from: "1735", until: "1735", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "the lodge of the blind students"}
+    - {from: "1753", until: "1753", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "the Gate of the Barbers of Abd al-Rahman Katkhuda, who also enlarged the prayer hall and made other gates, which the page does not date"}
+    - {until: "1901", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "the Riwaq al-Abbasi and the new main front; the page gives only the end"}
+  use: {value: college, from: "0975", until: "1961", source: "https://ar.wikipedia.org/wiki/الجامع_الأزهر", note: "the first lesson was in Safar 365 AH/975; the English page ends the teaching in the mosque with the university's separation, by 1961"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo", note: "open daily, free"}
+  closure: {from: "1800", until: "1801-08", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque", note: "bolted by the French after a student killed General Kléber, until the Ottoman and British troops came"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque"
+  stood: {from: "0972", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque"}
+  picture: "Cairo - Islamic district - Al Azhar Mosque and University.JPG"
+kinds:
+  places-of-worship: {type: mosque}
+  historic-colleges: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Al-Azhar_Mosque"
+  - "https://ar.wikipedia.org/wiki/الجامع_الأزهر"
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+unmodelled:
+  - fact: "Al-Azhar became a place of teaching in 975, and its first 35 scholars were paid from 988 or 989"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+  - fact: "The minaret of Qaytbay at al-Azhar was built in 1483 or in 1495"
+    missing: "a date held as one of two years, which one EDTF value of the phase cannot say with its reason"
+  - fact: "The columns of al-Azhar's prayer hall came from pharaonic, Roman and Coptic buildings"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "The Friday sermon was not given at al-Azhar from Saladin's time after 1171 to January 1266"
+    missing: "a pause of one rite in a mosque still prayed in: not_in_worship is the end of all worship"
+notes: |
+  The first mosque of Fatimid Cairo and the seat of Sunni learning, founded with the city. Its site is 15,600 m2 by
+  the infobox, over a hectare, so it is written as an area. The university of today has its own campuses; this file is
+  the mosque and the old college in it.
+  Both articles contradict themselves on the two madrasas: their history sections date the Aqbughawiyya to 1309 and
+  the Taybarsiyya to 1332-1340, and their architecture sections the Taybarsiyya to 1309 and the Aqbughawiyya to 1339.
+  The second reading is written. Jawhar, Katkhuda and the sultans are patrons; no page names an architect. The mosque
+  has five minarets by the English page, four by the Arabic. The dome and the arches seen from the courtyard were
+  restored in works that ended in 2018.

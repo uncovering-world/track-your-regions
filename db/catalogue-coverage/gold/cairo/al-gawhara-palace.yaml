@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: al-gawhara-palace
+ids: {wikidata: Q4116059}
+statements:
+  name: Al-Gawhara Palace
+  alias: [Palace of Jewels, Gawhara Palace Museum, Al-Jawhara Palace Museum, Bijou Palace, قصر الجوهرة]
+  shape: point
+  location: {lat: 30.0281, lon: 31.2594}
+  placed_in: Egypt > Cairo Governorate
+  part_of: {value: cairo-citadel, role: feature, source: "https://egymonuments.gov.eg/en/archaeological-sites/cairo-citadel", note: "one of the museums inside the Citadel"}
+  construction:
+    - {from: "1814", until: "", source: "https://en.wikipedia.org/wiki/Al-Gawhara_Palace", note: "commissioned by Muhammad Ali in this year; no page gives the end"}
+    - {from: "1822", until: "1825~", source: "https://en.wikipedia.org/wiki/Al-Gawhara_Palace", note: "rebuilt in marble and enlarged after the fires of 1822 and 1824"}
+    - {until: "1983", source: "https://en.wikipedia.org/wiki/Al-Gawhara_Palace", note: "restored after the fire of 1972, which left it practically gutted"}
+  use:
+    - {value: palace, from: "1814~", until: "1874~", source: "https://en.wikipedia.org/wiki/Al-Gawhara_Palace", note: "for his last wife, his guests and his offices; the court left the Citadel in 1874"}
+    - {value: museum, from: "1983~", source: "https://en.wikipedia.org/wiki/Al-Gawhara_Palace", note: "reopened with new halls in 1983; it was a museum before the fire as well, by the pages, which do not date that"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo", note: "closed for renovation as of 2026"}
+  closure:
+    - {source: "https://en.wikipedia.org/wiki/Al-Gawhara_Palace", note: "a report of 2017 said it had been closed for many years; Wikivoyage has it still closed in May 2026"}
+    - {from: "1972", until: "1983", source: "https://en.wikipedia.org/wiki/Al-Gawhara_Palace", note: "gutted by fire, and restored"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Al-Gawhara_Palace"
+  stood: {from: "1814", source: "https://en.wikipedia.org/wiki/Al-Gawhara_Palace"}
+  picture: "Палац Біжу у Цитаделі в Каїрі.jpg"
+kinds:
+  palaces-and-residences: {}
+  history-museums: {}
+sources:
+  - "https://egymonuments.gov.eg/en/archaeological-sites/cairo-citadel"
+  - "https://en.wikipedia.org/wiki/Al-Gawhara_Palace"
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+  - "https://ar.wikipedia.org/wiki/قصر_الجوهرة"
+  - "https://enterpriseam.com/egypt/weekend/the-road-less-traveled/"
+unmodelled:
+  - fact: "Al-Gawhara Palace had been closed for many years by 2017, and no page gives the year it closed"
+    missing: "a closure known only to have begun before a year: closure holds a start and an end, not bounds on them"
+  - fact: "Al-Gawhara Palace was built by Greek, Turkish, Bulgarian and Albanian craftsmen, none of them named"
+    missing: "makers known only as a group: maker holds a name"
+notes: |
+  Muhammad Ali's palace south of his mosque in the Citadel, named after his last wife, with his throne and Louis
+  Philippe's chandelier of 1,000 kg. The Arabic article (https://ar.wikipedia.org/wiki/قصر_الجوهرة) and the ministry's
+  page on the Citadel speak of it as a museum to visit, without a date; Enterprise had it partly open in January 2025,
+  and Wikivoyage has it closed for renovation in May 2026, the later word, which is followed. It is seen from outside,
+  from the terrace of the Citadel.
+  Wikivoyage's point, 30.02709, 31.26048, is some 150 m south-east of the article's, which is written.

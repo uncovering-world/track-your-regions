@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: goldsmiths-souq
+statements:
+  name: Goldsmiths' souq
+  alias: ["Souk de l'or", Al-Sagha, El-Sagha, شارع الصاغة, الصاغة]
+  shape: line
+  location: {value: {lat: 30.0482, lon: 31.2609}, source: judgement, note: "on al-Muizz Street at the western edge of Khan el-Khalili, where the pages put the goldsmiths' stretch; no page gives a point of its own"}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: judgement, note: "a stretch of al-Muizz Street, which is inside the property"}
+  use: {value: market, source: "https://en.wikipedia.org/wiki/Khan_el-Khalili", note: "no page read says since when"}
+  access: {value: open, source: "https://almanassa.com/en/news/30162", note: "a shop street; a gold dealer of al-Sagha is quoted as trading there in 2026"}
+  visible: something
+  stood: true
+  picture: {rule: "A photograph of the gold shops of al-Sagha on al-Muizz Street, by Khan el-Khalili", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khan_el-Khalili"
+  - "https://almanassa.com/en/news/30162"
+  - "https://ar.wikipedia.org/wiki/شارع_المعز_لدين_الله_الفاطمي"
+  - "https://ar.wikipedia.org/wiki/خان_الخليلي"
+notes: |
+  The gold- and silversmiths' street, al-Sagha: the part of al-Muizz Street that runs along the western edge of
+  Khan el-Khalili (https://ar.wikipedia.org/wiki/شارع_المعز_لدين_الله_الفاطمي names the stretch). The English
+  article on the Khan calls it the adjoining goldsmiths' souq, still important for locals; the Arabic
+  (https://ar.wikipedia.org/wiki/خان_الخليلي) says the goldsmiths' shops have crept into the Khan. It is beside
+  the Khan, so it does not state `within` it: a judgement, as the survey's own note has it.
+  No Wikidata item and no article. No page read dates it.

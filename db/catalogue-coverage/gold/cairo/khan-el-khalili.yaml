@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khan-el-khalili
+ids: {wikidata: Q1061621}
+statements:
+  name: Khan el-Khalili
+  alias: [Khan al-Khalili, Khan el-Khalili bazaar, خان الخليلي]
+  shape: area
+  location: {lat: 30.0475, lon: 31.26222}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Khan_el-Khalili", note: "the infobox names the World Heritage property 89"}
+  construction:
+    - {from: "1382~", until: "1389~", source: "https://en.wikipedia.org/wiki/Khan_el-Khalili", note: "the khan of Emir Jaharkas al-Khalili, on the ground of the Fatimid caliphs' tomb; the years are those of Barquq's first reign, in which the page puts it. The Arabic article writes 784 AH/1382"}
+    - {from: "1511", until: "1511", source: "https://en.wikipedia.org/wiki/Khan_el-Khalili", note: "Sultan al-Ghuri pulled the khan down and rebuilt the quarter on a new plan, with the gates that still stand"}
+  use: {value: market, from: "1382~", source: "https://ar.wikipedia.org/wiki/خان_الخليلي"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo", note: "a market quarter of open lanes"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khan_el-Khalili"
+  stood: {from: "1389~", source: "https://en.wikipedia.org/wiki/Khan_el-Khalili", note: "the first khan; al-Ghuri demolished it in 1511 and rebuilt at once, so the market has no gap"}
+  picture: "The Khan el-Khalili market in Cairo, Egypt (2743501345).jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khan_el-Khalili"
+  - "https://ar.wikipedia.org/wiki/خان_الخليلي"
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+  - "https://de.wikivoyage.org/wiki/Kairo/Chān_el-Chalīlī"
+unmodelled:
+  - fact: "The first Khan el-Khalili was built in Barquq's first reign, 1382-1389, and no page gives its year of completion"
+    missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
+  - fact: "Khan el-Khalili was attacked on 7 April 2005 and on 22 February 2009"
+    missing: "an event at a place on one day that neither built nor closed it: a place holds its works, its uses and its closures"
+notes: |
+  Cairo's great bazaar, a quarter of lanes between al-Muizz Street on the west, al-Muski and al-Azhar Street on the
+  south and the Hussein mosque on the east (https://de.wikivoyage.org/wiki/Kairo/Chān_el-Chalīlī). It began as one
+  caravanserai of Barquq's master of the horse, Jaharkas al-Khalili, a patron and not a maker. Al-Ghuri's gates Bab
+  al-Badistan and Bab al-Ghuri are of his reign; the Wikala al-Silahdar is of 1837, and whole blocks are of the 1930s,
+  built by Princess Shawikar. The early 16th century counted 21 khans in the quarter, the end of the 18th 39.
+  The Wikala of al-Qutn here, also of al-Ghuri (1511), is another building than the Wikala of al-Ghuri south of
+  al-Azhar Street.
+  El Fishawy and the Naguib Mahfouz Café state `within` this file. The goldsmiths' street beside it is a file of its
+  own.

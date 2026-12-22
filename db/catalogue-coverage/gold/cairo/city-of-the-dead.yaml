@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: city-of-the-dead
+ids: {wikidata: Q2066414}
+statements:
+  name: City of the Dead
+  alias: [Cairo Necropolis, al-Qarafa, القرافة, مدينة الموتى]
+  shape: area
+  location: {lat: 30.0467, lon: 31.2764}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)", note: "the cemeteries are included in the World Heritage property"}
+  use:
+    - {value: cemetery, from: "0642~", source: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)"}
+    - {value: residential quarter, source: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)", note: "people have lived among the tombs in every age, many more since the late 19th century"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)", note: "city streets, with neighbourhoods and schools between the tombs"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)"
+  stood: {from: "0642~", source: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)"}
+  picture: "Looking over Qarafat Bâb al-Wazir to Cairo Citadel.jpg"
+kinds:
+  cemeteries: {}
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)"
+  - "https://ar.wikipedia.org/wiki/القرافة"
+  - "https://babmsr.com/en/2025/12/04/demolition-of-cairos-historic-cemeteries-erases-1200-years-of-history"
+unmodelled:
+  - fact: "Since 2020 parts of the City of the Dead have been cleared for highways, and by December 2025 the tombs around Sayyida Nafisa and the north of the Lesser Cemetery were almost gone"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
+notes: |
+  Cairo's belt of cemeteries under the Muqattam hill, some 6.4 km from north to south, begun beside Fustat in 642 and
+  grown ever since, so it has no construction of its own. The Citadel divides the older Southern Cemetery, about 500
+  ha, from the Northern or Mamluk Desert Cemetery, about 210 ha; the small cemetery of Bab al-Nasr, 32 ha, is counted
+  with them (https://ar.wikipedia.org/wiki/القرافة). The survey's alias Northern Cemetery is one half of it, and is
+  not copied. The point is in the northern half.
+  In the south, Imam al-Shafi'i; in the north, Qaytbay: both state `within` this file, a judgement on pages that place
+  them in it.
+  The clearances are Bab Masr's report of 4 December 2025, updated in July 2026
+  (https://babmsr.com/en/2025/12/04/demolition-of-cairos-historic-cemeteries-erases-1200-years-of-history); the
+  English article adds the Bab al-Nasr cemetery, 13,000 m2 of which were razed in 2024, and works again from April
+  2025. The government says that no listed monument is harmed.

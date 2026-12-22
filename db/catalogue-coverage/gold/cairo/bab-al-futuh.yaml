@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bab-al-futuh
+ids: {wikidata: Q4164858}
+statements:
+  name: Bab al-Futuh
+  alias: [Gate of Conquests, باب الفتوح]
+  shape: point
+  location: {lat: 30.0555, lon: 31.2634}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Islamic_Cairo", note: "a northern gate of the Fatimid city"}
+  construction: {from: "1087", until: "1087", source: "https://en.wikipedia.org/wiki/Bab_al-Futuh", note: "480 AH, by the vizier Badr al-Jamali; the page has it completed in this year"}
+  use: {value: city gate, from: "1087", until: "", source: "https://en.wikipedia.org/wiki/Bab_al-Futuh"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/bab-al-futuh", note: "free"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bab_al-Futuh"
+  stood: {from: "1087", source: "https://en.wikipedia.org/wiki/Bab_al-Futuh"}
+  picture: "Cairo, porte settentrionali, 01.JPG"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Islamic_Cairo"
+  - "https://en.wikipedia.org/wiki/Bab_al-Futuh"
+  - "https://egymonuments.gov.eg/en/monuments/bab-al-futuh"
+  - "https://ar.wikipedia.org/wiki/باب_الفتوح_(القاهرة)"
+  - "https://en.wikipedia.org/wiki/Bab_Zuwayla"
+unmodelled:
+  - fact: "The first Bab al-Futuh stood in Jawhar's brick wall of the 10th century, and Badr al-Jamali set the gate where it is now"
+    missing: "a place's predecessor on another site under the same name: stood and construction speak of the ground the place is on"
+  - fact: "Al-Maqrizi says that three Christian monks from Edessa designed Bab al-Futuh with Cairo's two other surviving gates"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  The northern gate at the head of al-Muizz Street, two round-fronted towers 22 m high in the wall that Badr
+  al-Jamali built round the city, beside the Al-Hakim Mosque and joined by the wall walk to Bab al-Nasr. Its
+  first name was Bab al-Iqbal, the Gate of Prosperity. The Arabic article
+  (https://ar.wikipedia.org/wiki/باب_الفتوح_(القاهرة)) credits the gate of 1087 to Jawhar, who built the first
+  wall a century before: a slip, against its own first line, which has al-Jamali set the gate in its present
+  place. The tale of the three monks of Edessa is in the article on Bab Zuweila
+  (https://en.wikipedia.org/wiki/Bab_Zuwayla).

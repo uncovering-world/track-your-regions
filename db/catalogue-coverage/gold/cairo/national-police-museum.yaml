@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-police-museum
+ids: {wikidata: Q12238609}
+statements:
+  name: National Police Museum
+  alias: [Police Museum, Prison Museum, متحف الشرطة القومي]
+  shape: point
+  location: {lat: 30.03021, lon: 31.25985}
+  placed_in: Egypt > Cairo Governorate
+  part_of: {value: cairo-citadel, role: feature, source: "https://egymonuments.gov.eg/en/museums/national-police-museum", note: "one of the museums in the Citadel"}
+  use:
+    - {value: museum, from: "1986-01-25", source: "https://ar.wikipedia.org/wiki/متحف_الشرطة_(مصر)"}
+    - {value: prison, until: "", source: "https://en.wikipedia.org/wiki/Cairo_Citadel", note: "it is housed in the Citadel's former prison; the Arabic article has the prison next door"}
+  access: {value: open, source: "https://www.maspero.eg/art-and-culture/2026/07/24/974402/%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA-%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9-%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-%D8%A8%D9%85%D8%AA%D8%AD%D9%81%D9%8A-%D9%85%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A", note: "it held an exhibition until 20 August 2026; the ministry gives 08:00-17:00, on the Citadel's ticket"}
+  closure: {from: "2008", until: "2013", source: "https://ar.wikipedia.org/wiki/متحف_الشرطة_(مصر)", note: "for repairs and a new display"}
+  visible: something
+  stood: true
+  picture: "متحف الشرطة القومي 9.jpg"
+kinds:
+  history-museums: {}
+  viewpoints: {}
+sources:
+  - "https://egymonuments.gov.eg/en/museums/national-police-museum"
+  - "https://ar.wikipedia.org/wiki/متحف_الشرطة_(مصر)"
+  - "https://en.wikipedia.org/wiki/Cairo_Citadel"
+  - "https://www.maspero.eg/art-and-culture/2026/07/24/974402/%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA-%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9-%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-%D8%A8%D9%85%D8%AA%D8%AD%D9%81%D9%8A-%D9%85%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A"
+unmodelled:
+  - fact: "The National Police Museum is in the Citadel's former prison, and no page dates that building"
+    missing: "a building that stands and that no page dates"
+  - fact: "The museum stands on the Tower of the Lions of Sultan Baybars, found in the works for it"
+    missing: "a part of the place older than the building that stands: stood and construction speak of the whole"
+notes: |
+  The museum of Egypt's police on a terrace at the north-western corner of the Citadel, over the Tower of the
+  Lions with its frieze of Baybars's emblem, and beside the dug remains of the Ablaq Palace. The Arabic article
+  dates the tower to 1260. The survey notes that a guide sends people there for the view from the terrace, and
+  the English article on the Citadel calls it sweeping, so it is also filed as a viewpoint.
+  The Arabic article has the museum opened on Police Day, 25 January 1986, in 1406 AH. The ministry's page still
+  prints an older price for the Citadel than the Citadel's own.

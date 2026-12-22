@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: al-hussein-mosque
+ids: {wikidata: Q2279688}
+statements:
+  name: Al-Hussein Mosque
+  alias: [Sayyidna al-Hussein Mosque, Mosque of Imam al-Husayn, Al-Hussain Mosque, مسجد الإمام الحسين, مسجد الحسين]
+  shape: point
+  location: {lat: 30.0478, lon: 31.2631}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: judgement, note: "on the ground of the Fatimid palaces between al-Azhar and Khan el-Khalili, the nucleus the property names"}
+  construction:
+    - {until: "1154", source: "https://en.wikipedia.org/wiki/Al-Hussein_Mosque", note: "the Fatimid shrine, finished in 549 AH; the page gives only the end"}
+    - {from: "1237", until: "1237", source: "https://en.wikipedia.org/wiki/Al-Hussein_Mosque", note: "the Ayyubid rebuilding, with the minaret over the Green Gate"}
+    - {until: "1874", source: "https://en.wikipedia.org/wiki/Al-Hussein_Mosque", note: "the mosque of today, rebuilt by Khedive Isma'il; Wikivoyage writes 1870"}
+    - {from: "1893", until: "1893", source: "https://en.wikipedia.org/wiki/Al-Hussein_Mosque", note: "the room of the Prophet's relics; 1311 AH in the Arabic article"}
+  dedicated_to: [Q112128]
+  access: {value: restricted, source: "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo", note: "not accessible to non-Muslims, who see it from the square"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Al-Hussein_Mosque"
+  stood:
+    - {from: "1154", until: "1248", reason: destroyed, source: "https://en.wikipedia.org/wiki/Al-Hussein_Mosque", note: "destroyed by fire eleven years after the works of 1237"}
+    - {from: "1874~", source: "https://en.wikipedia.org/wiki/Al-Hussein_Mosque", note: "no page dates a rebuilding between the fire and Isma'il's mosque"}
+  picture: "Kairo Al Hussein Mosque BW 1.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Al-Hussein_Mosque"
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+  - "https://ar.wikipedia.org/wiki/مسجد_الإمام_الحسين_(القاهرة)"
+unmodelled:
+  - fact: "The head of Husayn ibn Ali is held by tradition to be buried here, and Karbala, Damascus and other cities claim it too"
+    missing: "a relic or a burial held as a tradition, apart from one known for certain"
+  - fact: "The foot of the Green Gate of 1154 and its minaret of 1237 survive in the mosque of 1874"
+    missing: "a part of the place older than the building that stands: stood and construction speak of the whole"
+notes: |
+  The shrine of the Prophet's grandson on the square by Khan el-Khalili, the most venerated mosque of Cairo. The
+  caliphs' vizier built it to receive the head of Husayn, brought from Palestine before the Crusaders in 1153, by the
+  tradition. Isma'il's mosque is Italian Gothic in taste, with minarets of the Ottoman kind; its architect is not
+  named. The mosque was enlarged and restored until March 2022, and reopened on 27 April 2022. A mosque must have
+  stood here between the fire and 1874, for the page calls Isma'il's work a reconstruction, but no page dates one; so
+  its second standing starts from Isma'il's building. A judgement, and the doubtful line of this file.
+  Midan Hussein, a survey alias, is the square before it, and is not copied.

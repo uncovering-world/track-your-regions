@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bab-zuweila
+ids: {wikidata: Q2041270}
+statements:
+  name: Bab Zuweila
+  alias: [Bab Zuwayla, Bab Zuwaila, Bawabat al-Mitwalli, باب زويلة, بوابة المتولي]
+  shape: point
+  location: {lat: 30.0428, lon: 31.2578}
+  placed_in: Egypt > Cairo Governorate
+  part_of: {value: darb-al-ahmar-walk-from-bab-zuweila-to-the-citadel, role: member, ordinal: 1, source: judgement, note: "the walk's name starts it here"}
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Islamic_Cairo", note: "the southern gate of the Fatimid city"}
+  construction:
+    - {from: "1092", until: "1092", source: "https://egymonuments.gov.eg/en/monuments/bab-zuwayla", note: "485 AH, by the vizier Badr al-Jamali"}
+    - {from: "1415", until: "1422", source: "https://en.wikipedia.org/wiki/Bab_Zuwayla", note: "the two minarets of the Mosque of al-Mu'ayyad, set on its towers"}
+  maker: {value: Muhammad ibn al-Qazzaz, role: builder, source: "https://en.wikipedia.org/wiki/Bab_Zuwayla", note: "of the two minarets, which he signed; the gate itself is not his"}
+  use: {value: city gate, from: "1092", until: "", source: "https://en.wikipedia.org/wiki/Bab_Zuwayla", note: "the southern gate of the walled city"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/bab-zuwayla", note: "the passage is a street; the towers and minarets by ticket, EGP 100 for foreigners, 09:00-17:00"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bab_Zuwayla"
+  stood: {from: "1092", source: "https://en.wikipedia.org/wiki/Bab_Zuwayla"}
+  picture: "Bab Zuwayla Cairo 12 0864.jpg"
+kinds:
+  city-gates-and-walls: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Islamic_Cairo"
+  - "https://egymonuments.gov.eg/en/monuments/bab-zuwayla"
+  - "https://en.wikipedia.org/wiki/Bab_Zuwayla"
+  - "https://ar.wikipedia.org/wiki/باب_زويلة_(القاهرة)"
+unmodelled:
+  - fact: "The first Bab Zuweila was built of mudbrick in 969 about 100 m north of today's gate"
+    missing: "a place's predecessor on another site under the same name: stood and construction speak of the ground the place is on"
+  - fact: "Al-Maqrizi says that three Christian monks from Edessa designed Bab Zuweila, Bab al-Futuh and Bab al-Nasr"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "A pharaonic lintel is set into Bab Zuweila"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  The southern gate of the Fatimid city, two half-round towers with the minarets of the Mosque of al-Mu'ayyad on
+  top; that mosque, beside it, has a door and a file of its own. The gate is 24 m high and 25.7 m wide
+  (https://ar.wikipedia.org/wiki/باب_زويلة_(القاهرة)). It is also filed as a viewpoint, for the climb to the
+  towers over the old city: a judgement.
+  The mosque's article has the eastern minaret finished in August 1419 and the western in August 1420; the gate's
+  article has them the other way round. Tuman Bay, the last Mamluk sultan, was hanged here in 1517. The American
+  Research Center in Egypt restored the gate from 1998 to 2003.

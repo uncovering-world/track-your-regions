@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qalawun-complex
+ids: {wikidata: Q1237010}
+statements:
+  name: Qalawun complex
+  alias: ["Madrasa, mausoleum and maristan of Sultan Qalawun", Funerary complex of Sultan al-Mansur Qalawun, مجموعة السلطان المنصور قلاوون]
+  shape: point
+  location: {lat: 30.0495, lon: 31.261}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street", note: "on al-Muizz Street, listed with Historic Cairo"}
+  construction:
+    - {from: "1284", until: "1285-08", source: "https://en.wikipedia.org/wiki/Qalawun_complex", note: "13 months for the hospital, the mausoleum and the madrasa; the Arabic article reads 683-684 AH on its inscriptions"}
+    - {from: "1303", until: "1303", source: "https://ar.wikipedia.org/wiki/مجموعة_السلطان_المنصور_قلاوون", note: "the minaret, rebuilt by al-Nasir Muhammad after the earthquake of 702 AH"}
+    - {from: "1326", until: "1326", source: "https://ar.wikipedia.org/wiki/مجموعة_السلطان_المنصور_قلاوون", note: "al-Nasir Muhammad's fountain and school on the front"}
+    - {from: "1908", until: "1908", source: "https://ar.wikipedia.org/wiki/مجموعة_السلطان_المنصور_قلاوون", note: "the outer dome of the mausoleum, pulled down in 1760, rebuilt by the Comité"}
+  use:
+    - {value: hospital, from: "1285", until: "1910", source: "https://en.wikipedia.org/wiki/Qalawun_complex", note: "the maristan, until it was demolished; by the Arabic article only a few of the mad were left in it after 1856"}
+    - {value: madrasa, from: "1285", until: "", source: "https://en.wikipedia.org/wiki/Qalawun_complex"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street", note: "on the al-Muizz Street ticket, EGP 220 for foreigners, 09:00-17:00"}
+  visible: something
+  not_in_worship: {source: "https://en.wikipedia.org/wiki/Qalawun_complex", note: "the infobox calls it inactive; it is kept and shown as a monument, and no page says since when"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Qalawun_complex"
+  stood: {from: "1285-08", source: "https://en.wikipedia.org/wiki/Qalawun_complex"}
+  picture: "Qalawun Complex morning.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+  historic-colleges: {}
+sources:
+  - "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street"
+  - "https://en.wikipedia.org/wiki/Qalawun_complex"
+  - "https://ar.wikipedia.org/wiki/مجموعة_السلطان_المنصور_قلاوون"
+unmodelled:
+  - fact: "The granite columns of Qalawun's mausoleum came from al-Salih Ayyub's citadel on Roda Island"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "Qalawun's hospital was pulled down in 1910 but for some parts, and an eye hospital was built on its ground in 1915"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
+notes: |
+  Sultan Qalawun's hospital, madrasa and tomb on Bayn al-Qasrayn, on the ground of a hall of the Fatimid Western
+  Palace; his son al-Nasir Muhammad and his grandson Isma'il lie with him. The emir Alam al-Din Sanjar al-Shuja'i
+  drove the works, a supervisor and no maker; the Arabic article says that the architect is not known. Some historians
+  doubt 13 months and put the end as late as 1291.
+  It was restored from 1998, when the hospital's remains were opened to visitors for the first time.

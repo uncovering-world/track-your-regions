@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: historic-cairo
+ids: {wikidata: Q1100964, whc: "89"}
+statements:
+  name: Historic Cairo
+  alias: [Islamic Cairo, Medieval Cairo, Fatimid Cairo, القاهرة التاريخية, القاهرة الإسلامية]
+  shape: area
+  location: {lat: 30.046, lon: 31.2627}
+  placed_in: Egypt > Cairo Governorate
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Islamic_Cairo"
+  picture: "Flickr - archer10 (Dennis) - Egypt-13A-061.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1979", source: "https://en.wikipedia.org/wiki/Islamic_Cairo", note: "the infobox: the committee's third session"}
+    criterion: [i, v, vi]
+    area_ha: {value: 523.66, source: "https://en.wikipedia.org/wiki/Islamic_Cairo", note: "the infobox"}
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Islamic_Cairo"
+  - "https://ar.wikipedia.org/wiki/القاهرة_الإسلامية"
+  - "https://egymonuments.gov.eg/en/world-heritage/historic-cairo"
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+  - "https://www.thenationalnews.com/news/mena/2026/05/01/the-derelict-buildings-becoming-a-blot-on-the-landscape-of-cairos-majestic-medieval-quarter/"
+unmodelled:
+  - fact: "Cairo was founded in 969 by Jawhar al-Siqilli as the palace city of the Fatimid caliph al-Mu'izz"
+    missing: "a town's founding: a neighbourhood states no stood, and construction dates one building's works"
+  - fact: "In May 2026 derelict and half-fallen houses stood among the restored monuments of Historic Cairo, with families still living in some of them"
+    missing: "the state of a part of a place: closure, ruined and stood speak of the whole"
+notes: |
+  The old city of Cairo and the World Heritage property 89. The Fatimids laid the walled city out north-east of
+  the older Fustat in 969; the walls of 1087-1092 with their three gates, the main street now named for
+  al-Mu'izz, the bazaar of Khan el-Khalili, the Citadel and the cemeteries are what a traveller comes to walk.
+  https://ar.wikipedia.org/wiki/القاهرة_الإسلامية is the Arabic article.
+  The property is five grounds, by its component records: al-Fustat (89-001); the Mosque of Ahmad ibn Tulun, the
+  Citadel area, the Fatimid nucleus and its necropolis (89-002); the Imam al-Shafi'i necropolis (89-003); the
+  Sayyida Nafisa necropolis (89-004); the Qaytbay necropolis (89-005). The ministry's page
+  (https://egymonuments.gov.eg/en/world-heritage/historic-cairo) counts with al-Fustat the Nilometer, the Mosque
+  of Amr, the Hanging Church and the Ben Ezra Synagogue. The records are grounds with many buildings on each, so
+  the monuments of this block state `within` this file, not `part_of` it with the role `component`: a judgement,
+  made once for all of them.
+  The point is Wikidata's, by al-Azhar; the infobox gives the same. No page read gives a buffer zone. The English
+  article's infobox is headed Historic Cairo, and its text is of the old city as a quarter: one file for both, as
+  the survey has it.
+  Wikivoyage (https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo) asks for modest dress in the quarter's mosques,
+  and shoes are taken off. The state of the houses in 2026 is The National's report of 1 May 2026
+  (https://www.thenationalnews.com/news/mena/2026/05/01/the-derelict-buildings-becoming-a-blot-on-the-landscape-of-cairos-majestic-medieval-quarter/).

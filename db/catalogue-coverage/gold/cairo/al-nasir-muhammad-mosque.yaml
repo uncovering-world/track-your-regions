@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: al-nasir-muhammad-mosque
+ids: {wikidata: Q1707580}
+statements:
+  name: Al-Nasir Muhammad Mosque
+  alias: [Sultan al-Nasir Muhammad Mosque, Mosque of al-Nasir Muhammad in the Citadel, مسجد الناصر محمد بن قلاوون]
+  shape: point
+  location: {lat: 30.0292, lon: 31.2609}
+  placed_in: Egypt > Cairo Governorate
+  part_of: {value: cairo-citadel, role: feature, source: "https://egymonuments.gov.eg/en/monuments/sultan-al-nasir-muhammad-mosque", note: "in the southern enclosure, on the Citadel's ticket"}
+  construction:
+    - {until: "1318", source: "https://en.wikipedia.org/wiki/Al-Nasir_Muhammad_Mosque", note: "718 AH, over an Ayyubid mosque pulled down for it"}
+    - {from: "1335", until: "1335", source: "https://egymonuments.gov.eg/en/monuments/sultan-al-nasir-muhammad-mosque", note: "735 AH: raised, with a new roof and a tiled dome"}
+  use:
+    - {value: prison, from: "1882~", until: "", source: "https://egymonuments.gov.eg/en/monuments/sultan-al-nasir-muhammad-mosque", note: "under the British"}
+    - {value: warehouse, from: "1882~", until: "", source: "https://egymonuments.gov.eg/en/monuments/sultan-al-nasir-muhammad-mosque", note: "under the British"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/sultan-al-nasir-muhammad-mosque", note: "on the Citadel's ticket"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Al-Nasir_Muhammad_Mosque"
+  stood: {from: "1318", source: "https://en.wikipedia.org/wiki/Al-Nasir_Muhammad_Mosque"}
+  picture: "Cairo, cittadella, moschea di an-nasr mohammed, 1318-1335, 01.JPG"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://egymonuments.gov.eg/en/monuments/sultan-al-nasir-muhammad-mosque"
+  - "https://en.wikipedia.org/wiki/Al-Nasir_Muhammad_Mosque"
+  - "https://ar.wikipedia.org/wiki/مسجد_ومدرسة_السلطان_الناصر_محمد_(القلعة)"
+unmodelled:
+  - fact: "The tiled tops of the minarets of al-Nasir Muhammad's mosque are supposed to be the work of a master from Tabriz"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The columns of al-Nasir Muhammad's mosque come from ancient Egyptian temples and other old buildings"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  The royal mosque of the Mamluk Citadel, the only large building of al-Nasir Muhammad's left there. The dome
+  fell in the 16th century, and Selim I carried its marble off; the dome of today is modern, and no page dates
+  it. It was restored in 1948. A part of the Citadel, so it does not repeat the Citadel's own `within`. The
+  Arabic article (https://ar.wikipedia.org/wiki/مسجد_ومدرسة_السلطان_الناصر_محمد_(القلعة)) writes 1334 for the
+  rebuilding, the others 1335.
