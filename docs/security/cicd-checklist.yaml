@@ -1,0 +1,151 @@
+# cicd-checklist.yaml
+# OWASP Top 10 CI/CD Security Risks: how a change is built, checked and merged (#3012)
+# Status: pass | partial | fail | n/a | not-checked
+# Updated by: /security-audit (every row), and by the change that adds a workflow, an action,
+# a secret or an integration (its rows)
+#
+# A fail or a partial names the issue that owns it. The two workflows that run a model are
+# held to agentic-checklist.yaml: a row here points there and does not repeat it. Nothing is
+# deployed yet, so what a pipeline ships is #1324's to build to these rows.
+#
+# The repository's settings are not files, so a row that rests on one says how it was read.
+# R is repos/uncovering-world/track-your-regions; every read below is `gh api`.
+
+meta:
+  standard: "OWASP Top 10 CI/CD Security Risks"
+  edition: "CICD-SEC-1 to CICD-SEC-10, as of 2025-11-03"
+  url: "https://owasp.org/www-project-top-10-ci-cd-security-risks/"
+  last_audit: "2026-12-22"
+  result: "28 rows: 11 pass, 13 partial, 3 fail, 1 n/a. Every partial and fail names its issue: #2898, #2901, #3014 or #3385, which this audit filed."
+
+items:
+
+  SEC01_flow_control:
+    desc: "No one identity can ship a change past the checks"
+    merge_checks:
+      status: partial
+      issue: "#2898"
+      notes: "A merge goes through the merge queue, which rebases and runs the nine required checks on the commit it merges; its ruleset has no bypass actor (R/rulesets: bypass_actors empty). Force pushes and deletion of main are off, history is linear and every conversation must be resolved. The older branch protection beside it does not bind an admin (R/branches/main/protection: enforce_admins false), and coding sessions act under the maintainer's admin login, so the same login could switch the ruleset off."
+    human_review:
+      status: partial
+      issue: "#2901"
+      notes: "No approval is required (required_approving_review_count 0): one maintainer cannot approve their own pull request. What stands in its place is a review by a separate agent, whose threads must be resolved. #2901 asks the maintainer's review for the files that instruct the agents and the workflows themselves."
+    auto_merge:
+      status: pass
+      notes: "Off (allow_auto_merge false). A pull request enters the queue by an explicit act on a named head (scripts/pr-enqueue.sh)."
+
+  SEC02_identity:
+    desc: "Each identity in the pipeline is known and holds what it needs"
+    people:
+      status: partial
+      issue: "#3385"
+      notes: "One collaborator, the maintainer, an admin; the organisation's base permission is read. The organisation does not require two-factor sign-in of its members (orgs/uncovering-world: two_factor_requirement_enabled false)."
+    sessions:
+      status: fail
+      issue: "#2898"
+      notes: "agentic-checklist.yaml, ASI03 A3: a coding session acts under the maintainer's login."
+    deploy_keys:
+      status: pass
+      notes: "None, and no self-hosted runner (R/keys, R/actions/runners)."
+
+  SEC03_dependency_chain:
+    desc: "What a job installs is the version that was reviewed"
+    node:
+      status: pass
+      notes: "Every job installs with npm ci from a tracked lockfile, whose entries carry integrity hashes. npm audit is a gate."
+    python:
+      status: partial
+      issue: "#3014"
+      notes: "Direct versions are pinned with ==. What they pull in is not, and no hash is checked: SECURITY.md, Gate tooling provenance."
+    updates:
+      status: pass
+      notes: "Dependabot's alerts and security updates are on (R: security_and_analysis, R/automated-security-fixes), so a hole in an npm or pip package opens a pull request by itself. Its version updates cover one action alone, anthropics/claude-code-action (.github/dependabot.yml); what it leaves out is under actions below."
+    install_scripts:
+      status: partial
+      issue: "#3014"
+      notes: "npm ci runs the packages' install scripts. The jobs that run it before the Docker lanes hold no secret in their environment but the Docker Hub token, which reads alone (SEC05)."
+    actions:
+      status: partial
+      issue: "#3385"
+      notes: "Pinned by commit: docker/login-action, aquasecurity/trivy-action, anthropics/claude-code-action. On a tag that can be moved: GitHub's own checkout, setup-node, setup-python, cache and upload-artifact. Any action may be used (R/actions/permissions: allowed_actions all, sha_pinning_required false)."
+    images:
+      status: pass
+      notes: "Each scanner and linter a gate runs in Docker is pinned by digest. The bases of the images the stack builds are #3013's."
+
+  SEC04_poisoned_pipeline:
+    desc: "A change cannot make the pipeline run its own code with secrets in reach"
+    triggers:
+      status: pass
+      notes: "No workflow runs on pull_request_target or workflow_run. A pull request from a fork runs on pull_request, without secrets and with a read-only token, and a first-time contributor's run waits for approval (R/actions/permissions/fork-pr-contributor-approval). None has come from a fork among the last 400."
+    comment_trigger:
+      status: pass
+      notes: "claude-review.yml runs on issue_comment, with secrets, from main's copy of the workflow. The job asks for the commenter's association and the action for write access. What the model may then do is ASI02 and ASI05 of agentic-checklist.yaml."
+    own_branches:
+      status: partial
+      issue: "#2901"
+      notes: "A pull request from this repository runs its own copy of ci.yml, with the Docker Hub token in reach. Only an account with write access can open one. claude-review.yml refuses to run where the branch changed it."
+
+  SEC05_pipeline_access:
+    desc: "A job reaches only the secrets, permissions and machines it uses"
+    token:
+      status: pass
+      notes: "The default token reads (R/actions/permissions/workflow: read, cannot approve a pull request). Every workflow states its permissions: ci.yml and live-questions.yml hold contents: read; the one job that writes, claude-review.yml's subscribe, runs no model and no code of the branch."
+    secrets_per_job:
+      status: pass
+      notes: "CI reads two secrets, DOCKERHUB_USER and DOCKERHUB_TOKEN (read-only), each in the login step alone; a job's environment holds only whether they are set. CLAUDE_CODE_OAUTH_TOKEN is read by the two review workflows."
+    machines:
+      status: pass
+      notes: "Every job runs on a fresh GitHub-hosted runner. The checkouts of the lanes that start the stack keep no token (persist-credentials: false); the others keep one that only reads."
+
+  SEC06_credentials:
+    desc: "Credentials are few, short-lived where they can be, and not in the repository"
+    in_the_repository:
+      status: pass
+      notes: "gitleaks is a gate over every tracked file (ADR-0108); GitHub's secret scanning and push protection are on, with no open alert."
+    unused:
+      status: fail
+      issue: "#3385"
+      notes: "SEMGREP_APP_TOKEN, set in December 2023, is read by no workflow since the one that used it was removed: Semgrep runs from a pinned image and needs no login."
+    rotation:
+      status: partial
+      issue: "#3385"
+      notes: "CLAUDE_CODE_OAUTH_TOKEN is from May 2026 and DOCKERHUB_TOKEN from October 2026 (R/actions/secrets, dates alone). No rule says when either is replaced."
+
+  SEC07_configuration:
+    desc: "The systems of the pipeline are configured on purpose, and the settings are looked at again"
+    settings:
+      status: partial
+      issue: "#3385"
+      notes: "The settings that decide a row are read in this file. Left from earlier experiments: two disabled rulesets, an environment called copilot that nothing deploys to, and a workflow GitHub lists as active whose file is not on main (Probe concurrency)."
+    code_scanning:
+      status: partial
+      issue: "#3385"
+      notes: "CodeQL's default setup reads the workflows, the TypeScript and the Python on every pull request and weekly on main (R/code-scanning/default-setup), with no open alert. It is not one of the nine required checks, so a merge waits for it only because docs/tech/gates.md § Before merging says so."
+
+  SEC08_third_parties:
+    desc: "Every outside service that reaches the repository is known, used, and holds what it needs"
+    apps:
+      status: partial
+      issue: "#3385"
+      notes: "Four apps are installed on every repository of the organisation: Claude (reviews), CodeRabbit (reviews), DCO (the sign-off check) and ChatGPT Codex. The reviewers' part is agentic-checklist.yaml's; nothing says who else is asked before an app is added."
+    webhooks:
+      status: fail
+      issue: "#3385"
+      notes: "One webhook, set in November 2023, still sends every push and pull request to Snyk, which no document of the project names as used."
+
+  SEC09_artifact_integrity:
+    desc: "What is built is what is run, and it can be proved"
+    artifacts:
+      status: n/a
+      notes: "The pipeline publishes nothing: its artifacts are test reports: Playwright's, kept for seven days, and Lighthouse's, kept for fourteen. #1324 builds the first images people are served, and records their digests."
+    commits:
+      status: partial
+      issue: "#2898"
+      notes: "Every commit is signed off (DCO), which is a statement and not a proof: no commit carries a verified signature. An identity of the sessions' own is what would make one worth asking for."
+
+  SEC10_logging:
+    desc: "What happens in the pipeline is recorded, and somebody would notice"
+    logs:
+      status: partial
+      issue: "#3385"
+      notes: "GitHub keeps each run's log for seven days (R/actions/permissions/artifact-and-log-retention) and the organisation's audit log for 180. The merge queue leaves a check run on every commit. A failed run on main is noticed because a session watches for it: GitHub mails the account that started the run, and nobody else."
