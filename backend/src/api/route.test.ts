@@ -23,7 +23,7 @@ vi.mock('../db/index.js', () => ({
 import { verifyAccessToken } from '../services/authService.js';
 import { pool } from '../db/index.js';
 import { errorHandler, failure } from '../middleware/errorHandler.js';
-import { defineRoute, IMAGE, NO_CONTENT, REDIRECT, routerOf, shadowOf, stream, whenAnswered, type Route } from './route.js';
+import { CSV, defineRoute, IMAGE, NO_CONTENT, REDIRECT, routerOf, shadowOf, stream, whenAnswered, type Route } from './route.js';
 
 const mockedVerify = verifyAccessToken as unknown as ReturnType<typeof vi.fn>;
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
@@ -139,6 +139,12 @@ const routes: Route[] = [
     cache: { maxAge: 86400, shared: 'the same picture for everyone who may ask' },
     response: IMAGE,
     handler: async () => { throw failure('Failed to fetch image', 502); },
+  }),
+  defineRoute({
+    method: 'get', path: '/table', access: 'signed-in', cache: 'no-store',
+    summary: 'The GET /table fixture',
+    response: CSV,
+    handler: async () => '\uFEFFName\r\nТоскана\r\n',
   }),
   defineRoute({
     method: 'get', path: '/maybe', access: 'optional', cache: 'revalidate',
@@ -460,6 +466,18 @@ describe('an image answer', () => {
     const answer = await sendRaw('/commons-down', 't');
     expect(answer.status).toBe(502);
     expect(answer.headers['cache-control']).toBe('private, no-store');
+  });
+});
+
+describe('a CSV answer', () => {
+  it('sends the text as the handler wrote it, its byte-order mark first, to a signed-in caller only', async () => {
+    expect((await send('GET', '/table')).status).toBe(401);
+    signedIn('user');
+    const answer = await sendRaw('/table', 't');
+    expect(answer.status).toBe(200);
+    expect(answer.headers['content-type']).toBe('text/csv; charset=utf-8');
+    expect(answer.headers['cache-control']).toBe('private, no-store');
+    expect(answer.text).toBe('\uFEFFName\r\nТоскана\r\n');
   });
 });
 

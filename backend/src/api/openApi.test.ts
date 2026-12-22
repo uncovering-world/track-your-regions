@@ -14,7 +14,7 @@ import { z } from 'zod/v4';
 import { repoFile } from '../testSupport/repoFile.js';
 import { renderOpenApi, requestSchemasOf } from './generateOpenApi.js';
 import { bodyComponentName, openApiDocumentOf, openApiPath, operationIdOf } from './openApi.js';
-import { defineRoute, IMAGE, NO_BODY, REDIRECT, stream, type Route } from './route.js';
+import { CSV, defineRoute, IMAGE, NO_BODY, REDIRECT, stream, type Route } from './route.js';
 
 describe('the committed OpenAPI document', () => {
   it('is what the declarations render to', async () => {
@@ -119,17 +119,20 @@ describe('the answers that are not a JSON body', () => {
   const { paths } = documentOf([
     defineRoute({ summary: 'The GET /progress fixture', method: 'get', path: '/progress', access: 'admin', cache: 'revalidate', response: stream(Progress), handler }),
     defineRoute({ summary: 'The GET /picture fixture', method: 'get', path: '/picture', access: 'admin', cache: { maxAge: 60 }, response: IMAGE, handler }),
+    defineRoute({ summary: 'The GET /table fixture', method: 'get', path: '/table', access: 'signed-in', cache: 'no-store', response: CSV, handler }),
     defineRoute({ summary: 'The GET /away fixture', method: 'get', path: '/away', access: 'public', cache: 'no-store', response: REDIRECT, handler }),
     defineRoute({ summary: 'The DELETE /mine fixture', method: 'delete', path: '/mine', access: 'signed-in', cache: 'no-store', response: NO_BODY, handler }),
   ]);
 
-  it('are a stream of named events, an image, a redirect and a bare 204', () => {
+  it('are a stream of named events, an image, a CSV table, a redirect and a bare 204', () => {
     // The body of a stream is framed text; the schema of each event is named beside it.
     expect(paths['/api/places/progress'].get.responses['200'].content?.['text/event-stream']).toMatchObject({
       schema: { type: 'string' },
       'x-event-schema': { $ref: '#/components/schemas/Progress' },
     });
     expect(paths['/api/places/picture'].get.responses['200'].content).toHaveProperty('image/*');
+    // `binary`, so a generated client hands the caller the bytes and no decoder drops the byte-order mark.
+    expect(paths['/api/places/table'].get.responses['200'].content).toEqual({ 'text/csv': { schema: { type: 'string', format: 'binary' } } });
     expect(Object.keys(paths['/api/places/away'].get.responses)).toEqual(['302', 'default']);
     expect(Object.keys(paths['/api/places/mine'].delete.responses)).toEqual(['204', 'default']);
   });
