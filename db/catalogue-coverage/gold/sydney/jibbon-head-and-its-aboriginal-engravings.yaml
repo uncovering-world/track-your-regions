@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jibbon-head-and-its-aboriginal-engravings
+statements:
+  name: Jibbon Head Aboriginal engravings
+  alias: [Jibbon Head, Jibbon Point, Jibbon Headland Aboriginal engravings]
+  shape: area
+  location: {value: {lat: -34.0774, lon: 151.1672}, source: "https://www.openstreetmap.org/way/190554074", note: "OpenStreetMap's outline of the engravings on the head; no page read gives their coordinates"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/conservation-programs/conservation-and-coastal-engravings-in-royal-national-park", note: "past Jibbon Beach, at Bundeena"}
+  stood: true
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-south/bundeena/attractions/jibbon-beach", note: "on foot from Jibbon Beach by the Jibbon Loop Track; the engravings are seen from a boardwalk and a platform, by the park's page"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/conservation-programs/conservation-and-coastal-engravings-in-royal-national-park"
+  picture: "Jibbon Track - panoramio (10).jpg"
+kinds:
+  archaeology: {type: site}
+  natural-landmarks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/conservation-programs/conservation-and-coastal-engravings-in-royal-national-park"
+  - "https://www.sydney.com/destinations/sydney/sydney-south/bundeena/attractions/jibbon-beach"
+  - "https://en.wikipedia.org/wiki/Royal_National_Park"
+  - "https://en.wikipedia.org/wiki/Bundeena,_New_South_Wales"
+  - "https://www.nationalparks.nsw.gov.au/education/stage-1-history-past-present-jibbon-beach"
+  - "https://www.openstreetmap.org/way/190554074"
+notes: |
+  The south head of Port Hacking, with figures that Dharawal people cut into the flat rock; the park's page counts
+  them among the finest of the region, and a page for schools calls them very ancient without a date. Visitors walked
+  on them for decades and wore them down, and so the parks service, with the La Perouse Local Aboriginal Land Council,
+  built a boardwalk and a platform. The name Jibbon is from Djeebun, the Dharawal name of Port Hacking, by the article
+  on the park, and from a word for a sandbar at low tide by the tourist board. No page read gives a point for them: it is OpenStreetMap's. Jibbon Beach has a file of its own.

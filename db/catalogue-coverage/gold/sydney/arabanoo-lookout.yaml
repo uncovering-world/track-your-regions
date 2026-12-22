@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arabanoo-lookout
+statements:
+  name: Arabanoo Lookout
+  alias: [Arabanoo lookout at Dobroyd Head]
+  shape: point
+  location: {value: {lat: -33.80786, lon: 151.26911}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/arabanoo-lookout-at-dobroyd-head"}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: dobroyd-head, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/arabanoo-lookout-at-dobroyd-head"}
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/arabanoo-lookout-at-dobroyd-head", note: "on Dobroyd Head, at Balgowlah Heights"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/arabanoo-lookout-at-dobroyd-head", note: "by car or public transport, or by a short detour from the walk between the Spit and Manly; the park is open from sunrise to sunset (pages of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/arabanoo-lookout-at-dobroyd-head
+  picture: {rule: "the view of North Head and South Head from the lookout, or the lookout itself, with the name Arabanoo in the file or its description", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/arabanoo-lookout-at-dobroyd-head"
+  - "https://en.wikipedia.org/wiki/Dobroyd_Head"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park"
+notes: |
+  A lookout on Dobroyd Head that faces the gap between North Head and South Head, good for whales. It is named after
+  Arabanoo, who was taken at Manly Cove in 1788 and was the first Aboriginal man to live among the settlers; signs and
+  stones at the lookout tell of him and of the place.

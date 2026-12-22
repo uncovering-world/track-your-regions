@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bobbin-head
+ids: {wikidata: Q4391982}
+statements:
+  name: Bobbin Head
+  shape: area
+  location: {value: {lat: -33.66012, lon: 151.15915}, source: "https://en.wikipedia.org/wiki/Bobbin_Head,_New_South_Wales"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: ku-ring-gai-chase-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/bobbin-head", note: "in the west of the park"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/bobbin-head-visitor-centre", note: "the park's $12 a vehicle; the visitor centre in the old inn is open 10:00-16:00, with a break from 12:00 to 12:30, and not on Christmas Day (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/bobbin-head
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bobbin_Head,_New_South_Wales"
+  picture: "Bobbin head-1w.jpg"
+kinds:
+  natural-landmarks: {}
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bobbin_Head,_New_South_Wales"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/bobbin-head"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/bobbin-head-visitor-centre"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park"
+  - "https://en.wikipedia.org/wiki/Ku-ring-gai_Chase_National_Park"
+  - "https://www.wikidata.org/wiki/Q4391982"
+unmodelled:
+  - fact: "Bobbin Head's inn was built by the park's trust in 1936 and opened on 5 March 1937; it now holds the visitor centre and a cafe"
+    missing: "a building at a natural place, which states no construction or use of its own"
+notes: |
+  A point on Cowan Creek with lawns, picnic shelters, a playground, a boardwalk through mangroves and a marina. Some
+  of the flat ground was won from mud flats between 1910 and 1940. Aboriginal engravings can be seen along some of the
+  tracks. It is reached by road from North Turramurra or from Mount Colah.

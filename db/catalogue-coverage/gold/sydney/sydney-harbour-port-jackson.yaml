@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-harbour-port-jackson
+ids: {wikidata: Q54504}
+statements:
+  name: Sydney Harbour
+  alias: [Port Jackson]
+  shape: area
+  location: {lat: -33.85833, lon: 151.23333}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Port_Jackson", note: "by ferry and boat, and from beaches, walks and lookouts round the shore"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Port_Jackson"
+  picture: "Sydney Harbour aerial.jpg"
+  outline: {osm: relation/15522136}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Port_Jackson"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park"
+  - "https://www.wikidata.org/wiki/Q54504"
+notes: |
+  A drowned river valley, 19 km long and 55 square kilometres in area, that the city stands around; its shore is 317
+  km long. One mouth, between North Head and South Head, leads into North Harbour, Middle Harbour and Sydney Harbour
+  proper, and the Parramatta and Lane Cove rivers run into it. By the state's names board Port Jackson is the whole
+  and Sydney Harbour one of its three parts; most people call the whole Sydney Harbour. The Gadigal, the Cammeraygal
+  and the Wangal of the Eora lived round it. James Cook named the inlet in 1770 after Sir George Jackson, and on 26
+  January 1788 Arthur Phillip set up the colony at Sydney Cove. On the night of 31 May 1942 three Japanese midget
+  submarines got in. Sydney Harbour National Park, which keeps some of the islands and headlands, is another place,
+  with a file of its own.

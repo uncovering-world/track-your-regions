@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: middle-harbour
+ids: {wikidata: Q3889761}
+statements:
+  name: Middle Harbour
+  alias: [Warrin ga]
+  shape: area
+  location: {lat: -33.80444, lon: 151.24944}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-port-jackson, source: "https://en.wikipedia.org/wiki/Middle_Harbour", note: "the northern arm of the harbour"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Middle_Harbour", note: "by boat, and from the parks and bridges on its shore"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Middle_Harbour"
+  picture: "MiddleHarbour0002.jpg"
+  outline: {osm: relation/2068779}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Middle_Harbour"
+  - "https://www.wikidata.org/wiki/Q3889761"
+notes: |
+  A drowned valley that runs about 10 km from Bungaroo, below Garigal National Park, to the main harbour between
+  Grotto Point and Middle Head. Its shore is steep, rocky and mostly still bush, with houses on the ridges since the
+  1920s. Only two bridges cross it, at the Spit and at Roseville, and so people went between Manly and Sydney mostly
+  by ferry. Middle Head, the headland at its mouth, is another place.

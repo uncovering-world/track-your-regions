@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blue-mountains-national-park
+ids: {wikidata: Q885558}
+statements:
+  name: Blue Mountains National Park
+  shape: area
+  location: {value: {lat: -33.62, lon: 150.46}, source: "https://en.wikipedia.org/wiki/Blue_Mountains_National_Park", note: "Wikidata's point is about 4 km to the west"}
+  placed_in: Australia > New South Wales > Blue Mountains
+  part_of: {value: greater-blue-mountains-area, role: component, source: "https://en.wikipedia.org/wiki/Blue_Mountains_National_Park", note: "one of its eight protected areas, since 2000"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park", note: "free, but for $8 a vehicle a day in the Glenbrook area (page of 2026); some tracks are closed"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park
+  wikipedia_url: "https://en.wikipedia.org/wiki/Blue_Mountains_National_Park"
+  picture: "Rainforest,bluemountainsNSW.jpg"
+  outline: {osm: relation/5909718}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Blue_Mountains_National_Park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
+  - "https://www.wikidata.org/wiki/Q885558"
+unmodelled:
+  - fact: "Blue Mountains National Park was gazetted in September 1959, with 63,000 hectares"
+    missing: "the gazettal of a national park and its date"
+  - fact: "Blue Mountains National Park is on the Australian National Heritage List since 21 May 2007, with the Greater Blue Mountains, and its walking tracks are on the New South Wales State Heritage Register since 1999"
+    missing: "a nation's and a state's heritage listings of a park and of its tracks, and their years"
+  - fact: "Tracks and lookouts of Blue Mountains National Park are closed after landslides, fires and storms, in the Jamison Valley and below Govetts Leap among others, by the park's alerts of October to December 2026"
+    missing: "the closing of parts of a park while the rest is open"
+notes: |
+  A plateau cut by the gorges of the Grose, the Coxs and the Wollondilly, about 80 km west of Sydney's centre: 267,954
+  hectares, with the towns between Glenbrook and Mount Victoria left out of its irregular boundary. The Three Sisters,
+  Govetts Leap, Wentworth Falls and the Red Hands Cave of Glenbrook have files of their own. The bushwalker Myles
+  Dunphy proposed a Greater Blue Mountains park in 1932. The article calls it the most visited national park of the
+  state. UNESCO's reference of the component was not found: the property is met by its own file.

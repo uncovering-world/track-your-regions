@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eagle-rock
+statements:
+  name: Eagle Rock
+  alias: [Eagle Head Rock]
+  shape: point
+  location: {value: {lat: -34.15346, lon: 151.09955}, source: "https://www.openstreetmap.org/node/493792629", note: "OpenStreetMap's node of the rock; no page read gives its coordinates"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/curra-moors-loop-track", note: "a short way north of the Curracurrong waterfall"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/curra-moors-loop-track", note: "on foot only, by a detour from the Curra Moors loop track of 10 km; the park is open 7:00-20:30, $12 a vehicle (page of 2026)"}
+  visible: something
+  picture: "Eagle Head Rock.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/curra-moors-loop-track"
+  - "https://en.wikipedia.org/wiki/Royal_National_Park"
+  - "https://www.openstreetmap.org/node/493792629"
+notes: |
+  A big outcrop on the coast of Royal National Park that looks like an eagle's head from the side, near waterfalls
+  that drop over the cliffs into the sea. It has no article and no Wikidata item, and no page read gives a point: it is OpenStreetMap's.

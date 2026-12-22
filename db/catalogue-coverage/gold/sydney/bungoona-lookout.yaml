@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bungoona-lookout
+ids: {wikidata: Q98613652}
+statements:
+  name: Bungoona Lookout
+  shape: point
+  location: {lat: -34.06261, lon: 151.06168}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bungoona-lookout-and-path", note: "near Audley"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bungoona-lookout-and-path", note: "by a concrete path made for wheelchairs and prams, 0.92 km there and back; the park is open 7:00-20:30, $12 a vehicle (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bungoona-lookout-and-path"
+  picture: "Bungoona Lookout, Royal National Park.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bungoona-lookout-and-path"
+  - "https://www.wikidata.org/wiki/Q98613652"
+notes: |
+  A lookout on a ridge over the bends of the Hacking River and the forest of Royal National Park. Cockatoos and
+  lorikeets feed in the banksias along the path. No page read says when the path was made. It has no article.

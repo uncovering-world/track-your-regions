@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: botany-bay
+ids: {wikidata: Q894682}
+statements:
+  name: Botany Bay
+  alias: [Kamay, Gamay, Sting Ray Harbour, Stingrays Harbour]
+  shape: area
+  location: {lat: -33.98333, lon: 151.18333}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Botany_Bay", note: "from the shores and by boat; the airport and the port take up much of the north side"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Botany_Bay"
+  picture: "Sydney SPOT 1210.jpg"
+  outline: {osm: relation/1214649}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Botany_Bay"
+  - "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park"
+  - "https://www.wikidata.org/wiki/Q894682"
+notes: |
+  A wide shallow bay 13 km south of the city's centre, where the Georges and Cooks rivers meet the sea; two runways of
+  Sydney's airport run out into it and Port Botany stands on it. The Gweagal lived on its south shore and the Kamaygal
+  on the north. James Cook landed at Kurnell on 29 April 1770 and called the bay after its stingrays, then after its
+  plants. The First Fleet came here in January 1788, found too little fresh water and no shelter, and moved to Port
+  Jackson; in Britain the bay's name still stood for every convict colony in Australia. Its two headlands are Kamay
+  Botany Bay National Park, which has a file of its own. The article's point is at the bay's mouth; Wikidata's,
+  farther in, is stated.

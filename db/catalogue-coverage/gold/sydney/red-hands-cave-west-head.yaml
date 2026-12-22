@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: red-hands-cave-west-head
+statements:
+  name: Red Hands Cave
+  shape: point
+  location: {value: {lat: -33.57892, lon: 151.30091}, source: "https://www.openstreetmap.org/node/5526567436", note: "OpenStreetMap's node of the cave; the park's page gives the point of the walking track only"}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: west-head, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk", note: "among the art of the Aboriginal people of West Head"}
+    - {value: ku-ring-gai-chase-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/red-hands-cave-walking-track-kuringgai-chase-national-park"}
+  stood: true
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/red-hands-cave-walking-track-kuringgai-chase-national-park", note: "on foot from the Resolute picnic area, 600 metres there and back; the park's $12 a vehicle. Do not touch the art"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/red-hands-cave-walking-track-kuringgai-chase-national-park
+  picture: {rule: "the ochre hand prints of the Red Hands Cave near West Head, in Ku-ring-gai Chase National Park, with that park's name in the file or its description", note: "no picture of it was found on Commons in December 2026; the files named Red Hands Cave show the one near Glenbrook"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/red-hands-cave-walking-track-kuringgai-chase-national-park"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park"
+  - "https://www.openstreetmap.org/node/5526567436"
+notes: |
+  A cave with hand prints in ochre, near the start of the Aboriginal Heritage walk, called by its page the best-known
+  site of the park. Its age is not known. The Garrigal lived at West Head. Rock engravings and a shelter once lived in
+  lie farther along the same walk. Wikidata has no item for it: Q124306008 is the cave of the same name near
+  Glenbrook, in the Blue Mountains.

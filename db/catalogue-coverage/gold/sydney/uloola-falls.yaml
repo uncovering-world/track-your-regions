@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: uloola-falls
+statements:
+  name: Uloola Falls
+  shape: point
+  location: {value: {lat: -34.10823, lon: 151.0385}, source: "https://www.openstreetmap.org/node/2967188994", note: "OpenStreetMap's node of the falls; the park's page gives the point of the campground only"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track", note: "in the north-west of the park"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track", note: "on foot only: by the Karloo walking track from Heathcote station, 10 km there and back, or by the Uloola track from Waterfall station; both can be boggy after rain (pages of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track"
+  picture: "(1)Uloola Falls Royal NP.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/uloola-falls-campground"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/uloola-walking-track"
+  - "https://www.openstreetmap.org/node/2967188994"
+notes: |
+  A waterfall over a shelf of sandstone into a rock pool, in the heath of Royal National Park, with a small campground
+  beside it that is booked beforehand. Karloo Pools, on the way from Heathcote, has a file of its own. It has no
+  article and no Wikidata item.

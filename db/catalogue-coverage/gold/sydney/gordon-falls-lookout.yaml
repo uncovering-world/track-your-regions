@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gordon-falls-lookout
+statements:
+  name: Gordon Falls lookout
+  shape: point
+  location: {value: {lat: -33.72663, lon: 150.33251}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/gordon-falls-lookout", note: "the point in the page's data"}
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/gordon-falls-lookout", note: "near the village of Leura"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/gordon-falls-lookout", note: "near the Gordon Falls picnic area, where the first day of the Grand Cliff Top Walk ends; the page names no fee and no hours (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/gordon-falls-lookout
+  picture: "Gordon Falls, Leura.jpeg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/gordon-falls-lookout"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/leura/attractions/gordon-falls-lookout-and-picnic-area"
+notes: |
+  A lookout over Gordon Falls and the Jamison Valley, with Mount Solitary and the Kings Tableland beyond. The fall
+  drops 200 metres, by visitnsw.com. Wikidata has no item for it: Q97453930 is the reserve around it, and the Gordon
+  Falls of the English article is in Canada. The picture is the view from it towards the valley.

@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: goat-island
+ids: {wikidata: Q5575300}
+statements:
+  name: Goat Island
+  alias: [Me-Mel, Memel]
+  shape: area
+  location: {lat: -33.85194, lon: 151.19694}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: sydney-harbour-port-jackson, source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)"}
+    - {value: sydney-harbour-national-park, source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "handed to the parks service in May 1994"}
+  construction:
+    - {from: "194X", until: "195X", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "wharf, stores and shipyard buildings"}
+    - {from: "1925", until: "1931", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "the shipyard"}
+    - {from: "1901~", until: "192X", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "the harbour master's house, four cottages and a barracks for the crew of the fire boats"}
+    - {from: "187X", until: "", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "magazines on the east side for dynamite, one south-west of the cut by 1875 and another by 1878"}
+    - {from: "1859-06", until: "1859-12", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "a third magazine, with an iron roof"}
+    - {from: "1854", until: "1854", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "the Colonial Magazine, for the powder of merchants"}
+    - {from: "1838", until: "", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "the station of the Water Police and the ditch that cuts off its end of the island; put out to tender in June 1838"}
+    - {from: "1833-01", until: "1839-01", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "the Queen's Magazine with its barracks, cooperage, wharf and walls, by convicts in irons; from January 1836 under the engineer George Barney"}
+  maker:
+    - {value: Alexander Dawson, role: architect, source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "the magazine of 1859"}
+    - {value: Edmund Blacket, role: architect, source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "the Colonial Magazine of 1854"}
+    - {value: Mortimer Lewis, role: architect, source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "the Water Police station"}
+    - {value: Thomas Bird, role: designer, source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "drew the plans of the Queen's Magazine, already under way, in 1836"}
+  use:
+    - {value: film set, from: "199X", until: "200X", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "of the television series Water Rats"}
+    - {value: shipyard, from: "1925", until: "", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "of the Sydney Harbour Trust and from 1936 of the Maritime Services Board, which left in 1994 or 1995"}
+    - {value: depot of the Sydney Harbour Trust and its fire boats, from: "1901", until: "", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)"}
+    - {value: water police station, from: "1838~", until: "1865", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)"}
+    - {value: store of gunpowder and explosives, from: "1839-01", until: "1900", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)"}
+    - {value: quarry, from: "1831", until: "", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "stopped soon"}
+    - {value: convict stockade, from: "1834", until: "", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "three movable wooden houses in a stockade, for the convicts who built the magazine"}
+  stood: {from: "1839-01", source: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)", note: "the Queen's Magazine"}
+  access: {value: restricted, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/goat-island", note: "not open to the general public; on a guided tour, and on New Year's Eve with a ticket (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/goat-island
+  wikipedia_url: "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)"
+  picture: "Goat Island and Downtown Sydney.jpg"
+  outline: {osm: way/397373570}
+kinds:
+  natural-landmarks: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Goat_Island_(Port_Jackson)"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/goat-island"
+  - "https://www.environment.nsw.gov.au/me-mel"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/guided-tours/goat-island-convicts-castles-champagne-tour"
+  - "https://www.wikidata.org/wiki/Q5575300"
+unmodelled:
+  - fact: "Goat Island was put on the New South Wales State Heritage Register on 2 April 1999"
+    missing: "a state's listing of an island and its year"
+  - fact: "The government of New South Wales announced in October 2016, on 29 May 2022, to be done within four years, and again in July 2023 that Goat Island would go back to Aboriginal ownership; in December 2026 a committee still works on it and the parks service has the island"
+    missing: "who owns a place, and a transfer that is promised and not yet made"
+notes: |
+  An island of 5.4 hectares between Balmain and Millers Point, close to the Harbour Bridge. Bennelong said that it had
+  been his father's and was his, and he was often here with his wife Barangaroo; the park gives the name Me-mel to the
+  local Cadigal people, and the article explains it as "the eye". The sandstone powder store with its thick vault is
+  the main sight. A convict, Charles Anderson, is said to have been chained to a rock here for two years. The plague
+  was perhaps studied here in 1900. The hammerhead crane was taken down in 2026.

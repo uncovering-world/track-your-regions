@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jenolan-caves
+ids: {wikidata: Q1670250}
+statements:
+  name: Jenolan Caves
+  alias: [Binoomea, Binoomeal, Binomil, Bindo, Binda, Binda Caves, Bendo Caves, Fish River Caves, "McKeon's Caves", "McEwan's Creek Caves", "Bin-oo-mur"]
+  shape: area
+  location: {lat: -33.82056, lon: 150.02144}
+  address: "4655 Jenolan Caves Road, Jenolan NSW 2790"
+  placed_in: {value: Australia > New South Wales > Central Tablelands, source: "https://en.wikipedia.org/wiki/Jenolan_Caves", note: "in the council area of Oberon, west of the Blue Mountains"}
+  part_of: {value: greater-blue-mountains-area, role: component, source: "https://en.wikipedia.org/wiki/Jenolan_Caves", note: "the caves and their conservation reserve, one of its eight protected areas, since 2000"}
+  closure: {from: "2024-04", source: "https://jenolancaves.org.au/", note: "after the storms of 2021 to 2024 wrecked the road; the caves plan to open again in early 2027, and the park's alert has them shut until March 2027. The article counts from 15 July 2024"}
+  access: {value: none, source: "https://jenolancaves.org.au/", note: "road, caves and tracks are closed until early 2027; when open, the show caves are seen on a guided tour"}
+  visible: something
+  website: https://jenolancaves.org.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jenolan_Caves"
+  picture: "Jenolan caves in nsw image.JPG"
+  outline: {osm: relation/5910091}
+kinds:
+  natural-landmarks: {}
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jenolan_Caves"
+  - "https://jenolancaves.org.au/"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jenolan-karst-conservation-reserve"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jenolan-karst-conservation-reserve/learn-more"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jenolan-karst-conservation-reserve/local-alerts"
+  - "https://www.jenolancaves.org.au/jenolans-history"
+  - "https://www.jenolancaves.org.au/aboriginal-culture"
+  - "https://en.wikipedia.org/wiki/Jenolan_Caves_House"
+  - "https://www.wikidata.org/wiki/Q1670250"
+unmodelled:
+  - fact: "The Jenolan Caves were reserved by the government of New South Wales in 1866, and their land is the Jenolan Karst Conservation Reserve since 6 December 1997"
+    missing: "a state's reservation of caves and its dates"
+  - fact: "The Jenolan Caves Reserve is on the New South Wales State Heritage Register since 25 June 2004, no. 1698, and was put on the former Register of the National Estate in 1978; the caves are on the Australian National Heritage List"
+    missing: "a state's and a nation's heritage listings of a natural place, and their years"
+  - fact: "The Jenolan Caves House, the hotel at the caves, was designed by Walter Liberty Vernon in 1897 and built in stages from 1898, after a fire of 1895 destroyed part of the wooden houses of Jeremiah Wilson"
+    missing: "a building and its architect in a natural place, which states no construction or maker of its own"
+notes: |
+  Limestone caves on the Jenolan River, with more than 40 km of passages; eleven caves are fitted out as show caves.
+  They are about 175 km west of Sydney by the article, in a reserve of 3,083 hectares. The clay in them was dated to
+  some 340 million years, which makes them the oldest open caves known. They are in the country of the Burra Burra
+  clan of the Gundungurra, whose name for them means 'dark places' and who carried the sick to their water. James
+  Whalan found them in 1838, on the trail of the thief James McKeown, by the tale told since; the government took them
+  over in 1866, and the name Jenolan came in 1884. The article's infobox gives the Aboriginal names as Tharawal.
+  UNESCO's reference of the component was not found.

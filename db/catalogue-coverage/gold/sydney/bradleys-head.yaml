@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bradleys-head
+ids: {wikidata: Q4955078}
+statements:
+  name: Bradleys Head
+  alias: [Borogegy, Booraghee, Booragy, Burrogy]
+  shape: area
+  location: {lat: -33.8525, lon: 151.24583}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/bradleys-head-booraghee-amphitheatre"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/bradleys-head-booraghee-amphitheatre", note: "gates open 6:00-20:30 in summer time and 6:00-18:00 in the rest of the year; $8 a vehicle a day by the park's page (pages of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/bradleys-head-booraghee-amphitheatre"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bradleys_Head"
+  picture: "Bradleys Head, Mosman.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/bradleys-head-booraghee-amphitheatre"
+  - "https://en.wikipedia.org/wiki/Bradleys_Head"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/military-relics-at-bradleys-head"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/bradleys-head-naval-memorial"
+  - "https://en.wikipedia.org/wiki/Bradleys_Head_Light"
+  - "https://www.wikidata.org/wiki/Q4955078"
+unmodelled:
+  - fact: "The mast of HMAS Sydney, taken off when the ship was broken up in 1928, was set up on Bradleys Head in 1934, and a Doric column of the old General Post Office has stood on the rocks since 1871"
+    missing: "memorials on a natural headland, which states no construction or maker of its own"
+  - fact: "Convicts built a battery on Bradleys Head after four American warships came into the harbour unseen in 1839, and a light was built off the point in 1905"
+    missing: "a fort and a lighthouse on a natural headland, which states no construction or use of its own"
+  - fact: "The Bradleys Head Light on Bradleys Head was put on the New South Wales State Heritage Register on 18 April 2000, no. 1430"
+    missing: "a state's listing of a lighthouse on a headland and its year"
+notes: |
+  A wooded headland beside Taronga Zoo that looks straight at the Opera House and the Harbour Bridge; on New Year's
+  Eve places on it are booked out. It was the country of the Borogegal, and is named after William Bradley, an officer
+  of the First Fleet. The mast, about 17 metres high, is that of the ship that fought in the navy's first battle of
+  the First World War, and every Australian or foreign warship that passes salutes it. The column is one nautical mile
+  from Fort Denison, and ships measured their speed by the two.

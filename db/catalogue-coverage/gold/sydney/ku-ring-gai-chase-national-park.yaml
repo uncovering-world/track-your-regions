@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ku-ring-gai-chase-national-park
+ids: {wikidata: Q1322496}
+statements:
+  name: Ku-ring-gai Chase National Park
+  alias: [Ku-ring-gai Chase]
+  shape: area
+  location: {lat: -33.615, lon: 151.20111}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park", note: "$12 a vehicle a day, and a landing fee of $3 for an adult at The Basin; the gates to West Head are open 6:00-20:30 in summer time and 6:00-18:00 in the rest of the year (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ku-ring-gai_Chase_National_Park"
+  picture: "Cowan Creek Ku-ring-gai Chase National Park.jpg"
+  outline: {osm: relation/5989782}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park"
+  - "https://en.wikipedia.org/wiki/Ku-ring-gai_Chase_National_Park"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/west-head-lookout"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/basin-aboriginal-art-site"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park/learn-more"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park/local-alerts"
+  - "https://www.wikidata.org/wiki/Q1322496"
+unmodelled:
+  - fact: "Ku-ring-gai Chase was reserved in December 1894, took in West Head in 1951 and became a national park under the act of 1967"
+    missing: "the reservation of a park, its growth and its change of rank, and their dates"
+  - fact: "Ku-ring-gai Chase National Park is on the Australian National Heritage List since December 2006"
+    missing: "a nation's heritage listing of a park and its date"
+  - fact: "The Kalkari lookout of Ku-ring-gai Chase National Park is closed until 31 July 2027, and the park's Berowra walking track from Apple Tree Bay to the Mount Kuring-gai access track until further notice, by the park's alerts of 2026"
+    missing: "the closing of one lookout of an open park"
+notes: |
+  Bush, creeks and drowned valleys between the Hawkesbury River, Pittwater and the motorway, some 25 km north of the
+  city's centre. It covers 14,977 hectares by the head of the article and 14,882 by its history. Its page calls it
+  Australia's second-oldest national park, the article the third. Eccleston Du Faur asked for it for almost forty
+  years and was its first managing trustee. More than 800 Aboriginal sites are recorded in it by the page on the Basin
+  site and by the article, more than 350 by another page of the park. The name was taken from the Guringai, long held
+  to be the people of the place, which newer research doubts. Barrenjoey Head, across Pittwater, is part of it.

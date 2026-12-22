@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: south-head
+ids: {wikidata: Q21922548}
+statements:
+  name: South Head
+  shape: area
+  location: {lat: -33.83417, lon: 151.27944}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/south-head"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/south-head-heritage-trail", note: "on foot from Camp Cove by the South Head Heritage trail; the park is open from sunrise to sunset (pages of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/south-head
+  picture: "South Head and Hornby Lighthouse from ferry 2007.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/south-head"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/south-head-heritage-trail"
+  - "https://en.wikipedia.org/wiki/Sydney_Heads"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park/local-alerts"
+  - "https://www.wikidata.org/wiki/Q21922548"
+unmodelled:
+  - fact: "Gun emplacements of the 19th century and a cobbled road of the 1870s are on South Head, and HMAS Watson, a training base of the navy, stands on it"
+    missing: "forts and a base on a natural headland, which states no construction or use of its own"
+  - fact: "The old military structures of South Head are repaired from 2026 to 2027, with some areas fenced off, while the headland and its trail stay open"
+    missing: "the state of a part of a headland under repair while the rest is open"
+notes: |
+  The southern gate of the harbour, north of Watsons Bay: a short walk from Camp Cove past Lady Bay Beach to Hornby
+  Lighthouse, with the harbour on one side and the ocean on the other. The park's page counts The Gap among its
+  lookouts; The Gap, the two beaches and the lighthouse have files of their own. The English article Sydney Heads is
+  about all the heads of the harbour, so its address is not stated.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kamay-botany-bay-national-park
+ids: {wikidata: Q894672}
+statements:
+  name: Kamay Botany Bay National Park
+  alias: [Botany Bay National Park]
+  shape: area
+  location: {lat: -34.02056, lon: 151.22472}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kamay-botany-bay-national-park", note: "the Kurnell side 7:00-19:30 and $8 a vehicle a day; the La Perouse side, free, 7:00-20:30 from November to March and 7:00-19:30 from April to October (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kamay-botany-bay-national-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park"
+  picture: "Kurnell.JPG"
+  outline: {osm: relation/1239917}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kamay-botany-bay-national-park"
+  - "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kurnell-area"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/kurnell-visitor-centre"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kamay-botany-bay-national-park/local-alerts"
+  - "https://en.wikipedia.org/wiki/Kurnell,_New_South_Wales"
+  - "https://www.wikidata.org/wiki/Q894672"
+unmodelled:
+  - fact: "Kamay Botany Bay National Park was established on 23 November 1984 by the infobox of its article and gazetted in 1988 by its text; the ground at Kurnell had been a public reserve since 1899"
+    missing: "the declaration of a national park and its year, and that two years are told"
+  - fact: "Kamay Botany Bay National Park was put on the New South Wales State Heritage Register on 29 November 2013 and its botanical collection sites on the Australian National Heritage List on 10 September 2017"
+    missing: "a state's and a nation's listing of a park and their years"
+  - fact: "Kamay Botany Bay National Park is in a serial nomination to the World Heritage List, The Rise of Systemic Biology, by the English article"
+    missing: "a nomination that is not a listing"
+  - fact: "In Kamay Botany Bay National Park the Kurnell Visitor Centre is closed while a new one is built, and Bare Island is closed from 24 August 2026 until late 2027"
+    missing: "the state of a part of a park that is shut while the rest is open"
+notes: |
+  Two headlands at the mouth of Botany Bay, 456 hectares in all: La Perouse in the north and Kurnell in the south,
+  with no ferry between them: a new wharf opened at Kurnell in February 2025, and no company has been found to run
+  boats. The Gweagal, of the Dharawal speakers, lived at Kurnell and most likely the Cadigal at La Perouse. James Cook
+  landed at Kurnell in April 1770, and Lapérouse was last seen from the other side in 1788. The dead taken to museums
+  have been brought back and buried in the park. The point is on the Kurnell side. Captain Cook's Landing Place, Cape
+  Solander and Bare Island have files of their own, as has Botany Bay, the water. The page of the Kurnell area has its
+  headland on the National Heritage List since 2004, the article since 2017.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: captain-cook-s-landing-place
+ids: {wikidata: Q98839256}
+statements:
+  name: Captain Cook's Landing Place
+  alias: [Captain Cooks landing place, The Meeting Place]
+  shape: area
+  location: {lat: -34.00463, lon: 151.21758}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: kamay-botany-bay-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/captain-cooks-landing-place", note: "in the Kurnell area"}
+  construction:
+    - {from: "2020", until: "2020", source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/captain-cooks-landing-place", note: "three bronze sculptures for the 250th year since the encounter"}
+    - {from: "1947", until: "1947", source: "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park", note: "the Banks Memorial"}
+    - {from: "1902", until: "1902", source: "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park", note: "Alpha House, by the trust, for visitors"}
+    - {from: "1918", until: "1918", source: "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park", note: "the Solander obelisk"}
+    - {from: "1870", until: "1870", source: "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park", note: "Cook's Obelisk, put up by the landowner Thomas Holt"}
+  stood: {from: "1870", source: "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park", note: "Cook's Obelisk; a plaque of the early 1820s was at Inscription Point before it"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/captain-cooks-landing-place", note: "gates open 7:00-19:30 all year; $8 a vehicle a day in the Kurnell area; the Burrawang walk to it is fit for wheelchairs (pages of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/captain-cooks-landing-place"
+  picture: "2009-08-08 Captain Cook Memorial.jpg"
+kinds:
+  historical-sites: {}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/captain-cooks-landing-place"
+  - "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kurnell-area"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/burrawang-walk"
+  - "https://en.wikipedia.org/wiki/Kurnell,_New_South_Wales"
+  - "https://en.wikipedia.org/wiki/Botany_Bay"
+  - "https://www.wikidata.org/wiki/Q98839256"
+unmodelled:
+  - fact: "Captain Cook's Landing Place at Kurnell was set aside as a public reserve in 1899, run by a trust until 1974, and is within the national heritage listing of the Kurnell headland"
+    missing: "the setting aside of a historic place and its year"
+notes: |
+  The shore at Kurnell where James Cook and men of the Endeavour first came ashore in Australia, on 29 April 1770, and
+  stayed eight days. Two Gweagal men stood against them with spears; Cook had them shot at, and one was hit. Joseph
+  Banks and Daniel Solander gathered plants here that science had not known. The Burrawang walk joins the monuments,
+  among them bronze whales, canoes and The Eyes of the Land and the Sea, with a soundscape of Aboriginal songs and
+  stories. A plaque marks the landing near Silver Beach.

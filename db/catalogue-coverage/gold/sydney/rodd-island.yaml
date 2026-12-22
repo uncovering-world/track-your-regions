@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rodd-island
+ids: {wikidata: Q7356457}
+statements:
+  name: Rodd Island
+  alias: [Rabbit Island, Rhode Island, Snake Island, Jack Island]
+  shape: area
+  location: {value: {lat: -33.86361, lon: 151.15333}, source: "https://en.wikipedia.org/wiki/Rodd_Island", note: "Wikidata's point is some 450 metres off"}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: sydney-harbour-port-jackson, source: "https://en.wikipedia.org/wiki/Rodd_Island"}
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/rodd-island", note: "since February 1982"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/rodd-island", note: "sunrise to sunset; $7 a person to land, booked and paid beforehand; the dance hall is opened only for a hired event (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/rodd-island
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rodd_Island"
+  picture: "Rodd Island Sydney.JPG"
+  outline: {osm: relation/18186000}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rodd_Island"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/rodd-island"
+  - "https://www.wikidata.org/wiki/Q7356457"
+unmodelled:
+  - fact: "Rodd Island became part of the first public recreation reserve in Sydney Harbour in 1879"
+    missing: "the setting aside of an island as a reserve and its year"
+  - fact: "Scientists of the Pasteur Institute had a laboratory on Rodd Island from 1888 to 1894; their house became the dance hall that still stands, and the United States Army trained on the island from 1944"
+    missing: "buildings and former uses of a natural island, which states no construction or use of its own"
+notes: |
+  An island of 0.67 hectares in the middle of Iron Cove, west of the Harbour Bridge, with gardens, a dance hall and
+  two summer houses. It is named after Brent Clements Rodd, a solicitor who tried twice to buy it and never got it.
+  Louis Pasteur's nephew Adrien Loir looked here for a way to kill the country's rabbits with chicken cholera, and
+  later made vaccines for sheep and cattle. Sarah Bernhardt's dogs were kept in quarantine here in 1891. Land won from
+  the bay doubled the island after 1900.

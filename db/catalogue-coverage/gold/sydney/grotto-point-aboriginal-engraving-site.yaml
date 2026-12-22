@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grotto-point-aboriginal-engraving-site
+statements:
+  name: Grotto Point Aboriginal engraving site
+  alias: [Grotto Point Aboriginal rock engravings]
+  shape: point
+  location: {value: {lat: -33.81354, lon: 151.26279}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/grotto-point-aboriginal-engraving-site"}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: dobroyd-head, source: "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/grotto-point-aboriginal-engraving-site"}
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/grotto-point-aboriginal-engraving-site", note: "at Grotto Point, on Dobroyd Head"}
+  stood: true
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/grotto-point-aboriginal-engraving-site", note: "beside the walking track, inside timber enclosures and with signs; the park is open from sunrise to sunset (pages of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/grotto-point-aboriginal-engraving-site
+  picture: {rule: "the engravings of Grotto Point in the rock beside the track, with the name Grotto Point in the file or its description", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/grotto-point-aboriginal-engraving-site"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park/learn-more"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/arabanoo-lookout-at-dobroyd-head"
+notes: |
+  Figures cut into flat sandstone by the Aboriginal people of this coast: a giant kangaroo, boomerangs, a whale and
+  several small fish. No page read gives their age or the clan that made them. Grotto Point is also the name of the
+  headland and of a lighthouse on it, which are other places.

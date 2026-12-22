@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-gap
+ids: {wikidata: Q17004967}
+statements:
+  name: The Gap
+  shape: point
+  location: {lat: -33.84352, lon: 151.2846}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: watsons-bay, source: "https://en.wikipedia.org/wiki/The_Gap_(Sydney)"}
+    - {value: sydney-harbour-national-park, source: "https://en.wikipedia.org/wiki/The_Gap_(Sydney)", note: "since 1982; Gap Park beside it is the council's"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/south-head", note: "a clifftop lookout with a fence; the council calls its new path along the old tramway in Gap Park accessible"}
+  visible: something
+  website: "https://www.woollahra.nsw.gov.au/Environment/sustainable-transport/Walks-in-Woollahra/Gap-Park-Historic-Tramway-Trail"
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Gap_(Sydney)"
+  picture: "WatsonsBay0131.JPG"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Gap_(Sydney)"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/south-head"
+  - "https://www.woollahra.nsw.gov.au/Environment/sustainable-transport/Walks-in-Woollahra/Gap-Park-Historic-Tramway-Trail"
+  - "https://www.wikidata.org/wiki/Q17004967"
+unmodelled:
+  - fact: "The headland round The Gap became a garrison in 1871, with barracks finished by 1877, and parts of it were opened to the public in 1990"
+    missing: "a garrison and its barracks on a natural cliff, which states no construction or use of its own"
+notes: |
+  An ocean cliff of yellow sandstone at Watsons Bay, behind the harbour beaches. The Birrabirragal lived here. A
+  signal station on the ridge above looked out for ships from 1790. On the night of 20 August 1857 the Dunbar, from
+  England, struck the rocks at its foot, and of 122 people on board one, the sailor James Johnson, lived; the ship's
+  anchor stands on the cliffs with a tablet. People have come here to end their lives; a fence that leans inward,
+  telephones to a helpline and cameras were put in between 2008 and 2011. Don Ritchie, who lived across the road,
+  talked many out of it from 1964 on.

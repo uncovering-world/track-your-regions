@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: govetts-leap
+ids: {wikidata: Q98642668}
+statements:
+  name: Govetts Leap
+  alias: ["Govett's Leap", Govetts Leap lookout]
+  shape: point
+  location: {lat: -33.62799, lon: 150.31147}
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/govetts-leap-lookout", note: "in the Blackheath area of the park"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/govetts-leap-lookout", note: "with accessible paths; the Blackheath area is always open, but may close in bad weather or fire danger (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/govetts-leap-lookout
+  picture: "Govetts leap.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/govetts-leap-lookout"
+  - "https://en.wikipedia.org/wiki/Govetts_Leap_Falls"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/govetts-leap-descent"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
+  - "https://en.wikipedia.org/wiki/Grose_Valley"
+  - "https://www.wikidata.org/wiki/Q98642668"
+unmodelled:
+  - fact: "The Govetts Leap descent, the track from the Govetts Leap lookout to the foot of the falls, is closed below Williams Lookout, after the fires of 2019 and the storms of 2022"
+    missing: "the closing of the track that leaves a lookout while the lookout is open"
+notes: |
+  The lookout near Blackheath over the Grose Valley and the waterfall beside it, which drops 180 metres. The survey's
+  item, Q61335270, is that waterfall, called Govetts Leap Falls or Bridal Veil; the lookout has an item of its own,
+  stated here. The article too is of the falls, so it is a source and not this place's page. The falls are named after
+  William Romaine Govett, a government surveyor who came on them about 1831; 'leap' is a Scottish word for a
+  waterfall, by the park's page.
