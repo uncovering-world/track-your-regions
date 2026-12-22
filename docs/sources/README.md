@@ -160,18 +160,18 @@ not what its front page says.
 | Status | Meaning | Who moves it |
 |---|---|---|
 | `looked-at` | Found and described; the scorecard may be partial and the counts for a unit may be owed | any search (a kind's issue, or the rules' own examples) |
-| `evaluated` | The scorecard is complete on the unit's canon of known places, with the misses named | the kind's issue, before adoption |
+| `evaluated` | The scorecard is complete on the unit's list of known places, with the misses named | the kind's issue, before adoption |
 | `adopted` | A sync reads it; the record names the `experience_sources` row written from it and the issue that adopted it | the kind's issue that shipped the sync |
 | `refused` | A terms veto (the verdict `veto`), or a score below the line once `evaluated`, with the reason in the body | the search that found the veto, or the evaluation |
 | `expired` | Adopted once; no longer readable or no longer licensed; the sync is off | the issue that switched it off |
 
 The verdict and the status say different things. An identity veto (`curator-list`), a
 share-alike `hold`, a `provisional` scorecard and a `not-adoptable` total taken before the
-unit's canon was measured all rest at `looked-at`: the verdict is what says the source is not
+unit's list was measured all rest at `looked-at`: the verdict is what says the source is not
 a sync's input today, and the record stays open because a measurement, a permission or a
 merge rule can still change it (Museumsportal Berlin keeps the address to write to; Peru's
 national registry is still to be read). `refused` is for what no measurement can rescue — the
-terms — and for a score that stayed below the line after the canon was measured. One pairing is
+terms — and for a score that stayed below the line after the list was measured. One pairing is
 the exception: a source a sync read before the register existed keeps `adopted` while its verdict
 says `hold`, and the record names the issue that answers its share-alike. No source is in that
 state now: UNESCO's World Heritage List was, until ADR-0149 answered its share-alike (#2010).

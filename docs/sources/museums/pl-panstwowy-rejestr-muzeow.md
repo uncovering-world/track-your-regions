@@ -83,5 +83,5 @@ Wikidata and 89 on OpenStreetMap. The place that shows it: Manggha — registere
 since 2013, 13 sitelinks, below any world line. The wider enumerations (the ministry's second
 list, of museums with statutes agreed with the minister; the National Institute of Museums'
 database) are the next candidates for the units the register leaves thin. Owed before
-`evaluated`: the art museums among the 135, and the canon of Kraków art museums found and
+`evaluated`: the art museums among the 135, and the list of Kraków art museums found and
 missed.

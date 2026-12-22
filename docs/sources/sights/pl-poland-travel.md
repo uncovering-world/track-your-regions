@@ -68,7 +68,7 @@ tool and as an ordinary client alike; the Kraków page sends no usage signal and
 ("RULES & REGULATIONS - Poland Travel (EN)") says nothing on robots, automated access, scraping,
 mining, AI or copying; the footer asserts copyright.
 
-**What decides it.** Not yet decided: completeness against a region's canon is measured per
+**What decides it.** Not yet decided: completeness against a region's list of known places is measured per
 survey, so the total is `unknown` and the verdict `provisional`. It has a slug per article and no
 identifier for a place; its articles are a selection and its directories an enumeration.
 

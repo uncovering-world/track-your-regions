@@ -77,7 +77,7 @@ The city's institutional site, `www.quito-turismo.gob.ec`, was tried for its art
 que tienes que visitar en Quito" and served a gambling advertisement in its place, so nothing of it
 is counted.
 
-**What decides it.** Not yet decided: completeness against the region's canon is not measured, so the
+**What decides it.** Not yet decided: completeness against the region's list of known places is not measured, so the
 total is `unknown` and the verdict `provisional`. It has a slug per listing and per article and no
 identifier beyond it; its articles are a selection and its directories an enumeration.
 

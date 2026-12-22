@@ -74,7 +74,7 @@ measured and why the rule is what it is.
 The skyscraper class lies under *multi-story urban building* (Q11755959), outside the tower tree,
 so Towers' classes never name one for being a skyscraper: Towers holds the Oriental Pearl Tower
 by its observation-tower class, and this kind refuses it. Asked by the skyscraper tree alone, the pool missed three
-entries of the kind's canon: Wikidata types the Burj Al Arab, Marina Bay Sands and Eureka Tower a
+entries of the kind's calibration list: Wikidata types the Burj Al Arab, Marina Bay Sands and Eureka Tower a
 high-rise and nothing narrower. The bare high-rise is therefore asked for by itself, not by its
 tree, which holds residential and office blocks of every kind. It brings in Rockefeller Center,
 the Lloyd's building, the Kotelnicheskaya Embankment Building, Marina City and the Berlaymont,
@@ -89,11 +89,11 @@ here?". They were kept or refused on the measurement, not decided beforehand (#1
 - **Casinos are refused.** On the first run of the code the world bars admitted 20 casinos and the
   surroundings tier 11 more, 25 of the 31 in Las Vegas: the Bellagio, the Venetian, MGM Grand,
   Sam's Town. Wikidata types most of them skyscrapers. None is
-  on the kind's canon. One entry of the canon is lost with them: Marina Bay Sands, which Wikidata
+  on the kind's calibration list. One entry of the calibration list is lost with them: Marina Bay Sands, which Wikidata
   types a hotel, a casino hotel and a high-rise. What a traveller goes up there is the SkyPark, an
   item of its own (Marina Bay Sands SkyPark, Q136099151). A deck lets no place in, so it stays
   refused (§ An open deck).
-- **Hotels are kept.** The canon holds the Burj Al Arab, the Ryugyong Hotel and the Hotel Ukraina,
+- **Hotels are kept.** The calibration list holds the Burj Al Arab, the Ryugyong Hotel and the Hotel Ukraina,
   so no hotel class is refused. After the casino refusal 57 admitted places carry a hotel class,
   17 of them on the world tier: the Burj Al Arab, the Plaza Hotel, the Ryugyong Hotel among them,
   and the Hyatt Regency Paris Étoile, which a curator reads.
@@ -167,7 +167,7 @@ The counts above are without it. Raffles City Chongqing is filed by a viewpoint 
 real. A curator who reads the arrivals sets the type back; the type is the curator's to correct,
 like any type of a kind.
 
-**What none of them finds.** Some of the canon's admitted skyscrapers have a deck open to
+**What none of them finds.** Some of the calibration list's admitted skyscrapers have a deck open to
 visitors that no witness names: the Shanghai World Financial Center, the Jin Mao Tower, the
 Kingdom Centre's Sky Bridge and Buenos Aires' Palacio Barolo. The federation does not list them,
 Wikidata states no deck of theirs, and the map names none near them. A curator sets their type.
@@ -201,14 +201,14 @@ never-built rule, in a throwaway container of the backend image connected as `pg
 | admitted, world tier | 234 |
 | admitted, surroundings tier | 352 |
 | refused by name | 32 casinos, 3 under construction, 3 observation towers, 2 proposed, 1 television tower, 1 place of worship |
-| the canon (`calibration/skyscrapers.jsonl`), admitted | 54 of 61 |
+| the calibration list (`calibration/skyscrapers.jsonl`), admitted | 54 of 61 |
 | the surveys' entries under the kind, admitted | 5 of 6 |
 
-Re-measured after the deck type, on the same subset (#3075), the canon stands as it did: 54 of
+Re-measured after the deck type, on the same subset (#3075), the calibration list stands as it did: 54 of
 its 61 entries are admitted, and 22 of the 54 are filed with a deck, among them every entry the
-canon names by its deck (Sky100, Edge, Top of the Rock, Summit, 360 Chicago, Sky Garden).
+calibration list names by its deck (Sky100, Edge, Top of the Rock, Summit, 360 Chicago, Sky Garden).
 
-The seven entries of the canon not admitted:
+The seven entries of the calibration list not admitted:
 
 | Entry | Why |
 |---|---|

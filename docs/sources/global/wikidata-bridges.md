@@ -86,7 +86,7 @@ A street is no refusal: Prague files the Charles Bridge as one, and Amsterdam th
 ## What the line was chosen on
 
 The list below is the reading the line was chosen on, drawn from the run's own candidates. The
-list the line is checked against after every run is the canon in
+list the line is checked against after every run is the calibration list in
 `db/catalogue-coverage/calibration/bridges-and-engineering.jsonl` (#1951), compiled independently of what the line
 measures (`docs/tech/catalogue-coverage.md`).
 
@@ -174,14 +174,14 @@ Dnieper's hydroelectric plants), 15 boat lifts, 5 flights and 4 inclined planes.
 Wikidata also files as a dam is a lock, the Soo Locks and Seattle's Ballard Locks, unless the dam
 is a power station: the Kyiv, Kaniv and Kremenchuk plants pass ships and are dams.
 
-**The canon.** No reference list of the locks and lifts a traveller expects existed, so one was
-compiled by the canon's method (`docs/tech/catalogue-coverage.md`): 18 entries, each named by
+**The calibration list.** No reference list of the locks and lifts a traveller expects existed, so one was
+compiled by the calibration list's method (`docs/tech/catalogue-coverage.md`): 18 entries, each named by
 the compiler's own list and at least one independent selection. Those were the Seven Wonders of
 the Waterways, the World Heritage list, the American engineering societies' landmarks, the
 ICOMOS international canal monuments list, and travel publishers' pages, kept under
 `docs/local/`. The 16 entries with an item are in
 `db/catalogue-coverage/calibration/bridges-and-engineering.jsonl`, beside the kind's bridges, dams
-and tunnels; the two with none wait for one, since a canon entry is identified by its item.
+and tunnels; the two with none wait for one, since a calibration entry is identified by its item.
 Three of its entries are out of the kind's reach by Wikidata's typing, not by the line:
 Neptune's Staircase and the Fonseranes locks are filed as a built structure, and the Canal du
 Centre lifts as an architectural ensemble (World Heritage holds them). Two more, the Three Gorges
@@ -190,9 +190,9 @@ coverage report reads this kind on the bridges' line, so it files the first two 
 they are typing misses (`report.ts`).
 
 **The line**, measured on the candidates the rule passes as a lock, flight, lift or inclined plane,
-against the 16 canon entries with an item:
+against the 16 calibration entries with an item:
 
-| enter | admitted | canon |
+| enter | admitted | calibration list |
 |---|---|---|
 | 3 editions, 15,000 readers, or 10,000 with a guide | 16 | 9/16 |
 | 3 editions, 15,000 readers, or 5,000 with a guide | 23 | 11/16 |
@@ -203,9 +203,9 @@ against the 16 canon entries with an item:
 
 **The line is 3 editions and 15,000 readers a year, or 4,000 where a Wikivoyage edition uses the
 item** (`WATERWAY_LINE`); a work stays on 3 editions and 10,000 readers, or 3,000 with a guide. It
-keeps 12 of the 16, and every canon entry the kind's classes reach but one, the Kirkfield Lift
+keeps 12 of the 16, and every calibration entry the kind's classes reach but one, the Kirkfield Lift
 Lock (2 editions, 2,900 readers), the surroundings or the regional tier's. A lower readers' door lets in places a guide
-does not vouch for (Camden Lock, a market; the Louis Joubert lock). Beside the canon it admits the
+does not vouch for (Camden Lock, a market; the Louis Joubert lock). Beside the calibration list it admits the
 Soo Locks, Ronquières, Scharnebeck, Montech's water slope, the Krasnoyarsk ship lift and the Big
 Chute marine railway, which a traveller goes to see, and a few navigation locks of large rivers
 (Iffezheim, Nußdorf, McAlpine, Rothensee, the Crossed Locks in Emden). It also admits the Kakhovka

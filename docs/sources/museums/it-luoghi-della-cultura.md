@@ -64,7 +64,7 @@ coordinates, CC BY 3.0, monthly updates through the SPARQL endpoints — is the 
 description of the dataset as its pages and the national catalogue relay it, not a measurement,
 which is why every criterion is `unknown` and the verdict `provisional` (§ 6.2): a scorecard
 filled from a blurb adopts nothing. Owed before any verdict: a fetch that answers; then the
-Florence count, the share of rows with a Wikidata link, the licence page quoted, and the canon
+Florence count, the share of rows with a Wikidata link, the licence page quoted, and the list
 of Florence art museums found and missed by name.
 
 **What it would decide, if it measures as described.** On paper the strongest candidate of the

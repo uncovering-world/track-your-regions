@@ -125,7 +125,7 @@ is not a status.
   traveller expects of *this* kind — never copied from another kind's: the 22 editions tuned
   for about a hundred art museums (ADR-0023) say nothing about towers, whose bot-written
   pagodas have 37 editions and 2,700 readers a year. The list is a committed file,
-  `db/catalogue-coverage/calibration/<kind>.jsonl`: a canon of the tops nobody who knows the
+  `db/catalogue-coverage/calibration/<kind>.jsonl`: a list of the tops nobody who knows the
   kind would dispute, as many as there are, about a hundred as a soft guide (a kind that passes
   it says why in its record, `docs/tech/catalogue-coverage.md` § The files), compiled
   independently of the line — from the compiler's own list written before anything is read and
@@ -250,7 +250,7 @@ and below Wikivoyage's use in every unit tried. A percentile of sitelinks within
 A kind adopts the rule through its own issue, after measuring it on its calibration list.
 
 A kind adopts the surroundings tier when three things hold, each measured on its calibration list
-before adoption: (1) **coverage** — the canon of places a person who knows an area names (its
+before adoption: (1) **coverage** — the list of places a person who knows an area names (its
 national museum, its art museum, the house museum every guide mentions) is found, with the misses
 listed; (2) **identity** — the share of rows with a Wikidata item is known and the rest go through
 the gate as proposals; (3) **a floor** — the area is large enough for a cut against its best to
@@ -380,7 +380,7 @@ deliberately flat; the vetoes are what decides.
 
 | Criterion | 0 | 1 | 2 | Evidence |
 |---|---|---|---|---|
-| **Completeness** for the unit | enumerates something else (a world rank read locally; the state's own museums only) | the kind, with known gaps | the kind whole, or a stated subset with its rule written | the unit's canon of known places, found and missed by name |
+| **Completeness** for the unit | enumerates something else (a world rank read locally; the state's own museums only) | the kind, with known gaps | the kind whole, or a stated subset with its rule written | the unit's list of known places, found and missed by name |
 | **Identity** | none stable | an id of its own | an id of its own and a Wikidata item on most rows | the id's shape; the share of rows with an item |
 | **Coordinates** | none, and no geocodable address | an address | coordinates on every row | the share with coordinates |
 | **Names** | none in the unit's languages | one language | the unit's languages | a row |
@@ -442,10 +442,10 @@ the shape is proven, and each kind's own issue fills it for the units it works.
 
 ---
 
-## 7. Source families, and the rules tried once on the canon
+## 7. Source families, and the rules tried once on known places
 
 A verdict per family and per tier, each grounded in a source looked at on 2026-09-06 for a
-unit of the canon — Florence, Paris, Berlin, Kraków, Lima, Tbilisi, and Estonia (Tallinn and
+reference unit — Florence, Paris, Berlin, Kraków, Lima, Tbilisi, and Estonia (Tallinn and
 Tartu), the country added because it has a strong local-language Wikipedia and no museum in
 the world tier. The numbers are the day's; the queries are in § 8. This is a smoke test of the
 rules — enough to show they decide something — not the evaluation that adopts a source, which
@@ -674,7 +674,7 @@ data interface; a museum pass's list (the Paris Museum Pass names its venues) is
 editorial cut whose terms are the pass's. Verdict: **no** as sources; a guide's list is what a
 curator reads before writing their own.
 
-### 7.6 What the rules choose on the canon, for art museums below the world line
+### 7.6 What the rules choose among known places, for art museums below the world line
 
 What the world tier holds there today (the development catalogue, 2026-09-06): Florence —
 the Uffizi, the Galleria dell'Accademia, the Bargello, the Galleria Palatina; Berlin — the
@@ -686,7 +686,7 @@ fallback. Since ADR-0178 a row that chooses Wikidata or Wikivoyage read for the 
 surroundings tier's cut there, and the native register in the same row is the regional tier's;
 the two stand side by side.
 
-| Unit | The rules choose | The rules refuse | The canon place that decides it |
+| Unit | The rules choose | The rules refuse | The known place that decides it |
 |---|---|---|---|
 | Paris | Muséofile's 50 Paris rows (the source scores 13), to be filtered to the art domains of the Muséofile base — the list CSV carries no theme | OSM as rows (share-alike); the city article of Wikivoyage (1 of 29 items) | musée Zadkine, M1115 — a Musée de France no world line reaches |
 | Florence | Luoghi della cultura, once it answers; until then Wikivoyage's 30 fully-itemed listings as the cut over Wikidata's 50 art museums | a lower sitelinks line (17 of 162 museums at 22) | the Museo Stibbert — 11 sitelinks, on the guide's list with its item, not on the world's |
@@ -859,7 +859,7 @@ levels held as readership drifted is
 [2026-11-02 — The admission frame over two readership years](../research/2026-11-02-the-admission-frame-over-two-readership-years.md).
 It compares the years ending 2025-09 and 2026-09 at ADR-0175's point. Quantile bars changed 10.6 % of
 the admitted set, and bars frozen as numbers changed 11.3 %. The stay at 0.8 brought it to 5.6 %.
-Survey recall and canon held on both years. That reading predates the neighbourhood of ADR-0181,
+Survey recall and calibration recall held on both years. That reading predates the neighbourhood of ADR-0181,
 and it read the surroundings tier's floors as numbers. They are now the readers of a fixed rank
 among the year's items ([ADR-0184](../decisions/0184-a-readers-floor-is-the-readers-of-a-fixed-rank-among-the-years-items.md)): the floor follows the level of readership. Derived on the
 earlier year at 3,000, the rank reads 2,728 on the later one, the 9 % the tier's places fell at the
@@ -958,7 +958,7 @@ Archaeology's sites ask two things more of the surroundings tier, and of it alon
 item that the site rule reads as a ruin or a dig, or as the village it lifts a dig over — and **a part
 of a place the kind holds is not a place of its own** — no `P361` naming a place Archaeology holds or
 admits in the same run. Together they bring the noise among the additions from 10.2 % to 3.5 % and
-leave the canon at 0.876; on the world tier they would cost Palenque and Calakmul, and Giza, Karnak
+leave calibration recall at 0.876; on the world tier they would cost Palenque and Calakmul, and Giza, Karnak
 and Stonehenge.
 
 A site the World Heritage List inscribes is read twice more ([ADR-0185](../decisions/0185-archaeology-reads-a-world-heritage-listing-as-a-mark-and-as-the-map.md)). In the world tier the
@@ -992,18 +992,18 @@ The types the surroundings tier asks a guide of (`guideForTypes`) are typed by B
 marvels' declared vocabulary (`@tyr/shared/placeTypes`), so a type it names that the kind does not
 declare fails the build. No kind module declares a
 line of its own, and a kind that enters later takes the shared levels and is measured on its own
-canon list before its first run (ADR-0175 decision 4).
+calibration list before its first run (ADR-0175 decision 4).
 
 ### 11.3 How a number moves
 
 A parameter changes in four steps, never fewer (ADR-0175 decision 5):
 
 1. **The frozen metrics** on the sixteen development regions, read on what the catalogue shows
-   after the display rule (ADR-0172, ADR-0173): survey demand, canon recall, judged noise, load
+   after the display rule (ADR-0172, ADR-0173): survey demand, calibration recall, judged noise, load
    and the share outside Europe, per kind and per region, never as one score.
-2. **The frontier** of survey demand, canon, outside Europe, load and judged noise over the
+2. **The frontier** of survey demand, calibration recall, outside Europe, load and judged noise over the
    candidate values.
-3. **A point chosen by a rule the maintainer states.** The rule of 2026-11-02: the canon at 85 %
+3. **A point chosen by a rule the maintainer states.** The rule of 2026-11-02: calibration recall at 85 %
    or more, the judged noise at 7 % or less, and of those the fewest places.
 4. **One read of a control group no tuning has read**, where the change is adopted only if it
    improves the control figure. A control group read once is spent: the next change needs its

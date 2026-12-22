@@ -80,7 +80,7 @@ altered"; ATL "reserves the right to file for legal action against the authors o
 reproduction or other unauthorised use of the content of the Platform". Silent on robots,
 automated access, scraping, mining and AI.
 
-**What decides it.** Not yet decided: completeness against the region's canon is measured when the
+**What decides it.** Not yet decided: completeness against the region's list of known places is measured when the
 Lisbon list is merged, so the total is `unknown` and the verdict `provisional`. It has a slug per
 place and no identifier beyond it; its editorial pages are a selection and its directories an
 enumeration. The terms ask for no reproduction, which a sync of its texts would need; names read for

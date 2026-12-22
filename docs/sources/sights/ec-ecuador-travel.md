@@ -68,7 +68,7 @@ closes `/admin/` and `/login/`; the home page sends no usage signal. No terms pa
 footer reads "© 2004–2023 Ecuador Travel. Todos los derechos reservados" and links the Presidency and
 the Ministry of Tourism.
 
-**What decides it.** Not yet decided: completeness against the region's canon is not measured, so the
+**What decides it.** Not yet decided: completeness against the region's list of known places is not measured, so the
 total is `unknown` and the verdict `provisional`. Its pages carry no coordinate and no identifier
 beyond their slug.
 

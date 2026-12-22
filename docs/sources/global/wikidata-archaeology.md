@@ -381,7 +381,7 @@ on the pool (2026-09-14): 109 settlement-branch items reach step 4 with a direct
 **15 of them state a population** — Babylon (150,000), Pompeii (0), Karakorum, Cahokia, Tanis,
 Edessa, Samannud, Dorestad, Karnak, Hermonthis, Antinoöpolis and the four census places. A rule
 refusing a stated population at step 4 would lose Babylon, Pompeii and Karnak, which is the
-catalogue's own canon: the number on those items is the ancient city's or the modern village's
+catalogue's own calibration list: the number on those items is the ancient city's or the modern village's
 beside the dig, and step 4 has no map to read it against. So step 4 is unchanged and
 `boundary=census` does the work instead, which refuses exactly the four rows that were the
 problem.
@@ -501,7 +501,7 @@ rows wait for a curator, and no reader surface draws an Archaeology place until 
 (ADR-0058 decision 7). Both doors are built (the site door landed on 2026-09-14, #581 PR 2), and
 what the admitted museums hold is read from their own side as well (#890, 2026-09-15). The
 places' line was inherited from the art museums and never chosen on a list of the kind's own. It
-is checked after every run against the canon in `db/catalogue-coverage/calibration/archaeology.jsonl`
+is checked after every run against the calibration list in `db/catalogue-coverage/calibration/archaeology.jsonl`
 (#1956), compiled independently of what the line measures (`docs/tech/catalogue-coverage.md`).
 It holds 113 entries, a little past the soft guide of about a hundred, because the world's ancient
 sites are spread over every continent and no undisputed one was cut to meet the guide. Six of
@@ -509,8 +509,8 @@ them are museums a traveller goes to for their finds: the Egyptian Museum and th
 Museum, the National Archaeological Museums of Athens and Naples, the Acropolis Museum and Mexico
 City's National Museum of Anthropology. All six are typed archaeological and stand over the
 places' line on their own fame, and the kind offers all six (2026-10-24, after run 287). The
-canon holds no finds, so it does not calibrate the finds' line (18 and 15). The finds' line is
-checked against a canon of its own: the finds a traveller goes to a museum to see, Notable works'
+calibration list holds no finds, so it does not calibrate the finds' line (18 and 15). The finds' line is
+checked against a calibration list of its own: the finds a traveller goes to a museum to see, Notable works'
 list in `db/catalogue-coverage/calibration/notable-works.jsonl` (#1988). Read against it on
 2026-10-30 (#1999), the line misses finds read widely in few languages, so a find under the line
 whose year of readers reaches the 12th percentile of the finds at the line counts as one at it

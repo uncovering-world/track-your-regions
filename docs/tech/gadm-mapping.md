@@ -172,12 +172,12 @@ No division stores a country (#2135, ADR-0232 decision 5). A country is a row of
 countries (`countries`, `db/init/13-countries.sql`): an ISO 3166-1 entry keyed by its alpha-2 code
 (`ZM`, `JE`), or a country ISO does not list under a key of its own (`XK` for Kosovo,
 `x-northern-cyprus`), each with its Wikidata item. A de facto state and a historical state are
-entries of their own kind (`countries.kind`), as a canon release, a past or a backfill one,
-attributes regions to them. A region's country is an attribution under a point
+entries of their own kind (`countries.kind`), as a release of the political territory set, a past or a backfill one,
+attributes political territories to them. A region's country is an attribution under a point
 of view (`attributions`), and GADM's reading of its own codes is one point of view, of kind `provider`
-(`points_of_view` row `gadm`). Until the canon brings points of view it is the one reading, and every
-reader passes it as the default (`neutralPovSql` in `backend/src/db/placeRegionNames.ts`: the canon's
-row where there is one, else GADM's). `place_countries()` reads a place's country from the
+(`points_of_view` row `gadm`). Until the political territory set brings points of view it is the one reading, and every
+reader passes it as the default (`neutralPovSql` in `backend/src/db/placeRegionNames.ts`: the neutral
+view's row where there is one, else GADM's). `place_countries()` reads a place's country from the
 attributions of the leaves it is placed in (`docs/tech/experiences.md`).
 
 GADM's loader writes one attribution for every leaf of every base-layer world view, its review open or
@@ -236,11 +236,11 @@ so a re-run over a view already answered writes the same rows.
 
 ## Where GADM alone falls short
 
-The mirror world view makes GADM the substrate everything else attaches to (ADR-0018), so each of its limits surfaces later as a puzzling defect somewhere else — a place that belongs to no region, a country with a hole in its middle. These are limits of the data, not of the code: no care in placement changes them. Measured on 2026-10-16 on the dev database, which holds GADM 4.1:
+The mirror world view makes GADM's units the base substrate everything else attaches to (ADR-0018), so each of its limits surfaces later as a puzzling defect somewhere else — a place that belongs to no region, a country with a hole in its middle. These are limits of the data, not of the code: no care in placement changes them. Measured on 2026-10-16 on the dev database, which holds GADM 4.1:
 
 - **Missing coverage.** The Spire of Dublin (53.34972, −6.26028), on O'Connell Street in the centre of a capital, is contained by no division. Ireland (division 213033) is present and valid — 82 385 vertices across 1 011 polygons — and the point lies 1 035 m outside it; none of Ireland's children contains it either. The catalogue's place sits in no region of any world view. Nobody would predict that a capital's centre falls outside its country, which is what makes it the example to remember.
 - **Coastline resolution.** The Island of Gorée is 14.0 m outside Senegal (division 325140) and the Sea Organ in Zadar 33.4 m outside Croatia (division 54664); neither is placed in any region either. The misses are metres, not kilometres, so widening a global tolerance is no answer: it would have to be wide enough for the worst coast and would then start placing points across narrow borders on land — which is why #469 proposes a snap a curator confirms, place by place, rather than a tolerance.
-- **Land-border resolution.** Inland the same coarseness runs the other way: near an internal border a site is placed by GADM's long straight chords rather than by where the border actually runs (#1054). The border ask puts a point near such a line to a curator (ADR-0254), and a line drawn off farther from it is the canon's to redraw (#3045).
+- **Land-border resolution.** Inland the same coarseness runs the other way: near an internal border a site is placed by GADM's long straight chords rather than by where the border actually runs (#1054). The border ask puts a point near such a line to a curator (ADR-0254), and a line drawn off farther from it is the extraction project's to redraw (#3045).
 - **Boundaries GADM does not carry.** GADM draws one set of lines. Contested and de facto boundaries are a world view's concern, drawn as custom boundaries (`docs/tech/world-views.md` § 4. Custom Boundaries (Partial Regions) — Crimea is its example), never something the base layer answers.
 - **Age.** A coastline is as old as the release that shipped it, and land reclaimed after it is outside every division until a re-import (§ Operational Notes). GADM 4.1 already holds the reclaimed land the catalogue was checked on: Saadiyat Island under the Louvre Abu Dhabi (division 368802), the Palm Jumeirah and Marina Bay in Singapore are all inside their divisions.
 

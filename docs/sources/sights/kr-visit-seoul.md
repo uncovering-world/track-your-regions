@@ -71,7 +71,7 @@ the same file to the fetch tool and to an ordinary client. No terms page is link
 links the STO's privacy statement at https://www.sto.or.kr/english/privacy and nothing on
 automated reading, copying or AI. `/.well-known/tdmrep.json` answers 404.
 
-**What decides it.** Not decided: completeness against the city's canon is measured by the Seoul
+**What decides it.** Not decided: completeness against the city's list of known places is measured by the Seoul
 list, so the total is `unknown` and the verdict `provisional`. The recommended first pages lean
 to what is new or popular (Starfield Library, the Banpo Bridge fountain, the K-pop agencies'
 buildings) beside the palaces.

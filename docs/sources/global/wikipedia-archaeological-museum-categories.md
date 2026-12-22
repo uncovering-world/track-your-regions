@@ -59,7 +59,7 @@ says where it is and what it is. The rule that reads them together is
 [ADR-0058](../../decisions/0058-archaeology-is-one-kind-of-sites-and-museums.md) decision 2, and
 neither source is adopted for this kind without the other.
 
-**Why a second source at all.** Wikidata's class tree misses half the canon of archaeology
+**Why a second source at all.** Wikidata's class tree misses half the best-known archaeology
 museums, and it misses it silently: the British Museum is typed `art museum, national museum`,
 the Pergamon Museum `art museum, museum`, the National Museum of Iraq `national museum`, the
 Bardo simply `museum`. A museum typed that way is in no pool of archaeology classes and, holding
