@@ -248,6 +248,8 @@ function subjectSource(subject: CommemoratedSubject, via: CommemorationVia, plac
     };
   }
   if (subject.readFrom === 'category') return { label: WIKIPEDIA_ENGLISH, href: article, detail: 'a category of its article' };
+  // A marker's people are read off its object on the map (ADR-0277).
+  if (subject.readFrom === 'map-tag') return { label: 'OpenStreetMap', href: null, detail: '© OpenStreetMap contributors' };
   if (subject.readFrom === 'statement' && place.wikidataItem && WIKIDATA_ITEM.test(place.wikidataItem)) {
     const property = STEP_PROPERTY[via];
     return {

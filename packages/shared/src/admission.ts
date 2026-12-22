@@ -39,8 +39,8 @@ export const ADMISSION_CODES = [
   'in-use-today', 'living-place', 'no-ruin',
   // Places of worship and street art.
   'retreat-center', 'tower-not-worship', 'street-art-kind', 'street-art-unmarked',
-  // A membership a run admitted for a work it holds, or a category it is named in.
-  'held-work', 'named-by-category', 'osm-site',
+  // A membership a run admitted for a work it holds, a category it is named in, a site the map draws, or the famous person whose life it marks (ADR-0277).
+  'held-work', 'named-by-category', 'osm-site', 'famous-life',
   // Not the rule's: the sweep of what a run did not name, and a curator's refusals.
   'not-in-run', 'curator', 'no-longer-listed', 'nothing-to-see',
 ] as const;
@@ -56,6 +56,7 @@ export type AdmissionCode = (typeof ADMISSION_CODES)[number];
 export const ADMITTED_CODES: readonly AdmissionCode[] = [
   'admitted-by-a-mark', 'kept-as-last-read', 'admitted-surroundings', 'stays-surroundings', 'kept-surroundings-unread',
   'held-work', 'antiquities-department', 'named-by-category', 'osm-site',
+  'famous-life',
 ];
 
 /** One figure or name the rule read: a count, a label, an item, a flag, or a list of them. */

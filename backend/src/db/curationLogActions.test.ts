@@ -46,7 +46,7 @@ import {
 import { CLAIM_FIELDS, type ClaimField, type ClaimTable } from '@tyr/shared/placeFields';
 import { GATE_PASSES, type GatePass } from '../services/sync/changeSet.js';
 import {
-  COMMEMORATION_STEPS, CURATOR_COMMEMORATION, SUBJECT_LINES, SUBJECT_READ_FROM, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD,
+  COMMEMORATION_STEPS, CURATOR_COMMEMORATION, MAP_SUBJECT, SUBJECT_LINES, SUBJECT_READ_FROM, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD,
   WARS_NARROWED_TO_PERSON, type CommemorationVia, type SubjectLine, type SubjectReadFrom,
 } from '@tyr/shared/commemorates';
 import { MAKER_ROLES, type MakerRole } from '@tyr/shared/makers';
@@ -172,7 +172,7 @@ describe('the subject vocabularies both sides import (#2650)', () => {
     expectTypeOf<SubjectReadFrom>().toEqualTypeOf<CheckValue<'experience_subjects', 'read_from'>>();
     expect([...SUBJECT_LINES]).toEqual([...CHECK_VALUES.experience_subject_lines.line]);
     expect([
-      ...COMMEMORATION_STEPS, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD, WARS_NARROWED_TO_PERSON, CURATOR_COMMEMORATION,
+      ...COMMEMORATION_STEPS, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD, WARS_NARROWED_TO_PERSON, MAP_SUBJECT, CURATOR_COMMEMORATION,
     ]).toEqual([...CHECK_VALUES.experience_subject_lines.via]);
     expect([...SUBJECT_READ_FROM]).toEqual([...CHECK_VALUES.experience_subjects.read_from]);
   });

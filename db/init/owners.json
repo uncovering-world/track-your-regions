@@ -940,6 +940,12 @@
    "writer": "review_queue_marks_dirty",
    "reader": "controllers/experience/reviewQueueKept.ts",
    "when": "a transaction's first write to a table the admin's union reads; the rebuild deletes the marks its snapshot sees, and reviewQueueKept.ts puts one at every backend start (markKeptKeysStale), since a deploy can change the union without a write; the domain file puts one when applied"
+  },
+  {
+   "table": "life_marker_readings",
+   "writer": "services/sync/lifeMarkers/readingStore.ts",
+   "reader": "services/sync/lifeMarkers/readingStore.ts",
+   "when": "a run of Famous people's markers, a dry run included: one row per call to Jev about one inscription and one person it names"
   }
  ],
  "column_writers": [
