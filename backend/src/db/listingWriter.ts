@@ -67,14 +67,27 @@ function rowOf(listing: StoredListing, ordinal: number): Record<string, unknown>
   };
 }
 
+/** A listing off its row. */
+const listingOf = (row: Record<string, unknown>): StoredListing => ({
+  from: dateOf(row, 'from'), ended: row.ended as boolean, until: dateOf(row, 'until'),
+  ending: (row.ending ?? null) as ListingEnding | null,
+  sourceId: row.source_id as number, decidedBy: row.decided_by as number | null,
+});
+
 /** A record's listings, in time order, read on the caller's connection: under the place's lock where the caller writes after it. */
 export async function listingsOf(client: Pick<PoolClient, 'query'>, recordId: number): Promise<StoredListing[]> {
   const { rows } = await client.query('SELECT * FROM record_listings WHERE record_id = $1 ORDER BY ordinal', [recordId]);
-  return rows.map((row) => ({
-    from: dateOf(row, 'from'), ended: row.ended as boolean, until: dateOf(row, 'until'),
-    ending: (row.ending ?? null) as ListingEnding | null,
-    sourceId: row.source_id as number, decidedBy: row.decided_by as number | null,
-  }));
+  return rows.map(listingOf);
+}
+
+/** The listings of many records, each in time order, by record; one that holds none is absent. */
+export async function listingsOfRecords(
+  client: Pick<PoolClient, 'query'>, recordIds: readonly number[],
+): Promise<Map<number, StoredListing[]>> {
+  const { rows } = await client.query('SELECT * FROM record_listings WHERE record_id = ANY($1::int[]) ORDER BY record_id, ordinal', [recordIds]);
+  const byRecord = new Map<number, StoredListing[]>();
+  for (const row of rows) byRecord.set(row.record_id, [...(byRecord.get(row.record_id) ?? []), listingOf(row)]);
+  return byRecord;
 }
 
 /**

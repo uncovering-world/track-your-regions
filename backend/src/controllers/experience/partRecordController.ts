@@ -120,7 +120,7 @@ export function settle<T>(outcome: { result?: T; refusal?: AnswerRefusal }): T {
 }
 
 /** Both places exist and the caller's scope reaches each as a place; refused otherwise. */
-async function authorityOver(caller: Express.User, wholeId: number, partId: number): Promise<Authority> {
+export async function authorityOver(caller: Express.User, wholeId: number, partId: number): Promise<Authority> {
   if (wholeId === partId) throw badRequest('A place cannot be a part of itself');
   const found = await pool.query<{ n: number }>(
     'SELECT count(*)::int AS n FROM experiences WHERE id = ANY($1::int[])', [[wholeId, partId]],

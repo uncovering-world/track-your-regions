@@ -21,6 +21,7 @@ export * from './keepOutController.js';
 export * from './kindAddController.js';
 export * from './partRecordController.js';
 export * from './partLineController.js';
+export { correctPartListing } from './partListingController.js';
 export * from './partItemController.js';
 export * from './partRecordRead.js';
 export * from './arrivalKindController.js';

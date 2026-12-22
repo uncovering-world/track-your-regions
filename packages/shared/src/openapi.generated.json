@@ -17820,6 +17820,66 @@
         }
       }
     },
+    "/api/experiences/{id}/parts/listing": {
+      "put": {
+        "operationId": "putExperiencesByIdPartsListing",
+        "summary": "Correct when a part of a serial site joined the World Heritage List, or when a former one left it",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartListingBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartListingCorrected"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/lies-within/{outerId}/refuse": {
       "post": {
         "operationId": "postExperiencesByIdLiesWithinByOuterIdRefuse",
@@ -37604,6 +37664,65 @@
         "additionalProperties": false,
         "description": "A place another card names, with the regions a link to it is built from (ADR-0042)."
       },
+      "ListLineDates": {
+        "type": "object",
+        "properties": {
+          "joined": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PeriodDate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The day it joined; null where that is not known, for the part or for the site it joined with."
+          },
+          "with_site": {
+            "type": "boolean",
+            "description": "It joined with the site, not by a later extension."
+          },
+          "site_joined": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PeriodDate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The first day of the site itself; null where it is not known."
+          },
+          "ended": {
+            "type": "boolean",
+            "description": "A curator judged it former: the List no longer gives it."
+          },
+          "left": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PeriodDate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The day a former part left; null where that is not known, and on a part still listed."
+          },
+          "by_curator": {
+            "type": "boolean",
+            "description": "A curator set these dates or judged it former, so no run rewrites them."
+          }
+        },
+        "required": [
+          "joined",
+          "with_site",
+          "site_joined",
+          "ended",
+          "left",
+          "by_curator"
+        ],
+        "additionalProperties": false
+      },
       "ListedImageCredit": {
         "type": "object",
         "properties": {
@@ -41862,6 +41981,317 @@
         "additionalProperties": false,
         "description": "A World Heritage list line moved from the place that held it to the place it names, in one act (#2527)."
       },
+      "PartListingBody": {
+        "type": "object",
+        "properties": {
+          "partId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647,
+            "description": "The part whose dates these are."
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "The reference the list gives its line (\"1468bis-002\")."
+          },
+          "joined": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The day it joined the List; null where it joined with the site."
+          },
+          "left": {
+            "description": "Only for a part a curator judged former: the day it left the List, null where that is not known. Absent, it stays as it is.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "source-page",
+              "official-notice",
+              "place-history",
+              "other"
+            ],
+            "description": "How the curator knows, kept in the log entry."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "regionId": {
+            "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "expected": {
+            "type": "object",
+            "properties": {
+              "joined": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "span": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "decade",
+                              "century",
+                              "millennium"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "circa": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day",
+                      "span",
+                      "circa"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "withSite": {
+                "type": "boolean"
+              },
+              "left": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "span": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "decade",
+                              "century",
+                              "millennium"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "circa": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day",
+                      "span",
+                      "circa"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "joined",
+              "withSite",
+              "left"
+            ],
+            "additionalProperties": false,
+            "description": "The dates as the curator saw them, compared under the site's lock."
+          }
+        },
+        "required": [
+          "partId",
+          "reference",
+          "joined",
+          "reasonCode",
+          "expected"
+        ],
+        "additionalProperties": false
+      },
+      "PartListingCorrected": {
+        "type": "object",
+        "properties": {
+          "wholeId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "partId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "listing": {
+            "$ref": "#/components/schemas/ListLineDates"
+          }
+        },
+        "required": [
+          "wholeId",
+          "partId",
+          "listing"
+        ],
+        "additionalProperties": false,
+        "description": "When a part of a serial site was on the World Heritage List, as a curator corrected it (#2662)."
+      },
       "PartNotFound": {
         "type": "object",
         "properties": {
@@ -44184,11 +44614,15 @@
                             "string",
                             "null"
                           ]
+                        },
+                        "dates": {
+                          "$ref": "#/components/schemas/ListLineDates"
                         }
                       },
                       "required": [
                         "reference",
-                        "name"
+                        "name",
+                        "dates"
                       ],
                       "additionalProperties": false
                     },
@@ -44290,11 +44724,15 @@
                             "string",
                             "null"
                           ]
+                        },
+                        "dates": {
+                          "$ref": "#/components/schemas/ListLineDates"
                         }
                       },
                       "required": [
                         "reference",
-                        "name"
+                        "name",
+                        "dates"
                       ],
                       "additionalProperties": false
                     },
