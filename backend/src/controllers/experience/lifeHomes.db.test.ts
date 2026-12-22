@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID } from '@tyr/shared/commemorates';
+import { LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID, placeInSentence } from '@tyr/shared/commemorates';
 import { pool } from '../../db/index.js';
 import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../../services/sync/experienceUpsert.js';
@@ -13,6 +13,7 @@ import { editExperienceBodySchema } from '../../types/index.js';
 import { getExperience } from './experienceQueryController.js';
 import { joinMarkers } from './lifeHouseJoin.js';
 import { keepOutUnderLock } from './keepOutController.js';
+import { answerTimeProposalUnderLock, queryTimeProposals } from './timeProposals.js';
 
 /**
  * Whole runs of Famous people's houses (ADR-0293) over a small subset, against
@@ -472,5 +473,36 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     await runHomes();
     await runMarkers();
     expect(await kindHolds()).toEqual(once);
+  });
+});
+
+describe('whether a spot is closed (ADR-0293 decision 8)', () => {
+  const SHUT = { opening_hours: 'off' };
+  const mapHouse = (id: number, item: string, tags: Record<string, string>) =>
+    pool.query("INSERT INTO osm_objects (osm_type, osm_id, tags, wikidata, geom) VALUES ('W', $1, $2, $3, ST_SetSRID(ST_MakePoint(0, 0), 4326))",
+      [id, JSON.stringify({ building: 'yes', ...tags }), item]);
+  const asked = async () => (await queryTimeProposals(
+    (await pool.query<{ id: number }>('SELECT DISTINCT experience_id AS id FROM experience_time_proposals')).rows.map(({ id }) => id),
+    { params: [adminId], membershipSourceFilter: '', membershipScopeFilter: 'TRUE' },
+  )).rows;
+
+  it('is asked of a house museum with hours by its own name, and of no dwelling and no marker', async () => {
+    await mapHouse(990033490011, KLUSHINO, SHUT);
+    await mapHouse(990033490012, CASA_AZUL, {});
+    // The plaque's own tags, as a mapper who misread them would leave them.
+    await pool.query('UPDATE osm_objects SET tags = tags || $2::jsonb WHERE osm_id = $1', [SUTTNER_PLAQUE, JSON.stringify(SHUT)]);
+    await runMarkers();
+    await runHomes();
+    const house = await placeOf(KLUSHINO);
+    const cards = await asked();
+    expect(cards.map(({ id, name }) => ({ id, name: placeInSentence(name) }))).toEqual([{ id: house, name: 'Yuri Gagarin House Museum' }]);
+
+    // A museum that has closed is still the place where the person lived.
+    const answered = await answerTimeProposalUnderLock(house, adminId, null, { proposalId: cards[0].time_proposal.proposalId, answer: 'yes', reasonCode: 'own-website' });
+    expect(answered.refusal).toBeUndefined();
+    await runHomes();
+    const { rows } = await pool.query('SELECT admission, stands_today FROM source_records WHERE external_id = $1', [KLUSHINO]);
+    expect(rows).toEqual([{ admission: 'admitted', stands_today: true }]);
+    expect(await asked()).toEqual([]);
   });
 });

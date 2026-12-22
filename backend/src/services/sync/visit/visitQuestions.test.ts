@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
+import { LIFE_SOURCE_IDS } from '@tyr/shared/commemorates';
 import type { OsmObject } from '../osm/types.js';
 import type { SparqlBinding } from '../wikidataUtils.js';
 import { OSM_BATCH, type OsmDoor } from '../osm/readOsmObjects.js';
 import type { SyncProgress } from '../types.js';
 import {
-  mapOfWhatAnswered, NOT_A_VISIT, READ_AS_GROUP, visitQuestionsOf, visitReadsLayer, VISIT_QUESTION_SURE, type OfferedPlace,
+  ASKING_SOURCES, mapOfWhatAnswered, NOT_A_VISIT, READ_AS_GROUP, visitQuestionsOf, visitReadsLayer, VISIT_QUESTION_SURE, type OfferedPlace,
   type VisitQuestionDoors,
 } from './visitQuestions.js';
 import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
@@ -237,5 +238,11 @@ describe('visitReadsLayer (ADR-0134)', () => {
     expect(await visitReadsLayer('local', none)).toBe(true);
     expect(await visitReadsLayer('qlever', fresh)).toBe(false);
     expect(await visitReadsLayer('overpass', fresh)).toBe(false);
+  });
+});
+
+describe('the runs that ask', () => {
+  it('leave out every source of famous people\'s places, where nothing may be left to see (ADR-0293 decision 8)', () => {
+    expect(LIFE_SOURCE_IDS.filter(id => ASKING_SOURCES.has(id))).toEqual([]);
   });
 });

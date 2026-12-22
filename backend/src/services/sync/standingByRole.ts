@@ -26,6 +26,12 @@
  *   in an older building is offered from its dedication, and the place stands
  *   from its own beginning, so a kind's standing that begins later counts in
  *   the union from the building's (`fromTheBuilding`).
+ * - **A kind of the spot outlasts its building** (ADR-0293 decision 8): Famous
+ *   people's places offers where a life happened, and people walk in Einstein's
+ *   quarter of Berlin though his house is gone. While it offers the place, the
+ *   place's own list never ends (`theSpotOf`), and the end stays the other
+ *   kind's own. Only a curator's word that the place is gone in that kind, or
+ *   gone altogether, ends it.
  * - **A kind's own list is held only where its standing differs from the
  *   place's** (`settleMemberships`), so a place offered in one kind, or in
  *   kinds that agree, holds its periods once; a curator's word on a kind is
@@ -46,8 +52,9 @@
  * `controllers/experience/heldPeriods.ts` for a curator's answer.
  */
 
-import { MEMBERSHIP_ENDING, periodOf, periodsFault, samePlaceDate, statedAfter, type CalendarDay } from '@tyr/shared/lifetime';
-import type { HeldPeriods, PeriodsBy, SourcedDate, SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import { MEMBERSHIP_ENDING, periodOf, periodsFault, samePlaceDate, standsBy, statedAfter, type CalendarDay } from '@tyr/shared/lifetime';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
+import { standingTakenBack, type HeldPeriods, type PeriodsBy, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { statedByCurator } from '../../db/statedBy.js';
 
 /**
@@ -206,12 +213,30 @@ function mergedPeriods(lists: readonly (readonly SourcedPeriod[])[]): SourcedPer
  * One membership of a place in a kind, with the standing periods it holds of
  * its own, where it holds any, and whether its kind reads any dates of the
  * place (`dated`): one that reads none and holds none follows the others.
+ * `refusedBy` is who took the place off the kind's list, where it is off it.
  */
 export interface MembershipStanding {
   kindId: number;
   dated: boolean;
+  refusedBy?: 'run' | 'curator';
   held?: HeldPeriods;
 }
+
+/**
+ * Whether any of these memberships offers the spot rather than what stands on
+ * it (ADR-0293 decision 8), unless a curator said the place is gone in that
+ * kind. One a run or a curator refused offers nothing.
+ */
+export const offerTheSpot = (memberships: readonly MembershipStanding[], today: CalendarDay): boolean =>
+  memberships.some(({ kindId, held, refusedBy }) => kindId === FAMOUS_PEOPLES_PLACES_KIND_ID && refusedBy === undefined
+    && !(decidedByCurator(held) && !standsBy(held!.periods, today)));
+
+/**
+ * The place's list where a kind offers the spot: its last period open, however
+ * the building ended. A place with no period stands, and holds none here too.
+ */
+export const theSpotOf = (stood: readonly SourcedPeriod[]): readonly SourcedPeriod[] =>
+  (stood.length === 0 ? stood : standingTakenBack(stood));
 
 /** A membership list to write: its periods (none takes the list off), and whose they are. */
 export interface MembershipWrite {

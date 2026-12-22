@@ -73,6 +73,8 @@
  */
 
 import type { AdmissionWhy } from '@tyr/shared/admission';
+import { LIFE_SOURCE_IDS } from '@tyr/shared/commemorates';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import {
@@ -102,6 +104,7 @@ import {
   type LifetimeDecision, type LifetimeGate, type LifetimeView,
 } from './lifetimeWrites.js';
 import { entersGone, logEnteredGone } from './goneArrival.js';
+import { decideSpot, openTheSpot } from './spotStanding.js';
 import { keptForFamilies, otherFamiliesFields } from './fieldFamilies.js';
 import { writeRuleReads, type AdmittedFor, type RuleReads } from './ruleReads.js';
 import { heritageOf } from '../../db/heritageWriter.js';
@@ -702,7 +705,7 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
         pool, row.id, computeChangeSet(snapshotFromRow(row), incoming, curatedFields, heldFromView),
         params.subjects, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] },
       ), params.makers, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] }),
-      lifetime && await previewLifetime(row.id as number, lifetime, storedPlaceGate(params.sourceId, row)),
+      await previewLifetime(row.id as number, lifetime, storedPlaceGate(params.sourceId, row)),
     )), params, heritage, heldFromView),
     nameSnapshot: curatedFields.includes('name') || heldFromView
       ? (row.name as string)
@@ -720,8 +723,13 @@ async function sourceIsGated(sourceId: number): Promise<boolean> {
   return result.rows[0]?.requires_curation ?? false;
 }
 
-/** The gate over a stored place as the run would decide it, weighed by its memberships' standings (#3093). */
-async function previewLifetime(placeId: number, lifetime: LifetimeView, gate: LifetimeGate): Promise<LifetimeDecision> {
+/**
+ * The gate over a stored place as the run would decide it, weighed by its memberships' standings (#3093). A source
+ * that offers the spot reads no dates, and opens again what another kind's end closed (`spotStanding.ts`).
+ */
+async function previewLifetime(placeId: number, lifetime: LifetimeView | undefined, gate: LifetimeGate): Promise<LifetimeDecision | undefined> {
+  if (LIFE_SOURCE_IDS.includes(gate.sourceId)) return decideSpot(await placeStandingsOf(pool, placeId, FAMOUS_PEOPLES_PLACES_KIND_ID));
+  if (!lifetime) return undefined;
   const kind = (await pool.query<{ kind_id: number | null }>('SELECT kind_id FROM experience_sources WHERE id = $1', [gate.sourceId])).rows[0]?.kind_id ?? null;
   const { stored, storedMembership, roles } = await placeStandingsOf(pool, placeId, kind);
   return decideLifetime(stored, lifetime, gate, undefined, storedMembership, roles);
@@ -735,7 +743,8 @@ const withDates = (changeSet: ChangeSetResult, dates: LifetimeDecision | undefin
  * The run's view of the place's periods on its own record, and the place's
  * periods the gate lets through (`lifetimeWrites.ts`), where the run read any,
  * under the lock the upsert holds: the place's, or, for a place the statement just created, its insert's
- * row lock, which taking it again only names.
+ * row lock, which taking it again only names. A source of famous people's places
+ * reads none, and keeps the spot open (`openTheSpot`).
  */
 async function writeOwnLifetime(
   client: PoolClient,
@@ -745,8 +754,11 @@ async function writeOwnLifetime(
   lifetime: LifetimeView | undefined,
   seen: boolean,
 ): Promise<LifetimeDecision | undefined> {
-  if (lifetime === undefined) return undefined;
+  const offersTheSpot = LIFE_SOURCE_IDS.includes(params.sourceId);
+  if (lifetime === undefined && !offersTheSpot) return undefined;
   const lock = locked ?? (await lockExperience(client, row.id as number))?.lock;
+  if (lock && offersTheSpot) return openTheSpot(client, lock);
+  if (lifetime === undefined) return undefined;
   const record = (await client.query<{ id: number; kind_id: number; gated: boolean }>(
     `SELECT m.id, m.kind_id, s.requires_curation AS gated
        FROM ${MEMBERSHIPS} m JOIN experience_sources s ON s.id = m.source_id

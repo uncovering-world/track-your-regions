@@ -1,7 +1,10 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LIFE_HOMES_SOURCE_ID } from '@tyr/shared/commemorates';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import { pool } from '../../db/index.js';
 import { PLACE_END_FIRST, type RecordPeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { answerHeldPeriodUnderLock } from './heldPeriods.js';
+import { addUnderLock } from './kindAddController.js';
 import { answerStandingUnderLock, getExperienceStanding } from './standingController.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../../services/sync/experienceUpsert.js';
 import type { LifetimeView } from '../../services/sync/lifetimeWrites.js';
@@ -18,7 +21,8 @@ import type { LifetimeView } from '../../services/sync/lifetimeWrites.js';
  * 142), a temple ended in 391 whose ruin is a site (the Serapeum of
  * Alexandria), and an odeon held with a gap of 1686 years (the Odeon of
  * Herodes Atticus), and a bunker built from 1943 that is a memorial since
- * 2015 (the Valentin submarine pens in Bremen). Item ids are the fixtures'
+ * 2015 (the Valentin submarine pens in Bremen), and a house where somebody
+ * famous lived, destroyed in 1944. Item ids are the fixtures'
  * own, deleted before and after.
  */
 
@@ -29,6 +33,7 @@ const RODIN = 'Q9730934';
 const KIOSK = 'Q9730935';
 const PILLAR = 'Q9730936';
 const VALENTIN = 'Q9730937';
+const HOUSE = 'Q9730938';
 const CURATOR_UUID = '3093a1b2-0000-4000-8000-000000003093';
 const ARCHAEOLOGIST_UUID = '3093a1b2-0000-4000-8000-000000003094';
 const MUSEUM_CURATOR_UUID = '3093a1b2-0000-4000-8000-000000003095';
@@ -76,14 +81,15 @@ const params = (source: Source, qid: string): ExperienceUpsertParams => ({
   metadata: { wikidataQid: qid },
 });
 
-/** One run of `source` reading `qid` as `view`. */
-async function run(source: Source, qid: string, view: LifetimeView): Promise<number> {
+/** One run of `source` reading `qid` as `view`, or reading no dates. */
+async function run(source: Source, qid: string, view?: LifetimeView): Promise<number> {
   const logId = (await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
      VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [source.id],
   )).rows[0].id;
   logs.push(logId);
-  return (await upsertExperienceRecord(params(source, qid), { syncLogId: logId, lifetimes: new Map([[qid, view]]) })).experienceId;
+  const lifetimes = view && new Map([[qid, view]]);
+  return (await upsertExperienceRecord(params(source, qid), { syncLogId: logId, lifetimes })).experienceId;
 }
 
 /** Readers see the place: every membership of it is published. */
@@ -158,7 +164,7 @@ async function answer(source: Source, qid: string, placeId: number, said: 'yes' 
 async function clear(): Promise<void> {
   await pool.query(
     'DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE external_id = ANY($1))',
-    [[TEMPLE, SERAPEUM, ODEON, RODIN, KIOSK, PILLAR, VALENTIN]],
+    [[TEMPLE, SERAPEUM, ODEON, RODIN, KIOSK, PILLAR, VALENTIN, HOUSE]],
   );
   await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = ANY($1)', [logs]);
   await pool.query('DELETE FROM experience_sync_logs WHERE id = ANY($1)', [logs]);
@@ -835,5 +841,84 @@ describe('a gap of over a century the place holds unasked is asked once (#3093)'
     await run(monument, ODEON, { place: ODEON_HELD });
     expect(await questions(archaeology, ODEON)).toEqual([]);
     expect(await questions(monument, ODEON)).toEqual([]);
+  });
+});
+
+describe('a famous person\'s place outlasts its building (ADR-0293 decision 8)', () => {
+  const life: Source = { id: LIFE_HOMES_SOURCE_ID, kindId: FAMOUS_PEOPLES_PLACES_KIND_ID, wasGated: false };
+  const DESTROYED: RecordPeriods = { stood: [until(on(1890), on(1944, { property: 'P576' }), 'destroyed')] };
+  const STANDS = [{ from_year: 1890, ended: false, until_year: null, curator: false }];
+  const goneInMonuments = (curatorSaid: boolean) =>
+    [{ kind_id: sources.monument.kindId, from_year: 1890, ended: true, until_year: 1944, curator: curatorSaid }];
+
+  it('opens the place again once the kind takes it in, and leaves it gone in Monuments, whichever run follows', async () => {
+    const placeId = await run(sources.monument, HOUSE, { place: DESTROYED });
+    await publish(placeId);
+    expect((await standing(placeId)).gone).toBe(true);
+
+    const preview = await upsertExperienceRecord(params(life, HOUSE), { dryRun: true });
+    expect(preview.changeSet.changedFields.map(({ field }) => field)).toContain('stood');
+    expect((await standing(placeId)).gone).toBe(true);
+
+    const held = { place: STANDS, kinds: goneInMonuments(false), gone: false, goneIn: { [sources.monument.kindId]: true, [life.kindId]: false } };
+    expect(await run(life, HOUSE)).toBe(placeId);
+    expect(await standing(placeId)).toEqual(held);
+
+    await run(sources.monument, HOUSE, { place: DESTROYED });
+    await run(life, HOUSE);
+    expect(await standing(placeId)).toEqual(held);
+    expect(await questions(sources.monument, HOUSE)).toEqual([]);
+    expect(await questions(life, HOUSE)).toEqual([]);
+  });
+
+  it('asks Monuments\' own end of it where the kind had the place first, and a yes ends it there alone', async () => {
+    const placeId = await run(life, HOUSE);
+    await run(sources.monument, HOUSE, { place: DESTROYED });
+    await publish(placeId);
+    await run(sources.monument, HOUSE, { place: DESTROYED });
+    expect((await standing(placeId)).gone).toBe(false);
+    expect(await questions(life, HOUSE)).toEqual([]);
+    expect(await questions(sources.monument, HOUSE)).toMatchObject([{ of_membership: true, says: 'stood' }]);
+
+    await answer(sources.monument, HOUSE, placeId, 'yes');
+    const after = await standing(placeId);
+    expect(after).toMatchObject({ place: STANDS, kinds: goneInMonuments(true), gone: false });
+    expect(after.goneIn).toEqual({ [sources.monument.kindId]: true, [life.kindId]: false });
+    await run(life, HOUSE);
+    expect(await standing(placeId)).toEqual(after);
+  });
+
+  it.each([['a run', []], ['a curator', ['admission']]])('asks Monuments\' end of the place once %s takes it off the kind\'s list', async (_who, claimed) => {
+    const placeId = await run(sources.monument, HOUSE, { place: DESTROYED });
+    await run(life, HOUSE);
+    await run(sources.monument, HOUSE, { place: DESTROYED });
+    expect(await questions(sources.monument, HOUSE)).toEqual([]);
+    await pool.query(
+      `UPDATE source_records SET admission = 'refused', admission_code = 'not-in-run', admission_evidence = '{}'::jsonb, curated_fields = $2
+        WHERE experience_id = $1 AND source_id = $3`, [placeId, claimed, life.id],
+    );
+    await run(sources.monument, HOUSE, { place: DESTROYED });
+    expect(await questions(sources.monument, HOUSE)).toMatchObject([{ of_membership: false, says: 'stood' }]);
+    await answer(sources.monument, HOUSE, placeId, 'yes');
+    expect((await standing(placeId)).gone).toBe(true);
+  });
+
+  it('opens it where a curator puts the place into the kind', async () => {
+    const placeId = await run(sources.monument, HOUSE, { place: DESTROYED });
+    await publish(placeId);
+    const added = await addUnderLock(placeId, curator, null, life.id, { kindId: life.kindId, reasonCode: 'missing-from-rule' });
+    expect(added.refusal).toBeUndefined();
+    expect(await standing(placeId)).toMatchObject({
+      place: STANDS, gone: false, goneIn: { [sources.monument.kindId]: true, [life.kindId]: false },
+    });
+  });
+
+  it('leaves a place a curator said is gone as the curator left it', async () => {
+    const placeId = await run(sources.monument, HOUSE, { place: { stood: [open(on(1890))] } });
+    await publish(placeId);
+    const said = await answerStandingUnderLock(placeId, curator, null, { answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } });
+    expect(said).not.toHaveProperty('refusal');
+    await run(life, HOUSE);
+    expect(await standing(placeId)).toMatchObject({ gone: true, goneIn: { [life.kindId]: true } });
   });
 });

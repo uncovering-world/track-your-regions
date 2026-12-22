@@ -6,7 +6,8 @@
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
-import type { PlaceTime } from '../../api/experiences';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
+import type { ExperienceDetail, PlaceTime } from '../../api/experiences';
 import { DatesLine } from './DatesLine';
 import { forgetPastYear, showYear } from './pastYear';
 
@@ -37,5 +38,18 @@ describe('DatesLine', () => {
     act(() => showYear(1950));
     render(<DatesLine details={{ time: HAGIA_SOPHIA, kinds: [] }} />);
     expect(screen.getByText('Not in worship 1935–2020.').tagName).toBe('EM');
+  });
+
+  it('does not say on a famous person\'s place that its building is gone, and says that a museum there closed', () => {
+    const stood = [{ from: on(1890), ended: false, until: null, ending: null }];
+    const ended = (kindId: number, ending: 'destroyed' | 'closed', year: number) =>
+      ({ kind_id: kindId, periods: [{ from: null, ended: true, until: on(year), ending }] });
+    const time: PlaceTime = { stood, sited: [], founded: null, ruined: [], used: [], secular: [], kinds: [ended(6, 'destroyed', 1944), ended(2, 'closed', 1930)] };
+    const kind = (kind_id: number, kind_name: string) => ({ kind_id, kind_name }) as ExperienceDetail['kinds'][number];
+    const others = [kind(6, 'Monuments & memorials'), kind(2, 'Art Museums')];
+    const { rerender } = render(<DatesLine details={{ time, kinds: others }} />);
+    expect(screen.getByText(/^Built/)).toHaveTextContent('Built in 1890. Destroyed in 1944. Closed in 1930.');
+    rerender(<DatesLine details={{ time, kinds: [...others, kind(FAMOUS_PEOPLES_PLACES_KIND_ID, "Famous people's places")] }} />);
+    expect(screen.getByText(/^Built/)).toHaveTextContent('Built in 1890. Closed in 1930.');
   });
 });

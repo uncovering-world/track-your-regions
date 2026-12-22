@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { HeldPeriods, SourcedDate, SourcedPeriod } from '../../db/placePeriodsWriter.js';
-import { fromTheBuilding, ofTheBuilding, settleMemberships, unionOfStandings, type MembershipStanding } from './standingByRole.js';
+import {
+  fromTheBuilding, offerTheSpot, ofTheBuilding, settleMemberships, theSpotOf, unionOfStandings, type MembershipStanding,
+} from './standingByRole.js';
 
 /**
  * #3093: whether a place stands is read by the role each kind offers it in
@@ -68,6 +71,28 @@ describe('the place stands while any kind offers it (#3093)', () => {
     const undated = [until(on(1800), null)];
     expect(unionOfStandings([undated, destroyed], TODAY)).toEqual(destroyed);
     expect(unionOfStandings([destroyed, undated], TODAY)).toEqual(destroyed);
+  });
+});
+
+describe('a famous person\'s place outlasts its building (ADR-0293 decision 8)', () => {
+  const life = (list?: HeldPeriods) => ({ kindId: FAMOUS_PEOPLES_PLACES_KIND_ID, dated: false, ...(list ? { held: list } : {}) });
+
+  it('opens the last period again, however it ended, and leaves a gap and a place with no period as they are', () => {
+    expect(theSpotOf(PILLAR)).toEqual([open(PILLAR[0].from)]);
+    expect(theSpotOf(COVENTRY)).toEqual(COVENTRY);
+    expect(theSpotOf([])).toEqual([]);
+  });
+
+  it('is the kind\'s alone, and a curator\'s word that the place is gone there ends it', () => {
+    expect(offerTheSpot([{ kindId: 6, dated: true }], TODAY)).toBe(false);
+    expect(offerTheSpot([{ kindId: 6, dated: true }, life()], TODAY)).toBe(true);
+    expect(offerTheSpot([life(held(PILLAR, 11, 7))], TODAY)).toBe(false);
+    expect(offerTheSpot([life(held([open(null)], 11, 7))], TODAY)).toBe(true);
+  });
+
+  it('takes no word from a kind the place is off the list of', () => {
+    expect(offerTheSpot([{ ...life(), refusedBy: 'run' }], TODAY)).toBe(false);
+    expect(offerTheSpot([{ ...life(), refusedBy: 'curator' }], TODAY)).toBe(false);
   });
 });
 

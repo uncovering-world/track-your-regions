@@ -933,6 +933,15 @@ in Archaeology, is a temple destroyed long ago and a ruin a traveller walks past
   that reading is asked of the kind's membership on every run until a curator answers it, even
   where the kind already holds it as its own from the place's unseen arrival, and a no stays a no
   (`conflictsWithTheOthers`, `setRecordAsked`); an unseen place asks nothing;
+- Famous people's places offers the spot where a life happened, so its place outlasts the building
+  (ADR-0293 decision 8, `offerTheSpot` and `theSpotOf` in `standingByRole.ts`). While that kind
+  offers the place, and neither a run nor a curator took it off its list, the union never ends: its last period is open, whichever kind's run or answer
+  writes it, and the end is the other kind's own list. The kind's own runs read no dates. A house
+  Monuments reads destroyed in 1944 is opened again when this kind takes it in, by a run or by a
+  curator's hand (`openTheSpot`, `spotStanding.ts`), and stays gone in Monuments. The place's list keeps
+  whose it was. A list a curator decided is not opened, so a place a curator said is gone is gone in this
+  kind too until a curator says otherwise. The card's dates line leaves out another kind's end of the
+  building on such a place (`datesLineParts`), and still says that a museum there closed;
 - a membership holds periods of its own only where its standing differs from the place's
   (`settleMemberships`): after every write of the place's standing, by a run or by a curator
   (`settleRoles`), each membership keeps the standing it had. A curator's yes to a held standing,
@@ -6624,6 +6633,15 @@ holds already is the same place with one more membership: it keeps its name, its
 in this kind it is shown by what happened there. Each person, on a list or not, has who they were and their
 article from the kept copies (`whoTheyWere`), as at a marker. A curator corrects the people, the acts and the
 years in the same dialog as a marker's, which hides the inscription of a place that has none.
+
+**A house that is gone, or closed** (ADR-0293 decision 8). The place is the spot where the life happened, so a
+house pulled down stays in the kind: neither run reads when a building ended, and an end another kind reads
+is that kind's alone (§ A place's periods). No curator is asked whether a spot is gone. Whether it is closed
+is asked only where one enters: the question comes from the `opening_hours` of an OpenStreetMap object that
+carries the place's own item (`proposeOpeningTimes`), so a house museum is asked about by its own name, and a
+dwelling, whose object has no hours, and a marker, which has no item, are asked nothing. A museum that has
+closed is still a place of the kind. The question about places with nothing to see is asked of neither source
+(`ASKING_SOURCES`).
 
 **A marker and the house it stands at are one place** (ADR-0293 decision 6), where they are within 150 m and the
 house names every person of the marker. `markersOfHouse` (`lifeMarkers/houses.ts`) finds them and

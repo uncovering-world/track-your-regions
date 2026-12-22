@@ -67,7 +67,7 @@ import {
 } from '@tyr/shared/lifetime';
 import { updateExperienceColumns, type LockedExperience } from './experienceWriter.js';
 import { withClaimSql } from './claims.js';
-import { CURATOR_SOURCE_ID } from './membership.js';
+import { admissionPinnedSql, CURATOR_SOURCE_ID, membershipAdmittedSql } from './membership.js';
 import { DECIDED_TEXT, statedByCurator, statedByOf, type StatedBy } from './statedBy.js';
 import { bareWords } from '../services/sentenceDates.js';
 
@@ -749,14 +749,16 @@ export async function heldPeriodsOf(
 /**
  * Every membership of the place in a kind, with the standing periods it holds
  * of its own where it holds any, and whether its record holds a view of the
- * place's standing that dates anything (`dated`): what the standing by role
- * reads (#3093, `services/sync/standingByRole.ts`).
+ * place's standing that dates anything (`dated`), and who refused it where it
+ * is not offered: what the standing by role reads (#3093,
+ * `services/sync/standingByRole.ts`).
  */
 export async function membershipStandingsOf(
   client: Pick<PoolClient, 'query'>, placeId: number,
-): Promise<{ kindId: number; dated: boolean; held?: HeldPeriods }[]> {
-  const kinds = (await client.query<{ kind_id: number; dated: boolean }>(
-    `SELECT s.kind_id, EXISTS (SELECT 1 FROM record_periods rp WHERE rp.record_id = s.id AND rp.says = $2) AS dated
+): Promise<{ kindId: number; dated: boolean; held?: HeldPeriods; refusedBy?: 'run' | 'curator' }[]> {
+  const kinds = (await client.query<{ kind_id: number; dated: boolean; refused_by: 'run' | 'curator' | null }>(
+    `SELECT s.kind_id, EXISTS (SELECT 1 FROM record_periods rp WHERE rp.record_id = s.id AND rp.says = $2) AS dated,
+            CASE WHEN ${membershipAdmittedSql('s')} THEN NULL WHEN ${admissionPinnedSql('s')} THEN 'curator' ELSE 'run' END AS refused_by
        FROM source_records s WHERE s.experience_id = $1 AND s.kind_id IS NOT NULL ORDER BY s.kind_id`, [placeId, PLACE_STOOD],
   )).rows;
   const { rows } = await client.query<PeriodRow & { kind_id: number }>(
@@ -764,10 +766,11 @@ export async function membershipStandingsOf(
       WHERE experience_id = $1 AND kind_id IS NOT NULL AND says = $2 ORDER BY kind_id, ordinal`,
     [placeId, PLACE_STOOD],
   );
-  return kinds.map(({ kind_id: kindId, dated }) => {
+  return kinds.map(({ kind_id: kindId, dated, refused_by: refusedBy }) => {
     const own = rows.filter((row) => row.kind_id === kindId);
-    if (own.length === 0) return { kindId, dated };
-    return { kindId, dated, held: { ...byOfRows(own), periods: own.map(periodOfRow) } };
+    const one = { kindId, dated, ...(refusedBy ? { refusedBy } : {}) };
+    if (own.length === 0) return one;
+    return { ...one, held: { ...byOfRows(own), periods: own.map(periodOfRow) } };
   });
 }
 

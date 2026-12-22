@@ -10,8 +10,8 @@
  */
 
 import { readsAbout } from '@tyr/shared/dateWords';
-import { periodOf, startOrder, type PlaceCondition, type PlaceEnding } from '@tyr/shared/lifetime';
-import { typeLabelOf } from '@tyr/shared/placeTypes';
+import { MEMBERSHIP_ENDING, periodOf, startOrder, type PlaceCondition, type PlaceEnding } from '@tyr/shared/lifetime';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID, typeLabelOf } from '@tyr/shared/placeTypes';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { ConditionMark, NoLongerMark, PlaceTime, WorkLeft } from '../../api/experiences';
 import type { NotYetMark, SectionKind, SectionMark } from './sectionMarks';
@@ -307,6 +307,12 @@ function standingSentences(periods: readonly Period[], first: string, again: str
   });
 }
 
+/** Whether a kind's standing ended with its building, rather than closed as what the kind holds. */
+const endsTheBuilding = (periods: readonly Period[]): boolean => {
+  const last = periods.at(-1);
+  return last !== undefined && last.ended && last.ending !== MEMBERSHIP_ENDING;
+};
+
 /**
  * The card's dates line (mock V2): an institution's founding, the place's own
  * standing, its uses, its ruins, and its standing in each kind it is offered
@@ -325,6 +331,10 @@ function standingSentences(periods: readonly Period[], first: string, again: str
  * (#3254): "Built in AD 532. A mosque 1453–1931. Not in worship 1935–2020. A
  * mosque since 2020." A use no source names says only its end, "In use until
  * 1943.".
+ *
+ * A famous person's place outlasts its building (ADR-0293 decision 8), so the
+ * line does not say that another kind holds the building as gone. A museum's
+ * closing it says as ever.
  */
 export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<number, string>, year: number | null = null): string | null {
   const parts = datesLineParts(time, kindNames, year);
@@ -347,7 +357,8 @@ export function datesLineParts(
   })];
   const unnamed = time.used.flatMap(period => (period.what === null && period.ended && period.until ? [`In use ${untilWords(period.until)}.`] : []));
   const ruined = time.ruined.map(ruinSentence);
-  const kinds = time.kinds.flatMap(({ kind_id: kindId, periods }) => {
+  const spot = kindNames.has(FAMOUS_PEOPLES_PLACES_KIND_ID);
+  const kinds = time.kinds.filter(({ periods }) => !spot || !endsTheBuilding(periods)).flatMap(({ kind_id: kindId, periods }) => {
     const as = asWhat(kindId, kindNames.get(kindId) ?? '');
     return standingSentences(periods, `Opened as ${as}`, `Reopened as ${as}`, (period) => {
       const word = endingWord(period.ending ?? 'closed');
