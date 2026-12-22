@@ -321,3 +321,29 @@ LANGUAGE sql STABLE AS $$
   SELECT ARRAY(SELECT o.id FROM offered o JOIN regions r ON r.id = o.id ORDER BY r.name, r.id)
 $$;
 COMMENT ON FUNCTION tick_offers(integer, integer[], integer[]) IS 'The regions a tick moved onto the region given is offered: the highest ones under it lying on its old ground, or, where that ground held no division, every region under it that takes a tick (ADR-0219 decision 6).';
+
+-- Class (a): a deleted account leaves nothing of its visits (ADR-0225, #1176), and a merge's record
+-- keeps some no key reaches: the visits it copied onto the place that stays or changed there, with
+-- their notes, ratings and days, for its undo. Those of the account go, and those of a visit already
+-- taken off, which name nobody any more. An undo writes only to a visit that still stands, so it does
+-- the same without them. It runs before the delete, while the account's visits still name it, and
+-- holds them first: a merge under way that writes one of them commits its record before the read below.
+CREATE OR REPLACE FUNCTION merges_forget_account() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM 1 FROM user_visits v WHERE v.user_id = OLD.id ORDER BY v.id FOR UPDATE;
+  UPDATE experience_merges m
+     SET moved = jsonb_set(m.moved, '{visits}', m.moved->'visits' || jsonb_build_object(
+           'inserted', (SELECT coalesce(jsonb_agg(i.visit), '[]') FROM jsonb_array_elements(m.moved #> '{visits,inserted}') i(visit)
+                         JOIN user_visits v ON v.id = (i.visit->>'id')::int AND v.user_id <> OLD.id),
+           'updated', (SELECT coalesce(jsonb_agg(u.visit), '[]') FROM jsonb_array_elements(m.moved #> '{visits,updated}') u(visit)
+                        JOIN user_visits v ON v.id = (u.visit #>> '{before,id}')::int AND v.user_id <> OLD.id)))
+   WHERE m.moved #> '{visits,inserted}' <> '[]' OR m.moved #> '{visits,updated}' <> '[]';
+  RETURN OLD;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_merges_forget_account ON users;
+CREATE TRIGGER trg_merges_forget_account
+    BEFORE DELETE ON users
+    FOR EACH ROW EXECUTE FUNCTION merges_forget_account();

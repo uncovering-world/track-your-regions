@@ -541,6 +541,19 @@
    "table": "treasures",
    "function": "review_queue_marks_dirty",
    "kind": "mark"
+  },
+  {
+   "trigger": "trg_curation_log_names_curator",
+   "table": "experience_curation_log",
+   "function": "curation_log_names_curator",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "trg_merges_forget_account",
+   "table": "users",
+   "function": "merges_forget_account",
+   "kind": "cascade",
+   "adr": "ADR-0225"
   }
  ],
  "entry_points": [

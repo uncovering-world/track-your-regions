@@ -185,7 +185,7 @@ export interface CuratorAssignmentsRow {
   scope_type: string;
   region_id: number | null;
   source_id: number | null;
-  assigned_by: number;
+  assigned_by: number | null;
   assigned_at: Date | null;
   notes: string | null;
 }
@@ -202,7 +202,7 @@ export interface DataAssertionAcceptancesRow {
   id: number;
   assertion_id: string;
   accepted_count: number;
-  accepted_by: number;
+  accepted_by: number | null;
   accepted_at: Date;
 }
 
@@ -597,7 +597,7 @@ export interface ExperienceRejectionsRow {
   id: number;
   experience_id: number;
   region_id: number;
-  rejected_by: number;
+  rejected_by: number | null;
   reason: string | null;
   created_at: Date | null;
   rejected_at: Date;
