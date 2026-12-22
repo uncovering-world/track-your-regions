@@ -283,8 +283,8 @@ const placeEndingSchema = z.enum(
   PLACE_ENDINGS.filter((ending) => ending !== MEMBERSHIP_ENDING) as [PlaceEnding, ...PlaceEnding[]],
 );
 
-/** A founding as the Dates section drew it: the date to its precision, or null for none. */
-const shownFoundingSchema = z.object({
+/** A date as a curator's form drew it, compared under the lock: to its precision, or null for none. */
+export const shownDateSchema = z.object({
   year: z.number().int(),
   month: z.number().int().nullable(),
   day: z.number().int().nullable(),
@@ -340,8 +340,8 @@ export const placeStandingBodySchema = z.object({
   /** Whether the place, or its membership in the kind named, was gone as the curator saw it, compared under the write lock. */
   expected: z.object({
     gone: z.boolean(),
-    founded: shownFoundingSchema.optional().describe('With founded: the founding as the curator saw it, null for none.'),
-    began: shownFoundingSchema.optional().describe("With began: the kind's own start as the curator saw it, null for since it was built."),
+    founded: shownDateSchema.optional().describe('With founded: the founding as the curator saw it, null for none.'),
+    began: shownDateSchema.optional().describe("With began: the kind's own start as the curator saw it, null for since it was built."),
   }),
 }).refine(b => b.answer === 'gone' || (b.until == null && b.ending == null), {
   message: 'Only a gone answer gives a day or says how it ended',

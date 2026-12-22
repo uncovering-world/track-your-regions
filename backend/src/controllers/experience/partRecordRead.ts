@@ -34,7 +34,7 @@
  */
 
 import type { z } from 'zod/v4';
-import type { PartCandidates, PlaceParts } from '../../api/responses/parts.js';
+import type { ListLineDates, PartCandidates, PlaceParts } from '../../api/responses/parts.js';
 import { pool } from '../../db/index.js';
 import {
   COMPONENT_SOURCE_ID, CURATOR_SOURCE_ID, KINDS, MEMBERSHIPS, componentRecordSql, kindRecordSql, placeHoldsKindSql, placeOfferedSql,
@@ -47,6 +47,8 @@ import type { partCandidatesQuerySchema } from '../../types/partSchemas.js';
 import { creditOf } from './experienceAnswerRows.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { sharesAWholeSql } from './partWriter.js';
+import { listingsOfRecords } from '../../db/listingWriter.js';
+import { lineDates, siteJoinedOf } from './partListingDates.js';
 import { ownPartSql, shownNameSql, standingMergeOntoSql } from '../../db/placeWholes.js';
 import { likeParam } from './reviewQueueKeys.js';
 
@@ -164,7 +166,7 @@ interface PairRow {
   place: PartPlaceRow;
   in_scope: boolean;
   standing: boolean;
-  list: { reference: string; name: string | null } | null;
+  list: { recordId: number; reference: string; name: string | null } | null;
   statement: boolean;
   admission: 'admitted' | 'refused' | null;
   answered_at: Date | null;
@@ -212,7 +214,7 @@ export async function listPlaceParts(
      )
      SELECT p.side, ${partPlaceSql('other', '$2')} AS place, ${inScopeSql('other', asked)} AS in_scope,
             EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = p.whole_id AND prt.part_id = p.part_id) AS standing,
-            (SELECT json_build_object('reference', line.external_id,
+            (SELECT json_build_object('recordId', line.id, 'reference', line.external_id,
                       'name', CASE WHEN line.reported_name IS DISTINCT FROM
                                       (SELECT part_name.name FROM experiences part_name WHERE part_name.id = p.part_id)
                                     THEN line.reported_name END)
@@ -250,11 +252,12 @@ export async function listPlaceParts(
       ORDER BY p.side, standing DESC, other.name, other.id`,
     [caller.id, id, caller.role === 'admin'],
   );
+  const dates = await datesOfLines(pairs.rows, id);
   const rowOf = (row: PairRow): PlaceParts['parts'][number] => ({
     place: placeOf(row.place),
     in_scope: row.in_scope,
     standing: row.standing,
-    list: row.list,
+    list: row.list && { reference: row.list.reference, name: row.list.name, dates: dates.get(row.list.recordId)! },
     statement: row.statement,
     curator: row.admission === null ? null : {
       admission: row.admission,
@@ -278,6 +281,16 @@ export async function listPlaceParts(
     series,
     offered: series ? await offeredParts(id, caller) : [],
   };
+}
+
+/** When each row's list line was on the World Heritage List, by the line's record (#2662): the place's own parts share one site. */
+async function datesOfLines(rows: readonly PairRow[], id: number): Promise<Map<number, ListLineDates>> {
+  const lines = rows.flatMap((row) => (row.list ? [{ recordId: row.list.recordId, siteId: row.side === 'part' ? id : row.place.id }] : []));
+  if (lines.length === 0) return new Map();
+  const listings = await listingsOfRecords(pool, lines.map((line) => line.recordId));
+  const sites = [...new Set(lines.map((line) => line.siteId))];
+  const joined = new Map(await Promise.all(sites.map(async (site) => [site, await siteJoinedOf(pool, site)] as const)));
+  return new Map(lines.map(({ recordId, siteId }) => [recordId, lineDates(listings.get(recordId) ?? [], joined.get(siteId) ?? null)]));
 }
 
 /**

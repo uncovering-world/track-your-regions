@@ -8,6 +8,7 @@
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { ImageCredit } from './experiences.js';
+import { PeriodDate } from './periods.js';
 
 /**
  * The other parts of a site a Wikidata item holds (`partsAnItemHoldsSql`,
@@ -41,6 +42,17 @@ const CuratorWord = z.strictObject({
   note: z.string().nullable().describe("The curator's own words, kept in both places' histories."),
 });
 
+/** When a list line's place was on the World Heritage List (`partListingController.ts`, #2662). */
+export const ListLineDates = z.strictObject({
+  joined: PeriodDate.nullable().describe('The day it joined; null where that is not known, for the part or for the site it joined with.'),
+  with_site: z.boolean().describe('It joined with the site, not by a later extension.'),
+  site_joined: PeriodDate.nullable().describe('The first day of the site itself; null where it is not known.'),
+  ended: z.boolean().describe('A curator judged it former: the List no longer gives it.'),
+  left: PeriodDate.nullable().describe('The day a former part left; null where that is not known, and on a part still listed.'),
+  by_curator: z.boolean().describe('A curator set these dates or judged it former, so no run rewrites them.'),
+});
+export type ListLineDates = z.infer<typeof ListLineDates>;
+
 const PartRow = z.strictObject({
   place: PartPlace,
   in_scope: z.boolean().describe(
@@ -50,6 +62,7 @@ const PartRow = z.strictObject({
   list: z.strictObject({
     reference: z.string().describe('The reference the World Heritage list gives the line ("383bis-001").'),
     name: z.string().nullable().describe('The name the list gives the line, where it is not the place\'s.'),
+    dates: ListLineDates,
   }).nullable().describe("UNESCO's list names the place among the whole's components."),
   statement: z.boolean().describe('A Wikidata statement says the place is a part of the whole.'),
   curator: CuratorWord.nullable(),
@@ -99,6 +112,13 @@ export const PlaceParts = z.strictObject({
   ),
 }).describe("A place's parts and the wholes it is a part of, with whose word makes each one, for the curator's card (#2118).");
 export type PlaceParts = z.infer<typeof PlaceParts>;
+
+export const PartListingCorrected = z.strictObject({
+  wholeId: z.number().int(),
+  partId: z.number().int(),
+  listing: ListLineDates,
+}).describe('When a part of a serial site was on the World Heritage List, as a curator corrected it (#2662).');
+export type PartListingCorrected = z.infer<typeof PartListingCorrected>;
 
 export const PartCandidates = z.strictObject({
   experienceId: z.number().int(),

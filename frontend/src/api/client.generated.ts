@@ -11448,6 +11448,21 @@ export type PlacePartsCertification = {
   omitted: string[];
 };
 
+export interface ListLineDates {
+  /** The day it joined; null where that is not known, for the part or for the site it joined with. */
+  joined: PeriodDate | null;
+  /** It joined with the site, not by a later extension. */
+  with_site: boolean;
+  /** The first day of the site itself; null where it is not known. */
+  site_joined: PeriodDate | null;
+  /** A curator judged it former: the List no longer gives it. */
+  ended: boolean;
+  /** The day a former part left; null where that is not known, and on a part still listed. */
+  left: PeriodDate | null;
+  /** A curator set these dates or judged it former, so no run rewrites them. */
+  by_curator: boolean;
+}
+
 /**
  * UNESCO's list names the place among the whole's components.
  */
@@ -11459,6 +11474,7 @@ export type PlacePartsPartsItemList = {
      * @nullable
      */
   name: string | null;
+  dates: ListLineDates;
 } | null;
 
 /**
@@ -11510,6 +11526,7 @@ export type PlacePartsWholesItemList = {
      * @nullable
      */
   name: string | null;
+  dates: ListLineDates;
 } | null;
 
 /**
@@ -11803,6 +11820,144 @@ export interface PartLineMoved {
      * @maximum 9007199254740991
      */
   logId: number;
+}
+
+/**
+ * The day it joined the List; null where it joined with the site.
+ */
+export type PartListingBodyJoined = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * Only for a part a curator judged former: the day it left the List, null where that is not known. Absent, it stays as it is.
+ */
+export type PartListingBodyLeft = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * How the curator knows, kept in the log entry.
+ */
+export type PartListingBodyReasonCode = typeof PartListingBodyReasonCode[keyof typeof PartListingBodyReasonCode];
+
+
+export const PartListingBodyReasonCode = {
+  'source-page': 'source-page',
+  'official-notice': 'official-notice',
+  'place-history': 'place-history',
+  other: 'other',
+} as const;
+
+export type PartListingBodyExpectedJoinedSpan = typeof PartListingBodyExpectedJoinedSpan[keyof typeof PartListingBodyExpectedJoinedSpan] | null;
+
+
+export const PartListingBodyExpectedJoinedSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+export type PartListingBodyExpectedJoined = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  span: PartListingBodyExpectedJoinedSpan;
+  circa: boolean;
+} | null;
+
+export type PartListingBodyExpectedLeftSpan = typeof PartListingBodyExpectedLeftSpan[keyof typeof PartListingBodyExpectedLeftSpan] | null;
+
+
+export const PartListingBodyExpectedLeftSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+export type PartListingBodyExpectedLeft = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  span: PartListingBodyExpectedLeftSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * The dates as the curator saw them, compared under the site's lock.
+ */
+export type PartListingBodyExpected = {
+  joined: PartListingBodyExpectedJoined;
+  withSite: boolean;
+  left: PartListingBodyExpectedLeft;
+};
+
+export interface PartListingBody {
+  /**
+     * The part whose dates these are.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  partId: number;
+  /**
+     * The reference the list gives its line ("1468bis-002").
+     * @minLength 1
+     * @maxLength 40
+     */
+  reference: string;
+  /** The day it joined the List; null where it joined with the site. */
+  joined: PartListingBodyJoined;
+  /** Only for a part a curator judged former: the day it left the List, null where that is not known. Absent, it stays as it is. */
+  left?: PartListingBodyLeft;
+  /** How the curator knows, kept in the log entry. */
+  reasonCode: PartListingBodyReasonCode;
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+  /** The dates as the curator saw them, compared under the site's lock. */
+  expected: PartListingBodyExpected;
+}
+
+/**
+ * When a part of a serial site was on the World Heritage List, as a curator corrected it (#2662).
+ */
+export interface PartListingCorrected {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  wholeId: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  partId: number;
+  listing: ListLineDates;
 }
 
 /**
@@ -21288,6 +21443,46 @@ return apiFetch<PartLineMoved>(getPostExperiencesByIdPartsReplaceUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(replacePartBody)
+  }
+);}
+
+
+
+export const getPutExperiencesByIdPartsListingUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/parts/listing`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Correct when a part of a serial site joined the World Heritage List, or when a former one left it
+ */
+export const putExperiencesByIdPartsListing = async (id: number,
+    partListingBody: PartListingBody, options?: Parameters<typeof apiFetch>[1]): Promise<PartListingCorrected> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<PartListingCorrected>(getPutExperiencesByIdPartsListingUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(partListingBody)
   }
 );}
 

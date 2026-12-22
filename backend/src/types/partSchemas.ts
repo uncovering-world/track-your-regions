@@ -10,6 +10,8 @@ import { searchText } from './index.js';
 import { TWO_SEARCHED } from './queryPatterns.js';
 import { CHECK_VALUES } from '../db/schema.generated.js';
 import { bodyRowIdSchema } from './rowId.js';
+import { PART_LISTING_REASON_CODES } from '@tyr/shared/curationLog';
+import { heldDaySchema, openRegionSchema, shownDateSchema } from './curatorActSchemas.js';
 
 /**
  * A curator's word that a place is a part of the whole `:id` (#2118), from
@@ -52,6 +54,25 @@ export const replacePartBodySchema = z.object({
     + 'curator words are restored as they were before it, instead of the rules of a new move.',
   ),
   note: z.string().max(1000).optional(),
+});
+
+/**
+ * When a part of the serial site `:id` joined the World Heritage List, and when
+ * a former one left it, as a curator corrects them (#2662), against the dates
+ * the row showed.
+ */
+export const partListingBodySchema = z.strictObject({
+  partId: bodyRowIdSchema.describe('The part whose dates these are.'),
+  reference: z.string().trim().min(1).max(40).describe('The reference the list gives its line ("1468bis-002").'),
+  joined: heldDaySchema.nullable().describe('The day it joined the List; null where it joined with the site.'),
+  left: heldDaySchema.nullable().optional()
+    .describe('Only for a part a curator judged former: the day it left the List, null where that is not known. Absent, it stays as it is.'),
+  reasonCode: z.enum(PART_LISTING_REASON_CODES).describe('How the curator knows, kept in the log entry.'),
+  note: z.string().max(1000).optional(),
+  regionId: openRegionSchema,
+  expected: z.strictObject({
+    joined: shownDateSchema, withSite: z.boolean(), left: shownDateSchema,
+  }).describe('The dates as the curator saw them, compared under the site\'s lock.'),
 });
 
 /** The take-back of a series answer names the history row it was offered on, which must still be the answer (#2126). */

@@ -467,6 +467,18 @@ export const SEASON_REMOVE_REASON_CODES = [
   'other',
 ] as const satisfies readonly CurationReasonCode[];
 
+/**
+ * The reasons a curator gives for when a part of a serial site joined the World
+ * Heritage List (#2662), which UNESCO's dataset never says: UNESCO's own page
+ * about the site, an official notice of the decision, or a history of it.
+ */
+export const PART_LISTING_REASON_CODES = [
+  'source-page',
+  'official-notice',
+  'place-history',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
 /** The reasons an answer to a source's value offers: a value declined, or rewritten. */
 export const SOURCE_ANSWER_REASON_CODES = [
   'source-text',
