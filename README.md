@@ -85,6 +85,7 @@ logs each integration's status at startup.
 | **Dedications from a lead** | `ANTHROPIC_API_KEY` (with `OPENAI_API_KEY`) | [platform.claude.com](https://platform.claude.com/settings/keys) | No monument's dedication is read from its Wikipedia lead |
 | **Email (SMTP)** | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | any SMTP provider | In development, verification links print to the backend logs; a production server does not start without it |
 | **Apple Sign-In** | `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Apple Developer Console (see `docs/tech/authentication.md`) | Apple button disabled (untested) |
+| **Who runs the site** | `OPERATOR_NAME`, `OPERATOR_ADDRESS`, `OPERATOR_EMAIL`, `HOST_LOG_DAYS` | yours to write ([privacy-page.md](docs/tech/privacy-page.md)) | No legal notice, and the privacy page gives no contact. A public deployment usually needs them |
 
 ## Documentation
 

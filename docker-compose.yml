@@ -97,6 +97,12 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       # The contact outbound requests publish; empty means this project's own.
       USER_AGENT_CONTACT: ${USER_AGENT_CONTACT:-}
+      # Who runs this deployment and how long its host keeps a request log,
+      # shown on /privacy and /legal-notice (#1177). Empty names nobody.
+      OPERATOR_NAME: ${OPERATOR_NAME:-}
+      OPERATOR_ADDRESS: ${OPERATOR_ADDRESS:-}
+      OPERATOR_EMAIL: ${OPERATOR_EMAIL:-}
+      HOST_LOG_DAYS: ${HOST_LOG_DAYS:-}
       # The door the Archaeology run reads OpenStreetMap through first; empty
       # means the layer cut from the planet while a fresh one is in place
       # (ADR-0134), and otherwise the QLever mirror, with the whole read done again through

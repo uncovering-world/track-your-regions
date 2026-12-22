@@ -32,11 +32,12 @@ Unauthenticated endpoints serving the main UI. Applied to all `optionalAuth` and
 
 | Limiter | Window | Max | Applied to |
 |---------|--------|-----|------------|
-| `publicReadLimiter` | 1 min | 60 | World view/region reads, experience browsing, kinds, treasures, geometries |
+| `publicReadLimiter` | 1 min | 60 | World view/region reads, experience browsing, kinds, treasures, geometries, `GET /api/site` |
 | `pictureHoverLimiter` | 1 min | 120 | `GET /api/experiences/:id/picture` (#927) |
 | `groundsInViewLimiter` | 1 min | 120 | `GET /api/experiences/by-region/:regionId/grounds` (#2786, ADR-0241) |
 
 **Files using this limiter:**
+- `siteRoutes.ts` — `GET /api/site`
 - `worldViewRoutes.ts` — every `optional` read (the list, regions, geometries, members, hull params, and the `POST …/division-usage` read)
 - `experienceRoutes.ts` — `GET /kinds`, `GET /region-counts`, `GET /by-region/:id`, `GET /`, `GET /:id`, `GET /:id/locations`, `GET /:id/treasures`, `GET /:id/finds`
 

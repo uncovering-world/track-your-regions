@@ -45,6 +45,40 @@
         }
       }
     },
+    "/api/site": {
+      "get": {
+        "operationId": "getSite",
+        "summary": "Say who runs this deployment and how long its host keeps a request log",
+        "tags": [
+          "site"
+        ],
+        "x-access": "public",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/auth/register": {
       "post": {
         "operationId": "postAuthRegister",
@@ -54697,6 +54731,53 @@
         ],
         "additionalProperties": false,
         "description": "A GADM parent that took the place of its children in a region's members."
+      },
+      "SiteDetails": {
+        "type": "object",
+        "properties": {
+          "operatorName": {
+            "description": "Who runs this deployment. Null where it names nobody, and then it has no legal notice.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operatorAddress": {
+            "description": "Their postal address, as the deployment wrote it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operatorEmail": {
+            "description": "The address a visitor writes to about their data.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hostLogDays": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How many days the host keeps its log of requests: 0 where it keeps none, null where the deployment does not say."
+          }
+        },
+        "required": [
+          "operatorName",
+          "operatorAddress",
+          "operatorEmail",
+          "hostLogDays"
+        ],
+        "additionalProperties": false,
+        "description": "Who runs this deployment and how long its host keeps a log."
       },
       "SiteFind": {
         "type": "object",

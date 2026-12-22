@@ -21,6 +21,7 @@ import { experienceTimeRoutes } from './experienceTimeRoutes.js';
 import { experiencePlacementRoutes } from './experiencePlacementRoutes.js';
 import { geocodeRoutes } from './geocodeRoutes.js';
 import { healthRoutes } from './healthRoutes.js';
+import { siteRoutes } from './siteRoutes.js';
 import { userRoutes } from './userRoutes.js';
 import { worldViewRoutes } from './worldViewRoutes.js';
 
@@ -32,6 +33,7 @@ export interface Mount {
 
 export const MOUNTS: readonly Mount[] = [
   { prefix: '/', routes: healthRoutes },
+  { prefix: '/api/site', routes: siteRoutes },
   { prefix: '/api/auth', routes: authRoutes },
   { prefix: '/api/divisions', routes: divisionRoutes },
   { prefix: '/api/world-views', routes: worldViewRoutes },
