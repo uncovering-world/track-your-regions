@@ -821,6 +821,13 @@ const CLEARED_WORDS: Record<string, string> = {
 const WORLD_HERITAGE_LIST = 'world-heritage-list';
 
 /**
+ * The word a history row of the catalogue's answer on a reading Jev was sure of
+ * carries: to a component's candidates (ADR-0264, ADR-0271), and *two places*
+ * to a near pair (ADR-0291).
+ */
+const ON_JEVS_READING = 'reading';
+
+/**
  * A near place with a name alike answered (#1249): "Dzordzor Chapel and The
  * main chapel (Dzordzor) (#41532): one place", "Durham Cathedral (#13341): two
  * places", "…: part of this place" or "…: this place is part of it". The
@@ -900,8 +907,10 @@ function wikidataStatementLine(d: Record<string, unknown>): string | null {
   return `Wikidata: ${subject} ${statement.subject} states “${property}” (${statement.property}) ${value} ${statement.value}`;
 }
 
-/** Whose answer a take-back names, beside a curator's: Wikidata's or the World Heritage list's. */
-const TAKEN_BACK_FROM: Record<string, string> = { wikidata: ' from Wikidata', [WORLD_HERITAGE_LIST]: ' from the World Heritage list' };
+/** Whose answer a take-back names, beside a curator's: Wikidata's, the World Heritage list's, or the catalogue's on Jev's reading (ADR-0291). */
+const TAKEN_BACK_FROM: Record<string, string> = {
+  wikidata: ' from Wikidata', [WORLD_HERITAGE_LIST]: ' from the World Heritage list', [ON_JEVS_READING]: " from Jev's reading",
+};
 
 /**
  * A pair's answer taken back (#1991): "Sassi di Matera (#202): part of this
@@ -1322,7 +1331,7 @@ export function catalogueMerge(entry: { action: string; details?: unknown }): bo
  * item (ADR-0086), its own acceptance of component candidates of the
  * point's own name at the point (ADR-0141) or that Jev read as the same place
  * and was sure of (ADR-0264), its refusal of one Jev was sure is another place
- * (ADR-0271), its own *part of* read off
+ * (ADR-0271), its *two places* to a near pair Jev was sure of (ADR-0291), its own *part of* read off
  * Wikidata's statement (ADR-0150), a run that refused a place it had let in
  * (#2650), a run that let in a place gone at a date its source gives
  * (ADR-0228), and a group of places (ADR-0260) or two places (ADR-0272) the
@@ -1336,7 +1345,8 @@ export function catalogueActor(entry: { action: string; details?: unknown }): st
   if (entry.action === 'component_items_answered' && details?.catalogue === 'exact') {
     return 'The catalogue — the same name at the point';
   }
-  if (entry.action === 'component_items_answered' && details?.catalogue === 'reading') {
+  if ((entry.action === 'component_items_answered' || entry.action === 'merge_proposal_answered')
+    && details?.catalogue === ON_JEVS_READING) {
     return "The catalogue, on Jev's reading";
   }
   if (entry.action === 'merge_proposal_answered' && details?.catalogue === 'wikidata') return 'The catalogue — Wikidata';

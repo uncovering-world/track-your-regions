@@ -27,7 +27,7 @@ import { ENTITIES_HELD_SQL } from '../dumps/wikidata/subsetTables.js';
  * carry: L'Arc (874-281) and Cova de l'Arc (874-273), both of whose
  * references Q43128537 carries, which may be one cave listed twice.
  */
-function shareAnItemSql(a: string, b: string): string {
+export function shareAnItemSql(a: string, b: string): string {
   return `EXISTS (SELECT 1 FROM place_identifiers sia
                     JOIN place_identifiers sib ON sib.scheme = sia.scheme AND sib.value = sia.value
                    WHERE sia.experience_id = ${a} AND sib.experience_id = ${b} AND sia.scheme = 'wikidata')`;

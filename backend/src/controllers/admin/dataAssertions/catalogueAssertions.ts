@@ -71,6 +71,7 @@ import { divisionTreeAssertions } from './divisionTreeAssertions.js';
 import { objectAssertions } from './objectAssertions.js';
 import { identifierAssertions } from './identifierAssertions.js';
 import { partAssertions } from './partAssertions.js';
+import { nearPairAssertions } from './nearPairAssertions.js';
 import { coordinateAssertions, itemCoordinateAssertions } from './coordinateAssertions.js';
 import { roughPointAssertions } from './roughPointAssertions.js';
 import { workAssertions } from './workAssertions.js';
@@ -517,6 +518,7 @@ const pictureTheProductMayNotShow: CatalogueAssertion = {
  */
 export const catalogueAssertions: CatalogueAssertion[] = [
   ...partAssertions,
+  ...nearPairAssertions,
   ...coordinateAssertions,
   listedWithNowhereToGo,
   visitsOnPlacesNoReaderIsShown,

@@ -61,7 +61,7 @@ export const experienceSuggestionRoutes = [
   defineRoute({
     method: 'post', path: '/:id/merge-proposal-suggestions', access: 'curator', cache: 'no-store',
     limiter: authenticatedLimiter,
-    summary: 'Ask Jev whether each pair of near places is one place, two places or one part of the other; a suggestion, never applied',
+    summary: 'Ask Jev whether each pair of near places is one place, two places or one part of the other; a suggestion to the curator',
     params: idParamSchema,
     response: MergeProposalSuggestions,
     handler: suggestMergeProposals,

@@ -18749,7 +18749,7 @@
     "/api/experiences/{id}/merge-proposal-suggestions": {
       "post": {
         "operationId": "postExperiencesByIdMergeProposalSuggestions",
-        "summary": "Ask Jev whether each pair of near places is one place, two places or one part of the other; a suggestion, never applied",
+        "summary": "Ask Jev whether each pair of near places is one place, two places or one part of the other; a suggestion to the curator",
         "tags": [
           "experiences"
         ],
@@ -40213,7 +40213,7 @@
           "suggestions"
         ],
         "additionalProperties": false,
-        "description": "Jev's judgement of the pairs of near places with similar names a place is the lower id of (#1249), per pair it could judge; never applied."
+        "description": "Jev's judgement of the pairs of near places with similar names a place is the lower id of (#1249), per pair it could judge; a suggestion, save a sure *two* standing apart, which the step after a run makes the catalogue's answer (ADR-0291)."
       },
       "MergeProposalTakenBack": {
         "type": "object",
@@ -40246,7 +40246,7 @@
           },
           "catalogue": {
             "type": "boolean",
-            "description": "Whether the answer was the pass's, a *part of* read off Wikidata (ADR-0150) or the World Heritage list's *two places* (ADR-0272), rather than a curator's."
+            "description": "Whether the answer was the pass's, a *part of* read off Wikidata (ADR-0150) or a *two places* from the World Heritage list (ADR-0272) or on Jev's reading (ADR-0291), rather than a curator's."
           }
         },
         "required": [
@@ -40256,7 +40256,7 @@
           "catalogue"
         ],
         "additionalProperties": false,
-        "description": "A near pair's answer taken back (#1991): the pair is open on the review queue again, and the pass never answers it again, from Wikidata or the World Heritage list."
+        "description": "A near pair's answer taken back (#1991): the pair is open on the review queue again, and the catalogue never answers it again."
       },
       "MergeProposalsAnswered": {
         "type": "object",

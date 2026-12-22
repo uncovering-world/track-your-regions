@@ -4333,7 +4333,7 @@ ALTER TABLE experience_merge_proposals
     ADD COLUMN IF NOT EXISTS answered_by_catalogue BOOLEAN NOT NULL DEFAULT false,
     ADD COLUMN IF NOT EXISTS answer_statement JSONB,
     ADD COLUMN IF NOT EXISTS taken_back_at TIMESTAMPTZ;
-COMMENT ON COLUMN experience_merge_proposals.answered_by_catalogue IS 'Whether the pairing pass answered this pair rather than a curator: part_of from Wikidata, from the statement in answer_statement (#1991, ADR-0150), or two, from the World Heritage list, two components of one site under distinct references (#3162, ADR-0272). answered_by is null then, as it is for a curator since deleted.';
+COMMENT ON COLUMN experience_merge_proposals.answered_by_catalogue IS 'Whether the catalogue answered this pair rather than a curator: part_of from Wikidata, from the statement in answer_statement (#1991, ADR-0150), or two, from the World Heritage list, two components of one site under distinct references (#3162, ADR-0272), or two on a reading Jev is sure of, the two standing apart (#3370, ADR-0291). answered_by is null then, as it is for a curator since deleted.';
 COMMENT ON COLUMN experience_merge_proposals.answer_statement IS 'The Wikidata statement a catalogue answer rests on: {property, subject, value}, P361 "part of" stated by the part''s item toward the whole''s, or P527 "has part" stated by the whole''s toward the part''s.';
 COMMENT ON COLUMN experience_merge_proposals.taken_back_at IS 'When a curator last took this pair''s answer back (#1991): open again, and never answered by the pass again, only by a curator.';
 ALTER TABLE experience_merge_proposals ADD COLUMN IF NOT EXISTS matched_words TEXT[];
@@ -5501,9 +5501,9 @@ CREATE TABLE IF NOT EXISTS experience_merge_suggestions (
 );
 CREATE INDEX IF NOT EXISTS idx_experience_merge_suggestions_pair
     ON experience_merge_suggestions(place_a, place_b, asked_at DESC);
-COMMENT ON TABLE experience_merge_suggestions IS 'Jev''s judgement of two near places with similar names (#1249, ADR-0087): one, the two are one place; two, two places; part_of, one lies within the other; null, an answer the client refused. One row per question, keyed on the two places and kept when a pass drops the proposal, each for the pair as recorded in asked and stale once the pass or a rename changes it. Never applied.';
+COMMENT ON TABLE experience_merge_suggestions IS 'Jev''s judgement of two near places with similar names (#1249, ADR-0087): one, the two are one place; two, two places; part_of, one lies within the other; null, an answer the client refused. One row per question, keyed on the two places and kept when a pass drops the proposal, each for the pair as recorded in asked and stale once the pass or a rename changes it. A suggestion to the curator, save a sure two standing apart, which the catalogue answers with (#3370, ADR-0291).';
 COMMENT ON COLUMN experience_merge_suggestions.proposal_id IS 'The proposal the question was asked for; null once a pass dropped it. The judgement and its cost stay, on the two places.';
-COMMENT ON COLUMN experience_merge_suggestions.asked IS 'The pair as the question was built from it: both names, the distance, the similarity and whether exact; a judgement answers for that pair only.';
+COMMENT ON COLUMN experience_merge_suggestions.asked IS 'The pair as the question was built from it, every fact the question prints of the two places and of how they stand to each other; a judgement answers for that pair only.';
 COMMENT ON COLUMN experience_merge_suggestions.input_tokens IS 'This question''s share of its call''s input tokens, so the rows added up are what the calls cost.';
 
 -- Jev's reading of what a visitor finds at a place a curator is asked about

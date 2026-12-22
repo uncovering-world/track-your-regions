@@ -45,6 +45,7 @@ import { lastLiveRunSql, readLatestSyncLog } from '../../services/sync/syncUtils
 import { findUnescoComponentItems } from '../../services/sync/componentItemJob.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
 import { answerSureReadings } from '../experience/sureReadings.js';
+import { answerSurePairs } from '../experience/sureNearPairs.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
 import { readOpenPairs } from '../experience/mergeProposalSuggestionController.js';
 import { actorIdSql, actorNameSql } from '../../db/actorName.js';
@@ -218,14 +219,15 @@ export async function startSync(
     // The steps a current catalogue still needs once the items are written
     // (#1805, `afterRun.ts`): the join of the places claiming one item, the
     // items of the components this run left without one, the near-places
-    // pairing and Jev's reading of the open pairs — reported as steps of the
-    // run on its card. Here rather than inside the run, since each is a
-    // curation write the sync layer sits below; however the run ended. The run's progress is still the source's
+    // pairing, Jev's reading of the open pairs and the catalogue's answer to the
+    // ones Jev is sure of — reported as steps of the run on its card. Here
+    // rather than inside the run, since each is a curation write the sync layer
+    // sits below; however the run ended. The run's progress is still the source's
     // entry: nothing else starts before this callback runs, and a pass holds
     // every one of its sources' entries until its last run ends
     // (`runSyncPass`).
     .then(() => afterRun(sourceId, pass, acceptExactCandidates, {
-      read: readOpenCandidates, answerRead: answerSureReadings, readPairs: readOpenPairs,
+      read: readOpenCandidates, answerRead: answerSureReadings, readPairs: readOpenPairs, answerPairs: answerSurePairs,
     }));
 
   return {

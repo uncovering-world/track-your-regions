@@ -346,7 +346,8 @@ const COMPONENT_ITEM_PROPOSAL_WRITE_RULES = spelledWriteRules('experience_compon
 /**
  * Two near places with similar names proposed as one place (#1249): proposed
  * by the pass (`services/sync/mergeProposalFinder.ts`), answered by the
- * curator's writer (`mergeProposalAnswers.ts`) under both places' locks.
+ * curator's writer (`mergeProposalAnswers.ts`) under both places' locks, which
+ * the catalogue's answer on Jev's reading goes through too (`sureNearPairs.ts`).
  */
 const MERGE_PROPOSAL_WRITE = 'experience_merge_proposals is written by its writer modules only (ADR-0077): the pass in '
   + 'src/services/sync/mergeProposalFinder.ts proposes, and a curator answers through '

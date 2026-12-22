@@ -67,13 +67,18 @@ import type { ProposalAnswer } from './componentItemAnswers.js';
 import { answerBySite, type AcceptanceRun, type ExactAcceptance, type Queryable } from './exactCandidates.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
 
-/** The confidence from which Jev's *same*, or its *another place* standing apart, is the catalogue's answer (ADR-0264, ADR-0271). */
+/**
+ * The confidence from which Jev's word is the catalogue's answer: its *same*, or
+ * its *another place* standing apart, of a component candidate (ADR-0264,
+ * ADR-0271), and its *two places* of a near pair (`sureNearPairs.ts`, ADR-0291).
+ */
 export const SURE_READING = 0.9;
 
 /**
  * How far from its component a candidate Jev is sure is another place must
  * stand to be refused (ADR-0271): the buildings standing on or in a component
- * that Jev read as another place all stood within 82 m.
+ * that Jev read as another place all stood within 82 m. Two near places Jev is
+ * sure of stand apart at the same distance (ADR-0291).
  */
 export const SURE_OTHER_DISTANCE_M = 150;
 

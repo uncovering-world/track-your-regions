@@ -10,12 +10,14 @@
  * two places, or one part of the other — and each answer is stored with its
  * confidence and the pair it was about (`mergeProposalSuggestions.ts`). A
  * deployment without Jev answers that it has none. The judgement is shown
- * beside the pair and never applied: a curator decides. A POST because a call
- * may be made, and paid for.
+ * beside the pair and chooses nothing there: a curator decides. A POST because
+ * a call may be made, and paid for.
  *
  * After a run has paired the near places, the same question is asked about every
  * open pair with no kept judgement (`readOpenPairs`, #3370, a step of
- * `afterRun.ts`), so the card finds its judgements on hand.
+ * `afterRun.ts`), so the card finds its judgements on hand, and the catalogue
+ * answers the pairs Jev is sure are two places standing apart
+ * (`sureNearPairs.ts`, ADR-0291).
  *
  * What Jev is sent is the catalogue's: both places' names, kinds, Wikidata
  * items and countries, the distance between them, how alike the names are
@@ -34,7 +36,7 @@ import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import type { idParamSchema } from '../../types/index.js';
 import { mergeProposalsScope } from './mergeProposalController.js';
 import {
-  askedPairSql, recordMergeSuggestions, type MergeSuggestion, type PairJudgement,
+  askedPairSql, pairReadingSql, recordMergeSuggestions, type MergeSuggestion, type PairJudgement,
 } from './mergeProposalSuggestions.js';
 import { itemClaimedSql, itemSql, kindNamesSql, partOfSql } from './reviewQueueMergeProposals.js';
 import { mergeProposalOpenSql, pairOnCardSql } from './reviewQueuePredicates.js';
@@ -157,7 +159,11 @@ function withinWords(matched: string[] | null): string {
     : `Every significant word of one of the places' names stands in one of the other's: ${quoted}. `;
 }
 
-/** The question for one pair: both places as data, how they stand to each other, and what to decide. */
+/**
+ * The question for one pair: both places as data, how they stand to each other,
+ * and what to decide. A change of its words, its options or what it is told
+ * moves `PAIR_QUESTION_VERSION`.
+ */
 export function questionFor(anchor: Anchor, pair: PairRow): JevChoiceAsked {
   const items = itemsWords(anchor, pair);
   const sameName = pair.exact ? 'They carry one and the same name and stand within fifty metres. ' : '';
@@ -188,19 +194,6 @@ export function questionFor(anchor: Anchor, pair: PairRow): JevChoiceAsked {
  */
 const askedOfJevSql = (p: string): string => `${p}.found_by NOT IN ('shared_item', 'statement')`;
 
-/**
- * The newest judgement kept for the pair `p` of the places `a` and `b` as it
- * stands (`askedPairSql`), `{ judgement, confidence }` as jsonb, or NULL where
- * Jev has not been asked about it so. A refused answer has a null judgement:
- * asked, so not asked again.
- */
-function storedJudgementSql(p: string, a: string, b: string): string {
-  return `(SELECT jsonb_build_object('judgement', g.judgement, 'confidence', g.confidence)
-             FROM experience_merge_suggestions g
-            WHERE g.place_a = ${p}.place_a AND g.place_b = ${p}.place_b AND g.asked = ${askedPairSql(p, a, b)}
-            ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)`;
-}
-
 async function openPairsOf(anchorId: number): Promise<Anchor | null> {
   const result = await pool.query<{
     name: string; kinds: string[]; part_of: string | null; part_of_reason: PartReason | null; item: string | null; item_claimed: boolean; countries: string[] | null;
@@ -216,7 +209,7 @@ async function openPairsOf(anchorId: number): Promise<Anchor | null> {
                       'distanceM', p.distance_m, 'similarity', p.name_similarity, 'exact', p.exact, 'reachM', p.reach_m, 'foundBy', p.found_by,
                       'matchedWords', p.matched_words,
                       'asked', ${askedPairSql('p', 'a', 'b')},
-                      'stored', ${storedJudgementSql('p', 'a', 'b')}) ORDER BY p.id)
+                      'stored', ${pairReadingSql('p', 'a', 'b')}) ORDER BY p.id)
                FROM experience_merge_proposals p
                JOIN experiences b ON b.id = p.place_b
               WHERE p.place_a = a.id AND ${askedOfJevSql('p')} AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS pairs
@@ -351,14 +344,14 @@ export interface PairReadings extends PassReadings {
  * Ask Jev about every open near pair with no judgement kept for it as it stands
  * (#3370), lower id by lower id as the card asks it (`openPairsOf`, `judge`),
  * under the pass's cap and its stop at the AI spending limit
- * (`askCardsInTurn`). It only reads: no pair is answered by it. Nothing where
+ * (`askCardsInTurn`). It only reads: no pair is answered here. Nothing where
  * Jev is not set up. What it read counts only the answers recorded.
  */
 export async function readOpenPairs(run: { isCancelled: () => boolean }): Promise<PairReadings> {
   if (!jevConfigured()) return { read: 0, places: 0, left: 0, kept: 0 };
   const byPlace = await pool.query<{ place: number; unread: number; kept: number }>(
     `SELECT place, count(*) FILTER (WHERE stored IS NULL)::int AS unread, count(stored)::int AS kept
-       FROM (SELECT p.place_a AS place, ${storedJudgementSql('p', 'a', 'b')} AS stored
+       FROM (SELECT p.place_a AS place, ${pairReadingSql('p', 'a', 'b')} AS stored
                FROM experience_merge_proposals p
                JOIN experiences a ON a.id = p.place_a
                JOIN experiences b ON b.id = p.place_b

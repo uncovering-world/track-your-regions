@@ -59,6 +59,7 @@ const jev = {
   read: vi.fn(async () => ({ read: 0, sites: 0, left: 0, kept: 0 })),
   answerRead: vi.fn(async () => ({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 })),
   readPairs: vi.fn(async (_run: { isCancelled: () => boolean }) => ({ read: 0, places: 0, left: 0, kept: 0 })),
+  answerPairs: vi.fn(async (_run: { isCancelled: () => boolean }) => ({ answered: 0, left: 0 })),
 };
 
 function ended(logId: number, status: SyncProgress['status'] = 'complete', dryRun = false): SyncProgress {
@@ -289,7 +290,7 @@ describe("Jev's reading of the open near pairs, after the pairing (#3370)", () =
     expect(run.statusMessage).toBe(`Sync completed: 701; ${PAIRED}; read 12 near pairs with Jev, 370 kept, 3 left for the next run; ${CROWDED}`);
   });
 
-  it('is a step of its own, so the last step a run takes is the count it announced', async () => {
+  it('is a step of its own, and so are the answers on it, so the last step a run takes is the count it announced', async () => {
     const run = ended(702);
     runningSyncs.set(4, run);
     const steps: string[] = [];
@@ -298,7 +299,7 @@ describe("Jev's reading of the open near pairs, after the pairing (#3370)", () =
     await afterRun(4, [4], accept, jev);
     log.mockRestore();
 
-    expect(steps).toEqual(['Step 1 of 5:', 'Step 2 of 5:', 'Step 3 of 5:', 'Step 4 of 5:', 'Step 5 of 5:']);
+    expect(steps).toEqual([1, 2, 3, 4, 5, 6].map(step => `Step ${step} of 6:`));
   });
 
   it('says nothing where every open pair had its judgement', async () => {
@@ -348,6 +349,81 @@ describe("Jev's reading of the open near pairs, after the pairing (#3370)", () =
 
     expect(run.status).toBe('complete');
     expect(run.statusMessage).toBe(`Sync completed: 706; ${PAIRED}; the reading of near pairs with Jev failed; the server log has the cause; ${CROWDED}`);
+  });
+});
+
+describe("the catalogue's answer to the near pairs Jev is sure of, after the reading (ADR-0291)", () => {
+  const PAIRED = '2 changed places paired again with near places, 1 near pair open among them';
+  const CROWDED = '124 places crowded out of crowded cities';
+  beforeEach(() => {
+    vi.useFakeTimers();
+    runningSyncs.clear();
+    mockedQuery.mockReset();
+    vi.mocked(refreshCrowding).mockClear();
+    jev.readPairs.mockClear();
+    jev.answerPairs.mockClear();
+  });
+  afterEach(() => { vi.useRealTimers(); });
+
+  /** The closing line of a run whose answers came to `answers`. */
+  async function closingLine(logId: number, answers: { answered: number; left: number }): Promise<string | undefined> {
+    const run = ended(logId);
+    runningSyncs.set(10, run);
+    jev.answerPairs.mockResolvedValueOnce(answers);
+    await afterRun(10, [10], accept, jev);
+    return run.statusMessage;
+  }
+
+  it('answers right after the reading, and says how many it answered and how many are left', async () => {
+    expect(await closingLine(711, { answered: 85, left: 2 }))
+      .toBe(`Sync completed: 711; ${PAIRED}; answered 85 near pairs two places on Jev's reading, 2 left for the next run; ${CROWDED}`);
+    const [answered] = jev.answerPairs.mock.invocationCallOrder;
+    expect(answered).toBeGreaterThan(jev.readPairs.mock.invocationCallOrder[0]);
+    expect(answered).toBeLessThan(vi.mocked(refreshCrowding).mock.invocationCallOrder[0]);
+  });
+
+  it('counts one pair as one, and says nothing where the rule took none', async () => {
+    expect(await closingLine(712, { answered: 1, left: 0 }))
+      .toBe(`Sync completed: 712; ${PAIRED}; answered 1 near pair two places on Jev's reading; ${CROWDED}`);
+    expect(await closingLine(713, { answered: 0, left: 0 })).toBe(`Sync completed: 713; ${PAIRED}; ${CROWDED}`);
+  });
+
+  it('answers nothing where AI Settings turned it off, whatever was read before', async () => {
+    const run = ended(714);
+    runningSyncs.set(10, run);
+    // Off for the reading and for the answers on it.
+    jevSwitch.on.mockResolvedValueOnce(false).mockResolvedValueOnce(false);
+
+    await afterRun(10, [10], accept, jev);
+
+    expect(jev.answerPairs).not.toHaveBeenCalled();
+    expect(run.statusMessage).toBe(`Sync completed: 714; ${PAIRED}; ${CROWDED}`);
+  });
+
+  it('leaves the pairs to the next run when a Cancel reaches it, and says so', async () => {
+    const run = ended(715);
+    runningSyncs.set(10, run);
+    jev.readPairs.mockImplementationOnce(async () => {
+      run.cancel = true;
+      return { read: 5, places: 5, left: 0, kept: 1 };
+    });
+    // As the pass answers a run cancelled already: nothing answered, every pair left.
+    jev.answerPairs.mockImplementationOnce(async ({ isCancelled }) => (isCancelled() ? { answered: 0, left: 3 } : { answered: 3, left: 0 }));
+
+    await afterRun(10, [10], accept, jev);
+
+    expect(run.statusMessage).toBe(`Sync completed: 715; ${PAIRED}; read 5 near pairs with Jev, 1 kept; 3 near pairs Jev is sure of wait for the next run; the display of crowded cities waits for the next run`);
+  });
+
+  it('names failed answers and still runs the steps after them', async () => {
+    const run = ended(716);
+    runningSyncs.set(10, run);
+    jev.answerPairs.mockRejectedValueOnce(new Error('the database went away'));
+
+    await afterRun(10, [10], accept, jev);
+
+    expect(run.status).toBe('complete');
+    expect(run.statusMessage).toBe(`Sync completed: 716; ${PAIRED}; the answering of near pairs on Jev's reading failed; the server log has the cause; ${CROWDED}`);
   });
 });
 

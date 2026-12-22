@@ -619,8 +619,8 @@ export const MergeProposalTakenBack = z.strictObject({
   proposalId: z.number().int(),
   answer: z.enum(['part_of', 'two']).describe('The answer taken back.'),
   partId: z.number().int().nullable().describe('The place a *part of* answer named as the part; null for *two places*.'),
-  catalogue: z.boolean().describe("Whether the answer was the pass's, a *part of* read off Wikidata (ADR-0150) or the World Heritage list's *two places* (ADR-0272), rather than a curator's."),
-}).describe("A near pair's answer taken back (#1991): the pair is open on the review queue again, and the pass never answers it again, from Wikidata or the World Heritage list.");
+  catalogue: z.boolean().describe("Whether the answer was the pass's, a *part of* read off Wikidata (ADR-0150) or a *two places* from the World Heritage list (ADR-0272) or on Jev's reading (ADR-0291), rather than a curator's."),
+}).describe("A near pair's answer taken back (#1991): the pair is open on the review queue again, and the catalogue never answers it again.");
 export type MergeProposalTakenBack = z.infer<typeof MergeProposalTakenBack>;
 
 export const LiesWithinRefused = z.strictObject({
@@ -747,7 +747,7 @@ export const MergeProposalSuggestions = z.strictObject({
       .describe('`one`: the two are one place; `two`: two places; `part_of`: one lies within the other, which one being the curator\'s to say.'),
     confidence: z.number().describe('Its confidence, 0 to 1.'),
   })),
-}).describe("Jev's judgement of the pairs of near places with similar names a place is the lower id of (#1249), per pair it could judge; never applied.");
+}).describe("Jev's judgement of the pairs of near places with similar names a place is the lower id of (#1249), per pair it could judge; a suggestion, save a sure *two* standing apart, which the step after a run makes the catalogue's answer (ADR-0291).");
 export type MergeProposalSuggestions = z.infer<typeof MergeProposalSuggestions>;
 
 export const VisitSuggestion = z.strictObject({

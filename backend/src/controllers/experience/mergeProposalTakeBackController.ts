@@ -4,9 +4,10 @@
  *
  * The answer may be the pass's, read off Wikidata's statement that one
  * place's item is part of the other's (ADR-0150) or off the World Heritage
- * list's two components of one site (ADR-0272), or a curator's. Either way
+ * list's two components of one site (ADR-0272), the catalogue's *two places*
+ * on a reading Jev was sure of (ADR-0291), or a curator's. Either way
  * the take-back opens the pair again, so it is back on the review queue, and
- * marks it, so the pass never answers it a second time: a curator who said
+ * marks it, so the catalogue never answers it a second time: a curator who said
  * no to the catalogue's answer is not overruled by the next drain.
  * *One place* is not taken back here: its merge is undone from the history,
  * which opens the pair with it (`reopenMergedPair`). A *part of* takes the
@@ -28,11 +29,10 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { holdPairingShared, lockTwoExperiences, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS } from '../../db/membership.js';
-import { WORLD_HERITAGE_LIST } from '../../db/seriesQuestionWriter.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { mergeProposalParamsSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { takeBackMergeProposal, type TakenBackPair } from './mergeProposalAnswers.js';
+import { catalogueWordSql, takeBackMergeProposal, type TakenBackPair } from './mergeProposalAnswers.js';
 import { withdrawCuratorPartRecord } from './membershipWriter.js';
 import { withdrawStatementPartRecord } from '../../services/sync/statementPartWriter.js';
 import { holdPartWords } from './partRecordController.js';
@@ -101,7 +101,7 @@ export async function takeBackMergeProposalAnswer(
     await undoWhatItMade(client, pair, locks, taken);
     await logCurationAct(client, {
       experienceId: id, curatorId: caller.id, action: 'merge_proposal_taken_back', regionId: logRegionId,
-      details: takenBackDetails(pair, taken),
+      details: takenBackDetails(pair, taken, taken.catalogue ? await catalogueWord(client, pair.id) : null),
     });
     await client.query('COMMIT');
     return { proposalId: pair.id, answer: taken.answer, partId: taken.partId, catalogue: taken.catalogue };
@@ -155,14 +155,27 @@ async function undoWhatItMade(
   await client.query('SELECT refresh_lies_within(ARRAY[$1::int, $2::int])', [pair.place_a, pair.place_b]);
 }
 
-/** The take-back's log row: the pair and the answer taken back, as the answer's row named them. */
-function takenBackDetails(pair: AnsweredPair, taken: TakenBackPair): Record<string, unknown> {
+/** What the catalogue answered the pair from, as its history row named it (`catalogueWordSql`). */
+async function catalogueWord(client: PoolClient, proposalId: number): Promise<string | null> {
+  const said = await client.query<{ word: string | null }>(
+    `SELECT ${catalogueWordSql('p')} AS word FROM experience_merge_proposals p WHERE p.id = $1`, [proposalId],
+  );
+  return said.rows[0]?.word ?? null;
+}
+
+/**
+ * The take-back's log row: the pair and the answer taken back, as the answer's
+ * row named them. `word` is what the catalogue's *two places* was from, the
+ * World Heritage list or Jev's reading; its *part of* is Wikidata's alone, and
+ * an answer whose part's record stood already left no row that says so.
+ */
+function takenBackDetails(pair: AnsweredPair, taken: TakenBackPair, word: string | null): Record<string, unknown> {
+  const from = taken.answer === 'part_of' ? 'wikidata' : word;
   return {
     proposalId: pair.id, otherId: pair.other_id, otherName: pair.other_name, answer: taken.answer,
     ...(taken.foundBy === 'shared_item' ? { foundBy: 'shared_item' } : {}),
     ...(taken.partId === null ? {} : { partId: taken.partId }),
-    // The catalogue answers part of from Wikidata, and two places from the World Heritage list (ADR-0272).
-    ...(taken.catalogue ? { catalogue: taken.answer === 'two' ? WORLD_HERITAGE_LIST : 'wikidata' } : {}),
+    ...(taken.catalogue && from !== null ? { catalogue: from } : {}),
     ...(taken.foundBy === 'within' ? { foundBy: 'within', innerId: taken.innerId, outerId: taken.outerId } : {}),
   };
 }

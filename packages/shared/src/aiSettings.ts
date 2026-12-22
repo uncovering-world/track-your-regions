@@ -49,8 +49,8 @@ export const CV_PIPELINE_SETTING = 'cv_pipeline_implementation' as const;
  * Whether Jev reads by itself, with no card opened: a World Heritage
  * component's new candidates (#3138), after a World Heritage run and after each
  * new Wikidata copy, the ones it is sure of answered (ADR-0264, ADR-0271), and
- * the open pairs of near places (#3370), after every source's run, which it only
- * reads. On where no value is stored. The key names the first of the two.
+ * the open pairs of near places (#3370), after every source's run, the ones it is
+ * sure are two places standing apart answered (ADR-0291). On where no value is stored. The key names the first of the two.
  */
 export const JEV_COMPONENT_RUNS_SETTING = 'jev_component_runs' as const;
 
