@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: navruz
+statements:
+  name: Navruz
+  alias: [Nowruz, Navrus, Navroʻz, Навруз]
+  shape: none
+  placed_in: {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Nowruz", note: "one of the five countries of Central Asia where it is a public holiday; the feast is kept far beyond them"}
+  season: {value: "held:03-21/03-21", source: "https://ru.wikipedia.org/wiki/Навруз", note: "the day of the state holiday in Uzbekistan"}
+  access: {value: open, source: judgement, note: "a public holiday kept in the streets and squares"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nowruz"
+  picture: "La préparation du Sumalak pour Navrouz (Ouzbékistan) (5614065867).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nowruz"
+  - "https://ru.wikipedia.org/wiki/Навруз"
+  - "https://uz.wikipedia.org/wiki/Navroʻz"
+  - "https://en.wikipedia.org/wiki/List_of_Intangible_Cultural_Heritage_elements_in_Uzbekistan"
+  - "https://www.afisha.uz/uz/gorod/2025/12/25/damolamiz"
+unmodelled:
+  - fact: "Navruz is a feast of many countries, from Turkey to India, on UNESCO's list for thirteen of them"
+    class: belongs-elsewhere
+    missing: "a feast of many countries at home in a city: its country is placed, and nothing says that Samarkand's visitor looks for it"
+notes: |
+  The new year of spring, at the equinox. Women cook sumalak, a dish of sprouted wheat, in company, sometimes through
+  the night, and sing at the pot. A. N. Negmati, quoted by the Russian article, wrote of Samarkand and the villages
+  round it that on the eve of the last Tuesday before the new year people light fires, sing, walk with torches to the
+  river, leap over the flames and bathe. Navruz entered UNESCO's list of living heritage in 2009; today's listing is
+  shared by thirteen countries. No kind of a feast holds such a listing. In 2026 the day was a Saturday, just after
+  Ramazon Hayit, and many had the Monday off too. Q483236 is the new year of all the peoples that keep it, a wider
+  thing than this line, and is not written. The picture is of sumalak being cooked in Uzbekistan.

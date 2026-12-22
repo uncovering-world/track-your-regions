@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: green-tea
+statements:
+  name: Green tea
+  alias: [Kok choy, Koʻk choy, Кук-чай]
+  shape: none
+  placed_in: {value: Uzbekistan, source: "https://www.advantour.com/uzbekistan/uzbek-food.htm", note: "tea is the national drink, and by tradition it is green"}
+  picture: "Uzbek tea couple with traditional coloration.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.advantour.com/uzbekistan/uzbek-food.htm"
+  - "https://en.wikipedia.org/wiki/Uzbek_cuisine"
+  - "https://eurasia.travel/uzbekistan/chayhana-culture/"
+  - "https://www.afisha.uz/ru/tourism/2026/11/26/food-tourism"
+unmodelled:
+  - fact: "Green tea is the drink of all Uzbekistan, which a traveller in Samarkand is offered at every meal"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Uzbekistan it is not listed in Samarkand, and placing it in Samarkand would claim it as Samarkand's"
+notes: |
+  A meal begins and ends with it. The leaves are steeped in boiling water, then the tea is poured into a cup and back
+  into the pot three times, which is called kaytar, to return, and it is drunk without sugar from a piyola, a small
+  bowl. In Tashkent black tea is the commoner one. In winter navat, raisins, dried apricots, figs and nuts are set
+  round the pot; some brew it with mint. Q484083 is green tea in general, the drink of many countries, a wider thing
+  than this line, and is not written.

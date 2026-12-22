@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plov-cooking-class
+statements:
+  name: Plov cooking class
+  alias: [Uzbek cooking class]
+  shape: none
+  is_class: true
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://www.civitatis.com/en/samarkand/traditional-uzbek-cooking-class", note: "met at the Registan; the cooking itself is in a family's house half an hour away"}
+  held_at:
+    - {value: eternal-city, source: "https://www.silkroad-samarkand.com/uz/resort/eternal-city/", note: "a class in Samarkand's plov, by order beforehand"}
+  access: {value: open, source: "https://www.civitatis.com/en/samarkand/traditional-uzbek-cooking-class", note: "by booking, up to three hours before; in English"}
+  picture: {rule: "Visitors cooking plov in a cauldron with a family or a cook in Samarkand", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://www.civitatis.com/en/samarkand/traditional-uzbek-cooking-class"
+  - "https://www.silkroad-samarkand.com/uz/resort/eternal-city/"
+unmodelled:
+  - fact: "Classes are given by families in and round the city and at the Eternal City"
+    class: one-of-many-places
+    missing: "an open set of hosts; held_at would have to state it whole, and the families have no file"
+notes: |
+  The class of the page read takes 5.5 hours. The group meets at the Registan, chooses rice, meat and spices at the
+  market for half an hour, and rides to a family's house. There it learns the plov stage by stage: meat and onion
+  fried, carrots in strips, rice, cumin and whole heads of garlic. The meal is in the garden, with bread from the
+  tandoor, gilmindi, thin layers of bread with cream, and tea. No Wikidata item: it is a class of activity.

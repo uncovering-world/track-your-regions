@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nohat-shurak
+statements:
+  name: Nohat shurak
+  alias: [Nokhat-shorak, Nohat-shorak, Нохат шурак]
+  shape: none
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://anhor.uz/ru/news/meal", note: "a traditional dish of the region of Samarkand"}
+  picture: {rule: "Chickpeas with mutton on the bone on a plate, with onion and bread, in Samarkand", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://anhor.uz/ru/news/meal"
+  - "https://www.gazeta.uz/ru/2025/08/15/food-guide-samarkand/"
+  - "https://www.afisha.uz/ru/tourism/2026/11/26/food-tourism"
+  - "https://www.onetwotrip.com/ru/blog/guides/asia/uzbekskaya-kuhnya-tashkent-i-samarkand/"
+  - "https://www.advantour.com/uzbekistan/uzbek-food.htm"
+unmodelled:
+  - fact: "Nohat shurak was registered as a geographical indication of the region of Samarkand, as reported on 3 July 2025"
+    class: product-label
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  Chickpeas and mutton on the bone, stewed for hours on a low fire with onion, garlic, cumin and coriander till the
+  peas crumble. The thick broth comes with them or in a bowl apart, so that each guest pours as much as he likes; with
+  it go sliced or pickled onion, a salad and bread. Kazy, a sausage of horse meat, usually comes with it.
+  A dish of winter by Afisha; the café Noxat, with three houses in the city, sold it in August 2025 for 50,000 soums.
+  The registration gives the name the protection of the law. It has no item.

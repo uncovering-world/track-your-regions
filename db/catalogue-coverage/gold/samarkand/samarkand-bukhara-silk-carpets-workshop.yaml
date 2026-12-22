@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samarkand-bukhara-silk-carpets-workshop
+statements:
+  name: Samarkand-Bukhara Silk Carpets workshop
+  alias: [Hujum carpet factory, Hudjum Factory, Samarkand Silk Carpets and Craft Factory, Badghisi family carpet workshop]
+  shape: point
+  location: {lat: 39.66, lon: 66.9926}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: day-trip-urgut, role: member, ordinal: 3, source: "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm", note: "the last stop, back in Samarkand; the potter visited before it has no file"}
+  founded: {from: "1992", source: "https://eurasia.travel/uzbekistan/samarkand/hudjum-silk-factory/", note: "when the family came back from Afghanistan"}
+  use: {value: carpet workshop, from: "1992", source: "https://eurasia.travel/uzbekistan/samarkand/hudjum-silk-factory/"}
+  access: {value: open, source: "https://www.advantour.com/us/uzbekistan/samarkand/silk-carpet-factory.htm", note: "visitors are led through the whole making, from cocoon to loom, and into the showroom (page of July 2025); no page read gives hours or a fee. In Wikivoyage's list of 29 December 2025 too"}
+  visible: something
+  website: "https://www.samarkandsilkcarpets.com/"
+  address: Hujum Street 12A
+  stood: true
+  picture: {rule: "Women weaving silk carpets at the looms of the workshop on Hujum Street in Samarkand", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://eurasia.travel/uzbekistan/samarkand/hudjum-silk-factory/"
+  - "https://www.advantour.com/us/uzbekistan/samarkand/silk-carpet-factory.htm"
+  - "https://www.orexca.com/uzbekistan/samarkand/carpet_factory.htm"
+  - "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm"
+  - "https://www.samarkandsilkcarpets.com/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The workshop of the Badghisi family, Turkmen weavers who lived in Afghanistan in Soviet years. A visitor sees silk drawn from
+  steamed cocoons, thread dyed with madder, walnut shells and pomegranate skins, and women at the looms; one carpet takes a weaver a
+  year to a year and a half (orexca.com). Beside the carpets there are kilims and suzanis, and no one presses a visitor to
+  buy. The guides count 400 or more than 450 people, many of them at home.
+  Its own name is Samarkand-Bukhara Silk Carpets; Hujum is the street. It is near Shah-i-Zinda. Wikivoyage writes the address
+  as Jami Street 12A, but gives a point close to Shah-i-Zinda. No Wikidata item was found.

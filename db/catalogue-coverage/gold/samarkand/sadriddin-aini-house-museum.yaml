@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sadriddin-aini-house-museum
+ids: {wikidata: Q13201850}
+statements:
+  name: Sadriddin Aini House Museum
+  alias: [House-Museum of Sadriddin Ayni, Sadriddin Ayniy uy-muzeyi, Дом-музей Садриддина Айни]
+  shape: point
+  location: {lat: 39.65278, lon: 66.9725}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  construction:
+    - {from: "17XX", until: "18XX", source: "https://ru.wikipedia.org/wiki/Дом-музей_Садриддина_Айни_(Самарканд)", note: "the first part, of the end of the 18th or the beginning of the 19th century"}
+    - {from: "193X", until: "193X", source: "https://ru.wikipedia.org/wiki/Дом-музей_Садриддина_Айни_(Самарканд)", note: "the second part"}
+  maker: {value: Sadriddin Aini, role: builder, source: "https://ru.wikipedia.org/wiki/Дом-музей_Садриддина_Айни_(Самарканд)", note: "built the second part himself with his friends"}
+  use:
+    - {value: home of Sadriddin Aini, from: "1917", until: "1954-05", source: "https://ru.wikipedia.org/wiki/Дом-музей_Садриддина_Айни_(Самарканд)", note: "the article ends it at the beginning of the 1950s; the month is the museum-reserve's (https://samarkandmuseum.uz/muzei-dlya-menyu/dom-muzei-sadriddina-aini), which counts his years of work here from 1923"}
+    - {value: museum, from: "1967-05-19", source: "https://samarkandmuseum.uz/muzei-dlya-menyu/dom-muzei-sadriddina-aini", note: "decided on by the government in 1964"}
+  access: {value: open, source: "https://samarkandmuseum.uz/muzei-dlya-menyu/dom-muzei-sadriddina-aini", note: "09:00-18:00, at weekends too; the articles have 09:00-20:00. 25,000 som for a foreigner, 15,000 under 18, by the museum-reserve's price list. Read in December 2026"}
+  visible: something
+  commemorates: {value: Q558794, source: "https://ru.wikipedia.org/wiki/Дом-музей_Садриддина_Айни_(Самарканд)", note: "Sadriddin Aini, the Tajik and Uzbek writer"}
+  website: "https://samarkandmuseum.uz/muzei-dlya-menyu/dom-muzei-sadriddina-aini"
+  address: Registon Street 7B
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Дом-музей_Садриддина_Айни_(Самарканд)"
+  stood: {from: "18XX", source: "https://ru.wikipedia.org/wiki/Дом-музей_Садриддина_Айни_(Самарканд)", note: "its older part, by the beginning of the 19th century"}
+  picture: "Museum Sadridina Ayni in Samarkand .jpg"
+  outline: {osm: way/210907842}
+kinds:
+  famous-peoples-places: {type: residence}
+  history-museums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Дом-музей_Садриддина_Айни_(Самарканд)"
+  - "https://uz.wikipedia.org/wiki/Sadriddin_Ayniy_uy-muzeyi_(Samarqand)"
+  - "https://samarkandmuseum.uz/muzei-dlya-menyu/dom-muzei-sadriddina-aini"
+  - "https://samarkandmuseum.uz/preiskurant"
+unmodelled:
+  - fact: "The writer Sadriddin Aini lived from 1917 and wrote until May 1954 in the house in Samarkand that is his museum"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The courtyard house of Sadriddin Aini, who founded modern Tajik literature and wrote in Uzbek too. He came here in
+  1917 in flight from Alim Khan, the emir of Bukhara. His novels Doxunda and Slaves were written here, and his Memoirs.
+  He fell ill in May 1954, was taken to Dushanbe and died there two and a half months later.
+  His two studies, the bedroom and the painted room called Naqshinkor stand furnished as in his life, with the sandal
+  at which he kept warm. The apple trees, the peach tree and the vine in the court he planted himself.
+  It is on Registon Street between the Registan and Gur-e-Amir, across the road from the garden Alley of Poets.
+  Wikidata's point is the Registan's own, by the survey's note, and is wrong; the point here is the Russian article's.

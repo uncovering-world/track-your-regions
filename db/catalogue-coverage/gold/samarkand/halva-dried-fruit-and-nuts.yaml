@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: halva-dried-fruit-and-nuts
+statements:
+  name: Halva, dried fruit and nuts from the bazaar
+  shape: none
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://www.orexca.com/uzbekistan/cuisine/uzbek-sweets.htm", note: "Samarkand's halva is among the three most esteemed of the country, with those of Kokand and Bukhara"}
+  held_at:
+    - {value: siab-bazaar, source: "https://www.orexca.com/uzbekistan/samarkand/siab-bazaar.htm", note: "rows of sweets, nuts and dried fruit"}
+  picture: "Orient sweets (special halva) Samarkand, Siyab.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.orexca.com/uzbekistan/samarkand/siab-bazaar.htm"
+  - "https://www.orexca.com/uzbekistan/cuisine/uzbek-sweets.htm"
+  - "https://www.advantour.com/uzbekistan/uzbek-food.htm"
+unmodelled:
+  - fact: "Halva, dried fruit and nuts are at home on every bazaar of Uzbekistan, and Kokand and Bukhara are as proud of their halva"
+    class: belongs-elsewhere
+    missing: "a food of a whole country at home in a city: placed in Samarkand it does not say that it is as much Bukhara's and Kokand's"
+notes: |
+  Samarkand's halva looks like a cake, with nuts and dried fruit on it and often words of love: it is bought for
+  weddings and given to a couple at the engagement, and it stands the summer heat. Beside it lie walnuts, almonds,
+  apricots, prunes, dried figs, raisins and barberries, and navat, crystals of sugar grown on threads out of syrup and
+  grape juice, which are eaten alone or put into tea. Halva is made of sunflower seeds, sesame, nuts, or flour and
+  milk; pashmak is a halva of thin white threads. A line of several foods: it has no item, and none of one of them is
+  taken.

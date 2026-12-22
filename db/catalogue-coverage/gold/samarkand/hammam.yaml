@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hammam
+statements:
+  name: A visit to a traditional hammam
+  alias: [Hammom, Хаммам]
+  shape: none
+  is_class: true
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://en.wikivoyage.org/wiki/Samarkand"}
+  held_at:
+    - {value: old-jewish-quarter, source: "https://ru.wikipedia.org/wiki/Хаммоми_Довуди", note: "Hammomi Dovudi, in the Jewish mahalla, across the lane from the Gumbaz synagogue"}
+  access: {value: open, source: "https://ru.wikipedia.org/wiki/Хаммоми_Довуди", note: "Hammomi Dovudi works every day from morning till late in the evening; no page read says which hours are for women"}
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Хаммоми_Довуди"
+  picture: "Jewish bathhouse in Samarkand.JPG"
+kinds:
+  local-customs: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Хаммоми_Довуди"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+unmodelled:
+  - fact: "Samarkand's known hammams are three: Hammomi Dovudi of the old town, Tash Hammam on Spitamen Avenue and Sayid Hammam by the Iranian quarter"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of houses, none of which has a file that held_at could name"
+  - fact: "Hammomi Dovudi has been open since 1893"
+    class: first-date
+    missing: "the start of a custom's house; a class object has no period of its own"
+notes: |
+  In Hammomi Dovudi, one of the oldest baths still working in the city, one goes in wrapped in a sheet, the lungi, and
+  in special sandals; the water is made as hot as the guest likes, and hot tea in a room apart ends the visit. Its low
+  domes stand in a yard among private houses, and the picture shows them. Wikivoyage calls Tash Hammam, 2 km from the
+  railway station, old-fashioned, built of stone, cheap, popular with the people of the city and clean enough; Sayid
+  Hammam, at Yuqari Khoja Soat 20, stands at the entrance to the Iranian quarter. The survey's three aliases are the
+  names of these single houses, not of the visit, and are not copied. A class object: a tick on it is "I went to one".
+  It has no item of its own.

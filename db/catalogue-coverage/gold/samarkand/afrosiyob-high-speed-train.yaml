@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: afrosiyob-high-speed-train
+ids: {wikidata: Q4033502}
+statements:
+  name: Afrosiyob high-speed train
+  alias: [Afrosiyob, Афросиаб, Afrosiyob tezyurar poyezdi]
+  shape: none
+  placed_in:
+    - {value: Uzbekistan > Tashkent, source: "https://ru.wikipedia.org/wiki/Afrosiyob", note: "where the trains start"}
+    - {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://ru.wikipedia.org/wiki/Afrosiyob"}
+    - {value: Uzbekistan > Bukhara Region > Bukhara, source: "https://ru.wikipedia.org/wiki/Afrosiyob", note: "since 2016"}
+    - {value: Uzbekistan > Qashqadaryo Region > Karshi, source: "https://ru.wikipedia.org/wiki/Afrosiyob", note: "since 2015"}
+    - {value: Uzbekistan > Qashqadaryo Region > Kitob, source: "https://uz.wikipedia.org/wiki/Afrosiyob_(tezyurar_poyezd)", note: "a daily train, by the article's timetable"}
+  access: {value: open, source: "https://www.orexca.com/uzbekistan/trains/afrosiyob.htm", note: "by a ticket, every day; from 1 February 2026 an economy seat from Tashkent costs 311,000 soums to Samarkand, 429,000 to Karshi and 509,000 to Bukhara (https://uz.kursiv.media/en/2026-01-17/afrosiyob-ticket-prices-in-uzbekistan-to-rise-15-from-february-2026/)"}
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Afrosiyob"
+  picture: "Afrosiyob Express Train in Station - Samarkand - Uzbekistan (7502824436) (3).jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Afrosiyob"
+  - "https://uz.wikipedia.org/wiki/Afrosiyob_(tezyurar_poyezd)"
+  - "https://www.orexca.com/uzbekistan/trains/afrosiyob.htm"
+  - "https://uz.kursiv.media/en/2026-01-17/afrosiyob-ticket-prices-in-uzbekistan-to-rise-15-from-february-2026/"
+unmodelled:
+  - fact: "The Afrosiyob made its first trip on 26 August 2011 and has carried passengers for a fare since 8 October 2011"
+    class: first-date
+    missing: "a start of an activity, which states no stood"
+notes: |
+  A Spanish train, the Talgo 250, on the line from Tashkent to Samarkand and on to Bukhara, Karshi or Kitob. On its first
+  trip it covered the 344 km to Samarkand in 120 minutes and touched 253 km/h; the speed allowed is from 120 to 230
+  km/h by the section. It is named after the king of the ancient town whose mounds lie on the northern edge of
+  Samarkand. Both articles count six trains by 2021. The Uzbek one tells of VIP, first and economy classes,
+  of places for passengers with disabilities and of 257 seats; the Russian counts 214 in a train of nine carriages and
+  299 in one of eleven. The Uzbek article begins the runs to Karshi on 5 September 2015 and to
+  Bukhara on 15 September 2016, the Russian on 22 August 2015 and 25 August 2016.
+  Since May 2026 another fast train, the Jaloliddin Manguberdi, made by Hyundai Rotem, runs from Tashkent to Khiva: it
+  is not an Afrosiyob. The item is of the trains, as the survey's line is.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khovrenko-winery
+statements:
+  name: Khovrenko Winery
+  alias: [Hovrenko Wine Factory, Khovrenko wine museum, Museum of Winemaking, Filatov Winemaking Museum]
+  shape: point
+  location: {value: {lat: 39.65384, lon: 66.95104}, source: "https://caravanistan.com/uzbekistan/center/samarkand/", note: "the page's pin of the museum"}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within: {value: russian-town, source: "https://traveltomorrow.com/samarkands-khovorenko-winery/", note: "in the colonial quarter, among European buildings of the late 19th century"}
+  founded: {from: "1868", source: "https://traveltomorrow.com/samarkands-khovorenko-winery/", note: "Dmitry Filatov planted vineyards and began to make wine; the English article on Uzbek cuisine dates the winery to 1927"}
+  use:
+    - {value: house of the merchant Dmitry Filatov, until: "", source: "https://traveltomorrow.com/samarkands-khovorenko-winery/", note: "he died in 1914 by this page; orexca.com also tells that he fled to France"}
+    - {value: winery, from: "1868", source: "https://traveltomorrow.com/samarkands-khovorenko-winery/"}
+    - {value: museum, source: "https://www.orexca.com/uzbekistan/samarkand/wine_tasting.htm", note: "of winemaking, in Filatov's house"}
+  access: {value: open, source: "https://caravanistan.com/uzbekistan/center/samarkand/", note: "a small tour of the museum with a tasting, 50,000 som (page of May 2025); Advantour told of the tasting in October 2025. No page read gives hours, and none of 2026 tells of a closure"}
+  visible: something
+  address: Mahmud Kashgari Street
+  stood: true
+  picture: {rule: "Filatov's house, the cellars or the tasting room of the Khovrenko winery in Samarkand", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  wineries-and-vineyards: {}
+  specialty-museums: {}
+sources:
+  - "https://traveltomorrow.com/samarkands-khovorenko-winery/"
+  - "https://www.orexca.com/uzbekistan/samarkand/wine_tasting.htm"
+  - "https://www.advantour.com/us/uzbekistan/samarkand/museum-of-winemaking.htm"
+  - "https://eurasia.travel/uzbekistan/samarkand/winemaking-museum/"
+  - "https://caravanistan.com/uzbekistan/center/samarkand/"
+  - "https://en.wikipedia.org/wiki/Uzbek_cuisine"
+notes: |
+  The first winery of Uzbekistan by Advantour. The merchant Dmitry Filatov began it to sell to the Russian troops. In Soviet
+  years the chemist Mikhail Khovrenko, whose name it bears, ran it and made new wines: Gulyakandoz, Shirin, Aleatico.
+  In 1967 hidden cellars were found with about 3,700 bottles, thought to be Filatov's, and a book that lists them (orexca.com).
+  A visit is the museum in Filatov's house, with old tools, labels and photographs, and then the tasting room: ten small glasses
+  by Travel Tomorrow, from mild whites to a balsam of herbs. The winery makes brandy and vodka too.
+  The street is Travel Tomorrow's; the page gives no number. No Wikidata item was found.

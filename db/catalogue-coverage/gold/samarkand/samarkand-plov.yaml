@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samarkand-plov
+statements:
+  name: Samarkand plov
+  alias: [Osh, Palov, Pilaf, Samarqandcha palov, Самаркандский плов]
+  shape: none
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://ru.wikipedia.org/wiki/Плов", note: "the city's own way among those of Uzbekistan's regions"}
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Плов"
+  picture: "Samarkand Palov.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Плов"
+  - "https://uz.wikipedia.org/wiki/Palov"
+  - "https://en.wikipedia.org/wiki/Uzbek_plov"
+  - "https://en.wikipedia.org/wiki/List_of_Intangible_Cultural_Heritage_elements_in_Uzbekistan"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://www.onetwotrip.com/ru/blog/guides/asia/uzbekskaya-kuhnya-tashkent-i-samarkand/"
+  - "https://www.gazeta.uz/ru/2025/08/15/food-guide-samarkand/"
+notes: |
+  Rice, meat and carrots, never stirred: the plate gets the pale rice first and the carrots and the meat on top. By
+  the Uzbek article the rice is cooked apart from the zirvak, the base of meat, onion and carrot, and the two meet
+  only on the dish; its own recipe, though, lays the rice over the zirvak. A kind of its own, zigir-osh, is made with
+  linseed oil and tastes of nuts. Wikivoyage finds more oil in it than elsewhere, and yellow carrots; Gazeta's guide
+  of August 2025, by people born in the city, calls it drier than Tashkent's. It is a dish of midday: Joni Osh, which
+  Wikivoyage calls reputedly the best, opens at 11:00 and has usually sold out before 14:00; Oshqand cooks twice a
+  day, at 11:00 and at 18:00.
+  Beef is the usual meat, by a chef who wrote of the city in August 2025; a legend has Timur order the layers. UNESCO
+  put "Palov culture and tradition" of Uzbekistan on its Representative List in 2016. It is a listing of the custom of
+  the whole country, and no kind of a dish holds one.
+  Q137168442 is the plov of all Uzbekistan, a wider thing than Samarkand's, and is not written.

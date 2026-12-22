@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yoshlik-park
+statements:
+  name: Yoshlik amusement park
+  alias: [Yoshlik Attraction Park]
+  shape: area
+  location: {lat: 39.6768, lon: 66.9305}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "the rides are cheap for a visitor from Europe or the United States, by the page; it gives no hours. Read in December 2026, the entry is of 29 December 2025"}
+  visible: something
+  address: Baghdad Street
+  stood: true
+  picture: {rule: "The rides of Yoshlik park near Samarkand's railway station", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/201545361}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  A town park of rides among Soviet apartment blocks, within walking distance of the railway station. Several of the rides
+  are of Soviet years and many are new; their state may vary, Wikivoyage warns. Fast food is sold there.
+  Everything here is from Wikivoyage alone. No Wikidata item was found.

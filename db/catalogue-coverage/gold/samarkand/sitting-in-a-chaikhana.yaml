@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sitting-in-a-chaikhana
+statements:
+  name: Sitting in a chaikhana
+  alias: [Teahouse, Choyxona, Чайхана]
+  shape: none
+  is_class: true
+  placed_in: {value: Uzbekistan, source: "https://eurasia.travel/uzbekistan/chayhana-culture/", note: "the country's teahouse; every country of Central Asia, Iran, Afghanistan, Azerbaijan and Turkey have theirs"}
+  held_at:
+    - {value: siab-bazaar, source: "https://www.orexca.com/uzbekistan/samarkand/siab-bazaar.htm", note: "teahouses among its places to eat"}
+  access: {value: open, source: "https://eurasia.travel/uzbekistan/chayhana-culture/", note: "mostly men sit there; women come too, in the cities above all"}
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Чайхана"
+  picture: "Samarqand. Toshkent koʻchasidagi choyxona (Hugo Kraft, Rus Turkistoni 1898—1899 albomi).jpg"
+kinds:
+  local-customs: {}
+sources:
+  - "https://eurasia.travel/uzbekistan/chayhana-culture/"
+  - "https://ru.wikipedia.org/wiki/Чайхана"
+  - "https://en.wikipedia.org/wiki/Teahouse"
+  - "https://www.advantour.com/uzbekistan/uzbek-food.htm"
+  - "https://www.orexca.com/uzbekistan/samarkand/siab-bazaar.htm"
+unmodelled:
+  - fact: "The chaikhana is a house of all Central Asia that a traveller in Samarkand expects to sit in there"
+    class: belongs-elsewhere
+    missing: "a custom of whole countries that a city's travellers expect: placed in Uzbekistan it is not listed in Samarkand, and placing it in Samarkand would claim it as Samarkand's"
+  - fact: "Chaikhanas stand all over the city and the country"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of houses, of which the gold can name only those it has files for"
+  - fact: "The chaikhana goes back to the days of the Silk Road's caravans"
+    class: first-date
+    missing: "when a class of houses first appeared; a class object has no period of its own"
+notes: |
+  Green tea from a large pot in a piala, a small cup without a handle, on carpets and cushions, often in the open. The
+  tea is poured into the cup and back into the pot three times before it is served. Bread, samsa, plov and shashlik
+  come with it, and people play backgammon, talk business and tell the news. In the old days it was not thought fit
+  for a woman to visit one.
+  The Russian article calls it the most visited place in Central Asia after the mosque. In Azerbaijan only tea and
+  sweets are served. The picture is of a teahouse on Samarkand's Tashkent Street in 1898-1899.
+  A class object: a tick on it is "I sat in one". Q1072166 is the teahouse of every
+  country, a wider thing than this line, and is not written.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tandir-kebab
+ids: {wikidata: Q4451119}
+statements:
+  name: Tandir kebab
+  alias: [Tandir gosht, Tandoor-kebab, Tandir kabob, Тандыр-кебаб]
+  shape: none
+  placed_in:
+    - {value: Uzbekistan, source: "https://uzbekistan.travel/en/i/shakhrisabz/", note: "the best is made in Kashkadarya, by the page"}
+    - {value: Tajikistan, source: "https://ru.wikipedia.org/wiki/Тандыр_кавап", note: "as tandur-gusht"}
+    - {value: China, source: "https://ru.wikipedia.org/wiki/Тандыр_кавап", note: "as the Uyghurs' tono kavap"}
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Тандыр_кавап"
+  picture: "Тандыр-кабоб.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Тандыр_кавап"
+  - "https://uz.wikipedia.org/wiki/Tandir_kabob"
+  - "https://uzbekistan.travel/en/i/shakhrisabz/"
+  - "https://caravanistan.com/uzbekistan/center/shahrisabz/"
+  - "https://www.afisha.uz/ru/tourism/2026/11/26/food-tourism"
+unmodelled:
+  - fact: "Tandir kebab is a dish of Kashkadarya and Surkhandarya, which a traveller in Samarkand eats on the way over the mountains"
+    class: belongs-elsewhere
+    missing: "a dish of another region that a city's travellers expect: placed in Uzbekistan it is not listed in Samarkand, and placing it in Samarkand would claim it as Samarkand's"
+notes: |
+  Large pieces of fat-tailed lamb baked in the closed heat of a clay oven, or of a pit up to a metre deep with coals
+  at the bottom, with twigs of juniper. Juniper has grown rare, and mulberry or vine is often burned instead. It comes
+  to the table with onion, tomatoes, greens, bread and hot green tea; the fat that drips from it goes into shurpa.
+  The survey has it eaten on the pass road to Shahrisabz. A house named
+  after it, Sharshara Tandyr Kebab, stands a few kilometres beyond the pass, towards Shahrisabz (Caravanistan). The picture is from
+  the bazaar of Denau.

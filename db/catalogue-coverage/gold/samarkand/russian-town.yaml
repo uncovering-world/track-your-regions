@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: russian-town
+statements:
+  name: Russian town
+  alias: [Russian Samarkand, European part of Samarkand]
+  shape: area
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  founded: {from: "1868~", source: "https://www.orexca.com/uzbekistan/samarkand/russian_samarkand.htm", note: "built after the Russian conquest of 1868; begun under the first governor, Alexander Abramov"}
+  access: {value: open, source: "https://caravanistan.com/uzbekistan/center/samarkand/", note: "a lively part of the town, with bars, restaurants and much colonial architecture"}
+  visible: something
+  picture: "University Avenue Russian-Chinese bank 126.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.orexca.com/uzbekistan/samarkand/russian_samarkand.htm"
+  - "https://caravanistan.com/uzbekistan/center/samarkand/"
+  - "https://en.wikipedia.org/wiki/Samarkand"
+  - "https://ru.wikipedia.org/wiki/Самарканд"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The new city of the Russian years, laid out as a fan along three new streets southwest of the old one, with nearly
+  500 buildings: offices, banks, schools, churches and houses. University Boulevard, once Abramov's, parts the two cities.
+  The buildings to look for, by orexca.com: the Russian-Chinese Bank of 1896, the women's gymnasium, now the university's
+  biology department, the governor's house of 1875, now the city hall, the churches of St Alexius and the Intercession, and the
+  former church of St George, closed in 1924 and made a club, its bell tower replaced by an aeroplane, and today a museum of religious
+  and national tolerance and an art gallery (Wikivoyage).
+  The railway came in 1888. In 1892 the Russian part had 10,115 people, most of them Orthodox (the Russian article).
+  The World Heritage property has a part named Medieval Timurid and European Cities. No page read says how much of this
+  quarter lies in it, so no `within` is stated.
+  No item was found for the quarter: Q18409843, the survey's note says, is its main boulevard, a street, and so University
+  Boulevard is no alias here. No page read gives a point of the whole quarter; Caravanistan puts it round the Alisher Navoi park.

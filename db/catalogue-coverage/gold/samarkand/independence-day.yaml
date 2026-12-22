@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: independence-day
+ids: {wikidata: Q21384906}
+statements:
+  name: Independence Day
+  alias: [Mustaqillik kuni, День независимости Узбекистана]
+  shape: none
+  placed_in: {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Independence_Day_(Uzbekistan)", note: "a holiday of the whole country"}
+  season: {value: "held:09-01/09-01", source: "https://en.wikipedia.org/wiki/Independence_Day_(Uzbekistan)"}
+  access: {value: open, source: judgement, note: "a public holiday kept in the streets and squares"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Independence_Day_(Uzbekistan)"
+  picture: "Independence Day music performance in Bukhara.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Independence_Day_(Uzbekistan)"
+  - "https://ru.wikipedia.org/wiki/День_независимости_Узбекистана"
+  - "https://uz.wikipedia.org/wiki/Oʻzbekiston_Mustaqilligi_kuni"
+  - "https://www.afisha.uz/uz/gorod/2025/12/25/damolamiz"
+unmodelled:
+  - fact: "Independence Day was first celebrated in 1992"
+    class: first-date
+    missing: "the year a recurring feast was first held; occurrence holds the days of one edition"
+  - fact: "Independence Day is a feast of all Uzbekistan, whose fireworks, concerts and parades the English page puts in Tashkent"
+    class: belongs-elsewhere
+    missing: "a feast of a whole country at home in a city: the country is placed, and nothing says that Samarkand's visitor meets it"
+notes: |
+  Uzbekistan declared itself independent of the Soviet Union on 31 August 1991 and made the next day its holiday.
+  Fireworks, concerts, competitions, parades and wreaths belong to the day in Tashkent; no page read tells how
+  Samarkand keeps it. It is a day off, and in 2026 the Monday before it was a day off too.
+  The picture is of a concert of the day in Bukhara.

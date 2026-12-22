@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eternal-city
+ids: {wikidata: Q135948117}
+statements:
+  name: Eternal City
+  alias: [Boqiy shahar, Вечный город, Eternal City (Silk Road Samarkand)]
+  shape: area
+  location: {value: {lat: 39.65394, lon: 67.06086}, source: "https://www.openstreetmap.org/way/1083701137"}
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://www.silkroad-samarkand.com/", note: "the operator's address: Rowing canal, Konigil massif, Samarkand"}
+  construction: {from: "2020~", until: "2022", source: "https://www.afisha.uz/ru/gorod/2022/08/22/eternal-city", note: "its author said in August 2022 that he had drawn it for a year and that the building had gone on for the last two"}
+  maker: {value: Bobur Ismoilov, role: designer, source: "https://www.afisha.uz/ru/gorod/2022/08/26/eternal-city", note: "the painter to whose design the park was built; its author and curator by the operator too"}
+  access: {value: open, source: "https://www.silkroad-samarkand.com/uz/resort/eternal-city/", note: "a pedestrian quarter whose houses keep their own hours: restaurants 11:00-00:00, the teahouse 10:00-22:00, the bakery 08:00-20:00. No page read names a fee at the gate"}
+  visible: something
+  website: "https://www.silkroad-samarkand.com/"
+  address: "Rowing canal, Konigil massif, Samarkand 140319"
+  wikipedia_url: "https://uz.wikipedia.org/wiki/Boqiy_shahar"
+  stood: {from: "2022-08", source: "https://eurasia.travel/how-to-visit-several-cities-of-uzbekistan-in-just-ten-minutes/", note: "opened with the Silk Road Samarkand complex; Afisha in 2024 says the autumn of 2022"}
+  picture: "Boqiy shahar Samarqand2.jpg"
+  outline: {osm: way/1083701137}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://www.silkroad-samarkand.com/"
+  - "https://www.silkroad-samarkand.com/uz/resort/eternal-city/"
+  - "https://uz.wikipedia.org/wiki/Boqiy_shahar"
+  - "https://www.afisha.uz/ru/gorod/2022/08/22/eternal-city"
+  - "https://www.afisha.uz/ru/gorod/2022/08/26/eternal-city"
+  - "https://www.afisha.uz/ru/gorod/2024/08/26/eternal-city"
+  - "https://eurasia.travel/how-to-visit-several-cities-of-uzbekistan-in-just-ten-minutes/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://www.openstreetmap.org/way/1083701137"
+notes: |
+  A new old town, about 10 km east of the historic centre by Wikivoyage, on an island at the rowing canal. No house in it is
+  old. Its author says that no monument was copied. The streets take the names and the manner of the country's
+  regions: Samarkand in the middle, Bukhara and Khiva over half of the ground, Fergana along the western edge. More than 50 workshops
+  carve wood, make pots, paper and jewellery and weave carpets, and there are restaurants, a bakery, a tasting hall of wines and
+  brandies and a puppet theatre. Classes in plov, paper, knives and pottery are by order beforehand,
+  and dancers and singers perform in the streets in the warm months.
+  Its size is told in three ways: 17 hectares (the operator), more than 10 with 44 buildings (Afisha, 2022), 7 (the Uzbek
+  article).
+  It stands within the Silk Road Samarkand complex, 260 hectares with eight hotels and a congress centre, which is
+  another and wider thing. The fast food, the rides and the stage of the Eternity Square beside it (Wikivoyage) are not the
+  Eternal City either: its author said in 2022 that it has not one ride. Evenings are the crowded time.
+  The point is Wikivoyage's; Wikidata gives none. The Quran Museum has a file of its own.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shashmaqom
+ids: {wikidata: Q3091180}
+statements:
+  name: Shashmaqom
+  alias: [Shashmaqam, Shashmakom, Шашмаком]
+  shape: none
+  placed_in:
+    - {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Shashmaqam", note: "Bukhara above all"}
+    - {value: Tajikistan, source: "https://en.wikipedia.org/wiki/Shashmaqam", note: "with a school of its own in Dushanbe"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shashmaqam"
+  picture: "Ансамбль народных исполнителей.jpg"
+kinds:
+  intangible-heritage:
+    listed: {from: "2008", source: "https://en.wikipedia.org/wiki/List_of_Intangible_Cultural_Heritage_elements_in_Uzbekistan", note: "UNESCO's Representative List, as Shashmaqom music, shared by Uzbekistan and Tajikistan; the Russian article has UNESCO recognise it in 2003"}
+sources:
+  - "https://en.wikipedia.org/wiki/Shashmaqam"
+  - "https://ru.wikipedia.org/wiki/Шашмаком"
+  - "https://uz.wikipedia.org/wiki/Shashmaqom"
+  - "https://en.wikipedia.org/wiki/List_of_Intangible_Cultural_Heritage_elements_in_Uzbekistan"
+unmodelled:
+  - fact: "Shashmaqom took its final form at the court of Bukhara in the middle of the 18th century, by the Uzbek article; the Russian calls the time from the late 16th century its classical one"
+    class: first-date
+    missing: "when a music began: an activity states no stood"
+  - fact: "Shashmaqom is the music of Bukhara and of two countries, which a traveller in Samarkand hopes to hear there"
+    class: belongs-elsewhere
+    missing: "an art of a wider region at home in a city: its countries are placed, and nothing says that Samarkand's visitor looks for it"
+notes: |
+  Six maqoms, Buzruk, Rost, Navo, Dugoh, Segoh and Iroq, more than 250 pieces in all: first the instruments, then the
+  voice, with verses that are often Sufi poems of divine love. Long-necked lutes such as the tanbur and the dutor
+  lead, with the doira, a frame drum, and the sato, a bowed tanbur. The Russian article says that the shashmaqom of
+  Samarkand, Khujand, Kokand and Tashkent was shorter than Bukhara's.
+  It was sung in Tajik and in Uzbek, by Muslims and Jews; the Bukharan Jews were its chief bearers until the 20th
+  century, and many of its masters left for Israel and the United States in the 1970s. A decree of 1951 suppressed it,
+  and from the middle of that decade it was allowed again.
+  No page read names a stage in Samarkand where it is played on set days. The picture is of an ensemble in Tajikistan.

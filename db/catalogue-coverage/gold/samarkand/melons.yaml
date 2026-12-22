@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: melons
+statements:
+  name: Melons
+  alias: [Qovun, Дыни]
+  shape: none
+  placed_in: {value: Uzbekistan, source: "https://uz.kursiv.media/en/2025-07-11/melon-secrets-from-khorezm-farmer-127-varieties-and-homegrown-hybrid/", note: "a part of the country's heritage by the page, and Khorezm's above all"}
+  picture: "Melon sellers on the road in Uzbekistan 8.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://uz.kursiv.media/en/2025-07-11/melon-secrets-from-khorezm-farmer-127-varieties-and-homegrown-hybrid/"
+  - "https://www.advantour.com/uzbekistan/uzbek-food.htm"
+  - "https://www.afisha.uz/ru/tourism/2026/11/26/food-tourism"
+  - "https://www.sbs.com.au/food/article/eating-in-the-fabled-city-of-samarkand/3lyfhrunq"
+  - "https://en.wikipedia.org/wiki/Melon"
+  - "https://ru.wikipedia.org/wiki/Бахчевые_культуры"
+unmodelled:
+  - fact: "Melons are the fruit of all Uzbekistan, which a traveller in Samarkand expects to eat there in summer"
+    class: belongs-elsewhere
+    missing: "a food of a whole country at home in a city: placed in Uzbekistan it is not listed in Samarkand, and placing it in Samarkand would claim it as Samarkand's"
+notes: |
+  In summer the bazaars give whole rows to melons and watermelons; the gurvak of Khorezm ripens in early August, and a
+  new late kind in September and October. A writer who came to Samarkand in 2009 saw melons the size of a horse's head
+  packed into the boots of Ladas and ate them there in crescents with fresh bread. Melon is dried for the winter too.
+  The feast of the melon, Qovun sayli, is held in Khiva in August and in Bukhara, not here. The Russian article says
+  that melons were first grown in Central Asia and Asia Minor; the English one calls the Mirza melon native to Central
+  Asia.
+  Q5881191 is the fruit in general, a wider thing than this line, and is not written.

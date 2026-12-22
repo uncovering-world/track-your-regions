@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ramazon-hayit
+statements:
+  name: Ramazon Hayit (Eid al-Fitr)
+  alias: [Uraza Bayram, Ramazon hayiti, Roʻza hayiti, Ураза-байрам]
+  shape: none
+  placed_in: {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Eid_al-Fitr", note: "a public holiday of the whole country, and a feast of Muslims everywhere"}
+  season_rule: {value: "The first day of Shawwal, the tenth month of the Islamic calendar, when the fast of Ramadan ends; about eleven days earlier each year", source: "https://en.wikipedia.org/wiki/Eid_al-Fitr"}
+  occurrence: {from: "2026-03-20", until: "2026-03-20", source: "https://anhor.uz/uzl/news/navroz-hayit-dam/", note: "the day expected a week before it; no page read confirms it afterwards"}
+  access: {value: open, source: judgement, note: "a feast of the mosque and the home; the streets are for anyone"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eid_al-Fitr"
+  picture: {rule: "People at the morning prayer or a table of sweets on the day of Ramazon Hayit in Uzbekistan", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Eid_al-Fitr"
+  - "https://ru.wikipedia.org/wiki/Ураза-байрам"
+  - "https://uz.wikipedia.org/wiki/Ramazon_hayiti"
+  - "https://anhor.uz/uzl/news/navroz-hayit-dam/"
+unmodelled:
+  - fact: "Ramazon Hayit moves through the solar year by the moon: it was expected on 20 March in 2026, the day before Navruz"
+    class: moving-season
+    missing: "the season of a feast of the lunar calendar, which wanders through all the months; season holds days of the solar year, and only season_rule can say it"
+  - fact: "Ramazon Hayit is a feast of the whole Muslim world"
+    class: belongs-elsewhere
+    missing: "a feast of many countries at home in a city: its country is placed, and nothing says that Samarkand's visitor meets it"
+notes: |
+  The end of the month of fasting: a common prayer in the open or in a large hall, then a day in which food has the
+  chief place. In Uzbekistan families make kush-tili, plov and chak-chak the day before, and shops are full of sweets
+  and toys for children. In 2026 the fast began on 19 February, and the feast, on a Friday, ran on into Navruz.
+  Q464458 is the feast of all Muslims, a wider thing than this line, and is not written. No page read tells how
+  Samarkand keeps it.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qurbon-hayit
+statements:
+  name: Qurbon Hayit (Eid al-Adha)
+  alias: [Kurban Bayram, Qurbon hayiti, Курбан-байрам]
+  shape: none
+  placed_in: {value: Uzbekistan, source: "https://uz.wikipedia.org/wiki/Qurbon_hayiti", note: "a holiday of the whole country, and of Muslims everywhere"}
+  season_rule: {value: "From the tenth day of the twelfth month of the Islamic calendar, for three days, ten or eleven days earlier each year", source: "https://uz.wikipedia.org/wiki/Qurbon_hayiti"}
+  occurrence: {from: "2026-05-27", until: "2026-05-29", source: "https://www.afisha.uz/uz/gorod/2026/05/21/kurban-hayit", note: "the first day by decree, and two more days off for all"}
+  access: {value: open, source: judgement, note: "a feast of the mosque and the home; the streets are for anyone"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eid_al-Adha"
+  picture: "Hayit dasturxoni.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://uz.wikipedia.org/wiki/Qurbon_hayiti"
+  - "https://en.wikipedia.org/wiki/Eid_al-Adha"
+  - "https://ru.wikipedia.org/wiki/Курбан-байрам"
+  - "https://www.afisha.uz/uz/gorod/2026/05/21/kurban-hayit"
+unmodelled:
+  - fact: "Qurbon Hayit moves through the solar year by the moon: it began on 27 May in 2026"
+    class: moving-season
+    missing: "the season of a feast of the lunar calendar, which wanders through all the months; season holds days of the solar year, and only season_rule can say it"
+  - fact: "Qurbon Hayit is a feast of the whole Muslim world"
+    class: belongs-elsewhere
+    missing: "a feast of many countries at home in a city: its country is placed, and nothing says that Samarkand's visitor meets it"
+notes: |
+  The feast of Abraham's sacrifice, at the end of the pilgrimage to Mecca. People go to the mosque in the morning, in
+  clean and festive clothes, for the prayer and the sermon; a ram, a bull or a cow is slaughtered, and by custom a
+  third of the meat stays with the family, a third goes to neighbours and relatives and a third to those who ask. The
+  day before it is Arafa.
+  The decree of 2026 gave 27 to 29 May off to everyone, and with the weekend many had five days. Q514400 is the feast
+  of all Muslims, a wider thing than this line, and is not written. No page read tells how Samarkand keeps it. The
+  picture is of a table laid for the feast in Tashkent, taken on 6 June 2025.
