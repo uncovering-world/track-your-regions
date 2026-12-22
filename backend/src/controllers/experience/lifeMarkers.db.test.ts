@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pool } from '../../db/index.js';
 import { keepOutUnderLock } from './keepOutController.js';
@@ -8,6 +9,8 @@ import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
 import { getSyncStatus } from '../../services/sync/syncOrchestrator.js';
 import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
+import { repoFile } from '../../testSupport/repoFile.js';
+import { acceptSourceUnderLock } from './acceptSourceController.js';
 
 /**
  * Whole runs of Famous people's markers (ADR-0277) over a small layer, against
@@ -23,7 +26,6 @@ import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
  */
 
 const LIFE_MARKERS = 14;
-const MONUMENTS_KIND = 'Monuments & memorials';
 const ADMIN = '00000000-0000-4000-8000-000000018841';
 const KAFKA_HOME = 990018840001;
 const KAFKA_BESIDE = 990018840002;
@@ -113,6 +115,21 @@ async function acts(): Promise<Record<string, [string[] | null, boolean | null]>
   return Object.fromEntries(rows.map(row => [row.external_id, [row.acts, row.near]]));
 }
 
+/** The name and type of the place of one marker, and what of them a curator holds. */
+async function called(id: number): Promise<{ id: number; name: string; en: string; type: string | null; claims: string[] }> {
+  const { rows: [row] } = await pool.query(
+    `SELECT e.id, e.name, e.name_local->>'en' AS en, m.type, e.curated_fields || m.curated_fields AS claims
+       FROM source_records m JOIN experiences e ON e.id = m.experience_id WHERE m.source_id = $1 AND m.external_id = $2`, [LIFE_MARKERS, refOf(id)],
+  );
+  return row;
+}
+
+/** An admin's save of the curation dialog on one place. */
+const edit = (id: number, body: Record<string, unknown>) => editExperience({
+  params: { id }, caller: { id: adminId, role: 'admin' } as Express.User, body: editExperienceBodySchema.parse(body),
+});
+const kafkaDid = (...did: string[]) => ({ commemorates: [{ item: 'Q905', label: 'Franz Kafka', articleUrl: null, acts: did, near: false }] });
+
 /** One run, and its closing line as the log keeps it. */
 async function run(): Promise<{ status: string; line: string }> {
   await syncLifeMarkers(null);
@@ -175,7 +192,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
       [LIFE_MARKERS, refOf(KAFKA_HOME)],
     );
     expect(rows).toEqual([{
-      name: 'Franz Kafka plaque', type: 'memorial', kind: MONUMENTS_KIND, curation_state: 'auto',
+      name: 'Where Franz Kafka lived', type: 'residence', kind: "Famous people's places", curation_state: 'auto',
       image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Kafka.jpg', author: 'A photographer',
       inscription: 'Franz Kafka\nlived here', admission_code: 'famous-life', admission_evidence: { list: 'world', people: ['Q905'] },
       object: refOf(KAFKA_HOME), via: 'map-subject', item: 'Q905', read_from: 'map-tag',
@@ -232,8 +249,10 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     expect(await acts()).toEqual({ [refOf(KAFKA_HOME)]: [null, null], [refOf(SUTTNER_HOME)]: [null, null] });
 
     vi.mocked(askJevChoices).mockImplementation(actsByWord);
-    // Filled in as a label is, with no change filed.
-    expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
+    // The acts are filled in as a label is; the name and the type they make are the change (ADR-0281).
+    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'A place in the life of Franz Kafka', type: null });
+    expect((await run()).line).toMatch(/0 created, 2 updated, 0 unchanged/);
+    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'Where Franz Kafka lived', type: 'residence' });
     expect((await acts())[refOf(KAFKA_HOME)]).toEqual([['lived'], false]);
 
     await pool.query('TRUNCATE workbench.life_act_readings');
@@ -317,6 +336,94 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
         WHERE ch.experience_id = $1 AND cf.curated_conflict`, [home.experience_id],
     );
     expect(asked).toEqual([{ field: 'metadata.inscription', answered: true }]);
+  });
+
+  it('names the place anew at once with a corrected act, and the next run asks and changes nothing (ADR-0281)', async () => {
+    await run();
+    const { id } = await called(KAFKA_HOME);
+    await edit(id, kafkaDid('worked', 'died'));
+    const corrected = { id, name: 'Where Franz Kafka worked and died', en: 'Where Franz Kafka worked and died', type: 'workplace', claims: ['subjects.commemorates'] };
+    expect(await called(KAFKA_HOME)).toEqual(corrected);
+    const { rows: [act] } = await pool.query("SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'edited'", [id]);
+    expect(act.details).toMatchObject({
+      name: { old: 'Where Franz Kafka lived', new: 'Where Franz Kafka worked and died' }, type: { old: 'residence', new: 'workplace' },
+    });
+    expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
+    expect(await called(KAFKA_HOME)).toEqual(corrected);
+    const { rows: asked } = await pool.query(
+      `SELECT cf.field FROM experience_sync_changes ch JOIN ${CHANGE_FIELDS} cf ON cf.change_id = ch.id
+        WHERE ch.experience_id = $1 AND (cf.curated_conflict OR cf.held)`, [id],
+    );
+    expect(asked).toEqual([]);
+  });
+
+  it('names the place by the marker\'s own list again once a curator takes it back', async () => {
+    await run();
+    const { id } = await called(KAFKA_HOME);
+    await edit(id, kafkaDid('died'));
+    // The marker comes to name a second person, which the curator is asked about; the name waits for the answer.
+    await layerOf([[KAFKA_HOME, plaque('Q905;Q18456', { inscription: 'Franz Kafka and Bertha von Suttner lived here' }), 14.42, 50.087], ...LAYER.slice(1)]);
+    await run();
+    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'Where Franz Kafka died', type: 'place-of-death' });
+    const { rows: [log] } = await pool.query('SELECT max(id) AS id FROM experience_sync_logs WHERE source_id = $1', [LIFE_MARKERS]);
+    expect((await acceptSourceUnderLock(id, adminId, null, 'all', log.id)).refusal).toBeUndefined();
+    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'Where Franz Kafka and Bertha von Suttner lived', type: 'residence', claims: [] });
+    const { rows: [act] } = await pool.query("SELECT details FROM experience_curation_log WHERE experience_id = $1 ORDER BY id DESC LIMIT 1", [id]);
+    expect(JSON.stringify(act.details)).toContain('Where Franz Kafka and Bertha von Suttner lived');
+  });
+
+  it('leaves a name a curator wrote, before the correction or with it, types the place by the acts alone, and asks nothing of either', async () => {
+    await run();
+    const { id: home } = await called(KAFKA_HOME);
+    await edit(home, { name: 'The Oppelt House' });
+    await edit(home, kafkaDid('died'));
+    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'The Oppelt House', type: 'place-of-death' });
+    const { id: suttner } = await called(SUTTNER_HOME);
+    await edit(suttner, { name: 'Harmannsdorf Castle', type: 'workplace', commemorates: [{ item: 'Q18456', label: 'Bertha von Suttner', articleUrl: null, acts: ['died'], near: false }] });
+    expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
+    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'The Oppelt House', type: 'place-of-death' });
+    expect(await called(SUTTNER_HOME)).toMatchObject({ name: 'Harmannsdorf Castle', type: 'place-of-death', claims: expect.not.arrayContaining(['type']) });
+    const { rows: asked } = await pool.query(
+      `SELECT cf.field FROM experience_sync_changes ch JOIN ${CHANGE_FIELDS} cf ON cf.change_id = ch.id
+        WHERE ch.experience_id = ANY($1::int[]) AND cf.curated_conflict`, [[home, suttner]],
+    );
+    expect(asked).toEqual([]);
+  });
+
+  // Goes with the migration's file when it is folded into db/init (db/migrations/README.md § The baseline).
+  it('moves the markers held in Monuments & memorials with their visits and refusals, and leaves nothing behind (migration 343)', async () => {
+    await run();
+    const { id: home } = await called(KAFKA_HOME);
+    const { id: suttner } = await called(SUTTNER_HOME);
+    const records = 'SELECT id, experience_id, admission, curated_fields FROM source_records WHERE source_id = $1 ORDER BY id';
+    await pool.query('UPDATE experience_sources SET kind_id = 6 WHERE id = $1', [LIFE_MARKERS]);
+    await pool.query("UPDATE source_records SET kind_id = 6, type = 'memorial', curated_fields = curated_fields || '{type}' WHERE source_id = $1", [LIFE_MARKERS]);
+    await pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)', [adminId, home]);
+    await pool.query("INSERT INTO place_periods (experience_id, kind_id, says, ordinal, source_id) VALUES ($1, 6, 'stood', 1, 6)", [home]);
+    await pool.query('INSERT INTO membership_crowding (membership_id, outranked_by) SELECT id, 12 FROM source_records WHERE experience_id = $1', [home]);
+    const { rows: [refusal] } = await pool.query<{ id: number }>('SELECT id FROM source_records WHERE experience_id = $1', [suttner]);
+    await keepOutUnderLock(suttner, adminId, null, { membershipId: refusal.id, reasonCode: 'not-worth-a-visit' });
+    const before = (await pool.query(records, [LIFE_MARKERS])).rows;
+
+    const migration = readFileSync(repoFile('db', 'migrations', '343-famous-peoples-places.sql'), 'utf8');
+    await pool.query(migration);
+    await pool.query(migration);
+
+    const typeLetGo = before.map(row => ({ ...row, curated_fields: row.curated_fields.filter((field: string) => field !== 'type') }));
+    expect((await pool.query(records, [LIFE_MARKERS])).rows).toEqual(typeLetGo);
+    const { rows: [left] } = await pool.query(
+      `SELECT (SELECT kind_id FROM experience_sources WHERE id = $1) AS source_kind,
+              (SELECT array_agg(DISTINCT kind_id) FROM source_records WHERE source_id = $1) AS kinds,
+              (SELECT array_agg(DISTINCT type) FROM source_records WHERE source_id = $1) AS types,
+              (SELECT count(*)::int FROM user_visits WHERE experience_id = $2) AS visits,
+              (SELECT array_agg(kind_id) FROM place_periods WHERE experience_id = $2 AND kind_id IS NOT NULL) AS periods,
+              (SELECT count(*)::int FROM membership_crowding c JOIN source_records m ON m.id = c.membership_id WHERE m.source_id = $1) AS crowded,
+              (SELECT array_agg(DISTINCT kind_id) FROM experience_curation_log WHERE experience_id = $3 AND kind_id IS NOT NULL) AS logged`,
+      [LIFE_MARKERS, home, suttner],
+    );
+    expect(left).toEqual({ source_kind: 11, kinds: [11], types: ['residence'], visits: 1, periods: [11], crowded: 0, logged: [6] });
+    expect((await run()).line).toMatch(/0 created/);
+    expect(await held()).toEqual({ [refOf(KAFKA_HOME)]: 'admitted', [refOf(SUTTNER_HOME)]: 'refused' });
   });
 
   it('lets a place go whose marker left the map', async () => {

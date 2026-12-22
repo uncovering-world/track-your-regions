@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { addableUses, TYPE_VOCABULARIES, typeKindOf, typeLabelOf, typeValues, usesOfKinds } from './placeTypes.js';
+import { LIFE_ACTS } from './commemorates.js';
+import {
+  addableUses, FAMOUS_PEOPLES_PLACES_TYPES, TYPE_VOCABULARIES, typeKindOf, typeLabelOf, typesOfActs, typeValues, usesOfKinds,
+} from './placeTypes.js';
 
 describe("the kinds' type vocabularies", () => {
   it('give no two kinds the same value, so a value names its kind', () => {
@@ -62,5 +65,21 @@ describe("the kinds' type vocabularies", () => {
     expect(values([6, 5])).toEqual([...typeValues('monuments-and-memorials'), ...typeValues('archaeology')]);
     // Art Museums (2) files no types, and an id no kind holds names none.
     expect(values([2, 999])).toEqual([]);
+  });
+});
+
+describe("the types of a famous person's place (ADR-0281)", () => {
+  it('have one for each act of a life, in its order', () => {
+    expect(FAMOUS_PEOPLES_PLACES_TYPES.map(({ act }) => act)).toEqual([...LIFE_ACTS]);
+  });
+
+  it('are what anyone did there, each once, and none where no act is known', () => {
+    expect(typesOfActs([{ acts: ['died', 'lived'] }])).toEqual(['residence', 'place-of-death']);
+    expect(typesOfActs([{ acts: ['worked'] }, { acts: ['born', 'worked'] }])).toEqual(['birthplace', 'workplace']);
+    expect([typesOfActs([]), typesOfActs([{ acts: [] }, { acts: null }, {}])]).toEqual([[], []]);
+  });
+
+  it('are no use of a place', () => {
+    expect(usesOfKinds([11])).toEqual([]);
   });
 });

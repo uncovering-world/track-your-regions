@@ -137,6 +137,37 @@ export const PARKS_TYPES = [
   { value: 'park', label: 'Park' },
 ] as const satisfies readonly PlaceTypeEntry[];
 
+/** A type of Famous people's places, with what the person did there (`LIFE_ACTS`, `commemorates.ts`) that files a place under it. */
+export interface LifeTypeEntry extends PlaceTypeEntry {
+  readonly act: string;
+}
+
+/**
+ * What a place was in a famous person's life (ADR-0281), in the order of a
+ * life. A place where two of them happened is found under both
+ * (`typesOfActs`), and its membership holds the first.
+ */
+export const FAMOUS_PEOPLES_PLACES_TYPES = [
+  { value: 'birthplace', label: 'Birthplace', act: 'born' },
+  { value: 'residence', label: 'Residence', act: 'lived' },
+  { value: 'place-of-study', label: 'Place of study', act: 'studied' },
+  { value: 'workplace', label: 'Workplace', act: 'worked' },
+  { value: 'place-of-death', label: 'Place of death', act: 'died' },
+] as const satisfies readonly LifeTypeEntry[];
+
+/** Famous people's places' row id, as `experience_kinds` seeds it (`db/init/15-life-markers.sql`). */
+export const FAMOUS_PEOPLES_PLACES_KIND_ID = 11;
+
+/**
+ * The types a place of Famous people's places is found under: one for each act
+ * anyone is said to have done there, in the order of a life, and none where no
+ * act is known. The run and a curator's correction store the first, and the
+ * reader's filter asks all of them.
+ */
+export function typesOfActs(lives: readonly { readonly acts?: readonly string[] | null }[]): PlaceTypeOf<'famous-peoples-places'>[] {
+  return FAMOUS_PEOPLES_PLACES_TYPES.filter(({ act }) => lives.some(({ acts }) => acts?.includes(act))).map(({ value }) => value);
+}
+
 /** Every kind's vocabulary, by the kind's slug in the coverage register (`db/catalogue-coverage/kinds.jsonl`). */
 export const TYPE_VOCABULARIES = {
   'world-heritage': WORLD_HERITAGE_TYPES,
@@ -149,6 +180,7 @@ export const TYPE_VOCABULARIES = {
   'squares-and-streets': SQUARES_TYPES,
   skyscrapers: SKYSCRAPERS_TYPES,
   'parks-and-gardens': PARKS_TYPES,
+  'famous-peoples-places': FAMOUS_PEOPLES_PLACES_TYPES,
 } as const;
 
 /** A kind that files its places under types. */
@@ -193,19 +225,23 @@ export function addableUses(shown: readonly (string | null | undefined)[]): read
 
 /**
  * The kinds that file a place under types, by the kind's row id as
- * `experience_kinds` seeds them (`db/init/01-schema.sql`). Parks & gardens is
+ * `experience_kinds` seeds them (`db/init/`). Parks & gardens is
  * a proposed kind with no row yet.
  */
 const TYPED_KIND_IDS: Readonly<Record<number, TypedKindSlug>> = {
   1: 'world-heritage', 3: 'public-art', 4: 'places-of-worship', 5: 'archaeology', 6: 'monuments-and-memorials',
   7: 'towers', 8: 'bridges-and-engineering', 9: 'squares-and-streets', 10: 'skyscrapers',
+  [FAMOUS_PEOPLES_PLACES_KIND_ID]: 'famous-peoples-places',
 };
+
+/** The kinds whose types say no use of a place: which criteria a site meets, and what happened there in a person's life. */
+const KINDS_OF_NO_USE: ReadonlySet<TypedKindSlug> = new Set<TypedKindSlug>(['world-heritage', 'famous-peoples-places']);
 
 /**
  * What a curator may name a place's use as by hand (#3133, ADR-0274 decision
  * 2): the types of the kinds the place is offered in, each kind's in its
- * order. World Heritage's types say which criteria a site meets, never what
- * it was used as, so they are none. The Mosque-Cathedral of Córdoba, in
+ * order. World Heritage's types and Famous people's places' say nothing of what
+ * a place was used as, so they are none (`KINDS_OF_NO_USE`). The Mosque-Cathedral of Córdoba, in
  * Places of worship alone, may be a mosque or a cathedral, never a bridge.
  * The Dates section's menu offers these, and the server takes a use only
  * among them.
@@ -213,7 +249,7 @@ const TYPED_KIND_IDS: Readonly<Record<number, TypedKindSlug>> = {
 export function usesOfKinds(kindIds: readonly number[]): readonly PlaceTypeEntry[] {
   const kinds = [...new Set(kindIds.flatMap((id) => {
     const kind = TYPED_KIND_IDS[id];
-    return kind && kind !== 'world-heritage' ? [kind] : [];
+    return kind && !KINDS_OF_NO_USE.has(kind) ? [kind] : [];
   }))];
   return kinds.flatMap((kind): readonly PlaceTypeEntry[] => TYPE_VOCABULARIES[kind]);
 }

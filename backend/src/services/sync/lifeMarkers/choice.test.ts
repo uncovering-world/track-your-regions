@@ -14,7 +14,7 @@ const KAFKA: ListedPerson = { wikidata: 'Q905', name: 'Franz Kafka', list: 'worl
 const SUTTNER: ListedPerson = { wikidata: 'Q18456', name: 'Bertha von Suttner', list: 'local' };
 
 const marker = (id: number, over: Partial<LifeMarker> = {}): LifeMarker => ({
-  ref: `node/${id}`, kind: 'plaque', lon: 14.42, lat: 50.087, inscription: `inscription ${id}`, people: [KAFKA],
+  ref: `node/${id}`, lon: 14.42, lat: 50.087, inscription: `inscription ${id}`, people: [KAFKA],
   wikimediaCommons: null, image: null, ...over,
 });
 

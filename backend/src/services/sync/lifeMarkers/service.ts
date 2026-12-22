@@ -1,15 +1,16 @@
 /**
- * Famous people's markers (source 14, ADR-0277): the second source of
- * Monuments & memorials. A plaque where Franz Kafka was born is little known
- * itself and usually has no Wikidata item, so the kind's own rule, which asks
- * how famous the place is, never meets it. This source admits it on the
- * person's fame, where its inscription says the place was part of their life.
+ * Famous people's markers (source 14, ADR-0277), which fill the kind Famous
+ * people's places (ADR-0281). A plaque where Franz Kafka was born is little known
+ * itself and usually has no Wikidata item, so a rule that asks how famous a
+ * place is never meets it. This source admits it on the person's fame, where
+ * its inscription says the place was part of their life, and names it by what
+ * happened there (`lifePlace.ts`): "Birthplace of Franz Kafka".
  *
  * A run computes the whole membership again: the listed people
  * (`famousPeople/people.ts`), the markers of the OpenStreetMap layer that name
  * them (`candidates.ts`), what each inscription says (`reading.ts`), one
  * marker per person within 150 m (`choice.ts`), and what each person did there,
- * for the card (`acts.ts`). What it does not choose leaves
+ * for its name, its type and its card (`acts.ts`). What it does not choose leaves
  * by the ordinary sweep (ADR-0024), except a held marker it could not read,
  * which stands (`FetchResult.unread`).
  *
@@ -28,8 +29,10 @@ import { upsertExperienceRecord } from '../experienceUpsert.js';
 import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig } from '../syncContract.js';
 import { orchestrateSync } from '../syncOrchestrator.js';
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
-import { typeValues, type PlaceTypeOf } from '@tyr/shared/placeTypes';
-import { lifeOf, MAP_SUBJECT, type CommemoratedSubject } from '@tyr/shared/commemorates';
+import { typeValues } from '@tyr/shared/placeTypes';
+import {
+  lifeOf, lifePlaceName, LIFE_MARKERS_SOURCE_ID, MAP_SUBJECT, type CommemoratedSubject, type Commemorates,
+} from '@tyr/shared/commemorates';
 import type { LifeMarkersTally, SyncProgress, SyncRunOptions } from '../types.js';
 import type { ActsReading } from '../../jev/actsQuestion.js';
 import { delay, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage, WIKIDATA_USER_AGENT } from '../wikidataUtils.js';
@@ -38,16 +41,13 @@ import { databaseActs } from './actsStore.js';
 import { pairKey } from './askPairs.js';
 import { readLifeMarkers, type LifeMarker } from './candidates.js';
 import { chooseMarkers, type Choice, type ChosenMarker, type Held } from './choice.js';
-import { markerName } from './naming.js';
+import { heldLifePlace, livesAfter, madeOf } from './lifePlace.js';
 import { readPairs, type ReadOptions } from './reading.js';
 import { databaseReadings } from './readingStore.js';
 
-export const LIFE_MARKERS_SOURCE_ID = 14;
 const LOG_PREFIX = '[Famous People\'s Markers Sync]';
 
-/** The type every marker is filed under within the kind. */
-const TYPE: PlaceTypeOf<'monuments-and-memorials'> = 'memorial';
-const TYPES = typeValues('monuments-and-memorials');
+const TYPES = typeValues('famous-peoples-places');
 
 /** How the source holds the markers it knows: those it admits, and those a curator refused. */
 async function heldMarkers(): Promise<Map<string, Held>> {
@@ -127,7 +127,7 @@ async function fetchMarkers(state: RunState, progress: SyncProgress): Promise<Fe
     items: chosen,
     fetchedCount: markers.length,
     typeVocabulary: TYPES,
-    unread: standing.map(marker => ({ externalId: marker.ref, name: markerName(marker.kind, marker.people) })),
+    unread: standing.map(marker => ({ externalId: marker.ref, name: marker.people.map(({ name }) => name).join(' and ') })),
   };
 }
 
@@ -168,19 +168,22 @@ export function subjectsOf({ marker, lives }: Pick<ChosenMarker, 'marker' | 'liv
 }
 
 async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncRunContext): Promise<ProcessItemResult> {
-  const { marker, lives } = chosen;
-  const name = markerName(marker.kind, lives.map(({ person }) => person));
+  const { marker } = chosen;
+  const commemorates: Commemorates = { via: MAP_SUBJECT, subjects: subjectsOf(chosen, state.acts) };
+  const held = await heldLifePlace(pool, { ref: marker.ref });
+  // A chosen marker marks somebody's life, so it is always made something.
+  const { name, nameLocal, type, types } = madeOf(held, livesAfter(held, commemorates))!;
   const { imageUrl, credit } = creditedPicture(chosen, state.credits, state.stored.get(marker.ref));
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: LIFE_MARKERS_SOURCE_ID,
     externalId: marker.ref,
     name,
-    nameLocal: { en: name },
+    nameLocal,
     subtitle: null,
     description: null,
-    type: TYPE,
+    type,
     typeVocabulary: TYPES,
-    tags: ['outdoor', TYPE],
+    tags: ['outdoor', ...types],
     lon: marker.lon,
     lat: marker.lat,
     imageUrl,
@@ -192,10 +195,7 @@ async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncR
       inscription: marker.inscription,
       ...credit,
     },
-    subjects: {
-      commemorates: { via: MAP_SUBJECT, subjects: subjectsOf(chosen, state.acts) },
-      depicts: null,
-    },
+    subjects: { commemorates, depicts: null },
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
   if (!context.dryRun && groundMoved) context.onLocationsChanged(experienceId);
   return { outcome: changeSet.changeType, experienceId: experienceId || null, nameSnapshot, changeSet, returnedFromMissing };
@@ -212,7 +212,7 @@ export function lifeMarkersSource(): SyncServiceConfig<ChosenMarker> {
     recomputesMembership: true,
     fetchItems: progress => fetchMarkers(state, progress),
     processItem: (chosen, _progress, context) => writeMarker(state, chosen, context),
-    getItemName: ({ marker, lives }) => markerName(marker.kind, lives.map(({ person }) => person)),
+    getItemName: chosen => lifePlaceName(subjectsOf(chosen, state.acts)) ?? chosen.marker.ref,
     getItemId: ({ marker }) => marker.ref,
   };
 }

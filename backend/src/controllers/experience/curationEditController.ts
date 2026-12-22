@@ -23,6 +23,7 @@ import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS, shownMembershipSql } from '../../db/membership.js';
 import { setTypeOnSourceMembership, typeClaimedBy } from './membershipWriter.js';
+import { followLives } from './lifeFollow.js';
 import { refusalFor } from './curatedUrlRefusal.js';
 import { heldSettledDetails, settleHeldByEdit } from './heldSettledByEdit.js';
 import { recordConflictRefusals } from './conflictDecisions.js';
@@ -553,12 +554,13 @@ export async function editExperience(
       // named anew with what the edit changed (`followTheirRecords`).
       await followTheirRecords(client, locked.lock, null);
     }
+    // A place named by what happened there is named and typed anew with whom it is about (ADR-0281).
+    const followed = await followLives(client, locked.lock, payload.commemorates !== undefined || typeEdit !== undefined);
     // After the columns, whose write sets `curated_fields` as it stood before
     // this edit: the shape's write may claim the coordinate it gives up, and
     // would otherwise lose that claim to it.
     newCurated = [...new Set([...newCurated, ...await writeChosenShape(client, locked.lock, payload.shape, userId)])];
-    if ((typeEdit && shownSource !== undefined)
-        || (shownSource !== undefined && await typeClaimedBy(client, locked.lock, shownSource))) {
+    if (shownSource !== undefined && await typeClaimedBy(client, locked.lock, shownSource)) {
       newCurated = [...newCurated, 'type'];
     }
     // The held proposal for a field the curator has just set is answered by
@@ -567,7 +569,7 @@ export async function editExperience(
       client, locked.lock, userId, editedFields(payload), typeEdit ? shownSource : undefined,
     );
     await refuseReplacedInscription(client, locked.lock, userId, payload.inscription, before);
-    const details = { ...buildEditAuditDetails(payload, before, linesBefore, makersBefore), ...heldSettledDetails(heldSettled) };
+    const details = { ...buildEditAuditDetails(payload, before, linesBefore, makersBefore), ...followed, ...heldSettledDetails(heldSettled) };
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'edited', regionId: logRegionId, membership: typeMembership, details,
     });

@@ -39,6 +39,7 @@ import { subjectLineOf } from '@tyr/shared/commemorates';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { lockExperience, updateExperienceColumns } from '../../db/experienceWriter.js';
 import { releaseConflictRefusals } from './conflictDecisions.js';
+import { followLives } from './lifeFollow.js';
 
 /**
  * Apply the value a sync proposed for a field the curator had claimed.
@@ -419,8 +420,10 @@ async function applyProposedFields(
     ));
     // The other line, where the write moved a subject off it, is written too; the trail names it apart (#2476).
     const reconciled = otherLinesWritten(lineWrites, linesTaken);
+    // Taken back to the run's list, a famous person's place is named by it (ADR-0281).
+    const followed = await followLives(client, locked.lock, lineWrites.commemorates !== undefined);
     const written = [
-      ...writes.written, ...heritageWritten, ...open.filter(p => isSubjectLineField(p.field)).map(p => p.field),
+      ...writes.written, ...heritageWritten, ...Object.keys(followed), ...open.filter(p => isSubjectLineField(p.field)).map(p => p.field),
       // The run's makers, as it proposed them (#2651).
       ...await acceptMakers(client, locked.lock, open),
     ];
@@ -434,10 +437,10 @@ async function applyProposedFields(
       membership: membershipRead(proposal.rows[0]), batchId,
       details: {
         // A subject line as it was written, reconciled against the other line (`takenLineWrites`).
-        fields: loggedFields(open.map(p => {
+        fields: loggedFields([...open.map(p => {
           const line = subjectLineOf(p.field);
           return line ? { ...p, new: lineWrites[line]?.value ?? null } : p;
-        }), written),
+        }), ...Object.entries(followed).map(([field, change]) => ({ field, new: change.new }))], written),
         // The other subject line, as written; its own held change stays open.
         reconciled,
         // Only when there were any, so the trail of every other accepted field

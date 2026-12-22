@@ -14,13 +14,11 @@ import type { ListedPerson } from '../../famousPeople/people.js';
 
 /** The `memorial` values that are markers: what was made to commemorate, never a building (ADR-0131). */
 export const MARKER_KINDS = ['plaque', 'blue_plaque', 'stone', 'stele', 'tablet'] as const;
-export type MarkerKind = (typeof MARKER_KINDS)[number];
 
 /** One marker of the layer that names at least one listed person. */
 export interface LifeMarker {
   /** The object, as `node/12853567920`: what the source knows the place by. */
   ref: string;
-  kind: MarkerKind;
   lon: number;
   lat: number;
   /** What it says, or null for one the map gives no words of. */
@@ -35,7 +33,6 @@ export interface LifeMarker {
 export interface MarkerRow {
   osm_type: string;
   osm_id: string;
-  kind: MarkerKind;
   subjects: string;
   inscription: string | null;
   wikimedia_commons: string | null;
@@ -59,7 +56,7 @@ export function markersOf(rows: readonly MarkerRow[], people: ReadonlyMap<string
     if (named.length === 0) return [];
     return [{
       ref: `${OBJECTS[row.osm_type.trim()]}/${row.osm_id}`,
-      kind: row.kind, lon: row.lon, lat: row.lat,
+      lon: row.lon, lat: row.lat,
       inscription: row.inscription?.trim() || null,
       people: named, wikimediaCommons: row.wikimedia_commons, image: row.image,
     }];
@@ -69,7 +66,7 @@ export function markersOf(rows: readonly MarkerRow[], people: ReadonlyMap<string
 /** Every marker of the layer in place that names a listed person. */
 export async function readLifeMarkers(people: ReadonlyMap<string, ListedPerson>): Promise<LifeMarker[]> {
   const { rows } = await pool.query<MarkerRow>(
-    `SELECT o.osm_type, o.osm_id::text AS osm_id, o.tags->>'memorial' AS kind, o.tags->>'subject:wikidata' AS subjects,
+    `SELECT o.osm_type, o.osm_id::text AS osm_id, o.tags->>'subject:wikidata' AS subjects,
             -- The words on the marker, or their English where the map keeps them by language alone.
             COALESCE(NULLIF(btrim(o.tags->>'inscription'), ''), o.tags->>'inscription:en') AS inscription,
             o.tags->>'wikimedia_commons' AS wikimedia_commons, o.tags->>'image' AS image,

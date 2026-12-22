@@ -42,8 +42,8 @@ export const MarkedLife = z.strictObject({
   near: z.boolean(),
   ...LIFE_YEARS,
 }).describe(
-  'One person whose life a marker marks, as a row of a list says it under the marker\'s name (ADR-0280), which tells apart the'
-  + ' Franz Schubert plaques of Vienna.',
+  'One person whose life a place was part of: a row\'s type filters read the acts, and the line under its name the years'
+  + ' (ADR-0280, ADR-0281), which tell apart the homes of Kurt Gödel in Vienna.',
 );
 export type MarkedLife = z.infer<typeof MarkedLife>;
 
