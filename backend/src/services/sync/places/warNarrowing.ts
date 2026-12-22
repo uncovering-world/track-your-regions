@@ -264,6 +264,8 @@ export interface WarEvidence {
    * Shukhevych is a human is asked of his article.
    */
   biographies?: readonly string[];
+  /** The subjects the check of the place's line dropped (`lineCheck.ts`, #3365): a war is narrowed to none of them. */
+  dropped?: ReadonlySet<string>;
 }
 
 /** A category English Wikipedia files every biography under: a year or century of birth or death, or *Living people*. */
@@ -293,7 +295,7 @@ export function narrowWars(
   if (!wars.length) return reading;
   const inside = (item: string, war: { item: string; span: Span }) => {
     const kind = kinds.get(item);
-    return item !== war.item && Boolean(kind?.occurrence && kind.span && within(kind.span, war.span));
+    return item !== war.item && !evidence.dropped?.has(item) && Boolean(kind?.occurrence && kind.span && within(kind.span, war.span));
   };
   const story = evidence.linked ? new Set([...evidence.linked, ...evidence.events]) : null;
   const fromCategories = reading.via === 'memorials-category';
@@ -353,7 +355,8 @@ function narrowerThan(
   const told = fromCategories && story ? reading.subjects.map((s) => s.item).filter((item) => story.has(item) && inside(item, war)) : [];
   if (told.length) return { items: told, via: null };
   const person = onlyWars ? personShown(evidence, kinds) : null;
-  return person ? { items: [person], via: WARS_NARROWED_TO_PERSON } : null;
+  // Judged once the one person is known: dropping one of the two people a work shows makes the other no more its subject.
+  return person && !evidence.dropped?.has(person) ? { items: [person], via: WARS_NARROWED_TO_PERSON } : null;
 }
 
 /** The one person a bust or statue shows: the one human `P180` names, or the one of `P180` and the lead's links its name carries. */
@@ -375,7 +378,8 @@ function personShown(evidence: WarEvidence, kinds: ReadonlyMap<string, SubjectKi
  * too, where the run does not know it as a human: it may be the person a bust
  * shows. `kinds` and `articles` learn the linked items. Answers the places
  * whose lead could not be read this pass: their war stays as the reading
- * named it, which says nothing new of whom the place commemorates.
+ * named it, which says nothing new of whom the place commemorates. `dropped`:
+ * the subjects the check of each place's line dropped (`WarEvidence.dropped`).
  */
 export async function narrowWarReadings(
   places: readonly CommemorationPlace[],
@@ -384,6 +388,7 @@ export async function narrowWarReadings(
   stores: { kinds: Map<string, SubjectKind>; articles: Map<string, string> },
   wiki: CommemorationWiki,
   kindsOf: (items: string[]) => Promise<Map<string, SubjectKind>>,
+  dropped?: ReadonlyMap<string, ReadonlySet<string>>,
 ): Promise<Set<string>> {
   const { kinds, articles } = stores;
   const asked = places.filter((place) => readings.get(place.qid)?.commemorates?.subjects.some((subject) => kinds.get(subject.item)?.war));
@@ -422,6 +427,7 @@ export async function narrowWarReadings(
       linked: links ? itemsOf(links.linked) : null,
       name: place.label,
       biographies,
+      dropped: dropped?.get(place.qid),
     }, kinds, articles);
   }
   return new Set([...titleOf].filter(([, title]) => leads.failed?.has(title)).map(([qid]) => qid));

@@ -21,6 +21,18 @@
  *   it is written. A reading naming the same items in the same roles
  *   (`sameSubjects`) asks nothing, and refreshes a label or an article where the
  *   gate does not hold the place.
+ * - **A first line on a place that shows none, and a line the check against
+ *   the article took a subject off, ask no curator** (#3365, ADR-0295 decision
+ *   8, `linePass`): on a held place the first is written as
+ *   `first-commemorates`, and the second as `commemorates-checked`, each named
+ *   so in the history, where the run checks its lines (`SubjectReading.dropped`).
+ *   A line a curator claimed, or confirmed by answering a proposal of it since
+ *   it was written, is not touched, and a value a curator refused stays held
+ *   (`curatorLines.ts`). A change the check did not make is held as any other,
+ *   and so is a name on a line it was not asked about (`SubjectReading.checked`).
+ *   *Depicts* follows in the same write as far as the change moves a subject
+ *   between the two lines (`depictsBeside`), since a subject stands on one. A
+ *   line of a famous person's life passes neither way (`namesALife`).
  * - **A reading that names nobody writes no line**, and takes off a line the
  *   runs wrote, through the same gate: a run's line always names someone, and
  *   only a curator's may be empty.
@@ -31,7 +43,9 @@
  *   fixed in the Soviet War Memorial's lead takes no line off the memorial.
  *   A proposal of it an earlier pass held and nobody has answered is filed
  *   again under this run, so the curator's question stays asked where the
- *   pointer moves.
+ *   pointer moves, unless it names a subject the check dropped. A dropped
+ *   subject leaves such a line too (`withoutDropped`): the Vaillancourt
+ *   Fountain's sculptor goes, though no later step could be read.
  * - **What a famous person did at their marker is no question of its own**
  *   or when (`acts`, `near` and the years, ADR-0279, ADR-0280): two values that differ there alone name the
  *   same subjects, so the run refreshes them as it does a label. Where the run
@@ -62,7 +76,8 @@ import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
 import { placeSubjectLines, writeSubjectLines, type HeldLines, type LineWrite } from '../../db/subjectWriter.js';
-import type { ChangeSetResult } from './changeSet.js';
+import type { ChangeSetResult, GatePass } from './changeSet.js';
+import { answerHolds, lineAnswerOf, type LineAnswer } from './curatorLines.js';
 import { fileChange, gateVerdict, nothingFiled, withFiled, writes, type FiledChanges } from './gate.js';
 
 /** A run's reading of one place's two lines (`places/commemorates.ts`): null where no step names anyone. */
@@ -78,6 +93,18 @@ export interface SubjectReading {
    * (`openHeldLines`). The other line gives way to it as to a claimed one.
    */
   unread?: readonly SubjectLine[];
+  /**
+   * The items the check of *Commemorates* against the place's article dropped
+   * (`places/lineCheck.ts`), none where it dropped nobody; absent where the run
+   * checks no line, whose first line and corrections then wait for a curator.
+   */
+  dropped?: readonly string[];
+  /**
+   * Both models answered about the *Commemorates* line as it is read here
+   * (`LineCheck.checked`). Absent where the check does not ask about it: a
+   * place with no article, a line of more than ten names.
+   */
+  checked?: boolean;
 }
 
 /** What the gate needs to know of the run and the place. */
@@ -87,6 +114,8 @@ export interface SubjectGate {
   held: boolean;
   /** The place's claims (`experiences.curated_fields`). */
   claimed: readonly string[];
+  /** The curator's standing answer about the place's *Commemorates* (`lineAnswerOf`), where they gave one. */
+  answer?: LineAnswer | null;
 }
 
 /** What the gate filed of the lines, and what of them the run writes. */
@@ -156,9 +185,36 @@ function curatorListFilled(old: Commemorates | null, next: Commemorates | null):
 const lineChange = (line: SubjectLine, old: Commemorates | null, next: Commemorates | null) =>
   ({ field: SUBJECT_LINE_FIELDS[line], old, new: next, significance: 'minor' as const });
 
+const itemsOf = (value: Commemorates | null | undefined): string[] => value?.subjects.map((subject) => subject.item) ?? [];
+
+/** The value less the subjects `off` lists, or null where that leaves nobody. */
+function without<T extends Commemorates>(value: T | null, off: ReadonlySet<string>): T | null {
+  const subjects = value?.subjects.filter((subject) => !off.has(subject.item)) ?? [];
+  return value && subjects.length > 0 ? { ...value, subjects } : null;
+}
+
+/**
+ * What a held place's *Commemorates* passes the gate as, or null where a
+ * curator is asked: a first line, or one every subject of which that goes was
+ * dropped by the check (ADR-0295 decision 8). A name the place does not show
+ * passes only on a line the check answered about, since that is what the
+ * decision measured.
+ */
+function linePass(old: Commemorates | null, next: Commemorates | null, reading: SubjectReading, gate: SubjectGate): GatePass | null {
+  if (!gate.held || !reading.dropped || namesALife(old?.via) || namesALife(next?.via)) return null;
+  if (answerHolds(gate.answer ?? null, old, next)) return null;
+  const shown = new Set(itemsOf(old));
+  if (!reading.checked && itemsOf(next).some((item) => !shown.has(item))) return null;
+  if (old === null) return 'first-commemorates';
+  const kept = new Set(itemsOf(next));
+  const gone = itemsOf(old).filter((item) => !kept.has(item));
+  return gone.length > 0 && gone.every((item) => reading.dropped!.includes(item)) ? 'commemorates-checked' : null;
+}
+
 /** One line through the gate, filed on `decision`: `old` as the place holds it, `next` as the run reads it. */
 function decideLine(
-  decision: SubjectDecision, line: SubjectLine, old: Commemorates | null, next: Commemorates | null, gate: SubjectGate, claimed: boolean,
+  decision: SubjectDecision, line: SubjectLine, old: Commemorates | null, next: Commemorates | null,
+  gate: SubjectGate, claimed: boolean, pass: GatePass | null = null,
 ): void {
   if (old === null && next === null) return;
   const write = () => { decision.write[line] = { value: next, sourceId: gate.sourceId }; };
@@ -168,20 +224,64 @@ function decideLine(
     if (!claimed && !gate.held && !jsonEquals(old, next)) write();
     return;
   }
-  const verdict = gateVerdict({ claimed, held: gate.held });
-  fileChange(decision, verdict, lineChange(line, old, next));
+  const verdict = gateVerdict({ claimed, held: gate.held, pass });
+  fileChange(decision, verdict, lineChange(line, old, next), pass);
   if (writes(verdict)) write();
 }
 
 /**
  * A line the pass could not read, which stands as the place holds it: the
  * proposal of it the place's pointer holds (`open`) is filed again as held,
- * where the gate still holds the place and the line is neither claimed nor
- * already what it proposes. Nothing is written.
+ * where the gate still holds the place, the line is neither claimed nor
+ * already what it proposes, and it names nobody the check dropped. Nothing is
+ * written.
  */
-function standUnread(decision: SubjectDecision, line: SubjectLine, old: Commemorates | null, open: Commemorates | null | undefined, gate: SubjectGate, claimed: boolean): void {
+function standUnread(
+  decision: SubjectDecision, line: SubjectLine, old: Commemorates | null, open: Commemorates | null | undefined,
+  gate: SubjectGate, claimed: boolean, dropped: readonly string[] = [],
+): void {
   if (open === undefined || !gate.held || claimed || sameSubjects(old, open)) return;
+  if (itemsOf(open).some((item) => dropped.includes(item))) return;
   fileChange(decision, 'held', lineChange(line, old, open));
+}
+
+/**
+ * The reading of a place whose *Commemorates* the pass could not read, where
+ * the check dropped a subject the line holds: the line less that subject, as
+ * read, since what the check said of it is known. *Depicts* leaves out whoever
+ * the line keeps. Any other reading, a claimed line's and a line of a famous
+ * person's life are as they were.
+ */
+function withoutDropped(stored: HeldLines, reading: SubjectReading, gate: SubjectGate): SubjectReading {
+  const held = stored.commemorates?.value;
+  const dropped = new Set(reading.dropped);
+  if (!held || namesALife(held.via) || !reading.unread?.includes('commemorates') || claimedLine(stored, gate, 'commemorates')) return reading;
+  if (!itemsOf(held).some((item) => dropped.has(item))) return reading;
+  const kept = without(held, dropped);
+  return {
+    ...reading, commemorates: kept, depicts: without(reading.depicts, new Set(itemsOf(kept))),
+    unread: reading.unread.filter((line) => line !== 'commemorates'),
+  };
+}
+
+/**
+ * *Depicts* beside a *Commemorates* the run wrote past the gate: the line the
+ * place holds, less whoever *Commemorates* now names and with whoever it gave
+ * up that the reading says the work shows. The Vendôme Column loses Napoleon
+ * from the one line and gains him on the other. Null where that changes
+ * nothing. Any other difference in the reading waits for the next run, which
+ * asks a curator about it: a run files one change of a line.
+ */
+function depictsBeside(old: Commemorates | null, next: Commemorates | null, was: Commemorates | null, now: Commemorates | null): { value: Commemorates | null } | null {
+  const named = new Set(itemsOf(now));
+  const stays = without(old, named)?.subjects ?? [];
+  const given = new Set(itemsOf(was).filter((item) => !named.has(item) && !itemsOf(old).includes(item)));
+  const gained = next?.subjects.filter((subject) => given.has(subject.item)) ?? [];
+  const subjects = [...stays, ...gained];
+  const from = old ?? next;
+  const value = from && subjects.length > 0 ? { via: from.via, subjects } : null;
+  if (sameSubjects(old, value)) return null;
+  return { value: sameSubjects(value, next) ? next : value };
 }
 
 /**
@@ -190,15 +290,28 @@ function standUnread(decision: SubjectDecision, line: SubjectLine, old: Commemor
  * `open` the proposals its pointer holds of the lines the pass could not read
  * (`openHeldLines`). Pure.
  */
-export function decideSubjects(stored: HeldLines, reading: SubjectReading, gate: SubjectGate, open: ProposedLines = {}): SubjectDecision {
+export function decideSubjects(stored: HeldLines, read: SubjectReading, gate: SubjectGate, open: ProposedLines = {}): SubjectDecision {
+  const reading = withoutDropped(stored, read, gate);
   const decision: SubjectDecision = { write: {}, ...nothingFiled() };
+  let passed: { pass: GatePass; was: Commemorates | null; now: Commemorates | null } | null = null;
+  // *Commemorates* first: what it passes the gate with, *Depicts* follows.
   for (const line of SUBJECT_LINES) {
+    const old = stored[line]?.value ?? null;
+    const claimed = claimedLine(stored, gate, line);
     if (reading.unread?.includes(line)) {
-      standUnread(decision, line, stored[line]?.value ?? null, open[line], gate, claimedLine(stored, gate, line));
+      standUnread(decision, line, old, open[line], gate, claimed, reading.dropped);
       continue;
     }
-    const old = stored[line]?.value ?? null;
-    decideLine(decision, line, old, withHeldFacts(old, readingOf(stored, reading, gate, line)), gate, claimedLine(stored, gate, line));
+    const next = withHeldFacts(old, readingOf(stored, reading, gate, line));
+    const beside = line === 'depicts' && passed && !claimed ? depictsBeside(old, next, passed.was, passed.now) : null;
+    if (beside && passed) {
+      fileChange(decision, 'passed', lineChange(line, old, beside.value), passed.pass);
+      decision.write[line] = { value: beside.value, sourceId: stored[line]?.sourceIds[0] ?? gate.sourceId };
+      continue;
+    }
+    const pass = line === 'commemorates' ? linePass(old, next, reading, gate) : null;
+    decideLine(decision, line, old, next, gate, claimed, pass);
+    if (pass && decision.write[line]) passed = { pass, was: old, now: next };
   }
   return decision;
 }
@@ -263,6 +376,13 @@ async function openHeldLines(
   return proposedLines(rows);
 }
 
+/** The gate with the curator's standing answer about the line, asked where a checked line may pass it. */
+async function withAnswer(
+  query: Pick<PoolClient, 'query'>, placeId: number, reading: SubjectReading | undefined, gate: SubjectGate,
+): Promise<SubjectGate> {
+  return gate.held && reading?.dropped ? { ...gate, answer: await lineAnswerOf(query, placeId) } : gate;
+}
+
 /** The reading of a run no reader stands behind: nobody, except on a line a curator claimed, which is theirs. Pure. */
 export function readingOfNobody(stored: HeldLines, claimed: readonly string[]): SubjectReading {
   const kept = (line: SubjectLine) => (claimed.includes(SUBJECT_LINE_FIELDS[line]) ? stored[line]?.value ?? null : null);
@@ -280,7 +400,7 @@ export async function writeSubjects(
   const stored = await placeSubjectLines(client, lock.id);
   const read = reading && await withLifeStanding(client, lock.id, stored, reading, gate.sourceId);
   const open = await openHeldLines(client, lock.id, gate.sourceId, read?.unread);
-  const decision = decideSubjects(stored, read ?? readingOfNobody(stored, gate.claimed), gate, open);
+  const decision = decideSubjects(stored, read ?? readingOfNobody(stored, gate.claimed), await withAnswer(client, lock.id, read, gate), open);
   await writeSubjectLines(client, lock, decision.write);
   return decision;
 }
@@ -298,7 +418,8 @@ export async function previewSubjects(
   const stored = await placeSubjectLines(query, placeId);
   const read = reading && await withLifeStanding(query, placeId, stored, reading, gate.sourceId);
   const open = await openHeldLines(query, placeId, gate.sourceId, read?.unread);
-  return withFiled(changeSet, decideSubjects(stored, read ?? readingOfNobody(stored, gate.claimed), gate, open));
+  const answered = await withAnswer(query, placeId, read, gate);
+  return withFiled(changeSet, decideSubjects(stored, read ?? readingOfNobody(stored, gate.claimed), answered, open));
 }
 
 /** Whether a change record's field is one of the subject lines (`SUBJECT_LINE_FIELDS`). */

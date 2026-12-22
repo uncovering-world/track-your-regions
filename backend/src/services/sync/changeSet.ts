@@ -132,7 +132,7 @@ export type FieldSignificance = 'major' | 'minor';
  * Two are a *Commemorates* line's once it is checked against the place's
  * article (ADR-0295 decision 8): `first-commemorates`, a line where the place
  * shows none, and `commemorates-checked`, a line the check took a subject off,
- * unless a curator wrote or confirmed it.
+ * unless a curator wrote or confirmed it; `subjectWrites.ts` decides both.
  * Every other rewrite is held as before (ADR-0099).
  */
 export const GATE_PASSES = [

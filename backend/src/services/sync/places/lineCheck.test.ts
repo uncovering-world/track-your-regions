@@ -15,7 +15,7 @@ import { pool } from '../../../db/index.js';
 import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 import { UNTRUSTED_DATA_RULE } from '../../ai/openaiShared.js';
 import {
-  answersOf, checkLines, droppedOf, drops, lineCheckTally, lineKey, lineQuestion, LINE_QUESTION_VERSION, MOST_SUBJECTS, type LineCheck, type LineToCheck,
+  answersOf, checkLines, droppedOf, drops, lineCheckTally, lineKey, lineQuestion, LINE_CALLS_PER_RUN, LINE_QUESTION_VERSION, MOST_SUBJECTS, type LineCheck, type LineToCheck,
 } from './lineCheck.js';
 import { lineAnswerStore } from './lineCheckStore.js';
 import { checkWith, lineModel, linesAsked, memoryLines, plainLeadsOf } from '../../../testSupport/lineChecks.js';
@@ -150,6 +150,21 @@ describe('checking the lines of a run', () => {
     expect(lineCheckTally(check)).toEqual({ checked: 1, dropped: 0, unread: 10, limited: 'month' });
   });
 
+  it('asks no more than a run may, and leaves the rest for the next one', async () => {
+    const store = memoryLines();
+    const models = [lineModel('claude'), lineModel('gpt')];
+    const check = checkWith(models, store);
+    check.calls = LINE_CALLS_PER_RUN - 2;
+    await checking(check, [fountain]);
+    expect(check.spent).toBeUndefined();
+    expect((await checking(check, [forum])).get(FORUM)?.read).toBe(false);
+    expect(models.map((model) => vi.mocked(model.ask).mock.calls.length)).toEqual([1, 1]);
+    expect(lineCheckTally(check)).toEqual({ checked: 1, dropped: 0, unread: 1, spent: true });
+    // An answer already kept is read all the same, and the next run asks about the other.
+    expect((await checking(check, [fountain])).get(FOUNTAIN)?.read).toBe(true);
+    expect((await checking(checkWith(models, store), [forum])).get(FORUM)?.read).toBe(true);
+  });
+
   it('stops asking a model the provider no longer serves', async () => {
     const gone = { ...lineModel('gpt'), ask: vi.fn(async () => { throw Object.assign(new Error('no such model'), { status: 404 }); }) };
     const check = checkWith([lineModel('claude'), gone]);
@@ -164,7 +179,11 @@ describe('checking the lines of a run', () => {
     const plainLeads = plainLeadsOf(LEADS);
     expect((await checking(checkWith(models, memoryLines(), [FOUNTAIN]), [fountain], false, plainLeads)).size).toBe(0);
     const crowd = { ...forum, subjects: Array.from({ length: MOST_SUBJECTS + 1 }, (_, i) => ({ item: `Q90${i}`, label: `Person ${i}` })) };
-    expect((await checking(checkWith(models), [crowd], false, plainLeads)).size).toBe(0);
+    // What was said of the place's line before is not said of this one.
+    const check = checkWith(models);
+    check.checked.add(crowd.qid);
+    expect((await checking(check, [crowd], false, plainLeads)).size).toBe(0);
+    expect([...check.checked]).toEqual([]);
     expect(plainLeads).not.toHaveBeenCalled();
     expect(models[0].ask).not.toHaveBeenCalled();
   });

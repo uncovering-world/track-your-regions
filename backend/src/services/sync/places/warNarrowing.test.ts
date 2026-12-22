@@ -173,6 +173,17 @@ describe('narrowing a war', () => {
       .toEqual({ via: 'war-narrowed-to-person', subjects: [subject(ATATURK)] });
   });
 
+  it('narrows a war to nothing the check of the line dropped (#3365)', () => {
+    const war = WAR_READING(WW2, 'World War II');
+    const dropped = new Set([BERLIN, SHUKHEVYCH, BOMBING_OF_HIROSHIMA]);
+    // The Unknown Soldier's tomb in Moscow, narrowed to the Eastern Front, which its article does not say: the war stands again.
+    expect(narrowWars(war, said({ dedicated: [BERLIN], events: [BOMBING_OF_HIROSHIMA], dropped }), KINDS, ARTICLES)).toBe(war);
+    // Another event its lead names is still read.
+    expect(narrowWars(war, said({ dedicated: [BERLIN, GHETTO_UPRISING], dropped }), KINDS, ARTICLES).subjects).toEqual([subject(GHETTO_UPRISING)]);
+    const bust = categoryReading(WW2);
+    expect(narrowWars(bust, said({ linked: [SHUKHEVYCH], biographies: [SHUKHEVYCH], name: 'Roman Shukhevych statue', dropped }), KINDS, ARTICLES)).toBe(bust);
+  });
+
   it('reads no person the place\'s name does not carry, none English Wikipedia does not file as one, and none beside another subject', () => {
     const bust = categoryReading(WW2);
     expect(narrowWars(bust, said({ linked: [SHUKHEVYCH], biographies: [SHUKHEVYCH], name: 'Edmonton monument' }), KINDS, ARTICLES)).toBe(bust);

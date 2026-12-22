@@ -7,10 +7,12 @@
  * a fixed JSON shape (structured outputs). Two providers, so that an answer
  * one model gives the other does not is no answer: the reading
  * (`places/leadDedication.ts`) writes a dedication only where both name the
- * same linked article.
+ * same linked article. The same two models then check every *Commemorates*
+ * line against the lead of the place's article (`places/lineCheck.ts`, #3365,
+ * ADR-0295), under the same setting, tally and limit.
  *
  * Optional, as Jev is (ADR-0087): a deployment without `ANTHROPIC_API_KEY` or
- * without `OPENAI_API_KEY` reads no lead, and the line of every place no other
+ * without `OPENAI_API_KEY` reads no lead and checks no line, and the line of every place no other
  * step names stands as it is, as an unread lead's does
  * (`CommemorationReadings.unread`). What is
  * sent is catalogue data only, a place's name and the lead of its article,
@@ -156,7 +158,7 @@ const openaiCost = (model: string): Cost => (prompt, completion) => calculateCos
 
 /** Logs a tally that has reached `LOG_EVERY_CALLS` calls, so a long pass's spend is seen while it runs. */
 async function logEvery(tally: Tally, model: string, cost: Cost): Promise<void> {
-  if (tally.calls >= LOG_EVERY_CALLS) await tally.log(model, `Dedications read from leads, ${tally.calls} calls of a pass in progress`, cost);
+  if (tally.calls >= LOG_EVERY_CALLS) await tally.log(model, `Leads read for Commemorates lines, ${tally.calls} calls of a pass in progress`, cost);
 }
 
 /** The JSON a model wrote, or null where it is none. */

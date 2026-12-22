@@ -41,6 +41,9 @@ import { attachMakers, worksBeside } from './places/attachMakers.js';
 import { commemorationWiki, readCommemorates } from './places/commemorates.js';
 import { CLAUDE_LEAD_MODEL } from '../ai/leadDedicationModels.js';
 import { leadDedicationReader, settleUnavailableMark } from './places/leadDedication.js';
+import { lineCheck, lineCheckTally, type LineCheck } from './places/lineCheck.js';
+import { lineAnswerStore } from './places/lineCheckStore.js';
+import { settledLines } from './curatorLines.js';
 import type { SubjectReading } from './subjectWrites.js';
 import { worldHistory, type WorldHistory } from './places/worldMemory.js';
 import { readStreetArt } from './publicArt/streetArtPlaces.js';
@@ -315,6 +318,8 @@ function subjectsOf(sourceId: number, landmark: WikidataLandmark): SubjectReadin
     commemorates: landmark.commemorates ?? null,
     depicts: landmark.depicts ?? null,
     ...(landmark.commemoratesUnread ? { unread: ['commemorates'] as const } : {}),
+    ...(landmark.commemoratesDropped ? { dropped: landmark.commemoratesDropped } : {}),
+    ...(landmark.commemoratesChecked ? { checked: true } : {}),
   };
 }
 
@@ -457,26 +462,38 @@ async function writeWorkInOnePlace(
 async function readWhatEachCommemorates(items: WikidataLandmark[], sourceId: number, sparql: SparqlFn, progress: SyncProgress): Promise<void> {
   progress.statusMessage = 'Reading whom or what each place commemorates...';
   const reader = await leadDedicationReader(() => progress.cancel);
-  const readings = await readCommemorates(items, sparql, await commemorationWiki(progress), reader);
+  // A line a curator wrote or confirmed is theirs, and nothing is asked about it (ADR-0295 decision 6).
+  const check = reader && lineCheck(reader, lineAnswerStore, await settledLines(sourceId, items.map((item) => item.qid)));
+  const readings = await readCommemorates(items, sparql, await commemorationWiki(progress), reader, check);
   for (const item of items) {
     const reading = readings.get(item.qid);
     if (reading?.commemorates) item.commemorates = reading.commemorates;
     if (reading?.depicts) item.depicts = reading.depicts;
     if (readings.unread.has(item.qid)) item.commemoratesUnread = true;
+    if (check) Object.assign(item, checkedOf(check, item.qid));
     if (sourceId === LANDMARK_SOURCE_ID) item.type = typeByDepicted(item.type, Boolean(reading?.religious)) as typeof item.type;
   }
-  if (!reader) return;
-  await settleUnavailableMark(reader);
+  if (!check) return;
+  progress.lineChecks = lineCheckTally(check);
+  await settleUnavailableMark(check.reader);
   // A retired model reads nothing, and the run says so rather than ending success (#3086).
-  if (reader.unavailable) {
-    progress.unavailableModel = {
-      step: 'dedications from article leads',
-      // AI Settings picks only the OpenAI half; Claude's is named in the code.
-      setting: reader.unavailable.model === CLAUDE_LEAD_MODEL ? null : 'Dedication from a lead',
-      model: reader.unavailable.model, unread: readings.unreadLeads.size,
-    };
-  }
+  const { unavailable } = check.reader;
+  if (unavailable) progress.unavailableModel = unavailableModelOf(unavailable.model, readings.unreadLeads.size);
 }
+
+/** What the check said of one place's line, as its item carries it to the write. */
+const checkedOf = (check: LineCheck, qid: string): Pick<WikidataLandmark, 'commemoratesDropped' | 'commemoratesChecked'> => ({
+  commemoratesDropped: [...check.dropped.get(qid) ?? []],
+  ...(check.checked.has(qid) ? { commemoratesChecked: true } : {}),
+});
+
+/** What the run says of the retired model `model`, which left `unread` places without a reading. */
+const unavailableModelOf = (model: string, unread: number): SyncProgress['unavailableModel'] => ({
+  step: 'dedications from article leads',
+  // AI Settings picks only the OpenAI half; Claude's is named in the code.
+  setting: model === CLAUDE_LEAD_MODEL ? null : 'Dedication from a lead',
+  model, unread,
+});
 
 /**
  * Decide from the gather, and ask Commons about the pictures of what was

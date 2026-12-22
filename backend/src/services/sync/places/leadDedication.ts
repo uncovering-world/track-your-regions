@@ -30,6 +30,13 @@
  *    (`dedicatedTo`): a country named for its independence (Ghana), a topic
  *    or a place is none.
  *
+ * and the item is written only where the check of the line against that same
+ * lead, asked of both models as every line is (`lineCheck.ts`, #3365), refuses
+ * it by neither (ADR-0295 decision 3), nor dropped it from an earlier step's
+ * line. A pick the check refuses answers nothing: an English one leaves the
+ * place to the lead in its country's language. One it could not check leaves
+ * the place unread.
+ *
  * What the rule was measured to get is ADR-0201's. The value is
  * written as every step's is (`via: 'lead'`), with no suggestion waiting on a
  * curator first, and takes the run's path as theirs does; a curator's claim on
@@ -75,6 +82,7 @@ import { sanitizePromptData, sanitizePromptText } from '../../ai/openaiShared.js
 import { enwikiTitleOf } from '../wikipediaCategories.js';
 import { articleUrl } from '../subset/values.js';
 import type { CommemorationPlace, CommemorationWiki, PlaceReading, SubjectKind } from './commemorates.js';
+import { checkLines, type LineCheck, type LineSubject } from './lineCheck.js';
 import type { OwnArticle } from './ownLanguage.js';
 import { markedLead } from './warNarrowing.js';
 
@@ -479,6 +487,8 @@ interface Pass {
   wiki: CommemorationWiki;
   wikidata: LeadWikidata;
   reader: LeadDedicationReader;
+  /** What each pick is checked with, null where nothing is checked. */
+  check: LineCheck | null;
   asked: number;
   /** The places one of whose leads, on any edition, the two models read differently. */
   split: Set<string>;
@@ -507,18 +517,21 @@ async function itemsOnEdition(edition: Edition, links: string[], { wiki, reader 
 }
 
 /**
- * The agreed articles of one edition written onto their places: each resolved
- * to its item on that edition, typed, and given the item's English article
- * (the agreed English title itself on English Wikipedia). Answers whether the
- * edition said what the articles are about; where it did not, nothing is written.
+ * The item both models name for each place of one edition: each agreed article
+ * resolved to its item on that edition, typed, and given the item's English
+ * article (the agreed English title itself on English Wikipedia). Null where the
+ * edition did not say what the articles are about.
  */
-async function writeAgreed(edition: Edition, titleOf: ReadonlyMap<string, string>, agreed: ReadonlyMap<string, string>, pass: Pass): Promise<boolean> {
-  const { stores, wiki, readings } = pass;
+async function picksOf(
+  edition: Edition, titleOf: ReadonlyMap<string, string>, agreed: ReadonlyMap<string, string>, pass: Pass,
+): Promise<Map<string, LineSubject> | null> {
+  const { stores, wiki } = pass;
   const english = edition.wiki === ENGLISH.wiki;
   const links = [...new Set(agreed.values())];
   const resolved = english ? await wiki.articleItems(links) : await itemsOnEdition(edition, links, pass);
-  if (!resolved) return false;
+  if (!resolved) return null;
   await learnItems([...new Set([...resolved.values()].map(({ item }) => item))], english, pass);
+  const out = new Map<string, LineSubject>();
   for (const [qid, title] of titleOf) {
     const link = agreed.get(title);
     const item = link ? resolved.get(link)?.item : undefined;
@@ -526,20 +539,46 @@ async function writeAgreed(edition: Edition, titleOf: ReadonlyMap<string, string
     // A lead that links the place's own article names no dedication of it.
     if (!link || !item || item === qid || !kind || !dedicatedTo(kind)) continue;
     if (english && !stores.articles.has(item)) stores.articles.set(item, articleUrl(link));
-    const subject = { item, label: kind.label, articleUrl: stores.articles.get(item) ?? null };
+    out.set(qid, { item, label: kind.label });
+  }
+  return out;
+}
+
+/**
+ * The agreed articles of one edition written onto their places, each where the
+ * check of the line does not refuse it (`lineCheck.ts`). Answers the places
+ * whose pick could not be checked, or not be told as an item, which stay unread.
+ */
+async function writeAgreed(
+  edition: Edition, titleOf: ReadonlyMap<string, string>, agreed: ReadonlyMap<string, string>, pass: Pass,
+): Promise<Set<string>> {
+  const { check, readings, stores } = pass;
+  const picks = await picksOf(edition, titleOf, agreed, pass);
+  if (!picks) return new Set([...titleOf].filter(([, title]) => agreed.has(title)).map(([qid]) => qid));
+  for (const [qid, { item }] of picks) if (check?.dropped.get(qid)?.has(item)) picks.delete(qid);
+  const outcomes = check && await checkLines([...picks].map(([qid, subject]) => {
+    const title = titleOf.get(qid)!;
+    return { qid, name: pass.places.get(qid)?.label ?? title, title, subjects: [subject] };
+  }), edition, true, pass.wiki, check);
+  const unchecked = new Set<string>();
+  for (const [qid, { item, label }] of picks) {
+    const outcome = outcomes?.get(qid);
+    if (outcome && !outcome.read) unchecked.add(qid);
+    if (outcome && (!outcome.read || outcome.dropped.has(item))) continue;
+    const subject = { item, label, articleUrl: stores.articles.get(item) ?? null };
     const reading: PlaceReading = { ...(readings.get(qid) ?? { depicts: null }), commemorates: { via: 'lead', subjects: [subject] } };
     // A work raised to someone is no religious statue, whatever holy figure it shows (`PlaceReading.religious`).
     delete reading.religious;
     readings.set(qid, reading);
   }
-  return true;
+  return unchecked;
 }
 
 /**
  * The leads of one edition, by the place each is the article of, read and
  * written: the places whose lead a failed fetch or call, a model's
  * unreadable answer, or an edition that did not say what the agreed article is
- * about, left unread are answered, and those whose lead the models
+ * about, left unread, or whose pick could not be checked, are answered, and those whose lead the models
  * read differently are added to the pass's `split`.
  */
 async function readEdition(edition: Edition, titleOf: ReadonlyMap<string, string>, pass: Pass): Promise<Set<string>> {
@@ -553,11 +592,11 @@ async function readEdition(edition: Edition, titleOf: ReadonlyMap<string, string
   });
   pass.asked += asked.length;
   const { agreed, unread, split } = await agreedLinks(asked, pass.reader, edition.wiki);
-  if (agreed.size && !(await writeAgreed(edition, titleOf, agreed, pass))) for (const title of agreed.keys()) unread.add(title);
+  const unchecked = agreed.size ? await writeAgreed(edition, titleOf, agreed, pass) : new Set<string>();
   for (const [qid, title] of titleOf) if (split.has(title)) pass.split.add(qid);
   // A lead whose fetch failed is unread as one whose call failed is; a lead a host refused is none.
   const failed = leads.failed ?? new Set<string>();
-  return new Set([...titleOf].filter(([, title]) => unread.has(title) || failed.has(title)).map(([qid]) => qid));
+  return new Set([...titleOf].filter(([qid, title]) => unread.has(title) || failed.has(title) || unchecked.has(qid)).map(([qid]) => qid));
 }
 
 /** The own-language articles grouped by edition, the editions in their sitelink keys' order, each by place. */
@@ -579,7 +618,7 @@ function byEdition(own: ReadonlyMap<string, OwnArticle>): Array<[Edition, Map<st
  * lead that cannot be read or one that links nothing is not asked. `kinds`
  * and `articles` learn the items named; `wikidata` is the run's door to what
  * a subject is, to a place's own-language article and to an item's English
- * article. Answers the places whose lead a failed fetch or call left unread,
+ * article; `check` checks each pick. Answers the places whose lead a failed fetch or call left unread,
  * or the models read differently with no other lead naming a link, of whom
  * the pass knows nothing new; a cancelled pass answers none.
  */
@@ -590,9 +629,10 @@ export async function readLeadDedications(
   wiki: CommemorationWiki,
   wikidata: LeadWikidata,
   reader: LeadDedicationReader,
+  check: LineCheck | null = null,
 ): Promise<Set<string>> {
   const pass: Pass = {
-    places: new Map(places.map((place) => [place.qid, place])), readings, stores, wiki, wikidata, reader, asked: 0, split: new Set(),
+    places: new Map(places.map((place) => [place.qid, place])), readings, stores, wiki, wikidata, reader, check, asked: 0, split: new Set(),
   };
   const unanswered = (qid: string) => !readings.get(qid)?.commemorates;
   const englishTitles = new Map(places.flatMap((place) => {
@@ -612,6 +652,6 @@ export async function readLeadDedications(
     return unread;
   } finally {
     // A cancelled pass has paid for the calls it made too.
-    await Promise.all(reader.models.map((model) => model.logUsage(`Dedications read from ${pass.asked} leads`)));
+    await Promise.all(reader.models.map((model) => model.logUsage(`Dedications read from ${pass.asked} leads${check ? ', each checked against its lead' : ''}`)));
   }
 }

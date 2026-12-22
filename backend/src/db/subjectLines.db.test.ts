@@ -5,6 +5,9 @@ import { lockExperience, type LockedExperience } from './experienceWriter.js';
 import { isSubjectOnBothLines, placeSubjectLines, subjectLinesOf, writeSubjectLines } from './subjectWriter.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
 import { nobodyStandsBehind, writeSubjects } from '../services/sync/subjectWrites.js';
+import { settledLines } from '../services/sync/curatorLines.js';
+import { lineKey } from '../services/sync/places/lineCheck.js';
+import { lineAnswerStore } from '../services/sync/places/lineCheckStore.js';
 import { insertChange } from '../testSupport/changes.js';
 
 /**
@@ -265,6 +268,96 @@ describe('a place\'s subject lines as rows (#2650)', () => {
       expect(decision.held.map((change) => [change.field, change.old, change.new])).toEqual([['subjects.commemorates', null, proposed]]);
       expect(await placeSubjectLines(client, SHAHEED_MINAR)).toEqual({});
     });
+  });
+
+  /** The Lincoln Memorial under Monuments & memorials, as its item's key. */
+  const offered = (client: PoolClient) => client.query(
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state)
+     SELECT $1, s.kind_id, s.id, 'Q9631001', 'admitted', 'verified' FROM experience_sources s WHERE s.id = $2`,
+    [LINCOLN_MEMORIAL, MONUMENTS],
+  );
+  /** A curator's answer on the review card about the place's line, given at the transaction's time or `earlier`. */
+  const answered = (client: PoolClient, answer: 'published' | 'refused', value: unknown, earlier = '0 days') => client.query(
+    `INSERT INTO experience_held_decisions (experience_id, field, answer, value, decided_at)
+     VALUES ($1, 'subjects.commemorates', $2, $3::jsonb, now() - $4::interval)`,
+    [LINCOLN_MEMORIAL, answer, JSON.stringify(value), earlier],
+  );
+  const line = { via: 'commemorates' as const, subjects: [LINCOLN] };
+  const checked = { sourceId: 0, held: true, claimed: [] };
+
+  it('writes a first line on a place a reader sees with no curator asked, and the history names the pass (#3365)', async () => {
+    await inTransaction(async (client, lock) => {
+      const decision = await writeSubjects(client, await lock(LINCOLN_MEMORIAL), { commemorates: line, depicts: null, dropped: [], checked: true }, { ...checked, sourceId: MONUMENTS });
+      expect(decision.held).toEqual([]);
+      expect((await placeSubjectLines(client, LINCOLN_MEMORIAL)).commemorates?.value).toEqual(line);
+      const run = (await client.query<{ id: number }>(
+        `INSERT INTO experience_sync_logs (source_id, status, completed_at) VALUES ($1, 'success', NOW()) RETURNING id`, [MONUMENTS],
+      )).rows[0].id;
+      const change = await insertChange(client, { syncLogId: run, experienceId: LINCOLN_MEMORIAL, externalId: 'Q9631001', fields: decision.written });
+      const { rows } = await client.query('SELECT field, held, passed_as FROM experience_sync_change_fields WHERE change_id = $1', [change]);
+      expect(rows).toEqual([{ field: 'subjects.commemorates', held: false, passed_as: 'first-commemorates' }]);
+    });
+  });
+
+  it('takes off a subject the check dropped, and moves it to the other line in one write (#3365)', async () => {
+    await inTransaction(async (client, lock) => {
+      const place = await lock(LINCOLN_MEMORIAL);
+      await writeSubjectLines(client, place, { commemorates: { value: line, sourceId: MONUMENTS } });
+      const gate = { ...checked, sourceId: MONUMENTS };
+      const decision = await writeSubjects(client, place, { commemorates: null, depicts: { via: 'depicts', subjects: [LINCOLN] }, dropped: [LINCOLN.item] }, gate);
+      expect(decision.written.map((change) => change.passedTheGate)).toEqual(['commemorates-checked', 'commemorates-checked']);
+      expect(Object.keys(await placeSubjectLines(client, LINCOLN_MEMORIAL))).toEqual(['depicts']);
+      // And back, as a first line: the one-line index would refuse him on both.
+      await writeSubjects(client, place, { commemorates: line, depicts: { via: 'depicts', subjects: [NEPTUNE] }, dropped: [], checked: true }, gate);
+      expect(Object.keys(await placeSubjectLines(client, LINCOLN_MEMORIAL))).toEqual(['commemorates']);
+    });
+  });
+
+  it('leaves a line a curator confirmed since it was written, and one they refused off the place (#3365)', async () => {
+    const off = { commemorates: null, depicts: null, dropped: [LINCOLN.item] };
+    const settled = (client: PoolClient) => settledLines(MONUMENTS, ['Q9631001', 'Q9632001'], client);
+    await inTransaction(async (client, lock) => {
+      await offered(client);
+      const place = await lock(LINCOLN_MEMORIAL);
+      await writeSubjectLines(client, place, { commemorates: { value: line, sourceId: MONUMENTS } });
+      expect((await settled(client)).size).toBe(0);
+      // Answered before the line was last written: about another line.
+      await answered(client, 'published', line, '1 day');
+      expect((await settled(client)).size).toBe(0);
+      await client.query('DELETE FROM experience_held_decisions WHERE experience_id = $1', [LINCOLN_MEMORIAL]);
+      await answered(client, 'published', line);
+      expect([...await settled(client)]).toEqual(['Q9631001']);
+      const decision = await writeSubjects(client, place, off, { ...checked, sourceId: MONUMENTS });
+      expect([decision.write, decision.held.length]).toEqual([{}, 1]);
+    });
+    await inTransaction(async (client, lock) => {
+      await answered(client, 'refused', { via: 'named-after', subjects: [LINCOLN] }, '1 day');
+      const decision = await writeSubjects(client, await lock(LINCOLN_MEMORIAL), { commemorates: line, depicts: null, dropped: [], checked: true }, { ...checked, sourceId: MONUMENTS });
+      expect([decision.write, decision.held.length]).toEqual([{}, 1]);
+    });
+    await inTransaction(async (client, lock) => {
+      await offered(client);
+      await writeSubjectLines(client, await lock(LINCOLN_MEMORIAL), { commemorates: { value: { via: 'curator', subjects: [] }, sourceId: CURATOR_SOURCE_ID } });
+      await client.query(`UPDATE experiences SET curated_fields = ARRAY['subjects.commemorates'] WHERE id = $1`, [LINCOLN_MEMORIAL]);
+      expect([...await settled(client)]).toEqual(['Q9631001']);
+    });
+  });
+
+  it('keeps a model\'s answer about a line once per set of subjects, the newest revision of the article\'s (#3365)', async () => {
+    const title = 'Spec 3365 Marx-Engels-Forum';
+    const key = { wiki: 'enwiki', title, items: ['Q9061', 'Q34787'], model: 'spec-model' };
+    const answers = (verdict: 'fits' | 'silent') => ['Q9061', 'Q34787'].map((item) => ({ item, verdict, subject: '', evidence: '' }));
+    try {
+      await lineAnswerStore.keep(key, { revid: 1, answers: answers('silent') });
+      await lineAnswerStore.keep({ ...key, items: ['Q34787', 'Q9061'] }, { revid: 2 ** 40, answers: answers('fits') });
+      await lineAnswerStore.keep({ ...key, items: ['Q9061'] }, { revid: 1, answers: answers('fits').slice(0, 1) });
+      const kept = await lineAnswerStore.kept('enwiki', [title]);
+      expect(kept.size).toBe(2);
+      expect(kept.get(lineKey(key))).toEqual({ revid: 2 ** 40, answers: answers('fits') });
+      expect((await lineAnswerStore.kept('dewiki', [title])).size).toBe(0);
+    } finally {
+      await pool.query('DELETE FROM workbench.subject_line_checks WHERE title = $1', [title]);
+    }
   });
 
   it('refuses either line as a key of the place\'s metadata', async () => {

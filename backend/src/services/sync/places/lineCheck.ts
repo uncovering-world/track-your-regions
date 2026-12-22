@@ -33,7 +33,8 @@
  * an earlier revision stands in for a call that failed. Once the AI spending
  * limit refuses a call, or a provider no longer serves a model, no more calls
  * are made in the run, the lead step's included (`LeadDedicationReader`), and
- * only kept answers are read.
+ * only kept answers are read. The check stops so too once it has asked
+ * `LINE_CALLS_PER_RUN` questions, and the next run asks about the rest.
  */
 
 import { sanitizePromptData, sanitizePromptText } from '../../ai/openaiShared.js';
@@ -56,6 +57,14 @@ const MOST_TEXT = 12_000;
 
 /** How many lines are asked about at once, each of both models together. */
 const CONCURRENT_LINES = 4;
+
+/**
+ * The most questions the check asks its two models in one run, together: about
+ * 45 cents, at the 27 cents the 1,212 questions of the measured lines cost.
+ * It holds whether or not an admin set an AI spending limit. A first pass of
+ * Monuments & memorials asks about 1,300, a later one a few.
+ */
+export const LINE_CALLS_PER_RUN = 2_000;
 
 /** What a model may say of one subject of a line. */
 export const LINE_VERDICTS = ['fits', 'narrower', 'says_nothing', 'not_this', 'silent'] as const;
@@ -194,19 +203,25 @@ export interface LineCheck {
   settled: ReadonlySet<string>;
   /** The subjects the check dropped, by place: no value of its line at any step. */
   dropped: Map<string, Set<string>>;
-  /** The places whose line both models answered about. */
+  /** The places whose line, as last read, both models answered about. */
   checked: Set<string>;
   /** The places whose line the check could not read this time. */
   unread: Set<string>;
+  /** The questions asked so far, held to `LINE_CALLS_PER_RUN`. */
+  calls: number;
+  /** The run had asked its most, and left a line it would have asked about. */
+  spent?: true;
 }
 
 /** A run's check before its first line. */
 export const lineCheck = (reader: LeadDedicationReader, store: LineAnswerStore, settled: ReadonlySet<string>): LineCheck =>
-  ({ reader, store, settled, dropped: new Map(), checked: new Set(), unread: new Set() });
+  ({ reader, store, settled, dropped: new Map(), checked: new Set(), unread: new Set(), calls: 0 });
 
 /** What the check came to, for the run's closing line. */
-export const lineCheckTally = ({ checked, dropped, unread, reader }: LineCheck): LineCheckTally =>
-  ({ checked: checked.size, dropped: dropped.size, unread: unread.size, ...(reader.refused ? { limited: reader.refused.period } : {}) });
+export const lineCheckTally = ({ checked, dropped, unread, reader, spent }: LineCheck): LineCheckTally => ({
+  checked: checked.size, dropped: dropped.size, unread: unread.size,
+  ...(reader.refused ? { limited: reader.refused.period } : {}), ...(spent ? { spent } : {}),
+});
 
 /** One place's line to check, with the article it is checked against. */
 export interface LineToCheck {
@@ -252,6 +267,11 @@ async function answerOf(asked: Asked, model: DedicationModel, kept: ReadonlyMap<
   if (known?.revid === asked.revid) return known.answers;
   // Said once where it stopped (`checkLines`), not once a line.
   if (reader.refused || reader.unavailable) return known?.answers ?? null;
+  if (check.calls >= LINE_CALLS_PER_RUN) {
+    check.spent = true;
+    return known?.answers ?? null;
+  }
+  check.calls++;
   let answer: unknown;
   try {
     answer = await model.ask(lineQuestion(asked.name, asked.subjects, asked.text));
@@ -302,8 +322,9 @@ function noted(qid: string, outcome: LineOutcome, check: LineCheck): void {
 
 /**
  * What the check says of each line, by place, against the leads of its
- * articles on one edition: a line it does not ask about has no entry and is
- * taken as read. `picked`: the lines are the lead step's own picks, which one
+ * articles on one edition: a line it does not ask about has no entry, is
+ * taken as read and does not count as checked, whatever was said of an earlier
+ * line of its place. `picked`: the lines are the lead step's own picks, which one
  * refusal drops. What it drops and leaves unread is added to `check`.
  */
 export async function checkLines(
@@ -311,6 +332,7 @@ export async function checkLines(
 ): Promise<Map<string, LineOutcome>> {
   const out = new Map<string, LineOutcome>();
   const file = (qid: string, outcome: LineOutcome) => { out.set(qid, outcome); noted(qid, outcome, check); };
+  for (const { qid } of lines) check.checked.delete(qid);
   const wanted = lines.filter((line) => isAsked(line, check));
   if (!wanted.length) return out;
   const titles = [...new Set(wanted.map((line) => line.title))];

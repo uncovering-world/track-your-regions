@@ -33,8 +33,9 @@ import {
   type LeadAnswerStore, type LeadDedicationReader, type LeadWikidata,
 } from './leadDedication.js';
 import type { OwnArticle } from './ownLanguage.js';
+import type { LineCheck } from './lineCheck.js';
+import { checkWith, lineAnswer, linesAsked, plainLeadsOf, type Verdicts } from '../../../testSupport/lineChecks.js';
 import type { Lead } from './warNarrowing.js';
-import { plainLeadsOf } from '../../../testSupport/lineChecks.js';
 
 const SHAHEED_MINAR = 'Q2425991';
 const LANGUAGE_MOVEMENT = 'Q1975418';
@@ -514,6 +515,63 @@ describe('a lead the two models read differently (#2692)', () => {
   it('writes no line where the models read a lead never read before differently', async () => {
     const split = [model('claude-haiku-5-5', { 'Shaheed Minar': 'Bengali language movement' }), model('gpt-5-mini', {})];
     expect(await gateAfter({ models: split, store: memoryStore() }, {}, open)).toEqual(nothing);
+  });
+});
+
+describe('the check of a lead\'s pick (#3365, ADR-0295 decision 3)', () => {
+  // The Democracy Monument, were its English lead to link the man who had it built, under an id of the test's.
+  const PHIBUN = 'Q900000004';
+  const democracy = { qid: DEMOCRACY_MONUMENT, articleUrl: article('Democracy_Monument'), label: 'Democracy Monument' };
+  const leads: Record<string, Lead> = {
+    'Democracy Monument': { wikitext: 'The Democracy Monument was commissioned by [[Plaek Phibunsongkhram]].', revid: 11 },
+    [`th:${DEMOCRACY_OWN.title}`]: { wikitext: DEMOCRACY_LEAD, revid: 31 },
+  };
+  /** A model that names a lead's one link, and checks a line by these verdicts. */
+  const checking = (id: string, verdicts: Verdicts): DedicationModel => ({
+    model: id,
+    ask: vi.fn(async ({ user, schema }) => lineAnswer(user, verdicts) ?? {
+      stated: true, link: (schema as { properties: { link: { enum: string[] } } }).properties.link.enum[0], subject_text: '', year: '', evidence: '',
+    }),
+    logUsage: vi.fn(async () => undefined),
+  });
+  const known = { kinds: new Map([[PHIBUN, { ...NOT, label: 'Plaek Phibunsongkhram', human: true }]]), articles: new Map<string, string>() };
+
+  async function pick(check: LineCheck, door = wiki(leads)) {
+    const readings = new Map<string, PlaceReading>();
+    vi.mocked(door.articleItems).mockImplementation(async (titles) => new Map(titles.map((t) => [t, { item: ITEMS[t] ?? PHIBUN, redirected: false }])));
+    const data = wikidata({ [DEMOCRACY_MONUMENT]: DEMOCRACY_OWN });
+    const unread = await readLeadDedications([democracy], readings, known, door, data, { ...check.reader, store: memoryStore() }, check);
+    return { line: readings.get(DEMOCRACY_MONUMENT)?.commemorates, unread, data };
+  }
+
+  it('goes on to the lead in the country\'s language where one model takes the English pick back, and checks that one against its own lead', async () => {
+    const models = [checking('claude', { 'Plaek Phibunsongkhram': 'not_this' }), checking('gpt', {})];
+    const { line, unread } = await pick(checkWith(models));
+    expect(line).toMatchObject({ via: 'lead', subjects: [{ item: SIAMESE_REVOLUTION }] });
+    expect(unread.size).toBe(0);
+    expect(linesAsked(models[0])).toEqual([['Plaek Phibunsongkhram'], ['Siamese revolution of 1932']]);
+    expect(vi.mocked(models[0].ask).mock.calls.at(-1)?.[0].user).toContain('อนุสาวรีย์ประชาธิปไตย สร้างขึ้นเพื่อระลึกถึง');
+  });
+
+  it('writes no pick the check refuses, and names nobody where no other lead does', async () => {
+    const refusing = { 'Plaek Phibunsongkhram': 'not_this', 'Siamese revolution of 1932': 'says_nothing' } as const;
+    const { line, unread } = await pick(checkWith([checking('claude', {}), checking('gpt', refusing)]));
+    expect([line, unread.size]).toEqual([undefined, 0]);
+  });
+
+  it('writes no pick an earlier step\'s check dropped, and asks nothing about it', async () => {
+    const models = [checking('claude', {}), checking('gpt', {})];
+    const check = checkWith(models);
+    check.dropped.set(DEMOCRACY_MONUMENT, new Set([PHIBUN]));
+    expect((await pick(check)).line).toMatchObject({ subjects: [{ item: SIAMESE_REVOLUTION }] });
+    expect(linesAsked(models[0])).toEqual([['Siamese revolution of 1932']]);
+  });
+
+  it('leaves the place unread where the pick could not be checked, and reads no other lead for it', async () => {
+    const door = { ...wiki(leads), plainLeads: plainLeadsOf({}, ['Democracy Monument']) };
+    const { line, unread, data } = await pick(checkWith([checking('claude', {}), checking('gpt', {})]), door);
+    expect([line, [...unread]]).toEqual([undefined, [DEMOCRACY_MONUMENT]]);
+    expect(data.ownArticles).not.toHaveBeenCalled();
   });
 });
 
