@@ -6318,6 +6318,20 @@ membership the row is shown under while that membership admits the place (`known
 absent everywhere else. A marker a curator let back in holds no evidence, so it shows no badge until a
 run admits it again.
 
+**A curator's correction** (ADR-0279 decision 6). On a marker the curation dialog asks, for each person
+under *Commemorates*, what they did there: a box per act, one for *Near the marker, not at it*, and the
+line visitors will read (`LifeMarkerFields`). The acts travel on the list (`commemorates[].acts` and
+`near` of `PATCH /api/experiences/:id/edit`), so correcting one makes the list the curator's: it is
+claimed, a later run writes none of its own acts over it, and the curator is asked again only where the
+marker comes to name other people. A person the curator adds there starts with no act, "A place in the
+life of …". The inscription is a field beside them (`inscription`, up to 2,000 characters), claimed as
+`metadata.inscription`. OpenStreetMap keeps 255 characters of a tag, so Hans Christian Andersen's in
+Vienna stops inside his name; the dialog says so, and the curator types the rest from a photo.
+The map's text they replaced counts as turned down (`refuseReplacedInscription`), so the next run does
+not ask about it, and a mapper's later change does. A text a curator typed is served as such
+(`inscription_typed`) and shown as it stands: a slash in it is a slash, and it is never taken for cut. One off the map ends with an ellipsis at exactly 255 characters. The history words
+the correction as the card does: "Giacomo Leopardi lived here" → "Giacomo Leopardi died here".
+
 **Leaving.** A marker gone from the map, or whose person left the lists, leaves by the ordinary
 admission sweep. A curator refuses a marker as any place, and the refusal stands on later runs. The
 run asks no curator about its places: they are not gated, and the question about places with nothing
@@ -8758,7 +8772,8 @@ keys of its metadata, which a `CHECK` refuses them as. `experience_subject_lines
 the item, the label, the English article, the role (below), the source whose run read it (or the
 curator's, 11), and where it was read (`read_from`, `SUBJECT_READ_FROM`). A subject read from a marker's
 map tag also holds what they did there: `acts`, a list of `LIFE_ACTS`, and `near`, both null until a run
-reads them and on every other subject:
+reads them. A curator's *Commemorates* list holds them where the curator says them, and every other
+subject holds null:
 
 | `read_from` | What was read | Example |
 |---|---|---|
@@ -8786,8 +8801,8 @@ memorial church keeps it under Places of worship. The object read serves the lin
 `ExperienceDetail.commemorates` and `ExperienceDetail.depicts`, `[{ qid, label, article_url, role }]`,
 empty where the place holds none (`placeSubjectLines` in `experienceQueryController.ts`), and
 `CommemoratesLine` draws them as "Commemorates: …" and "Depicts: …". On a line `via` `map-subject` each
-subject also carries `acts` and `near`, an empty list where none is read, and `MarkedLives` draws it as
-a line of its own (§ Famous people's markers).
+subject also carries `acts` and `near`, an empty list where none is read, as does a subject of a curator's
+list that holds them, and `MarkedLives` draws it as a line of its own (§ Famous people's markers).
 
 **The run's step** (`services/sync/subjectWrites.ts`). Only Public art's, Monuments & memorials' and
 Famous people's markers' runs read the lines (`SUBJECT_LINE_SOURCE_IDS`), and they send them beside the record, not in its
