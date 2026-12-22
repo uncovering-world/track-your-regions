@@ -26,7 +26,12 @@ import { writeSiteOutlines } from './siteOutlines.js';
  * own small piece. Chaco Culture's site relation, whose closed member ways
  * draw Kin Bineola alone, two great houses together, a ring around a house
  * the site's own area outlines, a ring around a pueblo far larger than the
- * area its item draws, and a ring 8,940 km away. Fixture numbers, items and
+ * area its item draws, and a ring 8,940 km away. Areas carrying the site's
+ * number and a part's own item (ADR-0286): Binarowa's church 907 m from the
+ * list's point, the rice terraces of Bangaan and Mayoyao, Bangaan's list point
+ * lying on Mayoyao's, Avdat's ruins inside its national park, the Lutherhaus
+ * beside the Augusteum, and Masoala's park, whose item its six parcels share.
+ * Fixture numbers, items and
  * coordinates near the real ones; everything is deleted before and after,
  * the dependants cascade.
  */
@@ -69,10 +74,25 @@ const POND = 96583;
 const ZISA = 96584;
 const ROTUNDA = 96585;
 const ARCH = 96586;
+const WOODEN = 96590;
+const BINAROWA = 96591;
+const LIPNICA = 96592;
+const TERRACES = 96600;
+const BANGAAN = 96601;
+const MAYOYAO = 96602;
+const NEGEV = 96610;
+const AVDAT = 96611;
+const CARAVANSERAI = 96612;
+const WITTENBERG = 96620;
+const LUTHER_HALL = 96621;
+const RAINFORESTS = 96630;
+const MASOALA_ONE = 96631;
+const MASOALA_TWO = 96632;
 const PLACES = [BERLIN, WEISSE, BRITZ, SIEMENS, TRIER, CATHEDRAL, LIEBFRAU, THESSALONIKI, CHALKEON, NEIGHBOUR,
   POMPEII_SITE, POMPEII, VILLA, GONDWANA, DORRIGO, FAR_PARK, WERRIKIMBE, WUYI, WUYI_ONE, WUYI_TWO, CHAPEL, TOWER,
   TIE_SITE, TIE_NEAR, TIE_FAR, CHACO, KIN_BINEOLA, PUEBLO_ALTO, NEW_ALTO, RINCONADA, KIN_NIZHONI, SUZHOU, GARDEN,
-  FAR_GARDEN, POND, ZISA, ROTUNDA, ARCH];
+  FAR_GARDEN, POND, ZISA, ROTUNDA, ARCH, WOODEN, BINAROWA, LIPNICA, TERRACES, BANGAAN, MAYOYAO, NEGEV, AVDAT,
+  CARAVANSERAI, WITTENBERG, LUTHER_HALL, RAINFORESTS, MASOALA_ONE, MASOALA_TWO];
 const AT = new Date('2026-12-05T00:00:00Z');
 
 async function clear(): Promise<void> {
@@ -704,5 +724,171 @@ describe('a small part stands on its own outline within 500 m of its point (ADR-
     await readPartOutlines(AT);
     expect(await standsOn(GARDEN, 96500081)).toBe(false);
     expect((await pointsHeld()).map(row => row.part_id)).not.toContain(FAR_GARDEN);
+  });
+});
+
+describe("an area carrying the site's number and the part's own item is the part's at any distance (ADR-0286)", () => {
+  const north = (lat: number, metres: number) => lat + metres / 111_320;
+  /** Whether the outline the part holds of its own names it by two ids, as `part_stands_at()` reads it. */
+  const named = async (id: number) => (await pool.query<{ named: boolean | null }>(
+    'SELECT named FROM part_own_outline($1)', [id],
+  )).rows[0]?.named;
+  const standsAt = async (id: number, lon: number, lat: number) => (await pool.query<{ there: boolean }>(
+    `SELECT ST_Equals(pin, ${at(lon, lat)}) AS there FROM experiences WHERE id = $1`, [id],
+  )).rows[0]?.there;
+  /** The area of the outline the part's own record holds, in hectares. */
+  const hectares = async (id: number) => (await pool.query<{ ha: number }>(
+    `SELECT ST_Area(geom::geography) / 1e4 AS ha FROM record_geometries WHERE experience_id = $1 AND role = 'outline'`, [id],
+  )).rows[0]?.ha;
+
+  describe('Wooden Churches of Southern Little Poland', () => {
+    beforeEach(async () => {
+      await site(WOODEN, 21.0, 49.75, 10);
+      await part(BINAROWA, WOODEN, '96590-001', 21.233, 49.75, 'Q96591');
+      await object('W', 96500101, { 'ref:whc': '96590', wikidata: 'Q96591', building: 'church' }, square(21.233, north(49.75, 920), 13));
+      await part(LIPNICA, WOODEN, '96590-005', 20.517, 49.667, 'Q96592');
+    });
+
+    it("stands Binarowa's church on the way carrying both, 907 m from the list's point, and asks nobody", async () => {
+      await readPartOutlines(AT);
+      expect(await outlineOf(BINAROWA)).toEqual({
+        experience_id: BINAROWA, object_refs: ['way/96500101'], tag_read: 'ref:whc=96590 wikidata=Q96591',
+      });
+      expect(await named(BINAROWA)).toBe(true);
+      expect(await standsOn(BINAROWA, 96500101)).toBe(true);
+      const asked = await pool.query(`SELECT 1 FROM (${PART_POINTS_HELD_SQL}) h WHERE part_id = $1`, [BINAROWA]);
+      expect(asked.rows).toEqual([]);
+    });
+
+    it("stands Lipnica Murowana's church on its way 21 km off, tagged with the site's number as extended", async () => {
+      await object('W', 96500102, { 'ref:whc': '96590rev', wikidata: 'Q96592', building: 'church' }, square(20.53, 49.86, 10));
+      await readPartOutlines(AT);
+      expect((await outlineOf(LIPNICA))?.tag_read).toBe('ref:whc=96590rev wikidata=Q96592');
+      expect(await standsOn(LIPNICA, 96500102)).toBe(true);
+    });
+
+    it("gives a part no far area tagged with the site's number and another object's item", async () => {
+      await object('W', 96500102, { 'ref:whc': '96590', wikidata: 'Q96599', building: 'church' }, square(20.53, 49.86, 10));
+      await readPartOutlines(AT);
+      expect(await outlineOf(LIPNICA)).toBeUndefined();
+      expect(await standsAt(LIPNICA, 20.517, 49.667)).toBe(true);
+    });
+
+    it("reads no outline of the site's number alone as one two ids name", async () => {
+      await readPartOutlines(AT);
+      expect((await outlineOf(WEISSE))?.tag_read).toBe('ref:whc=96500');
+      expect(await named(WEISSE)).toBe(false);
+    });
+
+    it("goes back to the list's point once the way loses the item", async () => {
+      await readPartOutlines(AT);
+      await pool.query("UPDATE osm_objects SET tags = tags - 'wikidata', wikidata = NULL WHERE osm_id = 96500101");
+      await readPartOutlines(AT);
+      expect(await outlineOf(BINAROWA)).toBeUndefined();
+      expect(await standsAt(BINAROWA, 21.233, 49.75)).toBe(true);
+    });
+  });
+
+  describe('Rice Terraces of the Philippine Cordilleras', () => {
+    beforeEach(async () => {
+      await site(TERRACES, 121.13, 16.93, 1000);
+      // Bangaan's list point lies on Mayoyao's terraces, and Mayoyao's 25 km from them.
+      await part(BANGAAN, TERRACES, '96600-002', 121.222, 16.964, 'Q96601');
+      await part(MAYOYAO, TERRACES, '96600-003', 121.061, 16.770, 'Q96602');
+      await object('R', 96500111, { type: 'multipolygon', 'ref:whc': '96600', wikidata: 'Q96601' },
+        `MULTIPOLYGON((${ring(121.122, 16.911, 300)}))`);
+      await object('R', 96500112, { type: 'multipolygon', 'ref:whc': '96600', wikidata: 'Q96602' },
+        `MULTIPOLYGON((${ring(121.224, 16.965, 800)}))`);
+    });
+
+    it("draws each on its own terraces in one build, though one's list point lies on the other's", async () => {
+      await readPartOutlines(AT);
+      expect((await outlineOf(BANGAAN))?.object_refs).toEqual(['relation/96500111']);
+      expect((await outlineOf(MAYOYAO))?.object_refs).toEqual(['relation/96500112']);
+      expect(await standsOn(BANGAAN, 96500111)).toBe(true);
+      expect(await standsOn(MAYOYAO, 96500112)).toBe(true);
+    });
+
+    it("holds Mayoyao's terraces for a person while Bangaan's pin stays on them, however far from Mayoyao's", async () => {
+      await pool.query('DELETE FROM osm_objects WHERE osm_id = 96500111');
+      await readPartOutlines(AT);
+      expect((await outlineOf(MAYOYAO))).toBeUndefined();
+      expect(await standsAt(MAYOYAO, 121.061, 16.770)).toBe(true);
+      expect((await held()).filter(row => row.part_id === MAYOYAO)).toEqual([
+        { part_id: MAYOYAO, ref: 'relation/96500112', why: 'several' },
+      ]);
+    });
+  });
+
+  describe("the areas of the part's item beside it", () => {
+    beforeEach(async () => {
+      await site(NEGEV, 34.8, 30.9, 655);
+      await part(AVDAT, NEGEV, '96610-001', 35.009, 30.574, 'Q96611');
+      // The ruins, 21 ha, inside the national park, 400 ha, which carries the item alone.
+      await object('W', 96500121, { 'ref:whc': '96610', wikidata: 'Q96611', historic: 'archaeological_site' }, square(34.774, 30.794, 230));
+      await object('R', 96500122, { type: 'boundary', boundary: 'protected_area', wikidata: 'Q96611' },
+        `MULTIPOLYGON((${ring(34.774, 30.794, 1000)}))`);
+      // Another area of the item, 5 km from the ruins.
+      await object('W', 96500123, { wikidata: 'Q96611', tourism: 'information' }, square(34.774, north(30.794, 5000), 20));
+    });
+
+    it("keeps Avdat its whole national park, and no area of its item 5 km from the ruins", async () => {
+      await readPartOutlines(AT);
+      expect(await outlineOf(AVDAT)).toEqual({
+        experience_id: AVDAT, object_refs: ['relation/96500122', 'way/96500121'], tag_read: 'ref:whc=96610 wikidata=Q96611',
+      });
+      expect(await hectares(AVDAT)).toBeGreaterThan(390);
+      expect(await standsOn(AVDAT, 96500122)).toBe(true);
+    });
+
+    it("joins no area of the item that holds another part's pin", async () => {
+      await part(CARAVANSERAI, NEGEV, '96610-002', 34.774, north(30.794, 900));
+      await readPartOutlines(AT);
+      expect((await outlineOf(AVDAT))?.object_refs).toEqual(['way/96500121']);
+      expect(await hectares(AVDAT)).toBeLessThan(22);
+    });
+
+    it("keeps the Augusteum with the Lutherhaus, 36 m across the yard", async () => {
+      await site(WITTENBERG, 12.6, 51.87, 1);
+      await part(LUTHER_HALL, WITTENBERG, '96620-003', 12.653, 51.865, 'Q96621');
+      await object('W', 96500131, { 'ref:whc': '96620', wikidata: 'Q96621', building: 'yes' }, square(12.653, north(51.865, 75), 14));
+      await object('W', 96500132, { wikidata: 'Q96621', building: 'yes' }, square(12.653, north(51.865, 75 + 14 + 36 + 16), 16));
+      await readPartOutlines(AT);
+      expect((await outlineOf(LUTHER_HALL))?.object_refs).toEqual(['way/96500131', 'way/96500132']);
+    });
+
+    it('joins no area of an item the part shares with another, however near', async () => {
+      await object('W', 96500125, { wikidata: 'Q96619', building: 'yes' }, square(34.774, north(30.794, 290), 10));
+      await pool.query(`UPDATE source_records SET wikidata_items = '{Q96611,Q96619}' WHERE experience_id = $1`, [AVDAT]);
+      await part(CARAVANSERAI, NEGEV, '96610-002', 34.9, 30.6, 'Q96619');
+      await readPartOutlines(AT);
+      expect((await outlineOf(AVDAT))?.object_refs).toEqual(['relation/96500122', 'way/96500121']);
+    });
+
+    it("joins nothing to an area of both ids that holds another part's pin", async () => {
+      // The gate house, 50 m beyond the ruins' edge; the park, which holds the pin too, aside.
+      await pool.query('DELETE FROM osm_objects WHERE osm_id = 96500122');
+      await object('W', 96500124, { wikidata: 'Q96611', building: 'gatehouse' }, square(34.774, north(30.794, 290), 10));
+      await part(CARAVANSERAI, NEGEV, '96610-002', 34.774, 30.794);
+      await readPartOutlines(AT);
+      expect(await outlineOf(AVDAT)).toBeUndefined();
+      expect(await standsAt(AVDAT, 35.009, 30.574)).toBe(true);
+    });
+  });
+
+  it("names neither of two parts carrying one item: Masoala's park is no single parcel's", async () => {
+    await site(RAINFORESTS, 50.0, -15.5, 480_000);
+    await part(MASOALA_ONE, RAINFORESTS, '96630-002', 50.0, -15.5, 'Q96630');
+    await part(MASOALA_TWO, RAINFORESTS, '96630-003', 50.2, -15.5, 'Q96630');
+    await object('R', 96500141, { type: 'boundary', boundary: 'national_park', 'ref:whc': '96630', wikidata: 'Q96630' },
+      `MULTIPOLYGON((${ring(50.1, -15.4, 2000)}))`);
+    await readPartOutlines(AT);
+    expect(await outlineOf(MASOALA_ONE)).toBeUndefined();
+    expect(await outlineOf(MASOALA_TWO)).toBeUndefined();
+    expect(await standsAt(MASOALA_ONE, 50.0, -15.5)).toBe(true);
+    expect((await held()).filter(row => row.ref === 'relation/96500141')).toEqual([
+      { part_id: MASOALA_ONE, ref: 'relation/96500141', why: 'far' },
+      { part_id: MASOALA_TWO, ref: 'relation/96500141', why: 'far' },
+    ]);
   });
 });

@@ -305,10 +305,11 @@ LANGUAGE sql STABLE AS $$
 $$;
 
 -- Class (b): the outline a part of a serial site holds of its own (ADR-0242 decision 2), read on its
--- record in its whole, the objects it was read from, and whether those name the part by both its
--- component's reference and its own Wikidata item (tier 1, named). A named outline comes first, then
--- the first whole's, where the part is a part of two. NULL where none is held, or where the one held is
--- a curator's kept outline the layer no longer reads (missing_since): it names the part no longer.
+-- record in its whole, the objects it was read from, and whether those name the part by two ids, its
+-- component's reference or its site's number and its own Wikidata item (tier 1, named; ADR-0286). A
+-- named outline comes first, then the first whole's, where the part is a part of two. NULL where none
+-- is held, or where the one held is a curator's kept outline the layer no longer reads (missing_since):
+-- it names the part no longer.
 -- PL/pgSQL, so record_geometries, made further down this file, is read at call time.
 CREATE OR REPLACE FUNCTION part_own_outline(place integer, OUT outline geometry, OUT named boolean,
                                             OUT objects text[])
@@ -334,9 +335,9 @@ $$;
 -- both ids, at any distance, or where it lies within 500 m of one of those points: Nereditsa's church
 -- stands on its walls, 985 m from the list's point and 17 m from its Places of worship record's. Past
 -- that only one id names the object, and the part stays here: far, a question for a person (the
--- check part-outline-held), with both points and the distance between them (metres). Binarowa's
--- church, which OpenStreetMap tags with the site's number and its item, lies 907 m from the list's
--- point and 592 m from its item's. A curator's coordinate is asked before this, by each writer.
+-- check part-outline-held), with both points and the distance between them (metres). Susan-ri Tomb,
+-- which OpenStreetMap tags with its component's reference alone, lies 981 m from the list's point.
+-- A curator's coordinate is asked before this, by each writer.
 CREATE OR REPLACE FUNCTION part_stands_at(place integer, here geometry, seen geometry,
                                           OUT point geometry, OUT stands boolean, OUT far boolean,
                                           OUT on_outline geometry, OUT metres double precision,
@@ -378,8 +379,8 @@ SET check_function_bodies = off;
 -- offers, the point the site's list gives its line, on its record in the whole (source 10, ADR-0198,
 -- ADR-0242). Either point is stood by part_stands_at(), as each writer of a part's coordinate asks it
 -- (ADR-0244 decision 1), but for one whose source a curator chose, which stays (ADR-0287 decision 3): a place with no outline of its own stands at the point given; a part with one
--- stands on the object naming it by its component's reference and its item, at any distance, or on an
--- outline of its own within 500 m, a point given on it staying where it is. Suyab, whose Archaeology
+-- stands on the object naming it by its component's reference or its site's number and its item too, at
+-- any distance, or on an outline of its own within 500 m, a point given on it staying where it is. Suyab, whose Archaeology
 -- record states a point 5 km from its ruins, stands on them where the list does and stays an area;
 -- Weiße Stadt stands at its list point again if OpenStreetMap stops drawing it; Khor Rori, whose list
 -- point lies 106 km from its walls, stands on them.
@@ -807,7 +808,8 @@ CREATE TABLE IF NOT EXISTS record_geometries (
     -- The tag that made the object count, 'historic=archaeological_site'; NULL where the source read
     -- the object by its item or its number alone. On a part's record in its serial site, the tags it
     -- was taken by (ADR-0242): 'ref:whc=456-007 wikidata=Q1650229' where the object carries both the
-    -- component's reference and its item, which moves the part's point onto it.
+    -- component's reference and its item, or 'ref:whc=1053 wikidata=Q11747061' the site's number and the
+    -- item (ADR-0286), which moves the part's point onto it.
     tag_read      varchar(100),
     -- The door OpenStreetMap answered through (ADR-0134): 'local' (the layer), 'qlever', 'overpass'.
     door          varchar(8) NOT NULL CONSTRAINT record_geometries_door_check CHECK (door IN ('local', 'qlever', 'overpass')),

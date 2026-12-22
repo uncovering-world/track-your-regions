@@ -34,8 +34,8 @@
  *    and of each part of a serial site, which holds none of its own
  *    (`services/sync/osm/partOutlines.ts`, ADR-0242), among them the areas
  *    it kept whole for a part's item (`parts`), moves a part onto the
- *    object that names it by its reference and its item, and places every
- *    place an outline decides;
+ *    object that names it by two ids, and places every place an outline
+ *    decides;
  * 8. reads the address of each marker of a listed person from the houses and
  *    streets around it, cut beside the street lines (`layerMarkers.ts`, ADR-0309).
  *

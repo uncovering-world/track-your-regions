@@ -336,7 +336,7 @@ function whyHeld(row: AssertionRow): string {
  * pin until OpenStreetMap is mended or the part's own area arrives. With them,
  * a part whose own outline, named by one of its ids, lies over 500 m from its
  * point, too far to stand it there unasked (`PART_POINTS_HELD_SQL`, #2816),
- * with both points: Binarowa's church, 907 m from the list's point. A number
+ * with both points: Susan-ri Tomb, 981 m from the list's point. A number
  * to watch; the card a curator answers it on is the review card's (#2181).
  */
 const partOutlineHeld: CatalogueAssertion = {

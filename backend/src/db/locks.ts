@@ -132,7 +132,7 @@
  *   it and never be half of a cycle, since nothing waits for a place that did
  *   not exist. The site's run (`writeExperienceLocations`) is the longest such
  *   transaction, and after its point writes it names each part for its point,
- *   writing the parts' `experiences` rows (`followTheirPoints`); a curator
+ *   writing the parts' `experiences` rows (`followTheirRecords`); a curator
  *   holding a part and writing its point asks for the site's key. So the run
  *   takes its parts' locks, in the order above, and then in one ordered pass the
  *   keys of the site, its parts and every whole above any of them, before its

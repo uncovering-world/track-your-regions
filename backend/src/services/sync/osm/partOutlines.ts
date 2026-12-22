@@ -15,6 +15,13 @@
  *    point is what is wrong then: Thessaloniki's Panagia Chalkeon stands 1.5 km
  *    from the point the list gives it, on way 50445383. The part's point moves
  *    onto the object (`followTheirRecords`, `db/partFieldsWriter.ts`).
+ *    So does an area tagged with the site's number that carries the part's own
+ *    item (ADR-0286): St Leonard's in Lipnica Murowana is way 228793723,
+ *    21.6 km from the list's point. An item two parts of the site carry names
+ *    neither. Joined with such an area are the areas carrying the same item
+ *    within `PART_PIECE_REACH_M` of it: Avdat's ruins carry both ids and lie
+ *    in the national park that carries the item, and the Augusteum stands
+ *    36 m from the Lutherhaus.
  * 2. **Its reference**, on an area within `PART_REACH_M` of the part's pin and
  *    nearer to it than to any other part: a mapper's numbering off by one
  *    names the neighbour, which stands nearer. Nor where an area carrying the
@@ -55,10 +62,11 @@
  * An area that holds another part's pin is never one part's at any tier, unless
  * that part stands on an outline of its own inside it, which is drawn above it:
  * Pompeii's area around the Villa dei Misteri, once the Villa holds its own.
- * Such an area, and an area tagged with one of the part's ids alone that lies
- * past the reach, is held for a person (`PART_OUTLINES_HELD_SQL`, the check
- * `part-outline-held`). An outline over three times the site's inscribed
- * property is no part's (`outline_over_the_property()`), as it is no site's.
+ * Such an area, at any distance where it names the part by two ids, and an
+ * area tagged with one of the part's ids alone that lies past the reach, is
+ * held for a person (`PART_OUTLINES_HELD_SQL`, the check `part-outline-held`).
+ * An outline over three times the site's inscribed property is no part's
+ * (`outline_over_the_property()`), as it is no site's.
  *
  * A part whose point lies off its own outline stands on it (`part_stands_at()`,
  * ADR-0244): at any distance on an object of tier 1, within
@@ -116,7 +124,9 @@ export const PART_UNDER_ITS_ITEM = 0.25;
  * nearest to must lie to be its own: within this, or within twice the
  * polygon's own radius, farther than which the pin stands for more than the
  * piece. Mount Wuyi's second part is no 1.6 ha piece 794 m off; a wooden
- * church is its own building 9 m from the list's point.
+ * church is its own building 9 m from the list's point. Tier 1 joins an area
+ * of the part's item to one the site's number and the item name within the
+ * same distance.
  */
 export const PART_PIECE_REACH_M = 100;
 
@@ -188,10 +198,11 @@ export function sitesOfPlacesSql(whole: string, n: number): string {
  * The statement's common part, over the layer in place, over every serial
  * site, or with `scope`, a condition on the site's record `m`, over some
  * (`sitesOfPlacesSql`). It yields `parts` (each part's record in its site, with the part's pin),
- * `judged` (each area tagged with a part's reference or carrying its item,
- * with what it holds of the other parts), `given` (each polygon of the
- * site's own areas, with the parts whose pins it holds and the parts within
- * the tie's reach by distance, of which only one within the reach may win it)
+ * `judged` (each area tagged with a part's reference, carrying its item, or
+ * carrying its item and the site's number, with what it holds of the other
+ * parts), `given` (each polygon of the site's own areas, with the parts whose
+ * pins it holds and the parts within the tie's reach by distance, of which only
+ * one within the reach may win it)
  * and `ringed` (each ring of the site's relation holding a part's pin, with
  * the parts whose pins it holds).
  */
@@ -223,7 +234,17 @@ function partAreasSql(scope: string): string {
     UNION ALL
     SELECT p.record_id, p.whole_id, p.part_id, p.pin, 'item', ${objectRefSql('o')}, o.geom, 'wikidata=' || o.wikidata
       FROM parts p JOIN osm_objects o ON o.wikidata = ANY (p.items)
-     WHERE ${isAreaSql('o')} AND NOT ${ADMINISTRATIVE_SQL}),
+     WHERE ${isAreaSql('o')} AND NOT ${ADMINISTRATIVE_SQL}
+    UNION ALL
+    -- The site's number and the part's own item on one area. An item two
+    -- parts of the site carry names neither of them.
+    SELECT p.record_id, p.whole_id, p.part_id, p.pin, 'number', ${objectRefSql('o')}, o.geom,
+           'ref:whc=' || (o.tags->>'ref:whc') || ' wikidata=' || o.wikidata
+      FROM sites s JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (s.whc, s.whc || 'rev')
+      JOIN parts p ON p.whole_id = s.whole_id AND o.wikidata = ANY (p.items)
+     WHERE ${isAreaSql('o')}
+       AND NOT EXISTS (SELECT 1 FROM parts twin
+                        WHERE twin.whole_id = p.whole_id AND twin.part_id <> p.part_id AND o.wikidata = ANY (twin.items))),
   judged AS MATERIALIZED (
     SELECT c.record_id, c.whole_id, c.by, c.ref, c.tag, c.geom,
            ST_Covers(c.geom, c.pin) AS holds,
@@ -287,7 +308,17 @@ function partTiersSql(scope: string): string {
   ${partAreasSql(scope)},
   candidates AS (
     SELECT j.record_id, 1 AS tier, j.ref, j.tag, j.geom FROM judged j
-     WHERE j.by = 'ref' AND j.tag LIKE '% wikidata=%' AND j.others = 0
+     WHERE j.tag LIKE '% wikidata=%' AND j.others = 0
+    UNION ALL
+    -- Joined with an area named by the site's number and the item: each area
+    -- beside it that carries the same item. Avdat's ruins carry both, and lie in
+    -- the national park that carries the item.
+    SELECT j.record_id, 1, j.ref, j.tag, j.geom FROM judged j
+     WHERE j.by = 'item' AND j.others = 0
+       AND EXISTS (SELECT 1 FROM judged named
+                    WHERE named.record_id = j.record_id AND named.by = 'number' AND named.others = 0
+                      AND named.ref <> j.ref AND named.tag LIKE '% ' || j.tag
+                      AND ST_DWithin(named.geom::geography, j.geom::geography, ${PART_PIECE_REACH_M}))
     UNION ALL
     SELECT j.record_id, 2, j.ref, j.tag, j.geom FROM judged j
      WHERE j.by = 'ref' AND j.near AND j.others = 0 AND NOT j.nearer
@@ -348,7 +379,8 @@ function partOutlinesSql(scope: string): string {
  * The areas held for a person, of the parts the layer gives no outline:
  * `(whole_id, part_id, ref, why)`, `why` being `several` for an area that holds
  * this part's pin, or lies within the reach of it, and holds another part's
- * too (Pompeii's area and the Villa dei Misteri; a ring of the site's relation
+ * too, or names this part by two ids and holds another's, however far
+ * (Pompeii's area and the Villa dei Misteri; a ring of the site's relation
  * around the Colline Saint-Nicaise and the Champagne cellars under it), and `far` for an area that
  * carries only one of the part's ids and lies past the reach (way 169651622,
  * by one of Cité de Rimbert's ids). The check `part-outline-held`
@@ -359,7 +391,7 @@ export const PART_OUTLINES_HELD_SQL = `
   held AS (
     SELECT j.record_id, j.ref, CASE WHEN j.others > 0 THEN 'several' ELSE 'far' END AS why
       FROM judged j
-     WHERE (j.others > 0 AND (j.holds OR j.near))
+     WHERE (j.others > 0 AND (j.holds OR j.near OR j.tag LIKE '% wikidata=%'))
         -- Far, by one of the two ids only: an object naming the part by both,
         -- refused for its size alone, is not held, whichever id this row read.
         OR (NOT j.near AND j.tag NOT LIKE '% wikidata=%'
@@ -380,8 +412,8 @@ export const PART_OUTLINES_HELD_SQL = `
  * off to stand them on it (`part_stands_at()`, #2816): an object named by one
  * of the part's ids over 500 m from the point the part stands at, as rows
  * `(whole_id, part_id, ref, why, metres, here, on_outline)`, `why` being `far`,
- * with both points. Binarowa's church, tagged with its site's number and its
- * item, lies 907 m from the list's point. A part a curator placed is the
+ * with both points. Susan-ri Tomb, tagged with its component's reference
+ * alone, lies 981 m from the list's point. A part a curator placed is the
  * curator's, as is one whose point's source a curator chose while that source
  * counts (`counted_views()`, as `shown_reading()` asks), and a part standing on its
  * outline holds no point to ask about.
@@ -436,11 +468,10 @@ function partsOffTheirLineSql(recordFilter: string): string {
 /**
  * Let the parts whose stand an outline decides follow it (`followTheirRecords`):
  * the parts `changed`, whose outline this build added, changed or removed, and
- * every part an object in the layer names by its reference and its item (a
- * curator's kept outline whose object is gone names it no longer), and every part
- * not where its line puts it, so a part a stopped build left behind is moved
- * by the next. Each site's parts under the site's lock, one site at a time, as
- * the site's run writes them. With `places`, only the parts of the sites of
+ * every part an object in the layer names by two ids (a curator's kept outline
+ * whose object is gone names it no longer), and every part not where its line
+ * puts it, so a part a stopped build left behind is moved by the next. Each
+ * site's parts under the site's lock, one site at a time, as the site's run writes them. With `places`, only the parts of the sites of
  * those places (`sitesOfPlacesSql`). Answers those parts, for placement.
  */
 export async function followPartOutlines(changed: readonly number[], places?: readonly number[]): Promise<number[]> {
