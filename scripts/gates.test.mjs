@@ -343,6 +343,16 @@ describe('what a change asks for', () => {
     const gates = applying(['backend/package-lock.json']);
     expect(gates).toContain('security:deps');
     expect(gates).toContain('lint:backend');
+    expect(applying(['cv-python/requirements.txt'])).toContain('security:py:deps');
+  });
+
+  it('asks the dependency audits for the settings and the scripts they read (ADR-0297)', () => {
+    for (const npmrc of ['.npmrc', 'frontend/.npmrc']) expect(applying([npmrc]), npmrc).toContain('security:deps');
+    expect(applying(['scripts/audit-npm.mjs'])).toContain('security:deps');
+    for (const script of ['scripts/audit-python.sh', 'scripts/lock-python.sh']) {
+      expect(applying([script]), script).toContain('security:py:deps');
+      expect(applying([script]), script).not.toContain('test:e2e:smoke');
+    }
   });
 
   it('reports a path that is an input to nothing, rather than dropping it', () => {
@@ -357,7 +367,7 @@ describe('what a change asks for', () => {
     expect(applying(['.madgerc'])).toEqual(['lint:circular']);
     expect(applying(['.markdownlint-cli2.jsonc'])).toEqual(['lint:md']);
     expect(applying(['.semgrepignore'])).toEqual(['security:scan', 'security:py:semgrep']);
-    expect(applying(['package-lock.json'])).toEqual(['lint:circular', 'lint:md']);
+    expect(applying(['package-lock.json'])).toEqual(['lint:circular', 'security:deps', 'lint:md']);
     const scan = applying(['scripts/scan-image.sh']);
     expect(scan).toContain('security:image');
     expect(scan).not.toContain('test:e2e:smoke');

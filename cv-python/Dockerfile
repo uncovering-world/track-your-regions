@@ -1,15 +1,19 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY requirements.txt constraints-cpu.txt ./
-# The constraints swap torch for its CPU build (constraints-cpu.txt).
-RUN pip install --no-cache-dir -r requirements.txt -c constraints-cpu.txt
+COPY requirements.txt ./
+# The lockfile names every library by version and hash, torch as its CPU build
+# (ADR-0297). pip refuses one it does not name, and a source package, whose
+# build would run code and fetch tools no file pins.
+RUN pip install --no-cache-dir --require-hashes --only-binary :all: -r requirements.txt
 # Pull Debian security patches at build time so the image isn't pinned to
 # whatever package set Docker Hub last baked into python:3.12-slim. See #393.
 # A cached layer keeps the patches of the day it was built, so the local scan
 # sets PATCHES_AS_OF to rerun this step (#565); it sits after the pip install so
-# that rerun costs the upgrade alone, not the wheels.
+# that rerun costs the upgrade alone, not the wheels. The archive is read over
+# HTTPS (ADR-0297).
 ARG PATCHES_AS_OF=
-RUN apt-get update && apt-get upgrade -y \
+RUN sed -i 's|^URIs: http:|URIs: https:|' /etc/apt/sources.list.d/*.sources \
+    && apt-get update && apt-get upgrade -y \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 COPY app/ ./app/
 RUN useradd --create-home --shell /usr/sbin/nologin appuser && chown -R appuser:appuser /app

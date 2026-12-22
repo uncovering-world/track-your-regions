@@ -26,6 +26,7 @@ General:
 
 Python (cv-python):
   setup:py:dev             First-time setup: create cv-python/.venv and install all deps + dev tools
+  py:lock                  Write the two lockfiles of cv-python after a change in requirements*.in (-- --upgrade for the newest)
   lint:py                  Ruff lint cv-python and the loaders in db/
   lint:py:fix              Ruff lint + auto-fix
   format:py                Ruff format check
@@ -117,10 +118,11 @@ Martin:
 
 Security:
   security:scan            Semgrep SAST scan (Node, via Docker)
-  security:deps            npm audit for backend + frontend + packages/shared
+  security:deps            The four npm trees: known vulnerabilities, registry signatures, install scripts and licences
+  deps:age                 What is behind its latest version, and what its publisher stops supporting (a report)
   security:py:bandit       Python SAST (Bandit) on cv-python/app and the loaders in db/
   security:py:semgrep      Semgrep SAST scan (cv-python, via Docker)
-  security:py:deps         pip-audit for cv-python/requirements.txt and the loader image's db/requirements.txt
+  security:py:deps         The lockfiles of cv-python answer their sources; pip-audit on them and on db/requirements.txt
   security:py:all          Run all Python security scans
   security:image           Build every image of the stack and run the Trivy CVE scan
   security:sbom            The same scan of the backend, dump-worker, frontend and cv-python images, and what each holds as a CycloneDX file in sbom/

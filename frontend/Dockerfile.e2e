@@ -9,7 +9,7 @@ WORKDIR /app
 # which hadolint reads only as a missing FROM alias.
 # hadolint ignore=DL3022
 COPY --from=shared . /packages/shared
-COPY package*.json ./
+COPY package*.json .npmrc ./
 RUN npm ci
 
 COPY . .

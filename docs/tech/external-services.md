@@ -78,6 +78,7 @@ the policy page is the authority.
 | Google and Apple sign-in | OAuth | yes, once a deployment names its operator | — |
 | SMTP provider | per deployment | not chosen | — |
 | LiteLLM price list (raw.githubusercontent.com) | one file, by an admin | yes | — |
+| endoflife.date and PyPI's JSON API | live: `npm run deps:age`, by hand | yes | — |
 | GADM (geodata.ucdavis.edu) | dump: one download, kept as a local copy | download yes; serving the boundaries owed before deploy | #1175 |
 | limesromania.ro (Romania's table of Dacia's components) | live: one page per pass of *Find component items* | yes | — |
 | IPHAN GeoServer (geoserver.iphan.gov.br) | none yet: the adoption slice #3023 reads its listings paged, a few requests, under ADR-0101's threshold | yes, by its terms (ADR-0256) | #3023 |
@@ -579,6 +580,15 @@ register when one is chosen. With no SMTP configured, the development server pri
 **LiteLLM's price list** (`raw.githubusercontent.com`, `services/ai/pricingService.ts`, an admin's
 *Update pricing*). One file, `userAgent({ purpose: 'model pricing update' })`, a 30 s timeout. An
 entry of another shape is left out alone. An answer that is no list changes no stored price.
+
+**endoflife.date** and **PyPI's JSON API** (`endoflife.date/api/v1`, `pypi.org/pypi/<name>/json`,
+`scripts/deps-age.mjs`, #3391; read on **2026-12-22**). A person runs `npm run deps:age` a few times
+a year: one request for each runtime an image is built on and one for each version cv-python names.
+- *Rules:* endoflife.date publishes its data under MIT, asks for no key and states no limit; its
+  `robots.txt` allows everything. [PyPI's API](https://docs.pypi.org/api/) states no limit either,
+  and asks for a User-Agent that identifies the client.
+- *Code:* the User-Agent names the project and the command, without a contact. Installing a package
+  is npm's, pip's and uv's own traffic, and no call of ours.
 
 **GADM** (`geodata.ucdavis.edu`, `dumps/catalog.ts` `GADM_HOST`, the 4.1 GeoPackage zip, fetched by
 `npm run db:load-gadm` through `scripts/holdGadmCopy.ts`, #2075).

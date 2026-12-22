@@ -1,0 +1,25 @@
+# The tools cv-python and the loaders in db/ are checked with, each at one version.
+# Never installed into the image. `npm run py:lock` resolves this file into
+# requirements-dev.txt, beside the versions requirements.txt already names.
+
+# Lint + format
+ruff==0.17.1
+
+# Type checking
+mypy==1.13.0
+
+# Tests + coverage
+pytest==9.0.3
+pytest-cov==6.0.0
+
+# Python-specific SAST
+bandit==1.8.0
+
+# Dependency vulnerability audit (PyPA equivalent of npm audit)
+pip-audit==2.7.3
+
+# Stub packages for libs we use that don't ship types
+types-requests==2.32.0.20241016
+
+# Writes the two lockfiles (scripts/lock-python.sh)
+uv==0.13.4
