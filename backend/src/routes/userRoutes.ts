@@ -3,14 +3,16 @@
  * /api/users (ADR-0071).
  *
  * Every route is the caller's own data: `signed-in`, `no-store`, and limited as
- * an ordinary authenticated user action (`authenticatedLimiter`,
- * `docs/tech/rate-limiting.md`). The limiter is on each declared route, so a
- * path under /api/users that no route declares is a plain 404 that runs no
- * handler and passes no limiter.
+ * an ordinary authenticated user action (`authenticatedLimiter`), the two
+ * downloads of everything the caller recorded more strictly
+ * (`dataExportLimiter`, `docs/tech/rate-limiting.md`). The limiter is on each
+ * declared route, so a path under /api/users that no route declares is a plain
+ * 404 that runs no handler and passes no limiter.
  */
 
-import { defineRoute } from '../api/route.js';
+import { CSV, defineRoute } from '../api/route.js';
 import { MyAccount, MyPreferences } from '../api/responses/auth.js';
+import { MyExport } from '../api/responses/myExport.js';
 import { PastRegionListResponse, RegionExperienceCounts } from '../api/responses/experiences.js';
 import {
   ExperienceVisitMarked,
@@ -33,7 +35,7 @@ import {
   VisitsRestored,
   VisitTrips,
 } from '../api/responses/visited.js';
-import { authenticatedLimiter } from '../middleware/rateLimiter.js';
+import { authenticatedLimiter, dataExportLimiter } from '../middleware/rateLimiter.js';
 import {
   regionIdParamSchema,
   movedRegionVisitAnswerBodySchema,
@@ -50,6 +52,7 @@ import {
   myPreferencesBodySchema,
 } from '../types/index.js';
 import { getMyAccount } from '../controllers/user/myAccount.js';
+import { getMyExport, getMyExportCsv } from '../controllers/user/myExport.js';
 import { getMyPreferences, setMyPreferences } from '../controllers/user/myPreferences.js';
 import {
   answerMovedRegionVisit,
@@ -106,6 +109,20 @@ export const userRoutes = [
     body: myPreferencesBodySchema,
     response: MyPreferences,
     handler: setMyPreferences,
+  }),
+
+  // Everything the caller owns, to keep (#591)
+  defineRoute({
+    ...OWN, limiter: dataExportLimiter, method: 'get', path: '/me/export',
+    summary: 'Download everything the caller recorded, by name: their account, settings, visits, trips, notes and the regions these paint',
+    response: MyExport,
+    handler: getMyExport,
+  }),
+  defineRoute({
+    ...OWN, limiter: dataExportLimiter, method: 'get', path: '/me/export/csv',
+    summary: 'Download the caller\'s visits as a table for a spreadsheet, one row a tick',
+    response: CSV,
+    handler: getMyExportCsv,
   }),
 
   // =============================================================================
