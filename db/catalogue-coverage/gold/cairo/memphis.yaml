@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: memphis
+ids: {wikidata: Q5715}
+statements:
+  name: Memphis
+  alias: ["Mit Rahina", "Mit Rahina open-air museum", "Mit Rahina Museum", "منف", "المتحف المفتوح بميت رهينة"]
+  shape: area
+  location: {lat: 29.84944, lon: 31.255}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: memphis-and-its-necropolis, role: component, source: "https://en.wikipedia.org/wiki/Memphis_and_its_Necropolis_–_the_Pyramid_Fields_from_Giza_to_Dahshur", note: "the Site of Memphis, 86-001"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "low ruins and scattered stone about the village of Mit Rahina; largely abandoned after Fustat was founded in 641, and a source of stone for the places around"}
+  use: {value: open-air museum, source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "\"open to the public as an open-air museum\"; no page read says since when"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "the museum by its own ticket; no page of 2025 or 2026 read gives its price or hours"}
+  visible: something
+  stood: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Memphis,_Egypt"
+  picture: "Memphis, Ramses II, Ancient Egypt.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Memphis,_Egypt"
+  - "https://en.wikipedia.org/wiki/Memphis_and_its_Necropolis_–_the_Pyramid_Fields_from_Giza_to_Dahshur"
+  - "https://ar.wikipedia.org/wiki/منف"
+  - "https://en.wikivoyage.org/wiki/Memphis_(Egypt)"
+  - "https://egymonuments.gov.eg/en/world-heritage/memphis-and-its-necropolis/"
+  - "https://www.egypttoday.com/Article/4/105789/Egypt%E2%80%99s-ancient-Mit-Rahina-Memphis-city-developed-during-tenure-of"
+unmodelled:
+  - fact: "Memphis was founded about 3100 BC by King Menes in the tradition Manetho records, and an inscription found in 2012 has it standing before him, under Iry-Hor"
+    missing: "the founding of a city, apart from the building of what stands: no field of a place holds it"
+notes: |
+  The first capital of united Egypt, founded by tradition by King Menes about 3100 BC, city of the god Ptah,
+  abandoned after the Arab conquest as Fustat rose. Little stands: what a traveller sees is the open-air museum at
+  Mit Rahina, tiny on foot by Wikivoyage, with the fallen colossus of Ramesses II under its own roof, the alabaster
+  sphinx and other statues in the open. Paths through the ruins of the temples nearby and a visitor centre were
+  finished in 2017.
+  The museum has no survey line of its own, so it is this file, and the two works are held at it. It is an area of
+  many structures and has no construction. Wikidata's point and Wikivoyage's, 29.8447 N 31.2509 E, lie some 650 m to
+  the southwest of the article's; the points of the colossus and the sphinx agree with the article's, which is
+  taken.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: abusir
+ids: {wikidata: Q336098}
+statements:
+  name: Abusir
+  alias: ["Abusir pyramids", "Abusir necropolis", "أبو صير"]
+  shape: area
+  location: {lat: 29.89611, lon: 31.20361}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: memphis-and-its-necropolis, role: component, source: "https://en.wikipedia.org/wiki/Abusir", note: "the infobox: a part of Memphis and its Necropolis - the Pyramid Fields from Giza to Dahshur"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Abusir", note: "\"the ruins of four kings' pyramids\"; at a date no page gives"}
+  closure:
+    - {until: "1994", source: "https://en.wikipedia.org/wiki/Pyramid_of_Sahure", note: "the Supreme Council of Antiquities opened the necropolis to tourism in 1994; Egypt Independent says the late 1990s; no page read says since when it was shut"}
+    - {source: "https://en.wikivoyage.org/wiki/Abusir", note: "\"closed for tourism (as 11/2024)\"; no page read says since when, or of a reopening by December 2026"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Abusir", note: "as of November 2024 visitors may only take a picture at a distance; the ministry's site has no page on Abusir. A private tour was given to the King of Belgium on 2 November 2025, and a race was routed to the pyramids in February 2026; no page read says that the site is open again"}
+  visible: something
+  stood: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Abusir"
+  picture: "Abusir.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Abusir"
+  - "https://en.wikivoyage.org/wiki/Abusir"
+  - "https://ar.wikipedia.org/wiki/أبو_صير_(البدرشين)"
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Sahure"
+  - "https://www.egypttoday.com/Article/4/143258/King-of-Belgium-Explores-Saqqara-and-Abu-Sir-Following-the"
+  - "https://www.egyptindependent.com/all-days-travel-saqqara-abu-sir-dahshour-memphis/"
+notes: |
+  The pyramid field of the Fifth Dynasty between Giza and Saqqara, with the pyramids of Sahure, Neferirkare,
+  Neferefre and Nyuserre, the mastaba of the vizier Ptahshepses and, about a kilometre north at Abu Gorab, two
+  temples of the sun. The Czech Institute of Egyptology has dug here since 1960. It is an area of many structures,
+  so it has no construction of its own.
+  It was opened to tourism in 1994, and Egypt Independent described it as open in 2012, with only Sahure's pyramid
+  to be entered. The newest word found is Wikivoyage's of November 2024, that it is closed; the same page still
+  prints opening hours and a price of December 2018. Wikidata's point is taken, among the pyramids; the article's is
+  rounded to a tenth of a degree.

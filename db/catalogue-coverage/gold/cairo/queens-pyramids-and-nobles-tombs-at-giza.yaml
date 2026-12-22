@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: queens-pyramids-and-nobles-tombs-at-giza
+ids: {wikidata: Q16303552}
+statements:
+  name: "Queens' pyramids and nobles' tombs at Giza"
+  alias: ["Eastern Cemetery", "Giza East Field", "الجبانة الشرقية (الجيزة)"]
+  shape: area
+  location: {lat: 29.9782, lon: 31.1374}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: giza-pyramid-complex, role: feature, source: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/", note: "a part of Khufu's pyramid complex, on the plateau, with no ticket of its own on the page"}
+  construction: {from: "-2589~", until: "-2566~", source: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/", note: "the first of its tombs: most of the mastabas were built in Khufu's reign, c. 2589-2566 BC, whose bounds these are; tombs were added under Khafre and into the Fifth and Sixth Dynasties"}
+  stood: {from: "-2566~", source: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/", note: "07:00-17:00 with the area ticket, by the page of 29 March 2026; several of the tombs are open by Wikivoyage: the ministry inaugurated those of Idu and Qar and lists daily hours for Khufukhaf I's"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Giza_East_Field"
+  picture: "Mastabas-est-khéops.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Giza_East_Field"
+  - "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/"
+  - "https://en.wikipedia.org/wiki/Giza_West_Field"
+  - "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+  - "https://ar.wikipedia.org/wiki/الجبانة_الشرقية_(الجيزة)"
+  - "https://en.wikivoyage.org/wiki/Cairo/Giza"
+  - "https://egymonuments.gov.eg/en/news/opening-of-the-tombs-of-edo-and-qar/"
+unmodelled:
+  - fact: "The first mastabas of Giza's Eastern Cemetery were built in Khufu's reign, c. 2589-2566 BC, about its 17th to 24th years"
+    missing: "building dated by the regnal years of a king whose own years are approximate: construction would read the reign's bounds as the building's"
+notes: |
+  The cemetery east of the Great Pyramid, cemetery G 7000: three queens' pyramids 45 to 49 m wide, given to
+  Hetepheres I, Meritites I and Henutsen, and streets of mastabas of Khufu's family, that of his half-brother
+  Ankhhaf among them. The queens' pyramids G1a and G1b were begun about the 15th to 17th years of Khufu.
+  The survey's line names the nobles' tombs of the whole plateau and takes the East Field's identifier, so the file
+  is the East Field. The Western Cemetery, of noblemen less close to the king, Hemiunu among them, is another place,
+  Q16839161, so its name is not written as an alias. The tomb of Meresankh III lies in the East Field and has a file
+  of its own.

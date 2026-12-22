@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: panoramic-viewpoint-of-the-giza-plateau
+statements:
+  name: Panorama Point (Giza plateau)
+  alias: ["Panorama Station"]
+  shape: point
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: giza-pyramid-complex, role: feature, source: "https://www.egyptindependent.com/photos-electric-bus-system-7-integrated-service-stations-begin-operating-at-pyramids/", note: "a stop of the buses that run inside the ticketed area: Panorama 1, between the visitor centre and Menkaure's pyramid"}
+  access: {value: open, source: "https://www.egyptindependent.com/photos-electric-bus-system-7-integrated-service-stations-begin-operating-at-pyramids/", note: "with the plateau's ticket, on foot or by the site's bus; the page is of September 2022"}
+  visible: something
+  picture: {rule: "The three great pyramids of Giza standing apart in one row, seen from the desert west of them", note: "no picture that says it was taken from this point was found on Commons in December 2026"}
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.egyptindependent.com/photos-electric-bus-system-7-integrated-service-stations-begin-operating-at-pyramids/"
+  - "https://en.wikivoyage.org/wiki/Cairo/Giza"
+  - "https://www.egypttoday.com/Article/4/93397/2-days-after-opening-Tourists-enjoy-dining-in-the-9"
+notes: |
+  The spot in the desert west of the pyramids from which they are seen and photographed together; Wikivoyage sends
+  walkers there for the panorama. The 9 Pyramids Lounge, a restaurant opened on 20 October 2020, stands in the
+  panorama area, and from it nine pyramids are seen at once. The site's buses also stop at a second one, Panorama 4,
+  on the way back from the Sphinx.
+  A natural lookout, so it states no construction and no time of standing. No Wikidata item was found and no page
+  read gives its coordinates, so no location is written.

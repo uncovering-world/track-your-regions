@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tombs-at-the-unas-causeway
+statements:
+  name: Tombs at the Unas Causeway
+  alias: ["Saqqara New Tombs"]
+  shape: area
+  location: {lat: 29.86795, lon: 31.219416}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: saqqara, role: feature, source: "https://en.wikivoyage.org/wiki/Saqqara", note: "listed among the tickets of the site"}
+  construction: {from: "-2445~", until: "-2421~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-the-two-brothers-niankh-khnum-and-khnumhotep/", note: "the tomb of the Two Brothers alone, by the bounds of Nyuserre's reign, c. 2445-2421 BC, whom they served; Mehu's, of the early Sixth Dynasty, has no years on a page"}
+  stood: {from: "-2421~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-the-two-brothers-niankh-khnum-and-khnumhotep/"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/", note: "by the ticket of the nobles' and New Kingdom tombs, EGP 400 for foreigners beside the site's, by the page of 4 August 2026, whose inclusive ticket names Mehu's tomb"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/tomb-of-the-two-brothers-niankh-khnum-and-khnumhotep/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Niankhkhnum_and_Khnumhotep"
+  picture: "Mastaba of Niankhkhum and Khnumhotep.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Niankhkhnum_and_Khnumhotep"
+  - "https://en.wikivoyage.org/wiki/Saqqara"
+  - "https://egymonuments.gov.eg/en/monuments/tomb-of-the-two-brothers-niankh-khnum-and-khnumhotep/"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/"
+  - "https://en.wikipedia.org/wiki/Mehu"
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Unas"
+unmodelled:
+  - fact: "The tomb of Niankhkhnum and Khnumhotep was built in the later Fifth Dynasty, under Nyuserre or Menkauhor, and Mehu's in the early Sixth, under Teti or Pepi I"
+    missing: "tombs dated only by one of two reigns: construction would read one reign's bounds as the building's"
+notes: |
+  A group of tombs of officials beside the causeway of Unas, sold on one ticket as the Saqqara New Tombs. The best
+  known are the tomb of the Two Brothers, Niankhkhnum and Khnumhotep, overseers of the royal manicurists, shown
+  embracing on its walls, part mastaba and part cut in the rock, and the mastaba of the vizier Mehu. The article on
+  the pyramid of Unas describes others by the causeway, Nefer and Ka-hay's with its well preserved mummy among them;
+  no page read says which of them the ticket covers. The Two Brothers' came to light in 1964: Mounir Basta found it
+  and Ahmed Moussa dug it by the article on Unas's pyramid, Moussa alone by its own. Mehu's was found in 1940 by Zaki
+  Saad and first opened to visitors in September 2018.
+  A stretch of ground with several tombs, so it is an area. Its point is the Two Brothers' tomb, the only one a page
+  places. The survey's aliases that name single tombs are not copied. No Wikidata item for the group was found; the
+  article given is the Two Brothers'.

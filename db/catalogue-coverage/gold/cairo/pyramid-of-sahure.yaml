@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pyramid-of-sahure
+ids: {wikidata: Q131820}
+statements:
+  name: Pyramid of Sahure
+  alias: ["هرم ساحورع"]
+  shape: point
+  location: {lat: 29.89778, lon: 31.20333}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: abusir, role: feature, source: "https://en.wikivoyage.org/wiki/Abusir", note: "the northernmost pyramid of the site and the closest to its entrance"}
+  construction: {from: "-2480~", until: "-2480~", source: "https://ar.wikipedia.org/wiki/هرم_ساحو_رع", note: "about 2480 BC; the English article says the late 26th to 25th century BC"}
+  stood: {from: "-2480~", source: "https://ar.wikipedia.org/wiki/هرم_ساحو_رع"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Pyramid_of_Sahure", note: "in a ruined state already when the first explorers came in the 19th century; at a date no page gives"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Abusir", note: "Abusir is closed to visitors as of November 2024; when the site was open this was the one pyramid that could be entered"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Sahure"
+  picture: "Abousir Sahoure 01.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Sahure"
+  - "https://en.wikivoyage.org/wiki/Abusir"
+  - "https://ar.wikipedia.org/wiki/هرم_ساحو_رع"
+  - "https://www.egyptindependent.com/all-days-travel-saqqara-abu-sir-dahshour-memphis/"
+notes: |
+  The pyramid of Sahure, second king of the Fifth Dynasty and the first to build one at Abusir. It was about 47 m
+  high on a base of some 78.75 m, and is a heap of its rough core today, with granite palm columns and paving of the
+  temple at its foot. Ludwig Borchardt dug it in 1907-1908. A project begun in 2019 has shored up the inside:
+  storerooms were found in 2023 and, in 2026, the burial chamber.

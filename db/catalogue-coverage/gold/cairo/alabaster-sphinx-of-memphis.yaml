@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: alabaster-sphinx-of-memphis
+ids: {wikidata: Q5839567}
+statements:
+  name: Alabaster Sphinx of Memphis
+  alias: ["Sphinx of Memphis", "أبو الهول في منف"]
+  held_at: {value: memphis, source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "in the open-air museum; no page read says since when"}
+  work_type: sculpture
+  depicts: [Q151480]
+  found_at: {value: temple-of-ptah-memphis, source: "https://ar.wikipedia.org/wiki/أبو_الهول_في_منف", note: "found in 1912 near the temple, on whose south side it had stood; the English article names Flinders Petrie"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sphinx_of_Memphis"
+  picture: "GD-EG-Memphis004.JPG"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sphinx_of_Memphis"
+  - "https://en.wikipedia.org/wiki/Memphis,_Egypt"
+  - "https://ar.wikipedia.org/wiki/أبو_الهول_في_منف"
+unmodelled:
+  - fact: "The Alabaster Sphinx of Memphis was carved between 1700 and 1400 BC, about 1550 BC by its infobox"
+    missing: "a work's time of making, known only by its bounds: construction is a place's field, and a work has none"
+  - fact: "The Alabaster Sphinx of Memphis is thought to have the face of Hatshepsut, Amenhotep II or Amenhotep III"
+    missing: "a ruler a work is thought to show, one of three: depicts states a subject as certain"
+notes: |
+  A sphinx carved from one block of Egyptian alabaster, 8 m long and 4 m high, about 90 tonnes, among the largest
+  monuments made of that stone. It bears no inscription, so its king is not known: the article on it names
+  Hatshepsut, Amenhotep II or Amenhotep III, and the one on Memphis Amenhotep II or Thutmose IV. It was seen in 1912
+  as a tail sticking out of the sand and dug out in 1913.
+  Travellers come to the museum for the colossus, so the sphinx is not written as iconic, by judgement.

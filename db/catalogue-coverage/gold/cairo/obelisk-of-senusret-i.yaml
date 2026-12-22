@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: obelisk-of-senusret-i
+ids: {wikidata: Q23973758}
+statements:
+  name: Obelisk of Senusret I
+  alias: ["Heliopolis obelisk", "Matariya obelisk", "Al-Masalla obelisk", "مسلة المطرية"]
+  shape: point
+  location: {lat: 30.12944, lon: 31.3075}
+  placed_in: {value: Egypt > Cairo Governorate, source: "https://www.egyptindependent.com/antiquities-minister-inaugurates-open-air-museum-in-cairos-matareya/", note: "in the Matareya neighbourhood in the northeast of Cairo"}
+  construction: {from: "-1956", until: "-1911", source: "https://egymonuments.gov.eg/en/archaeological-sites/ayn-shams-city/", note: "bounds: the years 1956-1911 BC the ministry gives with the king's name, his reign"}
+  stood: {from: "-1911", source: "https://egymonuments.gov.eg/en/archaeological-sites/ayn-shams-city/"}
+  access: {value: open, source: "https://www.egyptindependent.com/antiquities-minister-inaugurates-open-air-museum-in-cairos-matareya/", note: "in the open-air museum opened round it on 17 February 2018; no page of 2025 or 2026 read gives its hours or a ticket"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/archaeological-sites/ayn-shams-city/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Heliopolis_(ancient_Egypt)"
+  picture: "Heliopolis200501.JPG"
+kinds:
+  archaeology: {type: site}
+  monuments-and-memorials: {type: obelisk}
+sources:
+  - "https://en.wikipedia.org/wiki/Heliopolis_(ancient_Egypt)"
+  - "https://www.egyptindependent.com/antiquities-minister-inaugurates-open-air-museum-in-cairos-matareya/"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/ayn-shams-city/"
+  - "https://www.egypttoday.com/Article/4/118907/Meet-the-Obelisk-of-Senusret-I"
+unmodelled:
+  - fact: "The Obelisk of Senusret I was raised in his reign, 1956-1911 BC; no page gives the year"
+    missing: "a monument dated by a reign: construction would read the reign's first and last years as its own"
+notes: |
+  The last standing monument of ancient Heliopolis, Iunu, the city of the sun god Ra: an obelisk of red Aswan
+  granite that King Senusret I raised before the temple he built for Ra, still in its first place in Matariya. It is
+  20.4 m tall and weighs 121 tonnes by the antiquities ministry as Egypt Independent reports it; Egypt Today says 21
+  m. It is believed to be the oldest obelisk that survives.
+  It is a long way from the modern district of Heliopolis: the ancient city lies about 1.5 km west of the suburb
+  that bears its name, and the obelisk is not in it, so no relation to that district is written. The obelisk has no
+  article of its own; that of the ancient city, which describes it, is given.

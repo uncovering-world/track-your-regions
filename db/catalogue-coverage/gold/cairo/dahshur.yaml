@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dahshur
+ids: {wikidata: Q685414}
+statements:
+  name: Dahshur
+  alias: ["Dahshur pyramids", "Dahshur necropolis", "دهشور"]
+  shape: area
+  location: {lat: 29.80639, lon: 31.20806}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: memphis-and-its-necropolis, role: component, source: "https://en.wikipedia.org/wiki/Dahshur", note: "the infobox: the pyramid fields from Giza to Dahshur, 86-002, of which it is the southern end"}
+  ruined: {source: "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/", note: "in part, at a date no page gives: the Middle Kingdom pyramids are in a bad state, the White one a pile of rubble by Wikivoyage; Sneferu's two stand"}
+  closure: {until: "1996", source: "https://en.wikivoyage.org/wiki/Dahshur", note: "a restricted military zone until 1996; no page read says since when"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/", note: "every day 08:00-16:00, EGP 200 for foreigners, by the page of 30 November 2026; by Wikivoyage in November 2024 only the Red and the Bent Pyramid could be reached"}
+  visible: something
+  stood: true
+  website: "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dahshur"
+  picture: "Dahshur - Red Pyramid - Tourist policemen on camel.JPG"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Dahshur"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/"
+  - "https://en.wikivoyage.org/wiki/Dahshur"
+  - "https://ar.wikipedia.org/wiki/دهشور"
+notes: |
+  The southern pyramid field of Memphis, about 40 km south of Cairo, quiet and open to the desert: Sneferu's Bent
+  and Red Pyramids of the Fourth Dynasty, and those of the Twelfth and Thirteenth, Amenemhat II's White Pyramid,
+  Senusret III's and Amenemhat III's Black Pyramid. It is an area of many structures, so it has no construction of
+  its own.
+  One ticket covers it, the insides of the two great pyramids included. Wikidata's point, 29.8 N 31.2333 E, is the
+  village; the article's, between the two great pyramids, is taken.

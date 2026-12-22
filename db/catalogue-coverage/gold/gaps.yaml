@@ -1539,3 +1539,135 @@
   subject: cusco-region/train-to-machu-picchu
   class: part-state
   missing: "a closure of one stretch of a line: closure shuts the whole, and trains run from Cusco to Machu Picchu Pueblo"
+- fact: "Hemiunu, Khufu's vizier, is presumed to be the architect of the Great Pyramid"
+  subject: cairo/great-pyramid-of-giza
+  class: uncertain
+  missing: "an architect held as presumed: a maker is stated as certain or left out"
+- fact: "The Pyramid of Khafre was built in Khafre's reign, c. 2558-2532 BC, about 2550 BC by its infobox"
+  subject: cairo/pyramid-of-khafre
+  class: bounded-date
+  missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+- fact: "The Pyramid of Menkaure was built in Menkaure's reign, c. 2532-2503 BC, and left unfinished at his death"
+  subject: cairo/pyramid-of-menkaure
+  class: bounded-date
+  missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+- fact: "The inside of the Pyramid of Menkaure has been closed for maintenance since September 2026, while the pyramid is still visited from outside"
+  subject: cairo/pyramid-of-menkaure
+  class: part-state
+  missing: "a closure of a monument's inside alone: closure would say the whole pyramid is shut"
+- fact: "The Great Sphinx of Giza was carved at some time between 2600 and 2500 BC"
+  subject: cairo/great-sphinx-of-giza
+  class: bounded-date
+  missing: "a work known only to fall within a century: construction would read the bounds as the years it was carved in"
+- fact: "The Great Sphinx is thought to have been carved for Khafre, and by some scholars for Khufu or Djedefre"
+  subject: cairo/great-sphinx-of-giza
+  class: uncertain
+  missing: "the ruler a monument was made for, held as probable among several: no field holds a patron, and none holds doubt"
+- fact: "The Valley Temple of Khafre was built in Khafre's reign, c. 2558-2532 BC, before the Great Sphinx was begun"
+  subject: cairo/valley-temple-of-khafre
+  class: bounded-date
+  missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+- fact: "The first mastabas of Giza's Eastern Cemetery were built in Khufu's reign, c. 2589-2566 BC, about its 17th to 24th years"
+  subject: cairo/queens-pyramids-and-nobles-tombs-at-giza
+  class: bounded-date
+  missing: "building dated by the regnal years of a king whose own years are approximate: construction would read the reign's bounds as the building's"
+- fact: "The tombs of the pyramid builders at Giza were built at some time between Khufu's reign and the end of the Fifth Dynasty, c. 2589-2345 BC"
+  subject: cairo/workers-tombs-at-giza
+  class: bounded-date
+  missing: "tombs dated only by the reigns their town was lived in: construction would read the reigns' bounds as the building's"
+- fact: "The part of Saqqara around the pyramids of Pepi I and Pepi II was closed to visitors in November 2024, while the rest of the site was open"
+  subject: cairo/saqqara
+  class: part-state
+  missing: "a closure of a stretch of a site that has no file of its own: closure would say the whole site is shut"
+- fact: "The Pyramid of Djoser was built in Djoser's reign, c. 2667-2648 BC; no page gives the years of its building closer"
+  subject: cairo/pyramid-of-djoser
+  class: bounded-date
+  missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+- fact: "The Pyramid of Unas was built in Unas's reign, c. 2375-2345 BC; no page gives the years of its building"
+  subject: cairo/pyramid-of-unas
+  class: bounded-date
+  missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+- fact: "The Pyramid of Teti was built in Teti's reign, c. 2345-2323 BC, about 2340 BC by its infobox"
+  subject: cairo/pyramid-of-teti
+  class: bounded-date
+  missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+- fact: "The tomb of Niankhkhnum and Khnumhotep was built in the later Fifth Dynasty, under Nyuserre or Menkauhor, and Mehu's in the early Sixth, under Teti or Pepi I"
+  subject: cairo/tombs-at-the-unas-causeway
+  class: bounded-date
+  missing: "tombs dated only by one of two reigns: construction would read one reign's bounds as the building's"
+- fact: "Horemheb built his tomb at Saqqara before he became king about 1323 BC, about 1320 BC by its infobox"
+  subject: cairo/tomb-of-horemheb-saqqara
+  class: bounded-date
+  missing: "a building known only to be older than a year: construction holds an end, not the latest it can be"
+- fact: "The mastaba of Mereruka was built when he was vizier of Teti, c. 2345-2323 BC; no page gives the years of its building"
+  subject: cairo/mastaba-of-mereruka
+  class: bounded-date
+  missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"
+- fact: "The tomb of Kagemni was built when he was vizier in Teti's reign, c. 2345-2323 BC; no page gives the years of its building"
+  subject: cairo/tomb-of-kagemni
+  class: bounded-date
+  missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"
+- fact: "The Lesser Vaults of the Serapeum were cut under Ramesses II, 1279-1213 BC, and the Greater Vaults between Psamtik I's reign and the end of the Ptolemies in 30 BC"
+  subject: cairo/serapeum-of-saqqara
+  class: bounded-date
+  missing: "phases of building known only by the reigns they fall in: construction would read the reigns' bounds as the works' years"
+- fact: "Visitors see most of the Greater Vaults of the Serapeum, while the Lesser Vaults, whose ceiling has partly collapsed, are still being made safe"
+  subject: cairo/serapeum-of-saqqara
+  class: part-state
+  missing: "a part of a place shut while the rest is open: closure would say the whole place is shut"
+- fact: "The Imhotep Museum opened on 26 April 2006, three years after its building was completed"
+  subject: cairo/imhotep-museum
+  class: founding
+  missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"
+- fact: "The Bent Pyramid was built in Sneferu's reign, 2613-2589 BC, before the Red Pyramid, about 2600 BC by its infobox"
+  subject: cairo/bent-pyramid
+  class: bounded-date
+  missing: "the years of building inside a reign that raised several pyramids: construction would read the reign's bounds as one pyramid's"
+- fact: "The Pyramid of Neferirkare was built in his reign in the 25th century BC, and no page read dates it closer"
+  subject: cairo/pyramid-of-neferirkare
+  class: bounded-date
+  missing: "a building known only to fall within a century: construction would read the century as the years of building"
+- fact: "The unfinished Pyramid of Neferefre was built in his short reign in the 25th century BC, and no page read dates it closer"
+  subject: cairo/pyramid-of-neferefre
+  class: bounded-date
+  missing: "a building known only to fall within a century: construction would read the century as the years of building"
+- fact: "The mastaba of Ptahshepses was built in three phases in the reign of Nyuserre, c. 2458-2422 BC, from before his tenth year to his thirtieth"
+  subject: cairo/mastaba-of-ptahshepses
+  class: bounded-date
+  missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"
+- fact: "The Sun Temple of Userkaf was built at the beginning of the 25th century BC, most likely in the fifth or sixth year of his reign"
+  subject: cairo/sun-temple-of-userkaf
+  class: bounded-date
+  missing: "a building dated within a century and by a regnal year whose own year is not given: construction would read the century as the years of building"
+- fact: "The Sun Temple of Nyuserre was built in his reign, about 2455 to 2420 BC, probably late in it"
+  subject: cairo/sun-temple-of-nyuserre
+  class: bounded-date
+  missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+- fact: "Memphis was founded about 3100 BC by King Menes in the tradition Manetho records, and an inscription found in 2012 has it standing before him, under Iry-Hor"
+  subject: cairo/memphis
+  class: founding
+  missing: "the founding of a city, apart from the building of what stands: no field of a place holds it"
+- fact: "The pillared hall of the Temple of Ptah at Memphis was built under Ramesses II, 1279-1213 BC, and the temple before it began at a date no page gives"
+  subject: cairo/temple-of-ptah-memphis
+  class: bounded-date
+  missing: "a phase known only by a reign and a beginning that is not known: construction would read the reign's bounds as the years of building"
+- fact: "The Colossus of Ramesses II at Memphis was made in his reign, 1279-1213 BC"
+  subject: cairo/colossus-of-ramesses-ii-memphis
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "The Alabaster Sphinx of Memphis was carved between 1700 and 1400 BC, about 1550 BC by its infobox"
+  subject: cairo/alabaster-sphinx-of-memphis
+  class: field-scope
+  missing: "a work's time of making, known only by its bounds: construction is a place's field, and a work has none"
+- fact: "The Alabaster Sphinx of Memphis is thought to have the face of Hatshepsut, Amenhotep II or Amenhotep III"
+  subject: cairo/alabaster-sphinx-of-memphis
+  class: uncertain
+  missing: "a ruler a work is thought to show, one of three: depicts states a subject as certain"
+- fact: "The Obelisk of Senusret I was raised in his reign, 1956-1911 BC; no page gives the year"
+  subject: cairo/obelisk-of-senusret-i
+  class: bounded-date
+  missing: "a monument dated by a reign: construction would read the reign's first and last years as its own"
+- fact: "The Red Pyramid was built in Sneferu's reign, 2613-2589 BC, after the Bent Pyramid, and the pages do not agree on its years"
+  subject: cairo/red-pyramid
+  class: bounded-date
+  missing: "a construction known only to fall within a reign: construction holds a start and an end, not bounds on them"

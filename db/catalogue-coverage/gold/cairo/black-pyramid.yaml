@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: black-pyramid
+ids: {wikidata: Q284794}
+statements:
+  name: Black Pyramid
+  alias: ["Pyramid of Amenemhat III", "الهرم الأسود"]
+  shape: area
+  location: {lat: 29.79167, lon: 31.22361}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: dahshur, role: feature, source: "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/", note: "described among the pyramids of the site"}
+  construction: {from: "-1850~", until: "-1850~", source: "https://en.wikipedia.org/wiki/Black_Pyramid", note: "the infobox"}
+  stood: {from: "-1850~", source: "https://en.wikipedia.org/wiki/Black_Pyramid"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Black_Pyramid", note: "a dark, decaying rubble mound; it began to sink into the clay it was built on, and lost its stone casing, at dates no page gives"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Dahshur", note: "as of November 2024 only the Red and the Bent Pyramid could be reached, and guards kept visitors from walking on; it is seen from afar. The ministry's page of 30 November 2026 describes it and says nothing of a visit"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Black_Pyramid"
+  picture: "BlackPyramidOfAmenemhetIII.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Black_Pyramid"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/"
+  - "https://en.wikivoyage.org/wiki/Dahshur"
+  - "https://ar.wikipedia.org/wiki/الهرم_الأسود"
+notes: |
+  The mudbrick core of King Amenemhat III's pyramid of the Twelfth Dynasty, about 75 m high when built on a base of
+  105 m, some 1.1 ha, so it is an area. Stripped of its limestone, it stands as a dark stump over the valley fields.
+  The king was not buried in it. Its capstone is in the Egyptian Museum. Jacques de Morgan dug it from 1892, and the
+  German Archaeological Institute finished in 1983.

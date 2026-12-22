@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pyramid-of-nyuserre
+ids: {wikidata: Q1751693}
+statements:
+  name: Pyramid of Nyuserre
+  alias: ["هرم ني أوسر رع"]
+  shape: point
+  location: {lat: 29.89567, lon: 31.20356}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: abusir, role: feature, source: "https://en.wikivoyage.org/wiki/Abusir", note: "listed among the pyramids of the site"}
+  construction: {from: "-2450~", until: "-2450~", source: "https://en.wikipedia.org/wiki/Pyramid_of_Nyuserre", note: "\"in the mid-25th-century BC\"; both articles say so"}
+  stood: {from: "-2450~", source: "https://en.wikipedia.org/wiki/Pyramid_of_Nyuserre"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Pyramid_of_Nyuserre", note: "a mound of ruins since its casing was stripped; at a date no page gives"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Abusir", note: "Abusir is closed to visitors as of November 2024; its chambers are dangerous to enter for the risk of cave-ins"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Nyuserre"
+  picture: "Abousir Niouserre 01.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Nyuserre"
+  - "https://en.wikivoyage.org/wiki/Abusir"
+  - "https://ar.wikipedia.org/wiki/هرم_ني_أوسر_رع"
+notes: |
+  The pyramid of Nyuserre of the Fifth Dynasty, squeezed between his father Neferirkare's and Sahure's after he had
+  finished the monuments of his father, mother and brother. It was nearly 52 m high on a base of 78.9 m and is now a
+  shapeless mound. He took over the causeway begun for his father and bent it to his own temple, which is L-shaped to
+  keep clear of older mastabas. Ludwig Borchardt dug it from 1902 to 1904.

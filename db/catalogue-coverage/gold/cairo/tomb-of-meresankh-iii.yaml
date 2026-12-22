@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-meresankh-iii
+ids: {wikidata: Q94597229}
+statements:
+  name: Tomb of Meresankh III
+  alias: ["G 7530-7540", "Tomb of Queen Meresankh III", "مقبرة مرس عنخ الثالثة"]
+  shape: point
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: queens-pyramids-and-nobles-tombs-at-giza, role: feature, source: "https://en.wikipedia.org/wiki/Giza_East_Field", note: "in the East Field, east of the Great Pyramid; it is reached with the plateau's ticket and a ticket of its own"}
+  construction: {from: "-2520~", until: "-2520~", source: "https://en.wikipedia.org/wiki/Tomb_of_Meresankh_III", note: "the infobox; the work probably went on under Menkaure"}
+  stood: {from: "-2520~", source: "https://en.wikipedia.org/wiki/Tomb_of_Meresankh_III"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/tomb-of-queen-meresankh-iii/", note: "every day 07:00-17:00, EGP 200 for foreigners with the area ticket, by the page of 29 March 2026"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/tomb-of-queen-meresankh-iii/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tomb_of_Meresankh_III"
+  picture: "Queen Meresankh III Tomb 20260521 123455.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tomb_of_Meresankh_III"
+  - "https://en.wikipedia.org/wiki/Giza_East_Field"
+  - "https://egymonuments.gov.eg/en/monuments/tomb-of-queen-meresankh-iii/"
+  - "https://ar.wikipedia.org/wiki/مقبرة_مرس_عنخ_الثالثة"
+notes: |
+  The rock-cut tomb of Queen Meresankh III, wife of Khafre and granddaughter of Khufu, beneath the mastaba G
+  7530-7540; her mother Hetepheres II probably had it made. Its three-room chapel keeps painted reliefs, the best
+  preserved of the Eastern Cemetery by the ministry, and ten large figures of women cut from its north wall. George
+  Reisner's Harvard-Boston expedition found it in 1927.
+  No page read gives its coordinates, nor does its Wikidata item, so no location is written.

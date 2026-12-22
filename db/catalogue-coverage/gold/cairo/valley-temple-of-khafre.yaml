@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: valley-temple-of-khafre
+ids: {wikidata: Q23977421}
+statements:
+  name: Valley Temple of Khafre
+  shape: point
+  location: {lat: 29.97479, lon: 31.13825}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: giza-pyramid-complex, role: feature, source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/", note: "at the end of the causeway of Khafre's pyramid, beside the Sphinx; no page names a ticket of its own"}
+  construction: {from: "-2558~", until: "-2532~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/", note: "the bounds of Khafre's reign, c. 2558-2532 BC; it was finished before work on the Sphinx began"}
+  stood: {from: "-2532~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau/", note: "the area ticket's page of 30 November 2026 does not list the temple among what the ticket leaves out"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Khafre"
+  picture: "Khephren 007.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyramid_of_Khafre"
+  - "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau/"
+  - "https://en.wikipedia.org/wiki/Khafre"
+  - "https://egymonuments.gov.eg/en/monuments/the-great-sphinx/"
+unmodelled:
+  - fact: "The Valley Temple of Khafre was built in Khafre's reign, c. 2558-2532 BC, before the Great Sphinx was begun"
+    missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
+notes: |
+  The lower temple of Khafre's pyramid complex, where the causeway from the pyramid ends, some 495 m long. It is
+  built of huge limestone blocks sheathed in granite, with granite pillars and an alabaster floor, and its hall has
+  23 hollows in the floor for life-size statues of the king; the famous one with the falcon Horus behind his head
+  was found here by Auguste Mariette. The English article calls it substantially preserved, and the ministry ranks
+  it among the best preserved of the Old Kingdom, so no ruin is written.
+  It has no article of its own; the pyramid's, which describes it, is given.

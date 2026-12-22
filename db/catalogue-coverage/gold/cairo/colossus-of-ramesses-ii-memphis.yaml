@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: colossus-of-ramesses-ii-memphis
+ids: {wikidata: Q3554935}
+statements:
+  name: Colossus of Ramesses II (Memphis)
+  held_at: {value: memphis, source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "in the museum built to protect it, where it lies on its back; no page read says since when"}
+  work_type: sculpture
+  depicts: [Q1523]
+  found_at: {value: temple-of-ptah-memphis, source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "found in 1820 near the temple's southern gate by Giovanni Caviglia"}
+  iconic: true
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Colosses_de_Ramsès_II"
+  picture: "Colossus Of Ramesses (235168871).jpeg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Colosses_de_Ramsès_II"
+  - "https://en.wikipedia.org/wiki/Memphis,_Egypt"
+  - "https://en.wikivoyage.org/wiki/Memphis_(Egypt)"
+  - "https://www.egyptindependent.com/all-days-travel-saqqara-abu-sir-dahshour-memphis/"
+unmodelled:
+  - fact: "The Colossus of Ramesses II at Memphis was made in his reign, 1279-1213 BC"
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+notes: |
+  A limestone statue of Ramesses II, about 10 m long without its feet, lying on its back in a shelter of its own and
+  seen from a gallery above. Giovanni Caviglia found it in 1820. Muhammad Ali offered it to the British Museum,
+  which declined it for the difficulty of the shipping. By Wikivoyage it was found as one of a pair, whose other is
+  now in the Grand Egyptian Museum.
+  The Wikidata item is the lying statue by its description, though its Arabic article is about the one in the Grand
+  Egyptian Museum; the French article it links covers all the king's colossi, with a section on this one. The
+  survey's aliases name the king's statues at large and are not copied.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-horemheb-saqqara
+ids: {wikidata: Q17026175}
+statements:
+  name: Tomb of Horemheb (Saqqara)
+  alias: ["Memphite Tomb of Horemheb", "مقبرة حورمحب في سقارة"]
+  shape: point
+  location: {lat: 29.86611, lon: 31.21699}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/monuments/tomb-of-horemheb/", note: "in the New Kingdom cemetery south of the causeway of Unas"}
+  construction: {from: "-1336~", until: "-1323~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-horemheb/", note: "bounds: he began it before he was king, as Tutankhamun's general, whose reign began c. 1336 BC, and his own reign began c. 1323 BC; the English infobox says c. 1320 BC. Built in three phases"}
+  stood: {from: "-1323~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-horemheb/"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Tomb_of_Horemheb_in_Saqqara", note: "ten of its 24 columns survive, and the reliefs mostly in their lowest register; dug out of the sand from 1975"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/", note: "by the ticket of the nobles' and New Kingdom tombs, EGP 400 for foreigners beside the site's, by the page of 4 August 2026"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/tomb-of-horemheb/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tomb_of_Horemheb_in_Saqqara"
+  picture: "Saqq Horemheb 06.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tomb_of_Horemheb_in_Saqqara"
+  - "https://egymonuments.gov.eg/en/monuments/tomb-of-horemheb/"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/"
+  - "https://fr.wikipedia.org/wiki/Tombe_d'Horemheb_à_Saqqarah"
+  - "https://ar.wikipedia.org/wiki/مقبرة_حورمحب_في_سقارة"
+  - "https://egymonuments.gov.eg/en/monuments/new-kingdom-cemetery/"
+unmodelled:
+  - fact: "Horemheb built his tomb at Saqqara before he became king about 1323 BC, about 1320 BC by its infobox"
+    missing: "a building known only to be older than a year: construction holds an end, not the latest it can be"
+notes: |
+  The tomb Horemheb built for himself while he was Tutankhamun's highest general, before he became the last king of
+  the Eighteenth Dynasty. As king he was buried in the Valley of the Kings, and here lay his wives. It is a
+  temple-tomb, the largest of the New Kingdom cemetery, entered by a pylon and two columned courts, with reliefs of
+  captives and of the Gold of Honour given him by Tutankhamun.
+  Robbers found it early in the 19th century and sold its reliefs to museums abroad; its place was forgotten until
+  Geoffrey Martin's team found it again in 1975. No page calls it a ruin in that word; what is standing is remains,
+  so it is written as one by judgement.

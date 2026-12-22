@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mastaba-of-mereruka
+ids: {wikidata: Q3297836}
+statements:
+  name: Mastaba of Mereruka
+  alias: ["Tomb of Mereruka"]
+  shape: point
+  location: {lat: 29.8759, lon: 31.2212}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/", note: "north of the pyramid of Teti"}
+  construction: {from: "-2345~", until: "-2323~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/", note: "bounds: the reign of Teti, c. 2345-2323 BC, whose vizier he was"}
+  stood: {from: "-2323~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/", note: "EGP 200 for foreigners beside the site's ticket, by the page of 4 August 2026"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mereruka"
+  picture: "Mereruka False Door.jpg"
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mereruka"
+  - "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/"
+  - "https://fr.wikipedia.org/wiki/Mastaba_de_Mérérouka"
+unmodelled:
+  - fact: "The mastaba of Mereruka was built when he was vizier of Teti, c. 2345-2323 BC; no page gives the years of its building"
+    missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"
+notes: |
+  The tomb of Mereruka, vizier and son-in-law of King Teti, with rooms for his wife Seshseshet Waatetkhethor and
+  their son Meriteti. It is the largest non-royal tomb of Saqqara by the English article, 23 by 30 m and 41 m with
+  the son's rooms, and among the largest of Teti's cemetery by the ministry. The English article counts 33 rooms,
+  the French one 32 and the ministry 30. Its reliefs show hunting in the marshes, hyenas force-fed and goldsmiths at
+  work, and a life-size statue of him steps out of the false door.
+  Jacques de Morgan found it in 1892. The article is the person's, which describes the tomb.

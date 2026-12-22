@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: serapeum-of-saqqara
+ids: {wikidata: Q287375}
+statements:
+  name: Serapeum of Saqqara
+  alias: ["Serapeum", "سرابيوم سقارة"]
+  shape: point
+  location: {lat: 29.87472, lon: 31.21242}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/monuments/serapeum/", note: "entered through Saqqara's gate, with a ticket of its own"}
+  construction:
+    - {from: "-1400~", until: "", source: "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara", note: "the first separate Apis tombs, under Amenhotep III; the infobox's year"}
+    - {from: "-1279", until: "-1213", source: "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara", note: "the Lesser Vaults, cut by order of Prince Khaemweset; the years are the bounds of his father Ramesses II's reign"}
+    - {from: "-0664", until: "-0030", source: "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara", note: "the Greater Vaults, begun under Psamtik I, 664-610 BC, and lengthened into the Ptolemies' time, which ended in 30 BC; bounds"}
+  stood: {from: "-1400~", source: "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara"}
+  closure: {from: "1992", until: "2012", source: "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara", note: "closed to the public after the earthquake of 1992 cracked the tunnels, and restored until 2012"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/serapeum/", note: "the Greater Vaults, 08:00-16:00, EGP 340 for foreigners beside the site's ticket, by the page of 16 November 2026"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/serapeum/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara"
+  picture: "Serapeum gate.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara"
+  - "https://egymonuments.gov.eg/en/monuments/serapeum/"
+  - "https://ar.wikipedia.org/wiki/سرابيوم_(سقارة)"
+unmodelled:
+  - fact: "The Lesser Vaults of the Serapeum were cut under Ramesses II, 1279-1213 BC, and the Greater Vaults between Psamtik I's reign and the end of the Ptolemies in 30 BC"
+    missing: "phases of building known only by the reigns they fall in: construction would read the reigns' bounds as the works' years"
+  - fact: "Visitors see most of the Greater Vaults of the Serapeum, while the Lesser Vaults, whose ceiling has partly collapsed, are still being made safe"
+    missing: "a part of a place shut while the rest is open: closure would say the whole place is shut"
+notes: |
+  The burial place of the Apis bulls, sacred to Ptah: long galleries cut under the desert, in the later of which stand
+  giant stone sarcophagi, 24 of them, each weighing some 40 tonnes. An avenue of sphinxes, probably Nectanebo I's, led
+  to the temple above. The Serapeum was given up soon after 30 BC, though Apis bulls were buried elsewhere nearby
+  until the 3rd century AD. Auguste Mariette found the avenue in 1850 and entered the vaults in 1851.
+  Wikidata's point is taken; the article's, 29.876 N 31.21 E, lies some 300 m to the northwest, toward the mastaba of
+  Ti. Wikidata's picture shows the half-circle of poets' and philosophers' statues nearby, not the vaults, so the
+  article's of the entrance is taken. The kind of tombs is not asked, as the survey files it under archaeology alone.
