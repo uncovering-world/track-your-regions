@@ -18,6 +18,7 @@ statements:
   address: Plaza de Armas, Andahuaylillas
   dedicated_to: [Q33923]
   stood: {from: "16XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=944", note: "finished early in the 17th century"}
+  outline: {osm: way/224781332}
 kinds:
   places-of-worship: {type: church}
 sources:

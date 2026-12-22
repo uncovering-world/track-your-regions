@@ -20,6 +20,7 @@ statements:
   stood:
     - {from: "1576", until: "1650", reason: demolished, source: "https://en.wikipedia.org/wiki/Iglesia_de_la_Compañía_de_Jesús,_Cusco", note: "the first church, which the earthquake of 1650 damaged so badly that it had to be pulled down whole. It is dated by its start alone: 1576 by the English article's opening and the state inventory, 1571 by both articles' history"}
     - {from: "1668", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_de_Jesús_(Cusco)"}
+  outline: {osm: way/23799161}
 kinds:
   places-of-worship: {type: church}
 sources:

@@ -15,6 +15,7 @@ statements:
   access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=10308", note: "all year, with a ticket: S/10 for foreigners, S/5 for nationals"}
   wikipedia_url: https://es.wikipedia.org/wiki/Laguna_Humantay
   picture: "Laguna Humantay view.jpg"
+  outline: {osm: way/175608909}
 kinds:
   natural-landmarks: {}
 sources:

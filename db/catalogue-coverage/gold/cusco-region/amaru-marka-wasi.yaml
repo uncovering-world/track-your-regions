@@ -14,6 +14,7 @@ statements:
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Amaru_Marka_Wasi
   picture: "Amaru Markawasi 7.jpg"
+  outline: {osm: way/83135823}
 kinds:
   archaeology: {type: site}
 sources:

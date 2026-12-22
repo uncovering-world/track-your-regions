@@ -26,6 +26,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Coricancha
   picture: "Coricancha, Cusco, Perú, 2015-07-31, DD 68.JPG"
   address: {value: "Calle Santo Domingo, Cusco", source: https://www.theonlyperuguide.com/fr/peru-guide/cusco/que-faire-a-cusco/qorikancha/, note: "the entrance; the Spanish article gives the convent's address as Calle Arraniyoq s/n"}
+  outline: [{osm: way/648297770}, {osm: relation/9045384}]
 kinds:
   archaeology: {type: site}
   places-of-worship: {type: church}

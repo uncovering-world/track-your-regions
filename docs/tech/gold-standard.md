@@ -484,9 +484,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     components such as the Etruscan Necropolises of Cerveteri and Tarquinia (ADR-0255 decision 1). It holds no
     `location`, and no `outline` either: each part holds its own (ADR-0242).
 - **A whole the survey does not name is still written** when the ground makes it one, with `expectation:
-  null`. Its parts name it. The Colosseum, the Roman Forum and the Palatine are `part_of` the Colosseum
-  Archaeological Park with the role `component`, and the park has no survey line. The whole's own kinds are
-  the ones a traveller would file it under.
+  null`. Its parts name it. A World Heritage property wider than the place the survey names is such a
+  whole: the inscription and its hectares are the Historic Sanctuary's, and Machu Picchu is part of it.
+  The Colosseum, the Roman Forum and the Palatine are `part_of` the Colosseum Archaeological Park with the
+  role `component`, and the park has no survey line. The whole's own kinds are the ones a traveller would
+  file it under.
 - **A place that stands inside an area of the gold carries `within` it**: the Arch of Constantine within
   Rome's historic centre, St Peter's within Vatican City. This is the containment a tick reads, so a tick on
   the Arch of Constantine also visits the historic centre. The model derives most of these from geometry

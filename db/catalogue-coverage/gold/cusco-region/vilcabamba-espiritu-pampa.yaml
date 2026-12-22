@@ -6,7 +6,7 @@ statements:
   name: Vilcabamba (Espíritu Pampa)
   alias: [Vilcabamba, Espíritu Pampa, Vilcabamba la Vieja, Vilcabamba la Grande, Willkapampa]
   shape: area
-  location: {lat: -12.90278, lon: -73.20583}
+  location: {value: {lat: -12.90206, lon: -73.20715}, source: https://www.openstreetmap.org/way/771625884, note: "the centre of OpenStreetMap's outline of the site; the encyclopedias' point lies 70 m outside it"}
   placed_in: Peru > Cusco Region > La Convención
   construction: {from: "1539", until: "", source: "https://en.wikipedia.org/wiki/Vilcabamba,_Peru", note: "the infobox: built 1539; the Spanish article has the town built for the most part under Manco Inca"}
   use: {value: capital of the Neo-Inca State, from: "1539", until: "1572", source: "https://en.wikipedia.org/wiki/Vilcabamba,_Peru", note: "the Spanish article counts from 1536"}
@@ -16,11 +16,13 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Vilcabamba,_Peru"
   picture: "Espiritu Pampa Archaeological site - overgrown house.jpg"
+  outline: {osm: way/771625884}
 kinds:
   archaeology: {type: site}
 sources:
   - "https://en.wikipedia.org/wiki/Vilcabamba,_Peru"
   - https://es.wikipedia.org/wiki/Espíritu_Pampa
+  - https://www.openstreetmap.org/way/771625884
 unmodelled:
   - fact: "Vilcabamba was a Wari settlement, dated about 700, long before the Incas made it their capital"
     missing: "a settlement's earlier founding by another people, apart from the building of the town whose ruins stand"

@@ -6,13 +6,14 @@ statements:
   name: Tambomachay
   alias: [Tampumachay, Tambo Machay, El Baño del Inca]
   shape: area
-  location: {lat: -13.48083, lon: -71.96472}
+  location: {value: {lat: -13.4788, lon: -71.96727}, source: https://www.openstreetmap.org/way/83145489, note: "the centre of OpenStreetMap's outline of the site; the encyclopedias' point lies 240 m outside it"}
   placed_in: Peru > Cusco Region > Cusco
   stood: true
   access: {value: open, source: https://en.wikivoyage.org/wiki/Cuzco, note: "with the Cusco Tourist Ticket (boleto turístico), sold at the entrance"}
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Tambomachay
   picture: "Tambomachay, Cuzco, Perú, 2015-07-31, DD 89.JPG"
+  outline: {osm: way/83145489}
 kinds:
   archaeology: {type: site}
 sources:
@@ -20,6 +21,7 @@ sources:
   - https://es.wikipedia.org/wiki/Tambomachay
   - https://www.culturacusco.gob.pe/parques/saqsaywaman/
   - https://en.wikivoyage.org/wiki/Cuzco
+  - https://www.openstreetmap.org/way/83145489
 notes: |
   Inca terraces with niches and stone channels at 3,700 m, 7 km north-east of Cusco, from which spring water still falls
   in one spout and then in two equal ones. It is held to have been a place of the cult of water, a rest house of the

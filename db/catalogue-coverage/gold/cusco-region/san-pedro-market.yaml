@@ -18,6 +18,7 @@ statements:
   picture: "San Pedro Market.jpg"
   address: {value: "Calle Cascaparo s/n, Cusco", source: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro"}
   stood: {from: "1925-06-07", source: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro"}
+  outline: {osm: way/66325451}
 kinds:
   markets: {}
 sources:

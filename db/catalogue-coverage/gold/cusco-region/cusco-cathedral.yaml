@@ -29,6 +29,7 @@ statements:
   address: Plaza de Armas s/n, Cusco
   dedicated_to: [Q162691]
   stood: {from: "1538", source: "https://es.wikipedia.org/wiki/Iglesia_del_Triunfo_(Cusco)", note: "the first church on the ground of El Triunfo, used as the cathedral from 1538; the Spanish article on the cathedral dates its building to 1539"}
+  outline: {osm: way/448924553}
 kinds:
   places-of-worship: {type: cathedral}
 sources:

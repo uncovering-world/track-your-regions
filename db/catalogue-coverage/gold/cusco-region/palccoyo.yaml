@@ -5,6 +5,7 @@ statements:
   name: Palccoyo
   alias: [Palcoyo, Palccoyo Rainbow Mountain, Cordillera Arcoíris de Palccoyo]
   shape: area
+  location: {value: {lat: -14.03689, lon: -71.25428}, source: https://www.openstreetmap.org/node/5715200522, note: "OpenStreetMap's node of the stone forest on the top of the hills, where the walk ends; no page read gives the hills' own point"}
   placed_in: {value: Peru > Cusco Region > Canchis, source: https://www.peru.travel/attractions/palccoyo, note: "near Checacupe"}
   access: {value: open, source: https://andina.pe/agencia/noticia-cusco-impulsara-turismo-a-montana-colores-pallay-punchu-durante-temporada-alta-1072271.aspx, note: "promoted for the high season of 2026, when some 70 people a day reached it and Pallay Punchu together; the entry was S/10 in 2022"}
   wikipedia_url: https://es.wikipedia.org/wiki/Palccoyo
@@ -16,6 +17,7 @@ sources:
   - https://www.peru.travel/attractions/palccoyo
   - https://andina.pe/agencia/noticia-cusco-impulsara-turismo-a-montana-colores-pallay-punchu-durante-temporada-alta-1072271.aspx
   - https://andina.pe/agencia/noticia-conoce-las-montanas-palcoyo-y-pallay-poncho-los-hermosos-destinos-naturales-cusco-888883.aspx
+  - https://www.openstreetmap.org/node/5715200522
 notes: |
   Three hills banded in colours, with a view of Ausangate, about 100 km south of Cusco: the easier alternative to
   Vinicunca, with a walk of about 45 minutes.
@@ -24,5 +26,4 @@ notes: |
   three are in Canchis.
   Wikidata's Q137183653, which the survey had, and the Spanish article are of the farming community on whose land the
   hills stand; the article tells of the hills too, so it is linked, and no item of the hills was found. The coordinates the article gives
-  (14°2'39.97"S, 71°18'58.11"W, 4,134 m) are the community's and are not written. No page read gives the
-  hills' own point.
+  (14°2'39.97"S, 71°18'58.11"W, 4,134 m) are the community's and are not written. The point written is of the stone forest on top.

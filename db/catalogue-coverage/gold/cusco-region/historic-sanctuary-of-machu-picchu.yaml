@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q3331815, whc: "274"}
+statements:
+  name: Historic Sanctuary of Machu Picchu
+  alias: [Santuario Histórico de Machu Picchu, Machu Picchu National Archaeological Park, Parque Arqueológico Nacional Machupicchu]
+  shape: area
+  location: {value: {lat: -13.20278, lon: -72.55528}, source: https://en.wikipedia.org/wiki/Historic_Sanctuary_of_Machu_Picchu}
+  placed_in: {value: Peru > Cusco Region > Urubamba, source: https://es.wikipedia.org/wiki/Santuario_histórico_de_Machu_Picchu, note: "in the district of Machupicchu"}
+  access: {value: open, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "the Inca city and the Inca Trail each by a ticket of its own; the railway and the town of Aguas Calientes lie inside it"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Historic_Sanctuary_of_Machu_Picchu
+  picture: "Machu Picchu, 2023 (012).jpg"
+  outline: {osm: relation/3891114}
+kinds:
+  world-heritage:
+    type: mixed
+    listed: {from: "1983-12-09", source: https://busquedas.elperuano.pe/dispositivo/NL/2454422-1, note: "the Ministry of Culture's resolution gives the day"}
+    criterion: [i, iii, vii, ix]
+    area_ha: {value: 38160.87, source: https://en.wikipedia.org/wiki/Historic_Sanctuary_of_Machu_Picchu, note: "the World Heritage infobox; the national sanctuary's own figure is 32,592 ha, by the Spanish article"}
+  national-parks-and-reserves: {}
+sources:
+  - https://en.wikipedia.org/wiki/Historic_Sanctuary_of_Machu_Picchu
+  - https://es.wikipedia.org/wiki/Santuario_histórico_de_Machu_Picchu
+  - https://busquedas.elperuano.pe/dispositivo/NL/2454422-1
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+notes: |
+  The protected area round the Inca city, created on 8 January 1981, and the World Heritage property 274: the gorge of
+  the Urubamba and the ranges on both sides, from cloud forest at 1,700 m to the snows of Salkantay above 6,000 m,
+  with the last stretch of the Inca Trail and ruins such as Wiñay Wayna.
+  The survey names the city, machu-picchu, and the inscription is the whole's, so the whole has this file. UNESCO
+  weighed the List of World Heritage in Danger in 2017 and decided against it, so no danger is written.

@@ -20,6 +20,7 @@ statements:
   stood:
     - {from: "1572", until: "1645", reason: demolished, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Asís_(Cusco)", note: "the first church, dated by the infobox and by Viceroy Toledo's order to build it; pulled down to be modernised"}
     - {from: "1652", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Asís_(Cusco)"}
+  outline: {osm: way/68629618}
 kinds:
   places-of-worship: {type: church}
 sources:

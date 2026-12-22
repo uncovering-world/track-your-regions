@@ -14,6 +14,7 @@ statements:
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Salt_Mines_of_Maras
   picture: "Salineras de Maras, Maras, Perú, 2015-07-30, DD 12.JPG"
+  outline: {osm: way/66568490}
 kinds:
   cultural-landscapes: {}
 sources:

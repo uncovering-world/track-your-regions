@@ -6,7 +6,7 @@ statements:
   name: Pikillacta
   alias: [Pikillaqta, Piquillacta, Piquillaqta, Piki Llacta]
   shape: area
-  location: {lat: -13.61667, lon: -71.71472}
+  location: {value: {lat: -13.61125, lon: -71.71873}, source: https://www.openstreetmap.org/way/37084957, note: "the centre of OpenStreetMap's outline of the ruins; the encyclopedias' point lies 190 m outside it"}
   placed_in: Peru > Cusco Region > Quispicanchi
   part_of: {value: south-valley, role: member, ordinal: 2, source: https://en.wikivoyage.org/wiki/Cuzco, note: "the Valle Sur day trip from Cusco, \"Tipon and Pikillacta\""}
   construction: {from: "0550~", until: "", source: https://en.wikipedia.org/wiki/Pikillaqta, note: "occupied from about 550, and still being built when it was left; the same page also has it erected about 650, its infobox in 500, and the Spanish one in the last decades of the 6th century"}
@@ -17,6 +17,7 @@ statements:
   website: https://www.culturacusco.gob.pe/parques/pikillaqta/
   wikipedia_url: https://en.wikipedia.org/wiki/Pikillaqta
   picture: "Piquillacta Archaeological site - street.jpg"
+  outline: {osm: way/37084957}
 kinds:
   archaeology: {type: site}
 sources:
@@ -24,6 +25,7 @@ sources:
   - https://es.wikipedia.org/wiki/Piquillacta
   - https://www.culturacusco.gob.pe/parques/pikillaqta/
   - https://en.wikivoyage.org/wiki/Cuzco
+  - https://www.openstreetmap.org/way/37084957
 notes: |
   A planned city of the Wari, not of the Incas: a grid of some 700 buildings and 200 courts between straight streets,
   with walls up to 12 m high, at about 3,200 m. The road from Cusco to Puno crosses its park, 31.8 km from Cusco.

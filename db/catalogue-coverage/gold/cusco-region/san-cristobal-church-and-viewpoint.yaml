@@ -19,6 +19,7 @@ statements:
   stood:
     - {from: "1546", until: "1650", reason: destroyed, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Cristóbal_(Cusco)", note: "the chapel built by Cristóbal Paullu Inca, dated 1546 by the infobox, a parish church by about 1560, destroyed by the earthquake of 1650"}
     - {from: "16XX", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Cristóbal_(Cusco)"}
+  outline: {osm: way/76344171}
 kinds:
   places-of-worship: {type: church}
   viewpoints: {}

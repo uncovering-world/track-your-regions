@@ -17,6 +17,7 @@ statements:
   picture: "Casa Garcilaso.jpg"
   address: {value: "Calle Garcilaso, corner of Calle Heladeros, Cusco", source: "https://es.wikipedia.org/wiki/Museo_Histórico_Regional_del_Cusco"}
   stood: {from: "15XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=894"}
+  outline: {osm: relation/9046466}
 kinds:
   history-museums: {}
 sources:

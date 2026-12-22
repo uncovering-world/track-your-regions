@@ -16,6 +16,7 @@ statements:
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Inti_Punku
   picture: "Intipunku (Sun Gate).jpg"
+  outline: {osm: way/614955542}
 kinds:
   archaeology: {type: site}
 sources:

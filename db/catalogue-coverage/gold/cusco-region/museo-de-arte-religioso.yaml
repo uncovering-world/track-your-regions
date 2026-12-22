@@ -20,6 +20,7 @@ statements:
   picture: "Museo de Arte Religioso del Arzobispado, Cusco, Perú, 2015-07-31, DD 62.JPG"
   address: "Calle Hatun Rumiyoc, Cusco"
   stood: {from: "15XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2235"}
+  outline: {osm: relation/8261812}
 kinds:
   art-museums: {}
 sources:

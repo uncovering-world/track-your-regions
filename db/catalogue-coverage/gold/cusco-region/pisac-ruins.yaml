@@ -19,6 +19,7 @@ statements:
   website: https://www.culturacusco.gob.pe/parques/pisaq/
   wikipedia_url: https://en.wikipedia.org/wiki/Inca_complex_at_Písac
   picture: "15-Pisac-nX-3.jpg"
+  outline: {osm: way/770649570}
 kinds:
   archaeology: {type: site}
 sources:

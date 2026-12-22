@@ -11,6 +11,7 @@ statements:
   picture: "Artisan Market, Cusco.jpg"
   address: {value: "Avenida El Sol 1226, at Avenida Tullumayo, Cusco", source: "https://en.wikivoyage.org/wiki/Cuzco"}
   stood: true
+  outline: {osm: relation/2994577}
 kinds:
   markets: {}
 sources:

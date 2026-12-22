@@ -21,6 +21,7 @@ statements:
   access: {value: restricted, source: https://www.perurail.com/bimodal-service/, note: "only by a ticket of PeruRail or Inca Rail"}
   wikipedia_url: https://es.wikipedia.org/wiki/Tramo_Sur_Oriente_del_Ferrocarril_del_Sur
   picture: "Inca Rail 950.jpg"
+  line: {osm: relation/1179376}
 kinds:
   iconic-transport: {}
 sources:

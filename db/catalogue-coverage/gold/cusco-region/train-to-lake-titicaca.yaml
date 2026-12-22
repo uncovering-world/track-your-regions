@@ -21,6 +21,7 @@ statements:
   website: https://www.perurail.com/train-services/perurail-titicaca/
   wikipedia_url: "https://es.wikipedia.org/wiki/Ferrocarril_del_Sur_(Perú)"
   picture: "PeruRail Highest point.jpg"
+  line: {osm: relation/8266111}
 kinds:
   iconic-transport: {}
 sources:

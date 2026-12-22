@@ -15,6 +15,7 @@ statements:
     - {from: "2026-12-07", until: "2026-12-22", source: https://andina.pe/agencia/noticia-cusco-reabriran-ruta-a-laguna-humantay-al-nevado-salkantay-y-al-camino-a-machu-picchu-1104531.aspx, note: "suspended for the rains; the page, of 21 December 2026, announces the reopening for Tuesday 22 December, with safety measures"}
   access: {value: open, source: https://en.wikivoyage.org/wiki/Salkantay_trail, note: "no place is booked in advance; a small fee, S/20 in 2025, is paid at Mollepata"}
   picture: "Salkantay.JPG"
+  line: {osm: relation/2376237}
 kinds:
   hiking-trails-and-walks: {}
 sources:
@@ -30,7 +31,6 @@ notes: |
   Calientes and Machu Picchu. The most usual route goes round the west side of the mountain; a longer one goes round
   the east side and joins the Inca Trail at Wayllabamba. Many tour groups are driven to Soraypampa, which skips the
   walk along the road from Mollepata, and spend the day at Humantay Lake, a detour that states its membership from its side.
-  Lengths differ with the route and no page read gives one for the whole, so none is written. The line is not drawn.
-  No Wikipedia page of its own. The survey's line has no item; Wikidata's Q21051923 is this trail, and its point is
-  Mollepata, so no location is written.
+  Lengths differ with the route and no page read gives one for the whole, so none is written. The line drawn is the way round the west side.
+  No Wikipedia page of its own. The survey's line has no item; Wikidata's Q21051923 is this trail, and its point is Mollepata, where the trek starts.
   Trains between Machu Picchu Pueblo and Hidroeléctrica are suspended since a rockslide of 8 December 2026 (PeruRail).

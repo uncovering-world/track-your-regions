@@ -12,6 +12,7 @@ statements:
   website: https://planetariumcusco.com/
   picture: {rule: "A photograph of the planetarium's dome, its telescopes or a show", note: "no picture of it was found on Commons in December 2026"}
   stood: true
+  outline: [{osm: way/294751157}, {osm: way/374894944}]
 kinds:
   observatories-and-planetariums: {}
 sources:

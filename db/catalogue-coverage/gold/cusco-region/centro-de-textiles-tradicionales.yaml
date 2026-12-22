@@ -17,6 +17,7 @@ statements:
   picture: {rule: "A photograph of the centre on Avenida El Sol: its weavers at work, its museum or its shop", note: "no picture of it was found on Commons in December 2026"}
   address: "Avenida El Sol 603, Cusco"
   stood: true
+  outline: {osm: way/530179415}
 kinds:
   specialty-museums: {}
 sources:

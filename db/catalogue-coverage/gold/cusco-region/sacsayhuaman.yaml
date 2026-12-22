@@ -16,6 +16,7 @@ statements:
   website: https://www.culturacusco.gob.pe/parques/saqsaywaman/
   wikipedia_url: https://en.wikipedia.org/wiki/Sacsayhuamán
   picture: "Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 27.JPG"
+  outline: {osm: way/83130621}
 kinds:
   archaeology: {type: site}
 sources:
