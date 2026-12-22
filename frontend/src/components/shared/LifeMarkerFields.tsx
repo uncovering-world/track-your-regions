@@ -1,7 +1,7 @@
 /**
- * What a famous person's marker says, as a curator corrects it (ADR-0279
- * decision 6): what each person did at the place and in which years, and the
- * inscription.
+ * What is said of a place of a famous person's life, as a curator corrects it
+ * (ADR-0279 decision 6, ADR-0293): what each person did at the place and in
+ * which years, and, on a marker, the inscription.
  *
  * The run reads the acts off the inscription and is wrong now and then: it
  * reads Giacomo Leopardi's marker in Naples as a home, and he died there. The
@@ -11,12 +11,13 @@
  *
  * OpenStreetMap keeps the first 255 characters of an inscription, so Hans
  * Christian Andersen's in Vienna stops inside his name. The curator types the
- * rest from a photo of the marker.
+ * rest from a photo of the marker. A house has no inscription: its people and
+ * their acts are read off its Wikipedia article and the people's own data.
  */
 
 import { useState } from 'react';
 import { Box, Checkbox, FormControl, FormControlLabel, FormGroup, FormLabel, TextField, Typography } from '@mui/material';
-import { LAST_MARKER_YEAR, LIFE_ACTS, LIFE_MARKERS_SOURCE_ID, type LifeAct } from '@tyr/shared/commemorates';
+import { LAST_MARKER_YEAR, LIFE_ACTS, LIFE_HOMES_SOURCE_ID, LIFE_SOURCE_IDS, type LifeAct } from '@tyr/shared/commemorates';
 import type { ExperienceDetail } from '../../api/experiences';
 import type { FieldProps } from '../../hooks/useEditForm';
 import type { CommemoratedSubjectValue } from './CommemoratesField';
@@ -26,18 +27,25 @@ const ACT_LABELS: Record<LifeAct, string> = {
   born: 'Was born', lived: 'Lived', studied: 'Studied', worked: 'Worked', died: 'Died',
 };
 
-/** Whether the place is a marker of a famous person's life: the marker source holds it, or its card already says what one does. */
+/** Whether the place is one of a famous person's life: a source of the kind holds it, or its card already says what somebody did there. */
 export function marksALife(
   kinds: readonly { source_id: number }[] | undefined, details: Pick<ExperienceDetail, 'commemorates' | 'metadata'> | undefined,
 ): boolean {
-  return !!kinds?.some(kind => kind.source_id === LIFE_MARKERS_SOURCE_ID)
+  return !!kinds?.some(kind => LIFE_SOURCE_IDS.includes(kind.source_id))
     || !!details?.commemorates?.some(subject => subject.acts)
     || typeof details?.metadata?.inscription === 'string';
 }
 
+/** Whether it is the house itself, which carries no inscription; one a marker's text is held of is corrected as the marker. */
+export function isHouseOfALife(
+  kinds: readonly { source_id: number }[] | undefined, details: Pick<ExperienceDetail, 'metadata'> | undefined,
+): boolean {
+  return !!kinds?.some(kind => kind.source_id === LIFE_HOMES_SOURCE_ID) && typeof details?.metadata?.inscription !== 'string';
+}
+
 /**
- * A marker's list as the curator leaves it: a person they add is one whose life
- * it marks, with nothing ticked yet, never one it commemorates.
+ * The place's list as the curator leaves it: a person they add is one whose life
+ * it was part of, with nothing ticked yet, never one it commemorates.
  */
 export function withLives(before: readonly CommemoratedSubjectValue[], after: readonly CommemoratedSubjectValue[]): CommemoratedSubjectValue[] {
   const listed = new Set(before.map(subject => subject.item));
@@ -74,8 +82,10 @@ function YearField({ label, value, onChange, error, disabled }: {
 }
 
 /** One person's acts, ticked, and the years, with the line they make. */
-function LifeActs({ subject, onChange, disabled }: {
+function LifeActs({ subject, place, onChange, disabled }: {
   subject: CommemoratedSubjectValue;
+  /** What the acts happened at or near. */
+  place: 'marker' | 'house';
   onChange: (subject: CommemoratedSubjectValue) => void;
   disabled: boolean;
 }) {
@@ -107,7 +117,7 @@ function LifeActs({ subject, onChange, disabled }: {
         ))}
       </FormGroup>
       <FormControlLabel
-        label="Near the marker, not at it"
+        label={`Near the ${place}, not at it`}
         disabled={disabled || acts.length === 0}
         control={<Checkbox size="small" checked={near} onChange={(_event, on) => set(acts, on)} />}
       />
@@ -128,9 +138,11 @@ function LifeActs({ subject, onChange, disabled }: {
   );
 }
 
-export function LifeMarkerFields({ subjects, onChange, inscription, cut, disabled }: {
+export function LifeMarkerFields({ subjects, onChange, house = false, inscription, cut, disabled }: {
   subjects: readonly CommemoratedSubjectValue[];
   onChange: (subjects: CommemoratedSubjectValue[]) => void;
+  /** The house itself, which has no inscription to correct. */
+  house?: boolean;
   /** The inscription's text field, as the dialog's form holds it. */
   inscription: FieldProps<string>;
   /** Whether the map cut the inscription the place holds. */
@@ -143,11 +155,12 @@ export function LifeMarkerFields({ subjects, onChange, inscription, cut, disable
         <LifeActs
           key={subject.item}
           subject={subject}
+          place={house ? 'house' : 'marker'}
           onChange={changed => onChange(subjects.map(listed => (listed.item === changed.item ? changed : listed)))}
           disabled={disabled}
         />
       ))}
-      <TextField
+      {!house && <TextField
         label="Inscription"
         {...inscription}
         helperText={inscription.helperText ?? (cut
@@ -160,7 +173,7 @@ export function LifeMarkerFields({ subjects, onChange, inscription, cut, disable
         minRows={2}
         maxRows={10}
         slotProps={{ htmlInput: { dir: 'auto' } }}
-      />
+      />}
     </Box>
   );
 }

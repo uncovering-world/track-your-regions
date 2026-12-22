@@ -9,7 +9,7 @@
  */
 
 import {
-  commemoratesOf, depictsOf, subjectLineOf, type CommemoratedSubject, type CommemorationVia,
+  commemoratesOf, depictsOf, LIFE_HOUSE, subjectLineOf, type CommemoratedSubject, type CommemorationVia,
 } from '@tyr/shared/commemorates';
 import { isOsmObject } from '@tyr/shared/identifiers';
 import { LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
@@ -251,6 +251,11 @@ function subjectSource(subject: CommemoratedSubject, via: CommemorationVia, plac
   if (subject.readFrom === 'category') return { label: WIKIPEDIA_ENGLISH, href: article, detail: 'a category of its article' };
   // A marker's people are read off its object on the map (ADR-0277).
   if (subject.readFrom === 'map-tag') return { label: 'OpenStreetMap', href: null, detail: '© OpenStreetMap contributors' };
+  if (subject.readFrom === 'article') return { label: 'Wikipedia', href: article, detail: 'the place’s article' };
+  // A house's statement is the person's own: where they were born, lived, worked or died (ADR-0293).
+  if (subject.readFrom === 'statement' && via === LIFE_HOUSE) {
+    return { label: `Wikidata ${subject.item}`, href: wikidataPage(subject.item, undefined), detail: `a statement about ${subject.label}` };
+  }
   if (subject.readFrom === 'statement' && place.wikidataItem && WIKIDATA_ITEM.test(place.wikidataItem)) {
     const property = STEP_PROPERTY[via];
     return {

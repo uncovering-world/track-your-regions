@@ -273,7 +273,7 @@ const LINES: { [Code in AdmissionWhy['code']]: Words } = {
     return { text: category ? `In because Wikipedia files it under ${category}.` : 'In because a Wikipedia category names it.' };
   },
   'osm-site': () => ({ text: 'In because OpenStreetMap maps a site here.' }),
-  'famous-life': () => ({ text: 'In because it marks a place of a famous person’s life.' }),
+  'famous-life': () => ({ text: 'In because it was part of a famous person’s life.' }),
   'not-in-run': () => ({ text: 'The last run of its source did not select it.' }),
   'curator': () => ({ text: 'Kept out by a curator.' }),
   'no-longer-listed': () => ({ text: 'Kept out by a curator: its source no longer lists it.' }),
@@ -308,7 +308,7 @@ const HELP: Partial<Record<AdmissionWhy['code'], string>> = {
   'held-work': 'This kind can admit a place for a qualifying work it holds. The saved reason names that work. The place does not need to qualify by its own fame.',
   'named-by-category': 'This kind read a Wikipedia category as evidence of what the place is. The saved reason names that category. A fame measurement is not the reason for this admission.',
   'osm-site': 'The Archaeology rule found a mapped archaeological site here. A map-based admission has its own conditions, separate from the fame routes.',
-  'famous-life': 'The person is on the list of world-famous people or on the local list. The inscription says the place was part of their life. The marker’s own fame is not read.',
+  'famous-life': 'A marker’s inscription, the house’s Wikipedia article or the person’s own data on Wikidata says the place was part of their life. The person is on the list of world-famous people or on the local list, or the house itself has articles in three or more Wikipedias.',
   'antiquities-department': 'A museum department and an independent venue follow different rules. The saved reason records which one was found and, where needed, asks for a curator’s decision.',
   'painting-share': 'A venue Wikidata calls an art museum is let in whatever it holds. '
     + 'This one it does not, so the rule weighed what is kept there. '
