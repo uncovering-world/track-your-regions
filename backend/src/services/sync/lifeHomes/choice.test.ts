@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ListedPerson } from '../../famousPeople/people.js';
-import { chooseHomes, type ArticleLives, type HomePlace } from './choice.js';
+import { chooseHomes, isTheirMuseum, type ArticleLives, type HomePlace } from './choice.js';
 
 const LISTED = new Map<string, ListedPerson>([
   ['Q1001', { wikidata: 'Q1001', name: 'Mahatma Gandhi', list: 'world' }],
@@ -9,7 +9,7 @@ const LISTED = new Map<string, ListedPerson>([
 ]);
 const TEXT = { place: 'A house', text: 'They lived here.' };
 const place = (item: string, wikis: number, more: Partial<HomePlace> = {}): HomePlace => ({
-  item, titles: Object.fromEntries(Array.from({ length: wikis }, (_, i) => [`w${i}wiki`, `House ${item}`])), tomb: false, statements: [], ...more,
+  item, titles: Object.fromEntries(Array.from({ length: wikis }, (_, i) => [`w${i}wiki`, `House ${item}`])), tomb: false, museum: false, statements: [], ...more,
 });
 const says = (...people: string[]): ArticleLives => people.map(person => ({ person, name: person, article: TEXT }));
 const born = (person: string) => [{ person, act: 'born' as const, statement: `${person}$1` }];
@@ -46,5 +46,17 @@ describe('which houses become places (ADR-0293)', () => {
     const unread = { Q10: 'unread', Q11: 'unread', Q12: 'unread' } as const;
     expect(choose([place('Q10', 3), place('Q11', 3), place('Q12', 3, { statements: born('Q7327') })], unread, ['Q10']))
       .toEqual({ chosen: [['Q12', 'Q7327']], standing: ['Q10'], waiting: 1 });
+  });
+});
+
+describe("whether a place is the person's own museum (ADR-0294 decision 6)", () => {
+  const theirs = (title: string, museum: boolean) => isTheirMuseum({
+    place: place('Q10', 0, { titles: { enwiki: title }, museum }),
+    lives: [{ person: 'Q7327', name: 'Yuri Gagarin', list: 'world', statements: [], article: TEXT }],
+  });
+
+  it('takes a museum named after them, and neither another museum nor a school that bears their name', () => {
+    expect([theirs('Gagarin Museum (Saratov)', true), theirs('Museum of Technical Education', true), theirs('Gagarin Technical School', false)])
+      .toEqual([true, false, false]);
   });
 });

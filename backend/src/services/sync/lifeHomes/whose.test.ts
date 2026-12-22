@@ -25,7 +25,7 @@ const PEOPLE: Record<string, LinkedPerson> = {
 };
 const LISTED = new Map<string, ListedPerson>([['Q7327', { wikidata: 'Q7327', name: 'Yuri Gagarin', list: 'world' }]]);
 const place = (item: string, wikis: number, title: string): HomePlace => ({
-  item, titles: Object.fromEntries(['enwiki', 'itwiki', 'dewiki'].slice(0, wikis).map(wiki => [wiki, title])), tomb: false, statements: [],
+  item, titles: Object.fromEntries(['enwiki', 'itwiki', 'dewiki'].slice(0, wikis).map(wiki => [wiki, title])), tomb: false, museum: false, statements: [],
 });
 const PLACES = [place('Q1', 3, 'Frida Kahlo Museum'), place('Q2', 3, 'Palazzo Viti'), place('Q3', 2, 'House-museum')];
 

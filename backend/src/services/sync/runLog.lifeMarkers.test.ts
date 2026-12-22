@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { lifeMarkersSentence } from './runLog.js';
 
-const NO_PHOTOS = { fromPhotos: 0, photosStanding: 0, photosWaiting: 0 };
+const NO_PHOTOS = { fromPhotos: 0, photosStanding: 0, photosWaiting: 0, studied: 0 };
 const ACTS_READ = { ...NO_PHOTOS, actsUnread: 0, actsWhy: null };
 
 describe('the closing line on markers of famous people that could not be read (ADR-0277)', () => {
@@ -14,6 +14,11 @@ describe('the closing line on markers of famous people that could not be read (A
     expect(lifeMarkersSentence({ silent: 609, standing: 0, waiting: 0, why: null, ...ACTS_READ, fromPhotos: 24, photosStanding: 2, photosWaiting: 5 }))
       .toBe('. Markers without an inscription on OpenStreetMap: 24 told by a photo on Commons, 609 by nothing, and Commons did not answer about '
         + '2 left as they are and 5 the next run asks about');
+  });
+
+  it('says how many places it left out as places of study alone', () => {
+    expect(lifeMarkersSentence({ silent: 1, standing: 0, waiting: 0, why: null, ...ACTS_READ, studied: 12 }))
+      .toContain('by nothing. Places where the person only studied, left out: 12');
   });
 
   it('says why others were not read, how many places stand and how many markers wait', () => {

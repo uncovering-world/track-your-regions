@@ -14,7 +14,7 @@
 
 import type { ListedPerson } from '../../famousPeople/people.js';
 import type { ReadArticle } from '../../jev/homeQuestion.js';
-import { KNOWN_HOUSE_WIKIS } from './candidates.js';
+import { KNOWN_HOUSE_WIKIS, namedAfter } from './candidates.js';
 import type { LifeStatement } from './statements.js';
 
 /** A place that may be a home, as the subset and the people's statements know it. */
@@ -23,6 +23,8 @@ export interface HomePlace {
   /** The titles of its Wikipedia articles, by edition. */
   titles: Readonly<Record<string, string>>;
   tomb: boolean;
+  /** A museum, of any class of one. */
+  museum: boolean;
   statements: readonly LifeStatement[];
 }
 
@@ -54,6 +56,10 @@ export interface HomeChoice {
 
 /** As many Wikipedias write about the place. */
 export const wikisOf = (place: Pick<HomePlace, 'titles'>): number => Object.keys(place.titles).length;
+
+/** Whether the place is the museum of somebody whose life it was part of: a museum named after them. */
+export const isTheirMuseum = ({ place, lives }: ChosenHome): boolean =>
+  place.museum && lives.some(({ name }) => namedAfter(name, Object.values(place.titles)));
 
 const LIST_ORDER = ['world', 'local', null];
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { lifeHomesSentence } from './runLog.js';
 import type { LifeHomesTally } from './types.js';
 
-const READ: LifeHomesTally = { articles: 11000, standing: 0, waiting: 0, articlesFailed: false, why: null, actsUnread: 0, actsWhy: null };
+const READ: LifeHomesTally = { articles: 11000, standing: 0, waiting: 0, studied: 0, articlesFailed: false, why: null, actsUnread: 0, actsWhy: null };
 
 describe('the closing line on the houses of famous people (ADR-0293)', () => {
   it('says how many articles were read', () => {
@@ -20,6 +20,11 @@ describe('the closing line on the houses of famous people (ADR-0293)', () => {
   it('says of how many people it did not read what they did there', () => {
     expect(lifeHomesSentence({ ...READ, actsUnread: 3, actsWhy: 'failed' }))
       .toContain('. What the people did at the houses left unread, as Jev did not answer: 3, which the next run reads');
+  });
+
+  it('says how many houses were left out as places of study', () => {
+    expect(lifeHomesSentence({ ...READ, studied: 4 }))
+      .toBe('. Articles read of places that may be a home: 11000. Places where the person only studied, left out: 4');
   });
 
   it("says nothing of another source's run", () => {

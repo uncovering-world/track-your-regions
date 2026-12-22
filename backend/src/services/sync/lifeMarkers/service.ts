@@ -12,7 +12,7 @@
  * photos of Commons say beside a marker the map gives no words of (`photos.ts`,
  * `photoLives.ts`, ADR-0294), one marker per person within 150 m (`choice.ts`),
  * and what each person did there, for its name, its type and its card
- * (`acts.ts`).
+ * (`acts.ts`). A place where the person only studied is none (`studies.ts`).
  * What it does not choose leaves by the ordinary sweep (ADR-0024), except a held
  * marker it could not read, which stands (`FetchResult.unread`).
  *
@@ -45,7 +45,7 @@ import { readActs } from './acts.js';
 import { databaseActs } from './actsStore.js';
 import { pairKey } from './pairs.js';
 import { readLifeMarkers, type LifeMarker } from './candidates.js';
-import { chooseMarkers, type Beside, type Choice, type ChosenMarker, type Held, type PhotoWords } from './choice.js';
+import { chooseMarkers, type Beside, type ChosenMarker, type Held, type PhotoWords } from './choice.js';
 import { placesOfSource, type JoinMarkers } from './houses.js';
 import { heldLifePlace, livesAfter, madeOf } from './lifePlace.js';
 import { namesOfPeople } from './personNames.js';
@@ -56,6 +56,7 @@ import { pictureOf } from './picture.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
 import { readPairs, type ReadOptions } from './reading.js';
 import { databaseReadings } from './readingStore.js';
+import { chooseWithoutStudies, studiedOnly, type ChosenWithoutStudies } from './studies.js';
 
 const LOG_PREFIX = '[Famous People\'s Markers Sync]';
 
@@ -106,12 +107,13 @@ async function photoWordsOf(markers: readonly LifeMarker[], progress: SyncProgre
 
 /** What a run chooses of the layer's markers, and why any is unread. */
 export async function chooseFrom(
-  markers: readonly LifeMarker[], held: ReadonlyMap<string, Held>, options: ReadOptions, beside: Beside,
-): Promise<Choice & Pick<LifeMarkersTally, 'why'>> {
+  markers: readonly LifeMarker[], held: ReadonlyMap<string, Held>, options: ReadOptions,
+  beside: Beside, studiesOf: Parameters<typeof chooseWithoutStudies>[2],
+): Promise<ChosenWithoutStudies & Pick<LifeMarkersTally, 'why'>> {
   const pairs = markers.flatMap(({ inscription, people }) =>
     (inscription === null ? [] : people.map(person => ({ person: person.wikidata, name: person.name, inscription }))));
   const { byPair, why } = await readPairs(pairs, options);
-  return { ...chooseMarkers(markers, byPair, held, beside), why };
+  return { ...await chooseWithoutStudies(markers, left => chooseMarkers(left, byPair, held, beside), studiesOf), why };
 }
 
 /** What a run holds between its fetch and its writes. */
@@ -121,7 +123,9 @@ interface RunState {
   credits: Map<string, ImageCredit>;
   stored: Map<string, StoredCredit>;
   /** What was read of each person at each marker, by `pairKey`. */
-  acts: ReadonlyMap<string, ActsReading>;
+  acts: Map<string, ActsReading>;
+  /** Why anything of that was left unread. */
+  actsWhy: LifeMarkersTally['actsWhy'];
   /** Who each person was and their article, by item. */
   who: ReadonlyMap<string, WhoTheyWere>;
 }
@@ -139,6 +143,37 @@ async function creditsOf(chosen: readonly ChosenMarker[], progress: SyncProgress
   });
 }
 
+/** The lives of one marker whose acts Jev was asked and did not answer. */
+const unreadActs = ({ marker, lives, photo }: ChosenMarker, { acts }: Pick<RunState, 'acts'>): number =>
+  (photo === undefined ? lives.filter(({ person }) => !acts.has(pairKey(person.wikidata, marker.inscription ?? ''))).length : 0);
+
+/** What was not read of what the chosen markers' people did there, for the closing line. */
+function actsTally(state: RunState, chosen: readonly ChosenMarker[]): Pick<LifeMarkersTally, 'actsUnread' | 'actsWhy'> {
+  const actsUnread = chosen.reduce((sum, each) => sum + unreadActs(each, state), 0);
+  return { actsUnread, actsWhy: actsUnread === 0 ? null : state.actsWhy };
+}
+
+/**
+ * Of the markers a run would choose, those where the people only studied
+ * (ADR-0294 decision 6), once what each did there is read. A curator's own word
+ * on the acts, and the acts a held place keeps, are weighed as the write weighs them.
+ */
+async function studiesAmong(state: RunState, chosen: readonly ChosenMarker[], progress: SyncProgress): Promise<ReadonlySet<string>> {
+  const { byPair, why } = await readActs(chosen.filter(each => unreadActs(each, state) > 0), {
+    store: databaseActs,
+    isCancelled: () => progress.cancel,
+    onAsked: (asked, of) => { progress.statusMessage = `Reading what each person did there: ${asked} of ${of}`; },
+  });
+  for (const [pair, read] of byPair) state.acts.set(pair, read);
+  state.actsWhy ??= why;
+  const studies = new Set<string>();
+  for (const each of chosen) {
+    const read: Commemorates = { via: MAP_SUBJECT, subjects: subjectsOf(each, state) };
+    if (studiedOnly(livesAfter(await heldLifePlace(pool, { sourceId: LIFE_MARKERS_SOURCE_ID, ref: each.marker.ref }), read))) studies.add(each.marker.ref);
+  }
+  return studies;
+}
+
 async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers: JoinMarkers): Promise<FetchResult<ChosenMarker>> {
   progress.statusMessage = 'Reading the markers of famous people from the OpenStreetMap layer...';
   const { markers, currentTo } = await markersOfTheLayer();
@@ -147,24 +182,17 @@ async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers
   const houses = await placesOfSource(LIFE_HOMES_SOURCE_ID);
   // A preview joins nothing, and shows the marker of a house as leaving.
   if (!progress.dryRun) await joinMarkers(houses.filter(({ admitted }) => admitted), await placesOfSource(LIFE_MARKERS_SOURCE_ID));
-  const { chosen, standing, waiting, photosWaiting, silent, why } = await chooseFrom(markers, await heldMarkers(), {
+  const { chosen, standing, waiting, photosWaiting, silent, studied, why } = await chooseFrom(markers, await heldMarkers(), {
     store: databaseReadings,
     isCancelled: () => progress.cancel,
     onAsked: (asked, of) => { progress.statusMessage = `Reading what the markers say of each person: ${asked} of ${of}`; },
-  }, { photos, houses });
+  }, { photos, houses }, candidates => studiesAmong(state, candidates, progress));
   if (progress.cancel) throw new Error('Sync cancelled');
-  const acts = await readActs(chosen.filter(({ photo }) => photo === undefined), {
-    store: databaseActs,
-    isCancelled: () => progress.cancel,
-    onAsked: (asked, of) => { progress.statusMessage = `Reading what each person did there: ${asked} of ${of}`; },
-  });
-  if (progress.cancel) throw new Error('Sync cancelled');
-  state.acts = acts.byPair;
   state.who = await whoTheyWere(chosen.flatMap(({ lives }) => lives.map(({ person }) => person.wikidata)));
   const photosStanding = standing.filter(({ inscription }) => inscription === null).length;
   progress.lifeMarkers = {
-    silent, fromPhotos: chosen.filter(({ photo }) => photo !== undefined).length, photosStanding, photosWaiting,
-    standing: standing.length - photosStanding, waiting, why, actsUnread: acts.unread, actsWhy: acts.why,
+    silent, fromPhotos: chosen.filter(({ photo }) => photo !== undefined).length, photosStanding, photosWaiting, studied,
+    standing: standing.length - photosStanding, waiting, why, ...actsTally(state, chosen),
   };
   state.currentTo = currentTo;
   state.stored = await readStoredCredits(LIFE_MARKERS_SOURCE_ID);
@@ -267,7 +295,7 @@ async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncR
 
 /** The source's run, as the orchestrator takes it. */
 export function lifeMarkersSource(joinMarkers: JoinMarkers): SyncServiceConfig<ChosenMarker> {
-  const state: RunState = { currentTo: '', credits: new Map(), stored: new Map(), acts: new Map(), who: new Map() };
+  const state: RunState = { currentTo: '', credits: new Map(), stored: new Map(), acts: new Map(), actsWhy: null, who: new Map() };
   return {
     sourceId: LIFE_MARKERS_SOURCE_ID,
     logPrefix: LOG_PREFIX,

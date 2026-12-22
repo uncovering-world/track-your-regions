@@ -6458,6 +6458,14 @@ The acts admit nothing. They make the place's name, its types and the card's lin
 options, leaves the acts the place holds (`withHeldFacts` in `subjectWrites.ts`), and a new place is
 "…: spent time here", with no type, until a later run reads them. The closing line says how many were left unread and why.
 
+**A place where the person only studied is no place of this kind** (`studies.ts`, [ADR-0294](../decisions/0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md) decision 6): the
+school Roald Dahl went to holds nothing of him. `studiedOnly` answers for the people of a place, whatever source brings
+it: everybody named there studied there and did nothing else. Somebody whose acts are not read is not
+one of them. A curator's own word on the acts counts as theirs. The run chooses again without
+such markers (`chooseWithoutStudies`), so a school does not keep out the house beside it where the person lived. A
+held place leaves as any other the run does not bring, and the closing line counts them. *Place of study* stays a type, of places where the
+person also lived or worked: Dmitri Mendeleev's in Saint Petersburg.
+
 **What is written** (`service.ts`). The place is known by its object, `node/12853567920`. *Commemorates* names the people whose life the marker marks, `via`
 `map-subject`, each with their acts and years (`acts`, `near`, `from_year`, `until_year` in § Whom or what a place commemorates), and with who they were and their article (below). `metadata.markerObject` holds the object, the tag and the day of the layer (ADR-0059),
 which also pins the object in later layers; it is no `metadata.osm`, which speaks of an outline and
@@ -6651,7 +6659,9 @@ marker does; the closing line counts both and says why.
 **What they did there** (`readHomeActs`, `services/jev/homeActsQuestion.ts`) is the markers' question asked
 of the article that admitted the person: the five acts, and the first and last year among those the text
 writes. It asks of nothing near, since the place is the house. An act a person's statement names counts
-too. The answers are rows of `workbench.life_home_act_readings`.
+too. The answers are rows of `workbench.life_home_act_readings`. A house where the people only studied is left
+out as a marker is (`withoutStudies`, ADR-0294 decision 6), unless it is the museum of one of them
+(`isTheirMuseum`): a museum by its class with a word of their name in an article's title. The closing line counts those left out.
 
 **What is written** (`service.ts`). *Commemorates* names the people, `via` `life-house`, each `read_from`
 `article` or `statement`. The name, the point, the picture and the article come from the subset, as any
