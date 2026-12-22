@@ -3,7 +3,7 @@
  */
 
 import type {
-  AuthMessage, CodeExchanged, MyAccount, PasswordChanged, PublicUser, SessionStarted,
+  AuthMessage, CodeExchanged, DeletionPending, MyAccount, PasswordChanged, PublicUser, SessionStarted,
 } from './client.generated';
 import { API_URL, ApiError } from './fetchUtils';
 import {
@@ -12,6 +12,7 @@ import {
   type ChangePasswordBody,
 } from './client.generated';
 import type { LoginCredentials, RegisterCredentials } from '../types/auth';
+import { formatDayMonth } from '../utils/dateFormat';
 
 // What every call here answers is declared once, as a backend schema (ADR-0066),
 // and generated into `client.generated.ts`. Passed on from here, so a component
@@ -52,9 +53,20 @@ export async function register(credentials: RegisterCredentials): Promise<AuthMe
   }
 }
 
+/**
+ * The session a sign-in started. An account its owner asked to delete starts
+ * none (#1176): the person is told, and nothing about the tab changes.
+ */
+function sessionOf<Session extends { accessToken: string }>(answer: Session | DeletionPending): Session {
+  if ('accessToken' in answer) return answer;
+  throw new AuthError(
+    `This account was asked to be deleted. It is erased after ${formatDayMonth(answer.erasedAfter)}.`, 'ACCOUNT_DELETION_PENDING',
+  );
+}
+
 export async function login(credentials: LoginCredentials): Promise<SessionStarted> {
   try {
-    return await postAuthLogin(credentials, AS_HELD);
+    return sessionOf(await postAuthLogin(credentials, AS_HELD));
   } catch (error) {
     // The code says why (`EMAIL_NOT_VERIFIED`), which the sign-in form answers.
     if (error instanceof ApiError) throw new AuthError(error.sentence ?? 'Login failed', error.code);
@@ -80,7 +92,7 @@ export async function resendVerification(email: string): Promise<AuthMessage> {
 
 export async function exchangeAuthCode(code: string): Promise<CodeExchanged> {
   try {
-    return await postAuthExchangeCode({ code }, AS_HELD);
+    return sessionOf<CodeExchanged>(await postAuthExchangeCode({ code }, AS_HELD));
   } catch (error) {
     throw refusal(error, 'Code exchange failed');
   }

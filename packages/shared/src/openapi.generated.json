@@ -92,7 +92,7 @@
     "/api/auth/login": {
       "post": {
         "operationId": "postAuthLogin",
-        "summary": "Sign in with email and password and set the refresh-token cookie",
+        "summary": "Sign in with email and password and set the refresh-token cookie, or learn that the account waits to be erased",
         "tags": [
           "auth"
         ],
@@ -115,7 +115,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SessionStarted"
+                  "$ref": "#/components/schemas/SignInAnswer"
                 }
               }
             }
@@ -377,10 +377,147 @@
         }
       }
     },
+    "/api/auth/delete-account": {
+      "post": {
+        "operationId": "postAuthDeleteAccount",
+        "summary": "Ask for the account to be deleted: hide it, end its sessions, and erase it after 14 days",
+        "tags": [
+          "auth"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteAccountBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionRequested"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/cancel-deletion": {
+      "post": {
+        "operationId": "postAuthCancelDeletion",
+        "summary": "Keep an account that waits to be erased, and sign in to it",
+        "tags": [
+          "auth"
+        ],
+        "x-access": "public",
+        "security": [],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeletionTokenBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionStarted"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/erase-account": {
+      "post": {
+        "operationId": "postAuthEraseAccount",
+        "summary": "Erase an account that waits to be erased now",
+        "tags": [
+          "auth"
+        ],
+        "x-access": "public",
+        "security": [],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeletionTokenBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountErased"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/auth/exchange-code": {
       "post": {
         "operationId": "postAuthExchangeCode",
-        "summary": "Exchange a one-time sign-in code for an access token and refresh cookie",
+        "summary": "Exchange a one-time sign-in code for an access token and refresh cookie, or learn that the account waits to be erased",
         "tags": [
           "auth"
         ],
@@ -403,7 +540,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CodeExchanged"
+                  "$ref": "#/components/schemas/CodeExchangeAnswer"
                 }
               }
             }
@@ -20934,6 +21071,20 @@
         "additionalProperties": false,
         "description": "What taking the source's value for claimed fields did."
       },
+      "AccountErased": {
+        "type": "object",
+        "properties": {
+          "erased": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "erased"
+        ],
+        "additionalProperties": false,
+        "description": "An account erased, with everything recorded about the person."
+      },
       "AddChildDivisionsBody": {
         "type": "object",
         "properties": {
@@ -24817,6 +24968,17 @@
         "additionalProperties": false,
         "description": "The run, paused until the reviewer merges, drops, splits or repaints the clusters."
       },
+      "CodeExchangeAnswer": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CodeExchanged"
+          },
+          {
+            "$ref": "#/components/schemas/DeletionPending"
+          }
+        ],
+        "description": "What an OAuth sign-in's one-time code is exchanged for: a session, or that the account waits to be erased."
+      },
       "CodeExchanged": {
         "type": "object",
         "properties": {
@@ -28423,7 +28585,7 @@
                 "type": "null"
               }
             ],
-            "description": "Who acted; null for an act a sync run took itself (a `merged`), and once the curator's account is deleted."
+            "description": "Who acted; null for an act a sync run took itself (a `merged`), and once the curator asked for their account to be deleted."
           },
           "curator_name": {
             "description": "The curator by name, or that their account is deleted; null where they gave none, and where no curator acted.",
@@ -29192,6 +29354,15 @@
         "additionalProperties": false,
         "description": "One part a refusal of held rows reached."
       },
+      "DeleteAccountBody": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
       "DeleteImpact": {
         "type": "object",
         "properties": {
@@ -29233,6 +29404,56 @@
         ],
         "additionalProperties": false,
         "description": "What deleting a world view would destroy or move, for the admin to read before confirming."
+      },
+      "DeletionPending": {
+        "type": "object",
+        "properties": {
+          "deletionToken": {
+            "type": "string",
+            "description": "Cancels the deletion or erases the account now, once and within ten minutes, and opens nothing else."
+          },
+          "erasedAfter": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "The moment the account and everything recorded about the person is erased after (#1176)."
+          }
+        },
+        "required": [
+          "deletionToken",
+          "erasedAfter"
+        ],
+        "additionalProperties": false,
+        "description": "A right sign-in to an account its owner asked to delete: no session, only the choice between keeping the account and erasing it now."
+      },
+      "DeletionRequested": {
+        "type": "object",
+        "properties": {
+          "erasedAfter": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "The moment the account and everything recorded about the person is erased after (#1176)."
+          }
+        },
+        "required": [
+          "erasedAfter"
+        ],
+        "additionalProperties": false,
+        "description": "An account asked to be deleted: hidden and signed out everywhere from now on, and erased after the moment named unless its owner signs in and cancels."
+      },
+      "DeletionTokenBody": {
+        "type": "object",
+        "properties": {
+          "deletionToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "deletionToken"
+        ]
       },
       "DescendantMemberGeometries": {
         "type": "object",
@@ -54517,6 +54738,17 @@
         "additionalProperties": false,
         "description": "A child region's divisions, unified."
       },
+      "SignInAnswer": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/SessionStarted"
+          },
+          {
+            "$ref": "#/components/schemas/DeletionPending"
+          }
+        ],
+        "description": "What a sign-in answers: a session, or that the account waits to be erased."
+      },
       "SimplifyReplacement": {
         "type": "object",
         "properties": {
@@ -56066,7 +56298,7 @@
                 "type": "null"
               }
             ],
-            "description": "The admin who started the run; null once their account is deleted."
+            "description": "The admin who started the run; null once they asked for their account to be deleted."
           },
           "triggered_by_name": {
             "type": [
@@ -56326,7 +56558,7 @@
                 "type": "null"
               }
             ],
-            "description": "The admin who started the run; null once their account is deleted."
+            "description": "The admin who started the run; null once they asked for their account to be deleted."
           },
           "triggered_by_name": {
             "type": [
