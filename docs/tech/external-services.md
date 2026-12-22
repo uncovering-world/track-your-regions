@@ -75,7 +75,7 @@ the policy page is the authority.
 | Anthropic (Claude) | live, keyed, the monuments' run | unverified: the usage policy is unread | a person reads it |
 | Place websites (the review card's check) | live, per card | **gap** | #2354 |
 | Have I Been Pwned (Pwned Passwords) | live, per registration | yes | — |
-| Google and Apple sign-in | OAuth | owed before deploy | #1177 |
+| Google and Apple sign-in | OAuth | yes, once a deployment names its operator | — |
 | SMTP provider | per deployment | not chosen | — |
 | LiteLLM price list (raw.githubusercontent.com) | one file, by an admin | yes | — |
 | GADM (geodata.ucdavis.edu) | dump: one download, kept as a local copy | download yes; serving the boundaries owed before deploy | #1175 |
@@ -557,8 +557,9 @@ keyed by `ANTHROPIC_API_KEY`, ADR-0201).
 **Google and Apple sign-in** (`auth/strategies/google.ts`, `apple.ts`).
 - *Code:* minimal scopes (profile and email; name and email), used for login only.
 - *Rules:* the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy)
-  asks for a published privacy policy, which the product does not have yet. That is owed before
-  public sign-in (#1177).
+  asks for a published privacy policy: the product's is `/privacy`, linked at the end of every page
+  ([privacy-page.md](privacy-page.md)). A deployment that offers the sign-in gives Google that
+  address, and names who runs it (`OPERATOR_NAME`, `OPERATOR_EMAIL`).
 
 **SMTP** (`services/emailService.ts`, the verification email and the letter about an account asked to be deleted). The provider is a deployment's
 choice, and its terms join this register when one is chosen. With no SMTP configured, the
@@ -599,4 +600,6 @@ entry of another shape is left out alone. An answer that is no list changes no s
 
 **Links only.** Google Maps and Apple Maps (`frontend/src/utils/mapsLink.ts`) and whc.unesco.org
 pages are linked, never fetched. `cv-python` calls nothing outside; the frontend loads no font CDN
-and no analytics.
+and no analytics. The hosts a visitor's browser does load from are `THIRD_PARTIES` in
+`frontend/src/constants/thirdPartyHosts.ts`, which the privacy page shows and a spec holds to the
+web's sources ([privacy-page.md](privacy-page.md) § The servers a browser contacts).
