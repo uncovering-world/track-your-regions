@@ -46,7 +46,7 @@ import { findUnescoComponentItems } from '../../services/sync/componentItemJob.j
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
 import { answerSureReadings } from '../experience/sureReadings.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
-import { actorNameSql } from '../../db/actorName.js';
+import { actorIdSql, actorNameSql } from '../../db/actorName.js';
 import { pool } from '../../db/index.js';
 import { kindRecordSql } from '../../db/membership.js';
 import { readComponentSearchSite } from './componentSearchSite.js';
@@ -497,7 +497,7 @@ const SYNC_LOG_COLUMNS_SQL = `
       l.detection_skipped_reason,
       l.withdrawal_skipped_reason,
       l.admission_sweep_skipped_reason,
-      l.triggered_by,
+      ${actorIdSql('l.triggered_by')} AS triggered_by,
       ${actorNameSql('TRUE')} AS triggered_by_name,
       -- A run from before change provenance: its total_updated counted every
       -- row the upsert touched, so it is not comparable with later ones. After

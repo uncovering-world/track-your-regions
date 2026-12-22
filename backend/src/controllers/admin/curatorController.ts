@@ -22,15 +22,17 @@ import type {
 import { CURATOR_SCOPES_SQL, curatorScopeOf, type CuratorScopeOfUserRow } from './curatorScopeRows.js';
 
 /**
- * List all curators with their scopes
+ * List all curators with their scopes; one whose account waits to be erased is
+ * left out (ADR-0282).
  * GET /api/admin/curators
  */
 export async function listCurators(): Promise<Curators> {
   const users = await pool.query<Pick<UsersRow, 'id' | 'display_name' | 'email' | 'role' | 'avatar_url'>>(`
     SELECT u.id, u.display_name, u.email, u.role, u.avatar_url
     FROM users u
-    WHERE u.role = 'admin'
-       OR (u.role = 'curator' AND EXISTS (SELECT 1 FROM curator_assignments ca WHERE ca.user_id = u.id))
+    WHERE u.deletion_requested_at IS NULL
+      AND (u.role = 'admin'
+           OR (u.role = 'curator' AND EXISTS (SELECT 1 FROM curator_assignments ca WHERE ca.user_id = u.id)))
     ORDER BY u.display_name
   `);
   const scopes = await pool.query<CuratorScopeOfUserRow>(CURATOR_SCOPES_SQL, [users.rows.map(u => u.id)]);
@@ -92,7 +94,7 @@ function validateAssignmentInput(body: AssignmentInput): ValidationError | null 
  * concurrent revoke commits.
  */
 async function verifyAssignmentReferences(body: AssignmentInput): Promise<ValidationError | null> {
-  const userResult = await pool.query('SELECT id FROM users WHERE id = $1', [body.userId]);
+  const userResult = await pool.query('SELECT id FROM users WHERE id = $1 AND deletion_requested_at IS NULL', [body.userId]);
   if (userResult.rows.length === 0) {
     return { status: 404, error: 'User not found' };
   }
@@ -138,11 +140,13 @@ async function insertAssignmentAndPromote(
     // promotion on a role that no longer holds. `FOR NO KEY UPDATE` for the
     // reason `db/locks.ts` gives — it self-conflicts, so a grant and a revoke
     // of the same user serialise, while staying compatible with the KEY SHARE
-    // the INSERT's foreign key takes on this very row.
-    const locked = await client.query(
-      `SELECT role FROM users WHERE id = $1 ${USER_ROLE_LOCK}`,
+    // the INSERT's foreign key takes on this very row. So is whether the
+    // account waits to be erased, which the reference check may have missed.
+    const locked = await client.query<Pick<UsersRow, 'role' | 'deletion_requested_at'>>(
+      `SELECT role, deletion_requested_at FROM users WHERE id = $1 ${USER_ROLE_LOCK}`,
       [body.userId],
     );
+    if (locked.rows[0]?.deletion_requested_at) throw createError('User not found', 404);
 
     const insertResult = await client.query(
       `
