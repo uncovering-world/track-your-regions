@@ -82,10 +82,12 @@ const SQUARES: KindColorSet = { primary: '#C026D3', bg: '#FAE8FF', text: '#86198
 const SKYSCRAPERS: KindColorSet = { primary: '#0891B2', bg: '#CFFAFE', text: '#0E7490' };
 /**
  * Famous people's places: a dusty mauve. Every saturated hue is another kind's,
- * and this one is told from them all by being faded. No darker: the list's pin
- * has no outline, and a sepia is lost on the dark theme's panel.
+ * and this one is told from them all by being faded. It is also the text of the
+ * kind's count chip, on both themes' paper: a lighter mauve is not read on the
+ * light one, and a darker one, or a sepia, is lost on the dark one, where the
+ * list's pin has no outline.
  */
-const FAMOUS_PEOPLES_PLACES: KindColorSet = { primary: '#B880B0', bg: '#F7EEF5', text: '#7A3F70' };
+const FAMOUS_PEOPLES_PLACES: KindColorSet = { primary: '#A8649F', bg: '#F7EEF5', text: '#7A3F70' };
 /** A kind with no palette of its own, and a World Heritage row with no type. */
 const UNKNOWN: KindColorSet = { primary: '#6366F1', bg: '#E0E7FF', text: '#4F46E5' };
 

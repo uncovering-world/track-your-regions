@@ -13,6 +13,7 @@ import { describe, it, expect } from 'vitest';
 import {
   TYPE_COLORS, experienceColor, experienceColors, kindColor, kindColorExpression, shortKindName,
 } from './kindColors';
+import { createAppTheme } from '../theme/theme';
 
 /** The source rows `db/init/01-schema.sql` seeds. */
 const WORLD_HERITAGE = 1;
@@ -26,6 +27,37 @@ const BRIDGES = 8;
 const SQUARES = 9;
 const SKYSCRAPERS = 10;
 const FAMOUS_PEOPLES_PLACES = 11;
+
+/** A `#rrggbb` colour's channels, from 0 to 255. */
+const channels = (hex: string) => [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16));
+
+/** WCAG's relative luminance of a colour. */
+function luminance(rgb: readonly number[]): number {
+  const [r, g, b] = rgb.map(channel => channel / 255).map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** The contrast of a kind's count chip: its colour as text, on the chip's fill of the same colour at `12` (hex) over the paper. */
+function chipContrast(kindId: number, paper: string): number {
+  const text = channels(kindColor(kindId));
+  const alpha = 0x12 / 255;
+  const under = channels(paper);
+  const [light, dark] = [luminance(text), luminance(text.map((c, i) => c * alpha + under[i] * (1 - alpha)))].sort((a, b) => b - a);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+describe("Famous people's places' count chip in Discover", () => {
+  it.each(['light', 'dark'] as const)('is read as easily as the other kinds\' on the %s theme\'s paper', (mode) => {
+    const paper = createAppTheme(mode).palette.background.paper;
+    const others = [
+      WORLD_HERITAGE, ART_MUSEUMS, PUBLIC_ART, PLACES_OF_WORSHIP, ARCHAEOLOGY, MONUMENTS, TOWERS, BRIDGES, SQUARES, SKYSCRAPERS,
+    ].map(kind => chipContrast(kind, paper));
+    const contrast = chipContrast(FAMOUS_PEOPLES_PLACES, paper);
+    expect(contrast).toBeGreaterThan(Math.min(...others));
+    // Some of the others fall under 3 to 1 in the dark, which this one is kept from.
+    expect(contrast).toBeGreaterThan(3);
+  });
+});
 
 describe('experienceColors', () => {
   it('refines a World Heritage site by its type, which is what the map tells apart', () => {
