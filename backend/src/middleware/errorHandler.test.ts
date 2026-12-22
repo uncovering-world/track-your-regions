@@ -2,7 +2,7 @@ import { inspect } from 'node:util';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { Readable } from 'node:stream';
 import express, { type NextFunction, type Request, type Response } from 'express';
-import { createError, notFound, badRequest, errorHandler, failure, Refusal } from './errorHandler.js';
+import { createError, notFound, badRequest, errorHandler, failure, readFailure, Refusal } from './errorHandler.js';
 
 describe('createError', () => {
   it('creates an error with message and status code', () => {
@@ -184,6 +184,15 @@ describe('errorHandler', () => {
     const logged = inspect(vi.mocked(console.error).mock.calls);
     expect(logged).toContain('users_email_key');
     expect(logged).not.toMatch(/ana@example\.org|Key \(email\)/);
+  });
+
+  it('answers 503 for a statement the database cancelled, also from a handler that names its failed read', () => {
+    const cancelled = Object.assign(new Error('canceling statement due to statement timeout'), { code: '57014' });
+    const tooLong = { error: 'This took too long to answer. Please try again in a few minutes.' };
+
+    expect(handle(cancelled)).toMatchObject({ status: 503, body: tooLong });
+    expect(handle(readFailure(cancelled, 'Failed to get user') as Error)).toMatchObject({ status: 503, body: tooLong });
+    expect(handle(readFailure(new Error('boom'), 'Failed to get user') as Error)).toMatchObject({ status: 500, body: { error: 'Failed to get user' } });
   });
 
   it('leaves an ordinary error on 500', () => {

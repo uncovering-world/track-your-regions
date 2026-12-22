@@ -1,6 +1,7 @@
 import { Pool } from 'pg';
 import type { PoolClient, PoolConfig } from 'pg';
 import { isReadOnlyPreview } from '../config/previewMode.js';
+import { inRequestRead, REQUEST_READ_LIMIT_MS } from './requestReads.js';
 
 /**
  * The pool's settings from the environment. A read-only preview (#2966) opens
@@ -21,7 +22,42 @@ export function poolConfig(env: NodeJS.ProcessEnv = process.env): PoolConfig {
   };
 }
 
-const pool = new Pool(poolConfig());
+/** What `connect` hands its connection to where it is called with a callback, as `pool.query` calls it. */
+type Connected = (err: Error | undefined, client: PoolClient | undefined, release: (release?: Error | boolean) => void) => void;
+
+/**
+ * The pool every query goes through. A request's read is given a connection of
+ * a second pool, whose statements PostgreSQL cancels at `REQUEST_READ_LIMIT_MS`
+ * (ADR-0296); everything else, one of this pool's own. `query` asks `connect`
+ * for its connection, and a connection goes back to the pool it came from, so
+ * the choice is made here alone.
+ */
+export class RequestAwarePool extends Pool {
+  readonly requestReads: Pool;
+
+  constructor(config: PoolConfig) {
+    super(config);
+    this.requestReads = new Pool({ ...config, statement_timeout: REQUEST_READ_LIMIT_MS });
+    // The server closes idle connections when it restarts. The pool drops each
+    // one and says so by an `error` event, which ends the process unless heard.
+    for (const connections of [this, this.requestReads]) {
+      connections.on('error', error => console.error('An idle database connection was lost: %s', error.message));
+    }
+  }
+
+  override connect(): Promise<PoolClient>;
+  override connect(callback: Connected): void;
+  override connect(callback?: Connected): Promise<PoolClient> | void {
+    if (inRequestRead()) return callback ? this.requestReads.connect(callback) : this.requestReads.connect();
+    return callback ? super.connect(callback) : super.connect();
+  }
+
+  override async end(): Promise<void> {
+    await Promise.all([super.end(), this.requestReads.end()]);
+  }
+}
+
+const pool: Pool = new RequestAwarePool(poolConfig());
 
 // ADR-0064: every query is raw parameterized SQL on this pool, typed by the
 // generated rows in `schema.generated.ts`.

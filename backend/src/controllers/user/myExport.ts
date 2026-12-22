@@ -16,7 +16,7 @@ import {
   travellerExportRows, type ExportRegionRow, type ExportViewRow, type ExportVisitRow, type TravellerExportRows,
 } from '../../db/travellerExport.js';
 import type { TripDate } from '../../db/visits.js';
-import { failure, notFound } from '../../middleware/errorHandler.js';
+import { notFound, readFailure } from '../../middleware/errorHandler.js';
 import { visitsCsv } from './exportCsv.js';
 
 const PROVIDER_WORDS: Record<AuthProvider, string> = { local: 'Email and password', google: 'Google', apple: 'Apple' };
@@ -91,7 +91,7 @@ async function rowsOf(caller: Express.User): Promise<TravellerExportRows & { acc
   } catch (error) {
     const { name, code } = error as { name?: string; code?: string };
     console.error('Error reading a traveller\'s export:', name, code);
-    throw failure('Your data could not be read just now. Try again in a moment.', 500);
+    throw readFailure(error, 'Your data could not be read just now. Try again in a moment.');
   }
   if (!rows.account) throw notFound('User not found');
   return { ...rows, account: rows.account };

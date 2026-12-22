@@ -67,8 +67,9 @@ builds every route's middleware from its declaration, in one order.
   and the limiters answer for that.
 - A read that grows past 30 seconds with the catalogue starts to fail with 503. On the development
   catalogue on 2026-12-22 the heaviest reads open to a visitor (every point of the world map, every
-  region of a view, a search) answered within 0.3 s, and the outline of North America at full detail,
-  the largest an admin opens, was read in 1.1 s.
+  region of a view, a search) answered within 0.3 s and a curator's review queue within 0.6 s. The
+  slowest admin's read outside the three was the editor's search over the divisions, up to 12 s on a
+  busy machine.
 - A refused large body is still received and thrown away by Node, since the connection stays open.
 
 ## References

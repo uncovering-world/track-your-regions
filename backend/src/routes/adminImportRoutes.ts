@@ -622,6 +622,7 @@ export const adminImportRoutes = [
   defineRoute({
     ...ADMIN, method: 'get', path: '/wv-import/matches/:worldViewId/children-coverage',
     summary: 'Measure how much of each parent region the divisions of its children cover',
+    longRead: 'it unites the outlines of every container of a world view: 85 seconds over 3,831 regions',
     params: worldViewIdParamSchema,
     query: childrenCoverageQuerySchema,
     response: ChildrenCoverage,
@@ -652,6 +653,7 @@ export const adminImportRoutes = [
   defineRoute({
     ...ADMIN, method: 'get', path: '/wv-import/matches/:worldViewId/coverage',
     summary: 'List the divisions no region of a world view covers, with a suggested home for each',
+    longRead: 'it walks every division against a whole world view: 20 seconds over 3,831 regions',
     params: worldViewIdParamSchema,
     response: CoverageResult,
     handler: getCoverage,

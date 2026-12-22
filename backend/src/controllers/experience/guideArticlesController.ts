@@ -27,7 +27,7 @@ import type { z } from 'zod/v4';
 import type { GuideArticles } from '../../api/responses/guideArticles.js';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
-import { failure, notFound } from '../../middleware/errorHandler.js';
+import { notFound, readFailure } from '../../middleware/errorHandler.js';
 import { editionLanguage, wikivoyageArticleUrl } from '../../services/dumps/wikivoyage/articleUrl.js';
 import type { guideArticlesParamSchema } from '../../types/guideArticlesSchema.js';
 import { shownToCallerSql } from './partRecordRead.js';
@@ -70,6 +70,6 @@ export async function getGuideArticles(
     };
   } catch (error) {
     console.error('Error reading the Wikivoyage articles of a membership:', error);
-    throw failure('Failed to read the Wikivoyage articles', 500);
+    throw readFailure(error, 'Failed to read the Wikivoyage articles');
   }
 }

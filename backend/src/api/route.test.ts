@@ -22,6 +22,7 @@ vi.mock('../db/index.js', () => ({
 
 import { verifyAccessToken } from '../services/authService.js';
 import { pool } from '../db/index.js';
+import { inRequestRead } from '../db/requestReads.js';
 import { errorHandler, failure } from '../middleware/errorHandler.js';
 import { CSV, defineRoute, IMAGE, NO_CONTENT, REDIRECT, routerOf, shadowOf, stream, whenAnswered, type Route } from './route.js';
 
@@ -357,8 +358,59 @@ describe('a request body (ADR-0296)', () => {
     ['a limit on a body it does not take', { bodyLimit: { megabytes: 2, why: 'a reason' } }],
     ['a third party\'s form with no reason', { foreignForm: '' }],
     ['a third party\'s form beside a body', { body, foreignForm: 'a reason' }],
+    ['a long read with no reason', { method: 'get', longRead: '' }],
+    ['a long read anybody may ask', { method: 'get', access: 'public', longRead: 'a reason' }],
+    ['a long read that writes', { longRead: 'a reason' }],
   ])('refuses to start with %s', (_what, change) => {
     expect(() => routerOf([{ ...declared, ...change } as unknown as Route])).toThrow(/POST|GET/);
+  });
+});
+
+describe('the time limit of a request\'s reads (ADR-0296)', () => {
+  /** Whether the handler of `declaration` ran as a request's read, and whether what it left running still did. */
+  async function ranAsRead(declaration: Partial<Route>): Promise<{ handler: boolean; leftRunning: boolean }> {
+    let handler = false;
+    let left: (inRead: boolean) => void = () => {};
+    const leftRunning = new Promise<boolean>((resolve) => { left = resolve; });
+    const app = express();
+    app.use(routerOf([{
+      method: 'get', path: '/x', summary: 'A fixture', access: 'admin', cache: 'no-store', response: Count,
+      handler: async (_input: unknown, exchange: { send?: (event: unknown) => void }) => {
+        await Promise.resolve();
+        handler = inRequestRead();
+        setTimeout(() => left(inRequestRead()), 20);
+        exchange.send?.({ n: 1 });
+        return { n: 1 };
+      },
+      ...declaration,
+    } as unknown as Route]));
+    app.use(errorHandler);
+    signedIn('admin');
+    const own = app.listen(0);
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const method = (declaration.method ?? 'get').toUpperCase();
+        request({ port: (own.address() as AddressInfo).port, path: '/x', method, headers: { authorization: 'Bearer t' } }, (res) => {
+          res.resume();
+          res.on('end', resolve);
+        }).on('error', reject).end();
+      });
+      return { handler, leftRunning: await leftRunning };
+    } finally {
+      own.close();
+    }
+  }
+
+  it('holds what a GET reads, and not what its handler started and left running', async () => {
+    expect(await ranAsRead({})).toEqual({ handler: true, leftRunning: false });
+  });
+
+  it.each<[string, Partial<Route>]>([
+    ['a write', { method: 'post' }],
+    ['a stream', { response: stream(Count) }],
+    ['an admin\'s read that says why it is long', { longRead: 'a reason' }],
+  ])('does not hold %s', async (_what, declaration) => {
+    expect(await ranAsRead(declaration)).toEqual({ handler: false, leftRunning: false });
   });
 });
 

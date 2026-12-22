@@ -19,7 +19,7 @@ import type { z } from 'zod/v4';
 import { articleEdition } from '@tyr/shared/wikipedia';
 import type { WikipediaEditions } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
-import { failure } from '../../middleware/errorHandler.js';
+import { readFailure } from '../../middleware/errorHandler.js';
 import type { wikipediaEditionsQuerySchema } from '../../types/index.js';
 import { editionUrl, wikiOfLanguage } from '../../services/wikipediaEditionNames.js';
 
@@ -54,7 +54,7 @@ export async function getWikipediaEditions(
     )).rows;
   } catch (error) {
     console.error('Error reading Wikipedia editions:', error);
-    throw failure('Failed to read Wikipedia editions', 500);
+    throw readFailure(error, 'Failed to read Wikipedia editions');
   }
 
   const editions: WikipediaEditions['editions'] = [];

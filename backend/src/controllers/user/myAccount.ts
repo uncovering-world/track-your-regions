@@ -6,7 +6,7 @@ import type { CuratorScope, MyAccount } from '../../api/responses/auth.js';
 import { CURATOR_SCOPES_SQL, curatorScopeOf, type CuratorScopeOfUserRow } from '../admin/curatorScopeRows.js';
 import { pool } from '../../db/index.js';
 import type { UsersRow } from '../../db/schema.generated.js';
-import { failure, notFound } from '../../middleware/errorHandler.js';
+import { notFound, readFailure } from '../../middleware/errorHandler.js';
 import { loggedError } from '../../middleware/loggedError.js';
 
 type AccountRow = Pick<UsersRow, 'id' | 'uuid' | 'email' | 'display_name' | 'role' | 'avatar_url'>;
@@ -30,7 +30,7 @@ export async function getMyAccount({ caller }: { caller: Express.User }): Promis
     }
   } catch (error) {
     console.error('Error getting user:', loggedError(error));
-    throw failure('Failed to get user', 500);
+    throw readFailure(error, 'Failed to get user');
   }
   if (!account) throw notFound('User not found');
 
