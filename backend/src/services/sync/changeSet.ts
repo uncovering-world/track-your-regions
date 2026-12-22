@@ -15,6 +15,7 @@ import { sameTypography } from '@tyr/shared/labels';
 import { distanceMeters, LOCATION_MAJOR_METERS, LOCATION_UNCHANGED_METERS, SHORT_MOVE_METERS } from '@tyr/shared/moves';
 import { placeFieldUnseen } from '@tyr/shared/placeFields';
 import type { FieldEvidence } from './fieldEvidence.js';
+import { fileChange, gateVerdict, nothingFiled, withFiled, type FiledChanges } from './gate.js';
 
 /**
  * The outline a row holds, as the diff compares it: a hash of the geometry the
@@ -781,41 +782,23 @@ export function passingColumns(
   return [...verdicts].filter(([, passes]) => passes).map(([column]) => column);
 }
 
-/** Which of the three buckets one difference lands in, and as what (`computeChangeSet`). */
-function filed(
-  diff: RawDiff, curated: ReadonlySet<string>, held: boolean,
-): { change: FieldChange; bucket: 'written' | 'claimed' | 'held' } {
+/** One difference through the gate (`gateVerdict`), filed under its verdict. */
+function fileDiff(filed: FiledChanges, diff: RawDiff, curated: ReadonlySet<string>, held: boolean): void {
   // A claim key is not always a column: 'metadata.website' is claimed under
   // that literal name (#488), which is what `claimKeyFor`'s fallback is for.
-  const isProtected = diff.protectedByClaim ?? curated.has(claimKeyFor(diff.field));
-  // The claim wins where both are true, and the upsert's `claim OR held` guard
-  // is indifferent — it keeps the stored value either way. The claim is the
-  // narrower and separately answerable reason: `accept-source` owns it, and
-  // publishing deliberately leaves a claimed field alone, so filing it as held
-  // would offer a curator their own value back as though a source had sent it.
+  const claimed = diff.protectedByClaim ?? curated.has(claimKeyFor(diff.field));
+  // A class passes a held row (ADR-0099). A trusted source's change is written
+  // as any other, and retires a curator's pass over the place (ADR-0025).
+  const pass = held ? diff.passedTheGate : undefined;
+  // A field the upsert writes past the gate is not held by it, whatever the
+  // row's gate state: filed as written, because it was (`pastTheGate`).
+  const verdict = gateVerdict({ claimed, held: held && !diff.pastTheGate, pass });
   // Named field by field rather than spread: `protectedByClaim` is how
   // `metadataChanges` answers a question a field name cannot, and it is nobody
   // else's. Spread, it was stored with the run's fields on every per-key metadata
   // entry — an internal flag in provenance that is never deleted, and on an API
-  // shape `FieldChange` does not declare. Listing what a reported change is
-  // keeps the next internal field off the wire too, which a destructure would
-  // not.
-  // A field the upsert writes past the gate is not held by it, whatever the
-  // row's gate state: filed as written, because it was (`pastTheGate`).
-  // A rewrite of a passing class is written past it too, and says why (#1353).
-  const passed = held && !isProtected ? diff.passedTheGate : undefined;
-  const heldBack = held && !diff.pastTheGate && !passed;
-  const change: FieldChange = {
-    field: diff.field,
-    old: diff.old,
-    new: diff.new,
-    significance: diff.significance,
-    curatedConflict: isProtected,
-    held: !isProtected && heldBack,
-    ...(passed ? { passedTheGate: passed } : {}),
-  };
-  if (isProtected) return { change, bucket: 'claimed' };
-  return { change, bucket: heldBack ? 'held' : 'written' };
+  // shape `FieldChange` does not declare.
+  fileChange(filed, verdict, { field: diff.field, old: diff.old, new: diff.new, significance: diff.significance }, pass);
 }
 
 /**
@@ -844,49 +827,15 @@ export function computeChangeSet(
   curatedFields: string[],
   held: boolean,
 ): ChangeSetResult {
-  if (before === null) {
-    // An insert writes every column, and what the gate does about a new row is
-    // stamp it `pending` — so there is no refused write to report here.
-    return {
-      changeType: 'created', changedFields: [], significance: null,
-      curatedConflicts: [], heldFields: [],
-    };
-  }
+  const nothing = { changedFields: [], significance: null, curatedConflicts: [], heldFields: [] };
+  // An insert writes every column, and what the gate does about a new row is
+  // stamp it `pending` — so there is no refused write to report here.
+  if (before === null) return { changeType: 'created', ...nothing };
 
   const curated = new Set(curatedFields);
-  const changedFields: FieldChange[] = [];
-  const curatedConflicts: FieldChange[] = [];
-  const heldFields: FieldChange[] = [];
-
-  for (const diff of collectDifferences(before, incoming, curatedFields)) {
-    const { change, bucket } = filed(diff, curated, held);
-    if (bucket === 'claimed') curatedConflicts.push(change);
-    else if (bucket === 'held') heldFields.push(change);
-    else changedFields.push(change);
-  }
-
-  // Significance covers both kinds of refusal as well as applied changes. A row
-  // where the source proposed a major change the run refused and a minor one it
-  // applied would otherwise weigh 'minor' — the refused half, which is the part
-  // needing a decision, would be the one the `?significance=major` filter and
-  // the row's major chip never saw. Whether the row shows in the report's
-  // default view is decided there, not here: that view keeps a row carrying a
-  // refused claim, or a held one, whatever this weighs (#516).
-  const weighed = [...changedFields, ...curatedConflicts, ...heldFields];
-  let significance: FieldSignificance | null = null;
-  if (weighed.length > 0) {
-    significance = weighed.some(f => f.significance === 'major') ? 'major' : 'minor';
-  }
-
-  return {
-    // Only what was written decides this. A held row reports `unchanged`, which
-    // is what stops the run's `total_updated` counting rows where nothing moved.
-    changeType: changedFields.length === 0 ? 'unchanged' : 'updated',
-    changedFields,
-    significance,
-    curatedConflicts,
-    heldFields,
-  };
+  const filed = nothingFiled();
+  for (const diff of collectDifferences(before, incoming, curatedFields)) fileDiff(filed, diff, curated, held);
+  return withFiled({ changeType: 'unchanged', ...nothing }, filed);
 }
 
 /**

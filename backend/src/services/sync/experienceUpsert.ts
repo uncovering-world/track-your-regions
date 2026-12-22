@@ -82,9 +82,10 @@ import {
 import { shownByPartsSql } from '../../db/readerPredicates.js';
 import { pointHeldProposalAt } from './heldProposalPointer.js';
 import {
-  nobodyStandsBehind, previewSubjects, withSubjectChanges, writeSubjects, type SubjectDecision, type SubjectReading,
+  nobodyStandsBehind, previewSubjects, writeSubjects, type SubjectDecision, type SubjectReading,
 } from './subjectWrites.js';
-import { previewMakers, reportedMakers, withMakerChanges, writeUpsertMakers, type UpsertedPlace } from './makerWrites.js';
+import { withFiled } from './gate.js';
+import { previewMakers, reportedMakers, writeUpsertMakers, type UpsertedPlace } from './makerWrites.js';
 import type { Maker } from '@tyr/shared/makers';
 import {
   claimedMetadataKeys, computeChangeSet, nothingProposed, passesAsUnseen, passingColumns, passingMetadataKeys, SYNC_OWNED_METADATA_KEYS,
@@ -105,7 +106,7 @@ import { keptForFamilies, otherFamiliesFields } from './fieldFamilies.js';
 import { writeRuleReads, type AdmittedFor, type RuleReads } from './ruleReads.js';
 import { heritageOf } from '../../db/heritageWriter.js';
 import { reopenDropped } from '../../db/listingWriter.js';
-import { decideHeritage, withHeritageChanges, writeHeritage, type HeritageDecision, type HeritageReading } from './heritageWrites.js';
+import { decideHeritage, writeHeritage, type HeritageDecision, type HeritageReading } from './heritageWrites.js';
 import { fieldsKeptAsStored, keptAsStored, reportedArticle } from './sourceView.js';
 import { onItsNamedObject } from './partNamedGround.js';
 import { catalogueName, type NamedRecord } from './nameTwins.js';
@@ -642,7 +643,7 @@ async function previewHeritage(
   const record = await ownRecord(pool, params);
   const stored = record ? await heritageOf(pool, record.id) : { inscription: null, stays: [], listings: [] };
   const gated = record?.gated ?? await sourceIsGated(params.sourceId);
-  return withHeritageChanges(changeSet, decideHeritage(stored, reading, { gated, held, claimed: record?.curated_fields ?? [] }));
+  return withFiled(changeSet, decideHeritage(stored, reading, { gated, held, claimed: record?.curated_fields ?? [] }));
 }
 
 async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeView | undefined, heritage: HeritageReading | undefined): Promise<UpsertOutcome> {
@@ -1252,7 +1253,7 @@ async function writeUnderLock(
   await relistOwnMembership(client, locked, row);
   await writeRuleReads(client, row.membership_id as number, params.ruleReads, params.admittedFor);
   // A refusing run proposes none of its subject lines, makers or held periods either (#2391): they are the place's fields.
-  const changeSet = withHeritageChanges(proposedBy(stored, withDates(withMakerChanges(withSubjectChanges(
+  const changeSet = withFiled(proposedBy(stored, withDates(withFiled(withFiled(
     computeChangeSet(before, incoming, claimsOnOwnOutline(withTypeClaim(row.curated_fields, stored?.type_claimed), stored ?? {}), held), subjects,
   ), makers), dates)), heritage);
   fileKeyMove(changeSet, redirectedFrom, params.externalId);

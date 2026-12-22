@@ -46,7 +46,8 @@ import { lockExperience, type LockedExperience } from '../../db/experienceWriter
 import { placeMakers, writeMakers } from '../../db/makerWriter.js';
 import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
-import type { ChangeSetResult, FieldChange } from './changeSet.js';
+import type { ChangeSetResult } from './changeSet.js';
+import { fileChange, gateVerdict, nothingFiled, withFiled, writes, type FiledChanges } from './gate.js';
 
 /** What the gate needs to know of the run and the place. */
 export interface MakerGate {
@@ -61,13 +62,10 @@ export interface MakerGate {
   refused: boolean;
 }
 
-export interface MakerDecision {
+/** What the gate filed of the list, and what of it the run writes. */
+export interface MakerDecision extends FiledChanges {
   /** The list the run writes, or null where it writes none. */
   write: Maker[] | null;
-  /** What it filed, by bucket, as `computeChangeSet` files a field. */
-  written: FieldChange[];
-  held: FieldChange[];
-  claimed: FieldChange[];
 }
 
 /** One maker as the comparison names it: its item, or its folded name where it has none, in its role. */
@@ -85,10 +83,6 @@ export function sameMakers(a: readonly Maker[], b: readonly Maker[]): boolean {
 }
 
 const shown = (makers: readonly Maker[]): Maker[] | null => (makers.length > 0 ? [...makers] : null);
-
-const entry = (
-  old: readonly Maker[], next: readonly Maker[], buckets: Pick<FieldChange, 'curatedConflict' | 'held' | 'passedTheGate'>,
-): FieldChange => ({ field: MAKERS_FIELD, old: shown(old), new: shown(next), significance: 'minor', ...buckets });
 
 /**
  * The stored list, each maker the reading names by its item under the label
@@ -128,31 +122,18 @@ const changedRows = (next: Maker[], stored: readonly Maker[]): Maker[] | null =>
  * conflict. `stored` is what the place holds, read under its lock. Pure.
  */
 export function decideMakers(stored: readonly Maker[], reading: readonly Maker[], gate: MakerGate): MakerDecision {
-  const decision: MakerDecision = { write: null, written: [], held: [], claimed: [] };
-  if (gate.claimed.includes(MAKERS_FIELD)) {
-    if (!sameMakers(stored, reading)) decision.claimed.push(entry(stored, reading, { curatedConflict: true, held: false }));
-    decision.write = changedRows(withReadArticles(stored, reading), stored);
-    return decision;
-  }
-  if (gate.contradicted) {
-    decision.write = changedRows(withReadArticles(stored, reading), stored);
-    return decision;
-  }
-  if (sameMakers(stored, reading)) {
-    // An unchanged set is no change: the order stored stays put, and only a re-worded name or a moved article is written.
-    decision.write = changedRows(withReadLabels(stored, reading), stored);
-    return decision;
-  }
-  // A first list only fills in a blank, unless a curator has already refused it.
-  const first = stored.length === 0 && !gate.refused;
-  if (gate.held && !first) {
-    decision.held.push(entry(stored, reading, { curatedConflict: false, held: true }));
-    return decision;
-  }
-  decision.write = [...reading];
-  decision.written.push(entry(stored, reading, {
-    curatedConflict: false, held: false, ...(gate.held && first ? { passedTheGate: 'first-makers' as const } : {}),
-  }));
+  const decision: MakerDecision = { write: null, ...nothingFiled() };
+  const claimed = gate.claimed.includes(MAKERS_FIELD);
+  const same = sameMakers(stored, reading);
+  // An unchanged set is no change: the order stored stays put, and only a re-worded name or a moved article is written.
+  const refreshed = same && !claimed && !gate.contradicted ? withReadLabels(stored, reading) : withReadArticles(stored, reading);
+  if (same || claimed || gate.contradicted) decision.write = changedRows(refreshed, stored);
+  if (same || (gate.contradicted && !claimed)) return decision;
+  // A first list only fills in a blank on a held row, unless a curator has already refused it.
+  const pass = gate.held && stored.length === 0 && !gate.refused ? 'first-makers' as const : null;
+  const verdict = gateVerdict({ claimed, held: gate.held, pass });
+  fileChange(decision, verdict, { field: MAKERS_FIELD, old: shown(stored), new: shown(reading), significance: 'minor' }, pass);
+  if (writes(verdict)) decision.write = [...reading];
   return decision;
 }
 
@@ -241,20 +222,6 @@ export async function writeUpsertMakers(
 export const reportedMakers = (reading: readonly Maker[] | undefined): string | null =>
   (reading === undefined ? null : JSON.stringify(reading));
 
-/** The run's change set with what it wrote, held and was refused of a place's makers. */
-export function withMakerChanges(changeSet: ChangeSetResult, decision: MakerDecision | undefined): ChangeSetResult {
-  if (!decision || (decision.written.length === 0 && decision.held.length === 0 && decision.claimed.length === 0)) return changeSet;
-  return {
-    ...changeSet,
-    changedFields: [...changeSet.changedFields, ...decision.written],
-    heldFields: [...changeSet.heldFields, ...decision.held],
-    curatedConflicts: [...changeSet.curatedConflicts, ...decision.claimed],
-    // Only what was written makes a row updated, as in `computeChangeSet`: a held row stays unchanged.
-    changeType: changeSet.changeType === 'unchanged' && decision.written.length > 0 ? 'updated' : changeSet.changeType,
-    significance: changeSet.significance ?? 'minor',
-  };
-}
-
 /**
  * The change set with what the run would write and hold of a place's makers,
  * unwritten: a preview's. `placeId` is null for a place the run would create,
@@ -265,9 +232,9 @@ export async function previewMakers(
   reading: readonly Maker[] | undefined, gate: Omit<MakerGate, 'contradicted' | 'refused'>,
 ): Promise<ChangeSetResult> {
   if (!reading) return changeSet;
-  if (placeId === null) return withMakerChanges(changeSet, decideMakers([], reading, { ...gate, contradicted: false, refused: false }));
+  if (placeId === null) return withFiled(changeSet, decideMakers([], reading, { ...gate, contradicted: false, refused: false }));
   const stored = await placeMakers(query, placeId);
-  return withMakerChanges(changeSet, decideMakers(stored, reading, await gateOf(query, placeId, stored, reading, gate)));
+  return withFiled(changeSet, decideMakers(stored, reading, await gateOf(query, placeId, stored, reading, gate)));
 }
 
 /**

@@ -99,6 +99,7 @@ import {
   writeRecordPeriods, type HeldPeriods, type PeriodsBy, type RecordPeriods, type SourcedDate, type SourcedPeriod, type StrandedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import type { ChangeSetResult, FieldChange } from './changeSet.js';
+import { filedAs, nothingFiled, openVerdict, withFiled, writes, type GateQuestion, type ListAction } from './gate.js';
 import {
   decidedByCurator, fromTheBuilding, ofTheBuilding, sameList, settleMemberships, unionOfStandings, type GatedPeriod, type MembershipStanding,
 } from './standingByRole.js';
@@ -218,8 +219,6 @@ const longGapAsked = (periods: readonly SourcedPeriod[], gate: LifetimeGate, ans
 /** A list as the change set files it: the periods, or null for none. */
 const filed = (periods: readonly SourcedPeriod[]): readonly SourcedPeriod[] | null => (periods.length > 0 ? periods : null);
 
-type ListAction = 'keep' | 'fill' | 'write' | 'hold';
-
 /**
  * What the gate does with one list: nothing, hold it back, or write the run's,
  * as a fill or as a change. `standing` says the list is a standing one, the
@@ -237,19 +236,22 @@ function listAction(
 ): ListAction {
   const stored = held?.periods ?? [];
   if (decidedByCurator(held)) return 'keep';
-  if (sameList(stored, next)) return standing && longGapAsked(next, gate, answered) ? 'hold' : 'keep';
-  if (!standing && held && held.sourceId !== gate.sourceId) return gate.held ? 'hold' : 'keep';
+  if (sameList(stored, next)) return standing && longGapAsked(next, gate, answered) ? 'held' : 'keep';
+  if (!standing && held && held.sourceId !== gate.sourceId) return gate.held ? 'held' : 'keep';
   return changeAction(standing, stored, next, gate, today);
 }
+
+/** The gate over a list no curator decided (`openVerdict`), held where the source is gated and a reader sees the place. */
+const listVerdict = (gate: LifetimeGate, question: Pick<GateQuestion, 'pass' | 'asksAlways'>): ListAction =>
+  openVerdict({ held: gate.gated && gate.held, ...question });
 
 /** What the gate does with a list the run reads otherwise than the place holds it: a fill passes, and a change is held on a place readers see. */
 function changeAction(
   standing: boolean, stored: readonly SourcedPeriod[], next: readonly SourcedPeriod[], gate: LifetimeGate, today: CalendarDay,
 ): ListAction {
   const endsStanding = standing && standsBy(stored, today) && !standsBy(next, today);
-  if (fills(standing, stored, next, today) && !(standing && opensLongGap(stored, next))) return 'fill';
-  if (endsStanding && gate.held) return 'hold';
-  return gate.gated && gate.held ? 'hold' : 'write';
+  const fill = fills(standing, stored, next, today) && !(standing && opensLongGap(stored, next));
+  return listVerdict(gate, { pass: fill ? 'first-date' : null, asksAlways: endsStanding && gate.held });
 }
 
 /** Whether a period is a named use (#3133, `places/uses.ts`): a use the run read from a class, with its item. */
@@ -287,8 +289,8 @@ function placeListAction(
   gate: LifetimeGate, today: CalendarDay, answered: readonly (readonly SourcedPeriod[])[],
 ): ListAction {
   const action = listAction(says === PLACE_STOOD, next, stored[says], gate, today, answered);
-  if (says !== PLACE_STOOD || (action !== 'fill' && action !== 'write')) return action;
-  return strandedPeriod(stored, next, today) ? 'hold' : action;
+  if (says !== PLACE_STOOD || !writes(action)) return action;
+  return strandedPeriod(stored, next, today) ? 'held' : action;
 }
 
 /**
@@ -409,11 +411,11 @@ function conditionAction(
 ): ListAction {
   const held = stored[says];
   const periods = held?.periods ?? [];
-  if (decidedByCurator(held)) return gate.held && inForce(reported) && !inForce(periods) ? 'hold' : 'keep';
+  if (decidedByCurator(held)) return gate.held && inForce(reported) && !inForce(periods) ? 'held' : 'keep';
   if (sameList(periods, next) || conditionsFault(says, next, standingWritten ?? stored[PLACE_STOOD]?.periods ?? [], today)) return 'keep';
-  if (fills(false, periods, next, today)) return 'fill';
-  if (held && held.sourceId !== gate.sourceId) return 'keep';
-  return gate.gated && gate.held ? 'hold' : 'write';
+  const fill = fills(false, periods, next, today);
+  if (!fill && held && held.sourceId !== gate.sourceId) return 'keep';
+  return listVerdict(gate, { pass: fill ? 'first-date' : null });
 }
 
 /**
@@ -436,8 +438,8 @@ function decideConditions(
     const held = stored[says];
     const action = conditionAction(says, next, reported, stored, decision.write[PLACE_STOOD], gate, today);
     const askedByUse = reported !== next && gate.held && !decidedByCurator(held) && !sameList(held?.periods ?? [], reported);
-    if (action === 'hold' || askedByUse) decision.asked.push({ says, ofMembership: false });
-    if (action !== 'fill' && action !== 'write') continue;
+    if (action === 'held' || askedByUse) decision.asked.push({ says, ofMembership: false });
+    if (!writes(action)) continue;
     decision.write[says] = next;
     file(says, held, next, action);
   }
@@ -465,10 +467,8 @@ export function decideLifetime(
   view = withCuratorsFounding(view, stored, today);
   const decision: LifetimeDecision = { write: {}, changes: [], asked: [] };
   const file = (field: string, held: HeldPeriods | undefined, next: readonly SourcedPeriod[], action: ListAction) => {
-    decision.changes.push({
-      field, old: filed(held?.periods ?? []), new: filed(next), significance: 'minor', curatedConflict: false, held: false,
-      ...(action === 'fill' ? { passedTheGate: 'first-date' as const } : {}),
-    });
+    if (action === 'keep') return;
+    decision.changes.push(filedAs(action, { field, old: filed(held?.periods ?? []), new: filed(next), significance: 'minor' }, 'first-date'));
   };
   const shared = roles.others.length > 0;
   const reading = view.place[PLACE_STOOD] ?? [];
@@ -482,10 +482,10 @@ export function decideLifetime(
     const next = reported.filter((period) => !isNamedUse(period));
     const held = stored[says];
     const action = placeListAction(says, next, stored, gate, today, answered);
-    const asked = action === 'hold' || (says === PLACE_STOOD && !shared && askedOf(view.asked, held, gate))
+    const asked = action === 'held' || (says === PLACE_STOOD && !shared && askedOf(view.asked, held, gate))
       || namedUsesAsked(reported, held, gate);
     if (asked) decision.asked.push({ says, ofMembership: false });
-    if (action !== 'fill' && action !== 'write') continue;
+    if (!writes(action)) continue;
     decision.write[says] = next;
     file(says, held, next, action);
   }
@@ -537,8 +537,8 @@ function decideRole(
   const roleAsked = decision.asked.some((one) => one.ofMembership);
   // A reading no union with the other kinds can hold is a curator's to settle, on a place readers see, unless a curator already did.
   const conflictAsked = conflicted && gate.held && !decidedByCurator(stored[PLACE_STOOD]) && !decidedByCurator(storedMembership);
-  if ((action === 'hold' || conflictAsked) && !placeAsked && !roleAsked) decision.asked.push({ says: PLACE_STOOD, ofMembership: true });
-  if (action !== 'fill' && action !== 'write') {
+  if ((action === 'held' || conflictAsked) && !placeAsked && !roleAsked) decision.asked.push({ says: PLACE_STOOD, ofMembership: true });
+  if (!writes(action)) {
     if (shared) decision.role = held?.periods ?? [];
     return;
   }
@@ -571,7 +571,7 @@ function settledWithNoReading(
   if (shared || role.length > 0 || !storedMembership || !standsBy(storedMembership.periods, today)) return false;
   if (takesBackItsStart(storedMembership, gate)) {
     decision.role = [];
-    file(MEMBERSHIP_STOOD_FIELD, storedMembership, [], 'write');
+    file(MEMBERSHIP_STOOD_FIELD, storedMembership, [], 'written');
   }
   return true;
 }
@@ -601,11 +601,11 @@ function roleStandsAs(
 function roleAction(
   action: ListAction, membership: readonly SourcedPeriod[] | undefined, standsAs: readonly SourcedPeriod[], gate: LifetimeGate,
 ): ListAction {
-  if (action !== 'fill' && action !== 'write') return action;
+  if (!writes(action)) return action;
   const start = membership?.[0]?.from;
   const since = standsAs[0]?.from;
   if (!start || !since || comparePlaceDates(start, since) <= 0) return action;
-  return gate.held ? 'hold' : 'write';
+  return gate.held ? 'held' : 'written';
 }
 
 /**
@@ -914,12 +914,5 @@ export async function writeLifetime(
  */
 export function withLifetimeChanges(changeSet: ChangeSetResult, decision: LifetimeDecision): ChangeSetResult {
   const asked = decision.asked.length > 0 ? { periodsAsked: (changeSet.periodsAsked ?? 0) + decision.asked.length } : {};
-  if (decision.changes.length === 0) return { ...changeSet, ...asked };
-  return {
-    ...changeSet,
-    ...asked,
-    changedFields: [...changeSet.changedFields, ...decision.changes],
-    changeType: changeSet.changeType === 'created' ? 'created' : 'updated',
-    significance: changeSet.significance ?? 'minor',
-  };
+  return withFiled({ ...changeSet, ...asked }, { ...nothingFiled(), written: decision.changes });
 }

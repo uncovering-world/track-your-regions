@@ -20,7 +20,8 @@ import { heritageOf } from '../../db/heritageWriter.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import type { ChangeSetResult } from './changeSet.js';
 import { GATE, PLACE_HELD } from './experienceUpsert.js';
-import { decideHeritage, UNESCO_SOURCE_ID, withHeritageChanges, writeHeritage, type HeritageReading } from './heritageWrites.js';
+import { withFiled } from './gate.js';
+import { decideHeritage, UNESCO_SOURCE_ID, writeHeritage, type HeritageReading } from './heritageWrites.js';
 
 /** The held record a history is written onto. */
 export interface HeldRecord { recordId: number; experienceId: number }
@@ -48,7 +49,7 @@ export async function writeHeldHistory(
       ? decideHeritage(await heritageOf(client, record.recordId), reading, asked)
       : await writeHeritage(client, locked.lock, record.recordId, reading, asked);
     await client.query(options.dryRun ? 'ROLLBACK' : 'COMMIT');
-    return { experienceId: record.experienceId, name: locked.row.name, changeSet: withHeritageChanges(NOTHING_ELSE, decision) };
+    return { experienceId: record.experienceId, name: locked.row.name, changeSet: withFiled(NOTHING_ELSE, decision) };
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;

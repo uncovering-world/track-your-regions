@@ -56,7 +56,8 @@ import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
 import { placeSubjectLines, writeSubjectLines, type HeldLines, type LineWrite } from '../../db/subjectWriter.js';
-import type { ChangeSetResult, FieldChange } from './changeSet.js';
+import type { ChangeSetResult } from './changeSet.js';
+import { fileChange, gateVerdict, nothingFiled, withFiled, writes, type FiledChanges } from './gate.js';
 
 /** A run's reading of one place's two lines (`places/commemorates.ts`): null where no step names anyone. */
 export interface SubjectReading {
@@ -82,13 +83,10 @@ export interface SubjectGate {
   claimed: readonly string[];
 }
 
-export interface SubjectDecision {
+/** What the gate filed of the lines, and what of them the run writes. */
+export interface SubjectDecision extends FiledChanges {
   /** The lines the run writes; a null value takes a line off. */
   write: Partial<Record<SubjectLine, LineWrite>>;
-  /** What it filed, by bucket, as `computeChangeSet` files a field. */
-  written: FieldChange[];
-  held: FieldChange[];
-  claimed: FieldChange[];
 }
 
 const OTHER: Readonly<Record<SubjectLine, SubjectLine>> = { commemorates: 'depicts', depicts: 'commemorates' };
@@ -127,28 +125,23 @@ export function withHeldActs(old: Commemorates | null, next: Commemorates | null
   };
 }
 
-const entry = (line: SubjectLine, old: Commemorates | null, next: Commemorates | null, buckets: Pick<FieldChange, 'curatedConflict' | 'held'>): FieldChange =>
-  ({ field: SUBJECT_LINE_FIELDS[line], old, new: next, significance: 'minor', ...buckets });
+/** A line's change as it is filed. */
+const lineChange = (line: SubjectLine, old: Commemorates | null, next: Commemorates | null) =>
+  ({ field: SUBJECT_LINE_FIELDS[line], old, new: next, significance: 'minor' as const });
 
 /** One line through the gate, filed on `decision`: `old` as the place holds it, `next` as the run reads it. */
 function decideLine(
   decision: SubjectDecision, line: SubjectLine, old: Commemorates | null, next: Commemorates | null, gate: SubjectGate, claimed: boolean,
 ): void {
-  if (claimed) {
-    if (!sameSubjects(old, next)) decision.claimed.push(entry(line, old, next, { curatedConflict: true, held: false }));
-    return;
-  }
   if (old === null && next === null) return;
+  const write = () => { decision.write[line] = { value: next, sourceId: gate.sourceId }; };
   if (sameSubjects(old, next)) {
-    if (!gate.held && !jsonEquals(old, next)) decision.write[line] = { value: next, sourceId: gate.sourceId };
+    if (!claimed && !gate.held && !jsonEquals(old, next)) write();
     return;
   }
-  if (gate.held) {
-    decision.held.push(entry(line, old, next, { curatedConflict: false, held: true }));
-    return;
-  }
-  decision.write[line] = { value: next, sourceId: gate.sourceId };
-  decision.written.push(entry(line, old, next, { curatedConflict: false, held: false }));
+  const verdict = gateVerdict({ claimed, held: gate.held });
+  fileChange(decision, verdict, lineChange(line, old, next));
+  if (writes(verdict)) write();
 }
 
 /**
@@ -159,7 +152,7 @@ function decideLine(
  */
 function standUnread(decision: SubjectDecision, line: SubjectLine, old: Commemorates | null, open: Commemorates | null | undefined, gate: SubjectGate, claimed: boolean): void {
   if (open === undefined || !gate.held || claimed || sameSubjects(old, open)) return;
-  decision.held.push(entry(line, old, open, { curatedConflict: false, held: true }));
+  fileChange(decision, 'held', lineChange(line, old, open));
 }
 
 /**
@@ -169,7 +162,7 @@ function standUnread(decision: SubjectDecision, line: SubjectLine, old: Commemor
  * (`openHeldLines`). Pure.
  */
 export function decideSubjects(stored: HeldLines, reading: SubjectReading, gate: SubjectGate, open: ProposedLines = {}): SubjectDecision {
-  const decision: SubjectDecision = { write: {}, written: [], held: [], claimed: [] };
+  const decision: SubjectDecision = { write: {}, ...nothingFiled() };
   for (const line of SUBJECT_LINES) {
     if (reading.unread?.includes(line)) {
       standUnread(decision, line, stored[line]?.value ?? null, open[line], gate, claimedLine(stored, gate, line));
@@ -243,20 +236,6 @@ export async function writeSubjects(
   return decision;
 }
 
-/** The run's change set with what it wrote, held and was refused of a place's lines. */
-export function withSubjectChanges(changeSet: ChangeSetResult, decision: SubjectDecision | undefined): ChangeSetResult {
-  if (!decision || (decision.written.length === 0 && decision.held.length === 0 && decision.claimed.length === 0)) return changeSet;
-  return {
-    ...changeSet,
-    changedFields: [...changeSet.changedFields, ...decision.written],
-    heldFields: [...changeSet.heldFields, ...decision.held],
-    curatedConflicts: [...changeSet.curatedConflicts, ...decision.claimed],
-    // Only what was written makes a row updated, as in `computeChangeSet`: a held row stays unchanged.
-    changeType: changeSet.changeType === 'unchanged' && decision.written.length > 0 ? 'updated' : changeSet.changeType,
-    significance: changeSet.significance ?? 'minor',
-  };
-}
-
 /**
  * The change set with what the run would write and hold of a place's lines,
  * unwritten: a preview's. `placeId` is null for a place the run would create,
@@ -265,11 +244,11 @@ export function withSubjectChanges(changeSet: ChangeSetResult, decision: Subject
 export async function previewSubjects(
   query: Pick<PoolClient, 'query'>, placeId: number | null, changeSet: ChangeSetResult, reading: SubjectReading | undefined, gate: SubjectGate,
 ): Promise<ChangeSetResult> {
-  if (placeId === null) return reading ? withSubjectChanges(changeSet, decideSubjects({}, reading, gate)) : changeSet;
+  if (placeId === null) return reading ? withFiled(changeSet, decideSubjects({}, reading, gate)) : changeSet;
   if (!reading && !(await nobodyStandsBehind(query, placeId, gate.sourceId))) return changeSet;
   const stored = await placeSubjectLines(query, placeId);
   const open = await openHeldLines(query, placeId, gate.sourceId, reading?.unread);
-  return withSubjectChanges(changeSet, decideSubjects(stored, reading ?? readingOfNobody(stored, gate.claimed), gate, open));
+  return withFiled(changeSet, decideSubjects(stored, reading ?? readingOfNobody(stored, gate.claimed), gate, open));
 }
 
 /** Whether a change record's field is one of the subject lines (`SUBJECT_LINE_FIELDS`). */

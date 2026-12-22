@@ -5,12 +5,13 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { withFiled } from './gate.js';
 import type { CommemoratedSubject, Commemorates, CommemorationVia, Depicts, DepictionStep } from '@tyr/shared/commemorates';
 import type { HeldLines } from '../../db/subjectWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import type { ChangeSetResult } from './changeSet.js';
 import {
-  decideSubjects, otherLinesWritten, proposedLines, readingOfNobody, withHeldActs, withSubjectChanges, type SubjectGate,
+  decideSubjects, otherLinesWritten, proposedLines, readingOfNobody, withHeldActs, type SubjectGate,
 } from './subjectWrites.js';
 
 const MONUMENTS = 6;
@@ -192,12 +193,12 @@ describe('the run\'s change set', () => {
   const unchanged: ChangeSetResult = { changeType: 'unchanged', changedFields: [], significance: null, curatedConflicts: [], heldFields: [] };
 
   it('files each bucket where computeChangeSet files a field, and makes a row updated only by what was written', () => {
-    const written = withSubjectChanges(unchanged, decideSubjects({}, { commemorates: line('commemorates', LINCOLN), depicts: null }, open));
+    const written = withFiled(unchanged, decideSubjects({}, { commemorates: line('commemorates', LINCOLN), depicts: null }, open));
     expect([written.changeType, written.changedFields.length]).toEqual(['updated', 1]);
     const stored: HeldLines = { commemorates: held(line('commemorates', VISHNU)) };
-    const heldSet = withSubjectChanges(unchanged, decideSubjects(stored, { commemorates: line('commemorates', GARUDA), depicts: null }, gated));
+    const heldSet = withFiled(unchanged, decideSubjects(stored, { commemorates: line('commemorates', GARUDA), depicts: null }, gated));
     expect([heldSet.changeType, heldSet.heldFields.length]).toEqual(['unchanged', 1]);
-    expect(withSubjectChanges(unchanged, undefined)).toBe(unchanged);
+    expect(withFiled(unchanged, undefined)).toBe(unchanged);
   });
 });
 
