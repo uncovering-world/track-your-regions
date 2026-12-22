@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mare-aux-hippopotames
+ids: {wikidata: [Q1778136, Q4281011]}
+statements:
+  name: Mare aux Hippopotames
+  alias: [Mare de Bala, Réserve de biosphère de la Mare aux Hippopotames]
+  shape: area
+  location: {value: {lat: 11.56838, lon: -4.1625}, source: "https://www.openstreetmap.org/relation/12498040", note: "inside OpenStreetMap's outline of the lake; the encyclopedias' point lies some 5 km north of its shore"}
+  placed_in:
+    - {value: Burkina Faso > Guiriko > Houet > Satiri, source: "https://fr.wikipedia.org/wiki/Mare_aux_Hippopotames_(Burkina_Faso)"}
+    - {value: Burkina Faso > Guiriko > Houet > Padéma, source: "https://fr.wikipedia.org/wiki/Mare_aux_Hippopotames_(Burkina_Faso)"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Mare_aux_Hippopotames", note: "about a thousand visitors a year"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mare_aux_Hippopotames"
+  picture: "Mare aux hippos MS 2068.jpg"
+  outline: {osm: relation/12498040}
+kinds:
+  national-parks-and-reserves: {}
+  wildlife-encounters: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mare_aux_Hippopotames"
+  - "https://fr.wikipedia.org/wiki/Mare_aux_Hippopotames_(Burkina_Faso)"
+  - "https://discover-burkinafaso.com/bobo-dioulasso-attractions/"
+  - "https://www.openstreetmap.org/relation/12498040"
+unmodelled:
+  - fact: "The Mare aux Hippopotames was made a classified forest on 26 March 1937, a UNESCO biosphere reserve in 1986, by the English article in 1977, and a Ramsar wetland on 27 June 1990"
+    missing: "a protected area and an international designation over a place, with their dates, which are neither a kind nor a heritage listing"
+notes: |
+  A freshwater lake in the flood plain of the Black Volta, some 60 km north of the city, with the forest round it:
+  163 km² in all, run by an association of its villages; the French infobox gives the biosphere reserve 680 km² and
+  the year 1987. The hippos are sixty by the French article and a hundred by the English one. More than 160 species
+  of birds are counted. It is on the country's tentative list for the World Heritage. The second item is the lake's
+  own. The outline is the lake's alone, since OpenStreetMap does not draw the reserve.

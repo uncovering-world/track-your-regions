@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: place-tiefo-amoro
+statements:
+  name: Place Tiéfo Amoro
+  alias: {value: Place de la Gare, until: "1984-08", source: "https://lefaso.net/Place-Tiefo-Amoro-Une-histoire-peu-connue-de-la-population"}
+  shape: area
+  location: {value: {lat: 11.1781, lon: -4.30602}, source: "https://www.openstreetmap.org/node/8862986531", note: "OpenStreetMap's node of the bus stop on the square; no page read gives its coordinates"}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  commemorates: [Q117325211]
+  access: {value: open, source: "https://lefaso.net/Place-Tiefo-Amoro-Une-histoire-peu-connue-de-la-population", note: "meetings, concerts and trade are held on it"}
+  visible: something
+  stood: true
+  picture: "Place Tiéfo Amoro à Bobo Dioulasso.jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://lefaso.net/Place-Tiefo-Amoro-Une-histoire-peu-connue-de-la-population"
+  - "https://fr.wikipedia.org/wiki/Tiéfo_Amoro"
+  - "https://www.openstreetmap.org/node/8862986531"
+notes: |
+  The square before the railway station, called after it until the revolution's government gave it in August 1984
+  the name of the war chief of Noumoudara, who fought Samori Touré in 1897 and had himself killed rather than be
+  taken. It was held that no great event could take place on it without a chief falling; the culture week of 1990
+  opened here all the same, and its secretary lost his post. The chief's tomb is at Noumoudara. No page dates the
+  square.

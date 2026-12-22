@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dioulassoba
+ids: {wikidata: Q65685476}
+statements:
+  name: Dioulassoba
+  alias: [Kibidwé, Kibidoué, Sya, Dioulasso-Bâ, Vieux quartier de Dioulassoba]
+  shape: area
+  location: {lat: 11.178, lon: -4.2961}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  access: {value: open, source: "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso", note: "an official guide is strongly advised"}
+  visible: something
+  picture: "Konsa première maison de Dioulassoba.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://lefaso.net/Sya-Un-village-aux-origines-multiples"
+  - "https://www.africanews.com/2024/05/06/unique-mosque-in-historic-burkina-faso-city-retains-its-authenticity/"
+  - "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso"
+  - "https://goodmorningvoyage.com/dans-le-vieux-bobo/"
+  - "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html"
+  - "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"
+unmodelled:
+  - fact: "Sya, the village Bobo-Dioulasso grew from, was founded about 1050 by one tradition, between the 10th and the 15th century by another, and perhaps as early as the 5th or 6th"
+    missing: "a town's founding: a neighbourhood states no stood, and construction dates one building's works"
+notes: |
+  The old town of earth houses beside the mosque, fifteen hectares between the ravines of the Houët and the Sanyon,
+  made of the villages Kibidoué, Tiguisso and that of the Bobo-Dioula. A guide shows the quarters of the Muslims,
+  the griots, the blacksmiths and the animists, a cone of earth three metres high where offerings are made, the
+  brewers of dolo, and the Konsa, the ancestor's house, which is still lived in. The city took its present name in
+  1904. The country has it on its tentative list for the World Heritage as the historic centre of Bobo-Dioulasso.

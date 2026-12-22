@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: village-artisanal-de-bobo-dioulasso
+statements:
+  name: Village artisanal de Bobo-Dioulasso
+  alias: [Centre artisanal de Bobo-Dioulasso]
+  shape: point
+  location: {value: {lat: 11.18559, lon: -4.27542}, source: "https://www.openstreetmap.org/node/6033449971", note: "OpenStreetMap's node of the bus stop Village Artisanal, before it; no page read gives its coordinates"}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-burkina-faso/visit-village-artisanal-de-bobo-dioulasso/", note: "free, or about one euro"}
+  visible: something
+  stood: true
+kinds:
+  markets: {}
+sources:
+  - "https://www.takeyourbackpack.com/backpacking-in-burkina-faso/visit-village-artisanal-de-bobo-dioulasso/"
+  - "https://www.openstreetmap.org/node/6033449971"
+notes: |
+  A public craft centre on the edge of the city, ten to fifteen minutes from the middle by moto-taxi: courtyards
+  where men cast bronze by lost wax, weave strips on narrow looms, carve stools, drums and masks, and cut leather.
+  The workshops are busiest by nine on a weekday morning, and the shops at its entrance sell the plainest wares. No page read gives its
+  address or the year it opened. The artisans' quarter of Koko and Tounouma, by the old
+  town, is another place.

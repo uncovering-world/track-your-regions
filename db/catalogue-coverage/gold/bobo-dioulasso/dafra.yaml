@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dafra
+statements:
+  name: Dafra
+  alias: [Mare aux poissons sacrés de Dafra, Lac de Dafra, Mare sacrée de Dafra, Sacred Fish of Dafra]
+  shape: point
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  access: {value: open, source: "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso", note: "with a guide and the leave of its keepers; nobody may wear red or gold there"}
+  visible: something
+  picture: "Les silures sacrés de Dafra.jpg"
+kinds:
+  places-of-worship: {type: holy site}
+  natural-landmarks: {}
+sources:
+  - "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso"
+  - "https://discover-burkinafaso.com/bobo-dioulasso-attractions/"
+  - "https://www.gonomad.com/3304-burkina-faso-dafras-sacred-fish"
+  - "https://burkina24.com/2018/03/12/le-marigot-houet-en-peril-les-silures-sacres-en-detresse/"
+  - "https://en.wikipedia.org/wiki/Bobo-Dioulasso"
+notes: |
+  A pool under a waterfall in a sandstone gorge about 8 km south of the centre, the source of the Houët. Its giant
+  catfish are held to be messengers between people and the spirits: visitors make a wish and offer chickens and
+  millet beer. Shoes come off beside the pool. It is a place of the city's own religion still in use, and a guide
+  who knows it is needed.

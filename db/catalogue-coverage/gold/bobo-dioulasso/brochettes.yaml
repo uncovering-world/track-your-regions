@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: brochettes
+statements:
+  name: Brochettes
+  alias: [Burkinabé skewers]
+  shape: none
+  placed_in: {value: Burkina Faso, source: "https://en.wikivoyage.org/wiki/Bobo-Dioulasso", note: "the grilled skewers of its bars and streets, which visitors to Bobo-Dioulasso praise; the skewer in general is of the whole world"}
+  picture: "Des brochettes du Faso.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+  - "https://fr.wikipedia.org/wiki/Brochette"
+  - "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"
+  - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
+unmodelled:
+  - fact: "Grilled skewers are eaten in all of Burkina Faso, and a traveller in Bobo-Dioulasso expects them in its bars"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+notes: |
+  Mutton, goat or beef on a stick, grilled over an open flame in front of the bar and eaten with onions and bread.
+  Q17062980 is the skewer of every cuisine; the file is of Burkina Faso's, and takes no item.

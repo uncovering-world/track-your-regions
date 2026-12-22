@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dolo
+ids: {wikidata: Q1236247}
+statements:
+  name: Dolo
+  alias: [Bière de mil, Tchapalo]
+  shape: none
+  placed_in:
+    - {value: Burkina Faso, source: "https://fr.wikipedia.org/wiki/Bière_de_mil"}
+    - {value: Mali, source: "https://fr.wikipedia.org/wiki/Bière_de_mil"}
+    - {value: Togo, source: "https://fr.wikipedia.org/wiki/Bière_de_mil"}
+    - {value: Côte d'Ivoire, source: "https://fr.wikipedia.org/wiki/Bière_de_mil", note: "as tchapalo"}
+    - {value: Benin, source: "https://fr.wikipedia.org/wiki/Bière_de_mil", note: "as tchapalo"}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Bière_de_mil"
+  picture: "Chez la dolotière 01.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Bière_de_mil"
+  - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
+  - "https://goodmorningvoyage.com/dans-le-vieux-bobo/"
+  - "https://www.gonomad.com/3304-burkina-faso-dafras-sacred-fish"
+unmodelled:
+  - fact: "Dolo is a beer of Burkina Faso and its neighbours that a traveller in Bobo-Dioulasso expects to taste in the old town"
+    missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+notes: |
+  A beer of sprouted red sorghum or millet, brewed in a day, left to ferment overnight and drunk the next day,
+  before it grows too strong. The dolotière, always a woman, serves it in a calabash at her cabaret, and the first
+  drops go on the ground for the ancestors. Dioulassoba has its brewers, and a bottle of dolo goes with the chickens
+  to the fish of Dafra.

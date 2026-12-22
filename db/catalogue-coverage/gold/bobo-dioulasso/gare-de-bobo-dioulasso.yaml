@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gare-de-bobo-dioulasso
+ids: {wikidata: Q17543485}
+statements:
+  name: Gare de Bobo-Dioulasso
+  alias: [Bobo-Dioulasso railway station]
+  shape: point
+  location: {lat: 11.1785, lon: -4.30688}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  construction: {until: "1933", source: "https://fr.wikipedia.org/wiki/Gare_de_Bobo-Dioulasso", note: "with the line from the coast, whose works ran from 1928 to the end of 1933"}
+  maker: {value: Génie militaire français, role: builder, source: "https://fr.wikipedia.org/wiki/Gare_de_Bobo-Dioulasso"}
+  use: {value: railway station, from: "1933-12", source: "https://fr.wikipedia.org/wiki/Gare_de_Bobo-Dioulasso", note: "in full service from February 1934"}
+  access: {value: open, source: "https://www.wakatsera.com/sitarail-le-train-du-tourisme-a-quitte-ouaga/", note: "a train of visitors left Ouagadougou for it on 3 July 2026"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Gare_de_Bobo-Dioulasso"
+  address: {value: "Place Tiéfo Amoro", source: "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"}
+  stood: {from: "1933-12", source: "https://fr.wikipedia.org/wiki/Gare_de_Bobo-Dioulasso"}
+  picture: "Gare de Bobo-Dioulasso.JPG"
+kinds:
+  architecture: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Gare_de_Bobo-Dioulasso"
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+  - "https://www.wakatsera.com/sitarail-le-train-du-tourisme-a-quitte-ouaga/"
+  - "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"
+notes: |
+  The white station of the line from Abidjan to Ouagadougou, in the neo-Sudanese style: the shapes of the earth
+  mosques put to a colonial building by the French military engineers who laid the line. It was the end of the line
+  until the rails went on to Ouagadougou in 1954. It faces the Place Tiéfo Amoro.

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: drumming-lessons
+statements:
+  name: Djembe lessons
+  alias: [Drumming lessons, Cours de djembé]
+  shape: none
+  is_class: true
+  placed_in: {value: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso, source: "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html", note: "the city's griots make the drums and play them"}
+  picture: "Adama Dramé.jpg"
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html"
+  - "https://libreinfo.net/bobo-dioulasso-les-infrastructures-culturelles-se-meurent-les-acteurs-sindignent/"
+  - "https://fr.wikipedia.org/wiki/Djembé"
+unmodelled:
+  - fact: "Drumming is taught in Bobo-Dioulasso at centres such as Les Bambous, none of which has a file"
+    missing: "an activity offered at an open set of places; held_at states its venues whole"
+notes: |
+  Lessons with the drummers of the city, whose griots' quarter carves djembes, balafons and flutes. The cultural
+  centre Les Bambous, of 1997, has a school of music and dance. A class object: a tick on it is "I took lessons
+  there". The picture is of Adama Dramé, a djembe master born at Nouna in Burkina Faso, in concert in 2016. The drum
+  itself is Q537750.

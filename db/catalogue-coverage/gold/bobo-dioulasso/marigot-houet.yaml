@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marigot-houet
+statements:
+  name: Marigot Houët
+  alias: [Houët, Marigot Houet, We]
+  shape: line
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  access: {value: open, source: "https://www.sidwaya.info/carrefour/2025/08/19/marigot-houet-un-equilibre-ecologique-perturbe-par-la-pollution/"}
+  visible: something
+  line: [{osm: way/305565606}, {osm: way/342936529}, {osm: way/342936533}, {osm: way/342934922}, {osm: way/342934927}, {osm: way/342934921}, {osm: way/342934923}, {osm: way/343192958}, {osm: way/343192973}, {osm: way/342955684}, {osm: way/342955679}, {osm: way/343146215}]
+kinds:
+  places-of-worship: {type: holy site}
+  natural-landmarks: {}
+  wildlife-encounters: {}
+sources:
+  - "https://www.sidwaya.info/carrefour/2025/08/19/marigot-houet-un-equilibre-ecologique-perturbe-par-la-pollution/"
+  - "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html"
+  - "https://www.wakatsera.com/bobo-dioulasso-mortalite-de-poissons-sacres-a-la-suite-dun-incendie-dans-des-magasins-de-stockage-de-pesticides/"
+  - "https://burkina24.com/2018/03/12/le-marigot-houet-en-peril-les-silures-sacres-en-detresse/"
+  - "https://en.wikipedia.org/wiki/Bobo-Dioulasso"
+notes: |
+  The stream that rises at Dafra and winds through the city below the old town, where people wash and water their
+  gardens. Its catfish are sacred, the city's emblem: nobody may fish them, and one that dies is buried like a
+  person. By July 2025 rubbish and weedkiller had made the water cloudy and the fish hard to see. After a pesticide
+  store burnt on 25 August 2026 many died at Bindougousso. Commons has no picture that names it.

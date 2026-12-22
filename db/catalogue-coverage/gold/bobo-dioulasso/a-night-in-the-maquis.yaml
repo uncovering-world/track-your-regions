@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: a-night-in-the-maquis
+statements:
+  name: A night in Bobo's maquis-dancings
+  alias: [Maquis-dancing, Soirée dans un maquis]
+  shape: none
+  is_class: true
+  placed_in: {value: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso, source: "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/", note: "the bars of Bobo-Dioulasso with their live music, which the guides call the city's own; the maquis itself is a house of all French-speaking Africa"}
+  access: {value: open, source: "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/", note: "by the visitor of early 2026, who felt safe there after dark"}
+  picture: "WL-BF-Ouagadougou-2 roues devant maquis-resto.jpg"
+kinds:
+  local-customs: {}
+sources:
+  - "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+  - "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html"
+  - "https://fr.wikipedia.org/wiki/Maquis_(restaurant)"
+unmodelled:
+  - fact: "A night out in Bobo-Dioulasso is spent in any of its maquis and dancing bars, none of which has a file"
+    missing: "a custom kept at an open set of houses, which held_at would have to state whole"
+notes: |
+  Tables in a yard or on the street, cold beer, grilled chicken and fish, and a band or a sound system till late.
+  The city is known in the country for its nights. The maquis began in Côte d'Ivoire in the 1950s, as eating houses
+  run outside the law, whence the name. Wikivoyage's list of the bars to dance in is old. A class object: a tick on
+  it is "I spent an evening in one". The picture is of a maquis in Ouagadougou; Commons has none of
+  Bobo-Dioulasso's.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: foret-du-kou-la-guinguette
+ids: {wikidata: [Q1439339, Q138789840]}
+statements:
+  name: Forêt classée du Kou and La Guinguette
+  alias: [Forêt classée de Kou, Forêt de Kou, La Guinguette, Kou Classified Forest]
+  shape: area
+  location: {value: {lat: 11.18355, lon: -4.44355}, source: "https://www.openstreetmap.org/way/59470503", note: "inside OpenStreetMap's outline of the forest, by the encyclopedias' point, which lies just outside it"}
+  placed_in: Burkina Faso > Guiriko > Houet
+  access: {value: open, source: "https://fr.wikipedia.org/wiki/Forêt_classée_de_Kou", note: "four marked paths with a guide, and the pool beside them"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Forêt_classée_de_Kou"
+  picture: "La guiguette par Warren Saré.jpg"
+  outline: {osm: way/59470503}
+kinds:
+  national-parks-and-reserves: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Forêt_classée_de_Kou"
+  - "https://discover-burkinafaso.com/bobo-dioulasso-attractions/"
+  - "https://www.openstreetmap.org/way/59470503"
+unmodelled:
+  - fact: "The forest of Kou was classified as a protected forest in 1951, by another page in 1941"
+    missing: "the year a protected area was designated over a place: the kind says that it is a reserve and not since when"
+notes: |
+  A gallery forest of the Guinean type, 115 ha, on the springs that give Bobo-Dioulasso its water, some 15 to 20 km
+  from the city: trees of 30 m, two hanging bridges and 164 species of birds. La Guinguette is the clear spring-fed
+  pool on the river Kou in it or at its edge, where the city bathes and picnics at the week's end. The survey joins
+  the two, and the second item is the pool's.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marche-de-fruits
+statements:
+  name: Marché de fruits
+  alias: [Marché de fruits et légumes de Bobo-Dioulasso, Marché aux fruits]
+  shape: area
+  location: {value: {lat: 11.17605, lon: -4.31521}, source: "https://www.openstreetmap.org/node/7371828246", note: "OpenStreetMap's node of the market, inside its outline; no page read gives its coordinates"}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  construction: {until: "2010-12", source: "https://lefaso.net/Marche-de-fruits-et-legumes-de-Bobo-Dioulasso-L-infrastructure-de-500-millions", note: "inaugurated for the fiftieth independence day"}
+  use: {value: market, from: "2011-12", source: "https://lefaso.net/Marche-de-fruits-et-legumes-de-Bobo-Dioulasso-L-infrastructure-de-500-millions", note: "opened to its sellers a year after it was inaugurated"}
+  access: {value: open, source: "https://www.lexpressdufaso-bf.com/economie-de-la-ville-de-bobo-dioulasso-une-matinee-au-marche-de-fruits-et-legumes/"}
+  season_rule: {value: "Every day from 6:00 to 20:00; piled with mangoes in their season", source: "https://www.lexpressdufaso-bf.com/economie-de-la-ville-de-bobo-dioulasso-une-matinee-au-marche-de-fruits-et-legumes/"}
+  visible: something
+  address: {value: "Accart-Ville", source: "https://lefaso.net/Marche-de-fruits-et-legumes-de-Bobo-Dioulasso-L-infrastructure-de-500-millions"}
+  stood: {from: "2010-12", source: "https://lefaso.net/Marche-de-fruits-et-legumes-de-Bobo-Dioulasso-L-infrastructure-de-500-millions"}
+  outline: {osm: way/339538999}
+kinds:
+  markets: {}
+sources:
+  - "https://lefaso.net/Marche-de-fruits-et-legumes-de-Bobo-Dioulasso-L-infrastructure-de-500-millions"
+  - "https://www.lexpressdufaso-bf.com/economie-de-la-ville-de-bobo-dioulasso-une-matinee-au-marche-de-fruits-et-legumes/"
+  - "https://www.ouestinfo.bf/burkina-marche-des-fruits-et-legumes-de-bobo-dioulasso-quand-fruits-et-legumes-cotoient-les-ordures/"
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+  - "https://www.openstreetmap.org/node/7371828246"
+notes: |
+  The wholesale market of the orchard country round the city, on the road to the airport, Banfora and Orodara: 1.8
+  ha, eight gates and 731 sheds, two quarters for fruit and two for vegetables, with lorries loading mangoes for
+  export. It was inaugurated in December 2010 and opened to its sellers at the beginning of December 2011, to draw
+  the sellers off the street by the Wobi stadium. Wikivoyage's Marché de Fruits on that road is taken to be the
+  same, a judgement.

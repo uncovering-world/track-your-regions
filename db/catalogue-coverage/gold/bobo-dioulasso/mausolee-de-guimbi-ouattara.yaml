@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mausolee-de-guimbi-ouattara
+statements:
+  name: Mausolée de Guimbi Ouattara
+  alias: [Mausolée de la princesse Guimbi Ouattara, Tombe de la princesse Guimbi Ouattara]
+  shape: point
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  commemorates: [Q41751855]
+  access: {value: open, source: "https://libreinfo.net/visites-touristiques-ontb-burkina/", note: "shown by its guide on 3 May 2024"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Guimbi_Ouattara"
+  address: {value: "Konbougou, secteur 3", source: "https://fr.wikipedia.org/wiki/Guimbi_Ouattara"}
+  stood: true
+  picture: "Entrée du mausolée Gimbi Ouattara.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+  famous-peoples-places: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Guimbi_Ouattara"
+  - "https://en.wikipedia.org/wiki/Guimbi_Ouattara"
+  - "https://libreinfo.net/visites-touristiques-ontb-burkina/"
+  - "https://www.burkinatourism.com/La-tombe-de-la-Princesse-Guimbi-Ouattara.html"
+  - "https://discover-burkinafaso.com/bobo-dioulasso-attractions/"
+notes: |
+  A modern building, which no page dates. A yard with two buildings, one over the tomb of the princess and one with
+  her belongings, and the well she is said to have dug, which never runs dry: a wish goes before the first sip.
+  Guimbi Ouattara (about 1836-1919) led the city's Dioula, received Binger and other French travellers, and is told
+  to have kept Samori Touré's army off it. The French put up a monument to her eight years after her death, which
+  may be the memorial the tourist office says was raised on her tomb. One page puts the mausoleum in Dioulassoba,
+  three in Konbougou.

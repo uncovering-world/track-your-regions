@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alloco
+statements:
+  name: Alloco
+  alias: [Aloco, Aloko]
+  shape: none
+  placed_in:
+    - {value: Côte d'Ivoire, source: "https://en.wikipedia.org/wiki/Fried_plantain", note: "its home; the name is Baoulé"}
+    - {value: Burkina Faso, source: "https://en.wikipedia.org/wiki/Fried_plantain", note: "under the same name"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fried_plantain"
+  picture: "ALLOCO.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fried_plantain"
+  - "https://fr.wikipedia.org/wiki/Banane_plantain_frite"
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+unmodelled:
+  - fact: "Alloco is an Ivorian snack that a traveller in Bobo-Dioulasso expects to buy on its streets"
+    missing: "a dish of two countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+notes: |
+  Ripe plantain cut up and fried in oil, eaten with onion and chilli. It came to Bobo-Dioulasso from Côte d'Ivoire.
+  The article, and Q5503628 with it, is of fried plantain everywhere, dodo and kelewele with it; the file is of the
+  dish under this name, and takes no item.

@@ -2463,3 +2463,123 @@
   subject: cairo/mezze
   class: uncertain
   missing: "an origin the sources give two of; no field holds where a custom of eating began, nor that it is uncertain"
+- fact: "The mosque of Dioulassoba is dated to 1812-1832, to 1870-1880, to 1880-1890 and to 1893, the last by its own community"
+  subject: bobo-dioulasso/grande-mosquee-de-bobo-dioulasso
+  class: uncertain
+  missing: "a construction the sources date in several ways; construction holds one span and not that it is disputed"
+- fact: "The central minaret of the mosque of Dioulassoba fell on 8 and 13 August 2021, a study for its rebuilding was handed over on 14 January 2022, and no page read says that it was rebuilt"
+  subject: bobo-dioulasso/grande-mosquee-de-bobo-dioulasso
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The Grand Marché of Bobo-Dioulasso was inaugurated in 1951 or created in 1952, by one and the same page"
+  subject: bobo-dioulasso/grand-marche-de-bobo-dioulasso
+  class: uncertain
+  missing: "a date the sources give in two ways; stood holds one start and not that it is disputed"
+- fact: "The forest of Kou was classified as a protected forest in 1951, by another page in 1941"
+  subject: bobo-dioulasso/foret-du-kou-la-guinguette
+  class: designation
+  missing: "the year a protected area was designated over a place: the kind says that it is a reserve and not since when"
+- fact: "Sya, the village Bobo-Dioulasso grew from, was founded about 1050 by one tradition, between the 10th and the 15th century by another, and perhaps as early as the 5th or 6th"
+  subject: bobo-dioulasso/dioulassoba
+  class: founding
+  missing: "a town's founding: a neighbourhood states no stood, and construction dates one building's works"
+- fact: "The Mare aux Hippopotames was made a classified forest on 26 March 1937, a UNESCO biosphere reserve in 1986, by the English article in 1977, and a Ramsar wetland on 27 June 1990"
+  subject: bobo-dioulasso/mare-aux-hippopotames
+  class: designation
+  missing: "a protected area and an international designation over a place, with their dates, which are neither a kind nor a heritage listing"
+- fact: "A night out in Bobo-Dioulasso is spent in any of its maquis and dancing bars, none of which has a file"
+  subject: bobo-dioulasso/a-night-in-the-maquis
+  class: one-of-many-places
+  missing: "a custom kept at an open set of houses, which held_at would have to state whole"
+- fact: "Shea caterpillars are eaten in all of Burkina Faso, and a traveller in Bobo-Dioulasso expects them on its streets in season"
+  subject: bobo-dioulasso/chenilles-de-karite
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+- fact: "The poulet bicyclette of Burkina Faso has a protected label for its free-range raising"
+  subject: bobo-dioulasso/poulet-braise
+  class: designation
+  missing: "a protected designation of a food and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Grilled free-range chicken is a dish of all Burkina Faso that a traveller in Bobo-Dioulasso expects to eat there"
+  subject: bobo-dioulasso/poulet-braise
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+- fact: "Dolo is a beer of Burkina Faso and its neighbours that a traveller in Bobo-Dioulasso expects to taste in the old town"
+  subject: bobo-dioulasso/dolo
+  class: belongs-elsewhere
+  missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+- fact: "The Semaine nationale de la culture was first held in Ouagadougou in December 1983, came to Bobo-Dioulasso in 1986 and has stayed there since 1990"
+  subject: bobo-dioulasso/semaine-nationale-de-la-culture
+  class: first-date
+  missing: "the year a recurring festival was first held, and where; occurrence holds the days of one edition"
+- fact: "The culture week of 2026 opened at the Aboubacar Sangoulé Lamizana stadium and fills several stages and grounds of the city"
+  subject: bobo-dioulasso/semaine-nationale-de-la-culture
+  class: one-of-many-places
+  missing: "the places of a festival, which held_at would have to name whole and no page read lists"
+- fact: "The masks come out in Dioulassoba, in Tounouma and in the villages round the city, each for its own funerals"
+  subject: bobo-dioulasso/sortie-des-masques
+  class: one-of-many-places
+  missing: "the places of a rite, which held_at would have to name whole; only Dioulassoba has a file"
+- fact: "The balafon of the Senufo has been on UNESCO's list of the intangible heritage since 2012, and by the French article the balafon as such since 6 December 2024"
+  subject: bobo-dioulasso/balafon
+  class: designation
+  missing: "an inscription on UNESCO's list of the intangible heritage and when it was made: the kind says that it is such heritage and not since when"
+- fact: "The balafon is played across West Africa, and Bobo-Dioulasso calls itself its capital"
+  subject: bobo-dioulasso/balafon
+  class: belongs-elsewhere
+  missing: "a music of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+- fact: "The Pics de Sindou are protected by a nature reserve of the same name"
+  subject: bobo-dioulasso/pics-de-sindou
+  class: designation
+  missing: "a protected area over a place: the kind says that it is a landmark, and no field holds the reserve"
+- fact: "Tô is the national dish of Burkina Faso, which a traveller in Bobo-Dioulasso expects to eat there"
+  subject: bobo-dioulasso/to
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+- fact: "Riz gras is a dish of all Burkina Faso and its neighbours that a traveller in Bobo-Dioulasso expects to eat there"
+  subject: bobo-dioulasso/riz-gras
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+- fact: "Riz sauce is a dish of all Burkina Faso that a traveller in Bobo-Dioulasso expects to eat there"
+  subject: bobo-dioulasso/riz-sauce
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+- fact: "Grilled skewers are eaten in all of Burkina Faso, and a traveller in Bobo-Dioulasso expects them in its bars"
+  subject: bobo-dioulasso/brochettes
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+- fact: "Alloco is an Ivorian snack that a traveller in Bobo-Dioulasso expects to buy on its streets"
+  subject: bobo-dioulasso/alloco
+  class: belongs-elsewhere
+  missing: "a dish of two countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+- fact: "Soumbala seasons the cooking of all West Africa, and a traveller in Bobo-Dioulasso expects it there"
+  subject: bobo-dioulasso/soumbala
+  class: belongs-elsewhere
+  missing: "a food of many countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+- fact: "Bissap is drunk in all of West Africa, and a traveller in Bobo-Dioulasso is offered it as a guest"
+  subject: bobo-dioulasso/bissap
+  class: belongs-elsewhere
+  missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+- fact: "Ginger juice is drunk in all of West Africa, and a traveller in Bobo-Dioulasso expects it on its streets"
+  subject: bobo-dioulasso/gingembre
+  class: belongs-elsewhere
+  missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+- fact: "Drumming is taught in Bobo-Dioulasso at centres such as Les Bambous, none of which has a file"
+  subject: bobo-dioulasso/drumming-lessons
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole"
+- fact: "The bronzes are cast in the artisans' quarters of Koko and Tounouma, which have no file"
+  subject: bobo-dioulasso/bronze-lost-wax-castings
+  class: belongs-elsewhere
+  missing: "a craft tied to the quarter it is made in; placed_in names a region of the region tree, and the quarter is a place"
+- fact: "Faso Dan Fani has been protected since 2021 by an official label"
+  subject: bobo-dioulasso/faso-dan-fani
+  class: designation
+  missing: "a protected designation of a craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Faso Dan Fani is the cloth of all Burkina Faso, which a traveller in Bobo-Dioulasso expects to buy there"
+  subject: bobo-dioulasso/faso-dan-fani
+  class: belongs-elsewhere
+  missing: "a craft of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+- fact: "The masks and statues are carved in the artisans' quarters of Koko and Tounouma, which have no file"
+  subject: bobo-dioulasso/bobo-masks-and-wood-carving
+  class: belongs-elsewhere
+  missing: "a craft tied to the quarter it is made in; placed_in names a region of the region tree, and the quarter is a place"

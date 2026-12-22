@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koro
+ids: {wikidata: Q60853733}
+statements:
+  name: Koro
+  shape: area
+  location: {lat: 11.14436, lon: -4.19867}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  access: {value: open, source: "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso", note: "shown by a guide"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Koro_(Bobo-Dioulasso)"
+  outline: {osm: way/449145931}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Koro_(Bobo-Dioulasso)"
+  - "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso"
+  - "https://discover-burkinafaso.com/bobo-dioulasso-attractions/"
+notes: |
+  A village on top of a rocky hill 12 km east of the centre, at the north-eastern end of the Banfora cliff. It once
+  stood at the foot, and climbed up during Samori Touré's war to see its enemies coming; the fields stayed below.
+  Its people are potters, smiths and farmers. The guides call the rock granite. The survey line has no item;
+  Q60853733 is the village's, by its French article. No picture of it was found on Commons.

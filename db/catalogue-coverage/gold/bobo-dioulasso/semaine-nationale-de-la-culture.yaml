@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: semaine-nationale-de-la-culture
+ids: {wikidata: Q6972022}
+statements:
+  name: Semaine nationale de la culture
+  alias: [SNC, National Culture Week of Burkina Faso]
+  shape: none
+  placed_in: {value: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso, source: "https://fr.wikipedia.org/wiki/Semaine_nationale_de_la_culture", note: "held here since 1990"}
+  season: {value: "held:03/05~", source: "https://en.wikipedia.org/wiki/National_Culture_Week_of_Burkina_Faso", note: "from the last week of March in 1990, 1996 and 2006; from the last days of April into May in 2026"}
+  season_rule: {value: "Every second year, in the even years", source: "https://fr.wikipedia.org/wiki/Semaine_nationale_de_la_culture"}
+  occurrence: {from: "2026-04-25", until: "2026-05-02", source: "https://bafujiinfos.com/snc-bobo-2026-trois-coups-de-tambour-du-capitaine-ib-lancent-la-22e-edition-de-la-snc/", note: "the 22nd"}
+  access: {value: open, source: "https://bafujiinfos.com/snc-bobo-2026-trois-coups-de-tambour-du-capitaine-ib-lancent-la-22e-edition-de-la-snc/"}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Semaine_nationale_de_la_culture"
+  picture: "Troupe traditionnelle de la Région du Goulmou; de la Sirba et de la Tapoa.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://bafujiinfos.com/snc-bobo-2026-trois-coups-de-tambour-du-capitaine-ib-lancent-la-22e-edition-de-la-snc/"
+  - "https://fr.wikipedia.org/wiki/Semaine_nationale_de_la_culture"
+  - "https://en.wikipedia.org/wiki/National_Culture_Week_of_Burkina_Faso"
+unmodelled:
+  - fact: "The Semaine nationale de la culture was first held in Ouagadougou in December 1983, came to Bobo-Dioulasso in 1986 and has stayed there since 1990"
+    missing: "the year a recurring festival was first held, and where; occurrence holds the days of one edition"
+  - fact: "The culture week of 2026 opened at the Aboubacar Sangoulé Lamizana stadium and fills several stages and grounds of the city"
+    missing: "the places of a festival, which held_at would have to name whole and no page read lists"
+notes: |
+  The country's great meeting of its peoples' music, dance, theatre, cooking, wrestling and archery, with prizes, a
+  fair and a guest country, Ghana in 2026. Thomas Sankara's government founded it. The edition of 2020 was put off
+  by the pandemic till 2023, and the next kept to the even years. The picture is of a troupe in the parade of 2026.
