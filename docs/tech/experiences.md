@@ -3429,7 +3429,13 @@ rewrite: the Warsaw skyscraper is called "Q22", and its item is Q15661493.
 And `first-article` is a Wikipedia article where the place shows none (#1964), in whichever
 language the run chose it (`articleChoice.ts`): Waltherplatz in Bolzano has no English one and
 takes the German. No curator is asked which language, so there is nothing to answer. An article
-replaced or removed is still held.
+replaced or removed is still held. Two classes are a monument's *Commemorates* line, which two
+language models check against the place's article first ([ADR-0295](../decisions/0295-a-monuments-line-is-checked-against-its-article-and-one-refusal-drops-the-models-own-pick.md),
+#3365): `first-commemorates` is the line where the place shows none, and `commemorates-checked` a
+line that loses a subject the check refused, or is replaced after it, with the *Depicts* that moves
+with it. A line the check does not ask about, of a place with no article or of more than ten names,
+passes neither way: its first line waits for a curator. `linePass` in `subjectWrites.ts` decides both
+(§ Whom or what a place commemorates).
 
 **No pass overrules a curator who said no.** A value refused on a card (`experience_held_decisions`)
 is held whatever class it would pass as, and stays off the queue as before. The refusal is by value:
@@ -9329,17 +9335,6 @@ kept lead goes to a model only where the edition's `robots.txt` allows that on t
 The check of a line (ADR-0295) reads the same leads in plain words and asks `plainOpeningsOfRun`,
 which keeps them in `workbench.article_plain_openings` by the same rules, 20 articles an ask.
 
-**The check of a line against its article** (`places/lineCheck.ts`, #3365,
-[ADR-0295](../decisions/0295-a-monuments-line-is-checked-against-its-article-and-one-refusal-drops-the-models-own-pick.md))
-puts a place's whole *Commemorates* line to the lead step's two models, its subjects numbered, over
-the first 1,500 characters of the article in plain words. Each answers every subject *fits*,
-*narrower*, *says nothing*, *not this* or *silent*, and `drops` says which answers take a subject
-off, by who named it. An answer is kept in `workbench.subject_line_checks` by edition, article, set
-of subjects, model and version of the question, with the revision it was read from
-(`lineCheckStore.ts`), so a model is asked again only once the article or the line has changed.
-`settledLines` (`curatorLines.ts`) names the lines a curator wrote or confirmed, which are not asked
-about. No run asks the check yet.
-
 **A war narrowed to what the memorial is for** (`warNarrowing.ts`, #2404, #2412). Wikidata's
 *commemorates* or a category often names the whole war where a memorial is one event's. Where a
 reading names a war (an instance of a class under *war*, Q198), the lead of the place's English
@@ -9422,8 +9417,8 @@ Fundación "la Caixa". A dedication is written only where
    `subset/commemorates.ts`). Ghana, named where a monument marks its independence, is none.
 
 The value is `{ via: 'lead', subjects: [the one subject] }`, written by the run with no suggestion
-waiting on a curator first, and it takes the run's path as every step's value does: a change to a
-place visitors see is held wherever the source holds its changes, and the review card says the
+waiting on a curator first, and it takes the run's path as every step's value does, the check
+against the article among it (below). Where a change is still held, the review card says the
 lead's two models read it (`COMMEMORATION_SOURCE` in `fieldMeaning.tsx`). A curator's claim on the
 line still wins. A work it names a dedication
 for is no religious statue.
@@ -9555,6 +9550,52 @@ line stands (`docs/tech/world-view-import.md` § What the AI calls cost, and the
 `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` the step reads nothing, said once in the backend's log, and
 the line of every place no other step names stands as it is, as an unread lead's does.
 
+**The line is checked against the place's article** (`places/lineCheck.ts`, #3365,
+[ADR-0295](../decisions/0295-a-monuments-line-is-checked-against-its-article-and-one-refusal-drops-the-models-own-pick.md)).
+Any step may name someone the place is not for: the Vaillancourt Fountain in San Francisco is
+*named after* Armand Vaillancourt, who made it. So every line is put to the lead step's two models
+before it is written, whatever step read it. Each is asked once about the whole line, its subjects
+numbered, over the lead of the article (`lineQuestion`, its words in
+`services/ai/lineCheckInstructions.ts`), and answers each subject *fits*, *narrower*, *says nothing*,
+*not this* or *silent*. The lead is Wikipedia's plain text cut to 1,500 characters (`fetchPlainLeads` in `sync/plainLeads.ts`, `LEAD_CHARS`; read once and kept, `plainOpeningsOfRun`), the text the rules were
+measured on, and not the marked wikitext the lead step picks from. What drops a subject depends on
+who named it (`drops`):
+
+| Who named the subject | What drops it |
+|---|---|
+| a statement, a category, or the event a war was narrowed to | one model says *says nothing* or *not this*, and the other says one of those or *narrower* |
+| the lead step's own pick, English or in the country's language | either model says *says nothing* or *not this* |
+
+*Narrower* and *silent* change nothing, so a war stands where the article names one battle of it.
+
+A dropped subject is no value (`checkReadings` in `commemorates.ts`). The line keeps its other
+subjects. A line left with nobody is read again as if its step had named nobody, by the same rules:
+the holy figures, the groups, the category a statement widens and the narrowing of a war. What the
+later steps name is checked in its turn, and the lead steps come last. Where the event a war was
+narrowed to is dropped, the war is read again and checked. A pick from the lead in the country's
+language is checked against that lead, on its edition.
+
+Some lines are not asked about, and are taken as read: a place with no article, an article with no
+lead or one its host refuses to a model, a line of more than `MOST_SUBJECTS` (10) subjects, and a
+line a curator wrote or confirmed (`settledLines` in `curatorLines.ts`; a line is confirmed by a
+curator's answer on its card given since the line was written). A famous person's marker is never
+checked, since its line comes from the stone's own map tag. Without both models' keys nothing is.
+
+A line is **unread** where its lead could not be fetched, a model gave no answer, or the calls were
+stopped: by the AI spending limit, or by the check's own, `LINE_CALLS_PER_RUN` (2,000 questions,
+about 45 cents), which holds where an admin set none. The next run asks about the rest. The place's line then stands, as a lead the pass could not read
+leaves it, but for a subject the check did drop on this run (`withoutDropped`): Vaillancourt comes
+off his fountain even where the two models then read its lead differently. An open proposal that
+names a dropped subject is not filed again.
+
+Each answer is kept in `workbench.subject_line_checks` by edition, article, set of subjects, model
+and version of the question, with the revision it was read from (`lineCheckStore.ts`). A model is
+asked again only once the article or the line has changed, and where a call fails its answer about
+the earlier revision stands. A change of the question raises `LINE_QUESTION_VERSION`. The calls are
+logged with the lead step's, under `lead_dedication`. The run's closing line says how many lines
+were checked, how many had a name refused, and how many were left as they were and why
+(`lineChecksSentence`).
+
 Statements are read at their best rank, in the item's order, and a category's subjects by item
 id. A person is `P31` human (Q5); an event carries a point in time (`P585`), a start (`P580`) or an
 end (`P582`). A value with no label in any of the label service's languages is not taken. A
@@ -9644,6 +9685,13 @@ on its own as a field, `subjects.commemorates` and `subjects.depicts` (`SUBJECT_
   curator and not written; anywhere else it is written. Two lines are the same when they name the
   same items in the same roles (`sameSubjects`): another order, a label Wikidata re-words, or
   another step naming the same people asks nothing, and refreshes the label where the gate lets it.
+  Two changes of *Commemorates* pass the gate where the run checked its lines against the articles
+  (`linePass`, ADR-0295 decision 8): a first line on a place that shows none, and a line that loses
+  a subject the check dropped. Neither puts a name on the card that both models were not asked about
+  (`SubjectReading.checked`), passes over a line a curator claimed or confirmed, or writes a value a
+  curator refused. A subject stands on one line, so the *Depicts* the reading moves a
+  person to, or takes one from, is written in the same write (`depictsBeside`), and any other
+  change of *Depicts* waits for the next run.
   A reading that names nobody takes off a line the runs wrote, through the same gate; a line the
   pass could not read is no such reading, and stands, its open proposal filed again under the run
   (`SubjectReading.unread`, `openHeldLines`).
@@ -14983,8 +15031,8 @@ one place (#2703). *Read from* names the page that was read, linked
 (`readFromOf`): the Wikidata item and its property in words (*Wikidata Q600139*, *coordinates (P625)*),
 the World Heritage list page with the text's credit (*UNESCO, site 15*, *UNESCO World Heritage Centre,
 CC BY-SA 4.0*), the OpenStreetMap object. A subject line (*Commemorates*, *Depicts*) is named by what
-each subject says it was read from, not by the line's evidence: the Statue of Liberty's Centennial
-Exposition was read from the lead of its English article, and the cell reads *Wikipedia (English)*,
+each subject says it was read from, not by the line's evidence: the Shaheed Minar's Bengali language
+movement was read from the lead of its English article, and the cell reads *Wikipedia (English)*,
 *opening paragraph, two readers agreed*, linked to the place's article. The answers say what they
 record, current first and neither coloured (`answerWords`): *Keep nothing* / *Add* for a fact the place
 lacks, *Keep* / *Move* for a point, *Keep* / *Use new text* for a description or subtitle, *Keep* /
