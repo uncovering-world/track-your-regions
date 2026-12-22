@@ -15,17 +15,18 @@
  * A list read as of a past year has its sections as of that year
  * (`noLongerOnDaySql`), and one more for a list kept outside the catalogue:
  * what it listed only later (`notYetListedSql`), Machu Picchu under Peru's
- * World Heritage Sites as of 1980, "Inscribed in 1983".
+ * World Heritage Sites as of 1980, "Inscribed in 1983", or listed only later in
+ * this region, "Extended in 2024".
  */
 
 import { canCurateExperienceSql } from '../../middleware/auth.js';
 import { KINDS, MEMBERSHIPS, listKeptOutsideSql, noLongerSql } from '../../db/membership.js';
 import {
-  listedOnDaysSql, noLongerOnDaySql, notYetListedSql, readerRegionMembershipSql, standsOnDaysSql, stoodAtLevelOnDaysSql,
-  stoodPeriodSql, yearDaysSql, type ReadDays,
+  listedOnDaysSql, noLongerOnDaySql, notYetListedSql, readerRegionMembershipSql, shownOnDaySql, standsOnDaysSql,
+  stoodAtLevelOnDaysSql, stoodPeriodSql, yearDaysSql, type ReadDays,
 } from '../../db/readerPredicates.js';
 import { tickableSql } from '../../db/visits.js';
-import { placementsOnDaysSql } from '../../db/pastPositions.js';
+import { heldPartSql, notYetListedThereSql, placementsOnDaysSql } from '../../db/pastPositions.js';
 import { notRejectedInSql, rowColumnsSql } from './experienceRegionQuery.js';
 
 /**
@@ -75,14 +76,20 @@ export function noLongerMarkSql(membership = 'm', place = 'e', days?: ReadDays):
 /**
  * When a membership not yet listed as of past `days` was listed, as `json`:
  * the start of its first listing after them, to its precision (Machu Picchu,
- * 1983). `membership` is the `source_records` alias.
+ * 1983), else of the first of its parts in the region `regionSql` listed after
+ * them (`extension`: Moravian Church Settlements in the United Kingdom, 2024).
+ * `membership` is the `source_records` alias.
  */
-export function notYetMarkSql(membership: string, days: ReadDays): string {
-  return `(SELECT json_build_object('from', json_build_object(
+export function notYetMarkSql(membership: string, days: ReadDays, regionSql = '$1'): string {
+  return `(SELECT json_build_object('extension', ny.record_id <> ${membership}.id, 'from', json_build_object(
              'year', ny.from_year, 'month', ny.from_month, 'day', ny.from_day, 'span', ny.from_span, 'circa', ny.from_circa))
            FROM record_listings ny
-          WHERE ny.record_id = ${membership}.id AND ny.from_first > ${days.last}
-          ORDER BY ny.from_first, ny.ordinal
+          WHERE ny.from_first > ${days.last}
+            AND (ny.record_id = ${membership}.id
+                 OR ny.record_id IN (SELECT np.id FROM ${MEMBERSHIPS} np
+                                       JOIN experience_regions nr ON nr.experience_id = np.experience_id AND nr.region_id = ${regionSql}
+                                      WHERE np.whole_id = ${membership}.experience_id AND ${heldPartSql('np')}))
+          ORDER BY ny.record_id <> ${membership}.id, ny.from_first, ny.ordinal
           LIMIT 1)`;
 }
 
@@ -100,7 +107,9 @@ export type SectionRead = { section: 'no-longer'; year?: number } | { section: '
  *
  * As of a past year (`read`), the sections of that year: what was no longer
  * there or listed then (`noLongerOnDaySql`), or what was not yet listed
- * (`notYetListedSql`) with its mark (`not_yet`). The year binds last.
+ * (`notYetListedSql`), or not yet in this region, whose parts joined a listed
+ * site later (`notYetListedThereSql`, #2662), with its mark (`not_yet`). The
+ * year binds last.
  */
 export function noLongerQuery(opts: {
   regionId: number;
@@ -125,7 +134,7 @@ export function noLongerQuery(opts: {
       )`
     : '';
   // As of a past year a place that moved is where it stood then (#2893), as the list and its counts place it.
-  const placed = days ? placementsOnDaysSql(regions, '(SELECT world_view_id FROM regions WHERE id = $1)', days) : 'experience_regions';
+  const placed = days ? placementsOnDaysSql(regions, '(SELECT world_view_id FROM regions WHERE id = $1)', days, { everyPart: true }) : 'experience_regions';
   const query = `
       ${descendants}
       ${rowColumnsSql('NULL', '', canCurateSelect, true, undefined, days)},
@@ -146,10 +155,12 @@ export function noLongerQuery(opts: {
   return { query, params };
 }
 
-/** The memberships of a section over `sm`: today's no-longer section, or one as of the past `days`. */
+/** The memberships of a section over `sm` in the region `$1`: today's no-longer section, or one as of the past `days`. */
 function sectionSql(section: SectionRead['section'], days?: ReadDays): string {
   if (!days) return noLongerSql('sm');
-  return section === 'not-yet' ? notYetListedSql('sm', days) : noLongerOnDaySql('sm', days);
+  if (section !== 'not-yet') return noLongerOnDaySql('sm', days);
+  return `((${notYetListedSql('sm', days)})
+           OR (${notYetListedThereSql('sm.experience_id', '$1', days)} AND ${listKeptOutsideSql('sm')} AND ${shownOnDaySql('sm', days)}))`;
 }
 
 /** The mark a section's row carries, over `m` and `e`. */

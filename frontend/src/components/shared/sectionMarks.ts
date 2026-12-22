@@ -3,7 +3,8 @@
  * #2653): what no longer stands or is no longer listed, and, in a list read as
  * of a past year, what a list kept outside the catalogue had not listed yet
  * (Machu Picchu under Peru's World Heritage Sites as of 1980, "Inscribed in
- * 1983"). The two answers carry different marks; here they become one row
+ * 1983") or not in this region (Moravian Church Settlements in the United
+ * Kingdom as of 2015, "Extended in 2024"). The two answers carry different marks; here they become one row
  * shape, each row's mark saying which section it is in, so the list, the map
  * and the section state read them alike. A place is in at most one section of
  * a kind: one struck off before the year is no longer listed, never not yet.
@@ -15,6 +16,8 @@ import type { Experience, NoLongerExperience, NoLongerMark, NotYetExperience } f
 export interface NotYetMark {
   cause: 'not-yet';
   from: NotYetExperience['not_yet']['from'];
+  /** The site was listed, and its parts in this region joined later. */
+  extension: boolean;
   /** It stood in the year read, which is 1900 or later: a visit can be recorded. */
   tickable: true;
   kept_outside: true;
@@ -50,7 +53,7 @@ export function sectionRows(
   return [
     ...noLonger,
     ...notYet.map(({ not_yet: notYetMark, ...row }): SectionExperience => ({
-      ...row, no_longer: { cause: 'not-yet', from: notYetMark.from, tickable: true, kept_outside: true },
+      ...row, no_longer: { cause: 'not-yet', from: notYetMark.from, extension: notYetMark.extension, tickable: true, kept_outside: true },
     })),
   ];
 }

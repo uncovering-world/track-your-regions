@@ -64,7 +64,7 @@ describe("a kind's section in the region list", () => {
 // The United Kingdom's World Heritage Sites as of 2023 (#2653): Liverpool struck off in 2021, the Flow Country
 // inscribed in 2024. Peru's as of 1980: none listed yet, Machu Picchu inscribed in 1983.
 const notYet = (row: Experience, year: number): NotYetExperience => ({
-  ...row, not_yet: { from: { year, month: null, day: null, span: null, circa: false } },
+  ...row, not_yet: { extension: false, from: { year, month: null, day: null, span: null, circa: false } },
 } as NotYetExperience);
 const FLOW = notYet(place(4, 'The Flow Country', 1, 'World Heritage Sites'), 2024);
 const MACHU = notYet(place(5, 'Historic Sanctuary of Machu Picchu', 1, 'World Heritage Sites'), 1983);
@@ -77,7 +77,7 @@ describe("a kind's sections in a list read as of a past year", () => {
     const sections = noLongerSections(rows, new Set(['1:not-yet']), 2023);
     expect(sections.get('World Heritage Sites')?.map(section => [section.heading, section.open, section.info])).toEqual([
       ['No longer listed', false, 'Sites UNESCO delisted, or listed under another site. Opening this shows them on the map.'],
-      ['Not yet listed', true, 'Sites UNESCO listed after 2023. Opening this shows them on the map.'],
+      ['Not yet listed', true, 'Sites UNESCO listed here after 2023. Opening this shows them on the map.'],
     ]);
     expect(shape(flattenGroups(groups, new Set(['World Heritage Sites']), null, new Map(), sections, 2023))).toEqual([
       'H World Heritage Sites', 'e Tower of London', 'G No longer listed 1', 'G Not yet listed 1', 'n The Flow Country',

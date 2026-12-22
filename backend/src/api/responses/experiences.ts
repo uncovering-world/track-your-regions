@@ -523,11 +523,10 @@ export type ExperiencesByRegionResponse = z.infer<typeof ExperiencesByRegionResp
 export const NotYetExperience = Experience.extend({
   not_yet: z.strictObject({
     from: EndDay.describe('When the list first named it after the year read, to its precision: Machu Picchu, 1983.'),
+    extension: z.boolean().describe('The list named the site by the year read, and `from` is when its parts in this region joined (#2662).'),
   }),
-}).describe(
-  "One place in a kind's section of what a list kept outside the catalogue had not listed yet in the year read"
-  + ' (ADR-0217 decision 7): it stood then, and was listed later.',
-);
+}).describe("One place in a kind's section of what a list kept outside the catalogue had not listed yet in the year read"
+  + ' (ADR-0217 decision 7): it stood then, and was listed later, or its parts in this region were.');
 export type NotYetExperience = z.infer<typeof NotYetExperience>;
 
 export const PastRegionListResponse = ExperiencesByRegionResponse.extend({

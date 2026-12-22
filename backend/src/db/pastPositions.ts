@@ -11,8 +11,14 @@
  * Placement keeps writing today's site only; a past position's regions are
  * read at the time of asking (`past_position_regions()`, db/init/09-placement.sql),
  * since a handful of places hold one and a past read is rare.
+ *
+ * A serial World Heritage site is, as of a past date, where its parts were
+ * listed then (#2662): Moravian Church Settlements, inscribed in Denmark in
+ * 2015 and extended to three countries in 2024, is not in the United Kingdom's
+ * list as of 2015.
  */
 
+import { MEMBERSHIPS, partRecordSql } from './membership.js';
 import type { ReadDays } from './readerPredicates.js';
 import { readerRegionMembershipSql } from './readerPredicates.js';
 
@@ -36,6 +42,42 @@ function awayEveryDaySql(experience: string, days: ReadDays): string {
 }
 
 /**
+ * The record `record` is a list line's of a part its site holds now: a line of
+ * a place a curator took out of the site says nothing of where the site stood.
+ */
+export const heldPartSql = (record: string): string =>
+  `(${partRecordSql(record)} AND EXISTS (SELECT 1 FROM experience_parts held WHERE held.whole_id = ${record}.whole_id AND held.part_id = ${record}.experience_id))`;
+
+/** A part's record `record` whose List took it in only after the days: Christiansfeld's fellow Gracehill, in 2024, as of 2015. */
+const joinedAfterSql = (record: string, days: ReadDays): string =>
+  `EXISTS (SELECT 1 FROM record_listings pl WHERE pl.record_id = ${record}.id AND pl.from_first > ${days.last})`;
+
+/**
+ * The serial site `site` was in the region `region` by no part the List held
+ * on the days, though the site was listed: a part of it there joined later,
+ * none there was listed yet, and a part elsewhere was. A part with no listing
+ * of its own, or one whose start is not known, was there as long as its site.
+ * A site none of whose parts was listed yet says nothing of where it stood,
+ * and stays in every region: the Routes of Santiago de Compostela, whose
+ * listed parts are all of 2015, is in Galicia's list as of 2010, as the
+ * French Way of 1993, which no part names, was. The pairs of such a site and
+ * region are read once, from the sites with a later part, and each placement
+ * asks that set; those sites are an array, so the plan reads it once too.
+ */
+export function notYetListedThereSql(site: string, region: string, days: ReadDays): string {
+  return `(${site}, ${region}) IN (
+             SELECT here.whole_id, hr.region_id
+               FROM ${MEMBERSHIPS} here JOIN experience_regions hr ON hr.experience_id = here.experience_id
+              WHERE ${heldPartSql('here')}
+                AND here.whole_id = ANY(ARRAY(SELECT DISTINCT late.whole_id FROM record_listings pl JOIN ${MEMBERSHIPS} late ON late.id = pl.record_id
+                                                    WHERE pl.from_first > ${days.last} AND ${partRecordSql('late')}))
+                AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} listed
+                             WHERE listed.whole_id = here.whole_id AND ${heldPartSql('listed')} AND NOT ${joinedAfterSql('listed', days)})
+              GROUP BY here.whole_id, hr.region_id
+             HAVING bool_and(${joinedAfterSql('here', days)}))`;
+}
+
+/**
  * The placements of a read as of the past `days`, among the regions
  * `regionsSql` selects, as a FROM item with the columns of `experience_regions`
  * a reader's read asks (`experience_id`, `region_id`, `listing`): today's
@@ -43,12 +85,17 @@ function awayEveryDaySql(experience: string, days: ReadDays): string {
  * and the regions of each past position that meets them (offered, as a
  * placement of an offered point is; whether the place is shown on those days
  * is the read's own question). `worldViewSql` is the world view the regions
- * are of.
+ * are of. A serial site is left out of a region where none of its parts was
+ * listed yet (`notYetListedThereSql`), but for the section that names those,
+ * which asks for them with `everyPart`.
  */
-export function placementsOnDaysSql(regionsSql: string, worldViewSql: string, days: ReadDays): string {
+export function placementsOnDaysSql(
+  regionsSql: string, worldViewSql: string, days: ReadDays, { everyPart = false }: { everyPart?: boolean } = {},
+): string {
   return `(SELECT er.experience_id, er.region_id, er.listing
              FROM experience_regions er
             WHERE er.region_id IN (${regionsSql}) AND NOT ${awayEveryDaySql('er.experience_id', days)}
+              ${everyPart ? '' : `AND NOT ${notYetListedThereSql('er.experience_id', 'er.region_id', days)}`}
            UNION
            SELECT pp.experience_id, pp.region_id, 'offered'
              FROM past_position_regions(${worldViewSql}, ${days.first}, ${days.last}) pp
