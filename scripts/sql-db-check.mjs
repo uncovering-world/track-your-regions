@@ -179,7 +179,7 @@ function startServer(tag, initDir) {
     if ((logs.stdout + logs.stderr).includes('init process complete') && run(['docker', 'exec', id, 'pg_isready', '-U', 'postgres', '-q']).status === 0) return id;
     spawnSync('sleep', ['1']);
   }
-  run(['docker', 'rm', '-f', id]);
+  run(['docker', 'rm', '-f', '-v', id]);
   throw new RunFailure('the server never got ready');
 }
 
@@ -296,12 +296,13 @@ function checkFiles(id, db, mount, all, domain) {
   };
 }
 
+/** Runs `body` on a throwaway server and removes it, with the volume the image makes for its data: a forced removal keeps that volume unless told, --rm or not. */
 function withServer(initDir, body) {
   const id = startServer(ensureImage(), initDir);
   try {
     return body(id);
   } finally {
-    run(['docker', 'rm', '-f', id]);
+    run(['docker', 'rm', '-f', '-v', id]);
   }
 }
 
