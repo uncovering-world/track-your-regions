@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: federal-chancellery
+ids: {wikidata: Q320459}
+statements:
+  name: Federal Chancellery
+  alias: [Bundeskanzleramt, German Chancellery]
+  shape: area
+  location: {lat: 52.52, lon: 13.36944}
+  placed_in: Germany > Berlin
+  within: {value: government-district, source: "https://de.wikipedia.org/wiki/Regierungsviertel_(Berlin)", note: "at its core, the western end of the Band des Bundes"}
+  construction:
+    - {from: "2023-01", until: "..", source: "https://de.wikipedia.org/wiki/Bundeskanzleramt_(Berlin)", note: "an extension across the river, by the same architects; its shell was ready in January 2026 and its end is planned for 2028"}
+    - {from: "1997-02-04", until: "2001", source: "https://de.wikipedia.org/wiki/Bundeskanzleramt_(Berlin)"}
+  maker:
+    - {value: Axel Schultes, role: architect, source: "https://en.wikipedia.org/wiki/Federal_Chancellery,_Berlin"}
+    - {value: Charlotte Frank, role: architect, source: "https://en.wikipedia.org/wiki/Federal_Chancellery,_Berlin"}
+    - {value: Eduardo Chillida, role: artist, source: "https://en.wikipedia.org/wiki/Federal_Chancellery,_Berlin", note: "the iron sculpture Berlin in the forecourt"}
+  use: {value: seat of the Federal Chancellor, from: "2001-05-02", source: "https://en.wikipedia.org/wiki/Federal_Chancellery,_Berlin"}
+  stood: {from: "2001-05-02", source: "https://en.wikipedia.org/wiki/Federal_Chancellery,_Berlin", note: "the day it was opened"}
+  access: {value: restricted, source: "https://www.visitberlin.de/en/bundeskanzleramt", note: "not open to visitors save on the government's open day, once a year; the articles tell of groups let in on lists approved before; the front is seen from the street and the river"}
+  visible: something
+  address: "Willy-Brandt-Straße 1, 10557 Berlin"
+  wikipedia_url: https://en.wikipedia.org/wiki/Federal_Chancellery,_Berlin
+  picture: "07.08.21.Bundeskanzleramt.jpg"
+  outline: {osm: way/157390075}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Federal_Chancellery,_Berlin"
+  - "https://de.wikipedia.org/wiki/Bundeskanzleramt_(Berlin)"
+  - "https://de.wikipedia.org/wiki/Regierungsviertel_(Berlin)"
+  - "https://www.visitberlin.de/en/bundeskanzleramt"
+notes: |
+  The office of the German chancellor since the government moved from Bonn, 36 m high, between two long wings of
+  offices. Eduardo Chillida's iron sculpture Berlin stands in the forecourt. The survey's item is the building;
+  Q317027 is the office.

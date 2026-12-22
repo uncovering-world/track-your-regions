@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: house-of-the-wannsee-conference
+ids: {wikidata: Q28144141}
+statements:
+  name: House of the Wannsee Conference
+  alias: [Haus der Wannsee-Konferenz, Villa Marlier, Wannsee Villa]
+  shape: point
+  location: {lat: 52.43306, lon: 13.16556}
+  placed_in: Germany > Berlin
+  construction: {from: "1914", until: "1915", source: "https://de.wikipedia.org/wiki/Wannseekonferenz"}
+  maker: {value: Paul Otto August Baumgarten, role: architect, source: "https://de.wikipedia.org/wiki/Wannseekonferenz"}
+  use:
+    - {value: memorial and museum, from: "1992-01-20", source: "https://en.wikipedia.org/wiki/Wannsee_Conference", note: "fifty years after the conference"}
+    - {value: school, from: "1952", until: "1982", source: "https://www.visitberlin.de/en/house-wannsee-conference", note: "a house for school classes on a stay, of the borough of Neukölln"}
+    - {value: school of the Social Democrats, from: "1946-12", until: "1951", source: "https://de.wikipedia.org/wiki/Wannseekonferenz", note: "the August Bebel Institute and its library"}
+    - {value: guest house of the SS, from: "1940", until: "1945", source: "https://en.wikipedia.org/wiki/Wannsee_Conference", note: "of its Security Service; the conference was held here on 20 January 1942. The tourist office has the sale to an SS foundation in 1941"}
+    - {value: villa, from: "1915", until: "1940", source: "https://de.wikipedia.org/wiki/Wannseekonferenz", note: "of Ernst Marlier, and from 1921 of Friedrich Minoux"}
+  stood: {from: "1915", source: "https://de.wikipedia.org/wiki/Wannseekonferenz"}
+  access: {value: open, source: "https://www.ghwk.de/en/your-visit", note: "daily 10:00-18:00; free"}
+  visible: something
+  address: "Am Großen Wannsee 56-58, 14109 Berlin"
+  website: https://www.ghwk.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Wannsee_Conference
+  picture: "Haus der Wannsee-Konferenz 02-2014.jpg"
+  outline: {osm: way/40432101}
+kinds:
+  historical-sites: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wannsee_Conference"
+  - "https://de.wikipedia.org/wiki/Wannseekonferenz"
+  - "https://www.ghwk.de/en/your-visit"
+  - "https://www.visitberlin.de/en/house-wannsee-conference"
+notes: |
+  The villa on the shore of the Großer Wannsee where fifteen high officials of the Nazi state and the SS met on 20 January 1942, called by
+  Reinhard Heydrich, to organise the murder of Europe's Jews, which had begun. Joseph Wulf, a survivor and historian, asked for a memorial
+  here in 1965 and was refused. Neither language has an article on the house: the link is to the one on the conference, which tells of it.

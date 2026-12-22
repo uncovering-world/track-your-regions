@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sphere-tv-tower-restaurant
+statements:
+  name: Sphere Tim Raue
+  alias: [Sphere, Telecafé, Restaurant of the Berlin TV Tower]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: judgement, note: "the tower's"}
+  held_at: {value: berlin-tv-tower, source: "https://tv-turm.de/en/sphere-tim-raue/"}
+  season_rule: {value: "Daily 10:00-23:00, breakfast from 9:00; closed on single days for repair", source: "https://tv-turm.de/en/sphere-tim-raue/"}
+  access: {value: open, source: "https://tv-turm.de/en/sphere-tim-raue/", note: "with a ticket for the tower and a table"}
+  website: https://tv-turm.de/en/sphere-tim-raue/
+  picture: "200806 Berlin 668.JPG"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://tv-turm.de/en/sphere-tim-raue/"
+  - "https://tv-turm.de/en/restaurant/"
+  - "https://www.visitberlin.de/en/tickets-berlin-tv-tower-and-restaurant-sphere"
+  - "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"
+  - "https://en.wikipedia.org/wiki/Fernsehturm_Berlin"
+unmodelled:
+  - fact: "The Berlin TV Tower has had a restaurant that turns since October 1969"
+    missing: "a start of an activity, which states no stood"
+notes: |
+  A meal in a ring that turns once in half an hour, 207 m up. Until the works of the late 1990s it took an hour. It was the Telecafé under
+  the GDR and is run now with the Berlin cook Tim Raue, whose dishes are those of the city: Königsberg meatballs, currywurst. No page read
+  says when it took either of its later names.

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berlin-tv-tower
+ids: {wikidata: Q151356, osm: relation/4564300}
+statements:
+  name: Berlin TV Tower
+  alias: [Berliner Fernsehturm, Fernsehturm]
+  shape: point
+  location: {lat: 52.52083, lon: 13.40944}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"}
+  construction:
+    - {from: "1968", until: "1972", source: "https://de.wikipedia.org/wiki/Berliner_Fernsehturm", note: "the hall round its foot with the pavilions"}
+    - {from: "1965", until: "1969-10-03", source: "https://en.wikipedia.org/wiki/Fernsehturm_Berlin", note: "to its opening"}
+  maker:
+    - {value: Hermann Henselmann, role: architect, source: "https://en.wikipedia.org/wiki/Fernsehturm_Berlin", note: "whose design it is was disputed: the German article tells of the quarrel"}
+    - {value: Jörg Streitparth, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"}
+    - {value: Fritz Dieter, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"}
+    - {value: Günter Franke, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"}
+    - {value: Werner Ahrendt, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"}
+    - {value: Walter Herzog, role: architect, source: "https://en.wikipedia.org/wiki/Fernsehturm_Berlin", note: "of the pavilions, by the German article"}
+    - {value: Gerhard Kosel, role: architect, source: "https://en.wikipedia.org/wiki/Fernsehturm_Berlin"}
+    - {value: Heinz Aust, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Fernsehturm", note: "of the pavilions; the English article calls him Herbert"}
+    - {value: Rolf Heider, role: designer, source: "https://de.wikipedia.org/wiki/Berliner_Fernsehturm", note: "the structure of the pavilions"}
+  use: {value: television tower, from: "1969-10-03", source: "https://en.wikipedia.org/wiki/Fernsehturm_Berlin", note: "with a deck for visitors and a turning restaurant"}
+  stood: {from: "1969", source: "https://en.wikipedia.org/wiki/Fernsehturm_Berlin"}
+  access: {value: open, source: "https://tv-turm.de/en/faqs/", note: "the deck from 9:00, from November to February from 10:00, to 23:00, with a ticket"}
+  visible: something
+  address: "Panoramastraße 1A, 10178 Berlin"
+  website: https://tv-turm.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Fernsehturm_Berlin
+  picture: "Tv-turm - panoramio.jpg"
+  outline: {osm: way/556435241}
+kinds:
+  towers: {type: observation-tower}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fernsehturm_Berlin"
+  - "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"
+  - "https://tv-turm.de/en/"
+  - "https://tv-turm.de/en/faqs/"
+unmodelled:
+  - fact: "The Berlin TV Tower has been a protected monument since 1979"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The tallest building of Germany, 368 m, put up by the GDR as a sign of its strength on the cleared ground of the medieval quarter by St
+  Mary's. The steel ball, 32 m across, holds the deck at 203 m and the restaurant at 207 m: tv-tower-observation-deck and
+  sphere-tv-tower-restaurant. In the sun it flashes a cross, which Berliners called the Pope's revenge. Lifts take 40 seconds. The English
+  article says that wheelchair users are not let up, under the fire rules.

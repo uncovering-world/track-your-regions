@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stasi-museum
+ids: {wikidata: Q570472}
+statements:
+  name: Stasi Museum
+  alias: [Stasimuseum, Forschungs- und Gedenkstätte Normannenstraße]
+  shape: point
+  location: {lat: 52.51444, lon: 13.4875}
+  placed_in: Germany > Berlin
+  construction: {from: "1960", until: "1961", source: "https://de.wikipedia.org/wiki/Stasimuseum", note: "house 1 of the headquarters"}
+  use:
+    - {value: museum, from: "1990-11-07", source: "https://de.wikipedia.org/wiki/Stasimuseum"}
+    - {value: headquarters of the Stasi, from: "1961", until: "1990", source: "https://www.visitberlin.de/en/stasi-museum", note: "the seat of the minister Erich Mielke, who held the office until 1989"}
+  stood: {from: "1961", source: "https://de.wikipedia.org/wiki/Stasimuseum"}
+  access: {value: open, source: "https://www.stasimuseum.de/en/enindex.htm", note: "Monday to Friday 10:00-18:00, weekends and holidays 11:00-18:00"}
+  visible: something
+  address: "Ruschestraße 103, 10365 Berlin"
+  website: https://www.stasimuseum.de/en/enindex.htm
+  wikipedia_url: https://en.wikipedia.org/wiki/Stasimuseum
+  picture: "Sede Stasi Museum.JPG"
+kinds:
+  history-museums: {}
+  historical-sites: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Stasimuseum"
+  - "https://en.wikipedia.org/wiki/Stasimuseum"
+  - "https://www.stasimuseum.de/en/enindex.htm"
+  - "https://www.stasimuseum.de/en/enbesuch.htm"
+  - "https://www.visitberlin.de/en/stasi-museum"
+notes: |
+  The former headquarters of East Germany's Ministry for State Security in Lichtenberg, with the offices of its last minister, Erich Mielke,
+  kept as they were, and the cameras and listening devices it used. Citizens' groups founded the museum in 1990 and run it still. The
+  exhibition of now is of January 2015. The museum was to move to building 22 for a time while house 1 was repaired, by a plan of 2010; no
+  page read gives the days. No page read names the architect.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: soviet-war-memorial-tiergarten
+ids: {wikidata: Q32660126}
+statements:
+  name: Soviet War Memorial in the Tiergarten
+  alias: [Sowjetisches Ehrenmal im Tiergarten]
+  shape: point
+  location: {lat: 52.5166, lon: 13.37193}
+  placed_in: Germany > Berlin
+  within: {value: tiergarten, source: "https://de.wikipedia.org/wiki/Sowjetisches_Ehrenmal_(Tiergarten)", note: "in the park, on Straße des 17. Juni"}
+  construction: {until: "1945-11-11", source: "https://de.wikipedia.org/wiki/Sowjetisches_Ehrenmal_(Tiergarten)", note: "put up in 1945, a few months after the city was taken"}
+  maker:
+    - {value: Lev Kerbel, role: artist, source: "https://en.wikipedia.org/wiki/Soviet_War_Memorial_(Tiergarten)", note: "sculptor"}
+    - {value: Vladimir Tsigal, role: artist, source: "https://en.wikipedia.org/wiki/Soviet_War_Memorial_(Tiergarten)", note: "sculptor"}
+    - {value: Mikhail Gorvits, role: architect, source: "https://en.wikipedia.org/wiki/Soviet_War_Memorial_(Tiergarten)", note: "by the English article; the German one names Nikolai Sergievsky"}
+    - {value: Nikolai Sergievsky, role: architect, source: "https://de.wikipedia.org/wiki/Sowjetisches_Ehrenmal_(Tiergarten)", note: "by the German article; the English one names Mikhail Gorvits"}
+  use:
+    - {value: war memorial, from: "1945-11-11", source: "https://de.wikipedia.org/wiki/Sowjetisches_Ehrenmal_(Tiergarten)", note: "opened with a parade of the Allied troops"}
+    - {value: military cemetery, from: "1945", source: "https://de.wikipedia.org/wiki/Sowjetisches_Ehrenmal_(Tiergarten)", note: "2,000 to 2,500 Soviet soldiers lie behind it; the number is not known"}
+  stood: {from: "1945-11-11", source: "https://de.wikipedia.org/wiki/Sowjetisches_Ehrenmal_(Tiergarten)"}
+  access: {value: open, source: "https://www.visitberlin.de/en/soviet-memorial-tiergarten", note: "at any time"}
+  visible: something
+  commemorates: {value: Q154182, source: "https://en.wikipedia.org/wiki/Soviet_War_Memorial_(Tiergarten)", note: "the Battle of Berlin: the Soviet soldiers who died in it"}
+  website: https://www.visitberlin.de/en/soviet-memorial-tiergarten
+  wikipedia_url: https://en.wikipedia.org/wiki/Soviet_War_Memorial_(Tiergarten)
+  picture: "Sowjetisches Ehrenmal (Berlin-Tiergarten) Totale.jpg"
+  outline: {osm: way/41368167}
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Soviet_War_Memorial_(Tiergarten)"
+  - "https://de.wikipedia.org/wiki/Sowjetisches_Ehrenmal_(Tiergarten)"
+  - "https://www.visitberlin.de/en/soviet-memorial-tiergarten"
+notes: |
+  A curved row of pillars with a bronze soldier on top, and two tanks and two guns of the battle in front. It stands
+  across the avenue of statues that the emperor Wilhelm II had made. The sector was British, so that Soviet guards
+  kept watch in West Berlin, and from 1961 British soldiers sealed it off and guarded it. The Soviet guard of honour
+  stood here until 22 December 1990, and then the city took the memorial over. The pages differ on the stone: the
+  English one takes it from Hitler's chancellery and other ruins, and the German one on the Treptow memorial thinks
+  that at most limestone from its outer walls can be meant.

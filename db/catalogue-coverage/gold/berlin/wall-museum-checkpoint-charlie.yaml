@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wall-museum-checkpoint-charlie
+ids: {wikidata: Q382575}
+statements:
+  name: Wall Museum at Checkpoint Charlie
+  alias: [Mauermuseum, Haus am Checkpoint Charlie, Mauermuseum – Museum Haus am Checkpoint Charlie, Checkpoint Charlie Museum]
+  shape: point
+  location: {lat: 52.50778, lon: 13.39056}
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://de.wikipedia.org/wiki/Mauermuseum", note: "on Friedrichstraße in Kreuzberg"}
+  construction: {from: "1985", until: "1986", source: "https://de.wikipedia.org/wiki/Mauermuseum", note: "the newer of its two buildings, for the building exhibition of 1987; the older is of the 19th century, with no year given"}
+  maker: {value: Peter Eisenman, role: architect, source: "https://de.wikipedia.org/wiki/Mauermuseum", note: "the building of 1985-1986"}
+  use:
+    - {value: museum, from: "1963-06-14", source: "https://en.wikipedia.org/wiki/Checkpoint_Charlie_Museum", note: "the day in both articles; the first lines of the German one have 19 October 1963"}
+    - {value: café, until: "1963", source: "https://de.wikipedia.org/wiki/Mauermuseum", note: "the Café Kölln, in whose rooms the museum opened"}
+  stood: {from: "18XX", source: "https://de.wikipedia.org/wiki/Mauermuseum", note: "the older house"}
+  access: {value: open, source: "https://www.mauermuseum.de/en/visit/", note: "every day of the year 10:00-20:00"}
+  visible: something
+  address: "Friedrichstraße 43-45, 10969 Berlin"
+  website: https://www.mauermuseum.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Checkpoint_Charlie_Museum
+  picture: "Berlin-Mauermuseum am Checkpoint Charlie.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Checkpoint_Charlie_Museum"
+  - "https://de.wikipedia.org/wiki/Mauermuseum"
+  - "https://www.mauermuseum.de/en/visit/"
+  - "https://www.visitberlin.de/en/mauermuseum-museum-haus-am-checkpoint-charlie-wall-museum"
+unmodelled:
+  - fact: "The Wall Museum began as an exhibition in a flat on Bernauer Straße on 19 October 1962, before its house at Checkpoint Charlie"
+    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+notes: |
+  The private museum that Rainer Hildebrandt founded beside the crossing, from whose window helpers watched the border. It shows the means of escape: a
+  hot-air balloon, cars with hiding places, chairlifts and a small submarine. It has a door and a ticket of its own, so it is no
+  part of Checkpoint Charlie. It put the copy of the guardhouse on the street in 2000. A ranking of 2020 made from online reviews had it
+  last but one of 600 German museums.

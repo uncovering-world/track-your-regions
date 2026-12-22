@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: reichstag-dome-visit
+statements:
+  name: Visit to the Reichstag dome and roof terrace
+  alias: [Reichstag dome, Reichstagskuppel, Kuppel und Dachterrasse]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: judgement, note: "the building's"}
+  held_at: {value: reichstag-building, source: "https://www.bundestag.de/besuche/kuppel-dachterrasseunddachgartenrestaurant"}
+  season_rule: {value: "Daily from 8:00 to 21:45; closed on 24 December, and on 31 December from 16:00", source: "https://www.visitberlin.de/en/reichstag-in-berlin", note: "the days of closure are from the page of the Bundestag"}
+  closure: {from: "2010-11-22", until: "2010-12-04", source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "after warnings of an attack; before it the dome was open to all without a booking"}
+  access: {value: open, source: "https://www.bundestag.de/besuche/kuppel-dachterrasseunddachgartenrestaurant", note: "free, booked before with name and day of birth, or at the service point on the square for a time at least two hours later"}
+  website: https://www.bundestag.de/besuche/kuppel-dachterrasseunddachgartenrestaurant
+  picture: "Pediment and dome of the Reichstag building, Berlin.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.bundestag.de/besuche/kuppel-dachterrasseunddachgartenrestaurant"
+  - "https://de.wikipedia.org/wiki/Reichstagsgebäude"
+  - "https://en.wikipedia.org/wiki/Reichstag_building"
+  - "https://www.visitberlin.de/en/reichstag-in-berlin"
+unmodelled:
+  - fact: "Visitors have gone up into the glass dome of the Reichstag since it was finished in 1999"
+    missing: "a start of an activity, which states no stood"
+notes: |
+  A lift takes visitors to the roof, 24 m up. Two ramps of 230 m wind up and down inside the dome, which is 38 m wide and 23.5 m
+  high, to a platform 40 m above the ground, and the chamber is seen below. A free audio guide of 20 minutes comes with the walk.
+  The dome will be shut for cleaning from 29 March to 2 April, 19 to 23 April, 19 to 23 July and 16 August to 19 November
+  2027, while the terrace stays open; in winter weather both can shut at short notice. The restaurant on the roof has a file of its own.

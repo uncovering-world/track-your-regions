@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haus-der-kulturen-der-welt
+ids: {wikidata: Q704933}
+statements:
+  name: Haus der Kulturen der Welt
+  alias: [House of World Cultures, HKW, Kongresshalle, Congress Hall]
+  shape: point
+  location: {lat: 52.5188, lon: 13.3648}
+  placed_in: Germany > Berlin
+  within: {value: tiergarten, source: "https://en.wikipedia.org/wiki/Haus_der_Kulturen_der_Welt"}
+  construction:
+    - {from: "1984", until: "1987-05-09", source: "https://de.wikipedia.org/wiki/Haus_der_Kulturen_der_Welt", note: "the fallen roof built again and the house renewed"}
+    - {from: "1956", until: "1957", source: "https://de.wikipedia.org/wiki/Haus_der_Kulturen_der_Welt"}
+  maker:
+    - {value: Hugh Stubbins, role: architect, source: "https://en.wikipedia.org/wiki/Haus_der_Kulturen_der_Welt"}
+    - {value: Fred Severud, role: designer, source: "https://de.wikipedia.org/wiki/Kongresshalle_(Berlin-Tiergarten)", note: "engineer of the roof"}
+    - {value: Werner Düttmann, role: architect, source: "https://de.wikipedia.org/wiki/Kongresshalle_(Berlin-Tiergarten)", note: "Stubbins's contact in Berlin"}
+    - {value: Franz Mocken, role: architect, source: "https://de.wikipedia.org/wiki/Kongresshalle_(Berlin-Tiergarten)", note: "Stubbins's contact in Berlin"}
+    - {value: Hans-Peter Störl, role: architect, source: "https://de.wikipedia.org/wiki/Kongresshalle_(Berlin-Tiergarten)", note: "the renewal of the lower floors, 1984-1987"}
+    - {value: Wolf-Rüdiger Borchardt, role: architect, source: "https://de.wikipedia.org/wiki/Kongresshalle_(Berlin-Tiergarten)", note: "the renewal of the lower floors, 1984-1987"}
+  use:
+    - {value: arts centre, from: "1989", source: "https://de.wikipedia.org/wiki/Haus_der_Kulturen_der_Welt", note: "of the arts of the world, first of those outside Europe"}
+    - {value: congress hall, from: "1957", until: "1989", source: "https://en.wikipedia.org/wiki/Haus_der_Kulturen_der_Welt", note: "shut from 1980 to 1987"}
+  stood: {from: "1957", source: "https://en.wikipedia.org/wiki/Haus_der_Kulturen_der_Welt"}
+  closure: {from: "1980-05-21", until: "1987-05-09", source: "https://de.wikipedia.org/wiki/Haus_der_Kulturen_der_Welt", note: "the south side of its outer roof fell, and a journalist was killed"}
+  access: {value: open, source: "https://www.hkw.de/en/the-house/visit/visit", note: "12:00-19:00, closed on Tuesday, during exhibitions; shut from 19 December 2026 to 10 January 2027"}
+  visible: something
+  website: https://www.hkw.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Haus_der_Kulturen_der_Welt
+  picture: "Berlin Kongresshalle BW 3.jpg"
+  outline: {osm: way/1065864180}
+kinds:
+  architecture: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Haus_der_Kulturen_der_Welt"
+  - "https://de.wikipedia.org/wiki/Haus_der_Kulturen_der_Welt"
+  - "https://www.hkw.de/en/the-house/visit/visit"
+  - "https://www.visitberlin.de/en/haus-der-kulturen-der-welt"
+  - "https://de.wikipedia.org/wiki/Kongresshalle_(Berlin-Tiergarten)"
+unmodelled:
+  - fact: "The Kongresshalle was made a protected monument seven months after it was finished in 1957"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  America's gift to West Berlin at the building exhibition of 1957: a hall under a wide curved roof, which Berliners call the Pregnant
+  Oyster. John F. Kennedy spoke here in June 1963. In the pool before it is Henry Moore's bronze Butterfly, his last great work.
+  Magnus Hirschfeld's Institute for Sexual Science was on this ground before the Second World War.

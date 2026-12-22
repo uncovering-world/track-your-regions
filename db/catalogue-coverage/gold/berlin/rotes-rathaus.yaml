@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rotes-rathaus
+ids: {wikidata: Q155210, osm: relation/3074565}
+statements:
+  name: Rotes Rathaus
+  alias: [Red Town Hall, Red City Hall, Berliner Rathaus]
+  shape: point
+  location: {lat: 52.51861, lon: 13.40833}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Rotes_Rathaus"}
+  construction:
+    - {from: "1951", until: "1956", source: "https://de.wikipedia.org/wiki/Rotes_Rathaus", note: "rebuilt after the war; opened again on 30 November 1955"}
+    - {from: "1934~", until: "1938", source: "https://de.wikipedia.org/wiki/Rotes_Rathaus", note: "the inside changed under the Nazis"}
+    - {from: "1861", until: "1869", source: "https://en.wikipedia.org/wiki/Red_Town_Hall", note: "the German article has the last works in 1871"}
+  maker:
+    - {value: Hermann Friedrich Waesemann, role: architect, source: "https://en.wikipedia.org/wiki/Red_Town_Hall"}
+    - {value: Fritz Meinhardt, role: architect, source: "https://de.wikipedia.org/wiki/Rotes_Rathaus", note: "the rebuilding"}
+    - {value: Ludwig Brodwolf, role: artist, source: "https://de.wikipedia.org/wiki/Rotes_Rathaus", note: "the terracotta frieze, 1876-1879"}
+    - {value: Alexander Calandrelli, role: artist, source: "https://de.wikipedia.org/wiki/Rotes_Rathaus", note: "the terracotta frieze"}
+    - {value: Otto Geyer, role: artist, source: "https://de.wikipedia.org/wiki/Rotes_Rathaus", note: "the terracotta frieze"}
+    - {value: Rudolf Schweinitz, role: artist, source: "https://de.wikipedia.org/wiki/Rotes_Rathaus", note: "the terracotta frieze"}
+    - {value: Richard Ermisch, role: architect, source: "https://de.wikipedia.org/wiki/Rotes_Rathaus", note: "the changes of the 1930s"}
+  use:
+    - {value: town hall, from: "1991-10-01", source: "https://en.wikipedia.org/wiki/Red_Town_Hall", note: "of all Berlin; the office of its governing mayor"}
+    - {value: town hall, from: "1955-11-30", until: "1991", source: "https://en.wikipedia.org/wiki/Red_Town_Hall", note: "of East Berlin"}
+    - {value: town hall, from: "1865", until: "1945", source: "https://www.berlin.de/rbmskzl/service/rotes-rathaus/architekturgeschichte/", note: "from the city council's first sitting here, before the house was finished"}
+  stood: {from: "1869", source: "https://en.wikipedia.org/wiki/Red_Town_Hall", note: "in use from 1865, while it was being built"}
+  ruined: {from: "1945", until: "1951", source: "https://de.wikipedia.org/wiki/Rotes_Rathaus", note: "badly damaged by bombs from November 1943 on and in the fighting for the city"}
+  access: {value: open, source: "https://www.berlin.de/rbmskzl/service/rotes-rathaus/", note: "Monday to Friday 9:00-18:00, free, save on holidays and when an event closes the house"}
+  visible: something
+  website: https://www.berlin.de/rbmskzl/service/rotes-rathaus/
+  wikipedia_url: https://en.wikipedia.org/wiki/Red_Town_Hall
+  picture: "Berlin Rotes Rathaus 2.jpg"
+  outline: {osm: relation/4211905}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Red_Town_Hall"
+  - "https://de.wikipedia.org/wiki/Rotes_Rathaus"
+  - "https://www.berlin.de/rbmskzl/service/rotes-rathaus/"
+  - "https://www.berlin.de/rbmskzl/service/rotes-rathaus/architekturgeschichte/"
+unmodelled:
+  - fact: "The Rotes Rathaus has been a protected monument since 1979"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Berlin's town hall, named after its red brick and not after its politics, with a tower 94 m high. A frieze of 36 terracotta panels round
+  the house tells the city's history from the 12th century to 1871. The older town halls stood on the same corner, and a medieval court
+  arcade of theirs until 1871.
+  An air raid destroyed its great hall in November 1943, and its library burnt on 12 May 1945. While the house was a ruin and in the East,
+  West Berlin was governed from the town hall of Schöneberg.

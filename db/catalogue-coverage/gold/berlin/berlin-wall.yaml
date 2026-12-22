@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berlin-wall
+ids: {wikidata: Q5086, osm: relation/6651797}
+statements:
+  name: Berlin Wall
+  alias: [Berliner Mauer, Die Mauer]
+  shape: line
+  location: {lat: 52.50444, lon: 13.44111}
+  placed_in: [Germany > Berlin, Germany > Brandenburg]
+  length_km: 155
+  construction: {from: "1961-08-13", until: "1980~", source: "https://en.wikipedia.org/wiki/Berlin_Wall", note: "barbed wire first, blocks and a second fence behind from June 1962, and the last form, of concrete pieces 3.6 m high, from 1975 to about 1980"}
+  use: {value: border fortification, from: "1961-08-13", until: "1990-07-01", source: "https://de.wikipedia.org/wiki/Berliner_Mauer", note: "opened to all in the night of 9 November 1989; the guard on it and every control ended on 1 July 1990"}
+  stood: {from: "1961-08-13", until: "1994", reason: demolished, source: "https://en.wikipedia.org/wiki/Berlin_Wall", note: "pulled down from 13 June 1990 to 1994, save short pieces, which have files of their own"}
+  access: {value: open, source: judgement, note: "the ground where it ran is streets, parks and the trail; the double row of cobbles and the pieces left are seen at any time"}
+  visible: something
+  website: https://www.stiftung-berliner-mauer.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Berlin_Wall
+  picture: "Berlinermauer.jpg"
+kinds:
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Berlin_Wall"
+  - "https://de.wikipedia.org/wiki/Berliner_Mauer"
+  - "https://en.wikipedia.org/wiki/Berliner_Mauerweg"
+  - "https://www.stiftung-berliner-mauer.de/en/visit/information"
+  - "https://www.visitberlin.de/en/berlin-wall"
+notes: |
+  The line that is gone: 155 km of border round West Berlin, 43 km of it through the middle of the city and 112 km against the Potsdam
+  district of East Germany. At the city's middle it ran in two walls with the death strip between them. What stands is held in the files of
+  the East Side Gallery and the Berlin Wall Memorial; about 200 m more are at the Topography of Terror. The Berlin Wall Trail follows the
+  line.
+  The Berlin Wall Foundation gives at least 140 people killed at it or dead because of its guard; the German article gives 136 to 245 as the
+  span of counts in 2009. The first who died was Ida Siekmann, on 22 August 1961 in Bernauer Straße.
+  Wikidata ends the Wall on 9 November 1989, the night it was opened: the use changed then, and the walls stood on until they were pulled
+  down. Its one point is by the Oberbaum Bridge, at the East Side Gallery, and says nothing of the line.

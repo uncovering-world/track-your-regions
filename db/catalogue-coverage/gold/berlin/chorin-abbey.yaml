@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chorin-abbey
+ids: {wikidata: Q314084}
+statements:
+  name: Chorin Abbey
+  alias: [Kloster Chorin]
+  shape: area
+  location: {lat: 52.8928, lon: 13.8836}
+  placed_in: Germany > Brandenburg > Barnim
+  construction:
+    - {from: "1827", until: "19XX", source: "https://www.kloster-chorin.org/geschichte/", note: "the ruin made safe and partly rebuilt, after works of 1817; no page read ends the works"}
+    - {from: "1273", until: "1300~", source: "https://www.kloster-chorin.org/geschichte/", note: "the church and the wings round the cloister"}
+  maker:
+    - {value: Karl Friedrich Schinkel, role: architect, source: "https://de.wikipedia.org/wiki/Kloster_Chorin", note: "the saving and part rebuilding of the ruin; the monks who built the abbey are not named"}
+    - {value: Peter Joseph Lenné, role: designer, source: "https://de.wikipedia.org/wiki/Kloster_Chorin", note: "the grounds"}
+  use:
+    - {value: museum, from: "2017", source: "https://de.wikipedia.org/wiki/Kloster_Chorin", note: "the exhibition on the monks' life and Schinkel's saving of the ruin"}
+    - {value: concert hall, from: "1964", source: "https://de.wikipedia.org/wiki/Kloster_Chorin", note: "the summer music festival, in the church"}
+    - {value: home for invalid soldiers, from: "17XX", until: "17XX", source: "https://www.kloster-chorin.org/geschichte/", note: "the east wing"}
+    - {value: farm, from: "1542", until: "18XX", source: "https://www.kloster-chorin.org/geschichte/", note: "an estate with stables and a distillery in the abbey's rooms"}
+    - {value: monastery, from: "1273", until: "1542", source: "https://de.wikipedia.org/wiki/Kloster_Chorin", note: "Cistercian"}
+  stood: {from: "1300~", source: "https://www.kloster-chorin.org/geschichte/"}
+  ruined: {source: "https://de.wikipedia.org/wiki/Kloster_Chorin", note: "left to decay after 1542, at a date no page gives: the vault of the church, the south wing and much of the east wing are gone"}
+  not_in_worship: {from: "1542", source: "https://de.wikipedia.org/wiki/Kloster_Chorin"}
+  access: {value: open, source: "https://www.kloster-chorin.org/besucherinformationen/", note: "daily 9:00-18:00 from April to October and 10:00-16:00 from November to March, with a ticket"}
+  visible: something
+  address: "Amt Chorin 11a, 16230 Chorin"
+  website: https://www.kloster-chorin.org/
+  wikipedia_url: https://en.wikipedia.org/wiki/Chorin_Abbey
+  picture: "2009-09-08-chorin-04.jpg"
+  outline: {osm: way/53093748}
+kinds:
+  places-of-worship: {type: monastery}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chorin_Abbey"
+  - "https://de.wikipedia.org/wiki/Kloster_Chorin"
+  - "https://www.kloster-chorin.org/geschichte/"
+  - "https://www.kloster-chorin.org/besucherinformationen/"
+  - "https://www.visitberlin.de/en/kloster-chorin"
+unmodelled:
+  - fact: "Chorin Abbey was founded in 1258 as Mariensee on an island in the Parsteiner See and moved to its present ground on 8 September 1273"
+    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+  - fact: "Chorin Abbey is a protected monument"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A Cistercian abbey of red brick by a lake in the woods of the Schorfheide, some 50 km north-east of Berlin: a roofed church without its
+  vault, one of the first great works of Brick Gothic in Brandenburg, with a tall gabled west front and parts of the cloister.
+  After the monks left in 1542 it was a farm, with pigs in the church until Schinkel asked for them to be driven out in 1817. The rulers of
+  Brandenburg before the Hohenzollern, the Ascanians, were buried here.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: memorial-to-homosexuals-persecuted-under-nazism
+ids: {wikidata: Q568945}
+statements:
+  name: Memorial to Homosexuals Persecuted Under Nazism
+  alias: [Denkmal für die im Nationalsozialismus verfolgten Homosexuellen, Memorial to the Persecuted Homosexuals under National Socialism]
+  shape: point
+  location: {value: {lat: 52.51326, lon: 13.37614}, source: "https://www.openstreetmap.org/way/117220640", note: "inside OpenStreetMap's outline; the articles' point lies 10 m outside it"}
+  placed_in: Germany > Berlin
+  within: {value: tiergarten, source: "https://www.stiftung-denkmal.de/en/memorials/memorial-to-the-persecuted-homosexuals-under-national-socialism/", note: "at the park's edge on Ebertstraße"}
+  construction: {until: "2008-05-27", source: "https://de.wikipedia.org/wiki/Denkmal_für_die_im_Nationalsozialismus_verfolgten_Homosexuellen", note: "to its opening"}
+  maker:
+    - {value: Michael Elmgreen, role: artist, source: "https://www.stiftung-denkmal.de/en/memorials/memorial-to-the-persecuted-homosexuals-under-national-socialism/"}
+    - {value: Ingar Dragset, role: artist, source: "https://www.stiftung-denkmal.de/en/memorials/memorial-to-the-persecuted-homosexuals-under-national-socialism/"}
+  use: {value: memorial, from: "2008-05-27", source: "https://de.wikipedia.org/wiki/Denkmal_für_die_im_Nationalsozialismus_verfolgten_Homosexuellen"}
+  stood: {from: "2008-05-27", source: "https://de.wikipedia.org/wiki/Denkmal_für_die_im_Nationalsozialismus_verfolgten_Homosexuellen", note: "the day it was opened"}
+  access: {value: open, source: "https://www.visitberlin.de/en/denkmal-fur-die-zur-ns-zeit-verfolgten-homosexuellen", note: "at any time"}
+  visible: something
+  commemorates: {value: Q718858, source: "https://www.stiftung-denkmal.de/en/memorials/memorial-to-the-persecuted-homosexuals-under-national-socialism/", note: "the persecution of homosexuals in Nazi Germany"}
+  website: https://www.stiftung-denkmal.de/en/memorials/memorial-to-the-persecuted-homosexuals-under-national-socialism/
+  wikipedia_url: https://en.wikipedia.org/wiki/Memorial_to_Homosexuals_Persecuted_Under_Nazism
+  picture: "Denkmal fuer verfolgte Homosexuelle Berlin2.jpg"
+  outline: {osm: way/117220640}
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://www.stiftung-denkmal.de/en/memorials/memorial-to-the-persecuted-homosexuals-under-national-socialism/"
+  - "https://en.wikipedia.org/wiki/Memorial_to_Homosexuals_Persecuted_Under_Nazism"
+  - "https://de.wikipedia.org/wiki/Denkmal_für_die_im_Nationalsozialismus_verfolgten_Homosexuellen"
+  - "https://www.visitberlin.de/en/denkmal-fur-die-zur-ns-zeit-verfolgten-homosexuellen"
+  - "https://www.openstreetmap.org/way/117220640"
+notes: |
+  A block of concrete 3.6 m high, after the form of those of the Holocaust memorial across the street, with a window through which a short
+  film of a love scene is seen, of two men or two women. The film changes: the one showing now is by Yael Bartana, says the foundation.
+  Parliament decided on the memorial on 12 December 2003. No page read says when the building of it began.

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-for-communication
+ids: {wikidata: Q1271054}
+statements:
+  name: Museum for Communication
+  alias: [Museum für Kommunikation Berlin, Reichspostmuseum]
+  shape: point
+  location: {lat: 52.5097, lon: 13.3869}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: judgement, note: "Leipziger Straße is in the quarter"}
+  construction:
+    - {from: "1992~", until: "1999-08", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "restored, with an extension"}
+    - {from: "1981", until: "1990", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "rebuilt from the outer walls by the GDR; the courtyard came last"}
+    - {from: "1893", until: "1897", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "the wing for the museum beside the General Post Office"}
+  maker:
+    - {value: Ernst Hake, role: architect, source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin"}
+    - {value: Heinrich Techow, role: architect, source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "led the works"}
+    - {value: Franz Ahrens, role: architect, source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "led the works"}
+    - {value: Ernst Wenck, role: artist, source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "the giants with the globe on the roof, made anew in the 1990s"}
+    - {value: Klaus Niebergall, role: architect, source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "the rebuilding of the 1980s"}
+    - {value: Henze & Vahjen, role: architect, source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "the rebuilding of the 1990s"}
+  use:
+    - {value: museum, from: "2000-03-17", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "under its present name"}
+    - {value: museum, from: "1960-04", until: "199X", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "the Post Museum of the GDR, in a part of the ruin"}
+    - {value: museum, from: "1897", until: "1939~", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "the Imperial Post Museum; closed in both world wars"}
+  stood: {from: "1897", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin"}
+  ruined: {from: "1945-04", until: "1990", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "after air raids from 1943 and the fighting for the city only the outer walls were left; a part was in use again from 1960"}
+  access: {value: open, source: "https://www.mfk-berlin.de/besuch/", note: "Tuesday to Friday 9:00-17:00, weekends and holidays 10:00-18:00, closed on Monday; with a ticket"}
+  visible: something
+  address: "Leipziger Straße 16, 10117 Berlin"
+  website: https://www.mfk-berlin.de/
+  wikipedia_url: https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin
+  picture: "Berlin Museum fuer Kommunikation asv2019-07.jpg"
+  outline: {osm: relation/318560}
+kinds:
+  science-and-nature-museums: {}
+  specialty-museums: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin"
+  - "https://www.mfk-berlin.de/besuch/"
+  - "https://www.visitberlin.de/en/museum-fur-kommunikation-berlin-museum-communication"
+unmodelled:
+  - fact: "The Imperial Post Museum was founded in 1872 and was in the General Post Office next door before its own wing was built"
+    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+  - fact: "The building of the Museum for Communication has been a protected monument since 1977"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The oldest postal museum in the world, in the grand building of the Emperor's post, with giants holding a globe on its roof. A robot meets
+  visitors under the glass court, and in the treasury below are the Blue Mauritius, the first telephones and a stamp that went into space.

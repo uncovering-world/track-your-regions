@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jewish-museum-berlin
+ids: {wikidata: Q157003}
+statements:
+  name: Jewish Museum Berlin
+  alias: [Jüdisches Museum Berlin]
+  shape: area
+  location: {lat: 52.50231, lon: 13.39545}
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://en.wikipedia.org/wiki/Jewish_Museum_Berlin"}
+  construction:
+    - {from: "2011", until: "2012", source: "https://en.wikipedia.org/wiki/Jewish_Museum_Berlin", note: "the academy across the street, in a former flower market of the 1960s"}
+    - {until: "2007", source: "https://en.wikipedia.org/wiki/Jewish_Museum_Berlin", note: "the glass roof of the old building's courtyard"}
+    - {from: "1992-11", until: "1999", source: "https://en.wikipedia.org/wiki/Jewish_Museum_Berlin", note: "the zigzag building"}
+    - {from: "1963", until: "1969", source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "the old building, the Kollegienhaus, built again after the war"}
+    - {until: "1735", source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "the Kollegienhaus"}
+  maker:
+    - {value: Daniel Libeskind, role: architect, source: "https://en.wikipedia.org/wiki/Jewish_Museum_Berlin", note: "the zigzag building, the roof of the courtyard and the academy"}
+    - {value: Philipp Gerlach, role: architect, source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "the Kollegienhaus"}
+    - {value: Cornelia Müller, role: designer, source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "the grounds round the new building"}
+    - {value: Jan Wehberg, role: designer, source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "the grounds round the new building"}
+    - {value: Hans Kollhoff, role: designer, source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "the garden behind the Kollegienhaus, 1986-1988"}
+    - {value: Arthur A. Ovaska, role: designer, source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "the garden behind the Kollegienhaus, 1986-1988"}
+  use:
+    - {value: museum, from: "2001-09-09", source: "https://en.wikipedia.org/wiki/Jewish_Museum_Berlin", note: "the opening gala; the public came in on 13 September. Its empty new building had been open to visitors from 1999"}
+    - {value: museum of the city, from: "1969", until: "1993", source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "the Berlin Museum, in the Kollegienhaus; the page gives the end, and the start is that of the rebuilding"}
+    - {value: offices of the church, from: "1913", until: "", source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "the Protestant consistory"}
+    - {value: court of justice, from: "1735", until: "1913", source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "Prussia's Kammergericht"}
+  stood: {from: "1735", source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "the Kollegienhaus, through whose door the museum is entered; the new building from 1999"}
+  ruined: {from: "194X", until: "1963", source: "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin", note: "the Kollegienhaus, bombed to its outer walls"}
+  access: {value: open, source: "https://www.jmberlin.de/en/planning-your-visit", note: "Tuesday to Sunday 10:00-18:00; the main exhibition is free"}
+  visible: something
+  address: "Lindenstraße 9-14, 10969 Berlin"
+  website: https://www.jmberlin.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Jewish_Museum_Berlin
+  picture: "Berlin Jüdisches Museum und der Libeskind-Bau (cropped).jpg"
+  outline: {osm: way/302942554}
+kinds:
+  history-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jewish_Museum_Berlin"
+  - "https://de.wikipedia.org/wiki/Jüdisches_Museum_Berlin"
+  - "https://www.jmberlin.de/en/planning-your-visit"
+  - "https://www.visitberlin.de/en/judisches-museum-jewish-museum-berlin"
+unmodelled:
+  - fact: "Berlin's first Jewish museum opened on Oranienburger Straße on 24 January 1933 and was shut by the Gestapo on 10 November 1938"
+    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+  - fact: "The garden behind the Kollegienhaus of the Jewish Museum is a protected garden monument"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A museum of Jewish life in Germany, in a baroque courthouse and Libeskind's building of 1999 clad in zinc, which are joined only
+  underground. Empty shafts run through the new building's whole height, and a garden of slanting pillars, the Garden of Exile, stands
+  beside it. The exhibition of now is of 23 August 2020. ANOHA, the museum for children in the academy, opened in 2021.
+  The museum of 1933 stood beside the New Synagogue and is another institution. No page read gives the day when the Kollegienhaus was
+  bombed.

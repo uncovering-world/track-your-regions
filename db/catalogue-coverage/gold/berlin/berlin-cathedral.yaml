@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berlin-cathedral
+ids: {wikidata: Q154563, osm: relation/2167988}
+statements:
+  name: Berlin Cathedral
+  alias: [Berliner Dom, Evangelical Supreme Parish and Collegiate Church]
+  shape: point
+  location: {lat: 52.51917, lon: 13.40111}
+  placed_in: Germany > Berlin
+  within: {value: museum-island, source: "https://en.wikipedia.org/wiki/Berlin_Cathedral", note: "beside the Lustgarten"}
+  construction:
+    - {from: "1975", until: "1993-06-06", source: "https://www.berlinerdom.de/en/visiting/about-the-cathedral/gdr-period-and-reconstruction/", note: "rebuilt with a lower dome and without the memorial church on the north side"}
+    - {from: "1894-06-17", until: "1905-02-27", source: "https://de.wikipedia.org/wiki/Berliner_Dom", note: "from the first stone to the opening"}
+    - {from: "1816", until: "1821", source: "https://de.wikipedia.org/wiki/Berliner_Dom", note: "the church of 1750 changed to Schinkel's plans, inside in 1816-1817 and outside in 1820-1821"}
+    - {from: "1747", until: "1750-09-06", source: "https://en.wikipedia.org/wiki/Berlin_Cathedral", note: "the baroque church that stood here before, to its opening"}
+  maker:
+    - {value: Julius Raschdorff, role: architect, source: "https://en.wikipedia.org/wiki/Berlin_Cathedral"}
+    - {value: Otto Raschdorff, role: architect, source: "https://en.wikipedia.org/wiki/Berlin_Cathedral", note: "his son"}
+    - {value: Wilhelm Sauer, role: builder, source: "https://de.wikipedia.org/wiki/Berliner_Dom", note: "the organ of 1905"}
+    - {value: Friedrich August Stüler, role: designer, source: "https://de.wikipedia.org/wiki/Berliner_Dom", note: "the main altar, 1850, from the church before"}
+    - {value: Anton von Werner, role: artist, source: "https://www.berlinerdom.de/en/visiting/about-the-cathedral/the-cathedral-since-1993/", note: "the designs of the altar windows and the mosaics, made again by 1999 and 2002"}
+    - {value: Andreas Schlüter, role: artist, source: "https://www.visitberlin.de/en/berlin-cathedral", note: "the coffins of Frederick I and Sophie Charlotte"}
+    - {value: Johann Boumann, role: architect, source: "https://en.wikipedia.org/wiki/Berlin_Cathedral", note: "the elder; the church of 1750"}
+    - {value: Karl Friedrich Schinkel, role: architect, source: "https://www.berlinerdom.de/en/visiting/about-the-cathedral/construction-history-up-to-1905/", note: "the rebuilding of the church of 1750 in the early 19th century"}
+    - {value: Georg Wenzeslaus von Knobelsdorff, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Dom", note: "the church of 1750, with Boumann"}
+    - {value: Heinrich Müller-Breslau, role: designer, source: "https://de.wikipedia.org/wiki/Berliner_Dom", note: "the steel structure of the dome"}
+  use:
+    - {value: church, from: "1750-09-06", source: "https://en.wikipedia.org/wiki/Berlin_Cathedral", note: "the court's and a parish's; Protestant"}
+    - {value: faculty of theology, from: "1945", until: "1975", source: "https://de.wikipedia.org/wiki/Berliner_Dom", note: "of the Humboldt University"}
+    - {value: burial place, from: "1750", source: "https://de.wikipedia.org/wiki/Berliner_Dom", note: "of the house of Hohenzollern; open to visitors since 20 November 1999"}
+  stood:
+    - {from: "1905", source: "https://en.wikipedia.org/wiki/Berlin_Cathedral"}
+    - {from: "1750", until: "1893", reason: demolished, source: "https://en.wikipedia.org/wiki/Berlin_Cathedral", note: "the church by Boumann, pulled down for the new one"}
+  ruined: {from: "1944-05-24", until: "1975", source: "https://www.berlinerdom.de/en/visiting/about-the-cathedral/gdr-period-and-reconstruction/", note: "a bomb burnt out the dome; the crypt served for worship, and a makeshift roof was closed in 1953"}
+  access: {value: open, source: "https://www.berlinerdom.de/en/visiting/service/visitors-service/", note: "Monday to Saturday 9:00-18:00, Sunday 12:00-18:00, with a ticket; last way in at 17:00"}
+  visible: something
+  address: "Am Lustgarten, 10178 Berlin"
+  website: https://www.berlinerdom.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Berlin_Cathedral
+  picture: "Berliner Dom von Humboldt-Box.jpg"
+  outline: {osm: way/313670734}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Berlin_Cathedral"
+  - "https://de.wikipedia.org/wiki/Berliner_Dom"
+  - "https://www.berlinerdom.de/en/visiting/service/visitors-service/"
+  - "https://www.berlinerdom.de/en/visiting/about-the-cathedral/construction-history-up-to-1905/"
+  - "https://www.berlinerdom.de/en/visiting/about-the-cathedral/gdr-period-and-reconstruction/"
+  - "https://www.berlinerdom.de/en/visiting/about-the-cathedral/the-cathedral-since-1993/"
+  - "https://www.berlinerdom.de/en/visiting/about-the-cathedral/the-hohenzollern-crypt/"
+  - "https://www.visitberlin.de/en/berlin-cathedral"
+unmodelled:
+  - fact: "The cathedral's chapter was founded in 1465, and it had a chapel in the palace and a church south of it before it came to this ground in 1750"
+    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+  - fact: "The memorial church on the north side of Berlin Cathedral was blown up on 30 October 1975 and not rebuilt"
+    missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
+  - fact: "The crypt of Berlin Cathedral was closed for six years, until 1 March 2026, while the church was open"
+    missing: "a closure of a part of a place: closure and access speak of the whole"
+  - fact: "Berlin Cathedral is a protected monument on Berlin's list, number 09030066"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The great domed church of the Hohenzollern kings and emperors beside the Lustgarten. It is called a cathedral, and has never been the seat
+  of a bishop, so its type is church. It is 90 m long and 98 m high now; before the war it was 114 m long and about as high.
+  The crypt holds 91 burials from the late 16th to the early 20th century, among them the Great Elector and Frederick I. It was closed for
+  six years and opened again on 1 March 2026; the tourist office's page still has it closed. The climb to the walk round the dome is
+  berlin-cathedral-dome-walk.

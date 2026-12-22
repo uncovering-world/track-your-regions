@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teufelsberg
+ids: {wikidata: Q564884}
+statements:
+  name: Teufelsberg
+  alias: ["Devil's Mountain", Field Station Berlin]
+  shape: area
+  location: {lat: 52.49769, lon: 13.24289}
+  placed_in: Germany > Berlin
+  within: {value: grunewald, source: "https://en.wikipedia.org/wiki/Teufelsberg"}
+  construction:
+    - {from: "1963-10", until: "1987~", source: "https://de.wikipedia.org/wiki/Field_Station_Berlin", note: "the listening station on top, in stages"}
+    - {from: "1950", until: "1972", source: "https://en.wikipedia.org/wiki/Teufelsberg", note: "the hill, heaped up of the rubble of the bombed city"}
+  use:
+    - {value: open-air gallery, from: "2016", source: "https://de.wikipedia.org/wiki/Field_Station_Berlin", note: "street art in the empty station, open to visitors"}
+    - {value: radar station, from: "1991", until: "1999", source: "https://de.wikipedia.org/wiki/Teufelsberg", note: "for civil flights"}
+    - {value: listening station, from: "1961-07", until: "1991-12-02", source: "https://de.wikipedia.org/wiki/Field_Station_Berlin", note: "American and British, at first in vans"}
+    - {value: ski jump, from: "1955-02", until: "1969", source: "https://en.wikipedia.org/wiki/Teufelsberg", note: "two of them, on the slope"}
+  stood: {from: "1972", source: "https://en.wikipedia.org/wiki/Teufelsberg", note: "the hill, when the tipping ended"}
+  access: {value: open, source: "https://www.teufelsberg-berlin.de/besuch/oeffnungszeiten-preise/", note: "the hill freely; the station with a ticket, 11:00-17:00 in winter and to about sunset in summer, closed on Monday and Tuesday in January and February"}
+  visible: something
+  website: https://www.teufelsberg-berlin.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Teufelsberg
+  picture: "Teufelsberg ehem Radaranlage.jpg"
+kinds:
+  viewpoints: {}
+  public-art: {type: street-art}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Teufelsberg"
+  - "https://de.wikipedia.org/wiki/Teufelsberg"
+  - "https://de.wikipedia.org/wiki/Field_Station_Berlin"
+  - "https://www.teufelsberg-berlin.de/besuch/oeffnungszeiten-preise/"
+  - "https://www.visitberlin.de/en/teufelsberg"
+unmodelled:
+  - fact: "Teufelsberg has been a protected monument as a whole since 30 October 2018"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A hill of war rubble, 120 m above the sea, tipped over the shell of a Nazi military college that would not be blown up. On top are the
+  torn white domes from which the Americans and the British listened to the East. The climb gives a wide view over the forest and the city.
+  The hill is a public wood; the 4.7 hectares of the station are private and fenced. The buildings of the station are left to decay, and
+  this file does not call the hill a ruin.

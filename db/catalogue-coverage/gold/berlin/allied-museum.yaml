@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: allied-museum
+ids: {wikidata: Q316329}
+statements:
+  name: Allied Museum
+  alias: [AlliiertenMuseum]
+  shape: point
+  location: {lat: 52.45583, lon: 13.2725}
+  placed_in: Germany > Berlin
+  construction: {until: "1953", source: "https://en.wikipedia.org/wiki/Allied_Museum", note: "the Outpost cinema, the older of its houses with a date"}
+  use:
+    - {value: museum, from: "1998", source: "https://en.wikipedia.org/wiki/Allied_Museum", note: "opened fifty years after the airlift"}
+    - {value: cinema, from: "1953", source: "https://en.wikipedia.org/wiki/Allied_Museum", note: "the Outpost, of the American garrison; the other house was its library"}
+  stood: {from: "1953", source: "https://en.wikipedia.org/wiki/Allied_Museum"}
+  access: {value: open, source: "https://www.alliiertenmuseum.de/en/", note: "Tuesday to Sunday 10:00-18:00; free"}
+  visible: something
+  address: "Clayallee 135, 14195 Berlin"
+  website: https://www.alliiertenmuseum.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Allied_Museum
+  picture: "Berlin Clayallee AlliiertenMuseum UAV 04-2017.jpg"
+  outline: {osm: way/83811523}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Allied_Museum"
+  - "https://de.wikipedia.org/wiki/AlliiertenMuseum"
+  - "https://www.alliiertenmuseum.de/en/"
+  - "https://www.visitberlin.de/en/allied-museum"
+unmodelled:
+  - fact: "The former cinema Outpost, in which the Allied Museum is, is a protected monument"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The museum of the American, British and French forces in Berlin from 1945 to 1994, in two buildings of the American garrison in the
+  quarter of Dahlem. In the open stand the last guardhouse of Checkpoint Charlie, a carriage of a French military train and an aeroplane of
+  the airlift; inside is a piece of the spy tunnel of the 1950s. A move to Tempelhof airport has been planned since 2015, and the museum was
+  still on Clayallee in December 2026.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sony-center
+ids: {wikidata: Q641108}
+statements:
+  name: The Center Potsdamer Platz
+  alias: [Sony Center, Center am Potsdamer Platz]
+  shape: area
+  location: {lat: 52.51, lon: 13.37361}
+  placed_in: Germany > Berlin
+  within: {value: potsdamer-platz, source: "https://en.wikipedia.org/wiki/The_Center_Potsdamer_Platz"}
+  construction: {from: "1995", until: "2000", source: "https://en.wikipedia.org/wiki/The_Center_Potsdamer_Platz", note: "its infobox ends it in 1998 and its text in 2000"}
+  maker:
+    - {value: Helmut Jahn, role: architect, source: "https://en.wikipedia.org/wiki/The_Center_Potsdamer_Platz"}
+    - {value: Peter Walker, role: designer, source: "https://en.wikipedia.org/wiki/The_Center_Potsdamer_Platz", note: "the open ground"}
+    - {value: Werner Sobek, role: designer, source: "https://de.wikipedia.org/wiki/Center_am_Potsdamer_Platz", note: "the slanting glass front"}
+    - {value: Waagner-Biro, role: builder, source: "https://en.wikipedia.org/wiki/The_Center_Potsdamer_Platz", note: "the roof of the court"}
+    - {value: Hochtief, role: builder, source: "https://en.wikipedia.org/wiki/The_Center_Potsdamer_Platz", note: "the main contractor"}
+  use:
+    - {value: offices, from: "2000", source: "https://en.wikipedia.org/wiki/The_Center_Potsdamer_Platz", note: "with flats and restaurants, round a roofed court"}
+    - {value: cinema, from: "2000", until: "2019-12-31", source: "https://de.wikipedia.org/wiki/Center_am_Potsdamer_Platz", note: "two cinemas, one of them an IMAX"}
+  stood: {from: "2000-06-14", source: "https://en.wikipedia.org/wiki/The_Center_Potsdamer_Platz", note: "its opening"}
+  access: {value: open, source: "https://www.visitberlin.de/en/potsdamer-platz", note: "the court under the roof, which has an ice rink this winter; no page read gives hours"}
+  visible: something
+  website: https://www.das-center-am-potsdamer-platz.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/The_Center_Potsdamer_Platz
+  picture: "SonyCenterAtNight.jpg"
+  outline: {osm: way/183272253}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Center_Potsdamer_Platz"
+  - "https://de.wikipedia.org/wiki/Center_am_Potsdamer_Platz"
+  - "https://www.visitberlin.de/en/potsdamer-platz"
+unmodelled:
+  - fact: "The Kaisersaal and the breakfast room of the Hotel Esplanade, which stood on Potsdamer Platz before the war, are set into the Sony Center: the hall was moved 76 m and the room taken apart into some 500 pieces and put together again"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  Eight buildings of glass and steel round an open court with a tent-like roof of glass and cloth. It has not been called Sony Center since
+  March 2023. The IMAX cinema is a food hall now, and the film museum has left: museum-for-film-and-television. Nazi Germany's People's
+  Court had been on this ground, and later the death strip of the Wall. The German article counts seven buildings, the English one eight.

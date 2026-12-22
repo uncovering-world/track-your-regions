@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: topography-of-terror
+ids: {wikidata: Q819081}
+statements:
+  name: Topography of Terror
+  alias: [Topographie des Terrors]
+  shape: area
+  location: {lat: 52.50694, lon: 13.38278}
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://de.wikipedia.org/wiki/Topographie_des_Terrors"}
+  construction: {from: "2007-11-02", until: "2010-05-06", source: "https://de.wikipedia.org/wiki/Topographie_des_Terrors", note: "the documentation centre"}
+  maker:
+    - {value: Ursula Wilms, role: architect, source: "https://en.wikipedia.org/wiki/Topography_of_Terror", note: "of the office Heinle, Wischer und Partner"}
+    - {value: Heinz W. Hallmann, role: designer, source: "https://en.wikipedia.org/wiki/Topography_of_Terror", note: "the grounds"}
+  use:
+    - {value: museum, from: "1987", source: "https://en.wikipedia.org/wiki/Topography_of_Terror", note: "an exhibition in the open and in a hall, and in the new building since 7 May 2010"}
+    - {value: dump and driving ground, from: "196X~", until: "197X~", source: "https://www.topographie.de/en/the-hoistoric-site/history-after-1945"}
+    - {value: headquarters of the Gestapo and the SS, from: "1933", until: "1945", source: "https://en.wikipedia.org/wiki/Topography_of_Terror", note: "with the Gestapo's own prison in the cellar; the Security Service from 1934 and the Reich Security Main Office from 1939"}
+  stood: {from: "1987", source: "https://en.wikipedia.org/wiki/Topography_of_Terror", note: "the memorial ground; the documentation centre from 2010. The buildings of the Gestapo and the SS were bombed in early 1945 and their ruins cleared by the mid-1950s"}
+  access: {value: open, source: "https://www.topographie.de/en/your-visit/directions-opening-hours", note: "daily 10:00-20:00, the outer grounds until dusk; free"}
+  visible: something
+  website: https://www.topographie.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Topography_of_Terror
+  picture: "Topographie des Terrors Neubau.jpg"
+  outline: {osm: way/24368681}
+kinds:
+  history-museums: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Topography_of_Terror"
+  - "https://de.wikipedia.org/wiki/Topographie_des_Terrors"
+  - "https://www.topographie.de/en/your-visit/directions-opening-hours"
+  - "https://www.topographie.de/en/the-hoistoric-site/history-after-1945"
+  - "https://www.visitberlin.de/en/topography-terror"
+unmodelled:
+  - fact: "The stretch of the Berlin Wall at the Topography of Terror has been a protected monument since 1990"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The ground from which the persecution and murder in Germany and the countries it occupied were directed, between Niederkirchnerstraße,
+  then Prinz-Albrecht-Straße, and Wilhelmstraße. Of the buildings there remain cellar walls along the street, where an exhibition runs in a
+  trench, and the floor of the prison cells, covered with sand and gravel. The Gestapo questioned and tortured its prisoners here.
+  Some 200 m of the Berlin Wall stand along the northern side. The English article has 80 m; the museum and the German one 200. A building
+  by Peter Zumthor was begun after a competition of 1993, never finished and pulled down in 2004.

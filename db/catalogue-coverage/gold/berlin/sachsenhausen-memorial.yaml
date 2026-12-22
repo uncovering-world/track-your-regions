@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sachsenhausen-memorial
+ids: {wikidata: [Q154498, Q60322749]}
+statements:
+  name: Sachsenhausen Memorial and Museum
+  alias: [Sachsenhausen concentration camp, KZ Sachsenhausen, Gedenkstätte und Museum Sachsenhausen]
+  shape: area
+  location: {lat: 52.7662, lon: 13.2624}
+  placed_in: Germany > Brandenburg > Oberhavel
+  construction:
+    - {from: "1956", until: "1961-04", source: "https://de.wikipedia.org/wiki/Gedenkstätte_und_Museum_Sachsenhausen", note: "the East German memorial with its obelisk, for which buildings of the camp were taken away"}
+    - {from: "1936-07", until: "1937", source: "https://en.wikipedia.org/wiki/Sachsenhausen_concentration_camp", note: "the camp, which its first prisoners had to build; made larger in 1938"}
+  maker:
+    - {value: Bernhard Kuiper, role: architect, source: "https://en.wikipedia.org/wiki/Sachsenhausen_concentration_camp", note: "the camp's ground plan, for the SS"}
+    - {value: Ludwig Deiters, role: architect, source: "https://de.wikipedia.org/wiki/Gedenkstätte_und_Museum_Sachsenhausen", note: "the memorial of 1961"}
+    - {value: Horst Kutzat, role: architect, source: "https://de.wikipedia.org/wiki/Gedenkstätte_und_Museum_Sachsenhausen", note: "the memorial of 1961"}
+    - {value: Kurt Tausendschön, role: architect, source: "https://de.wikipedia.org/wiki/Gedenkstätte_und_Museum_Sachsenhausen", note: "the memorial of 1961"}
+    - {value: Reinhold Lingner, role: designer, source: "https://de.wikipedia.org/wiki/Gedenkstätte_und_Museum_Sachsenhausen", note: "the grounds of the memorial of 1961"}
+    - {value: Hubert Matthes, role: designer, source: "https://de.wikipedia.org/wiki/Gedenkstätte_und_Museum_Sachsenhausen", note: "the planting"}
+    - {value: Hugo Namslauer, role: designer, source: "https://de.wikipedia.org/wiki/Gedenkstätte_und_Museum_Sachsenhausen", note: "the planting"}
+    - {value: René Graetz, role: artist, source: "https://de.wikipedia.org/wiki/Gedenkstätte_und_Museum_Sachsenhausen", note: "the sculpture Liberation"}
+  use:
+    - {value: memorial and museum, from: "1961-04-23", source: "https://www.sachsenhausen-sbg.de/en/history/1961-1990-sachsenhausen-national-memorial/", note: "East Germany's national memorial, and since 1993 of the Brandenburg Memorials Foundation"}
+    - {value: barracks, from: "1950", until: "1956", source: "https://www.sachsenhausen-sbg.de/en/history/1961-1990-sachsenhausen-national-memorial/", note: "of East Germany's armed police and then its army, which kept other parts of the camp until 1990"}
+    - {value: Soviet special camp, from: "1945-08", until: "1950", source: "https://en.wikipedia.org/wiki/Sachsenhausen_concentration_camp"}
+    - {value: concentration camp, from: "1936-07", until: "1945-04-22", source: "https://www.sachsenhausen-sbg.de/en/history/1936-1945-sachsenhausen-concentration-camp/"}
+  stood: {from: "1936", source: "https://www.sachsenhausen-sbg.de/en/history/1936-1945-sachsenhausen-concentration-camp/", note: "some of its buildings; others were taken down, and Station Z was blown up in 1952-1953"}
+  access: {value: open, source: "https://www.sachsenhausen-sbg.de/en/visit/opening-times-prices-and-travel-information/", note: "daily from 8:30, to 18:00 from 31 March to 26 October and to 16:30 in winter; free"}
+  visible: something
+  website: https://www.sachsenhausen-sbg.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Sachsenhausen_concentration_camp
+  picture: "Sachsenhausen 2 - Flickr - GregTheBusker.jpg"
+  outline: {osm: way/34957261}
+kinds:
+  historical-sites: {}
+  history-museums: {}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://www.sachsenhausen-sbg.de/en/history/1936-1945-sachsenhausen-concentration-camp/"
+  - "https://www.sachsenhausen-sbg.de/en/history/1945-1950-soviet-special-camp/"
+  - "https://www.sachsenhausen-sbg.de/en/history/1961-1990-sachsenhausen-national-memorial/"
+  - "https://www.sachsenhausen-sbg.de/en/history/since-1993-sachsenhausen-memorial-and-museum/"
+  - "https://www.sachsenhausen-sbg.de/en/visit/opening-times-prices-and-travel-information/"
+  - "https://en.wikipedia.org/wiki/Sachsenhausen_concentration_camp"
+  - "https://de.wikipedia.org/wiki/Gedenkstätte_und_Museum_Sachsenhausen"
+  - "https://www.visitberlin.de/en/gedenkstatte-sachsenhausen"
+notes: |
+  The concentration camp that the SS set up in Oranienburg, north of Berlin, in the summer of 1936. By the memorial's own pages more than
+  200,000 people were held here from 1936 to 1945: political opponents, Jews, Sinti and Roma, men persecuted as homosexuals, prisoners of
+  war and people carried off from the occupied countries. Tens of thousands died of hunger, disease, forced labour, medical experiments and
+  ill-treatment or were murdered. In the autumn of 1941 the SS shot at least 10,000 Soviet prisoners of war here. More than 30,000 prisoners
+  were driven out on the death march from 21 April 1945; Soviet and Polish soldiers freed about 3,000 who had been left, on 22 April. The
+  Soviet secret police held 60,000 people in the special camp of 1945 to 1950, and 12,000 of them died of hunger and disease. Arsonists
+  burnt the Jewish barracks 38 on 26 September 1992. Q154498 is the camp and Q60322749 the memorial on its ground: one place. The German
+  article opens the memorial on 22 April 1961, the memorial's page on 23 April.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: computerspielemuseum
+ids: {wikidata: Q825232}
+statements:
+  name: Computerspielemuseum
+  alias: [Computer Games Museum, Computerspielemuseum Berlin]
+  shape: point
+  location: {lat: 52.5175, lon: 13.4419}
+  placed_in: Germany > Berlin
+  within:
+    - {value: karl-marx-allee, source: "https://en.wikipedia.org/wiki/Computerspielemuseum"}
+    - {value: friedrichshain, source: "https://www.openstreetmap.org/relation/55763", note: "by its point, inside OpenStreetMap's outline"}
+  construction: {until: "1953", source: "https://www.computerspielemuseum.de/Museum/14-Geschichte-des-Standortes.htm", note: "the house, to the opening of the café in it"}
+  maker: {value: Kurt Leucht, role: architect, source: "https://www.computerspielemuseum.de/Museum/14-Geschichte-des-Standortes.htm", note: "the house, built in the 1950s"}
+  use:
+    - {value: museum, from: "2011-01-21", source: "https://de.wikipedia.org/wiki/Computerspielemuseum_Berlin"}
+    - {value: café, from: "1953-05-01", until: "199X", source: "https://www.computerspielemuseum.de/Museum/14-Geschichte-des-Standortes.htm", note: "the Café Warschau, one of the best known in the GDR; it shut for want of guests after 1989"}
+  stood: {from: "1953", source: "https://www.computerspielemuseum.de/Museum/14-Geschichte-des-Standortes.htm", note: "the opening of the café in it"}
+  access: {value: open, source: "https://www.computerspielemuseum.de/Museum/14-Geschichte-des-Standortes.htm", note: "daily 10:00-20:00, with a ticket"}
+  visible: something
+  address: "Karl-Marx-Allee 93a, 10243 Berlin"
+  website: https://www.computerspielemuseum.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Computerspielemuseum
+  picture: "Ausstellung Computerspielemuseum 2.JPG"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Computerspielemuseum"
+  - "https://de.wikipedia.org/wiki/Computerspielemuseum_Berlin"
+  - "https://www.computerspielemuseum.de/Museum/14-Geschichte-des-Standortes.htm"
+  - "https://www.visitberlin.de/en/computerspielemuseum-computer-games-museum"
+  - "https://www.openstreetmap.org/relation/55763"
+unmodelled:
+  - fact: "The Computerspielemuseum was founded in 1997 and had its exhibition elsewhere in Berlin until 2000"
+    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+notes: |
+  The world's first museum of computer games, with consoles from the Magnavox Odyssey of 1972 on, an arcade of the 1980s to play in, and the
+  PainStation, which hurts the loser. It is in a former Polish café on the show street of East Berlin.

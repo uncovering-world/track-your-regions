@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: olympiastadion
+ids: {wikidata: Q151374}
+statements:
+  name: Olympiastadion Berlin
+  alias: [Olympic Stadium, Berlin Olympic Stadium]
+  shape: area
+  location: {lat: 52.51472, lon: 13.23944}
+  placed_in: Germany > Berlin
+  construction:
+    - {from: "2000", until: "2004-07-31", source: "https://de.wikipedia.org/wiki/Olympiastadion_Berlin", note: "rebuilt inside and roofed for the World Cup of 2006, while matches went on"}
+    - {from: "1974", until: "1974", source: "https://de.wikipedia.org/wiki/Olympiastadion_Berlin", note: "partly roofed for the World Cup of that year"}
+    - {from: "1934", until: "1936-08-01", source: "https://en.wikipedia.org/wiki/Olympiastadion_(Berlin)", note: "to the opening of the Games"}
+  maker:
+    - {value: Werner March, role: architect, source: "https://en.wikipedia.org/wiki/Olympiastadion_(Berlin)"}
+    - {value: "Gerkan, Marg and Partners", role: architect, source: "https://de.wikipedia.org/wiki/Olympiastadion_Berlin", note: "the rebuilding of 2000-2004"}
+    - {value: Friedrich Wilhelm Krahe, role: architect, source: "https://en.wikipedia.org/wiki/Olympiastadion_(Berlin)", note: "the works of 1974"}
+  use: {value: stadium, from: "1936-08-01", source: "https://en.wikipedia.org/wiki/Olympiastadion_(Berlin)", note: "Hertha BSC's home from 1963 to 1986 and since 1988, and the German cup final's every year since 1985"}
+  stood: {from: "1936", source: "https://en.wikipedia.org/wiki/Olympiastadion_(Berlin)"}
+  access: {value: open, source: "https://olympiastadion.berlin/en/opening-hours/", note: "10:00 or 11:00 to 16:00 in winter with a ticket, last way in half an hour before; closed on days of matches, concerts and some others"}
+  visible: something
+  address: "Olympischer Platz 3, 14053 Berlin"
+  website: https://olympiastadion.berlin/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Olympiastadion_(Berlin)
+  picture: "Berliner Olympiastadion, Gesamtansicht 2013.jpg"
+  outline: {osm: way/38862723}
+kinds:
+  sports-venues: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Olympiastadion_(Berlin)"
+  - "https://de.wikipedia.org/wiki/Olympiastadion_Berlin"
+  - "https://olympiastadion.berlin/en/opening-hours/"
+  - "https://olympiastadion.berlin/en/visit/"
+  - "https://www.visitberlin.de/en/olympic-stadium-berlin"
+unmodelled:
+  - fact: "The German Stadium by Otto March, opened on 8 June 1913 for the Games of 1916, stood on this ground before the Olympiastadion"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  The stadium of the Olympic Games of 1936, built on Hitler's order as a show of the Nazi state for 100,000 people. Its lower half is sunk
+  in the ground, and a gap in the west end opens to the Maifeld, the field for rallies, and the bell tower, which was blown up in 1947 and
+  built again by 1962; the tower is a visit of its own. It took the place of the German Stadium of 1913 by Otto March, Werner March's
+  father. The English infobox names Albert Speer beside March; the German article has March alone, and so has this file. It holds about
+  74,000.

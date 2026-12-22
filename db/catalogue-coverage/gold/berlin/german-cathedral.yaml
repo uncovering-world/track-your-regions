@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: german-cathedral
+ids: {wikidata: Q315644}
+statements:
+  name: German Cathedral
+  alias: [Deutscher Dom, Neue Kirche, New Church]
+  shape: point
+  location: {lat: 52.51276, lon: 13.39251}
+  placed_in: Germany > Berlin
+  within:
+    - {value: gendarmenmarkt, source: "https://de.wikipedia.org/wiki/Deutscher_Dom"}
+    - {value: mitte, source: "https://de.wikipedia.org/wiki/Deutscher_Dom"}
+  construction:
+    - {from: "1983", until: "1996-10-02", source: "https://de.wikipedia.org/wiki/Deutscher_Dom", note: "rebuilt after the war, as it was outside and modern inside"}
+    - {from: "1881", until: "1882-12-17", source: "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin", note: "the prayer hall pulled down and built anew"}
+    - {from: "1780", until: "1785", source: "https://de.wikipedia.org/wiki/Deutscher_Dom", note: "the tower with the dome, which fell on 28 July 1781 while it was being built"}
+    - {from: "1701", until: "1708-04-09", source: "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin", note: "the church"}
+  maker:
+    - {value: Martin Grünberg, role: architect, source: "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin", note: "the church"}
+    - {value: Giovanni Simonetti, role: builder, source: "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin", note: "the church"}
+    - {value: Carl von Gontard, role: architect, source: "https://de.wikipedia.org/wiki/Deutscher_Dom", note: "the tower, until it fell"}
+    - {value: Georg Christian Unger, role: architect, source: "https://de.wikipedia.org/wiki/Deutscher_Dom", note: "the tower, from 1781"}
+    - {value: Hermann von der Hude, role: architect, source: "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin", note: "the hall of 1882"}
+    - {value: Julius Hennicke, role: architect, source: "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin", note: "the hall of 1882"}
+    - {value: Johann Wilhelm Schwedler, role: designer, source: "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin", note: "the design of the hall of 1882"}
+    - {value: Otto Lessing, role: artist, source: "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin", note: "six statues on the roof of the hall of 1882"}
+    - {value: Constantin Philipp Sartori, role: artist, source: "https://de.wikipedia.org/wiki/Deutscher_Dom", note: "the reliefs and figures of the tower"}
+    - {value: Bernhard Rode, role: designer, source: "https://de.wikipedia.org/wiki/Deutscher_Dom", note: "the drawings for them"}
+  use:
+    - {value: museum, from: "1996-10-02", source: "https://de.wikipedia.org/wiki/Deutscher_Dom", note: "the Bundestag's exhibition on German parliaments, in its present form since 2002"}
+    - {value: archive, from: "1882~", until: "1943-11-23", source: "https://de.wikipedia.org/wiki/Deutscher_Dom", note: "the society for the history of Berlin, in the tower, with its library"}
+    - {value: church, from: "1708-04-09", until: "1943-11-23", source: "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin", note: "of the German-speaking Calvinists and Lutherans"}
+  stood: {from: "1708", source: "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin", note: "the church; the tower from 1785"}
+  ruined: {from: "1943-11-23", until: "1983", source: "https://de.wikipedia.org/wiki/Deutscher_Dom", note: "badly burnt in an air raid, and burnt to its outer walls on 29 and 30 January 1945"}
+  not_in_worship: {from: "1943-11-23", source: "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin", note: "burnt in the war and deconsecrated when it was rebuilt as a museum"}
+  access: {value: open, source: "https://www.bundestag.de/en/visittheBundestag/dome/histaust", note: "the exhibition, with short tours every half hour between 11:00 and 17:00; the page is not dated"}
+  visible: something
+  address: "Gendarmenmarkt 1, 10117 Berlin"
+  website: https://www.bundestag.de/en/visittheBundestag/dome/histaust
+  wikipedia_url: https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin
+  picture: "Berlin, Mitte, Gendarmenmarkt, Deutscher Dom 02.jpg"
+  outline: {osm: way/43347270}
+kinds:
+  architecture: {}
+  places-of-worship: {type: church}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Neue_Kirche,_Berlin"
+  - "https://de.wikipedia.org/wiki/Deutscher_Dom"
+  - "https://www.bundestag.de/en/visittheBundestag/dome/histaust"
+  - "https://www.visitberlin.de/en/deutscher-dom"
+unmodelled:
+  - fact: "The German Cathedral is a protected monument"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The twin of the French Cathedral on the Gendarmenmarkt: a church of 1708, with a domed tower added for the look of the square. "Dom" is
+  the French word dôme, a dome; it was never a cathedral, and it has been no church since the war. The dead of the March revolution of 1848
+  were laid out on its steps. The English article ends the rebuilding in 1988 in its first lines and in 1996 in its text; the German one has
+  1996, and the dome burnt again during the work on 26 October 1994.

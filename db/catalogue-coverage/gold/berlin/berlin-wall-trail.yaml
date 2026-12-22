@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berlin-wall-trail
+ids: {wikidata: Q20827135}
+statements:
+  name: Berlin Wall Trail
+  alias: [Berliner Mauerweg, Mauerweg]
+  shape: line
+  placed_in: [Germany > Berlin, Germany > Brandenburg]
+  length_km: 160
+  construction: {from: "2002", until: "2006", source: "https://de.wikipedia.org/wiki/Berliner_Mauerweg", note: "the way made good and signed; the English article has it opened in 2004"}
+  access: {value: open, source: "https://de.wikipedia.org/wiki/Berliner_Mauerweg", note: "a public way at any time; owners have shut it at Griebnitzsee since April 2009, at Groß Glienicker See since 2009 and in Schönefeld since 2013, and walkers go round"}
+  visible: something
+  website: https://www.stiftung-berliner-mauer.de/en/visit/sites
+  wikipedia_url: https://en.wikipedia.org/wiki/Berliner_Mauerweg
+  picture: "MauerwegDörferblick.jpg"
+  line: {osm: relation/9030}
+kinds:
+  cycling-routes: {}
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Berliner_Mauerweg"
+  - "https://de.wikipedia.org/wiki/Berliner_Mauerweg"
+  - "https://www.stiftung-berliner-mauer.de/en/visit/sites"
+notes: |
+  A way for walkers and cyclists round the whole of former West Berlin, for the most part on the patrol road of the East German border
+  guards or on the customs path on the western side. Michael Cramer, a member of the city's parliament, proposed it, and the parliament
+  decided it in 2001. In the middle of the city a double row of cobbles marks the line.
+  A route has no point and states none. Its stops state part_of from their side. The two articles agree on some 160 km, a little more than
+  the 155 km of the Wall.

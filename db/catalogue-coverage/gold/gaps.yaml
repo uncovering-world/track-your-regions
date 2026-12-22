@@ -3519,3 +3519,255 @@
   subject: berlin/potsdam
   class: founding
   missing: "the first mention of a place and the year it was given its rank; stood and construction are a building's"
+- fact: "Ten and more sculptors, among them Conrad Nicolaus Boy, Christian Unger and Johannes Eckstein, carved the reliefs of the Brandenburg Gate to other men's models"
+  subject: berlin/brandenburg-gate
+  class: many-hands
+  missing: "the makers of a work of many hands: maker would state the few named as the whole"
+- fact: "The Brandenburg Gate is a protected monument on Berlin's list, number 09065019"
+  subject: berlin/brandenburg-gate
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Visitors have gone up into the glass dome of the Reichstag since it was finished in 1999"
+  subject: berlin/reichstag-dome-visit
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "The guardhouse at Checkpoint Charlie is a copy, set up on 13 August 2000, of the first hut of 1961, which is gone"
+  subject: berlin/checkpoint-charlie
+  class: lost-original
+  missing: "the original of a copy that no longer exists: replica_of names a place that stands"
+- fact: "The ground and the bare walls at Checkpoint Charlie have been a protected monument area since June 2018"
+  subject: berlin/checkpoint-charlie
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Wall Museum began as an exhibition in a flat on Bernauer Straße on 19 October 1962, before its house at Checkpoint Charlie"
+  subject: berlin/wall-museum-checkpoint-charlie
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+- fact: "The paintings of the East Side Gallery are by 118 artists from 21 countries"
+  subject: berlin/east-side-gallery
+  class: many-hands
+  missing: "the makers of a work of many hands: maker would state the few named as the whole"
+- fact: "The East Side Gallery has been a protected monument since November 1991"
+  subject: berlin/east-side-gallery
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Some 41 m of the East Side Gallery were cut out in July 2006 and set up 50 m to the west, and about six metres were taken out on 27 March 2013"
+  subject: berlin/east-side-gallery
+  class: part-state
+  missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
+- fact: "The Fraternal Kiss was painted in the spring of 1990 and painted again by the same artist in 2009, when the wall was repaired"
+  subject: berlin/fraternal-kiss-mural
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "The remains of the Wall on Bernauer Straße were put under protection as a monument on 2 October 1990"
+  subject: berlin/berlin-wall-memorial
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The 70 m of border at the Berlin Wall Memorial were set up again in 1998, some of the wall's pieces and the watchtower from other stretches"
+  subject: berlin/berlin-wall-memorial
+  class: reused-part
+  missing: "a structure built with parts of other places: no relation says it holds them"
+- fact: "The Tränenpalast was put under protection as a monument on 2 October 1990, a day before German unity"
+  subject: berlin/traenenpalast
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The prison at Hohenschönhausen has been a protected monument since 1992"
+  subject: berlin/hohenschoenhausen-memorial
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Neue Wache is a protected monument"
+  subject: berlin/neue-wache
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Zeughaus and the museum's permanent exhibition have been closed since 28 June 2021, and are not expected to open before 2031, while the Pei building beside it stays open"
+  subject: berlin/german-historical-museum
+  class: part-state
+  missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+- fact: "The German Historical Museum was founded on 28 October 1987 in West Berlin, before it had this building"
+  subject: berlin/german-historical-museum
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+- fact: "Berlin's first Jewish museum opened on Oranienburger Straße on 24 January 1933 and was shut by the Gestapo on 10 November 1938"
+  subject: berlin/jewish-museum-berlin
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+- fact: "The ruined main hall of the New Synagogue, with its 3,000 seats, was pulled down in 1958 and never rebuilt; the front with the dome stands"
+  subject: berlin/new-synagogue
+  class: part-state
+  missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
+- fact: "The dome of the New Synagogue is closed to visitors in 2026, while the exhibition is open"
+  subject: berlin/new-synagogue
+  class: part-state
+  missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+- fact: "St. Mary's Church is thought to be of about 1270, and is first named on 3 January 1292"
+  subject: berlin/st-mary-s-church
+  class: bounded-date
+  missing: "a year that is the first word of a place, not its start"
+- fact: "The cathedral's chapter was founded in 1465, and it had a chapel in the palace and a church south of it before it came to this ground in 1750"
+  subject: berlin/berlin-cathedral
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+- fact: "The memorial church on the north side of Berlin Cathedral was blown up on 30 October 1975 and not rebuilt"
+  subject: berlin/berlin-cathedral
+  class: part-state
+  missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
+- fact: "The memorial hall in the ruined tower of the Kaiser Wilhelm Memorial Church has been closed for repair since 29 August 2026, while the new church is open"
+  subject: berlin/kaiser-wilhelm-memorial-church
+  class: part-state
+  missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+- fact: "The body of the old Kaiser Wilhelm Memorial Church was cleared from 1956 on, and only its tower stands"
+  subject: berlin/kaiser-wilhelm-memorial-church
+  class: part-state
+  missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
+- fact: "Chorin Abbey was founded in 1258 as Mariensee on an island in the Parsteiner See and moved to its present ground on 8 September 1273"
+  subject: berlin/chorin-abbey
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+- fact: "The Victory Column was built from 1864 for the Königsplatz before the present Reichstag, inaugurated there on 2 September 1873, and stood there until 1938"
+  subject: berlin/victory-column
+  class: founding
+  missing: "a structure's making and its years at another site before it was set up here"
+- fact: "The Rotes Rathaus has been a protected monument since 1979"
+  subject: berlin/rotes-rathaus
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Berlin TV Tower has been a protected monument since 1979"
+  subject: berlin/berlin-tv-tower
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Visitors have been let up to the deck of the Berlin TV Tower since October 1969"
+  subject: berlin/tv-tower-observation-deck
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "The World Clock on Alexanderplatz has been a protected monument since July 2015"
+  subject: berlin/world-clock
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Computerspielemuseum was founded in 1997 and had its exhibition elsewhere in Berlin until 2000"
+  subject: berlin/computerspielemuseum
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+- fact: "The Museum for Film and Television was in the Sony Center on Potsdamer Platz from 25 September 2000 to 31 October 2024"
+  subject: berlin/museum-for-film-and-television
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+- fact: "The Imperial Post Museum was founded in 1872 and was in the General Post Office next door before its own wing was built"
+  subject: berlin/museum-for-communication
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+- fact: "The building of the Museum for Communication has been a protected monument since 1977"
+  subject: berlin/museum-for-communication
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Skywalk, the walk on the roof of the Futurium, is closed from 1 November 2026 to March 2027"
+  subject: berlin/futurium
+  class: part-state
+  missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+- fact: "Teufelsberg has been a protected monument as a whole since 30 October 2018"
+  subject: berlin/teufelsberg
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The crypt of Berlin Cathedral was closed for six years, until 1 March 2026, while the church was open"
+  subject: berlin/berlin-cathedral
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The Huguenot Museum in the French Cathedral was closed for long before October 2021, when it opened again with a new exhibition"
+  subject: berlin/french-cathedral
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The parishes of the Friedrichswerder had a church in a rebuilt riding house from 1701, before the present church was built"
+  subject: berlin/friedrichswerder-church
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "The Berlin TV Tower has had a restaurant that turns since October 1969"
+  subject: berlin/sphere-tv-tower-restaurant
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "The German Stadium by Otto March, opened on 8 June 1913 for the Games of 1916, stood on this ground before the Olympiastadion"
+  subject: berlin/olympiastadion
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "The Kongresshalle was made a protected monument seven months after it was finished in 1957"
+  subject: berlin/haus-der-kulturen-der-welt
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Kaisersaal and the breakfast room of the Hotel Esplanade, which stood on Potsdamer Platz before the war, are set into the Sony Center: the hall was moved 76 m and the room taken apart into some 500 pieces and put together again"
+  subject: berlin/sony-center
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "A wooden bridge stood at the Oberbaum from the 18th century until the present one was built"
+  subject: berlin/oberbaum-bridge
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "The stretch of the Berlin Wall at the Topography of Terror has been a protected monument since 1990"
+  subject: berlin/topography-of-terror
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The foundations of the first Church of Reconciliation, blown up in 1985, are a protected monument"
+  subject: berlin/chapel-of-reconciliation
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The former cinema Outpost, in which the Allied Museum is, is a protected monument"
+  subject: berlin/allied-museum
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The buildings round the Bebelplatz are a protected ensemble"
+  subject: berlin/bebelplatz
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The garden behind the Kollegienhaus of the Jewish Museum is a protected garden monument"
+  subject: berlin/jewish-museum-berlin
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The house of the Museum Berlin-Karlshorst is a protected monument"
+  subject: berlin/museum-berlin-karlshorst
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Zeughaus is a protected monument on Berlin's list, number 09095948"
+  subject: berlin/german-historical-museum
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The New Synagogue is a protected monument on Berlin's list, number 09080249"
+  subject: berlin/new-synagogue
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "St. Hedwig's Cathedral is a protected monument on Berlin's list, number 09065001"
+  subject: berlin/st-hedwig-s-cathedral
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Berlin Cathedral is a protected monument on Berlin's list, number 09030066"
+  subject: berlin/berlin-cathedral
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The French Cathedral is a protected monument on Berlin's list, number 09065017"
+  subject: berlin/french-cathedral
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The German Cathedral is a protected monument"
+  subject: berlin/german-cathedral
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Friedrichswerder Church is a protected monument on Berlin's list, number 09065027"
+  subject: berlin/friedrichswerder-church
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The old and the new Kaiser Wilhelm Memorial Church are a protected monument together"
+  subject: berlin/kaiser-wilhelm-memorial-church
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Chorin Abbey is a protected monument"
+  subject: berlin/chorin-abbey
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The brewery that the Museum in the Kulturbrauerei is in has been a protected monument since 1974"
+  subject: berlin/museum-in-the-kulturbrauerei
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Oberbaum Bridge is a protected monument"
+  subject: berlin/oberbaum-bridge
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The E-Werk, the house of the Museum for Film and Television, has been a protected monument since 1987"
+  subject: berlin/museum-for-film-and-television
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"

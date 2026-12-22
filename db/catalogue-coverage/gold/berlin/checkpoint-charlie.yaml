@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: checkpoint-charlie
+ids: {wikidata: Q68689}
+statements:
+  name: Checkpoint Charlie
+  alias: [Checkpoint C, Grenzübergangsstelle Friedrichstraße]
+  shape: point
+  location: {lat: 52.5075, lon: 13.39028}
+  placed_in: Germany > Berlin
+  within: {value: friedrichstrasse, source: "https://en.wikipedia.org/wiki/Checkpoint_Charlie", note: "on the street itself, at Zimmerstraße"}
+  construction:
+    - {from: "2000-08-13", until: "2000-08-13", source: "https://de.wikipedia.org/wiki/Checkpoint_Charlie", note: "the copy of the first guardhouse, unveiled that day"}
+    - {from: "1984", until: "1985", source: "https://de.wikipedia.org/wiki/Checkpoint_Charlie", note: "East Germany's side built anew, with control towers and large halls"}
+    - {from: "1961-08", until: "1961-09", source: "https://de.wikipedia.org/wiki/Checkpoint_Charlie", note: "the Allied post, set up when the Wall was built"}
+  use:
+    - {value: open-air exhibition, from: "2006", source: "https://en.wikipedia.org/wiki/Checkpoint_Charlie", note: "since the summer of 2006, with the BlackBox Cold War from 2012"}
+    - {value: border crossing, from: "1961", until: "1990-10", source: "https://en.wikipedia.org/wiki/Checkpoint_Charlie", note: "for the Allied forces, foreigners and diplomats, until German unity; the tourist office has Allied guards register travellers from 22 September 1961"}
+  stood: {from: "1961", source: "https://de.wikipedia.org/wiki/Checkpoint_Charlie", note: "the place of the crossing; of its buildings the Allied guardhouse was taken away on 22 June 1990 and the last East German watchtower pulled down in 2000, and what stands is a copy"}
+  access: {value: open, source: judgement, note: "a street, seen at any time; no page read gives hours for the outdoor exhibition"}
+  visible: something
+  website: https://www.stiftung-berliner-mauer.de/en/checkpoint-charlie
+  wikipedia_url: https://en.wikipedia.org/wiki/Checkpoint_Charlie
+  picture: "Checkpoint Charlie Berlin.jpg"
+kinds:
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Checkpoint_Charlie"
+  - "https://de.wikipedia.org/wiki/Checkpoint_Charlie"
+  - "https://de.wikipedia.org/wiki/Mauermuseum"
+  - "https://www.visitberlin.de/en/checkpoint-charlie"
+  - "https://www.stiftung-berliner-mauer.de/en/checkpoint-charlie"
+unmodelled:
+  - fact: "The guardhouse at Checkpoint Charlie is a copy, set up on 13 August 2000, of the first hut of 1961, which is gone"
+    missing: "the original of a copy that no longer exists: replica_of names a place that stands"
+  - fact: "The ground and the bare walls at Checkpoint Charlie have been a protected monument area since June 2018"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The crossing on Friedrichstraße between the Soviet and the American sectors, the third Allied checkpoint after Alpha at Helmstedt and Bravo at
+  Dreilinden. American and Soviet tanks faced each other here at the end of October 1961. Peter Fechter bled to death at the
+  Wall nearby on 17 August 1962.
+  The hut that a visitor sees is like the first one of 1961, given by the Wall Museum, with sandbags full of concrete. The larger
+  metal one of 1976 stands in the open at the Allied Museum. The street lay between the boroughs of Mitte and Kreuzberg, so no quarter is stated.
+  The Wall foundation plans a museum on the site, "Forum Checkpoint Charlie", with works to begin in 2030.
+  The museum beside it is wall-museum-checkpoint-charlie. Wikidata's end of 30 June 1990 is of the checkpoint, not of the place.
