@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khoja-ahror-vali-complex
+ids: {wikidata: Q16533989}
+statements:
+  name: Khoja Ahror Vali complex
+  alias: [Khodja Ahrar Complex, Khoja Ahrar Complex, Xoja Ahror majmuasi, Ансамбль Ходжа-Ахрар]
+  shape: area
+  location: {lat: 39.61861, lon: 66.95336}
+  placed_in: Uzbekistan > Samarqand Region > Samarqand District
+  commemorates: [Q2472579]
+  construction:
+    - {from: "14XX", until: "14XX", source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар", note: "Khoja Ahror's house for dervishes and its pool, in the second half of the 15th century; the house is gone, much of it built into the madrasa"}
+    - {from: "1630~", until: "1636~", source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар", note: "the Nadir Divan-Begi Madrasa, begun in 1630/31 and finished in 1635/36, with the summer mosque; the Registan's directorate reads 1638 in its inscriptions"}
+    - {until: "180X~", source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар", note: "the winter mosque and the second summer porch, no later than the beginning of the 19th century"}
+    - {from: "1909", until: "1909", source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар", note: "the small minaret by the pool"}
+    - {from: "1978", until: "", source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар", note: "the restoration, which made the madrasa's look almost wholly anew from old photographs and what was left of the tiles"}
+  maker:
+    - {value: Dust Muhammad, role: architect, source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар", note: "the madrasa"}
+    - {value: Khoja Hashim, role: builder, source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар", note: "led the building of the madrasa; his name stands in the verse over its entrance"}
+    - {value: Sagdulla, role: architect, source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар", note: "the minaret of 1909"}
+  use:
+    - {value: place of pilgrimage, from: "1489~", source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар", note: "the grave was honoured almost at once after his death, which the article has in 1489; the museum's page has 21 February 1490"}
+    - {value: college, from: "1636~", until: "", source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар", note: "no page read says when teaching ended; the English article has the madrasa abandoned in the Soviet period"}
+    - {value: museum and craft workshops, from: "2007", source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар", note: "in the madrasa"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "24 hours, 35,000 som, in August 2025; the museum in the madrasa 09:00-18:00 every day by its own page"}
+  visible: something
+  website: "https://samarkandmuseum.uz/muzei-dlya-menyu/medrese-nodir-divanbegi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khoja_Ahrar_Complex"
+  stood: {from: "14XX", source: "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар"}
+  picture: "Khoja Ahrar entrance.jpg"
+  outline: {osm: way/499422030}
+kinds:
+  places-of-worship: {type: shrine}
+  historic-colleges: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Ансамбль_Ходжа-Ахрар"
+  - "https://en.wikipedia.org/wiki/Khoja_Ahrar_Complex"
+  - "https://uz.wikipedia.org/wiki/Xoja_Ahror_majmuasi"
+  - "https://registon.uz/ru/heritage/monuments/item/31-kompleks-khodzha-akhrara-vali"
+  - "https://registon.uz/ru/heritage/monuments/item/35-medrese-nadir-divanbegi"
+  - "https://samarkandmuseum.uz/muzei-dlya-menyu/medrese-nodir-divanbegi"
+  - "https://www.orexca.com/uzbekistan/samarkand/khodja_akhrar.htm"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The burial place of the sheikh Khoja Ahror, head of the Naqshbandi order and a power in the politics of the 15th
+  century, some 4.5 km south-west of the Registan (6 km by Wikivoyage). Round an eight-sided pool stand his grave with a stele of white marble, a row
+  of mosques with painted porches, a small minaret and the Nadir Divan-Begi Madrasa.
+  The madrasa copies Sher-Dor on the Registan, with its lions on the portal, and people call it the outer Sherdor. The
+  earthquake of 1907 almost wholly destroyed its south-eastern part and shook the mosaic off its portal: much of what
+  is seen there today is the work of the restorers. The dome of its mosque fell in an earthquake of the early 19th
+  century. The Kufic Quran named after the caliph Uthman was kept here until the Russian army took it to Saint
+  Petersburg after 1868. The survey gives the madrasa's name as an alias of the whole; it is left out, for it names
+  one building.

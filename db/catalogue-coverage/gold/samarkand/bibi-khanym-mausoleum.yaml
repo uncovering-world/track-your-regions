@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bibi-khanym-mausoleum
+ids: {wikidata: Q20007114}
+statements:
+  name: Bibi-Khanym Mausoleum
+  alias: [Saray Mulk Khanym Mausoleum, Bibixonim maqbarasi, Мавзолей Биби Ханым]
+  shape: point
+  location: {lat: 39.6604, lon: 66.9823}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within: {value: samarkand-crossroad-of-cultures, source: "https://ru.wikipedia.org/wiki/Мавзолей_Биби_Ханым", note: "the infobox puts it on the World Heritage List as 603"}
+  commemorates: [Q734418]
+  construction:
+    - {from: "139X~", until: "1404", source: "https://ru.wikipedia.org/wiki/Мавзолей_Биби_Ханым", note: "begun at the end of the 1390s and finished at the beginning of the 1400s, by the text; the infobox has 1390 to 1404. The English article on Saray Mulk Khanum gives about 1397 for the madrasa it belonged to"}
+    - {from: "19XX", until: "19XX", source: "https://ru.wikipedia.org/wiki/Мавзолей_Биби_Ханым", note: "rebuilt from its ruins at the end of the 20th century"}
+  ruined: {until: "19XX", source: "https://ru.wikipedia.org/wiki/Мавзолей_Биби_Ханым", note: "damaged by earthquakes over and over and neglected; no page read says since when it was a ruin"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "the hours and price of the mosque, 09:00-20:00 and 75,000 som; the guide finds that one sees enough from outside"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Мавзолей_Биби_Ханым"
+  stood: {from: "1404", source: "https://ru.wikipedia.org/wiki/Мавзолей_Биби_Ханым"}
+  picture: "Samarqand Bibi Khanum Mausoleum.jpg"
+  outline: {osm: way/628619237}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Биби_Ханым"
+  - "https://ru.wikipedia.org/wiki/Мечеть_Биби-Ханым"
+  - "https://en.wikipedia.org/wiki/Saray_Mulk_Khanum"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The tomb of Timur's eldest wife, Saray Mulk Khanum, across the street from the mosque named after her: an
+  eight-sided building, all that is left above ground of her madrasa. Her mother, whose burial the Castilian envoy
+  Clavijo describes, and a daughter-in-law lie here too.
+  Thieves opened her sarcophagus in 1927. Scientists opened it on 21 June 1941 and took the remains to Tashkent;
+  they were laid back on 10 June 1950. The building was restored again in the 2000s.

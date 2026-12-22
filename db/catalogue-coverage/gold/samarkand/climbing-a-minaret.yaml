@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: climbing-a-minaret
+statements:
+  name: Climbing a minaret of the Ulugh Beg Madrasa
+  shape: none
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "judgement", note: "the madrasa's"}
+  held_at: {value: ulugh-beg-madrasa, source: "https://mindofahitchhiker.com/how-to-climb-the-minaret-of-the-ulugh-beg-madrasah-registan/", note: "the right-hand minaret as one faces the madrasa from the square"}
+  season_rule: {value: "In the Registan's hours, when somebody on the spot agrees to unlock the stair", source: "https://mindofahitchhiker.com/how-to-climb-the-minaret-of-the-ulugh-beg-madrasah-registan/", note: "climbed in July; the writer supposes that rainy days may stop it"}
+  access: {value: restricted, source: "https://mindofahitchhiker.com/how-to-climb-the-minaret-of-the-ulugh-beg-madrasah-registan/", note: "not officially offered and on no ticket: one asks at the shop at the minaret's foot and agrees a price, 35,000 som there, 15,000 for another traveller; the page is of July 2021, changed in August 2024"}
+  picture: "Sher Dor Madrasa from Ulughbek Minaret, The Registan, Samarkand, Uzbekistan (6134557746).jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://mindofahitchhiker.com/how-to-climb-the-minaret-of-the-ulugh-beg-madrasah-registan/"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+notes: |
+  An unofficial climb that travellers pass on to each other. Behind a side door at the shop the way goes up through
+  the first floor; from the foot of the winding stair it is 59 steps, with a rope to hold, to a metal lid in the roof.
+  The head comes out over the Registan, and Bibi-Khanym, Gur-e-Amir and Afrasiab can be picked out. The minaret is 33 m high.
+  The metal of the roof gets very hot by day.
+  Whether it is still done in 2026 no page read says. A guide updated in February 2026 finds even the stairs to the
+  upper galleries often shut (wander-lush.org). No Wikidata item.

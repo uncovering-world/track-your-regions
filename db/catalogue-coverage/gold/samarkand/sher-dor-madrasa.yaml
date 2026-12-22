@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sher-dor-madrasa
+ids: {wikidata: Q2278212}
+statements:
+  name: Sher-Dor Madrasa
+  alias: [Sherdor Madrasah, Shir Dor, Sherdar Madrasa, Sherdor madrasasi, Yalangtush Bi's Great Madrasa, Медресе Шердор]
+  shape: point
+  location: {lat: 39.65488, lon: 66.97634}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: registan, role: component, source: "https://en.wikipedia.org/wiki/Registan"}
+  construction:
+    - {from: "1619", until: "1636", source: "https://ru.wikipedia.org/wiki/Медресе_Шердор", note: "the text ends it in 1635/36; for it Ulugh Beg's khanaka of 1424 was taken down to the ground"}
+    - {from: "1924", until: "", source: "https://ru.wikipedia.org/wiki/Медресе_Шердор", note: "the vault of the portal arch taken apart and laid anew, the vaults of the cells too, and the facing restored"}
+  maker:
+    - {value: Abdul Jabbar, role: architect, source: "https://ru.wikipedia.org/wiki/Медресе_Шердор", note: "his name is written in the tiles of the portal's niche, by the Uzbek article"}
+    - {value: Muhammad Abbas, role: artist, source: "https://ru.wikipedia.org/wiki/Медресе_Шердор", note: "the decoration"}
+  use:
+    - {value: college, from: "1636", until: "192X", source: "https://ru.wikipedia.org/wiki/Медресе_Шердор", note: "teaching was ended by the Soviet authorities at the beginning of the 1920s"}
+    - {value: museum, from: "192X", source: "https://ru.wikipedia.org/wiki/Регистан_(Самарканд)", note: "since the 1920s"}
+  access: {value: open, source: "https://wander-lush.org/things-to-do-in-samarkand-itinerary/", note: "with the Registan's ticket and in its hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sherdar_Madrasa"
+  stood: {from: "1636", source: "https://ru.wikipedia.org/wiki/Медресе_Шердор"}
+  picture: "Samarkand, Registan, Sher Dor Medressa (6237690265).jpg"
+  outline: {osm: relation/2437666}
+kinds:
+  historic-colleges: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Медресе_Шердор"
+  - "https://en.wikipedia.org/wiki/Sherdar_Madrasa"
+  - "https://uz.wikipedia.org/wiki/Sherdor_madrasasi"
+  - "https://ru.wikipedia.org/wiki/Регистан_(Самарканд)"
+  - "https://en.wikipedia.org/wiki/Registan"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+unmodelled:
+  - fact: "The Tatar theologian and historian Shihabuddin Marjani studied at the Sher-Dor Madrasa"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it"
+notes: |
+  The madrasa on the east side of the Registan, built for the governor Yalangtush Bahadur to mirror Ulugh Beg's opposite.
+  Its name, "having lions", comes from the mosaic over the portal: a beast like a tiger with a lion's mane hunts a gazelle
+  under a sun with a face.
+  The building survived the earthquakes of the 19th century, with a bent portal vault, fallen facing and leaning
+  minarets; the minarets were repaired in 1960-1962 and the works ended in 1965-1967. The lions over the portal
+  are therefore partly of 1962, restored to the design of V. N. Gorokhov and A. I. Freitag.
+  The hall to the right of the entrance holds graves of unknown people. A small room by the south-western minaret has a
+  supposed grave of the imam Muhammad ibn Jafar as-Sadiq, meant in truth for Yalangtush's teacher. A small exhibition
+  shows a student's room, and rooms upstairs show old photographs (wander-lush.org).

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: registan
+ids: {wikidata: Q1373583}
+statements:
+  name: Registan
+  alias: [Registan Square, Registon, Registon maydoni, Регистан]
+  shape: area
+  location: {lat: 39.65472, lon: 66.97556}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within: {value: samarkand-crossroad-of-cultures, source: "https://ru.wikipedia.org/wiki/Регистан_(Самарканд)", note: "the ensemble was put on the World Heritage List in 2001 with the city's other old buildings"}
+  use:
+    - {value: main market square, until: "", source: "https://ru.wikipedia.org/wiki/Медресе_Улугбека_(Самарканд)", note: "from the time of Timur, with shops, caravanserais and covered arcades"}
+    - {value: "place of proclamations, festivals and public executions", until: "", source: "https://en.wikipedia.org/wiki/Registan"}
+    - {value: sight open to visitors, source: "https://wander-lush.org/things-to-do-in-samarkand-itinerary/", note: "fenced off, with a ticket booth and turnstiles"}
+  access: {value: open, source: "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna", note: "until 24:00 by the directorate's page of 9 September 2026; its notice of 22 November 2025 had 08:00-22:00. One ticket of 100,000 som takes in the three madrasas and is good for one entry (wander-lush.org, updated in February 2026)"}
+  visible: something
+  website: "https://registon.uz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Registan"
+  stood: {from: "13XX", source: "https://ru.wikipedia.org/wiki/Медресе_Улугбека_(Самарканд)", note: "the main market square under Timur already, and by the English article named in the rising of 1365; the Russian infobox gives the 15th century, when Ulugh Beg gave it its first great buildings"}
+  picture: "Registan 01.jpg"
+  outline: {osm: relation/17141748}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://ru.wikipedia.org/wiki/Регистан_(Самарканд)"
+  - "https://en.wikipedia.org/wiki/Registan"
+  - "https://uz.wikipedia.org/wiki/Registon_maydoni"
+  - "https://ru.wikipedia.org/wiki/Медресе_Улугбека_(Самарканд)"
+  - "https://registon.uz/ru/heritage/monuments/item/76-ploshchad-registan"
+  - "https://registon.uz/ru/media-center/ads/item/257-vnimanie-izmenenie-v-raspisanii-raboty"
+  - "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The old main square of Samarkand, closed on three sides by madrasas: Ulugh Beg's of 1417-1420 on the west, Sher-Dor of
+  1619-1636 on the east, Tilya-Kori of 1646-1660 on the north. Each has a file and states `part_of` this one. The name
+  means a sandy place, and the main squares of other towns of the region bore it too.
+  Only Ulugh Beg's madrasa is left of the 15th-century square. His khanaka of 1424 gave way to Sher-Dor and the Mirzoi
+  caravanserai to Tilya-Kori; the Friday mosque of Alika Kukeldash (1430) stood on the south (registon.uz). In the
+  16th century a khanaka with tombs, called Childukhtaron, was built on the south side; it was ruined after the
+  earthquake of 1904 and pulled down in 1910 (https://uz.wikipedia.org/wiki/Registon_maydoni). What restorers built anew
+  in the 20th century is told in each madrasa's file.
+  Beside Tilya-Kori, in a small park that is free to enter (Wikivoyage), is the dahma of the Shaybanids, a block of
+  their gravestones moved here; the oldest is of the 16th century.
+  A viewing platform on the south side shows the square without a ticket (wander-lush.org). A music show is given on it
+  daily at 21:00 (registon.uz, 9 September 2026); the light show was suspended for repairs in November 2025. Wikivoyage
+  has shorter winter hours, 09:00-20:00.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: siab-bazaar
+ids: {wikidata: Q13534449}
+statements:
+  name: Siab Bazaar
+  alias: [Siyob Bazaar, Siob Bazaar, Siyab Grand Bazaar, Siyob bozori, Сиабский базар]
+  shape: area
+  location: {lat: 39.66189, lon: 66.97992}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  season_rule: {value: "Tuesday to Sunday; shut on Mondays", source: "https://en.wikivoyage.org/wiki/Samarkand", note: "in December 2025"}
+  access: {value: open, source: "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna", note: "until 24:00 since September 2026. Wikivoyage, in December 2025, has 08:00-19:00"}
+  visible: something
+  address: Imam Al Bukhari Street and Islam Karimov Street
+  wikipedia_url: "https://en.wikipedia.org/wiki/Siyob_Bazaar"
+  stood: true
+  picture: "Siyab bazaar gate 01.jpg"
+  outline: {osm: way/412943655}
+kinds:
+  markets: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Сиабский_базар"
+  - "https://en.wikipedia.org/wiki/Siyob_Bazaar"
+  - "https://uz.wikipedia.org/wiki/Siyob_bozori"
+  - "https://registon.uz/ru/heritage/history/item/22-rynok-siab"
+  - "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna"
+  - "https://eurasia.travel/ru/uzbekistan/samarkand/siab-bazaar/"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The city's largest bazaar, beside Bibi-Khanym: more than 7 ha by the articles, 5 ha by eurasia.travel, with seven
+  covered pavilions and a gate of three arches in blue majolica. It is known for its bread, more than 17 kinds of it,
+  and for dried fruit, nuts, sweets and spices. Local people shop here too; wander-lush.org finds it more staged than
+  the bazaars of Tashkent and Bukhara.
+  Its age is told loosely: the Registan's directorate has this very bazaar mentioned since the 8th or 9th century,
+  when the city stood on Afrasiab; Wikivoyage has some 800 years. No page read dates the market on this ground, or its halls. A plan of 2019
+  to put a hypermarket of three storeys in its place is told by the Uzbek article; no page read says it was built.

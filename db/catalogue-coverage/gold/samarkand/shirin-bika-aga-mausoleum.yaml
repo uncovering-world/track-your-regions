@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shirin-bika-aga-mausoleum
+statements:
+  name: Shirin Bika Aga Mausoleum
+  alias: [Mausoleum of Shirin Bika, Shirinbeka ogʻo maqbarasi, Мавзолей Ширин-бика-ака]
+  shape: point
+  location: {value: {lat: 39.66232, lon: 66.98782}, source: "https://www.openstreetmap.org/node/4850912525"}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: shah-i-zinda, role: feature, source: "https://en.wikipedia.org/wiki/Shah-i-Zinda"}
+  construction: {from: "1385", until: "1386", source: "https://ru.wikipedia.org/wiki/Шахи-Зинда", note: "the inscription has the year 787 AH (ranasafvi.com)"}
+  access: {value: open, source: "https://ranasafvi.com/the-shirin-bika-mausoleum-in-shah-e-zinda-samarqand-uzbekistan/", note: "by a blog of June 2023, groups of local people come in the mornings to pray for the dead. In Shah-i-Zinda's hours, with its ticket"}
+  visible: something
+  stood: {from: "1386", source: "https://ru.wikipedia.org/wiki/Шахи-Зинда"}
+  picture: "Shirinbek mausoleum in Shah-i-Zinda.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Шахи-Зинда"
+  - "https://en.wikipedia.org/wiki/Shah-i-Zinda"
+  - "https://uz.wikipedia.org/wiki/Shohizinda"
+  - "https://ranasafvi.com/the-shirin-bika-mausoleum-in-shah-e-zinda-samarqand-uzbekistan/"
+  - "https://www.openstreetmap.org/node/4850912525"
+notes: |
+  The tomb of Timur's sister Shirin Bika Aga, the daughter of Taraghay, opposite Shadi Mulk Aga's. The two are the best
+  kept of the street. By the writer Rana Safvi it is the first here to be covered with a mosaic of cut tiles rather than
+  large ones; she adds that it had become ruinous and was restored in the 1990s.
+  No Wikidata item of it was found; the point is OpenStreetMap's. No page read names its builder.

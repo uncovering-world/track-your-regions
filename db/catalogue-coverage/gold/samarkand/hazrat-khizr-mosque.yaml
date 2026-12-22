@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hazrat-khizr-mosque
+ids: {wikidata: Q4292369}
+statements:
+  name: Hazrat Khizr Mosque
+  alias: [Hazrat-Hizr Mosque, Khazret-Khyzr Mosque, Hazrati Xizr masjidi, Мечеть Хазрет-Хызр]
+  shape: point
+  location: {lat: 39.66345, lon: 66.98326}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within:
+    - {value: afrasiab, source: "https://www.openstreetmap.org/way/110296439", note: "by its point, inside OpenStreetMap's outline"}
+    - {value: samarkand-crossroad-of-cultures, source: "https://www.orexca.com/uzbekistan/samarkand/khazret_hizr_mosque.htm", note: "called a World Heritage Site there; the articles on the mosque and on Karimov's mausoleum have it under UNESCO too"}
+  dedicated_to: [Q311577]
+  construction:
+    - {from: "1854", until: "1854", source: "https://ru.wikipedia.org/wiki/Мечеть_Хазрет-Хызр", note: "on the old foundations; the inscription on the mihrab has 1855 (the English article); finished and partly rebuilt in 1884"}
+    - {from: "1899", until: "1899", source: "https://ru.wikipedia.org/wiki/Мечеть_Хазрет-Хызр", note: "the columned porch rebuilt and the gatehouse added"}
+    - {until: "1919", source: "https://ru.wikipedia.org/wiki/Мечеть_Хазрет-Хызр", note: "the entrance portal, the eastern minaret and the ribbed dome of the gatehouse"}
+  maker: {value: Abdukadir bin Baki, role: builder, source: "https://ru.wikipedia.org/wiki/Мечеть_Хазрет-Хызр", note: "a master of Samarkand; the works finished in 1919. The English infobox calls him the architect"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "daily 08:00-18:00, free, in September 2024; no page read keeps anybody out or says what to wear"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hazrat_Khizr_Mosque"
+  stood:
+    - {from: "07XX", until: "1220", reason: destroyed, source: "https://ru.wikipedia.org/wiki/Мечеть_Хазрет-Хызр", note: "of the beginning of the 8th century, by the legend founded after the Arab conquest of 712; destroyed in the Mongol conquest"}
+    - {from: "1854", source: "https://ru.wikipedia.org/wiki/Мечеть_Хазрет-Хызр"}
+  picture: "Hazrati Hizr Mosque in Samarkand (August 2018).jpg"
+  outline: {osm: way/614044909}
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://ru.wikipedia.org/wiki/Мечеть_Хазрет-Хызр"
+  - "https://en.wikipedia.org/wiki/Hazrat_Khizr_Mosque"
+  - "https://uz.wikipedia.org/wiki/Hazrati_Xizr_masjidi"
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Ислама_Каримова"
+  - "https://uza.uz/en/posts/memorial-complex-of-islam-karimov-has-been-opened-in-samarka-30-01-2018"
+  - "https://www.orexca.com/uzbekistan/samarkand/khazret_hizr_mosque.htm"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://www.openstreetmap.org/way/110296439"
+notes: |
+  A mosque on the southern edge of Afrasiab, above the crossing of Shahi-Zinda and Islam Karimov streets, with a
+  porch on carved wooden columns and a painted ceiling. It is named for Khizr, the undying saint who watches over
+  travellers. By tradition a mosque stood here since the Arab conquest, on the place of a Zoroastrian temple.
+  Platforms on its western side look over the city, with Bibi-Khanym and Shah-i-Zinda in view. A bridge joins it to the
+  street. It was restored in the 1990s, and again when the mausoleum of Islam Karimov was built in its grounds, opened
+  on 30 January 2018, which has a file of its own.

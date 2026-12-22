@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rukhobod-mausoleum
+ids: {wikidata: Q4273779}
+statements:
+  name: Rukhobod Mausoleum
+  alias: [Rukhabad Mausoleum, Ruhabad Mausoleum, Ruhobod maqbarasi, Мавзолей Рухабад]
+  shape: point
+  location: {lat: 39.65086, lon: 66.96821}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within: {value: samarkand-crossroad-of-cultures, source: "https://de.wikipedia.org/wiki/Samarkand_–_Schnittpunkt_der_Kulturen", note: "the ensemble is among the buildings the summary of the inscription names"}
+  construction:
+    - {from: "1380", until: "1380", source: "https://ru.wikipedia.org/wiki/Мавзолей_Рухабад", note: "the Uzbek article has the 1370s"}
+    - {from: "185X~", until: "185X~", source: "https://ru.wikipedia.org/wiki/Мавзолей_Рухабад", note: "a madrasa of one storey, a minaret and a pool beside it, in the middle of the 19th century"}
+    - {from: "1880", until: "1882", source: "https://ru.wikipedia.org/wiki/Мавзолей_Рухабад", note: "the mosque of the quarter beside it, decorated in the Chinese manner"}
+  use:
+    - {value: place of pilgrimage, from: "1380", source: "https://ru.wikipedia.org/wiki/Мавзолей_Рухабад", note: "one of the most revered in the city soon after it was built; neglected in the Soviet years, and busy again since the works of the 1990s (the Uzbek article)"}
+    - {value: craft shops, source: "https://en.wikipedia.org/wiki/Gur-e-Amir", note: "in the madrasa beside the tomb"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "daily 08:00-17:00, in November 2024; no price is given"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Мавзолей_Рухабад"
+  stood: {from: "1380", source: "https://ru.wikipedia.org/wiki/Мавзолей_Рухабад"}
+  picture: "Ruhabad.JPG"
+  outline: {osm: way/417531739}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Рухабад"
+  - "https://uz.wikipedia.org/wiki/Ruhobod_maqbarasi"
+  - "https://en.wikipedia.org/wiki/Gur-e-Amir"
+  - "https://registon.uz/ru/heritage/monuments/item/41-mavzolej-rukhobad"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://de.wikipedia.org/wiki/Samarkand_–_Schnittpunkt_der_Kulturen"
+notes: |
+  The tomb of the sheikh Burhaneddin Sagarji, a preacher of Islam who died in China and was brought to Samarkand by his son;
+  Timur had the building raised over the grave, and is told to have got off his horse whenever he passed. A plain brick
+  cube under a dome, 24 m high, with no portal and three doors, some 250 m north of Gur-e-Amir. The name means the abode of
+  the spirit. By legend a box with seven hairs of the Prophet's beard is walled up in the dome.
+  Of the madrasa the gate with its portal and a few cells are left. Later houses that had grown round the tomb were cleared
+  away before Timur's anniversary of 1996. Q130647968 is an item of the whole, tomb, madrasa and mosque.

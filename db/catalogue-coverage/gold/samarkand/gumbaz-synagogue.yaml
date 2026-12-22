@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gumbaz-synagogue
+ids: {wikidata: Q28669047}
+statements:
+  name: Gumbaz Synagogue
+  alias: [Kanesoi Gumbaz, Kanesai Gumbaz ibodatxonasi, Синагога Канесои Гумбаз]
+  shape: point
+  location: {lat: 39.65861, lon: 66.98694}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within: {value: old-jewish-quarter, source: "https://ru.wikipedia.org/wiki/Синагога_Канесои_Гумбаз"}
+  construction: {from: "1885", until: "1891", source: "https://ru.wikipedia.org/wiki/Синагога_Канесои_Гумбаз"}
+  maker: {value: "David, son of Avrom Hamomi", role: builder, source: "https://ru.wikipedia.org/wiki/Синагога_Канесои_Гумбаз", note: "the inscription in the synagogue says that he led the building; the infobox calls him the architect"}
+  use: {value: place of worship, from: "1891", source: "https://ru.wikipedia.org/wiki/Синагога_Канесои_Гумбаз", note: "never closed, though held back in Soviet years; Wikivoyage has it closed then and opened again. Still a place of worship in October 2025, with around 12 elderly congregants, though mostly seen by tourists (meduza.io)"}
+  access: {value: open, source: "https://meduza.io/en/feature/2025/10/13/back-to-bukhara", note: "the caretaker shows visitors round both prayer halls; no page read gives hours or a price"}
+  visible: something
+  address: 5th lane Yelizarov Street 24
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Синагога_Канесои_Гумбаз"
+  stood: {from: "1891", source: "https://ru.wikipedia.org/wiki/Синагога_Канесои_Гумбаз"}
+  picture: "Synagogue in Samarkand - 2.JPG"
+kinds:
+  places-of-worship: {type: synagogue}
+sources:
+  - "https://ru.wikipedia.org/wiki/Синагога_Канесои_Гумбаз"
+  - "https://uz.wikipedia.org/wiki/Kanesai_Gumbaz_ibodatxonasi"
+  - "https://meduza.io/en/feature/2025/10/13/back-to-bukhara"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  A courtyard behind a street wall in the lanes of the old Jewish quarter, with prayer rooms under a dome, which gave it
+  its name. One of the two working synagogues of the city, and the one the Bukharan Jews go to; it has an Ashkenazi
+  hall too. It was paid for by the head of the community, Rafael ben Moshe Nosi Kalontar, in memory of his wife. By
+  his grandsons he died of cholera in 1891, before he could pray in it. In the Second World War Jews evacuated from
+  the west of the Soviet Union were lodged here.
+  The address is Wikivoyage's; the Russian article has 2nd lane of Yelizarov Street, house 1.

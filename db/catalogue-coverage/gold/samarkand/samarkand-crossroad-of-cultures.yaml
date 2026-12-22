@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samarkand-crossroad-of-cultures
+ids: {wikidata: Q17255582, whc: "603"}
+statements:
+  name: Samarkand – Crossroad of Cultures
+  alias: [Samarkand – Crossroads of Cultures, Historic town of Samarkand, Самарканд — перекрёсток культур]
+  shape: none
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  wikipedia_url: "https://de.wikipedia.org/wiki/Samarkand_–_Schnittpunkt_der_Kulturen"
+  picture: "Registan square Samarkand.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2001", source: "https://en.wikipedia.org/wiki/Samarkand", note: "the infobox"}
+    criterion: [i, ii, iv]
+    area_ha: {value: 1123, source: "https://en.wikipedia.org/wiki/Samarkand", note: "the infobox"}
+    buffer_ha: {value: 1369, source: "https://en.wikipedia.org/wiki/Samarkand", note: "the infobox"}
+sources:
+  - "https://de.wikipedia.org/wiki/Samarkand_–_Schnittpunkt_der_Kulturen"
+  - "https://en.wikipedia.org/wiki/Samarkand"
+  - "https://ru.wikipedia.org/wiki/Самарканд"
+notes: |
+  The inscribed property: a listing, not a place one walks into, so it has no shape and no point of its own. The List
+  holds it as 603rev in five parts: 001 Afrasiyab, 002 Medieval Timurid and European Cities, 003 Ulugh Bek's
+  Observatory, 004 The Ensembles of Abdi-Darun and Ishrat-khona, 005 Namazgoh Mosque.
+  Of the gold's places Afrasiab and the observatory are each a part by themselves, and Khoja Abdi Darun and Ishratkhana
+  are one part together: they state `part_of` this file as components. What stands inside the second part, the Registan,
+  Bibi-Khanym, Gur-e-Amir, states `within` it, where a page says that the place is on the List. Khoja Ahror's complex in
+  the southern suburb is told of by no page read as part of the property.

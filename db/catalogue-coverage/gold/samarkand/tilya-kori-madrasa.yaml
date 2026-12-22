@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tilya-kori-madrasa
+ids: {wikidata: Q1713936}
+statements:
+  name: Tilya-Kori Madrasa
+  alias: [Tilla-Kari Medressa, Tilakari Madrasa, Tillakori madrasasi, Yalangtush Bi's Small Madrasa, Медресе Тилля-Кари]
+  shape: point
+  location: {lat: 39.65576, lon: 66.97509}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: registan, role: component, source: "https://en.wikipedia.org/wiki/Registan"}
+  construction:
+    - {from: "1646", until: "1660", source: "https://ru.wikipedia.org/wiki/Медресе_Тилля-Кари", note: "on the ground and partly the walls of the 15th-century Mirzoi caravanserai; the outer dome of the mosque was never finished. An inscription dates the decoration 1659-60, by the Uzbek article, whose own 1641-46 stands alone"}
+    - {from: "1818~", until: "", source: "https://ru.wikipedia.org/wiki/Медресе_Тилля-Кари", note: "the upper part of the portal, fallen in the earthquake of 1817/18, rebuilt under Emir Haydar without tiles"}
+    - {from: "1970~", until: "1975~", source: "https://ru.wikipedia.org/wiki/Медресе_Тилля-Кари", note: "the turquoise outer dome raised for the first time and the portal's decoration restored, in the first half of the 1970s"}
+  use:
+    - {value: college, from: "1660", until: "", source: "https://ru.wikipedia.org/wiki/Регистан_(Самарканд)", note: "through its history a place of study and the Friday mosque; no page read dates the last lessons"}
+    - {value: Friday mosque, from: "1660", until: "192X", source: "https://ru.wikipedia.org/wiki/Регистан_(Самарканд)"}
+    - {value: museum, from: "1927", source: "https://ru.wikipedia.org/wiki/Регистан_(Самарканд)", note: "after 1927 and to this day; it shows the restoration of the Registan"}
+  access: {value: open, source: "https://wander-lush.org/things-to-do-in-samarkand-itinerary/", note: "with the Registan's ticket and in its hours; the ticket covers the museum in a wing"}
+  visible: something
+  not_in_worship: {from: "192X", source: "https://ru.wikipedia.org/wiki/Регистан_(Самарканд)", note: "the Friday mosque until the 1920s, then a museum"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tilakari_Madrasa"
+  stood: {from: "1660", source: "https://ru.wikipedia.org/wiki/Медресе_Тилля-Кари"}
+  picture: "Registan Tillya-Kari madrasah2014.JPG"
+  outline: {osm: relation/2437664}
+kinds:
+  historic-colleges: {}
+  places-of-worship: {type: mosque}
+sources:
+  - "https://ru.wikipedia.org/wiki/Медресе_Тилля-Кари"
+  - "https://en.wikipedia.org/wiki/Tilakari_Madrasa"
+  - "https://uz.wikipedia.org/wiki/Tillakori_madrasasi"
+  - "https://ru.wikipedia.org/wiki/Регистан_(Самарканд)"
+  - "https://en.wikipedia.org/wiki/Registan"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+notes: |
+  The youngest of the three madrasas, on the north side of the Registan, begun by Yalangtush Bahadur and finished after
+  his death. Its mosque, in the west wing of the courtyard, was the city's Friday mosque, since Bibi-Khanym and the mosque
+  of Alika Kukeldash lay in ruins. "Tilya-kori" means gilded, for the mosque's walls and vaults.
+  What is not of the 17th century: the turquoise dome, which the builders never raised, is of the 1970s. The gilding was
+  replaced with plain paint in 1885 (the Uzbek article), and the painting of the interior was restored by 1979. The outer
+  facing was restored in the early 1930s, the courtyard's fronts and the drum of the dome in 1950-1958.

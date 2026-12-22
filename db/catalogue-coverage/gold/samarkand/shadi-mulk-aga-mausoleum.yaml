@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shadi-mulk-aga-mausoleum
+ids: {wikidata: Q110319348}
+statements:
+  name: Shadi Mulk Aga Mausoleum
+  alias: [Shodi Mulk Oko Mausoleum, Turkan Ago Mausoleum, Shodimulk ogʻo maqbarasi, Turkan ogʻo maqbarasi, Мавзолей Шади-Мульк-ака]
+  shape: point
+  location: {value: {lat: 39.66234, lon: 66.98767}, source: "https://www.openstreetmap.org/node/4851348023"}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: shah-i-zinda, role: feature, source: "https://en.wikipedia.org/wiki/Shah-i-Zinda"}
+  construction: {from: "1371", until: "1372", source: "https://ru.wikipedia.org/wiki/Шахи-Зинда"}
+  maker:
+    - {value: Shamsiddin, role: architect, source: "https://ru.wikipedia.org/wiki/Шахи-Зинда", note: "a master of Samarkand; the three names are written in the tiles of the portal, by the Uzbek article"}
+    - {value: Badriddin, role: architect, source: "https://ru.wikipedia.org/wiki/Шахи-Зинда", note: "a master of Samarkand"}
+    - {value: Zayniddin Bukhari, role: architect, source: "https://ru.wikipedia.org/wiki/Шахи-Зинда", note: "the son of Shamsiddin, of Bukhara"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "one of the tombs of Shah-i-Zinda that the guide names, in its hours and with its ticket"}
+  visible: something
+  wikipedia_url: "https://uz.wikipedia.org/wiki/Turkan_ogʻo_maqbarasi"
+  stood: {from: "1372", source: "https://uz.wikipedia.org/wiki/Turkan_ogʻo_maqbarasi"}
+  picture: "Shadi Mulk Aga Mausoleum.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://uz.wikipedia.org/wiki/Turkan_ogʻo_maqbarasi"
+  - "https://ru.wikipedia.org/wiki/Шахи-Зинда"
+  - "https://en.wikipedia.org/wiki/Shah-i-Zinda"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://www.openstreetmap.org/node/4851348023"
+notes: |
+  The tomb that Timur's sister Turkan-aga built for her daughter Shadi Mulk, who died at the age of 11 on 29 December
+  1371; the mother was laid beside her in 1383. Guides name it by either. The Uzbek article has it as the first building of
+  Timur's time in Shah-i-Zinda. One room under a ribbed dome, tiled from the floor to the dome in carved and
+  painted turquoise; it stands opposite Shirin Bika Aga's, and the two are the best kept of the street.
+  It was studied and repaired in 1954. The point is OpenStreetMap's; Wikidata gives none, and the one of the Uzbek article carries the label of
+  another tomb, Khoja Ahmad's.

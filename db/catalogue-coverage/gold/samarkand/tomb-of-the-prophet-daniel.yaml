@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-the-prophet-daniel
+ids: {wikidata: Q1661582}
+statements:
+  name: Tomb of the Prophet Daniel
+  alias: [Khoja Doniyor Mausoleum, Tomb of Daniyar, Khoja Daniyar, Xoja Doniyor maqbarasi, Мавзолей Ходжа Дониёр]
+  shape: point
+  location: {value: {lat: 39.6734, lon: 66.99455}, source: "https://www.openstreetmap.org/way/302989825"}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within:
+    - {value: afrasiab, source: "https://www.openstreetmap.org/way/110296439", note: "by its point, inside OpenStreetMap's outline"}
+    - {value: samarkand-crossroad-of-cultures, source: "https://en.wikipedia.org/wiki/Khoja_Doniyor_Mausoleum", note: "on the World Heritage List since 2001 with the city's other monuments; it stands at the edge of Afrasiab"}
+  commemorates: {value: Q171724, source: "https://en.wikipedia.org/wiki/Khoja_Doniyor_Mausoleum", note: "the prophet, by legend; the book Samaria has a Doniyor who was a companion of Kusam ibn Abbas"}
+  construction: {from: "190X~", until: "190X~", source: "https://registon.uz/ru/heritage/monuments/item/37-mavzolej-khodzha-donijor", note: "the present building, of the very beginning of the 20th century, rebuilt several times since. The English infobox has the 15th century, when by legend Timur built a mosque at the grave"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "30,000 som for an adult, in November 2024; no page read gives hours. People of three religions come, Muslims, Christians and Jews (the English article)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khoja_Doniyor_Mausoleum"
+  stood: {from: "18XX", source: "https://uz.wikipedia.org/wiki/Xoja_Doniyor_maqbarasi", note: "a first mausoleum at the end of the 19th century; the present one is of the beginning of the 20th"}
+  picture: "Mausoleum Khoja Daniyar 5221.JPG"
+  outline: {osm: way/302989825}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "https://en.wikipedia.org/wiki/Khoja_Doniyor_Mausoleum"
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Ходжа_Дониёр"
+  - "https://uz.wikipedia.org/wiki/Xoja_Doniyor_maqbarasi"
+  - "https://registon.uz/ru/heritage/monuments/item/37-mavzolej-khodzha-donijor"
+  - "https://www.orexca.com/uzbekistan/samarkand/daniil_mausoleum.htm"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://www.openstreetmap.org/way/110296439"
+  - "https://www.openstreetmap.org/way/302989825"
+notes: |
+  A long, low building under five domes on a rise by the Siab, over a grave 18 m long, which by legend kept
+  growing. By legend Timur brought the prophet's remains here from Susa; Wikivoyage counts six cities that claim his
+  tomb, Susa in Iran before all. Pilgrims drink from the spring below. In 1996 Patriarch Alexy II blessed a dried
+  pistachio tree here, and it is told to have come to life.
+  The Uzbek article has the grave under river stones in the 1870s, with a small porch and a room beside it, a first
+  mausoleum at the end of the 19th century, and the one that stands put up by Mahmud, the elder of the city's
+  soap-boilers, whose patron Doniyor is. A photograph of the early 20th century shows six domes. A dig of 2001 found
+  the remains of a mosque of the 14th century.

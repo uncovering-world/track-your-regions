@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ak-saray-mausoleum
+ids: {wikidata: Q4273747}
+statements:
+  name: Ak-Saray Mausoleum
+  alias: [Oq Saroy mausoleum, Aksaray Mausoleum, Oqsaroy, Мавзолей Аксарай]
+  shape: point
+  location: {lat: 39.64797, lon: 66.97}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  construction: {from: "146X", until: "147X", source: "https://registon.uz/ru/heritage/monuments/item/36-mavzolej-ak-saraj", note: "1460-1470; no record of it survives, and the Russian article puts it in the 1470s by its likeness to Ishratkhana"}
+  ruined: {until: "2007", source: "https://ru.wikipedia.org/wiki/Мавзолей_Аксарай", note: "badly decayed in the photographs of the Turkestan Album of 1871-72 (the English article); saved from collapse in 1924-1925, a ruin until it was restored with private money"}
+  access: {value: open, source: "https://wander-lush.org/things-to-do-in-samarkand-itinerary/", note: "a caretaker lets visitors in, and the burial chamber at the back can be seen; no hours are given"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Oqsaroy"
+  stood: {from: "147X", source: "https://ru.wikipedia.org/wiki/Мавзолей_Аксарай"}
+  picture: "Мавзолей Ак-Сарай.jpg"
+  outline: {osm: way/615780496}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Аксарай"
+  - "https://uz.wikipedia.org/wiki/Oqsaroy"
+  - "https://registon.uz/ru/heritage/monuments/item/36-mavzolej-ak-saraj"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+  - "https://en.wikipedia.org/wiki/Oqsaroy"
+notes: |
+  A small tomb of the last Timurids, 30 m south-east of Gur-e-Amir and less visited: bare brick outside, and
+  inside walls and dome painted in blue and gold in the raised technique called kundal, over a panel of cut tiles. A
+  narrow stair goes down to an eight-sided crypt faced with marble, whose dead are not identified. It is thought to have been for
+  the men of the sultan Abu Said's family.
+  By the Uzbek article the outside was never finished; the guide wander-lush.org has blue tiles on the dome once. The
+  name means white palace: Timur's palace Ak-Saray in Shahrisabz is another place. No page read says that the tomb is
+  part of the World Heritage property.
