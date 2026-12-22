@@ -17,11 +17,25 @@ import { dangerSinceSql, inDangerSql, inscribedYearSql } from './inscription.js'
 
 const LIVERPOOL = 9741;
 const ARCHAEOLOGY_PLACE = 9742;
+/** The site's component, a part of its own place, and its record in the site. */
+const COMPONENT = 9743;
 const CURATORS = 11;
 
 let record = 0;
 let otherRecord = 0;
 let curator = 0;
+
+/** The record of one line of Liverpool's list, the component `holder`: a part, or the site itself on a site of one line. */
+async function componentRecord(holder: number): Promise<number> {
+  if (holder !== LIVERPOOL) {
+    await pool.query(
+      `INSERT INTO experiences (id, name, location) VALUES ($1, 'Pier Head', ST_SetSRID(ST_MakePoint(-2.995, 53.404), 4326))`, [holder]);
+  }
+  return (await pool.query<{ id: number }>(
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($1, $2, 10, '1150-001') RETURNING id`,
+    [holder, LIVERPOOL],
+  )).rows[0].id;
+}
 
 const on = (year: number, month: number | null = null, day: number | null = null): SourcedDate => ({
   year, month, day, span: null, circa: false, property: null, statement: null,
@@ -34,7 +48,7 @@ const stay = (from: SourcedDate | null, rest: Partial<StoredStay> = {}): StoredS
 });
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[LIVERPOOL, ARCHAEOLOGY_PLACE]]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[LIVERPOOL, ARCHAEOLOGY_PLACE, COMPONENT]]);
 }
 
 async function place(id: number, sourceName: string, key: string): Promise<number> {
@@ -104,6 +118,63 @@ describe('a site\'s inscription', () => {
     await expect(underLock(LIVERPOOL, (client, lock) => writeInscription(client, lock, record, { criteria: null, areaHa: 0 }))).rejects.toThrow();
     await expect(underLock(LIVERPOOL, (client, lock) => writeInscription(client, lock, record, { criteria: ['(xi)'] as never, areaHa: 1 })))
       .rejects.toThrow();
+  });
+});
+
+describe("a component's record in its site (#2811)", () => {
+  const areas = (id: number, criteria: string[] | null = null) => pool.query(
+    'INSERT INTO record_heritage_inscriptions (record_id, criteria, area_ha, buffer_ha, areas_item) VALUES ($1, $2, 12.5, 40, $3)', [id, criteria, 'Q2021552']);
+
+  it('holds its areas and the item they come from, a part\'s and a one-line site\'s of itself', async () => {
+    await expect(areas(await componentRecord(COMPONENT))).resolves.toMatchObject({ rowCount: 1 });
+    await pool.query('DELETE FROM experiences WHERE id = $1', [COMPONENT]);
+    await expect(areas(await componentRecord(LIVERPOOL))).resolves.toMatchObject({ rowCount: 1 });
+  });
+
+  it('holds no criteria, which are the whole property\'s, written with it or later', async () => {
+    const part = await componentRecord(COMPONENT);
+    await expect(areas(part, ['(ii)'])).rejects.toThrow(/criteria are the whole property's/);
+    await areas(part);
+    await expect(pool.query(`UPDATE record_heritage_inscriptions SET criteria = '{(ii)}' WHERE record_id = $1`, [part]))
+      .rejects.toThrow(/criteria are the whole property's/);
+  });
+
+  it('holds no stay on the Danger List, which lists a property whole', async () => {
+    const part = await componentRecord(COMPONENT);
+    await expect(underLock(LIVERPOOL, (client, lock) => writeDangerStays(client, lock, part, [stay(on(2012))])))
+      .rejects.toThrow(/not a World Heritage membership/);
+  });
+
+  it('leaves the buffer zone and the item to a component: a site\'s own row holds neither', async () => {
+    await expect(areas(record)).rejects.toThrow(/a buffer zone and an item are a component's/);
+  });
+
+  it('is refused areas in a whole another source states', async () => {
+    await pool.query(`INSERT INTO experiences (id, name, location) VALUES ($1, 'Pier Head', ST_SetSRID(ST_MakePoint(-2.995, 53.404), 4326))`, [COMPONENT]);
+    const stated = (await pool.query<{ id: number }>(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($1, $2, 12, 'Q9743001$A1B2C3D4-0000-4000-8000-000000000001') RETURNING id`, [COMPONENT, LIVERPOOL],
+    )).rows[0].id;
+    await expect(areas(stated)).rejects.toThrow(/neither a World Heritage membership/);
+  });
+
+  it('marks no place for pairing and settles no shape: nothing they renew reads its area', async () => {
+    const part = await componentRecord(COMPONENT);
+    // A shape no rule gives, written past the triggers, which any settle would put right.
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query('SET LOCAL session_replication_role = replica');
+      await client.query(`UPDATE experiences SET shape = 'line' WHERE id = $1`, [COMPONENT]);
+      await client.query('COMMIT');
+    } finally {
+      client.release();
+    }
+    await pool.query('DELETE FROM experience_pairing_due WHERE experience_id = $1', [COMPONENT]);
+    await areas(part);
+    await pool.query('UPDATE record_heritage_inscriptions SET area_ha = 13 WHERE record_id = $1', [part]);
+    await pool.query('DELETE FROM record_heritage_inscriptions WHERE record_id = $1', [part]);
+    expect((await pool.query('SELECT 1 FROM experience_pairing_due WHERE experience_id = $1', [COMPONENT])).rowCount).toBe(0);
+    expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [COMPONENT])).rows).toEqual([{ shape: 'line' }]);
   });
 });
 

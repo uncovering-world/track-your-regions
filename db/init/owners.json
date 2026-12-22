@@ -68,7 +68,7 @@
   {
    "trigger": "trg_inscription_on_heritage_record",
    "table": "record_danger_periods",
-   "function": "inscription_on_heritage_record",
+   "function": "danger_stay_on_heritage_record",
    "kind": "invariant"
   },
   {
@@ -768,7 +768,7 @@
    "table": "record_heritage_inscriptions",
    "writer": "db/heritageWriter.ts",
    "reader": "db/inscription.ts",
-   "when": "the UNESCO run's write of a site, and a curator's publish of its held change, under the place's lock"
+   "when": "the UNESCO run's write of a site and of its components' areas, and a curator's publish of its held change, under the site's lock"
   },
   {
    "table": "record_danger_periods",
