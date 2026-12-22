@@ -20,7 +20,7 @@ import type {
 import type { CommemoratedSubject } from '../../api/responses/placePeople.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { TextSource } from '@tyr/shared/textCredits';
-import type { CommemoratedSubject as StoredSubject } from '@tyr/shared/commemorates';
+import { MAP_SUBJECT, type Commemorates } from '@tyr/shared/commemorates';
 import type { HeldLines } from '../../db/subjectWriter.js';
 import type { Maker } from '@tyr/shared/makers';
 import { placeTimeOf } from './placeTime.js';
@@ -70,11 +70,15 @@ export function toSixDecimals(degrees: number): number {
 
 /**
  * A line's subjects as the answer names them (`subjectWriter.ts`, #2650): none
- * where the place holds no line, or a curator's line naming nobody.
+ * where the place holds no line, or a curator's line naming nobody. On a famous
+ * person's marker (`MAP_SUBJECT`) each carries what they did there, and an empty
+ * list where no run has read it: the card says the place is of their life, never
+ * that it commemorates them.
  */
-function servedSubjects(subjects: StoredSubject[] | undefined): CommemoratedSubject[] {
-  return (subjects ?? []).map(subject => ({
+function servedSubjects(line: Commemorates | undefined): CommemoratedSubject[] {
+  return (line?.subjects ?? []).map(subject => ({
     qid: subject.item, label: subject.label, article_url: subject.articleUrl, role: subject.role ?? null,
+    ...(line?.via === MAP_SUBJECT ? { acts: subject.acts ?? [], near: subject.near ?? false } : {}),
   }));
 }
 
@@ -162,6 +166,8 @@ export interface ExperienceListRow extends PlacePosition {
   leaf_count: number | null;
   treasure_count: number;
   finds_count: number;
+  /** A marker of one of the world list's people (`knownWorldwideSql`). */
+  person_known_worldwide: boolean | null;
   source_membership: Membership;
   /** Gone: standing periods, none open (`experiences.gone`). */
   gone: boolean;
@@ -197,6 +203,7 @@ export function experienceOf(row: ExperienceListRow): Experience {
     leaf_count: row.leaf_count,
     treasure_count: row.treasure_count,
     finds_count: row.finds_count,
+    ...(row.person_known_worldwide ? { person_known_worldwide: true as const } : {}),
     is_rejected: row.is_rejected,
     can_curate: row.can_curate,
     rejection_reason: row.rejection_reason,
@@ -312,8 +319,8 @@ export function experienceDetailOf(
     metadata: row.metadata,
     date_inscribed: row.date_inscribed,
     // Whom the place commemorates and what it depicts, read from its lines (#2144, #2404, #2650).
-    commemorates: servedSubjects(lines.commemorates?.value.subjects),
-    depicts: servedSubjects(lines.depicts?.value.subjects),
+    commemorates: servedSubjects(lines.commemorates?.value),
+    depicts: servedSubjects(lines.depicts?.value),
     // Who made it, in what role, read from its rows (#2651).
     makers: makers.map(maker => ({ qid: maker.item ?? null, label: maker.label, role: maker.role, article_url: maker.article ?? null })),
     created_at: iso(row.created_at),

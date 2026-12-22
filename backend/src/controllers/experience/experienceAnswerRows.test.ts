@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { CommemoratedSubject } from '@tyr/shared/commemorates';
 import { Experience, ExperienceDetail } from '../../api/responses/experiences.js';
 import {
   creditOf, experienceDetailOf, experienceOf, treasureOf, type ExperienceDetailRow, type ExperienceListRow, type TreasureRow,
@@ -98,6 +99,18 @@ describe('experienceDetailOf', () => {
       .toEqual([]);
   });
 
+  it('says what a person did at their marker, and an empty list where no run has read it (ADR-0277)', () => {
+    const ada = { item: 'Q7259', label: 'Ada Lovelace', articleUrl: null, readFrom: 'map-tag' as const };
+    const plaque = (subject: CommemoratedSubject, via: 'map-subject' | 'curator' = 'map-subject') =>
+      experienceDetailOf(ACROPOLIS, [], undefined, { commemorates: { value: { via, subjects: [subject] }, sourceIds: [14] } });
+    const read = plaque({ ...ada, acts: ['lived'], near: true });
+    expect(read.commemorates).toEqual([{ qid: 'Q7259', label: 'Ada Lovelace', article_url: null, role: null, acts: ['lived'], near: true }]);
+    expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(read))).success).toBe(true);
+    expect(plaque(ada).commemorates).toMatchObject([{ acts: [], near: false }]);
+    // A curator's own list says whom, not what they did there.
+    expect(plaque({ ...ada, readFrom: undefined }, 'curator').commemorates[0]).not.toHaveProperty('acts');
+  });
+
   it('serves the form a figure is shown in where the line says one (#2485)', () => {
     // The Lady Godiva equestrian statue (Q17540305) depicts Lady Godiva (Q106077) as an equestrian (Q2730732).
     const godiva = { item: 'Q106077', label: 'Lady Godiva', articleUrl: null, role: 'equestrian' };
@@ -120,7 +133,7 @@ const ACROPOLIS_ROW: ExperienceListRow = {
   kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, kinds: null,
   image_url: null, image_credit: null, latitude: 37.9715, longitude: 23.7263, focus: null,
   in_danger: false, danger_since: null, location_count: 1, cast_group: false, has_parts: false, leaf_count: null, treasure_count: 0, finds_count: 6,
-  source_membership: 'present', gone: false, missing_since: null, is_new: false,
+  person_known_worldwide: false, source_membership: 'present', gone: false, missing_since: null, is_new: false,
 };
 
 describe('experienceOf', () => {
@@ -132,6 +145,15 @@ describe('experienceOf', () => {
     expect(Experience.safeParse(wire).success).toBe(true);
     // A place that is not a whole pays no bytes for a frame it has none of.
     expect(wire).not.toHaveProperty('focus');
+  });
+
+  it('says that a person is known worldwide only where the row marks one who is (ADR-0277)', () => {
+    const plaque = experienceOf({ ...ACROPOLIS_ROW, person_known_worldwide: true });
+    expect(plaque.person_known_worldwide).toBe(true);
+    expect(Experience.safeParse(JSON.parse(JSON.stringify(plaque))).success).toBe(true);
+    for (const said of [false, null]) {
+      expect(experienceOf({ ...ACROPOLIS_ROW, person_known_worldwide: said })).not.toHaveProperty('person_known_worldwide');
+    }
   });
 
   it("leaves the card's keys to the place's own read, and each kind's source id with them (#657)", () => {

@@ -5,6 +5,7 @@
  */
 
 import { z } from 'zod/v4';
+import { LIFE_ACTS } from '@tyr/shared/commemorates';
 import { MAKER_ROLES } from '@tyr/shared/makers';
 
 export const CommemoratedSubject = z.strictObject({
@@ -14,8 +15,21 @@ export const CommemoratedSubject = z.strictObject({
   role: z.string().nullable().describe(
     'The form the work shows it in, without "as" (#2485): the Neptune Fountain shows the Rhine as `women`. Null where none is said.',
   ),
+  acts: z.array(z.enum(LIFE_ACTS)).optional().describe(
+    'Only on a marker of a famous person\'s life (ADR-0277): what its inscription says they did there, in the order of a'
+    + ' life. Elin Pelin `lived`, `worked` and `died` at his house in Sofia. Empty where it says none of these, or'
+    + ' where that is not read yet. Absent on every other place, and on a list a curator wrote.',
+  ),
+  near: z.boolean().optional().describe(
+    'Beside `acts`: whether they did it near the marker rather than at it. Charles Dickens lived near his plaque in Portsmouth.',
+  ),
 }).describe('One person or event a place commemorates (#2144), or a person or figure a work depicts (#2404, #2436).');
 export type CommemoratedSubject = z.infer<typeof CommemoratedSubject>;
+
+export const PersonKnownWorldwide = z.literal(true).describe(
+  'Only on a marker of a famous person\'s life that names one of the world list\'s people (ADR-0277 decision 2): Ada'
+  + ' Lovelace\'s plaque in London. It says how widely the person is known, not the plaque.',
+);
 
 export const PlaceMaker = z.strictObject({
   qid: z.string().nullable().describe('The maker\'s Wikidata item; null for a maker a curator named by hand.'),

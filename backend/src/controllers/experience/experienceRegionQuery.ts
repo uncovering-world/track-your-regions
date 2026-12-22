@@ -23,7 +23,7 @@ import {
 // A region's count is of places (ADR-0046 decision 8, #822): the cards it
 // offers, each once, whatever kinds they belong to.
 import { countedPlacesSql } from './experienceCounts.js';
-import { placeKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql, type ShownSql } from '../../db/membership.js';
+import { membershipAdmittedSql, placeKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql, type ShownSql } from '../../db/membership.js';
 import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
@@ -45,6 +45,15 @@ export function notRejectedInSql(regionsSql: string, experience = 'e'): string {
   return `NOT EXISTS (SELECT 1 FROM experience_rejections rej
                        WHERE rej.experience_id = ${experience}.id AND rej.region_id IN (${regionsSql}))`;
 }
+
+/**
+ * Whether the membership `m` admits a marker of one of the world list's people
+ * (ADR-0277 decision 2), off the evidence it was admitted on. A curator's own
+ * yes carries no evidence, so a marker they let back in shows no badge until a
+ * run admits it again.
+ */
+const knownWorldwideSql = (m: string): string =>
+  `(${membershipAdmittedSql(m)} AND ${m}.admission_code = 'famous-life' AND ${m}.admission_evidence->>'list' = 'world')`;
 
 /**
  * The rejection columns of a read that includes children: aggregated where the
@@ -126,6 +135,9 @@ export function rowColumnsSql(
         -- finds reads with, so the row and the card cannot disagree; the card
         -- reads the list wherever this count is above zero (cardAsksFinds).
         ${findsOnViewCountSql('e')} AS finds_count,
+        -- Whether it marks the life of one of the world list's people, off the
+        -- row's own membership (ADR-0277).
+        ${knownWorldwideSql('m')} AS person_known_worldwide,
         ${lifecycleSelectSql()},
         ${isNewSql('e', readerParam)} AS is_new
         ${rejectionSelect}

@@ -8,6 +8,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { membershipAdmittedSql } from '../../db/membership.js';
 import { placedInReaderRegionsSql } from '../../db/readerPredicates.js';
 import { buildRegionQueries, notRejectedInSql } from './experienceRegionQuery.js';
 
@@ -95,6 +96,18 @@ describe('treasure_count', () => {
  * future addition beside either one, made to the wrong statement, should
  * fail here rather than ship an unused column on the aggregate read.
  */
+describe('person_known_worldwide (ADR-0277)', () => {
+  it('is read off the row\'s own membership, while it admits the place', () => {
+    for (const includeChildren of [true, false]) {
+      const { query, countQuery } = buildRegionQueries({ regionId: 7, includeChildren, showRejected: false, limit: 20, offset: 0 });
+      expect(query).toContain(
+        `(${membershipAdmittedSql('m')} AND m.admission_code = 'famous-life' AND m.admission_evidence->>'list' = 'world') AS person_known_worldwide`,
+      );
+      expect(countQuery).not.toContain('famous-life');
+    }
+  });
+});
+
 describe('the count statements carry no per-object columns', () => {
   it('has no location_count or treasure_count, with children included', () => {
     const { countQuery } = buildRegionQueries({

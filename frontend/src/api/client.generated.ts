@@ -2319,6 +2319,11 @@ export interface ListedKind {
   fame?: number | null;
 }
 
+/**
+ * Only on a marker of a famous person's life that names one of the world list's people (ADR-0277 decision 2): Ada Lovelace's plaque in London. It says how widely the person is known, not the plaque.
+ */
+export type PersonKnownWorldwide = true;
+
 export type ExperienceSourceMembership = typeof ExperienceSourceMembership[keyof typeof ExperienceSourceMembership];
 
 
@@ -2504,6 +2509,7 @@ export interface Experience {
      * @maximum 9007199254740991
      */
   finds_count: number;
+  person_known_worldwide?: PersonKnownWorldwide;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -2691,6 +2697,7 @@ export interface NoLongerExperience {
      * @maximum 9007199254740991
      */
   finds_count: number;
+  person_known_worldwide?: PersonKnownWorldwide;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -2840,6 +2847,7 @@ export interface NotYetExperience {
      * @maximum 9007199254740991
      */
   finds_count: number;
+  person_known_worldwide?: PersonKnownWorldwide;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -3928,6 +3936,17 @@ export type ExperienceDetailHoldsWithinItem = {
   regions: ExperienceRegionRef[];
 };
 
+export type CommemoratedSubjectActsItem = typeof CommemoratedSubjectActsItem[keyof typeof CommemoratedSubjectActsItem];
+
+
+export const CommemoratedSubjectActsItem = {
+  born: 'born',
+  lived: 'lived',
+  studied: 'studied',
+  worked: 'worked',
+  died: 'died',
+} as const;
+
 /**
  * One person or event a place commemorates (#2144), or a person or figure a work depicts (#2404, #2436).
  */
@@ -3945,6 +3964,10 @@ export interface CommemoratedSubject {
      * @nullable
      */
   role: string | null;
+  /** Only on a marker of a famous person's life (ADR-0277): what its inscription says they did there, in the order of a life. Elin Pelin `lived`, `worked` and `died` at his house in Sofia. Empty where it says none of these, or where that is not read yet. Absent on every other place, and on a list a curator wrote. */
+  acts?: CommemoratedSubjectActsItem[];
+  /** Beside `acts`: whether they did it near the marker rather than at it. Charles Dickens lived near his plaque in Portsmouth. */
+  near?: boolean;
 }
 
 /**
