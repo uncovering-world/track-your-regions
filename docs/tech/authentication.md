@@ -285,6 +285,9 @@ selectors should reuse this directory rather than enumerate assignments.
 | POST | `/api/auth/refresh` | Rotate tokens | No (uses httpOnly cookie) |
 | POST | `/api/auth/logout` | Invalidate refresh token | No |
 | POST | `/api/auth/change-password` | Change password (local accounts) | Yes |
+| POST | `/api/auth/delete-account` | Ask for the account to be deleted (§ Deleting an account) | Yes |
+| POST | `/api/auth/cancel-deletion` | Keep an account that waits to be erased, and sign in to it | No (takes the sign-in's `deletionToken`) |
+| POST | `/api/auth/erase-account` | Erase an account that waits to be erased now | No (takes the sign-in's `deletionToken`) |
 | POST | `/api/auth/exchange-code` | Exchange one-time OAuth code for tokens | No |
 | GET | `/api/auth/me` | Get current user profile | Yes |
 | GET | `/api/auth/google` | Redirect to Google OAuth | No |
@@ -297,13 +300,14 @@ selectors should reuse this directory rather than enumerate assignments.
 Every answer above, `GET /api/users/me` and the preferences routes are declared as a strict schema in `backend/src/api/responses/auth.ts` (ADR-0066) and sent through `respond()`, after the handler's `try` so a body that fails its schema reaches the error handler as the named 500:
 - **A session started**, by signing in, verifying an email or renewing from the refresh cookie (`SessionStarted`), carries the access token and the account (`PublicUser`: id, uuid, email, display name, role, avatar, whether the email is verified, and the provider, null where none is recorded).
 - **The OAuth code exchange** (`CodeExchanged`) carries the access token alone. The client reads the account afterwards through `GET /api/auth/me`.
+- **A sign-in to an account that waits to be erased** (`DeletionPending`), by the login or by the code exchange, carries no session: the moment it is erased after and a one-time `deletionToken` (§ Deleting an account). Both answers are a union (`SignInAnswer`, `CodeExchangeAnswer`), told apart by which of the two tokens is there.
 - **A password change** (`PasswordChanged`) carries the new access token and the sentence to show.
 - **Registration and a resent verification** (`AuthMessage`) carry one message, the same whether or not the address has an account.
 - **The account read** (`MyAccount`, `GET /api/users/me`) carries the profile and, for a curator or an admin, what their assignments reach (`CuratorScope`).
 - **The visitor's own preferences** (`MyPreferences`, `GET` and `PUT /api/users/me/preferences`, #1604) carry the maps app places open in, null for *ask each time*, and the reading languages a Wikipedia link opens in, first choice first, null for the browser's (#2209); the `PUT` body names either or both and keeps the one it leaves out, and accepts only the values of `MAPS_APPS` or null, and at most `MAX_READING_LANGUAGES` distinct codes matching `READING_LANGUAGE`, English not among them since the list is what is read ahead of it, or null (`@tyr/shared/preferences`).
 - **The traveller's own data as a file** (`MyExport`, `GET /api/users/me/export`, and the CSV of `GET /api/users/me/export/csv`, #591) carries the account by name (never a hash, a token or a provider's id), the settings and every visit, for its owner alone ([data-export.md](data-export.md)).
 
-No schema names the refresh token: it travels only in its httpOnly cookie. `routerOf` (`backend/src/api/route.ts`) refuses at startup a route whose response schema declares `accessToken` under any cache policy but `token`, so a new one is marked `private, no-store` the moment it declares the key. On the web, `frontend/src/api/auth.ts` re-exports these types, and the session refresh in `fetchUtils.ts` reads `SessionStarted`.
+No schema names the refresh token: it travels only in its httpOnly cookie. `routerOf` (`backend/src/api/route.ts`) refuses at startup a route whose response schema declares `accessToken`, in any answer of a union too, under any cache policy but `token`, so a new one is marked `private, no-store` the moment it declares the key. On the web, `frontend/src/api/auth.ts` re-exports these types, and the session refresh in `fetchUtils.ts` reads `SessionStarted`.
 
 ### Request/Response Examples
 
@@ -360,8 +364,9 @@ curl -X POST http://localhost:3001/api/auth/refresh \
 2. **Refresh Token**: Long-lived (7 days), stored as httpOnly cookie (`tyr-refresh-token`, path `/api/auth`, SameSite=Strict in prod), hashed (SHA-256) in DB
 3. **Token Rotation**: Each refresh invalidates the old refresh token and issues a new one within the same token family
 4. **Token Family Tracking**: All rotated tokens share a `family_id`. If a revoked token is reused (indicating theft), the entire family is revoked, forcing re-login on all devices that shared that session chain
-5. **JWT Claims**: Tokens include `iss` (track-your-regions), `aud` (track-your-regions-app), and `jti` (unique token ID), verified on every request. Payload contains only `sub` (user ID), `uuid`, and `role` — no PII
+5. **JWT Claims**: Tokens include `iss` (track-your-regions), `aud` (track-your-regions-app), and `jti` (unique token ID), verified on every request. Payload contains only `sub` (user ID), `uuid`, and `role` — no PII. `iat` is to the millisecond. A token a sign-in issues also says when that sign-in was (`auth_time`); one a refresh issues does not, so `signedInWithin()` never reads a refresh as a sign-in
 6. **Logout Blacklist**: On logout, the access token's `jti` is added to an in-memory blacklist. `verifyAccessToken()` checks this blacklist, immediately rejecting logged-out tokens instead of waiting for expiry. Blacklist entries auto-clean every 5 minutes. The server can only blacklist a token the logout request carries, so the web's `logout()` (`frontend/src/api/auth.ts`) sends the session's token as it stands. `useAuth` takes that token before it clears its own state, and never refreshes it first, since a refresh would rotate the cookie being revoked. Logout is a public route, so `blacklistAccessToken()` stores only a live token this server signed. It verifies the token as `verifyAccessToken()` does, and a forged or expired one adds no entry, which keeps the blacklist bounded by the tokens actually issued
+   The same function refuses every access token an account held before it was asked to be deleted: a cut per account (`refuseTokensIssuedBefore()`), kept as long as a token lives. The table `access_token_cuts` holds it too, and `restoreTokenCuts()` reads it at startup, so an account erased before a restart stays signed out
 7. **Session Limits**: Max 10 concurrent refresh tokens per user. When the limit is exceeded, the oldest tokens are automatically revoked
 8. **Token Cleanup**: Expired and revoked refresh tokens are cleaned up every 6 hours via the `cleanup_refresh_tokens()` database function
 9. **A Failed Refresh**: `refreshSession()` (`frontend/src/api/fetchUtils.ts`) says why a refresh renewed nothing (`RefreshFailed`). **Refused** is a 401 from `/api/auth/refresh`: the cookie holds no session (none, revoked, expired), so the session is over. `useAuth`'s silent refresh then drops the token and signs the tab out through the same `auth:session-expired` path an expired session takes, `forgetIdentity()` included, and a call made under the `session` policy fires that event and answers its own 401. The tab never keeps a signed-in face with no session to write with. **Unreachable** is everything else: the network, the server failing, `refreshLimiter`'s 429. It says nothing of the session, so the tab keeps its traveller and the token in hand, which may still be good, and is not signed out over a blip. A call whose 401 could not be renewed that way is not sent again and answers `SESSION_UNREACHABLE` (503) with the sentence "Your session could not be renewed just now, so nothing was done. Try again in a moment." (#2506)
@@ -374,6 +379,8 @@ OAuth callbacks (Google, Apple) don't return tokens directly. Instead:
 3. Frontend exchanges the code via `POST /api/auth/exchange-code`
 4. Server returns access token in response body, sets refresh token as httpOnly cookie
 5. The one-time code is deleted after use (replay-proof)
+
+The code stands for the sign-in and holds no tokens: the exchange starts the session (`authCodes` in `backend/src/controllers/auth/sessionTokens.ts`, `answerSignIn` in `signIn.ts`), so a code nobody exchanges leaves none behind.
 
 This prevents tokens from appearing in URLs, browser history, or server logs.
 
@@ -388,6 +395,8 @@ Auth endpoints are rate-limited per IP via `express-rate-limit`:
 - **Resend verification**: 3 / hour
 - **Verify email**: 10 / minute
 - **Exchange code** (OAuth): 10 / minute
+- **Asking for the account to be deleted**: the login's own limiter and bucket, so a password guessed there counts with those guessed at sign-in
+- **Cancelling a deletion and erasing now**: 10 / minute together
 
 Uses `draft-7` standard headers (`RateLimit-Policy`, `RateLimit`).
 
@@ -405,8 +414,56 @@ Uses `draft-7` standard headers (`RateLimit-Policy`, `RateLimit`).
 
 ## Deleting an account
 
-Nothing in the product deletes an account yet; `DELETE FROM users WHERE id = …` works for any of
-them (#1176, ADR-0225 decision 47). A column that references `users` is one of two things, and
+A person asks for their own account to be deleted; it is hidden and signed out at once, and erased
+14 days later (`ACCOUNT_DELETION_DAYS`, `@tyr/shared/auth`). Until then a sign-in offers only to
+cancel that or to erase it now
+([ADR-0282](../decisions/0282-a-sign-in-while-an-account-waits-to-be-erased-only-cancels-that-or-erases-it-now.md),
+#1176). No screen offers it yet: the web tells a person who signs in to such an account that it is
+being deleted, and until when.
+
+### Asking, cancelling, erasing
+
+`backend/src/services/accountDeletion.ts` is the one writer of `users.deletion_requested_at` and of
+`access_token_cuts`, and the handlers are in `backend/src/controllers/auth/accountDeletionController.ts`.
+
+- **`POST /api/auth/delete-account`**, body `{ password }`, answers `{ erasedAfter }`. An account with
+  a password sends it (400 without one, 401 for a wrong one). An account with none needs a sign-in at
+  most ten minutes old and sends nothing (403 `RECENT_SIGN_IN_REQUIRED`). The last admin gets 409
+  `LAST_ADMIN`. It revokes every refresh token, deletes the verification links, refuses the access
+  tokens issued so far, clears the cookie, and sends the person a letter with the date. The letter is
+  not waited for, and one that fails is logged by the mailer's code and never by the address.
+- **A right sign-in during the days** answers `{ deletionToken, erasedAfter }` and no cookie. The
+  token lives ten minutes, works once, and answers only the request it was given for.
+- **`POST /api/auth/cancel-deletion`**, body `{ deletionToken }`, clears the date and answers a
+  session. **`POST /api/auth/erase-account`**, same body, deletes the row and answers
+  `{ erased: true }`. A token used, expired or from an earlier request gets 401.
+
+**No session starts beside a request.** `createRefreshToken` writes the token in one statement that
+holds the account's row `FOR SHARE` and asks whether it waits; the request updates that row first and
+revokes after. So of a refresh and a request, the second sees the first. Every caller makes the access
+token before the refresh token, so an access token of a session that lost the race is older than the cut.
+The cut's moment is taken with the row held, and memory learns it once the request is committed. A
+request that finds the account already waiting ends nothing.
+
+**The erasure.** `eraseDueAccounts` runs at startup and every hour (`bootWriters.ts`) and deletes each
+account whose days have passed in a statement of its own that asks the date again. A cancellation a
+moment earlier wins, two processes do no harm, and an account that fails is tried again by the next pass.
+The same pass deletes the cuts that no living token is older than.
+
+**While it waits, nobody else sees the person.** `actorNameSql` names their acts "a deleted account" and
+`actorIdSql` leaves the id out; the Curators directory, the user search, the list of who acted and the
+activity filter leave the account out; and it is given no curator scope. A new read that shows a
+person to somebody else asks `deletion_requested_at IS NULL`, or takes the name from `actorNameSql`.
+
+**The last admin.** The trigger `keep_one_admin` (`db/init/16-accounts.sql`) refuses a demotion, a
+request or a delete that would leave no admin a person can sign in as, and orders two who ask at once.
+An admin waiting to be erased does not count, nor does one with no password and no provider, such as
+the build's own account, nor one with a password alone whose address was never verified.
+
+### What the erasure takes, and what it leaves
+
+`DELETE FROM users WHERE id = …` is the whole of it (ADR-0225 decision 47). A column that references
+`users` is one of two things, and
 `backend/src/db/deletedAccount.db.test.ts` holds every one of them to it:
 
 - **The person's own row**, `ON DELETE CASCADE`: visits with their trips, notes and ratings,
@@ -424,7 +481,9 @@ and a screen says "a deleted account" where it would name them: `actorNameSql`
 (`backend/src/db/actorName.ts`) is the one place that turns an act's account into the name shown.
 A new act still names its curator.
 
-The address is free to register again once the row is gone.
+The address is free to register again once the row is gone. For at most an hour and a quarter after
+the request, `access_token_cuts` keeps the account's number and that moment, with no key to the
+account on purpose, so that its last access tokens stay refused.
 
 ## Account Field Limits
 
@@ -486,7 +545,7 @@ function MyComponent() {
 8. **OAuth Security**: One-time code exchange prevents token leakage in URLs/logs.
 9. **CSRF Protection**: Three layers — Origin header verification on state-changing requests, SameSite=Strict on refresh cookie, access token in Authorization header (not cookie).
 10. **Logout Invalidation**: Access token JTI blacklisted in-memory on logout (immediate effect, no 15-min window).
-11. **Cache headers follow the middleware**: the middleware that puts an identity on the request is the one that says how the response may be cached. `requireAuth` marks every response it fronts `Cache-Control: private, no-store` + `Vary: Authorization` — the caller's own data, kept out of the browser's disk cache after sign-out (#710); `optionalAuth` marks its responses `private, no-cache` — public data shaped by the caller, which a shared cache may not serve to the next reader while the browser keeps its revalidation round-trip (#597). A route that needs another value declares it (ADR-0071), and the registry sets it after the middleware. Two policies let a shared cache keep the answer: a route declared `public` reads no token, so its `shared-revalidate` policy answers `public, no-cache`, and the registry refuses that policy on any route that reads one; and a gated route may declare `{ maxAge, shared: reason }`, which the admin image proxy does — `public, max-age=86400`, because what it returns is a Wikimedia Commons picture unchanged. Every other response keeps `private`. The read whose body is public reference data behind the auth gate — the GADM geometry read `GET /api/divisions/:divisionId/geometry` — says `private, no-cache`, which is the override an admin read most often needs: gated for who asks, not for what it returns. Its route declares it (`cache: 'revalidate'`, ADR-0071). The SSE streams — `GET /api/admin/wv-import/matches/:worldViewId/color-match-stream`, `GET /api/admin/wv-import/matches/:worldViewId/coverage-stream` and `GET /api/world-views/regions/:regionId/geometry/compute-stream` — say `private, no-cache` too, by their routes' declared `revalidate` policy (ADR-0071); and their token rides in the query string (`EventSource` cannot send headers), so nothing else holds a shared cache off them. The admin review images (`GET /api/admin/wv-import/water-crop/:reviewId/:componentId/:subCluster`, `GET /api/admin/wv-import/cluster-preview/:reviewId` and `GET /api/admin/wv-import/cluster-highlight/:reviewId/:label`) are fetched with the header and declare `{ maxAge: 300 }`, `private, max-age=300`. The responses handing out an access token say `private, no-store` for themselves, with the `Pragma: no-cache` RFC 6749 § 5.1 asks for beside it — the `token` cache policy their routes declare (`backend/src/api/route.ts`, ADR-0071), which `routerOf` requires of any route whose response schema declares `accessToken`: `POST /api/auth/login`, `/verify-email`, `/refresh` and `/exchange-code` run before any of this, and `POST /api/auth/change-password` is behind `requireAuth` and declares it too, so all of them read alike. The reasoning is in `docs/security/SECURITY.md` § Headers.
+11. **Cache headers follow the middleware**: the middleware that puts an identity on the request is the one that says how the response may be cached. `requireAuth` marks every response it fronts `Cache-Control: private, no-store` + `Vary: Authorization` — the caller's own data, kept out of the browser's disk cache after sign-out (#710); `optionalAuth` marks its responses `private, no-cache` — public data shaped by the caller, which a shared cache may not serve to the next reader while the browser keeps its revalidation round-trip (#597). A route that needs another value declares it (ADR-0071), and the registry sets it after the middleware. Two policies let a shared cache keep the answer: a route declared `public` reads no token, so its `shared-revalidate` policy answers `public, no-cache`, and the registry refuses that policy on any route that reads one; and a gated route may declare `{ maxAge, shared: reason }`, which the admin image proxy does — `public, max-age=86400`, because what it returns is a Wikimedia Commons picture unchanged. Every other response keeps `private`. The read whose body is public reference data behind the auth gate — the GADM geometry read `GET /api/divisions/:divisionId/geometry` — says `private, no-cache`, which is the override an admin read most often needs: gated for who asks, not for what it returns. Its route declares it (`cache: 'revalidate'`, ADR-0071). The SSE streams — `GET /api/admin/wv-import/matches/:worldViewId/color-match-stream`, `GET /api/admin/wv-import/matches/:worldViewId/coverage-stream` and `GET /api/world-views/regions/:regionId/geometry/compute-stream` — say `private, no-cache` too, by their routes' declared `revalidate` policy (ADR-0071); and their token rides in the query string (`EventSource` cannot send headers), so nothing else holds a shared cache off them. The admin review images (`GET /api/admin/wv-import/water-crop/:reviewId/:componentId/:subCluster`, `GET /api/admin/wv-import/cluster-preview/:reviewId` and `GET /api/admin/wv-import/cluster-highlight/:reviewId/:label`) are fetched with the header and declare `{ maxAge: 300 }`, `private, max-age=300`. The responses handing out an access token say `private, no-store` for themselves, with the `Pragma: no-cache` RFC 6749 § 5.1 asks for beside it — the `token` cache policy their routes declare (`backend/src/api/route.ts`, ADR-0071), which `routerOf` requires of any route whose response schema declares `accessToken`: `POST /api/auth/login`, `/verify-email`, `/refresh`, `/exchange-code` and `/cancel-deletion` run before any of this, and `POST /api/auth/change-password` is behind `requireAuth` and declares it too, so all of them read alike. The reasoning is in `docs/security/SECURITY.md` § Headers.
 
 ## Adding New OAuth Providers
 

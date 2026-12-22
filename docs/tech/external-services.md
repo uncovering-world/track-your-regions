@@ -484,7 +484,7 @@ keyed by `ANTHROPIC_API_KEY`, ADR-0201).
   asks for a published privacy policy, which the product does not have yet. That is owed before
   public sign-in (#1177).
 
-**SMTP** (`services/emailService.ts`, the verification email). The provider is a deployment's
+**SMTP** (`services/emailService.ts`, the verification email and the letter about an account asked to be deleted). The provider is a deployment's
 choice, and its terms join this register when one is chosen. With no SMTP configured, the
 development server prints the verification link instead.
 

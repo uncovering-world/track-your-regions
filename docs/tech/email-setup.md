@@ -96,6 +96,10 @@ Your email provider will give you the exact records to add. In Cloudflare:
 | `EMAIL_FROM` | No | `noreply@localhost` | Sender email address |
 | `FRONTEND_URL` | No | `http://localhost:5173` | Used to construct verification links |
 
+## The letter about a deleted account
+
+A person who asks for their account to be deleted gets a letter (`sendDeletionEmail`, #1176): the day it is erased and how to keep it. It holds no link that acts, and the console prints it where no SMTP is set.
+
 ## How Email Verification Works
 
 1. User registers with email/password
