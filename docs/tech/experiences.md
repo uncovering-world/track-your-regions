@@ -4388,6 +4388,8 @@ inscription and its stays on the List in Danger in two tables of their own
   to the four places the dataset gives (the Rietveld Schröder House is 0.0075 ha, 75 m²).
   An area of 0 is refused: the dataset's 0.0, for the Struve Geodetic Arc and 84 other sites on
   2026-11-29, is no area, and is read as none (`areaOf`, `unescoHeritage.ts`).
+  A component's record in its site has a row too, with the component's own areas and no criteria
+  (*The components' areas*, below), so a row alone never says that a place is a World Heritage Site.
 - `record_listings` — the periods the site carries the title: from its inscription, and ended
   where the Committee struck it off (`ending` `delisted`). Liverpool – Maritime Mercantile City
   holds 2004 to 21 July 2021. The table is every kind's since #2649 (below).
@@ -4396,10 +4398,37 @@ inscription and its stays on the List in Danger in two tables of their own
   overlap, and a curator's stay is kept only where the curator claimed the stays.
 
 Each row names who stated it: the source (UNESCO, or Curators) and the curator who decided it, and
-for a stated date the Wikidata statement it was read from. An inscription and a stay stand only on
-UNESCO's record in a kept-outside kind (`inscription_on_heritage_record()`): Cologne Cathedral's
-World Heritage membership holds criteria (i)(ii)(iv), its Places of worship one none. An inscribed area is an input of the near-places pairing (`candidatePairsSql`),
-so a new or moved area marks the site's place due (`inscription_area_marks_pairing()`).
+for a stated date the Wikidata statement it was read from. Criteria and a stay stand only on
+UNESCO's record in a kept-outside kind (`inscription_on_heritage_record()`,
+`danger_stay_on_heritage_record()`): Cologne Cathedral's World Heritage membership holds criteria
+(i)(ii)(iv), its Places of worship one none. The site's inscribed area is an input of the near-places
+pairing (`candidatePairsSql`), so a new or moved one marks the site's place due
+(`inscription_area_marks_pairing()`). A component's area marks nothing and settles no shape.
+
+**The components' areas** (#2811, `componentAreas.ts`). UNESCO's dataset gives a serial site one area
+for the whole property. Wikidata gives many of its components their own, copied by hand from
+UNESCO's pages: the area (`P2046`) that applies to the World Heritage Site (`P518` = `Q9259`), and
+the one that applies to its buffer zone (`Q64364418`), on the item carrying the component's reference
+(`P757`). The run reads them from the local subset once, and writes them with the site
+(`writeComponentAreas`, `db/heritageWriter.ts`), under the site's lock:
+
+- Each goes on the component's record in the site, as `area_ha` and `buffer_ha`, with the item both
+  were read from in `areas_item`; a buffer zone only another item states is not written. The Roman Theatre of Orange (163-001) holds 9.41 ha and a buffer
+  zone of 116 ha. A site of one line holds them on its own record of that line where the line has a
+  component number (211-001). One numbered as the property (1743) gets none, since the membership
+  holds the property's area.
+- An area that names no part is read as neither: Saint Petersburg's centre is given 3,934 ha that
+  way, and none of that site's components has an area. Hectares, square kilometres and square metres
+  are read, and an area of 0 is none.
+- Two figures for one component are a contradiction, so neither is written and the run's log names the
+  reference (`agreedArea`). A reference several records of a site carry says nothing of any of them.
+- A figure Wikidata no longer states is taken away. Each change is asked of the gate (`gateVerdict`): it
+  passes as `unseen`, and a curator's claim on `heritage.area` of that record keeps both figures. The run
+  files no conflict for one, since a component's areas are on no change set.
+- A component the list no longer gives keeps what it held, and so does every component where the
+  subset is not built.
+
+No shape or outline rule reads a component's area.
 
 **The run writes them through the gate, as four fields** (`heritageWrites.ts`, `heritage.criteria`,
 `heritage.area`, `heritage.danger`, `heritage.listing` in `@tyr/shared/placeFields`). The criteria
@@ -7074,8 +7103,8 @@ of that tier joined:
    the same object holds its pin (Siemensstadt), or it covers a quarter of the item's area
    (`PART_UNDER_ITS_ITEM`). Where no item draws one, it must lie within 100 m or twice the radius
    of a disc of its area (`PART_PIECE_REACH_M`): Mount Wuyi's second part takes no 1.6 ha piece
-   794 m off. The catalogue holds no inscribed area of a component, so a part no item draws is
-   bounded by the property alone (Kerripit Beech Flora Reserve, 36,984 ha of Gondwana);
+   794 m off. A part's own inscribed area (§ A site's history on the lists) is evidence no outline
+   rule reads, so a part no item draws is bounded by the property alone (Kerripit Beech Flora Reserve, 36,984 ha of Gondwana);
 4. an area carrying the part's item within 1 km, never an administrative or cadastral boundary
    (`ADMINISTRATIVE_TAGS`): Britz's Hufeisensiedlung is way 256541563 by Q644490. The layer
    keeps whole every area carrying a part's item that is no such boundary (`partItems`,

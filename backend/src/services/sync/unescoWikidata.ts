@@ -564,7 +564,7 @@ function itemId(value: string | null): string | null {
  * only by the variant is the finder's to propose to a curator, never an
  * identity this reader records (#1344).
  */
-const comparableRef = (value: string): string => value.trim().toLowerCase().replace(/\s+/g, ' ');
+export const comparableRef = (value: string): string => value.trim().toLowerCase().replace(/\s+/g, ' ');
 
 /**
  * The component statements a site's references may be stated in: those under

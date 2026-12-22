@@ -44,6 +44,7 @@ import { unescoProvenance, type ComponentsFrom } from './unescoProvenance.js';
 import type { FieldEvidence, WikidataReading } from './fieldEvidence.js';
 import { changeFieldEntriesSql } from '../../db/changeFields.js';
 import type { UpsertOptions } from './experienceUpsert.js';
+import { readComponentAreas, recordComponentAreas, type StatedComponentAreas } from './componentAreas.js';
 import { delistedSites, type DelistedSite, type HeldDelistedSite } from './delistedSites.js';
 import { writeHeldHistory } from './heldHistory.js';
 import { latestExtension, readSiteExtensions, startOfLine, type Extension, type SiteExtensions } from './siteExtensions.js';
@@ -714,6 +715,8 @@ export function syncUnescoSites(
   let factsAnswered = false;
   // What Wikidata states of the lists, from the local subset; null where it holds none.
   let statements: HeritageStatements | null = null;
+  // What Wikidata states of the components' areas (#2811), from the same subset; null where it holds none.
+  let componentAreas: StatedComponentAreas | null = null;
   const components = newComponentReport();
   // The sites the List gives neither a point nor a component, and the lines
   // Wikidata gives them (#3078); null where it was not asked or did not answer.
@@ -740,6 +743,10 @@ export function syncUnescoSites(
       console.warn('[UNESCO Sync] Could not read the lists\' history from the Wikidata subset; the records keep what they hold:', (error as Error).message);
       return null;
     });
+    componentAreas = await readComponentAreas().catch((error: unknown) => {
+      console.warn('[UNESCO Sync] Could not read the components\' areas from the Wikidata subset; the records keep what they hold:', (error as Error).message);
+      return null;
+    });
     const delisted = statements ? await delistedSites(statements, new Set(records.map((record) => String(record.id_no).trim()))) : [];
     return [...records.map((listed) => ({ listed })), ...delisted.map((site) => ({ delisted: site }))];
   };
@@ -761,6 +768,10 @@ export function syncUnescoSites(
         from: 'list', dated: extensions.get(site), extension: latestExtension(record, Number(recordsReadAt.slice(0, 4))),
       },
     );
+    if (!context.dryRun && componentAreas && result.experienceId) {
+      const refs = silent ? (read ?? []).map((line) => line.ref) : processed.locations.flatMap((line) => line.externalRef ?? []);
+      await recordComponentAreas(componentAreas, result.experienceId, refs, components);
+    }
     if (!context.dryRun && factsAnswered && result.experienceId) {
       const run = { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID };
       const changed = read

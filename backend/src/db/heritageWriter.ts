@@ -5,7 +5,9 @@
  * each keyed by the site's World Heritage membership
  * (`db/init/10-world-heritage.sql`). The periods the site is on the List are
  * its listings, which every membership holds and `listingWriter.ts` writes;
- * `heritageOf` reads them with the rest.
+ * `heritageOf` reads them with the rest. The inscribed areas of the site's
+ * components are in the first table too, each on the component's record in the
+ * site (`writeComponentAreas`, #2811).
  *
  * The two tables' writer is this module alone, which the backend lint holds
  * (`HERITAGE_WRITE_RULES`, ADR-0069). Every write is made under the place's lock
@@ -43,6 +45,15 @@ export type StoredStay = HeritagePeriod & StatedBy;
 export interface Inscription {
   criteria: HeritageCriterion[] | null;
   areaHa: number | null;
+}
+
+/** One component's areas, on its record in the site: each null where it has none. */
+export interface ComponentAreas {
+  areaHa: number | null;
+  /** Its buffer zone's area. */
+  bufferHa: number | null;
+  /** The Wikidata item the areas were read from; null where there are none. */
+  item: string | null;
 }
 
 /** What a World Heritage membership holds. `inscription` is null where no row was written yet. */
@@ -126,6 +137,26 @@ export async function writeInscription(
      WHERE (record_heritage_inscriptions.criteria, record_heritage_inscriptions.area_ha)
            IS DISTINCT FROM (EXCLUDED.criteria, EXCLUDED.area_ha)`,
     [recordId, inscription.criteria, inscription.areaHa],
+  );
+}
+
+/**
+ * Write the areas of one component of a site, on its record in the site
+ * (`recordId`), under the site's lock: a component with no area holds no row.
+ * What the run may write is its caller's to ask (`componentAreas.ts`).
+ */
+export async function writeComponentAreas(
+  client: PoolClient, _lock: LockedExperience, recordId: number, areas: ComponentAreas,
+): Promise<void> {
+  if (areas.areaHa === null && areas.bufferHa === null) {
+    await client.query('DELETE FROM record_heritage_inscriptions WHERE record_id = $1', [recordId]);
+    return;
+  }
+  await client.query(
+    `INSERT INTO record_heritage_inscriptions (record_id, area_ha, buffer_ha, areas_item) VALUES ($1, $2, $3, $4)
+     ON CONFLICT (record_id) DO UPDATE
+       SET area_ha = EXCLUDED.area_ha, buffer_ha = EXCLUDED.buffer_ha, areas_item = EXCLUDED.areas_item`,
+    [recordId, areas.areaHa, areas.bufferHa, areas.item],
   );
 }
 

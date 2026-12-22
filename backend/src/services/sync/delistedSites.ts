@@ -40,15 +40,12 @@
 
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
-import type { CompactStatement } from '../dumps/wikidata/compactEntity.js';
-import { criteriaOf, historyOfSite, type Designation, type HeritageStatements } from './heritageStatements.js';
+import { agreedArea, statedAreas } from './componentAreas.js';
+import { criteriaOf, historyOfSite, WORLD_HERITAGE_SITE_ITEM, type Designation, type HeritageStatements } from './heritageStatements.js';
 import { UNESCO_SOURCE_ID, type HeritageReading } from './heritageWrites.js';
 import { entitiesOf } from './subset/entities.js';
 import type { HeldRecord } from './heldHistory.js';
-import { bestStatements, itemOf } from './subset/values.js';
-
-/** Wikidata's hectare and square kilometre, the units an area is read in. */
-const HECTARES: Readonly<Record<string, number>> = { Q35852: 1, Q712226: 100 };
+import { bestStatements } from './subset/values.js';
 
 /** What the run reads of a site struck off, or taken in by another property. */
 interface StruckOffSite {
@@ -64,19 +61,6 @@ export interface DelistedSite extends StruckOffSite { lat: number; lon: number; 
 
 /** A delisted site the catalogue already holds as former, whose record gets the history alone. */
 export interface HeldDelistedSite extends StruckOffSite { held: HeldRecord }
-
-/** The inscribed property's area in hectares (`P518` = `Q9259`), never a buffer zone's, or null. */
-export function areaOf(statements: CompactStatement[] | undefined): number | null {
-  for (const statement of bestStatements(statements)) {
-    const parts = statement.qualifiers?.P518 ?? [];
-    if (!parts.some((part) => itemOf(part) === 'Q9259')) continue;
-    const value = statement.value as { amount?: string; unit?: string } | null;
-    const factor = HECTARES[String(value?.unit ?? '').split('/').pop() ?? ''];
-    const amount = Number(value?.amount);
-    if (factor && Number.isFinite(amount) && amount > 0) return Math.round(amount * factor * 10_000) / 10_000;
-  }
-  return null;
-}
 
 /**
  * The sites whose own items state a designation that ended and none still
@@ -141,7 +125,7 @@ export async function delistedSites(statements: HeritageStatements, listed: Read
       site, item, name: entity.labels.en ?? entity.labels.mul ?? item,
       reading: {
         criteria: criteriaOf(entity.claims.P2614),
-        areaHa: areaOf(entity.claims.P2046),
+        areaHa: agreedArea(statedAreas(entity.claims.P2046, WORLD_HERITAGE_SITE_ITEM)),
         listing: { from: designation.from, ended: true, until: designation.until, ending: absorbed ? 'dropped' : 'delisted' },
         openStay: null,
         stated: historyOfSite(statements, site).stays,

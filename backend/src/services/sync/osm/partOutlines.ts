@@ -35,8 +35,8 @@
  *    of its item's area at least (`PART_UNDER_ITS_ITEM`), or, where no item
  *    draws an area, when it lies within its own reach of the pin
  *    (`PART_PIECE_REACH_M`): Mount Wuyi's second part is no 1.6 ha piece
- *    794 m off. The catalogue holds no inscribed area of a component, so a
- *    part no item draws is bounded by the site's property alone.
+ *    794 m off. A part's own inscribed area (#2811) is evidence no outline
+ *    rule reads, so a part no item draws is bounded by the property alone.
  * 4. **Its item**, on an area within the reach that is no administrative or
  *    cadastral boundary: Britz's Hufeisensiedlung is way 256541563 by
  *    Q644490, which carries no reference; Pingyao's county is never Pingyao.
