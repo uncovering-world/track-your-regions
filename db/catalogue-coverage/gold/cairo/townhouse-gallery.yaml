@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: townhouse-gallery
+ids: {wikidata: Q3989667}
+statements:
+  name: Townhouse Gallery
+  alias: [جاليري تاون هاوس]
+  shape: point
+  location: {lat: 30.048889, lon: 31.237778}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: downtown-cairo, source: "https://en.wikipedia.org/wiki/The_Townhouse_Gallery"}
+  use: {value: gallery, from: "1998", until: "2019", source: "https://ar.wikipedia.org/wiki/جاليري_تاون_هاوس"}
+  access: {value: none, source: "https://ar.wikipedia.org/wiki/جاليري_تاون_هاوس", note: "its activity stopped, and another art space took over its rooms"}
+  closure:
+    - {from: "2019", source: "https://ar.wikipedia.org/wiki/جاليري_تاون_هاوس", note: "it worked in its first form until that year"}
+    - {from: "2015-12", until: "2016-09", source: "https://ar.wikipedia.org/wiki/جاليري_تاون_هاوس", note: "after a search by the authorities, and then the partial demolition of its house in April 2016; only the Factory opened then, and the house in April 2018"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Townhouse_Gallery"
+  stood: true
+  picture: {rule: "the house of the gallery in Nabrawy Street, or a show in its Factory hall while it worked", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Townhouse_Gallery"
+  - "https://ar.wikipedia.org/wiki/جاليري_تاون_هاوس"
+unmodelled:
+  - fact: "The Townhouse Gallery was founded by William Wells and Yasser Gerab in 1998 and stopped its work in 2019, while its house stands"
+    missing: "an institution's founding and its end, apart from the building it was in"
+notes: |
+  An independent, non-profit space for contemporary art, in a street of car mechanics downtown, with the Factory, an
+  old warehouse, and the Rawabet theatre. It is no more: it stopped in 2019, Access Art Space took its rooms, and in
+  March 2025 its main hall was reported shut but for the filming of an advertisement. The English article still
+  writes of it as at work. A traveller finds only the house today, of which a part fell and a part was pulled down in
+  2016; no page dates it. Rawabet opened again in March 2021 under others, and is another place.

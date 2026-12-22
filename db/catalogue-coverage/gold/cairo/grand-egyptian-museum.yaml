@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-egyptian-museum
+ids: {wikidata: Q2583681}
+statements:
+  name: Grand Egyptian Museum
+  alias: [GEM, المتحف المصري الكبير]
+  shape: area
+  location: {lat: 29.995, lon: 31.1193}
+  placed_in: Egypt > Giza Governorate
+  construction: {from: "2005", until: "2023", source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"}
+  maker:
+    - {value: Heneghan Peng Architects, role: architect, source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum", note: "of Róisín Heneghan and Shi-Fu Peng, winners of the competition of 2002-2003"}
+    - {value: Arup, role: designer, source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum", note: "engineers in the design of the building"}
+    - {value: Buro Happold, role: designer, source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum", note: "engineers in the design of the building"}
+    - {value: ACE Consulting Engineers, role: designer, source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum", note: "engineers in the design of the building"}
+    - {value: West 8, role: designer, source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum", note: "the landscape and the site's plan"}
+    - {value: Atelier Brückner, role: designer, source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum", note: "the exhibition"}
+    - {value: Orascom Construction, role: builder, source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"}
+    - {value: BESIX Group, role: builder, source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/news/closing-of-the-grand-egyptian-museum-in-preparation-for-its-official-opening", note: "every day 09:00-18:00, on Saturday and Wednesday until 21:00, by the ministry's page of 2025; no price was read, as the museum's own site refuses programs"}
+  closure: {from: "2025-10-15", until: "2025-11-03", source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum", note: "for the opening; visitors were let in again on 4 November 2025"}
+  visible: something
+  website: "https://gem.eg/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"
+  stood: {from: "2023", source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"}
+  picture: "Grand Egyptian Museum.jpg"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"
+  - "https://ar.wikipedia.org/wiki/المتحف_المصري_الكبير"
+  - "https://egymonuments.gov.eg/en/news/closing-of-the-grand-egyptian-museum-in-preparation-for-its-official-opening"
+  - "https://egymonuments.gov.eg/en/news/the-grand-egyptian-museum-announces-the-trial-operation-of-its-main-galleries"
+  - "https://www.egypttoday.com/Article/4/142230/Tutankhamun-Treasures-Move-to-GEM-for-First-Ever-Full-Showcase"
+unmodelled:
+  - fact: "The Grand Egyptian Museum was officially opened on 1 November 2025, after a trial opening of its main galleries from 16 October 2024"
+    missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"
+notes: |
+  The museum of ancient Egypt about 2 km from the pyramids of Giza, on some 50 hectares, hence an area. It has over
+  100,000 pieces. Twelve main halls opened for a trial on 16 October 2024, without Tutankhamun's; the whole opened on
+  1 November 2025, and to the public on 4 November, with his two halls. What came from Tahrir Square is Tutankhamun's
+  treasure above all, with other pieces: 525 were moved on 8 September 2016, 367 of them his, by the Arabic article;
+  Khufu's ship came from beside the Great Pyramid, and Ramesses II from Ramses Square. The trial opening is later than
+  the building's end, 2023, so `stood` starts there. A closing planned for 15 June to 5 July 2025, for an opening on 3
+  July, belongs to an opening that was put off, and is not written.
+  The museum's own site refused its robots.txt to a program, so it was not a source; its address is the infobox's.
+  Wikidata's point is some 150 m to the south.

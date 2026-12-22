@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nilometer-on-roda-island
+ids: {wikidata: Q1992209}
+statements:
+  name: Nilometer on Roda Island
+  alias: [Rhoda Nilometer, Rawda Island Nilometer, Nilometer von Roda, مقياس النيل, مقياس الروضة]
+  shape: point
+  location: {lat: 30.0069, lon: 31.225}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://egymonuments.gov.eg/en/world-heritage/historic-cairo"}
+  construction:
+    - {from: "0715", until: "0716", source: "https://ar.wikipedia.org/wiki/مقياس_النيل_(الروضة)", note: "the first, remade the year after"}
+    - {from: "0861", until: "0861", source: "https://egymonuments.gov.eg/en/monuments/rawda-island-nilometer/", note: "247 AH, by order of the caliph al-Mutawakkil; what is seen today"}
+  maker: {value: Ahmad ibn Muhammad al-Hasib, role: builder, source: "https://ar.wikipedia.org/wiki/مقياس_النيل_(الروضة)", note: "\"by his hands\", in Ibn Khallikan's account of the inscription; the German article calls him the architect"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/rawda-island-nilometer/", note: "every day 09:00-17:00; EGP 120 for foreigners"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/rawda-island-nilometer/"
+  wikipedia_url: "https://de.wikipedia.org/wiki/Nilometer_von_Roda"
+  stood:
+    - {from: "0861", source: "https://egymonuments.gov.eg/en/monuments/rawda-island-nilometer/"}
+    - {from: "0715", until: "", reason: destroyed, source: "https://de.wikipedia.org/wiki/Nilometer_von_Roda", note: "by a flood of the Nile, before 861"}
+  picture: "Cairo Nilometer 1.jpg"
+kinds:
+  historic-waterworks: {}
+sources:
+  - "https://ar.wikipedia.org/wiki/مقياس_النيل_(الروضة)"
+  - "https://de.wikipedia.org/wiki/Nilometer_von_Roda"
+  - "https://fr.wikipedia.org/wiki/Nilomètre_de_l'île_de_Rodah"
+  - "https://en.wikipedia.org/wiki/Roda_Island"
+  - "https://egymonuments.gov.eg/en/monuments/rawda-island-nilometer/"
+  - "https://egymonuments.gov.eg/en/world-heritage/historic-cairo"
+  - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
+unmodelled:
+  - fact: "The Nilometer on Roda Island is given to al-Farghani as well as to Ahmad ibn Muhammad al-Hasib"
+    missing: "a maker by one source and another by the next: maker holds who made it, not who is said to have"
+notes: |
+  A stone well with a marble column of 19 cubits in its middle, by which the height of the Nile's flood was read and
+  the year's taxes set; the well is square above and round below, and three tunnels joined it to the river. It is the
+  oldest building since the Arab conquest that keeps its first form, by the ministry. A stair goes down round it.
+  Ahmad ibn Tulun had inscriptions cut in 259 AH, and the works ministry repaired it in 1927; repairs, so no phase.
+  It stands at the southern tip of Roda, on the ground of the Umm Kulthum Museum and the Manasterly Palace, but it is
+  older than both and has its own ticket, so it is no part of them. The dams ended its use.
+  The ministry counts it with the World Heritage property; the French article has it on the tentative list by
+  itself, proposed in 2003. The ministry's page is followed for `within`.

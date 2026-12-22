@@ -1847,3 +1847,163 @@
   subject: cairo/mosque-of-amr-ibn-al-as
   class: part-state
   missing: "a part of the place older than the building that stands: stood and construction speak of the whole"
+- fact: "The ground of Coptic Cairo was first settled as a Persian strongpoint on the Nile in the 6th century BC"
+  subject: cairo/coptic-cairo
+  class: founding
+  missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+- fact: "By tradition the Holy Family stayed in what is now Coptic Cairo on the flight into Egypt"
+  subject: cairo/coptic-cairo
+  class: uncertain
+  missing: "an event held as a tradition, apart from one known to have happened"
+- fact: "Babylon Fortress was built with stones taken from pharaonic temples"
+  subject: cairo/babylon-fortress
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "John of Nikiu reports that a fortress named Babylon was first founded by Nebuchadnezzar II about 568 BC, and others give the Roman fortress to Trajan, 98-117"
+  subject: cairo/babylon-fortress
+  class: uncertain
+  missing: "a founding held by some sources, apart from one known for certain"
+- fact: "The Hanging Church is said to date to the third century, and an earlier church may have existed elsewhere in the 3rd or 4th century"
+  subject: cairo/hanging-church
+  class: uncertain
+  missing: "a founding held as a tradition, apart from a construction known for certain"
+- fact: "The Hanging Church was probably built under the patriarch Isaac, 681-692, and largely rebuilt under Pope Abraham, 975-978; no page gives the years"
+  subject: cairo/hanging-church
+  class: bounded-date
+  missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
+- fact: "Abu Serga is dated to the late 7th century, 685-705, by one page, to the 4th and 5th centuries by others; no page gives a year"
+  subject: cairo/church-of-saints-sergius-and-bacchus
+  class: bounded-date
+  missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
+- fact: "The crypt of Abu Serga is held to be where the Holy Family rested in Egypt"
+  subject: cairo/church-of-saints-sergius-and-bacchus
+  class: uncertain
+  missing: "an event held as a tradition, apart from one known to have happened"
+- fact: "A chapel beside the Church of St. George is held to mark a cave where the Holy Family sheltered"
+  subject: cairo/church-of-st-george-coptic-cairo
+  class: uncertain
+  missing: "an event held as a tradition, apart from one known to have happened"
+- fact: "The crypt under the Church of St. George, with the tombs of patriarchs of Alexandria, is closed to the public"
+  subject: cairo/church-of-st-george-coptic-cairo
+  class: part-state
+  missing: "the state of a part of a place: closure and access speak of the whole"
+- fact: "The Church of St. Barbara was built under the governor Abd al-Aziz ibn Marwan, 685-705, and is also called a church of the 5th or 6th century; no page gives the year"
+  subject: cairo/church-of-st-barbara
+  class: bounded-date
+  missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
+- fact: "The Ben Ezra Synagogue existed before 882 and is probably older than Islam; its founding date is unknown"
+  subject: cairo/ben-ezra-synagogue
+  class: bounded-date
+  missing: "a construction known only to be before a year: construction holds a start and an end, not bounds on them"
+- fact: "Folklore places the finding of the infant Moses at the well behind the Ben Ezra Synagogue"
+  subject: cairo/ben-ezra-synagogue
+  class: uncertain
+  missing: "an event held as a tradition, apart from one known to have happened"
+- fact: "The Old Wing of the Coptic Museum was closed in 1966 for damage, and the whole museum renovated in 1983-1984"
+  subject: cairo/coptic-museum
+  class: part-state
+  missing: "a closure of one part of a place while the rest was open"
+- fact: "By tradition Simon the Tanner and Pope Abraham moved Mokattam Mountain in the tenth century, and Simon vanished in one of its caves"
+  subject: cairo/monastery-of-saint-simon-the-tanner
+  class: uncertain
+  missing: "an event held as a tradition, apart from one known to have happened"
+- fact: "The Grand Egyptian Museum was officially opened on 1 November 2025, after a trial opening of its main galleries from 16 October 2024"
+  subject: cairo/grand-egyptian-museum
+  class: founding
+  missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"
+- fact: "Tutankhamun's treasures are 5,398 objects, of which the mask, the throne and the coffins are works of their own"
+  subject: cairo/tutankhamun-s-treasures
+  class: field-scope
+  missing: "a work's whole and its parts: part_of is a place's field, and a work has none"
+- fact: "The mask of Tutankhamun was made for a burial of about 1323 BC"
+  subject: cairo/mask-of-tutankhamun
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "Some Egyptologists hold that the mask was first meant for the queen Neferneferuaten"
+  subject: cairo/mask-of-tutankhamun
+  class: uncertain
+  missing: "a subject held as probable by some, apart from one known for certain"
+- fact: "The mask of Tutankhamun is one of the 5,398 objects of his tomb"
+  subject: cairo/mask-of-tutankhamun
+  class: field-scope
+  missing: "a work's whole and its parts: part_of is a place's field, and a work has none"
+- fact: "The Khufu ship was sealed into its pit about 2500 BC"
+  subject: cairo/khufu-ship
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "The colossal statue of Ramesses II was carved some 3,200 years ago"
+  subject: cairo/colossal-statue-of-ramesses-ii-gem-atrium
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "The Hanging Obelisk was cut under Ramesses II and stood at San el-Hagar, the ancient Tanis, before it was set up at the museum"
+  subject: cairo/hanging-obelisk-of-the-grand-egyptian-museum
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The Egyptian Museum was founded in 1835 near the Ezbekieh Garden, and was at Boulaq from 1858 and at Giza until 1902"
+  subject: cairo/egyptian-museum
+  class: founding
+  missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
+- fact: "Khafre Enthroned was carved in the king's reign, about 2558-2532 BC"
+  subject: cairo/khafre-enthroned
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "The statues of Rahotep and Nofret were made about 2650-2610 BC"
+  subject: cairo/statues-of-rahotep-and-nofret
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "The treasures of Tanis are the burial goods of several kings of the 21st and 22nd dynasties, with the gold masks of Psusennes I, Amenemope and Shoshenq II"
+  subject: cairo/treasures-of-tanis
+  class: field-scope
+  missing: "a work's whole and its parts: part_of is a place's field, and a work has none"
+- fact: "The National Museum of Egyptian Civilization was officially opened on 3 April 2021, after a partial opening in 2017"
+  subject: cairo/national-museum-of-egyptian-civilization
+  class: founding
+  missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"
+- fact: "The National Museum of Egyptian Civilization holds an ancient dye house, at least as old as the first century of the Fatimid period"
+  subject: cairo/national-museum-of-egyptian-civilization
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The royal mummies are 22 mummies of kings and queens, of which 20 are shown"
+  subject: cairo/royal-mummies
+  class: field-scope
+  missing: "a work's whole and its parts: part_of is a place's field, and a work has none"
+- fact: "The royal mummies were found in two caches at Thebes, the Royal Cache in 1881 and the tomb of Amenhotep II in 1898"
+  subject: cairo/royal-mummies
+  class: one-of-many-places
+  missing: "a collection found at more than one place: found_at and found_at_item hold one value"
+- fact: "The Museum of Islamic Art began in 1880 in the Mosque of al-Hakim, and opened in its own building on 28 December 1903"
+  subject: cairo/museum-of-islamic-art
+  class: founding
+  missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
+- fact: "The Museum of Modern Egyptian Art was proposed in 1927 and had five homes in Cairo and Dokki before Pavilion 3"
+  subject: cairo/museum-of-modern-egyptian-art
+  class: founding
+  missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
+- fact: "A Mokhtar museum of 59 statues opened in 1952 in an annexe of the Museum of Modern Art, ten years before the present one"
+  subject: cairo/mahmoud-mokhtar-museum
+  class: founding
+  missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
+- fact: "Van Gogh's Poppy Flowers was stolen from the Khalil Museum in August 2010, as it had been from another house in the 1970s"
+  subject: cairo/mohamed-mahmoud-khalil-museum
+  class: field-scope
+  missing: "an event at a place on one day that neither built nor closed it: a place holds its works, its uses and its closures"
+- fact: "The Umm Kulthum Museum was established in 1998 and opened on 28 December 2001"
+  subject: cairo/umm-kulthum-museum
+  class: founding
+  missing: "an institution's founding apart from the day it opened: use holds one start"
+- fact: "The harem of the Manasterly Palace was demolished for a water station, and only the men's halls stand"
+  subject: cairo/manasterly-palace
+  class: part-state
+  missing: "the state of a part of a place: closure, ruined and stood speak of the whole"
+- fact: "The Nilometer on Roda Island is given to al-Farghani as well as to Ahmad ibn Muhammad al-Hasib"
+  subject: cairo/nilometer-on-roda-island
+  class: uncertain
+  missing: "a maker by one source and another by the next: maker holds who made it, not who is said to have"
+- fact: "The building of the Royal Carriages Museum goes back to the reign of Khedive Ismail, 1863-1879, and no page gives the years"
+  subject: cairo/royal-carriages-museum
+  class: bounded-date
+  missing: "a monument dated by a reign: construction would read the reign's first and last years as its own"
+- fact: "The Townhouse Gallery was founded by William Wells and Yasser Gerab in 1998 and stopped its work in 2019, while its house stands"
+  subject: cairo/townhouse-gallery
+  class: founding
+  missing: "an institution's founding and its end, apart from the building it was in"

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: babylon-fortress
+ids: {wikidata: Q2421968}
+statements:
+  name: Babylon Fortress
+  alias: [حصن بابليون, قصر الشمع, Festung Babylon]
+  shape: area
+  location: {lat: 30.00611, lon: 31.22972}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: coptic-cairo, source: "https://en.wikipedia.org/wiki/Coptic_Cairo"}
+  construction: {from: "0300~", until: "0300~", source: "https://en.wikipedia.org/wiki/Babylon_Fortress", note: "the fortress whose remains are seen, by Diocletian; the Arabic article gives it to Trajan, with a restoration and enlargement under Arcadius in the 4th century"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo", note: "no ticket but the Coptic Museum's; the round tower and the gate under the Hanging Church are seen from the street and from the museum's ground"}
+  visible: something
+  ruined: {source: "https://ar.wikipedia.org/wiki/حصن_بابليون", note: "of the walls only the south gate with its two towers and stretches of the rest are left; no page read says when it fell to ruin"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Babylon_Fortress"
+  stood: {from: "0300~", source: "https://en.wikipedia.org/wiki/Babylon_Fortress"}
+  picture: "Cairo - Coptic area - Roman Tower.JPG"
+kinds:
+  archaeology: {type: site}
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Babylon_Fortress"
+  - "https://ar.wikipedia.org/wiki/حصن_بابليون"
+  - "https://de.wikipedia.org/wiki/Festung_Babylon_(Ägypten)"
+  - "https://en.wikipedia.org/wiki/Coptic_Cairo"
+  - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
+unmodelled:
+  - fact: "Babylon Fortress was built with stones taken from pharaonic temples"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "John of Nikiu reports that a fortress named Babylon was first founded by Nebuchadnezzar II about 568 BC, and others give the Roman fortress to Trajan, 98-117"
+    missing: "a founding held by some sources, apart from one known for certain"
+notes: |
+  The Roman fortress at the mouth of the canal that joined the Nile to the Red Sea, on the border of Lower and
+  Middle Egypt. The canal ran between two great round towers and through its middle. It held out for about seven
+  months against Amr ibn al-As and fell in December 640; the Arabic article has 641.
+  The Greek church of St George stands on one round tower and the Hanging Church over the south gate. The museum,
+  a convent and the churches are inside its old walls; they are files of the quarter, and no part of the ruin.
+  By the Arabic article its stones came from pharaonic temples, filled out with red brick.

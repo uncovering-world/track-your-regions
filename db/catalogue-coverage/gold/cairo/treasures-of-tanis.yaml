@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: treasures-of-tanis
+statements:
+  name: Treasures of Tanis
+  held_at: {value: egyptian-museum, source: "https://egymonuments.gov.eg/en/museums/egyptian-museum/", note: "no page gives since when"}
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tanis"
+  picture: "Golden Mask of Psusennes I.jpg"
+  work_type: grave goods
+  found_at_item: Q210598
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tanis"
+  - "https://en.wikipedia.org/wiki/Psusennes_I"
+  - "https://en.wikipedia.org/wiki/Egyptian_Museum"
+  - "https://egymonuments.gov.eg/en/museums/egyptian-museum/"
+unmodelled:
+  - fact: "The treasures of Tanis are the burial goods of several kings of the 21st and 22nd dynasties, with the gold masks of Psusennes I, Amenemope and Shoshenq II"
+    missing: "a work's whole and its parts: part_of is a place's field, and a work has none"
+notes: |
+  The gold, silver and lapis lazuli that Pierre Montet found in 1939 and 1940 in the royal tombs of Tanis, today San
+  el-Hagar in Sharqiya: kings of the 21st and 22nd dynasties, whose graves robbers had never reached. The gold mask
+  of Psusennes I is the piece shown first. No page read says how many pieces there are.
+  It is still in Tahrir Square, in Room 2 by the article on Psusennes, and the ministry's page names it among the
+  chief sights there; it is what the museum has left to set against Tutankhamun. A gold bracelet of Amenemope was
+  stolen in September 2025 and melted down.

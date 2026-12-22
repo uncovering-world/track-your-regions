@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: agricultural-museum
+ids: {wikidata: Q2420309}
+statements:
+  name: Agricultural Museum
+  alias: [Egyptian Agricultural Museum, المتحف الزراعي المصري]
+  shape: area
+  location: {lat: 30.046667, lon: 31.208889}
+  placed_in: Egypt > Giza Governorate
+  within: {value: dokki-and-mohandiseen, source: "https://en.wikivoyage.org/wiki/Cairo/Dokki_and_Mohandiseen"}
+  maker: {value: Nihad Khulusi, role: architect, source: "https://ar.wikipedia.org/wiki/المتحف_الزراعي_المصري", note: "of one of its buildings; little is known of the others' architects"}
+  use: {value: museum, from: "1938-01-16", source: "https://ar.wikipedia.org/wiki/المتحف_الزراعي_المصري", note: "opened by King Farouk"}
+  access: {value: open, source: "https://ar.wikipedia.org/wiki/المتحف_الزراعي_المصري", note: "09:00-15:00, closed on Friday and public holidays; EGP 150 for foreigners"}
+  closure: {from: "2016", until: "2025-09-01", source: "https://ar.wikipedia.org/wiki/المتحف_الزراعي_المصري", note: "for restoration"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Agricultural_Museum,_Egypt"
+  stood: {from: "1938-01-16", source: "https://ar.wikipedia.org/wiki/المتحف_الزراعي_المصري", note: "the museum's ground as it opened; the princess's palace in it is older: she gave it to the university in 1908"}
+  picture: "Egyptian Agricultural Museum (35134).jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Agricultural_Museum,_Egypt"
+  - "https://ar.wikipedia.org/wiki/المتحف_الزراعي_المصري"
+  - "https://fr.wikipedia.org/wiki/Musée_de_l'agriculture_du_Caire"
+  - "https://en.wikivoyage.org/wiki/Cairo/Dokki_and_Mohandiseen"
+  - "https://www.maspero.eg/radio/2026/04/13/945089/افتتاح-معرض-متحف-الزهور-٢٠٢٦-الخميس-المقبل-بالمتحف-الزراعي-بالدقي"
+  - "https://www.egyptindependent.com/agriculture-minister-agriculture-museum-egypt-flower-exhibition-open-free-for-3-days-for-october-victory-celebrations/"
+notes: |
+  Farming in Egypt from the pharaohs to our day, in a group of museums in a walled garden in Dokki: ancient farming,
+  plants, cotton, a Syrian hall, and the heritage collection in the palace of Princess Fatma, Khedive Ismail's
+  daughter, where it began. Hungarians planned it after Budapest's, and its first director was one, Ivan Nagy. It
+  covers more than 30 feddans, or 175,000 m² by the same article, though 30 feddans are some 126,000; an area either
+  way. It opened again on 1 September 2025 after nine years, and a flower exhibition is held on its ground, all year
+  round by October 2026. The hall of Greek, Roman, Coptic and Islamic farming is the one closed to visitors by the
+  Arabic article, though it was opened with the rest for three days of October 2026. Decreed on 21 November 1927 and
+  begun in 1930, it grew by further museums from 1961 on. Construction is not written, as the ground holds many
+  buildings of many years.

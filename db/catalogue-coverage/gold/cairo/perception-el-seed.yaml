@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: perception-el-seed
+statements:
+  name: Perception
+  shape: area
+  location: {lat: 30.03224, lon: 31.27529}
+  placed_in: Egypt > Cairo Governorate
+  construction: {from: "2016", until: "2016", source: "https://www.middleeasteye.net/features/giant-mural-brings-sunlight-cairos-garbage-district", note: "about a month's work, finished by the middle of March 2016"}
+  maker: {value: eL Seed, role: artist, source: "https://www.middleeasteye.net/features/giant-mural-brings-sunlight-cairos-garbage-district"}
+  access: {value: open, source: "https://www.middleeasteye.net/features/giant-mural-brings-sunlight-cairos-garbage-district", note: "a circle on some fifty houses that is whole only from one spot, on the mountain by the Monastery of Saint Simon"}
+  visible: something
+  stood: {from: "2016", source: "https://www.middleeasteye.net/features/giant-mural-brings-sunlight-cairos-garbage-district"}
+  picture: "Zaraeeb.jpg"
+kinds:
+  public-art: {type: street-art}
+sources:
+  - "https://www.middleeasteye.net/features/giant-mural-brings-sunlight-cairos-garbage-district"
+  - "https://en.wikipedia.org/wiki/Manshiyat_Naser"
+notes: |
+  A mural by the French-Tunisian artist eL Seed across the brick houses of the Zaraeeb, the garbage collectors'
+  quarter of Manshiyat Naser. In Arabic calligraphy it says, after St Athanasius: "Anyone who wants to see the
+  sunlight clearly needs to wipe his eye first." The people of the quarter took part in the work.
+  It has no Wikidata item and no article of its own; the English article on eL Seed has a section on it. The point is
+  the article's for Manshiyat Naser, a judgement: no page gives the mural's own. The spot it is seen from is at the
+  monastery, 30.0308, 31.2762.
+  No page of 2025 or 2026 read says in what state the paint is, so the open period of `stood` rests on 2016.

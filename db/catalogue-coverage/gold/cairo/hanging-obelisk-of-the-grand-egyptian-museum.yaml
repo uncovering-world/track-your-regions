@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hanging-obelisk-of-the-grand-egyptian-museum
+statements:
+  name: Hanging Obelisk of the Grand Egyptian Museum
+  alias: [المسلة المعلقة]
+  shape: point
+  location: {lat: 29.995, lon: 31.1193}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: grand-egyptian-museum, role: feature, source: "https://www.egyptindependent.com/grand-egyptian-museum-is-home-to-the-worlds-first-hanging-obelisk/", note: "in front of the museum's entrance"}
+  construction: {from: "2020", until: "2021-01", source: "https://www.egypttoday.com/Article/4/92862/GEM-conducts-performance-trial-to-transfer-one-of-three-parts", note: "its setting up here: the parts were still being moved on 8 October 2020, and it stood by 7 January 2021"}
+  commemorates: [Q1523]
+  access: {value: open, source: judgement, note: "in the museum's forecourt; no page read says whether it is before or behind the ticket gate"}
+  visible: something
+  wikipedia_url: "https://ar.wikipedia.org/wiki/المتحف_المصري_الكبير"
+  stood: {from: "2021-01~", source: "https://www.egyptindependent.com/grand-egyptian-museum-is-home-to-the-worlds-first-hanging-obelisk/"}
+  picture: "Hanging Obelisk outside the Grand Egyptian Museum.jpg"
+kinds:
+  monuments-and-memorials: {type: obelisk}
+sources:
+  - "https://www.egyptindependent.com/grand-egyptian-museum-is-home-to-the-worlds-first-hanging-obelisk/"
+  - "https://www.egypttoday.com/Article/4/92862/GEM-conducts-performance-trial-to-transfer-one-of-three-parts"
+  - "https://ar.wikipedia.org/wiki/المتحف_المصري_الكبير"
+unmodelled:
+  - fact: "The Hanging Obelisk was cut under Ramesses II and stood at San el-Hagar, the ancient Tanis, before it was set up at the museum"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  An obelisk of Ramesses II, 18 m of granite and more than 90 tonnes by the Arabic article, put together from three
+  parts brought from San el-Hagar in Sharqiya. It rests on four columns, so that a visitor stands under it and
+  looks up at the king's cartouche on its underside, unseen for more than 3,500 years by the Egypt Independent; the
+  king reigned some 3,300 years ago. Atef Moftah, named by Egypt Today, was the museum's general supervisor; no
+  page read names who designed the mount, so no maker.
+  The point is the museum's, a judgement; the obelisk stands in front of the entrance. The ministry's page on an
+  obelisk of Ramesses II from San el-Hagar is about another one, sent from a Cairo garden to Al-Alamein.

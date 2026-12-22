@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manasterly-palace
+ids: {wikidata: Q10970027}
+statements:
+  name: Manasterly Palace
+  alias: [Manesterli Palace, Monastirli Palace, قصر المانسترلي]
+  shape: point
+  location: {lat: 30.007, lon: 31.2247}
+  placed_in: Egypt > Cairo Governorate
+  construction: {from: "1851", until: "1851", source: "https://en.wikipedia.org/wiki/Manasterly_Palace"}
+  use:
+    - {value: music centre, source: "https://en.wikipedia.org/wiki/Manasterly_Palace", note: "the International Music Centre; no page says since when"}
+    - {value: palace, from: "1851", until: "1951", source: "https://ar.wikipedia.org/wiki/قصر_المانسترلي", note: "of the governor of Cairo and his family, until the state took it"}
+  access: {value: open, source: "https://www.cairo360.com/ar/article/معالم-وسياحة/manasterly-palace-cairo/", note: "09:00-17:00, the last entry an hour before, by that page of August 2026; it was under restoration in April 2025"}
+  closure: {from: "2013-12", until: "", source: "https://www.youm7.com/1402415", note: "a piece of the ceiling fell in the rain, and the palace's programme was put off"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manasterly_Palace"
+  stood: {from: "1851", source: "https://en.wikipedia.org/wiki/Manasterly_Palace"}
+  picture: "قصر المانسترلي بمنيل الروضة.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Manasterly_Palace"
+  - "https://ar.wikipedia.org/wiki/قصر_المانسترلي"
+  - "https://egymonuments.gov.eg/en/news/a-virtual-tour-through-al-manasterly-palace-and-the-nilometer"
+  - "https://www.cairo360.com/ar/article/معالم-وسياحة/manasterly-palace-cairo/"
+  - "https://www.youm7.com/1402415"
+  - "https://aawsat.com/node/5136349"
+unmodelled:
+  - fact: "The harem of the Manasterly Palace was demolished for a water station, and only the men's halls stand"
+    missing: "the state of a part of a place: closure, ruined and stood speak of the whole"
+notes: |
+  What is left of the palace that Hassan Fuad Pasha al-Manasterly, governor of Cairo, had built at the southern tip of
+  Roda Island, on the ruins of a palace of the sultan Najm al-Din of the Ayyubids. One storey of 1,000 m² with a
+  terrace over the Nile, in the Ottoman rococo, with painted birds and plants on its walls and ceilings.
+  The pasha was its patron and is no maker; no page names an architect. The Arab League was proclaimed in its hall in
+  1945, by Cairo 360. Concerts are what most come for. The Umm Kulthum Museum is in its annexe and the Nilometer
+  beside it. No page read puts the palace in the World Heritage property, so no `within`.

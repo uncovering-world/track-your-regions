@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: statues-of-rahotep-and-nofret
+ids: {wikidata: Q106224142}
+statements:
+  name: Statues of Rahotep and Nofret
+  held_at: {value: egyptian-museum, source: "https://en.wikipedia.org/wiki/Nofret", note: "no page gives since when"}
+  wikipedia_url: "https://it.wikipedia.org/wiki/Statue_di_Rahotep_e_Nofret"
+  picture: "Ägyptisches Museum Kairo 2016-03-29 Rahotep Nofret 01.jpg"
+  work_type: sculpture
+  depicts: [Q746710, Q45446]
+  found_at_item: Q1066424
+kinds:
+  notable-works: {}
+sources:
+  - "https://it.wikipedia.org/wiki/Statue_di_Rahotep_e_Nofret"
+  - "https://en.wikipedia.org/wiki/Nofret"
+  - "https://www.youm7.com/7335290"
+unmodelled:
+  - fact: "The statues of Rahotep and Nofret were made about 2650-2610 BC"
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+notes: |
+  Two seated figures of painted limestone, a prince of the Fourth Dynasty and his wife, about 1.2 m high, their
+  colours and inlaid eyes so well kept that the workmen who found them in 1871 took fright. They come from the
+  couple's mastaba at Meidum, north of the pyramid; the item is that of the village, which stands for the site. The
+  Italian article gives the find to Auguste Mariette, the English one to Daninos.
+  They are two statues, one work by the survey and by Wikidata.
+  They are in Room 32 on the ground floor, by Youm7 in March 2026. No guide read puts them among the first works of
+  the museum, so `iconic` is not written, a close judgement.

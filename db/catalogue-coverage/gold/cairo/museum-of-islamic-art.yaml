@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-islamic-art
+ids: {wikidata: Q3330629}
+statements:
+  name: Museum of Islamic Art
+  alias: [MIA, متحف الفن الإسلامي]
+  shape: point
+  location: {lat: 30.044722, lon: 31.252778}
+  placed_in: Egypt > Cairo Governorate
+  construction:
+    - {from: "1899", until: "1902", source: "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Cairo"}
+    - {from: "1982", until: "1983", source: "https://ar.wikipedia.org/wiki/متحف_الفن_الإسلامي_(القاهرة)", note: "a garden, a library and a hall for textiles added"}
+  maker: {value: Alfonso Manescalo, role: architect, source: "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Cairo"}
+  use: {value: museum, from: "1903-12-28", source: "https://ar.wikipedia.org/wiki/متحف_الفن_الإسلامي_(القاهرة)"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/museums/museum-of-islamic-art/", note: "every day 09:00-17:00, the last ticket at 16:00; EGP 340 for foreigners, and so Wikivoyage in May 2026"}
+  closure:
+    - {from: "2014-01-24", until: "2017-01", source: "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Cairo", note: "a car bomb at the police headquarters across the street"}
+    - {from: "2003", until: "2010-08", source: "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Cairo", note: "for renovation"}
+  visible: something
+  website: "https://www.miaegypt.org"
+  address: "Port Said Street, Bab al-Khalq"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Cairo"
+  stood: {from: "1902", source: "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Cairo"}
+  picture: "CairoIslamicMuseum.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Cairo"
+  - "https://ar.wikipedia.org/wiki/متحف_الفن_الإسلامي_(القاهرة)"
+  - "https://egymonuments.gov.eg/en/museums/museum-of-islamic-art/"
+  - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
+unmodelled:
+  - fact: "The Museum of Islamic Art began in 1880 in the Mosque of al-Hakim, and opened in its own building on 28 December 1903"
+    missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
+notes: |
+  One of the largest collections of Islamic art: more than 100,000 pieces, some 4,500 of them shown in 25 halls,
+  woodwork, metal, glass, ceramics, textiles and Qur'ans, with a Mamluk key of the Ka'ba. The National Library shares
+  the building, which is in the neo-Mamluk manner. It was the Museum of Arab Antiquities until 1951.
+  The bomb of 24 January 2014 tore the façade and broke many of the pieces.
+  It faces historic Cairo from outside it by the article, so it states no `within`. The article counts the works
+  of 2003-2010 as eight years. The Arabic infobox's point is some 2 km off to the north-east.

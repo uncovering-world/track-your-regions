@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coptic-museum
+ids: {wikidata: Q1784177}
+statements:
+  name: Coptic Museum
+  alias: ["المتحف القبطي"]
+  shape: point
+  location: {lat: 30.00563, lon: 31.23055}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: coptic-cairo, source: "https://en.wikipedia.org/wiki/Coptic_Museum"}
+  construction:
+    - {from: "1908", until: "1910", source: "https://en.wikipedia.org/wiki/Coptic_Museum", note: "the Old Wing"}
+    - {until: "1944", source: "https://en.wikipedia.org/wiki/Coptic_Museum", note: "the New Wing, for the Christian antiquities of the Egyptian Museum; 1947 by the Daily News Egypt"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/museums/the-coptic-museum/", note: "every day 09:00-17:00; EGP 280 for foreigners, and so Wikivoyage in April 2026"}
+  closure: {from: "2003~", until: "2006", source: "https://dailynewsegypt.com/2006/03/15/coptic-museum-receives-a-face-lift/", note: "for restoration, \"closed three years ago\" by March 2006"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/museums/the-coptic-museum/"
+  address: "3 Mar Girgis Street, Old Cairo"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coptic_Museum"
+  stood: {from: "1910-03-14", source: "https://en.wikipedia.org/wiki/Coptic_Museum"}
+  picture: "Kairo - Altkairo 05.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coptic_Museum"
+  - "https://egymonuments.gov.eg/en/museums/the-coptic-museum/"
+  - "https://ar.wikipedia.org/wiki/المتحف_القبطي"
+  - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
+  - "https://dailynewsegypt.com/2006/03/15/coptic-museum-receives-a-face-lift/"
+unmodelled:
+  - fact: "The Old Wing of the Coptic Museum was closed in 1966 for damage, and the whole museum renovated in 1983-1984"
+    missing: "a closure of one part of a place while the rest was open"
+notes: |
+  The largest collection of Coptic Christian art in the world, about 16,000 pieces: stone, frescoes, icons, wood,
+  textiles and manuscripts, with the Nag Hammadi library, which only specialists see. Marcus Simaika founded it in
+  1908 and opened it on 14 March 1910; it has been the state's since 1931. Its front copies the Mosque of al-Aqmar. No
+  page read names an architect. Its ground of 8,000 m² with gardens and courts is under the hectare, so it is a point.
+  The point is the article's; Wikidata's is some 35 m to the north. The foundations were strengthened in 1986-1988.

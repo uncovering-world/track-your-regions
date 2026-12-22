@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: khufu-ship
+ids: {wikidata: Q1711677}
+statements:
+  name: Khufu ship
+  alias: [Khufu's Solar Boat, مراكب خوفو, سفينة خوفو]
+  held_at:
+    - {value: grand-egyptian-museum, from: "2021-08", source: "https://en.wikipedia.org/wiki/Khufu_ship"}
+    - {value: giza-pyramid-complex, from: "1982", until: "2021-08", source: "https://en.wikipedia.org/wiki/Khufu_ship", note: "in the Giza Solar boat museum, built for it beside the Great Pyramid, which has no file"}
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khufu_ship"
+  picture: "GEM Khufus Boat front 2025.jpg"
+  work_type: ship
+  found_at: great-pyramid-of-giza
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khufu_ship"
+  - "https://ar.wikipedia.org/wiki/مراكب_خوفو"
+  - "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"
+  - "https://egymonuments.gov.eg/en/news/the-grand-egyptian-museum-received-the-first-ship-of-king-khufu"
+unmodelled:
+  - fact: "The Khufu ship was sealed into its pit about 2500 BC"
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+notes: |
+  A ship of Lebanon cedar, 43.4 m long, buried in pieces in a pit at the southern foot of the Great Pyramid, found
+  in 1954 by Kamal el-Mallakh and put together again from its 1,224 pieces. The first years after that are in no
+  page read, so the earlier period starts with the museum beside the pyramid, in 1982.
+  It was moved in August 2021, a journey of 48 hours that ended early on a Saturday by the ministry's page,
+  and stands in a hall of its own, the Khufu Ships Museum, at the Grand Egyptian Museum. It is no longer by the
+  pyramid: the Arabic article still says so. A second ship, from the pit beside it, belongs in the same hall and
+  is not this one. Wikidata's and the article's coordinates are the old museum's.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mokattam-hills
+ids: {wikidata: Q643934}
+statements:
+  name: Mokattam Hills
+  alias: [Mokattam, Muqattam, Moqattam Mountain, Mukattam, هضبة المقطم, جبل المقطم, المقطم]
+  shape: area
+  location: {lat: 30.02, lon: 31.3}
+  placed_in: Egypt > Cairo Governorate
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mokattam"
+  picture: "Mokattam Plateau.JPG"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mokattam"
+  - "https://ar.wikipedia.org/wiki/هضبة_المقطم"
+  - "https://en.wikipedia.org/wiki/Manshiyat_Naser"
+notes: |
+  The low limestone plateau at Cairo's eastern edge, over the Citadel: about 14 km², its foot at 60 m above the
+  sea and its height up to 240 m near the Citadel by the Arabic article. The name is taken to mean cut off, after
+  its three sections or its broken edge. Pyramids and temples were built of its stone. A city laid out by an
+  Italian company stands on top, and Manshiyat Naser, with the Monastery of Saint Simon, at its foot.
+  A traveller comes for the edge over the city, as the survey has it; no page read describes one lookout, so the
+  point is the article's for the plateau. The item is described as a hill and as a district; both are this ground.
+  A hill is not built, so no `stood`.

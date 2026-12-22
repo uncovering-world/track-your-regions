@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: church-of-st-barbara
+ids: {wikidata: Q7401018}
+statements:
+  name: Church of St. Barbara
+  alias: [Sitt Barbara, Saint Barbara Church in Coptic Cairo, كنيسة بربارة]
+  shape: point
+  location: {lat: 30.0057, lon: 31.2311}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: coptic-cairo, source: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo"}
+  construction:
+    - {from: "0685", until: "0705", source: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo", note: "bounds, not dates: built by Athanasius, a scribe of the governor Abd al-Aziz ibn Marwan, 685-705"}
+    - {from: "1072", until: "1073", source: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo", note: "fully restored to house the relics of St Barbara"}
+    - {from: "1910", until: "1922", source: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo", note: "renovated, and the room before the sanctuary given up for space"}
+  dedicated_to: [Q192816]
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo", note: "no page of 2025 or 2026 read gives its hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo"
+  stood: {from: "0705~", source: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo"}
+  picture: "Cairo - Coptic area - Church of Saint Barbara - exterior.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo"
+  - "https://ar.wikipedia.org/wiki/كنيسة_بربارة"
+  - "https://de.wikipedia.org/wiki/St._Barbara_(Kairo)"
+  - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
+unmodelled:
+  - fact: "The Church of St. Barbara was built under the governor Abd al-Aziz ibn Marwan, 685-705, and is also called a church of the 5th or 6th century; no page gives the year"
+    missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
+notes: |
+  A Coptic parish church on the eastern side of Babylon Fortress, first dedicated to Cyrus and John, and Barbara's
+  since her relics were brought here; they are still in it. Its plan is close to Abu Serga's, a few steps west.
+  An old carved door found in a restoration is in the Coptic Museum.
+  The pages disagree on its age: the 5th or 6th century in the English lead, the late 4th to early 5th in the
+  Arabic one, and Athanasius the scribe in the text of both. His church is the one with a builder and a date, so it
+  is written. A fire damaged the church again in the 12th century; the German article dates the last works to
+  1918-1922. The point is Wikidata's and the article's; Wikivoyage's is some 45 m to the north.

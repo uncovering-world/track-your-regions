@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manial-palace
+ids: {wikidata: Q2586045}
+statements:
+  name: Manial Palace
+  alias: [Prince Mohamed Ali Palace, Manial Palace and Museum, قصر الأمير محمد علي بالمنيل, قصر المنيل]
+  shape: area
+  location: {lat: 30.0274, lon: 31.2298}
+  placed_in: Egypt > Cairo Governorate
+  construction: {from: "1901", until: "1929", source: "https://en.wikipedia.org/wiki/Manial_Palace_and_Museum", note: "the start from the article; the end from the ministry's page, 1348 AH, the year of the inscription at the gate"}
+  maker:
+    - {value: Prince Mohamed Ali Tewfik, role: architect, source: "https://en.wikipedia.org/wiki/Manial_Palace_and_Museum", note: "\"the prince designed the building and its decoration\", by the inscription at the gate"}
+    - {value: Mohamed Afifi, role: builder, source: "https://en.wikipedia.org/wiki/Manial_Palace_and_Museum"}
+  use:
+    - {value: museum, source: "https://egymonuments.gov.eg/en/museums/manial-palace-museum/", note: "as the prince willed for the time after his death in 1954; no page says since when; the hunting museum was added in 1963"}
+    - {value: residence, from: "1901~", until: "", source: "https://en.wikipedia.org/wiki/Manial_Palace_and_Museum", note: "of the prince, until the state took it after 1952"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/museums/manial-palace-museum/", note: "every day 09:00-17:00; EGP 220 for foreigners; the garden is not within the tour"}
+  closure: {from: "2005", until: "2015", source: "https://en.wikipedia.org/wiki/Manial_Palace_and_Museum", note: "for restoration"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/museums/manial-palace-museum/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manial_Palace_and_Museum"
+  stood: {from: "1929", source: "https://egymonuments.gov.eg/en/museums/manial-palace-museum/"}
+  picture: "GD-EG-Caire-AlManyal020.JPG"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Manial_Palace_and_Museum"
+  - "https://ar.wikipedia.org/wiki/قصر_الأمير_محمد_علي_بالمنيل"
+  - "https://egymonuments.gov.eg/en/museums/manial-palace-museum/"
+notes: |
+  The palace of Prince Mohamed Ali, cousin of King Farouk and three times heir to the throne, on Roda Island: halls
+  for living, for guests and for a throne, a mosque, a clock tower, a private museum and a hunting museum in a garden
+  of rare trees, behind a wall like a fortress's. It draws on Fatimid, Mamluk, Ottoman, Andalusian and Persian work,
+  to honour Islamic art, as its inscription says. Its 61,711 m² make it an area.
+  The parts stand behind one gate on one ticket, and none has a file. The palace is not Muhammad Ali Pasha's in
+  Shubra. A hotel of wooden chalets stood in the garden after 1964, and was cleared away.
+  The English article's text has the prince buy the ground in 1902 and build from 1901; both are kept as written.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-carriages-museum
+ids: {wikidata: Q133872943}
+statements:
+  name: Royal Carriages Museum
+  alias: [Royal Carriage Museum (Bulaq), متحف المركبات الملكية]
+  shape: point
+  location: {lat: 30.0558, lon: 31.2311}
+  placed_in: Egypt > Cairo Governorate
+  construction: {from: "1863", until: "1879", source: "https://egymonuments.gov.eg/en/museums/the-royal-carriages-museum/", note: "bounds, not dates: founded under Khedive Ismail, whose reign these years are"}
+  use:
+    - {value: museum, from: "1952~", source: "https://egymonuments.gov.eg/en/museums/the-royal-carriages-museum/", note: "after the revolution of 1952"}
+    - {value: stables, from: "1863~", until: "1952~", source: "https://egymonuments.gov.eg/en/museums/the-royal-carriages-museum/", note: "of the ruler's carriages and horses"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/museums/the-royal-carriages-museum/", note: "every day 09:00-17:00; EGP 300 for foreigners"}
+  closure: {from: "198X", until: "2020-10-31", source: "https://egymonuments.gov.eg/en/news/inauguration-of-two-new-halls-at-royal-carriage-museum-on-anniversary-of-its-opening", note: "the end from the ministry, which keeps the opening's anniversary on 31 October; the start from the Arabic article, which has it open again in 2017 and in 2021"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/museums/the-royal-carriages-museum/"
+  address: 82 26th July Street, Bulaq
+  wikipedia_url: "https://ar.wikipedia.org/wiki/متحف_المركبات_الملكية_ببولاق_أبو_العلا"
+  stood: {from: "1879~", source: "https://egymonuments.gov.eg/en/museums/the-royal-carriages-museum/", note: "by the end of Ismail's reign"}
+  picture: "Royal Carriages Museum - Bulaq 001.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://ar.wikipedia.org/wiki/متحف_المركبات_الملكية_ببولاق_أبو_العلا"
+  - "https://egymonuments.gov.eg/en/museums/the-royal-carriages-museum/"
+  - "https://egymonuments.gov.eg/en/news/inauguration-of-two-new-halls-at-royal-carriage-museum-on-anniversary-of-its-opening"
+unmodelled:
+  - fact: "The building of the Royal Carriages Museum goes back to the reign of Khedive Ismail, 1863-1879, and no page gives the years"
+    missing: "a monument dated by a reign: construction would read the reign's first and last years as its own"
+notes: |
+  The coaches of Egypt's khedives and kings in the stables built for them in Bulaq. The first of them is the grand
+  Alay carriage, a gift of Napoleon III and Eugénie to Khedive Ismail for the opening of the Suez Canal in 1869;
+  Farouk rode in it to open the parliament. Uniforms, harness and paintings go with them, and jewels of the royal
+  family since two halls were added on the second anniversary of the opening.
+  After a fire, whose year the Arabic article does not give, some pieces were lost and the museum moved for a time
+  beside the state printing house; its restoration began in 2001 and stalled. Wikidata has the museum twice,
+  Q133872943 and Q101775771, with the same place in Bulaq. The carriage museum in the Citadel is another one.
