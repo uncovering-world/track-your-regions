@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-pasar-agung
+ids: {wikidata: Q80149130}
+statements:
+  name: Pura Pasar Agung
+  alias: [Pura Pasar Agung Besakih Giri Tohlangkir, Pura Pasar Agung Giri Tolangkir, Pura Pasar Agung Sebudi, Pura Pasar Agung Selat]
+  shape: point
+  location: {lat: -8.36874, lon: 115.503079}
+  placed_in: Indonesia > Bali > Karangasem
+  part_of: {value: mount-agung-ascent, role: member, source: "https://en.wikivoyage.org/wiki/Mount_Agung", note: "one of the climb's starting points; the routes are alternatives, so no order is written"}
+  within: {value: mount-agung, source: "https://rri.co.id/denpasar/budaya/2467735/pura-pasar-agung-di-lereng-gunung-agung-sarat-nilai-spiritual"}
+  stood: true
+  address: "Banjar Sogra, Sebudi, Selat, Karangasem"
+  access: {value: open, source: "https://rri.co.id/denpasar/budaya/2467735/pura-pasar-agung-di-lereng-gunung-agung-sarat-nilai-spiritual", note: "about 300 m of steps lead up from the car park"}
+  visible: something
+  picture: "Sebudi, Selat, Karangasem Regency, Bali, Indonesia - panoramio.jpg"
+  outline: {osm: way/316025120}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikivoyage.org/wiki/Mount_Agung
+  - https://rri.co.id/denpasar/budaya/2467735/pura-pasar-agung-di-lereng-gunung-agung-sarat-nilai-spiritual
+  - https://en.wikivoyage.org/wiki/Bali
+  - https://www.wikidata.org/wiki/Q80149130
+notes: |
+  A temple about 1,600 m up the southern slope of Mount Agung, in the forest above Sebudi in the district of Selat, kept by
+  27 customary villages. Wikivoyage counts it among Bali's nine directional temples. The shortest climb of the mountain starts
+  here. Old palm-leaf manuscripts name it, and no page read dates it. No article on it exists in English or Indonesian.
+  It is not the sixth temple of Lempuyang, nor the temple on Mount Batur, which bear the same name.

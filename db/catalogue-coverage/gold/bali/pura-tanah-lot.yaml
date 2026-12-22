@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-tanah-lot
+ids: {wikidata: Q515253}
+statements:
+  name: Pura Tanah Lot
+  alias: [Tanah Lot, Tanah Lot Temple]
+  shape: point
+  location: {value: {lat: -8.62123, lon: 115.08688}, source: "https://www.openstreetmap.org/way/480035623", note: "inside OpenStreetMap's outline of the temple; Wikidata's point lies 12 m outside it"}
+  placed_in: Indonesia > Bali > Tabanan
+  construction: {from: "15XX?", until: "15XX?", source: "https://en.wikipedia.org/wiki/Tanah_Lot", note: "by tradition"}
+  stood: {from: "15XX?", source: "https://en.wikipedia.org/wiki/Tanah_Lot", note: "by tradition the work of Dang Hyang Nirartha, a holy man of the 16th century"}
+  dedicated_to: [Q1001037]
+  address: "Beraban, Kediri, Tabanan"
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8420699/kenaikan-tarif-tiket-masuk-dtw-tanah-lot-ditunda-imbas-konflik-timur-tengah", note: "by ticket to the shore: 75,000 rupiah for a foreigner in March 2026. The rock is reached on foot at low tide"}
+  visible: something
+  website: https://www.tanahlot.id
+  wikipedia_url: https://en.wikipedia.org/wiki/Tanah_Lot
+  picture: "Bali - Pura Tanah Lot, 20220827 1005 1141.jpg"
+  outline: {osm: way/480035623}
+kinds:
+  places-of-worship: {type: temple}
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Tanah_Lot
+  - https://www.detik.com/bali/berita/d-8420699/kenaikan-tarif-tiket-masuk-dtw-tanah-lot-ditunda-imbas-konflik-timur-tengah
+  - https://id.wikipedia.org/wiki/Tanah_Lot
+  - https://en.wikivoyage.org/wiki/Tanah_Lot
+  - "https://www.openstreetmap.org/way/480035623"
+unmodelled:
+  - fact: "Tradition makes Dang Hyang Nirartha, a holy man of the 16th century, the maker of Pura Tanah Lot"
+    missing: "a maker known by tradition alone: maker states him as known"
+notes: |
+  A temple on a rock in the surf off Beraban, cut off at high tide, and one of Bali's sea temples, dedicated to the sea god Baruna. The rock
+  crumbled in the 1980s; breakwaters were laid from 1987, and the works of June 2000 to February 2003, paid for by a
+  Japanese loan, left more than a third of it artificial stone. Its feast falls on Wednesday Wage of the week Langkir, every 210 days.
+  A second temple, Pura Batu Bolong, stands to the north on a cliff with a natural arch. The Indonesian infobox
+  gives its beginning as the 17th century. Visitors come for the sunset.

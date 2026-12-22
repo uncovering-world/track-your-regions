@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q66023240, whc: "1194rev-004"}
+statements:
+  name: Subak Landscape of Catur Angga Batukaru
+  alias: [Catur Angga Batukaru, Catur Angga Batukaru subak landscape]
+  shape: area
+  location: {value: {lat: -8.3436, lon: 115.1222}, source: "https://www.wikidata.org/wiki/Q66023240", note: "the component's own item; the point falls between Mount Batukaru and the lakes"}
+  placed_in:
+    - {value: Indonesia > Bali > Tabanan, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "with Jatiluwih's terraces and the temples below Mount Batukaru"}
+    - {value: Indonesia > Bali > Buleleng, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "with the lakes of Tamblingan and Buyan"}
+  part_of: {value: cultural-landscape-of-bali-province, role: component, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "one of the property's five sites, 17,376.1 of its 19,519.9 hectares"}
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8673866/viral-pemotor-diminta-putar-balik-di-jatiluwih-pengelola-singgung-etika", note: "a country of villages, public roads, rice fields and forest; Jatiluwih sells a ticket"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Subak_(irrigation)
+  picture: "Batukaru1.JPG"
+kinds:
+  cultural-landscapes: {}
+sources:
+  - https://www.wikidata.org/wiki/Q66023240
+  - https://en.wikipedia.org/wiki/Subak_(irrigation)
+  - https://www.detik.com/bali/berita/d-8673866/viral-pemotor-diminta-putar-balik-di-jatiluwih-pengelola-singgung-etika
+  - https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali
+unmodelled:
+  - fact: "A 10th-century inscription mentions the terraces of Catur Angga Batukaru, which makes them among the oldest on Bali"
+    missing: "the first written record of a farmed landscape: it bounds the terraces' age from one side, and construction holds a start and an end"
+notes: |
+  The largest of the World Heritage property's five components: 17,376.1 hectares with a buffer zone of 974.4, over the
+  regencies of Tabanan and Buleleng. It holds 17 subak gede, 12 customary villages, the lakes of Tamblingan and Buyan
+  and the forests of the Batukaru nature reserves; during the evaluation in 2008 it grew out of a smaller site at
+  Jatiluwih. The Indonesian article names Jatiluwih, the two lakes and the temples Luhur Batukaru, Petali, Muncak Sari,
+  Besi Kalung and Tamba Waras in it.
+  The survey has no line for it. It is written because Jatiluwih, the two lakes and Pura Luhur Batukaru stand within it,
+  and the component would otherwise have no file.

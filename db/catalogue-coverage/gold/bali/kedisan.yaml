@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kedisan
+ids: {wikidata: Q12490258}
+statements:
+  name: Kedisan
+  shape: area
+  location: {lat: -8.279981, lon: 115.381587}
+  placed_in: Indonesia > Bali > Bangli
+  within: {value: kintamani, source: "https://id.wikipedia.org/wiki/Kedisan,_Kintamani,_Bangli"}
+  access: open
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Kedisan,_Kintamani,_Bangli
+  picture: "Kedisan 200507.jpg"
+  outline: {osm: relation/20447880}
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://id.wikipedia.org/wiki/Kedisan,_Kintamani,_Bangli
+  - https://en.wikivoyage.org/wiki/Kintamani
+  - https://www.detik.com/bali/berita/d-8065942/kisah-tumpukan-mayat-tak-berbau-busuk-di-kuburan-trunyan-bali
+unmodelled:
+  - fact: "Nobody knows when Kedisan was founded; an 11th-century copper plate found at Trunyan names it among the villages round the lake"
+    missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
+notes: |
+  A farming village on the southern shore of Lake Batur, one of the eight villages round the lake, with 2,319 people in
+  2016. Boats leave its jetty for the cemetery of Trunyan, 20 to 30 minutes across.

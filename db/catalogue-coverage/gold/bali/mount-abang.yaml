@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-abang
+ids: {wikidata: Q25017813}
+statements:
+  name: Mount Abang
+  alias: [Gunung Abang]
+  shape: area
+  location: {lat: -8.2802, lon: 115.4295}
+  placed_in: Indonesia > Bali > Bangli
+  within: {value: kintamani, source: "https://id.wikipedia.org/wiki/Gunung_Abang"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Kintamani", note: "climbed as one of the longer treks round the caldera"}
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Gunung_Abang
+  picture: "Mount Abang and Batur Caldera 2015-05-17 (18009494728).jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://id.wikipedia.org/wiki/Gunung_Abang
+  - https://en.wikivoyage.org/wiki/Kintamani
+  - https://www.nowbali.co.id/pura-puncak-penulisan-temple-kintamani/
+notes: |
+  Bali's third-highest summit, 2,151 m, after Agung and Batukaru: the highest point of the old caldera's rim, on its
+  south-eastern side above Lake Batur. It is no longer active. The temple Pura Tulukbiyu stands on the way, and walkers go up
+  for the sunrise.

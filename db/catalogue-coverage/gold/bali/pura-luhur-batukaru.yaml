@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-luhur-batukaru
+ids: {wikidata: Q7260784}
+statements:
+  name: Pura Luhur Batukaru
+  alias: [Pura Luhur Batukau, Batukaru Temple]
+  shape: area
+  location: {value: {lat: -8.372006, lon: 115.102609}, source: "https://en.wikipedia.org/wiki/Pura_Luhur_Batukaru", note: "the Indonesian article and Wikivoyage give -8.37204, 115.10039, 240 m west"}
+  placed_in: Indonesia > Bali > Tabanan
+  within:
+    - {value: subak-landscape-of-catur-angga-batukaru, source: "https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali", note: "named among the places of the World Heritage component"}
+    - {value: mount-batukaru, source: "https://en.wikipedia.org/wiki/Pura_Luhur_Batukaru"}
+  construction:
+    - {from: "10XX?", until: "10XX?", source: "https://en.wikipedia.org/wiki/Pura_Luhur_Batukaru", note: "11th century, by the lontar Kusuma Dewa"}
+    - {from: "1959", until: "1959", source: "https://en.wikipedia.org/wiki/Pura_Luhur_Batukaru", note: "the rebuilding; the Indonesian article speaks of a repair in 1959 that gave the temple today's form"}
+  stood:
+    - {from: "10XX?", until: "1604", reason: destroyed, source: "https://en.wikipedia.org/wiki/Pura_Luhur_Batukaru"}
+    - {from: "1959", source: "https://en.wikipedia.org/wiki/Pura_Luhur_Batukaru"}
+  address: "Wongaya Gede, Penebel, Tabanan"
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Tabanan", note: "to visitors who keep the temple's rules, posted at the entrance; by the English article it is off-limits during various ceremonies"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Pura_Luhur_Batukaru
+  picture: "Pura Luhur Batukaru, hindu temple Bali - panoramio.jpg"
+  outline: {osm: way/1026271651}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Pura_Luhur_Batukaru
+  - https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali
+  - https://en.wikivoyage.org/wiki/Tabanan
+  - https://id.wikipedia.org/wiki/Pura_Luhur_Batukaru
+unmodelled:
+  - fact: "By the English article Pura Luhur Batukaru was destroyed in 1604 and rebuilt in 1959; by the Indonesian one a king prayed in it in 1605, and 1959 was a repair"
+    missing: "two accounts of whether a building fell and was built again: stood holds one of them and not that the other is told"
+  - fact: "Pura Luhur Batukaru is dedicated to Mahadewa, the god of Mount Batukaru and of the west"
+    missing: "a Balinese god of a direction, for whom no Wikidata item was found; dedicated_to holds items"
+notes: |
+  The temple of the west among Bali's nine directional temples, high on the southern slope of Mount
+  Batukaru at Wongaya Gede. The kings of Tabanan honoured their ancestors here. The farmers pray to its god for the
+  growth of all plants. It has a spring in two parts, one within the temple for holy water and one to wash in before
+  prayer.
+  Its feast falls on the Thursday after Galungan, every 210 days.
+  The Indonesian article tells that the king of Buleleng prayed here in 1605, a year after the English one has it
+  destroyed. The English article calls the main shrine a meru of seven roofs, and the Indonesian one a stone candi and
+  no meru.

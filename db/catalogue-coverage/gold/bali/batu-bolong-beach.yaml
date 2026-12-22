@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: batu-bolong-beach
+ids: {}
+statements:
+  name: Batu Bolong Beach
+  alias: [Pantai Batu Bolong]
+  shape: area
+  location: {value: {lat: -8.659278, lon: 115.130275}, source: "https://en.wikivoyage.org/wiki/Canggu", note: "the point of a place the page lists at the beach end of Jalan Pantai Batu Bolong; no page gives the beach's own"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: canggu, source: https://en.wikipedia.org/wiki/Canggu}
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Canggu
+  picture: "Batu Bolong Beach, Canggu.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Canggu
+  - https://en.wikipedia.org/wiki/Canggu
+  - https://www.detik.com/bali/berita/d-6314553/kala-pura-di-canggu-berdampingan-dengan-bar-tempat-party-tiap-malam
+  - https://rri.co.id/singaraja/wisata/1676931/faq.html
+notes: |
+  The surfing beach of Canggu at the end of Jalan Pantai Batu Bolong, with boards for hire and bars that fill at sunset.
+  The temple Pura Batu Bolong stands about 50 m from the water and beside the bars; the island's temples bring their holy
+  things there to be cleansed, and processions of Melasti come down to the sea.
+  It is not the rock temple Pura Batu Bolong at Tanah Lot, nor the beach of that name on Lombok. It has no Wikidata item and no
+  article; the one linked is Canggu's.

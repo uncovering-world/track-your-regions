@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cultural-landscape-of-bali-province
+ids: {wikidata: Q17134727, whc: "1194"}
+statements:
+  name: "Cultural Landscape of Bali Province: the Subak System as a Manifestation of the Tri Hita Karana Philosophy"
+  alias: [Cultural Landscape of Bali Province, Lanskap Budaya Provinsi Bali, Subak landscape of Bali]
+  shape: none
+  placed_in:
+    - {value: Indonesia > Bali > Bangli, source: "https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali", note: "Lake Batur and Pura Ulun Danu Batur"}
+    - {value: Indonesia > Bali > Gianyar, source: "https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali", note: "the subak landscape of the Pakerisan watershed"}
+    - {value: Indonesia > Bali > Tabanan, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "the subak landscape of Catur Angga Batukaru, which spreads over Tabanan and Buleleng"}
+    - {value: Indonesia > Bali > Buleleng, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "the subak landscape of Catur Angga Batukaru, with the lakes of Tamblingan and Buyan"}
+    - {value: Indonesia > Bali > Badung, source: "https://en.wikipedia.org/wiki/Pura_Taman_Ayun", note: "the royal water temple Pura Taman Ayun at Mengwi"}
+  wikipedia_url: https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali
+  picture: "1 bali jatiluwih rice terrace panorama.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2012", source: "https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali", note: "inscribed at the 36th session of the World Heritage Committee in Saint Petersburg"}
+    criterion: [iii, v, vi]
+    area_ha: {value: 19519.9, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "the infobox; the five components add up to it, and the article's text prints 19,519.3"}
+    buffer_ha: {value: 1454.8, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "the infobox and the text"}
+  cultural-landscapes: {}
+sources:
+  - https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali
+  - https://en.wikipedia.org/wiki/Subak_(irrigation)
+  - https://en.wikipedia.org/wiki/Pura_Taman_Ayun
+  - https://id.wikipedia.org/wiki/Subak
+  - "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Indonesia"
+unmodelled:
+  - fact: "The subak, Bali's cooperative of rice farmers who share one source of water, was developed in the 9th century, and the property is inscribed for it"
+    missing: "the age of a custom of sharing water that a landscape is inscribed for; construction is a building's period, and the terraces have no single one"
+notes: |
+  The World Heritage property 1194: five places on Bali that show the subak, the self-governing association of rice
+  farmers who share water under the water temples. Each has a file of its own and names the property with the role
+  component: Pura Ulun Danu Batur, Lake Batur, the Pakerisan valley, Catur Angga Batukaru and Pura Taman Ayun. Its
+  shape is none: a site of listed components, met at each, holds no point of its own.
+  The English article on the subak dates the inscription to 6 July 2012 and the Indonesian one to 29 June 2012, both
+  within the committee's session, so the year alone is written. The Indonesian article on the property adds the buffer
+  zone to the core and prints 20,974.70 hectares.
+  The criteria are the English article's on the subak and the English list of Indonesia's World Heritage Sites; the
+  property's own Indonesian article adds ii. Jatiluwih lies within Catur Angga Batukaru, and Tirta Empul and Gunung
+  Kawi within the Pakerisan component. The survey's alias "Subak system" names the institution, which is a tradition
+  and not the property, and is not copied. Wikidata's picture shows terraces that look like Tegallalang's; the one
+  written is Jatiluwih's, whose terraces are in the property. UNESCO's own pages are not read, as
+  docs/sources/site-access.md records.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-tamblingan
+ids: {wikidata: Q17999895}
+statements:
+  name: Lake Tamblingan
+  alias: [Danau Tamblingan, Danu Tamblingan]
+  shape: area
+  location: {lat: -8.257056, lon: 115.097003}
+  placed_in: Indonesia > Bali > Buleleng
+  within:
+    - {value: subak-landscape-of-catur-angga-batukaru, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "one of the two lakes in the World Heritage component"}
+    - {value: bedugul, source: "https://en.wikipedia.org/wiki/Bedugul"}
+    - {value: munduk, source: "https://www.openstreetmap.org/relation/20447774", note: "by its point, inside OpenStreetMap's outline"}
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Lake_Tamblingan
+  picture: "Lake Tamblingan.jpg"
+  outline: {osm: way/1447091495}
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Subak_(irrigation)
+  - https://en.wikipedia.org/wiki/Bedugul
+  - https://en.wikipedia.org/wiki/Lake_Tamblingan
+  - https://id.wikipedia.org/wiki/Danau_Tamblingan
+  - https://id.wikipedia.org/wiki/Danau_Buyan
+  - https://en.wikivoyage.org/wiki/Bedugul
+  - "https://www.openstreetmap.org/relation/20447774"
+unmodelled:
+  - fact: "Lake Tamblingan and Lake Buyan have been a nature recreation park of 1,703 hectares since 22 January 1997"
+    missing: "a nature park of the state, a designation with a day and an area that is neither a kind nor a listing of the model"
+notes: |
+  The smallest and wildest of the three lakes in the caldera above Bedugul, 1.6 square kilometres and 1,217 m up, below
+  Mount Lesung near Munduk, with rainforest down to the water. Eleven temples stand round it, left by the old settlement
+  of Tamblingan, which a copper inscription of about 900 names; its people moved to four villages that still care for the lake together.
+  The state keeps it from modern tourism. Walkers go round it and come back by canoe.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pejeng
+ids: {wikidata: Q4619133}
+statements:
+  name: Pejeng
+  alias: [Desa Pejeng]
+  shape: area
+  location: {value: {lat: -8.513761, lon: 115.293472}, source: "https://en.wikipedia.org/wiki/Pejeng", note: "Wikidata gives -8.5094, 115.2937, 480 m north; both are in the village"}
+  placed_in: Indonesia > Bali > Gianyar
+  access: open
+  visible: something
+  website: http://pejeng.desa.id/
+  wikipedia_url: https://en.wikipedia.org/wiki/Pejeng
+  picture: "Cremation procession, Bali.jpg"
+  outline: {osm: relation/20447659}
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Pejeng
+  - https://id.wikipedia.org/wiki/Pejeng,_Tampaksiring,_Gianyar
+  - https://en.wikipedia.org/wiki/Moon_of_Pejeng
+  - https://www.nowbali.co.id/pura-penataran-sasih-and-the-moon-of-pejeng/
+  - https://www.wikidata.org/wiki/Q4619133
+notes: |
+  A village east of Ubud, thought to have been the centre of the old kingdom of Bali before the Majapahit conquest, and
+  full of its remains. Its temple Pura Penataran Sasih, founded in 1266, keeps the Moon of Pejeng, the largest bronze
+  kettle drum cast in one piece in the world, 186.6 cm high and 160 cm across, made about 300 BC. Pura Pusering Jagat, the
+  temple of the island's centre, is here too. The Dutch naturalist Rumphius told Europe of the drum in 1705
+  without having seen it. The village had 6,126 people in 2014.

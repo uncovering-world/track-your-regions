@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: toya-bungkah-hot-springs
+ids: {wikidata: Q124733634}
+statements:
+  name: Toya Devasya
+  alias: [Toya Bungkah hot springs, Toya Devasya Hot Spring Waterpark]
+  shape: area
+  location: {value: {lat: -8.25055, lon: 115.400701}, source: "https://www.wikidata.org/wiki/Q124733634", note: "the Batur Natural Hot Spring is 90 m from it"}
+  placed_in: Indonesia > Bali > Bangli
+  within: {value: kintamani, source: "https://www.detik.com/bali/berita/d-6553884/5-pemandian-air-panas-di-bangli-harga-tiket-dan-alamatnya"}
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-6553884/5-pemandian-air-panas-di-bangli-harga-tiket-dan-alamatnya", note: "by ticket; in 2023 09:00-17:00 from Monday to Thursday, and 08:00-18:00 from Friday to Sunday"}
+  visible: something
+  website: https://www.toyadevasya.com
+  wikipedia_url: https://en.wikipedia.org/wiki/Lake_Batur
+  picture: {rule: "the pools of Toya Devasya by Lake Batur", note: "no picture of it was found on Commons in December 2026; Hot spring of Toyabungkah 200507.jpg is of an open stone pool by the shore, another bath"}
+kinds:
+  baths-and-spas: {}
+sources:
+  - https://www.wikidata.org/wiki/Q124733634
+  - https://www.detik.com/bali/berita/d-6553884/5-pemandian-air-panas-di-bangli-harga-tiket-dan-alamatnya
+  - https://en.wikipedia.org/wiki/Lake_Batur
+  - https://www.detik.com/bali/wisata/d-8205556/liburan-ke-bali-ini-10-wisata-kintamani-paling-populer-dan-instagramable
+  - https://www.nowbali.co.id/hot-spring-healing/
+  - https://en.wikivoyage.org/wiki/Kintamani
+  - https://www.wikidata.org/wiki/Q124733688
+notes: |
+  A hot bath at the village of Toya Bungkah, on the shore of Lake Batur, fed by the volcano: eight hot
+  pools and one of Olympic size. It is the bath the guides send a visitor to, and the survey's line for the village's hot springs
+  is written as this one.
+  Others stand by it and sell tickets of their own: Batur Natural Hot Spring, with an item of its own, Q124733688, Tirta Usadha
+  and B'MAS. The survey line's first item, Q11321500, is the village. The article linked is the lake's, which tells of the springs.

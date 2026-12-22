@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-agung-ascent
+ids: {}
+statements:
+  name: Mount Agung ascent
+  alias: [Mount Agung climb, Mount Agung sunrise trek]
+  shape: line
+  placed_in: {value: Indonesia > Bali > Karangasem, source: "https://id.wikipedia.org/wiki/Gunung_Agung"}
+  season_rule: {value: "best in the dry season, April to October; January and February are to be avoided for rain and landslides", source: "https://en.wikivoyage.org/wiki/Mount_Agung"}
+  closure:
+    - {from: "2024-10-01", until: "2024-11-30", source: "https://www.detik.com/bali/berita/d-7587420/pengempon-pura-pasar-agung-geram-masih-wna-nekat-daki-gunung-agung", note: "for a great ceremony at Pura Pasar Agung"}
+    - {from: "2026-06-26", until: "2026-07-02", source: "https://www.detik.com/bali/berita/d-8544898/ada-pujawali-pendakian-ke-gunung-agung-ditutup-hingga-2-juli", note: "for the anniversary of Pura Pengubengan at Besakih"}
+  access: {value: restricted, source: "https://www.detik.com/bali/wisata/d-7727198/perhatian-pendaki-gunung-agung-wajib-pakai-pemandu-lokal", note: "only with a local guide, by the province's circular of 10 January 2025, and not in extreme weather; the way is shut for the feasts of its temples"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Mount_Agung
+  picture: "From Mount Agung 2015-05-17 (18009494728).jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Mount_Agung
+  - https://id.wikipedia.org/wiki/Gunung_Agung
+  - https://en.wikivoyage.org/wiki/Mount_Agung
+  - https://www.detik.com/bali/berita/d-7587420/pengempon-pura-pasar-agung-geram-masih-wna-nekat-daki-gunung-agung
+  - https://www.detik.com/bali/berita/d-8544898/ada-pujawali-pendakian-ke-gunung-agung-ditutup-hingga-2-juli
+  - https://www.detik.com/bali/wisata/d-7727198/perhatian-pendaki-gunung-agung-wajib-pakai-pemandu-lokal
+unmodelled:
+  - fact: "The climb of Mount Agung is closed whenever the temples on its slopes keep their great feasts, on days of the Balinese calendar"
+    missing: "a closing that returns with a feast of the 210-day or the lunar calendar; season holds days of the solar year and closure single spells"
+notes: |
+  The hard climb of Bali's highest mountain, started in the night so as to be on top at sunrise. From Besakih it takes six to
+  seven hours and ends at the highest point; from Pura Pasar Agung three to four, and the usual route from there stops
+  about 100 m below it. A third route comes from the south-east by Budakeling, and Wikivoyage has one from the north. A guide has been
+  compulsory from Besakih and Sebudi since May 2009, after climbers were lost.
+  Pura Besakih, Pura Pasar Agung and the mountain state their membership from their side. No length is written, since no page
+  read gives one.

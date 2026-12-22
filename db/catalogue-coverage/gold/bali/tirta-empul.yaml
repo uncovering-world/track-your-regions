@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tirta-empul
+ids: {wikidata: Q7809287}
+statements:
+  name: Pura Tirta Empul
+  alias: [Tirta Empul, Tirta Empul Temple]
+  shape: area
+  location: {value: {lat: -8.41444, lon: 115.31613}, source: "https://www.openstreetmap.org/way/391619142", note: "inside OpenStreetMap's outline of the temple; Wikidata's point lies 175 m outside it"}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: pakerisan-valley, source: "https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali", note: "named among the places of the World Heritage component"}
+  construction: {from: "0962", until: "0962", source: "https://id.wikipedia.org/wiki/Pura_Tirta_Empul"}
+  stood: {from: "0962", source: "https://id.wikipedia.org/wiki/Pura_Tirta_Empul", note: "built round the spring in 962, under the Warmadewa kings; Wikivoyage calls today's buildings largely modern reconstructions"}
+  dedicated_to: [Q11380]
+  address: "Manukaya, Tampaksiring, Gianyar"
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ubud", note: "daily 08:00-18:00, by a ticket that includes a sarong; visitors in a sarong may enter the bathing pools"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Tirta_Empul
+  picture: "Tirta Empul Temple.jpg"
+  outline: {osm: way/391619142}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali
+  - https://id.wikipedia.org/wiki/Pura_Tirta_Empul
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://en.wikipedia.org/wiki/Tirta_Empul
+  - "https://www.openstreetmap.org/way/391619142"
+notes: |
+  The great spring temple by Tampaksiring, in the village of Manukaya, where the Balinese come to be cleansed; the
+  spring feeds the river Pakerisan. In the middle court two pools hold 30 spouts, each with its name and purpose, one of
+  them for poison. The legend says the god Indra struck the ground with his spear to bring out the water that
+  revived his warriors, poisoned by King Mayadenawa. On the hill above stands the villa built for President Sukarno's
+  visit in 1954.
+  In August 2017 visitors were told to keep out of the water, which carried E. coli. The bathing rite is the file melukat-at-tirta-empul.

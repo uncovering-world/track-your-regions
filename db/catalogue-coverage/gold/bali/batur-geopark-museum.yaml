@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: batur-geopark-museum
+ids: {wikidata: Q95376573}
+statements:
+  name: Batur Geopark Museum
+  alias: [Museum Geopark Batur, Museum Gunung Api Batur, Museum Gunungapi Batur, Batur Volcano Museum]
+  shape: point
+  location: {lat: -8.283485, lon: 115.365061}
+  placed_in: Indonesia > Bali > Bangli
+  within: {value: penelokan, source: "https://www.detik.com/bali/wisata/d-8205556/liburan-ke-bali-ini-10-wisata-kintamani-paling-populer-dan-instagramable"}
+  address: Jalan Raya Penelokan, Batur Selatan, Kintamani, Bangli
+  stood: true
+  use: {value: museum, from: "2007-05-10", source: "https://travel.detik.com/dtravelers_stories/u-1819085/mengenal-gunung-api-di-museum-gunung-api-batur-bali", note: "the day it was inaugurated as the Batur volcano museum, which Wikidata has too. The Indonesian article prints 10 May 2017, the same day ten years later"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7932279/mengenal-gunung-batur-lewat-jejak-ilmiahnya-di-batur-unesco-global-geopark", note: "by ticket, in May 2025. The pages disagree on the days: closed on Fridays and holidays (Indonesian article), or open from Monday to Friday (Wikivoyage)"}
+  visible: something
+  website: https://www.baturglobalgeopark.com/
+  wikipedia_url: https://id.wikipedia.org/wiki/Museum_Geopark_Batur
+  picture: "Museum Geopark Batur 01.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - https://www.detik.com/bali/wisata/d-8205556/liburan-ke-bali-ini-10-wisata-kintamani-paling-populer-dan-instagramable
+  - https://travel.detik.com/dtravelers_stories/u-1819085/mengenal-gunung-api-di-museum-gunung-api-batur-bali
+  - https://www.detik.com/bali/wisata/d-7932279/mengenal-gunung-batur-lewat-jejak-ilmiahnya-di-batur-unesco-global-geopark
+  - https://id.wikipedia.org/wiki/Museum_Geopark_Batur
+  - https://en.wikivoyage.org/wiki/Kintamani
+  - https://www.nowbali.co.id/museum-batur-geopark-discover-kintamanis-geological-wonders/
+  - https://www.wikidata.org/wiki/Q95376573
+notes: |
+  The museum of the Batur UNESCO Global Geopark, two floors at the crossroads of Penelokan, above the caldera it
+  explains. Below are the rocks, films and models of Batur's eruptions and of Indonesia's volcanoes; upstairs the plants,
+  animals and customs of the district. It opened as the Museum Gunungapi Batur and took its present name when the
+  regency and the energy ministry enlarged it. No page read gives the year of that, or the building's.

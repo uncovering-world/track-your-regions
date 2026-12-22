@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-kehen
+ids: {wikidata: Q43389200}
+statements:
+  name: Pura Kehen
+  alias: [Kehen Temple, Pura Hyang Api, Pura Hyang Kehen]
+  shape: point
+  location: {lat: -8.441827, lon: 115.359902}
+  placed_in: Indonesia > Bali > Bangli
+  within: {value: bangli, source: "https://www.openstreetmap.org/relation/20447237", note: "by its point, inside OpenStreetMap's outline"}
+  stood: {from: "0914", source: "https://id.wikipedia.org/wiki/Pura_Kehen", note: "a bound, not a date: it stood by the first inscription that names it, of 882-914"}
+  address: "Jalan Sriwijaya, Banjar Pakuwon, Cempaga, Bangli"
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ubud", note: "daily 09:00-17:00 by ticket"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Pura_Kehen
+  picture: "Pura Kehen temple complex in Bali.jpg"
+  outline: {osm: way/277204886}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://id.wikipedia.org/wiki/Pura_Kehen
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://en.wikipedia.org/wiki/Pura_Kehen
+  - https://www.detik.com/bali/berita/d-8413924/viral-wisatawan-diminta-rp-25-ribu-di-kintamani-dispar-buka-suara
+  - "https://www.openstreetmap.org/relation/20447237"
+unmodelled:
+  - fact: "Pura Kehen already stood when an inscription of 882-914 named it Hyang Api, and nobody can say when it was founded"
+    missing: "a building known only to have stood by a year: stood holds a start, and not the latest it can be"
+notes: |
+  The royal temple of the old kingdom of Bangli, climbing a wooded hill in terraces north of the town. Statues from
+  the Ramayana line its steps, and its first entrance is a roofed gate, where other temples have a split one. In the
+  outer court stands a banyan at least 400 years old, with a drum tower in its branches; in the inner one, a meru of
+  eleven roofs above a wall set with porcelain plates, some showing an English mill and a coach and four.
+  Three copper inscriptions name it, of 882-914, of 1016-1049 and of 1204; in the 11th century the king's officers
+  swore their oath here under a curse. Its great feast is held once in three years, on the full moon of the fifth
+  Balinese month, about November, and the ordinary one every 210 days, on Buda Kliwon Sinta. Wikivoyage gives 1206 for
+  its founding and the English infobox the 13th century, which the older inscriptions contradict.

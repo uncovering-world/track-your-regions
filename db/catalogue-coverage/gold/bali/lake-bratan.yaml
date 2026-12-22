@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-bratan
+ids: {wikidata: Q12480805}
+statements:
+  name: Lake Bratan
+  alias: [Danau Bratan, Danau Beratan, Lake Beratan]
+  shape: area
+  location: {lat: -8.27222, lon: 115.17417}
+  placed_in: Indonesia > Bali > Tabanan
+  within: {value: bedugul, source: "https://en.wikipedia.org/wiki/Bedugul"}
+  part_of: {value: ubud-to-singaraja-over-the-mountains, role: member, source: "https://finnsbeachclub.com/guides/bali-road-trip/", note: "a stop of the road between the coasts; the page tells it from the north"}
+  access: open
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Danau_Bratan
+  picture: "Lake Bratan, Bali 200507.jpg"
+  outline: {osm: relation/7776252}
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Bedugul
+  - https://id.wikipedia.org/wiki/Danau_Bratan
+  - https://id.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan
+  - "https://finnsbeachclub.com/guides/bali-road-trip/"
+notes: |
+  The easternmost of the three lakes in the old caldera above Bedugul, about 1,240 m up, beside the road from Denpasar to
+  Singaraja, with the temple Pura Ulun Danu Bratan on its western shore. It covers 375.6 hectares, the second-largest lake of Bali
+  after Batur, and is 22 to 48 m deep.
+  The infobox of its Indonesian article prints Lake Batur's figures (15.9 square kilometres, 88 m, 1,031 m); those here are from
+  the article on the temple.

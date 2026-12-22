@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-lempuyang
+ids: {wikidata: Q47492282}
+statements:
+  name: Pura Lempuyang
+  alias: [Lempuyang Temple, Gates of Heaven, Pura Penataran Agung Lempuyang, Pura Lempuyang Luhur]
+  shape: area
+  location: {value: {lat: -8.391456, lon: 115.631306}, source: "https://en.wikipedia.org/wiki/Pura_Penataran_Agung_Lempuyang", note: "the lowest temple, with the split gate; the highest stands at -8.39519, 115.64789, 1.9 km east"}
+  placed_in: Indonesia > Bali > Karangasem
+  stood: true
+  closure: {from: "2025-04-23", until: "2025-04-27", source: "https://www.detik.com/bali/berita/d-7878503/ada-pujawali-pura-lempuyang-ditutup-5-hari-untuk-wisatawan", note: "to tourists, for the temple's anniversary, as at each one"}
+  address: "Banjar Purwa Ayu, Tribuana, Abang, Karangasem"
+  access: {value: open, source: "https://travel.detik.com/domestic-destination/d-7967610/antre-3-jam-demi-foto-di-gerbang-surga-pura-lempuyang", note: "07:00-17:00; in June 2025 a foreigner paid 100,000 rupiah, and the queue for a photograph in the gate was one to three hours. Not every court is open"}
+  visible: something
+  website: https://www.lempuyangtemple.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Pura_Penataran_Agung_Lempuyang
+  picture: "Bali Pura Lempuyang Luhur.jpg"
+  outline: [{osm: way/540610100}, {osm: way/389139240}]
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Pura_Penataran_Agung_Lempuyang
+  - https://www.detik.com/bali/berita/d-7878503/ada-pujawali-pura-lempuyang-ditutup-5-hari-untuk-wisatawan
+  - https://travel.detik.com/domestic-destination/d-7967610/antre-3-jam-demi-foto-di-gerbang-surga-pura-lempuyang
+  - https://en.wikipedia.org/wiki/Pura_Lempuyang_Luhur
+  - https://id.wikipedia.org/wiki/Pura_Lempuyang_Luhur
+  - https://id.wikipedia.org/wiki/Pura_Penataran_Agung_Lempuyang
+unmodelled:
+  - fact: "Worship on Mount Lempuyang is believed to be older than most of Bali's temples, and an inscription tells of a king sent to build a temple there"
+    missing: "a founding known from belief and legend; stood can only say that the temple stands"
+  - fact: "Pura Lempuyang is closed to tourists for some days at every anniversary of the temple, once in 210 days"
+    missing: "a closing that returns by the 210-day calendar; season holds days of the solar year and closure single spells"
+  - fact: "Pura Lempuyang Luhur is dedicated to Iswara, the guardian of the east"
+    missing: "a Balinese god of a direction, for whom no Wikidata item was found; dedicated_to holds items"
+  - fact: "Not every court of Pura Lempuyang is open to visitors"
+    missing: "courts shut to visitors: access and closure speak of the whole temple"
+notes: |
+  Seven temples along a path up Mount Lempuyang in eastern Bali, from Pura Penataran Agung, about 600 m up, to Pura
+  Lempuyang Luhur at 1,060 m, one of the six holiest places of worship on Bali and the temple of the east. Most visitors go only to the lowest,
+  whose white split gate frames Mount Agung and is photographed as the Gates of Heaven. That temple was
+  restored in 2001, and its feast falls on the Thursday after Galungan.
+  The English article turns the inscription's year 1072 Saka into 993-994; that year is about 1150. The file is the whole complex:
+  the survey line holds the lowest temple's item, and the highest has its own, Q48728528.

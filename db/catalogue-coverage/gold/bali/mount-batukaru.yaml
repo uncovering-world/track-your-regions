@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-batukaru
+ids: {wikidata: Q29627392}
+statements:
+  name: Mount Batukaru
+  alias: [Gunung Batukaru, Gunung Batukau, Mount Batukau]
+  shape: area
+  location: {lat: -8.334698, lon: 115.08777}
+  placed_in: Indonesia > Bali > Tabanan
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8580826/kelelahan-cedera-2-pendaki-perempuan-gunung-batukaru-berhasil-dievakuasi", note: "climbed in July 2026 from Pura Malen at Pujungan, where walkers sign in"}
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Gunung_Batukaru
+  picture: "Gunung Kembar Batukaru - panoramio.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://www.detik.com/bali/berita/d-8580826/kelelahan-cedera-2-pendaki-perempuan-gunung-batukaru-berhasil-dievakuasi
+  - https://id.wikipedia.org/wiki/Gunung_Batukaru
+  - https://en.wikipedia.org/wiki/Pura_Luhur_Batukaru
+  - https://www.wikidata.org/wiki/Q29627392
+notes: |
+  Bali's second-highest mountain, 2,276 m, a volcano no longer active, covered in forest, with Pura Luhur Batukaru on its
+  southern slope and Pura Pucak Kedaton on the summit, to which thousands of worshippers climb once a year. Paths start at
+  Jatiluwih (840 m), Wongaya Gede (835 m) and Pujungan (1,090 m). In July 2026 two tired walkers had to be carried down.
+  The forests of its nature reserves are part of the World Heritage component Catur Angga Batukaru; no page read says that
+  the whole mountain is, so no within is stated.

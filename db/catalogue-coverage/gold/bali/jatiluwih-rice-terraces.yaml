@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jatiluwih-rice-terraces
+ids: {wikidata: Q116266189}
+statements:
+  name: Jatiluwih rice terraces
+  alias: [Jatiluwih, Jati Luwih, Jatiluwih Rice Terraces, Subak Jatiluwih]
+  shape: area
+  location: {value: {lat: -8.36702, lon: 115.1305}, source: "https://www.wikidata.org/wiki/Q116266189", note: "the terraces' own item; the village's point, -8.3511, 115.1164, is 2.4 km north-west"}
+  placed_in: Indonesia > Bali > Tabanan
+  within: {value: subak-landscape-of-catur-angga-batukaru, source: "https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali", note: "named among the places of the component"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8132179/tips-dan-persiapan-jika-ingin-berwisata-ke-dtw-jatiluwih-tabanan", note: "by ticket, every day 08:00-18:00. In September 2026 a foreign adult paid 75,000 rupiah; a public road runs through the terraces"}
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Jatiluwih,_Penebel,_Tabanan
+  picture: "Jatiluwih rice terraces.jpg"
+kinds:
+  cultural-landscapes: {}
+sources:
+  - https://www.wikidata.org/wiki/Q116266189
+  - https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali
+  - https://www.detik.com/bali/wisata/d-8132179/tips-dan-persiapan-jika-ingin-berwisata-ke-dtw-jatiluwih-tabanan
+  - https://id.wikipedia.org/wiki/Jatiluwih,_Penebel,_Tabanan
+  - https://en.wikipedia.org/wiki/Subak_(irrigation)
+  - https://www.detik.com/bali/berita/d-8673866/viral-pemotor-diminta-putar-balik-di-jatiluwih-pengelola-singgung-etika
+  - https://en.wikivoyage.org/wiki/Bedugul
+notes: |
+  The broad rice terraces below Mount Batukaru that made the subak known, farmed with their old irrigation and known for red
+  rice; paths for walkers and cyclists cross them. A paper puts them 650 m up and the village's article about 700. The
+  World Heritage component grew out of the smaller site first proposed at Jatiluwih.
+  The survey line holds the village's item, Q14632658; the terraces have their own, Q116266189, and the subak Q121782079. The
+  article linked is the village's, which tells of the terraces.

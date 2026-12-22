@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-ulun-danu-bratan
+ids: {wikidata: Q2220851}
+statements:
+  name: Pura Ulun Danu Bratan
+  alias: [Ulun Danu Beratan Temple, Pura Ulun Danu Beratan, Pura Bratan]
+  shape: point
+  location: {value: {lat: -8.27548, lon: 115.16646}, source: "https://www.openstreetmap.org/relation/9037048", note: "inside OpenStreetMap's outline of the temple, and by the articles' point; Wikidata's and the guide's, -8.27061, 115.16658, is some 500 m north of it"}
+  placed_in: Indonesia > Bali > Tabanan
+  within: {value: bedugul, source: "https://en.wikipedia.org/wiki/Bedugul"}
+  construction: {from: "1633", until: "1633", source: "https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan", note: "the Indonesian article says no source gives the year, and that the chronicle of Mengwi puts it before Pura Taman Ayun of 1634"}
+  stood: {from: "1633", source: "https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan"}
+  dedicated_to: [Q5268237]
+  address: "Jalan Raya Bedugul, Candikuning, Baturiti, Tabanan"
+  access: {value: open, source: "https://id.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan", note: "by ticket, 07:00-19:00 and from 05:00 on Saturdays; the shrines in the water are seen from the shore or a hired boat"}
+  visible: something
+  website: https://www.instagram.com/ulundanuberatan
+  wikipedia_url: https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan
+  picture: "Brantan Bali Pura-Ulun-Danu-Bratan-01.jpg"
+  outline: {osm: relation/9037048}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikivoyage.org/wiki/Bedugul
+  - https://en.wikipedia.org/wiki/Bedugul
+  - https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan
+  - https://id.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan
+  - "https://www.openstreetmap.org/relation/9037048"
+notes: |
+  The water temple on the western shore of Lake Bratan at Candikuning, built by I Gusti Agung Putu, the founder of the
+  kingdom of Mengwi, to the lake goddess Dewi Danu, whose water serves the fields below. Its shrines standing out in the lake, one with eleven
+  roofs for Shiva and Parvati and one with three, seem to float when the lake is high, and stood on an older 50,000-rupiah note. A Buddhist stupa and an
+  ancient stone sarcophagus are in the grounds. The feast falls every 210 days, on the Tuesday Kliwon of the week
+  Julungwangi.
+  The English article on Bedugul says the temple is World Heritage; the lists of the property's five components do not have it, so
+  nothing is stated.

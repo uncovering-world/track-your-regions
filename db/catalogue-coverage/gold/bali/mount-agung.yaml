@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-agung
+ids: {wikidata: Q158470}
+statements:
+  name: Mount Agung
+  alias: [Gunung Agung]
+  shape: area
+  location: {value: {lat: -8.341944, lon: 115.507778}, source: "https://www.wikidata.org/wiki/Q158470", note: "the crater; the English article's point, -8.34083, 115.50333, is 500 m west"}
+  placed_in: Indonesia > Bali > Karangasem
+  part_of: {value: mount-agung-ascent, role: member, source: "https://en.wikivoyage.org/wiki/Mount_Agung", note: "the climb's end, whichever route is taken"}
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8544898/ada-pujawali-pendakian-ke-gunung-agung-ditutup-hingga-2-juli", note: "climbed with a local guide; the way up is closed for the great feasts of its temples, as from 26 June to 2 July 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Mount_Agung
+  picture: "Mount Agung from the east.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://www.wikidata.org/wiki/Q158470
+  - https://en.wikivoyage.org/wiki/Mount_Agung
+  - https://www.detik.com/bali/berita/d-8544898/ada-pujawali-pendakian-ke-gunung-agung-ditutup-hingga-2-juli
+  - https://en.wikipedia.org/wiki/Mount_Agung
+  - https://id.wikipedia.org/wiki/Gunung_Agung
+notes: |
+  Bali's highest mountain, an active volcano with a deep crater, held to be a likeness of Mount Meru, the axis of the
+  world; Pura Besakih and Pura Pasar Agung stand on its slopes. The English infobox gives 3,031 m, after newer measurements,
+  and the Indonesian article 3,142 m, the figure most websites print.
+  The eruption of 1963 to 1964 killed well over a thousand people and cooled the climate of the northern
+  half of the world. It woke again in November 2017, when more than 100,000 people were moved and the airport closed, and
+  erupted on and off until 2019, with small bursts in 2022.

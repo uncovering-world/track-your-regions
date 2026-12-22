@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pakerisan-valley
+ids: {wikidata: Q66023239, whc: "1194rev-003"}
+statements:
+  name: Pakerisan valley
+  alias: [Subak Landscape of Pekerisan Watershed, Pakrisan River valley, Pakerisan River valley]
+  shape: area
+  location: {value: {lat: -8.4294, lon: 115.3122}, source: "https://www.wikidata.org/wiki/Q66023239", note: "the item of the World Heritage component; the point lies on the river just south of Gunung Kawi"}
+  placed_in: {value: Indonesia > Bali > Gianyar, source: "https://en.wikipedia.org/wiki/Tampaksiring", note: "the stretch of the river that is inscribed, round Tampaksiring; the river itself runs on from the hills of Kintamani to the sea"}
+  part_of: {value: cultural-landscape-of-bali-province, role: component, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "one of the property's five sites, 529.1 hectares with a buffer zone of 188"}
+  access: {value: open, source: judgement, note: "a valley of villages and rice fields; its temples sell tickets of their own"}
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Sungai_Pakerisan
+  picture: "Gunung Kawi Rice Terrace Tampaksiring 1.jpg"
+kinds:
+  cultural-landscapes: {}
+sources:
+  - https://www.wikidata.org/wiki/Q66023239
+  - https://en.wikipedia.org/wiki/Tampaksiring
+  - https://en.wikipedia.org/wiki/Subak_(irrigation)
+  - https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali
+  - https://id.wikipedia.org/wiki/Sungai_Pakerisan
+notes: |
+  The rice terraces and temples along the upper Pakerisan, called the oldest known irrigation system on Bali. The
+  Indonesian article on the property names Tirta Empul, Gunung Kawi, Mengening and Pegulingan in it. The river rises in
+  the hills of Kintamani, is fed by the spring of Tirta Empul, and reaches the sea after 34.5 km.
+  The survey line has no Wikidata item and warns that Q24847162 is the river. The component has one: Q66023239, whose
+  World Heritage reference is 1194rev-003. The Indonesian article linked here is the river's; no article is the valley's own.

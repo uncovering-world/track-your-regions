@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: penelokan
+ids: {wikidata: Q116266091}
+statements:
+  name: Penelokan
+  alias: [Penelokan Batur, Penelokan View Point]
+  shape: area
+  location: {value: {lat: -8.284, lon: 115.365}, source: "https://en.wikivoyage.org/wiki/Kintamani", note: "the page's point of the geopark museum, very close to the junction at Penelokan where the road from Bangli meets the rim road; the item has no point"}
+  placed_in: Indonesia > Bali > Bangli
+  within: {value: kintamani, source: "https://en.wikivoyage.org/wiki/Kintamani"}
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8413924/viral-wisatawan-diminta-rp-25-ribu-di-kintamani-dispar-buka-suara", note: "the road along the rim, at which the ticket of the Kintamani area is sold"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Kintamani,_Bali
+  picture: "Bali – Mt Batur Volcano (2699183310).jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Kintamani
+  - https://www.detik.com/bali/berita/d-8413924/viral-wisatawan-diminta-rp-25-ribu-di-kintamani-dispar-buka-suara
+  - https://www.detik.com/bali/wisata/d-8205556/liburan-ke-bali-ini-10-wisata-kintamani-paling-populer-dan-instagramable
+  - https://en.wikipedia.org/wiki/Kintamani,_Bali
+  - https://www.wikidata.org/wiki/Q116266091
+  - "https://id.wikipedia.org/wiki/Gunung_Batur"
+unmodelled:
+  - fact: "The nature recreation park Panelokan is one of the two the state keeps round Mount Batur"
+    missing: "a nature park of the state, a designation that is neither a kind nor a listing of the model"
+notes: |
+  The stretch of the rim road above Lake Batur from which most visitors see the volcano and the lake without a climb,
+  lined with stalls and restaurants. The view is clearest early in the morning, before the cloud gathers. The Batur
+  Geopark Museum stands beside it. No article is Penelokan's own; the one linked is the district's.
