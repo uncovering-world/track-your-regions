@@ -82,6 +82,15 @@ export const exchangeCodeLimiter = rateLimit({
   message: { error: 'Too many requests, please try again later' },
 });
 
+/** Cancelling a deletion and erasing at once, one budget for both: each takes a one-time token of 32 random bytes. */
+export const deletionChoiceLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 10, // 10 attempts per minute per IP
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many requests, please try again later' },
+});
+
 export const resendLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour
   max: 3, // 3 resend attempts per hour per IP
