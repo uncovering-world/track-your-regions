@@ -6,9 +6,9 @@ RUN pip install --no-cache-dir -r requirements.txt -c constraints-cpu.txt
 # Pull Debian security patches at build time so the image isn't pinned to
 # whatever package set Docker Hub last baked into python:3.12-slim. See #393.
 # A cached layer keeps the patches of the day it was built, so the local scan
-# sets APT_REFRESH to rerun this step (#565); it sits after the pip install so
+# sets PATCHES_AS_OF to rerun this step (#565); it sits after the pip install so
 # that rerun costs the upgrade alone, not the wheels.
-ARG APT_REFRESH=
+ARG PATCHES_AS_OF=
 RUN apt-get update && apt-get upgrade -y \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 COPY app/ ./app/
