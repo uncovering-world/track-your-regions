@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: barangaroo-reserve
+ids: {wikidata: Q30435452}
+statements:
+  name: Barangaroo Reserve
+  shape: area
+  location: {value: {lat: -33.85719, lon: 151.20121}, source: "https://www.barangaroo.com/precincts/barangaroo-reserve"}
+  address: "Hickson Road, Barangaroo NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "2010", until: "2015", source: "https://www.barangaroo.com/past-present-future/barangaroo-reserve", note: "a headland built anew on a container terminal, of 10,000 sandstone blocks, most of them cut on the site"}
+  maker:
+    - {value: Peter Walker, role: designer, source: "https://www.barangaroo.com/past-present-future/barangaroo-reserve", note: "of PWP Landscape Architecture"}
+    - {value: Johnson Pilton Walker, role: architect, source: "https://www.barangaroo.com/past-present-future/barangaroo-reserve", note: "in association"}
+  stood: {from: "2015-08-22", source: "https://en.wikipedia.org/wiki/Barangaroo,_New_South_Wales", note: "opened"}
+  access: {value: open, source: "https://www.barangaroo.com/precincts/barangaroo-reserve", note: "free, 24 hours (page of 2026)"}
+  visible: something
+  website: "https://www.barangaroo.com/precincts/barangaroo-reserve"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Barangaroo,_New_South_Wales"
+  picture: "Barangaroo Reserve View1 201708.jpg"
+  outline: {osm: relation/17039613}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.barangaroo.com/precincts/barangaroo-reserve"
+  - "https://www.barangaroo.com/past-present-future/barangaroo-reserve"
+  - "https://en.wikipedia.org/wiki/Barangaroo,_New_South_Wales"
+  - "https://www.pwpla.com/projects/barangaroo-reserve"
+unmodelled:
+  - fact: "The headland where Barangaroo Reserve lies was cut away after 1836 for wharves and later became a container terminal, before it was built up again as a park"
+    missing: "what the ground was before the park, a use older than the place's own start"
+notes: |
+  A park of 6 hectares at the northern end of Barangaroo that looks like an old sandstone headland and is entirely made:
+  its shape follows the shore as it was before 1836, and it is planted with some 75,000 native trees and shrubs. A large
+  hall, the Cutaway, and a car park are hidden inside. The place is one where the Gadigal hunted and fished; rock
+  carvings of today, made by artists, tell the story of Barangaroo, the woman after whom the precinct was named.
+  Aboriginal guides lead tours.
+  Marrinawi Cove, opened for swimming in 2023, and the Wulugul Walk have files of their own.

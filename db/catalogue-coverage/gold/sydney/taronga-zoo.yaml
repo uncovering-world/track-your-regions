@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taronga-zoo
+ids: {wikidata: Q1064813}
+statements:
+  name: Taronga Zoo
+  alias: [Taronga Zoo Sydney]
+  shape: area
+  location: {lat: -33.84333, lon: 151.24111}
+  address: "Bradleys Head Road, Mosman NSW 2088"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "2026-04", until: "2027", source: "https://taronga.org.au/about/building-a-zoo-for-the-future/sky-safari/upgrade", note: "a new Sky Safari cable car, planned to open late in 2027; the one of 1987 was taken out of use in January 2023"}
+    - {until: "2024-06", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "the Amphibian and Reptile Conservation Centre"}
+    - {from: "2018~", until: "2023", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "Nura Diya Australia, in place of the Australian Walkabout"}
+    - {until: "2020-06", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "the African Savannah"}
+    - {until: "2018-10", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "the Institute of Science and Learning"}
+    - {until: "2017-08", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "the Tiger Trek"}
+    - {from: "2000", until: "2008", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "the first precincts of a master plan: Backyard to Bush 2003, Wild Asia 2005, Great Southern Oceans 2008"}
+    - {until: "1916", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "laid out without bars, after the zoo of Hamburg"}
+  stood: {from: "1916-10-07", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "opened to the public"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "a ticket; every day of the year, 9:30-16:30 from May to August and 9:30-17:00 from September to April"}
+  visible: something
+  website: "https://www.taronga.org.au/sydney-zoo"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taronga_Zoo"
+  picture: "Sydney taronga zoo.jpg"
+  outline: {osm: way/4354532}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://taronga.org.au/about/building-a-zoo-for-the-future/sky-safari/upgrade"
+  - "https://en.wikipedia.org/wiki/Taronga_Zoo"
+  - "https://www.taronga.org.au/about/our-history"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/mosman/attractions/taronga-zoo-sydney"
+  - "https://www.taronga.org.au/sydney-zoo"
+unmodelled:
+  - fact: "The Sky Safari cable car of Taronga Zoo, opened in 1987, was taken out of use on 31 January 2023, and a new one is planned to open late in 2027"
+    missing: "the closing of one part of a zoo while the rest stays open"
+  - fact: "The zoo of Sydney was opened in 1884 at Billy Goat Swamp in Moore Park, before its animals were moved to Taronga in 1916"
+    missing: "a zoo's founding at another site before it came to this one"
+notes: |
+  The city's zoo on a slope above the harbour, 28 hectares, twelve minutes by ferry from the centre. Taronga is given
+  as an Aboriginal word for a beautiful view. It keeps more than 5,000 animals by the article, Australian ones and
+  others, and its keepers give more than 15 talks and shows a day. The elephants left in April 2025. In December 2026
+  the cable car from the foot of the zoo by the ferry wharf to its top is being built anew, and the Foreshore Track
+  through the zoo's land is cut for it between Whiting Beach and the zoo's wharf.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: federation-cliff-walk
+statements:
+  name: Federation Cliff Walk
+  shape: line
+  length_km: {value: 5, source: "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/attractions/the-federation-cliff-walk", note: "one way, about 1.5 hours by sydney.com's list of coastal walks"}
+  location: {value: {lat: -33.87822, lon: 151.28227}, source: "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/attractions/the-federation-cliff-walk", note: "the southern end, at Raleigh Reserve in Dover Heights"}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/things-to-do/nature-and-parks/walks/coastal-walks", note: "a public path on the cliff tops, called easy; no page read gives hours"}
+  visible: something
+  website: "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/attractions/the-federation-cliff-walk"
+  picture: "Diamond Bay Reserve.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/attractions/the-federation-cliff-walk"
+  - "https://www.sydney.com/things-to-do/nature-and-parks/walks/coastal-walks"
+notes: |
+  A walk on the cliff tops above the Pacific from Raleigh Reserve in Dover Heights north to Watsons Bay, past
+  Macquarie Lighthouse and The Gap. The page has the walk end at Watsons Bay in one sentence and two kilometres short
+  of it in another. Whales can pass in June and July. The Bondi to Manly Walk goes from Bondi to Watsons Bay too, but
+  no page read says that it takes this path, so nothing is stated.

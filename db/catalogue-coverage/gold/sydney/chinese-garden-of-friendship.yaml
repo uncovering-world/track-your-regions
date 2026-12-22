@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chinese-garden-of-friendship
+ids: {wikidata: Q1068032}
+statements:
+  name: Chinese Garden of Friendship
+  alias: [Chinese Garden, "誼園"]
+  shape: area
+  location: {lat: -33.8765, lon: 151.2028}
+  address: "Pier Street, corner of Harbour Street, Darling Harbour NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://www.darlingharbour.com/precincts/chinese-garden", note: "at its southern end"}
+  construction:
+    - {until: "2024-05", source: "https://www.nsw.gov.au/media-releases/unveiling-new-darling-harbour-a-sound-shell-upsized-playground-and-expanded-chinese-garden", note: "a bamboo walk and the Friendship Bridge, opened in May of that year; the first major upgrade since the opening"}
+    - {from: "1986", until: "1988", source: "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"}
+  maker:
+    - {value: Guangzhou Garden Planning & Building Design Institute, role: designer, source: "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"}
+    - {value: Tsang & Lee, role: architect, source: "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"}
+    - {value: Edmond Bull & Corkery, role: designer, source: "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"}
+    - {value: Gutteridge Haskins & Davey, role: builder, source: "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"}
+    - {value: Imperial Gardens, role: builder, source: "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"}
+    - {value: Leightons, role: builder, source: "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"}
+    - {value: Australian Native Landscapes, role: builder, source: "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"}
+  stood: {from: "1988-01-17", source: "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship", note: "officially opened"}
+  access: {value: open, source: "https://www.darlingharbour.com/precincts/chinese-garden", note: "a ticket, $12; daily 10:00-17:00, shut on Christmas Day and Good Friday (page of 2026)"}
+  visible: something
+  website: "https://www.darlingharbour.com/precincts/chinese-garden"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"
+  picture: "Garden friendship1.jpg"
+  outline: {osm: way/4334305}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://www.darlingharbour.com/precincts/chinese-garden"
+  - "https://www.nsw.gov.au/media-releases/unveiling-new-darling-harbour-a-sound-shell-upsized-playground-and-expanded-chinese-garden"
+  - "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"
+unmodelled:
+  - fact: "The Chinese Garden of Friendship in Sydney was put on the New South Wales State Heritage Register on 5 October 2018"
+    missing: "a state's listing of a garden and its year"
+notes: |
+  A walled garden of one hectare in the Cantonese style beside Chinatown, with a lake, a waterfall, rocks and
+  pavilions, meant as the private garden of a scholar. The province of Guangdong, whose capital Guangzhou is the
+  sister city of Sydney, gave the design, the furniture, works of art and key materials, and New South Wales paid for
+  the building, for the two hundredth year of the colony. Henry Tsang and the local Chinese community had asked for
+  it. The article names the Darling Harbour Authority among the builders; it managed the work and is not stated as a
+  maker.

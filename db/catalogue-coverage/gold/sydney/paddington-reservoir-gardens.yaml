@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paddington-reservoir-gardens
+ids: {wikidata: Q7123336}
+statements:
+  name: Paddington Reservoir Gardens
+  alias: [Paddington Reservoir, Walter Read Reserve]
+  shape: area
+  location: {lat: -33.8853, lon: 151.22697}
+  address: "251-255 Oxford Street, Paddington NSW 2021"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "2006", until: "2009", source: "https://tzg.com.au/project/paddington-reservoir-gardens/", note: "the ruin opened up as a sunken garden, with the lawn put back above one chamber"}
+    - {from: "1877", until: "1878", source: "https://en.wikipedia.org/wiki/Paddington_Reservoir", note: "the second, eastern chamber; another part of the article has a doubling to the west in 1876"}
+    - {from: "1864", until: "1866", source: "https://en.wikipedia.org/wiki/Paddington_Reservoir", note: "the reservoir"}
+  maker:
+    - {value: Tonkin Zulaikha Greer, role: architect, source: "https://tzg.com.au/project/paddington-reservoir-gardens/", note: "the gardens"}
+    - {value: JMD Design, role: designer, source: "https://en.wikipedia.org/wiki/Paddington_Reservoir", note: "landscape of the gardens"}
+    - {value: Edward Bell, role: designer, source: "https://en.wikipedia.org/wiki/Paddington_Reservoir", note: "the reservoir"}
+  stood: {from: "1866", source: "https://en.wikipedia.org/wiki/Paddington_Reservoir"}
+  use:
+    - {value: public garden, from: "2009-03", source: "https://en.wikipedia.org/wiki/Paddington_Reservoir"}
+    - {value: public reserve, from: "193X", until: "1990-07", source: "https://en.wikipedia.org/wiki/Paddington_Reservoir", note: "on the grass of its roof; from 1953 the Walter Read Reserve"}
+    - {value: motor garage and service station, from: "1934", until: "1990", source: "https://en.wikipedia.org/wiki/Paddington_Reservoir", note: "in the western chamber, until a part of its roof fell in"}
+    - {value: store and garage of the Water Board, from: "1914", until: "195X", source: "https://en.wikipedia.org/wiki/Paddington_Reservoir", note: "in the last years the eastern chamber only"}
+    - {value: water reservoir, from: "1866", until: "1899", source: "https://en.wikipedia.org/wiki/Paddington_Reservoir"}
+  closure: {from: "1990-07", until: "2009-03", source: "https://en.wikipedia.org/wiki/Paddington_Reservoir", note: "after the roof fell in, until the gardens were opened"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/inner-sydney/paddington/attractions/paddington-reservoir-and-gardens", note: "free; 24 hours a day, by the article"}
+  visible: something
+  website: "https://www.sydney.com/destinations/sydney/inner-sydney/paddington/attractions/paddington-reservoir-and-gardens"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Paddington_Reservoir"
+  picture: "Paddington Reservoir Gardens 2010.jpg"
+  outline: {osm: way/173735877}
+kinds:
+  parks-and-gardens: {type: garden}
+  historic-waterworks: {}
+sources:
+  - "https://tzg.com.au/project/paddington-reservoir-gardens/"
+  - "https://en.wikipedia.org/wiki/Paddington_Reservoir"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/paddington/attractions/paddington-reservoir-and-gardens"
+unmodelled:
+  - fact: "The Paddington Reservoir was put on the New South Wales State Heritage Register on 2 April 1999, after the National Trust had classified it in 1985"
+    missing: "a state's and a trust's listings of a building and their years"
+notes: |
+  A sunken garden among the brick vaults of a reservoir of the 1860s on Oxford Street. The water came from the Botany
+  Swamps to supply parts of Sydney, until a larger reservoir in Centennial Park took over. From the 1930s its roof was
+  a public lawn, and from 1953 it bore the name Walter Read Reserve, while cars were mended below. One goes down by
+  stairs or a lift to a pond, tree ferns and boardwalks. By the architects the boardwalks lead on into the brick
+  vaults; by the article the eastern chamber is not open to the public.

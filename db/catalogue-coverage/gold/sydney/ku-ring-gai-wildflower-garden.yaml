@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ku-ring-gai-wildflower-garden
+ids: {wikidata: Q68915480}
+statements:
+  name: Ku-ring-gai Wildflower Garden
+  shape: area
+  location: {lat: -33.707778, lon: 151.177222}
+  address: "420 Mona Vale Road, St Ives NSW 2075"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "1966", until: "1968", source: "https://en.wikipedia.org/wiki/Ku-ring-gai_Wildflower_Garden"}
+  stood: {from: "1968", source: "https://en.wikipedia.org/wiki/Ku-ring-gai_Wildflower_Garden", note: "opened by the Governor, Sir Roden Cutler"}
+  access: {value: open, source: "https://www.krg.nsw.gov.au/Things-to-do/Ku-ring-gai-Wildflower-Garden", note: "free all year; no page read gives hours; dogs are not allowed (page of 2026)"}
+  visible: something
+  website: "https://www.krg.nsw.gov.au/Things-to-do/Ku-ring-gai-Wildflower-Garden"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ku-ring-gai_Wildflower_Garden"
+  picture: "Ku-Ring-Gai Wildflower Garden - panoramio.jpg"
+  outline: {osm: way/386286293}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Ku-ring-gai_Wildflower_Garden"
+  - "https://www.krg.nsw.gov.au/Things-to-do/Ku-ring-gai-Wildflower-Garden"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/attractions/ku-ring-gai-wildflower-garden"
+notes: |
+  Bushland of 123 hectares in the north of the city, made a garden by John Wrigley for the council of Ku-ring-gai,
+  with Australian plants only: forest, heath, ponds, gullies and waterfalls, a fern house and a nursery that sells
+  native plants. The walks go from the short Senses Track to the Mueller Track of two hours, and swamp wallabies live
+  there. A festival of wildflowers is held on the last Sunday of August.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wild-life-sydney-zoo
+ids: {wikidata: Q8000710}
+statements:
+  name: Wild Life Sydney Zoo
+  alias: [Sydney Wildlife World, Wild Life Sydney]
+  shape: point
+  location: {value: {lat: -33.86921, lon: 151.20204}, source: "https://www.openstreetmap.org/way/1303443734", note: "inside OpenStreetMap's outline of the zoo; Wikidata's point lies 38 m outside it"}
+  address: "Aquarium Wharf, Darling Harbour NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://www.sydney.com/destinations/sydney/sydney-city/darling-harbour/attractions/wild-life-sydney-zoo"}
+  construction: {from: "2004-11", until: "2006-08", source: "https://en.wikipedia.org/wiki/Wild_Life_Sydney"}
+  stood: {from: "2006-09", source: "https://en.wikipedia.org/wiki/Wild_Life_Sydney", note: "opened as Sydney Wildlife World; the name was changed on 13 September 2011"}
+  use: {value: zoo, from: "2006-09", source: "https://en.wikipedia.org/wiki/Wild_Life_Sydney"}
+  access: {value: open, source: "https://www.wildlifesydney.com.au/plan-your-day/before-you-visit/opening-hours/", note: "a ticket, from $39 in advance on weekdays to $49; every day 9:30-17:00 (page of December 2026)"}
+  visible: something
+  website: "https://www.wildlifesydney.com.au/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wild_Life_Sydney"
+  picture: "Wild Life Sydney.JPG"
+  outline: {osm: way/1303443734}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/darling-harbour/attractions/wild-life-sydney-zoo"
+  - "https://en.wikipedia.org/wiki/Wild_Life_Sydney"
+  - "https://www.wildlifesydney.com.au/plan-your-day/before-you-visit/opening-hours/"
+  - "https://www.wildlifesydney.com.au/"
+  - "https://www.openstreetmap.org/way/1303443734"
+notes: |
+  A zoo of Australian animals beside the aquarium in Darling Harbour: koalas, kangaroos, a wombat, a platypus and a
+  large saltwater crocodile, along a walk of one kilometre. The upper level is open to the air under a steel net,
+  whose beams are shaped after the ribs of the rainbow serpent of Aboriginal myth.

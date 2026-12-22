@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spit-bridge-to-manly-walk
+statements:
+  name: Spit Bridge to Manly walk
+  alias: [Manly Scenic Walkway, Manly to Spit Bridge Walk]
+  shape: line
+  length_km: {value: 10, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/manly-scenic-walkway", note: "one way, 3.5 to 4.5 hours"}
+  location: {value: {lat: -33.80263, lon: 151.2463}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/manly-scenic-walkway", note: "near the western end, by the Spit Bridge"}
+  placed_in: Australia > New South Wales > Sydney
+  part_of: {value: bondi-to-manly-walk, role: section, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/manly-scenic-walkway", note: "its sixth day, by the walk's own page"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/manly-scenic-walkway", note: "on foot; the track makes a detour in places at high tide (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/manly-scenic-walkway"
+  picture: "Clontarf Beach from the Spit to Manly Walk.jpg"
+  line: {osm: relation/12317119}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/manly-scenic-walkway"
+  - "https://www.sydney.com/things-to-do/nature-and-parks/walks/spit-bridge-to-manly-walk"
+  - "https://www.bonditomanly.com/7-days"
+  - "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/sydney-harbour-national-park/spit-bridge-to-manly"
+notes: |
+  A walk along the northern shore of the harbour, one way from the Spit Bridge at Mosman to Manly, graded 3, with
+  stairs, sand, bush tracks and boardwalk. It follows Fisher Bay, Sandy Bay and Clontarf Beach, enters the Sydney
+  Harbour National Park at Castle Rock, goes round Dobroyd Head past the Aboriginal engravings of Grotto Point and
+  Arabanoo Lookout, and comes down to Reef Beach and Forty Baskets. Most of these have files of their own. Wildwalks
+  measures it at 9.1 km.
+  The park's page calls it Manly scenic walkway, 'also known as the Spit Bridge to Manly Walk'. No page read says when
+  it was laid out.

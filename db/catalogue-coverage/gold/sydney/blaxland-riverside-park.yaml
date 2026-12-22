@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blaxland-riverside-park
+ids: {wikidata: Q21925680}
+statements:
+  name: Blaxland Riverside Park
+  shape: area
+  location: {value: {lat: -33.8263, lon: 151.0596}, source: "https://www.wikidata.org/wiki/Q21925680"}
+  address: "Jamieson Street, Sydney Olympic Park NSW"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "2011", until: "2012", source: "https://www.sopa.nsw.gov.au/sites/default/files/2023-11/fact_sheet_parklands.pdf", note: "the play space, in two stages"}
+  stood: {from: "2007-03", source: "https://www.sopa.nsw.gov.au/sites/default/files/2023-11/fact_sheet_parklands.pdf", note: "opened"}
+  access: {value: open, source: "https://www.sydneyolympicpark.nsw.gov.au/parks-and-playgrounds/blaxland-riverside-park", note: "free, daily from sunrise to sunset; two hours of parking free with a registered car, then $3 an hour on weekdays and $5 at weekends; the Armory Wharf Cafe is closed until further notice (page of 2026)"}
+  visible: something
+  website: "https://www.sydneyolympicpark.nsw.gov.au/parks-and-playgrounds/blaxland-riverside-park"
+  picture: {rule: "the hills and slides of the play space, without children who could be known", note: "no picture of the park was found on Commons in December 2026"}
+  outline: {osm: relation/11565991}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.wikidata.org/wiki/Q21925680"
+  - "https://www.sopa.nsw.gov.au/sites/default/files/2023-11/fact_sheet_parklands.pdf"
+  - "https://www.sydneyolympicpark.nsw.gov.au/parks-and-playgrounds/blaxland-riverside-park"
+notes: |
+  A park of 20 hectares on the Parramatta River in the north-west of Sydney Olympic Park, known for its play space of
+  three hectares: a double flying fox, tunnel slides cut into the hills, a tree house of several levels and a large
+  water play area, which runs from 10:00 to 17:00 in summer time and to 16:00 in the rest of the year. The land was a
+  part of the grant made to John Blaxland in 1807.

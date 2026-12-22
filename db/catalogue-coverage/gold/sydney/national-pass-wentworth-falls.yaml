@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-pass-wentworth-falls
+statements:
+  name: National Pass
+  shape: line
+  length_km: {value: 4.5, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/national-pass", note: "the whole loop, 2.5 to 3.5 hours when it is open"}
+  location: {value: {lat: -33.7252, lon: 150.36876}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/national-pass", note: "at the eastern end, near Wentworth Falls"}
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/national-pass", note: "in its Katoomba area"}
+  construction: {from: "190X", until: "190X", source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/national-pass", note: "'in the early 1900's', by hand with picks, shovels and some dynamite"}
+  stood: {from: "190X", source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/national-pass"}
+  access: {value: restricted, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/national-pass", note: "closed between the Valley of the Waters and the Slacks Stairs for rockfall; open from the Wentworth Falls picnic area down the Grand Stairway, where one turns back at the Slacks Stairs (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/national-pass"
+  picture: "National Pass - panoramio.jpg"
+  line: [{osm: way/58868500}, {osm: way/196775235}, {osm: way/1255873146}, {osm: way/1255873147}, {osm: way/1416283244}, {osm: way/1416283245}, {osm: way/1416283246}, {osm: way/1416283247}]
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/national-pass"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/wentworth-falls/attractions/national-pass"
+  - "https://bushwalk.com/article/6509"
+  - "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/blue-mountains-wentworth-falls/national-pass"
+  - "https://infobluemountains.net.au/history/giant.htm"
+unmodelled:
+  - fact: "The National Pass is closed west of the middle crossing of Wentworth Falls for a major landslide, and the Valley of the Waters below Sylvia Falls for rockfall, by the park's alert of 20 October 2026, while its eastern end stays open"
+    missing: "the closing of one part of a walking track while another stays open"
+notes: |
+  A path built into the face of the cliff halfway down, between the waterfalls of Wentworth Falls and the Valley of
+  the Waters. Its Grand Stairway beside Wentworth Falls was made by hand more than a hundred years ago. A walkers'
+  site says that a team nicknamed 'the Irish Brigade' built the stairway and the rest of the pass for 430 pounds, and
+  that the stairway is reported to be the tallest outdoor staircase in Australia. Jim McKay, chief ranger from 1901,
+  is said to have upgraded the pass. As a loop it went back over the top by the Conservation Hut. In December 2026 it
+  cannot be walked through. Wentworth Falls has a file of its own.

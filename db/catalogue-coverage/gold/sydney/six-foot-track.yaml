@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: six-foot-track
+ids: {wikidata: Q7532743}
+statements:
+  name: Six Foot Track
+  shape: line
+  length_km: {value: 44.3, source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "the whole track to the Jenolan Caves; the park gives 42 km for today's shorter one, and other pages 44 to 46"}
+  location: {value: {lat: -33.70471, lon: 150.28794}, source: "https://www.wikidata.org/wiki/Q7532743", note: "the eastern end, at Pulpit Hill near Katoomba"}
+  placed_in:
+    - {value: Australia > New South Wales > Blue Mountains, source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "from Katoomba through the Megalong Valley"}
+    - {value: Australia > New South Wales > Central Tablelands, source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "the western end, at the Jenolan Caves"}
+  construction: {from: "1884", until: "188X", source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "marked out in 1884 as a horse track and made six feet wide; first recorded journey in 1887"}
+  stood: {from: "188X", source: "https://en.wikipedia.org/wiki/Six_Foot_Track"}
+  use:
+    - {value: walking track, from: "1984", source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "reinstated by the Department of Lands; it had been walked in the early 1920s too"}
+    - {value: bridle track, from: "188X", until: "193X~", source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "from Katoomba to the Jenolan Caves; close to impassable by 1937"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/six-foot-track", note: "free, 3 days; it ends at the Binda Bush cabins while the Jenolan reserve is closed, and there is no public transport from there (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/six-foot-track"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Six_Foot_Track"
+  picture: "Six Foot Track Megalong Valley.jpg"
+  line: {osm: relation/3735948}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Six_Foot_Track"
+  - "https://www.wikidata.org/wiki/Q7532743"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/six-foot-track"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/six-foot-track/visitor-info"
+  - "https://www.crownland.nsw.gov.au/news/big-step-six-foot-track-new-bowtells-bridge"
+  - "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/blue-mountains-katoomba/six-foot-track"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/six-foot-track"
+unmodelled:
+  - fact: "The last part of the Six Foot Track, from the Binda Bush cabins to the Jenolan Caves, is closed while the Jenolan reserve is shut, until March 2027 by the park's alert"
+    missing: "the closing of one part of a walking track while the rest stays open"
+  - fact: "Bowtells Swing Bridge, which carries the Six Foot Track over the Coxs River, was built by the Royal Australian Engineers in 1991 and opened in 1992; it was closed for safety in March 2023 and a contract to rebuild it was given in 2024"
+    missing: "the building and closing of a bridge on a walking track"
+notes: |
+  An old horse track from Katoomba to the Jenolan Caves, now a hard walk of three days. It goes down Nellies Glen into
+  the Megalong Valley, past the site of the shale miners' Megalong Village, over the Coxs River by a ford or a swing
+  bridge, and up over the Black Range. Its width let two loaded drays pass. It cost 2,500 pounds, and the first recorded
+  journey was made by the Governor, Lord Carrington, and his wife, in about eight hours. The name Six Foot Track came in
+  1937.
+  It starts near the place of the Explorers Tree, which has a file of its own, and so have the Jenolan Caves. A running
+  race follows it every March.

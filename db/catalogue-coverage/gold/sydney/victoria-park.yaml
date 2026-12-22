@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: victoria-park
+ids: {wikidata: Q7926927}
+statements:
+  name: Victoria Park
+  shape: area
+  location: {lat: -33.88552, lon: 151.19342}
+  address: "Parramatta Road and City Road, Camperdown NSW"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "199X", until: "199X", source: "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney", note: "the old avenue made again as a path, with a new bridge over an enlarged lake"}
+    - {from: "193X", until: "193X", source: "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney", note: "remodelled: the lake, lawns, paths and plantings"}
+    - {from: "188X", until: "188X", source: "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney", note: "the gates and two lodges at the corner, one of which stands; late in the decade"}
+    - {from: "1870", until: "", source: "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney", note: "laid out in the picturesque style"}
+  maker:
+    - {value: Charles Moore, role: designer, source: "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney", note: "director of the Botanic Garden; the park"}
+    - {value: James Jones, role: builder, source: "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney", note: "under Moore; the park"}
+    - {value: James Barnet, role: architect, source: "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney", note: "Colonial Architect; the gates and the lodges"}
+  stood: {from: "1870-07-16", source: "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney", note: "proclaimed as a park"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney", note: "a public park; no page read gives hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney"
+  picture: "(1)Lake Northam Victoria Park-a.jpg"
+  outline: {osm: relation/2347918}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney"
+unmodelled:
+  - fact: "The ground of Victoria Park in Sydney was a part of Grose Farm, which was set aside for the University of Sydney in 1853"
+    missing: "what the ground was before the park, a use older than the place's own start"
+  - fact: "Victoria Park in Sydney was put on the New South Wales State Heritage Register on 31 August 2018, together with the University of Sydney, and on the City of Sydney's heritage list on 14 December 2012"
+    missing: "a state's and a council's listings of a park and their years"
+notes: |
+  Nine hectares of lawns, old trees and a small lake in front of the University of Sydney, which it was parted from in
+  1870. The council of Sydney has kept it since 1911. The lake was made in the 1930s as the Horse Pond, cut smaller in
+  1955 and made larger again in the 1990s; since 1964 it is Lake Northam, after an alderman who won an Olympic medal for
+  sailing that year. The totem pole is a gift of Canada, also of 1964. The public swimming pool is named after King
+  George VI.
+  From 2000 to 2004 an Aboriginal tent embassy stood in the park. The Yabun Festival of Aboriginal and Torres Strait
+  Islander cultures is held every year on 26 January, and the Fair Day of the Sydney Gay and Lesbian Mardi Gras takes
+  place there too.

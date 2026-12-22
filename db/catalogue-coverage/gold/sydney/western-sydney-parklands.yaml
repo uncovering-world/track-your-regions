@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: western-sydney-parklands
+ids: {wikidata: Q14935035}
+statements:
+  name: Western Sydney Parklands
+  shape: area
+  location: {lat: -33.8393, lon: 150.8595}
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "1968", until: "2007", source: "https://en.wikipedia.org/wiki/Western_Sydney_Parklands", note: "planned from 1968; the boundaries were completed in 2006 and the through path opened a year later"}
+  stood: {from: "2007", source: "https://en.wikipedia.org/wiki/Western_Sydney_Parklands", note: "opened, by the infobox; some of its parks are older"}
+  access: {value: open, source: "https://www.greatersydneyparklands.nsw.gov.au/visit/western-sydney-parklands", note: "public parkland with several entrances; no page read gives hours for the whole"}
+  visible: something
+  website: "https://www.greatersydneyparklands.nsw.gov.au/visit/western-sydney-parklands"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Western_Sydney_Parklands"
+  picture: "Sydneywesternregionalpark.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Western_Sydney_Parklands"
+  - "https://www.greatersydneyparklands.nsw.gov.au/visit/western-sydney-parklands"
+  - "https://www.greatersydneyparklands.nsw.gov.au/learn-and-discover/heritage/western-sydney-parklands-heritage"
+  - "https://www.greatersydneyparklands.nsw.gov.au/explore/gabrugal-yana/gabrugal-yana-visitor-information"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/attractions/western-sydney-parklands"
+notes: |
+  A chain of parks 27 km long, 5,280 hectares, from Blacktown in the north to Leppington in the south, called
+  Australia's largest urban park by its keepers. It has 70 km of tracks, picnic grounds and playgrounds such as Lizard
+  Log and Plough and Harrow, a large field for dogs, mountain bike trails and several paid attractions, among them
+  Sydney Zoo, which has a file of its own. Gabrugal Yana, a walk of 11 km at Cecil Park, tells of the six Dharug seasons
+  through the work of First Nations artists.
+  The page names the land as Gandangara, Cannemegal, Gomerrigal, Cabrogal and Wandeandegal country. Venues of the
+  Olympic Games of 2000 were built in it.

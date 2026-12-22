@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ifly-downunder
+statements:
+  name: iFLY Downunder
+  alias: [iFLY Indoor Skydiving Penrith]
+  shape: point
+  location: {value: {lat: -33.75688, lon: 150.68462}, source: "https://www.openstreetmap.org/way/422746597", note: "inside OpenStreetMap's outline of the hall; the tourist board's point lies 19 m outside it"}
+  stood: true
+  address: "123 Mulgoa Road, Penrith NSW 2750"
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/ifly-downunder-indoor-skydiving-penrith", note: "from $119 to $154 a flight package, booked ahead; Monday to Friday 9:00-21:00, Saturday 8:00-21:00, Sunday 8:00-19:00, public holidays 9:00-18:00, by its own page (page of October 2026)"}
+  visible: something
+  website: "https://ifly.com.au/"
+  picture: {rule: "the glass wind tunnel with a flyer whose face is not seen", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/422746597}
+kinds: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-west/penrith/attractions/ifly-downunder-indoor-skydiving-penrith"
+  - "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/ifly-downunder-indoor-skydiving-penrith"
+  - "https://ifly.com.au/locations/sydney"
+  - "https://ifly.com.au/"
+  - "https://www.openstreetmap.org/way/422746597"
+unmodelled:
+  - fact: "iFLY Downunder in Penrith is a hall for indoor skydiving, where visitors float on the air of a wind tunnel"
+    missing: "a kind for a hall of one thrill or sport that is no theme park"
+notes: |
+  A vertical wind tunnel with glass walls beside the Penrith Panthers club, where one floats on a stream of air with an
+  instructor, in flights of 50 or 100 seconds, from the age of three. Its own page calls it the first such place in
+  Australia and the largest tunnel of the southern hemisphere. Friends watch from a free gallery. It is fifteen minutes
+  on foot from Penrith station. No page read says when it was opened.

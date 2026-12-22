@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blue-mountains-botanic-garden-mount-tomah
+ids: {wikidata: Q5473778}
+statements:
+  name: Blue Mountains Botanic Garden Mount Tomah
+  alias: [Mount Tomah Botanic Garden, Blue Mountains Botanic Garden]
+  shape: area
+  location: {lat: -33.5391, lon: 150.4226}
+  address: "Bells Line of Road, Mount Tomah NSW 2758"
+  placed_in: Australia > New South Wales > Blue Mountains
+  construction: {until: "1987-11", source: "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/history-blue-mountains-botanic-garden"}
+  stood: {from: "1987-11-01", source: "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/history-blue-mountains-botanic-garden", note: "opened to the public; the article's infobox has 1972, the year the land was given"}
+  use:
+    - {value: botanic garden, from: "1987-11-01", source: "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/history-blue-mountains-botanic-garden"}
+    - {value: cut-flower farm, from: "1934", until: "1972~", source: "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/history-blue-mountains-botanic-garden", note: "of Alfred and Effie Brunet, who gave the land for a garden in 1972"}
+  access: {value: open, source: "https://www.botanicgardens.org.au/blue-mountains-botanic-garden-mount-tomah/plan-your-visit", note: "free; every day 9:00-17:00, shut on Christmas Day (page of 2026)"}
+  visible: something
+  website: "https://www.botanicgardens.org.au/blue-mountains-botanic-garden-mount-tomah"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Blue_Mountains_Botanic_Garden"
+  picture: "Blue Mountains BG (05).JPG"
+  outline: {osm: way/466011025}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/history-blue-mountains-botanic-garden"
+  - "https://www.botanicgardens.org.au/blue-mountains-botanic-garden-mount-tomah/plan-your-visit"
+  - "https://www.botanicgardens.org.au/blue-mountains-botanic-garden-mount-tomah"
+  - "https://en.wikipedia.org/wiki/Blue_Mountains_Botanic_Garden"
+unmodelled:
+  - fact: "The Blue Mountains Botanic Garden at Mount Tomah is on the New South Wales heritage register, by the article, which gives no year"
+    missing: "a state's listing of a garden"
+notes: |
+  A garden of plants of cool climates 1,000 metres up on the northern road over the Blue Mountains, 28 hectares, with
+  wide views, tree ferns, rainforest and a new Japanese-style planting of camellias. It lies on the boundary of the
+  Greater Blue Mountains World Heritage area. Since 1993 it also cares for 186 hectares of woodland and gullies; the
+  article says 230. It is on the country of the Darug, and Tomah is said to be an Aboriginal word for a tree fern.

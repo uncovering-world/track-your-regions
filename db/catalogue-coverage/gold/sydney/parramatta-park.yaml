@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parramatta-park
+ids: {wikidata: Q21933611}
+statements:
+  name: Parramatta Park
+  shape: area
+  location: {lat: -33.81367, lon: 150.997885}
+  address: "Pitt Street and Macquarie Street, Parramatta NSW 2150"
+  placed_in: Australia > New South Wales > Sydney
+  stood: {from: "1858", source: "https://www.greatersydneyparklands.nsw.gov.au/parramatta-park-heritage/park-heritage", note: "formally created as a park for the people, under the Parramatta Domain Act of 1857"}
+  use:
+    - {value: public park, from: "1858", source: "https://www.greatersydneyparklands.nsw.gov.au/parramatta-park-heritage/park-heritage"}
+    - {value: "domain of the Governor's country house", until: "1858", source: "https://www.greatersydneyparklands.nsw.gov.au/parramatta-park-heritage/park-heritage", note: "closed to the people from Macquarie's days until a public racecourse was set aside in the 1840s"}
+    - {value: motor racing circuit, from: "1952", until: "1955", source: "https://en.wikipedia.org/wiki/Parramatta_Park,_New_South_Wales", note: "on the park's roads"}
+  access: {value: open, source: "https://www.greatersydneyparklands.nsw.gov.au/visit/parramatta-park", note: "a public park; no page read gives hours"}
+  visible: something
+  website: "https://www.greatersydneyparklands.nsw.gov.au/visit/parramatta-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parramatta_Park,_New_South_Wales"
+  picture: "Parramatta Regional Park.jpg"
+  outline: {osm: relation/2913327}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.greatersydneyparklands.nsw.gov.au/parramatta-park-heritage/park-heritage"
+  - "https://en.wikipedia.org/wiki/Parramatta_Park,_New_South_Wales"
+  - "https://www.greatersydneyparklands.nsw.gov.au/visit/parramatta-park"
+  - "https://www.greatersydneyparklands.nsw.gov.au/parramatta-park-heritage/world-heritage-listing"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/attractions/parramatta-park"
+unmodelled:
+  - fact: "Parramatta Park was gazetted as a National Park in 1917"
+    missing: "a designation of a park by the state and its year"
+notes: |
+  Eighty-five hectares on both banks of the Parramatta River at the edge of the centre of Parramatta, on the land of
+  the Burramattagal, who had used it for close to 40,000 years. Governor's farm land and domain first, it became one
+  of the earliest public parks in Australia, in 1857 by the park's own page and in 1858 by its page of history, and
+  its trustees planted avenues and built gatehouses, drives, bridges and pavilions. The old domain was larger:
+  suburbs, the railway of 1860, a school and a stadium have taken pieces of it. Old Government House stands in it and
+  has a file of its own; the World Heritage listing of 2010 holds the house and the domain together, and the part is
+  stated there. The Dairy Cottage is, by the park's page, the oldest intact building of European origin in the
+  country.

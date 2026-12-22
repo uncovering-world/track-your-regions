@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moore-park
+statements:
+  name: Moore Park
+  shape: area
+  location: {lat: -33.89583, lon: 151.22194}
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "2026-07", until: "2028", source: "https://www.greatersydneyparklands.nsw.gov.au/visit/centennial-parklands/plan-your-visit-centennial-parklands/centennial-parklands-projects/moore-park-south", note: "Moore Park South, a new public park of 20 hectares beside a golf course cut to 12 holes; its first areas are open, the end is planned"}
+    - {until: "2024", source: "https://www.greatersydneyparklands.nsw.gov.au/moore-park-east", note: "Moore Park East, first stages: 17,000 plants and new turf round Upper Kippax; the early works of the third stage were finished in September 2026"}
+    - {from: "1867", until: "1870~", source: "https://en.wikipedia.org/wiki/Moore_Park,_New_South_Wales", note: "sandhills levelled and nearly half of the park sown with grass"}
+  stood: {from: "1866", source: "https://en.wikipedia.org/wiki/Moore_Park,_New_South_Wales", note: "designated as a park; named in 1867 after Charles Moore, mayor of Sydney"}
+  use:
+    - {value: "public park, sports fields and golf course", source: "https://www.greatersydneyparklands.nsw.gov.au/moore-park-east"}
+    - {value: zoological gardens, from: "1884", until: "1916", source: "https://en.wikipedia.org/wiki/Moore_Park,_New_South_Wales", note: "in a part of the park, until the animals went to Taronga Zoo"}
+    - {value: showground, from: "188X", until: "1998", source: "https://en.wikipedia.org/wiki/Moore_Park,_New_South_Wales", note: "in a part of the park; the show moved to Homebush Bay"}
+  access: {value: open, source: "https://www.greatersydneyparklands.nsw.gov.au/centennial-parklands/plan-your-visit-centennial-parklands/opening-hours-centennial-parklands", note: "with the Centennial Parklands: on foot at any time; parts are fenced off for the works of Moore Park South (page of 2026)"}
+  visible: something
+  website: "https://www.greatersydneyparklands.nsw.gov.au/moore-park-east"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moore_Park,_New_South_Wales"
+  picture: "Moore Park Rotunda.JPG"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.greatersydneyparklands.nsw.gov.au/visit/centennial-parklands/plan-your-visit-centennial-parklands/centennial-parklands-projects/moore-park-south"
+  - "https://www.greatersydneyparklands.nsw.gov.au/moore-park-east"
+  - "https://en.wikipedia.org/wiki/Moore_Park,_New_South_Wales"
+  - "https://www.greatersydneyparklands.nsw.gov.au/centennial-parklands/plan-your-visit-centennial-parklands/opening-hours-centennial-parklands"
+  - "https://www.greatersydneyparklands.nsw.gov.au/visit/centennial-parklands"
+notes: |
+  The sporting park beside the Sydney Cricket Ground and the football stadium, one of the three parks of the
+  Centennial Parklands. It was a part of the Sydney Common, some 153 hectares when it was set aside. It has playing
+  fields, Kippax Lake and a public golf course; the zoo came to it in 1883 by the Botanic Garden's page. In December
+  2026 works are going on in its southern part. The showground is today the Entertainment Quarter, which has a file of
+  its own. The article and the Wikidata item Q2900505 are of the suburb of the same name, so the item is not given.

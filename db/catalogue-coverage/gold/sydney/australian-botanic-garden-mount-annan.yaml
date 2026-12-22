@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: australian-botanic-garden-mount-annan
+ids: {wikidata: Q6919414}
+statements:
+  name: Australian Botanic Garden Mount Annan
+  alias: [Mount Annan Botanic Garden]
+  shape: area
+  location: {lat: -34.0703, lon: 150.7668}
+  address: "362 Narellan Road, Mount Annan NSW 2567"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "2013-10", source: "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/digging-our-history-2000s", note: "the Australian PlantBank"}
+    - {until: "2007-10-07", source: "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/history-australian-botanic-garden-mount-annan", note: "the Stolen Generations Memorial"}
+    - {from: "1985", until: "1988", source: "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/history-australian-botanic-garden-mount-annan", note: "roads, lakes and nursery, then the garden; under the Public Works Department"}
+  maker: {value: Badger Bates, role: artist, source: "https://www.botanicgardens.org.au/australian-botanic-garden-mount-annan/garden-highlights/stolen-generations-memorial", note: "the Stolen Generations Memorial"}
+  stood: {from: "1988-10-02", source: "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/history-australian-botanic-garden-mount-annan", note: "officially opened by the Duke and Duchess of York"}
+  use:
+    - {value: botanic garden, from: "1988", source: "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/history-australian-botanic-garden-mount-annan"}
+    - {value: dairy farm, until: "1978", source: "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/history-australian-botanic-garden-mount-annan"}
+  access: {value: open, source: "https://www.botanicgardens.org.au/australian-botanic-garden-mount-annan/plan-your-visit", note: "free; every day of the year from 8:00, to 19:00 in summer time and 17:00 in the rest of the year"}
+  visible: something
+  website: "https://www.botanicgardens.org.au/australian-botanic-garden-mount-annan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Australian_Botanic_Garden_Mount_Annan"
+  picture: "MtAnnanBotanicGardens.jpg"
+  outline: {osm: way/158313255}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/digging-our-history-2000s"
+  - "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/history-australian-botanic-garden-mount-annan"
+  - "https://www.botanicgardens.org.au/australian-botanic-garden-mount-annan/garden-highlights/stolen-generations-memorial"
+  - "https://www.botanicgardens.org.au/australian-botanic-garden-mount-annan/plan-your-visit"
+  - "https://www.botanicgardens.org.au/australian-botanic-garden-mount-annan"
+  - "https://en.wikipedia.org/wiki/Australian_Botanic_Garden_Mount_Annan"
+notes: |
+  A garden of Australian plants only, on hills at the south-western edge of the city, the largest botanic garden in
+  the country: 416 hectares by the article, 419 by its own page, with some 4,000 species, lakes, more than 20 km of
+  walking tracks and a mountain bike trail. It has borne its present name since 2011. The seed bank and laboratories
+  of the PlantBank and the National Herbarium of New South Wales are there. The land is Dharawal country and a meeting
+  place of the Dharawal, Dharug and Gundungurra. The Stolen Generations Memorial, reached by boardwalks through the
+  old woodland on a spot chosen by members of the Stolen Generations, remembers the First Nations children who were
+  taken from their families by government policies.

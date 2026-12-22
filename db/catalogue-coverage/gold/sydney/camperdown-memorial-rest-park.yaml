@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camperdown-memorial-rest-park
+ids: {wikidata: Q21927960}
+statements:
+  name: Camperdown Memorial Rest Park
+  shape: area
+  location: {value: {lat: -33.89467, lon: 151.17847}, source: "https://www.openstreetmap.org/way/4332381", note: "inside OpenStreetMap's outline of the park; Wikidata's point lies 361 m outside it"}
+  address: "Federation Road, Lennox Street and Church Street, Newtown NSW 2042"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "1948", until: "", source: "https://en.wikipedia.org/wiki/Camperdown_Cemetery", note: "cleared of trees and gravestones and given a memorial garden, planted first with Peace roses"}
+  stood: {from: "1948", source: "https://www.innerwest.nsw.gov.au/newtown-parks/camperdown-memorial-rest-park"}
+  use:
+    - {value: public park, from: "1948", source: "https://www.innerwest.nsw.gov.au/newtown-parks/camperdown-memorial-rest-park"}
+    - {value: cemetery, from: "1849", until: "194X", source: "https://en.wikipedia.org/wiki/Camperdown_Cemetery", note: "Camperdown Cemetery, of which a walled part is left beside the park"}
+  access: {value: open, source: "https://www.innerwest.nsw.gov.au/newtown-parks/camperdown-memorial-rest-park", note: "dogs off the leash in some areas and at some times; no page read gives hours"}
+  visible: something
+  website: "https://www.innerwest.nsw.gov.au/newtown-parks/camperdown-memorial-rest-park"
+  picture: {rule: "the wide lawn of the park under its trees, with people on it", note: "on Commons only its graffiti wall was found in December 2026"}
+  outline: {osm: way/4332381}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.wikidata.org/wiki/Q21927960"
+  - "https://en.wikipedia.org/wiki/Camperdown_Cemetery"
+  - "https://www.innerwest.nsw.gov.au/newtown-parks/camperdown-memorial-rest-park"
+  - "https://www.innerwest.nsw.gov.au/explore/parks-sport-and-recreation/parks-and-playgrounds"
+  - "https://www.openstreetmap.org/way/4332381"
+notes: |
+  A large green in Newtown for picnics, ball games and dogs. It lies on most of the old Camperdown Cemetery: an act of
+  parliament of 1948 made it a park under the local council, and a wall was built round the part by St Stephen's Church
+  that stayed a graveyard. The park was cleared of its trees and gravestones, which damaged a great number of the stones;
+  some of the larger ones were set up again inside the wall. In the walled part grows a patch of kangaroo grass of the
+  forest that once covered the Inner West.

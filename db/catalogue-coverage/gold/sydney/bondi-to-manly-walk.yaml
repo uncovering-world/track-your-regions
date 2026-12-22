@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bondi-to-manly-walk
+statements:
+  name: Bondi to Manly Walk
+  shape: line
+  length_km: {value: 80, source: "https://www.woollahra.nsw.gov.au/News/bondi-to-manly-walk", note: "one way; seven days by the walk's own page, two to seven by sydney.com"}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/things-to-do/nature-and-parks/walks/bondi-to-manly-walk", note: "on public paths, in parts or as a whole; graded 5 for its length; some sections are closed at night, by the walk's own page"}
+  visible: something
+  website: "https://www.bonditomanly.com/"
+  picture: {rule: "walkers on the harbour's edge with a waymark of the walk", note: "no picture of the walk as such was found on Commons in December 2026"}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.woollahra.nsw.gov.au/News/bondi-to-manly-walk"
+  - "https://www.sydney.com/things-to-do/nature-and-parks/walks/bondi-to-manly-walk"
+  - "https://www.bonditomanly.com/about-us"
+  - "https://www.bonditomanly.com/7-days"
+  - "https://www.bonditomanly.com/faqs"
+  - "https://www.bonditomanly.com/"
+unmodelled:
+  - fact: "The Bondi to Manly Walk was announced on 25 November 2018 and officially opened on 8 December 2019"
+    missing: "the day a walking route was opened that was made by joining older paths"
+notes: |
+  A walk round the shores of Sydney Harbour from Bondi Beach over the Harbour Bridge to Manly Beach, made by joining
+  paths that were there. Its own page cuts it into seven days: Bondi Beach to Watsons Bay, 13.4 km; to Double Bay, 11.4
+  km; to Circular Quay, 8.7 km; to Taronga Zoo, 14.5 km; to the Spit Bridge, 12 km; to Manly Wharf, 10 km; and round to
+  Manly Beach, 10 km.
+  Four walks of this city are its sections by the park's pages: the South Head Heritage Trail, the Hermitage Foreshore
+  Walk, the Bradleys Head to Chowder Bay walk and the Spit Bridge to Manly walk. The Bondi to Coogee walk goes the other
+  way from Bondi and is not in it.

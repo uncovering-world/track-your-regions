@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wulugul-walk
+statements:
+  name: Wulugul Walk
+  shape: line
+  placed_in: Australia > New South Wales > Sydney
+  construction: {until: "2021-04", source: "https://www.pwpla.com/news-2/final-link-in-walkway-along-sydney-harbour-foreshore-opens-at-barangaroo", note: "its last stretch of 300 metres; the parts beside it were open before"}
+  maker:
+    - {value: Peter Walker, role: designer, source: "https://www.pwpla.com/news-2/final-link-in-walkway-along-sydney-harbour-foreshore-opens-at-barangaroo", note: "a landscape architect, of PWP Landscape Architecture, who also drew up the plans of Barangaroo Reserve"}
+    - {value: Grant Associates, role: designer, source: "https://landezine-award.com/watermans-cove-and-wulugul-walk-barangaroo-south-public-domain/", note: "the walk and Watermans Cove at Barangaroo South, designed in 2014-2016"}
+  stood: true
+  access: {value: open, source: "https://www.internationaltowers.com/news/wulugul-walk", note: "a public path shared by walkers and cyclists; no page read gives hours"}
+  visible: something
+  website: "https://www.barangaroo.com/past-present-future/a-21st-century-transformation/public-spaces"
+  picture: "Barangaroo Reserve Wulugul Walk 201708.jpg"
+  line: {osm: relation/13853401}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.pwpla.com/news-2/final-link-in-walkway-along-sydney-harbour-foreshore-opens-at-barangaroo"
+  - "https://landezine-award.com/watermans-cove-and-wulugul-walk-barangaroo-south-public-domain/"
+  - "https://www.internationaltowers.com/news/wulugul-walk"
+  - "https://www.barangaroo.com/past-present-future/a-21st-century-transformation/public-spaces"
+notes: |
+  The promenade along the water of Barangaroo, lined with trees, from Barangaroo House in the south to the northern part
+  of Barangaroo Reserve. Its last 300 metres, opened in April 2021, closed the gap in a foreshore walk of 11 km from
+  Woolloomooloo to the Anzac Bridge, on ground that had been kept from the public by the port. Wulugul is the local
+  Aboriginal word for the kingfish, whose golden band is likened to the sandstone along the path. No page read gives its
+  own length. Barangaroo Reserve has a file of its own.

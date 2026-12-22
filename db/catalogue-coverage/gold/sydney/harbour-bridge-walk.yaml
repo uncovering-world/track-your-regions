@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: harbour-bridge-walk
+statements:
+  name: Harbour Bridge walk
+  alias: [Harbour Bridge walkway]
+  shape: line
+  location: {value: {lat: -33.85222, lon: 151.21056}, source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "the middle of the bridge"}
+  placed_in: Australia > New South Wales > Sydney
+  part_of: {value: sydney-harbour-bridge, role: feature, source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "the footway along its eastern side"}
+  stood: {from: "1932-03-19", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "since the bridge was opened"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "free, on foot only; by stairs near Gloucester and Cumberland Streets in The Rocks and at Broughton Street in Kirribilli, or by the Cahill Walk from Circular Quay, which has a lift; no page read gives hours"}
+  visible: something
+  picture: {rule: "people walking on the footway along the eastern side of the bridge", note: "no picture of the footway itself was found on Commons in December 2026"}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+  - "https://www.woollahra.nsw.gov.au/News/bondi-to-manly-walk"
+notes: |
+  The walk over the bridge between The Rocks and Kirribilli, on the footway of its eastern side, the side of the Opera
+  House. Cyclists have a path of their own on the western side, and the climb over the arch is another thing, with a
+  ticket. The bridge itself is 1,149 metres long; no page read measures the footway with its stairs.
+  The Cahill Walk is the footpath along the Cahill Expressway that joins the southern end to Circular Quay and the
+  Botanic Garden: the survey has it as another name of this walk, by the article it is another path. The Bondi to
+  Manly Walk crosses the bridge, by the council of Woollahra's page.

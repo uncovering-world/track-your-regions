@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koala-park-sanctuary
+ids: {wikidata: Q6424208}
+statements:
+  name: Koala Park Sanctuary
+  alias: [Koala Park]
+  shape: area
+  location: {lat: -33.741944, lon: 151.045}
+  address: "84 Castle Hill Road, West Pennant Hills NSW 2125"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "192X", until: "1930", source: "https://en.wikipedia.org/wiki/Koala_Park_Sanctuary"}
+  stood: {from: "1930-10", source: "https://koalapark-sanctuary.com.au/australias-first-koala-hospital/", note: "officially opened by its founder, Noel Burnet"}
+  access: {value: open, source: "https://koalapark-sanctuary.com.au/plan-your-visit/", note: "a ticket, $39; every day 9:00-17:00, shut on Christmas Day (page of 2026)"}
+  visible: something
+  website: "https://koalapark-sanctuary.com.au/plan-your-visit/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Koala_Park_Sanctuary"
+  picture: "Koala park sanctuary, Sydney, Australia (43539305).jpg"
+  outline: {osm: way/255379489}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Koala_Park_Sanctuary"
+  - "https://koalapark-sanctuary.com.au/australias-first-koala-hospital/"
+  - "https://koalapark-sanctuary.com.au/plan-your-visit/"
+  - "https://koalapark-sanctuary.com.au/tickets/"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/attractions/koala-park-sydney"
+notes: |
+  Australia's first koala sanctuary, by its own page, on 10 acres in the north of Sydney and still run by the
+  founder's family. Noel Burnet made it when koalas were hunted widely for their fur. Koalas are shown several times a
+  day, and there are kangaroos, reptiles and farm animals. In February 2016 it was fined $75,000 over the state of its
+  koalas and barred for six months from taking in new ones.

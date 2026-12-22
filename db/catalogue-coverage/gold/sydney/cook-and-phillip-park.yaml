@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cook-and-phillip-park
+statements:
+  name: Cook and Phillip Park
+  alias: [Cook + Phillip Park]
+  shape: area
+  location: {value: {lat: -33.87268, lon: 151.2152}, source: "https://www.openstreetmap.org/way/1225562941", note: "in the part of the park that OpenStreetMap outlines under this name; no page read gives its coordinates"}
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "2006", until: "2007", source: "https://en.wikipedia.org/wiki/Cook_and_Phillip_Park_Aquatic_and_Fitness_Centre", note: "the leaking roof of the centre mended, which is the ground of the square, and the forecourt changed"}
+    - {from: "1997-11", until: "1999-08", source: "https://en.wikipedia.org/wiki/Cook_and_Phillip_Park_Aquatic_and_Fitness_Centre", note: "the plaza over the new swimming centre, in place of two parks cut by streets"}
+  maker:
+    - {value: Lawrence Nield, role: architect, source: "https://en.wikipedia.org/wiki/Cook_and_Phillip_Park_Aquatic_and_Fitness_Centre", note: "of Bligh Voller Nield, today BVN"}
+    - {value: Spackman & Mossop, role: designer, source: "https://www.bvn.com.au/project/cook-and-phillip-park", note: "landscape architects"}
+  stood: {from: "1999", source: "https://www.bvn.com.au/project/cook-and-phillip-park", note: "as one park; until then Cook Park and Phillip Park were two"}
+  access: {value: open, source: "https://www.bvn.com.au/project/cook-and-phillip-park", note: "a public square and park; no page read gives hours"}
+  visible: something
+  website: "https://www.bvn.com.au/project/cook-and-phillip-park"
+  picture: {rule: "the reflection pools and the lawns between St Mary's Cathedral and the Australian Museum", note: "no picture of the park was found on Commons in December 2026"}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Cook_and_Phillip_Park_Aquatic_and_Fitness_Centre"
+  - "https://www.bvn.com.au/project/cook-and-phillip-park"
+  - "https://www.openstreetmap.org/way/1225562941"
+unmodelled:
+  - fact: "The ground of Cook and Phillip Park in Sydney was a convict garden in 1819, and Boomerang Street was laid across it in 1855 along an Aboriginal walking track"
+    missing: "what the ground was before the park, a use older than the place's own start"
+notes: |
+  The open space between St Mary's Cathedral and the Australian Museum, beside Hyde Park. Before the Olympic Games of
+  2000 the city closed the streets that crossed it and held a competition in 1996: the winners sank a swimming and
+  fitness centre into the slope and laid a square above it, with two reflection pools opposite the museum. A private
+  bowling club stood there from 1880, and a tram line cut the ground in 1912. The land is Gadigal country.
+  The swimming centre inside is another thing; the Wikidata item that the survey gives, Q22271865, is that of the
+  centre, so none is given.

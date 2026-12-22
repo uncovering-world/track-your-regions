@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oatley-park
+ids: {wikidata: Q16896064}
+statements:
+  name: Oatley Park
+  alias: [Peakhurst Park]
+  shape: area
+  location: {lat: -33.981908, lon: 151.059616}
+  address: "Dame Mary Gilmore Road, Oatley NSW 2223"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "193X", until: "193X", source: "https://en.wikipedia.org/wiki/Oatley_Park,_New_South_Wales", note: "the round road, the kiosk, the castle, paths and lookouts, as relief work for the unemployed; sydney.com dates the castle to 1937"}
+  stood: {from: "1887-03-25", source: "https://en.wikipedia.org/wiki/Oatley_Park,_New_South_Wales", note: "dedicated for public recreation; proclaimed a public park on 29 May 1888"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-south/attractions/oatley-park", note: "a public park; no page read gives hours"}
+  visible: something
+  website: "https://www.sydney.com/destinations/sydney/sydney-south/attractions/oatley-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Oatley_Park,_New_South_Wales"
+  picture: "Oatley Park1.jpg"
+  outline: {osm: way/1075245506}
+kinds:
+  parks-and-gardens: {type: park}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Oatley_Park,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-south/attractions/oatley-park"
+notes: |
+  A headland of natural bush, 45 hectares, between the Georges River, Lime Kiln Bay and Jewfish Bay in the south of
+  Sydney. It was Peakhurst Park until March 1922. In it are the Jewfish Bay Baths, a swimming enclosure 320 metres
+  across and in use by 1919, a small mock castle with a lookout, a playground by an old steamroller, and walking
+  tracks. The park has carvings and shell middens of the Bidjigal people. In 1942 and 1943 army engineers camped
+  there, and some of their concrete floors and steps can still be seen.

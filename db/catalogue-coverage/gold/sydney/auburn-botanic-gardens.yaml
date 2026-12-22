@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auburn-botanic-gardens
+ids: {wikidata: Q4819256}
+statements:
+  name: Auburn Botanic Gardens
+  shape: area
+  location: {lat: -33.858761, lon: 151.017328}
+  address: "99 Chiswick Road, Auburn NSW 2144"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "1969", until: "1977", source: "https://en.wikipedia.org/wiki/Auburn_Botanic_Gardens"}
+  maker: {value: Eric Black, role: designer, source: "https://en.wikipedia.org/wiki/Auburn_Botanic_Gardens", note: "chief engineer of the council of Auburn"}
+  stood: {from: "1977-09-11", source: "https://en.wikipedia.org/wiki/Auburn_Botanic_Gardens", note: "opened by the Governor, Sir Roden Cutler"}
+  access: {value: open, source: "https://www.cumberland.nsw.gov.au/auburn-botanic-gardens", note: "daily 9:00-17:00, to 18:00 at weekends in summer time, shut on Christmas Day; $8 at weekends and on holidays for those who do not live in the council's area, else free (page of 2026)"}
+  visible: something
+  website: "https://www.cumberland.nsw.gov.au/auburn-botanic-gardens"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auburn_Botanic_Gardens"
+  picture: "Lake in Auburn Botanical Gardens.jpg"
+  outline: {osm: way/203023720}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Auburn_Botanic_Gardens"
+  - "https://www.cumberland.nsw.gov.au/auburn-botanic-gardens"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/attractions/auburn-botanic-gardens"
+unmodelled:
+  - fact: "The ground of the Auburn Botanic Gardens was dug for clay early in the 1900s and then used as a rubbish dump, before the gardens were begun in 1969"
+    missing: "what the ground was before the garden, a use older than the place's own start"
+notes: |
+  A garden of two lakes, bridges and a waterfall on the Duck River in the west of Sydney, with a Japanese garden as
+  one of its main attractions. There are also a rainforest, a native garden, a sunken rose garden, an aviary and a
+  small reserve of Australian animals. The Sydney Cherry Blossom Festival is held in it every August; then the people
+  of the council's area need a ticket too. The article gives it 9.7 hectares, sydney.com 9.2.

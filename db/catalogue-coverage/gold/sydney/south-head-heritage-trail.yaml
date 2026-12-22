@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: south-head-heritage-trail
+statements:
+  name: South Head Heritage Trail
+  shape: line
+  length_km: {value: 1, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/south-head-heritage-trail", note: "a loop, half an hour to an hour; Wildwalks measures 1.7 km from the car park"}
+  location: {value: {lat: -33.83957, lon: 151.2805}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/south-head-heritage-trail", note: "at the start, at Camp Cove"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: south-head, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/south-head-heritage-trail"}
+  part_of: {value: bondi-to-manly-walk, role: section, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/south-head-heritage-trail"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/south-head-heritage-trail", note: "on foot from Camp Cove; open while the military structures are repaired from 2026 to 2027 (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/south-head-heritage-trail"
+  picture: "AUS Sydney, Woollahra, South Head Heritage Trail 007.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/south-head-heritage-trail"
+  - "https://www.nationalparks.nsw.gov.au/get-inspired/stories/sydney-harbour-walks-south-head-heritage-trail"
+  - "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/sydney-harbour-south-side/south-head-heritage-trail"
+notes: |
+  A short loop on the southern head of the harbour's mouth, graded 3, from Camp Cove along a cobbled road of the 1870s
+  past Lady Bay Beach to Hornby Lighthouse with its red and white stripes, and back past old gun emplacements. Whales
+  can be seen in season. The beaches and the lighthouse have files of their own. It lies in the Sydney Harbour National
+  Park.

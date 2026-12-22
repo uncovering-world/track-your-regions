@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balls-head-reserve
+ids: {wikidata: Q4851937}
+statements:
+  name: Balls Head Reserve
+  shape: area
+  location: {lat: -33.846667, lon: 151.195}
+  address: "Balls Head Drive, Waverton NSW 2060"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "193X", until: "193X", source: "https://en.wikipedia.org/wiki/Balls_Head_Reserve", note: "native trees planted again on the cleared headland through the decade"}
+  stood: {from: "1926", source: "https://en.wikipedia.org/wiki/Balls_Head_Reserve", note: "proclaimed a public reserve by the Premier, Jack Lang"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/north-sydney-and-chatswood/attractions/balls-head-reserve", note: "a public park; no page read gives hours"}
+  visible: something
+  website: "https://www.sydney.com/destinations/sydney/sydney-north/north-sydney-and-chatswood/attractions/balls-head-reserve"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Balls_Head_Reserve"
+  picture: "Angophora costata Balls Head.JPG"
+  outline: {osm: relation/2293483}
+kinds:
+  parks-and-gardens: {type: park}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Balls_Head_Reserve"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/north-sydney-and-chatswood/attractions/balls-head-reserve"
+  - "https://www.northsydney.nsw.gov.au/homepage/243/a-picnic-at-balls-head-celebrating-100-years"
+notes: |
+  A wooded headland in the harbour west of the Harbour Bridge, ten minutes on foot from Waverton station, with views of
+  the water and the city. The Cammeraygal people lived there, and engravings, middens and a rock art site are left; the
+  Aboriginal name of the headland is Yerroulbine. The English name is that of Henry Lidgbird Ball, an officer of the
+  First Fleet.
+  The army took land there in 1912 for a quarantine depot, and a coal loader was built beside it by 1920; a public
+  protest, in which the poet Henry Lawson wrote, won the headland as a park. The council held a picnic for its hundred
+  years on 24 October 2026. The coal loader is now a centre for sustainability.

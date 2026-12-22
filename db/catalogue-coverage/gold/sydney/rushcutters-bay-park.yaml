@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rushcutters-bay-park
+ids: {wikidata: Q21935045}
+statements:
+  name: Rushcutters Bay Park
+  shape: area
+  location: {value: {lat: -33.87556, lon: 151.23111}, source: "https://www.wikidata.org/wiki/Q21935045"}
+  address: "New South Head Road, Edgecliff NSW 2027"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "1878", until: "", source: "https://en.wikipedia.org/wiki/Rushcutters_Bay,_New_South_Wales", note: "made after land was won from the bay"}
+  stood: {from: "187X", source: "https://en.wikipedia.org/wiki/Rushcutters_Bay,_New_South_Wales", note: "six acres were reserved for recreation in 1878, and the park was created when the filling was done; the article gives no year for that"}
+  access: {value: open, source: "https://www.woollahra.nsw.gov.au/Recreation/List-of-Parks-Reserves-and-Playgrounds/Rushcutters-bay-park", note: "a public park; no page read gives hours"}
+  visible: something
+  website: "https://www.woollahra.nsw.gov.au/Recreation/List-of-Parks-Reserves-and-Playgrounds/Rushcutters-bay-park"
+  picture: "AUS Sydney, Woollahra, Rushcutters Bay Park 003.jpg"
+  outline: {osm: way/4960887}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.wikidata.org/wiki/Q21935045"
+  - "https://en.wikipedia.org/wiki/Rushcutters_Bay,_New_South_Wales"
+  - "https://www.woollahra.nsw.gov.au/Recreation/List-of-Parks-Reserves-and-Playgrounds/Rushcutters-bay-park"
+  - "https://www.woollahra.nsw.gov.au/Recreation/Walks-In-Woollahra/Harbour-walk-Rushcutters-Bay-to-Rose-Bay"
+notes: |
+  A park on the harbour with two sports fields, a fenced playground, a kiosk and a path along the water, and with the
+  view of what the council calls Sydney's largest marina. The path goes on to Yarranabbe Park, which looks to Garden
+  Island and the Harbour Bridge, and Woollahra's harbour walk of 5.5 km to Rose Bay starts there. A new area for
+  children of 8 to 14, with a small skate track, has been opened.

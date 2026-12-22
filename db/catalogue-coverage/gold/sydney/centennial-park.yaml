@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centennial-park
+ids: {wikidata: Q61721649}
+statements:
+  name: Centennial Park
+  shape: area
+  location: {lat: -33.9, lon: 151.233333}
+  address: "Grand Drive, Centennial Park NSW 2021"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1988", until: "1988", source: "https://en.wikipedia.org/wiki/Centennial_Park_(Sydney)", note: "the Federation Pavilion, set over the Commonwealth Stone of 1901"}
+    - {from: "1887", until: "1888", source: "https://en.wikipedia.org/wiki/Centennial_Park_(Sydney)", note: "made a park for the centenary"}
+  maker: {value: Alexander Tzannes, role: architect, source: "https://en.wikipedia.org/wiki/Centennial_Park_(Sydney)", note: "the Federation Pavilion"}
+  stood: {from: "1888-01-26", source: "https://en.wikipedia.org/wiki/Centennial_Park_(Sydney)", note: "dedicated by the Governor, Lord Carrington, as 'the people's park'"}
+  use:
+    - {value: public park, from: "1888-01-26", source: "https://en.wikipedia.org/wiki/Centennial_Park_(Sydney)"}
+    - {value: water reserve and common grazing land, from: "1811", until: "1888", source: "https://en.wikipedia.org/wiki/Centennial_Park_(Sydney)", note: "a part of the Sydney Common; its Lachlan Swamps were the chief water supply of Sydney from 1830 to 1880"}
+  access: {value: open, source: "https://www.greatersydneyparklands.nsw.gov.au/centennial-parklands/plan-your-visit-centennial-parklands/opening-hours-centennial-parklands", note: "free, on foot and by bicycle at any time; gates for cars 6:00-20:00 in summer time, 6:30-17:30 from May to August, 6:00-18:00 between (page of 2026)"}
+  visible: something
+  website: "https://www.greatersydneyparklands.nsw.gov.au/visit/centennial-parklands"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Centennial_Park_(Sydney)"
+  picture: "Centennial Park Sydney 2.JPG"
+  outline: {osm: way/445377932}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Centennial_Park_(Sydney)"
+  - "https://www.greatersydneyparklands.nsw.gov.au/centennial-parklands/plan-your-visit-centennial-parklands/opening-hours-centennial-parklands"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/moore-park/attractions/centennial-parklands"
+  - "https://www.greatersydneyparklands.nsw.gov.au/visit/centennial-parklands"
+unmodelled:
+  - fact: "Centennial Park in Sydney was put on the Australian National Heritage List on 3 October 2018"
+    missing: "a nation's listing of a park and its year"
+notes: |
+  A wide park of ponds, woods, gardens and sports fields east of the city. Its round road, Grand Drive, is 3.8 km
+  long, with tracks beside it for walkers, cyclists and horses. It was made for the hundredth year of the colony, on
+  what had been the town's common and water supply. On 1 January 1901 the Commonwealth of Australia was inaugurated
+  there, on a spot marked by a stone that now stands inside the Federation Pavilion. A stone labyrinth, drawn after
+  the one of Chartres Cathedral, was opened on 15 September 2014. With Moore Park and Queens Park it makes up the
+  Centennial Parklands, 369 hectares on Gadigal and Dharawal country, which stretch over the City of Sydney, Randwick,
+  Waverley and Woollahra. Moore Park has a file of its own.
