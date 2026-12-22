@@ -276,8 +276,8 @@ export function ExperienceCard({
             </Tooltip>
           )}
         </Box>
-        {/* What the place is, or what happened at a marker, in a line under its name (#1795, #1884). */}
-        <PlaceSubtitle subtitle={subtitleOf(experience)} />
+        {/* What the place is, or who a famous person was and when they were there, under its name (#1795, #3363). */}
+        <PlaceSubtitle {...subtitleOf(experience)} />
         <Box sx={{ display: 'flex', gap: 0.5, alignItems: 'center' }}>
           {isRejected && (
             <Chip

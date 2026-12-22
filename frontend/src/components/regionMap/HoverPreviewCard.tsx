@@ -151,7 +151,7 @@ function OnePlace({ preview: hoverPreview }: { preview: HoverPreview }) {
   return (
     <>
       <PlaceTitleLine name={hoverPreview.experienceName} variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} />
-      <PlaceSubtitle subtitle={hoverPreview.subtitle} />
+      <PlaceSubtitle subtitle={hoverPreview.subtitle} saysWho={hoverPreview.saysWho} />
       {hoverPreview.locationName && (
         <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.2 }} noWrap>
           {hoverPreview.locationName}

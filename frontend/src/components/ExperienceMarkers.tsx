@@ -90,7 +90,7 @@ function tryHoverSpecificLocation(
     setHoverPreview({
       experienceId: exp.id,
       experienceName: exp.name,
-      subtitle: subtitleOf(exp),
+      ...subtitleOf(exp),
       locationId: loc.id,
       locationName: pinLabel(loc, places.length),
       kindName: placeKindNames(exp),
@@ -410,7 +410,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     setHoverPreview({
       experienceId: exp.id,
       experienceName: exp.name,
-      subtitle: subtitleOf(exp),
+      ...subtitleOf(exp),
       locationId: marker.locationId,
       locationName: marker.locationName,
       kindName: placeKindNames(exp),

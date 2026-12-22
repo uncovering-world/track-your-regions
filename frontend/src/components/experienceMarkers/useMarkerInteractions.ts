@@ -55,7 +55,7 @@ function previewOfMarker(marker: MarkerData, at: [number, number]): HoverPreview
   return {
     experienceId: marker.experienceId,
     experienceName: marker.experience.name,
-    subtitle: subtitleOf(marker.experience),
+    ...subtitleOf(marker.experience),
     locationId: marker.locationId,
     locationName: marker.locationName,
     kindName: placeKindNames(marker.experience),
@@ -75,7 +75,7 @@ function previewOfPlace(exp: Experience, at: [number, number]): HoverPreview {
   return {
     experienceId: exp.id,
     experienceName: exp.name,
-    subtitle: subtitleOf(exp),
+    ...subtitleOf(exp),
     locationId: null,
     locationName: null,
     kindName: placeKindNames(exp),
@@ -291,7 +291,7 @@ export function useMarkerInteractions({
       setHoverPreview({
         experienceId: exp.id,
         experienceName: exp.name,
-        subtitle: subtitleOf(exp),
+        ...subtitleOf(exp),
         locationId,
         locationName: dot.name || null,
         kindName: placeKindNames(exp),

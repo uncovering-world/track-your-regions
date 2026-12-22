@@ -7,7 +7,8 @@
  * Lovelace lived near here", "George Frideric Handel lived and died here,
  * 1723–1759". Where the inscription was read as no act, the line says "A place
  * in the life of J. R. R. Tolkien". A list a curator corrected there reads the same way (ADR-0279).
- * On every other place the line is `CommemoratesLine`'s.
+ * Under each stands who they were, "Austrian dramatist and poet (1791–1872)",
+ * where Wikidata says it (#3363). On every other place the line is `CommemoratesLine`'s.
  *
  * Under it stands the inscription, in its own language and script, which tells
  * apart the nine plaques of Maurice Ravel. It is somebody else's text: drawn as
@@ -21,22 +22,27 @@ import type { CommemoratedSubject, ExperienceDetail } from '../../api/experience
 import { foldedInscription, inscriptionText } from '../../utils/inscription';
 import { safeHref } from '../../utils/safeHref';
 import { CommemoratesLine } from './CommemoratesLine';
-import { lifeWords } from './lifeWords';
+import { lifeWords, whoWords } from './lifeWords';
 
-/** One person's line: what they did here, the name linked to their article as `CommemoratesLine` links it. */
+/** One person: what they did here, the name linked to their article as `CommemoratesLine` links it, and who they were under it. */
 function LifeLine({ subject }: { subject: CommemoratedSubject }) {
   const { before, after } = lifeWords({ acts: subject.acts, near: subject.near, from: subject.from_year, until: subject.until_year });
   const href = safeHref(subject.article_url);
   return (
-    <Typography variant="body2">
-      {before}
-      {href ? (
-        <Link href={href} target="_blank" rel="noopener noreferrer" underline="hover" onClick={(event) => event.stopPropagation()}>
-          {subject.label}
-        </Link>
-      ) : subject.label}
-      {after}
-    </Typography>
+    <Box sx={{ '& + &': { mt: 0.5 } }}>
+      <Typography variant="body2">
+        {before}
+        {href ? (
+          <Link href={href} target="_blank" rel="noopener noreferrer" underline="hover" onClick={(event) => event.stopPropagation()}>
+            {subject.label}
+          </Link>
+        ) : subject.label}
+        {after}
+      </Typography>
+      {subject.description && (
+        <Typography variant="caption" color="text.secondary" component="div" sx={{ lineHeight: 1.3 }}>{whoWords(subject.description)}</Typography>
+      )}
+    </Box>
   );
 }
 

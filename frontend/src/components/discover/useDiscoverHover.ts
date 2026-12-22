@@ -127,7 +127,7 @@ function previewOf(exp: Experience, at: [number, number]): HoverPreview {
   return {
     experienceId: exp.id,
     experienceName: nameInKind(exp),
-    subtitle: subtitleOf(exp),
+    ...subtitleOf(exp),
     locationId: null,
     locationName: null,
     kindName: placeKindNames(exp),

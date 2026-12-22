@@ -89,6 +89,7 @@ describe('CommemoratesField', () => {
 
     expect(sent.at(-1)).toEqual([MININ, {
       item: 'Q91', label: 'Abraham Lincoln', articleUrl: 'https://en.wikipedia.org/wiki/Abraham_Lincoln',
+      description: 'president of the United States from 1861 to 1865',
     }]);
     await waitFor(() => expect(box).toHaveValue(''));
     expect(screen.getByTitle('Remove Abraham Lincoln')).toBeInTheDocument();

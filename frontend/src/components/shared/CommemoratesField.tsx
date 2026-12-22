@@ -39,7 +39,7 @@ import { queryKeys } from '../../api/queryKeys';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { SubjectRoleGroups, withRole } from './SubjectRoleGroups';
 
-/** One subject as the edit sends it: its Wikidata item, its label, its English article and its role where it has one. */
+/** One subject as the edit sends it: its Wikidata item, its label, its article, and who they were and its role where it has either. */
 export type CommemoratedSubjectValue = EditExperienceBodyCommemoratesItem;
 
 /** The shortest name the endpoint searches for. */
@@ -91,7 +91,8 @@ export function CommemoratesField({ line = 'commemorates', subjects, elsewhere =
 
   const add = (candidate: CommemorationCandidate | null) => {
     if (!candidate || listed.has(candidate.item)) return;
-    onChange([...subjects, withRole({ item: candidate.item, label: candidate.label, articleUrl: candidate.articleUrl }, role)]);
+    const { item, label, articleUrl, description } = candidate;
+    onChange([...subjects, withRole({ item, label, articleUrl, ...(description ? { description } : {}) }, role)]);
     setInput('');
   };
 

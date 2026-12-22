@@ -3,16 +3,21 @@
  * (#1795), such as Wikidata's "museum in Saint Petersburg, Russia". Drawn
  * wherever the name heads the place — the list row, the Discover card, both
  * hover cards and the detail panel — on one line, cut with an ellipsis and
- * whole in its tooltip. Renders nothing for a place with none.
+ * whole in its tooltip. A line that says who a famous person was takes a second
+ * one, since when they were there comes last (#3363). Renders nothing for a
+ * place with none.
  */
 
 import { Typography } from '@mui/material';
+import { TWO_LINES } from './PlaceTitle';
 
 interface PlaceSubtitleProps {
   subtitle: string | null | undefined;
+  /** The line says who a person was (`subtitleOf`). */
+  saysWho?: boolean;
 }
 
-export function PlaceSubtitle({ subtitle }: PlaceSubtitleProps) {
+export function PlaceSubtitle({ subtitle, saysWho = false }: PlaceSubtitleProps) {
   const line = subtitle?.trim();
   if (!line) return null;
   return (
@@ -20,9 +25,9 @@ export function PlaceSubtitle({ subtitle }: PlaceSubtitleProps) {
       variant="caption"
       component="div"
       color="text.secondary"
-      noWrap
+      noWrap={!saysWho}
       title={line}
-      sx={{ display: 'block', lineHeight: 1.3 }}
+      sx={saysWho ? TWO_LINES : { display: 'block', lineHeight: 1.3 }}
     >
       {line}
     </Typography>
