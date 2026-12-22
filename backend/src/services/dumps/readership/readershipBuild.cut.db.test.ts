@@ -44,10 +44,10 @@ let dumpsDir = '';
 
 const { pool } = await import('../../../db/index.js');
 const { buildReadership } = await import('./readershipBuild.js');
+const { dropEveryMonth } = await import('./monthTables.fixtures.js');
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM readership_months');
-  await pool.query('DELETE FROM readership_month_files');
+  await dropEveryMonth();
   await pool.query('DELETE FROM readership_staging');
   await pool.query("DELETE FROM dump_builds WHERE dump = 'pageviews-user'");
   await pool.query('TRUNCATE wikidata_sitelinks');

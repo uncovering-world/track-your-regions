@@ -83,7 +83,8 @@ vi.mock('../catalog.js', async (importOriginal) => ({
 
 const { pool } = await import('../../../db/index.js');
 const { buildRedirects } = await import('./redirectBuild.js');
-const { keepMonth } = await import('../readership/readershipMonth.js');
+const { foldMonth, swapMonthIn } = await import('../readership/readershipMonth.js');
+const { dropEveryMonth } = await import('../readership/monthTables.fixtures.js');
 
 let buildId = 0;
 let yearBuild = 0;
@@ -94,8 +95,7 @@ async function build(): Promise<Awaited<ReturnType<typeof buildRedirects>>> {
 
 async function clear(): Promise<void> {
   await pool.query('TRUNCATE wikipedia_redirect_builds, wikipedia_redirects');
-  await pool.query('DELETE FROM readership_months WHERE item = $1', [ITEM]);
-  await pool.query('DELETE FROM readership_month_files WHERE month = $1', [MONTH]);
+  await dropEveryMonth();
   await pool.query('DELETE FROM wikidata_sitelinks WHERE id = ANY($1)', [[ITEM, SKETCH]]);
   await pool.query("DELETE FROM dump_builds WHERE dump IN ('wikipedia-redirects') OR file_name = 'redirect-fixture-year'");
 }
@@ -178,7 +178,8 @@ describe('a month folds an article\'s redirects under it (#1650)', () => {
          ($1, 'enwiki', 'Wanderer above the Sea of Fog', 388094, 200000, '{10000,20000,30000}')`,
       [yearBuild],
     );
-    await keepMonth({ buildId: yearBuild, month: MONTH, fileName: 'pageviews-200101-user.bz2', lines: 1, editions: new Map([['enwiki', 900000000]]), windowEnd: null });
+    const month = { buildId: yearBuild, month: MONTH, fileName: 'pageviews-200101-user.bz2', lines: 1, editions: new Map([['enwiki', 900000000]]), windowEnd: null };
+    await swapMonthIn(month, await foldMonth(month, new AbortController().signal));
     expect(await rows(`SELECT site, views, mobile, daily FROM readership_months WHERE item = '${ITEM}'`)).toEqual([
       { site: 'enwiki', views: 391832, mobile: 201000, daily: [10100, 20200, 30300] },
     ]);

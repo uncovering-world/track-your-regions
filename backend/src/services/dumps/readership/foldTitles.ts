@@ -2,7 +2,7 @@
  * The titles a month stages under the floor (#1702, ADR-0055 decision 2): a
  * redirect readership folds, and the article it folds into. A work read
  * through many rare spellings, each under 10 views, still reads them all, since
- * the floor is applied once they are summed (`keepMonth`, `readershipMonth.ts`).
+ * the floor is applied once they are summed (`foldMonth`, `readershipMonth.ts`).
  *
  * Every redirect the local subset keeps and every article one points to is
  * held as a 32-bit hash of its site and title, sorted, so the set costs four

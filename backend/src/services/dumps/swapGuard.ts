@@ -35,7 +35,7 @@ import { pool } from '../../db/index.js';
 export const SWAP_LOCK = 2_415_001;
 
 /** How often a waiting swap asks again whether the runs have ended. */
-const ASK_EVERY_MS = 30_000;
+export const ASK_EVERY_MS = 30_000;
 
 /** A run a swap waits for: its log, the source it fills, and whether it is a dry run. */
 export interface AliveRun {

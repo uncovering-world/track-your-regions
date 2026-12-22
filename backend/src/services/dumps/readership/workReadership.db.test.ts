@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../../db/index.js';
+import { dropEveryMonth, openMonths } from './monthTables.fixtures.js';
 import { readershipWindow } from './readershipBuild.js';
 import { burstsAmong, editionViews, readAtLeast, readersAtRank, readershipYear, readWorks } from './workReadership.js';
 
@@ -22,8 +23,7 @@ let pageviewsBuild = 0;
 let redirectsBuild = 0;
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM readership_months WHERE item = ANY($1)', [ITEMS]);
-  await pool.query('DELETE FROM readership_month_files');
+  await dropEveryMonth();
   await pool.query('DELETE FROM wikipedia_redirect_builds');
 }
 
@@ -39,6 +39,7 @@ async function read(item: string, site: string, views: (i: number) => number, mo
 
 beforeEach(async () => {
   await clear();
+  await openMonths(months);
   const build = async (dump: string) => (await pool.query<{ id: number }>(
     `INSERT INTO dump_builds (dump, mode, status, request) VALUES ($1, 'local', 'success', '{"kind":"keep"}') RETURNING id`,
     [dump],
@@ -82,6 +83,7 @@ describe('a work read back from the readership year', () => {
        VALUES ('2026-12-01', 'pageviews-202612-user.bz2', $1, 60000000, '{"enwiki": 20000000, "fywiki": 30000000}', 1000, '2026-10-01', $2, '2026-12-01')`,
       [pageviewsBuild, redirectsBuild],
     );
+    await openMonths(['2026-12-01']);
     await pool.query(
       `INSERT INTO readership_months (month, item, site, views, mobile, daily) VALUES ('2026-12-01', $1, 'enwiki', 1000000, 500000, NULL)`,
       [WORK],

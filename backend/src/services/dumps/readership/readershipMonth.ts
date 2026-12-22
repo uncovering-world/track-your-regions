@@ -1,7 +1,8 @@
 /**
- * The readership tables (#1436, ADR-0055): a month's staged titles are summed,
- * joined to Wikidata items through the local subset's sitelinks and swapped in
- * whole, with the file the month came from.
+ * The readership tables (#1436, ADR-0055): a month's staged titles are summed
+ * and joined to Wikidata items through the local subset's sitelinks into a
+ * table of the month's own, which is then swapped in whole with the file the
+ * month came from (`monthTables.ts`, ADR-0284).
  *
  * A title is staged once per spelling and per run of adjacent lines
  * (`monthSummer.ts`), so its rows are summed here, with the rows of the
@@ -11,11 +12,15 @@
  * views it is read against.
  */
 
-import type { PoolClient, QueryResult } from 'pg';
-import { pool, rollbackQuietly } from '../../../db/index.js';
+import type { QueryResult } from 'pg';
+import { inTransaction, pool } from '../../../db/index.js';
+import { cancellable } from '../wikidata/subsetTables.js';
 import { FoldTitles, titleHash } from './foldTitles.js';
 import type { StagedRow } from './monthSummer.js';
 import { MONTH_FLOOR } from './monthSummer.js';
+import {
+  attachNextMonth, boundLocks, createNextMonth, dropNextMonths, dropPartitions, finishNextMonth, partitionedMonths,
+} from './monthTables.js';
 
 /**
  * ADR-0055 decision 1: a month under these is a stream that stopped, not a
@@ -46,8 +51,8 @@ export async function stageRows(buildId: number, rows: readonly StagedRow[]): Pr
  * so whatever is staged belongs to a build that is not running — a worker
  * stopped mid-month leaves its rows here, and the next build drops them.
  */
-export async function emptyStaging(client: Pick<PoolClient, 'query'> = pool): Promise<void> {
-  await client.query('TRUNCATE readership_staging');
+export async function emptyStaging(): Promise<void> {
+  await pool.query('TRUNCATE readership_staging');
 }
 
 const FOLD_PAGE = 100_000;
@@ -113,62 +118,78 @@ export function refuseShortMonth(read: Pick<MonthRead, 'fileName' | 'lines' | 'e
   }
 }
 
+/** A month folded into its `_next` table, which no reader sees until it is swapped in. */
+export interface FoldedMonth {
+  /** How many rows the month keeps. */
+  kept: number;
+  /** The build of the redirects it was folded with and its dump date, or null where none were in place. */
+  redirects: { buildId: number; dumpDate: string } | null;
+}
+
 /**
- * Sum the month's staged rows, join them to items and swap the month in, in
- * one transaction: the month's old rows go, the new ones come, and the file
- * it came from is recorded. Every edition is kept: which editions a door
- * counts (ADR-0055, over 15 million views a year) is read off the twelve
- * months' `editions` totals, not decided by one month. Answers how many rows
- * were kept.
+ * Sum the month's staged rows and join them to items, into a `_next` table in
+ * order of item and edition, which is how the readers ask. Every edition is
+ * kept: which editions a door counts (ADR-0055, over 15 million views a year)
+ * is read off the twelve months' `editions` totals, not decided by one month.
+ * What a stopped build left of any month is dropped first. The staging table
+ * is emptied once the month is folded, since the swap may wait hours for a run.
  */
-export async function keepMonth(read: MonthRead): Promise<number> {
-  const client = await pool.connect();
-  let unusable: Error | undefined;
-  try {
-    await client.query('BEGIN');
-    await client.query('DELETE FROM readership_months WHERE month = $1::date', [read.month]);
-    const kept = await client.query(
-      `WITH joined AS (
-         SELECT l.id AS item, p.site, p.views, p.mobile, p.daily
-           FROM readership_staging p
-           -- A redirect's views count under the article it points to (ADR-0055 decision 2, #1650).
-           LEFT JOIN wikipedia_redirects rd ON rd.site = p.site AND rd.title = p.title
-           JOIN wikidata_sitelinks l ON l.site = p.site AND l.title = COALESCE(rd.target, p.title)
-          WHERE p.build_id = $2::int),
-       per_day AS (
-         SELECT j.item, j.site, d.day, sum(d.views) AS views
-           FROM joined j CROSS JOIN LATERAL unnest(j.daily) WITH ORDINALITY AS d(views, day)
-          GROUP BY j.item, j.site, d.day),
-       series AS (
-         SELECT item, site, array_agg(views ORDER BY day) AS daily FROM per_day GROUP BY item, site)
-       INSERT INTO readership_months (month, item, site, views, mobile, daily)
-       SELECT $1::date, j.item, j.site, sum(j.views), sum(j.mobile), s.daily
-         FROM joined j
-         LEFT JOIN series s ON s.item = j.item AND s.site = j.site
-        GROUP BY j.item, j.site, s.daily
-       HAVING sum(j.views) >= $3::int`,
-      [read.month, read.buildId, MONTH_FLOOR],
-    );
+export async function foldMonth(read: MonthRead, signal: AbortSignal): Promise<FoldedMonth> {
+  await dropNextMonths();
+  const next = await createNextMonth(read.month);
+  // Read before the fold: a redirects build swapped in since leaves the month recorded with the one before it, so it is folded again.
+  const redirects = await latestRedirects();
+  // The rows were staged since the table was last analyzed, if it ever was: planned blind, the join of a
+  // title to its item, or of an item to its series, is a nested loop over millions of rows.
+  await cancellable(signal, 'ANALYZE readership_staging');
+  await cancellable(signal,
+    `WITH joined AS (
+       SELECT l.id AS item, p.site, p.views, p.mobile, p.daily
+         FROM readership_staging p
+         -- A redirect's views count under the article it points to (ADR-0055 decision 2, #1650).
+         LEFT JOIN wikipedia_redirects rd ON rd.site = p.site AND rd.title = p.title
+         JOIN wikidata_sitelinks l ON l.site = p.site AND l.title = COALESCE(rd.target, p.title)
+        WHERE p.build_id = $2::int),
+     per_day AS (
+       SELECT j.item, j.site, d.day, sum(d.views) AS views
+         FROM joined j CROSS JOIN LATERAL unnest(j.daily) WITH ORDINALITY AS d(views, day)
+        GROUP BY j.item, j.site, d.day),
+     series AS (
+       SELECT item, site, array_agg(views ORDER BY day) AS daily FROM per_day GROUP BY item, site)
+     INSERT INTO ${next} (month, item, site, views, mobile, daily)
+     SELECT $1::date, j.item, j.site, sum(j.views), sum(j.mobile), s.daily
+       FROM joined j
+       LEFT JOIN series s ON s.item = j.item AND s.site = j.site
+      GROUP BY j.item, j.site, s.daily
+     HAVING sum(j.views) >= $3::int
+      ORDER BY j.item, j.site`,
+    [read.month, read.buildId, MONTH_FLOOR]);
+  await finishNextMonth(read.month, signal);
+  const [{ kept }] = await cancellable<{ kept: string }>(signal, `SELECT count(*) AS kept FROM ${next}`);
+  await emptyStaging();
+  return { kept: Number(kept), redirects };
+}
+
+/**
+ * Swap a folded month in and record the file it came from, in one transaction:
+ * a reader sees the old month whole or the new one. Fails where a reader holds
+ * the year longer than a swap waits (`yearIsRead`), and the old month stays.
+ */
+export async function swapMonthIn(read: MonthRead, folded: FoldedMonth): Promise<void> {
+  await inTransaction(async client => {
+    await boundLocks(client);
+    await attachNextMonth(client, read.month);
     await client.query(
-      `WITH redirects AS (SELECT build_id, dump_date FROM wikipedia_redirect_builds ORDER BY swapped_at DESC LIMIT 1)
-       INSERT INTO readership_month_files (month, file_name, build_id, lines, editions, kept, redirects_dump_date, redirects_build_id, window_end)
-       VALUES ($1::date, $2, $3, $4, $5::jsonb, $6,
-               (SELECT dump_date FROM redirects), (SELECT build_id FROM redirects), $7::date)
+      `INSERT INTO readership_month_files (month, file_name, build_id, lines, editions, kept, redirects_dump_date, redirects_build_id, window_end)
+       VALUES ($1::date, $2, $3, $4, $5::jsonb, $6, $7::date, $8, $9::date)
        ON CONFLICT (month) DO UPDATE SET file_name = EXCLUDED.file_name, build_id = EXCLUDED.build_id,
          lines = EXCLUDED.lines, editions = EXCLUDED.editions, kept = EXCLUDED.kept,
          redirects_dump_date = EXCLUDED.redirects_dump_date, redirects_build_id = EXCLUDED.redirects_build_id, built_at = NOW(),
          window_end = EXCLUDED.window_end`,
-      [read.month, read.fileName, read.buildId, read.lines, JSON.stringify(Object.fromEntries(read.editions)), kept.rowCount ?? 0, read.windowEnd],
+      [read.month, read.fileName, read.buildId, read.lines, JSON.stringify(Object.fromEntries(read.editions)), folded.kept,
+        folded.redirects?.dumpDate ?? null, folded.redirects?.buildId ?? null, read.windowEnd],
     );
-    await emptyStaging(client);
-    await client.query('COMMIT');
-    return kept.rowCount ?? 0;
-  } catch (error) {
-    unusable = await rollbackQuietly(client);
-    throw error;
-  } finally {
-    client.release(unusable);
-  }
+  });
 }
 
 export interface KeptMonth {
@@ -201,39 +222,41 @@ export async function keptMonths(): Promise<Map<string, KeptMonth>> {
 }
 
 /**
- * The build of the redirects in place (#1650), or null where none were ever
- * built: the build, not its dump date, since one date can be built twice over
- * a subset whose sitelinks changed between.
+ * The build of the redirects in place (#1650) and its dump date, or null where
+ * none were ever built.
+ */
+async function latestRedirects(): Promise<FoldedMonth['redirects']> {
+  const result = await pool.query<{ build_id: number; dump_date: string }>(
+    `SELECT build_id, to_char(dump_date, 'YYYY-MM-DD') AS dump_date FROM wikipedia_redirect_builds ORDER BY swapped_at DESC LIMIT 1`,
+  );
+  const row = result.rows[0];
+  return row ? { buildId: row.build_id, dumpDate: row.dump_date } : null;
+}
+
+/**
+ * The build of the redirects in place, which says whether a month is folded
+ * with them: the build, not its dump date, since one date can be built twice
+ * over a subset whose sitelinks changed between.
  */
 export async function redirectsInPlace(): Promise<number | null> {
-  const result = await pool.query<{ build_id: number }>(
-    'SELECT build_id FROM wikipedia_redirect_builds ORDER BY swapped_at DESC LIMIT 1',
-  );
-  return result.rows[0]?.build_id ?? null;
+  return (await latestRedirects())?.buildId ?? null;
 }
 
 /**
  * Drop the current year's months before `first`: readership reads the last
  * twelve (ADR-0055 decision 1). A month kept for an earlier year an admin asked
  * for (`window_end` set, #2230) stays, rows and record alike, whatever its date.
+ * Fails where a reader holds the year, as a month's swap does.
  */
 export async function dropMonthsBefore(first: string): Promise<number> {
-  const client = await pool.connect();
-  let unusable: Error | undefined;
-  try {
-    await client.query('BEGIN');
-    await client.query(
-      `DELETE FROM readership_months WHERE month < $1::date
-          AND month NOT IN (SELECT month FROM readership_month_files WHERE window_end IS NOT NULL)`,
-      [first],
+  return inTransaction(async client => {
+    await boundLocks(client);
+    const archived = await client.query<{ month: string }>(
+      `SELECT to_char(month, 'YYYY-MM-DD') AS month FROM readership_month_files WHERE window_end IS NOT NULL`,
     );
+    const stay = new Set(archived.rows.map(row => row.month));
+    await dropPartitions(client, (await partitionedMonths(client)).filter(month => month < first && !stay.has(month)));
     const files = await client.query('DELETE FROM readership_month_files WHERE month < $1::date AND window_end IS NULL', [first]);
-    await client.query('COMMIT');
     return files.rowCount ?? 0;
-  } catch (error) {
-    unusable = await rollbackQuietly(client);
-    throw error;
-  } finally {
-    client.release(unusable);
-  }
+  });
 }
