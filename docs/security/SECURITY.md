@@ -140,6 +140,13 @@ because it is a record of where someone was and when, which is what location law
 because a history of visits can let a characteristic be inferred (a pattern of places of worship),
 which is the Art. 9 risk. The catalogue's own data (places, works, pictures, credits) is public.
 
+Deleting an account's row takes its secrets, its history and its contacts with it, the copies a merge
+of two places kept of its visits included, and leaves its acts in the catalogue with no one named
+(`docs/tech/authentication.md` § Deleting an account, #1176). No endpoint does it yet: only someone
+with the database can. A curator's account id stays as a plain number in three places no key reaches:
+the history row of a refusal taken back (`rejectedBy`), the history row of a "not within" that
+replaced a curator's answer on the pair (`replaced.answeredBy`), and the dump schedules (`updated_by`).
+
 ## Trust Boundaries
 
 - **Browser ↔ Node backend** — public boundary. All standard ASVS hardening applies.

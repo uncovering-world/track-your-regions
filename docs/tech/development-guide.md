@@ -273,6 +273,9 @@ migration:
   its `COMMIT` and leave the rest unwrapped. Write it to be re-runnable: a file
   the ledger did not record is applied again on the next run.
 
+A new column that references `users` says which it is: the person's own row, `ON DELETE CASCADE`,
+or an act, nullable and `ON DELETE SET NULL` (`docs/tech/authentication.md` § Deleting an account).
+
 `npm run check` applies a migration the branch adds to a database that holds
 rows before it merges: `db:migrate-on-rows` builds the base's schema, seeds the
 base's smoke fixture, applies the file and holds the result to a fresh database

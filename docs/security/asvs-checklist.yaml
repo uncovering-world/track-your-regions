@@ -1194,7 +1194,7 @@ chapters:
       desc: "Controls for sensitive data (encryption, integrity, retention, logging, access to logs, privacy) are implemented as documented for its protection level"
       level: 2
       status: not-checked
-      notes: "Not yet audited against the code under ASVS 5.0 (added 2026-11-15, #2524)."
+      notes: "Not yet audited against the code under ASVS 5.0 (added 2026-11-15, #2524). One part of retention is built and tested: deleting an account's row takes everything recorded about the person and leaves their acts in the catalogue naming no one (backend/src/db/deletedAccount.db.test.ts, #1176; SECURITY.md § Data Classification says what stays). No endpoint deletes an account yet."
     V14.3.1:
       desc: "Authenticated data is cleared from client storage, the browser DOM included, after the client or session is terminated"
       level: 1

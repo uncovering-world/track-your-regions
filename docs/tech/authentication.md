@@ -402,6 +402,29 @@ Uses `draft-7` standard headers (`RateLimit-Policy`, `RateLimit`).
 - **Why the call's token policy is `strict`** (`changePassword` in `frontend/src/api/auth.ts`, through `apiFetch`, ADR-0073 decision 2): a wrong *current password* answers 401, the same status an expired access token gets. Under the default `session` policy, every wrong attempt would be read as a dead token: each would rotate the refresh family for nothing and be sent again, and once those refreshes met `refreshLimiter` (30/min) the form would say the session could not be renewed instead of "Current password is incorrect". The `strict` policy freshens the token first and reads 401 as the endpoint means it. The session can still be genuinely over — this feature is what makes that reachable, since changing the password on one device revokes the refresh tokens of every other — so that case is settled *before* the request: `requireFreshToken()` answers `null` when the access token is spent, and the `strict` policy then dispatches `auth:session-expired` instead of spending a round trip. It is strict about what is *spent*, not about what is merely *expiring* — a refresh runs a minute early and renews nothing on a rejected refresh, a `refreshLimiter` 429 and a network blip alike, so a token with seconds left is still sent: it gets the real answer, and refusing it would sign someone out of a live session over a blip. One case is left to the endpoint: a token that expires *in flight* collects `requireAuth`'s 401 and is shown as such — a race lost occasionally, against a false sign-out that would otherwise happen every time. That strictness is its own helper rather than a change to `ensureFreshToken`, which stays best-effort even for a spent token, since its SSE callers fail the same way either way. `api/auth.changePassword.test.ts` pins both readings of 401, `api/apiFetch.test.ts` pins the policy itself, and `api/fetchUtils.token.test.ts` pins where the two helpers part company.
 - **Both bounds live in the client too** (`frontend/src/constants/passwordRules.ts`): the schemas' 8 and 128 are mirrored by the register and change-password forms because a value that reaches Zod comes back as the bare string "Validation error" (`errorHandler.ts`), which names nothing a person can act on.
 
+## Deleting an account
+
+Nothing in the product deletes an account yet; `DELETE FROM users WHERE id = …` works for any of
+them (#1176, ADR-0225 decision 47). A column that references `users` is one of two things, and
+`backend/src/db/deletedAccount.db.test.ts` holds every one of them to it:
+
+- **The person's own row**, `ON DELETE CASCADE`: visits with their trips, notes and ratings,
+  answers about their own visits, sessions, sign-in providers, verification links, a curator's
+  assignments and what they set aside in the review queue. It goes with the account. So do the
+  copies of a visit's note, rating and day that a merge of two places kept for its undo
+  (`merges_forget_account()`, `db/init/12-visits.sql`).
+- **An act**, `ON DELETE SET NULL`: a place edited, a merge, an answer on the review page, a run
+  started. It stays as it was and names no one.
+
+So whether a curator acted is asked of the log's `actor` or of the act's own date (`decided_at`,
+`shape_pinned_at`), never of the column that names them, which says only who. A run leaves what a
+deleted curator decided as it leaves any curator's (`statedByCurator`, `backend/src/db/statedBy.ts`),
+and a screen says "a deleted account" where it would name them: `actorNameSql`
+(`backend/src/db/actorName.ts`) is the one place that turns an act's account into the name shown.
+A new act still names its curator.
+
+The address is free to register again once the row is gone.
+
 ## Account Field Limits
 
 Registration is bounded by what the columns hold, alongside the password rules above:

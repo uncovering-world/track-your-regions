@@ -608,7 +608,7 @@ A place in the catalogue (`experiences`) holds its ground in the columns of the 
 | `shape_min_zoom` | the zoom from which the place is drawn as its ground, a pin below it: for a line, the zoom from which the extent's longer side spans 16 pixels on 512-pixel tiles (`extent_min_zoom()`); for an outline, the least such zoom over its pieces (`outline_min_zoom()`, ADR-0239); none without an `extent` (`experiences_min_zoom_ok`), so none on `none`: a serial site's parts are drawn, each on its own ground (ADR-0242) | `place_ground()` alone |
 
 `trg_place_ground` fires before every insert and every update that names `location`, `boundary`,
-`path`, `shape`, `shape_pinned_by` or one of the derived columns, so no writer computes a pin. The
+`path`, `shape`, `shape_pinned_at` or one of the derived columns, so no writer computes a pin. The
 shape is a function of what the place holds as it stands, never of the order it arrived in
 (ADR-0255): `shape_rule()` reads it and names the rule that decided it. A
 write elsewhere that changes the default (a part gained or lost, a kind record's type) rewrites
