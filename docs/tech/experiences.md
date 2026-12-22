@@ -6300,15 +6300,20 @@ reading, the lower object id. A marker that names several listed people is one p
 subjects. One whose people each have a nearer marker of their own is dropped.
 
 **What they did there** (`acts.ts`, [ADR-0279](../decisions/0279-a-famous-persons-marker-says-what-jev-read-they-did-there.md)). For each person a chosen marker brought in, Jev is asked six yes/no
-questions in one call (`services/jev/actsQuestion.ts`): were they born, did they live, study, work or
+questions (`services/jev/actsQuestion.ts`): were they born, did they live, study, work or
 die at the place, and does the inscription speak of somewhere *near* the marker rather than the spot
-itself? A yes counts at 0.6 or more (`ACT_COUNTS_AT`). Each call is a row of
+itself? Where the inscription writes a year, two more in the same call ask in which year they were first and last there
+([ADR-0280](../decisions/0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md)). Their
+options are the years the inscription writes (`yearsWritten`, "1904-08" being 1904 and 1908) and *none*, so
+the years of a life beside a name are Jev's to leave out, and no other year can come back. A yes, or a
+year, counts at 0.6 or more (`ACT_COUNTS_AT`). Each call is a row of
 `workbench.life_act_readings` (`actsStore.ts`), found and asked again as a reading of `life` is, under a
-version of its own (`ACTS_QUESTION_VERSION`); both are asked through `askPairs.ts`. On 70 inscriptions
-drawn at random all five acts were right on 64 at that line: four others lack an act, so their cards say
+version of its own (`ACTS_QUESTION_VERSION`); both are asked through `askPairs.ts`. Measured on version 1
+of the questions, before the years joined them, on 70 inscriptions drawn at random: all five acts were right on 64 at that line. Four others lack an act, so their cards say
 less than the marker, and two say *lived* where it does not, Giacomo Leopardi's in Naples and Georg
 Ohm's (2026-12-22). Over all 631, seven read *near*, each rightly: John Snow's plaque in York, "Born near
 here". A marker that says "about a block from" reads *here*, as Martin Luther King's in Atlanta does.
+Version 2 read the acts of 9 of 613 differently, all near the line (ADR-0280).
 
 The acts are for the card and admit nothing. A call that failed, or gave an answer outside its
 options, leaves the acts the place holds (`withHeldActs` in `subjectWrites.ts`), and a new place shows
@@ -6317,7 +6322,7 @@ the general line until a later run reads them. The closing line says how many we
 **What is written** (`service.ts`). The place is known by its object, `node/12853567920`, and named
 in English by the person and what it is (`naming.ts`): *Ada Lovelace plaque*, *Franz Kafka memorial
 stone*. Its type is `memorial`. *Commemorates* names the people whose life the marker marks, `via`
-`map-subject`, each with their acts (`acts`, `near` in § Whom or what a place commemorates). `metadata.markerObject` holds the object, the tag and the day of the layer (ADR-0059),
+`map-subject`, each with their acts and years (`acts`, `near`, `from_year`, `until_year` in § Whom or what a place commemorates). `metadata.markerObject` holds the object, the tag and the day of the layer (ADR-0059),
 which also pins the object in later layers; it is no `metadata.osm`, which speaks of an outline and
 goes with it, so a marker merged with a place Wikidata names keeps both. `metadata.inscription` holds the inscription as the map writes
 it, a field readers are shown. The picture is the first Commons file the object's `wikimedia_commons` or
@@ -6330,7 +6335,7 @@ ADR-0059 decision 3).
 
 **What the card says** (`MarkedLives`, on Map mode's open card and in Discover's panel). Each person has
 a line in place of *Commemorates*: "Elin Pelin lived, worked and died here", "Ada Lovelace lived near
-here", or, with no act read, "A place in the life of J. R. R. Tolkien". Under it the inscription is
+here", "George Frideric Handel lived and died here, 1723–1759", or, with no act read, "A place in the life of J. R. R. Tolkien". Under it the inscription is
 quoted in its own language. A marker that names anyone of the world list carries the badge *Person known
 worldwide* (`KnownWorldwideChip`) on its row in the list, on its open card, on Discover's card and in
 its panel. A region list's row carries it as `person_known_worldwide`, read off the admission evidence of the
@@ -6338,10 +6343,17 @@ membership the row is shown under while that membership admits the place (`known
 absent everywhere else. A marker a curator let back in holds no evidence, so it shows no badge until a
 run admits it again.
 
+**What a list says** (ADR-0280). Six plaques in Vienna are named *Franz Schubert plaque*, so the line under a
+marker's name says which: "Died here in 1828", "Worked here in 1821", "Lived and worked here, 1818–1825". It
+stands where a place's subtitle does, on the list's row, Discover's card and both hover cards (`subtitleOf`
+in `lifeWords.ts`), and gives way to a subtitle a curator writes. The row carries the people, their acts and
+their years as `marked_lives` (`markedLivesSql`), and the words are made from them, so a curator's
+correction moves the row and the card alike. Two people who did different things there are named.
+
 **A curator's correction** (ADR-0279 decision 6). On a marker the curation dialog asks, for each person
-under *Commemorates*, what they did there: a box per act, one for *Near the marker, not at it*, and the
-line visitors will read (`LifeMarkerFields`). The acts travel on the list (`commemorates[].acts` and
-`near` of `PATCH /api/experiences/:id/edit`), so correcting one makes the list the curator's: it is
+under *Commemorates*, what they did there: a box per act, one for *Near the marker, not at it*, the years
+from and until, and the line visitors will read (`LifeMarkerFields`). They travel on the list
+(`commemorates[].acts`, `near`, `fromYear` and `untilYear` of `PATCH /api/experiences/:id/edit`), so correcting one makes the list the curator's: it is
 claimed, a later run writes none of its own acts over it, and the curator is asked again only where the
 marker comes to name other people. A person the curator adds there starts with no act, "A place in the
 life of …". The inscription is a field beside them (`inscription`, up to 2,000 characters), claimed as
@@ -8792,7 +8804,7 @@ keys of its metadata, which a `CHECK` refuses them as. `experience_subject_lines
 the item, the label, the English article, the role (below), the source whose run read it (or the
 curator's, 11), and where it was read (`read_from`, `SUBJECT_READ_FROM`). A subject read from a marker's
 map tag also holds what they did there: `acts`, a list of `LIFE_ACTS`, and `near`, both null until a run
-reads them. A curator's *Commemorates* list holds them where the curator says them, and every other
+reads them, and `from_year` and `until_year`, each null where the marker does not say it. A curator's *Commemorates* list holds them where the curator says them, and every other
 subject holds null:
 
 | `read_from` | What was read | Example |
@@ -8821,7 +8833,8 @@ memorial church keeps it under Places of worship. The object read serves the lin
 `ExperienceDetail.commemorates` and `ExperienceDetail.depicts`, `[{ qid, label, article_url, role }]`,
 empty where the place holds none (`placeSubjectLines` in `experienceQueryController.ts`), and
 `CommemoratesLine` draws them as "Commemorates: …" and "Depicts: …". On a line `via` `map-subject` each
-subject also carries `acts` and `near`, an empty list where none is read, as does a subject of a curator's
+subject also carries `acts` and `near`, an empty list where none is read, and `from_year` and `until_year` where they
+are known, as does a subject of a curator's
 list that holds them, and `MarkedLives` draws it as a line of its own (§ Famous people's markers).
 
 **The run's step** (`services/sync/subjectWrites.ts`). Only Public art's, Monuments & memorials' and
