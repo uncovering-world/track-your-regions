@@ -164,6 +164,7 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   settlement_names: 'serving',
   settlements: 'serving',
   sign_up_links: 'serving',
+  subject_line_checks: 'workbench',
   treasures: 'serving',
   user_auth_providers: 'serving',
   user_new_badge_views: 'serving',

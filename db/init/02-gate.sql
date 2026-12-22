@@ -177,7 +177,7 @@ ALTER TABLE experience_sync_change_fields DROP CONSTRAINT IF EXISTS experience_s
 ALTER TABLE experience_sync_change_fields ADD CONSTRAINT experience_sync_change_fields_passed_as_check CHECK (passed_as IN (
     'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
     'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date', 'first-makers', 'named-object',
-    'first-name', 'first-article', 'unstated-maker'));
+    'first-name', 'first-article', 'unstated-maker', 'first-commemorates', 'commemorates-checked'));
 -- The fields a curator is asked about, read by the queue and the panel's counts.
 CREATE INDEX IF NOT EXISTS idx_sync_change_fields_asked ON experience_sync_change_fields (change_id)
     WHERE held OR curated_conflict;

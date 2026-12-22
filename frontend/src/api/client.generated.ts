@@ -6679,6 +6679,8 @@ export const ProposedFieldPassedTheGate = {
   'first-name': 'first-name',
   'first-article': 'first-article',
   'unstated-maker': 'unstated-maker',
+  'first-commemorates': 'first-commemorates',
+  'commemorates-checked': 'commemorates-checked',
 } as const;
 
 /**
@@ -6854,6 +6856,8 @@ export const ChangedFieldPassedTheGate = {
   'first-name': 'first-name',
   'first-article': 'first-article',
   'unstated-maker': 'unstated-maker',
+  'first-commemorates': 'first-commemorates',
+  'commemorates-checked': 'commemorates-checked',
 } as const;
 
 /**

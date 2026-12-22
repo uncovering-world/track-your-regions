@@ -1903,6 +1903,18 @@ export interface SourceRecordsRow {
   reported_makers: unknown | null;
 }
 
+/** The table `subject_line_checks`. */
+export interface SubjectLineChecksRow {
+  wiki: string;
+  title: string;
+  subjects: string[];
+  model: string;
+  question: number;
+  revid: string;
+  answers: unknown;
+  asked_at: Date;
+}
+
 /** The table `treasures`. */
 export interface TreasuresRow {
   id: number;
@@ -2338,6 +2350,7 @@ export const RELATION_SCHEMAS = {
   settlements: "public",
   sign_up_links: "public",
   source_records: "public",
+  subject_line_checks: "workbench",
   treasures: "public",
   user_auth_providers: "public",
   user_new_badge_views: "public",
@@ -2840,6 +2853,11 @@ export const COLUMN_WIDTHS = {
     admission_pin_code: 40,
     admission_question_code: 40,
   },
+  subject_line_checks: {
+    wiki: 40,
+    subjects: 16,
+    model: 60,
+  },
   treasures: {
     external_id: 255,
     name: 500,
@@ -2997,7 +3015,7 @@ export const CHECK_VALUES = {
     signal: ["editions", "readers", "guided_readers"],
   },
   experience_sync_change_fields: {
-    passed_as: ["qualifier", "same-file-credit", "remeasured", "own-item", "first-subtitle", "type-outside-vocabulary", "type-within-vocabulary", "unseen", "typography", "short-move", "first-date", "first-makers", "named-object", "first-name", "first-article", "unstated-maker"],
+    passed_as: ["qualifier", "same-file-credit", "remeasured", "own-item", "first-subtitle", "type-outside-vocabulary", "type-within-vocabulary", "unseen", "typography", "short-move", "first-date", "first-makers", "named-object", "first-name", "first-article", "unstated-maker", "first-commemorates", "commemorates-checked"],
     significance: ["major", "minor"],
   },
   experience_sync_changes: {

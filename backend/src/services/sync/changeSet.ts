@@ -129,12 +129,16 @@ export type FieldSignificance = 'major' | 'minor';
  * none away. A building's creator whose part the source does not state
  * (`unstated-maker`, #3376) goes, or takes the role of their trade: decided by
  * `makerWrites.ts`.
+ * Two are a *Commemorates* line's once it is checked against the place's
+ * article (ADR-0295 decision 8): `first-commemorates`, a line where the place
+ * shows none, and `commemorates-checked`, a line the check took a subject off,
+ * unless a curator wrote or confirmed it.
  * Every other rewrite is held as before (ADR-0099).
  */
 export const GATE_PASSES = [
   'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
   'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date', 'first-makers', 'named-object',
-  'first-name', 'first-article', 'unstated-maker',
+  'first-name', 'first-article', 'unstated-maker', 'first-commemorates', 'commemorates-checked',
 ] as const;
 export type GatePass = (typeof GATE_PASSES)[number];
 
