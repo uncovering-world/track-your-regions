@@ -78,11 +78,11 @@ describe("useDiscoverHover's name of a place the open kind names (ADR-0281)", ()
   it("is the kind's, as its card in the list reads", () => {
     const manor = {
       id: 91, name: 'Woolsthorpe Manor', kind_id: 11,
-      kinds: [{ kind_id: 11, place_name: 'Birthplace of Isaac Newton (Woolsthorpe Manor)' }],
+      kinds: [{ kind_id: 11, place_name: 'Isaac Newton: born here (Woolsthorpe Manor)' }],
     } as unknown as Experience;
     const { result } = renderDiscoverHover([manor]);
     act(() => { result.current.mapHoverCallbackRef.current(91, [-0.6309, 52.8092]); });
-    expect(actions.store.getState().hoverPreview).toMatchObject({ experienceName: 'Birthplace of Isaac Newton (Woolsthorpe Manor)' });
+    expect(actions.store.getState().hoverPreview).toMatchObject({ experienceName: 'Isaac Newton: born here (Woolsthorpe Manor)' });
   });
 });
 

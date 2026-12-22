@@ -12,6 +12,7 @@ import {
 } from './offerRuntime';
 import { TripDateEditor } from './TripDateEditor';
 import { quickDates } from './TripsSection';
+import { PlaceTitle } from '../PlaceTitle';
 
 const NO_DATE: TripDateBody = { year: null, month: null, day: null };
 const yearOnly = (year: number): TripDateBody => ({ year, month: null, day: null });
@@ -110,7 +111,7 @@ export function VisitDateLine() {
 
   return (
     <Box sx={{ px: 2, py: 0.5 }} onClick={e => e.stopPropagation()} onKeyDown={onKeyDown}>
-      {named && <Typography variant="caption" color="text.secondary">{offer.where.label}</Typography>}
+      {named && <Typography variant="caption" color="text.secondary"><PlaceTitle name={offer.where.label} /></Typography>}
       {guesses?.kind === 'moved' && <GuessesMoved guesses={guesses} pending={pending} />}
       <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 0.5 }}>
         <Typography role="status" variant="body2" sx={{ flex: 1 }}>{sentence}</Typography>

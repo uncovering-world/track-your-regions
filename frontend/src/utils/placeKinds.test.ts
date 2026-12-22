@@ -102,12 +102,12 @@ describe("what a kind calls a place (ADR-0281)", () => {
     id, name, kind_id: kindId,
     kinds: [{ kind_id: 6 }, { kind_id: 11, ...(inFamous ? { place_name: inFamous } : {}) }],
   });
-  const WOOLSTHORPE = 'Birthplace of Isaac Newton (Woolsthorpe Manor)';
+  const WOOLSTHORPE = 'Isaac Newton: born here (Woolsthorpe Manor)';
 
   it("is the kind's own name for it under that kind, and the place's own name under another", () => {
     expect(nameInKind(place(1, 'Woolsthorpe Manor', 11, WOOLSTHORPE))).toBe(WOOLSTHORPE);
     expect(nameInKind(place(1, 'Woolsthorpe Manor', 6, WOOLSTHORPE))).toBe('Woolsthorpe Manor');
-    expect(nameInKind(place(2, 'Where Albert Einstein lived', 11))).toBe('Where Albert Einstein lived');
+    expect(nameInKind(place(2, 'Karl Marx: lived here', 11))).toBe('Karl Marx: lived here');
     expect(nameInKind({ name: 'Woolsthorpe Manor', kind_id: 11 })).toBe('Woolsthorpe Manor');
   });
 
@@ -116,15 +116,15 @@ describe("what a kind calls a place (ADR-0281)", () => {
   });
 
   it('is found by what happened there and by its own name', () => {
-    const row = place(1, 'Casa Buonarroti', 11, 'Where Michelangelo lived (Casa Buonarroti)');
-    expect(['michelangelo L', 'buonarroti', ''].map(typed => nameHolds(row, typed))).toEqual([true, true, true]);
-    expect(nameHolds(place(1, 'Casa Buonarroti', 6, 'Where Michelangelo lived (Casa Buonarroti)'), 'michelangelo')).toBe(false);
+    const row = place(1, 'Casa Buonarroti', 11, 'Michelangelo: lived here (Casa Buonarroti)');
+    expect(['michelangelo L', 'michelangelo: l', 'buonarroti', ''].map(typed => nameHolds(row, typed))).toEqual([true, true, true, true]);
+    expect(nameHolds(place(1, 'Casa Buonarroti', 6, 'Michelangelo: lived here (Casa Buonarroti)'), 'michelangelo')).toBe(false);
   });
 
   it('orders the rows, and leaves rows no kind renames as the answer listed them', () => {
-    const listed = [place(2, 'Where Albert Einstein lived', 11), place(1, 'Woolsthorpe Manor', 11, WOOLSTHORPE)];
+    const listed = [place(2, 'Karl Marx: lived here', 11), place(1, 'Woolsthorpe Manor', 11, WOOLSTHORPE)];
     expect(inNameOrder(listed).map(row => row.id)).toEqual([1, 2]);
-    const own = [place(3, 'Zwinger', 6), place(4, 'Acropolis', 6, 'Where A lived (Acropolis)')];
+    const own = [place(3, 'Zwinger', 6), place(4, 'Acropolis', 6, 'A: lived here (Acropolis)')];
     expect(inNameOrder(own)).toBe(own);
   });
 });

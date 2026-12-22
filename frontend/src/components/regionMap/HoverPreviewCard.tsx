@@ -20,6 +20,7 @@ import { useHoverSelector, type HoverPreview } from '../../hooks/useHoverContext
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
+import { PlaceTitleLine } from '../shared/PlaceTitle';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
 import { HoverMarks } from '../shared/OpeningMarks';
@@ -149,9 +150,7 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
 function OnePlace({ preview: hoverPreview }: { preview: HoverPreview }) {
   return (
     <>
-      <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} noWrap>
-        {hoverPreview.experienceName}
-      </Typography>
+      <PlaceTitleLine name={hoverPreview.experienceName} variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} />
       <PlaceSubtitle subtitle={hoverPreview.subtitle} />
       {hoverPreview.locationName && (
         <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.2 }} noWrap>

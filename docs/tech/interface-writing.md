@@ -351,6 +351,10 @@ and the next begins. So a name inside a sentence the card writes is set in bold.
 meaning of its own, and the sentence still reads the same aloud. The words do not change. The name
 is a React element (`<strong>{name}</strong>`), never spliced into a string, so a name holding
 `<` or `&` renders as text. A name a person wrote, such as a curator's note, stays as written.
+A place shown by its title rather than in a sentence keeps the title's own weight, with one exception:
+in Famous people's places the title starts with the person, and only the person is bold,
+"**Ada Lovelace**: lived here" (`PlaceTitle`, ADR-0289). Inside a sentence that title is bold whole,
+as any name is.
 The near-places card follows it in Jev's reading of a pair, in each place's reading and in the
 sentence that keeps parts of one whole apart (`jevWords`, `judgementWords`, `statementWords` and
 `partsWords` in `MergeProposalsCard.tsx`, through `levelNode` in `JevReading.tsx`).

@@ -25,6 +25,7 @@ import { Fragment, useState, type ReactNode } from 'react';
 import { Box, Button, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import type { ImageCredit } from '../../api/client.generated';
 import { DenseThumbnail } from './DenseThumbnail';
+import { PlaceTitle } from './PlaceTitle';
 import { actionLabel } from './curationLog';
 import { actNote, actRecord, actRows, actWhy, againstTheRule, type Act, type ActRow } from './actRows';
 
@@ -235,7 +236,7 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
                         height={32}
                         reserve
                       />
-                      <Typography variant="body2" sx={{ fontWeight: 500 }}>{entry.place.name}</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 500 }}><PlaceTitle name={entry.place.name} /></Typography>
                     </Box>
                   )}
                 </TableCell>

@@ -36,6 +36,7 @@ import { distanceLabel } from '../../utils/moveDescription';
 import { plural } from '../../utils/plural';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { AnswerChoice, NotSure, saveLabel } from '../shared/ReasonPick';
+import { PlaceTitle } from '../shared/PlaceTitle';
 import { JevReading, levelNode, readingLevel } from './JevReading';
 import { GroupOnMap, GroupPlacesTable } from './MergeGroupPlaces';
 import { SharedItemQuestion } from './SharedItemQuestion';
@@ -172,7 +173,7 @@ function PlaceMenu({ place, partners, sameAs, nameOf, value, busy, onPick, readi
 }) {
   return (
     <Stack direction="row" spacing={1.5} alignItems="flex-start" useFlexGap flexWrap="wrap">
-      <Typography sx={{ fontSize: 14, flex: '0 1 15rem', pt: 1, minWidth: 0 }}>{place.name}</Typography>
+      <Typography sx={{ fontSize: 14, flex: '0 1 15rem', pt: 1, minWidth: 0 }}><PlaceTitle name={place.name} /></Typography>
       <Box sx={{ flex: '1 1 18rem', minWidth: 0 }}>
         <TextField
           select size="small" fullWidth disabled={busy} value={value}

@@ -37,6 +37,7 @@ import { proposedPoint } from './MoveFact';
 import { CheckedWebsite } from './CheckedWebsite';
 import { CuratePlaceButton } from './CuratePlaceButton';
 import { OtherKindsLine } from './OtherKindsLine';
+import { PlaceTitle } from '../shared/PlaceTitle';
 import { useArticleLead } from './useArticleLead';
 import { PictureClassMark } from './PictureClassMark';
 import { SourceId, worldHeritagePartsHref } from './SourceId';
@@ -217,7 +218,7 @@ export function CardHead({ item, kinds = [item] }: {
           frameSx={{ [STACKED]: { width: '100%', height: 160 } }}
         />
         <Box sx={{ minWidth: 0, flex: 1, width: '100%' }}>
-          <Typography component="h2" sx={{ fontSize: 18, fontWeight: 600, lineHeight: 1.3 }}>{item.name}</Typography>
+          <Typography component="h2" sx={{ fontSize: 18, fontWeight: 600, lineHeight: 1.3 }}><PlaceTitle name={item.name} /></Typography>
           {description && (
             // What the place is, in one line, whole on hover (#1780): a UNESCO paragraph
             // must not push the card's table down.

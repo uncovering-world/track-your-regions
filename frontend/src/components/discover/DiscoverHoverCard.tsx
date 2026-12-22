@@ -13,6 +13,7 @@ import { Box, Typography, alpha } from '@mui/material';
 import { useHoverSelector } from '../../hooks/useHoverContext';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
+import { PlaceTitleLine } from '../shared/PlaceTitle';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
 import { HoverMarks } from '../shared/OpeningMarks';
@@ -76,9 +77,7 @@ export function DiscoverHoverCard() {
           <GroundPlacesList places={hoverPreview.placesHere} />
         ) : (
           <>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} noWrap>
-              {hoverPreview.experienceName}
-            </Typography>
+            <PlaceTitleLine name={hoverPreview.experienceName} variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} />
             <PlaceSubtitle subtitle={hoverPreview.subtitle} />
             <HoverMarks marks={hoverPreview.marks} />
             {Boolean(hoverPreview.kindName || hoverPreview.treasureCount || hoverPreview.findsCount) && (

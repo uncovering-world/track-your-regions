@@ -17,6 +17,7 @@ import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import type { MapPin } from '../shared/PointPreviewPins';
+import { PlaceTitle } from '../shared/PlaceTitle';
 import { CuratePlaceButton } from './CuratePlaceButton';
 import { ReadFold, type ReadRow } from './ReadFold';
 import { worldHeritagePartsHref } from './SourceId';
@@ -77,7 +78,7 @@ function rowOf(place: GroupPlace): ReadRow {
     label: <DenseThumbnail imageUrl={place.imageUrl} title={place.name} credit={place.imageCredit} width={56} height={42} reserve />,
     cells: [
       <Box key="name" sx={{ minWidth: 140 }}>
-        <Typography component="span" sx={{ fontSize: 14, fontWeight: 500 }}>{place.name}</Typography>{' '}
+        <Typography component="span" sx={{ fontSize: 14, fontWeight: 500 }}><PlaceTitle name={place.name} /></Typography>{' '}
         <CuratePlaceButton placeId={place.id} name={place.name} />
       </Box>,
       <WhatItIsCell key="what" place={place} />,

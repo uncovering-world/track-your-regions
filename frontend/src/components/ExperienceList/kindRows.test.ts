@@ -30,19 +30,19 @@ describe('a place in the group of every kind it is offered in', () => {
 
   it("lists a kind's group by the names the kind calls its places (ADR-0281)", () => {
     const famous = { kind_id: 11, kind_name: "Famous people's places", kind_priority: 11, type: 'birthplace', source_id: 14 };
-    const einstein = { id: 1, name: 'Where Albert Einstein lived', ...famous, kinds: [famous] } as unknown as Experience;
+    const marx = { id: 1, name: 'Karl Marx: lived here', ...famous, kinds: [famous] } as unknown as Experience;
     const manor = {
       id: 2, name: 'Woolsthorpe Manor', kind_id: 6, kind_name: 'Monuments & memorials', kind_priority: 6, type: null,
       kinds: [
         { kind_id: 6, kind_name: 'Monuments & memorials', kind_priority: 6, type: null, source_id: 6 },
-        { ...famous, place_name: 'Birthplace of Isaac Newton (Woolsthorpe Manor)' },
+        { ...famous, place_name: 'Isaac Newton: born here (Woolsthorpe Manor)' },
       ],
     } as unknown as Experience;
 
-    const [monuments, places] = groupByEveryKind([einstein, manor]);
+    const [monuments, places] = groupByEveryKind([marx, manor]);
     expect(monuments.experiences.map(row => nameInKind(row))).toEqual(['Woolsthorpe Manor']);
     expect(places.experiences.map(row => nameInKind(row))).toEqual([
-      'Birthplace of Isaac Newton (Woolsthorpe Manor)', 'Where Albert Einstein lived',
+      'Isaac Newton: born here (Woolsthorpe Manor)', 'Karl Marx: lived here',
     ]);
   });
 

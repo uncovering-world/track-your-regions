@@ -7,6 +7,7 @@
 
 import type { ReactNode, Ref } from 'react';
 import { Box, ListItemButton, Typography } from '@mui/material';
+import { PlaceTitleLine } from '../../shared/PlaceTitle';
 
 export function QueueLine({
   title, aside, detail, color, selected, onClick, lineRef, disabled = false,
@@ -38,9 +39,7 @@ export function QueueLine({
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
-        <Typography variant="body2" noWrap sx={{ fontWeight: 600, flexGrow: 1, minWidth: 0 }}>
-          {title}
-        </Typography>
+        <PlaceTitleLine name={title} variant="body2" sx={{ fontWeight: 600, flexGrow: 1, minWidth: 0 }} />
         {aside && (
           <Typography variant="caption" color="text.secondary" sx={{ flexShrink: 0 }}>
             {aside}

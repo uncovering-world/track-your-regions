@@ -41,6 +41,7 @@ import type { LocationRowData } from './LocationRow';
 import type { VisitedStatus } from '@tyr/shared/visits';
 import type { WholeProgress } from '@tyr/shared/visits';
 import { castGroupCount, placesCount, wholeCountLabel, type VisitCount } from '../shared/visitWords';
+import { PlaceTitle } from '../shared/PlaceTitle';
 import { LazyVisitDateLine } from '../shared/lazyVisitTrips';
 import { WholeVisitAsk } from '../shared/WholeVisitAsk';
 import type { Reasoned } from '../shared/reasonList';
@@ -451,7 +452,7 @@ function ExperienceListItemComponent({
                 data-visited={isVisited}
                 data-closed={Boolean(experience.closure)}
               >
-                {shownName}
+                <PlaceTitle name={shownName} />
               </TitleText>
               {mark && <NoLongerChip mark={mark} kindId={experience.kind_id} kindName={experience.kind_name} />}
               <OpeningMarks closure={experience.closure} season={experience.season} ruin={experience.ruin} secular={experience.secular} />
