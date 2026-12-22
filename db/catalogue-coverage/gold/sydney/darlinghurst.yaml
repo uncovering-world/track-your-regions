@@ -20,8 +20,8 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/darlinghurst"
 unmodelled:
   - fact: "Governor Darling made seventeen grants of land to merchants, public servants and private citizens at Darlinghurst between 1828 and 1831"
-    class: founding
-    missing: "when a suburb was first granted: a quarter states no stood"
+    class: history
+    missing: "a land grant or a first house, which is no founding"
 notes: |
   The inner suburb immediately east of the city centre and Hyde Park, of terraces, small theatres, bars and cafés,
   with Oxford Street and Taylor Square. Oxford Street is the heart of the city's gay and lesbian night life, and the

@@ -9,9 +9,15 @@ statements:
   address: "135 George Street, Parramatta NSW 2150"
   placed_in: Australia > New South Wales > Sydney
   within: {value: parramatta, source: "https://albionhotel.com.au/", note: "on the edge of its centre"}
-  construction: {from: "1924", until: "", source: "https://albionhotel.com.au/about-us", note: "a new hotel in the place of the first"}
-  use: {value: "pub, beer garden and nightclub", from: "1924", source: "https://albionhotel.com.au/about-us"}
-  stood: {from: "1924", source: "https://albionhotel.com.au/about-us"}
+  construction:
+    - {from: "1924", until: "", source: "https://albionhotel.com.au/about-us", note: "a new hotel in the place of the first"}
+    - {until: "1882", source: "https://albionhotel.com.au/about-us", note: "the first hotel"}
+  use:
+    - {value: "pub, beer garden and nightclub", from: "1924", source: "https://albionhotel.com.au/about-us"}
+    - {value: pub, from: "1882", until: "1924", source: "https://albionhotel.com.au/about-us"}
+  stood:
+    - {from: "1924", source: "https://albionhotel.com.au/about-us"}
+    - {from: "1882", until: "1924", reason: demolished, source: "https://albionhotel.com.au/about-us", note: "the first hotel, pulled down for the present one"}
   access: {value: open, source: "https://albionhotel.com.au/", note: "the nightclub on Friday and Saturday, free before 21:00 and then $20 and $25; shut on 25 December, by its page of questions; no page read gives the other hours"}
   visible: something
   website: https://albionhotel.com.au/
@@ -26,10 +32,6 @@ sources:
   - "https://albionhotel.com.au/about-us"
   - "https://albionhotel.com.au/albion-FAQs"
   - "https://www.openstreetmap.org/way/561959838"
-unmodelled:
-  - fact: "The Albion Hotel of Parramatta was built on the corner of George and Harris Streets in 1882 and pulled down in 1924 for the present hotel"
-    class: founding
-    missing: "a place's founding before what stands today"
 notes: |
   Parramatta's old corner pub, with a sunny beer garden by day and a nightclub at the end of the week. It takes dogs,
   and has trivia on Tuesdays. The Solomon family bought it in 1986; it is one of the Solotel pubs.

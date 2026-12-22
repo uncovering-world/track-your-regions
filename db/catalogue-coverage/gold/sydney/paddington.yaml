@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: -33.88477, lon: 151.22621}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1839-10", source: "https://en.wikipedia.org/wiki/Paddington,_New_South_Wales", note: "the Paddington Estate, subdivided by James Underwood and named after the London borough"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Paddington,_New_South_Wales"
@@ -18,9 +19,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Paddington,_New_South_Wales"
   - "https://www.sydney.com/destinations/sydney/inner-sydney/paddington"
 unmodelled:
-  - fact: "James Underwood subdivided 50 acres in October 1839 as the Paddington Estate, after the London borough"
-    class: founding
-    missing: "when a suburb was laid out and named: a quarter states no stood"
   - fact: "Four hundred acres of terraces in Paddington were rezoned in 1968 as the first conservation area in Australia"
     class: designation
     missing: "a planning designation of a quarter as a conservation area and its year"

@@ -25,6 +25,8 @@ statements:
   picture: "260214 Kyoto National Museum Kyoto Japan04bs4.jpg"
   outline: {osm: way/31843043}
   address: 527 Chaya-chō, Higashiyama-ku, Kyoto
+  founded: {from: "1889-05", source: "https://ja.wikipedia.org/wiki/京都国立博物館", note: "as the Imperial Museum of Kyoto"}
+  use: {value: museum, from: "1897-05", source: "https://ja.wikipedia.org/wiki/京都国立博物館", note: "the opening"}
   stood: {from: "1895-10", source: https://ja.wikipedia.org/wiki/京都国立博物館}
 kinds:
   art-museums: {}
@@ -33,9 +35,6 @@ sources:
   - https://ja.wikipedia.org/wiki/京都国立博物館
   - https://www.kyohaku.go.jp/eng/about/facilities/
 unmodelled:
-  - fact: "The Imperial Museum of Kyoto was established as an institution in May 1889; its main hall was built in 1892-1895 and the museum opened in May 1897"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
   - fact: "The Meiji Kotokan of the Kyoto National Museum has been closed since 2015 before its seismic works, while the museum's other galleries are open"
     class: part-state
     missing: "a closure of a part of a place: closure and access speak of the whole"

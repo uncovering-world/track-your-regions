@@ -26,7 +26,7 @@ sources:
   - "https://www.cairo360.com/article/city-life/ramadan-nights-in-egypt-simple-joys-after-iftar/"
 unmodelled:
   - fact: "The city took most of El Fishawy's rooms in 1986; the café had been four times as large"
-    class: part-state
+    class: history
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The old café of the Khan, in a lane off the Hussein square, hung with mirrors; Naguib Mahfouz wrote here. The

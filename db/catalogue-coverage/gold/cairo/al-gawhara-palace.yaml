@@ -36,8 +36,8 @@ sources:
   - "https://enterpriseam.com/egypt/weekend/the-road-less-traveled/"
 unmodelled:
   - fact: "Al-Gawhara Palace had been closed for many years by 2017, and no page gives the year it closed"
-    class: bounded-date
-    missing: "a closure known only to have begun before a year: closure holds a start and an end, not bounds on them"
+    class: history
+    missing: "a closing of unknown date; the closure is stated without a start"
   - fact: "Al-Gawhara Palace was built by Greek, Turkish, Bulgarian and Albanian craftsmen, none of them named"
     class: many-hands
     missing: "makers known only as a group: maker holds a name"

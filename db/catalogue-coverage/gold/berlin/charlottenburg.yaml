@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 52.51667, lon: 13.3}
   placed_in: Germany > Berlin
+  founded: {from: "1705-04-05", source: "https://de.wikipedia.org/wiki/Berlin-Charlottenburg", note: "as a town"}
   access: {value: open, source: judgement, note: "streets, open at any time"}
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Charlottenburg
@@ -19,9 +20,9 @@ sources:
   - "https://en.wikipedia.org/wiki/Charlottenburg"
   - "https://de.wikipedia.org/wiki/Berlin-Charlottenburg"
 unmodelled:
-  - fact: "Charlottenburg was founded as a town on 5 April 1705, joined Berlin in 1920 and has been a quarter of the borough of Charlottenburg-Wilmersdorf since 2001, within smaller borders since 2004"
-    class: founding
-    missing: "a quarter's founding or its joining to the city, which is no time of standing"
+  - fact: "Charlottenburg joined Berlin in 1920 and has been a quarter of the borough of Charlottenburg-Wilmersdorf since 2001, within smaller borders since 2004"
+    class: history
+    missing: "a quarter's first mention, its rank and the city it belonged to: a founding is one date"
 notes: |
   The well-to-do west, a city of its own for two hundred years, named after Queen Sophie Charlotte, for whom the palace was built. In the south is the
   shopping quarter round Breitscheidplatz, the Kurfürstendamm and the zoo's gate, the centre of West Berlin until 1990.

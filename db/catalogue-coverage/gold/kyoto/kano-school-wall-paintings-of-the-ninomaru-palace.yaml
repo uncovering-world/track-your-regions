@@ -20,10 +20,10 @@ sources:
   - https://www.japan-guide.com/e/e3918.html
 unmodelled:
   - fact: "The Ninomaru Palace's wall paintings were painted for the palace's rebuilding of 1624-1626"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The Shiroshoin's paintings are given to Kanō Kōi by the castle's plan, against other scholars' attributions, and in 2019 the castle's research gave the Ōhiroma's pine and hawks to Kanō Sanraku rather than Tan'yū"
-    class: uncertain
+    class: attributed-maker
     missing: "a value held as attributed or probable, apart from one known for certain"
 notes: |
   The 1,016 panels (954 and 62 appended) of gold-ground and ink paintings on the sliding doors, walls and alcoves

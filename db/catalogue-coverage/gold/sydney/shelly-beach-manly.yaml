@@ -26,7 +26,7 @@ unmodelled:
     class: designation
     missing: "a protected water over a beach and since when"
   - fact: "The walkway from Manly Beach to Shelly Beach was wrecked by the storm of 4 and 5 June 2016 and was barred until August 2016"
-    class: part-state
+    class: history
     missing: "the closure of one part of a place while the rest stands open"
 notes: |
   A beach of about 100 metres that faces west, one of a handful on Australia's east coast that do, and is sheltered from the

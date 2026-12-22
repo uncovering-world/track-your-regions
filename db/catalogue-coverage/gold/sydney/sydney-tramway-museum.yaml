@@ -13,6 +13,7 @@ statements:
   use:
     - {value: tram museum with a working line, from: "1988-03-19", source: "https://en.wikipedia.org/wiki/Sydney_Tramway_Museum"}
   stood: {from: "1988", source: "https://en.wikipedia.org/wiki/Sydney_Tramway_Museum"}
+  founded: {from: "1950", source: "https://www.sydneytramwaymuseum.com.au/about/", note: "with one tram saved by four enthusiasts"}
   access: {value: open, source: "https://www.sydneytramwaymuseum.com.au/visit-us/", note: "a ticket with rides, $25; Wednesday 10:00-15:00, Sunday 10:00-17:00, with more days in school holidays (page of 2026)"}
   visible: something
   website: https://www.sydneytramwaymuseum.com.au/
@@ -28,9 +29,9 @@ sources:
   - "https://www.wikidata.org/wiki/Q1109301"
   - "https://www.openstreetmap.org/way/62151542"
 unmodelled:
-  - fact: "The Sydney Tramway Museum began in 1950 with one tram saved by four enthusiasts and opened in March 1965 on a first site at the edge of the Royal National Park"
-    class: founding
-    missing: "an institution's founding and its earlier site, apart from the one it is on"
+  - fact: "The museum opened in March 1965 on a first site at the edge of the Royal National Park"
+    class: history
+    missing: "an institution's earlier house at another address"
   - fact: "The Sydney Tramway Museum set up again the waiting shed that stood in Railway Square from 1907 to 1973 and the sandstone front of the YMCA building of the 1880s"
     class: reused-part
     missing: "parts of a place made elsewhere before it and moved in: they have no time or origin of their own"

@@ -26,8 +26,8 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park/learn-more"
 unmodelled:
   - fact: "The Fairfax lookouts of 2023 took the place of older ones, given up after the cliff proved unstable, with a rockfall in 2016, and a fire in 2020 that damaged the fences"
-    class: founding
-    missing: "an older work on the same ground"
+    class: history
+    missing: "older lookouts before the present ones: no page read dates their making or their end"
 notes: |
   Two lookouts on one loop at the tip of North Head: Burragula, "sunset", towards South Head and the city, and
   Yiningma, "cliff edge", north along the cliffs. Their stone seats are shaped like a bara, a fish hook. Whales are

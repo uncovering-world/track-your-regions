@@ -9,12 +9,21 @@ statements:
   location: {lat: 52.51278, lon: 13.30833}
   placed_in: Germany > Berlin
   within: {value: charlottenburg, source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin"}
-  stood: {from: "1961-09-24", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "today's house; the stage behind it is what the war left of the older one"}
+  stood:
+    - {from: "1961-09-24", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "today's house; the stage behind it is what the war left of the older one"}
+    - {from: "1912-11-07", until: "1943-11-23", reason: destroyed, source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "the Deutsches Opernhaus, burnt out in an air raid; pulled down after the war"}
   construction:
     - {from: "2012", until: "2012", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "the joiners' workshop made into a second stage, the Tischlerei"}
     - {from: "1957", until: "1961-09-24", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin"}
-  maker: {value: Fritz Bornemann, role: architect, source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "won the competition of 1953"}
-  use: {value: opera house, from: "1961-09-24", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin"}
+    - {from: "1935", until: "1935", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "the first house altered"}
+    - {from: "1911", until: "1912-11-07", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "the first house, for the town of Charlottenburg, to its opening"}
+  maker:
+    - {value: Fritz Bornemann, role: architect, source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "won the competition of 1953"}
+    - {value: Heinrich Seeling, role: architect, source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "the house of 1912"}
+    - {value: Paul Baumgarten, role: architect, source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "the alteration of 1935"}
+  use:
+    - {value: opera house, from: "1961-09-24", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin"}
+    - {value: opera house, from: "1912-11-07", until: "1943-11-23", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin"}
   access: {value: open, source: "https://deutscheoperberlin.de/en_EN/home", note: "for performances by ticket. Read in December 2026"}
   visible: something
   address: "Bismarckstraße 35, 10627 Berlin"
@@ -29,9 +38,6 @@ sources:
   - "https://deutscheoperberlin.de/en_EN/home"
   - "https://deutscheoperberlin.de/en_EN/service"
 unmodelled:
-  - fact: "The Deutsches Opernhaus, which the town of Charlottenburg had Heinrich Seeling build in 1911 and 1912, stood on the ground of the Deutsche Oper; it opened on 7 November 1912, was altered by Paul Baumgarten in 1935, burnt out on 23 November 1943 and was pulled down after the war"
-    class: founding
-    missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
   - fact: "The stage of the Deutsche Oper and its side buildings with workshops and stores were only partly destroyed in the war, and Bornemann had to build his house on to them"
     class: reused-part
     missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"

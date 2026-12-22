@@ -11,7 +11,7 @@ statements:
   part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the sixth component in the article's list"}
   construction:
     - {until: "0760~", source: https://ja.wikipedia.org/wiki/唐招提寺, note: "the lecture hall, a National Treasure: the East Assembly Hall of the Heijō Palace, moved and altered about Tenpyō-hōji 4 (760) (unmodelled)"}
-    - {until: "07XX", source: https://ja.wikipedia.org/wiki/唐招提寺, note: "the Kondō, a National Treasure: built at the end of the 8th century, after 781, the year its cypress timber was felled (unmodelled); dismantled and repaired from 2000 and rededicated on 1-3 November 2009"}
+    - {until: "07XX", source: https://ja.wikipedia.org/wiki/唐招提寺, note: "the Kondō, a National Treasure: built at the end of the 8th century, after 781, the year its cypress timber was felled; dismantled and repaired from 2000 and rededicated on 1-3 November 2009"}
     - {until: "1240", source: https://ja.wikipedia.org/wiki/唐招提寺, note: "the drum tower (Korō, the relic hall), a National Treasure, built in Ninji 1 (1240)"}
     - {until: "1283", source: https://ja.wikipedia.org/wiki/唐招提寺, note: "the worship hall (Raidō), the old monks' quarters rebuilt as it in Kōan 6 (1283)"}
     - {until: "1960", source: https://ja.wikipedia.org/wiki/唐招提寺, note: "the Nandaimon, rebuilt in the style of the Tenpyō era in 1960"}
@@ -35,9 +35,6 @@ unmodelled:
   - fact: "Tōshōdai-ji's Miei-dō is the Shinden of Kōfuku-ji's Ichijō-in, built in 1649 and moved here in 1964, and its founder's hall a hall built in the Genroku era for the Tokugawa shōguns' tablets and moved here in 1881"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
-  - fact: "Tōshōdai-ji's Kondō was built at the end of the 8th century, after 781, the year its timber was felled; no year of its completion is known"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Ritsu school, founded by the Chinese monk Ganjin. Its Kondō, built after 781 by the felling
   date of its timber, is the only temple main hall of the 8th century to survive; it was dismantled and repaired from

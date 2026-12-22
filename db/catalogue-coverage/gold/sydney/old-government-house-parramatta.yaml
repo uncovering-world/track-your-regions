@@ -44,11 +44,11 @@ unmodelled:
     class: designation
     missing: "a state's and a nation's own listing, besides the World Heritage one that listed holds"
   - fact: "The central portico of Old Government House is attributed to Francis Greenway"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker of a part held as probable, apart from one known for certain"
   - fact: "Arthur Phillip's cottage at Parramatta stood on the site of Old Government House until Governor Hunter had its remains cleared in 1799"
-    class: founding
-    missing: "what stood on a house's ground before it: stood and construction speak of the house"
+    class: history
+    missing: "an earlier cottage of another governor on the same site"
 notes: |
   The oldest public building left on the Australian mainland, a Georgian house where the first ten governors stayed, furnished as in the 1820s. It is one of the eleven
   Australian Convict Sites. The World Heritage part is the house with its domain, which is most of Parramatta Park; the file is of the house, and the park is a later block's.

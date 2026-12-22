@@ -24,10 +24,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Pyramid_of_Neferefre"
   - "https://en.wikivoyage.org/wiki/Abusir"
   - "https://ar.wikipedia.org/wiki/هرم_نفر_ف_رع"
-unmodelled:
-  - fact: "The unfinished Pyramid of Neferefre was built in his short reign in the 25th century BC, and no page read dates it closer"
-    class: bounded-date
-    missing: "a building known only to fall within a century: construction would read the century as the years of building"
 notes: |
   The unfinished pyramid of Neferefre, or Raneferef, of the Fifth Dynasty (the 2645 BC of the Arabic infobox does not
   fit that dynasty): a single step about 7 m high on a base of 65 m, turned into a square mastaba when the king died

@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Chūgū-ji
   picture: "Chuguji Hondo 2008.jpg"
   address: 1-1-2 Hōryūji Kita, Ikaruga, Ikoma District, Nara
+  founded: {from: "06XX", source: "https://ja.wikipedia.org/wiki/中宮寺", note: "in the first half of the century, by what was dug up at its first site; by tradition by Prince Shōtoku for his mother, and in 607 by one account"}
   stood: {from: "159X", source: https://ja.wikipedia.org/wiki/中宮寺, note: "after it burned in the Sengoku period it took refuge in a sub-temple of Hōryū-ji on this ground and stayed; the move is estimated at about the end of the 16th century (16世紀末頃と推定), when it became a monzeki temple"}
   outline: {osm: way/43549785}
 kinds:
@@ -24,12 +25,9 @@ sources:
   - https://en.wikipedia.org/wiki/Chūgū-ji
   - https://ja.wikipedia.org/wiki/中宮寺
 unmodelled:
-  - fact: "Chūgū-ji was founded as a nunnery in the first half of the 7th century, by tradition by Prince Shōtoku for his mother, about 500 m east of its present ground, where its first golden hall and pagoda were excavated from 1963 (the Chūgū-ji ruins, a Historic Site)"
-    class: founding
-    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
-  - fact: "Chūgū-ji moved to its present ground at about the end of the 16th century, in a year no page gives"
-    class: bounded-date
-    missing: "a date known only by its bounds: the start is written as the decade the estimate points to"
+  - fact: "Chūgū-ji stood at first about 500 m east of its present ground, where its first golden hall and pagoda were excavated from 1963 (the Chūgū-ji ruins, a Historic Site)"
+    class: history
+    missing: "an institution's earlier home at another address"
 notes: |
   A nunnery of the Shōtoku school beside the East Precinct (Tōin) of Hōryū-ji, which it has been at one with
   since its founding. It holds the seated bodhisattva in meditation (by tradition Nyoirin Kannon), its main image

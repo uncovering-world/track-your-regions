@@ -19,7 +19,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Nigatsu-d%C5%8D
   picture: "Nigatsu-dō at Todaiji 1.jpg"
   stood:
-    - {from: "0772", until: "1667", reason: destroyed, source: https://ja.wikipedia.org/wiki/東大寺二月堂, note: "from the later bound of the first hall's completion, which the English page estimates between 756 and 772; burned in an accidental fire during the Shuni-e on the 13th day of the 2nd month of Kanbun 7 (1667), a day of the old calendar, so only the year is written"}
+    - {from: "0764~", until: "1667", reason: destroyed, source: https://ja.wikipedia.org/wiki/東大寺二月堂, note: "about the middle of the years the English page estimates the first hall's completion in, 756-772; burned in an accidental fire during the Shuni-e on the 13th day of the 2nd month of Kanbun 7 (1667), a day of the old calendar, so only the year is written"}
     - {from: "1669", source: https://ja.wikipedia.org/wiki/東大寺二月堂}
   outline: {osm: way/354993353}
 kinds:
@@ -28,10 +28,6 @@ sources:
   - https://ja.wikipedia.org/wiki/東大寺二月堂
   - https://en.wikipedia.org/wiki/Nigatsu-d%C5%8D
   - https://www.japan-guide.com/e/e4100.html
-unmodelled:
-  - fact: "The first Nigatsu-dō is estimated to have been completed somewhere between 756 and 772"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The hall of Tōdai-ji where the Shuni-e (Omizutori) is held each year, now from 1 to 14 March; its veranda looks
   out over Nara across 180 degrees. Its principal images, a large and a small eleven-faced Kannon, are absolutely

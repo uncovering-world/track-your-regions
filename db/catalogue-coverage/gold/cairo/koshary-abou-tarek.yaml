@@ -13,6 +13,7 @@ statements:
   access: {value: open, source: "https://www.localguidetoegypt.com/post/10-best-restaurants-in-downtown-cairo-egypt", note: "by that page of January 2026"}
   visible: something
   address: {value: "Champollion Street", source: "https://egyptianstreets.com/2022/08/31/how-a-cart-in-downtown-cairo-became-the-ultimate-egyptian-koshari-spot/"}
+  founded: {from: "1963", source: "https://egyptianstreets.com/2022/08/31/how-a-cart-in-downtown-cairo-became-the-ultimate-egyptian-koshari-spot/", note: "as a koshari cart in Champollion Street, before the shop"}
   stood: true
   picture: "Flickr - Gaspa - Cairo, Abou Tarek restourant.jpg"
   outline: {osm: way/767418990}
@@ -24,10 +25,6 @@ sources:
   - "https://www.cairo360.com/article/restaurants/rags-to-riches-8-egyptian-restaurants-that-started-life-as-street-carts/"
   - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
   - "https://www.localguidetoegypt.com/post/10-best-restaurants-in-downtown-cairo-egypt"
-unmodelled:
-  - fact: "Abou Tarek began in 1963 as a koshari cart in Champollion Street, before the shop"
-    class: founding
-    missing: "a business's founding before it had a building, apart from the use of the building it is in"
 notes: |
   The most famous koshari house of Cairo: several floors, one dish, of rice, lentils, chickpeas and pasta with tomato
   and fried onion. Youssef Zaky, "Tarek's father", sold it from a cart that still stands before the door; Daily News

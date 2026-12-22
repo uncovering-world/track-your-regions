@@ -21,19 +21,12 @@ statements:
   outline: {osm: way/123530471}
   use: {value: fish market, until: "1885", source: https://it.wikipedia.org/wiki/Portico_di_Ottavia, note: "the market held in the propylaeum since the Middle Ages moved to Piazza San Teodoro in 1885"}
   visible: something
-  stood: {from: "-0131", source: "https://it.wikipedia.org/wiki/Portico_di_Ottavia"}
+  stood: {from: "-0138~", source: "https://it.wikipedia.org/wiki/Portico_di_Ottavia", note: "the Portico of Metellus: about the middle of the years between his triumph of 146 BC and the dedication of its temple by 131 BC"}
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Porticus_Octaviae
   - https://it.wikipedia.org/wiki/Portico_di_Ottavia
-unmodelled:
-  - fact: "The Portico of Metellus is dated only by bounds: after Metellus' triumph of 146 BC, with its temple dedicated by 131 BC"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
-  - fact: "The arch of the Portico of Octavia is dated only from the earthquake of 442, a bound on its start"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The colonnaded enclosure near the Circus Flaminius that held the temples of Juno Regina and Jupiter Stator and a
   library: Augustus rebuilt Metellus' portico of the 2nd century BC and dedicated it to his sister Octavia (the

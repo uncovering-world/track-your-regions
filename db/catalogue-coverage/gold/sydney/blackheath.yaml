@@ -20,8 +20,8 @@ sources:
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/blackheath"
 unmodelled:
   - fact: "Governor Macquarie named Blackheath in 1815, and its first building, the Scotch Thistle Inn, was put up in 1831; it grew into a town after the railway came in 1869"
-    class: founding
-    missing: "the naming and first building of a town: a town states no stood"
+    class: history
+    missing: "a naming, a first house and a slow growth, none of which is a founding"
 notes: |
   The town near the top of the Blue Mountains, at about 1,065 m and 11 km from Katoomba, from which one walks to
   Govetts Leap, Evans Lookout and the Grand Canyon track over the Grose Valley. It has cafés, antique shops in an old

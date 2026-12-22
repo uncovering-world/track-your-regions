@@ -13,7 +13,7 @@ statements:
     - {until: "1194", source: https://ja.wikipedia.org/wiki/石山寺, note: "the Tahōtō, dated by an ink inscription to Kenkyū 5 (1194), the oldest dated tahōtō in Japan"}
     - {until: "15XX", source: https://ja.wikipedia.org/wiki/石山寺, note: "the log-built sutra house, dated by its design to the late 16th century"}
     - {until: "1602", source: https://ja.wikipedia.org/wiki/石山寺, note: "the main hall's middle bay and worship hall (raidō), remade with Yodo-dono's gift in Keichō 7 (1602) into the present hall; the Rennyo-dō and the shrine of the Thirty-eight Gongen were rebuilt by her the same year"}
-    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/石山寺, note: "the great east gate (Tōdaimon), of 1190 by the temple's tradition, so largely remade by Yodo-dono that it is nearly new, held to be in the Keichō era (1596-1615), the bounds the page gives (unmodelled)"}
+    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/石山寺, note: "the great east gate (Tōdaimon), of 1190 by the temple's tradition, so largely remade by Yodo-dono that it is nearly new, held to be in the Keichō era (1596-1615), the bounds the page gives"}
     - {until: "1687", source: https://ja.wikipedia.org/wiki/石山寺, note: "the Tsukimi-tei, the moon-viewing pavilion, rebuilt in Jōkyō 4 (1687)"}
     - {until: "1773", source: https://ja.wikipedia.org/wiki/石山寺, note: "the Bishamon-dō, built in An'ei 2 (1773) by its ridge tag, given by Fujiwara Masakatsu of Wakayama"}
     - {until: "1990", source: https://ja.wikipedia.org/wiki/石山寺, note: "the Shingyō-dō, built in 1990"}
@@ -29,10 +29,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Ishiyama-dera
   - https://ja.wikipedia.org/wiki/石山寺
-unmodelled:
-  - fact: "Ishiyama-dera's great east gate is dated only to the Keichō era (1596-1615), when Yodo-dono had it all but newly built"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A Tō-ji Shingon temple on the Seta River at the south end of Lake Biwa, built on outcrops of wollastonite (a
   Natural Monument), the 13th temple of the Saigoku pilgrimage. Its main hall, rebuilt in 1096 after a fire of

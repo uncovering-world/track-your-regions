@@ -10,6 +10,8 @@ statements:
   within:
     - {value: watsons-bay, source: "https://en.wikipedia.org/wiki/The_Gap_(Sydney)"}
     - {value: sydney-harbour-national-park, source: "https://en.wikipedia.org/wiki/The_Gap_(Sydney)", note: "since 1982; Gap Park beside it is the council's"}
+  construction: {from: "1871", until: "1877", source: "https://en.wikipedia.org/wiki/The_Gap_(Sydney)", note: "the barracks of the garrison"}
+  use: {value: garrison, from: "1871", until: "", source: "https://en.wikipedia.org/wiki/The_Gap_(Sydney)", note: "parts of the headland were opened to the public in 1990"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/south-head", note: "a clifftop lookout with a fence; the council calls its new path along the old tramway in Gap Park accessible"}
   visible: something
   website: "https://www.woollahra.nsw.gov.au/Environment/sustainable-transport/Walks-in-Woollahra/Gap-Park-Historic-Tramway-Trail"
@@ -23,10 +25,6 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/south-head"
   - "https://www.woollahra.nsw.gov.au/Environment/sustainable-transport/Walks-in-Woollahra/Gap-Park-Historic-Tramway-Trail"
   - "https://www.wikidata.org/wiki/Q17004967"
-unmodelled:
-  - fact: "The headland round The Gap became a garrison in 1871, with barracks finished by 1877, and parts of it were opened to the public in 1990"
-    class: field-scope
-    missing: "a garrison and its barracks on a natural cliff, which states no construction or use of its own"
 notes: |
   An ocean cliff of yellow sandstone at Watsons Bay, behind the harbour beaches. The Birrabirragal lived here. A
   signal station on the ridge above looked out for ships from 1790. On the night of 20 August 1857 the Dunbar, from

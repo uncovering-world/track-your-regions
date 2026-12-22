@@ -10,7 +10,7 @@ statements:
   placed_in: Egypt > Giza Governorate
   part_of: {value: memphis, role: feature, source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "its remains and precinct are shown as the open-air museum by the colossus"}
   construction: {from: "-1279", until: "-1213", source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "the pillared hall and pylon whose remains are seen, added under Ramesses II to an older temple; the years are the bounds of his reign. The French article credits him with the hall"}
-  stood: {from: "-1213", source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "what is seen of it; the temple itself is older, and no page read dates its beginning"}
+  stood: {from: "-12XX", source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "what is seen of it, built in Ramesses II's reign, 1279-1213 BC; the temple itself is older, and no page read dates its beginning"}
   ruined: {source: "https://fr.wikipedia.org/wiki/Temple_de_Ptah_(Memphis)", note: "only remains of its pillared hall and pylon are still visible; the rest is probably buried under the village"}
   access: {value: open, source: "https://www.egypttoday.com/Article/4/105789/Egypt%E2%80%99s-ancient-Mit-Rahina-Memphis-city-developed-during-tenure-of", note: "paths for visiting the temples' area were laid out by 2017; no page of 2025 or 2026 read says how the ruins outside the museum are entered"}
   visible: something
@@ -24,10 +24,6 @@ sources:
   - "https://fr.wikipedia.org/wiki/Temple_de_Ptah_(Memphis)"
   - "https://www.egypttoday.com/Article/4/105789/Egypt%E2%80%99s-ancient-Mit-Rahina-Memphis-city-developed-during-tenure-of"
   - "https://ar.wikipedia.org/wiki/معبد_بتاح"
-unmodelled:
-  - fact: "The pillared hall of the Temple of Ptah at Memphis was built under Ramesses II, 1279-1213 BC, and the temple before it began at a date no page gives"
-    class: bounded-date
-    missing: "a phase known only by a reign and a beginning that is not known: construction would read the reign's bounds as the years of building"
 notes: |
   The great temple of Memphis, Hut-ka-Ptah, the largest and most important of the city, from whose name the word
   Egypt is thought to come. It occupied a large walled precinct whose east side ran more than 600 m, so it is an

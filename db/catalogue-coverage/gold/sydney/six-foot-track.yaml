@@ -10,7 +10,10 @@ statements:
   placed_in:
     - {value: Australia > New South Wales > Blue Mountains, source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "from Katoomba through the Megalong Valley"}
     - {value: Australia > New South Wales > Central Tablelands, source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "the western end, at the Jenolan Caves"}
-  construction: {from: "1884", until: "188X", source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "marked out in 1884 as a horse track and made six feet wide; first recorded journey in 1887"}
+  construction:
+    - {from: "1991", until: "1992", source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "Bowtells Swing Bridge over the Coxs River, to its opening"}
+    - {from: "1884", until: "188X", source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "marked out in 1884 as a horse track and made six feet wide; first recorded journey in 1887"}
+  maker: {value: Royal Australian Engineers, role: builder, source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "Bowtells Swing Bridge"}
   stood: {from: "188X", source: "https://en.wikipedia.org/wiki/Six_Foot_Track"}
   use:
     - {value: walking track, from: "1984", source: "https://en.wikipedia.org/wiki/Six_Foot_Track", note: "reinstated by the Department of Lands; it had been walked in the early 1920s too"}
@@ -35,9 +38,9 @@ unmodelled:
   - fact: "The last part of the Six Foot Track, from the Binda Bush cabins to the Jenolan Caves, is closed while the Jenolan reserve is shut, until March 2027 by the park's alert"
     class: part-state
     missing: "the closing of one part of a walking track while the rest stays open"
-  - fact: "Bowtells Swing Bridge, which carries the Six Foot Track over the Coxs River, was built by the Royal Australian Engineers in 1991 and opened in 1992; it was closed for safety in March 2023 and a contract to rebuild it was given in 2024"
-    class: field-scope
-    missing: "the building and closing of a bridge on a walking track"
+  - fact: "Bowtells Swing Bridge, which carries the Six Foot Track over the Coxs River, was closed for safety in March 2023, and a contract to rebuild it was given in 2024"
+    class: part-state
+    missing: "the closing of a bridge on a walking track while the track stays open"
 notes: |
   An old horse track from Katoomba to the Jenolan Caves, now a hard walk of three days. It goes down Nellies Glen into
   the Megalong Valley, past the site of the shale miners' Megalong Village, over the Coxs River by a ford or a swing

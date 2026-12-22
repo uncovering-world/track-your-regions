@@ -33,7 +33,7 @@ unmodelled:
     class: belongs-elsewhere
     missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
   - fact: "The Turkish way of making coffee is claimed for the Yemen, for Damascus and for the Ottoman court of the 16th century"
-    class: uncertain
+    class: origin
     missing: "an origin the sources dispute; no field holds where a drink began, nor that it is uncertain"
 notes: |
   Very fine coffee brought to the boil with its sugar in a small pot, the kanakah, and poured with its grounds into

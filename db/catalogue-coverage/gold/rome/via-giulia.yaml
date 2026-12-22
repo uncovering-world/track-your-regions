@@ -23,10 +23,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Via_Giulia
   - https://it.wikipedia.org/wiki/Via_Giulia
-unmodelled:
-  - fact: "Leo X's work on Via Giulia is dated only by his reign, 1513-1521"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A straight Renaissance street of about 1 km along the left bank of the Tiber, from Piazza San Vincenzo
   Pallotti by Ponte Sisto to Piazza dell'Oro, through the rioni Regola and Ponte. Julius II commissioned its

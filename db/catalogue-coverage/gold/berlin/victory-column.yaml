@@ -42,8 +42,8 @@ sources:
   - "https://www.visitberlin.de/en/siegessaule"
 unmodelled:
   - fact: "The Victory Column was built from 1864 for the Königsplatz before the present Reichstag, inaugurated there on 2 September 1873, and stood there until 1938"
-    class: founding
-    missing: "a structure's making and its years at another site before it was set up here"
+    class: history
+    missing: "a monument's earlier place, before it was moved to the present one"
 notes: |
   A column 67 m high in the middle of the Great Star, the roundabout of the Tiergarten, with a gilded Victoria the Berliners call Golden
   Else. It was begun for one war and finished for three. Rows of gilded cannon taken in them are set in its flutes.

@@ -27,6 +27,7 @@ statements:
     - {value: Melocco Bros, role: builder, source: "https://en.wikipedia.org/wiki/State_Library_of_New_South_Wales", note: "1964"}
   use: {value: library, from: "1910", source: "https://en.wikipedia.org/wiki/State_Library_of_New_South_Wales"}
   stood: {from: "1910", source: "https://en.wikipedia.org/wiki/State_Library_of_New_South_Wales"}
+  founded: {from: "1869-09-30", source: "https://en.wikipedia.org/wiki/State_Library_of_New_South_Wales", note: "as the Free Public Library of Sydney"}
   access: {value: open, source: "https://www.sl.nsw.gov.au/visit-us/opening-hours", note: "free; reading rooms and exhibition galleries daily, 9:00-20:00 from Monday to Thursday, to 17:00 on Friday, 10:00-17:00 at weekends (page of December 2026)"}
   visible: something
   website: https://www.sl.nsw.gov.au/
@@ -42,14 +43,14 @@ sources:
   - "https://www.sl.nsw.gov.au/visit-us"
   - "https://www.wikidata.org/wiki/Q6133813"
 unmodelled:
-  - fact: "The State Library of New South Wales goes back to the Australian Subscription Library of 1826 and opened to all on 30 September 1869 as the Free Public Library of Sydney, forty years before its present building"
-    class: founding
-    missing: "an institution's founding and its earlier houses, apart from the building it is in"
+  - fact: "The State Library goes back to the Australian Subscription Library of 1826"
+    class: history
+    missing: "an older library that the present one grew from"
   - fact: "The State Library of New South Wales was put on the New South Wales State Heritage Register on 2 April 1999"
     class: designation
     missing: "a state's listing of a building and its year"
   - fact: "The Macquarie Street building of the State Library of New South Wales was shut from 12 May to 9 December 2025 to be refurbished"
-    class: part-state
+    class: history
     missing: "the closure of one of a library's two buildings"
 notes: |
   Two linked buildings: the sandstone Mitchell Building with its portico, whose vestibule has Tasman's map in a marble mosaic, and

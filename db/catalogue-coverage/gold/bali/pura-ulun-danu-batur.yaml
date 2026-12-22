@@ -11,6 +11,7 @@ statements:
   part_of: {value: cultural-landscape-of-bali-province, role: component, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "one of the property's five sites, 1.4 hectares with a buffer zone of 31.1"}
   within: {value: kintamani, source: "https://en.wikivoyage.org/wiki/Kintamani"}
   construction: {from: "1926", until: "1926", source: "https://id.wikipedia.org/wiki/Pura_Ulun_Danu_Batur", note: "today's temple on the outer rim, built after the eruption of 1926 and finished the same year"}
+  founded: {from: "16XX", source: "https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Batur", note: "at the south-western foot of Mount Batur"}
   stood: {from: "1926", source: "https://id.wikipedia.org/wiki/Pura_Ulun_Danu_Batur", note: "at its present place; the older temple stood at the south-western foot of the volcano"}
   dedicated_to: [Q11380, Q5268237]
   access: {value: open, source: "https://en.wikivoyage.org/wiki/Kintamani", note: "entry is by donation"}
@@ -26,12 +27,12 @@ sources:
   - https://id.wikipedia.org/wiki/Pura_Ulun_Danu_Batur
   - https://id.wikipedia.org/wiki/Kintamani,_Bangli
 unmodelled:
-  - fact: "Pura Ulun Danu Batur was first established in the 17th century at the south-western foot of Mount Batur, and was moved to the caldera's rim after the eruption of 1926"
-    class: founding
-    missing: "a temple's founding at another place, apart from the building of the one that stands"
+  - fact: "Pura Ulun Danu Batur stood at the south-western foot of Mount Batur until the eruption of 1926, after which it was moved to the rim of the caldera"
+    class: history
+    missing: "a place's earlier site under the same name"
   - fact: "A lontar tradition holds that Pura Ulun Danu Batur existed in the time of Mpu Kuturan, in the 10th or 11th century"
     class: uncertain
-    missing: "a founding by tradition that a dated one contradicts; no field holds a doubtful founding beside another"
+    missing: "an older beginning than the founding that is dated, by tradition"
   - fact: "The eleven-roofed meru of Pura Ulun Danu Batur survived the eruption of 1926 and was carried from the old temple to the new"
     class: reused-part
     missing: "a shrine older than the temple it stands in, brought from another place; the temple holds one construction"

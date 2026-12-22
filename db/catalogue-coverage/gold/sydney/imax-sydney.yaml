@@ -9,10 +9,16 @@ statements:
   location: {value: {lat: -33.87377, lon: 151.20114}, source: "https://www.openstreetmap.org/node/11524009598", note: "OpenStreetMap's node of the cinema; Wikidata's point lies 460 m off, at the Powerhouse Museum"}
   placed_in: Australia > New South Wales > Sydney
   within: {value: darling-harbour, source: "https://en.wikipedia.org/wiki/IMAX_Sydney"}
-  construction: {until: "2023-10", source: "https://www.multiplex.global/projects/the-ribbon/", note: "The Ribbon, the curved building of a hotel and the cinema; delayed by four years"}
+  construction:
+    - {until: "2023-10", source: "https://www.multiplex.global/projects/the-ribbon/", note: "The Ribbon, the curved building of a hotel and the cinema; delayed by four years"}
+    - {until: "1996-09-26", source: "https://en.wikipedia.org/wiki/IMAX_Sydney", note: "the first cinema, to its opening"}
   maker: {value: Multiplex, role: builder, source: "https://www.multiplex.global/projects/the-ribbon/"}
-  use: {value: cinema, from: "2023-10-11", source: "https://en.wikipedia.org/wiki/IMAX_Sydney"}
-  stood: {from: "2023-10", source: "https://www.multiplex.global/projects/the-ribbon/"}
+  use:
+    - {value: cinema, from: "2023-10-11", source: "https://en.wikipedia.org/wiki/IMAX_Sydney"}
+    - {value: cinema, from: "1996-09-26", until: "2016-09-25", source: "https://en.wikipedia.org/wiki/IMAX_Sydney"}
+  stood:
+    - {from: "2023-10", source: "https://www.multiplex.global/projects/the-ribbon/"}
+    - {from: "1996-09-26", until: "2016-09-25", reason: demolished, source: "https://en.wikipedia.org/wiki/IMAX_Sydney", note: "the first cinema, a building of its own"}
   access: {value: open, source: "https://en.wikipedia.org/wiki/IMAX_Sydney", note: "by ticket"}
   visible: something
   address: "35 Wheat Road, Sydney NSW 2000"
@@ -28,10 +34,6 @@ sources:
   - "https://www.evt.com/news/evt-confirmed-as-new-imax-sydney-operator/"
   - "https://concreteplayground.com/sydney/arts-entertainment/imax-darling-harbour-reopen-2023"
   - "https://www.openstreetmap.org/node/11524009598"
-unmodelled:
-  - fact: "An IMAX cinema of its own stood at Darling Harbour in Sydney from 26 September 1996 to 25 September 2016, when it was shut and demolished for The Ribbon, which holds the new one"
-    class: founding
-    missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
 notes: |
   A cinema of 430 seats before a screen 29 metres wide and 24 high, inside The Ribbon, a curved building between two legs of the motorway that also holds the W Sydney hotel. By the article it is the second largest IMAX theatre of the Southern Hemisphere and the third in the world.
   The first cinema had 540 seats and a still larger screen, 40 metres by 30 when it opened. The new one opened with Avatar: The Way of Water.

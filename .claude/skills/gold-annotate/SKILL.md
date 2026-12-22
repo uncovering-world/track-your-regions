@@ -95,7 +95,7 @@ When every survey line has a file or a reason:
 
 ### 4. File what the model cannot hold
 
-Add each fact the model cannot hold to its file's `unmodelled`, with its `class` from `gap-classes.yaml` and what is `missing`.
+Add each fact the model cannot hold to its file's `unmodelled`, with its `class` from `gap-classes.yaml` and what is `missing`. Every fact of a class whose `verdict` is `asked` is recorded. A fact of a `prose` class goes to the `notes`, and into `unmodelled` only where missing it would spoil a traveller's day.
 
 Choose the class whose definition holds the fact. Where a definition plainly holds the fact and lacks its word, reword the definition so that it names it: a definition is held to every city, not to the first. Add a class only when no definition holds the fact, with a definition a person could apply to the next one; say so in the pull request. A new class is read back into the cities already written, before the next city starts: until then their zeros say only that nobody looked.
 

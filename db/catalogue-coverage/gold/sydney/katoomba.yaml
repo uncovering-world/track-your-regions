@@ -4,7 +4,7 @@ expectation: katoomba
 ids: {wikidata: Q1530148}
 statements:
   name: Katoomba
-  alias: ["The Crushers"]
+  alias: {value: The Crushers, from: "1874", until: "1877", source: "https://en.wikipedia.org/wiki/Katoomba"}
   shape: area
   location: {lat: -33.71, lon: 150.31}
   placed_in: Australia > New South Wales > Blue Mountains
@@ -19,9 +19,9 @@ sources:
   - "https://en.wikipedia.org/wiki/Katoomba"
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba"
 unmodelled:
-  - fact: "Katoomba was called The Crushers from 1874, took its present name in 1877 and became a municipality in 1889"
-    class: founding
-    missing: "the founding and naming of a town: a town states no stood"
+  - fact: "Katoomba became a municipality in 1889"
+    class: history
+    missing: "a quarter's first mention, its rank and the city it belonged to: a founding is one date"
   - fact: "The Gully at Katoomba was declared an Aboriginal Place in May 2002"
     class: designation
     missing: "a state's declaration of a place of significance to Aboriginal culture and its year"

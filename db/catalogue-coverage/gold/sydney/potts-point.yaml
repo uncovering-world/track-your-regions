@@ -19,8 +19,8 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo"
 unmodelled:
   - fact: "Potts Point took its name from Joseph Hyde Potts, who bought six and a half acres of what had been Woolloomooloo Hill"
-    class: founding
-    missing: "when a suburb was laid out and named, which no page read dates: a quarter states no stood"
+    class: history
+    missing: "where a name comes from: the place has no former name in it"
 notes: |
   The small, densely populated suburb two kilometres east of the centre, between Woolloomooloo and Elizabeth Bay, of
   Art Deco blocks of flats, a few early mansions and many restaurants; its article claims the highest concentration of

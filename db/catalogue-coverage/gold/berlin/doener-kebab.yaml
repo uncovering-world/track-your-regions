@@ -21,7 +21,7 @@ unmodelled:
     class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
   - fact: "Who first put döner into bread is disputed: Kadir Nurman in Berlin in 1972, Nevzat Salim in Reutlingen in 1969, and stalls in Istanbul from the middle of the 1960s are all named"
-    class: uncertain
+    class: origin
     missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
 notes: |
   Meat shaved from a turning spit into flatbread, with plenty of salad and a choice of sauces. In a survey of 2007 many held it to be the most characteristic food of Berlin.

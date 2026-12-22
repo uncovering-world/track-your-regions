@@ -14,6 +14,7 @@ statements:
   visible: something
   website: "http://www.umkalthoum.gov.eg"
   wikipedia_url: "https://en.wikipedia.org/wiki/Umm_Kulthum_Museum"
+  founded: {from: "1998", source: "https://en.wikipedia.org/wiki/Umm_Kulthum_Museum", note: "opened in 2001"}
   stood: true
   picture: "CairoRodaKalthumMuseum.jpg"
 kinds:
@@ -23,10 +24,6 @@ sources:
   - "https://ar.wikipedia.org/wiki/متحف_أم_كلثوم"
   - "https://aawsat.com/node/5110081"
   - "https://www.elwatannews.com/news/details/8261624"
-unmodelled:
-  - fact: "The Umm Kulthum Museum was established in 1998 and opened on 28 December 2001"
-    class: founding
-    missing: "an institution's founding apart from the day it opened: use holds one start"
 notes: |
   The museum of Umm Kulthum, Egypt's great singer, at the southern tip of Roda Island, between the Nilometer and the
   Manasterly Palace: her dresses, her dark glasses set with diamonds, the scarf she held on stage, her medals and

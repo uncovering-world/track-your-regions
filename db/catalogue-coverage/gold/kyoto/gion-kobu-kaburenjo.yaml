@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場
   picture: "都をどり4589.JPG"
   address: 570-2 Gion-machi Minamigawa, Higashiyama-ku, Kyoto
+  founded: {from: "1873", source: "https://ja.wikipedia.org/wiki/祇園甲部歌舞練場", note: "for the Miyako Odori, first staged in 1872"}
   stood: {from: "1913", source: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場}
   outline: {osm: way/547160229}
 kinds:
@@ -24,9 +25,9 @@ sources:
   - https://ja.wikipedia.org/wiki/祇園甲部歌舞練場
   - https://ja.wikipedia.org/wiki/ギオンコーナー
 unmodelled:
-  - fact: "The Gion Kōbu Kaburenjo was founded for the Miyako Odori, first staged in 1872, and opened in 1873 in Seijū-in, a converted sub-temple of Kennin-ji, before it moved to its present theatre in 1913"
-    class: founding
-    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+  - fact: "The Gion Kōbu Kaburenjo was in Seijū-in, a converted sub-temple of Kennin-ji, from 1873 until its present theatre was built in 1913"
+    class: history
+    missing: "an institution's earlier home at another address"
 notes: |
   The theatre of the Gion Kōbu geisha district, built in the Japanese style for the Miyako Odori, the spring
   dances held there every year (the survey's miyako-odori), and for the geiko's other recitals; a Registered

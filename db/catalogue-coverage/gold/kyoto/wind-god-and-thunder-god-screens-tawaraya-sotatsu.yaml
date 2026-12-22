@@ -19,7 +19,7 @@ sources:
   - https://en.wikipedia.org/wiki/Tawaraya_Sōtatsu
 unmodelled:
   - fact: "Sōtatsu's Wind God and Thunder God screens were painted in the early 17th century"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "Kennin-ji owns Sōtatsu's Wind God and Thunder God screens and has deposited them with the Kyoto National Museum, while it shows a high-definition reproduction in its own rooms"
     class: owner

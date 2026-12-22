@@ -17,7 +17,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Pavlova"
 unmodelled:
   - fact: "Australia and New Zealand both claim the pavlova: a New Zealand recipe of 1929 is set against the cake of Bert Sachse at a hotel in Perth in 1935, and two writers trace it to a German and Austrian meringue cake"
-    class: uncertain
+    class: origin
     missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
   - fact: "A recipe by the name of pavlova was printed in New Zealand in 1911 for a frozen sweet and in Sydney in 1926 for a jelly; the first for a cake is New Zealand's, of 1929"
     class: first-date

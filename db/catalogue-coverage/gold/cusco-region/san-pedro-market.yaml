@@ -12,7 +12,6 @@ statements:
   construction:
     - {from: "1925", until: "1950", source: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro", note: "opened on 7 June 1925 with its first part built; the article and its infobox have the whole finished in 1950"}
     - {from: "1955", until: '', source: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro", note: "the southern block pulled down and the market enlarged, after the earthquake of 1950"}
-  maker: {value: Gustave Eiffel, role: architect, source: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro", note: "the older part, by the article and the state inventory; he died in 1923"}
   access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=6899", note: "free, every day from about 6:00 to 16:00 or 18:00"}
   wikipedia_url: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro"
   picture: "San Pedro Market.jpg"
@@ -27,7 +26,7 @@ sources:
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=6899
 unmodelled:
   - fact: "The older part of San Pedro Market is credited to Gustave Eiffel, who died in 1923, before it was built"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   Cusco's oldest covered market, an iron hall of 1,180 stalls by San Pedro station: fruit, bread, cheese, juices,

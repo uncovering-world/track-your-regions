@@ -20,7 +20,7 @@ sources:
   - https://peru.info/es-pe/gastronomia/blogperu/2/13/dejate-enamorar-por-la-gastronomia-cusquena
 unmodelled:
   - fact: "Chiriuchu is said to come from Inca times"
-    class: uncertain
+    class: first-date
     missing: "an age of a dish, held as said by its cooks and by PromPerú; a dish has no period, and nothing marks a claim as unproven"
 notes: |
   "Cold chilli" in Quechua: a cold plate of roast cuy, boiled hen, dried meat, sausage, cheese, a maize fritter, toasted

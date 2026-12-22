@@ -8,6 +8,9 @@ statements:
   shape: area
   location: {value: {lat: -33.74265, lon: 151.31632}, source: "https://www.openstreetmap.org/way/199301883", note: "inside OpenStreetMap's outline of the reef; Wikidata's point lies 34 m outside it"}
   placed_in: Australia > New South Wales > Sydney
+  use:
+    - {value: land of the Salvation Army, from: "1900", until: "1912", source: "https://en.wikipedia.org/wiki/Long_Reef_(New_South_Wales)"}
+    - {value: copper mine, from: "188X", until: "188X", source: "https://en.wikipedia.org/wiki/Long_Reef_(New_South_Wales)"}
   access: {value: open, source: "https://www.northernbeaches.nsw.gov.au/council/news/long-reef-boardwalk-gets-fresh-new-look", note: "on foot by a new boardwalk and paths; the rock shelf is walked at low tide, by the article, and parking is free"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Long_Reef_(New_South_Wales)"
@@ -26,9 +29,6 @@ unmodelled:
   - fact: "The rock shelf and the sea round Long Reef are an aquatic reserve"
     class: designation
     missing: "the declaration of a marine reserve"
-  - fact: "Copper was mined at Long Reef in the 1880s, and the Salvation Army owned the headland from 1900 to 1912"
-    class: field-scope
-    missing: "former uses and owners of a natural headland, which states no use of its own"
 notes: |
   A headland 45 metres high between Collaroy and Long Reef Beach, joined to the land by a neck of sand, with a wide
   shelf of rock pools below. Its red and grey cliffs are some of the oldest rock in Sydney, and part of the jaw of a

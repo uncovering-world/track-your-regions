@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: -33.89444, lon: 150.9375}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1814", source: "https://en.wikipedia.org/wiki/Cabramatta", note: "the village, named after the nearby property Cabramatta Park"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Cabramatta"
@@ -18,10 +19,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Cabramatta"
   - "https://www.sydney.com/destinations/sydney/sydney-west/cabramatta"
   - "https://www.sydney.com/articles/the-tastiest-eat-streets-in-sydney"
-unmodelled:
-  - fact: "A village formed at Cabramatta in 1814 and took the name of the nearby property Cabramatta Park"
-    class: founding
-    missing: "when a village that became a suburb began: a quarter states no stood"
 notes: |
   The suburb 30 km south-west of the centre that is the heart of the city's Vietnamese community: noodle shops,
   bakeries, grocers and fabric shops in the arcades around John Street and Freedom Plaza, a pedestrian mall under the

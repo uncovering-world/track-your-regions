@@ -41,8 +41,8 @@ unmodelled:
     class: designation
     missing: "a state's listing of a building and its year"
   - fact: "An older pavilion of 1911, called the Castle Pavilion, stood by Bondi Beach until June 1928"
-    class: founding
-    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+    class: history
+    missing: "another building, of another name, before the present one"
 notes: |
   The pavilion between Bondi's park and its sand, built for thousands of bathers to change in. American officers had it as a club in the Second World
   War. Two murals of the ballroom came to light in the last restoration. The council's page has the listing of the state register as that of the whole

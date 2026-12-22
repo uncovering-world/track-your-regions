@@ -10,7 +10,7 @@ statements:
   placed_in: Egypt > Giza Governorate
   part_of: {value: dahshur, role: feature, source: "https://egymonuments.gov.eg/en/monuments/the-red-pyramid/", note: "on Dahshur's ticket"}
   construction: {from: "-2613~", until: "-2589~", source: "https://en.wikipedia.org/wiki/Dahshur", note: "the bounds of Sneferu's reign, in which it followed the Bent Pyramid; its own article says 2575-2563 BC, on another reckoning, and also a start about 2590 BC, and the ministry perhaps his 13th year, with 10 years of work"}
-  stood: {from: "-2589~", source: "https://en.wikipedia.org/wiki/Dahshur"}
+  stood: {from: "-2590~", source: "https://en.wikipedia.org/wiki/Red_Pyramid", note: "begun about 2590 BC, by its own article, after the Bent Pyramid; the pages do not agree on the years of its building"}
   closure: {until: "", source: "https://en.wikipedia.org/wiki/Red_Pyramid", note: "closed to tourists for many years because of an army camp nearby; no page read dates it, and Wikivoyage has the military zone of Dahshur end in 1996"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/the-red-pyramid/", note: "every day 08:00-17:00 by the page of 29 March 2026, and to 16:00 by that of Dahshur of 30 November 2026; entered on the north side, 125 steps up and a 63 m sloping passage down by Wikivoyage"}
   visible: something
@@ -27,10 +27,6 @@ sources:
   - "https://ar.wikipedia.org/wiki/الهرم_الأحمر"
   - "https://en.wikivoyage.org/wiki/Dahshur"
   - "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/"
-unmodelled:
-  - fact: "The Red Pyramid was built in Sneferu's reign, 2613-2589 BC, after the Bent Pyramid, and the pages do not agree on its years"
-    class: bounded-date
-    missing: "a construction known only to fall within a reign: construction holds a start and an end, not bounds on them"
 notes: |
   King Sneferu's third pyramid and the first true smooth-sided one that succeeded, the largest at Dahshur: 105 m
   high on a base of 220 m, some 4.8 ha, so it is an area. The Arabic infobox gives 104 m. Its low angle of 43

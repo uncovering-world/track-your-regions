@@ -41,7 +41,7 @@ sources:
   - "https://www.openstreetmap.org/way/24054915"
 unmodelled:
   - fact: "The ruined main hall of the New Synagogue, with its 3,000 seats, was pulled down in 1958 and never rebuilt; the front with the dome stands"
-    class: part-state
+    class: history
     missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
   - fact: "The dome of the New Synagogue is closed to visitors in 2026, while the exhibition is open"
     class: part-state

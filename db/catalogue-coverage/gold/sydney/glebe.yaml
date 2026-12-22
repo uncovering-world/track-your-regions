@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: -33.87978, lon: 151.18541}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1828", source: "https://en.wikipedia.org/wiki/Glebe,_New_South_Wales", note: "the sale of the church's land in two subdivisions, the second on 7 May"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Glebe,_New_South_Wales"
@@ -18,9 +19,9 @@ sources:
   - "https://en.wikipedia.org/wiki/Glebe,_New_South_Wales"
   - "https://www.sydney.com/destinations/sydney/inner-sydney/glebe"
 unmodelled:
-  - fact: "Governor Phillip granted the glebe of 400 acres to the chaplain Richard Johnson in 1790, and Glebe was made a municipality in 1859, which merged with the City of Sydney in 1948"
-    class: founding
-    missing: "when a suburb was first granted and became a town of its own: a quarter states no stood"
+  - fact: "Governor Phillip granted the glebe of 400 acres to the chaplain Richard Johnson in 1790; Glebe was made a municipality in 1859, which merged with the City of Sydney in 1948"
+    class: history
+    missing: "a quarter's first mention, its rank and the city it belonged to: a founding is one date"
 notes: |
   The inner-west suburb three kilometres south-west of the centre, beside the university, of Victorian terraces,
   bookshops and cafés along Glebe Point Road, a Saturday market in the school grounds, and a foreshore walk along

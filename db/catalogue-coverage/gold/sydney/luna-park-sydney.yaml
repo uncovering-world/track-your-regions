@@ -44,7 +44,7 @@ sources:
   - "https://www.openstreetmap.org/relation/2068546"
 unmodelled:
   - fact: "The ground of Luna Park Sydney was from 1924 the works where Dorman Long made the steel parts of the Sydney Harbour Bridge"
-    class: founding
+    class: history
     missing: "what the ground was before the park, a use older than the place's own start"
   - fact: "Luna Park Sydney was put on the New South Wales State Heritage Register in February 2010"
     class: designation

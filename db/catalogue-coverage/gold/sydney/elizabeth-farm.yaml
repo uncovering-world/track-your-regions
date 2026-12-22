@@ -16,7 +16,7 @@ statements:
     - {until: "1793", source: "https://en.wikipedia.org/wiki/Elizabeth_Farm", note: "the cottage inside the later house"}
   maker:
     - {value: Henry Cooper, role: architect, source: "https://en.wikipedia.org/wiki/Elizabeth_Farm", note: "the extensions of 1826-1827"}
-    - {value: John Verge, role: architect, source: "https://en.wikipedia.org/wiki/Elizabeth_Farm", note: "walls and ceilings about 1833; the refacing of the servants' quarters is possibly his"}
+    - {value: John Verge, role: architect, source: "https://en.wikipedia.org/wiki/Elizabeth_Farm", note: "walls and ceilings about 1833"}
     - {value: Ian Sansom, role: architect, source: "https://en.wikipedia.org/wiki/Elizabeth_Farm", note: "the restoration, for the Government Architect's Branch"}
   use:
     - {value: historic house museum, from: "1984", source: "https://en.wikipedia.org/wiki/Elizabeth_Farm"}
@@ -41,7 +41,7 @@ unmodelled:
     class: designation
     missing: "a state's listing of a house and its year"
   - fact: "The refacing of the servants' quarters of Elizabeth Farm about 1833 is possibly John Verge's"
-    class: uncertain
+    class: attributed-maker
     missing: "a value held as attributed or probable, apart from one known for certain"
   - fact: "Elizabeth Macarthur lived at Elizabeth Farm from 1793 until she died in 1850, and her husband John until he moved to Camden about 1833"
     class: person-tie

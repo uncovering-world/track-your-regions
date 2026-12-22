@@ -19,6 +19,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Roman_College
   picture: "Palazzo del Collegio romano in Rome (2).jpg"
   outline: {osm: way/130807586}
+  founded: {from: "1551-02-18", source: "https://it.wikipedia.org/wiki/Collegio_Romano", note: "the Roman College, by Ignatius of Loyola; it taught in rented houses before this building"}
   stood: {from: "1584", source: "https://it.wikipedia.org/wiki/Collegio_Romano"}
 kinds:
   historic-colleges: {}
@@ -26,11 +27,8 @@ sources:
   - https://it.wikipedia.org/wiki/Collegio_Romano
   - https://en.wikipedia.org/wiki/Roman_College
 unmodelled:
-  - fact: "The Roman College was founded by Ignatius of Loyola on 18 February 1551 and taught in rented houses before its building on Piazza del Collegio Romano was built in 1582-1584"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
   - fact: "The east wing of the Collegio Romano is the seat of the Ministry of Culture, and the west wing holds the Liceo Visconti"
-    class: part-state
+    class: history
     missing: "the use of a part of a place: a use speaks of the whole"
 notes: |
   The block in the rione Pigna between Piazza del Collegio Romano and Piazza Sant'Ignazio built for the Jesuits'

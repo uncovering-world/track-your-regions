@@ -27,7 +27,7 @@ unmodelled:
     class: first-date
     missing: "the year a feast was revived as a yearly staging; a season gives its day and an occurrence one edition, and neither says since when"
   - fact: "The Inca feast is said to have been instituted by Pachacútec, in 1412 or in the 1430s, and was banned in 1572"
-    class: uncertain
+    class: origin
     missing: "a feast's first life, begun by tradition and ended by a ban, apart from the revival that is kept now"
 notes: |
   The feast of the Sun, played by hundreds of actors and dancers over three places in one day: the Coricancha, the Plaza de

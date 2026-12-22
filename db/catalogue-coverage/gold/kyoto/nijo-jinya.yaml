@@ -18,7 +18,7 @@ statements:
   picture: "Nijo Jinya residence (Kyoto) Minka hdsr S5 03.jpg"
   address: Sanbō-Ōmiya-chō, Ōmiya-dōri Oike-sagaru, Nakagyō-ku, Kyoto
   construction: {from: "1788", until: "1800~", source: https://ja.wikipedia.org/wiki/二条陣屋, note: "the main house, dated only by estimate: after the great fire of Tenmei 8, about the end of the 18th century (天明8年（1788年）の大火以後、18世紀末ごろと推定); the bounds are written as the period"}
-  stood: {from: "1800~", source: https://ja.wikipedia.org/wiki/二条陣屋, note: "the end of the estimated building period, about the end of the 18th century"}
+  stood: {from: "179X", source: https://ja.wikipedia.org/wiki/二条陣屋, note: "about the end of the 18th century, after the fire of 1788, by estimate"}
 kinds:
   historic-houses: {}
 sources:
@@ -26,11 +26,8 @@ sources:
   - https://www.japan-guide.com/e/e3926.html
   - https://nijyojinya.net/english/
 unmodelled:
-  - fact: "Nijō Jinya's main house was built after the great fire of 1788, towards the end of the 18th century"
-    class: bounded-date
-    missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
   - fact: "The shop wing of Nijō Jinya was pulled down for the Taishō enthronement"
-    class: part-state
+    class: history
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   One of the largest machiya of Kyoto, south of Nijō Castle: a merchant's house that also lodged daimyo, with

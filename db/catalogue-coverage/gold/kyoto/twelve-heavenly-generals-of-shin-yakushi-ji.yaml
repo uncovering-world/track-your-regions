@@ -18,7 +18,7 @@ sources:
   - https://www.japan-guide.com/e/e4112.html
 unmodelled:
   - fact: "The Twelve Heavenly Generals of Shin-Yakushi-ji are clay statues of the Tenpyō period, one of them a replacement made by Hosoya Jiraku in 1931"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   Not a survey line: the twelve clay guardian generals of the Nara period, about life size, that stand round the

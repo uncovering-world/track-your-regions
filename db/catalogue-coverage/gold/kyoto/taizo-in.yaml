@@ -18,6 +18,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Taizō-in
   picture: "Myoshinji taizoin01n2040.jpg"
   address: 35 Hanazono Myōshinji-chō, Ukyō-ku, Kyoto
+  founded: {from: "1404", source: "https://ja.wikipedia.org/wiki/退蔵院", note: "by Hatano Shigemichi"}
   stood:
     - {until: "1467", reason: destroyed, source: https://ja.wikipedia.org/wiki/退蔵院, note: "moved into the Myōshin-ji precinct by Nippō Sōshun in a year no page gives, and burned with Myōshin-ji in the Ōnin War"}
     - {from: "1597", source: https://ja.wikipedia.org/wiki/退蔵院, note: "re-founded in Keichō 2 (1597) by Kinen Zen'yu; the abbot's hall (an Important Cultural Property) was finished in 1602 (the English page)"}
@@ -28,11 +29,11 @@ sources:
   - https://en.wikipedia.org/wiki/Taizō-in
   - https://ja.wikipedia.org/wiki/退蔵院
 unmodelled:
-  - fact: "Taizō-in was founded in 1404 by Hatano Shigemichi at Senbon-dōri Matsubara and was moved into the Myōshin-ji precinct later by Nippō Sōshun, in a year no page gives"
-    class: founding
-    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
+  - fact: "Taizō-in stood at Senbon-dōri Matsubara before Nippō Sōshun moved it into the Myōshin-ji precinct, in a year no page gives"
+    class: history
+    missing: "an institution's earlier home at another address"
   - fact: "Taizō-in's dry garden, the Motonobu no Niwa, is said to be the work of the painter Kanō Motonobu"
-    class: uncertain
+    class: attributed-maker
     missing: a maker held as an attribution, apart from a maker known for certain
 notes: |
   A sub-temple of Myōshin-ji, one of the few open at all times, holding Josetsu's Catching a Catfish with a Gourd

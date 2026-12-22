@@ -14,6 +14,7 @@ statements:
   picture: "Giovanni Fassi ice cream shop (since.1880) in 2021.02.jpg"
   website: https://www.gelateriafassi.com/
   address: Via Principe Eugenio 65, Rome
+  founded: {from: "1880", source: "https://it.wikipedia.org/wiki/Palazzo_del_Freddo_Giovanni_Fassi", note: "as Giacomo Fassi's ice and beer shop"}
   stood: true
 kinds:
   historic-hotels-and-restaurants: {}
@@ -21,9 +22,9 @@ sources:
   - https://it.wikipedia.org/wiki/Palazzo_del_Freddo_Giovanni_Fassi
   - https://www.openstreetmap.org/node/256592934
 unmodelled:
-  - fact: "The Fassi business began in 1880 as Giacomo Fassi's ice and beer shop in Via delle Quattro Fontane, moved to Piazza Navona in 1907 and Via Piave in 1910, and reached Via Principe Eugenio 65 in May 1928 (other sources say 1924 or the early 1930s)"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
+  - fact: "The Fassi ice cream house was in Via delle Quattro Fontane from 1880, in Piazza Navona from 1907 and in Via Piave from 1910, and reached Via Principe Eugenio 65 in May 1928 (other sources say 1924 or the early 1930s)"
+    class: history
+    missing: "an institution's earlier homes at other addresses, and when it came to this one, which the pages do not agree on"
 notes: |
   One of the oldest ice-cream parlours in Italy, at Via Principe Eugenio 65 in the Esquilino. Giacomo Fassi
   opened an ice, beer and grattachecca shop in Via delle Quattro Fontane in 1880 (the page's lead names his son

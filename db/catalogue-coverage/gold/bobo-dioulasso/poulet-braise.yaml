@@ -17,7 +17,7 @@ sources:
   - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
 unmodelled:
   - fact: "The poulet bicyclette of Burkina Faso has a protected label for its free-range raising"
-    class: designation
+    class: product-label
     missing: "a protected designation of a food and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
   - fact: "Grilled free-range chicken is a dish of all Burkina Faso that a traveller in Bobo-Dioulasso expects to eat there"
     class: belongs-elsewhere

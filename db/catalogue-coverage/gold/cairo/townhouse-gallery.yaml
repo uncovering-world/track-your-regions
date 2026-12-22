@@ -16,6 +16,7 @@ statements:
     - {from: "2015-12", until: "2016-09", source: "https://ar.wikipedia.org/wiki/جاليري_تاون_هاوس", note: "after a search by the authorities, and then the partial demolition of its house in April 2016; only the Factory opened then, and the house in April 2018"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/The_Townhouse_Gallery"
+  founded: {from: "1998", source: "https://en.wikipedia.org/wiki/The_Townhouse_Gallery", note: "by William Wells, with Yasser Gerab"}
   stood: true
   picture: {rule: "the house of the gallery in Nabrawy Street, or a show in its Factory hall while it worked", note: "no picture of it was found on Commons in December 2026"}
   outline: {osm: way/769165203}
@@ -25,10 +26,6 @@ sources:
   - "https://en.wikipedia.org/wiki/The_Townhouse_Gallery"
   - "https://ar.wikipedia.org/wiki/جاليري_تاون_هاوس"
   - "https://www.openstreetmap.org/way/769165203"
-unmodelled:
-  - fact: "The Townhouse Gallery was founded by William Wells and Yasser Gerab in 1998 and stopped its work in 2019, while its house stands"
-    class: founding
-    missing: "an institution's founding and its end, apart from the building it was in"
 notes: |
   An independent, non-profit space for contemporary art, in a street of car mechanics downtown, with the Factory, an
   old warehouse, and the Rawabet theatre. It is no more: it stopped in 2019, Access Art Space took its rooms, and in

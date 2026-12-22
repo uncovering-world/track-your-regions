@@ -8,8 +8,8 @@ statements:
   location: {lat: 29.89658, lon: 31.20457}
   placed_in: Egypt > Giza Governorate
   part_of: {value: abusir, role: feature, source: "https://en.wikivoyage.org/wiki/Abusir", note: "listed among the sights of the site"}
-  construction: {from: "-2458~", until: "-2422~", source: "https://en.wikipedia.org/wiki/Nyuserre_Ini", note: "bounds: the reign of Nyuserre, c. 2458-2422 BC, whose vizier and son-in-law Ptahshepses was; built in three phases"}
-  stood: {from: "-2422~", source: "https://en.wikipedia.org/wiki/Nyuserre_Ini"}
+  construction: {from: "-2458~", until: "-2422~", source: "https://en.wikipedia.org/wiki/Nyuserre_Ini", note: "bounds: the reign of Nyuserre, c. 2458-2422 BC, whose vizier and son-in-law Ptahshepses was; built in three phases, from before the king's tenth year to his thirtieth"}
+  stood: {from: "-2440~", source: "https://en.wikipedia.org/wiki/Nyuserre_Ini", note: "about the middle of Nyuserre's reign, c. 2458-2422 BC"}
   ruined: {source: "https://en.wikipedia.org/wiki/Ptahshepses", note: "robbed and broken up until the Roman era, which left the tomb in ruins and under sand"}
   access: {value: none, source: "https://en.wikivoyage.org/wiki/Abusir", note: "Abusir is closed to visitors as of November 2024"}
   visible: something
@@ -24,10 +24,6 @@ sources:
   - "https://en.wikivoyage.org/wiki/Abusir"
   - "https://en.wikipedia.org/wiki/Nyuserre_Ini"
   - "https://ar.wikipedia.org/wiki/بتاح_شبسس"
-unmodelled:
-  - fact: "The mastaba of Ptahshepses was built in three phases in the reign of Nyuserre, c. 2458-2422 BC, from before his tenth year to his thirtieth"
-    class: bounded-date
-    missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"
 notes: |
   The tomb of Ptahshepses, vizier and son-in-law of King Nyuserre, held by many to be the most extensive non-royal
   tomb of the Old Kingdom. Its entrance keeps two lotus columns 6 m tall, the oldest known of their type, and a

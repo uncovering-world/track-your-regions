@@ -13,8 +13,8 @@ statements:
     - {value: detached palace of Emperor Saga (Saga-in), from: "0814", until: "0876", source: https://en.wikipedia.org/wiki/Daikaku-ji}
     - {value: temple, from: "0876", source: https://en.wikipedia.org/wiki/Daikaku-ji, note: "Princess Masako turned the complex into a temple in 876 (伝 on the Japanese page)"}
   construction:
-    - {from: "1781", until: "1789", source: https://ja.wikipedia.org/wiki/大覚寺, note: "the Godai-dō, the main hall, built in the Tenmei era (1781-1789), the bounds the page gives (unmodelled); moved to its present place east of the precinct in 1925"}
-    - {from: "1848", until: "1854", source: https://ja.wikipedia.org/wiki/大覚寺, note: "the Chokushi-mon (Karamon), rebuilt in the Kaei era (1848-1854), the bounds the page gives (unmodelled)"}
+    - {from: "1781", until: "1789", source: https://ja.wikipedia.org/wiki/大覚寺, note: "the Godai-dō, the main hall, built in the Tenmei era (1781-1789), the bounds the page gives; moved to its present place east of the precinct in 1925"}
+    - {from: "1848", until: "1854", source: https://ja.wikipedia.org/wiki/大覚寺, note: "the Chokushi-mon (Karamon), rebuilt in the Kaei era (1848-1854), the bounds the page gives"}
     - {until: "1925", source: https://ja.wikipedia.org/wiki/大覚寺, note: "the Shingyō-den, rebuilt in reinforced concrete in 1925 after the Yumedono of Hōryū-ji, and before it the Miei-dō, the banquet hall of Emperor Taishō's enthronement, given and moved here in 1925 for the 600th anniversary of Go-Uda's death (unmodelled)"}
     - {until: "1967", source: https://ja.wikipedia.org/wiki/大覚寺, note: "the Shingyō Hōtō, a tahōtō by the Ōsawa Pond, built in 1967"}
   access: open
@@ -31,9 +31,6 @@ sources:
   - https://ja.wikipedia.org/wiki/大覚寺
   - https://www.japan-guide.com/e/e3912.html
 unmodelled:
-  - fact: "Daikaku-ji's Godai-dō is dated only to the Tenmei era (1781-1789) and its Chokushi-mon to the Kaei era (1848-1854)"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "Daikaku-ji's Miei-dō was the banquet hall of Emperor Taishō's enthronement, moved to the temple in 1925, and its Shinden is held to be the court lady's palace of Tōfukumon-in, given by Emperor Go-Mizunoo"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"

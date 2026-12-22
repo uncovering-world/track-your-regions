@@ -10,6 +10,9 @@ statements:
   address: "156 Ewos Parade, Cronulla NSW 2230"
   placed_in: Australia > New South Wales > Sydney
   within: {value: cronulla, source: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/oak-park-ocean-pool"}
+  construction:
+    - {until: "1931", source: "https://oceanpoolsnsw.net.au/oak-park-rock-pool-at-glaisher-point-nsw-2230/", note: "the ocean pool in its present form"}
+    - {until: "1909~", source: "https://oceanpoolsnsw.net.au/oak-park-rock-pool-at-glaisher-point-nsw-2230/", note: "a bathing area that residents cut out"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/oak-park-ocean-pool", note: "the pool has no lifeguards (page of 2026)"}
   visible: something
   picture: "2020-08-30 Oak Park Beach, Cronulla.jpg"
@@ -21,10 +24,6 @@ sources:
   - "https://www.sydney.com/articles/best-snorkelling-in-sydney"
   - "https://oceanpoolsnsw.net.au/oak-park-rock-pool-at-glaisher-point-nsw-2230/"
   - "https://beachsafe.org.au/beach/nsw/sutherland-shire/greenhills-beach/oak-park"
-unmodelled:
-  - fact: "The ocean pool of Oak Park at Cronulla was finished in its present form in 1931, in place of a bathing area that residents cut out in about 1909"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A small beach, an ocean pool walled off from it and a grassy park with barbecues on the Esplanade of Cronulla,
   looking across the mouth of Port Hacking to Jibbon and Royal National Park. Snorkellers and divers follow the wall

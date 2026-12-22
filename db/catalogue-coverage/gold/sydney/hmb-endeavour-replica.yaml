@@ -21,7 +21,7 @@ unmodelled:
     class: lost-original
     missing: "a replica's original that is a ship with no file: replica_of points at a place or a work of the catalogue"
   - fact: "The Endeavour replica was laid down at Fremantle in October 1988, launched on 9 December 1993 and finished on 16 April 1994"
-    class: field-scope
+    class: work-date
     missing: "a work's time and place of making: construction is a place's field, and a work has none"
 notes: |
   A full-size replica, able to sail, of the ship in which Cook mapped the east coast of Australia. Visitors go below to the galley and the Great Cabin, with

@@ -11,7 +11,7 @@ statements:
   within: {value: daitoku-ji, source: https://en.wikipedia.org/wiki/Kōtō-in, note: "\"a sub-temple of Daitoku-ji\", in its precinct at Murasakino Daitokuji-chō 73-1 (the Japanese page)"}
   construction:
     - {until: "1628?", source: https://ja.wikipedia.org/wiki/高桐院, note: "the teahouse Shōkō-ken, said to be (といわれる) the Shōkō-an Tadaoki made by the Yōgō pine at Hideyoshi's Kitano tea gathering, moved here in Kan'ei 5 (1628) (unmodelled)"}
-    - {from: "1912", until: "1926", source: https://ja.wikipedia.org/wiki/高桐院, note: "the main hall (guest hall), pulled down in the anti-Buddhist movement of the Meiji era and rebuilt by Marquis Hosokawa Moritatsu in the Taishō era (1912-1926), the bounds the page gives (unmodelled)"}
+    - {from: "1912", until: "1926", source: https://ja.wikipedia.org/wiki/高桐院, note: "the main hall (guest hall), pulled down in the anti-Buddhist movement of the Meiji era and rebuilt by Marquis Hosokawa Moritatsu in the Taishō era (1912-1926), the bounds the page gives"}
   access: open
   closure: {source: "https://ja.kyoto.travel/news/format.php?id=149", note: "Kyoto City's list of closed sights, as of 16 December 2026: closed for restoration works for the time being (修復工事のため、〜当面の間); no page read dates the start"}
   wikipedia_url: https://en.wikipedia.org/wiki/Kōtō-in
@@ -26,9 +26,6 @@ sources:
   - https://ja.wikipedia.org/wiki/高桐院
   - https://ja.kyoto.travel/news/format.php?id=149
 unmodelled:
-  - fact: "Kōtō-in's main hall was rebuilt by Marquis Hosokawa Moritatsu at a date the Japanese page gives only as the Taishō era (1912-1926)"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "Kōtō-in's teahouse Shōkō-ken is said to be the Shōkō-an Hosokawa Tadaoki made at Hideyoshi's Kitano tea gathering of 1587, moved here in 1628, and its study Ihoku-ken the study of Sen no Rikyū's house"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"

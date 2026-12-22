@@ -13,6 +13,7 @@ statements:
     - {value: Crawford H. Mackellar, role: architect, source: "https://www.weirphillipsheritage.com.au/projects/david-jones-elizabeth-street-sydney/"}
   use: {value: department store, from: "1927", source: "https://mhnsw.au/stories/department-stores/david-jones/"}
   stood: {from: "1927", source: "https://mhnsw.au/stories/department-stores/david-jones/"}
+  founded: {from: "1838", source: "https://mhnsw.au/stories/department-stores/david-jones/", note: "the business"}
   access: {value: open, source: "https://en.wikipedia.org/wiki/David_Jones_Limited", note: "in shop hours; not among the stores to be shut that were named in November 2026"}
   visible: something
   address: "Elizabeth Street and Market Street, Sydney NSW 2000"
@@ -31,9 +32,9 @@ sources:
   - "https://en.wikipedia.org/wiki/David_Jones_Limited"
   - "https://www.openstreetmap.org/way/312068817"
 unmodelled:
-  - fact: "David Jones, the department store of Sydney, was founded by a Welsh draper in 1838 at the corner of George Street and Barrack Street"
-    class: founding
-    missing: "an institution's founding and its earlier house, apart from the building it is in"
+  - fact: "The first David Jones was at the corner of George Street and Barrack Street"
+    class: history
+    missing: "the earlier house of a business that moved"
 notes: |
   The flagship of the oldest department store of the city, on the corner of Elizabeth and Market Streets, in a house of nine floors built for it in the 1920s. A new food hall opened on the lower ground floor in April 2026.
   The firm has been in administration since 5 November 2026 and is shutting many of its stores in Australia; this one, its flagship, is not on the lists of those to close.

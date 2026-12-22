@@ -18,7 +18,7 @@ reviewed, and the annotation guidelines.
 db/catalogue-coverage/gold/
   registry.generated.json   the field table as JSON, for a reader outside the backend
   schema.generated.json     the JSON Schema of a gold file, for an editor
-  gap-classes.yaml          the classes of what the model could not hold, each with its definition
+  gap-classes.yaml          the classes of what the model could not hold, each with its definition and its verdict
   <city>/                   a city, named by its survey region's slug (regions.jsonl)
     city.yaml               whether the city is complete, the fields it has annotated, and the survey lines
                             it leaves out, each with its reason
@@ -38,6 +38,7 @@ drop an alias that names another thing: a firm that offers the activity, or one 
 from it, the comparison reads it, and `registry.generated.json` is written from it. The target model's
 snapshot of 2026-11-28 seeded it. A line the snapshot does not hold, or holds otherwise, names its decision:
 - `ruined`, ADR-0267;
+- `founded`, #3105;
 - `not_in_worship`, #3133 and ADR-0274;
 - `within`, which takes no role only_inside, #3181.
 
@@ -98,7 +99,6 @@ expectation: bust-of-nefertiti     # the survey line's slug, or null for a subje
 ids: {wikidata: Q582172}           # wikidata, whc, osm (@tyr/shared/identifiers), one or a list
 statements:
   name: Bust of Nefertiti
-  maker: {value: Thutmose, role: artist}
   held_at:
     - {value: neues-museum, from: "2009-10"}
     - {value: altes-museum, from: "2005", until: "2009-10"}
@@ -122,7 +122,7 @@ notes: |
     takes no type.
   - `listed`, the span a list has held the subject: UNESCO's World Heritage List under `world-heritage`, and
     its lists of living heritage under `intangible-heritage`. That kind is one of activities, so a feast or a
-    dish UNESCO inscribed is a `designation` gap, and so is an entry in a country's own list.
+    dish UNESCO inscribed is told in its `notes`, and so is an entry in a country's own list.
   - World Heritage's `criterion`, `area_ha`, `buffer_ha`, `buffer_outline` and `danger`, which stand under
     `world-heritage` alone.
   - the `place_or_kind` fields where they hold for one kind only.
@@ -194,7 +194,7 @@ Each field has a class in the gold, which the field table states and the compari
 | class | fields | how the catalogue is held to it |
 | --- | --- | --- |
 | strict | names, shape, location, periods (`stood`, `construction`, `occurrence`, `season`, `closure`, `ruined`, `not_in_worship`), uses, access, the relations, kinds and types, World Heritage fields, maker, `iconic` | the gold states it whole. A catalogue value beyond it or other than it is an extraction error |
-| acceptable | alias, description, subtitle, picture, Wikipedia article, website, address, outline, line, length, stops, arrival points, buffer outline, what it depicts, commemorates or is dedicated to, classifications, season rule | several values are equally right. The gold states the ones it accepts or a rule. A catalogue value it says nothing of goes to review |
+| acceptable | alias, description, subtitle, picture, Wikipedia article, website, address, outline, line, length, stops, arrival points, buffer outline, what it depicts, commemorates or is dedicated to, classifications, season rule, when it was `founded` | several values are equally right. The gold states the ones it accepts or a rule. A catalogue value it says nothing of goes to review |
 | machinery | admission, tier, crowding, editions, readers, guide editions, OSM tags, component reference, list ordinal, kind answer, a source's named countries | a means of the pipeline, never stated. What it leads to, whether a place is shown, is asked of the screen |
 
 The gold is right by assumption, and every difference is adjudicated: if the gold was wrong, it is
@@ -223,6 +223,7 @@ database. `backend/src/services/goldStandard/validate.ts` reports every problem 
 - in a city whose `city.yaml` says `complete: true`, a survey line with no file and no reason to skip it;
 - a relation sourced by Wikidata alone;
 - a gap whose class `gap-classes.yaml` does not define, a class defined twice, and a class no gap is in;
+- a class with no `verdict`, or one `asked` of the model that names no issue;
 - in a city's declaration, a field the table retired or does not have, a machinery field, and a field at
   another version than the table's;
 - a statement, on the subject or under a kind, in a field its city has not declared.
@@ -267,7 +268,8 @@ steps:
      held at the Vatican Museums, where the gold names their Raphael Rooms. A venue's start that one side
      does not know is not compared, since the live model holds a start only where a source dates it.
    - `within` is compared as the containment a visit reaches, on both sides: every place the subject
-     reaches through `within` and `part_of`, save its direct whole.
+     reaches through `within` and `part_of`, save its direct whole. A route is reached through none of its
+     stops: a temple in Ubud does not stand in the drive that stops at Ubud.
    - A withdrawn statement is not compared, and an end written `..` is as open as one not written.
    - A subject's live kinds are compared too, and each kind both hold, field by field.
 4. **The report.** It gives found, held in another shape and missing, per group: places in a live kind,
@@ -485,6 +487,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - **`none` is a place met only at its parts**: a group of places, and a World Heritage site of listed
     components such as the Etruscan Necropolises of Cerveteri and Tarquinia (ADR-0255 decision 1). It holds no
     `location`, and no `outline` either: each part holds its own (ADR-0242).
+- **Where a survey line is wider than one place, the file is the place its sights send a traveller to**, and its
+  notes say what else the name covers. Where the line's Wikidata item is another thing's, the file takes its own:
+  Bali's Jatiluwih is the rice terraces, not the village beside them. Of a district and a village of one name, the
+  file is the one the line's item is: Sidemen the district. A thing of its own the line joins to it gets a file
+  too, as the bridge on a drive does.
 - **A whole the survey does not name is still written** when the ground makes it one, with `expectation:
   null`. Its parts name it. A World Heritage property wider than the place the survey names is such a
   whole: the inscription and its hectares are the Historic Sanctuary's, and Machu Picchu is part of it. A
@@ -545,13 +552,15 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     for the public or a zoo when it opened. A museum, a café, a restaurant or a shop in an older building
     stands as its building does. When it opened there is its `use`, as the Etruscan museum's use of Villa
     Giulia since 1889.
-  - A church rebuilt on its own site is the same place, and starts with the first church a page dates:
-    San Clemente with its 4th-century basilica. A square given its present form later starts with the
-    square, not with the redesign. Only a destruction that a page dates, followed by a rebuilding, splits
-    the period: St Paul Outside the Walls burnt on 15 July 1823 and was reconsecrated in 1854.
+  - A building rebuilt on its own site, under its name and for its purpose, is the same place (ADR-0217), and
+    starts with the first one a page dates: San Clemente with its 4th-century basilica, Berlin's Hotel Adlon
+    with the house of 1907. What stood there under another name or for another purpose is another building.
+    A square given its present form later starts with the square, not with the redesign. Only a destruction
+    that a page dates, followed by a rebuilding, splits the period: St Paul Outside the Walls burnt on
+    15 July 1823 and was reconsecrated in 1854.
   - A thing brought from elsewhere starts when it was set up here: the Lateran obelisk in 1588.
   - It starts at the present site. A temple founded elsewhere and moved, or lapsed and founded again on
-    the same ground, starts here; its earlier history is a gap of the class `founding`.
+    the same ground, starts here; its own beginning is its `founded`, and its earlier house is prose.
   - The date comes from a page, at its precision. Where no page dates the completion, the end of the
     earliest construction period the file states is used. If that period has no known end, the start is
     written at the precision the period's start allows. Where no page dates the start at all,
@@ -564,6 +573,18 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     or an itinerary, a hill, a lake, an island or a natural park, a town or a neighbourhood. Nor is it
     written for a place met only at its parts (`none`), whose parts state their own. A work states no
     `stood` either: its days are its `held_at` periods.
+- **An institution, a quarter or a town states when it was founded (`founded`)**, where a page dates that
+  apart from the start of what stands today: a museum older than its house, a temple moved from elsewhere,
+  Cairo's Heliopolis, laid out in 1905.
+  - A quarter is founded when it is laid out, or first subdivided under its name: Sydney's Paddington in October
+    1839.
+  - It is one date with no end. A first mention, a first settlement, a land grant and a change of rank are no
+    founding, and go to the notes.
+  - A founding told by tradition carries `?`, and its note says so. A legend with no year is prose.
+  - A house is not founded: its beginning is its `construction` and its `stood`. A shop that moved states the
+    year the business began as `founded`, and the years at this address as its `use`.
+  - The catalogue holds a founding of an institution alone, which its curator dates on an art museum's card.
+    So the field is `acceptable`, and a quarter's founding is held to nothing yet.
 - **A place that stands only as remains states its ruin.** A ruin is a period of the place (ADR-0267):
   - `ruined` runs from the date a page gives, or from one not known, and stays open while the remains stand.
     The Colosseum is in ruins since the earthquake of 1349, and Tusculum since the Romans destroyed it on
@@ -604,18 +625,21 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   rebuilt on the Heijō Palace site are written in its file. The file's note says so, so a
   reader can tell a deliberate absence from a forgotten one. A catacomb is one structure: its digging is
   its construction.
-- **A phase known only by its bounds is written as those bounds, and recorded as a gap.** A pope's
-  pontificate or "before 132" is not a period of building, and the model has no form for a bound. So the
-  statement takes the bounds as its `from` and `until` and says so in its note, and the subject's
-  `unmodelled` records what is lost. A chapel known only to have been built under Paschal I
-  is written `0817`–`0824`, the years of his pontificate.
+- **A phase known only by its bounds is written as those bounds.** "Under Paschal I" says no more than its
+  years, so the statement takes them as its `from` and `until`, and its note says what they are: the chapel
+  is written `0817`–`0824`. That is what the source gives, and no gap.
+  - A place's own start (`stood`) is one date, so it is never the bound's last year. Within a reign of about
+    forty years or less it is a year with `~`, and within a wider span it is the decade or the century:
+    Choquequirao, raised between 1438 and 1493, starts in the 15th century (`14XX`).
 - **Uses, makers and access are stated whole.**
   - A place's earlier uses are written beside its current one: Palazzo Chigi's embassies and ministries
     before the government.
   - A use is one a page tells of, not one the name suggests. An Inca royal estate is a use, as historians give
     it to Machu Picchu; the purpose in a modern name is not: the Temple of the Condor states no use.
   - A church shown by ticket is a church. It has the use `museum` only where a page says it is one.
-  - Every architect or builder a source credits with a phase is a maker.
+  - Every architect or builder a source credits with a phase is a maker. One held by attribution alone, or one
+    of two rivals, is not written: `maker` is strict, and a guess in it would count as a fact. The name goes to
+    `unmodelled`, class `attributed-maker`.
   - A maker and a phase go together, both ways. An architect named in a phase's note is a maker, and a maker's
     building is a phase: Richard Paulick and the Berlin State Opera's rebuilding of 1951–1955. The article on
     the building often names them where the article on the institution in it does not.
@@ -625,15 +649,18 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     Gezirah Palace, stands in its notes.
   - A café, restaurant or shop that moved or has branches is written as the branch the survey or the guides
     mean, else the best known, and its note names it. The `use` is the business at that address: the year it
-    was founded elsewhere is a gap of the class `founding`.
+    was founded elsewhere is its `founded`.
   - A business a guide names is looked for at its address. Where another trades there today, the file is of the
     house as it trades now: today's name is its `name`, the guide's an `alias`, and each is a `use` with its
     years. The Manly Wharf Bar of Sydney's guides is Felons Manly since October 2024.
   - A business in an older house carries the house's phases, makers and `stood`, unless the house has a file of
     its own: Cafe Sydney is `within` the Customs House and states its own rooms alone. Those are a phase only
     where a page names who designed them; a refit with no designer stands in the notes.
-  - What the ground was before the place began is a gap of the class `founding`, never a `use`: the abattoir
+  - What the ground was before the place began is told in the notes, never as a `use`: the abattoir
     where Sydney Olympic Park was laid out. An earlier use of the same building is a `use`.
+  - A beach, a headland or an island states what was built on it as its `construction`, and what it was used for
+    as its `use`, where the structure has no file of its own. The note names the structure: the rock pool of
+    Bilgola Beach.
 - **A dish, a drink, a festival and a route are places.** The model calls them so (`concepts.md` § 1).
   - A dish has the shape `none` and is `placed_in` its region.
   - A dish many countries share lists each country a page gives a home or a way of making. Where the survey names
@@ -663,15 +690,21 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     words that hold across cities. A gap's `missing` says it for this fact; its class says which recurring
     lack it is, so that one lack met in several cities, and written in other words, is counted as one.
     The bronze St Peter attributed to Arnolfo di Cambio and a Kyoto statue ascribed to a workshop are both
-    `uncertain`.
+    `attributed-maker`.
+  - Each class carries a `verdict`, which the review of the first eight cities settled (#3373,
+    `docs/research/2026-12-22-what-the-gold-cannot-say.md`). `asked`: the model is asked to hold it, in the
+    `issues` named, and every such fact is recorded, since the count is what the model weighs. `prose`: the
+    words of a card can say it, no field is asked for, and an annotator puts it in the `notes`, or into
+    `unmodelled` only where a traveller who does not read it would plan the day wrong.
   - A class is added only when no definition holds the fact, with a definition a person could apply to
     the next one; a definition that plainly holds the fact and lacks its word is reworded instead. A
     class goes when its last gap does, which is when the model gains what it lacked.
   - A new class is read back into the cities already written, in the change that adds it or before the
     next city starts. Until then their zeros say only that nobody looked.
   - A part lost and built again is no gap. Kiyomizu-dera's halls, burned and rebuilt, are phases of its
-    construction; Kōdai-ji's main hall, burned and never rebuilt, is a `part-state`. Nor is a part in ruins:
-    the note of `ruined` says which part it is.
+    construction, and Kōdai-ji's main hall, burned and never rebuilt, is told in the notes. Nor is a part in
+    ruins: the note of `ruined` says which part it is. A part shut, or shown only in some months, while the
+    rest is open is a `part-state`.
   - `npm run gold:gaps` tallies the register by class: its facts, its cities, its subjects and one
     example, the classes met in most cities first. The model's changes are chosen from that table, so a
     lack is weighed by how far it recurs, not by the city that met it first.

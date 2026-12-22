@@ -36,8 +36,8 @@ sources:
   - "https://www.visitberlin.de/en/olympic-stadium-berlin"
 unmodelled:
   - fact: "The German Stadium by Otto March, opened on 8 June 1913 for the Games of 1916, stood on this ground before the Olympiastadion"
-    class: founding
-    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+    class: history
+    missing: "another building, of another name, on the same ground before the present one"
 notes: |
   The stadium of the Olympic Games of 1936, built on Hitler's order as a show of the Nazi state for 100,000 people. Its lower half is sunk
   in the ground, and a gap in the west end opens to the Maifeld, the field for rallies, and the bell tower, which was blown up in 1947 and

@@ -25,8 +25,8 @@ sources:
   - "https://openresearch-repository.anu.edu.au/collections/0e7dc32c-80c3-4c02-bde6-f7793078423e"
 unmodelled:
   - fact: "The Tilbury Hotel in Woolloomooloo was built, as the Cowper Wharf Hotel, on the ground of an inn of the 1860s"
-    class: founding
-    missing: "a place's founding before what stands today"
+    class: history
+    missing: "another inn on the same ground before the present house"
 notes: |
   A pub a street back from the Finger Wharf, with terraces, a courtyard and an Italian-leaning dining room; disc jockeys
   play at weekends. It was made new in November 2013, for the first time in twelve years. The Noel Butlin archives have

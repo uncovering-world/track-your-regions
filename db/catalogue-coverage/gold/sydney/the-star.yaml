@@ -18,6 +18,7 @@ statements:
   use:
     - {value: "casino with hotels, restaurants and a theatre", from: "1997-11-27", source: "https://en.wikipedia.org/wiki/The_Star,_Sydney"}
   stood: {from: "1997", source: "https://en.wikipedia.org/wiki/The_Star,_Sydney"}
+  founded: {from: "1995-09-13", source: "https://en.wikipedia.org/wiki/The_Star,_Sydney", note: "as a temporary casino"}
   access: {value: open, source: "https://en.wikipedia.org/wiki/The_Star,_Sydney", note: "the main gaming floor for general entry, the private rooms for members and invited guests"}
   visible: something
   website: https://www.star.com.au/sydney/
@@ -31,9 +32,9 @@ sources:
   - "https://en.wikipedia.org/wiki/The_Star,_Sydney"
   - "https://www.wikidata.org/wiki/Q4216004"
 unmodelled:
-  - fact: "The Star began as a temporary casino opened on 13 September 1995, two years before its present building"
-    class: founding
-    missing: "an institution's founding and its earlier house, apart from the building it is in"
+  - fact: "The Star was in a temporary casino for two years before its present building"
+    class: history
+    missing: "an institution's earlier house at another address"
 notes: |
   The first casino of New South Wales, renamed from Star City on 16 September 2011, with the Lyric theatre and a hall for events. Its own site gives
   our reader no text, so its hours and its rule on age are not told. The article still calls it the only legal casino of

@@ -5,6 +5,7 @@ complete: true
 fields:
   name: 1
   stood: 1
+  founded: 1
   alias: 1
   picture: 1
   wikipedia_url: 1

@@ -21,6 +21,7 @@ statements:
     - {value: farm, from: "1542", until: "18XX", source: "https://www.kloster-chorin.org/geschichte/", note: "an estate with stables and a distillery in the abbey's rooms"}
     - {value: monastery, from: "1273", until: "1542", source: "https://de.wikipedia.org/wiki/Kloster_Chorin", note: "Cistercian"}
   stood: {from: "1300~", source: "https://www.kloster-chorin.org/geschichte/"}
+  founded: {from: "1258", source: "https://de.wikipedia.org/wiki/Kloster_Chorin", note: "as Mariensee, on an island in the Parsteiner See"}
   ruined: {source: "https://de.wikipedia.org/wiki/Kloster_Chorin", note: "left to decay after 1542, at a date no page gives: the vault of the church, the south wing and much of the east wing are gone"}
   not_in_worship: {from: "1542", source: "https://de.wikipedia.org/wiki/Kloster_Chorin"}
   access: {value: open, source: "https://www.kloster-chorin.org/besucherinformationen/", note: "daily 9:00-18:00 from April to October and 10:00-16:00 from November to March, with a ticket"}
@@ -40,9 +41,9 @@ sources:
   - "https://www.kloster-chorin.org/besucherinformationen/"
   - "https://www.visitberlin.de/en/kloster-chorin"
 unmodelled:
-  - fact: "Chorin Abbey was founded in 1258 as Mariensee on an island in the Parsteiner See and moved to its present ground on 8 September 1273"
-    class: founding
-    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+  - fact: "The abbey stood on an island in the Parsteiner See until it moved to its present ground on 8 September 1273"
+    class: history
+    missing: "an institution's earlier site"
   - fact: "Chorin Abbey is a protected monument"
     class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"

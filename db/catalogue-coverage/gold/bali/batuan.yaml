@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: -8.58556, lon: 115.2756}
   placed_in: Indonesia > Bali > Gianyar
+  founded: {from: "1022", source: "https://en.wikipedia.org/wiki/Batuan,_Bali", note: "by an inscription of saka 944 in the temple Pura Puseh"}
   access: {value: open, source: "https://en.wikipedia.org/wiki/Batuan,_Bali", note: "a sarong is given to those who visit the temples"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Batuan,_Bali"
@@ -21,13 +22,6 @@ sources:
   - "https://id.wikipedia.org/wiki/Batuan,_Sukawati,_Gianyar"
   - https://en.wikivoyage.org/wiki/Ubud
   - https://www.wikidata.org/wiki/Q2536942
-unmodelled:
-  - fact: "Batuan is mentioned in records of about 1,000 years ago"
-    class: first-date
-    missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
-  - fact: "An inscription of saka 944 in the temple Pura Puseh dates the founding of Batuan to 1022"
-    class: founding
-    missing: "a village's founding year, known from an inscription; stood and construction are a building's"
 notes: |
   A village of painters about 10 km south of Ubud. The Batuan style of painting began here in the 1930s, and galleries
   and artists' societies show it and sell it; furniture of carved teak is another of the village's trades.

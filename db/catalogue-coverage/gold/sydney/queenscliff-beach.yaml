@@ -8,6 +8,7 @@ statements:
   location: {value: {lat: -33.78694, lon: 151.28833}, source: "https://beachsafe.org.au/beach/nsw/warringah/queenscliff/queenscliff", note: "on the sand; Wikidata's point is about 500 metres off, in the streets"}
   placed_in: Australia > New South Wales > Sydney
   part_of: {value: manly-beach, role: section, source: "https://en.wikipedia.org/wiki/Manly_Beach", note: "the northern one of the three main sections"}
+  construction: {from: "1937", until: "1937", source: "https://oceanpoolsnsw.net.au/queenscliff-rock-pool-nsw-2096/", note: "the rock pool"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/queenscliff-beach", note: "page of 2026; lifeguards from October to April, by the article of Manly Beach"}
   visible: something
   picture: "Manly Beach 2007 to Queenscliff and Freshwater.jpg"
@@ -21,10 +22,6 @@ sources:
   - "https://oceanpoolsnsw.net.au/queenscliff-rock-pool-nsw-2096/"
   - "https://beachsafe.org.au/beach/nsw/warringah/queenscliff/queenscliff"
   - "https://www.wikidata.org/wiki/Q21956838"
-unmodelled:
-  - fact: "The rock pool of Queenscliff Beach was built in 1937"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   The northern end of Manly's long beach, below Queenscliff headland. Surfers know it for the bombora, the heavy waves
   that break out at sea over a submerged reef; Dave Jackman rode one in 1961. A rock pool of 50 metres, built in 1937,

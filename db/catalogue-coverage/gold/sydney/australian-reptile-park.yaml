@@ -14,6 +14,7 @@ statements:
     - {from: "1995", until: "1996", source: "https://www.reptilepark.com.au/about/about-the-park/our-history", note: "the park at Somersby"}
   maker: {value: Raybal, role: builder, source: "https://www.reptilepark.com.au/about/about-the-park/our-history", note: "the park at Somersby, and its rebuilding after the fire"}
   stood: {from: "1996-09-07", source: "https://en.wikipedia.org/wiki/Australian_Reptile_Park", note: "at this site"}
+  founded: {from: "1950", source: "https://en.wikipedia.org/wiki/Australian_Reptile_Park", note: "as the Ocean Beach Aquarium of Eric Worrell, opened in that year and in the making from 1949"}
   closure: {from: "2000-07-17", until: "2000-09-09", source: "https://en.wikipedia.org/wiki/Australian_Reptile_Park", note: "after the fire"}
   access: {value: open, source: "https://www.reptilepark.com.au/plan-your-visit", note: "a ticket; every day 9:00-17:00, shut on Christmas Day; some indoor parts close from 16:30 (page of 2026)"}
   visible: something
@@ -32,9 +33,9 @@ sources:
   - "https://www.visitnsw.com/destinations/central-coast/gosford-area/gosford/attractions/australian-reptile-park"
   - "https://www.reptilepark.com.au/"
 unmodelled:
-  - fact: "The Australian Reptile Park began as the Ocean Beach Aquarium of Eric Worrell at Umina Beach, moved to Wyoming near Gosford in 1958, opened there on 3 October 1959, and moved to Somersby in 1996"
-    class: founding
-    missing: "a zoo's founding at other sites before it came to this one"
+  - fact: "The park was at Umina Beach until it moved to Wyoming near Gosford in 1958, where it opened on 3 October 1959; it moved to Somersby in 1996"
+    class: history
+    missing: "an institution's earlier site"
 notes: |
   A zoo of snakes, spiders, crocodiles and other Australian animals on the Central Coast, an hour's drive north of
   Sydney, off the motorway. It milks snakes and funnel-web spiders and is the only supplier of their venom for

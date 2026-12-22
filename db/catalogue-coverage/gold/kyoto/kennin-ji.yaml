@@ -12,12 +12,12 @@ statements:
     - {until: "1599", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the abbot's hall (hōjō), the main hall, built in Chōkyō 1 (1487) at Ankoku-ji in Aki and moved here by Ankokuji Ekei in Keichō 4 (1599) (unmodelled); thrown down by the Muroto typhoon in 1934 and restored in December 1940"}
     - {until: "1622", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the east (great) bell tower, rebuilt in Genna 8 (1622)"}
     - {until: "1628", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the bath house, rebuilt in Kan'ei 5 (1628); taken down later and set up again at its present place on 12 March 2002"}
-    - {from: "1624", until: "1645", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the north gate, rebuilt in the Kan'ei era, which the page gives as 1624-1645 (unmodelled)"}
+    - {from: "1624", until: "1645", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the north gate, rebuilt in the Kan'ei era, which the page gives as 1624-1645"}
     - {until: "1669", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the west (small) bell tower, built in the 11th month of Kanbun 9 (1669)"}
-    - {from: "1661", until: "1673", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the Chinese gate (Mukai-karamon), built in the Kanbun era (1661-1673), the bounds the page gives (unmodelled)"}
+    - {from: "1661", until: "1673", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the Chinese gate (Mukai-karamon), built in the Kanbun era (1661-1673), the bounds the page gives"}
     - {until: "1765", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the Dharma hall (Nenge-dō), which serves as the Buddha hall, its ridge raised in Meiwa 2 (1765); Koizumi Junsaku's twin dragons were painted on its ceiling in 2002"}
     - {until: "1814", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the kitchen (Honbō), rebuilt in Bunka 11 (1814)"}
-    - {from: "1804", until: "1818", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the west gate (Sōmon), rebuilt in the Bunka era (1804-1818), the bounds the page gives (unmodelled)"}
+    - {from: "1804", until: "1818", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the west gate (Sōmon), rebuilt in the Bunka era (1804-1818), the bounds the page gives"}
     - {until: "1885", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the Rōmon gate (Hōdakaku), moved here in 1885 from Myōkō-ji, a temple of the branch at Narutaki (unmodelled), and restored by 17 January 2013"}
     - {until: "1923", source: https://ja.wikipedia.org/wiki/建仁寺, note: "the Sanmon (Bōketsurō), a gate of the late Edo period moved here in 1923 from Annei-ji in what is now Hamamatsu (unmodelled)"}
   access: open
@@ -36,9 +36,6 @@ unmodelled:
   - fact: "Kennin-ji's abbot's hall was built in 1487 at Ankoku-ji in Aki and moved to the temple in 1599, its Rōmon gate stood at Myōkō-ji in Narutaki until it was moved here in 1885, and its Sanmon, of the late Edo period, at Annei-ji in Shizuoka until 1923"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
-  - fact: "Kennin-ji's north gate is dated only to the Kan'ei era (1624-1645), its Chinese gate to the Kanbun era (1661-1673) and its west gate to the Bunka era (1804-1818)"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Kennin-ji branch of Rinzai Zen, third of the Five Mountains of Kyoto, at the south end of
   Hanamikōji. It burned in 1246, 1247, 1256, 1397, in the Ōnin War, in 1481 and in the Tenbun fire, and none of

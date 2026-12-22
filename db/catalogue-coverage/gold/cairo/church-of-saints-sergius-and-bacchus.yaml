@@ -17,7 +17,7 @@ statements:
   visible: something
   website: "https://egymonuments.gov.eg/en/monuments/church-of-saint-sergius-and-bacchus/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church"
-  stood: {from: "0705~", source: "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church"}
+  stood: {from: "0695~", source: "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church", note: "about the middle of the governor's years, 685-705; no page gives the year"}
   picture: "Cairo, chiesa di san sergio 01.JPG"
   outline: {osm: way/197960952}
 kinds:
@@ -29,9 +29,9 @@ sources:
   - "https://en.wikipedia.org/wiki/Coptic_Cairo"
   - "https://www.openstreetmap.org/way/197960952"
 unmodelled:
-  - fact: "Abu Serga is dated to the late 7th century, 685-705, by one page, to the 4th and 5th centuries by others; no page gives a year"
-    class: bounded-date
-    missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
+  - fact: "Abu Serga is dated to the 4th and 5th centuries by some pages, beside the late 7th"
+    class: uncertain
+    missing: "two datings of one building: construction and stood hold one"
   - fact: "The crypt of Abu Serga is held to be where the Holy Family rested in Egypt"
     class: uncertain
     missing: "an event held as a tradition, apart from one known to have happened"

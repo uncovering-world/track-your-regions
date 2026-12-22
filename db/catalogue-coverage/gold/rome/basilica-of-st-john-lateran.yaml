@@ -47,9 +47,6 @@ unmodelled:
   - fact: "St John Lateran stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
     class: extraterritorial
     missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
-  - fact: "The Lateran's apse for Nicholas IV, its rebuilding for Sixtus V and Borromini's renewal for Innocent X are dated only by their popes' pontificates"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The cathedral of Rome, the pope's seat. Founded in 324; damaged by the fires of 1308 and 1360 and rebuilt
   under Sixtus V in the late 16th century; Borromini renewed the interior for the Jubilee of 1650, and

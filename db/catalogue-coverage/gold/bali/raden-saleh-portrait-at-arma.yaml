@@ -17,7 +17,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Ubud"
 unmodelled:
   - fact: "Raden Saleh signed and dated the portrait in 1837, in The Hague by all indications"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The couple of the portrait are most probably Raden Saleh's own parents, by Werner Kraus"
     class: uncertain

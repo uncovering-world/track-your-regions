@@ -28,7 +28,7 @@ sources:
 unmodelled:
   - fact: "Tradition says that the sage Mpu Kuturan enlarged an older small temple at Uluwatu in the 11th century, and that Dang Hyang Nirartha added its lotus thrones in the 16th"
     class: uncertain
-    missing: "a founding known by tradition alone, given to one sage and a later one; no field holds a doubtful founding"
+    missing: "who enlarged a temple, by tradition"
   - fact: "The central courts of Pura Luhur Uluwatu may be entered only during special rituals"
     class: part-state
     missing: "courts shut to visitors: access and closure speak of the whole temple"

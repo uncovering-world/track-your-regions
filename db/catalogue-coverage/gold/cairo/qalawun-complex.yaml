@@ -37,7 +37,7 @@ unmodelled:
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Qalawun's hospital was pulled down in 1910 but for some parts, and an eye hospital was built on its ground in 1915"
-    class: part-state
+    class: history
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   Sultan Qalawun's hospital, madrasa and tomb on Bayn al-Qasrayn, on the ground of a hall of the Fatimid Western

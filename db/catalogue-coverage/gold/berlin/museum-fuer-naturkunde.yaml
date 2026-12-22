@@ -19,6 +19,7 @@ statements:
     - {value: August Tiede, role: architect, source: "https://de.wikipedia.org/wiki/Museum_für_Naturkunde_(Berlin)", note: "the main building"}
   use: {value: natural history museum, from: "1889-12-02", source: "https://de.wikipedia.org/wiki/Museum_für_Naturkunde_(Berlin)"}
   stood: {from: "1889-12-02", source: "https://de.wikipedia.org/wiki/Museum_für_Naturkunde_(Berlin)", note: "the opening, the first day it surely stood whole"}
+  founded: {from: "1810", source: "https://de.wikipedia.org/wiki/Museum_für_Naturkunde_(Berlin)", note: "with the university"}
   closure:
     - {from: "2020-03", until: "2022", source: "https://de.wikipedia.org/wiki/Museum_für_Naturkunde_(Berlin)", note: "the exhibitions, for the pandemic; to the end of 2022 by one passage, while another has Tristan Otto on show from August 2022"}
     - {until: "1945-09-16", source: "https://de.wikipedia.org/wiki/Museum_für_Naturkunde_(Berlin)", note: "shut by the war; the first museum of Berlin to open again"}
@@ -39,9 +40,6 @@ unmodelled:
   - fact: "The historic Bird Hall of the Museum für Naturkunde is shut for restoration, while the dinosaur hall and the other galleries are open"
     class: part-state
     missing: "a closure of a part of a building while the rest is open"
-  - fact: "Berlin's natural history museum was founded in 1810 with the university, and moved into its present building in 1889"
-    class: founding
-    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   It shows the tallest mounted dinosaur in the world and the T. rex Tristan Otto, both with files of
   their own, and among the fossils is the Berlin specimen of Archaeopteryx. The wet collection stands behind glass in the new east wing. The

@@ -23,7 +23,7 @@ unmodelled:
     class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
   - fact: "Fish and chips is a dish of England, of the nineteenth century, that Australia took over"
-    class: belongs-elsewhere
+    class: origin
     missing: "a dish of the whole country that is not the region's own; placed_in says where it is at home, and nothing says it came from elsewhere"
 notes: |
   Fish in batter and thick fried potatoes, eaten by the water for choice. In Sydney's shops the fish may be ling, hake or flathead, and a potato scallop, a slice of potato in batter, goes with it.

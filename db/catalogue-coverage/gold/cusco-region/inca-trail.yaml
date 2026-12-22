@@ -9,7 +9,7 @@ statements:
   placed_in: {value: Peru > Cusco Region > Urubamba, source: judgement, note: "from Piscacucho, km 82 of the railway below Ollantaytambo, to Machu Picchu, all in the province of Urubamba"}
   length_km: {value: 45, source: https://en.wikivoyage.org/wiki/Inca_Trail, note: "the classic trail of four days and three nights; a short route of two days starts at km 104. The English infobox gives 42 km, after SERNANP"}
   construction: {from: "1438", until: "1471", source: "https://es.wikipedia.org/wiki/Camino_Inca_a_Machu_Picchu", note: "bounds, not dates: built by Pachacútec, who reigned about 1438-1471"}
-  stood: {from: "1471", source: "https://es.wikipedia.org/wiki/Camino_Inca_a_Machu_Picchu"}
+  stood: {from: "1455~", source: "https://es.wikipedia.org/wiki/Camino_Inca_a_Machu_Picchu", note: "about the middle of Pachacútec's reign, 1438-1471"}
   season: {value: "closed:02/02", source: https://www.gob.pe/institucion/cultura/noticias/1359957-ministerio-de-cultura-reabrio-la-red-de-caminos-inka-hacia-machupicchu-con-visitantes-de-siete-paises, note: "closed every February for maintenance, and the closure may be extended; in 2026 it reopened on 1 March"}
   closure:
     - {from: "2025-03-01", until: "2025-03-31", source: https://busquedas.elperuano.pe/dispositivo/NL/2392474-1, note: "kept shut after February for the rains and for works"}
@@ -35,10 +35,6 @@ sources:
   - https://elperuano.pe/noticia/304170-se-reinicio-ingreso-de-turistas-a-la-red-de-caminos-inka-con-visitantes-de-doce-paises
   - https://www.gob.pe/institucion/cultura/noticias/1447550
   - https://elperuano.pe/noticia/310370-machu-picchu-nuevo-sistema-permitira-comprar-entradas-hasta-con-un-ano-de-anticipacion
-unmodelled:
-  - fact: "The Inca road to Machu Picchu is given to Pachacútec, who reigned about 1438-1471"
-    class: bounded-date
-    missing: "a road's building known only by the reign it is given to; a construction needs its own start and end"
 notes: |
   The walk to Machu Picchu along an Inca road, past Patallacta, Runkuraqay, Sayaqmarka, Phuyupatamarca, Intipata and
   Wiñay Wayna, over Warmiwañusqa (Dead Woman's Pass, 4,215 m), its highest point, and in by the Sun Gate. The classic

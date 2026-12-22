@@ -29,9 +29,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Museo_de_Arte_Precolombino,_Cusco"
   - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
 unmodelled:
-  - fact: "Casa Cabrera was built between 1534, when its plot was given out, and 1558, when it became a convent; no page read gives the years of the work"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "Casa Cabrera keeps remains of an Inca building in its entrance, held to have been a yachaywasi, a school for the sons of nobles"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"

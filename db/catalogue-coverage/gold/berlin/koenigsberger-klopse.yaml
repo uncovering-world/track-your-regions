@@ -21,7 +21,7 @@ unmodelled:
     class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
   - fact: "Königsberger Klopse come from East Prussia and are named after Königsberg, which is Kaliningrad in Russia today"
-    class: belongs-elsewhere
+    class: origin
     missing: "a dish that has left the country it comes from: placed_in says where it is eaten, and no field says where it came from"
   - fact: "Königsberger Klopse are described in print in 1845"
     class: first-date

@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/華厳寺_(京都市)
   picture: "Le Temple Bouddhiste Kegon-ji - Le jardin1.jpg"
   address: 31 Matsumuro Jike-chō, Nishikyō-ku, Kyoto
+  founded: {from: "1715", source: "https://ja.wikipedia.org/wiki/華厳寺_(京都市)", note: "when the monk Hōtan, who had entered the Anshō-ji in 1709, renamed it Kegon-ji"}
   stood: {from: "1723", source: https://ja.wikipedia.org/wiki/華厳寺_(京都市), note: "moved in Kyōhō 8 (1723) to this ground in Matsumuro, the old site of the Tendai temple Saifuku-ji"}
   outline: {osm: way/466952599}
 kinds:
@@ -20,9 +21,9 @@ kinds:
 sources:
   - https://ja.wikipedia.org/wiki/華厳寺_(京都市)
 unmodelled:
-  - fact: "Kegon-ji began when the monk Hōtan entered the Anshō-ji at Matsuo Kamiyamada in 1709 and renamed it Kegon-ji in 1715, before it moved to its present ground in 1723"
-    class: founding
-    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
+  - fact: "Kegon-ji stood at Matsuo Kamiyamada, where it had been the Anshō-ji, before it moved to its present ground in 1723"
+    class: history
+    missing: "an institution's earlier home at another address"
 notes: |
   A small independent Rinzai temple in Matsuo, south of Matsunoo Taisha, called the "bell-cricket temple" for the
   crickets it keeps singing all year. Visitors sit in its hall for tea, a sweet and a monk's sermon among the

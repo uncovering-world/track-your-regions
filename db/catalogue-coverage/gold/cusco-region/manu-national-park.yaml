@@ -10,6 +10,7 @@ statements:
   placed_in:
     - {value: Peru > Cusco Region > Paucartambo, source: https://es.wikipedia.org/wiki/Parque_nacional_del_Manu, note: "the Andean side"}
     - {value: Peru > Madre de Dios Region > Manu, source: https://es.wikipedia.org/wiki/Parque_nacional_del_Manu, note: "the Amazon side"}
+  founded: {from: "1973-05-29", source: "https://en.wikipedia.org/wiki/Manu_National_Park", note: "as a national park; a national forest from 1963 and a national reserve from 1968; enlarged on 14 July 2002"}
   access: {value: restricted, source: https://en.wikivoyage.org/wiki/Manú_National_Park, note: "the reserved zone only on a tour of a licensed operator, the core zone only for researchers; the cultural zone round the road is open to all, and the sector of Tres Cruces can be entered without a guide"}
   wikipedia_url: https://en.wikipedia.org/wiki/Manu_National_Park
   picture: "Manu riverbank.jpg"
@@ -28,9 +29,6 @@ sources:
   - https://andina.pe/agencia/noticia-el-manu-recibe-mas-20000-turistas-al-ano-y-supera-las-cifras-prepandemia-1093979.aspx
   - https://andina.pe/agencia/noticia-aprueban-reglamento-uso-turistico-del-parque-nacional-manu-600909.aspx
 unmodelled:
-  - fact: "The Manu was a national forest from 1963, a national reserve from 1968 and a national park from 29 May 1973, enlarged on 14 July 2002"
-    class: founding
-    missing: "when a protected area was set up and enlarged: the land has no construction, and neither date is a listing by UNESCO"
   - fact: "UNESCO recognised the Manu as a Biosphere Reserve in 1977"
     class: designation
     missing: "a biosphere reserve and its year: UNESCO's other programme, apart from the World Heritage list the kind holds"

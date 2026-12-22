@@ -11,11 +11,14 @@ statements:
   within: {value: palm-beach, source: "https://www.pittwateronlinenews.com/Barrenjoey-Boatshed-to-reopen-February-2024.php"}
   construction:
     - {from: "2022-02", until: "2024-02", source: "https://www.pittwateronlinenews.com/Barrenjoey-Boatshed-to-reopen-February-2024.php", note: "the old boatshed pulled down and rebuilt on the same ground, 1.5 metres higher; the opening was set for 8 February 2024 if the approvals came"}
+    - {until: "1947~", source: "https://www.pittwateronlinenews.com/Barrenjoey-Boatshed-to-reopen-February-2024.php", note: "the old boatshed"}
   maker: {value: Roslyn Toia, role: architect, source: "https://www.pittwateronlinenews.com/Barrenjoey-Boatshed-to-reopen-February-2024.php", note: "2022-2024"}
   use:
     - {value: "cafe and restaurant, as The Joey", from: "2024-02", source: "https://www.pittwateronlinenews.com/Barrenjoey-Boatshed-to-reopen-February-2024.php"}
     - {value: "cafe, as The Boathouse Palm Beach", from: "2009", until: "2022", source: "https://www.pittwateronlinenews.com/Barrenjoey-Boatshed-to-reopen-February-2024.php", note: "no page read gives its last day; the house was coming down in February 2022"}
-  stood: {from: "2024-02", source: "https://www.pittwateronlinenews.com/Barrenjoey-Boatshed-to-reopen-February-2024.php", note: "the house of today"}
+  stood:
+    - {from: "2024-02", source: "https://www.pittwateronlinenews.com/Barrenjoey-Boatshed-to-reopen-February-2024.php", note: "the house of today"}
+    - {from: "1947~", until: "2022-02", reason: demolished, source: "https://www.pittwateronlinenews.com/Barrenjoey-Boatshed-to-reopen-February-2024.php", note: "the old boatshed"}
   closure: {from: "2022", until: "2024-02", source: "https://www.pittwateronlinenews.com/Barrenjoey-Boatshed-to-reopen-February-2024.php", note: "for the rebuilding"}
   access: {value: open, source: "https://thejoeypalmbeach.com.au/", note: "every day 07:00-15:00; its page also has a notice of Friday and Saturday evenings (page of December 2026)"}
   visible: something
@@ -27,10 +30,6 @@ sources:
   - "https://concreteplayground.com/sydney/cafes/the-boathouse-palm-beach"
   - "https://www.pittwateronlinenews.com/Barrenjoey-Boatshed-to-reopen-February-2024.php"
   - "https://thejoeypalmbeach.com.au/"
-unmodelled:
-  - fact: "A boatshed of about 1947 stood by Pittwater at Palm Beach until February 2022, and The Boathouse was in it from 2009; The Joey is in the house built in its place"
-    class: founding
-    missing: "a place's founding before what stands today"
 notes: |
   The Boathouse the guides send people to is gone. Its boatshed on Pittwater, below Barrenjoey, was pulled down in 2022,
   and since February 2024 other owners, Ben May and Rob Domjen, run The Joey in the new one: breakfast and lunch on a

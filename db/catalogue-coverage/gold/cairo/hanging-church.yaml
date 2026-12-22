@@ -22,6 +22,7 @@ statements:
   visible: something
   website: "https://egymonuments.gov.eg/en/monuments/the-hanging-church/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Hanging_Church"
+  founded: {from: "02XX?", source: "https://en.wikipedia.org/wiki/Hanging_Church", note: "by tradition: the page has it date to the third century; an earlier one may have stood elsewhere in the 3rd or 4th century"}
   stood: {from: "06XX", source: "https://en.wikipedia.org/wiki/Hanging_Church"}
   picture: "THE HANGING CHURCH.jpg"
   outline: {osm: way/1240729445}
@@ -34,13 +35,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Coptic_Cairo"
   - "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church"
   - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
-unmodelled:
-  - fact: "The Hanging Church is said to date to the third century, and an earlier church may have existed elsewhere in the 3rd or 4th century"
-    class: uncertain
-    missing: "a founding held as a tradition, apart from a construction known for certain"
-  - fact: "The Hanging Church was probably built under the patriarch Isaac, 681-692, and largely rebuilt under Pope Abraham, 975-978; no page gives the years"
-    class: bounded-date
-    missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
 notes: |
   The Coptic church of the Virgin Mary, hung over the passage of a gatehouse of Babylon Fortress and reached by
   twenty-nine steps. Its sanctuaries are the Virgin's, John the Baptist's and George's. It has 110 icons, the oldest

@@ -9,6 +9,8 @@ statements:
   location: {lat: -33.81, lon: 151.27333}
   placed_in: Australia > New South Wales > Sydney
   within: {value: sydney-harbour-national-park, source: "https://en.wikipedia.org/wiki/Dobroyd_Head", note: "since 1975; in the suburb of Balgowlah Heights"}
+  construction: {from: "1923", until: "1963", source: "https://en.wikipedia.org/wiki/Dobroyd_Head", note: "small cabins round Crater Cove"}
+  use: {value: weekend cabins, from: "1923", until: "198X", source: "https://en.wikipedia.org/wiki/Dobroyd_Head", note: "round Crater Cove; lived in until that decade"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/arabanoo-lookout-at-dobroyd-head", note: "by car or public transport to the lookout, or on foot from the walk between the Spit and Manly; the park is open from sunrise to sunset (pages of 2026)"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Dobroyd_Head"
@@ -25,9 +27,6 @@ unmodelled:
   - fact: "Dobroyd Head was set aside as a defence reserve of 100 hectares in 1871 and became part of Sydney Harbour National Park in 1975"
     class: designation
     missing: "the setting aside of land and its years"
-  - fact: "Small cabins were built round Crater Cove on Dobroyd Head between 1923 and 1963 and were lived in until the 1980s"
-    class: field-scope
-    missing: "buildings on a natural headland, which states no construction or use of its own"
 notes: |
   A headland of heath opposite the harbour's mouth, between Middle Harbour and North Harbour. Simeon Lord, who owned
   land here, named it Dobroyd Point after the home of his mother in England; Dobroyd Point is now a place in

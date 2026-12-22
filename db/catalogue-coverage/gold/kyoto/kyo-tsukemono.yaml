@@ -18,7 +18,7 @@ sources:
   - https://www.japan-guide.com/e/e3931.html
 unmodelled:
   - fact: "Kyō-tsukemono and Kyō-tsukemono in kana are regional collective trademarks of the Kyoto Prefecture Pickles Cooperative, registrations 5009700 and 5009699, and Kyō-tsukemono is a Kyōmono traditional food designated by Kyoto Prefecture"
-    class: designation
+    class: product-label
     missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 notes: |
   The pickles of Kyoto, first salted to keep the season's vegetables. Suguki, shibazuke and senmaizuke are called

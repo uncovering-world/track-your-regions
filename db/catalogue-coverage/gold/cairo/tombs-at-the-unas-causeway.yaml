@@ -8,8 +8,8 @@ statements:
   location: {lat: 29.86795, lon: 31.219416}
   placed_in: Egypt > Giza Governorate
   part_of: {value: saqqara, role: feature, source: "https://en.wikivoyage.org/wiki/Saqqara", note: "listed among the tickets of the site"}
-  construction: {from: "-2445~", until: "-2421~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-the-two-brothers-niankh-khnum-and-khnumhotep/", note: "the tomb of the Two Brothers alone, by the bounds of Nyuserre's reign, c. 2445-2421 BC, whom they served; Mehu's, of the early Sixth Dynasty, has no years on a page"}
-  stood: {from: "-2421~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-the-two-brothers-niankh-khnum-and-khnumhotep/"}
+  construction: {from: "-2445~", until: "-2421~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-the-two-brothers-niankh-khnum-and-khnumhotep/", note: "the tomb of the Two Brothers alone, by the bounds of Nyuserre's reign, c. 2445-2421 BC, whom they served, or under Menkauhor after him; Mehu's, of the early Sixth Dynasty, under Teti or Pepi I, has no years on a page"}
+  stood: {from: "-2433~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-the-two-brothers-niankh-khnum-and-khnumhotep/", note: "the tomb of the Two Brothers: about the middle of Nyuserre's reign, c. 2445-2421 BC"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/", note: "by the ticket of the nobles' and New Kingdom tombs, EGP 400 for foreigners beside the site's, by the page of 4 August 2026, whose inclusive ticket names Mehu's tomb"}
   visible: something
   website: "https://egymonuments.gov.eg/en/monuments/tomb-of-the-two-brothers-niankh-khnum-and-khnumhotep/"
@@ -24,10 +24,6 @@ sources:
   - "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/"
   - "https://en.wikipedia.org/wiki/Mehu"
   - "https://en.wikipedia.org/wiki/Pyramid_of_Unas"
-unmodelled:
-  - fact: "The tomb of Niankhkhnum and Khnumhotep was built in the later Fifth Dynasty, under Nyuserre or Menkauhor, and Mehu's in the early Sixth, under Teti or Pepi I"
-    class: bounded-date
-    missing: "tombs dated only by one of two reigns: construction would read one reign's bounds as the building's"
 notes: |
   A group of tombs of officials beside the causeway of Unas, sold on one ticket as the Saqqara New Tombs. The best
   known are the tomb of the Two Brothers, Niankhkhnum and Khnumhotep, overseers of the royal manicurists, shown

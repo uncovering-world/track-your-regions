@@ -37,7 +37,7 @@ unmodelled:
     class: belongs-elsewhere
     missing: "a way of eating of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
   - fact: "The word meze is Persian by way of Turkish, and the custom is put in ancient Persia by one writer and in the Byzantine Empire by the page"
-    class: uncertain
+    class: origin
     missing: "an origin the sources give two of; no field holds where a custom of eating began, nor that it is uncertain"
 notes: |
   Small dishes set out together: tahini, hummus, baba ghanoush, pickles, stuffed leaves, salads and cheese, taken

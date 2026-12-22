@@ -23,6 +23,7 @@ statements:
   visible: something
   website: "https://gem.eg/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"
+  use: {value: museum, from: "2025-11-01", source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum", note: "the official opening; its main galleries were open on trial from 16 October 2024"}
   stood: {from: "2023", source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"}
   picture: "Grand Egyptian Museum.jpg"
   outline: {osm: relation/16783121}
@@ -34,10 +35,6 @@ sources:
   - "https://egymonuments.gov.eg/en/news/closing-of-the-grand-egyptian-museum-in-preparation-for-its-official-opening"
   - "https://egymonuments.gov.eg/en/news/the-grand-egyptian-museum-announces-the-trial-operation-of-its-main-galleries"
   - "https://www.egypttoday.com/Article/4/142230/Tutankhamun-Treasures-Move-to-GEM-for-First-Ever-Full-Showcase"
-unmodelled:
-  - fact: "The Grand Egyptian Museum was officially opened on 1 November 2025, after a trial opening of its main galleries from 16 October 2024"
-    class: founding
-    missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"
 notes: |
   The museum of ancient Egypt about 2 km from the pyramids of Giza, on some 50 hectares, hence an area. It has over
   100,000 pieces. Twelve main halls opened for a trial on 16 October 2024, without Tutankhamun's; the whole opened on

@@ -9,6 +9,7 @@ statements:
   location: {lat: 30.03528, lon: 31.23111}
   placed_in: Egypt > Cairo Governorate
   maker: {value: Jose Lamba, role: designer, source: "https://en.wikivoyage.org/wiki/Cairo/Garden_City", note: "asked in 1905 by the Nile Land and Agricultural Company to design the quarter"}
+  founded: {from: "1905", source: "https://en.wikivoyage.org/wiki/Cairo/Garden_City", note: "planned from this year by the Nile Land and Agricultural Company, on the English garden city model"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Garden_City,_Cairo"
@@ -20,10 +21,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Garden_City,_Cairo"
   - "https://ar.wikipedia.org/wiki/جاردن_سيتي"
   - "https://en.wikivoyage.org/wiki/Cairo/Garden_City"
-unmodelled:
-  - fact: "Garden City was planned from 1905 by the Nile Land and Agricultural Company as a private development on the English garden city model"
-    class: founding
-    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
 notes: |
   A quiet quarter of winding, leafy streets between Qasr al-Ayni Street and the Nile Corniche, south of Tahrir Square,
   with the American, British and Italian embassies among others. Its plan was drawn with a compass more than a ruler,

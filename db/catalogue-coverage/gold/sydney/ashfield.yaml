@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: -33.8889, lon: 151.1249}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1838", source: "https://en.wikipedia.org/wiki/Ashfield,_New_South_Wales", note: "the village, laid out by Elizabeth Underwood"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Ashfield,_New_South_Wales"
@@ -17,9 +18,9 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/Ashfield,_New_South_Wales"
 unmodelled:
-  - fact: "Elizabeth Underwood laid out the village of Ashfield in 1838, the railway station opened in 1855 and the municipal council came in 1872"
-    class: founding
-    missing: "when a village that became a suburb was laid out: a quarter states no stood"
+  - fact: "Ashfield's railway station opened in 1855 and its municipal council came in 1872"
+    class: history
+    missing: "a quarter's first mention, its rank and the city it belonged to: a founding is one date"
 notes: |
   An inner-west suburb on the railway to Parramatta, with a shopping street along Liverpool Road, grand Victorian
   buildings, Federation houses and low blocks of flats; Ashfield Park, proclaimed in 1885, has a statue of Mary

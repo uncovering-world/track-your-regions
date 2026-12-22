@@ -11,7 +11,7 @@ statements:
   part_of:
     - {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the ninth component in the article's list, in Uji"}
     - {value: day-trip-to-uji, role: member, source: https://www.japan-guide.com/e/e3975.html, note: "among Uji's top attractions; no guide read gives the trip an order"}
-  construction: {until: "1060~", source: https://ja.wikipedia.org/wiki/宇治上神社, note: "the main hall, a National Treasure and the oldest shrine building standing, dated to about 1060 by the dendrochronological survey of February 2004; the haiden, also a National Treasure, is dated only to the early Kamakura period (unmodelled)"}
+  construction: {until: "1060~", source: https://ja.wikipedia.org/wiki/宇治上神社, note: "the main hall, a National Treasure and the oldest shrine building standing, dated to about 1060 by the dendrochronological survey of February 2004; the haiden, also a National Treasure, is dated only to the early Kamakura period"}
   access: open
   dedicated_to: [Q11619989, Q317997, Q313119]
   website: https://www.ujikamijinja.jp/
@@ -24,10 +24,6 @@ kinds:
 sources:
   - https://ja.wikipedia.org/wiki/宇治上神社
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
-unmodelled:
-  - fact: "Ujigami Shrine's haiden was built in the early Kamakura period, the only date the Japanese page gives"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A shrine on the east bank of the Uji, paired with Uji Shrine next to it until the two were parted in the Meiji
   period, and made a guardian shrine of Byōdō-in when the temple was founded in 1052. It enshrines Uji no

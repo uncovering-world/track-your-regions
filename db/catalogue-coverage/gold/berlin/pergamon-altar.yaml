@@ -27,10 +27,10 @@ sources:
   - "https://www.smb.museum/en/museums-institutions/pergamonmuseum/about-us/profile/"
 unmodelled:
   - fact: "The Pergamon Altar was built in the 2nd century BC under King Eumenes II"
-    class: field-scope
+    class: work-date
     missing: "a work's time of making: construction is a place's field, and a work has none"
   - fact: "Some scholars give the design of the Pergamon Altar to the sculptor Phyromachos"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held by some as probable, apart from one known for certain"
 notes: |
   The west front of the great altar with its stairs, rebuilt indoors, and round the walls the frieze of the gods

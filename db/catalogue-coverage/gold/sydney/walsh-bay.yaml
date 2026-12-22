@@ -32,7 +32,7 @@ unmodelled:
     class: designation
     missing: "a state's listing of a wharf precinct and its year"
   - fact: "Wharf 10 at Walsh Bay was demolished in 1976"
-    class: part-state
+    class: history
     missing: "the loss of a part of a precinct whose other parts stand"
 notes: |
   The finger wharves on Hickson Road, west of the Harbour Bridge, in the suburb of Millers Point, which has no file. A

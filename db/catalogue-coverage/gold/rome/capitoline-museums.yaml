@@ -15,6 +15,8 @@ statements:
   outline: {osm: relation/9909127}
   website: https://museicapitolini.org/
   address: Piazza del Campidoglio 1, Rome
+  founded: {from: "1471", source: "https://en.wikipedia.org/wiki/Capitoline_Museums", note: "when Sixtus IV gave the Lateran bronzes to the people of Rome"}
+  use: {value: museum, from: "1734", source: "https://en.wikipedia.org/wiki/Capitoline_Museums", note: "the opening to the public"}
   stood: true
 kinds:
   art-museums: {}
@@ -22,10 +24,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Capitoline_Museums
   - https://it.wikipedia.org/wiki/Musei_Capitolini
-unmodelled:
-  - fact: "The Capitoline Museums date their beginning to 1471, when Sixtus IV gave the Lateran bronzes to the people of Rome, and opened to the public in 1734"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   The Palazzo dei Conservatori and the Palazzo Nuovo face each other across Michelangelo's Piazza del
   Campidoglio and are joined underground by the Galleria Lapidaria, dug in the 1930s, from which the Tabularium

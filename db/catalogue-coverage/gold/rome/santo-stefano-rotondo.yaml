@@ -19,17 +19,14 @@ statements:
   picture: "RomaSStefanoRotIngresso.JPG"
   outline: {osm: relation/1576101}
   dedicated_to: [Q161775, Q177903]
-  stood: {from: "0483", source: "https://en.wikipedia.org/wiki/Santo_Stefano_al_Monte_Celio"}
+  stood: {from: "0475~", source: "https://en.wikipedia.org/wiki/Santo_Stefano_al_Monte_Celio", note: "about the middle of the years Simplicius consecrated it in, 468-483"}
 kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/Santo_Stefano_al_Monte_Celio
 unmodelled:
-  - fact: "Santo Stefano Rotondo is dated only by Leo I's commission (440-461) and Simplicius's consecration (468-483), and Rossellino's work by Nicholas V's pontificate (1447-1455)"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "The outer ambulatory of Santo Stefano Rotondo was given up in the rebuilding of 1139-1143 and later pulled down"
-    class: part-state
+    class: history
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   Rome's first church on a circular plan, on the Caelian. Commissioned under Leo I (its roof beams date to about

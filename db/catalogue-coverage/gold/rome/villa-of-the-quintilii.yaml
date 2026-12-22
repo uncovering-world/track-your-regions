@@ -22,17 +22,13 @@ statements:
   outline: {osm: relation/2052753}
   website: https://www.parcoarcheologicoappiaantica.it/
   visible: something
-  stood: {from: "0138", source: "https://en.wikipedia.org/wiki/Villa_of_the_Quintilii"}
+  stood: {from: "0128~", source: "https://en.wikipedia.org/wiki/Villa_of_the_Quintilii", note: "about the middle of Hadrian's reign, 117-138"}
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Villa_of_the_Quintilii
   - https://it.wikipedia.org/wiki/Villa_dei_Quintili
   - https://www.parcoarcheologicoappiaantica.it/in-evidenza/nasce-il-biglietto-regina-viarum/
-unmodelled:
-  - fact: "The Villa of the Quintilii was built in Hadrian's reign (117-138) by the brothers Quintilius, as brick stamps of the reception rooms show"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A great Roman villa beyond the fifth milestone of the Via Appia Antica, reaching to the seventh kilometre of the
   Via Appia Nuova: built in Hadrian's time by the brothers Sextus Quintilius Condianus and Sextus Quintilius

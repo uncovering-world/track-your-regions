@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Otagi_Nenbutsu-ji
   picture: "Otagi nenbutsuji08s3200.jpg"
   address: 2-5 Saga Toriimoto Fukatani-chō, Ukyō-ku, Kyoto
+  founded: {from: "0766?", source: "https://ja.wikipedia.org/wiki/愛宕念仏寺", note: "by tradition, by Empress Shōtoku"}
   stood: {from: "1922", source: https://ja.wikipedia.org/wiki/愛宕念仏寺, note: "the temple moved here from Higashiyama in Taishō 11 (1922), bringing its main hall"}
   outline: {osm: way/1230442951}
 kinds:
@@ -25,9 +26,9 @@ sources:
   - https://ja.wikipedia.org/wiki/愛宕念仏寺
   - https://www.japan-guide.com/e/e3912.html
 unmodelled:
-  - fact: "Otagi Nenbutsu-ji was founded, by tradition, by Empress Shōtoku in 766 near Rokuharamitsu-ji on today's Matsubara-dōri in Higashiyama, and was restored by Senkan under Emperor Daigo after a Kamo River flood had washed it away"
-    class: founding
-    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
+  - fact: "Otagi Nenbutsu-ji stood near Rokuharamitsu-ji on today's Matsubara-dōri in Higashiyama until 1922, and was restored there by Senkan under Emperor Daigo after a Kamo River flood had washed it away"
+    class: history
+    missing: "an institution's earlier home at another address"
   - fact: "Otagi Nenbutsu-ji's main hall, an Important Cultural Property rebuilt in the mid-Kamakura period, was moved from Higashiyama to Saga in 1922"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"

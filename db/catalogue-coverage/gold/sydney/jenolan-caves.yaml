@@ -10,6 +10,8 @@ statements:
   address: "4655 Jenolan Caves Road, Jenolan NSW 2790"
   placed_in: {value: Australia > New South Wales > Central Tablelands, source: "https://en.wikipedia.org/wiki/Jenolan_Caves", note: "in the council area of Oberon, west of the Blue Mountains"}
   part_of: {value: greater-blue-mountains-area, role: component, source: "https://en.wikipedia.org/wiki/Jenolan_Caves", note: "the caves and their conservation reserve, one of its eight protected areas, since 2000"}
+  construction: {from: "1898", until: "", source: "https://en.wikipedia.org/wiki/Jenolan_Caves", note: "the Jenolan Caves House, the hotel at the caves, built in stages after a fire of 1895 had destroyed part of the older wooden houses"}
+  maker: {value: Walter Liberty Vernon, role: architect, source: "https://en.wikipedia.org/wiki/Jenolan_Caves", note: "the Jenolan Caves House"}
   closure: {from: "2024-04", source: "https://jenolancaves.org.au/", note: "after the storms of 2021 to 2024 wrecked the road; the caves plan to open again in early 2027, and the park's alert has them shut until March 2027. The article counts from 15 July 2024"}
   access: {value: none, source: "https://jenolancaves.org.au/", note: "road, caves and tracks are closed until early 2027; when open, the show caves are seen on a guided tour"}
   visible: something
@@ -37,9 +39,6 @@ unmodelled:
   - fact: "The Jenolan Caves Reserve is on the New South Wales State Heritage Register since 25 June 2004, no. 1698, and was put on the former Register of the National Estate in 1978; the caves are on the Australian National Heritage List"
     class: designation
     missing: "a state's and a nation's heritage listings of a natural place, and their years"
-  - fact: "The Jenolan Caves House, the hotel at the caves, was designed by Walter Liberty Vernon in 1897 and built in stages from 1898, after a fire of 1895 destroyed part of the wooden houses of Jeremiah Wilson"
-    class: field-scope
-    missing: "a building and its architect in a natural place, which states no construction or maker of its own"
 notes: |
   Limestone caves on the Jenolan River, with more than 40 km of passages; eleven caves are fitted out as show caves.
   They are about 175 km west of Sydney by the article, in a reserve of 3,083 hectares. The clay in them was dated to

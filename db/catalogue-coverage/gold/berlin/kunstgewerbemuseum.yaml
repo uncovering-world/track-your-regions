@@ -18,6 +18,7 @@ statements:
     - {value: Rolf Gutbrod, role: architect, source: "https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/about-us/profile/"}
   use: {value: museum of decorative arts, from: "1985", source: "https://de.wikipedia.org/wiki/Kunstgewerbemuseum_Berlin"}
   stood: {from: "1985", source: "https://en.wikipedia.org/wiki/Kunstgewerbemuseum_Berlin"}
+  founded: {from: "1868", source: "https://de.wikipedia.org/wiki/Kunstgewerbemuseum_Berlin", note: "as the Deutsches Gewerbe-Museum"}
   closure: {from: "2012", until: "2014-11-22", source: "https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/about-us/profile/"}
   access: {value: open, source: "https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/plan-your-visit/", note: "a ticket; closed on Monday and Tuesday, Wednesday to Friday 10:00-17:00, weekends 11:00-18:00"}
   visible: something
@@ -37,9 +38,6 @@ unmodelled:
   - fact: "The Guelph Treasure of the Kunstgewerbemuseum is not on display now, while the museum is open"
     class: part-state
     missing: "a closure of a part of a museum, or a chief work of it off show, while the rest is open"
-  - fact: "Berlin's Kunstgewerbemuseum was founded in 1868 as the Deutsches Gewerbe-Museum, and has been in its present building since 1985"
-    class: founding
-    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   The oldest museum of its kind in Germany: goldsmiths' work, porcelain, furniture, fashion and design. Its medieval church
   treasure, the Guelph Treasure, is put away while a new display is made. The museum was in what is now the Gropius Bau

@@ -13,9 +13,9 @@ const gap = (subject: string, name: string, fact = `${subject} ${name}`): Gap =>
 
 describe('tallyGaps', () => {
   const classes = [
-    { class: 'attribution', definition: 'a maker held as an attribution' },
-    { class: 'bounded-date', definition: 'a date known only by its bounds' },
-    { class: 'founding', definition: 'an institution\'s founding' },
+    { class: 'attribution', verdict: 'asked' as const, issues: [7, 8], definition: 'a maker held as an attribution' },
+    { class: 'bounded-date', verdict: 'prose' as const, definition: 'a date known only by its bounds' },
+    { class: 'founding', verdict: 'prose' as const, definition: 'an institution\'s founding' },
   ];
 
   it('orders the classes met in most cities first, then by facts, then by name', () => {
@@ -34,7 +34,7 @@ describe('tallyGaps', () => {
   it('renders one row a class and the definitions', () => {
     const text = renderGaps(tallyGaps([gap('rome/column', 'attribution'), gap('kyoto/kinkaku-ji', 'attribution')], classes.slice(0, 1)));
     expect(text).toContain('2 facts in 1 class, met in 2 cities: kyoto, rome.');
-    expect(text).toContain('| attribution | 2 | 2 | 2 | kyoto, rome | rome/column attribution |');
+    expect(text).toContain('| attribution | asked in #7, #8 | 2 | 2 | 2 | kyoto, rome | rome/column attribution |');
     expect(text).toContain('- **attribution**: a maker held as an attribution');
   });
 });

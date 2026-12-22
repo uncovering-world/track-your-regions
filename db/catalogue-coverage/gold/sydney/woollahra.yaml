@@ -18,8 +18,8 @@ sources:
   - "https://en.wikipedia.org/wiki/Woollahra"
 unmodelled:
   - fact: "Daniel Cooper laid the foundations of Woollahra House, from which Woollahra takes its name, in 1856"
-    class: founding
-    missing: "when a suburb began and took its name: a quarter states no stood"
+    class: history
+    missing: "where a name comes from: the place has no former name in it"
 notes: |
   A suburb of tree-lined streets five kilometres east of the centre, next to Paddington, with many art galleries,
   antique shops and cafés around Queen Street. It gives its name to the council, whose seat is in Double Bay. It is on

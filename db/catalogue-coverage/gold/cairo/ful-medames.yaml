@@ -40,7 +40,7 @@ unmodelled:
     class: belongs-elsewhere
     missing: "a dish of a country and of many others that a city's travellers expect: its countries are placed, and Cairo, where the traveller looks for it, is not"
   - fact: "Some writers trace ful medames to ancient Egypt, while the finds the page tells of are 2,600 dried beans at a late Neolithic site near Nazareth and a mention in the Jerusalem Talmud"
-    class: uncertain
+    class: origin
     missing: "an origin that is suggested and not shown; no field holds where a dish began, nor marks it as uncertain"
 notes: |
   Fava beans cooked till very soft in a large metal jug and served out of it, with oil and cumin, and with garlic,

@@ -12,7 +12,6 @@ statements:
   construction:
     - {from: "0715", until: "0716", source: "https://ar.wikipedia.org/wiki/مقياس_النيل_(الروضة)", note: "the first, remade the year after"}
     - {from: "0861", until: "0861", source: "https://egymonuments.gov.eg/en/monuments/rawda-island-nilometer/", note: "247 AH, by order of the caliph al-Mutawakkil; what is seen today"}
-  maker: {value: Ahmad ibn Muhammad al-Hasib, role: builder, source: "https://ar.wikipedia.org/wiki/مقياس_النيل_(الروضة)", note: "\"by his hands\", in Ibn Khallikan's account of the inscription; the German article calls him the architect"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/rawda-island-nilometer/", note: "every day 09:00-17:00; EGP 120 for foreigners"}
   visible: something
   website: "https://egymonuments.gov.eg/en/monuments/rawda-island-nilometer/"
@@ -33,7 +32,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
 unmodelled:
   - fact: "The Nilometer on Roda Island is given to al-Farghani as well as to Ahmad ibn Muhammad al-Hasib"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker by one source and another by the next: maker holds who made it, not who is said to have"
 notes: |
   A stone well with a marble column of 19 cubits in its middle, by which the height of the Nile's flood was read and

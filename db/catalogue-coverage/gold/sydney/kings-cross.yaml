@@ -4,7 +4,9 @@ expectation: kings-cross
 ids: {wikidata: Q1324167}
 statements:
   name: Kings Cross
-  alias: ["The Cross", "Queen's Cross"]
+  alias:
+    - "The Cross"
+    - {value: Queen's Cross, from: "1897", until: "1905", source: "https://en.wikipedia.org/wiki/Kings_Cross,_New_South_Wales"}
   shape: area
   location: {lat: -33.87373, lon: 151.22357}
   placed_in: Australia > New South Wales > Sydney
@@ -19,10 +21,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Kings_Cross,_New_South_Wales"
   - "https://en.wikipedia.org/wiki/Potts_Point"
   - "https://www.sydney.com/destinations/sydney/sydney-city/kings-cross"
-unmodelled:
-  - fact: "The crossing at Kings Cross was named Queen's Cross in 1897 and renamed Kings Cross in 1905"
-    class: founding
-    missing: "when a locality took its name: a quarter states no stood"
 notes: |
   The night-life quarter about two kilometres east of the centre, a locality and not a suburb, around the crossing of
   William Street, Darlinghurst Road and Victoria Street. It was long the city's red-light district. Under the lockout

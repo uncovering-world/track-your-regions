@@ -24,10 +24,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Plaza_de_Armas_(Cusco)"
   - https://es.wikipedia.org/wiki/Plaza_de_Armas_de_Cusco
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2600
-unmodelled:
-  - fact: "The Inca square of Cusco was laid out in the 15th century by order of Pachacútec; no page read gives the years of the work"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The square of the Inca capital, where its armies were received and its feasts held, and of the Spanish city,
   under the cathedral and the Compañía, with arcades on every side. Túpac Amaru II was executed here in 1781. Inti

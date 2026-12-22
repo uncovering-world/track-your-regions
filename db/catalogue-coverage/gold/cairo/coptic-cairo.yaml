@@ -23,8 +23,8 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
 unmodelled:
   - fact: "The ground of Coptic Cairo was first settled as a Persian strongpoint on the Nile in the 6th century BC"
-    class: founding
-    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+    class: history
+    missing: "what the ground was before the quarter"
   - fact: "By tradition the Holy Family stayed in what is now Coptic Cairo on the flight into Egypt"
     class: uncertain
     missing: "an event held as a tradition, apart from one known to have happened"

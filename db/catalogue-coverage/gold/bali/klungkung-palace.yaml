@@ -37,7 +37,7 @@ sources:
   - "https://www.detik.com/bali/budaya/d-7045636/mengunjungi-kerta-gosa-peradaban-zaman-kerajaan-di-klungkung"
 unmodelled:
   - fact: "Dewa Agung Jambe, the founder of the kingdom, is believed to have designed the palace of Klungkung"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held as probable: maker states him as known"
 notes: |
   What is left of the palace of the Dewa Agung, the highest of Bali's kings, at the crossroads of Semarapura: the

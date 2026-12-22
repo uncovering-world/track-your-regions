@@ -10,7 +10,7 @@ statements:
   placed_in: Egypt > Giza Governorate
   part_of: {value: giza-pyramid-complex, role: feature, source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-menkaure/", note: "the area's entry ticket is required"}
   construction: {from: "-2532~", until: "-2503~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-menkaure/", note: "the bounds of Menkaure's reign, c. 2532-2503 BC; he died before the complex was complete, and it was finished in mudbrick, by the English article under his successor Shepseskaf. That article's infobox says c. 2500 BC, and the one on the Giza complex a completion about 2510 BC"}
-  stood: {from: "-2503~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-menkaure/"}
+  stood: {from: "-2510~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-menkaure/", note: "the year the English article on the Giza complex gives its completion, near the end of Menkaure's reign"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-menkaure/", note: "seen from outside with the area ticket; the inside, EGP 280 when open, is closed since September 2026"}
   visible: something
   website: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-menkaure/"
@@ -27,9 +27,6 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Giza"
   - "https://www.egyptindependent.com/egypt-announces-closure-of-the-pyramid-of-menkaure/"
 unmodelled:
-  - fact: "The Pyramid of Menkaure was built in Menkaure's reign, c. 2532-2503 BC, and left unfinished at his death"
-    class: bounded-date
-    missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
   - fact: "The inside of the Pyramid of Menkaure has been closed for maintenance since September 2026, while the pyramid is still visited from outside"
     class: part-state
     missing: "a closure of a monument's inside alone: closure would say the whole pyramid is shut"

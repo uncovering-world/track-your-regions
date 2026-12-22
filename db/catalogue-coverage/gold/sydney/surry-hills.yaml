@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: -33.88611, lon: 151.21111}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1814", source: "https://en.wikipedia.org/wiki/Surry_Hills", note: "the first subdivision and sale of an estate"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Surry_Hills"
@@ -18,9 +19,9 @@ sources:
   - "https://en.wikipedia.org/wiki/Surry_Hills"
   - "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills"
 unmodelled:
-  - fact: "Land in Surry Hills was granted from the 1790s, and an estate there was first subdivided and sold in 1814"
-    class: founding
-    missing: "when a suburb was granted and laid out: a quarter states no stood"
+  - fact: "Land in Surry Hills was granted from the 1790s"
+    class: history
+    missing: "a land grant or a first house, which is no founding"
 notes: |
   An inner-east suburb of terrace houses, cafés, restaurants, galleries and theatre within a walk of the city centre,
   between Central station, Darlinghurst, Paddington and Redfern; Crown Street is its spine and has a file of its own.

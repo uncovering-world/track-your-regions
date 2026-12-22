@@ -18,7 +18,7 @@ sources:
   - https://www.japan-guide.com/e/e4105.html
 unmodelled:
   - fact: "The Yakushi Triad is of the late 7th or early 8th century: either cast by 688 at the first Yakushi-ji in Fujiwara-kyō and moved, or cast new after the temple moved to Heijō-kyō; the question is not settled"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   Three gilt-bronze figures, the Healing Buddha Yakushi (254.7 cm) between the bodhisattvas Nikkō (317.3 cm) and

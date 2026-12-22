@@ -23,6 +23,7 @@ statements:
     - {value: Kazuyo Sejima, role: architect, source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "of SANAA, the north building"}
     - {value: Ryue Nishizawa, role: architect, source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "of SANAA, the north building"}
   stood: {from: "1897", source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "the first stage opened in May 1897"}
+  founded: {from: "1871", source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "as the New South Wales Academy of Art, after a meeting of 24 April; the article's first lines have 1872"}
   access: {value: open, source: "https://www.artgallery.nsw.gov.au/visit/", note: "general entry free, a ticket for some exhibitions; daily 10:00-17:00, to 22:00 on Wednesday, closed on Christmas Day and Good Friday (page of 2026)"}
   visible: something
   website: https://www.artgallery.nsw.gov.au/
@@ -37,9 +38,9 @@ sources:
   - "https://www.artgallery.nsw.gov.au/about-us/history/history-of-the-building"
   - "https://www.wikidata.org/wiki/Q705551"
 unmodelled:
-  - fact: "The Art Gallery of New South Wales grew from an Academy of Art set up after a meeting of 24 April 1871, was given public money in 1874 and showed its pictures in a dance hall, in the Fine Arts Annexe of the International Exhibition and in a shed of 1885 before its own building of 1896"
-    class: founding
-    missing: "an institution's founding and the three houses it had before the building it is in"
+  - fact: "The gallery showed its pictures in a dance hall, in the Fine Arts Annexe of the International Exhibition and in a shed of 1885 before its own building"
+    class: history
+    missing: "an institution's earlier house at another address"
   - fact: "The Tank, an underground oil bunker of the Second World War, is now a gallery of the north building of the Art Gallery of New South Wales"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"

@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: -33.9075, lon: 151.22556}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "188X", source: "https://en.wikipedia.org/wiki/Kensington,_New_South_Wales", note: "its residential land issued late in the decade, under the name of the London suburb"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Kensington,_New_South_Wales"
@@ -16,10 +17,6 @@ kinds:
   neighbourhoods: {}
 sources:
   - "https://en.wikipedia.org/wiki/Kensington,_New_South_Wales"
-unmodelled:
-  - fact: "Kensington took its name in the late 1880s, when its residential land was issued, after the London suburb"
-    class: founding
-    missing: "when a suburb was laid out and named: a quarter states no stood"
 notes: |
   A mostly residential suburb four kilometres south-east of the centre, along Anzac Parade, with the main campus of
   the University of New South Wales, the National Institute of Dramatic Art and a handful of cafés and restaurants.

@@ -17,6 +17,7 @@ statements:
     - {value: museum, from: "2011-01-21", source: "https://de.wikipedia.org/wiki/Computerspielemuseum_Berlin"}
     - {value: café, from: "1953-05-01", until: "199X", source: "https://www.computerspielemuseum.de/Museum/14-Geschichte-des-Standortes.htm", note: "the Café Warschau, one of the best known in the GDR; it shut for want of guests after 1989"}
   stood: {from: "1953", source: "https://www.computerspielemuseum.de/Museum/14-Geschichte-des-Standortes.htm", note: "the opening of the café in it"}
+  founded: {from: "1997", source: "https://de.wikipedia.org/wiki/Computerspielemuseum_Berlin"}
   access: {value: open, source: "https://www.computerspielemuseum.de/Museum/14-Geschichte-des-Standortes.htm", note: "daily 10:00-20:00, with a ticket"}
   visible: something
   address: "Karl-Marx-Allee 93a, 10243 Berlin"
@@ -32,9 +33,9 @@ sources:
   - "https://www.visitberlin.de/en/computerspielemuseum-computer-games-museum"
   - "https://www.openstreetmap.org/relation/55763"
 unmodelled:
-  - fact: "The Computerspielemuseum was founded in 1997 and had its exhibition elsewhere in Berlin until 2000"
-    class: founding
-    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+  - fact: "The Computerspielemuseum had its exhibition elsewhere in Berlin until 2000"
+    class: history
+    missing: "an institution's earlier house at another address"
 notes: |
   The world's first museum of computer games, with consoles from the Magnavox Odyssey of 1972 on, an arcade of the 1980s to play in, and the
   PainStation, which hurts the loser. It is in a former Polish café on the show street of East Berlin.

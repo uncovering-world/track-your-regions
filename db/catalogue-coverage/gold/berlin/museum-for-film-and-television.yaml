@@ -21,6 +21,7 @@ statements:
     - {value: Hans Heinrich Müller, role: architect, source: "https://de.wikipedia.org/wiki/E-Werk_(Berlin)"}
     - {value: HSH Architektur, role: architect, source: "https://de.wikipedia.org/wiki/E-Werk_(Berlin)", note: "the restoration to 2005"}
   stood: {from: "1928", source: "https://de.wikipedia.org/wiki/E-Werk_(Berlin)"}
+  founded: {from: "2000-09-25", source: "https://de.wikipedia.org/wiki/Museum_für_Film_und_Fernsehen", note: "the opening of the museum, in the Sony Center; the Deutsche Kinemathek that runs it is older"}
   closure: {from: "2026", until: "..", source: "https://www.deutsche-kinemathek.de/en/visit/plan-your-visit", note: "between exhibitions, to 18 March 2027; film showings and events go on"}
   access: {value: restricted, source: "https://www.deutsche-kinemathek.de/en/visit/plan-your-visit", note: "no exhibition is on this winter, only film showings and events; from 18 March 2027 Thursday to Sunday 10:00-18:00, with a ticket"}
   visible: something
@@ -39,9 +40,9 @@ sources:
   - "https://www.deutsche-kinemathek.de/en/kinemathek/history"
   - "https://de.wikipedia.org/wiki/E-Werk_(Berlin)"
 unmodelled:
-  - fact: "The Museum for Film and Television was in the Sony Center on Potsdamer Platz from 25 September 2000 to 31 October 2024"
-    class: founding
-    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+  - fact: "The Museum for Film and Television was in the Sony Center on Potsdamer Platz until 31 October 2024"
+    class: history
+    missing: "an institution's earlier house at another address"
   - fact: "The E-Werk, the house of the Museum for Film and Television, has been a protected monument since 1987"
     class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"

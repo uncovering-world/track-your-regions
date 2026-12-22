@@ -9,6 +9,7 @@ statements:
   location: {lat: 29.9675, lon: 31.25}
   placed_in: Egypt > Cairo Governorate
   maker: {value: Alexander J. Adams, role: designer, source: "https://en.wikipedia.org/wiki/Maadi", note: "the town plan of 1905"}
+  founded: {from: "1905", source: "https://en.wikipedia.org/wiki/Maadi", note: "planned in this year, after the railway between Cairo and Helwan of 1904; built by the Delta Land Company from 1907"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Maadi"
@@ -18,10 +19,6 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/Maadi"
   - "https://ar.wikipedia.org/wiki/المعادي"
-unmodelled:
-  - fact: "Modern Maadi began in 1904 with the railway between Cairo and Helwan, was planned in 1905 and was built by the Delta Land Company from 1907"
-    class: founding
-    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
 notes: |
   A leafy district on the Nile's east bank, about 12 km upriver from Downtown, of villas, wide streets and
   roundabouts, popular with foreigners; its street of cafés is Road 9. Adams, a retired Canadian officer, planned it,

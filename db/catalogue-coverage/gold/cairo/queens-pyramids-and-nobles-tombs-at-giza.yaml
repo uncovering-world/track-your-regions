@@ -9,8 +9,8 @@ statements:
   location: {lat: 29.9782, lon: 31.1374}
   placed_in: Egypt > Giza Governorate
   part_of: {value: giza-pyramid-complex, role: feature, source: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/", note: "a part of Khufu's pyramid complex, on the plateau, with no ticket of its own on the page"}
-  construction: {from: "-2589~", until: "-2566~", source: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/", note: "the first of its tombs: most of the mastabas were built in Khufu's reign, c. 2589-2566 BC, whose bounds these are; tombs were added under Khafre and into the Fifth and Sixth Dynasties"}
-  stood: {from: "-2566~", source: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/"}
+  construction: {from: "-2589~", until: "-2566~", source: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/", note: "the first of its tombs: most of the mastabas were built in Khufu's reign, c. 2589-2566 BC, whose bounds these are, the first of them about its 17th to 24th years; tombs were added under Khafre and into the Fifth and Sixth Dynasties"}
+  stood: {from: "-2570~", source: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/", note: "the first of the mastabas were built about the 17th to 24th years of Khufu, who reigned c. 2589-2566 BC"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/", note: "07:00-17:00 with the area ticket, by the page of 29 March 2026; several of the tombs are open by Wikivoyage: the ministry inaugurated those of Idu and Qar and lists daily hours for Khufukhaf I's"}
   visible: something
   website: "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/"
@@ -26,10 +26,6 @@ sources:
   - "https://ar.wikipedia.org/wiki/الجبانة_الشرقية_(الجيزة)"
   - "https://en.wikivoyage.org/wiki/Cairo/Giza"
   - "https://egymonuments.gov.eg/en/news/opening-of-the-tombs-of-edo-and-qar/"
-unmodelled:
-  - fact: "The first mastabas of Giza's Eastern Cemetery were built in Khufu's reign, c. 2589-2566 BC, about its 17th to 24th years"
-    class: bounded-date
-    missing: "building dated by the regnal years of a king whose own years are approximate: construction would read the reign's bounds as the building's"
 notes: |
   The cemetery east of the Great Pyramid, cemetery G 7000: three queens' pyramids 45 to 49 m wide, given to
   Hetepheres I, Meritites I and Henutsen, and streets of mastabas of Khufu's family, that of his half-brother

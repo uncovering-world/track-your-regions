@@ -14,6 +14,7 @@ statements:
     - {value: theatre, from: "1973", source: "https://newtheatre.org.au/our-history/"}
     - {value: factory, until: "1972", source: "https://newtheatre.org.au/our-history/", note: "of picture tubes"}
   stood: true
+  founded: {from: "1932", source: "https://newtheatre.org.au/our-history/", note: "as the Workers' Art Club"}
   access: {value: open, source: "https://newtheatre.org.au/", note: "by ticket, on show days; the season of 2027 is announced (page of December 2026)"}
   visible: something
   address: "542 King Street, Newtown NSW 2042"
@@ -27,8 +28,8 @@ sources:
   - "https://newtheatre.org.au/our-history/"
   - "https://newtheatre.org.au/"
 unmodelled:
-  - fact: "The New Theatre of Sydney was founded in 1932 as the Workers' Art Club and played in Pitt Street, Castlereagh Street, Sussex Street and Darlinghurst before it moved to Newtown in 1973"
-    class: founding
-    missing: "an institution's founding and its earlier house, apart from the building it is in"
+  - fact: "The New Theatre played in Pitt Street, Castlereagh Street, Sussex Street and Darlinghurst before it moved to Newtown in 1973"
+    class: history
+    missing: "an institution's earlier house at another address"
 notes: |
   The oldest theatre company of New South Wales that has never stopped playing, begun as a workers' club with the slogan "Art is a weapon" and still run by volunteers. Its anti-Nazi play of 1936 was banned after the German consul complained, and it played it all the same.

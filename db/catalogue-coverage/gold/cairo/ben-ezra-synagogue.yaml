@@ -32,9 +32,9 @@ sources:
   - "https://ar.wikipedia.org/wiki/كنيس_بن_عزرا"
   - "https://ar.wikipedia.org/wiki/القاهرة_القبطية"
 unmodelled:
-  - fact: "The Ben Ezra Synagogue existed before 882 and is probably older than Islam; its founding date is unknown"
-    class: bounded-date
-    missing: "a construction known only to be before a year: construction holds a start and an end, not bounds on them"
+  - fact: "The Ben Ezra Synagogue is probably older than Islam, and no page dates its founding"
+    class: uncertain
+    missing: "a founding that no page dates, held as probably older than an age"
   - fact: "Folklore places the finding of the infant Moses at the well behind the Ben Ezra Synagogue"
     class: uncertain
     missing: "an event held as a tradition, apart from one known to have happened"

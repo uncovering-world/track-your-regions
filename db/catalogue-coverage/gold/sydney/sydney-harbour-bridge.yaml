@@ -32,7 +32,7 @@ unmodelled:
     class: designation
     missing: "a state's and a nation's listing of a bridge and their years; listed is of a World Heritage site alone"
   - fact: "The eastern side of the Sydney Harbour Bridge carried trams until 1958, when the tracks became two more road lanes"
-    class: part-state
+    class: history
     missing: "the use of one side of a bridge that carried road and rail besides"
 notes: |
   The steel arch from Dawes Point in The Rocks to Milsons Point, 48.8 m wide, its top 134 m above the water. John Bradfield

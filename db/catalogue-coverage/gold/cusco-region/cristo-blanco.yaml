@@ -10,9 +10,6 @@ statements:
   placed_in: Peru > Cusco Region > Cusco
   within: {value: sacsayhuaman, source: https://www.openstreetmap.org/way/83130621, note: "by its point, inside OpenStreetMap's outline of the reserve"}
   construction: {from: "1945", until: "1945", source: "https://es.wikipedia.org/wiki/Cristo_Blanco", note: "erected in 1945; one page has the first stone laid at Inti Raymi, without a year"}
-  maker:
-    - {value: Ernesto Olazo Allende, role: artist, source: "https://es.wikipedia.org/wiki/Cristo_Blanco", note: "the author by the infobox, and the maker by the Brazil-Arab News Agency"}
-    - {value: Francisco Olazo Allende, role: artist, source: "https://es.wikipedia.org/wiki/Cristo_Blanco", note: "named with Ernesto as the artist by the infobox; alone by two travel pages"}
   access: {value: open, source: "https://terandes.com/en/blog/cusco/viewpoints/white-christ/", note: "free, from early morning to sunset"}
   wikipedia_url: "https://es.wikipedia.org/wiki/Cristo_Blanco"
   picture: "CristoBlancoCuzco.jpg"
@@ -30,7 +27,7 @@ sources:
   - https://www.openstreetmap.org/way/83130621
 unmodelled:
   - fact: "The Cristo Blanco is given to Ernesto Olazo Allende, to his brother Francisco, or to both"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker that sources give differently, apart from a maker known for certain"
 notes: |
   A white Christ 8 m high with open arms on the hill of Pukamuqu beside Sacsayhuamán, about 3,600 m up and seen

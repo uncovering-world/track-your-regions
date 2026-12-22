@@ -21,7 +21,7 @@ sources:
   - https://it.wikipedia.org/wiki/Museo_dell%27Ara_Pacis
 unmodelled:
   - fact: "The Ara Pacis was made in 13-9 BC"
-    class: field-scope
+    class: work-date
     missing: a work's date of making, which every work has; construction is a place's field, and a work has no period of its own
 notes: |
   The altar the Senate voted on 4 July 13 BC for Augustus's return from Hispania and Gaul, consecrated on

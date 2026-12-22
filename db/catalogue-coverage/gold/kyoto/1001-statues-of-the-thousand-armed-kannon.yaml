@@ -17,7 +17,7 @@ sources:
   - https://en.wikipedia.org/wiki/Sanjūsangen-dō
 unmodelled:
   - fact: "Of Sanjūsangen-dō's 1,001 standing Kannon, 124 are of the hall's founding in 1164, saved from the fire of 1249, 876 of the rebuilding finished in 1266 and one of the Muromachi period"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The 1,001 standing Kannon of Sanjūsangen-dō were made by the sculptors of the Kei, En and In schools, of whom 504 statues name their maker and the Heian ones none; Tankei made nine"
     class: many-hands

@@ -17,7 +17,7 @@ sources:
   - "https://www.detik.com/bali/budaya/d-7045636/mengunjungi-kerta-gosa-peradaban-zaman-kerajaan-di-klungkung"
 unmodelled:
   - fact: "The paintings were probably first done in the middle of the 19th century and were renewed in 1918, 1933 and 1963, with single panels repaired in the 1980s and 1990s"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making and the dates of its repainting; construction is a place's field, and a work has no period of its own"
   - fact: "The repaintings of the 20th century are by artists of Kamasan village such as Kaki Rambut, Pan Seken, Mangku Mura and Nyoman Mandra, and the first painters are not named"
     class: many-hands

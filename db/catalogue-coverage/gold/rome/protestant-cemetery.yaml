@@ -28,10 +28,6 @@ sources:
   - https://it.wikipedia.org/wiki/Cimitero_acattolico_di_Roma
   - https://cemeteryrome.it/
   - https://cemeteryrome.it/en/explore/history-of-the-non-catholic-cemetery-for-foreigners-in-testaccio-rome/
-unmodelled:
-  - fact: "The walled New Cemetery of the Non-Catholic Cemetery is dated only from the Pope's grant of its land in 1821"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The private cemetery of the non-Catholics who died in Rome, by Porta San Paolo, against the Pyramid of Cestius
   and the stretch of the Aurelian Walls it is built into; cypresses, pomegranates and a meadow. The earliest known

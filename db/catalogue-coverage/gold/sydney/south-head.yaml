@@ -8,6 +8,10 @@ statements:
   location: {lat: -33.83417, lon: 151.27944}
   placed_in: Australia > New South Wales > Sydney
   within: {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/south-head"}
+  construction:
+    - {from: "187X", until: "187X", source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/south-head-heritage-trail", note: "the cobbled road"}
+    - {from: "18XX", until: "18XX", source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/south-head", note: "the gun emplacements"}
+  use: {value: naval training base, source: "https://en.wikipedia.org/wiki/Sydney_Heads", note: "HMAS Watson"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/south-head-heritage-trail", note: "on foot from Camp Cove by the South Head Heritage trail; the park is open from sunrise to sunset (pages of 2026)"}
   visible: something
   website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/south-head
@@ -23,9 +27,6 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park/local-alerts"
   - "https://www.wikidata.org/wiki/Q21922548"
 unmodelled:
-  - fact: "Gun emplacements of the 19th century and a cobbled road of the 1870s are on South Head, and HMAS Watson, a training base of the navy, stands on it"
-    class: field-scope
-    missing: "forts and a base on a natural headland, which states no construction or use of its own"
   - fact: "The old military structures of South Head are repaired from 2026 to 2027, with some areas fenced off, while the headland and its trail stay open"
     class: part-state
     missing: "the state of a part of a headland under repair while the rest is open"

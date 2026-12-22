@@ -29,8 +29,8 @@ sources:
   - "https://bankhotel.com.au/"
 unmodelled:
   - fact: "A pub stood on the ground of Newtown's Bank Hotel by 1858, twenty years before the present house"
-    class: founding
-    missing: "a place's founding before what stands today"
+    class: history
+    missing: "an older pub on the same ground, which no page read names or says when it went"
 notes: |
   The big pub across from Newtown station, open until four in the morning, with leafy beer gardens. Its name comes
   from the banks that opened nearby. Upstairs is Waywards Ballroom, refurbished in 2019 and 2025, for punk, indie and

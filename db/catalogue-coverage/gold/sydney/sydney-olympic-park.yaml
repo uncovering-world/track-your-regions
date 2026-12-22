@@ -26,7 +26,7 @@ sources:
   - "https://www.sydneyolympicpark.nsw.gov.au/about-us"
 unmodelled:
   - fact: "The ground of Sydney Olympic Park held brickworks from 1910 and the State Abattoir from 1913 to 1988 before it was made over for the Games of 2000"
-    class: founding
+    class: history
     missing: "what the ground was before the place, a use older than the place's own start"
   - fact: "Several sites of Sydney Olympic Park are listed as heritage, among them the cauldron of the Games of 2000"
     class: designation

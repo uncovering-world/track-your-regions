@@ -17,7 +17,7 @@ statements:
   access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo", note: "no page of 2025 or 2026 read gives its hours"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo"
-  stood: {from: "0705~", source: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo"}
+  stood: {from: "0695~", source: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo", note: "about the middle of the governor's years, 685-705; no page gives the year"}
   picture: "Cairo - Coptic area - Church of Saint Barbara - exterior.JPG"
   outline: {osm: way/1244575543}
 kinds:
@@ -29,9 +29,9 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
   - "https://www.openstreetmap.org/way/1244575543"
 unmodelled:
-  - fact: "The Church of St. Barbara was built under the governor Abd al-Aziz ibn Marwan, 685-705, and is also called a church of the 5th or 6th century; no page gives the year"
-    class: bounded-date
-    missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
+  - fact: "The Church of St. Barbara is also called a church of the 5th or 6th century, beside its dating to 685-705"
+    class: uncertain
+    missing: "two datings of one building: construction and stood hold one"
 notes: |
   A Coptic parish church on the eastern side of Babylon Fortress, first dedicated to Cyrus and John, and Barbara's
   since her relics were brought here; they are still in it. Its plan is close to Abu Serga's, a few steps west.

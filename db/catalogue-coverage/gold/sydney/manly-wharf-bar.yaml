@@ -37,8 +37,8 @@ unmodelled:
     class: designation
     missing: "a state's listing of a building and its year"
   - fact: "The first wharf at Manly, where Felons Manly is, was built in 1855 or 1856"
-    class: founding
-    missing: "a place's founding before what stands today"
+    class: history
+    missing: "an earlier wharf on the same ground: no page read dates its end"
 notes: |
   The Wharf Bar the guides name is gone by that name. The Artemus Group bought Manly Wharf in April 2024, and on 17
   October 2024 the Brisbane brewery Felons opened its pub in the same place, with 150 new seats. One still drinks a

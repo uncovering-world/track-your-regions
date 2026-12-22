@@ -28,7 +28,7 @@ sources:
   - https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica
 unmodelled:
   - fact: "The first of the four floors of the Catacombs of San Sebastiano is almost gone"
-    class: part-state
+    class: history
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   A catacomb on the Via Appia Antica in the Ardeatino quarter, beneath the basilica of San Sebastiano fuori le

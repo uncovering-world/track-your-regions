@@ -30,8 +30,8 @@ sources:
   - "https://www.visitberlin.de/en/nikolai-quarter"
 unmodelled:
   - fact: "The Nikolaiviertel is the oldest settled ground of Berlin, from about 1200"
-    class: founding
-    missing: "a quarter's founding or its joining to the city, which is no time of standing"
+    class: history
+    missing: "a first mention or a first settlement, which is no founding"
   - fact: "The Nikolaiviertel has been a protected monument since the start of 2018, number 09011266 in Berlin's list"
     class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"

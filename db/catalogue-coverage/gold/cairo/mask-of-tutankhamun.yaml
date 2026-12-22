@@ -22,7 +22,7 @@ sources:
   - "https://www.egypttoday.com/Article/4/142230/Tutankhamun-Treasures-Move-to-GEM-for-First-Ever-Full-Showcase"
 unmodelled:
   - fact: "The mask of Tutankhamun was made for a burial of about 1323 BC"
-    class: field-scope
+    class: work-date
     missing: "a work's time of making: construction is a place's field, and a work has none"
   - fact: "Some Egyptologists hold that the mask was first meant for the queen Neferneferuaten"
     class: uncertain

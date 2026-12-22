@@ -18,6 +18,7 @@ statements:
     - {value: Walter Gropius, role: architect, source: "https://en.wikipedia.org/wiki/Bauhaus_Archive"}
   use: {value: design museum, from: "1979", source: "https://www.visitberlin.de/en/bauhaus-archive-museum-design"}
   stood: {from: "1979", source: "https://de.wikipedia.org/wiki/Bauhaus-Archiv"}
+  founded: {from: "1960", source: "https://de.wikipedia.org/wiki/Bauhaus-Archiv", note: "in Darmstadt"}
   closure: {from: "2018", source: "https://en.wikipedia.org/wiki/Bauhaus_Archive", note: "the reopening is planned for the winter of 2027/28"}
   access: {value: none, source: "https://www.visitberlin.de/en/bauhaus-archive-museum-design", note: "closed for the works; a small free show stands in at the Temporary Bauhaus-Archiv, Knesebeckstraße 1"}
   visible: something
@@ -34,9 +35,9 @@ sources:
   - "https://www.bauhaus.de/besucherinformation/"
   - "https://www.bauhaus.de/temporary-bauhaus-archiv/"
 unmodelled:
-  - fact: "The Bauhaus-Archiv was founded in 1960 in Darmstadt and moved to Berlin in 1971"
-    class: founding
-    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+  - fact: "The Bauhaus-Archiv was in Darmstadt until it moved to Berlin in 1971"
+    class: history
+    missing: "an institution's earlier house at another address"
   - fact: "The building of the Bauhaus-Archiv was listed as a monument in 1997"
     class: designation
     missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"

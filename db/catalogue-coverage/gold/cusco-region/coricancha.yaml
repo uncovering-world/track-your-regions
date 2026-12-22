@@ -20,7 +20,7 @@ statements:
     - {value: Dominican convent and church, from: "1538~", source: "https://en.wikipedia.org/wiki/Church_and_Convent_of_Santo_Domingo,_Cusco"}
     - {value: museum, source: "https://en.wikipedia.org/wiki/Church_and_Convent_of_Santo_Domingo,_Cusco", note: "in the convent, with Inca objects; the page gives no date for it"}
   dedicated_to: [Q44091]
-  stood: {from: "1471", source: https://en.wikipedia.org/wiki/Coricancha, note: "four rooms and the curved wall of the Inca temple stand; the rest was pulled down for the convent"}
+  stood: {from: "1455~", source: https://en.wikipedia.org/wiki/Coricancha, note: "about the middle of Pachacútec's reign, 1438-1471. Four rooms and the curved wall of the Inca temple stand; the rest was pulled down for the convent"}
   access: {value: open, source: https://www.theonlyperuguide.com/fr/peru-guide/cusco/que-faire-a-cusco/qorikancha/, note: "the temple and convent by ticket, Monday to Saturday 08:30 to 17:30 and Sunday 12:00 to 17:00; the church free by a door beside it, at its hours of worship; the Tourist Ticket does not cover it"}
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Coricancha
@@ -39,9 +39,6 @@ sources:
   - https://www.theonlyperuguide.com/fr/peru-guide/cusco/que-faire-a-cusco/qorikancha/
   - https://en.wikivoyage.org/wiki/Cuzco
 unmodelled:
-  - fact: "Pachacútec, who reigned 1438-1471, rebuilt the Coricancha; no page dates the work by year"
-    class: bounded-date
-    missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
   - fact: "The convent of Santo Domingo is built on the foundations of the Inca temple of the Sun and holds four of its rooms in its cloister"
     class: reused-part
     missing: "a part of the place made apart from it, before it, and kept inside it: the place holds its constructions in one list, and none says which part of the building it made"

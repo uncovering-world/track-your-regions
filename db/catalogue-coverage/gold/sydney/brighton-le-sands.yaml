@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: -33.965, lon: 151.15111}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "188X", source: "https://en.wikipedia.org/wiki/Brighton-Le-Sands,_New_South_Wales", note: "by Thomas Saywell, as the seaside resort of New Brighton"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Brighton-Le-Sands,_New_South_Wales"
@@ -19,9 +20,9 @@ sources:
   - "https://en.wikipedia.org/wiki/Brighton-Le-Sands,_New_South_Wales"
   - "https://en.wikivoyage.org/wiki/Botany_Bay"
 unmodelled:
-  - fact: "Thomas Saywell founded the seaside resort of New Brighton at Brighton-Le-Sands in the 1880s, with a tramway from Rockdale begun in 1885 and closed in September 1949"
-    class: founding
-    missing: "a resort's founding: a quarter states no stood"
+  - fact: "The tramway from Rockdale to Brighton-Le-Sands was begun in 1885 and closed in September 1949"
+    class: history
+    missing: "a tramway that is gone"
 notes: |
   The suburb on the western shore of Botany Bay, 13 km south of the centre and 5 km from the airport, with a beach,
   Lady Robinsons Beach, and a row of Greek cafés and restaurants along Bay Street and the Grand Parade; it has been

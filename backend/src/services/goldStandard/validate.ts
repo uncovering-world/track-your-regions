@@ -20,7 +20,7 @@ import { parse } from 'yaml';
 import type { CoverageFiles } from '../catalogueCoverage/files.js';
 import {
   RELATIONS, SLUG, cityFileSchema, gapClassesFileSchema, goldFileSchema, statementsOf, statementValue,
-  type GoldFile, type GoldKinds,
+  type GapClass, type GoldFile, type GoldKinds,
 } from './fileSchema.js';
 import type { GoldRegistry } from './registry.js';
 
@@ -38,7 +38,7 @@ export interface GoldRead {
   declared: Map<string, Record<string, number>>;
   /** what the files say the model could not hold, and the classes it is filed under, empty where their file failed its schema */
   gaps: { fact: string; subject: string; class: string }[];
-  gapClasses: { class: string; definition: string }[];
+  gapClasses: GapClass[];
 }
 
 function readYaml(path: string, label: string, problems: string[]): unknown {

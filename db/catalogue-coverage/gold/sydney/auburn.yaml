@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: -33.84833, lon: 151.03444}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1878-05", source: "https://en.wikipedia.org/wiki/Auburn,_New_South_Wales", note: "the sale of the subdivision named Auburn"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Auburn,_New_South_Wales"
@@ -17,9 +18,9 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/Auburn,_New_South_Wales"
 unmodelled:
-  - fact: "Free settlers were given farms in the Auburn area in February 1793, and the subdivision named Auburn was put on sale in May 1878"
-    class: founding
-    missing: "when a suburb was first settled and laid out: a quarter states no stood"
+  - fact: "Free settlers were given farms in the Auburn area in February 1793"
+    class: history
+    missing: "a land grant or a first house, which is no founding"
 notes: |
   A suburb 16 km west of the centre with a long shopping street south of its station of Turkish, Middle Eastern and
   East Asian grocers and restaurants, the Gallipoli Mosque, built largely with the money of the local Turkish

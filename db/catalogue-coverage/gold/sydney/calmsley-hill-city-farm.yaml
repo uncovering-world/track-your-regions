@@ -29,7 +29,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-west/attractions/calmsley-hill-city-farm"
 unmodelled:
   - fact: "The ground of Calmsley Hill City Farm in Sydney was a farm for cattle and sheep from 1806 and a training farm for young British migrants from 1947 to 1972"
-    class: founding
+    class: history
     missing: "what the ground was before the place, a use older than the place's own start"
 notes: |
   A working farm on the western edge of the city where children feed the animals and see cows milked, sheep shorn and dogs at work. There are koalas too, and tractor rides. The first grant of the land was made in 1806.

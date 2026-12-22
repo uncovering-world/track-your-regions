@@ -25,7 +25,7 @@ unmodelled:
     class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
   - fact: "Kassler is said to be the invention of a Berlin butcher named Cassel in the 19th century, while the city's registers show no butcher of that name"
-    class: uncertain
+    class: origin
     missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
 notes: |
   Pork, mostly loin or neck, cured in brine and lightly smoked, then roasted or boiled and served with sauerkraut or kale and potatoes.

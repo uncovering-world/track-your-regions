@@ -42,8 +42,8 @@ unmodelled:
     class: designation
     missing: "a state's and a nation's listing of a building and their years"
   - fact: "The first customs house of Sydney was built in 1800 at another spot"
-    class: founding
-    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+    class: history
+    missing: "an institution's earlier house at another address"
 notes: |
   The sandstone front that faces the ferries: customs worked here for 145 years, and the city has owned it since 1994. Under
   the glass floor of the hall lies a model of central Sydney, 4.2 m by 9.5 m, made in 1998. The Australian Museum kept its djamu

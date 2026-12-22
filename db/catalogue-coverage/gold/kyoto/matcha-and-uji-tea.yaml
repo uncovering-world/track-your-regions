@@ -17,10 +17,10 @@ sources:
   - https://www.japan-guide.com/e/e3977.html
 unmodelled:
   - fact: "Uji tea is grown in the tea fields of a dozen municipalities of southern Kyoto Prefecture, which the gold holds as one place, tea-fields-of-uji"
-    class: belongs-elsewhere
+    class: one-of-many-places
     missing: "a drink tied to the place it is grown in; placed_in names a region of the region tree, and the tea fields are a place of the gold"
   - fact: "The Kyoto Prefecture Tea Industry Chamber defined Uji tea on 25 March 2004 as tea of Kyoto, Nara, Shiga and Mie Prefectures finished in Kyoto Prefecture by the prefecture's firms by the Uji method, Kyoto's own tea first; a registration mark for Uji tea was registered in 1961"
-    class: designation
+    class: product-label
     missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
   - fact: "The name Uji tea is first recorded in 1374 (Ōan 8), in the diary Nobuaki-ki"
     class: first-date

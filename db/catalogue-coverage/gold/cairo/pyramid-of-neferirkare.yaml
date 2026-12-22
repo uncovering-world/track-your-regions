@@ -24,10 +24,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Pyramid_of_Neferirkare"
   - "https://en.wikivoyage.org/wiki/Abusir"
   - "https://ar.wikipedia.org/wiki/هرم_نفر_إر_كارع_كاكاي"
-unmodelled:
-  - fact: "The Pyramid of Neferirkare was built in his reign in the 25th century BC, and no page read dates it closer"
-    class: bounded-date
-    missing: "a building known only to fall within a century: construction would read the century as the years of building"
 notes: |
   The tallest pyramid of Abusir, on its highest ground. It was begun as a step pyramid, then enlarged into a true
   one with a base of 105 m, about 1.1 ha, so it is an area, and an intended height of about 72 m; the king's death

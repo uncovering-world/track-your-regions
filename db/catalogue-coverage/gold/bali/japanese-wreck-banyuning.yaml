@@ -20,7 +20,7 @@ unmodelled:
     class: uncertain
     missing: "what a thing is held to be, kept apart from what is known of it"
   - fact: "The wreck lies off the beach of Banyuning, a village of the Amed coast"
-    class: belongs-elsewhere
+    class: one-of-many-places
     missing: "the wreck and its beach as places for held_at to name; neither has a file"
 notes: |
   A small wreck 15 to 20 metres from the beach at the far end of the Amed coast, some 20 minutes by road south of Amed itself.

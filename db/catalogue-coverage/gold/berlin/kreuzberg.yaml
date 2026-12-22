@@ -20,7 +20,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Berlin-Kreuzberg"
 unmodelled:
   - fact: "Kreuzberg was made a borough of Berlin in 1920, called Hallesches Tor until September 1921, and has been a quarter of the borough of Friedrichshain-Kreuzberg since 2001"
-    class: founding
+    class: history
     missing: "a quarter's founding or its joining to the city, which is no time of standing"
 notes: |
   The quarter south of the centre, with whole streets of old tenements, named after the hill in Viktoriapark. Its east, SO 36,

@@ -15,14 +15,20 @@ statements:
     - {until: "1961", source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the crypt"}
     - {from: "1912", until: "1928", source: "https://stmaryscathedral.org.au/explore/history-art/history-of-the-cathedral/", note: "the second stage, the nave"}
     - {from: "1866", until: "1900", source: "https://stmaryscathedral.org.au/explore/history-art/history-of-the-cathedral/", note: "the first stage; the foundation stone was laid in 1868 and the unfinished church opened in 1882"}
+    - {from: "1821-10-29", until: "", source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the first church, from its foundation stone; changed in 1851"}
   maker:
     - {value: William Wardell, role: architect, source: "https://stmaryscathedral.org.au/explore/history-art/history-of-the-cathedral/"}
     - {value: "Hennessy, Hennessy and Co", role: architect, source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the nave, to Wardell's design"}
     - {value: Peter Melocco, role: artist, source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the mosaic floor of the crypt"}
     - {value: John Young, role: builder, source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the stage of 1868-1882"}
+    - {value: James Dempsey, role: builder, source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the first church"}
+    - {value: Augustus Welby Pugin, role: architect, source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the changes of 1851 to the first church"}
   use:
     - {value: cathedral of the Catholic archdiocese of Sydney, from: "1882-09-08", source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the day of the dedication Mass"}
-  stood: {from: "1882", source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney"}
+    - {value: cathedral, from: "1835", until: "1865-06-29", source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the first church; a chapel until then"}
+  stood:
+    - {from: "1882", source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney"}
+    - {from: "1821", until: "1865-06-29", reason: destroyed, source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the first church, burnt down; the year is that of its foundation stone, laid on 29 October, for no page read dates its completion"}
   access: {value: open, source: "https://stmaryscathedral.org.au/explore/visiting-tours/visitor-information/", note: "free; daily 6:30-18:30, to 19:00 on Saturday and Sunday, with a free tour on Sunday at 14:00; upgrade works from March 2027 will close parts at times (pages of 2026)"}
   visible: something
   website: https://www.stmaryscathedral.org.au
@@ -39,9 +45,6 @@ sources:
   - "https://stmaryscathedral.org.au/explore/history-art/"
   - "https://www.wikidata.org/wiki/Q971514"
 unmodelled:
-  - fact: "The first St Mary's was founded as a chapel in 1821, became a cathedral in 1835 and burnt down in 1865; the present cathedral stands in its place"
-    class: founding
-    missing: "a church's founding and its earlier building, apart from the construction of what stands"
   - fact: "St Mary's Cathedral was put on the New South Wales State Heritage Register on 3 September 2004"
     class: designation
     missing: "a state's listing of a cathedral and its year"

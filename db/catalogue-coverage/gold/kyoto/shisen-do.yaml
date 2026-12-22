@@ -26,10 +26,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Shisen-dō
   - https://ja.wikipedia.org/wiki/詩仙堂
-unmodelled:
-  - fact: "Shisen-dō became a temple in a year no page gives, after its builder Ishikawa Jōzan died in 1672"
-    class: bounded-date
-    missing: "a date known only by its bounds: the change of use is written without a date, and the hermitage's use with an end not known"
 notes: |
   The hillside hermitage of Ishikawa Jōzan, a samurai of Tokugawa Ieyasu turned poet and scholar, in Ichijōji,
   now a Sōtō temple and a National Historic Site. It is named for its room of the Thirty-six Immortal Poets of

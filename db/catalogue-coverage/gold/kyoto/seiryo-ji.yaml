@@ -22,6 +22,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Seiryō-ji
   picture: "Seiryōji No,1.JPG"
   address: 46 Saga Shakadō Fujinoki-chō, Ukyō-ku, Kyoto
+  founded: {from: "1016", source: "https://ja.wikipedia.org/wiki/清凉寺", note: "as a temple of its own name, by Jōsan after his master Chōnen's death in that year, in the Shaka hall of the older Seika-ji"}
   stood: {from: "0896~", source: https://ja.wikipedia.org/wiki/清凉寺, note: "as the temple Seika-ji; no page dates the villa before it"}
   outline: {osm: way/702180554}
 kinds:
@@ -29,10 +30,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Seiryō-ji
   - https://ja.wikipedia.org/wiki/清凉寺
-unmodelled:
-  - fact: "Seiryō-ji was made a temple in its own name after the monk Chōnen's death in 1016, when his disciple Jōsan set the Shaka statue Chōnen had had carved in China in 985 in Seika-ji's Shaka hall"
-    class: founding
-    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
 notes: |
   A Jōdo temple in Saga, the "Saga Shaka-dō", holding the standing Shaka carved in Song China in 985 after an
   Indian image said to be a portrait of the living Buddha, a National Treasure, with the documents and objects

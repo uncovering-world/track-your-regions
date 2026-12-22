@@ -9,7 +9,7 @@ statements:
   placed_in: Egypt > Giza Governorate
   part_of: {value: giza-pyramid-complex, role: feature, source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/", note: "at the end of the causeway of Khafre's pyramid, beside the Sphinx; no page names a ticket of its own"}
   construction: {from: "-2558~", until: "-2532~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/", note: "the bounds of Khafre's reign, c. 2558-2532 BC; it was finished before work on the Sphinx began"}
-  stood: {from: "-2532~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/"}
+  stood: {from: "-2545~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/", note: "about the middle of Khafre's reign, c. 2558-2532 BC"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau/", note: "the area ticket's page of 30 November 2026 does not list the temple among what the ticket leaves out"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Khafre"
@@ -23,10 +23,6 @@ sources:
   - "https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau/"
   - "https://en.wikipedia.org/wiki/Khafre"
   - "https://egymonuments.gov.eg/en/monuments/the-great-sphinx/"
-unmodelled:
-  - fact: "The Valley Temple of Khafre was built in Khafre's reign, c. 2558-2532 BC, before the Great Sphinx was begun"
-    class: bounded-date
-    missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
 notes: |
   The lower temple of Khafre's pyramid complex, where the causeway from the pyramid ends, some 495 m long. It is
   built of huge limestone blocks sheathed in granite, with granite pillars and an alabaster floor, and its hall has

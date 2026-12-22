@@ -9,6 +9,7 @@ statements:
   address: "39 Nicholson Parade, Cronulla NSW 2230"
   placed_in: Australia > New South Wales > Sydney
   within: {value: cronulla, source: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/gunnamatta-bay-tidal-baths", note: "the baths and the park; by the article the bay is the western bound of the suburb"}
+  construction: {until: "1915", source: "https://oceanpoolsnsw.net.au/gunnamatta-bay-baths-cronulla-nsw-2229/", note: "the netted tidal baths"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/gunnamatta-bay-tidal-baths", note: "page of 2026"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Gunnamatta_Bay"
@@ -22,10 +23,6 @@ sources:
   - "https://www.sydney.com/articles/secret-beaches-in-sydney"
   - "https://oceanpoolsnsw.net.au/gunnamatta-bay-baths-cronulla-nsw-2229/"
   - "https://www.wikidata.org/wiki/Q5618920"
-unmodelled:
-  - fact: "The netted tidal baths of Gunnamatta Bay were built in 1915"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A calm bay off the Port Hacking estuary on the sheltered side of Cronulla, a few minutes' walk from the train station. People swim from its
   beach and in the netted tidal baths with a 50-metre course, beside the lawns, shady trees and playground of Gunnamatta Park. The

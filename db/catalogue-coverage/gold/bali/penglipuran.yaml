@@ -9,6 +9,7 @@ statements:
   location: {lat: -8.422, lon: 115.359}
   placed_in: Indonesia > Bali > Bangli
   within: {value: bangli, source: "https://id.wikipedia.org/wiki/Desa_Penglipuran", note: "in the district of Bangli, about 5 km north of the town"}
+  founded: {from: "13XX?", source: "https://penglipuran.com/", note: "by the village's own site"}
   access: {value: open, source: "https://www.detik.com/bali/wisata/d-8537213/5-wisata-bali-berkapasitas-besar-cocok-untuk-family-gathering-dan-study-tour", note: "every day 08:00-17:00 by ticket, Rp 50,000 for a foreign adult and 25,000 for an Indonesian, in June 2026; the village's own site gives 08:00-18:30. No motor vehicle enters the main street"}
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Penglipuran
@@ -23,9 +24,9 @@ sources:
   - https://penglipuran.com/
   - https://www.wikidata.org/wiki/Q59652236
 unmodelled:
-  - fact: "Penglipuran is believed to have been settled from Bayung Gede in the reign of I Dewa Gede Putu Tangkeban III, while its own site puts it in the 14th century"
+  - fact: "Penglipuran is also believed to have been settled from Bayung Gede in the reign of I Dewa Gede Putu Tangkeban III"
     class: uncertain
-    missing: "a founding that is only believed, with two versions; no field holds a doubtful founding beside another"
+    missing: "a second account of when a village was settled, beside the dated one"
 notes: |
   A highland village kept to its old plan: one paved street climbs to the temple, and on both sides stand house gates of one
   pattern. Its people run the visits themselves.

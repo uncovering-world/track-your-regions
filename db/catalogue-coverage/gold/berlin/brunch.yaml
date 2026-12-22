@@ -22,7 +22,7 @@ unmodelled:
     class: one-of-many-places
     missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
   - fact: "The word brunch was made by the British writer Guy Beringer, who proposed the meal in 1895"
-    class: belongs-elsewhere
+    class: origin
     missing: "a custom that has come from another region: placed_in says where it is kept, and no field says where it came from"
 notes: |
   Berliners go out for breakfast late and stay long: a buffet or a plate that runs from bread and cheese to warm dishes, from about ten until four. Friedrichshain, round Boxhagener Platz, is known for cheap ones.

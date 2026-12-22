@@ -30,7 +30,7 @@ sources:
   - https://ja.wikipedia.org/wiki/桂離宮
 unmodelled:
   - fact: "The garden of Katsura Imperial Villa is given by an old tradition to Kobori Enshū, which the Japanese page doubts; Nakanuma Sakyō and Gyokuenbō are named as possible makers"
-    class: uncertain
+    class: attributed-maker
     missing: a maker held as an attribution, apart from a maker known for certain
   - fact: "The rooms of the Katsura Imperial Villa are not open, while its gardens are seen on guided tours"
     class: part-state

@@ -23,11 +23,8 @@ sources:
   - https://www.japan-guide.com/e/e4104.html
 unmodelled:
   - fact: "The Kudara Kannon was made in the first half to the middle of the 7th century"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
-  - fact: "The Kudara Kannon was deposited with the Imperial Nara Museum from the late Meiji period to the early Shōwa period"
-    class: bounded-date
-    missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
 notes: |
   A slender standing Kannon of camphor wood, 210.9 cm (209 cm on the English page), of the Asuka period; the wood shows it was made in Japan,
   whatever the name says of Baekje (Kudara). Its maker is not known, and its first sure record is the temple's

@@ -29,7 +29,7 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/"
 unmodelled:
   - fact: "Hemiunu, Khufu's vizier, is presumed to be the architect of the Great Pyramid"
-    class: uncertain
+    class: attributed-maker
     missing: "an architect held as presumed: a maker is stated as certain or left out"
 notes: |
   The tomb of King Khufu of the Fourth Dynasty, the oldest of the Seven Wonders of the Ancient World and the only

@@ -32,10 +32,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Santa_Croce_in_Gerusalemme
   - https://it.wikipedia.org/wiki/Basilica_di_Santa_Croce_in_Gerusalemme
-unmodelled:
-  - fact: "Santa Croce's late Baroque rebuilding is dated by Benedict XIV's pontificate, 1740-1758"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   One of the Seven Pilgrim Churches. By tradition consecrated about 325 to house the relics of the Passion that
   Helena brought from the Holy Land, now in the Chapel of the Relics (1930). It took its late Baroque form under

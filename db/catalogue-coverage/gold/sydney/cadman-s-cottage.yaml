@@ -42,10 +42,10 @@ unmodelled:
     class: designation
     missing: "a state's listing and its declaration of a house, and their years"
   - fact: "The design of Cadman's Cottage is suspected to be Francis Greenway's, with no solid evidence"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held as possible, apart from one known for certain"
   - fact: "The room added to Cadman's Cottage about 1845 is attributed to Mortimer Lewis, with no document to show it"
-    class: uncertain
+    class: attributed-maker
     missing: "a value held as attributed or probable, apart from one known for certain"
   - fact: "John Cadman, the government's coxswain, lived in Cadman's Cottage from 1827 to 1845"
     class: person-tie

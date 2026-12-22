@@ -26,6 +26,7 @@ statements:
     - {value: Neeson-Murcutt, role: architect, source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "the Crystal Hall"}
   closure: {from: "2019", until: "2020", source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "15 months for the rebuilding, to the end of 2020"}
   stood: {from: "1857", source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "opened to the public in May 1857"}
+  founded: {from: "1827", source: "https://en.wikipedia.org/wiki/Australian_Museum"}
   access: {value: open, source: "https://australian.museum/visit/", note: "general entry free, a ticket for some exhibitions; daily 10:00-17:00, closed on Christmas Day (page of 2026)"}
   visible: something
   website: https://australian.museum/
@@ -40,9 +41,9 @@ sources:
   - "https://australian.museum/about/history/"
   - "https://www.wikidata.org/wiki/Q769416"
 unmodelled:
-  - fact: "The Australian Museum was founded in 1827 and moved from place to place in Sydney until its own building of 1846-1857"
-    class: founding
-    missing: "an institution's founding and its earlier houses, apart from the building it stands in"
+  - fact: "The Australian Museum moved from place to place in Sydney until its own building of 1846-1857"
+    class: history
+    missing: "an institution's earlier house at another address"
   - fact: "The Australian Museum and its collection were put on the New South Wales State Heritage Register on 2 April 1999"
     class: designation
     missing: "a state's listing of a building with its collection, and its year"

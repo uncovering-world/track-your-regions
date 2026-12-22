@@ -17,10 +17,10 @@ sources:
   - https://www.japan-guide.com/e/e3919.html
 unmodelled:
   - fact: "The 21 statues of Tō-ji's Lecture Hall had their eye-opening in 839; the five Buddhas and the central bodhisattva are replacements of the Muromachi to Edo periods"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The plan of Tō-ji's three-dimensional mandala is held to be Kūkai's"
-    class: uncertain
+    class: attributed-maker
     missing: "a value held as attributed or probable, apart from one known for certain"
 notes: |
   Not a survey line: the 21 statues on the Lecture Hall's dais, five Buddhas round Dainichi at the centre, five

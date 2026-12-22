@@ -44,8 +44,8 @@ sources:
   - "https://www.visitberlin.de/en/philharmonie-berlin"
 unmodelled:
   - fact: "The Berlin Philharmonic's older hall, a skating rink on Bernburger Straße turned into a concert hall from 1882, was destroyed in an air raid on 30 January 1944"
-    class: founding
-    missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+    class: history
+    missing: "an institution's earlier house at another address"
   - fact: "The Philharmonie is a protected monument on Berlin's list, number 09050203"
     class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"

@@ -14,6 +14,7 @@ statements:
     - {value: pie cart, from: "1945", source: "https://www.harryscafedewheels.com.au/aboutus", note: "without a break since"}
     - {value: pie cart, from: "1936", until: "1938", source: "https://www.harryscafedewheels.com.au/aboutus", note: "until its owner enlisted"}
   stood: true
+  founded: {from: "1936", source: "https://www.harryscafedewheels.com.au/aboutus"}
   access: {value: open, source: "https://www.harryscafedewheels.com.au/stores", note: "one eats standing in the street; no page read gives the hours of this cart"}
   visible: something
   website: https://www.harryscafedewheels.com.au/
@@ -31,9 +32,9 @@ unmodelled:
   - fact: "Harry's Cafe de Wheels in Woolloomooloo was put on the register of the National Trust of Australia (NSW) in December 2004"
     class: designation
     missing: "a listing by a private trust and its year"
-  - fact: "Harry's Cafe de Wheels opened near the gates of the Woolloomooloo naval yard in 1936 and was moved several times along Cowper Wharf Road before the van was fixed on a masonry base"
-    class: founding
-    missing: "the earlier spots of a place that moved along its own street"
+  - fact: "The van of Harry's Cafe de Wheels was moved several times along Cowper Wharf Road before it was fixed on a masonry base"
+    class: history
+    missing: "a business's earlier stands, which no page read dates"
 notes: |
   A pie cart by the naval base, for sailors, cab drivers and everyone up late. The Tiger is the pie to have: meat,
   mashed potato, mushy peas and gravy, named for the founder, Harry Edwards, who was called Tiger for his boxing in the

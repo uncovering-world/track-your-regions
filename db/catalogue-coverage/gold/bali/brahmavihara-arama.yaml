@@ -9,6 +9,7 @@ statements:
   location: {value: {lat: -8.21135, lon: 114.97418}, source: "https://www.openstreetmap.org/way/262475858", note: "inside OpenStreetMap's outline of the monastery; Wikidata's point lies 15 m outside it"}
   placed_in: Indonesia > Bali > Buleleng
   construction: {from: "1969", until: "1971", source: "https://www.detik.com/bali/budaya/d-6178006/brahmavihara-arama-wihara-terbesar-di-bali-tempat-belajar-meditasi", note: "inaugurated on 21 May 1971, with a few main halls that grew in number later; both infoboxes have it completed in 1969"}
+  founded: {from: "1958", source: "https://www.detik.com/bali/budaya/d-6178006/brahmavihara-arama-wihara-terbesar-di-bali-tempat-belajar-meditasi", note: "by Ida Bagus Giri"}
   stood: {from: "1971-05-21", source: "https://www.detik.com/bali/budaya/d-6178006/brahmavihara-arama-wihara-terbesar-di-bali-tempat-belajar-meditasi"}
   access: {value: open, source: "https://en.wikivoyage.org/wiki/Lovina", note: "for a donation; people of every faith come to meditate"}
   visible: something
@@ -27,9 +28,9 @@ sources:
   - "https://www.detik.com/bali/berita/d-8507899/5-vihara-buddha-di-bali-untuk-rayakan-waisak-2026-ada-yang-mirip-borobudur"
   - "https://www.openstreetmap.org/way/262475858"
 unmodelled:
-  - fact: "Ida Bagus Giri founded the monastery in 1958 by the hot springs of Banjar, and it moved to its present ground in 1969 because the first was hard to reach"
-    class: founding
-    missing: "the founding of a community at another site, before the buildings that stand"
+  - fact: "The monastery of Brahmavihara-Arama stood by the hot springs of Banjar until it moved to its present ground in 1969, because the first was hard to reach"
+    class: history
+    missing: "an institution's earlier home at another address"
 notes: |
   The largest Buddhist monastery on Bali, in the hills near Lovina: an orange roof, gold Buddhas, a small copy of
   Borobudur and carving that is Balinese all over. Its founder Bhante Giri is Ida Bagus Giri, whose son heads the

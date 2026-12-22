@@ -20,7 +20,7 @@ sources:
   - https://en.wikipedia.org/wiki/Piet%C3%A0_(Michelangelo)
 unmodelled:
   - fact: "The Pietà was made in 1498-1499"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   Made in 1498-1499 for the tomb of Cardinal Jean de Bilhères in the Chapel of the King of France in Old St

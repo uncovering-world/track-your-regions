@@ -13,6 +13,7 @@ statements:
     - {value: Alexandre Marcel, role: architect, source: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo", note: "of its grand buildings, with Jaspar and Lasciac"}
     - {value: Antonio Lasciac, role: architect, source: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo", note: "of its grand buildings, with Jaspar and Marcel"}
     - {value: Habib Ayrout, role: architect, source: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo", note: "the middle-class and workers' housing"}
+  founded: {from: "1905", source: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo", note: "in the desert, by the company of Édouard Empain and Boghos Nubar"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo"
@@ -24,10 +25,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Heliopolis,_Cairo"
   - "https://ar.wikipedia.org/wiki/مصر_الجديدة_(حي)"
   - "https://en.wikivoyage.org/wiki/Cairo/East"
-unmodelled:
-  - fact: "Heliopolis was founded in the desert in 1905 by the company of Édouard Empain and Boghos Nubar"
-    class: founding
-    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
 notes: |
   A suburb founded in open desert 10 km north-east of Cairo and now well inside the city, the districts of Masr El
   Gedida and El Nozha. Its "Heliopolis style" mixes Persian, Moorish and Neoclassical forms, best seen under the

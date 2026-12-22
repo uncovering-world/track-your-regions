@@ -15,6 +15,7 @@ statements:
   use: {value: open-air museum, source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "\"open to the public as an open-air museum\"; no page read says since when"}
   access: {value: open, source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "the museum by its own ticket; no page of 2025 or 2026 read gives its price or hours"}
   visible: something
+  founded: {from: "-3100%", source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "by tradition: by King Menes, as Manetho records"}
   stood: true
   wikipedia_url: "https://en.wikipedia.org/wiki/Memphis,_Egypt"
   picture: "Memphis, Ramses II, Ancient Egypt.jpg"
@@ -29,9 +30,9 @@ sources:
   - "https://egymonuments.gov.eg/en/world-heritage/memphis-and-its-necropolis/"
   - "https://www.egypttoday.com/Article/4/105789/Egypt%E2%80%99s-ancient-Mit-Rahina-Memphis-city-developed-during-tenure-of"
 unmodelled:
-  - fact: "Memphis was founded about 3100 BC by King Menes in the tradition Manetho records, and an inscription found in 2012 has it standing before him, under Iry-Hor"
-    class: founding
-    missing: "the founding of a city, apart from the building of what stands: no field of a place holds it"
+  - fact: "An inscription found in 2012 has Memphis standing before Menes, under Iry-Hor"
+    class: uncertain
+    missing: "an older beginning than the founding that is told, with no date"
 notes: |
   The first capital of united Egypt, founded by tradition by King Menes about 3100 BC, city of the god Ptah,
   abandoned after the Arab conquest as Fustat rose. Little stands: what a traveller sees is the open-air museum at

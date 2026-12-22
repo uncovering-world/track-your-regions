@@ -11,6 +11,7 @@ statements:
   within: {value: glebe, source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/food-and-drink/jambo-jambo-africa"}
   use: {value: Ethiopian restaurant, from: "2018", source: "https://concreteplayground.com/sydney/restaurants/jambo-jambo-africa"}
   stood: true
+  founded: {from: "2012", source: "https://concreteplayground.com/sydney/restaurants/jambo-jambo-africa"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/food-and-drink/jambo-jambo-africa", note: "page of February 2026; no page read gives the hours of today"}
   visible: something
   picture: {rule: "the front of the restaurant on Glebe Point Road, or a platter of its injera", note: "no picture of it was found on Commons in December 2026"}
@@ -21,9 +22,9 @@ sources:
   - "https://concreteplayground.com/sydney/restaurants/jambo-jambo-africa"
   - "https://www.notquitenigella.com/2019/11/13/jambo-jambo-glebe/"
 unmodelled:
-  - fact: "The Ethiopian restaurant Jambo Jambo of Sydney opened in Crows Nest in 2012 and moved to Glebe in 2018"
-    class: founding
-    missing: "a place's founding before it came to its present house"
+  - fact: "Jambo Jambo was in Crows Nest until it moved to Glebe in 2018"
+    class: history
+    missing: "the earlier house of a business that moved"
 notes: |
   Joseph Bekele's Ethiopian restaurant: stews on injera, the spongy flat bread, eaten by hand from one platter for two
   or more. Concrete Playground's page of 2021 has it at number 93, sydney.com's page of 2026 at number 89.

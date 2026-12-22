@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: -33.79833, lon: 151.28444}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "185X", source: "https://en.wikipedia.org/wiki/Manly,_New_South_Wales", note: "as a seaside resort, by Henry Gilbert Smith; its wharf was completed in October 1855"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Manly,_New_South_Wales"
@@ -19,9 +20,6 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-north/manly"
   - "https://www.sydney.com/articles/best-ferry-trips-in-sydney"
 unmodelled:
-  - fact: "Manly was planned as a seaside resort by Henry Gilbert Smith in the 1850s, with a wharf completed in October 1855"
-    class: founding
-    missing: "a resort's founding: a quarter states no stood"
   - fact: "The four kilometres of shore from Freshwater Beach to Shelly Beach at Manly were declared the Manly-Freshwater World Surfing Reserve on 10 March 2012"
     class: designation
     missing: "a surfers' body's reserve over a stretch of coast and its date"

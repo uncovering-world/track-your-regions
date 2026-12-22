@@ -22,10 +22,10 @@ unmodelled:
     class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
   - fact: "Whether currywurst began in Berlin in 1949 is disputed: two authors hold that Peter Hildebrand sold a forerunner in Duisburg in 1936, and a novel sets its invention in Hamburg in 1947"
-    class: uncertain
+    class: origin
     missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
   - fact: "Berliner Currywurst ohne Darm has been a registered geographical indication since 6 March 2020, number 31 2017 001 169.4, and may be made in Berlin alone"
-    class: designation
+    class: product-label
     missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 notes: |
   A sausage fried, cut up and covered in a sauce of tomato and curry powder, eaten standing at a stall from a paper tray, with a roll or with chips. Berlin's own way is a sausage without a

@@ -16,7 +16,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Anzac_Memorial"
 unmodelled:
   - fact: "Rayner Hoff made the sculptures of the Anzac Memorial, Sacrifice among them, from 1930, and they stood in it when it opened on 24 November 1934"
-    class: field-scope
+    class: work-date
     missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   The bronze group at the heart of the Anzac Memorial: a dead soldier on his shield, held up by three women, his mother, his sister and his wife. Hoff gave them

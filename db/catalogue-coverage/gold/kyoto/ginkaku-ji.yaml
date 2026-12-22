@@ -19,7 +19,7 @@ statements:
     - {until: "1486", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the Tōgu-dō, Yoshimasa's private chapel, a National Treasure, built in Bunmei 18 (1486)"}
     - {until: "1489", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the Kannon-den (Silver Pavilion), a National Treasure, whose pillars and ridge were raised in the 3rd month of Chōkyō 3 (1489); the page adds that the villa's building was finished only after Yoshimasa's death in 1490"}
     - {until: "1624", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the abbot's hall (hōjō), the main hall, rebuilt in Kan'ei 1 (1624)"}
-    - {from: "1624", until: "1644", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the middle gate, rebuilt in the Kan'ei era (1624-1644), the bounds the page gives (unmodelled)"}
+    - {from: "1624", until: "1644", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the middle gate, rebuilt in the Kan'ei era (1624-1644), the bounds the page gives"}
     - {until: "1800", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the main gate (Sōmon), rebuilt in Kansei 12 (1800)"}
     - {until: "1993-11", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the study hall (shoin), built in November 1993"}
   access: open
@@ -36,11 +36,8 @@ sources:
   - https://ja.wikipedia.org/wiki/慈照寺
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
-  - fact: "Ginkaku-ji's middle gate is dated only to the Kan'ei era (1624-1644)"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "The fire of 1550 burned all the buildings of Ginkaku-ji's villa but the Silver Pavilion and the Tōgu-dō"
-    class: part-state
+    class: history
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   A sub-temple of Shōkoku-ji outside its precinct (Rinzai, Shōkoku-ji school), the Ashikaga shogun Yoshimasa's

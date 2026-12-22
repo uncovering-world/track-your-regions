@@ -17,6 +17,7 @@ statements:
   picture: "Iglesia y convento de Santa Catalina, Cusco, Perú, 2015-07-31, DD 72.JPG"
   address: {value: "Calle Santa Catalina 401, Cusco", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"}
   dedicated_to: [Q229190]
+  founded: {from: "1601", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=902", note: "the Dominican nuns' convent; it opened its house in 1605, on ground bought in 1603, by the Spanish article"}
   stood:
     - {from: "1605", until: "1650", reason: destroyed, source: "https://es.wikipedia.org/wiki/Iglesia_de_Santa_Catalina_(Cusco)", note: "the convent, opened in 1605, and its first church, of 1610-1612, destroyed by the earthquake of 1650"}
     - {from: "1669~", source: "https://es.wikipedia.org/wiki/Iglesia_de_Santa_Catalina_(Cusco)"}
@@ -27,9 +28,6 @@ sources:
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=902
   - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
 unmodelled:
-  - fact: "The Dominican nuns of Santa Catalina were founded in Cusco in 1601, by the state inventory, or opened their house in 1605 on ground bought in 1603, by the Spanish article"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
   - fact: "Santa Catalina stands on the bases of the Inca Acllahuasi, the house of the chosen women"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"

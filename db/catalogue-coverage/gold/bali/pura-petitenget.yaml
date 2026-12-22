@@ -11,7 +11,7 @@ statements:
   within:
     - {value: seminyak, source: "https://en.wikivoyage.org/wiki/Seminyak", note: "listed there; the village is Kerobokan Kelod"}
     - {value: kerobokan, source: "https://www.openstreetmap.org/relation/17841135", note: "by its point, inside OpenStreetMap's outline"}
-  stood: {from: "15XX?", source: "https://www.detik.com/bali/berita/d-6517961/10-pura-yang-ada-di-kabupaten-badung-beserta-lokasinya", note: "by tradition"}
+  stood: {from: "15XX?", source: "https://www.detik.com/bali/berita/d-6517961/10-pura-yang-ada-di-kabupaten-badung-beserta-lokasinya", note: "by tradition, by Dang Hyang Dwijendra, who had the people of Kerobokan build it on haunted ground"}
   access: {value: open, source: "https://ban.wikipedia.org/wiki/Pura_Petitenget", note: "many tourists come to photograph; no page read gives hours"}
   visible: something
   address: "Jalan Petitenget, Kerobokan Kelod, Kuta Utara, Badung"
@@ -23,10 +23,6 @@ sources:
   - "https://ban.wikipedia.org/wiki/Pura_Petitenget"
   - "https://www.detik.com/bali/berita/d-6517961/10-pura-yang-ada-di-kabupaten-badung-beserta-lokasinya"
   - "https://www.openstreetmap.org/relation/17841135"
-unmodelled:
-  - fact: "Pura Petitenget is said to have been founded by Dang Hyang Dwijendra, who had the people of Kerobokan build it on haunted ground, and to have stood since at least the 16th century"
-    class: uncertain
-    missing: "a maker or founder known by tradition alone: maker states one as known"
 notes: |
   A compact temple on the beach of Petitenget, in the chain of west-coast temples between Uluwatu and Tanah Lot, known
   for its ceremonies on the sand. Its feast falls on Buda Cemeng of the week Merakih, every 210 days, when the sacred

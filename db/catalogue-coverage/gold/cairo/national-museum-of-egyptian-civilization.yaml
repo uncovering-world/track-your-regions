@@ -16,6 +16,7 @@ statements:
   visible: something
   website: "http://nmec.gov.eg/"
   wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_Egyptian_Civilization"
+  use: {value: museum, from: "2021-04-03", source: "https://ar.wikipedia.org/wiki/المتحف_القومي_للحضارة_المصرية", note: "the official opening; open in part from 2017"}
   stood: {from: "2017-02", source: "https://ar.wikipedia.org/wiki/المتحف_القومي_للحضارة_المصرية", note: "opened in part"}
   picture: "NMEC-MainEntrance.jpg"
   outline: {osm: way/400424568}
@@ -29,9 +30,6 @@ sources:
   - "https://egymonuments.gov.eg/en/news/opening-of-mummies-hall-at-the-nmec"
   - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
 unmodelled:
-  - fact: "The National Museum of Egyptian Civilization was officially opened on 3 April 2021, after a partial opening in 2017"
-    class: founding
-    missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"
   - fact: "The National Museum of Egyptian Civilization holds an ancient dye house, at least as old as the first century of the Fatimid period"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"

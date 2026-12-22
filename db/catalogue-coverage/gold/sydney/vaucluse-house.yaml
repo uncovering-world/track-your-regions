@@ -40,7 +40,7 @@ unmodelled:
     class: designation
     missing: "a state's listing and its declaration of a house, and their years"
   - fact: "The design of Vaucluse House is attributed to its owner William Charles Wentworth"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held as probable, apart from one known for certain"
   - fact: "William Charles Wentworth, who bought Vaucluse House in 1827, and his family lived in it from 1828 to 1853"
     class: person-tie

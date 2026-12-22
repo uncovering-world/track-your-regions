@@ -23,8 +23,8 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay"
 unmodelled:
   - fact: "The first wharf on the shore of Circular Quay dates from about 1792, and the Hospital Wharf of 1802 took its place"
-    class: founding
-    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+    class: history
+    missing: "older wharves of other names on the same shore"
 notes: |
   The quay at the head of Sydney Cove, between the Opera House and the Royal Botanic Garden on one side and the
   Harbour Bridge on the other: the city's main ferry terminal, with a railway station, a bus interchange and a light

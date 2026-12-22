@@ -10,7 +10,7 @@ statements:
   placed_in: Egypt > Giza Governorate
   part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/", note: "north of the pyramid of Teti"}
   construction: {from: "-2345~", until: "-2323~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/", note: "bounds: the reign of Teti, c. 2345-2323 BC, whose vizier he was"}
-  stood: {from: "-2323~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/"}
+  stood: {from: "-2334~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/", note: "about the middle of Teti's reign, c. 2345-2323 BC"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/", note: "EGP 200 for foreigners beside the site's ticket, by the page of 4 August 2026"}
   visible: something
   website: "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/"
@@ -25,10 +25,6 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/"
   - "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/"
   - "https://fr.wikipedia.org/wiki/Mastaba_de_Mérérouka"
-unmodelled:
-  - fact: "The mastaba of Mereruka was built when he was vizier of Teti, c. 2345-2323 BC; no page gives the years of its building"
-    class: bounded-date
-    missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"
 notes: |
   The tomb of Mereruka, vizier and son-in-law of King Teti, with rooms for his wife Seshseshet Waatetkhethor and
   their son Meriteti. It is the largest non-royal tomb of Saqqara by the English article, 23 by 30 m and 41 m with

@@ -17,7 +17,7 @@ sources:
   - https://en.wikipedia.org/wiki/Carciofi_alla_romana
 unmodelled:
   - fact: "Carciofi alla giudia is a speciality of the Roman Ghetto, served by its Jewish restaurants in the springtime"
-    class: belongs-elsewhere
+    class: one-of-many-places
     missing: "a dish tied to the quarter of the city it is a speciality of; placed_in names a region of the region tree, and the Ghetto is a place"
 notes: |
   A Romanesco artichoke deep-fried whole, twice, so that its leaves open like a flower; the recipe originated in

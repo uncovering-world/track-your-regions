@@ -7,6 +7,9 @@ statements:
   shape: area
   location: {value: {lat: -33.73111, lon: 151.30167}, source: "https://beachsafe.org.au/beach/nsw/warringah/collaroy-beach/collaroy", note: "on the sand"}
   placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1937", until: "1937", source: "https://oceanpoolsnsw.net.au/collaroy-rock-pool-collaroy-nsw-2097/", note: "the rock pool deepened"}
+    - {until: "1926", source: "https://oceanpoolsnsw.net.au/collaroy-rock-pool-collaroy-nsw-2097/", note: "the rock pool, officially opened in that year, though it was there earlier"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/collaroy-beach", note: "with a wheelchair for the sand and the surf (page of 2026)"}
   visible: something
   picture: "Collaroy.JPG"
@@ -19,10 +22,6 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/collaroy-rockpool"
   - "https://oceanpoolsnsw.net.au/collaroy-rock-pool-collaroy-nsw-2097/"
   - "https://beachsafe.org.au/beach/nsw/warringah/collaroy-beach/collaroy"
-unmodelled:
-  - fact: "The rock pool of Collaroy Beach was officially opened in 1926, though it was there earlier, and deepened in 1937"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   The southern end of the long strand that goes on as Narrabeen Beach, 3.4 kilometres together. It is partly sheltered from
   the southerly winds and swell, and beginners learn to surf here. The place is named after the steamer Collaroy, which ran

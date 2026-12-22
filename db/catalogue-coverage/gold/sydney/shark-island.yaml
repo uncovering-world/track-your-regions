@@ -11,6 +11,10 @@ statements:
   within:
     - {value: sydney-harbour-port-jackson, source: "https://en.wikipedia.org/wiki/Shark_Island_(Port_Jackson)"}
     - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/shark-island-boowambillee"}
+  construction: {from: "190X", until: "190X", source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/shark-island-boowambillee", note: "grottos on the shore, built by hand in the early 1900s"}
+  use:
+    - {value: animal quarantine station, until: "1975", source: "https://en.wikipedia.org/wiki/Shark_Island_(Port_Jackson)"}
+    - {value: naval depot, until: "1975", source: "https://en.wikipedia.org/wiki/Shark_Island_(Port_Jackson)"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/shark-island-boowambillee", note: "sunrise to sunset; $7 a person to land, booked and paid beforehand; private boats may set people down but not stay, and Captain Cook Cruises run to it in the school holidays (page of 2026)"}
   visible: something
   website: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/shark-island-boowambillee"
@@ -27,12 +31,6 @@ unmodelled:
   - fact: "Parts of Shark Island were set aside as a recreation reserve as early as 1879, and all of it became one and part of Sydney Harbour National Park in 1975"
     class: designation
     missing: "the setting aside of an island as a reserve and its year"
-  - fact: "Animals were held in quarantine on Shark Island and the navy had a depot there, until 1975"
-    class: field-scope
-    missing: "a former use of a natural island, which states no use of its own"
-  - fact: "Grottos were built by hand on the shore of Shark Island in the early 1900s"
-    class: field-scope
-    missing: "the building of a part of a natural island, which states no construction of its own"
 notes: |
   An island of 1.5 hectares, some 250 metres by 100, about a kilometre off Rose Bay, with lawns, shelters, a gazebo
   and grottos built by hand in the early 1900s. People watch the start of the yacht race to Hobart from it. The

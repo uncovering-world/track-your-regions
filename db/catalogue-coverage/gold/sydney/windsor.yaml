@@ -4,10 +4,11 @@ expectation: windsor
 ids: {wikidata: Q1026964}
 statements:
   name: Windsor
-  alias: ["Green Hills"]
+  alias: {value: Green Hills, until: "1810-12-15", source: "https://en.wikipedia.org/wiki/Windsor,_New_South_Wales"}
   shape: area
   location: {lat: -33.61361, lon: 150.81167}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1810-12-15", source: "https://en.wikipedia.org/wiki/Windsor,_New_South_Wales", note: "proclaimed a town"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Windsor,_New_South_Wales"
@@ -19,9 +20,9 @@ sources:
   - "https://en.wikipedia.org/wiki/Windsor,_New_South_Wales"
   - "https://www.sydney.com/destinations/sydney/sydney-north/windsor"
 unmodelled:
-  - fact: "Windsor was settled in about 1791 as Green Hills and proclaimed a town under its present name on 15 December 1810"
-    class: founding
-    missing: "the founding and proclamation of a town: a town states no stood"
+  - fact: "Windsor was settled in about 1791, as Green Hills"
+    class: history
+    missing: "a first mention or a first settlement, which is no founding"
 notes: |
   The old river town on the Hawkesbury, at the north-western edge of the metropolis, with a walk past early colonial
   buildings: St Matthew's Church and the court house by Francis Greenway, and Thompson Square. It is the third-oldest

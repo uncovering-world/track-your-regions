@@ -19,7 +19,7 @@ statements:
     - {until: "1413", source: https://ja.wikipedia.org/wiki/春日大社, note: "the Chakutō-den, rebuilt in Ōei 20 (1413)"}
     - {until: "1605", source: https://ja.wikipedia.org/wiki/春日大社, note: "the kagura hall of the Wakamiya, rebuilt in Keichō 10 (1605)"}
     - {until: "1613", source: https://ja.wikipedia.org/wiki/春日大社, note: "the Chūmon (a two-storied gate) and the west, east and north corridors round the sanctuary, rebuilt in Keichō 18 (1613); the Chūmon's cusped gable was added in the Meiji era"}
-    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/春日大社, note: "the east, south and west outer corridors, rebuilt in the Keichō era (1596-1615), the bounds the page gives (unmodelled)"}
+    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/春日大社, note: "the east, south and west outer corridors, rebuilt in the Keichō era (1596-1615), the bounds the page gives"}
     - {until: "1632", source: https://ja.wikipedia.org/wiki/春日大社, note: "the log storehouse (Itagura), the sake hall (Sakadono) and the carriage house (Kurumayadori), of Kan'ei 9 (1632)"}
     - {from: "1632", until: "1633", source: https://ja.wikipedia.org/wiki/春日大社, note: "the water hall (Chōzuya) of the Wakamiya, rebuilt from Kan'ei 9 (1632) to Kan'ei 10 (1633)"}
     - {until: "1634", source: https://ja.wikipedia.org/wiki/春日大社, note: "the first torii, 7.75 m high, rebuilt in Kan'ei 11, which is 1634; the page prints 1638 beside it"}
@@ -41,10 +41,6 @@ kinds:
 sources:
   - https://ja.wikipedia.org/wiki/春日大社
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
-unmodelled:
-  - fact: "Kasuga Taisha's east, south and west outer corridors are dated only to the Keichō era (1596-1615)"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The Fujiwara clan's shrine, at the foot of Mount Mikasa, its sacred mountain, with the Kasugayama Primeval Forest,
   its sacred precinct, to the east (a component of its own). Its four main halls, of Takemikazuchi, Futsunushi,

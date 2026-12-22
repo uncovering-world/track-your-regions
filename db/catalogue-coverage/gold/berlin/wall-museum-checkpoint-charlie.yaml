@@ -15,6 +15,7 @@ statements:
     - {value: museum, from: "1963-06-14", source: "https://en.wikipedia.org/wiki/Checkpoint_Charlie_Museum", note: "the day in both articles; the first lines of the German one have 19 October 1963"}
     - {value: café, until: "1963", source: "https://de.wikipedia.org/wiki/Mauermuseum", note: "the Café Kölln, in whose rooms the museum opened"}
   stood: {from: "18XX", source: "https://de.wikipedia.org/wiki/Mauermuseum", note: "the older house"}
+  founded: {from: "1962-10-19", source: "https://de.wikipedia.org/wiki/Mauermuseum", note: "as an exhibition in a flat on Bernauer Straße"}
   access: {value: open, source: "https://www.mauermuseum.de/en/visit/", note: "every day of the year 10:00-20:00"}
   visible: something
   address: "Friedrichstraße 43-45, 10969 Berlin"
@@ -29,9 +30,9 @@ sources:
   - "https://www.mauermuseum.de/en/visit/"
   - "https://www.visitberlin.de/en/mauermuseum-museum-haus-am-checkpoint-charlie-wall-museum"
 unmodelled:
-  - fact: "The Wall Museum began as an exhibition in a flat on Bernauer Straße on 19 October 1962, before its house at Checkpoint Charlie"
-    class: founding
-    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+  - fact: "The Wall Museum's first exhibition was in a flat on Bernauer Straße, before its house at Checkpoint Charlie"
+    class: history
+    missing: "an institution's earlier house at another address"
 notes: |
   The private museum that Rainer Hildebrandt founded beside the crossing, from whose window helpers watched the border. It shows the means of escape: a
   hot-air balloon, cars with hiding places, chairlifts and a small submarine. It has a door and a ticket of its own, so it is no

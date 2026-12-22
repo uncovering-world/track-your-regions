@@ -24,8 +24,8 @@ sources:
   - https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali
 unmodelled:
   - fact: "A 10th-century inscription mentions the terraces of Catur Angga Batukaru, which makes them among the oldest on Bali"
-    class: bounded-date
-    missing: "the first written record of a farmed landscape: it bounds the terraces' age from one side, and construction holds a start and an end"
+    class: history
+    missing: "a first mention, which is no founding"
 notes: |
   The largest of the World Heritage property's five components: 17,376.1 hectares with a buffer zone of 974.4, over the
   regencies of Tabanan and Buleleng. It holds 17 subak gede, 12 customary villages, the lakes of Tamblingan and Buyan

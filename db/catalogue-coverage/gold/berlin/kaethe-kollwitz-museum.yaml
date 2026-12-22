@@ -20,6 +20,7 @@ statements:
     - {value: furniture store, from: "1902", until: "", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg"}
     - {value: theatre, from: "1791", until: "", source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg"}
   stood: {from: "1791", source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg"}
+  founded: {from: "1986", source: "https://de.wikipedia.org/wiki/Käthe-Kollwitz-Museum_Berlin"}
   access: {value: open, source: "https://www.kaethe-kollwitz.berlin/", note: "a ticket; every day 11:00-18:00"}
   visible: something
   website: https://www.kaethe-kollwitz.berlin/
@@ -34,9 +35,9 @@ sources:
   - "https://de.wikipedia.org/wiki/Schloss_Charlottenburg"
   - "https://www.kaethe-kollwitz.berlin/"
 unmodelled:
-  - fact: "The Käthe Kollwitz Museum was opened in 1986 in a villa on Fasanenstraße, and moved to Charlottenburg Palace's theatre in September 2022"
-    class: founding
-    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+  - fact: "The Käthe Kollwitz Museum was in a villa on Fasanenstraße until it moved to Charlottenburg Palace's theatre in September 2022"
+    class: history
+    missing: "an institution's earlier house at another address"
 notes: |
   Some 200 prints, drawings, posters and sculptures by Käthe Kollwitz, who lived in Berlin's Prenzlauer Berg for over 50 years: the
   lithograph Bread!, the woodcuts of War and a life of self-portraits. It has its own door and ticket at the palace's west end. Older

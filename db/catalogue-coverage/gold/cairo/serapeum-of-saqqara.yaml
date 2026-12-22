@@ -27,9 +27,6 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/serapeum/"
   - "https://ar.wikipedia.org/wiki/سرابيوم_(سقارة)"
 unmodelled:
-  - fact: "The Lesser Vaults of the Serapeum were cut under Ramesses II, 1279-1213 BC, and the Greater Vaults between Psamtik I's reign and the end of the Ptolemies in 30 BC"
-    class: bounded-date
-    missing: "phases of building known only by the reigns they fall in: construction would read the reigns' bounds as the works' years"
   - fact: "Visitors see most of the Greater Vaults of the Serapeum, while the Lesser Vaults, whose ceiling has partly collapsed, are still being made safe"
     class: part-state
     missing: "a part of a place shut while the rest is open: closure would say the whole place is shut"

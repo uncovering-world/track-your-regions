@@ -8,6 +8,7 @@ statements:
   location: {value: {lat: -33.82694, lon: 151.25222}, source: "https://beachsafe.org.au/beach/nsw/mosman/mosman/balmoral-beach", note: "on the sand; Wikidata's point is about 400 metres to the north, at the northern end of the bay"}
   placed_in: Australia > New South Wales > Sydney
   within: {value: mosman, source: "https://en.wikipedia.org/wiki/Balmoral,_New_South_Wales", note: "Balmoral is a locality of the suburb of Mosman"}
+  construction: {from: "192X", until: "1930", source: "https://en.wikipedia.org/wiki/Balmoral,_New_South_Wales", note: "the promenade, its southern part finished in 1927, with the rotunda and the bridge to Rocky Point"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/mosman/balmoral-beach", note: "page of November 2026; no lifeguards, by sydney.com's list of the best beaches"}
   visible: something
   website: https://mosman.nsw.gov.au/recreation/beaches
@@ -29,9 +30,6 @@ unmodelled:
   - fact: "Balmoral Beach is on the former Register of the National Estate as the Balmoral Beach Conservation Area"
     class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
-  - fact: "The promenade of Balmoral Beach was built in the 1920s, its southern part finished in 1927; with it came the rotunda and the bridge to Rocky Point"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A calm harbour beach behind Middle Head, where one hardly ever sees a wave. Officially the sand is two beaches, Balmoral and
   Edwards, parted by Rocky Point, a tiny island reached by a bridge. A large netted enclosure for swimmers is at one end. The

@@ -16,6 +16,7 @@ statements:
     - {value: railway museum, from: "1976-06-01", source: "https://en.wikipedia.org/wiki/NSW_Rail_Museum"}
   closure: {until: "2011-04", source: "https://en.wikipedia.org/wiki/NSW_Rail_Museum", note: "for the works; no page read gives the day it was shut"}
   stood: {from: "1976", source: "https://en.wikipedia.org/wiki/NSW_Rail_Museum"}
+  founded: {from: "1962", source: "https://en.wikipedia.org/wiki/NSW_Rail_Museum", note: "as the New South Wales Rail Transport Museum"}
   access: {value: open, source: "https://nswrailmuseum.com.au/visit", note: "a ticket, $15; Monday to Friday 10:00-16:00, Saturday and Sunday 9:00-17:00; closed from 23 to 25 December and on Good Friday; steam train rides at weekends and in school holidays for $35 (page of 2026)"}
   visible: something
   website: https://nswrailmuseum.com.au/
@@ -30,9 +31,9 @@ sources:
   - "https://nswrailmuseum.com.au/visit"
   - "https://www.wikidata.org/wiki/Q7011771"
 unmodelled:
-  - fact: "The NSW Rail Museum was founded in 1962 as the New South Wales Rail Transport Museum and first opened to the public at Enfield in 1972, before it moved to Thirlmere"
-    class: founding
-    missing: "an institution's founding and its earlier site, apart from the one it is on"
+  - fact: "The NSW Rail Museum first opened to the public at Enfield in 1972, before it moved to Thirlmere"
+    class: history
+    missing: "an institution's earlier house at another address"
 notes: |
   Steam engines and carriages of the state's railways on a site a kilometre long beside an old main line, at a village an hour south-west of the city. It is outside the
   metropolis and so is placed under New South Wales. It took its present name in 2017. The picture shows its train at Buxton, the end of the ride.

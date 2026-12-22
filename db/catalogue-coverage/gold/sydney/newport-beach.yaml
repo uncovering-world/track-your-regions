@@ -8,6 +8,7 @@ statements:
   location: {value: {lat: -33.65404, lon: 151.32368}, source: "https://www.openstreetmap.org/way/14041635", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 5 m outside it"}
   address: "Barrenjoey Road, Newport NSW 2106"
   placed_in: Australia > New South Wales > Sydney
+  construction: {until: "1926", source: "https://oceanpoolsnsw.net.au/newport-rock-pool-newport-nsw-2106/", note: "the rock pool, opened early in that year"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/newport-beach", note: "page of 2026"}
   visible: something
   picture: "NewportBeachNSW.jpg"
@@ -21,10 +22,6 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/pittwater/newport-beach/newport"
   - "https://www.wikidata.org/wiki/Q21956886"
   - "https://www.openstreetmap.org/way/14041635"
-unmodelled:
-  - fact: "The rock pool of Newport Beach was opened early in 1926"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A beach of 1.3 kilometres with reddish golden sand between Bungan and Bilgola, facing east. Its best-known break is The Peak,
   an inshore reef near the northern end. On the rock platform at the southern end is a saltwater lap pool, opened early in 1926,

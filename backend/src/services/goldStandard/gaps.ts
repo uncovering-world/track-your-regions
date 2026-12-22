@@ -6,13 +6,15 @@
  * the two to each other, and this module only counts.
  */
 import { table } from './compare/report.js';
+import type { GapClass } from './fileSchema.js';
 import { WORLD } from './validate.js';
 
 export interface Gap { fact: string; subject: string; class: string }
-export interface GapClass { class: string; definition: string }
 
 export interface GapRow {
   class: string;
+  /** what the review settled: the issues that ask the model for it, or that prose says it */
+  verdict: string;
   definition: string;
   facts: number;
   /** the cities the class was met in, by name, sorted */
@@ -30,10 +32,12 @@ function cityOf(subject: string): string | null {
 
 /** Each defined class with its gaps, the classes met in most cities first, then those with most facts. */
 export function tallyGaps(gaps: Gap[], classes: GapClass[]): GapRow[] {
-  return classes.map(({ class: name, definition }) => {
+  return classes.map((gapClass) => {
+    const { class: name, definition } = gapClass;
     const own = gaps.filter((gap) => gap.class === name);
     return {
       class: name,
+      verdict: gapClass.verdict === 'asked' ? `asked in #${gapClass.issues.join(', #')}` : 'prose',
       definition,
       facts: own.length,
       cities: [...new Set(own.map((gap) => cityOf(gap.subject)).filter((city) => city !== null))].sort(),
@@ -52,8 +56,8 @@ export function renderGaps(rows: GapRow[]): string {
     '',
     `${facts} facts in ${rows.length} ${rows.length === 1 ? 'class' : 'classes'}, met in ${cities.size} ${cities.size === 1 ? 'city' : 'cities'}: ${[...cities].sort().join(', ')}.`,
     '',
-    table(['class', 'cities', 'facts', 'subjects', 'met in', 'example'],
-      rows.map((row) => [row.class, String(row.cities.length), String(row.facts), String(row.subjects), row.cities.join(', '), row.example])),
+    table(['class', 'verdict', 'cities', 'facts', 'subjects', 'met in', 'example'],
+      rows.map((row) => [row.class, row.verdict, String(row.cities.length), String(row.facts), String(row.subjects), row.cities.join(', '), row.example])),
     '',
     '## The classes',
     '',
