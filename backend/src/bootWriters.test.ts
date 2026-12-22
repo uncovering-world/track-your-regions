@@ -2,7 +2,7 @@
  * A read-only preview of a branch starts none of the boot's writers (#2966),
  * where an ordinary boot starts every one: the closers of what a previous
  * process left running, the pairing drain, the search over a new Wikidata
- * copy, the standing sweep and the timers. The test stack's boot writes once
+ * copy, the standing sweep, the erasure of the accounts due (#1176) and the timers. The test stack's boot writes once
  * and starts no timer (#2780).
  */
 
@@ -16,6 +16,7 @@ const writers = vi.hoisted(() => ({
   closeOrphanedComputations: vi.fn(async () => 0),
   drainPairing: vi.fn(async () => ({ places: 0, wholeCatalogue: false })),
   sweepStanding: vi.fn(async () => undefined),
+  eraseDueAccounts: vi.fn(async () => undefined),
   findUserByEmail: vi.fn(async () => null),
   markKeptKeysStale: vi.fn(async () => undefined),
   searchComponentsOfNewCopy: vi.fn(async () => undefined),
@@ -28,6 +29,7 @@ vi.mock('./services/dumps/ledger.js', () => ({ closeOrphanedBuilds: writers.clos
 vi.mock('./controllers/worldView/computationLedger.js', () => ({ closeOrphanedComputations: writers.closeOrphanedComputations }));
 vi.mock('./services/sync/mergeProposalFinder.js', () => ({ drainPairing: writers.drainPairing, pairingSentence: () => '' }));
 vi.mock('./services/standingSweep.js', () => ({ STANDING_SWEEP_MS: 3_600_000, sweepStanding: writers.sweepStanding }));
+vi.mock('./services/accountDeletion.js', () => ({ ERASURE_EVERY_MS: 3_600_000, eraseDueAccounts: writers.eraseDueAccounts }));
 vi.mock('./services/authService.js', () => ({ findUserByEmail: writers.findUserByEmail }));
 vi.mock('./services/adminBootstrap.js', () => ({ maybePromoteToAdmin: vi.fn() }));
 vi.mock('./controllers/experience/reviewQueueKept.js', () => ({ markKeptKeysStale: writers.markKeptKeysStale }));
@@ -71,8 +73,11 @@ describe('the boot writers', () => {
     expect(writers.sweepStanding).toHaveBeenCalled();
     expect(writers.searchComponentsOfNewCopy).toHaveBeenCalled();
     expect(writers.findUserByEmail).toHaveBeenCalledWith('admin@example.test');
-    // The drain, the look for a new Wikidata copy, the standing sweep and the token cleanup keep running.
-    expect(vi.getTimerCount()).toBe(4);
+    expect(writers.eraseDueAccounts).toHaveBeenCalledTimes(1);
+    // The drain, the look for a new Wikidata copy, the standing sweep, the token cleanup and the erasure keep running.
+    expect(vi.getTimerCount()).toBe(5);
+    await vi.advanceTimersByTimeAsync(3_600_000);
+    expect(writers.eraseDueAccounts).toHaveBeenCalledTimes(2);
   });
 
   it('write once and start no timer where the timers are off, as on the test stack', async () => {
