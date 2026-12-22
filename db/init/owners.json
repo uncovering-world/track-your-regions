@@ -554,6 +554,13 @@
    "function": "merges_forget_account",
    "kind": "cascade",
    "adr": "ADR-0225"
+  },
+  {
+   "trigger": "trg_keep_one_admin",
+   "table": "users",
+   "function": "keep_one_admin",
+   "kind": "invariant",
+   "adr": "ADR-0282"
   }
  ],
  "entry_points": [

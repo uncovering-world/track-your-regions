@@ -244,7 +244,10 @@ async function seedRows(client: PoolClient): Promise<void> {
     [[...EXPERIENCES, ...ARRIVALS].map((e) => e.id)],
   );
   await client.query('DELETE FROM world_views WHERE id = $1', [E2E_WORLD_VIEW_ID]);
-  await client.query('DELETE FROM users WHERE email = ANY($1::text[])', [[E2E_CURATOR.email, E2E_TRAVELLER.email, E2E_ADMIN.email]]);
+  await client.query('DELETE FROM users WHERE email = ANY($1::text[])', [[E2E_CURATOR.email, E2E_TRAVELLER.email]]);
+  // The last seed's admin gives up its address here and goes once the new one
+  // stands: the schema refuses to delete the last admin (`keep_one_admin`).
+  const formerAdmins = await client.query<Pick<UsersRow, 'id'>>('UPDATE users SET email = NULL WHERE email = $1 RETURNING id', [E2E_ADMIN.email]);
 
   const unesco = await sourceNamed(client, UNESCO_SOURCE_NAME);
   const worship = await sourceNamed(client, WORSHIP_SOURCE_NAME);
@@ -289,6 +292,7 @@ async function seedRows(client: PoolClient): Promise<void> {
   await client.query('SELECT refresh_place_regions($1::int[])', [placed]);
   await seedCurator(client);
   await seedSignedInAccounts(client);
+  await client.query('DELETE FROM users WHERE id = ANY($1::int[])', [formerAdmins.rows.map((row) => row.id)]);
 
   // Explicit ids do not advance the sequences; application writes would
   // otherwise collide with the fixture.

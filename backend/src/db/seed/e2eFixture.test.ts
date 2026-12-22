@@ -88,11 +88,25 @@ describe('seedE2eFixture', () => {
 
     expect(calls(client)[deleteExperiences][1]).toEqual([[9001, 9002, 9003, 9006, 9004, 9005]]);
     expect(calls(client)[deleteWorldView][1]).toEqual([E2E_WORLD_VIEW_ID]);
-    expect(calls(client)[deleteCurator][1]).toEqual([[E2E_CURATOR.email, E2E_TRAVELLER.email, E2E_ADMIN.email]]);
+    expect(calls(client)[deleteCurator][1]).toEqual([[E2E_CURATOR.email, E2E_TRAVELLER.email]]);
     expect(Math.max(deleteExperiences, deleteWorldView, deleteCurator)).toBeLessThan(insertRegion);
     expect(insertRegion).toBeLessThan(regionGeom);
     expect(regionGeom).toBeLessThan(firstPlace);
     expect(calls(client)[regionGeom][1]?.[1]).toBe(E2E_REGION_ID);
+  });
+
+  it('deletes the last seed’s admin only once the new one stands', async () => {
+    const client = makeClient([{ id: 1, kind_id: 1 }]);
+    const swallow = client.query.getMockImplementation()!;
+    client.query.mockImplementation(async (sql: string) => (/^UPDATE users SET email = NULL/.test(sql) ? { rows: [{ id: 3 }] } : swallow(sql)));
+
+    await seedE2eFixture();
+
+    const deleted = indexOf(client, /^DELETE FROM users WHERE id = ANY/);
+    const newAdmin = calls(client).findIndex(([sql, params]) => /INSERT INTO users/.test(sql) && params?.includes(E2E_ADMIN.email));
+    expect(calls(client)[deleted][1]).toEqual([[3]]);
+    expect(newAdmin).toBeGreaterThan(-1);
+    expect(deleted).toBeGreaterThan(newAdmin);
   });
 
   it('publishes the four visible places and holds the two arrivals for the curator', async () => {
