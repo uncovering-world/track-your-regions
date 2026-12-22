@@ -112,7 +112,7 @@ The Python toolchain must be wired up in CI on par with the Node side:
 - **Tests** — pytest with coverage
 - **SAST** — Bandit (idiom-aware) + Semgrep `p/default` + `p/python` + `p/owasp-top-ten` + `p/secrets`
 - **Dependency vulns** — pip-audit on `cv-python/requirements.txt`
-- **Container CVEs** — Trivy scanning the cv-python Docker image (fixable HIGH/CRITICAL fail; unfixable ones are reported but do not block, matching CI)
+- **Container CVEs** — Trivy scanning every image the stack builds (`npm run security:image`, `scripts/scan-image.sh`; row D09 of `docs/security/container-checklist.yaml`), the Node images and the GADM loader for system packages alone (fixable HIGH/CRITICAL fail; unfixable ones are reported but do not block, matching CI)
 - **CodeQL** — JS+Python via GitHub default-setup code scanning
 
 ## Report Format

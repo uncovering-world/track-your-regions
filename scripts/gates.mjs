@@ -149,7 +149,7 @@ export const INPUTS = [
     note:
       'The GADM loader image: what it carries is pinned in db/requirements.txt,'
       + ' which the dependency audit reads, so a change to the image asks for the'
-      + ' audit and nothing else of the Python gates (#1782).',
+      + ' audit and nothing else of the Python gates (#1782), and for the image scan.',
   },
   {
     id: 'coverage',
@@ -264,7 +264,9 @@ export const INPUTS = [
   {
     id: 'docker',
     paths: [/(^|\/)Dockerfile[^/]*$/],
-    note: 'hadolint reads the Dockerfiles themselves, including their per-stage variants.',
+    note:
+      'hadolint reads the Dockerfiles themselves, including their per-stage variants, and the'
+      + ' image scan builds what they say: the system packages it reads are a Dockerfile’s alone.',
   },
   {
     id: 'workflows',
@@ -490,7 +492,7 @@ export const GATES = [
   // lists, which agents write from web pages.
   { id: 'security:scan', tier: 'scan', inputs: ['backend', 'web', 'shared', 'database', 'tiles', 'scripts', 'compose', 'python', 'coverage'], command: ['npm', 'run', 'security:scan'], job: 'security', setup: 'docker', uncached: RULE_PACKS, config: ['.semgrepignore'] },
   { id: 'security:py:semgrep', tier: 'scan', inputs: ['python'], command: ['npm', 'run', 'security:py:semgrep'], job: 'security', setup: 'docker', uncached: RULE_PACKS, config: ['.semgrepignore'] },
-  { id: 'security:image', tier: 'scan', inputs: ['python'], command: ['npm', 'run', 'security:image'], job: 'trivy', setup: 'docker', uncached: VULNERABILITY_DATABASE, config: ['scripts/scan-image.sh'] },
+  { id: 'security:image', tier: 'scan', inputs: ['python', 'docker', 'db-image'], command: ['npm', 'run', 'security:image'], job: 'trivy', setup: 'docker', uncached: VULNERABILITY_DATABASE, config: ['scripts/scan-image.sh'] },
   // The stack tier is printed and never spawned, so this one line is two
   // commands: it is what a person types, not an argv the runner passes on.
   { id: 'build', tier: 'stack', inputs: ['backend', 'web', 'shared'], command: ['npm', 'run', 'build', '&&', 'npm', '--prefix', 'frontend', 'run', 'size'], job: 'build', setup: 'node' },

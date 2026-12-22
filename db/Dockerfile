@@ -10,9 +10,14 @@ FROM ghcr.io/osgeo/gdal:ubuntu-small-3.13.3
 # Installed into the same system interpreter that already holds the GDAL bindings.
 # Versions track the pinned GDAL base image's Ubuntu release, so they are not
 # individually pinned here; db/requirements.txt states them, for the audit
-# (`npm run security:py:deps`), and moves with this base image.
+# (`npm run security:py:deps`), and moves with this base image. Ubuntu's security
+# patches come with them, rather than the package set the base was built with
+# (#3013): a cached layer keeps the patches of the day it was built, so
+# scripts/scan-image.sh sets PATCHES_AS_OF to rerun the step.
+ARG PATCHES_AS_OF=
 # hadolint ignore=DL3008
 RUN apt-get update \
+ && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends \
         python3-psycopg2 \
         python3-shapely \
