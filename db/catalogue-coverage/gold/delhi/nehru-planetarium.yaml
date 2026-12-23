@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nehru-planetarium
+ids: {}
+statements:
+  name: Nehru Planetarium
+  alias: [Nehru Planetarium New Delhi, "नेहरू तारामंडल"]
+  shape: point
+  location: {lat: 28.60389, lon: 77.19811}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: judgement, note: "in the grounds of Teen Murti Bhavan"}
+  stood: {from: "1984", source: "https://en.wikipedia.org/wiki/Nehru_Planetarium"}
+  maker:
+    - {value: Rana Man Singh, role: architect, source: "https://www.tribuneindia.com/news/musings/the-architect-of-nehrus-shanti-van/"}
+  use:
+    - {value: planetarium, from: "1984-02-06", source: "https://en.wikipedia.org/wiki/Nehru_Planetarium", note: "opened by Indira Gandhi; reopened in September 2010 after renovation"}
+  access: {value: open, source: "https://www.thedailyjagran.com/lifestyle/evening-under-the-stars-at-delhi-nehru-planetarium-journey-back-to-childhood-10299699", note: "11:00 to 18:00; 2D shows at 11:00 and 15:00 in English and 17:00 in Hindi, 3D at 12:00 and 16:00 in Hindi and 14:00 and 18:00 in English; a 3D show about 200 rupees, the museum free (19 February 2026). The planetarium's own undated page has 11:30, 13:30, 15:00 and 16:00, and lets nobody in late (https://nehruplanetarium.org/)"}
+  visible: something
+  website: "https://nehruplanetarium.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nehru_Planetarium"
+  picture: "Teen murti bhawan nehru planetarium.jpg"
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nehru_Planetarium"
+  - "https://en.wikipedia.org/wiki/Teen_Murti_Bhavan"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/South"
+  - "https://nehruplanetarium.org/"
+  - "https://www.thedailyjagran.com/lifestyle/evening-under-the-stars-at-delhi-nehru-planetarium-journey-back-to-childhood-10299699"
+  - "https://www.tribuneindia.com/news/musings/the-architect-of-nehrus-shanti-van/"
+unmodelled: []
+notes: |
+  A domed theatre of the sky in the grounds of Teen Murti Bhavan, Jawaharlal Nehru's house, and a small space museum. It keeps the Soyuz T-10, which by its
+  article carried India's first cosmonaut, Rakesh Sharma, with his space suit.
+  The Tribune gives the building the year 1980; the articles have its opening on 6 February 1984. Wikivoyage has 50 rupees for adults and 25 for children, undated.
+  The article tells of all the planetariums of that name in India, and no item was found for the one in Delhi.

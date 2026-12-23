@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gyarah-murti
+ids: {wikidata: Q113213879}
+statements:
+  name: Gyarah Murti
+  alias: [Dandi March Statue, Salt March statue, 11 Murti, "ग्यारह मूर्ति"]
+  shape: point
+  location: {lat: 28.61006, lon: 77.1918}
+  placed_in: India > Delhi
+  stood: true
+  maker:
+    - {value: Devi Prasad Roy Choudhury, role: artist, source: "https://en.wikipedia.org/wiki/Gyarah_Murti", note: "credited as its sculptor"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/New_Delhi/Central", note: "beside the road, where Sardar Patel Marg meets Mother Teresa Crescent; no hours or price are given"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gyarah_Murti"
+  picture: "Gyarah Murti Statue, New Delhi.JPG"
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/Gyarah_Murti"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/Central"
+  - "https://so.city/delhi/article/a-massive-glistening-black-sculpture-in-the-heart-of-the-city-all-about-gyarah-murti"
+  - "https://thepatriot.in/?p=46476"
+unmodelled: []
+notes: |
+  Eleven bronze figures, the name's meaning, with Mahatma Gandhi in front and ten people of different faiths and callings behind him. The group is 26 metres long. The
+  government ordered it in 1972 for the 25 years of independence; no page read says when it was set up.
+  Most guides, and the weekly The Patriot, call it the Dandi or Salt March. The English article tells that this is disputed: no woman was among those who set out with
+  Gandhi, and the plaque speaks of the countless Indians who struggled against foreign rule.

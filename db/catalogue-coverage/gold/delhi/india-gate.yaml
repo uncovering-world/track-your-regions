@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: india-gate
+ids: {wikidata: Q245347}
+statements:
+  name: India Gate
+  alias: [All India War Memorial, "इण्डिया गेट"]
+  shape: point
+  location: {lat: 28.61286, lon: 77.22931}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/Lutyens'_Delhi"}
+  stood: {from: "1931", source: "https://en.wikipedia.org/wiki/India_Gate"}
+  construction:
+    - {from: "1921-02-10", until: "1931-02-12", source: "https://en.wikipedia.org/wiki/India_Gate", note: "from the foundation stone to the inauguration"}
+    - {until: "1936", source: "https://en.wikipedia.org/wiki/India_Gate", note: "the canopy to the east, for the statue of George V"}
+  maker:
+    - {value: Edwin Lutyens, role: architect, source: "https://en.wikipedia.org/wiki/India_Gate"}
+  commemorates:
+    - {value: Q361, source: "https://en.wikipedia.org/wiki/India_Gate", note: "the Indian soldiers who died in the First World War"}
+    - {value: Q1259237, source: "https://en.wikipedia.org/wiki/India_Gate", note: "and in the Third Afghan War of 1919"}
+  access: {value: open, source: "https://chalbanjare.com/blog/delhi/india-gate-delhi-timings-nearby-attractions", note: "free, seen by day and by night; parts round it are closed at times, above all in January (guide of 4 December 2026). Food, bags, sheets and pets are not let into the grounds (https://www.freepressjournal.in/lifestyle/no-more-picnics-at-delhis-iconic-india-gate-food-bags-pets-now-banned, 8 July 2025)"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/india-gate"
+  wikipedia_url: "https://en.wikipedia.org/wiki/India_Gate"
+  picture: "India Gate in New Delhi 03-2016.jpg"
+kinds:
+  monuments-and-memorials: {type: arch}
+sources:
+  - "https://en.wikipedia.org/wiki/India_Gate"
+  - "https://en.wikipedia.org/wiki/Lutyens'_Delhi"
+  - "https://en.wikipedia.org/wiki/New_Delhi"
+  - "https://chalbanjare.com/blog/delhi/india-gate-delhi-timings-nearby-attractions"
+  - "https://www.freepressjournal.in/lifestyle/no-more-picnics-at-delhis-iconic-india-gate-food-bags-pets-now-banned"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/india-gate"
+unmodelled:
+  - fact: "Access to read the names on India Gate is restricted; the arch is seen from the public ground round it"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  A war memorial 42 metres high at the eastern end of Kartavya Path, to the 74,187 soldiers of the Indian army who died between 1914 and 1921, in the First World War
+  and the Third Afghan War. It bears 13,313 names, 12,357 of them Indian.
+  The eternal flame is no longer here. Amar Jawan Jyoti, set under the arch after the war of December 1971 and lit on 26 January 1972, was merged on 21 January 2022 with the
+  flame of the National War Memorial close by; older guides, the city's tourism page among them, still show it under the arch.
+  About 150 metres east stands a canopy 73 feet high. From 1936 it held a marble George V, begun by Charles Sargeant Jagger, which activists defaced in 1943 and
+  1965 and the state took down in late 1968; it is in Coronation Park now. Since 8 September 2022 a statue of Subhas Chandra Bose, Netaji, has stood there.
+  The lawns were the city's picnic ground until the ban on food and bags of 2025. By the English article the arch is lit in the evening, from seven until half past nine.

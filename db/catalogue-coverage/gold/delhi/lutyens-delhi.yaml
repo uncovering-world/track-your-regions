@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lutyens-delhi
+ids: {wikidata: Q3595640}
+statements:
+  name: "Lutyens' Delhi"
+  alias: ["Lutyens Bungalow Zone", LBZ, "Lutyens’ Delhi"]
+  shape: area
+  placed_in: India > Delhi
+  founded: {from: "1911-12-15", source: "https://en.wikipedia.org/wiki/New_Delhi", note: "George V and Queen Mary laid the foundation stone of New Delhi, three days after the capital's move from Calcutta was declared; the new capital was inaugurated on 13 February 1931"}
+  maker:
+    - {value: Edwin Lutyens, role: designer, source: "https://en.wikipedia.org/wiki/Lutyens'_Delhi"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/New_Delhi/Central", note: "streets and lawns; the houses are the government's and are lived in. Central Secretariat and Seva Teerth are its metro stations. Round 26 January its main avenue is closed to traffic for hours on several days"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lutyens'_Delhi"
+  picture: "Aerial view of Central Vista, New Delhi , India.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lutyens'_Delhi"
+  - "https://en.wikipedia.org/wiki/New_Delhi"
+  - "https://en.wikipedia.org/wiki/Rashtrapati_Bhavan"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/Central"
+  - "https://www.outlooktraveller.com/News/yuge-yugeen-bharat-museum-what-to-expect-from-delhis-upcoming-cultural-landmark"
+  - "https://www.indiatvnews.com/delhi/independence-day-parade-2026-traffic-restrictions-road-closures-and-diversions-on-kartavya-path-2026-01-16-1026225"
+unmodelled: []
+notes: |
+  The capital the British built south of the old city, named after its planner. Edwin Lutyens led the team, with Herbert Baker beside him; the
+  English article names also Robert Tor Russell, William Henry Nicholls, C. G. and F. B. Blomfield, Walter Sykes George, Arthur Gordon Shoosmith and
+  Henry Medd. Its axis runs from the President's house on Raisina Hill along Kartavya Path to India Gate, and Janpath crosses it at a right angle.
+  Work lasted, by the same article, from the late 1910s into the 1930s. For the Viceroy's house and the Secretariat the villages of Raisina and Malcha
+  were moved away, with their 300 families, under the land law of 1894.
+  Round the axis lies the Bungalow Zone, about 26 square kilometres with about 1,000 bungalows, almost all the government's. The World Monuments Fund put
+  the quarter on its watch list of 2002.
+  In February 2026 the ministries left the North and South Blocks for new office buildings; the two blocks are to become a museum.
+  Wikidata's point and the article's lie on Connaught Place, at the quarter's northern edge, so no location is stated.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: indira-gandhi-memorial-museum
+ids: {wikidata: Q109546844}
+statements:
+  name: Indira Gandhi Memorial Museum
+  alias: [Indira Gandhi Memorial, 1 Safdarjung Road, "इंदिरा गाँधी स्मृति"]
+  shape: point
+  location: {lat: 28.60028, lon: 77.20611}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: judgement, note: "a house of the bungalow zone on Safdarjung Road"}
+  stood: true
+  use:
+    - {value: "residence of Indira Gandhi", until: "1984-10-31", source: "https://en.wikipedia.org/wiki/Assassination_of_Indira_Gandhi"}
+    - {value: museum, source: "https://en.wikipedia.org/wiki/Indira_Gandhi_Memorial", note: "no page read dates its opening"}
+  commemorates: {value: Q1149, source: "https://en.wikipedia.org/wiki/Indira_Gandhi_Memorial", note: "Indira Gandhi, Prime Minister of India"}
+  access: {value: open, source: "https://delhitourism.gov.in/entertainment/indira_gandhi_memorial.html", note: "9:30 to 17:00, closed on Mondays (undated); free, and to 16:45, by The Daily Jagran of January 2025"}
+  visible: something
+  website: "https://delhitourism.gov.in/entertainment/indira_gandhi_memorial.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Indira_Gandhi_Memorial"
+  picture: "Indira Gandhi Memorial at Delhi 01.jpg"
+kinds:
+  history-museums: {}
+  famous-peoples-places: {type: residence}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Indira_Gandhi_Memorial"
+  - "https://en.wikipedia.org/wiki/Assassination_of_Indira_Gandhi"
+  - "https://delhitourism.gov.in/entertainment/indira_gandhi_memorial.html"
+  - "https://thepatriot.in/?p=63297"
+  - "https://www.thedailyjagran.com/trending/10-most-popular-museums-in-delhi-know-their-location-entry-fee-timings-significance-and-more-10215937"
+unmodelled:
+  - fact: "Indira Gandhi was shot on 31 October 1984 in the garden of 1 Safdarjung Road, her house, now the Indira Gandhi Memorial Museum"
+    class: person-tie
+    missing: "who lived and died at a place, and when"
+notes: |
+  The house where Indira Gandhi lived as Prime Minister. On the morning of 31 October 1984 she was walking through the garden to the next house, 1 Akbar Road, when two of her guards,
+  Beant Singh and Satwant Singh, shot her; it followed the army's assault on the Golden Temple in Amritsar in June. She was declared dead in hospital that afternoon.
+  The rooms show photographs and belongings of hers and of her son Rajiv Gandhi, killed in 1991. The weekly The Patriot found
+  a steady stream of visitors in January 2025.
+  Her cremation ground is another place, Shakti Sthal.

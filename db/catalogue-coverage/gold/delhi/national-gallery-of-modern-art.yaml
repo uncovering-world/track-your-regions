@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-gallery-of-modern-art
+ids: {wikidata: Q1338832}
+statements:
+  name: National Gallery of Modern Art
+  alias: [NGMA, Jaipur House, "राष्ट्रीय आधुनिक कला संग्रहालय"]
+  shape: area
+  location: {lat: 28.61018, lon: 77.2344}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/Jaipur_House"}
+  stood: {from: "1938", source: "https://en.wikipedia.org/wiki/Jaipur_House"}
+  construction:
+    - {from: "1936", until: "1938", source: "https://en.wikipedia.org/wiki/Jaipur_House", note: "the palace"}
+    - {from: "2009", until: "2009", source: "https://www.incredibleindia.gov.in/en/delhi/delhi/national-gallery-of-modern-art", note: "the new wing"}
+  maker:
+    - {value: Arthur Blomfield, role: architect, source: "https://en.wikipedia.org/wiki/Jaipur_House"}
+    - {value: Francis Blomfield, role: architect, source: "https://en.wikipedia.org/wiki/Jaipur_House"}
+  use:
+    - {value: "residence of the Maharaja of Jaipur", from: "1938", until: "", source: "https://en.wikipedia.org/wiki/Jaipur_House"}
+    - {value: art museum, from: "1954-03-29", source: "https://en.wikipedia.org/wiki/National_Gallery_of_Modern_Art"}
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/national-gallery-of-modern-art", note: "10:00 to 17:00, closed on Mondays. During the India Biennale, from December 2026 to March 2027, 100 rupees, students and disabled visitors 50, children under six free, by https://www.outlooktraveller.com/News/national-museum-revises-ticket-prices-for-india-biennale-2026, and 10:00 to 21:00 by https://indiabiennale.culture.gov.in/venues"}
+  visible: something
+  website: "https://ngmaindia.gov.in/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Gallery_of_Modern_Art"
+  picture: "Jaipur House Delhi.jpg"
+  outline: {osm: way/292194565}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Gallery_of_Modern_Art"
+  - "https://en.wikipedia.org/wiki/Jaipur_House"
+  - "https://ngmaindia.gov.in/"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/national-gallery-of-modern-art"
+  - "https://www.outlooktraveller.com/News/national-museum-revises-ticket-prices-for-india-biennale-2026"
+  - "https://indiabiennale.culture.gov.in/venues"
+  - "https://www.thedailyjagran.com/trending/10-most-popular-museums-in-delhi-know-their-location-entry-fee-timings-significance-and-more-10215937"
+unmodelled: []
+notes: |
+  Indian art since about 1850 in a prince's palace facing India Gate: over 17,000 works by more than 2,000 artists, with Raja Ravi Varma, the Tagores, Nandalal Bose, Jamini Roy
+  and Amrita Sher-Gil among them. The house was built for Maharaja Man Singh II of Jaipur, its two wings spread like a butterfly's from a domed middle.
+  The gallery's article gives the year 1936 and Arthur Blomfield alone; the house's own article is followed.
+  The usual ticket is 20 rupees by Outlook Traveller of 9 December 2026, 500 for foreigners by The Daily Jagran of January 2025; the India tourism site still has 10 for Indians and 150 for foreigners. The gallery's own site
+  opened as an empty frame.

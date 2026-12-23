@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jantar-mantar
+ids: {wikidata: Q2045115}
+statements:
+  name: Jantar Mantar
+  alias: [Jantar Mantar Observatory, "जंतर मंतर"]
+  shape: area
+  location: {lat: 28.62711, lon: 77.21648}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: judgement, note: "on Parliament Street; it is older than the quarter round it"}
+  stood: {from: "1724", source: "https://en.wikipedia.org/wiki/Jantar_Mantar,_New_Delhi"}
+  construction:
+    - {until: "1724", source: "https://en.wikipedia.org/wiki/Jantar_Mantar,_New_Delhi", note: "a plaque of 1910 on the spot has 1710, which the article calls a mistake"}
+  maker: {value: "Jai Singh II of Jaipur", role: creator, source: "https://en.wikipedia.org/wiki/Jantar_Mantar,_New_Delhi"}
+  use:
+    - {value: observatory, from: "1724", until: "", source: "https://en.wikipedia.org/wiki/Jantar_Mantar,_New_Delhi", note: "much decayed by 1857"}
+  access: {value: open, source: "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/", note: "until 21 March 2027 only on the pass of the India Biennale: one day ₹100, three days ₹200, a week ₹400; 9:00 to 21:00 by the Biennale's page (https://indiabiennale.culture.gov.in/venues). Sunrise to sunset by the city's tourism site (https://delhitourism.gov.in/tourist_place/jantar_mantar.html, undated)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jantar_Mantar,_New_Delhi"
+  picture: "India Delhi Jantar Mantar observatory 1.jpg"
+  outline: {osm: way/223456559}
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jantar_Mantar,_New_Delhi"
+  - "https://delhitourism.gov.in/tourist_place/jantar_mantar.html"
+  - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+  - "https://indiabiennale.culture.gov.in/venues"
+unmodelled:
+  - fact: "By September 2026 visitors' movement was restricted at structures within Jantar Mantar in New Delhi for repairs"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  Buildings that are instruments: Maharaja Jai Singh II of Jaipur had them raised in masonry to watch the sun, moon and planets with the naked eye. The Samrat Yantra is a sundial 70 feet
+  high; the Jai Prakash is made of hollowed bowls, the Ram Yantra two open cylinders, and the Misra Yantra five instruments in one. The article counts 13 in all. It is the first of the
+  five observatories he built; Jaipur, Ujjain, Mathura and Varanasi had the others.
+  In April 2025 the Archaeological Survey reported two parts of the Misra Yantra restored, with their readings still to be checked by experts. In September 2026 The Pioneer
+  wrote that visitors' movement was restricted at structures here during repairs; it names none of them.
+  The usual ticket is 25 rupees for Indians and 300 for foreigners by the city's tourism site, undated.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sacred-heart-cathedral
+ids: {wikidata: Q1089554}
+statements:
+  name: Sacred Heart Cathedral
+  alias: [Cathedral of the Sacred Heart, "सेक्रेड हार्ट कैथेड्रल"]
+  shape: point
+  location: {lat: 28.6287, lon: 77.20665}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/Lutyens'_Delhi"}
+  stood: {from: "1935", source: "https://sacredheartcathedraldelhi.org/history.aspx", note: "blessed on 8 December 1935"}
+  construction:
+    - {from: "1930", until: "1935", source: "https://sacredheartcathedraldelhi.org/history.aspx", note: "the foundation stone was laid in 1929"}
+  maker:
+    - {value: Henry Medd, role: architect, source: "https://en.wikipedia.org/wiki/Sacred_Heart_Cathedral,_New_Delhi"}
+  use:
+    - {value: cathedral, source: "https://en.wikipedia.org/wiki/Sacred_Heart_Cathedral,_New_Delhi", note: "Catholic, of the Archdiocese of Delhi"}
+  access: {value: open, source: "https://www.mapsofindia.com/delhi/places-of-interest/religious-places/sacred-heart-cathedral.html", note: "for a visit 9:00 to 12:30 and 16:30 to 18:30, on Saturdays in the morning only; closed at midday (undated). From November to March mass is said on weekdays at 6:30, 13:00 and 18:00, and on Sundays from 6:30 to 18:00 in English, Hindi and Malayalam (https://sacredheartcathedraldelhi.org/, December 2026)"}
+  visible: something
+  address: "1 Ashok Place, New Delhi"
+  website: "https://sacredheartcathedraldelhi.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sacred_Heart_Cathedral,_New_Delhi"
+  picture: "Sacred Heart Cathedral (New Delhi) sky adj.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Sacred_Heart_Cathedral,_New_Delhi"
+  - "https://en.wikipedia.org/wiki/Lutyens'_Delhi"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/North"
+  - "https://www.mapsofindia.com/delhi/places-of-interest/religious-places/sacred-heart-cathedral.html"
+  - "https://www.tribuneindia.com/news/delhi/christmas-in-capital-a-celebration-of-peace-joy-and-faith"
+  - "https://sacredheartcathedraldelhi.org/history.aspx"
+  - "https://sacredheartcathedraldelhi.org/"
+unmodelled: []
+notes: |
+  Delhi's Catholic cathedral, of an Italian cast: a porch of white pillars between two round arcaded turrets, and inside a high curved roof, broad arches and a large fresco of the Last Supper
+  behind the marble altar. Father Luke, a Franciscan, began it, and it stands between two convent schools. Masses are said in English, Malayalam and Hindi.
+  The Tribune tells of the midnight mass and the crib of 2024.
+  Pages recommend it to every visitor, and none sets a rule of dress or bars anyone who is not Christian. The picture was taken in 2006.

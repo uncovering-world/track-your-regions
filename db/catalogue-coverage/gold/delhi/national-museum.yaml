@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-museum
+ids: {wikidata: Q1356138}
+statements:
+  name: National Museum
+  alias: [National Museum of India, "राष्ट्रीय संग्रहालय"]
+  shape: point
+  location: {lat: 28.61181, lon: 77.21926}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/National_Museum_of_India", note: "on the plot Lutyens's plan kept for an Imperial Museum"}
+  founded: {from: "1949-08-15", source: "https://en.wikipedia.org/wiki/New_Delhi", note: "in rooms of the President's house"}
+  stood: {from: "1960", source: "https://en.wikipedia.org/wiki/National_Museum_of_India"}
+  construction:
+    - {from: "1955-05-12", until: "1960-12-18", source: "https://en.wikipedia.org/wiki/National_Museum_of_India", note: "the first phase, from the foundation stone to the inauguration"}
+    - {until: "1989", source: "https://en.wikipedia.org/wiki/National_Museum_of_India", note: "the second phase"}
+  maker:
+    - {value: Ganesh Bikaji Deolalikar, role: architect, source: "https://en.wikipedia.org/wiki/National_Museum_of_India"}
+  use:
+    - {value: museum, from: "1960-12-18", source: "https://en.wikipedia.org/wiki/National_Museum_of_India"}
+  access: {value: open, source: "https://www.outlooktraveller.com/News/national-museum-revises-ticket-prices-for-india-biennale-2026", note: "Tuesday to Friday 10:00 to 18:00, Saturday and Sunday to 20:00; closed on Mondays and national holidays. During the India Biennale, from December 2026 to March 2027, 100 rupees, students and disabled visitors 50, children under six free; the Biennale's page has 10:00 to 21:00 (https://indiabiennale.culture.gov.in/venues)"}
+  visible: something
+  website: {value: "http://www.nationalmuseumindia.gov.in", source: "https://www.wikidata.org/wiki/Q1356138", note: "it did not answer in December 2026 and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_India"
+  picture: "India national museum 01.jpg"
+kinds:
+  archaeology: {type: museum}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_of_India"
+  - "https://en.wikipedia.org/wiki/New_Delhi"
+  - "https://en.wikipedia.org/wiki/Yuge_Yugeen_Bharat"
+  - "https://www.wikidata.org/wiki/Q1356138"
+  - "https://www.outlooktraveller.com/News/national-museum-revises-ticket-prices-for-india-biennale-2026"
+  - "https://www.outlooktraveller.com/News/yuge-yugeen-bharat-museum-what-to-expect-from-delhis-upcoming-cultural-landmark"
+  - "https://www.republicworld.com/india/decision-on-existing-building-of-national-museum-yet-to-be-taken-govt"
+  - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
+  - "https://indiabiennale.culture.gov.in/venues"
+  - "https://www.thedailyjagran.com/trending/10-most-popular-museums-in-delhi-know-their-location-entry-fee-timings-significance-and-more-10215937"
+unmodelled: []
+notes: |
+  About 200,000 works over 5,000 years, by its article: finds of the Harappan cities, sculpture, the relics from Piprahwa held to be the Buddha's, and a gallery of bronzes whose
+  Chola pieces have a line of their own. It grew out of an exhibition of Indian art in London in the winter of 1947-48, and its loans were kept in Delhi.
+  The usual ticket is 20 rupees for Indians and 500 for foreigners. A guide of 16 December 2026 says the Biennale pass is taken here too.
+  Its move is not settled. The Yuge Yugeen Bharat Museum, planned in the North and South Blocks with a first gallery in the second half of 2027, is to draw on this collection, and the
+  English article on it calls it the National Museum's successor; in July 2024 the culture minister told Parliament that nothing was decided on the house on Janpath. A Republic World
+  report of that day tells of an earlier plan to pull it down. In December 2026 it was open.
+  No page read says which galleries are shut now: they change, and the museum's own site did not answer.

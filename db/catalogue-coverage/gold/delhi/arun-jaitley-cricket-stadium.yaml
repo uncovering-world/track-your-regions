@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arun-jaitley-cricket-stadium
+ids: {wikidata: Q15217611}
+statements:
+  name: Arun Jaitley Cricket Stadium
+  alias: [Feroz Shah Kotla Ground, Feroz Shah Kotla Stadium, Arun Jaitley Stadium, "अरुण जेटली क्रिकेट स्टेडियम"]
+  shape: area
+  location: {lat: 28.63778, lon: 77.24306}
+  placed_in: India > Delhi
+  stood: {from: "1883", source: "https://en.wikipedia.org/wiki/Arun_Jaitley_Cricket_Stadium"}
+  use:
+    - {value: cricket stadium, from: "1883", source: "https://en.wikipedia.org/wiki/Arun_Jaitley_Cricket_Stadium"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Arun_Jaitley_Cricket_Stadium", note: "with a ticket for a match; Afghanistan and India played here on 13 September 2026. In November 2026 renovation work was one reason to move a match away (https://en.wikipedia.org/wiki/Sri_Lankan_cricket_team_in_India_in_2026–27). No page read offers a tour"}
+  visible: something
+  address: "Bahadur Shah Zafar Marg, New Delhi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arun_Jaitley_Cricket_Stadium"
+  picture: "Arun Jaitley Stadium during World Cup 2023.jpg"
+  outline: {osm: way/44195469}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Arun_Jaitley_Cricket_Stadium"
+  - "https://en.wikipedia.org/wiki/Sri_Lankan_cricket_team_in_India_in_2026–27"
+unmodelled: []
+notes: |
+  The second-oldest ground of international cricket still in use in India, by its article, after Eden Gardens in Kolkata, with 41,000 places, beside the ruins of Feroz Shah Kotla, whose
+  name it bore until 12 September 2019. It was renamed after Arun Jaitley, a finance minister who had led Delhi's cricket association; the bowler Bishan Singh Bedi was
+  against it. The association said the playing ground itself keeps the old name.
+  India played its first Test here on 10 November 1948, against the West Indies. In 1999 Anil Kumble took all ten wickets of a Pakistan innings, the second bowler ever to
+  do so. The Delhi Capitals play their home matches of the Indian Premier League here.
+  In 2017 smog stopped play in a Test with Sri Lanka. The article dates the opening to 1883, and the playing ground, in its second table, to 1882.
+  The one-day match of India and Sri Lanka on 13 December 2026 was meant for this ground and was moved to Visakhapatnam, for fear of the weather and because of renovation work.

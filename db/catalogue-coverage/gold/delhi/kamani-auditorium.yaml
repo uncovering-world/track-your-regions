@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kamani-auditorium
+ids: {wikidata: Q141252610}
+statements:
+  name: Kamani Auditorium
+  shape: point
+  location: {value: {lat: 28.62313, lon: 77.23126}, source: "https://www.openstreetmap.org/way/581751465", note: "inside OpenStreetMap's outline of the building; no page read gives its coordinates"}
+  placed_in: India > Delhi
+  within: {value: mandi-house, source: "https://en.wikipedia.org/wiki/Kamani_Auditorium"}
+  stood: {from: "1971", source: "https://kamaniauditorium.org/history.php"}
+  construction:
+    - {until: "1971", source: "https://kamaniauditorium.org/history.php", note: "by the Bharatiya Kala Kendra Trust, which runs it"}
+  use:
+    - {value: theatre, from: "1971-08", source: "https://en.wikipedia.org/wiki/Kamani_Auditorium", note: "opened by President V. V. Giri with the Gita Govinda in Odissi dance"}
+  access: {value: open, source: "https://kamaniauditorium.org/schedule.php", note: "for a performance; the hall prints its programme month by month, and December 2026 was full of evenings of dance and music and of schools' annual shows. No page read offers a visit without a show"}
+  visible: something
+  address: "1 Copernicus Marg, New Delhi"
+  website: "https://kamaniauditorium.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kamani_Auditorium"
+  picture: "Kathak Dance at Kamani Auditorium 2026 28.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kamani_Auditorium"
+  - "https://kamaniauditorium.org/"
+  - "https://kamaniauditorium.org/history.php"
+  - "https://kamaniauditorium.org/schedule.php"
+  - "https://thepatriot.in/show-reel/mandi-house-where-delhis-theatre-legacy-comes-alive-67635"
+  - "https://www.openstreetmap.org/way/581751465"
+unmodelled: []
+notes: |
+  A hall for Indian classical dance, music and theatre, 625 seats by its own page, 632 by its article and 635 by The Patriot of March 2025, in the complex of the Shriram
+  Bharatiya Kala Kendra, a college of dance and music founded
+  in 1952. Tapas Sen designed the stage lighting. Birju Maharaj, Zakir Hussain and Kelucharan Mohapatra have performed here, and Habib Tanvir's Charandas Chor was staged
+  in 1975.
+  No page read names the architect, and none gives a point on the map, so the file has none.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: chola-bronzes
+ids: {}
+statements:
+  name: Chola bronzes of the National Museum
+  alias: [Nataraja of the National Museum]
+  held_at: {value: national-museum, source: "https://en.wikipedia.org/wiki/National_Museum_of_India", note: "in the bronze gallery"}
+  iconic: true
+  work_type: sculpture
+  picture: "Nataraja. Bronze statue from 12th Century, CE, Tamil Nadu.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_of_India"
+  - "https://ramaarya.blog/2018/06/26/delhi-national-museum-bronze-gallery"
+unmodelled:
+  - fact: "The Nataraja of the National Museum in New Delhi was cast in Tamil Nadu in the 12th century, and its Kaliya-mardana Krishna in the 10th"
+    class: work-date
+    missing: "when a work was made, and how sure it is"
+notes: |
+  A set, not one piece: South Indian bronzes of the Chola period, cast by the lost-wax process. The best known is Shiva as Nataraja, lord of the dance, in
+  a ring of flames, almost a metre high and wide; a traveller's blog of 2018 calls it the crowning glory of the gallery. With it are Krishna dancing on the serpent Kaliya, a Kali and
+  the poet-saint Manikkavachakar.
+  No page read says whether the bronze gallery is open in December 2026. The general subject has an item, Q18411105, Chola bronze sculptures; this set has none.

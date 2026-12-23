@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-rail-museum
+ids: {wikidata: Q1138924}
+statements:
+  name: National Rail Museum
+  alias: [Rail Transport Museum, "राष्ट्रीय रेल संग्रहालय"]
+  shape: area
+  location: {lat: 28.58483, lon: 77.18143}
+  placed_in: India > Delhi
+  stood: {from: "1977", source: "https://en.wikipedia.org/wiki/National_Rail_Museum,_New_Delhi"}
+  construction:
+    - {from: "1971-10-07", until: "1977-02-01", source: "https://en.wikipedia.org/wiki/National_Rail_Museum,_New_Delhi", note: "from the foundation stone to the inauguration"}
+  use:
+    - {value: museum, from: "1977-02-01", source: "https://en.wikipedia.org/wiki/National_Rail_Museum,_New_Delhi"}
+  access: {value: open, source: "https://delhitourism.gov.in/entertainment/national_rail_museum.html", note: "9:30 to 17:30, closed on Mondays (undated); the India tourism site has 10:00 to 17:00 (https://www.incredibleindia.gov.in/en/delhi/delhi/national-rail-museum), and the English article adds that it closes on national holidays"}
+  visible: something
+  website: {value: "https://www.nrmindia.org/", source: "https://en.wikipedia.org/wiki/National_Rail_Museum,_New_Delhi", note: "its certificate failed in December 2026 and it was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Rail_Museum,_New_Delhi"
+  picture: "National-Rail-Museum-Entrée.JPG"
+  outline: {osm: way/44351917}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Rail_Museum,_New_Delhi"
+  - "https://delhitourism.gov.in/entertainment/national_rail_museum.html"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/national-rail-museum"
+  - "https://chalbanjare.com/delhi/tourist-attraction/national-rail-museum"
+  - "https://www.thedailyjagran.com/trending/10-most-popular-museums-in-delhi-know-their-location-entry-fee-timings-significance-and-more-10215937"
+unmodelled: []
+notes: |
+  A railway yard as a museum, 11 acres in Chanakyapuri: engines and royal saloons in the open, six galleries in an eight-sided hall, simulators and a toy train that circles the
+  grounds. Among the engines are the Fairy Queen, which its article calls the oldest steam engine still in service and which leaves for heritage runs, and the monorail of the
+  state of Patiala of 1907. It got its present name in 1995; it was proposed in 1962 on the advice of the enthusiast Michael Satow.
+  A guide read in December 2026 finds the hours from 11:00 to 15:00 the busiest. The guide has 50 rupees; The Daily Jagran of
+  January 2025 has 50 on weekdays and 100 at weekends. The 10 rupees of the India tourism site are undated.

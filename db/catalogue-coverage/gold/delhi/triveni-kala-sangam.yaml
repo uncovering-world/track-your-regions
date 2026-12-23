@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: triveni-kala-sangam
+ids: {wikidata: Q17088054}
+statements:
+  name: Triveni Kala Sangam
+  alias: [Triveni]
+  shape: point
+  location: {lat: 28.62694, lon: 77.23194}
+  placed_in: India > Delhi
+  within: {value: mandi-house, source: "https://en.wikipedia.org/wiki/Mandi_House"}
+  founded: {from: "1950", source: "https://www.trivenikalasangam.org/", note: "in one room above a coffee house in Connaught Place, by the English article"}
+  stood: {from: "1963", source: "https://en.wikipedia.org/wiki/Triveni_Kala_Sangam"}
+  construction:
+    - {from: "1957~", until: "1963-03-03", source: "https://en.wikipedia.org/wiki/Triveni_Kala_Sangam", note: "to the opening of the building"}
+    - {until: "1977", source: "https://www.trivenikalasangam.org/about", note: "the annexe, with the auditorium"}
+  maker:
+    - {value: Joseph Allen Stein, role: architect, source: "https://www.trivenikalasangam.org/galleries"}
+  use:
+    - {value: arts centre, from: "1963-03-03", source: "https://en.wikipedia.org/wiki/Triveni_Kala_Sangam"}
+  access: {value: open, source: "https://www.trivenikalasangam.org/about", note: "most events and exhibitions are free and open to all; enquiries Monday to Saturday 10:00 to 18:00 (https://www.trivenikalasangam.org/contact). One gallery, Art Heritage, opens Monday to Saturday 11:00 to 19:00 (https://www.artheritagegallery.com/the-gallery/); no hours of the others were found"}
+  visible: something
+  address: "Tansen Marg, New Delhi"
+  website: "https://www.trivenikalasangam.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Triveni_Kala_Sangam"
+  picture: "Triveni Kala Sangam, New Delhi.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Triveni_Kala_Sangam"
+  - "https://en.wikipedia.org/wiki/Mandi_House"
+  - "https://www.trivenikalasangam.org/"
+  - "https://www.trivenikalasangam.org/about"
+  - "https://www.trivenikalasangam.org/spaces"
+  - "https://www.trivenikalasangam.org/galleries"
+  - "https://www.trivenikalasangam.org/contact"
+  - "https://www.artheritagegallery.com/the-gallery/"
+unmodelled: []
+notes: |
+  A house of all the arts on half an acre, one of the first in India by the American Joseph Allen Stein, with the stone lattices that became his mark: eight gallery spaces, an
+  open-air theatre, an auditorium, a sculpture court and a café, and classes in dance, music and painting. The dancer Sundari K. Shridharani founded it so that art would be open to
+  everyone.
+  One of the galleries, Art Heritage, was founded in 1977 by Roshen Alkazi and has held over 650 exhibitions.

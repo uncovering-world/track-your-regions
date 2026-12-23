@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gurdwara-rakab-ganj-sahib
+ids: {wikidata: Q5619976}
+statements:
+  name: Gurdwara Rakab Ganj Sahib
+  alias: [Gurudwara Rakab Ganj Sahib, Rakabganj Sahib, "गुरुद्वारा रकाब गंज साहिब"]
+  shape: area
+  location: {lat: 28.61819, lon: 77.20481}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: judgement, note: "on Pandit Pant Marg, across from Parliament"}
+  stood: {from: "1783", source: "https://en.wikipedia.org/wiki/Gurdwara_Rakab_Ganj_Sahib"}
+  construction:
+    - {from: "1783", until: "", source: "https://en.wikipedia.org/wiki/Gurdwara_Rakab_Ganj_Sahib", note: "by the Sikh general Baghel Singh; it took 12 years"}
+    - {from: "1960", until: "1968~", source: "https://en.wikipedia.org/wiki/Gurdwara_Rakab_Ganj_Sahib", note: "the present building; finished in 1967-68 by one line of the article, about 1969 by another"}
+  maker: {value: Harnam Singh Suri, role: builder, source: "https://en.wikipedia.org/wiki/Gurdwara_Rakab_Ganj_Sahib", note: "a businessman of Delhi who took on the present building"}
+  use:
+    - {value: gurdwara, from: "1783", source: "https://en.wikipedia.org/wiki/Gurdwara_Rakab_Ganj_Sahib"}
+  commemorates: {value: Q2019145, source: "https://en.wikipedia.org/wiki/Gurdwara_Rakab_Ganj_Sahib", note: "Guru Tegh Bahadur, the ninth Guru of the Sikhs"}
+  access: {value: open, source: judgement, note: "a working gurdwara; no page read gives its hours or its rules for visitors. At Bangla Sahib and Sis Ganj heads are covered and shoes left at the door"}
+  visible: something
+  address: "Pandit Pant Marg, New Delhi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gurdwara_Rakab_Ganj_Sahib"
+  picture: "Gurdwara Rakabganj Sahib, Delhi.jpg"
+  outline: {osm: way/80926761}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Gurdwara_Rakab_Ganj_Sahib"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/Central"
+  - "https://www.tribuneindia.com/news/delhi/sis-ganj-rakab-ganj-sahib-recount-sikh-valour-sacrifice"
+unmodelled:
+  - fact: "Guru Tegh Bahadur was cremated in November 1675 where Gurdwara Rakab Ganj Sahib stands"
+    class: person-tie
+    missing: "a person's cremation at a place, with its date"
+notes: |
+  Where the ninth Guru of the Sikhs was cremated. The Mughal emperor Aurangzeb had him beheaded in Chandni Chowk, on 11 November 1675 by The Tribune; Lakhi Shah Vanjara carried off the body in the
+  dark and, so as not to be found out, set fire to his own house with the body in it. The place of the beheading is Gurdwara Sis Ganj Sahib; the head was cremated at
+  Anandpur in Punjab.
+  A mosque and the shrine took turns on the ground until a court found for the Sikhs. The committee that runs Delhi's gurdwaras sits here.
+  In the violence of 1984 a mob gathered round it and burned a man outside. The Wall of Truth in the grounds has the names of the Sikhs killed that year.

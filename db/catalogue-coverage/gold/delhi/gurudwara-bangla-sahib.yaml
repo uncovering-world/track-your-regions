@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gurudwara-bangla-sahib
+ids: {wikidata: Q2375435}
+statements:
+  name: Gurudwara Bangla Sahib
+  alias: [Gurdwara Bangla Sahib, "गुरुद्वारा बंगला साहिब"]
+  shape: area
+  location: {lat: 28.6267, lon: 77.2089}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: judgement, note: "on Ashoka Road, between Connaught Place and Parliament"}
+  stood: {from: "1783", source: "https://en.wikipedia.org/wiki/Gurdwara_Bangla_Sahib", note: "a small shrine, rebuilt since"}
+  construction:
+    - {from: "1783", until: "1783", source: "https://en.wikipedia.org/wiki/Gurdwara_Bangla_Sahib", note: "a small shrine by the Sikh general Baghel Singh, where Raja Jai Singh's house had stood"}
+    - {from: "1947~", until: "", source: "https://en.wikipedia.org/wiki/Gurdwara_Bangla_Sahib", note: "most of what stands today was built after 1947"}
+  use:
+    - {value: gurdwara, from: "1783", source: "https://en.wikipedia.org/wiki/Gurdwara_Bangla_Sahib"}
+  commemorates: {value: Q467662, source: "https://en.wikipedia.org/wiki/Gurdwara_Bangla_Sahib", note: "Guru Har Krishan, the eighth Guru of the Sikhs"}
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/gurudwara-bangla-sahib", note: "day and night, free, with a free meal for all in the langar hall; heads and shoulders are covered, scarves are lent free, and shoes are left at a store run by volunteers (https://en.wikivoyage.org/wiki/New_Delhi/North)"}
+  visible: something
+  address: "Ashoka Road, New Delhi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gurdwara_Bangla_Sahib"
+  picture: "Front view of Gurudwara Bangla Sahib, Delhi.jpg"
+  outline: {osm: way/839844482}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Gurdwara_Bangla_Sahib"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/North"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/gurudwara-bangla-sahib"
+unmodelled:
+  - fact: "Guru Har Krishan, the eighth Guru of the Sikhs, stayed in Raja Jai Singh's house, where Gurudwara Bangla Sahib stands, in 1664"
+    class: person-tie
+    missing: "a person's life at a place, with its dates"
+notes: |
+  The best known of the city's Sikh houses of prayer, with a golden dome, a tall flagpole and a large pool, the sarovar, 225 by 235 feet. In the 17th century the bungalow, bangla, of Raja Jai Singh
+  of Amber stood here. Guru Har Krishan, a child, stayed in it when smallpox and cholera were in the city, and gave the sick water from its well; people still take the
+  water home. He died on 30 March 1664 by one line of the article and on 6 October 1661 by another.
+  Visitors may sit inside and listen to the hymns, and the meal is shared whatever the caste or creed of the guest. A museum named after Baghel Singh tells the history of the Sikhs.
+  In the riots of 1984 some 150 Sikhs took shelter here, and a mob that tried to storm it was driven back.

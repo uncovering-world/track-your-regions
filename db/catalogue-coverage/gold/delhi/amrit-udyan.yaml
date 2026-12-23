@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amrit-udyan
+ids: {wikidata: Q118383940}
+statements:
+  name: Amrit Udyan
+  alias: [Mughal Gardens, Mughal Garden, "अमृत उद्यान"]
+  shape: area
+  location: {lat: 28.61445, lon: 77.19779}
+  placed_in: India > Delhi
+  part_of: {value: rashtrapati-bhavan, role: feature, source: "https://visit.rashtrapatibhavan.gov.in/visit/amrit-udyan/rE", note: "the garden of the President's house, with its own gate and booking"}
+  stood: true
+  construction: {from: "192X", until: "193X", source: "https://www.incredibleindia.gov.in/en/delhi/delhi/amrit-udyan"}
+  maker:
+    - {value: Edwin Lutyens, role: designer, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/amrit-udyan"}
+    - {value: William Robert Mustoe, role: designer, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/amrit-udyan"}
+  season:
+    - {value: "open:02-03/03-31~", source: "https://visit.rashtrapatibhavan.gov.in/public/public/uploads/primary_experience/instruction/698ef59a6b234_bookinginstruction.pdf", note: "the Winter Annuals of 2026; the days are set each year"}
+    - {value: "open:08-16/09-15~", source: "https://visit.rashtrapatibhavan.gov.in/public/public/uploads/primary_experience/instruction/6a71e214b3b1c_bookinginstructionsamritudyanii.pdf", note: "the Summer Annuals of 2026"}
+  access: {value: restricted, source: "https://visit.rashtrapatibhavan.gov.in/public/public/uploads/primary_experience/instruction/698ef59a6b234_bookinginstruction.pdf", note: "in its weeks only: 10:00 to 18:00, last entry 17:00, closed on Mondays; free, but every visitor books a slot online, by 10:00 of the day before, and enters by Gate 35 on North Avenue. In the winter season of 2026 it was closed on 4 March, Holi, too"}
+  visible: something
+  website: "https://visit.rashtrapatibhavan.gov.in/visit/amrit-udyan/rE"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Amrit_Udyan"
+  picture: "A walk through Mughal garden 02.jpg"
+  outline: {osm: way/258341942}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Amrit_Udyan"
+  - "https://hi.wikipedia.org/wiki/अमृत_उद्यान"
+  - "https://en.wikipedia.org/wiki/Rashtrapati_Bhavan"
+  - "https://visit.rashtrapatibhavan.gov.in/visit/amrit-udyan/rE"
+  - "https://visit.rashtrapatibhavan.gov.in/public/public/uploads/primary_experience/instruction/698ef59a6b234_bookinginstruction.pdf"
+  - "https://visit.rashtrapatibhavan.gov.in/public/public/uploads/primary_experience/instruction/6a71e214b3b1c_bookinginstructionsamritudyanii.pdf"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/amrit-udyan"
+  - "https://www.newsonair.gov.in/amrit-udyan-to-open-for-public-from-february-3"
+  - "https://dailypioneer.com/news/amrit-udyan-to-open-for-public-from-august-16"
+unmodelled:
+  - fact: "Several days of each season of Amrit Udyan are kept for one group: in 2026 the armed forces, women's self-help groups, disabled people, the old, sportspeople and teachers"
+    class: part-state
+    missing: "days of a season on which only one group may enter"
+notes: |
+  The garden behind the President's house, 15 acres by its own page, 13 by the Hindi article. Water channels cross it in the Mughal manner, and beyond
+  them lie the Long Garden with its roses and the round, sunken Circular Garden. Bonsai, tactile and herb gardens and a children's garden, Bal Vatika,
+  were added later.
+  The India tourism site gives the garden to Lutyens with William R. Mustoe, the horticulturist, in the 1920s and 1930s; the English article on the house says
+  that Mustoe first laid it out, under the influence of the Vicereine Lady Hardinge.
+  By the Hindi article the first President, Rajendra Prasad, opened it to the public for a month each year. It was called the Mughal Gardens until lately.
+  A shuttle runs from Central Secretariat metro station in the season. The state radio wrote of booking at kiosks outside Gate 35 and a last entry at 17:15; the
+  leaflets of 2026 say online only and 17:00. By 23 December 2026 the booking site named no days for 2027.

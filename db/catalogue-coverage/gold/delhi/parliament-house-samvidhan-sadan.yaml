@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parliament-house-samvidhan-sadan
+ids: {wikidata: Q15275136}
+statements:
+  name: "Old Parliament House (Samvidhan Sadan)"
+  alias: [Samvidhan Sadan, Sansad Bhavan, Council House, Constitution House, "संविधान सदन", "पुराना संसद भवन"]
+  shape: area
+  location: {lat: 28.61719, lon: 77.20808}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/Lutyens'_Delhi", note: "as the Council House"}
+  stood: {from: "1927", source: "https://en.wikipedia.org/wiki/Old_Parliament_House,_New_Delhi"}
+  construction:
+    - {from: "1921-02-12", until: "1927-01", source: "https://en.wikipedia.org/wiki/Old_Parliament_House,_New_Delhi", note: "from the foundation stone to the opening on 18 January 1927"}
+    - {from: "1956", until: "1956", source: "https://en.wikipedia.org/wiki/Old_Parliament_House,_New_Delhi", note: "two more floors"}
+  maker:
+    - {value: Edwin Lutyens, role: architect, source: "https://en.wikipedia.org/wiki/Old_Parliament_House,_New_Delhi"}
+    - {value: Herbert Baker, role: architect, source: "https://en.wikipedia.org/wiki/Old_Parliament_House,_New_Delhi"}
+  use:
+    - {value: "seat of the Imperial Legislative Council", from: "1927-01-18", until: "1947-08-15", source: "https://en.wikipedia.org/wiki/Old_Parliament_House,_New_Delhi"}
+    - {value: "seat of the Constituent Assembly", from: "1947-08-15", until: "1950-01-26", source: "https://en.wikipedia.org/wiki/Old_Parliament_House,_New_Delhi"}
+    - {value: "seat of the Parliament of India", from: "1950-01-26", until: "2023-09-18", source: "https://en.wikipedia.org/wiki/Old_Parliament_House,_New_Delhi"}
+  access: {value: restricted, source: "https://audiala.com/en/india/new-delhi/old-parliament-house", note: "no visit without a pass got ahead of time, through a member of Parliament, its secretariat or, for a foreigner, the embassy, and as a rule between sessions (a guide of April 2026); it is seen from the street"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Old_Parliament_House,_New_Delhi"
+  picture: "New Delhi government block 03-2016 img3.jpg"
+  outline: {osm: relation/6087635}
+kinds:
+  architecture: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Old_Parliament_House,_New_Delhi"
+  - "https://en.wikipedia.org/wiki/Parliament_House,_New_Delhi"
+  - "https://en.wikipedia.org/wiki/Lutyens'_Delhi"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/Central"
+  - "https://audiala.com/en/india/new-delhi/old-parliament-house"
+unmodelled: []
+notes: |
+  The round house with 144 sandstone columns where India's constitution was written and its Parliament sat for 73 years. The circle was Lutyens's idea. It was
+  inaugurated by the Viceroy, Lord Irwin.
+  On 8 April 1929 Bhagat Singh and Batukeshwar Dutt threw a bomb and leaflets in it against two bills. On 13 December 2001 five armed men of Lashkar-e-Taiba and
+  Jaish-e-Mohammed attacked it; they were killed outside, and with them died six Delhi policemen, two of the Parliament's guards and a gardener.
+  The new, triangular Parliament House beside it, designed by Bimal Patel, was opened on 28 May 2023 and first sat on 19 September 2023, the day the old one was
+  renamed Samvidhan Sadan, Constitution House. The infobox of its article has the old house under restoration. What it is to be is not settled: in January 2026 the Speaker, Om Birla, said that experts had been asked and
+  that the decision would come later.
+  A Parliament Museum stands beside the two. Wikivoyage gives it Tuesday to Saturday 11:00 to 17:00, the guide Audiala Tuesday to Sunday 10:00 to 17:00; its own site did not answer in
+  December 2026.

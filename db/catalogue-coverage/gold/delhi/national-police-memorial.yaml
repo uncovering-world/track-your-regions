@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-police-memorial
+ids: {wikidata: Q60749722}
+statements:
+  name: National Police Memorial
+  alias: [National Police Memorial and Museum, "राष्ट्रीय पुलिस स्मारक"]
+  shape: area
+  location: {lat: 28.60447, lon: 77.19363}
+  placed_in: India > Delhi
+  stood: {from: "2018", source: "https://en.wikipedia.org/wiki/National_Police_Memorial_(India)", note: "the present one, inaugurated on 21 October 2018"}
+  maker:
+    - {value: Adwaita Gadanayak, role: artist, source: "https://en.wikipedia.org/wiki/National_Police_Memorial_(India)", note: "the central sculpture"}
+    - {value: Uday Bhat, role: architect, source: "https://en.wikipedia.org/wiki/National_Police_Memorial_(India)", note: "the Wall of Valour and the design it belongs to"}
+  use: {value: museum, from: "2018-10-21", source: "https://en.wikipedia.org/wiki/National_Police_Memorial_(India)", note: "of the police, under the ground"}
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/national-police-memorial", note: "10:00 to 17:00, closed on Saturday and Sunday by the page's hours; the same page tells of a band and retreat ceremony on the evenings of both days, open to all (undated)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Police_Memorial_(India)"
+  picture: "National Police Memorial New Delhi 08.jpg"
+  outline: {osm: way/44352051}
+kinds:
+  monuments-and-memorials: {type: memorial}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Police_Memorial_(India)"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/national-police-memorial"
+  - "https://delhitourism.gov.in/tourist_place/national_police.html"
+unmodelled: []
+notes: |
+  At the top of Shantipath in Chanakyapuri, the embassies' quarter: a block of black granite 30 feet high and 238 tonnes heavy, a wall with the names of the
+  policemen and policewomen who died on duty since 1947, and an underground museum of the police with five galleries. The English article counts 34,844 names, the India
+  tourism site 35,134.
+  An earlier memorial, a steel structure of 150 feet, was dismantled in 2008 by order of the Delhi High Court, because it broke the environmental rules.

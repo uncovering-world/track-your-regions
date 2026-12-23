@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shankars-international-dolls-museum
+ids: {wikidata: Q2721827}
+statements:
+  name: "Shankar's International Dolls Museum"
+  alias: [International Dolls Museum]
+  shape: point
+  location: {lat: 28.63028, lon: 77.24167}
+  placed_in: India > Delhi
+  stood: true
+  use:
+    - {value: museum, from: "1965-11-30", source: "https://en.wikipedia.org/wiki/Shankar's_International_Dolls_Museum", note: "on the first floor of the Children's Book Trust's building, Nehru House, by a door of its own"}
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/shankars-international-dolls-museum", note: "10:00 to 18:00, the ticket counter to 17:30 by the English article, closed on Mondays and gazetted holidays (undated); the city's tourism site has 15 rupees, children 5 (https://delhitourism.gov.in/entertainment/shankar_international_dolls_museum.html, undated)"}
+  visible: something
+  address: "Nehru House, 4 Bahadur Shah Zafar Marg, New Delhi"
+  website: {value: "http://www.childrensbooktrust.com/dm.html", source: "https://en.wikipedia.org/wiki/Shankar's_International_Dolls_Museum", note: "not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shankar's_International_Dolls_Museum"
+  picture: "ShankarsInternationalDollsMuseum.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shankar's_International_Dolls_Museum"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/shankars-international-dolls-museum"
+  - "https://delhitourism.gov.in/entertainment/shankar_international_dolls_museum.html"
+unmodelled: []
+notes: |
+  Dolls in national dress from some 85 countries, up a winding stair: 6,500 by its article, over 6,000 by the India tourism site, which counts over 500 from India alone.
+  The cartoonist K. Shankar Pillai began it with a doll given to him by a Hungarian diplomat; many of the others were gifts of prime ministers, embassies and guests of state.
+  No page of 2026 was found that says it is open or gives the price.

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rashtrapati-bhavan
+ids: {wikidata: Q677555}
+statements:
+  name: Rashtrapati Bhavan
+  alias: ["Viceroy's House", Government House, "Presidential Palace", "राष्ट्रपति भवन"]
+  shape: area
+  location: {lat: 28.61434, lon: 77.1998}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/Lutyens'_Delhi"}
+  stood: {from: "1929", source: "https://visit.rashtrapatibhavan.gov.in/visit/rb-main-building/nR"}
+  construction:
+    - {from: "1912", until: "1929", source: "https://visit.rashtrapatibhavan.gov.in/visit/rb-main-building/nR"}
+    - {until: "1930", source: "https://en.wikipedia.org/wiki/Jaipur_Column", note: "the Jaipur Column in the forecourt"}
+  maker:
+    - {value: Edwin Lutyens, role: architect, source: "https://visit.rashtrapatibhavan.gov.in/visit/rb-main-building/nR"}
+  use:
+    - {value: "residence of the Viceroy of India", from: "1931", until: "1947", source: "https://en.wikipedia.org/wiki/Rashtrapati_Bhavan"}
+    - {value: "residence of the Governor-General", from: "1947", until: "1950", source: "https://en.wikipedia.org/wiki/Rashtrapati_Bhavan", note: "as Government House"}
+    - {value: "official residence of the President of India", from: "1950-01-26", source: "https://en.wikipedia.org/wiki/Rashtrapati_Bhavan"}
+  access: {value: restricted, source: "https://visit.rashtrapatibhavan.gov.in/visit/rb-main-building/nR", note: "by booking on this site: the main building Tuesday to Sunday 9:30 to 16:30, last entry 16:00, by Gate 38 near North Avenue (page of December 2026). It was closed from 21 to 29 January 2026 for Republic Day (https://www.indiatvnews.com/news/india/republic-day-2026-rashtrapati-bhavan-closes-doors-from-january-21-to-29-roads-seal-off-for-grand-parade-preparations-droupadi-murmu-2026-01-18-1026335)"}
+  visible: something
+  website: "https://visit.rashtrapatibhavan.gov.in/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rashtrapati_Bhavan"
+  picture: "Rashtrapati Bhavan-2.jpg"
+  outline: {osm: relation/5354966}
+kinds:
+  palaces-and-residences: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rashtrapati_Bhavan"
+  - "https://en.wikipedia.org/wiki/Lutyens'_Delhi"
+  - "https://en.wikipedia.org/wiki/Jaipur_Column"
+  - "https://visit.rashtrapatibhavan.gov.in/"
+  - "https://visit.rashtrapatibhavan.gov.in/visit/rb-main-building/nR"
+  - "https://visit.rashtrapatibhavan.gov.in/visit/change-of-guard/y7"
+  - "https://visit.rashtrapatibhavan.gov.in/public/public/uploads/primary_experience/instruction/6b13ce5f8b208_instructiontovisitcog(wef7nov2026)_design.pdf"
+  - "https://visit.rashtrapatibhavan.gov.in/visit/rashtrapati-bhavan-museum/x9"
+  - "https://visit.rashtrapatibhavan.gov.in/public/public/uploads/primary_experience/instruction/6467058b3cd84_instructions.pdf"
+  - "https://www.indiatvnews.com/news/india/republic-day-2026-rashtrapati-bhavan-closes-doors-from-january-21-to-29-roads-seal-off-for-grand-parade-preparations-droupadi-murmu-2026-01-18-1026335"
+unmodelled:
+  - fact: "The second phase of the Rashtrapati Bhavan Museum has been closed since 6 October 2025 until further notice; only its first phase is shown"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+  - fact: "The changing of the guard at Rashtrapati Bhavan is not held on the Saturdays from 2 to 30 January 2027"
+    class: part-state
+    missing: "a pause of something shown at a place while the place stays open"
+notes: |
+  The President's house on Raisina Hill, built for the British Viceroy: 340 rooms on four floors, with a dome its own page derives from the stupa of
+  Sanchi. That page names Lutyens as its architect; the English article's opening lines add Herbert Baker, and its history gives him the two Secretariats.
+  The estate is 330 acres by the house's page, 320 by the article. Jawaharlal Nehru took his oath as Prime Minister here on 15 August 1947.
+  A visitor books one of four things, each apart. The main building. The museum in the old stables, coach house and garages, by Gate 30 on Mother Teresa
+  Crescent: Tuesday to Sunday 9:30 to 17:00, last entry 16:00, save gazetted holidays, Rs 50. The garden, Amrit Udyan, in its weeks (a file of its own). The changing of the
+  guard in the forecourt on Saturdays, save gazetted holidays, thirty minutes with horses and a band, Rs 50 since 22 February 2025: the site's page says 7:00, its
+  leaflet 8:30 to 9:30, so the hour on the booking counts. Foreigners bring the original passport.
+  The Jaipur Column in the forecourt was designed by Lutyens too, given by the Maharaja of Jaipur and completed in 1930. In 2026 a bust of Lutyens in the
+  house was replaced with one of Chakravarti Rajagopalachari.

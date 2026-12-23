@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-war-memorial
+ids: {wikidata: Q17747063}
+statements:
+  name: National War Memorial
+  alias: [Rashtriya Samar Smarak, "राष्ट्रीय युद्ध स्मारक"]
+  shape: area
+  location: {lat: 28.61277, lon: 77.23305}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: judgement, note: "it lies round India Gate, at the end of the quarter's axis"}
+  stood: {from: "2019", source: "https://en.wikipedia.org/wiki/National_War_Memorial_(India)"}
+  construction:
+    - {until: "2019-01", source: "https://en.wikipedia.org/wiki/National_War_Memorial_(India)", note: "unveiled on 25 February 2019; the design was chosen in April 2017"}
+  maker:
+    - {value: Yogesh Chandrahasan, role: architect, source: "https://en.wikipedia.org/wiki/National_War_Memorial_(India)", note: "of WeBe Design Lab, Chennai, by a competition"}
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/national-war-memorial", note: "free, daily 9:00 to 19:30 from November to March and to 20:30 from April to October. The guide Audiala alone says closed on Mondays (https://audiala.com/en/india/new-delhi/national-war-memorial, April 2026), with the last entry half an hour before the end"}
+  visible: something
+  website: {value: "https://www.nationalwarmemorial.gov.in/", source: "https://www.wikidata.org/wiki/Q17747063", note: "it did not answer in December 2026 and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_War_Memorial_(India)"
+  picture: "Amar Chakra, National War Memorial, New Delhi (cropped).jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/National_War_Memorial_(India)"
+  - "https://en.wikipedia.org/wiki/India_Gate"
+  - "https://www.wikidata.org/wiki/Q17747063"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/national-war-memorial"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/national-war-memorial-indias-pride"
+  - "https://audiala.com/en/india/new-delhi/national-war-memorial"
+unmodelled: []
+notes: |
+  Forty acres round the canopy by India Gate, to the soldiers killed in the armed conflicts of independent India. Four rings lie one inside another like a battle
+  formation of old. The eternal flame burns in the innermost, under an obelisk: Amar Jawan Jyoti, which was under India Gate until 21 January 2022. Then come a
+  covered gallery with six bronze murals of battles, walls of granite tablets with a name in gold on each, and a ring of trees. Busts of the 21 holders of the Param Vir
+  Chakra, the highest medal for courage, stand in a part of their own.
+  Each evening the flags are lowered in a retreat ceremony, and a dead soldier's next of kin lays a wreath. On Sunday evenings the guard is changed, with a band.
+  On Republic Day the Prime Minister lays a wreath at it before the parade. A war museum is planned beside it.

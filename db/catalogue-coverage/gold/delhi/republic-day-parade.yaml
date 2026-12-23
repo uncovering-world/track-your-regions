@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: republic-day-parade
+ids: {wikidata: Q17017832}
+statements:
+  name: Republic Day Parade
+  alias: [Delhi Republic Day parade, "दिल्ली गणतंत्र दिवस परेड"]
+  shape: none
+  placed_in: {value: India > Delhi, source: "https://en.wikipedia.org/wiki/Delhi_Republic_Day_parade"}
+  held_at:
+    - {value: rashtrapati-bhavan, source: "https://en.wikipedia.org/wiki/Delhi_Republic_Day_parade", note: "where the march starts"}
+    - {value: kartavya-path, source: "https://en.wikipedia.org/wiki/Delhi_Republic_Day_parade"}
+    - {value: india-gate, source: "https://en.wikipedia.org/wiki/Delhi_Republic_Day_parade", note: "the march passes it"}
+    - {value: red-fort, source: "https://en.wikipedia.org/wiki/Delhi_Republic_Day_parade", note: "where the march ends"}
+  season: {value: "held:01-26/01-26", source: "https://en.wikipedia.org/wiki/Delhi_Republic_Day_parade"}
+  season_rule: {value: "Every year on 26 January; the full dress rehearsal is on 23 January", source: "https://en.wikipedia.org/wiki/Delhi_Republic_Day_parade"}
+  occurrence: {from: "2026-01-26", until: "2026-01-26", source: "https://www.indiatvnews.com/lifestyle/events/republic-day-parade-2026-tickets-booking-dates-prices-schedule-2026-01-08-1024936", note: "the 77th Republic Day"}
+  access: {value: restricted, source: "https://www.indiatvnews.com/lifestyle/events/republic-day-parade-2026-tickets-booking-dates-prices-schedule-2026-01-08-1024936", note: "the stands need a ticket and the photo ID it was booked with. For 2026 they were sold from 5 to 14 January, from 9:00 each day on aamantran.mod.gov.in until the day's share was gone, and at counters in the city; the year before they cost 20 to 100 rupees (https://www.outlooktraveller.com/destinations/india/republic-day-2026-ticket-booking-dates-prices-and-where-to-watch-the-parade-live)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Delhi_Republic_Day_parade"
+  picture: "Aerial view of 2025 Delhi republic day parade On Kartavya Path New Delhi.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Delhi_Republic_Day_parade"
+  - "https://www.indiatvnews.com/lifestyle/events/republic-day-parade-2026-tickets-booking-dates-prices-schedule-2026-01-08-1024936"
+  - "https://www.outlooktraveller.com/destinations/india/republic-day-2026-ticket-booking-dates-prices-and-where-to-watch-the-parade-live"
+  - "https://www.indiatvnews.com/news/india/republic-day-2026-rashtrapati-bhavan-closes-doors-from-january-21-to-29-roads-seal-off-for-grand-parade-preparations-droupadi-murmu-2026-01-18-1026335"
+  - "https://www.indiatvnews.com/delhi/independence-day-parade-2026-traffic-restrictions-road-closures-and-diversions-on-kartavya-path-2026-01-16-1026225"
+unmodelled:
+  - fact: "The Republic Day parade has been held in Delhi every year since 26 January 1950"
+    class: first-date
+    missing: "the year a yearly event was first held; occurrence holds the days of one edition"
+notes: |
+  Regiments with their bands, camel riders of the Border Security Force, floats of the states and a flypast, before the President and a guest of honour. The first
+  parade was held on 26 January 1950, the day the republic began, in the Irwin Amphitheatre. In 2026 at least 30 floats took part.
+  For a visitor the days before matter as much. In 2026 the main building of Rashtrapati Bhavan was closed from 21 to 29 January, Kartavya Path was shut to traffic on
+  four mornings of rehearsal, and on the day the roads round it closed from 4:00. The festival ends with the Beating Retreat on
+  29 January. No page read by 23 December 2026 gives the tickets of 2027.
