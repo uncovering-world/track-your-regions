@@ -25,7 +25,6 @@ statements:
   outline: {osm: way/24748791}
 kinds:
   places-of-worship: {type: mosque}
-  tombs-and-mausoleums: {}
 sources:
   - "https://en.wikipedia.org/wiki/Al-Hussein_Mosque"
   - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
