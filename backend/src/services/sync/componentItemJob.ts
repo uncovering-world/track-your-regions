@@ -5,6 +5,10 @@
  * same search run as a step of the source's own run, for the components the
  * run has just left without an item (#1805, `afterRun.ts`).
  *
+ * Before the search it settles the items the components hold by their own
+ * World Heritage number (`SettleHeldItems`, ADR-0301), so that a component one
+ * is taken off is searched in the same pass.
+ *
  * It writes proposals, and a curator's answer is what records an item on a
  * point (ADR-0046), save one kind whose answer is already known: an exact
  * candidate nothing contradicts, which the pass then accepts itself through
@@ -62,6 +66,27 @@ export interface JevReadings extends PassReadings {
 export type ReadOpen = (
   siteId: number | undefined, run: { isCancelled: () => boolean }, recordIds?: readonly number[],
 ) => Promise<JevReadings>;
+
+/**
+ * What settling the items held by number came to (ADR-0301): what Jev read,
+ * the items refused as another place, the kinds' records taken off their
+ * parts, the parts whose item was taken back, and every place that changed.
+ */
+export interface HeldItemsSettled extends PassReadings {
+  refused: number;
+  separated: number;
+  released: number[];
+  places: number[];
+}
+
+/**
+ * The items the components hold by their own number, read and the ones of
+ * other places taken off (`heldItemStep.ts`), the controller's: of one place
+ * or of all, after the run whose log is named, asking Jev only where it may be.
+ */
+export type SettleHeldItems = (
+  scope: { siteId?: number; logId?: number; asksJev: boolean; isCancelled: () => boolean },
+) => Promise<HeldItemsSettled>;
 
 /** What one search covers: every component, one site's (#1429), or the component records named (#1805). */
 export interface SearchScope {
@@ -134,12 +159,24 @@ export async function runComponentItemSearch(
   };
 }
 
+/** The step before the search, where the job is given one: the places it changed, and what the job's closing sentence says of it. */
+async function settleFirst(
+  progress: SyncProgress, settle: SettleHeldItems | undefined, scope: { siteId?: number; asksJev: boolean },
+): Promise<{ places: readonly number[]; sentence: string }> {
+  if (!settle) return { places: [], sentence: '' };
+  progress.statusMessage = HELD_ITEMS_STEP;
+  const settled = await settle({ ...scope, isCancelled: () => progress.cancel });
+  const said = heldSentence(settled);
+  return { places: settled.places, sentence: said === null ? '' : `. ${said}` };
+}
+
 export async function findUnescoComponentItems(
   _triggeredBy: number | null,
   site?: { id: number; name: string },
   accept?: AcceptExact,
   read?: ReadOpen,
   answerRead?: AcceptExact,
+  settle?: SettleHeldItems,
 ): Promise<void> {
   const existing = runningSyncs.get(UNESCO_SOURCE_ID);
   if (existing && !isTerminalSyncStatus(existing.status)) {
@@ -178,6 +215,9 @@ export async function findUnescoComponentItems(
   try {
     releaseCopies = await holdCopiesForReading();
     const onConfirmed = (parts: readonly number[]) => { for (const part of parts) confirmed.add(part); };
+    // Before the search, which then covers the components left without an item.
+    const settled = await settleFirst(progress, settle, { siteId: site?.id, asksJev: read !== undefined });
+    onConfirmed(settled.places);
     const found = await runComponentItemSearch(progress, operation, { site, onConfirmed }, accept, read, answerRead);
     if (found === null) {
       progress.status = 'cancelled';
@@ -199,7 +239,7 @@ export async function findUnescoComponentItems(
       return;
     }
     progress.status = 'complete';
-    progress.statusMessage = found.sentence + hintsSentence(hints);
+    progress.statusMessage = found.sentence + hintsSentence(hints) + settled.sentence;
     operation.finish(`${found.queries} requests to Wikidata's API. ${progress.statusMessage}`);
   } catch (err) {
     progress.status = progress.cancel ? 'cancelled' : 'failed';
@@ -244,6 +284,21 @@ function hintsSentence(hints: PointHintsReport): string {
 
 /** A count and its noun, singular for one. */
 const counted = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
+
+/** What a run's card says while the items held by number are settled. */
+export const HELD_ITEMS_STEP = 'Checking the items components hold by their World Heritage number...';
+
+/** What settling the items held by number came to, as one clause, or null where nothing was asked and nothing changed. */
+export function heldSentence({ read, left, refused, separated, released }: HeldItemsSettled): string | null {
+  const said = [
+    read > 0 ? `Jev read ${counted(read, 'item')} held by a component's number` : null,
+    left > 0 ? `${left} left for the next pass` : null,
+    refused > 0 ? `${refused} refused as another place` : null,
+    separated > 0 ? `${counted(separated, 'place')} of another kind separated from a component` : null,
+    released.length > 0 ? `${counted(released.length, 'component')} left without that item` : null,
+  ].filter((words): words is string => words !== null);
+  return said.length > 0 ? said.join(', ') : null;
+}
 
 /** What the pass read with Jev, as a sentence of the closing line, or nothing where it read nothing and left nothing. */
 function readSentence(readings: JevReadings | null): string {

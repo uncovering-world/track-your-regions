@@ -14,7 +14,8 @@
  * is the confirmation's; the candidate is open again (#1336), so the
  * component is asked about on the card with it at once — a no or a second yes
  * there is the answer on record — and the component is searched again on the
- * finder's next pass, since it has no item. Only a confirmation is taken back:
+ * finder's next pass, since it has no item. No run gives it that item by its
+ * World Heritage number either (`db/componentItemRefusal.ts`, #3428). Only a confirmation is taken back:
  * an item a run recorded off the component's reference carries no claim, and
  * is the source's to change.
  *
@@ -28,7 +29,9 @@
  * The catalogue's refusal of a candidate on Jev's reading (#3139, ADR-0271) is
  * taken back the same way, from its history row:
  * POST /api/experiences/:id/component-items/:recordId/refusal/take-back
- * The candidate is open again, marked so that only a curator answers it again.
+ * The candidate is open again, marked so that only a curator answers it again;
+ * an item refused as another place though it states the component's number
+ * (ADR-0301) is the run's to give again.
  * A curator's refusal is not taken back.
  */
 

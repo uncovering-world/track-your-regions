@@ -201,11 +201,12 @@ const candidateRefusedOnReading: CatalogueAssertion = {
   title: "A component candidate the catalogue refused on Jev's reading",
   kind: 'watch',
   meaning:
-    'Jev was sure the candidate is another place, standing apart from the component. '
-    + 'Nothing on its card spoke for it, so the catalogue refused it without a curator. '
+    'Jev was sure the item is another place, standing apart from the component or stating no coordinate, so the catalogue refused it without a curator. '
+    + 'One marked "held by its number" was the component\'s item by its World Heritage number, and was taken off it. '
     + 'Where it is the component after all, a curator takes the refusal back in the History of the site\'s card.',
   sql: `SELECT rec.whole_id, w.name AS whole_name, rec.external_id AS reference, part.name AS part_name,
                p.wikidata_item AS item, p.item_label AS label, p.distance_m AS metres,
+               p.basis = 'own_number' AS by_number,
                (SELECT g.confidence FROM experience_component_item_suggestions g
                  WHERE g.record_id = p.record_id AND g.wikidata_item = p.wikidata_item
                    AND g.judgement = 'other' AND g.asked_at <= p.answered_at
@@ -219,8 +220,11 @@ const candidateRefusedOnReading: CatalogueAssertion = {
   describe: (row: AssertionRow) => {
     const confidence = row.confidence === null || row.confidence === undefined
       ? '' : `, Jev sure at ${Number(row.confidence).toFixed(2)}`;
+    const metres = count(row, 'metres');
+    const apart = metres < 0 ? 'states no coordinate' : `${metres} m away`;
     return `${text(row, 'whole_name')} (#${count(row, 'whole_id')}), ${text(row, 'reference')} ${text(row, 'part_name')}: `
-      + `${text(row, 'label')} (${text(row, 'item')}), ${count(row, 'metres')} m away${confidence}`;
+      + `${text(row, 'label')} (${text(row, 'item')}), ${row.by_number === true ? 'held by its number, ' : ''}`
+      + `${apart}${confidence}`;
   },
 };
 

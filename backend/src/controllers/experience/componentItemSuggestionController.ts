@@ -28,9 +28,10 @@
 import type { z } from 'zod/v4';
 import type { ComponentItemSuggestions } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
+import type { CheckValue } from '../../db/schema.generated.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
-import { askJevChoices, jevConfigured, type JevChoiceAsked } from '../../services/jev/jevClient.js';
+import { askJevChoices, jevConfigured, type JevChoiceAsked, type JevChoiceOutcome } from '../../services/jev/jevClient.js';
 import { askCardsInTurn, sharedOut } from '../../services/jev/jevPass.js';
 import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import type { idParamSchema } from '../../types/index.js';
@@ -56,7 +57,7 @@ interface CandidateRow {
   label: string;
   distanceM: number;
   similarity: number;
-  basis: 'part_of' | 'near' | 'numbered' | 'toponym';
+  basis: CheckValue<'experience_component_item_proposals', 'basis'>;
   itemLat: number | null;
   itemLon: number | null;
   /** What the item states of itself, as the finder kept it; null on a proposal no pass has read it for. */
@@ -136,6 +137,8 @@ const BASIS_WORDS: Record<CandidateRow['basis'], string> = {
   toponym: 'because the item lies near the point, is of the kind the site\'s other components are, and its name holds a '
     + 'place name from the component\'s own; the rest of its name is often the generic word for what it is ("Castrul '
     + 'roman de la"), and the place name is what ties it to this component or to a neighbour of it',
+  own_number: 'because the item carries this component\'s World Heritage number; such a number is now and then written on '
+    + 'the wrong item, so the number alone does not make it this component, and the name and place decide',
 };
 
 const at = (lat: number | null, lon: number | null): string => (lat == null || lon == null ? 'no coordinate' : `${lat}, ${lon}`);
@@ -249,8 +252,8 @@ async function openCandidates(
   return row ? { name: row.name, countries: row.countries ?? [], candidates: row.candidates ?? [] } : null;
 }
 
-/** Record one ask's judgements under the place's lock. */
-async function store(experienceId: number, model: string, suggestions: readonly ComponentItemSuggestion[]): Promise<void> {
+/** Record one ask's judgements under the lock of the place their components answer under. */
+export async function storeJudgements(experienceId: number, model: string, suggestions: readonly ComponentItemSuggestion[]): Promise<void> {
   const client = await pool.connect();
   let unusable: Error | undefined;
   try {
@@ -275,8 +278,20 @@ function shown(candidate: CandidateRow, judgement: Judgement | null, confidence:
     : { recordId: candidate.recordId, item: candidate.item, judgement, confidence: Number(confidence) };
 }
 
-/** A candidate's question's name in the ask: its record and its item. */
-const questionKey = (candidate: CandidateRow) => `r${candidate.recordId}_${candidate.item}`;
+/** What is recorded of Jev's answer about an item: a refused one with no judgement, so it is not paid for again. */
+export function judgementOf(
+  { recordId, item, asked }: Pick<ComponentItemSuggestion, 'recordId' | 'item' | 'asked'>,
+  answer: JevChoiceOutcome | undefined, inputTokens: number,
+): ComponentItemSuggestion {
+  if (!answer || 'refused' in answer) return { recordId, item, judgement: null, confidence: 0, probabilities: {}, inputTokens, asked };
+  return {
+    recordId, item, judgement: answer.choice as Judgement, confidence: answer.confidence, probabilities: answer.probabilities,
+    inputTokens, asked,
+  };
+}
+
+/** An item's question's name in the ask: its record and the item. */
+export const questionKey = (candidate: Pick<ComponentItemSuggestion, 'recordId' | 'item'>) => `r${candidate.recordId}_${candidate.item}`;
 
 /** What one ask came to: what the card may show, the candidates it recorded an answer for, and whether the spending limit stopped it. */
 interface Judged {
@@ -302,16 +317,8 @@ async function judge(
       { site: place.name, countries: place.countries, kind: 'World Heritage Site' }, questions,
     );
     const shares = sharedOut(inputTokens, candidates.length);
-    const judged = candidates.map((c, i): ComponentItemSuggestion => {
-      const answer = answers[questionKey(c)];
-      return !answer || 'refused' in answer
-        ? { recordId: c.recordId, item: c.item, judgement: null, confidence: 0, probabilities: {}, inputTokens: shares[i], asked: c.asked }
-        : {
-          recordId: c.recordId, item: c.item, judgement: answer.choice as Judgement, confidence: answer.confidence,
-          probabilities: answer.probabilities, inputTokens: shares[i], asked: c.asked,
-        };
-    });
-    await store(experienceId, model, judged);
+    const judged = candidates.map((c, i) => judgementOf(c, answers[questionKey(c)], shares[i]));
+    await storeJudgements(experienceId, model, judged);
     const shownNow = judged
       .map((s, i) => shown(candidates[i], s.judgement, s.confidence))
       .filter((s): s is Suggestion => s !== null);

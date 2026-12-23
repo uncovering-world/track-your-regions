@@ -118,9 +118,9 @@ const choiceAnswerSchema = z.object({
   confidence: z.number(),
 });
 
-/** One of several `choice` questions in a call: what to decide, and the options with what each means. */
+/** One of several `choice` questions in a call: what to decide, in prose or as fields, and the options with what each means. */
 export interface JevChoiceAsked {
-  instructions: string;
+  instructions: string | Record<string, unknown>;
   criteria: Record<string, string>;
 }
 

@@ -6,7 +6,8 @@
  *
  * The table's writers are a closed list the backend lint names
  * (`COMPONENT_ITEM_SUGGESTION_WRITE_RULES`): this module alone. A judgement is
- * recorded for the question's whole input (`askedSql`: the question's version,
+ * recorded for the question's whole input (`askedSql`, or `heldItemAsked` for
+ * the question about an item held by number: the question's version,
  * the site, the component's name, reference and coordinate, and the item's
  * label, coordinate, distance, name similarity and the rule that found it), so
  * it is that question's answer and no other: once any of them changes, or the
@@ -80,9 +81,11 @@ export interface ComponentItemSuggestion {
 
 /**
  * Record the judgements of one ask, a row per question, each under the key
- * its question was built from (`asked`), under the lock. A candidate of a
+ * its question was built from (`asked`), under the lock: of a candidate, or of
+ * the item the component holds by its number (`heldItemQuestion.ts`). One of a
  * component the locked place does not answer for — gone, or another place's —
- * writes nothing. Answers how many rows were written.
+ * and one that is neither any more write nothing. Answers how many rows were
+ * written.
  */
 export async function recordComponentItemSuggestions(
   client: PoolClient,
@@ -94,12 +97,13 @@ export async function recordComponentItemSuggestions(
   const result = await client.query(
     `INSERT INTO experience_component_item_suggestions
             (record_id, wikidata_item, asked, judgement, confidence, probabilities, model, input_tokens)
-     SELECT p.record_id, p.wikidata_item, s.asked::jsonb, s.judgement, s.confidence, s.probabilities::jsonb, $2, s.input_tokens
+     SELECT rec.id, s.item, s.asked::jsonb, s.judgement, s.confidence, s.probabilities::jsonb, $2, s.input_tokens
        FROM unnest($3::int[], $4::text[], $5::text[], $6::numeric[], $7::text[], $8::int[], $9::text[])
             AS s(record_id, item, judgement, confidence, probabilities, input_tokens, asked)
-       JOIN experience_component_item_proposals p ON p.record_id = s.record_id AND p.wikidata_item = s.item
-       JOIN ${MEMBERSHIPS} rec ON rec.id = p.record_id
-      WHERE ${recordAnswererSql('rec')} = $1`,
+       JOIN ${MEMBERSHIPS} rec ON rec.id = s.record_id
+      WHERE ${recordAnswererSql('rec')} = $1
+        AND (rec.wikidata_items = ARRAY[s.item]
+             OR EXISTS (SELECT 1 FROM experience_component_item_proposals p WHERE p.record_id = rec.id AND p.wikidata_item = s.item))`,
     [
       lock.id, model,
       suggestions.map(s => s.recordId), suggestions.map(s => s.item),

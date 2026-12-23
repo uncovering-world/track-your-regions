@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sureSentence } from './componentItemJob.js';
+import { heldSentence, sureSentence } from './componentItemJob.js';
 
 /**
  * The closing line of the *Find component items* pass, where it answers on
@@ -17,5 +17,18 @@ describe("the closing line's clause on Jev's sure readings", () => {
 
   it('says nothing where the pass did not answer on readings', () => {
     expect(sureSentence(null)).toBe('');
+  });
+});
+
+describe('the clause on the items held by a component\'s number (ADR-0301)', () => {
+  const NOTHING = { read: 0, left: 0, kept: 1404, refused: 0, separated: 0, released: [], places: [] };
+
+  it('says what was read, refused, parted and taken off, and nothing where nothing was asked or changed', () => {
+    expect(heldSentence(NOTHING)).toBeNull();
+    expect(heldSentence({ ...NOTHING, released: [728], places: [728] })).toBe('1 component left without that item');
+    expect(heldSentence({ read: 1, left: 0, kept: 0, refused: 1, separated: 1, released: [728], places: [728, 30001] })).toBe(
+      "Jev read 1 item held by a component's number, 1 refused as another place, 1 place of another kind separated from a component, "
+        + '1 component left without that item',
+    );
   });
 });

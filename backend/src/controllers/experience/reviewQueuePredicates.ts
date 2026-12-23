@@ -241,11 +241,14 @@ export function sourcesOpenSql(e = 'e'): string {
  * (`componentRecordAskedSql`, `place` its place: a withdrawn, unread, refused
  * or lost component raises no question about its identity), and the item is
  * not already some component's (`itemHeldSql`), since a component is one item
- * and an item one component. `p` is the `experience_component_item_proposals`
- * alias.
+ * and an item one component. The item a component held by its own number
+ * (`own_number`, ADR-0301) was proposed by no search: it is a question for a
+ * curator only once one took the catalogue's refusal of it back. `p` is the
+ * `experience_component_item_proposals` alias.
  */
 export function openProposalSql(p: string, rec: string, place: string): string {
   return `${p}.answer IS NULL
+    AND (${p}.basis <> 'own_number' OR ${p}.taken_back_at IS NOT NULL)
     AND ${rec}.wikidata_items[1] IS NULL
     AND NOT ${claimedSql(rec, 'wikidata_items')}
     AND ${componentRecordAskedSql(rec, place)}

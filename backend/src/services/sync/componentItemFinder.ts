@@ -251,7 +251,7 @@ async function coded(
  * keyed as `numberedFor` compares them: trimmed and lowercased, against a
  * point's `listRef`, so Thebes' 087-001 finds Karnak's 87-001.
  */
-function carriersByReference(numbers: readonly CandidateItem[]): Map<string, string[]> {
+export function carriersByReference(numbers: readonly CandidateItem[]): Map<string, string[]> {
   const out = new Map<string, string[]>();
   for (const { item, references } of numbers) {
     for (const reference of new Set((references ?? []).map(r => r.trim().toLowerCase()))) {
@@ -262,7 +262,7 @@ function carriersByReference(numbers: readonly CandidateItem[]): Map<string, str
 }
 
 /** A component's own reference as `carriersByReference` keys it. */
-const carrierKey = (externalRef: string): string => listRef(externalRef).toLowerCase();
+export const carrierKey = (externalRef: string): string => listRef(externalRef).toLowerCase();
 
 /**
  * Whether the item is the only one that states the component's own number.

@@ -199,6 +199,14 @@ describe("a component candidate the catalogue refused on Jev's reading (#3139)",
     );
   });
 
+  it('says that the component held the item by its number, and where the item states no coordinate (ADR-0301)', () => {
+    const rule = partAssertions.find(assertion => assertion.id === 'component-candidate-refused-on-reading')!;
+    expect(rule.describe({
+      whole_name: 'Dutch Water Defence Lines', whole_id: 5507, reference: '759bis-007', part_name: 'Fort Werk IV', label: 'Werk IV',
+      item: 'Q17607874', metres: -1, by_number: true, confidence: '1',
+    })).toBe('Dutch Water Defence Lines (#5507), 759bis-007 Fort Werk IV: Werk IV (Q17607874), held by its number, states no coordinate, Jev sure at 1.00');
+  });
+
   it('shows the reading the refusal rested on, though the question has since changed, and none given after it', async () => {
     await candidate('Q9680101', 'catalogue');
     const reading = async (judgement: string, confidence: number, when: string) => pool.query(

@@ -44,6 +44,7 @@ import { CHANGESET_LOST_MARKER, stoppedByRestartSql } from '../../services/sync/
 import { lastLiveRunSql, readLatestSyncLog } from '../../services/sync/syncUtils.js';
 import { findUnescoComponentItems } from '../../services/sync/componentItemJob.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
+import { settleHeldItems } from '../experience/heldItemStep.js';
 import { answerSureReadings } from '../experience/sureReadings.js';
 import { answerSurePairs } from '../experience/sureNearPairs.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
@@ -111,7 +112,7 @@ const COMPONENT_ITEM_SEARCHES: Record<number, (triggeredBy: number | null, site?
   // The pass accepts the exact candidates nothing contradicts itself (ADR-0141),
   // asks Jev about the rest, and accepts what Jev is sure of (ADR-0264).
   [UNESCO_SOURCE_ID]: (triggeredBy, site) => findUnescoComponentItems(
-    triggeredBy, site, acceptExactCandidates, readOpenCandidates, answerSureReadings,
+    triggeredBy, site, acceptExactCandidates, readOpenCandidates, answerSureReadings, settleHeldItems,
   ),
 };
 

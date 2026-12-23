@@ -23,6 +23,7 @@ vi.mock('../../services/dumps/wikidata/subsetTables.js', () => ({ heldSubset: vi
 vi.mock('../../services/sync/componentItemJob.js', () => ({ findUnescoComponentItems: vi.fn(async () => undefined) }));
 vi.mock('../experience/exactCandidates.js', () => ({ acceptExactCandidates: vi.fn() }));
 vi.mock('../experience/componentItemSuggestionController.js', () => ({ readOpenCandidates: vi.fn() }));
+vi.mock('../experience/heldItemStep.js', () => ({ settleHeldItems: vi.fn() }));
 vi.mock('../experience/sureReadings.js', () => ({ answerSureReadings: vi.fn() }));
 
 import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
@@ -30,6 +31,7 @@ import { findUnescoComponentItems } from '../../services/sync/componentItemJob.j
 import { runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
+import { settleHeldItems } from '../experience/heldItemStep.js';
 import { answerSureReadings } from '../experience/sureReadings.js';
 import { SEARCHED_COPY, searchComponentsOfNewCopy } from './newCopySearch.js';
 
@@ -47,7 +49,7 @@ describe('the component search over a new Wikidata copy', () => {
     await searchComponentsOfNewCopy();
 
     expect(findUnescoComponentItems).toHaveBeenCalledTimes(1);
-    expect(findUnescoComponentItems).toHaveBeenCalledWith(null, undefined, acceptExactCandidates, readOpenCandidates, answerSureReadings);
+    expect(findUnescoComponentItems).toHaveBeenCalledWith(null, undefined, acceptExactCandidates, readOpenCandidates, answerSureReadings, settleHeldItems);
     expect(settings.stored.get(SEARCHED_COPY)).toBe('2026-12-14');
   });
 
@@ -55,7 +57,7 @@ describe('the component search over a new Wikidata copy', () => {
     settings.on.mockResolvedValueOnce(false);
     await searchComponentsOfNewCopy();
 
-    expect(findUnescoComponentItems).toHaveBeenCalledWith(null, undefined, acceptExactCandidates, undefined, undefined);
+    expect(findUnescoComponentItems).toHaveBeenCalledWith(null, undefined, acceptExactCandidates, undefined, undefined, settleHeldItems);
   });
 
   it('waits out a busy World Heritage source and a missing copy, marking nothing', async () => {
