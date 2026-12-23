@@ -377,7 +377,7 @@ SET check_function_bodies = off;
 -- refused one's, the kind with the lowest id first; and for a part of a serial site that no kind
 -- offers, the point the site's list gives its line, on its record in the whole (source 10, ADR-0198,
 -- ADR-0242). Either point is stood by part_stands_at(), as each writer of a part's coordinate asks it
--- (ADR-0244 decision 1): a place with no outline of its own stands at the point given; a part with one
+-- (ADR-0244 decision 1), but for one whose source a curator chose, which stays (ADR-0287 decision 3): a place with no outline of its own stands at the point given; a part with one
 -- stands on the object naming it by its component's reference and its item, at any distance, or on an
 -- outline of its own within 500 m, a point given on it staying where it is. Suyab, whose Archaeology
 -- record states a point 5 km from its ruins, stands on them where the list does and stays an area;

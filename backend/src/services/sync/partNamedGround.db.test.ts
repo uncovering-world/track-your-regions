@@ -120,6 +120,13 @@ afterAll(async () => {
   await pool.end();
 });
 
+/** A curator says this source's point of the part is the right one: the World Heritage list's, where none is named. */
+const choosePoint = (part: number, sourceId = 10) => pool.query(
+  `INSERT INTO experience_view_choices (experience_id, field, chosen_membership_id, views)
+   SELECT $1, 'location', r.id, '{}' FROM source_records r WHERE r.experience_id = $1 AND r.source_id = $2
+   ON CONFLICT (experience_id, field) DO UPDATE SET chosen_membership_id = excluded.chosen_membership_id`, [part, sourceId],
+);
+
 describe('a part stands on the object its own outline was read from (#2652, #2816)', () => {
   it('stands on the church as soon as the layer draws the object, and the next run finds it there', async () => {
     // A curator passed the church's record while the layer held no outline: its
@@ -210,11 +217,48 @@ describe('a part stands on the object its own outline was read from (#2652, #281
 
     expect((await ground(part)).from_church).toBeGreaterThan(1_000);
     expect(outcome.changeSet.changedFields.map(field => field.field)).not.toContain('location');
-    const held = (await pool.query<{ part_id: number; ref: string; why: string; metres: number }>(
+    const asked = async () => (await pool.query<{ part_id: number; ref: string; why: string; metres: number }>(
       PART_POINTS_HELD_SQL,
     )).rows.filter(row => row.part_id === part);
+    const held = await asked();
     expect(held).toEqual([expect.objectContaining({ ref: 'way/50445383', why: 'far' })]);
     expect(held[0].metres).toBeGreaterThan(1_000);
+    // Once a curator chose whose point is right, nobody is asked again.
+    await choosePoint(part);
+    expect(await asked()).toEqual([]);
+    // Nor while the source chosen waits for a curator, or once it is passed; a run that no longer lists the church asks again.
+    await choosePoint(part, worship);
+    expect(await asked()).toEqual([]);
+    await passed(part);
+    expect(await asked()).toEqual([]);
+    await pool.query('UPDATE source_records SET missing_since = now() WHERE experience_id = $1 AND source_id = $2', [part, worship]);
+    expect(await asked()).toEqual([expect.objectContaining({ ref: 'way/50445383', why: 'far' })]);
+  });
+
+  it("keeps the point of the source a curator chose, though the object lies at the other one's", async () => {
+    // Panagia Chalkeon: the list's point 1.5 km from the church its Places of
+    // worship record and the object agree on.
+    const part = await partId();
+    await outline(`ref:whc=${CHALKEON.ref} wikidata=${ITEM}`);
+    await upsertExperienceRecord(record(), { syncLogId: null });
+    await passed(part);
+    expect((await ground(part)).from_church).toBeLessThan(25);
+
+    await choosePoint(part);
+    const [list] = (await pool.query<{ at: number }>(
+      `SELECT ST_Distance(ST_SetSRID(ST_MakePoint($1, $2), 4326)::geography, ST_SetSRID(ST_MakePoint($3, $4), 4326)::geography) AS at`,
+      [CHALKEON.lon, CHALKEON.lat, CHURCH.lon, CHURCH.lat],
+    )).rows;
+    expect((await ground(part)).from_church).toBeCloseTo(list.at, 0);
+
+    const again = await upsertExperienceRecord(record(), { syncLogId: null });
+    expect([...again.changeSet.changedFields, ...again.changeSet.heldFields].map(field => field.field)).not.toContain('location');
+    expect((await ground(part)).from_church).toBeCloseTo(list.at, 0);
+    // The point it would take back is the chosen one too.
+    expect((await pool.query<{ off: number }>(
+      `SELECT ST_Distance(place_reference_point($1, NULL)::geography, ST_SetSRID(ST_MakePoint($2, $3), 4326)::geography) AS off`,
+      [part, CHURCH.lon, CHURCH.lat],
+    )).rows[0].off).toBeCloseTo(list.at, 0);
   });
 
   it('keeps a coordinate a curator claimed on the part', async () => {
