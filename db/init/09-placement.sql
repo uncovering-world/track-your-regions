@@ -840,8 +840,9 @@ COMMENT ON FUNCTION with_leaves(integer[]) IS 'These places and the leaves of th
 -- Class (b): a kind record's gate decides whether its place is offered where its ground lies
 -- (place_offered()), and whether its leaves are (place_region_holders()): a curator publishing a
 -- membership, a kind's rule refusing or admitting it, a record moved to another place by a merge, a
--- record arriving or deleted. Where the ground lies does not change here, so these need no
--- placement: the rows are refreshed from where the ground was placed. One refresh per statement,
+-- record arriving or deleted. Where the ground of a place with a pin lies does not change here, so the
+-- rows are refreshed from where the ground was placed; a place without a pin lies where its records
+-- report it, and is placed again at the commit (mark_place_of_record()). One refresh per statement,
 -- over the places whose state may have changed and their leaves (with_leaves()): publishing The
 -- Burghers of Calais lists its casts in their cities in the same statement.
 CREATE OR REPLACE FUNCTION place_regions_follow_new_records() RETURNS trigger

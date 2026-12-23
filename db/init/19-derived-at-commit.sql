@@ -14,15 +14,32 @@ CREATE TABLE IF NOT EXISTS place_ground_marks (
     place_id integer NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_place_ground_marks_marked_in ON place_ground_marks (marked_in);
-COMMENT ON TABLE place_ground_marks IS 'The places a transaction''s writes moved, until its commit places them (#3351, ADR-0283 decision 2.3). Written by mark_place_ground(), emptied by settle_place_ground(); empty to every reader.';
+COMMENT ON TABLE place_ground_marks IS 'The places a transaction''s writes moved, until its commit places them (#3351, ADR-0283 decision 2.3). Written by mark_place_ground and mark_place_of_record, emptied by settle_place_ground(); empty to every reader.';
 
 -- Class (b): a write that changes where a place lies marks it: its coordinate, outline, line or pin,
 -- or its being folded into another place, which is placed nowhere. The pin says whether a record of
--- shape none is placed by its kind records' points.
+-- shape none is placed by its kind records' points. A changed shape marks it too: only a point is
+-- asked about the leaves near it (place_border_leaves_expected()), and Palace Square, an area while
+-- it is a square, may become a point where it stands.
 CREATE OR REPLACE FUNCTION mark_place_ground() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
   INSERT INTO place_ground_marks (place_id) VALUES (NEW.id);
+  RETURN NULL;
+END;
+$$;
+
+-- Class (b): a place without a pin lies where its kind records report it (place_record_regions()), so
+-- a write that adds, moves or takes away such a point marks the places the record is and was of:
+-- Wudang, whose parts are not read yet, is in Hubei by its World Heritage record. A place with a pin
+-- reads none of these points and is not marked. One whose pin comes or goes is marked by that write,
+-- so this may read the pin at any moment of the transaction. A place deleted with its records is gone.
+CREATE OR REPLACE FUNCTION mark_place_of_record() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO place_ground_marks (place_id)
+  SELECT e.id FROM experiences e
+   WHERE e.id IN (OLD.experience_id, NEW.experience_id) AND e.pin IS NULL AND e.merged_into_id IS NULL;
   RETURN NULL;
 END;
 $$;
@@ -82,5 +99,29 @@ CREATE TRIGGER trg_place_marks_ground
       OR (OLD.boundary IS NULL) <> (NEW.boundary IS NULL) OR NOT public.ST_OrderingEquals(OLD.boundary, NEW.boundary)
       OR (OLD.path IS NULL) <> (NEW.path IS NULL) OR NOT public.ST_OrderingEquals(OLD.path, NEW.path)
       OR (OLD.pin IS NULL) <> (NEW.pin IS NULL) OR NOT public.ST_OrderingEquals(OLD.pin, NEW.pin)
+      OR OLD.shape IS DISTINCT FROM NEW.shape
       OR OLD.merged_into_id IS DISTINCT FROM NEW.merged_into_id)
     EXECUTE FUNCTION mark_place_ground();
+
+-- Row triggers with a test of their own, since a run writes tens of thousands of records and moves
+-- few: a write that leaves the point, its kind, its verdict and its place alone queues nothing.
+DROP TRIGGER IF EXISTS trg_record_marks_ground_new ON source_records;
+CREATE TRIGGER trg_record_marks_ground_new
+    AFTER INSERT ON source_records
+    FOR EACH ROW WHEN (NEW.kind_id IS NOT NULL AND NEW.admission <> 'refused' AND NEW.reported_location IS NOT NULL)
+    EXECUTE FUNCTION mark_place_of_record();
+DROP TRIGGER IF EXISTS trg_record_marks_ground ON source_records;
+CREATE TRIGGER trg_record_marks_ground
+    AFTER UPDATE ON source_records
+    FOR EACH ROW WHEN ((OLD.kind_id IS NOT NULL OR NEW.kind_id IS NOT NULL) AND (
+      OLD.experience_id <> NEW.experience_id
+      OR (OLD.kind_id IS NULL) <> (NEW.kind_id IS NULL)
+      OR (OLD.admission = 'refused') <> (NEW.admission = 'refused')
+      OR (OLD.reported_location IS NULL) <> (NEW.reported_location IS NULL)
+      OR NOT public.ST_OrderingEquals(OLD.reported_location, NEW.reported_location)))
+    EXECUTE FUNCTION mark_place_of_record();
+DROP TRIGGER IF EXISTS trg_record_marks_ground_gone ON source_records;
+CREATE TRIGGER trg_record_marks_ground_gone
+    AFTER DELETE ON source_records
+    FOR EACH ROW WHEN (OLD.kind_id IS NOT NULL AND OLD.admission <> 'refused' AND OLD.reported_location IS NOT NULL)
+    EXECUTE FUNCTION mark_place_of_record();

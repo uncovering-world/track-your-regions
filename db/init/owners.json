@@ -668,6 +668,27 @@
    "adr": "ADR-0283 d2"
   },
   {
+   "trigger": "trg_record_marks_ground_new",
+   "table": "source_records",
+   "function": "mark_place_of_record",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_record_marks_ground",
+   "table": "source_records",
+   "function": "mark_place_of_record",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_record_marks_ground_gone",
+   "table": "source_records",
+   "function": "mark_place_of_record",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
    "trigger": "trg_place_ground_settles",
    "table": "place_ground_marks",
    "function": "place_ground_settles",
@@ -1188,9 +1209,9 @@
   },
   {
    "table": "place_ground_marks",
-   "writer": "mark_place_ground",
+   "writer": "mark_place_ground and mark_place_of_record",
    "reader": "settle_place_ground",
-   "when": "a write moves a place (its coordinate, outline, line or pin) or folds it into another; the same transaction's commit places every place marked and takes its rows out, so no reader ever finds one"
+   "when": "a write moves a place (its coordinate, outline, line, pin or shape), folds it into another, or changes a point a kind's record reports for a place without a pin; the same transaction's commit places every place marked and takes its rows out, so no reader ever finds one"
   }
  ],
  "column_writers": [
