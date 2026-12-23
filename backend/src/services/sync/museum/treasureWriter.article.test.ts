@@ -9,8 +9,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('../../../db/index.js', () => {
   const query = vi.fn();
   return {
-    pool: { query, connect: vi.fn(async () => ({ query, release: vi.fn() })) },
-    rollbackQuietly: vi.fn(),
+    pool: { query },
+    inTransaction: async (work: (client: unknown) => Promise<unknown>) => {
+      await query('BEGIN');
+      const result = await work({ query });
+      await query('COMMIT');
+      return result;
+    },
   };
 });
 vi.mock('../curationDecay.js', () => ({ retirePassAfterNewContent: vi.fn() }));
@@ -19,8 +24,9 @@ vi.mock('./linkWithdrawal.js', () => ({ reconcileLinks: vi.fn().mockResolvedValu
 import { pool } from '../../../db/index.js';
 import { upsertVenueTreasures } from './treasureWriter.js';
 import type { ProcessedContent } from '../types.js';
+import { scriptedCatalogue } from './treasureWriter.fixtures.js';
 
-const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
+const catalogue = scriptedCatalogue(pool.query as unknown as ReturnType<typeof vi.fn>);
 
 const MONA_LISA: ProcessedContent = {
   externalId: 'Q12418', name: 'Mona Lisa', treasureType: 'painting', artists: ['Leonardo da Vinci'],
@@ -29,23 +35,19 @@ const MONA_LISA: ProcessedContent = {
 
 /** What the upsert of one work bound for the article: the URL, and whether the run asked. */
 async function articleSent(offered: Partial<ProcessedContent>): Promise<{ url: unknown; asked: unknown; sql: string }> {
-  mockedQuery.mockReset();
-  mockedQuery.mockResolvedValue({ rows: [] });
-  mockedQuery.mockResolvedValueOnce({ rows: [] }); // the snapshot of what the works held
-  mockedQuery.mockResolvedValueOnce({ rows: [{ first: false }] }); // whether these are the museum's first works
-  mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] }); // the upsert
-  mockedQuery.mockResolvedValueOnce({ rows: [{ treasure_id: 900 }] }); // the link
+  catalogue.reset();
+  catalogue.writes({ id: 900, name: 'Mona Lisa' }, { link_id: 1900, inserted: true, hidden: false });
 
   await upsertVenueTreasures(77, [{ ...MONA_LISA, ...offered }], { fetched: new Map(), stored: new Map() },
     { syncLogId: 1, withdrawalSkippedReason: null, sourceId: 2 }, []);
 
-  const [sql, params] = mockedQuery.mock.calls[2] as [string, unknown[]];
+  const [sql, params] = catalogue.workCalls()[0];
   const flag = Number(/wikipedia_url = CASE WHEN \$(\d+)::boolean/.exec(sql)![1]) - 1;
   const url = Number(/NOW\(\), NOW\(\),\s*\$(\d+),/.exec(sql)![1]) - 1;
   return { url: params[url], asked: params[flag], sql };
 }
 
-beforeEach(() => mockedQuery.mockReset());
+beforeEach(() => catalogue.reset());
 
 describe("a work's article", () => {
   it('is stored where the run read one', async () => {
@@ -73,7 +75,7 @@ describe("a work's article", () => {
 describe("what placed a link, on its placement (ADR-0225 narrowing ADR-0166 decision 3)", () => {
   /** What the link statement bound for the placement: its evidence and the source that handed the work over. */
   const placementSent = (): { sql: string; evidence: unknown; handedBy: unknown } => {
-    const [sql, params] = mockedQuery.mock.calls[3] as [string, unknown[]];
+    const [sql, params] = catalogue.linkCalls()[0];
     return { sql, evidence: params[4], handedBy: params[5] };
   };
 
@@ -103,7 +105,7 @@ describe("what placed a link, on its placement (ADR-0225 narrowing ADR-0166 deci
 
   it('keeps no shelf mark in the metadata, which holds the credit alone', async () => {
     const { sql } = await articleSent({ placedBy: 'shelf' });
-    const [, params] = mockedQuery.mock.calls[2] as [string, unknown[]];
+    const [, params] = catalogue.workCalls()[0];
     expect(params[8]).toBeNull();
     expect(sql).not.toContain('placedBy');
   });

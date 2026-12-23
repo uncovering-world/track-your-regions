@@ -9,13 +9,12 @@
  */
 
 import type { PoolClient } from 'pg';
-import { pool, rollbackQuietly } from '../../../db/index.js';
+import { inTransaction, pool } from '../../../db/index.js';
 import { creditToWrite, type ImageCredit, type StoredCredit } from '../imageCredit.js';
 import { retirePassAfterNewContent } from '../curationDecay.js';
 import { proposeHeldParts, type WriteRun } from '../heldProposalPointer.js';
-import { workChanges } from '../contentsChangeSet.js';
+import { keptOfWork, workChanges } from '../contentsChangeSet.js';
 import { tidyLabel } from '@tyr/shared/labels';
-import { sameLabelSet } from '../labelFold.js';
 import { jsonEquals } from '@tyr/shared/equality';
 import { type FieldChange } from '../changeSet.js';
 import type {
@@ -32,7 +31,6 @@ import { hereBy } from '../../../db/linkPeriodsWriter.js';
 import {
   MEMBERSHIPS, contentArrivesHeldSql, kindRecordSql, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql,
 } from '../../../db/membership.js';
-import { claimedSql } from '../../../db/claims.js';
 import { MADE_COLUMNS, madeOfRow, madeParams } from '../../../db/workColumns.js';
 import type { CheckValue } from '../../../db/schema.generated.js';
 import type { PlaceDate } from '@tyr/shared/lifetime';
@@ -47,18 +45,10 @@ import type { PlaceDate } from '@tyr/shared/lifetime';
  * show there even where this venue's link is still pending, and its attribution
  * is exactly what a reader can already see. A work still `pending` has nothing
  * to protect and keeps being refreshed in place. The gate is the run's own
- * source (`run.sourceId`), bound as the same parameter the insert reads it
- * from, so the two cannot disagree. Evaluated inside `DO UPDATE` on the row
- * the statement locked and again in its RETURNING, so the record cannot
- * disagree with the write (`PLACE_HELD` in experienceUpsert.ts, and #519 for why
- * the answer has to come back).
- *
- * `treasures.` is not decoration: inside `ON CONFLICT DO UPDATE` both the table
- * and `EXCLUDED` are in scope, and `EXCLUDED.curation_state` is what the insert's
- * own CASE just computed — `pending` under a gate — which would make the guard
- * `true AND false` for every row.
+ * source, bound as `$2` of `lockStoredWork`, which reads this under the work's
+ * lock, so that nothing changes it before the write.
  */
-const HELD_WORK = `((SELECT requires_curation FROM experience_sources WHERE id = $12)
+const HELD_WORK = `((SELECT requires_curation FROM experience_sources WHERE id = $2)
                     AND ${publishedContentSql('treasures')})`;
 
 /**
@@ -277,7 +267,7 @@ function withTidyNames(offered: ProcessedContent): ProcessedContent {
   return { ...offered, name: tidyLabel(offered.name), artists: offered.artists.map(tidyLabel) };
 }
 
-/** A work as the run found it, read once for the whole museum before any is written. */
+/** A work as the run found it, under its lock (`lockStoredWork`). */
 interface StoredWork {
   name: string | null;
   artists: string[];
@@ -287,39 +277,55 @@ interface StoredWork {
   /** Where the row says the object was dug up, for the entry `findSpotChange` builds. */
   findSpot: { qid: string; label: string } | null;
   curatedFields: string[];
+  /** A reader sees it, and the run's source holds its changes (`HELD_WORK`). */
+  held: boolean;
 }
 
 /**
- * What this run did to a work it already held, or tried to.
+ * What this run would change of a work it already held, through the gate, and
+ * the columns that therefore stay the work's own (`keptOfWork`).
  *
- * **The "after" is the source's offer, not the row the statement wrote** — the
- * same pair `keptChanges` compares for a point, and for the same reason. The
- * upsert's own `CASE` keeps the stored value wherever a claim holds, so a claimed
- * field written back over itself compares equal: read from the written row,
- * exactly the refusals worth reporting are the ones that disappear, and
- * `curatedConflict` could never be true for a work. Read from the offer, a claim
- * marks the entry rather than erasing it.
- *
- * `wasHeld` is the statement's own answer about the row (ADR-0037): the diff
- * marks every unclaimed change with it, and the record then says which of these
- * the run wrote and which a curator is being asked about. A held picture carries
- * its credit beside it (`creditChange`).
+ * The "after" is the source's offer, not a row read back: a claimed or a held
+ * field written over itself compares equal, and exactly the refusals worth
+ * reporting would be the ones that disappear. A held picture carries its credit
+ * beside it (`creditChange`).
  */
 function rewriteOf(
   was: StoredWork,
   artwork: ProcessedContent,
   patch: { imageCredit?: ImageCredit | null },
-  wasHeld: boolean,
-): ContentItemChange | null {
+): { change: ContentItemChange | null; kept: string[] } {
   const fields = workChanges(was, {
     name: artwork.name, artists: artwork.artists, made: artwork.made, imageUrl: artwork.imageUrl,
-  }, was.curatedFields, wasHeld);
+  }, was.curatedFields, was.held);
+  const kept = keptOfWork(fields, was.curatedFields);
   const credit = creditChange(fields, was.imageCredit, patch);
   if (credit) fields.push(credit);
   const spot = findSpotChange(was.findSpot, artwork);
   if (spot) fields.push(spot);
-  if (fields.length === 0) return null;
-  return { item: { name: was.name, ref: artwork.externalId }, fields };
+  return { change: fields.length === 0 ? null : { item: { name: was.name, ref: artwork.externalId }, fields }, kept };
+}
+
+/**
+ * The work as stored, locked to the end of the transaction, or `null` for one
+ * the catalogue does not hold. A museum's run is long, and a curator may claim
+ * a field or publish the work while it goes: what the gate is asked with is
+ * what the write meets.
+ */
+async function lockStoredWork(client: PoolClient, externalId: string, sourceId: number): Promise<StoredWork | null> {
+  const { rows: [row] } = await client.query(
+    `SELECT name, artists, ${MADE_COLUMNS.join(', ')}, image_url, curated_fields,
+            metadata->'imageCredit' AS image_credit, found_at_item, found_at_label, ${HELD_WORK} AS held
+       FROM treasures WHERE external_id = $1 FOR UPDATE`,
+    [externalId, sourceId],
+  );
+  if (!row) return null;
+  return {
+    name: row.name, artists: row.artists ?? [], made: madeOfRow(row),
+    imageUrl: row.image_url, imageCredit: row.image_credit ?? null,
+    findSpot: row.found_at_item ? { qid: row.found_at_item, label: row.found_at_label ?? row.found_at_item } : null,
+    curatedFields: row.curated_fields ?? [], held: Boolean(row.held),
+  };
 }
 
 /**
@@ -358,12 +364,8 @@ function addedLink(name: string, artwork: ProcessedContent): { name: string; ref
  * visible link of a work this run places at another museum (`placedElsewhere`)
  * is held while no reader can see it there yet.
  *
- * `changed` is the one arm computed per work, and its contract is the part a
- * caller cannot see: the "after" side is the **source's offer**, not the row the
- * upsert wrote. That is what makes `curatedConflict` reachable for a work at all
- * — the upsert's own `CASE` writes a claimed value back over itself, so against
- * the written row a claimed field equals itself and the refusal disappears. The
- * comparison is argued where it happens, in the loop below.
+ * `changed` is the one arm computed per work, against the source's offer
+ * (`rewriteOf`).
  *
  * Exported for its test as well as for the sync: one of its promises lives in a
  * parameter number, which no caller can observe.
@@ -411,38 +413,8 @@ export async function upsertVenueTreasures(
   // The works the run reads as gone from here, linked under that lock with their periods.
   const departures: Departure[] = [];
 
-  // What the run is about to write over, read once for the whole museum rather
-  // than once per work. The upsert cannot answer this itself — it is a single
-  // `INSERT … ON CONFLICT` and `RETURNING` gives back the new values — and
-  // without a "before" there is nothing to compare, so a source rewriting a
-  // title or an attribution would land silently on a work a curator has already
-  // passed. The claim set comes with it, because a field the source proposed and
-  // the guard above refused is the *reason* to report rather than a case to skip.
-  const refs = artworks.map(a => a.externalId);
-  const before = new Map<string, StoredWork>();
   // Whether these are the source's first works at the museum, decided once for all of them (ADR-0230, ADR-0231).
-  let firstWorks = false;
-  if (refs.length > 0) {
-    // The credit comes with the picture, for the entry `creditChange` builds: a
-    // held picture's proposal has to carry who took the new one. The find spot
-    // comes for `findSpotChange`, which is the only thing that puts a moved
-    // discovery place in front of a curator (#887).
-    const stored = await pool.query(
-      `SELECT external_id, name, artists, ${MADE_COLUMNS.join(', ')}, image_url, curated_fields,
-              metadata->'imageCredit' AS image_credit, found_at_item, found_at_label
-         FROM treasures WHERE external_id = ANY($1::text[])`,
-      [refs],
-    );
-    for (const row of stored.rows) {
-      before.set(row.external_id, {
-        name: row.name, artists: row.artists ?? [], made: madeOfRow(row),
-        imageUrl: row.image_url, imageCredit: row.image_credit ?? null,
-        findSpot: row.found_at_item ? { qid: row.found_at_item, label: row.found_at_label ?? row.found_at_item } : null,
-        curatedFields: row.curated_fields ?? [],
-      });
-    }
-    firstWorks = await firstWorksHere(experienceId, run.sourceId);
-  }
+  const firstWorks = artworks.length > 0 && await firstWorksHere(experienceId, run.sourceId);
 
   for (const offered of artworks) {
     // The same line an experience's picture is held to, held here too: a work is
@@ -460,171 +432,19 @@ export async function upsertVenueTreasures(
     // the stored credit where the picture is held.
     const patch = creditPatch(artwork, credits.fetched, credits.stored);
 
-    // A work the run has just inserted has no "before" and is an arrival.
-    const was = before.get(artwork.externalId);
-    // The same question `workChanges` asks below, asked once and bound as $13 —
-    // see the `artists` arm. Against the snapshot rather than the locked row, as
-    // the whole comparison is: a claim or the gate decides the row on its own
-    // arm, and this one only ever chooses between two orders of one answer.
-    const sameMakers = !!was && sameLabelSet(was.artists, artwork.artists);
-    const made = madeParams(artwork.made);
     const placement = placementEvidence(artwork);
 
-    // Step 1: Upsert into treasures (globally unique by external_id)
-    //
-    // `curation_state` is bound to `run.sourceId`, the gate of the run's own
-    // source: a treasure is globally shared and is not owned by any one
-    // experience. The venue it is found at counts only where that venue was
-    // let in at a dated end in this run, which brings what it holds with it
-    // (ADR-0228), and so does a museum's first works (ADR-0230). It is set on
-    // insert only — absent from `DO UPDATE SET` — because a work already stored
-    // may already have been passed by a curator, and this run must not reset
-    // that (ADR-0025).
-    const treasureResult = await pool.query(
-      `INSERT INTO treasures (
-        external_id, name, treasure_type, artists, made_year,
-        image_url, sitelinks_count, is_iconic, metadata, curation_state, created_at, updated_at,
-        wikipedia_url, made_month, made_day, made_span, made_circa,
-        found_at_item, found_at_label
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb,
-        CASE WHEN ${workArrivesHeldSql('$17::int', '$12', '$18::int', '$26::boolean')} THEN 'pending' ELSE 'auto' END,
-        NOW(), NOW(),
-        $14, $19, $20, $21, $22,
-        $24, $25)
-      ON CONFLICT (external_id) DO UPDATE SET
-        -- Four of these are things a curator can be right about, and the guard is
-        -- the one an experience's columns have carried since #488: a claimed field
-        -- keeps what was decided, and everything else still follows the source.
-        -- sitelinks_count and is_iconic are outside it deliberately -- a count and a
-        -- threshold on that count are a measurement, not a judgement -- and so is
-        -- external_id, which is identity and is the conflict target above.
-        --
-        -- And behind the gate, since ADR-0037: a visible work keeps every one of
-        -- these four where the source is gated, exactly as the museum's own
-        -- columns do, and the record below says so. treasure_type stays the
-        -- source's: a class label the pipeline collected the work under, not a
-        -- fact a curator is asked about, and nothing reports a change to it.
-        name = CASE WHEN ${claimedSql('treasures', 'name')} OR ${HELD_WORK}
-                    THEN treasures.name ELSE EXCLUDED.name END,
-        treasure_type = EXCLUDED.treasure_type,
-        -- The makers, with one arm the other columns have no use for: where the
-        -- source names the same people in another order, the stored order stays
-        -- (#720). A row that moved while the record said it did not is the one
-        -- thing the record exists to prevent.
-        --
-        -- The answer is computed in TypeScript and bound as $13, not written as
-        -- SQL containment, and that is the whole point: the diff asks
-        -- sameLabelSet, which folds case, dashes and whitespace, while array
-        -- containment compares byte for byte. A maker whose label gains a
-        -- typographic edit *and* moves position would have been reported as no
-        -- change and written anyway. One rule, asked once, in one runtime.
-        artists = CASE
-          WHEN ${claimedSql('treasures', 'artists')} OR ${HELD_WORK} THEN treasures.artists
-          WHEN $13::boolean THEN treasures.artists
-          ELSE EXCLUDED.artists END,
-        -- When it was made, five columns that move together as one claim.
-        ${MADE_COLUMNS.map((column) => `${column} = CASE WHEN ${claimedSql('treasures', 'made')} OR ${HELD_WORK}
-                    THEN treasures.${column} ELSE EXCLUDED.${column} END`).join(',\n        ')},
-        image_url = CASE WHEN ${claimedSql('treasures', 'image_url')} OR ${HELD_WORK}
-                         THEN treasures.image_url ELSE EXCLUDED.image_url END,
-        sitelinks_count = EXCLUDED.sitelinks_count,
-        -- The article is a measurement too (#1608, #2717): written by a run that
-        -- asked ($15), the stored one kept by a run that did not, never claimed
-        -- and never held.
-        wikipedia_url = CASE WHEN $15::boolean THEN EXCLUDED.wikipedia_url ELSE treasures.wikipedia_url END,
-        is_iconic = CASE
-          -- A work the readership door opened for this run is Iconic below the
-          -- line (ADR-0056), and the door keeps it open down to its exit. Below
-          -- the exit a work of 18 to 21 sitelinks still stays by the next arm,
-          -- as every Iconic work in that band does: no column says which door
-          -- a badge came through.
-          WHEN EXCLUDED.sitelinks_count >= $10 OR $16::boolean THEN true
-          WHEN treasures.is_iconic THEN EXCLUDED.sitelinks_count >= $11
-          ELSE false
-        END,
-        -- Replaced whole, like the experiences upsert replaces theirs, which is
-        -- why a run that could not reach Commons resends the stored credit
-        -- instead of omitting it: a key left out of the object is a key dropped,
-        -- and one Commons 5xx would otherwise strip the photographer's name off
-        -- every work in the batch. That decision is treasureMetadata's, above.
-        --
-        -- Except where a curator owns the picture, and that guard has to be here
-        -- rather than only in treasureMetadata: the claim set it reads is a
-        -- snapshot taken before the collection, and a museum run takes long
-        -- enough that a curator can claim image_url while it is still going. The
-        -- row above keeps their picture; without this line the credit beside it
-        -- would still be replaced, printing the source photographer's name under
-        -- a photograph they chose. Read at write time, so the window closes.
-        --
-        -- Held with the picture, and only with it. The credit follows its
-        -- photograph: a run that held the picture and wrote the credit would
-        -- name the source's photographer under the photograph the hold just
-        -- kept, and that credit travels in the record instead (creditChange).
-        -- A credit fetched for the picture the row already shows is the row's
-        -- own, and is written.
-        metadata = CASE WHEN ${claimedSql('treasures', 'image_url')}
-                             OR (${HELD_WORK}
-                                 AND treasures.image_url IS DISTINCT FROM EXCLUDED.image_url)
-                        THEN treasures.metadata ELSE EXCLUDED.metadata END,
-        -- Where a find was dug up is written by a kind that reads it ($23) and
-        -- kept by one that does not: a work is global, and the Art Museums run
-        -- writes the ancient sculpture in the Louvre the Archaeology run says was
-        -- found at Fort Julien. Neither a claim nor the gate freezes it: it is a
-        -- fact about the object, and a claim is about a picture or a title.
-        found_at_item = CASE WHEN $23::boolean THEN EXCLUDED.found_at_item ELSE treasures.found_at_item END,
-        found_at_label = CASE WHEN $23::boolean THEN EXCLUDED.found_at_label ELSE treasures.found_at_label END,
-        updated_at = NOW()
-      -- The name beside the id because a link is named by what the catalogue
-      -- calls the work, which on a claimed field is not what the source sent.
-      -- Nothing else off this row: the comparison that reports a rewrite reads
-      -- the pre-run snapshot instead, and taking its claim set from here would be
-      -- taking it from the statement that already honoured it. The hold is the
-      -- one exception, and it is the guards' own expression rather than a value
-      -- off the row: the record has to say whether the write happened, and only
-      -- the statement that decided it can answer that without a second reading.
-      RETURNING id, name, ${HELD_WORK} AS was_held`,
-      [
-        artwork.externalId,
-        artwork.name,
-        artwork.treasureType,
-        artwork.artists,
-        made[0],
-        artwork.imageUrl,
-        artwork.sitelinksCount,
-        artwork.sitelinksCount >= iconicEnter || artwork.readIconic === true,
-        // What `treasureMetadata` serialises, from the patch computed above.
-        serialiseMetadata(patch),
-        iconicEnter,
-        iconicStay,
-        run.sourceId,
-        sameMakers,
-        artwork.wikipediaUrl ?? null,
-        artwork.wikipediaUrl !== undefined,
-        artwork.readIconic === true,
-        experienceId,
-        run.syncLogId,
-        made[1],
-        made[2],
-        made[3],
-        made[4],
-        artwork.findSpot !== undefined,
-        artwork.findSpot?.qid ?? null,
-        artwork.findSpot?.label ?? null,
-        firstWorks,
-      ]
-    );
-
-    const stored = treasureResult.rows[0];
-    const treasureId = stored.id;
-
-    const rewrite = was && rewriteOf(was, artwork, patch, Boolean(stored.was_held));
-    if (rewrite) changed.push(rewrite);
+    // Step 1: the work itself, globally unique by external_id.
+    const { id: treasureId, name: storedName, change } = await writeWork(artwork, patch, {
+      experienceId, run, firstWorks, iconicEnter, iconicStay,
+    });
+    if (change) changed.push(change);
 
     // A work the run reads as gone from here on a stated day (#2622) is linked
     // under the museum's lock with its ended period, in one transaction, so it
     // never stands on today's list in between: not offered, not an arrival.
     if (leftHere(artwork)) {
-      departures.push({ treasureId, name: stored.name, artwork, placement });
+      departures.push({ treasureId, name: storedName, artwork, placement });
       continue;
     }
     offeredIds.push(treasureId);
@@ -655,9 +475,9 @@ export async function upsertVenueTreasures(
     // find.
     if (linked?.inserted) {
       // A work another kind handed over says so (ADR-0102).
-      added.push(addedLink(stored.name, artwork));
+      added.push(addedLink(storedName, artwork));
     }
-    times.push(...linkTimeOf(linked, treasureId, stored.name, artwork));
+    times.push(...linkTimeOf(linked, treasureId, storedName, artwork));
   }
 
   // The museum's other links, once every work is written and not before: a
@@ -695,6 +515,132 @@ export async function upsertVenueTreasures(
   // delta and the table from disagreeing: a held withdrawal is absent here
   // because the mark passed it over, and the link is still on show.
   return { added, withdrawn, returned, changed: proposed };
+}
+
+/** Whether the work keeps `column` as it has it (`keptOfWork`, bound as `$13`). */
+const KEPT = (column: string): string => `('${column}' = ANY($13::text[]))`;
+
+/** Every column of a work a curator can be asked about. */
+const ASKED_ABOUT = ['name', 'artists', 'made', 'image_url'];
+
+/**
+ * Write one work the run offers, and say what it changed of a work the
+ * catalogue held: read under the work's lock, asked of the gate, then written,
+ * in one transaction that holds nothing else.
+ *
+ * `curation_state` is bound to `run.sourceId`, the gate of the run's own
+ * source: a treasure is globally shared and is not owned by any one
+ * experience. The venue it is found at counts only where that venue was
+ * let in at a dated end in this run, which brings what it holds with it
+ * (ADR-0228), and so does a museum's first works (ADR-0230). It is set on
+ * insert only — absent from `DO UPDATE SET` — because a work already stored
+ * may already have been passed by a curator, and this run must not reset
+ * that (ADR-0025).
+ */
+async function writeWork(
+  artwork: ProcessedContent, patch: { imageCredit?: ImageCredit | null },
+  { experienceId, run, firstWorks, iconicEnter, iconicStay }: {
+    experienceId: number; run: TreasureWriteRun; firstWorks: boolean; iconicEnter: number; iconicStay: number;
+  },
+): Promise<{ id: number; name: string; change: ContentItemChange | null }> {
+  const made = madeParams(artwork.made);
+  return inTransaction(async (client) => {
+    const was = await lockStoredWork(client, artwork.externalId, run.sourceId);
+    // A work nobody held is written whole. One another run stores between the
+    // read and this statement was not asked about, so it keeps its own.
+    const { change, kept } = was ? rewriteOf(was, artwork, patch) : { change: null, kept: ASKED_ABOUT };
+    const { rows: [stored] } = await client.query<{ id: number; name: string }>(
+      `INSERT INTO treasures (
+        external_id, name, treasure_type, artists, made_year,
+        image_url, sitelinks_count, is_iconic, metadata, curation_state, created_at, updated_at,
+        wikipedia_url, made_month, made_day, made_span, made_circa,
+        found_at_item, found_at_label
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb,
+        CASE WHEN ${workArrivesHeldSql('$17::int', '$12', '$18::int', '$26::boolean')} THEN 'pending' ELSE 'auto' END,
+        NOW(), NOW(),
+        $14, $19, $20, $21, $22,
+        $24, $25)
+      ON CONFLICT (external_id) DO UPDATE SET
+        -- Four of these are things a curator can be right about, and stay the
+        -- work's own where the gate held the run's value or a curator claimed
+        -- the field ($13, keptOfWork()); the record says so. The rest follows the
+        -- source: sitelinks_count and is_iconic are a measurement and a threshold
+        -- on it, and treasure_type is the class the work was collected under.
+        name = CASE WHEN ${KEPT('name')} THEN treasures.name ELSE EXCLUDED.name END,
+        treasure_type = EXCLUDED.treasure_type,
+        artists = CASE WHEN ${KEPT('artists')} THEN treasures.artists ELSE EXCLUDED.artists END,
+        -- When it was made, five columns that move together as one claim.
+        ${MADE_COLUMNS.map((column) => `${column} = CASE WHEN ${KEPT('made')} THEN treasures.${column} ELSE EXCLUDED.${column} END`).join(',\n        ')},
+        image_url = CASE WHEN ${KEPT('image_url')} THEN treasures.image_url ELSE EXCLUDED.image_url END,
+        sitelinks_count = EXCLUDED.sitelinks_count,
+        -- The article is a measurement too (#1608, #2717): written by a run that
+        -- asked ($15), the stored one kept by a run that did not, never claimed
+        -- and never held.
+        wikipedia_url = CASE WHEN $15::boolean THEN EXCLUDED.wikipedia_url ELSE treasures.wikipedia_url END,
+        is_iconic = CASE
+          -- A work the readership door opened for this run is Iconic below the
+          -- line (ADR-0056), and the door keeps it open down to its exit. Below
+          -- the exit a work of 18 to 21 sitelinks still stays by the next arm,
+          -- as every Iconic work in that band does: no column says which door
+          -- a badge came through.
+          WHEN EXCLUDED.sitelinks_count >= $10 OR $16::boolean THEN true
+          WHEN treasures.is_iconic THEN EXCLUDED.sitelinks_count >= $11
+          ELSE false
+        END,
+        -- Replaced whole, like the experiences upsert replaces theirs, which is
+        -- why a run that could not reach Commons resends the stored credit
+        -- instead of omitting it: a key left out of the object is a key dropped,
+        -- and one Commons 5xx would otherwise strip the photographer's name off
+        -- every work in the batch. That decision is treasureMetadata's, above.
+        --
+        -- Except where the work keeps its picture: the credit follows its
+        -- photograph, or it would name the source's photographer under another
+        -- one. A held picture's credit travels in the record (creditChange()), and
+        -- one fetched for the picture the row already shows is the row's own.
+        metadata = CASE WHEN ${KEPT('image_url')} THEN treasures.metadata ELSE EXCLUDED.metadata END,
+        -- Where a find was dug up is written by a kind that reads it ($23) and
+        -- kept by one that does not: a work is global, and the Art Museums run
+        -- writes the ancient sculpture in the Louvre the Archaeology run says was
+        -- found at Fort Julien. Neither a claim nor the gate freezes it: it is a
+        -- fact about the object, and a claim is about a picture or a title.
+        found_at_item = CASE WHEN $23::boolean THEN EXCLUDED.found_at_item ELSE treasures.found_at_item END,
+        found_at_label = CASE WHEN $23::boolean THEN EXCLUDED.found_at_label ELSE treasures.found_at_label END,
+        updated_at = NOW()
+      -- The name beside the id because a link is named by what the catalogue
+      -- calls the work, which on a claimed field is not what the source sent.
+      RETURNING id, name`,
+      [
+        artwork.externalId,
+        artwork.name,
+        artwork.treasureType,
+        artwork.artists,
+        made[0],
+        artwork.imageUrl,
+        artwork.sitelinksCount,
+        artwork.sitelinksCount >= iconicEnter || artwork.readIconic === true,
+        // What `treasureMetadata` serialises, from the patch computed above.
+        serialiseMetadata(patch),
+        iconicEnter,
+        iconicStay,
+        run.sourceId,
+        kept,
+        artwork.wikipediaUrl ?? null,
+        artwork.wikipediaUrl !== undefined,
+        artwork.readIconic === true,
+        experienceId,
+        run.syncLogId,
+        made[1],
+        made[2],
+        made[3],
+        made[4],
+        artwork.findSpot !== undefined,
+        artwork.findSpot?.qid ?? null,
+        artwork.findSpot?.label ?? null,
+        firstWorks,
+      ]
+    );
+    return { ...stored, change };
+  });
 }
 
 /** Who placed a link, as the link statement records it (`placementEvidence`). */
@@ -864,25 +810,14 @@ async function settleUnderLock(
  * membership rows by their state — the museum first, as every writer of an
  * object's rows takes it (`OBJECT_LOCK`, `db/locks.ts`), in a statement of
  * its own, so what follows sees what a publish that held the lock committed.
- * The repo's pooled-transaction shape: a ROLLBACK that fails marks the client
- * unusable, so it is destroyed rather than returned to the pool mid-transaction.
  */
 async function underMuseumLock(
   experienceId: number,
   write: (client: PoolClient, lock: LockedExperience) => Promise<void>,
 ): Promise<void> {
-  const client = await pool.connect();
-  let unusable: Error | undefined;
-  try {
-    await client.query('BEGIN');
+  await inTransaction(async (client) => {
     const locked = await lockExperience(client, experienceId);
     if (!locked) throw new Error(`treasureWriter: museum ${experienceId} is gone`);
     await write(client, locked.lock);
-    await client.query('COMMIT');
-  } catch (error) {
-    unusable = await rollbackQuietly(client);
-    throw error;
-  } finally {
-    client.release(unusable);
-  }
+  });
 }

@@ -36,14 +36,16 @@ const GATED: Record<string, string> = {
   'componentAreas.ts:recordComponentAreas': 'recordComponentAreas',
   'componentContentWriter.ts:writeComponentContents': 'decide',
   'componentItemRelease.ts:releaseNumberItems': 'releaseNumberItems',
+  'componentLineWriter.ts:writePlan': 'underClaims',
+  'experienceUpsert.ts:writeUnderLock': 'fileDiff',
   'heritageWrites.ts:writeHeritage': 'listingDecision',
   'lifetimeWrites.ts:writeLifetime': 'listVerdict',
   'makerWrites.ts:writeRunMakers': 'decideMakers',
   'museum/linkPeriodWrites.ts:writeLinkTimes': 'linkAction',
+  'museum/treasureWriter.ts:writeWork': 'underClaims',
   'subjectWrites.ts:writeSubjects': 'decideLine',
 };
 
-const REPEATS = 'owed by ADR-0283 decision 2.1: its statement repeats the gate\'s rule, and the gate is asked only for the report';
 const TAKEN = 'a curator\'s answer, not a run\'s reading (ADR-0038)';
 const STATE = 'says how the record stands with its source, and writes no value a reader is shown';
 const CASTS = 'a work\'s casts, each found by its own statement: a name and a point no curator claimed (ADR-0232 decision 4)';
@@ -51,10 +53,7 @@ const VIEW = 'a record\'s own view of an outline, which no gate holds: the place
 
 /** The writers the gate does not decide for, each with why. */
 const OUTSIDE: Record<string, string> = {
-  'experienceUpsert.ts:writeUnderLock': REPEATS,
-  'componentLineWriter.ts:writePlan': REPEATS,
   'componentLineWriter.ts:writeComponentLines': 'moves the parts whose record `writePlan` moved (ADR-0287)',
-  'museum/treasureWriter.ts:upsertVenueTreasures': REPEATS,
 
   'componentLineWriter.ts:writeLineItems': 'owed by #3428: reads a curator\'s claim on the item, and not a refusal of it',
   'controllers/admin/afterRun.ts:afterRun': 'joins the places that claim one item, never two a curator keeps apart (ADR-0046 decisions 2 and 4)',
