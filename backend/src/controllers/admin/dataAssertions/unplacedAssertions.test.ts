@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { placeOfferedSql } from '../../../db/membership.js';
-import { hideLostSql } from '../../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../../db/readDays.js';
 import { unplacedAssertions } from './unplacedAssertions.js';
 
 const byId = (id: string) => {
@@ -23,7 +23,7 @@ describe('an object no region holds', () => {
 
   it('asks about the reader-facing object, whole', () => {
     expect(sql).toContain(collapse(placeOfferedSql()));
-    expect(sql).toContain(collapse(hideLostSql()));
+    expect(sql).toContain(collapse(placeStandsSql('e', TODAY)));
   });
 
   it('asks whether any row places the object, not whether a reader may see it there', () => {

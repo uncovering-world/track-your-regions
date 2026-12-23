@@ -14,6 +14,7 @@ import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
 import { rowKindJoinSql } from '../../db/membership.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
+import { TODAY } from '../../db/readDays.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { openFindProposalsSql } from './siteFinds.js';
 
@@ -25,7 +26,7 @@ export async function queryFindSites(ids: number[]): Promise<QueryResult> {
            'find-sites' AS kind, NULL::jsonb AS proposed,
            ${openFindProposalsSql('e')} AS find_proposals
       FROM experiences e
-      ${rowKindJoinSql('e', 'mk', 'kd')}
+      ${rowKindJoinSql('e', 'mk', 'kd', TODAY)}
      WHERE e.id = ANY($1::int[])
        AND ${openFindProposalsSql('e')} > 0
      ORDER BY e.id

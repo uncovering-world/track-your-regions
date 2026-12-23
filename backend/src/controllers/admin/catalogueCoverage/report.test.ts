@@ -10,7 +10,8 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 
 import { MEMBERSHIPS, membershipAdmittedSql, membershipCrowdedSql, membershipVisibleSql, kindRecordSql } from '../../../db/membership.js';
-import { hideLostSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { publishedContentSql } from '../../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../../db/readDays.js';
 import { placePinsSql } from '../../../db/placePins.js';
 import { countedMembershipSql } from '../../experience/experienceCounts.js';
 import { venuesShowingSql } from '../../experience/siteFinds.js';
@@ -718,13 +719,13 @@ describe('the statements', () => {
   it('call a place offered by the predicate a kind\'s count uses, and a work by the one its venue list uses', () => {
     const sql = collapse(coverageSql.MATCHES_SQL);
     expect(sql).toContain(`JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id`);
-    expect(sql).toContain(collapse(`(${countedMembershipSql('m')}) AS offered`));
+    expect(sql).toContain(collapse(`(${countedMembershipSql('m', TODAY)}) AS offered`));
     expect(sql).toContain(collapse(`(${publishedContentSql('t')} AND EXISTS (SELECT 1 ${venuesShowingSql('t')})) AS offered`));
   });
 
   it('call a place shadowed when a kind admits it and crowds it out (ADR-0172), and read the display rule and the type from the kind and the filing', () => {
     const sql = collapse(coverageSql.MATCHES_SQL);
-    expect(sql).toContain(collapse(`(${membershipAdmittedSql('m')} AND ${membershipVisibleSql('m')} AND ${kindRecordSql('m')} AND ${hideLostSql('e')} AND ${membershipCrowdedSql('m')}) AS shadowed`));
+    expect(sql).toContain(collapse(`(${membershipAdmittedSql('m')} AND ${membershipVisibleSql('m')} AND ${kindRecordSql('m')} AND ${placeStandsSql('e', TODAY)} AND ${membershipCrowdedSql('m')}) AS shadowed`));
     expect(sql).toContain('false AS shadowed');
     expect(collapse(coverageSql.KINDS_SQL)).toContain('(SELECT k.crowding_limit FROM experience_kinds k WHERE k.id = ck.experience_kind_id) AS crowding_limit');
     expect(collapse(coverageSql.KINDS_SQL)).toContain('(SELECT k.crowding_radius_km FROM experience_kinds k WHERE k.id = ck.experience_kind_id) AS crowding_radius_km');
@@ -749,13 +750,13 @@ describe('the statements', () => {
   it('count as standing at the spot only a pin an offered place shows, its own or an offered leaf\'s', () => {
     const sql = collapse(coverageSql.NEARBY_SQL);
     expect(sql).toContain(collapse(`JOIN ${placePinsSql()} pp ON pp.pin_id = pl.id`));
-    expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m')}`));
+    expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m', TODAY)}`));
   });
 
   it('count as offered and unnamed only a pin an offered place shows, by the identifiers the lists match by', () => {
     const sql = collapse(coverageSql.UNNAMED_SQL);
     expect(sql).toContain(collapse(`JOIN ${placePinsSql()} pp ON pp.pin_id = pl.id`));
-    expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m')}`));
+    expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m', TODAY)}`));
     expect(sql).toContain('rc.radius_km * 1000');
     // The prefilter in degrees widens with the latitude, covers the world by a pole, and is tested on both sides of the antimeridian.
     expect(sql).toContain('cos(radians(ST_Y(r.centre)))');
@@ -769,7 +770,7 @@ describe('the statements', () => {
 
   it('stand a calibration top by the identifiers a place is known by, the kind\'s counted membership, and the last real run\'s refusals', () => {
     const sql = collapse(coverageSql.CALIBRATION_SQL);
-    expect(sql).toContain(collapse(countedMembershipSql('m')));
+    expect(sql).toContain(collapse(countedMembershipSql('m', TODAY)));
     expect(sql).toContain('m.kind_id = ck.experience_kind_id');
     for (const identifier of ['m.external_id AS id, true AS own', 'm.external_id, false', 'unnest(m.wikidata_items) AS item']) {
       expect(sql).toContain(identifier);

@@ -22,6 +22,7 @@ import type { CheckValue } from '../../db/schema.generated.js';
 import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS, shownMembershipSql } from '../../db/membership.js';
+import { TODAY } from '../../db/readDays.js';
 import { setTypeOnSourceMembership, typeClaimedBy } from './membershipWriter.js';
 import { followLives } from './lifeFollow.js';
 import { refusalFor } from './curatedUrlRefusal.js';
@@ -265,7 +266,7 @@ async function shownMembershipSource(
   db: Pick<typeof pool, 'query'>, experienceId: number,
 ): Promise<number | undefined> {
   return (await db.query<{ source_id: number }>(
-    `SELECT m.source_id FROM ${MEMBERSHIPS} m WHERE m.id = ${shownMembershipSql('$1::int')}`, [experienceId],
+    `SELECT m.source_id FROM ${MEMBERSHIPS} m WHERE m.id = ${shownMembershipSql('$1::int', TODAY)}`, [experienceId],
   )).rows[0]?.source_id;
 }
 

@@ -20,6 +20,7 @@ import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
 import { KINDS, rowKindJoinSql } from '../../db/membership.js';
 import { lifecycleSelectSql, shownByPartsSql } from '../../db/readerPredicates.js';
+import { TODAY } from '../../db/readDays.js';
 import {
   contestedViewFieldsSql, openViewFieldsSql, placeViewsSql, placeViewValueSql, viewValueSql, VIEW_FIELDS,
 } from '../../db/sourceViews.js';
@@ -97,7 +98,7 @@ export async function querySources(ids: number[]): Promise<QueryResult> {
               FROM unnest(${openViewFieldsSql('e.id')}) AS f) AS source_views,
            COALESCE(${QUIET_FIELDS}, '[]'::jsonb) AS quiet_fields
       FROM experiences e
-      ${rowKindJoinSql('e', 'mk', 'kd')}
+      ${rowKindJoinSql('e', 'mk', 'kd', TODAY)}
      WHERE e.id = ANY($1::int[])
        AND ${sourcesOpenSql('e')}
      ORDER BY e.id

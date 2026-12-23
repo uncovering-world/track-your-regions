@@ -22,6 +22,7 @@ import { pool } from '../../db/index.js';
 import { recordsAnsweredUnderSql, rowKindJoinSql } from '../../db/membership.js';
 import { recordRoughSql } from '../../db/placePins.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
+import { TODAY } from '../../db/readDays.js';
 import { SITE_POINTS } from './reviewQueueComponentItems.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { approximatePointAskedSql, approximatePointsOpenSql, candidateHintsSql } from './reviewQueuePredicates.js';
@@ -88,7 +89,7 @@ export async function queryApproximatePoints(ids: number[], hinted = true): Prom
            ${approximatePoints(hinted)} AS approximate_points,
            ${SITE_POINTS} AS site_points
       FROM experiences e
-      ${rowKindJoinSql('e', 'mk', 'kd')}
+      ${rowKindJoinSql('e', 'mk', 'kd', TODAY)}
      WHERE e.id = ANY($1::int[])
        AND ${approximatePointsOpenSql('e', hinted)}
      ORDER BY e.id

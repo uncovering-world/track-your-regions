@@ -3,6 +3,7 @@ import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { CURATOR_SOURCE_ID, placeNoLongerSql, placeShownSql } from '../../db/membership.js';
+import { TODAY } from '../../db/readDays.js';
 import { noLongerMarkSql } from './noLongerSection.js';
 import { placeTimeOf, placeTimeSql } from './placeTime.js';
 import { writeLifetime, type LifetimeGate } from '../../services/sync/lifetimeWrites.js';
@@ -215,8 +216,8 @@ describe('a place its run reads as gone (#2584)', () => {
     await runSays(JEDDAH, [open(year(2028))]);
 
     const { rows } = await pool.query<{ id: number; shown: boolean; in_section: boolean; mark: unknown }>(
-      `SELECT e.id, ${placeShownSql('e')} AS shown, ${placeNoLongerSql('e')} AS in_section,
-              (SELECT ${noLongerMarkSql('m', 'e')} FROM source_records m WHERE m.experience_id = e.id AND m.kind_id IS NOT NULL) AS mark
+      `SELECT e.id, ${placeShownSql('e', TODAY)} AS shown, ${placeNoLongerSql('e', TODAY)} AS in_section,
+              (SELECT ${noLongerMarkSql('m', 'e', TODAY)} FROM source_records m WHERE m.experience_id = e.id AND m.kind_id IS NOT NULL) AS mark
          FROM experiences e WHERE e.id = ANY($1::int[]) ORDER BY e.id`, [[NELSON, JEDDAH]]);
     // The Jeddah Tower stands nowhere yet and is not gone: it is in no list and no section.
     expect(rows).toEqual([
@@ -235,7 +236,7 @@ describe('a place its run reads as gone (#2584)', () => {
     for (const ending of ['dropped', 'delisted'] as const) {
       await setListed([record.id], 'former', ending);
       const { rows } = await pool.query<{ mark: unknown }>(
-        `SELECT (SELECT ${noLongerMarkSql('m', 'e')} FROM source_records m WHERE m.id = $2) AS mark
+        `SELECT (SELECT ${noLongerMarkSql('m', 'e', TODAY)} FROM source_records m WHERE m.id = $2) AS mark
            FROM experiences e WHERE e.id = $1`, [JEDDAH, record.id]);
       expect(rows[0].mark).toMatchObject({ cause: 'delisted', ending });
     }
@@ -246,7 +247,7 @@ describe('a place its run reads as gone (#2584)', () => {
     await runSays(NELSON, [{ from: year(326), ended: true, until: { ...year(1505), property: 'P576' }, ending: null, what: null }]);
 
     const { rows } = await pool.query<{ mark: { tickable: boolean; ending: string | null } }>(
-      `SELECT (SELECT ${noLongerMarkSql('m', 'e')} FROM source_records m WHERE m.experience_id = e.id AND m.kind_id IS NOT NULL) AS mark
+      `SELECT (SELECT ${noLongerMarkSql('m', 'e', TODAY)} FROM source_records m WHERE m.experience_id = e.id AND m.kind_id IS NOT NULL) AS mark
          FROM experiences e WHERE e.id = $1`, [NELSON]);
     expect(rows[0].mark).toMatchObject({ cause: 'place', ending: null, tickable: false, until: expect.objectContaining({ year: 1505 }) });
   });

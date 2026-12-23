@@ -41,6 +41,9 @@
 import { HERITAGE_FIELDS } from '@tyr/shared/heritage';
 import { ADMISSION_ANSWER_ACTIONS } from '@tyr/shared/curationLog';
 import { claimedSql } from './claims.js';
+import {
+  TODAY, delistedBeforeSql, goneSql, listKeptOutsideSql, listedSql, placeStandsSql, standsSql, type ReadDays,
+} from './readDays.js';
 
 /** The two tables, named once. */
 export const MEMBERSHIPS = 'source_records';
@@ -171,7 +174,7 @@ export function partRecordListedSql(rec = 'rec'): string {
  * A part nobody has read, by its record (ADR-0213): its record in its whole is
  * pending, not turned down, and its line is still listed. `rec` is a part's
  * record (`partRecordSql`). Whether the part is still in the world is the
- * part's own (`hideLostSql` on its row), which a caller asks beside this.
+ * part's own (`placeStandsSql` on its row), which a caller asks beside this.
  */
 export function partRecordUnreadSql(rec = 'rec'): string {
   return `${rec}.curation_state = 'pending' AND ${membershipAdmittedSql(rec)} AND ${rec}.missing_since IS NULL`;
@@ -255,27 +258,17 @@ export function recordsAnsweredUnderSql(place: string, alias: string): string {
  * `recount_crowding()` read. `alias` is the membership alias.
  *
  * What a list, the map and a count hold asks the standing too, through
- * `membershipShownSql` and `placeShownSql`; `membershipOfferedSql` does not: a
+ * `shownSql` and `placeShownSql`; `membershipOfferedSql` does not: a
  * reader's claim about the place, its card and search keep it, as they keep a
  * place crowded out.
  */
 export function membershipCandidateSql(alias = 'm'): string {
-  return `${membershipAdmittedSql(alias)} AND ${alias}.stands_today`;
+  return `${membershipAdmittedSql(alias)} AND ${standsSql(alias, TODAY)}`;
 }
 
 /** Both of the above, of the same membership, in a kind. */
 export function membershipOfferedSql(alias = 'm'): string {
   return `${membershipAdmittedSql(alias)} AND ${membershipVisibleSql(alias)} AND ${kindRecordSql(alias)}`;
-}
-
-/**
- * The membership stands today in its kind (ADR-0217 decision 5): its place is
- * not gone, and its kind's own standing has not ended. What a question about a
- * place a visitor finds is asked of (#3085): the Stalin Monument, demolished in
- * 1962, is answered by its end. `alias` is the membership alias.
- */
-export function membershipStandsTodaySql(alias = 'm'): string {
-  return `${alias}.stands_today`;
 }
 
 /**
@@ -324,43 +317,53 @@ export function membershipCrowdedSql(alias = 'm'): string {
 }
 
 /**
- * The membership's source lists it today (ADR-0217 decision 4): its listing
- * periods say so, from which the schema derives `source_membership`. Liverpool
- * – Maritime Mercantile City is not listed in World Heritage Sites since
- * 21 July 2021, while the place stands. `alias` is the membership alias.
+ * Offered, standing in its kind on the days, listed then and not crowded out:
+ * a membership a list, the map and a count hold, today's or as of a past date
+ * (ADR-0217 decision 6: stands and is listed). A crowded-out one is still
+ * offered, so search finds it and its card opens, but it is never counted (the
+ * maintainer, 2026-11-01); one whose standing in the kind ended, or that is no
+ * longer listed, is in its kind's section (`noLongerSql`) or in none.
+ *
+ * Admission, the gate and the crowding are not dated: the first two are the
+ * catalogue's own curation, which is not history, and the crowding (ADR-0172)
+ * says how a screen is drawn, not what stood. Machu Picchu is not shown in
+ * World Heritage Sites as of 1980 (inscribed in 1983), Liverpool is as of 2015,
+ * and Nelson's Pillar is in Dublin's Monuments & memorials as of 1960.
  */
-export function membershipListedSql(alias = 'm'): string {
-  return `${alias}.source_membership = 'present'`;
-}
-
-/**
- * Offered, standing in its kind today, listed and not crowded out: a
- * membership a list, the map and a count hold, today's catalogue (ADR-0217
- * decision 6: stands and is listed). A crowded-out one is still offered, so
- * search finds it and its card opens, but it is never counted (the
- * maintainer, 2026-11-01); one whose standing in the kind ended, or that is
- * no longer listed, is in its kind's section (`noLongerSql`) or in none.
- */
-export function membershipShownSql(alias = 'm'): string {
-  return `${membershipOfferedSql(alias)} AND ${alias}.stands_today AND ${membershipListedSql(alias)}`
+export function shownSql(alias: string, days: ReadDays): string {
+  return `${membershipOfferedSql(alias)} AND ${standsSql(alias, days)} AND ${listedSql(alias, days)}`
     + ` AND NOT ${membershipCrowdedSql(alias)}`;
 }
 
 /**
  * The membership is in its kind's section of what is no longer there or no
- * longer listed (ADR-0217 decision 7): offered, and either gone in the kind —
- * its place is gone (Nelson's Pillar), or its own standing in the kind ended
- * (the Rodin Gallery as an art museum, 31 August 2016) — or no longer listed
- * on a list kept outside the catalogue (Liverpool on the World Heritage List).
- * A membership whose listing the catalogue ended by its kind's own rule is in
- * no section (ADR-0224 decision 1): it is neither listed nor on a list kept
- * outside. A refused one is not offered, and is in none either (Burgess
- * Shale). `alias` is the membership alias.
+ * longer listed on the days (ADR-0217 decision 7, relative to the date):
+ * offered, and either gone in the kind — its place is gone (Nelson's Pillar),
+ * or its own standing in the kind ended (the Rodin Gallery as an art museum,
+ * 31 August 2016) — or no longer listed on a list kept outside the catalogue
+ * (Liverpool on the World Heritage List). A membership whose listing the
+ * catalogue ended by its kind's own rule is in no section (ADR-0224 decision
+ * 1): it is neither listed nor on a list kept outside. A refused one is not
+ * offered, and is in none either (Burgess Shale). `alias` is the membership
+ * alias.
+ *
+ * As of a past date Nelson's Pillar is in Dublin's section in 2015 and in its
+ * list in 1960, and Liverpool is in the United Kingdom's section in 2023 and in
+ * its list in 2015. A place not listed yet is in the section of its own
+ * (`notYetListedSql`), so a past read asks that a listing had ended; and it
+ * leaves out what a crowded city crowds out today, as the list does, since the
+ * region's pins hold no crowded place.
  */
-export function noLongerSql(alias = 'm'): string {
-  return `${membershipOfferedSql(alias)}
-      AND (${alias}.gone OR NOT ${membershipListedSql(alias)})
-      AND (${membershipListedSql(alias)} OR ${listKeptOutsideSql(alias)})`;
+export function noLongerSql(alias: string, days: ReadDays): string {
+  if (days === TODAY) {
+    return `${membershipOfferedSql(alias)}
+      AND (${goneSql(alias, TODAY)} OR NOT ${listedSql(alias, TODAY)})
+      AND (${listedSql(alias, TODAY)} OR ${listKeptOutsideSql(alias)})`;
+  }
+  return `${membershipOfferedSql(alias)} AND NOT ${membershipCrowdedSql(alias)}
+      AND ((${goneSql(alias, days)} AND (${listKeptOutsideSql(alias)} OR ${listedSql(alias, days)}))
+           OR (${listKeptOutsideSql(alias)} AND ${standsSql(alias, days)}
+               AND NOT ${listedSql(alias, days)} AND ${delistedBeforeSql(alias, days)}))`;
 }
 
 function someMembershipSql(experienceAlias: string, predicate: (alias: string) => string): string {
@@ -415,34 +418,37 @@ export function placeJoinsByItemSql(alias = 'e'): string {
 }
 
 /**
- * The place stands today, and some membership of it is offered, stands in its
- * kind, is listed and is not crowded out (`membershipShownSql`): the place is
+ * Some membership of the place is shown on the days (`shownSql`): the place is
  * in a region's list, on the map and in the counts: `placeOfferedSql` less the
- * tail of a crowded city (ADR-0172, #2201) and less what no longer stands or
- * is no longer listed, so a count is of what is shown and a parent's count
- * stays the sum of its children's. A church crowded out of Rome's places of
- * worship and offered as a tower is shown as a tower. Search, the card and a
+ * tail of a crowded city (ADR-0172, #2201) and less what does not stand or is
+ * not listed then, so a count is of what is shown and a parent's count stays
+ * the sum of its children's. A church crowded out of Rome's places of worship
+ * and offered as a tower is shown as a tower. Search, the card and a
  * traveller's claims keep `placeOfferedSql`: a crowded-out place is found and
  * can be marked visited, and is never counted (the maintainer, 2026-11-01).
  *
- * A membership stands only where its place does (`refresh_standing()`), so
- * the place's own `stands_today` restates what the memberships say. It is
- * asked on the place's column all the same: a region's list then starts from
- * the region's rows and drops a gone place before it asks its memberships,
- * where a predicate held only inside the subquery left the planner to scan
- * every place. Parenthesised, so `NOT` before it negates the whole.
- * `alias` is the `experiences` alias.
+ * A membership stands only where its place does, so the place's own standing
+ * restates what the memberships say. Today it is asked on the place's column
+ * all the same (`refresh_standing()` keeps it): a region's list then starts
+ * from the region's rows and drops a gone place before it asks its
+ * memberships, where a predicate held only inside the subquery left the
+ * planner to scan every place. A past date has no such column.
+ * Parenthesised, so `NOT` before it negates the whole. `alias` is the
+ * `experiences` alias.
  */
-export function placeShownSql(alias = 'e'): string {
+export function placeShownSql(alias: string, days: ReadDays): string {
+  if (days !== TODAY) {
+    return `(EXISTS (SELECT 1 FROM ${MEMBERSHIPS} dm WHERE dm.experience_id = ${alias}.id AND ${shownSql('dm', days)}))`;
+  }
   const memberships = someMembershipSql(alias, inner =>
-    `${membershipAdmittedSql(inner)} AND ${membershipVisibleSql(inner)} AND ${inner}.stands_today`
-    + ` AND ${membershipListedSql(inner)} AND NOT ${membershipCrowdedSql(inner)}`);
-  return `(${alias}.stands_today AND ${memberships})`;
+    `${membershipAdmittedSql(inner)} AND ${membershipVisibleSql(inner)} AND ${standsSql(inner, TODAY)}`
+    + ` AND ${listedSql(inner, TODAY)} AND NOT ${membershipCrowdedSql(inner)}`);
+  return `(${placeStandsSql(alias, TODAY)} AND ${memberships})`;
 }
 
-/** Some membership of the place is in its kind's section (`noLongerSql`). `alias` is the `experiences` alias. */
-export function placeNoLongerSql(alias = 'e'): string {
-  return someMembershipSql(alias, noLongerSql);
+/** Some membership of the place is in its kind's section on the days (`noLongerSql`). `alias` is the `experiences` alias. */
+export function placeNoLongerSql(alias: string, days: ReadDays): string {
+  return someMembershipSql(alias, inner => noLongerSql(inner, days));
 }
 
 /**
@@ -455,7 +461,7 @@ export function placeNoLongerSql(alias = 'e'): string {
  */
 export function placeListedTodaySql(alias = 'e'): string {
   return someMembershipSql(alias, inner =>
-    `${membershipAdmittedSql(inner)} AND ${membershipVisibleSql(inner)} AND ${inner}.stands_today AND ${membershipListedSql(inner)}`);
+    `${membershipAdmittedSql(inner)} AND ${membershipVisibleSql(inner)} AND ${standsSql(inner, TODAY)} AND ${listedSql(inner, TODAY)}`);
 }
 
 /**
@@ -581,23 +587,6 @@ export function membershipToAnswerSql(
 }
 
 /**
- * Whether the membership `alias` is of a kind whose list is kept outside the
- * catalogue (`experience_kinds.list_kept_outside`, ADR-0217 decision 4): World
- * Heritage, whose list UNESCO keeps. Such a list dates its listings, and a
- * place that left it is in the section of what is no longer listed (decision
- * 7): Liverpool, delisted on 21 July 2021, under "No longer listed" in the
- * United Kingdom's World Heritage Sites. A membership of a kind the catalogue
- * fills by its own rule leaves its list in no section when it is no longer
- * listed (ADR-0224 decision 1). Read where a reader, or the card that asks a
- * curator about it, says which of the two it is.
- */
-export function listKeptOutsideSql(alias = 'm'): string {
-  // Uncorrelated, so the planner reads the kinds once per statement (a hashed
-  // subplan), not once per membership row of a page.
-  return `${alias}.kind_id IN (SELECT id FROM experience_kinds WHERE list_kept_outside)`;
-}
-
-/**
  * Why a membership stands as it does, as one `{ code, evidence }` value
  * (`AdmissionWhy`, `@tyr/shared/admission`, #2650): `which` names the pair of
  * columns, the membership's own (`admission`), the view its pin answered
@@ -697,7 +686,8 @@ export function admissionAnsweredSql(alias = 'm'): string {
  * The first of the place's kinds in the kinds' display order, a shown one
  * before one crowded out of a crowded city (ADR-0172) and an offered one before
  * one a reader is not shown, then the kind's id, so the answer is total.
- * The Ajanta Caves, offered as a World Heritage Site and a place of worship,
+ * On which days it is shown is the read's (`days`). The Ajanta Caves, offered as
+ * a World Heritage Site and a place of worship,
  * are shown as a World Heritage Site because that kind comes first, not because
  * UNESCO brought them first: a place holds no source of its own (ADR-0084).
  * A reader that names a kind joins
@@ -706,29 +696,21 @@ export function admissionAnsweredSql(alias = 'm'): string {
  * `experienceExpr` is an SQL expression naming the place's id. A scalar
  * subquery, so a caller compares a membership id with it.
  */
-export function shownMembershipSql(experienceExpr: string): string {
+export function shownMembershipSql(experienceExpr: string, days: ReadDays): string {
   return `(SELECT shown.id FROM ${MEMBERSHIPS} shown
              JOIN ${KINDS} shown_kind ON shown_kind.id = shown.kind_id
             WHERE shown.experience_id = ${experienceExpr}
-            ORDER BY ${SHOWN_ORDER}
+            ORDER BY ${shownOrderSql(days)}
             LIMIT 1)`;
 }
 
 /**
- * A membership predicate over an alias: which memberships a read shows, today's
- * (`membershipShownSql`) unless a read as of a past date names its own
- * (`shownOnDaySql`, `db/readerPredicates.ts`).
- */
-export type ShownSql = (alias: string) => string;
-
-/**
  * The order `shownMembershipSql` takes a place's memberships in, over `shown`
- * and its kind `shown_kind`: a shown one first, by `shownSql`.
+ * and its kind `shown_kind`: one shown on the days first.
  */
-function shownOrderSql(shownSql: ShownSql = membershipShownSql): string {
-  return `(${shownSql('shown')}) DESC, (${membershipOfferedSql('shown')}) DESC, shown_kind.display_priority, shown.kind_id`;
+function shownOrderSql(days: ReadDays): string {
+  return `(${shownSql('shown', days)}) DESC, (${membershipOfferedSql('shown')}) DESC, shown_kind.display_priority, shown.kind_id`;
 }
-const SHOWN_ORDER = shownOrderSql();
 
 /**
  * The sources of a place's memberships, as an `int[]` in id order: who a
@@ -760,13 +742,13 @@ export function placeSourceIdsSql(experience = 'e'): string {
  * `experience` is the `experiences` alias; `membership` and `kind` the
  * aliases the two joined tables take, so a query that already joins the
  * membership as `m` can name another and a CTE called `m` can stay called
- * `m`. `shownSql` is what a read as of a past date shows (`ShownSql`).
+ * `m`. `days` are the read's: the kind that shows the place then comes first.
  */
-export function rowKindJoinSql(experience = 'e', membership = 'm', kind = 'k', shownSql?: ShownSql): string {
+export function rowKindJoinSql(experience: string, membership: string, kind: string, days: ReadDays): string {
   return `LEFT JOIN LATERAL (SELECT shown.* FROM ${MEMBERSHIPS} shown
              JOIN ${KINDS} shown_kind ON shown_kind.id = shown.kind_id
             WHERE shown.experience_id = ${experience}.id
-            ORDER BY ${shownSql ? shownOrderSql(shownSql) : SHOWN_ORDER}
+            ORDER BY ${shownOrderSql(days)}
             LIMIT 1) ${membership} ON true
       LEFT JOIN ${KINDS} ${kind} ON ${kind}.id = ${membership}.kind_id`;
 }
@@ -779,18 +761,18 @@ export function rowKindJoinSql(experience = 'e', membership = 'm', kind = 'k', s
  * the development catalogue on 2026-10-23: the world points overview took
  * 38 ms with the lateral form and 20 ms with the first-source join it replaces.
  *
- * The pass reads shown memberships only (`membershipShownSql`), so it grows
+ * The pass reads shown memberships only (`shownSql`), so it grows
  * with what a reader is shown rather than with the arrivals that wait for a
  * curator (#2283). The pick is the same for every place a caller keeps: a
  * read over the whole catalogue keeps a place only while it is shown
  * (`placeShownSql`), and such a place's first membership in this order is a
  * shown one. A place with none comes back with a null kind.
  */
-export function catalogueKindJoinSql(experience = 'e', membership = 'm', kind = 'k'): string {
+export function catalogueKindJoinSql(experience: string, membership: string, kind: string, days: ReadDays): string {
   return `LEFT JOIN (SELECT DISTINCT ON (shown.experience_id) shown.* FROM ${MEMBERSHIPS} shown
              JOIN ${KINDS} shown_kind ON shown_kind.id = shown.kind_id
-            WHERE ${membershipShownSql('shown')}
-            ORDER BY shown.experience_id, ${SHOWN_ORDER}) ${membership} ON ${membership}.experience_id = ${experience}.id
+            WHERE ${shownSql('shown', days)}
+            ORDER BY shown.experience_id, ${shownOrderSql(days)}) ${membership} ON ${membership}.experience_id = ${experience}.id
       LEFT JOIN ${KINDS} ${kind} ON ${kind}.id = ${membership}.kind_id`;
 }
 
@@ -817,12 +799,9 @@ export function rowKindSelectSql(membership = 'm', kind = 'k'): string {
  * and passed — since a kind that refused the place or has not shown it yet is
  * not one a reader finds it in.
  *
- * `shownOnly` leaves out a kind that crowds the place out of a crowded city
- * (`membershipShownSql`, ADR-0172), for a list or a map that groups by kind:
- * the church crowded out of Rome's places of worship and offered as a tower
- * is in the towers' group alone. The card and search name every kind, and so
- * does a row of a kind's section, whose place may be shown in no kind. A read
- * as of a past date names what it shows (`shownSql`, `ShownSql`).
+ * The card and search name every kind the place is offered in, and so does a
+ * row of a kind's section, whose place may be shown in no kind. A list or a map
+ * that groups by kind names those that show it (`placeShownKindsSql`).
  *
  * `withFame` adds each kind's `fame`, the membership's blended fame
  * (`membership_fame.score`, ADR-0172), null where the kind measures none or the
@@ -833,15 +812,28 @@ export function rowKindSelectSql(membership = 'm', kind = 'k'): string {
  * `json` rather than `jsonb`: nothing compares or indexes the array, and on the
  * region list of Europe (661 places) building it as `jsonb` cost 9 ms more.
  */
-export function placeKindsSql(experience = 'e', shownOnly = false, withFame = false, shownSql: ShownSql = membershipShownSql): string {
+export function placeKindsSql(experience = 'e', withFame = false): string {
+  return kindsWhereSql(experience, membershipOfferedSql('pk'), withFame);
+}
+
+/**
+ * `placeKindsSql`'s array of the kinds that show the place on the days
+ * (`shownSql`): the church crowded out of Rome's places of worship (ADR-0172)
+ * and offered as a tower is in the towers' group alone.
+ */
+export function placeShownKindsSql(experience: string, days: ReadDays, withFame = false): string {
+  return kindsWhereSql(experience, shownSql('pk', days), withFame);
+}
+
+function kindsWhereSql(experience: string, which: string, withFame: boolean): string {
   return `(SELECT COALESCE(${kindsAggregateSql(withFame)}, '[]'::json)
          FROM ${MEMBERSHIPS} pk JOIN ${KINDS} pkk ON pkk.id = pk.kind_id
         WHERE pk.experience_id = ${experience}.id
-          AND ${shownOnly ? shownSql('pk') : membershipOfferedSql('pk')})`;
+          AND ${which})`;
 }
 
 /** A place's kinds as `placeKindsSql` aggregates them over `pk` and `pkk`: one entry per membership, in the kinds' order. */
-function kindsAggregateSql(withFame = false): string {
+function kindsAggregateSql(withFame: boolean): string {
   const fame = withFame ? `, 'fame', (SELECT pf.score FROM ${FAME} pf WHERE pf.membership_id = pk.id)` : '';
   return `json_agg(json_build_object(
              'kind_id', pk.kind_id, 'kind_name', pkk.name, 'kind_priority', pkk.display_priority,
@@ -851,18 +843,18 @@ function kindsAggregateSql(withFame = false): string {
 }
 
 /**
- * `placeKindsSql`'s shown kinds for many places at once, as a derived table of
+ * `placeShownKindsSql` for many places at once, as a derived table of
  * `(experience_id, kinds)` for a `LEFT JOIN` on the place, over the places
  * `places` names (a `SELECT` of ids): a place with no shown kind has no row,
  * which the reader reads as `'[]'`. For a read whose rows repeat a place, so
  * the kinds are read once a place rather than once a row: the world map's
  * markers show a serial site once for each of its parts' points (#2301).
  */
-export function shownKindsByPlaceSql(places: string): string {
-  return `(SELECT pk.experience_id, ${kindsAggregateSql()} AS kinds
+export function shownKindsByPlaceSql(places: string, days: ReadDays): string {
+  return `(SELECT pk.experience_id, ${kindsAggregateSql(false)} AS kinds
          FROM ${MEMBERSHIPS} pk JOIN ${KINDS} pkk ON pkk.id = pk.kind_id
         WHERE pk.experience_id IN (${places})
-          AND ${membershipShownSql('pk')}
+          AND ${shownSql('pk', days)}
         GROUP BY pk.experience_id)`;
 }
 
@@ -921,7 +913,7 @@ export function linkKindsSql(link: string): string {
 }
 
 /**
- * The place's shown membership in one kind (`membershipShownSql`), joined as
+ * The place's shown membership in one kind (`shownSql`), joined as
  * `membership` with its kind as `kind`: the place in that kind, or no row at
  * all (ADR-0084, #1245). A place crowded out of that kind is not in its filter
  * (ADR-0172).
@@ -932,11 +924,11 @@ export function linkKindsSql(link: string): string {
  * adds no rows.
  */
 export function kindMembershipJoinSql(
-  experience: string, membership: string, kind: string, kindExpr: string,
+  experience: string, membership: string, kind: string, kindExpr: string, days: ReadDays,
 ): string {
   return `JOIN ${MEMBERSHIPS} ${membership} ON ${membership}.experience_id = ${experience}.id
                                           AND ${membership}.kind_id = ${kindExpr}
-                                          AND ${membershipShownSql(membership)}
+                                          AND ${shownSql(membership, days)}
       JOIN ${KINDS} ${kind} ON ${kind}.id = ${membership}.kind_id`;
 }
 
@@ -967,12 +959,11 @@ export function placeOfferedInKindSql(experience: string, kindExpr: string): str
 
 /**
  * The place is shown in this kind: the kinds a region list's row carries
- * (`placeKindsSql`, `shownOnly`), asked of one of them, so a list read in one
- * kind holds exactly the rows the whole list shows under it. `shownSql` is what
- * a read as of a past date shows (`ShownSql`).
+ * (`placeShownKindsSql`), asked of one of them, so a list read in one kind holds
+ * exactly the rows the whole list shows under it.
  */
-export function placeShownInKindSql(experience: string, kindExpr: string, shownSql: ShownSql = membershipShownSql): string {
+export function placeShownInKindSql(experience: string, kindExpr: string, days: ReadDays): string {
   return `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ${INNER}
         WHERE ${INNER}.experience_id = ${experience}.id AND ${INNER}.kind_id = ${kindExpr}
-          AND ${shownSql(INNER)})`;
+          AND ${shownSql(INNER, days)})`;
 }

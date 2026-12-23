@@ -17,6 +17,7 @@
 import {
   CROWDING, KINDS, MEMBERSHIPS, membershipCrowdedSql, membershipOfferedSql, placeOfferedSql,
 } from '../../db/membership.js';
+import { TODAY } from '../../db/readDays.js';
 import { placedInReaderRegionsSql } from '../../db/readerPredicates.js';
 import { canCurateExperienceSql } from '../../middleware/auth.js';
 import type { Bbox } from '../../db/bboxEnvelopes.js';
@@ -85,7 +86,7 @@ export function buildRegionTailQueries(opts: {
   const kindParam = userId ? '$5' : '$4';
   const query = `
     WITH RECURSIVE ${regionScopeSql(includeChildren)},${tailPlacesSql(kindParam)}
-    ${rowColumnsSql(userId ? '$4' : 'NULL', '', canCurateSelect, true)}
+    ${rowColumnsSql(userId ? '$4' : 'NULL', '', canCurateSelect, true, TODAY)}
       FROM places p
       JOIN experiences e ON e.id = p.id
       -- The kind it is crowded out of, the first in display order where it is

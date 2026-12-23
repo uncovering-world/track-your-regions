@@ -12,8 +12,9 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { placeOrPartOfferedSql, hideLostSql } from '../../../db/readerPredicates.js';
+import { placeOrPartOfferedSql } from '../../../db/readerPredicates.js';
 import { componentRecordSql, placeOfferedSql } from '../../../db/membership.js';
+import { TODAY, placeStandsSql } from '../../../db/readDays.js';
 import { pinsShownSql } from '../../../db/placePins.js';
 import { answeringPlaceOfSql } from '../../../db/placeWholes.js';
 import { heldWaitingSql } from '../../experience/waitingCounts.js';
@@ -123,7 +124,7 @@ describe('an object offered to readers with no place a reader can see', () => {
     // as a subset of itself six times on one branch, and each time the missing
     // term was a different one.
     expect(sql).toContain(collapse(placeOfferedSql()));
-    expect(sql).toContain(collapse(hideLostSql()));
+    expect(sql).toContain(collapse(placeStandsSql('e', TODAY)));
   });
 
   it('looks for the absence of a pin a reader is shown, its own or its leaves\', not of a row', () => {

@@ -35,7 +35,8 @@ import { logCurationAct } from '../../db/curationLogWriter.js';
 import { answerListings } from './membershipWriter.js';
 import type { POINT_VERDICT_ACTIONS } from '@tyr/shared/curationLog';
 import { MEMBERSHIPS, partRecordSql, partRecordWithdrawnSql, recordAnswererSql } from '../../db/membership.js';
-import { hideLostSql, partOfferedSql } from '../../db/readerPredicates.js';
+import { partOfferedSql } from '../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../db/readDays.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 
 /** Whether the list still gives the line, as the record's CHECK list spells it. */
@@ -84,7 +85,7 @@ type Refused = { status: number; error: string; [detail: string]: unknown };
 /** Whether a reader is shown the part `part` (`partOfferedSql`), as the transaction sees it now. */
 async function partShown(client: PoolClient, part: number): Promise<boolean> {
   const shown = await client.query<{ shown: boolean }>(
-    `SELECT ${partOfferedSql('e')} AND ${hideLostSql('e')} AS shown FROM experiences e WHERE e.id = $1`, [part],
+    `SELECT ${partOfferedSql('e')} AND ${placeStandsSql('e', TODAY)} AS shown FROM experiences e WHERE e.id = $1`, [part],
   );
   return shown.rows[0]?.shown === true;
 }

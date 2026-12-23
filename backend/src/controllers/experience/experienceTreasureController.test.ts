@@ -22,7 +22,6 @@ vi.mock('../../db/index.js', () => ({
 
 import { pool } from '../../db/index.js';
 import {
-  hideLostSql,
   linkHeldSinceFirstVisitDaySql,
   linkSeenOnVisitSql,
   publishedContentSql,
@@ -33,6 +32,7 @@ import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceReadRoutes } from '../../routes/experienceRoutes.js';
 import { userRoutes } from '../../routes/userRoutes.js';
 import { linkKindsSql, membershipOfferedSql, placeOfferedSql } from '../../db/membership.js';
+import { TODAY, placeStandsSql } from '../../db/readDays.js';
 import { findSpotJsonSql, madeJsonSql } from '../../db/workColumns.js';
 
 /** The user routes these specs answer through (ADR-0071). */
@@ -226,7 +226,7 @@ describe('getExperienceTreasures gate', () => {
     expect(sql).toMatch(/site_member\.experience_id = site\.id\s+AND site_member\.type = 'site'\s+AND site_member\.external_id = t\.found_at_item/);
     expect(sql).toContain(`AND ${membershipOfferedSql('site_member')})`);
     expect(sql).toContain(placeOfferedSql('site'));
-    expect(sql).toContain(hideLostSql('site'));
+    expect(sql).toContain(placeStandsSql('site', TODAY));
     expect(sql).toMatch(/WHERE er\.experience_id = site\.id/);
     expect(sql).toMatch(/ORDER BY r\.geom_area_km2 ASC NULLS LAST, r\.id/);
     // The alias too, since the row below is the mock's: a projection renamed

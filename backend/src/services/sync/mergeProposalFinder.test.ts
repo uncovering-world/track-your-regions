@@ -5,7 +5,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import { inscribedAreaSql } from '../../db/inscription.js';
-import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { hasPinSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../db/readDays.js';
 import { madeOfLivesSql } from '../../db/lifePlaceNames.js';
 import { BASE_REACH_M, EXACT_DISTANCE_M, MIN_SIMILARITY, WIDEST_REACH_M, candidatePairsSql, foldedNamesSql, reachSql, GENERIC_NAME_WORDS, MIN_WORD_LENGTH, pairingSentence } from './mergeProposalFinder.js';
 
@@ -26,7 +27,7 @@ describe('the pairs the rule finds', () => {
   it('measures between the places\' pins, a place standing on both sides of a pair (#2652)', () => {
     expect(sql).toContain(`${hasPinSql('e')} ), near_points AS (`);
     expect(sql).toContain(`WHERE pb.id <> pa.place_id AND ${hasPinSql('pb')}`);
-    expect(sql).toContain(`${collapse(placeOrPartOfferedSql('e'))} AND ${hideLostSql('e')}`);
+    expect(sql).toContain(`${collapse(placeOrPartOfferedSql('e'))} AND ${placeStandsSql('e', TODAY)}`);
     expect(sql).toContain('min(round(ST_Distance(n.due_location::geography, n.other_location::geography)))::int AS distance_m');
   });
 

@@ -8,7 +8,8 @@
  * card links. The curator may pick it, give another day, or none.
  */
 
-import { MEMBERSHIPS, listKeptOutsideSql } from '../../db/membership.js';
+import { MEMBERSHIPS } from '../../db/membership.js';
+import { listKeptOutsideSql } from '../../db/readDays.js';
 import { listingEndsOf, type ListingEndOffer } from '../../services/sync/heritageStatements.js';
 import { UNESCO_SOURCE_ID } from '../../db/inscription.js';
 import { termsOf } from '../../services/sync/subset/entities.js';

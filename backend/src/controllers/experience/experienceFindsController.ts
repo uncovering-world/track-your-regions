@@ -51,7 +51,7 @@ import { dugUpAtSql, findOfSiteSql, venuesShowingSql } from './siteFinds.js';
  *
  * The way back stays closed on purpose: a find on its museum's list names a
  * lost dig as words, not a link (`found_at_site` in
- * `experienceTreasureController.ts` keeps `hideLostSql`). A region's list
+ * `experienceTreasureController.ts` keeps `placeStandsSql`). A region's list
  * holds a lost place only in its kind's section at the end, closed until the
  * reader opens it, so a link from a museum would send a reader to an address
  * whose card the list does not show them.

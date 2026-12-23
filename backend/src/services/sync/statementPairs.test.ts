@@ -4,7 +4,8 @@
  * they select is `statementPairs.db.test.ts`'s.
  */
 import { describe, expect, it } from 'vitest';
-import { hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../db/readDays.js';
 import { componentsOfOneSiteSql, ownPartSql } from '../../db/placeWholes.js';
 import { WIDEST_REACH_M } from './mergeProposalFinder.js';
 import { STATEMENT_ANSWER_REACH_M, partItemSql, statementPairsSql, waitsOnTwinSql } from './statementPairs.js';
@@ -40,7 +41,7 @@ describe('the pairs a part statement proposes', () => {
   it('asks only toward a whole that has a part, both places offered, standing and not folded', () => {
     expect(sql).toContain('EXISTS (SELECT 1 FROM experience_parts wp WHERE wp.whole_id = s0.whole_id)');
     for (const e of ['a', 'w']) {
-      expect(sql).toContain(`${e}.merged_into_id IS NULL AND ${collapse(placeOrPartOfferedSql(e))} AND ${hideLostSql(e)}`);
+      expect(sql).toContain(`${e}.merged_into_id IS NULL AND ${collapse(placeOrPartOfferedSql(e))} AND ${placeStandsSql(e, TODAY)}`);
     }
   });
 

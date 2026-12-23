@@ -16,7 +16,8 @@ import type { AdmissionWhy } from '@tyr/shared/admission';
 import {
   MEMBERSHIPS, admissionWhySql, membershipAdmittedSql, membershipCrowdedSql, membershipVisibleSql, kindRecordSql, siteLineRecordSql,
 } from '../../../db/membership.js';
-import { hideLostSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { publishedContentSql } from '../../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../../db/readDays.js';
 import type {
   CoverageCalibrationEntriesRow, CoverageCalibrationSourcesRow, CoverageExpectationKindsRow, CoverageExpectationsRow, CoverageJudgementsRow,
   CoverageKindsRow,
@@ -251,8 +252,8 @@ const MATCHES_SQL = `
   ), known_as AS (${KNOWN_AS_SQL}
   )
   SELECT DISTINCT ids.region_slug, ids.slug, e.name AS catalogue_name, m.kind_id,
-         (${countedMembershipSql('m')}) AS offered,
-         (${membershipAdmittedSql('m')} AND ${membershipVisibleSql('m')} AND ${kindRecordSql('m')} AND ${hideLostSql('e')} AND ${membershipCrowdedSql('m')}) AS shadowed
+         (${countedMembershipSql('m', TODAY)}) AS offered,
+         (${membershipAdmittedSql('m')} AND ${membershipVisibleSql('m')} AND ${kindRecordSql('m')} AND ${placeStandsSql('e', TODAY)} AND ${membershipCrowdedSql('m')}) AS shadowed
     FROM ids
     JOIN known_as k ON k.id = ids.id
     JOIN experiences e ON e.id = k.experience_id
@@ -282,7 +283,7 @@ const NEARBY_SQL = `
     JOIN experiences e ON e.id = pp.place_id
    -- An expectation with no location joins no pin: ST_DWithin is strict.
    WHERE ($1::text[] IS NULL OR x.region_slug = ANY($1))
-     AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${countedMembershipSql('m')})
+     AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${countedMembershipSql('m', TODAY)})
    ORDER BY x.region_slug, x.slug, metres, e.name`;
 
 /** The ledger as loaded (ADR-0116): every judgement of the regions asked for, entries and rows alike. */
@@ -352,7 +353,7 @@ const UNNAMED_SQL = `
       -- Under every place that shows the pin, a part's site included (ADR-0100).
       JOIN ${placePinsSql()} pp ON pp.pin_id = pl.id
       JOIN experiences e ON e.id = pp.place_id
-     WHERE EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${countedMembershipSql('m')})
+     WHERE EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${countedMembershipSql('m', TODAY)})
      GROUP BY rc.slug, rc.country_code, e.id
   ), known_as AS (
     SELECT k.* FROM (${KNOWN_AS_SQL}
@@ -372,7 +373,7 @@ const UNNAMED_SQL = `
       FROM ${MEMBERSHIPS} m
       JOIN experiences e ON e.id = m.experience_id
      WHERE m.experience_id IN (SELECT experience_id FROM reached)
-       AND ${countedMembershipSql('m')}
+       AND ${countedMembershipSql('m', TODAY)}
      GROUP BY m.experience_id
   ), place_codes AS (
     SELECT pc.experience_id, reg.key AS code
@@ -476,7 +477,7 @@ const calibrationSql = (wholes: string) => `
       JOIN known_as k ON k.id = ei.item
       JOIN experiences e ON e.id = k.experience_id
       LEFT JOIN LATERAL (
-        SELECT bool_or(${countedMembershipSql('m')}) AS offered,
+        SELECT bool_or(${countedMembershipSql('m', TODAY)}) AS offered,
                bool_or(${arrivalWaitingSql('e', 'm')}) AS admitted,
                bool_or(${membershipAdmittedSql('m')} AND ${membershipCrowdedSql('m')}) AS crowded
           FROM ${MEMBERSHIPS} m

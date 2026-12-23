@@ -93,7 +93,8 @@ import { logCurationActs } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS, membershipAdmittedInKindSql } from '../../db/membership.js';
 import { madeOfLivesSql } from '../../db/lifePlaceNames.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
-import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { hasPinSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../db/readDays.js';
 import { ownPartSql } from '../../db/placeWholes.js';
 import { PAIRING_LOCK } from '../../db/locks.js';
 import { keptApartSql, partsMakingWholes, writeStatementPartRecords, type StatementPart } from './statementPartWriter.js';
@@ -251,7 +252,7 @@ export function foldedNamesSql(e = 'e'): string {
  */
 function pairableSql(e: string): string {
   return `${e}.merged_into_id IS NULL
-     AND ${placeOrPartOfferedSql(e)} AND ${hideLostSql(e)}
+     AND ${placeOrPartOfferedSql(e)} AND ${placeStandsSql(e, TODAY)}
      AND NOT place_is_whole(${e}.id)`;
 }
 
@@ -397,7 +398,7 @@ function sharedItemPairsSql(among: string): string {
     JOIN experiences w ON w.id = pi.experience_id
    WHERE (k.id = ANY(${among}) OR w.id = ANY(${among}))
      AND ${pairableSql('k')}
-     AND w.merged_into_id IS NULL AND ${placeOrPartOfferedSql('w')} AND ${hideLostSql('w')}
+     AND w.merged_into_id IS NULL AND ${placeOrPartOfferedSql('w')} AND ${placeStandsSql('w', TODAY)}
      AND place_is_whole(w.id)
      AND NOT ${ownPartSql('k.id', 'w.id')}
      AND NOT EXISTS (SELECT 1 FROM experience_separations sep

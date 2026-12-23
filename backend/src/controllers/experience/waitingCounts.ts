@@ -40,7 +40,8 @@ import {
   KINDS, MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, membershipCrowdedSql, membershipOfferedSql, partRecordSql,
   partRecordUnreadSql, recordsAnsweredUnderSql,
 } from '../../db/membership.js';
-import { hideLostSql, placedLinkSql } from '../../db/readerPredicates.js';
+import { placedLinkSql } from '../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../db/readDays.js';
 import { heldFieldAnsweredSql, heldPartAnsweredSql } from './heldDecisions.js';
 
 /**
@@ -179,7 +180,7 @@ export function unplacedContentsMembershipSql(experienceIdExpr: string): string 
  * A part is asked by its record in its whole (ADR-0213), under the place that
  * answers for the record (`recordsAnsweredUnderSql`): unread while nobody has
  * read it, the list still gives its line and the part stands
- * (`partRecordUnreadSql`, `hideLostSql`), turned down while a curator's no
+ * (`partRecordUnreadSql`, `placeStandsSql`), turned down while a curator's no
  * keeps it out (`partRecordAnswerSql`). It is asked through the place's
  * fallback owner (`unplacedContentsMembershipSql`), since no run places it.
  *
@@ -221,7 +222,7 @@ export function contentsRowsSql(alias: string, membership: string, which: 'unrea
  */
 export function partRecordsReachedSql(place: string, membershipExpr: string, which: 'unread' | 'refused'): string {
   const state = which === 'unread'
-    ? `${partRecordUnreadSql('pr')} AND ${hideLostSql('pp')}`
+    ? `${partRecordUnreadSql('pr')} AND ${placeStandsSql('pp', TODAY)}`
     : `NOT ${membershipAdmittedSql('pr')}`;
   return `SELECT pr.id FROM ${recordsAnsweredUnderSql(place, 'pr')}
             JOIN experiences pp ON pp.id = pr.experience_id

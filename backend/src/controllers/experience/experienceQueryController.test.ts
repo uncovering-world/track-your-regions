@@ -31,6 +31,7 @@ import {
 import {
   partOfferedSql, readableByIdSql,
 } from '../../db/readerPredicates.js';
+import { TODAY } from '../../db/readDays.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceReadRoutes } from '../../routes/experienceRoutes.js';
 
@@ -387,7 +388,7 @@ describe('lifecycle visibility across the read paths', () => {
   // Search finds today's catalogue and a kind's section (`placeListedTodaySql`,
   // `placeNoLongerSql`), every other read offered places.
   const placeFragment = (shows?: true, name?: string) => {
-    if (shows) return placeShownSql('e');
+    if (shows) return placeShownSql('e', TODAY);
     return name === 'search' ? placeListedTodaySql('e') : placeOfferedSql('e');
   };
 
@@ -395,11 +396,11 @@ describe('lifecycle visibility across the read paths', () => {
     it(`${shows ? 'hides' : 'keeps'} a crowded city's tail ${shows ? 'from' : 'in'} ${name}`, async () => {
       await run();
       const sql = mockedQuery.mock.calls.map(c => String(c[0])).join('\n');
-      if (shows) expect(sql).toContain(countsMemberships ? membershipCrowdedSql(countsMemberships) : placeShownSql('e'));
+      if (shows) expect(sql).toContain(countsMemberships ? membershipCrowdedSql(countsMemberships) : placeShownSql('e', TODAY));
       // The tail is offered: found and opened, its kind still chosen with the
       // shown one first (`rowKindJoinSql`), never filtered out. Search names
       // it as a column, the one sanctioned use (`in_tail`).
-      else expect(sql.replace(`NOT ${placeShownSql('e')} AS in_tail`, '')).not.toContain(placeShownSql('e'));
+      else expect(sql.replace(`NOT ${placeShownSql('e', TODAY)} AS in_tail`, '')).not.toContain(placeShownSql('e', TODAY));
     });
   }
 
@@ -426,7 +427,7 @@ describe('lifecycle visibility across the read paths', () => {
         // which are offered and not shown; a kind's section, the memberships
         // its rule holds (`noLongerSql`, offered among them).
         const tail = /FROM membership_crowding c\s+JOIN/.test(sql);
-        const section = sql.includes(noLongerSql('sm'));
+        const section = sql.includes(noLongerSql('sm', TODAY));
         const place = tail ? placeOfferedSql('e') : placeFragment(shows, name);
         if (section) expect(sql).toContain(membershipAdmittedSql('sm'));
         else expect(sql).toContain(countsMemberships ? membershipAdmittedSql(countsMemberships) : place);
@@ -461,11 +462,11 @@ describe('lifecycle visibility across the read paths', () => {
       makeRes() as never);
 
     const section = mockedQuery.mock.calls.map(c => String(c[0])).find(sql => sql.includes('AS no_longer'));
-    expect(section).toContain(noLongerSql('sm'));
+    expect(section).toContain(noLongerSql('sm', TODAY));
     expect(section).toContain("sm.admission <> 'refused'");
     // The list itself holds what stands and is listed, never the section.
     const list = String(mockedQuery.mock.calls[0][0]);
-    expect(list).toContain(`AND ${placeShownSql('e')}`);
+    expect(list).toContain(`AND ${placeShownSql('e', TODAY)}`);
     expect(list).not.toContain('no_longer');
   });
 
@@ -474,8 +475,8 @@ describe('lifecycle visibility across the read paths', () => {
       { params: { regionId: '1' }, query: {}, user: undefined } as never, makeRes() as never);
 
     const [list, count] = mockedQuery.mock.calls.map(c => String(c[0]));
-    expect(list).toContain(`AND ${placeShownSql('e')}`);
-    expect(count).toContain(`FILTER (WHERE ${placeShownSql('e')})`);
+    expect(list).toContain(`AND ${placeShownSql('e', TODAY)}`);
+    expect(count).toContain(`FILTER (WHERE ${placeShownSql('e', TODAY)})`);
   });
 
   it('gates the same rows it lists, or the tree would disagree with itself', async () => {
@@ -493,8 +494,8 @@ describe('lifecycle visibility across the read paths', () => {
     // predicate (`publishedContentSql('el')`), and an unanchored check would
     // pass on that alone even with the container-level gate missing — which
     // is exactly what happened here until this was anchored.
-    expect(list).toContain(placeShownSql('e'));
-    expect(count).toContain(placeShownSql('e'));
+    expect(list).toContain(placeShownSql('e', TODAY));
+    expect(count).toContain(placeShownSql('e', TODAY));
   });
 
   it('keeps search brackets round the name alternatives', async () => {
@@ -512,7 +513,7 @@ describe('lifecycle visibility across the read paths', () => {
       { params: { regionId: '1' }, query: {}, user: undefined } as never, res as never);
 
     const count = String(mockedQuery.mock.calls[1][0]);
-    expect(count).toContain(`FILTER (WHERE ${placeShownSql('e')})`);
+    expect(count).toContain(`FILTER (WHERE ${placeShownSql('e', TODAY)})`);
     expect(count).not.toContain('gone');
     // The sections come with the list, read by their own statement.
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ total: 0, noLonger: [] }));

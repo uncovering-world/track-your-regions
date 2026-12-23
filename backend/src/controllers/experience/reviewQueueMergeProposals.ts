@@ -33,6 +33,7 @@ import {
   answeringPlaceOfSql, partOfFactsSql, partOfNameSql, partOfReasonSql, shownNameSql, wholeOfSql,
 } from '../../db/placeWholes.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
+import { TODAY } from '../../db/readDays.js';
 import { sitePointsSql } from '../../db/placePins.js';
 import { objectContextSelectSql, visibleViewSql } from './reviewQueueContext.js';
 import { termsOf } from '../../services/sync/subset/entities.js';
@@ -53,7 +54,7 @@ import { sharedItemSql } from './reviewQueueSharedItem.js';
 function wholeKindJoinSql(experience: string, membership: string): string {
   const whole = wholeOfSql(experience + '.id');
   return `LEFT JOIN experiences w ON ${membership}.kind_id IS NULL AND w.id = ${whole}
-      ${rowKindJoinSql('w', 'wk', 'wkd')}`;
+      ${rowKindJoinSql('w', 'wk', 'wkd', TODAY)}`;
 }
 
 /**
@@ -343,7 +344,7 @@ export async function queryMergeProposals(ids: number[]): Promise<QueryResult> {
                               'wholes', COALESCE(${WHOLES}, '[]'::jsonb)) AS merge_group
       FROM experiences e
       CROSS JOIN LATERAL ${GROUP_IDS} grp
-      ${rowKindJoinSql('e', 'mk', 'kd')}
+      ${rowKindJoinSql('e', 'mk', 'kd', TODAY)}
       ${wholeKindJoinSql('e', 'mk')}
      WHERE e.id = ANY($1::int[])
        AND EXISTS (SELECT 1 FROM experience_merge_proposals p

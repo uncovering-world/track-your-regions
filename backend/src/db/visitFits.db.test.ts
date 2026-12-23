@@ -15,6 +15,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { inTransaction, pool } from './index.js';
 import { lockExperience } from './experienceWriter.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS } from './membership.js';
+import { TODAY } from './readDays.js';
 import { writeClosure, writePlacePeriods, type SourcedDate, type SourcedPeriod } from './placePeriodsWriter.js';
 import { writeLinkPeriods, type LinkPeriod } from './linkPeriodsWriter.js';
 import { markVisited, unmarkVisited } from '../controllers/experience/experienceVisitController.js';
@@ -224,7 +225,7 @@ describe('a place that did not stand since 1900 takes no tick (ADR-0225 decision
 
   it("says so on a section's row, where Nelson's Pillar takes a tick and Old St. Peter's does not", async () => {
     const { rows } = await pool.query<{ id: number; tickable: boolean }>(
-      `SELECT e.id, (${noLongerMarkSql('m', 'e')} ->> 'tickable')::boolean AS tickable
+      `SELECT e.id, (${noLongerMarkSql('m', 'e', TODAY)} ->> 'tickable')::boolean AS tickable
          FROM experiences e JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
         WHERE e.id = ANY($1::int[]) ORDER BY e.id`, [[NELSON, OLD_ST_PETER]],
     );

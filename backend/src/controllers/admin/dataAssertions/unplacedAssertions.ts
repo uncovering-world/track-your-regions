@@ -26,7 +26,7 @@
  */
 
 import { placeOfferedSql } from '../../../db/membership.js';
-import { hideLostSql } from '../../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../../db/readDays.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
 
@@ -130,7 +130,7 @@ const heldByNoRegion: CatalogueAssertion = {
                near.suggestions
           FROM experiences e
           LEFT JOIN LATERAL (${nearestLeavesSql}) near ON true
-         WHERE ${hideLostSql()}
+         WHERE ${placeStandsSql('e', TODAY)}
            AND ${placeOfferedSql()}
            AND NOT EXISTS (SELECT 1 FROM experience_regions er
                             WHERE er.experience_id = e.id)

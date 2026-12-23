@@ -30,6 +30,7 @@ import type { QueryResult } from 'pg';
 import {
   lifecycleSelectSql, linkedForReaderSql, partRecordShownSql, placedLinkSql, publishedContentSql, venueCountSql, venuesSql,
 } from '../../db/readerPredicates.js';
+import { TODAY } from '../../db/readDays.js';
 import { contentsWaitingSql, linkMembershipSql, partRecordsReachedSql, unreadLinkSql } from './waitingCounts.js';
 import { objectContextSelectSql, QUEUE_PAGE_SIZE } from './reviewQueueContext.js';
 import { recordedLineSql, recordedTreasureSql } from './partRecord.js';
@@ -334,7 +335,7 @@ export async function queryContents(
                           'regions', ${readerRegionsJsonSql('at_place.id')})
                    FROM experience_treasures at_link
                    JOIN experiences at_place ON at_place.id = at_link.experience_id
-                   ${rowKindJoinSql('at_place', 'at_membership', 'at_kind')}
+                   ${rowKindJoinSql('at_place', 'at_membership', 'at_kind', TODAY)}
                   WHERE at_link.treasure_id = t.id AND at_link.experience_id <> e.id
                     AND ${linkedForReaderSql('at_place', 'at_link')}
                   ORDER BY at_place.name, at_place.id
@@ -439,7 +440,7 @@ export async function queryWithdrawn(
              AS withdrawn_points,
            NULL::jsonb AS proposed
     FROM experiences e
-    ${rowKindJoinSql('e', 'mk', 'kd')}
+    ${rowKindJoinSql('e', 'mk', 'kd', TODAY)}
     -- The container half's reasoning is on withdrawnContainerOpenSql
     -- (reviewQueuePredicates.ts).
     WHERE ${withdrawnContainerOpenSql('e')}
@@ -505,7 +506,7 @@ export async function queryAnsweredWithdrawals(
             JOIN experiences wp ON wp.id = w.experience_id
            WHERE ${partRecordSql('w')} AND (w.source_membership = 'former' OR wp.gone)) withdrawn
     JOIN experiences e ON e.id = withdrawn.id
-    ${rowKindJoinSql('e', 'mk', 'kd')}
+    ${rowKindJoinSql('e', 'mk', 'kd', TODAY)}
     -- A lateral rather than a join and a GROUP BY, for the cap: the rows have to be
     -- numbered before they are aggregated, or the list cannot be cut without cutting
     -- the count with it.

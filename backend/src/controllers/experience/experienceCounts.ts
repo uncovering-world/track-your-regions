@@ -22,26 +22,23 @@
  * a transaction and rolling it back.
  *
  * A membership a kind counts is one it shows: admitted, passed and not crowded
- * out of a crowded city (`membershipShownSql`, ADR-0172), standing in its kind
- * today, which its place's standing is part of (`stands_today`) — the same
+ * out of a crowded city (`shownSql`, ADR-0172), standing in its kind on
+ * the days counted, which its place's standing is part of — the same
  * questions every list under the header asks, so the number labels the list it
  * sits above. A crowded-out place is found by search and never counted.
  */
 
-import { MEMBERSHIPS, membershipShownSql } from '../../db/membership.js';
-import { shownOnDaySql, type ReadDays } from '../../db/readerPredicates.js';
+import { MEMBERSHIPS, shownSql } from '../../db/membership.js';
+import { TODAY } from '../../db/readDays.js';
 
 /**
  * The memberships a kind's count counts, over a membership alias: shown by
- * the kind, standing in it and listed today (ADR-0217 decision 6). A kind's
- * section is never counted: the United Kingdom's World Heritage count leaves
- * Liverpool out. As of past `days`, the same of those days (`shownOnDaySql`),
- * the list of the date shown: the United Kingdom's count as of 2015 holds
- * Liverpool.
+ * the kind, standing in it and listed on the days of the list it labels
+ * (ADR-0217 decision 6). A kind's section is never counted: the United
+ * Kingdom's World Heritage count leaves Liverpool out today, and holds it as
+ * of 2015.
  */
-export function countedMembershipSql(membership = 'm', days?: ReadDays): string {
-  return days ? shownOnDaySql(membership, days) : membershipShownSql(membership);
-}
+export const countedMembershipSql = shownSql;
 
 /** A kind's count: the memberships under `membership`, each once. */
 export function countedMembershipsSql(membership = 'm'): string {
@@ -54,7 +51,7 @@ export function countedPlacesSql(experience = 'e'): string {
 }
 
 /**
- * A kind's whole count, as a scalar subquery correlated on `kindIdExpr` — the
+ * A kind's whole count today, as a scalar subquery correlated on `kindIdExpr` — the
  * number beside a kind wherever no region narrows it.
  *
  * Uncast on purpose: `COUNT` is a bigint, which the driver hands over as a
@@ -67,5 +64,5 @@ export function kindCountSql(kindIdExpr: string): string {
         FROM ${MEMBERSHIPS} km
         JOIN experiences ke ON ke.id = km.experience_id
         WHERE km.kind_id = ${kindIdExpr}
-          AND ${countedMembershipSql('km')})`;
+          AND ${countedMembershipSql('km', TODAY)})`;
 }

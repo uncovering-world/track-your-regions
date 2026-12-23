@@ -15,7 +15,8 @@
  * it, St Simeon Stylites in Crac des Chevaliers (108 km) among them.
  */
 
-import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { hasPinSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../db/readDays.js';
 import { componentsOfOneSiteSql, ownPartSql } from '../../db/placeWholes.js';
 import { BEST } from './subset/entities.js';
 
@@ -94,7 +95,7 @@ function groundSql(e: string): string {
 
 /** Whether `e` may be either place of a statement's pair: offered, a part through its whole, standing and not folded. */
 function standingSql(e: string): string {
-  return `${e}.merged_into_id IS NULL AND ${placeOrPartOfferedSql(e)} AND ${hideLostSql(e)}`;
+  return `${e}.merged_into_id IS NULL AND ${placeOrPartOfferedSql(e)} AND ${placeStandsSql(e, TODAY)}`;
 }
 
 /**

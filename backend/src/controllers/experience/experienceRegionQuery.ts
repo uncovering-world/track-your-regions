@@ -13,18 +13,18 @@ import { canCurateExperienceSql } from '../../middleware/auth.js';
 import {
   lifecycleSelectSql,
   offeredLinkSql,
-  placeShownOnDaySql,
   publishedContentSql,
   placedInReaderRegionsSql,
   readerRegionMembershipSql,
-  shownOnDaySql,
   yearDaysSql,
-  type ReadDays,
 } from '../../db/readerPredicates.js';
 // A region's count is of places (ADR-0046 decision 8, #822): the cards it
 // offers, each once, whatever kinds they belong to.
 import { countedPlacesSql } from './experienceCounts.js';
-import { membershipAdmittedSql, placeKindsSql, placeShownInKindSql, placeShownSql, rowKindJoinSql, rowKindSelectSql, type ShownSql } from '../../db/membership.js';
+import {
+  membershipAdmittedSql, placeKindsSql, placeShownInKindSql, placeShownKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
+} from '../../db/membership.js';
+import { TODAY, type ReadDays } from '../../db/readDays.js';
 import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
@@ -91,12 +91,11 @@ function groupedRejectionColumns(showRejected: boolean): { rejectionAggregate: s
  * (#657). `readerParam` names the reader for the New
  * chip; the two selects are the curator's columns, empty for a reader.
  * `everyKind` names every kind the place is offered in, for a tail's row, which
- * no list groups by kind; a list's row names the kinds that show it, today's
- * unless a read as of a past date names its own (`shownSql`).
+ * no list groups by kind; a list's row names the kinds that show it on the
+ * list's `days`.
  */
 export function rowColumnsSql(
-  readerParam: NewBadgeReaderParam, rejectionSelect: string, canCurateSelect: string, everyKind = false,
-  shownSql?: ShownSql, days?: ReadDays,
+  readerParam: NewBadgeReaderParam, rejectionSelect: string, canCurateSelect: string, everyKind: boolean, days: ReadDays,
 ): string {
   return `
       SELECT
@@ -110,7 +109,7 @@ export function rowColumnsSql(
         ${rowKindSelectSql()},
         -- And every kind the place is offered in, none of them the primary one
         -- (ADR-0084, #1245).
-        ${placeKindsSql('e', !everyKind, true, shownSql)} AS kinds,
+        ${everyKind ? placeKindsSql('e', true) : placeShownKindsSql('e', days, true)} AS kinds,
         -- Whether it is a work cast more than once, seen at any one cast (ADR-0232 decision 4).
         ${castGroupSql('e.id')} AS cast_group,
         -- Whether it is a whole a reader is shown by its parts, whose visit is
@@ -125,7 +124,7 @@ export function rowColumnsSql(
         e.metadata->'imageCredit' as image_credit,
       ${readerPositionSql('e')},
         -- As of a past date, where it stood then if it has moved since (#2893); NULL today.
-        ${days ? stoodAtOnDaysSql('e', days) : 'NULL::jsonb'} AS stood_at,
+        ${days === TODAY ? 'NULL::jsonb' : stoodAtOnDaysSql('e', days)} AS stood_at,
         ${dangerSelectSql('e')},
         -- The places a reader finds it at: its own pin and its offered
         -- leaves' (ADR-0232 decision 3). With no curator relaxation, unlike
@@ -163,8 +162,8 @@ export function rowColumnsSql(
 }
 
 /**
- * The parameters of a region read's two statements, and the days a past one
- * reads them as of. Identical in both branches: `regionId, limit, offset`, the
+ * The parameters of a region read's two statements, and the days each is read
+ * as of, today's or a past year's. Identical in both branches: `regionId, limit, offset`, the
  * reader's id fourth when there is one (what `isNewSql`'s `$4` is written
  * against), then a past read's year, and the kind last where the read names
  * one; the count binds the region, and the same two after it.
@@ -173,7 +172,7 @@ function regionQueryParams({ regionId, limit, offset, userId, year, kindId }: {
   regionId: number; limit: number; offset: number; userId?: number; year?: number; kindId?: number;
 }): {
   params: (number | string)[]; countParams: (number | string)[];
-  listDays?: ReadDays; countDays?: ReadDays; listKind?: string; countKind?: string;
+  listDays: ReadDays; countDays: ReadDays; listKind?: string; countKind?: string;
 } {
   const params: (number | string)[] = userId ? [regionId, limit, offset, userId] : [regionId, limit, offset];
   const countParams: (number | string)[] = [regionId];
@@ -183,8 +182,8 @@ function regionQueryParams({ regionId, limit, offset, userId, year, kindId }: {
   const [listKind, countKind] = kindId === undefined ? [] : bind(kindId);
   return {
     params, countParams, listKind, countKind,
-    listDays: listYear === undefined ? undefined : yearDaysSql(listYear),
-    countDays: countYear === undefined ? undefined : yearDaysSql(countYear),
+    listDays: listYear === undefined ? TODAY : yearDaysSql(listYear),
+    countDays: countYear === undefined ? TODAY : yearDaysSql(countYear),
   };
 }
 
@@ -197,8 +196,8 @@ function regionQueryParams({ regionId, limit, offset, userId, year, kindId }: {
  * of 2015 on the development catalogue, 2026-12-08: 54 ms, 24 to 31 ms read
  * this way, against 11 to 15 ms for today's list).
  */
-function placementsSql(listDays: ReadDays | undefined, membershipFilter: string): { cte: string; from: string } {
-  if (!listDays) return { cte: '', from: 'experiences e JOIN experience_regions er ON e.id = er.experience_id' };
+function placementsSql(listDays: ReadDays, membershipFilter: string): { cte: string; from: string } {
+  if (listDays === TODAY) return { cte: '', from: 'experiences e JOIN experience_regions er ON e.id = er.experience_id' };
   // A place that moved is where it stood then (#2893, `placementsOnDaysSql`).
   return {
     cte: `region_rows AS MATERIALIZED (
@@ -213,8 +212,8 @@ function placementsSql(listDays: ReadDays | undefined, membershipFilter: string)
 const REGION_WORLD_VIEW = '(SELECT world_view_id FROM regions WHERE id = $1)';
 
 /** The placements a one-region read joins: today's, or those of the past `days` (`placementsOnDaysSql`). */
-const regionPlacementsSql = (days: ReadDays | undefined): string =>
-  (days ? placementsOnDaysSql('$1', REGION_WORLD_VIEW, days) : 'experience_regions');
+const regionPlacementsSql = (days: ReadDays): string =>
+  (days === TODAY ? 'experience_regions' : placementsOnDaysSql('$1', REGION_WORLD_VIEW, days));
 
 /**
  * The two statements a region read needs, and their parameters.
@@ -255,7 +254,7 @@ export function buildRegionQueries(opts: {
   const simpleRejectionJoin = `LEFT JOIN experience_rejections rej ON rej.experience_id = e.id AND rej.region_id = $1`;
   const descendantRejectionJoin = `LEFT JOIN experience_rejections rej ON rej.experience_id = e.id AND rej.region_id IN (SELECT id FROM descendant_regions)`;
   const rejectionFilter = showRejected ? '' : ' AND rej.id IS NULL';
-  // Today's catalogue: what stands and is listed (ADR-0217 decision 6). What
+  // What stands and is listed on the list's days (ADR-0217 decision 6). What
   // no longer stands, or a list kept outside the catalogue no longer names, is
   // in its kind's section, read beside the list (`noLongerSection.ts`), so
   // neither the list nor its count holds it.
@@ -273,9 +272,8 @@ export function buildRegionQueries(opts: {
   // crowded city (`placeShownSql`, ADR-0172), which is the kind it is listed
   // under and the pin the map draws.
   //
-  // As of a past year, the same of that year (`placeShownOnDaySql`): what
-  // stood and was listed then. The list binds the year after its other
-  // parameters, its count after the region.
+  // As of a past year the list binds the year after its other parameters, its
+  // count after the region.
   //
   // One kind's list asks the kind here, before the limit: the limit then cuts
   // that kind alone, and Europe's World Heritage Sites end at their own last
@@ -285,7 +283,6 @@ export function buildRegionQueries(opts: {
   } = regionQueryParams({ regionId, limit, offset, userId, year, kindId });
   const lifecycleFilter = ` AND ${shownPlaceSql(listDays, listKind)}`;
   const countedPredicate = shownPlaceSql(countDays, countKind);
-  const shownSql = shownMembershipsSql(listDays);
   // What puts an object in this region: a point a reader may see, as its row
   // says (#521, ADR-0197) — `readerRegionMembershipSql` says why a row alone
   // is not enough without that mark. It goes on the WHERE of all four
@@ -330,10 +327,10 @@ export function buildRegionQueries(opts: {
         ${lifecycleFilter}
         GROUP BY e.id
       )
-      ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, shownSql, listDays)}
+      ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, listDays)}
       FROM places p
       JOIN experiences e ON e.id = p.id
-      ${rowKindJoinSql('e', 'm', 'k', shownSql)}
+      ${rowKindJoinSql('e', 'm', 'k', listDays)}
       -- The id breaks a tie between two places of one name (two Alexander Nevsky
       -- Cathedrals under Europe), so a page boundary never repeats or drops one.
       ORDER BY e.name, e.id
@@ -354,7 +351,7 @@ export function buildRegionQueries(opts: {
       SELECT
         ${countedPlacesSql('e')} FILTER (WHERE ${countedPredicate})::int AS total
       FROM experiences e
-      WHERE ${countDays ? placedOnDaysInReaderRegionsSql(regions, REGION_WORLD_VIEW, countDays) : placedInReaderRegionsSql(regions)}
+      WHERE ${countDays === TODAY ? placedInReaderRegionsSql(regions) : placedOnDaysInReaderRegionsSql(regions, REGION_WORLD_VIEW, countDays)}
       ${showRejected ? '' : `AND ${notRejectedInSql(regions)}`}
     `;
   } else {
@@ -362,10 +359,10 @@ export function buildRegionQueries(opts: {
       ? `, rej.id IS NOT NULL as is_rejected, rej.reason as rejection_reason`
       : '';
     query = `
-      ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, shownSql, listDays)}
+      ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, listDays)}
       FROM experiences e
       JOIN ${regionPlacementsSql(listDays)} er ON e.id = er.experience_id
-      ${rowKindJoinSql('e', 'm', 'k', shownSql)}
+      ${rowKindJoinSql('e', 'm', 'k', listDays)}
       ${simpleRejectionJoin}
       WHERE er.region_id = $1
       ${rejectionFilter}
@@ -392,17 +389,8 @@ export function buildRegionQueries(opts: {
   return { query, countQuery, params, countParams };
 }
 
-/**
- * A place a region's list holds: today's (`placeShownSql`), or as of the past
- * `days` (`placeShownOnDaySql`), and shown in the kind `kind` names where the
- * list is one kind's.
- */
-function shownPlaceSql(days?: ReadDays, kind?: string): string {
-  const shown = days ? placeShownOnDaySql('e', days) : placeShownSql();
-  return kind === undefined ? shown : `(${shown} AND ${placeShownInKindSql('e', kind, shownMembershipsSql(days))})`;
-}
-
-/** The memberships a list as of the past `days` shows (`shownOnDaySql`); none names today's. */
-export function shownMembershipsSql(days?: ReadDays): ShownSql | undefined {
-  return days ? (alias: string) => shownOnDaySql(alias, days) : undefined;
+/** A place a region's list holds on its days, and shown in the kind `kind` names where the list is one kind's. */
+function shownPlaceSql(days: ReadDays, kind?: string): string {
+  const shown = placeShownSql('e', days);
+  return kind === undefined ? shown : `(${shown} AND ${placeShownInKindSql('e', kind, days)})`;
 }

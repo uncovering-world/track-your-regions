@@ -12,6 +12,7 @@
 import { placeNoLongerSql, placeShownSql } from '../../db/membership.js';
 import type { PlacePinArm } from '../../db/placePins.js';
 import { readerRegionMembershipSql } from '../../db/readerPredicates.js';
+import { TODAY } from '../../db/readDays.js';
 
 /**
  * The `WITH` that opens a region's map read: `region_places`, the places the
@@ -62,5 +63,5 @@ export function regionPlacesWith(includeChildren: boolean): string {
 export function regionPinDrawnSql(arm: PlacePinArm): string {
   return `e.id IN (SELECT experience_id FROM region_places)
         AND ${arm.where}
-        AND (${placeShownSql()} OR ${placeNoLongerSql()})`;
+        AND (${placeShownSql('e', TODAY)} OR ${placeNoLongerSql('e', TODAY)})`;
 }

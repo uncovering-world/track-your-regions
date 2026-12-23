@@ -499,7 +499,7 @@ Archaeology knows by its item is found by either. A place is offered when a kind
 count it, and a work when it is passed and a museum a reader
 may go to shows it: the report composes `countedMembershipSql` and `venuesShowingSql`, the
 predicates the lists and counts use, and spells none of its own. A count leaves a crowded-out
-membership out (`membershipShownSql`), and a place is shadowed where a membership is admitted, of
+membership out (`shownSql`), and a place is shadowed where a membership is admitted, of
 a real kind and a place still standing, and crowded out (`membershipCrowdedSql`): Santa Maria in
 Aracoeli, demanded among Rome's churches, and Nanzen-ji and Chion-in among Kyoto's temples on
 2026-11-02. A shadowed place a survey demands is a cost of the display, read beside the

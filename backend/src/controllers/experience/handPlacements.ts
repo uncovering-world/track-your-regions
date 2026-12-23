@@ -18,6 +18,7 @@ import type { HandPlacementAnswered } from '../../api/responses/handPlacement.js
 import { inTransaction, pool } from '../../db/index.js';
 import { rowKindJoinSql } from '../../db/membership.js';
 import { lifecycleSelectSql, readerRegionMembershipSql } from '../../db/readerPredicates.js';
+import { TODAY } from '../../db/readDays.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { CURATOR_SCOPED_REGIONS_CTE, checkCuratorScope, curatorPlaceScopeExists } from '../../middleware/auth.js';
@@ -185,7 +186,7 @@ export async function queryHandPlacements(
       JOIN world_views w ON w.id = r.world_view_id
       ${changeJoinSql('er', 'rc')}
       CROSS JOIN LATERAL (SELECT ${bricksSql('r.id')} AS ids) now
-      ${rowKindJoinSql('e', 'mk', 'kd')}
+      ${rowKindJoinSql('e', 'mk', 'kd', TODAY)}
      WHERE e.id = ANY($2::int[]) AND ${handPlacementAskedSql('er')} AND ${notFoldedSql()}
        AND ${handPlacementScopeSql(curator.isAdmin)}
      ORDER BY e.id, w.name, r.name
