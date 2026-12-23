@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: makush-gallery
+statements:
+  name: Makush Art Gallery
+  alias: [Makush Gallery, Makush Gallery and Restaurant]
+  shape: point
+  location: {lat: 8.9996, lon: 38.77028}
+  placed_in: Ethiopia > Addis Ababa
+  founded: {from: "2001", source: "https://www.thereporterethiopia.com/40026/", note: "by Tesfaye Hiwot"}
+  use:
+    - {value: art gallery that sells what it shows, from: "2001", source: "https://www.thereporterethiopia.com/40026/"}
+    - {value: Italian restaurant, from: "2001", until: "202X", source: "https://www.thereporterethiopia.com/40026/", note: "beside the gallery; closed in the pandemic"}
+  access: {value: open, source: "https://www.thereporterethiopia.com/40026/", note: "in May 2024; no page read gives hours"}
+  visible: something
+  address: "first floor, Mega Building, Bole Road, Addis Ababa"
+  picture: {rule: "the gallery's walls of paintings or its painted stairs in the Mega Building", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  art-museums: {}
+  shops: {}
+sources:
+  - "https://www.thereporterethiopia.com/40026/"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+notes: |
+  A commercial gallery of painting by Ethiopian artists of today. It holds over 2,500 pictures and works with 125 painters; they cover every wall
+  and the stairs, with old chairs, tables, household things and crosses among them (The Reporter, 18 May 2024).
+  Tesfaye Hiwot opened it on his return from 35 years in the United States; since his death his nephew
+  Nathnael Yohannes has run it. Wikivoyage's entry of 2020 still names the restaurant, which is gone.
+  The address is of May 2024; no page of 2025 or 2026 read confirms it.

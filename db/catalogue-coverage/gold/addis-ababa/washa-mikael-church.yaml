@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: washa-mikael-church
+ids: {wikidata: Q38251981}
+statements:
+  name: Washa Mikael Rock-Hewn Church
+  alias: [Washa Mikael, "Washa Mika'el", Washa Michael, Yekka-Mikaël, ዋሻ ሚካኤል]
+  shape: point
+  location: {value: {lat: 9.04267, lon: 38.80673}, source: "https://www.openstreetmap.org/node/1293234050", note: "the French article's point too; the English one's lies on the other side of the city"}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "11XX?", source: "https://fr.wikipedia.org/wiki/Église_Saint-Michel_de_Yeka", note: "\"probably\", a little before Lalibela; the English article has it cut in the late 3rd century, and in 320 in its infobox"}
+  not_in_worship: {from: "15XX", source: "https://fr.wikipedia.org/wiki/Église_Saint-Michel_de_Yeka", note: "left in the war with Adal, by both articles; a service is held in it now and then, by the French one"}
+  ruined: {from: "1935?", source: "https://en.wikipedia.org/wiki/Washa_Mikael_Rock-Hewn_Church", note: "the roof fell in from Italian bombing; the walls and arches stand for the most part"}
+  dedicated_to: [Q45581]
+  visible: something
+  address: "Yeka, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Washa_Mikael_Rock-Hewn_Church"
+  picture: "Washa Mikael 112017 - 1.jpg"
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: church}
+sources:
+  - "https://www.openstreetmap.org/node/1293234050"
+  - "https://en.wikipedia.org/wiki/Washa_Mikael_Rock-Hewn_Church"
+  - "https://fr.wikipedia.org/wiki/Église_Saint-Michel_de_Yeka"
+  - "https://hal.science/hal-03508231"
+notes: |
+  A church cut into the volcanic rock of the hills above Yeka, on the city's eastern side, open to the sky since its
+  roof fell. The name means the cave of Michael.
+  Its age is told in three ways. The English article gives the late 3rd century, under Emperor Abreha, and so
+  "more than 1600 years". The French one says that it was probably built in the 12th. The summary of a study in Antiquity
+  (2021) says that new evidence, at Washa Mika'el above all, shows a local culture of rock-cut dwellings older than
+  the Christianising of the region; it gives no year.
+  Menelik II had the ark of St Michael taken to a new church lower down, Yeka Mikael.
+  No page read says when one may go in, what it costs or how to get there safely.

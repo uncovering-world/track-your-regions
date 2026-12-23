@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tombs-of-haile-selassie-and-menen
+statements:
+  name: Tombs of Haile Selassie and Empress Menen
+  shape: point
+  placed_in: Ethiopia > Addis Ababa
+  part_of: {value: holy-trinity-cathedral, role: feature, source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Addis_Ababa", note: "in the north transept"}
+  stood: {source: "https://en.wikipedia.org/wiki/Menen_Asfaw", note: "the emperor had the pair of sarcophagi made after her death in 1962 and before his fall in 1974, in no year the page gives"}
+  use: {value: tomb of the emperor and the empress, from: "2000-11-05", source: "https://en.wikipedia.org/wiki/Haile_Selassie"}
+  commemorates: [Q41178, Q913749]
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "with the cathedral"}
+  visible: something
+  picture: "Addis abeba, chiesa della trinità, interno, sarcofagi di haile selassie e della moglie menen asfaw 01.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Addis_Ababa"
+  - "https://it.wikipedia.org/wiki/Cattedrale_della_Santissima_Trinità_(Addis_Abeba)"
+  - "https://en.wikipedia.org/wiki/Haile_Selassie"
+  - "https://en.wikipedia.org/wiki/Menen_Asfaw"
+  - "https://it.wikipedia.org/wiki/Palazzo_di_Menelik_II"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://dark-tourism.com/index.php/1322-trinity-cathedral-and-cemetery"
+unmodelled:
+  - fact: "Emperor Haile Selassie, buried secretly in 1975 and found in 1992, and Empress Menen, who died in 1962, have lain in Holy Trinity Cathedral's north transept since 5 November 2000"
+    class: person-tie
+    missing: "a person's burial at a place, from when and where before"
+notes: |
+  Two alike sarcophagi of red granite to the left of the altar; a guide told one visitor that the emperor's is the one
+  on the right.
+  The Derg, which had overthrown him, announced on 28 August 1975 that Haile Selassie had died the day before of
+  respiratory failure. After its fall an Ethiopian court found former officers guilty of strangling him in his bed, by the
+  English article on him. That article has him killed in the Jubilee Palace; the Italian one on Menelik's palace has
+  him held, killed and buried there.
+  His bones were found under a concrete slab on the palace grounds in 1992 and lay for years in the church of Menelik
+  II's mausoleum. The government declined to call the funeral of 5 November 2000 an imperial one. Most Rastafari did not
+  accept that the bones were his (same article).
+  Menen was buried in the cathedral's crypt in 1962 and moved beside him on the day of his funeral.

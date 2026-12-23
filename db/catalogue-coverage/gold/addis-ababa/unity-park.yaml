@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: unity-park
+ids: {wikidata: [Q3610474, Q114056501, Q113556163]}
+statements:
+  name: Unity Park
+  alias: [Menelik Palace, Menelik II Palace, Grand Palace, Imperial Palace, Great Ghebbi, Gebbi, አንድነት ፓርክ, የምኒልክ ግቢ]
+  shape: area
+  location: {lat: 9.024972, lon: 38.764}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "1886?", source: "https://it.wikipedia.org/wiki/Palazzo_di_Menelik_II", note: "the first palace on the hill; Anadolu and Capital have 1887, and the English infobox 1890"}
+  construction:
+    - {until: "1886?", source: "https://it.wikipedia.org/wiki/Palazzo_di_Menelik_II", note: "the first palace, for Taytu; many other houses followed"}
+    - {from: "1984", until: "1987", source: "https://it.wikipedia.org/wiki/Palazzo_di_Menelik_II", note: "the Shengo Hall, prefabricated in Finland and opened on 9 September 1987 by the English article"}
+    - {from: "2010", until: "", source: "https://en.wikipedia.org/wiki/Menelik_Palace", note: "a residence for the prime minister and guest houses"}
+  use:
+    - {value: imperial residence, from: "1886?", until: "1932?", source: "https://it.wikipedia.org/wiki/Palazzo_di_Menelik_II", note: "until Haile Selassie moved to the Guenete Leul Palace"}
+    - {value: seat of government, from: "1889", source: "https://it.wikipedia.org/wiki/Palazzo_di_Menelik_II", note: "the emperors' until 1974, then the Derg's, and the prime minister's since"}
+    - {value: prison, from: "1974", until: "", source: "https://it.wikipedia.org/wiki/Palazzo_di_Menelik_II", note: "the cellars, under the Derg, for officials of the emperor's government; Haile Selassie himself was held in one of the houses"}
+    - {value: park and museum, from: "2019-10-10", source: "https://www.thereporterethiopia.com/8747/", note: "part of the grounds, the old palace buildings among it"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "09:00-16:00 daily, or Tuesday to Sunday by the country's tourism site, last entry 15:00; a foreigner pays 20 US dollars, or 70 for a guided tour of three hours that goes into the palace; no food, water, cameras or power banks may be brought in (entry of October 2024)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Unity_Park"
+  picture: "Gibr Adarash.jpg"
+  outline: {osm: relation/16249545}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: park}
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Unity_Park"
+  - "https://en.wikipedia.org/wiki/Menelik_Palace"
+  - "https://it.wikipedia.org/wiki/Palazzo_di_Menelik_II"
+  - "https://fr.wikipedia.org/wiki/Palais_Ménélik"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://visitethiopia.et/space/unity-park"
+  - "https://www.thereporterethiopia.com/8747/"
+  - "https://aa.com.tr/en/africa/ethiopia-turns-history-packed-palace-into-tourist-spot/1609473"
+  - "https://www.africanews.com/2019/10/11/ethiopia-converts-former-torture-centre-to-tourist-hotspot"
+  - "https://www.myjoyonline.com/ethiopia-opens-its-secretive-imperial-palace-for-first-time"
+  - "https://capitalethiopia.com/?p=53143"
+  - "https://www.ena.et/web/eng/w/eng_6843699"
+unmodelled:
+  - fact: "Part of the palace hill of Unity Park, with the offices of Ethiopia's prime minister, is not open to visitors"
+    class: part-state
+    missing: "which part of a compound is open, where the rest is a seat of government"
+notes: |
+  Menelik II's palace on the hill where Addis Ababa began, a park since 2019 at the wish of Prime Minister Abiy Ahmed. One
+  walks to the Gibr Adarash, the hall where Menelik feasted large numbers of his subjects, the throne hall Zufan Adarash,
+  the emperor's private rooms with the tower called the Egg House, pavilions of Ethiopia's regions, an aquarium and a zoo
+  with black-maned lions.
+  The Derg held officials of the old government in the cellars, and used them as a torture chamber (Anadolu, 2019).
+  The banquet hall was restored with craftsmen of Gujarat and Punjab, where its first builders came from (Anadolu). At the
+  opening in October 2019 the price was 200 birr, or 20 US dollars for a foreigner. The park was open in June 2026, when the state news agency
+  wrote of a summit's guests there; no page read gives a price of 2025 or 2026.
+  Pages differ on its size: 20 hectares by the English article's infobox, or 15 acres open to visitors on a hill of 40 (MyJoyOnline), or all 40 (Anadolu).
+  The mausoleum of Menelik II is within the grounds and has a file of its own. The National Palace of 1955 is another
+  compound, to the south. The park's own website could not be read: its certificate fails.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: adwa-victory-memorial
+ids: {wikidata: Q127326754}
+statements:
+  name: Adwa Victory Memorial
+  alias: [Adwa Victory Memorial Museum, Adwa Memorial Museum, Adwa Museum, Adwa 00KM Museum, አድዋ 00 ሙዚየም]
+  shape: area
+  location: {lat: 9.0332, lon: 38.7533}
+  placed_in: Ethiopia > Addis Ababa
+  within: {value: piazza, source: "https://en.wikipedia.org/wiki/Adwa_00KM_Museum"}
+  stood: {from: "2024-02-10", source: "https://en.wikipedia.org/wiki/Adwa_Zero_KM_Project", note: "completed; inaugurated on the next day"}
+  construction: {from: "2019", until: "2024-02-10", source: "https://en.wikipedia.org/wiki/Adwa_Zero_KM_Project"}
+  maker:
+    - {value: Eskender Wubetu, role: architect, source: "https://en.wikipedia.org/wiki/Adwa_00KM_Museum", note: "the principal architect"}
+    - {value: Jiangsu, role: builder, source: "https://en.wikipedia.org/wiki/Adwa_Zero_KM_Project", note: "a Chinese contractor, which passed the work on to another, Hobart"}
+  founded: {from: "2024-02-11", source: "https://en.wikipedia.org/wiki/Adwa_00KM_Museum", note: "the day of its inauguration"}
+  use: {value: museum, from: "2024-03", source: "https://en.wikipedia.org/wiki/Adwa_00KM_Museum", note: "open to the public from 16 March 2024; Fana counts its visitors from the 15th"}
+  commemorates: [Q302519]
+  access: {value: open, source: "https://liveandletsfly.com/?p=182509", note: "20 US dollars for a foreigner, paid in dollars only and about five times what an Ethiopian pays, and no photographs in the museum (a visit told on 20 December 2025); no page read gives its hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Adwa_00KM_Museum"
+  picture: {rule: "the memorial's front, a hall of its museum or its courtyard in Piazza", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  history-museums: {}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Adwa_00KM_Museum"
+  - "https://en.wikipedia.org/wiki/Adwa_Zero_KM_Project"
+  - "https://visitethiopia.et/space/adwa-victory-memorial"
+  - "https://www.ena.et/web/eng/w/eng_6891454"
+  - "https://www.fanamc.com/english/adwa-victory-memorial-museum-attracts-over-246000-visitors-since-its-opening"
+  - "https://allafrica.com/stories/202602020069.html"
+  - "https://liveandletsfly.com/?p=182509"
+  - "https://www.thereporterethiopia.com/39408/"
+notes: |
+  The new memorial of the victory over Italy at Adwa in 1896, between the statue of Menelik II and St George's Cathedral:
+  eleven blocks on five floors, with four gates named for the heroes of the north, south, east and west, and a bridge to
+  the city hall. It shows statues, weapons, uniforms and belongings of the fighters, a relief map of the mountains of
+  Adwa and the battle in virtual reality. In the courtyard a mark called Adwa Zero KM stands for the place the army set
+  out from. Conference halls, an amphitheatre and a library share the building.
+  Its ground is 1.5 hectares by the article on the museum and 3.3 by the one on the project. The second one's
+  infobox names Miressa Likessa as architect, whom its text has as the city's head of large projects.
+  A football field, Mazegaja Meda, was on the spot before (The Reporter, March 2024). The city's corridor works, which
+  pulled down much of Piazza in 2024, meet at it.
+  It was open in February 2026, when its director told the state news agency of more than 350,000 visitors in six months.

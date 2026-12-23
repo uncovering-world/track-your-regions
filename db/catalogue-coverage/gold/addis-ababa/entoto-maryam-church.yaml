@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: entoto-maryam-church
+ids: {wikidata: Q3055125}
+statements:
+  name: Entoto Maryam Church
+  alias: ["St Mary's Church, Entoto", Entoto Mariam, እንጦጦ ማርያም ቤተክርስቲያን]
+  shape: point
+  location: {lat: 9.089526, lon: 38.763728}
+  placed_in: Ethiopia > Addis Ababa
+  within: {value: mount-entoto, source: "https://en.wikipedia.org/wiki/Mount_Entoto"}
+  stood: {from: "1882?", source: "https://fr.wikipedia.org/wiki/Église_Entoto_Mariam", note: "the English article has 1877, before Menelik II settled at Entoto, which Capital puts in 1881"}
+  dedicated_to: [Q345]
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Entoto_Maryam_Church"
+  picture: "ET Addis asv2018-01 img16 Entoto.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Entoto_Maryam_Church"
+  - "https://fr.wikipedia.org/wiki/Église_Entoto_Mariam"
+  - "https://en.wikipedia.org/wiki/Mount_Entoto"
+  - "https://en.wikipedia.org/wiki/Taytu_Betul"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://capitalethiopia.com/2019/01/16/old-emperor-menilek-ii-palace-in-very-bad-condition/"
+notes: |
+  The eight-sided church that Menelik II built on the ridge when his court was still there, before Addis Ababa. Abune Matias crowned him King of
+  Kings here on 3 November 1889, in the open behind the church (French article). His wooden palace stands beside it and has a file of its own.
+  A museum beside the church shows belongings of Menelik and Taytu: robes, crowns, their bed and a mirror from Queen
+  Victoria (English article). In January 2019 the head of the church told Capital that the museum needed a large
+  renovation; no page read says that it had one.
+  The English article has Menelik and Taytu buried here; the articles on their mausoleum and on Taytu have them in the
+  palace grounds in the city.
+  Priests bless people with water of a spring here, and the French article tells of a quarrel over priests who said that it heals AIDS.
+  No page read gives hours, a price or a rule for visitors; Wikivoyage says that shoes are left outside every church of the country.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: natural-history-museum
+ids: {wikidata: [Q113245649, Q94993165]}
+statements:
+  name: Zoological Natural History Museum
+  alias: [Natural History Museum of Ethiopia, ZNHM]
+  shape: point
+  location: {lat: 9.033111, lon: 38.765333}
+  placed_in: Ethiopia > Addis Ababa
+  founded: {from: "1955", source: "https://en.wikivoyage.org/wiki/Addis_Ababa"}
+  stood: {source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "no page read says when its house was built"}
+  use: {value: museum, source: "https://en.wikivoyage.org/wiki/Addis_Ababa"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "Tuesday to Sunday 09:00-11:45 and 13:30-16:30, by an entry without a date; no page read gives a price"}
+  visible: something
+  address: "Queen Elizabeth II Street, Addis Ababa"
+  picture: {rule: "a hall or the front of the university's zoological museum at Arat Kilo", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://en.wikipedia.org/wiki/Institute_of_Ethiopian_Studies"
+  - "https://st-takla.org/Ethiopia/Aethiopia-Museums/02-Natural-History-Museum-Addis-Ababa-University-01.html"
+notes: |
+  The university's museum of Ethiopia's animals, on its campus at Arat Kilo. Wikivoyage has it show about 1,100
+  species. The zoological collection of the Ethnological Museum came to it.
+  The site of a church in Alexandria, whose people came in 2008, shows heads of animals, insects and butterflies from it. They had found it shut or without
+  light on earlier days, and paid a fee to photograph.
+  Two Wikidata items are about it, one with the coordinates and one without.
+  No page read in December 2026 tells of a new house for it, and none of 2025 or 2026 says whether it is open.

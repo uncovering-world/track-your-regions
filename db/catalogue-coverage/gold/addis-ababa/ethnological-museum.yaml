@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ethnological-museum
+ids: {wikidata: [Q6585314, Q3605821]}
+statements:
+  name: Ethnological Museum
+  alias: [Museum of the Institute of Ethiopian Studies, Ethnographic Museum, IES Museum, Guenete Leul Palace, Gannata Le'ul Palace, Ras Makonnen Palace, ገነተ ልዑል]
+  shape: point
+  location: {lat: 9.046619, lon: 38.757624}
+  placed_in: Ethiopia > Addis Ababa
+  within: {value: addis-ababa-university, source: "https://en.wikipedia.org/wiki/Institute_of_Ethiopian_Studies", note: "on its Sidist Kilo campus, the former palace grounds"}
+  founded: {from: "1950", source: "https://en.wikipedia.org/wiki/Ethnological_Museum,_Addis_Ababa", note: "in the university college, from an idea of its librarian Stanislaw Chojnacki; the same article's infobox has 1945"}
+  stood: {from: "1934?", source: "https://fr.wikipedia.org/wiki/Palais_Guenete_Leul", note: "the main building of the palace; the institute's article has 1934 too, and the English and Italian ones on the palace have 1930 to 1932"}
+  construction: {from: "1934?", until: "1934?", source: "https://fr.wikipedia.org/wiki/Palais_Guenete_Leul", note: "in eight months"}
+  maker: {value: Kametz, role: architect, source: "https://fr.wikipedia.org/wiki/Palais_Guenete_Leul", note: "a German, who also designed the parliament; the page gives no first name"}
+  use:
+    - {value: imperial residence, from: "1934?", until: "1936", source: "https://en.wikipedia.org/wiki/Institute_of_Ethiopian_Studies", note: "of Haile Selassie and his family; the government stayed in Menelik's palace, by the articles on the two palaces"}
+    - {value: residence of the Italian viceroys, from: "1936", until: "1941", source: "https://en.wikipedia.org/wiki/Guenete_Leul_Palace", note: "the last of them the Duke of Aosta; an account of 2010 has the first, Badoglio, in the Italian legation instead"}
+    - {value: imperial residence, from: "1941", until: "1960", source: "https://en.wikipedia.org/wiki/Guenete_Leul_Palace", note: "until the coup attempt, after which the emperor moved to the Jubilee Palace and gave this one to the university"}
+    - {value: museum, from: "196X", source: "https://it.wikipedia.org/wiki/Palazzo_Guenete_Leul", note: "since the emperor left it, on its first two levels; the institute was set up in 1963"}
+    - {value: library of the Institute of Ethiopian Studies, from: "196X", until: "", source: "https://en.wikipedia.org/wiki/Guenete_Leul_Palace", note: "\"initially\", by that article; the one on the institute still has it on the ground floor, once the banquet hall"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "Monday to Friday 08:00-17:00, Saturday and Sunday 09:00-17:00; a foreigner pays 250 birr, a foreign student 150 (entry of October 2024)"}
+  visible: something
+  address: "Algeria Street, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ethnological_Museum,_Addis_Ababa"
+  picture: "Addis abeba, museo etnografico, nel palazzo di haile selassie 01.jpg"
+kinds:
+  history-museums: {}
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ethnological_Museum,_Addis_Ababa"
+  - "https://en.wikipedia.org/wiki/Institute_of_Ethiopian_Studies"
+  - "https://en.wikipedia.org/wiki/Guenete_Leul_Palace"
+  - "https://fr.wikipedia.org/wiki/Palais_Guenete_Leul"
+  - "https://it.wikipedia.org/wiki/Palazzo_Guenete_Leul"
+  - "https://en.wikipedia.org/wiki/Yekatit_12"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.ena.et/en/?p=9231"
+  - "https://thevelvetrocket.com/2010/05/03/haile-selassies-gannata-leul-palace-and-the-1960-coup/"
+notes: |
+  The university's museum of Ethiopia's peoples, in the palace where Haile Selassie lived. Its halls show dress, tools,
+  sacred objects and musical instruments, and there are collections of art, coins and stamps. The emperor's bedroom,
+  bathroom and changing room upstairs have a file of their own. The zoological collection it once had is now in the
+  natural history museum at Arat Kilo.
+  Beside the entrance stands a spiral of steps: the Italians set one for each year of Mussolini's rule, counted from
+  the March on Rome of 1922, and a small Lion of Judah now sits on the last (a traveller's account of 2010).
+  At a ceremony in these grounds on 19 February 1937 grenades were thrown at the viceroy Graziani and wounded him. For three days after it
+  Italians killed people of the city, whom the Yekatit 12 Monument near by remembers.
+  The name means Paradise of Princes. The ground was Ras Makonnen's; his son, the later emperor, inherited it in 1906
+  and built two houses on it before this one, in 1916 and from 1924 (French article).
+  In December 1960, in a coup attempt, officials held in the palace's Green Hall were shot.
+  The institute shut the museum for repairs and opened it again in August 2019, after three months' work by the Italian
+  firm Mafirpi, paid for by Japan. No page of 2026 read gives its hours or its price.

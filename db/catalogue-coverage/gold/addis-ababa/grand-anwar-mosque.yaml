@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-anwar-mosque
+ids: {wikidata: Q113450401}
+statements:
+  name: Grand Anwar Mosque
+  alias: [Anwar Mosque, Al-Anwar Mosque, Al Anwar Masjid, ታላቁ የአንዋር መስጊድ, مسجد الأنوار الكبير]
+  shape: point
+  location: {lat: 9.033269, lon: 38.741065}
+  placed_in: Ethiopia > Addis Ababa
+  within: {value: merkato, source: "https://en.wikipedia.org/wiki/Grand_Anwar_Mosque"}
+  stood: {from: "1922~", source: "https://en.wikipedia.org/wiki/Grand_Anwar_Mosque", note: "the article on the city has it built in 1922 in one place and during the Italian occupation, 1936 to 1941, in another"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Anwar_Mosque"
+  address: "Kenya Street, Merkato, Addis Ababa"
+  picture: "Anwar Mosque (211073075).jpeg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Grand_Anwar_Mosque"
+  - "https://en.wikipedia.org/wiki/Addis_Ababa"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.thereporterethiopia.com/44180/"
+notes: |
+  The largest mosque of the city, green and white, in the Merkato. The article on it calls it the oldest too, or one of
+  the oldest, and has Italians begin it and the city's Muslims collect the money to finish it. A sum of 16,000 birr was left owing to
+  the builder, and a court had it shut for some days until one man paid. Wikivoyage has it repainted at
+  least twice in the 2010s and early 2020s.
+  It is dated about 1922, or to the Italian occupation of 1936 to 1941: the article on the city says both.
+  Police and a crowd clashed here on 21 February 1995, and nine people died; a grenade wounded ten at evening prayer on 11
+  December 2015 (same article).
+  No page read says whether a visitor who is not a Muslim may go in, when, or how to dress; thousands come in the fasting
+  month. No page of 2025 or 2026 read tells of its state.

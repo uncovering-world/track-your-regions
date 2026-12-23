@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: medhane-alem-cathedral
+ids: {wikidata: Q16934542}
+statements:
+  name: Medhane Alem Cathedral
+  alias: [Bole Medhane Alem Cathedral, መድኃኔዓለም ካቴድራል]
+  shape: point
+  location: {lat: 8.9959, lon: 38.7899}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {source: "https://en.wikipedia.org/wiki/Medhane_Alem_Cathedral,_Addis_Ababa", note: "no start is stated: this article has it built from 1924 to 1931 on the word of a listings site, and Wikivoyage has 1890 with no source"}
+  visible: something
+  address: "Cameroon Street, Bole, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Medhane_Alem_Cathedral,_Addis_Ababa"
+  picture: "Medhane-Alem-Cathedral1.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Medhane_Alem_Cathedral,_Addis_Ababa"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+notes: |
+  The large domed cathedral of the Bole district; its name means Saviour of the World. The English article and Wikivoyage
+  both call it the largest cathedral of Ethiopia and the second largest of Africa, and the article gives it seats for over
+  5,000. Wikivoyage finds the outside plain and the inside of the dome colourful.
+  Its age is not settled by the pages read: 1924 to 1931 under Haile Selassie, or 1890. The article also names an
+  Indian architect, Zenaye Workeneh, from the same listings site; no other page read bears him out, so no maker is stated.
+  No page read says when visitors may go in, how to dress or what it costs; Wikivoyage says that shoes are left outside
+  every church of the country.

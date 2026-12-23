@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haile-selassie-bedroom
+statements:
+  name: Haile Selassie's bedroom
+  alias: ["Emperor Haile Selassie's chambers"]
+  shape: point
+  placed_in: Ethiopia > Addis Ababa
+  part_of: {value: ethnological-museum, role: feature, source: "https://en.wikipedia.org/wiki/Institute_of_Ethiopian_Studies", note: "the emperor's rooms on the upper floor, seen on the museum's visit"}
+  stood: {from: "1934?", source: "https://en.wikipedia.org/wiki/Institute_of_Ethiopian_Studies", note: "with the palace, which other articles date 1930 to 1932"}
+  use:
+    - {value: "the emperor's bedroom", from: "1934?", until: "1936", source: "https://en.wikipedia.org/wiki/Institute_of_Ethiopian_Studies", note: "until the Italians took the palace for their viceroys"}
+    - {value: "the emperor's bedroom", from: "1941", until: "1960", source: "https://it.wikipedia.org/wiki/Palazzo_Guenete_Leul", note: "until he left the palace after the coup attempt"}
+    - {value: museum room, source: "https://en.wikipedia.org/wiki/Institute_of_Ethiopian_Studies"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "on the visit of the Ethnological Museum (entry of October 2024)"}
+  visible: something
+  picture: "Addis abeba, museo etnografico, nel palazzo di haile selassie, interno, camera da letto dell'imperatore 01.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Institute_of_Ethiopian_Studies"
+  - "https://it.wikipedia.org/wiki/Palazzo_Guenete_Leul"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://thevelvetrocket.com/2010/05/03/haile-selassies-gannata-leul-palace-and-the-1960-coup/"
+notes: |
+  The emperor's bedroom, bathroom and changing room, kept in the palace he left after the coup attempt of December 1960.
+  A mirror in the changing room has a bullet hole from it, by a traveller's account of 2010. The museum shows his
+  embroidered robes and military uniform as well.

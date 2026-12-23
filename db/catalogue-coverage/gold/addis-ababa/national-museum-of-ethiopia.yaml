@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-museum-of-ethiopia
+ids: {wikidata: Q2652168}
+statements:
+  name: National Museum of Ethiopia
+  alias: [Ethiopian National Museum, NME]
+  shape: area
+  location: {lat: 9.03833, lon: 38.7619}
+  placed_in: Ethiopia > Addis Ababa
+  founded: {from: "1958?", source: "https://en.wikipedia.org/wiki/National_Museum_of_Ethiopia", note: "the infobox's year, the one of the Institute of Archaeology it grew from; the French article has it founded in 1952, and Wikidata has 1944"}
+  stood: {source: "https://it.wikipedia.org/wiki/Museo_nazionale_dell'Etiopia", note: "that article alone has a house for it finished in 1952; no page read says whether it is the one of today"}
+  use: {value: museum, source: "https://en.wikipedia.org/wiki/National_Museum_of_Ethiopia", note: "no page read says since when in this house"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "08:30-17:00, by an entry of October 2024 that also has much of it closed for renovation. A hotel's guide that gives prices for 2026 has Tuesday to Sunday 9:00-17:00, closed on Mondays and major holidays, and about 100-200 birr for a foreigner"}
+  visible: something
+  address: "King George VI Street, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_Ethiopia"
+  picture: "Museo Nazionale d'Etiopia, esterno 01.jpg"
+  outline: {osm: way/44049497}
+kinds:
+  archaeology: {type: museum}
+  history-museums: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Ethiopia"
+  - "https://fr.wikipedia.org/wiki/Musée_national_d'Éthiopie"
+  - "https://it.wikipedia.org/wiki/Museo_nazionale_dell'Etiopia"
+  - "https://de.wikipedia.org/wiki/Nationalmuseum_von_Äthiopien"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://visitethiopia.et/space/victory-monument-miyaziya-27-square"
+  - "https://www.ramadaaddis.com/blogs/national-museum-of-ethiopia.html"
+  - "https://www.ena.et/web/eng/w/eng_6843699"
+  - "https://www.ena.et/web/eng/w/eng_7071779"
+  - "https://www.thereporterethiopia.com/40042/"
+notes: |
+  The museum travellers come to for Lucy. Four floors of galleries: fossils of early humans and extinct animals in the
+  basement; finds from before Aksum to Gondar, a bronze oil lamp and a stone chair carved with ibexes on the ground
+  floor, with regalia of the emperors; paintings above them, Afewerk Tekle's African Heritage and a meeting of Solomon
+  and Sheba among them; dress, jewellery and instruments of Ethiopia's peoples. The pages number the floors differently.
+  The remains of Selam, a child of Lucy's species about 3.3 million years old, belong to the basement gallery too. Lucy
+  has a file of her own.
+  Its founding is told as of 1952 by the French article, and as of 1958, the year of the Institute of Archaeology, by the
+  English infobox. By the English article an exhibition of ceremonial dress in 1936 began it, and the idea of a national museum came with
+  the Cultural Heritage Administration of 1976. Afewerk Tekle and Mamo Tessema were instrumental in it, and Tessema was
+  its curator.
+  It was open in June 2026, when the state news agency wrote of visitors to it. In May 2024 The Reporter wrote that money
+  was set aside to study a new National Museum and a museum of human origins; no page read says that either was begun.
+  The hotel's guide says that there is no lift. The country's tourism site describes this museum on a page headed with
+  the Miyazia 27 monument.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-georges-cathedral
+ids: {wikidata: Q641447}
+statements:
+  name: "St George's Cathedral"
+  alias: [Arada Gyorgis, ገነተ ጽጌ መናገሻ ቅዱስ ግዮርጊስ, የቅዱስ ጊዮርጊስ ካቴድራል]
+  shape: point
+  location: {lat: 9.036691, lon: 38.751415}
+  placed_in: Ethiopia > Addis Ababa
+  within: {value: piazza, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "at the north end of Churchill Road, by Menelik Square"}
+  stood: {from: "1911?", source: "https://it.wikipedia.org/wiki/Cattedrale_di_San_Giorgio_(Addis_Abeba)", note: "completed; the German article and the country's tourism site have it built in 1896"}
+  construction: {from: "1896", until: "1911?", source: "https://it.wikipedia.org/wiki/Cattedrale_di_San_Giorgio_(Addis_Abeba)", note: "by Italians taken prisoner at Adwa"}
+  maker:
+    - {value: Sebastiano Castagna, role: architect, source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Addis_Ababa", note: "an Italian engineer; by the French and Italian articles a prisoner of Adwa himself"}
+    - {value: Afewerk Tekle, role: artist, source: "https://it.wikipedia.org/wiki/Cattedrale_di_San_Giorgio_(Addis_Abeba)", note: "paintings and mosaics of the sanctuary, after the restoration of 1941"}
+  commemorates: [Q302519]
+  dedicated_to: [Q48438]
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "inside only with a guide, 200 birr or more, and photographs without flash; the museum 09:00-12:00 and 14:00-18:00, another 200 birr, no photographs (entry of January 2020). Shoes come off in every church of the country"}
+  visible: something
+  address: "north end of Churchill Road, Piazza, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Addis_Ababa"
+  picture: "Katedrála sv. Jiří.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Addis_Ababa"
+  - "https://fr.wikipedia.org/wiki/Cathédrale_Saint-Georges_d'Addis-Abeba"
+  - "https://it.wikipedia.org/wiki/Cattedrale_di_San_Giorgio_(Addis_Abeba)"
+  - "https://de.wikipedia.org/wiki/St.-Georgs-Kathedrale_(Addis_Abeba)"
+  - "https://en.wikipedia.org/wiki/Afewerk_Tekle"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://visitethiopia.et/space/arada-gyorgis"
+notes: |
+  An eight-sided church of grey stone with a dome, raised for the victory over Italy at Adwa on St George's day of 1896. The ark
+  of St George had been carried to the battle. Empress Zewditu was crowned here in 1917 and Haile Selassie on 2 November
+  1930, which draws Rastafari.
+  In the night of 19 to 20 February 1937, in the reprisals for the attempt on the viceroy Graziani, the fascist secretary Guido
+  Cortese had the church stripped and set alight. The inside was ruined and the outside stood almost whole; it was restored in 1941
+  (Italian article). No page read says whether it was used for worship between.
+  The museum, in a house to the north of the church, shows coronation robes, crowns, crosses, manuscripts, an imperial throne and
+  arms of the wars with Italy, helmets of lion's mane among them. The large bell was a gift of Nicholas II (German article).
+  The English article has it built on the ruins of a church of the 15th century.
+  No page read names another architect, and none of 2025 or 2026 gives its hours or price.

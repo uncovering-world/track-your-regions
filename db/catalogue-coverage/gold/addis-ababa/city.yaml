@@ -1,0 +1,68 @@
+complete: true
+# The fields Addis Ababa's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+fields:
+  name: 1
+  stood: 1
+  founded: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1
+notes: |
+  Every line of the survey has a file; none is skipped, and no subject is added.
+  The outlines are read from OpenStreetMap's planet data of December 2026, the point of a place whose pages give none
+  too. Nineteen subjects have no outline or line, since the map draws no ground of theirs: the open ground of Tiya,
+  Melka Kunture, Debre Libanos and Sodere, the mountains Entoto, Wechecha and Zuqualla, the gorges of the Jemma and the
+  Blue Nile, the towns of Ankober and Debre Berhan, Piazza, Entoto Park, Miyazia 27 Square, Africa Hall, the Adwa
+  memorial, the Hilton, the National Palace, and the day trip south, which has stops and no one road. The data portal of the
+  Ministry of Agriculture has layers of the city, whose records state no licence by a web search, so nothing is drawn from it.
+  Few places here have a site of their own that a program can read, so hours and prices are a guidebook's, a tour
+  firm's or a newspaper's, with their year; where no page gives them, the access note says so.
+  The road matters as much as the place on a day trip. The access notes give the British government's advice as read on
+  23 December 2026, by the zone or the road it names. It is advice of one government on one day.
+  Dates of the Ethiopian calendar are left as the page prints them, with the calendar named, and are not converted.
+  Dishes and drinks are placed in Ethiopia, and in Eritrea too where a page gives the dish a home, a name or a way of
+  making of its own there; in Addis Ababa only where a page makes the thing the city's own.
