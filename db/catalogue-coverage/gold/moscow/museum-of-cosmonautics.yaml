@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-cosmonautics
+ids: {wikidata: Q1638035}
+statements:
+  name: Museum of Cosmonautics
+  alias: [Memorial Museum of Cosmonautics, Memorial Museum of Astronautics, Музей космонавтики, Мемориальный музей космонавтики]
+  shape: point
+  location: {lat: 55.82257, lon: 37.6396}
+  placed_in: Russia > Moscow
+  stood: {from: "1964", source: "https://en.wikipedia.org/wiki/Monument_to_the_Conquerors_of_Space", note: "the base of the monument, planned to hold it"}
+  construction:
+    - {until: "1981", source: "https://en.wikipedia.org/wiki/Monument_to_the_Conquerors_of_Space", note: "the rooms under the monument made ready; the page gives no start"}
+    - {from: "2006", until: "2009", source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)", note: "made larger, to 8,000 square metres, with a new hall at the way in"}
+  maker:
+    - {value: Oleg Lomako, role: artist, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)", note: "the inside and the first show"}
+    - {value: Salavat Shcherbakov, role: artist, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)", note: "led the group that made the inside and the show of 2009"}
+    - {value: M. O. Silantyev, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)", note: "the rebuilding of 2006-2009, with those below"}
+    - {value: A. V. Kuzmin, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)"}
+    - {value: A. V. Bokov, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)"}
+    - {value: I. N. Voskresensky, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)"}
+    - {value: T. B. Zhezmer, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)"}
+    - {value: Z. Sh. Tsikolia, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)"}
+    - {value: A. N. Kolchin, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)", note: "one of the architects of the monument"}
+    - {value: E. V. Kostina, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)"}
+    - {value: S. N. Desyatnichenko, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)"}
+    - {value: O. V. Maslennikov, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)"}
+  use: {value: museum of space flight, from: "1981-04-10", source: "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)", note: "two days before the 20 years of Gagarin's flight"}
+  closure: {until: "2009-04-12", source: "https://en.wikipedia.org/wiki/Memorial_Museum_of_Cosmonautics", note: "opened again after three years of rebuilding; no page read has the day it shut"}
+  access: {value: open, source: "https://kosmo-museum.ru/news/grafik-raboty-na-dekabr", note: "in December 2026 daily 10:00-19:00, Thursday and Saturday to 21:00, shut on Monday 28 December. In autumn it was shut every Monday, by travelbelka.ru; its hours change with the season. An adult 500 roubles, the planetarium in it 300 more; no other price for foreigners is given (August 2026)"}
+  visible: something
+  address: "Prospekt Mira 111"
+  website: "https://kosmo-museum.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Memorial_Museum_of_Cosmonautics"
+  picture: "Монумент Покорителям космоса. Вход в Музей космонавтики со стороны ВДНХ. (14746777384).jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Memorial_Museum_of_Cosmonautics"
+  - "https://ru.wikipedia.org/wiki/Музей_космонавтики_(Москва)"
+  - "https://en.wikipedia.org/wiki/Monument_to_the_Conquerors_of_Space"
+  - "https://kosmo-museum.ru/"
+  - "https://kosmo-museum.ru/news/grafik-raboty-na-dekabr"
+  - "https://travelbelka.ru/ekskursii/mesta/muzey-kosmonavtiki/"
+unmodelled: []
+notes: |
+  The museum of Soviet and Russian space flight, below the ground under the rocket monument, with its own door and ticket. Here
+  are the dogs Belka and Strelka, stuffed, and the capsule they came back in in August 1960, the descent module of Soyuz 37, a
+  spare of the first Sputnik, a space suit like Gagarin's, and a full-size block of the station Mir to walk through.
+  Sergei Korolyov, who built the rockets, had the thought of a museum in the base of the monument.
+  Five of its halls were shut from 31 August to 11 September 2026 to be made over.
+  The house Korolyov lived in from 1959 to 1966, on 1st Ostankinskaya ulitsa, is a branch of it with hours of its own.
+  The Russian article names three engineers of the works of 2006-2009 too: L. F. Kashleva, T. B. Ulyanova and T. Sh. Guniya.

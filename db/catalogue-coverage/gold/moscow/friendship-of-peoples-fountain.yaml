@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: friendship-of-peoples-fountain
+ids: {wikidata: Q4168757}
+statements:
+  name: Friendship of Peoples Fountain
+  alias: [Фонтан «Дружба народов», Friendship of Nations Fountain, Golden Sheaf, Золотой сноп]
+  shape: point
+  location: {lat: 55.8298, lon: 37.63173}
+  placed_in: Russia > Moscow
+  within: {value: vdnkh, source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)", note: "on the Central Alley, beside the Main pavilion"}
+  stood: {from: "1954", source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)"}
+  construction: {from: "1951", until: "1954", source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)"}
+  maker:
+    - {value: Konstantin Topuridze, role: architect, source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)"}
+    - {value: Grigory Konstantinovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)"}
+    - {value: Vladimir Klyavin, role: designer, source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)", note: "the structure and the water works"}
+    - {value: Zinaida Bazhenova, role: artist, source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)", note: "the figures"}
+    - {value: Alexei Teneta, role: artist, source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)", note: "the figures"}
+    - {value: Iosif Chaikov, role: artist, source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)", note: "the figures"}
+    - {value: Zoya Ryleyeva, role: artist, source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)", note: "the figures"}
+    - {value: L. A. Bazhanova, role: artist, source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)", note: "the figures, by the table of the article"}
+    - {value: B. P. Barkov, role: artist, source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)", note: "the figures, by the table of the article"}
+    - {value: V. P. Gavrilov, role: artist, source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)", note: "the sheaf"}
+  closure: {from: "2018-10", until: "2019-04-30", source: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)", note: "for its first full restoration: the 16 figures mended in a workshop, lost parts made again"}
+  season_rule: {value: "The water plays every day from about the end of April to the end of September or the beginning of October, by the weather", source: "https://www.mos.ru/news/item/138038073/", note: "the page bears no date in the text read; no page of 2026 on the season was found"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/vdnh/", note: "free, day and night, on the grounds of VDNKh, which have no ticket. In winter the water is off and the rink begins at the square of the fountain (December 2026)"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)"
+  picture: "Фонтан Дружбы народов в Москве.jpg"
+kinds:
+  public-art: {type: fountain}
+sources:
+  - "https://ru.wikipedia.org/wiki/Дружба_народов_(фонтан)"
+  - "https://www.mos.ru/news/item/138038073/"
+  - "https://travelbelka.ru/ekskursii/mesta/vdnh/"
+  - "https://vdnh.ru/katok/"
+unmodelled: []
+notes: |
+  Sixteen gilded women in the dress of the sixteen Soviet republics of the day stand round a sheaf of wheat, hemp and sunflowers 7.4 m high.
+  The sixteenth is the Karelo-Finnish republic, which was made a part of Russia in 1956.
+  They stand in the order of the coat of arms of the USSR, with Moldavia and Kirghizia changed about, nobody knows why.
+  It was planned as the Main Fountain, called the Golden Sheaf while it was built, and named Friendship of Peoples just before the opening.
+  An art historian of the day, Vladimir Tolstoy, called it a merchant's cheap finery.
+  It has no English article.

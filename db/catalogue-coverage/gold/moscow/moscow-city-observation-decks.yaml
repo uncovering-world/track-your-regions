@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-city-observation-decks
+statements:
+  name: Observation decks of Moscow City
+  alias: [PANORAMA360, Panorama 360, Vyshe tolko lyubov, Смотровые площадки Москва-Сити, Выше только любовь]
+  shape: none
+  placed_in: {value: Russia > Moscow, source: judgement, note: "the towers'"}
+  held_at: {value: moscow-international-business-center, source: "https://travelbelka.ru/ekskursii/mesta/smotrovaya-moskva-siti/"}
+  season_rule: {value: "PANORAMA360 daily from 10:00 or 11:00 to 21:00 or 22:00, all year; the open deck on OKO Monday to Friday 12:00-23:30, weekends and holidays 10:00-23:30", source: "https://travelbelka.ru/ekskursii/mesta/smotrovaya-moskva-siti/", note: "the page gives two sets of hours for PANORAMA360"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/smotrovaya-moskva-siti/", note: "with a ticket: PANORAMA360 2,900 roubles at the desk, 2,000 online, 1,000 for the first session of the day; OKO 1,800. A foreigner's price is not told apart. The open deck on OKO is shut until the end of December 2026 for technical reasons (page checked on 22 December 2026)"}
+  picture: "Башня Федерация - вид на Москва-Сити.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://travelbelka.ru/ekskursii/mesta/smotrovaya-moskva-siti/"
+  - "https://en.wikipedia.org/wiki/Federation_Tower"
+  - "https://ru.wikipedia.org/wiki/Федерация_(комплекс)"
+unmodelled:
+  - fact: "The open deck on the OKO tower of Moscow City is shut until the end of December 2026 for technical reasons, while PANORAMA360 in the Federation tower is open"
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+  - fact: "PANORAMA360, the deck in the Federation tower of Moscow City, has taken visitors since 2018"
+    class: first-date
+    missing: "a start of an activity, which states no stood"
+notes: |
+  Two decks in two towers, each with its own door and ticket. PANORAMA360 fills the 89th floor of the eastern tower of Federation, 327 m up,
+  behind glass all round, with ice cream and chocolate made on the floor. The other, "Vyshe tolko lyubov" ("only love is higher"), is the
+  open roof of OKO, 354 m up; one looks through a high net there.
+  Neither has an hour to leave by: a ticket for the end of the day shows the city by daylight and by night.
+  The page warns of people at the metro who sell a cheaper way up, once to an ordinary flat.
+  No page of 2026 that could be read tells of a deck in the Imperia Tower.

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: main-botanical-garden
+ids: {wikidata: Q894653}
+statements:
+  name: Main Botanical Garden
+  alias: [Tsitsin Main Botanical Garden, Главный ботанический сад имени Н. В. Цицина РАН, Moscow Botanical Garden of Academy of Sciences, ГБС РАН]
+  shape: area
+  location: {lat: 55.83917, lon: 37.60083}
+  placed_in: Russia > Moscow
+  founded: {from: "1945-04-14", source: "https://gbsad.ru/istoriya-gbs", note: "the Academy of Sciences resolved to build it"}
+  stood: true
+  construction:
+    - {from: "1950", until: "1970", source: "https://gbsad.ru/istoriya-gbs", note: "all the main displays, to the general plan of 1948-1950; the ground was handed over bit by bit from 1945 to 1969"}
+    - {from: "1983", until: "1987", source: "https://travelbelka.ru/ekskursii/mesta/glavnyy-botanicheskiy-sad/", note: "the Japanese Garden, opened in July 1987 by the garden's own page"}
+    - {from: "1992", until: "2016", source: "https://ru.wikipedia.org/wiki/Главный_ботанический_сад_имени_Н._В._Цицина_РАН", note: "the New Greenhouse, begun, stopped, and taken up again in 2002"}
+  maker:
+    - {value: I. M. Petrov, role: architect, source: "https://gbsad.ru/istoriya-gbs", note: "the first plans, of 1940 and 1945, and the general plan of 1948-1950, made under Nikolai Tsitsin and Alexey Shchusev"}
+    - {value: L. E. Rosenberg, role: architect, source: "https://gbsad.ru/istoriya-gbs", note: "the ground by the main way in and the laboratory house, and the arboretum"}
+    - {value: Ken Nakajima, role: designer, source: "https://ru.wikipedia.org/wiki/Главный_ботанический_сад_имени_Н._В._Цицина_РАН", note: "the Japanese Garden"}
+  use: {value: botanical garden, from: "1945-04-14", source: "https://ru.wikipedia.org/wiki/Главный_ботанический_сад_имени_Н._В._Цицина_РАН", note: "of the Academy of Sciences; named after Nikolai Tsitsin, its first director"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/glavnyy-botanicheskiy-sad/", note: "the grounds are free, daily 8:00-22:00 (August 2026). The Stock Greenhouse works all year but on Monday: 10:00-17:00 from 16 October to 14 February, up to 19:00 in summer, 400 roubles, 500 at weekends. In 2026 the Japanese Garden was open from 1 May to 18 October, 450 roubles, 550 at weekends, and the rose garden from 18 June to 25 October. No other price for foreigners is given"}
+  visible: something
+  address: "Botanicheskaya ulitsa 4"
+  website: "https://gbsad.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Botanical_Garden_of_Academy_of_Sciences"
+  picture: "Botanical Garden, Moscow.jpg"
+  outline: {osm: relation/1250623}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Botanical_Garden_of_Academy_of_Sciences"
+  - "https://ru.wikipedia.org/wiki/Главный_ботанический_сад_имени_Н._В._Цицина_РАН"
+  - "https://gbsad.ru/"
+  - "https://gbsad.ru/istoriya-gbs"
+  - "https://gbsad.ru/fondovaya-oranzhereya-bilety-i-abonementy"
+  - "https://travelbelka.ru/ekskursii/mesta/glavnyy-botanicheskiy-sad/"
+unmodelled:
+  - fact: "At the Main Botanical Garden of Moscow the New Greenhouse, the big building of glass finished in 2016, lets no visitors in as of August 2026."
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+notes: |
+  A garden of the Academy of Sciences beside VDNKh, 361 hectares when it was laid out and 331 in the papers of 1998, with pieces
+  of old oak wood. The Russian article calls it the largest botanical garden in Europe; the English one says that the garden
+  claims it.
+  Wild plants stand by the part of the old Soviet Union they come from, trees by their kin. In winter the Stock Greenhouse, with
+  its orchids, is the one warm thing to see; its first plants came from Sanssouci in Potsdam in 1947.
+  The woods belonged to the princes Cherkassky, first told of in 1584, and from 1743 to the Sheremetevs of Ostankino.
+  Since 2014 no fence parts it from VDNKh and the park of Ostankino, and one no longer pays at the gate.
+  No page read says when it first let visitors in.

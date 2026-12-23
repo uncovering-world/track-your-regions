@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: serebryany-bor
+ids: {wikidata: Q3896098}
+statements:
+  name: Serebryany Bor
+  alias: [Серебряный Бор, Silver Pinewood, Хорошёвский лесопарк]
+  shape: area
+  location: {lat: 55.7805, lon: 37.4162}
+  placed_in: Russia > Moscow
+  founded: {from: "1991-10-17", source: "https://en.wikipedia.org/wiki/Serebryany_Bor_(park)", note: "the city's decree that made it a nature monument"}
+  construction:
+    - {until: "1937", source: "https://ru.wikipedia.org/wiki/Серебряный_Бор", note: "the ship canal of Khoroshyovo, which cut the wood off as an island, and the bridge to it"}
+    - {until: "2017", source: "https://ru.wikipedia.org/wiki/Серебряный_Бор", note: "the places to rest and the way in made over"}
+  maker:
+    - {value: V. A. Petrov, role: architect, source: "https://ru.wikipedia.org/wiki/Серебряный_Бор", note: "the canal"}
+    - {value: I. S. Fridlyand, role: architect, source: "https://ru.wikipedia.org/wiki/Серебряный_Бор", note: "the Khoroshyovo bridge; the English article spells him Fridlender"}
+    - {value: A. A. Belogolovy, role: designer, source: "https://ru.wikipedia.org/wiki/Серебряный_Бор", note: "engineer of the bridge"}
+  use:
+    - {value: estate of the tsars and their circle, from: "15XX", until: "1917", source: "https://ru.wikipedia.org/wiki/Серебряный_Бор", note: "in the 19th century artillery stood in it"}
+    - {value: summer houses, from: "190X~", source: "https://ru.wikipedia.org/wiki/Серебряный_Бор", note: "the settlement that gave the wood its name; walled houses of the rich and of ministries take up nearly half of the island today"}
+    - {value: public forest park with beaches, from: "1945~", source: "https://ru.wikipedia.org/wiki/Серебряный_Бор", note: "loved by Muscovites for rest since the war, by the Russian article"}
+    - {value: protected nature monument, from: "1991-10-17", source: "https://ru.wikipedia.org/wiki/Серебряный_Бор", note: "of regional rank"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/serebryanyy-bor/", note: "free, day and night, all year (September 2026). One bathes from June to August, and the beaches with showers and hire work until 21:00. In lasting frost there is a rink of natural ice on Beach No. 2 and ski tracks of 1 and 5 km. No other price for foreigners is given. Cars may not drive in without a pass"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Serebryany_Bor_(park)"
+  picture: "DSF4301.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Serebryany_Bor_(park)"
+  - "https://ru.wikipedia.org/wiki/Серебряный_Бор"
+  - "https://travelbelka.ru/ekskursii/mesta/serebryanyy-bor/"
+  - "https://www.mos.ru/mayor/themes/16290050/"
+unmodelled: []
+notes: |
+  A pine wood on an island in the Moskva, 328.6 hectares, with three beaches kept by the city and a long inlet called the Bottomless Lake.
+  One of the beaches is for nudists, the largest of its sort in Moscow by both articles.
+  The city's list of rinks for the winter of 2026-2027 has one here, to be flooded once the days stay at five degrees of frost.
+  Cages with rare animals and birds stand along a nature trail.
+  Building is officially forbidden, and by the Russian article it goes on.

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: muzeon-park-of-arts
+ids: {wikidata: Q2897273}
+statements:
+  name: Muzeon Park of Arts
+  alias: [Muzeon, Музеон, Парк искусств «Музеон», Fallen Monument Park, Park of the Fallen Heroes]
+  shape: area
+  location: {lat: 55.73555, lon: 37.60792}
+  placed_in: Russia > Moscow
+  within: {value: gorky-park, source: "https://parkgorkogo.ru/areas/muzeon/", note: "a part of it since 2015, across the road Krymsky Val"}
+  stood: {from: "1992-01-24", source: "https://ru.wikipedia.org/wiki/Музеон_(парк)", note: "the mayor's decree on a museum of sculpture under the open sky; the first statues had been dumped on the grass since August 1991, the year the park's own page counts from"}
+  construction:
+    - {from: "198X", until: "198X", source: "https://ru.wikipedia.org/wiki/Музеон_(парк)", note: "trees were planted round the Central House of Artists"}
+    - {from: "2012", until: "2015", source: "https://parkgorkogo.ru/areas/muzeon/", note: "the park made over; the Krymskaya Embankment lost its road in 2013, by the English article, and became a walk with fountains; the School pavilion for lectures is of 2012, by the Russian one"}
+  maker:
+    - {value: Yevgeny Asse, role: architect, source: "https://ru.wikipedia.org/wiki/Музеон_(парк)", note: "the plan of the new park"}
+    - {value: Wowhaus, role: architect, source: "https://en.wikipedia.org/wiki/Muzeon_Park_of_Arts", note: "Dmitry Likin and Oleg Shapiro, the Krymskaya Embankment"}
+    - {value: Igor Chirkin, role: architect, source: "https://ru.wikipedia.org/wiki/Музеон_(парк)", note: "the Infobox, where one asks what is on and buys tours, and the School pavilion"}
+    - {value: Alexey Podkidyshev, role: architect, source: "https://en.wikipedia.org/wiki/Muzeon_Park_of_Arts", note: "the School pavilion, with Chirkin"}
+  use: {value: open-air museum of sculpture and public park, from: "1992-01-24", source: "https://ru.wikipedia.org/wiki/Музеон_(парк)"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/muzeon/", note: "free, day and night, every day of the year (checked in 2026); the flat fountains run in the warm months. No other price for foreigners is given"}
+  visible: something
+  address: "ulitsa Krymsky Val 9"
+  website: "https://parkgorkogo.ru/areas/muzeon/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Muzeon_Park_of_Arts"
+  picture: "Muzeon Park 03.JPG"
+  outline: {osm: relation/3224482}
+kinds:
+  parks-and-gardens: {type: park}
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/Muzeon_Park_of_Arts"
+  - "https://ru.wikipedia.org/wiki/Музеон_(парк)"
+  - "https://parkgorkogo.ru/areas/muzeon/"
+  - "https://travelbelka.ru/ekskursii/mesta/muzeon/"
+unmodelled: []
+notes: |
+  Where the Soviet statues went when they came down: Lenin, Sverdlov, Kalinin, and the Dzerzhinsky of 1958, by the sculptor
+  Yevgeny Vuchetich and the architect Grigory Zakharov, that stood on Lubyanka Square until 22 August 1991. Around them stand works of later sculptors in stone, bronze and wood.
+  A Stalin of pink granite with a broken nose, by Sergei Merkurov, was set up here in 1991. In 1998 Yevgeny Chubarov put beside
+  it a wall of stone heads behind a grille for the victims of the terror. By the Russian article that wall was taken down in
+  2025; the English one still tells of it.
+  The number of works differs from page to page: 541 by the park's own, over 1,000 by the English article.
+  The New Tretyakov Gallery stands in the middle of the park and has a ticket of its own.

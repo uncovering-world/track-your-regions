@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: losiny-ostrov
+ids: {wikidata: Q1785861}
+statements:
+  name: Losiny Ostrov National Park
+  alias: [Лосиный Остров, Национальный парк «Лосиный остров», Elk Island]
+  shape: area
+  location: {lat: 55.86361, lon: 37.7775}
+  placed_in: [Russia > Moscow, Russia > Moscow Oblast]
+  founded: {from: "1983-08-24", source: "https://ru.wikipedia.org/wiki/Лосиный_Остров", note: "the decree on the national park; a nature park since 1979"}
+  construction:
+    - {until: "2002", source: "https://ru.wikipedia.org/wiki/Лосиный_Остров", note: "the Elk Biological Station; it opened again in December 2015 after a rebuilding"}
+    - {until: "2014", source: "https://ru.wikipedia.org/wiki/Лосиный_Остров", note: "the arboretum by the Alexeyevskaya grove"}
+  use:
+    - {value: royal hunting ground, until: "1799", source: "https://ru.wikipedia.org/wiki/Лосиный_Остров", note: "since old times; Ivan IV hunted bears here in 1564"}
+    - {value: state forest, from: "1799", until: "1979", source: "https://ru.wikipedia.org/wiki/Лосиный_Остров", note: "the English article has the forest department take it in 1798, the park's own page in 1804"}
+    - {value: protected nature park, from: "1979", until: "1983-08-24", source: "https://ru.wikipedia.org/wiki/Лосиный_Остров"}
+    - {value: national park, from: "1983-08-24", source: "https://ru.wikipedia.org/wiki/Лосиный_Остров"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/losinyy-ostrov/", note: "walking in the woods is free, all year. The elks are seen only with a guide at the Elk Biological Station, from Tuesday to Sunday, desk 9:30-16:30, 17:30 at weekends: 200 roubles to come in and 900 for the tour, a child 700 (August 2026). No other price for foreigners is given. The strict reserve and the specially protected ground are shut to walkers"}
+  visible: something
+  website: "https://losinyiostrov.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Losiny_Ostrov_National_Park"
+  picture: "Losiny Ostrov 2009-09-22.jpg"
+  outline: {osm: relation/1380523}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Losiny_Ostrov_National_Park"
+  - "https://ru.wikipedia.org/wiki/Лосиный_Остров"
+  - "https://losinyiostrov.ru/"
+  - "https://losinyiostrov.ru/about/istoriya-parka/"
+  - "https://travelbelka.ru/ekskursii/mesta/losinyy-ostrov/"
+unmodelled: []
+notes: |
+  A forest of 116 square kilometres, 129 by the table of the Russian article, that begins inside Moscow and runs far out over the ring road, 27 per cent of it in the
+  city. The English article calls it the largest city park in Europe and the second oldest national park of Russia; the Russian
+  one says that it was made together with that of Sochi. Elks, spotted deer and wild boars live in it, and the rivers Yauza and
+  Pekhorka rise here.
+  "Island" is an old word for a wood among fields; the park's page has the name from the 15th century.
+  In 1842-1844 its trees were counted and mapped, the first such work in Russia by the park's page. The springs of the Yauza at
+  Mytishchi fed Moscow's first water main from 1804.
+  Much of the forest was cut in the Second World War. The Moscow part has been run by the city since 2023, the other by the
+  ministry of nature. Roads through it are fought over: the Russian article tells of one laid in early 2023, of trees cut
+  that March for air defence rockets, and of a road to Korolyov on the north edge, open since December 2025.
+  The station Belokamennaya of the Moscow Central Circle, of September 2016, lies inside the park.

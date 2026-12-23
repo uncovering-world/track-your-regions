@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: worker-and-kolkhoz-woman
+ids: {wikidata: Q627114}
+statements:
+  name: Worker and Kolkhoz Woman
+  alias: [Рабочий и колхозница, Rabochiy i Kolkhoznitsa, Worker and Collective Farm Woman]
+  shape: point
+  location: {lat: 55.82822, lon: 37.64572}
+  placed_in: Russia > Moscow
+  stood:
+    - {from: "1939-08~", until: "2003", reason: removed, source: "https://ru.wikipedia.org/wiki/Рабочий_и_колхозница", note: "in Moscow, on a pedestal 10 m high which Mukhina called a stump; taken apart to be restored"}
+    - {from: "2009-11-28", source: "https://ru.wikipedia.org/wiki/Рабочий_и_колхозница", note: "set on a pavilion like that of 1937; unveiled on 4 December"}
+  construction:
+    - {from: "1936", until: "1937", source: "https://ru.wikipedia.org/wiki/Рабочий_и_колхозница", note: "made in Moscow in three and a half months, then sent to Paris in 65 parts"}
+    - {from: "1939-01", until: "1939-08", source: "https://ru.wikipedia.org/wiki/Рабочий_и_колхозница", note: "put together again with thicker sheets of steel, after it had been cut into 44 parts in Paris and nearly all of them were damaged"}
+    - {until: "2009", source: "https://ru.wikipedia.org/wiki/Рабочий_и_колхозница", note: "the pavilion under it, in the main after the one Iofan drew for Paris"}
+  maker:
+    - {value: Vera Mukhina, role: artist, source: "https://en.wikipedia.org/wiki/Worker_and_Kolkhoz_Woman", note: "the sculptor"}
+    - {value: Boris Iofan, role: architect, source: "https://en.wikipedia.org/wiki/Worker_and_Kolkhoz_Woman", note: "the idea of the two figures and the pavilion they stood on"}
+    - {value: Pyotr Lvov, role: builder, source: "https://en.wikipedia.org/wiki/Worker_and_Kolkhoz_Woman", note: "chose stainless steel and joined the sheets by spot welding"}
+    - {value: B. A. Dzerzhkovich, role: designer, source: "https://ru.wikipedia.org/wiki/Рабочий_и_колхозница", note: "the truss that holds the scarf, with A. A. Prikhozhan"}
+    - {value: A. A. Prikhozhan, role: designer, source: "https://ru.wikipedia.org/wiki/Рабочий_и_колхозница", note: "the truss that holds the scarf"}
+  use: {value: exhibition and lecture hall, from: "2010-09-04", source: "https://ru.wikipedia.org/wiki/Рабочий_и_колхозница", note: "in the pavilion under the figures. A show on the monument was there at first and has been taken away"}
+  access: {value: open, source: "https://vdnh.ru/expo-dream/", note: "the figures are seen from the street at all hours. The pavilion: Tuesday to Sunday 11:00-22:00, weekends too, the last way in 21:15, Monday shut, 31 December and 1 January shut; 300 roubles, free on the third Sunday of the month, no other price for foreigners given; the show there runs until 18 April 2027. It opened again on 15 November 2026 after five months of works, by mos.ru"}
+  visible: something
+  address: "Prospekt Mira 123B"
+  website: "https://vdnh.ru/places/pavilon-rabochiy-i-kolkhoznitsa/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Worker_and_Kolkhoz_Woman"
+  picture: "Moscow. Worker and Kolkhoz Woman P4111488 2600.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/Worker_and_Kolkhoz_Woman"
+  - "https://ru.wikipedia.org/wiki/Рабочий_и_колхозница"
+  - "https://vdnh.ru/places/pavilon-rabochiy-i-kolkhoznitsa/"
+  - "https://vdnh.ru/expo-dream/"
+  - "https://www.mos.ru/news/item/177917073/"
+unmodelled: []
+notes: |
+  Two figures of stainless steel, 24.5 m high, striding forward with a hammer and a sickle held up. They were made to face the
+  German pavilion across the way in Paris, on the roof of the Soviet one, at the fair that opened on 25 May 1937. With the pavilion under them they now stand some 60 m high.
+  Iofan had the group of the Tyrant-slayers in mind and the Winged Victory of Samothrace.
+  Mukhina wanted it on the Lenin Hills or by Krymsky Val and wrote to the government for it in vain.
+  They were restored in 2003-2009 under the sculptor Vadim Tserkovnikov: taken into 40 parts, of which one in ten had to be made anew,
+  and set on a stronger frame.
+  Several men of the team that put up the pavilion in Paris, and its commissioner Ivan Mezhlauk, were later shot as enemies of
+  the state.
+  The film studio Mosfilm has had the two figures as its sign since 1948, by the Russian article.
+  The exhibition VDNKh runs the pavilion and lists it among its places, but it stands outside the gates, on Prospekt Mira.

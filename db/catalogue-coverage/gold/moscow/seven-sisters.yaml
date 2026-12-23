@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seven-sisters
+ids: {wikidata: Q521935}
+statements:
+  name: Seven Sisters
+  alias: [Stalin skyscrapers, Сталинские высотки]
+  shape: none
+  placed_in: Russia > Moscow
+  stood: {from: "1952", source: "https://ru.wikipedia.org/wiki/Сталинские_высотки", note: "the first of them finished, on Kotelnicheskaya embankment and at the Red Gates"}
+  construction: {from: "1947-09-07", until: "1957", source: "https://ru.wikipedia.org/wiki/Сталинские_высотки", note: "the stones of all were laid on one day, for the city's 800 years; the last to be finished was the Hotel Ukraina"}
+  maker:
+    - {value: Lev Rudnev, role: architect, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)", note: "Moscow State University, with others named in its file"}
+    - {value: Vladimir Gelfreikh, role: architect, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)", note: "the Ministry of Foreign Affairs, with Mikhail Minkus"}
+    - {value: Leonid Polyakov, role: architect, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)", note: "the Hotel Leningradskaya, with Alexander Boretsky"}
+    - {value: Arkady Mordvinov, role: architect, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)", note: "the Hotel Ukraina"}
+    - {value: Vyacheslav Oltarzhevsky, role: architect, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)", note: "the Hotel Ukraina"}
+    - {value: Dmitry Chechulin, role: architect, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)", note: "the flats on Kotelnicheskaya embankment"}
+    - {value: Andrei Rostkovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Сталинские_высотки", note: "the flats on Kotelnicheskaya embankment"}
+    - {value: Mikhail Posokhin, role: architect, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)", note: "the flats on Kudrinskaya square"}
+    - {value: Ashot Mndoyants, role: architect, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)", note: "the flats on Kudrinskaya square"}
+    - {value: Alexey Dushkin, role: architect, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)", note: "the building at the Red Gates"}
+    - {value: Boris Mezentsev, role: architect, source: "https://ru.wikipedia.org/wiki/Сталинские_высотки", note: "the building at the Red Gates"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"
+  picture: "Seven sisters in Moscow.jpg"
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+sources:
+  - "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"
+  - "https://ru.wikipedia.org/wiki/Сталинские_высотки"
+unmodelled: []
+notes: |
+  Seven high buildings with spires, scattered over the city and ordered by a decree of Stalin's government of 13 January 1947: the
+  university on the Sparrow Hills, the Foreign Ministry on Smolenskaya-Sennaya square, the hotels Ukraina and Leningradskaya, the blocks
+  of flats on Kotelnicheskaya embankment and Kudrinskaya square, and the block of flats and offices at the Red Gates.
+  The university, the ministry and the Leningradskaya have files of their own.
+  An eighth was begun in Zaryadye and stopped after Stalin's death; the Rossiya hotel and then Zaryadye Park took its ground.
+  Prisoners and German prisoners of war worked on them, while the papers of the time spoke of enthusiasts, by the Russian article.
+  They are of the city, not of one spot, so no point is given; Wikidata's is the university's. Each has its own door: the Ukraina and the
+  Leningradskaya are hotels.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kiyevskaya-station
+ids: {wikidata: Q205385}
+statements:
+  name: Kiyevskaya station
+  alias: [Киевская (Кольцевая линия), Kievskaya]
+  shape: point
+  location: {lat: 55.74358, lon: 37.56649}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-metro, role: component, source: "https://en.wikipedia.org/wiki/Kiyevskaya_(Koltsevaya_line)", note: "on the Ring line"}
+  stood: {from: "1954-03-14", source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)"}
+  construction:
+    - {until: "1953", source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)", note: "the south entrance, in the house of the railway terminal, made for the station of the Arbatsko-Pokrovskaya line and shared with it"}
+    - {until: "1954", source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)", note: "the hall"}
+    - {until: "1972", source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)", note: "the second way out, shared with the Filyovskaya line"}
+    - {until: "2006", source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)", note: "one stair to that way out, by French architects in the manner of the Paris metro"}
+  maker:
+    - {value: E. I. Katonin, role: architect, source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)"}
+    - {value: V. K. Skugarev, role: architect, source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)"}
+    - {value: G. E. Golubev, role: architect, source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)"}
+    - {value: A. V. Myzin, role: artist, source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)", note: "the mosaics of the pylons"}
+    - {value: G. I. Opryshko, role: artist, source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)", note: "the mosaics of the pylons and the frieze of the south entrance"}
+    - {value: A. T. Ivanov, role: artist, source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)", note: "the mosaics of the pylons"}
+    - {value: I. G. Taranov, role: architect, source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)", note: "the south entrance"}
+    - {value: G. S. Tosunov, role: architect, source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)", note: "the south entrance"}
+  use: {value: metro station, from: "1954-03-14", source: "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)"}
+  access: {value: open, source: "https://msk1.ru/text/transport/2026/01/01/76149552/", note: "for the price of a ride: 75 to 90 roubles in 2026. The metro runs every day from about 5:30 to 1:00"}
+  visible: something
+  address: "ploshchad Kiyevskogo Vokzala"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kiyevskaya_(Koltsevaya_line)"
+  picture: "MoscowMetro KievskayaKoltsevaya HG4b.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kiyevskaya_(Koltsevaya_line)"
+  - "https://ru.wikipedia.org/wiki/Киевская_(станция_метро,_Кольцевая_линия)"
+  - "https://en.wikipedia.org/wiki/Moscow_Metro"
+  - "https://msk1.ru/text/transport/2026/01/01/76149552/"
+unmodelled: []
+notes: |
+  The station of the Ring line by the Kiyevsky railway terminal, 53 m deep. Its theme is Ukraine and its friendship with Russia: mosaics
+  of the history of the two on its 18 pylons, in frames of gold-coloured trim. An open competition held in
+  Ukraine chose the design, by the English article.
+  After the party's 22nd congress every picture of Stalin was taken away but one, in the mosaic of the reunion of the Ukrainian people.
+  The entrance in the manner of Hector Guimard was a gift of the Paris transport board in 2006, for a work by Ivan Lubennikov at the
+  station Madeleine.
+  Two more stations bear this name, on the Arbatsko-Pokrovskaya line, of 1953, and on the Filyovskaya line; each is a station of its own.

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: komsomolskaya-station
+ids: {wikidata: Q1200275}
+statements:
+  name: Komsomolskaya station
+  alias: [Комсомольская (Кольцевая линия)]
+  shape: point
+  location: {lat: 55.77649, lon: 37.65617}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-metro, role: component, source: "https://en.wikipedia.org/wiki/Komsomolskaya_(Koltsevaya_line)", note: "on the Ring line"}
+  stood: {from: "1952-01-30", source: "https://ru.wikipedia.org/wiki/Комсомольская_(станция_метро,_Кольцевая_линия)"}
+  construction: {until: "1952", source: "https://ru.wikipedia.org/wiki/Комсомольская_(станция_метро,_Кольцевая_линия)"}
+  maker:
+    - {value: Alexey Shchusev, role: architect, source: "https://en.wikipedia.org/wiki/Komsomolskaya_(Koltsevaya_line)", note: "the hall and the entrance; he died in 1949, before it was finished"}
+    - {value: Viktor Kokorin, role: architect, source: "https://en.wikipedia.org/wiki/Komsomolskaya_(Koltsevaya_line)", note: "finished it after Shchusev's death"}
+    - {value: A. Yu. Zabolotnaya, role: architect, source: "https://en.wikipedia.org/wiki/Komsomolskaya_(Koltsevaya_line)", note: "finished it after Shchusev's death"}
+    - {value: Viktor Varvanin, role: architect, source: "https://ru.wikipedia.org/wiki/Комсомольская_(станция_метро,_Кольцевая_линия)", note: "the entrance hall, with Shchusev; the English article spells him Varvarin"}
+    - {value: O. A. Velikoretsky, role: architect, source: "https://ru.wikipedia.org/wiki/Комсомольская_(станция_метро,_Кольцевая_линия)", note: "took part in the hall"}
+    - {value: A. F. Fokina, role: architect, source: "https://ru.wikipedia.org/wiki/Комсомольская_(станция_метро,_Кольцевая_линия)", note: "took part in the hall"}
+    - {value: Pavel Korin, role: artist, source: "https://en.wikipedia.org/wiki/Komsomolskaya_(Koltsevaya_line)", note: "the mosaics of the ceiling"}
+    - {value: G. I. Motovilov, role: artist, source: "https://ru.wikipedia.org/wiki/Комсомольская_(станция_метро,_Кольцевая_линия)", note: "the reliefs of the entrance hall"}
+    - {value: S. V. Kazakov, role: artist, source: "https://ru.wikipedia.org/wiki/Комсомольская_(станция_метро,_Кольцевая_линия)", note: "stucco of the ceiling, later replaced by mosaics"}
+    - {value: A. M. Sergeyev, role: artist, source: "https://ru.wikipedia.org/wiki/Комсомольская_(станция_метро,_Кольцевая_линия)", note: "stucco of the ceiling, later replaced by mosaics"}
+  use: {value: metro station, from: "1952-01-30", source: "https://ru.wikipedia.org/wiki/Комсомольская_(станция_метро,_Кольцевая_линия)"}
+  access: {value: open, source: "https://ru.wikipedia.org/wiki/Комсомольская_(станция_метро,_Кольцевая_линия)", note: "every day, from 5:20 by the way in at the Kazansky terminal and from 5:30 by the one at the Yaroslavsky and Leningradsky, to 1:00, for the price of a ride: 75 to 90 roubles in 2026. The doors of the pavilion on the square have been shut since November 2007, and one enters by the underpass"}
+  visible: something
+  address: "Komsomolskaya ploshchad"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Komsomolskaya_(Koltsevaya_line)"
+  picture: "MosMetro KomsomolskayaKL img2 asv2018-01.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Komsomolskaya_(Koltsevaya_line)"
+  - "https://ru.wikipedia.org/wiki/Комсомольская_(станция_метро,_Кольцевая_линия)"
+  - "https://msk1.ru/text/transport/2026/08/22/76602553/"
+  - "https://msk1.ru/text/transport/2025/07/24/75762794/"
+  - "https://msk1.ru/text/transport/2026/01/01/76149552/"
+unmodelled: []
+notes: |
+  The station of the Ring line under the square of three railway terminals, 37 m down: a hall 190 m long and 9 m high under a yellow baroque
+  vault, on 68 columns. Eight mosaics of smalt and gold on the ceiling follow Stalin's speech of 7 November 1941 on the great
+  commanders of the past, from Alexander Nevsky to the taking of Berlin. In 1963, after the fall of Stalin's cult, Korin redid the two
+  that showed him.
+  It won a Grand Prix at the fair of Brussels in 1958, by the English article.
+  Early on 22 August 2026 a piece of the ceiling's finish fell on the platform; the metro fenced the spot and the trains ran on. By
+  the Russian article at least one person was hurt.
+  The other Komsomolskaya, opened in 1935 on the Sokolnicheskaya line, is a station of its own with a passage to this one. It is the
+  one the city's list of August 2026 puts under protection by name.

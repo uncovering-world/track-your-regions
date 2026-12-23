@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-state-university-main-building
+ids: {wikidata: Q2387534}
+statements:
+  name: Moscow State University main building
+  alias: [MGU, Главное здание МГУ]
+  shape: point
+  location: {lat: 55.70306, lon: 37.53056}
+  placed_in: Russia > Moscow
+  part_of: {value: seven-sisters, role: member, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"}
+  stood: {from: "1953-09-01", source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ"}
+  construction: {from: "1948-12", until: "1953", source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ", note: "the earthworks began in December 1948 and the stone was laid on 12 April 1949; the years over the door are 1949-1953"}
+  maker:
+    - {value: Boris Iofan, role: architect, source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ", note: "the general idea; he was dismissed in July 1948"}
+    - {value: Lev Rudnev, role: architect, source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ", note: "led the group that took over"}
+    - {value: Sergei Chernyshev, role: architect, source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ"}
+    - {value: Pavel Abrosimov, role: architect, source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ"}
+    - {value: Alexander Khryakov, role: architect, source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ"}
+    - {value: Vsevolod Nasonov, role: designer, source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ", note: "the engineer of the group"}
+    - {value: Nikolai Nikitin, role: designer, source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ", note: "the foundation and the frame"}
+    - {value: Vera Mukhina, role: artist, source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ", note: "the sculpture of the fronts, with her workshop"}
+    - {value: Georgy Motovilov, role: artist, source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ", note: "the frieze of the portal"}
+    - {value: Pavel Korin, role: artist, source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ", note: "the mosaic of the assembly hall"}
+  use: {value: university, from: "1953-09-01", source: "https://ru.wikipedia.org/wiki/Главное_здание_МГУ", note: "lecture halls, the rector's office, a library, a museum and students' rooms under one roof"}
+  access: {value: restricted, source: "https://en.wikipedia.org/wiki/Main_building_of_Moscow_State_University", note: "nobody walks in: a guest is announced beforehand by his host in the university and shows a passport. The guides' way in is an excursion booked with the Museum of Earth Science on the upper floors. The gardens round it and the view of it from outside are free"}
+  visible: something
+  address: "Leninskie Gory 1"
+  website: "https://msu.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Main_building_of_Moscow_State_University"
+  picture: "Moscow State University crop.jpg"
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+  universities-and-libraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Main_building_of_Moscow_State_University"
+  - "https://ru.wikipedia.org/wiki/Главное_здание_МГУ"
+  - "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"
+  - "https://www.sputnik8.com/ru/moscow/pages/kak-popast-na-smotrovuyu-ploschadku-mgu"
+  - "https://msu.ru/"
+unmodelled: []
+notes: |
+  The tallest of the Seven Sisters, on the Sparrow Hills: 235 m with its spire by the Russian article and 239 to 240 m by others. It was the
+  tallest building of Europe from 1953 to 1990.
+  The Museum of Earth Science has the floors from the 24th to the 31st, and the highest lookout is on the 32nd.
+  Several thousand prisoners worked on it, by the Russian article, and 700 of them were kept in a camp set up on its 22nd floor for
+  the finishing works.
+  Rudnev meant to crown it with a huge statue; the spire took its place.
+  The best view of it is from the lookout of the Sparrow Hills, which has a file of its own.

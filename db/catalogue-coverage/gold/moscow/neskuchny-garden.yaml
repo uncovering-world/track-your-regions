@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: neskuchny-garden
+ids: {wikidata: Q3162344}
+statements:
+  name: Neskuchny Garden
+  alias: [Нескучный сад, Neskuchny Sad]
+  shape: area
+  location: {lat: 55.71611, lon: 37.58806}
+  placed_in: Russia > Moscow
+  within: {value: gorky-park, source: "https://parkgorkogo.ru/areas/neskuchny-garden/", note: "a part of it since 1928, by the Russian article"}
+  stood: {from: "1728", source: "https://ru.wikipedia.org/wiki/Нескучный_сад", note: "the year the estate is counted from, when Prince Nikita Trubetskoy bought the first ground and, by the park's own page, began to lay it out; the garden of today is three estates joined in 1826-1842, and the English article gives 1756, the year of the palace"}
+  construction:
+    - {from: "175X", until: "175X", source: "https://ru.wikipedia.org/wiki/Нескучный_сад", note: "the wooden house of the Trubetskoys, pulled down after 1826, with a regular garden, a pond and a maze before it"}
+    - {until: "1756", source: "https://ru.wikipedia.org/wiki/Нескучный_сад", note: "the palace of Prokofy Demidov, with a botanical garden in terraces down to the river"}
+    - {until: "1932", source: "https://ru.wikipedia.org/wiki/Нескучный_сад", note: "the Green Theatre, in the open air; the Russian article on Gorky Park gives 1934"}
+    - {from: "1935", until: "1935", source: "https://ru.wikipedia.org/wiki/Нескучный_сад", note: "the fence"}
+    - {from: "1951", until: "1951", source: "https://parkgorkogo.ru/areas/neskuchny-garden/", note: "the white stone rotunda and the ground round it, for the 800 years of Moscow"}
+  maker:
+    - {value: Vitaly Dolganov, role: architect, source: "https://ru.wikipedia.org/wiki/Нескучный_сад", note: "the fence"}
+    - {value: Alexander Vlasov, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the Green Theatre"}
+  use:
+    - {value: country estate, from: "1728", until: "1842", source: "https://ru.wikipedia.org/wiki/Нескучный_сад", note: "of the Trubetskoys in the south, the Golitsyns in the middle, and Demidov and then the Orlovs in the north; Demidov's garden and the Orlovs' open-air theatre let in the public"}
+    - {value: imperial residence, from: "1826", until: "1917", source: "https://ru.wikipedia.org/wiki/Нескучный_сад", note: "Nicholas I bought the three estates in 1826, 1832 and 1842"}
+    - {value: agricultural exhibition, from: "1923", until: "1923", source: "https://ru.wikipedia.org/wiki/Нескучный_сад", note: "the First All-Russian one, on a part of the garden"}
+    - {value: public park, from: "1928", source: "https://ru.wikipedia.org/wiki/Нескучный_сад", note: "as a part of Gorky Park; it was made the state's and opened to all after the revolution, with no date given"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/park-gorkogo/", note: "free, day and night, all year, as the whole of Gorky Park (December 2026). No other price for foreigners is given"}
+  visible: something
+  address: "Leninsky Prospekt 16-20"
+  website: "https://parkgorkogo.ru/areas/neskuchny-garden/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Neskuchny_Garden"
+  picture: "The architectural ensemble in honor of the 800th anniversary of Moscow.jpg"
+  outline: {osm: relation/2791364}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Neskuchny_Garden"
+  - "https://ru.wikipedia.org/wiki/Нескучный_сад"
+  - "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)"
+  - "https://parkgorkogo.ru/areas/neskuchny-garden/"
+  - "https://travelbelka.ru/ekskursii/mesta/park-gorkogo/"
+unmodelled: []
+notes: |
+  The old wooded part of Gorky Park, on the high bank of the river, with ravines, small bridges and a few garden houses of the
+  18th century. The English article calls it the oldest park in Moscow.
+  The Hunting Lodge is a rotunda of the middle of the 18th century; the television game What? Where? When? has been filmed in it
+  since 1990. The Summer House of Count Orlov stands by the river. The Bath House has been empty since the 1960s and burned in
+  September 2003.
+  The palace on the upper terrace, called Alexandrine under Nicholas I, holds the presidium of the Academy of Sciences.
+  Its size is told as 59.3 hectares by the Russian article and the English one's table, and as 40.8 by the English one's text.
+  The Green Theatre was built for 20,000 people where Demidov's garden had been; the English article gives it 15,000 seats today.

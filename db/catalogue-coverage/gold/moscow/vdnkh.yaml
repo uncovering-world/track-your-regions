@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vdnkh
+ids: {wikidata: Q855493}
+statements:
+  name: VDNKh
+  alias: [ВДНХ, VDNH, Exhibition of Achievements of National Economy, Выставка достижений народного хозяйства, All-Union Agricultural Exhibition, ВСХВ, All-Russia Exhibition Centre, ВВЦ]
+  shape: area
+  location: {lat: 55.82972, lon: 37.63222}
+  placed_in: Russia > Moscow
+  founded: {from: "1935-02-17", source: "https://en.wikipedia.org/wiki/Exhibition_of_Achievements_of_National_Economy", note: "the decree that set it up"}
+  stood: {from: "1939-08-01", source: "https://en.wikipedia.org/wiki/Exhibition_of_Achievements_of_National_Economy", note: "opened two years late"}
+  construction:
+    - {from: "1936", until: "1939", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "wooden pavilions, many pulled down and built again in 1938-1939 after the chief architect was arrested; prisoners of a camp set up for it did the work"}
+    - {from: "1950", until: "1954", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "most pavilions built anew in brick as palaces, and the ground made larger; most of what one sees today"}
+    - {from: "1959", until: "1967", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "most of it from 1963: made over by branches of industry: new halls of glass, old fronts hidden behind metal"}
+    - {from: "2015", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "the Landscape Park, whose first part was opened by the summer of 2018"}
+    - {until: "2024-08-01", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "the cable car Air Tram, 769 m long"}
+  maker:
+    - {value: Vyacheslav Oltarzhevsky, role: architect, source: "https://en.wikipedia.org/wiki/Exhibition_of_Achievements_of_National_Economy", note: "the master plan of 1936; arrested in July 1938 and sent to Vorkuta"}
+    - {value: Sergei Chernyshyov, role: architect, source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "chief architect from 1938 for the opening of 1939"}
+    - {value: Anatoly Zhukov, role: architect, source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "Chernyshyov's deputy, who did most of his work; the plan of 1950-1954, with Rudolf Klix"}
+    - {value: Rudolf Klix, role: architect, source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "the plan of 1950-1954"}
+    - {value: Vladimir Shchuko, role: architect, source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "the first Main Pavilion, with Vladimir Gelfreikh"}
+    - {value: Vladimir Gelfreikh, role: architect, source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "the first Main Pavilion"}
+    - {value: Yevgeny Vuchetich, role: artist, source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "a high relief in the Central pavilion, hidden for over 50 years and restored in 2015"}
+    - {value: Michel Péna, role: architect, source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "the Landscape Park, from 2015"}
+  use:
+    - {value: agricultural exhibition, from: "1939-08-01", until: "1941-07-01", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "the All-Union Agricultural Exhibition, VSKhV, in the warm months only"}
+    - {value: "army repair works, stores and barracks", from: "1941", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "in the empty pavilions during the war; the page gives no end"}
+    - {value: agricultural exhibition, from: "1954", until: "1959", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "still under the first name"}
+    - {value: exhibition of the whole economy, from: "1959", until: "1992", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "the Exhibition of Achievements of the National Economy of the USSR, VDNKh"}
+    - {value: "exhibition centre, market and public park", from: "1992", until: "2014", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "the All-Russia Exhibition Centre, VVC; most shows were cleared out and pavilions let as shops and stores"}
+    - {value: "public park, museums and exhibition centre", from: "2014-05-14", source: "https://en.wikipedia.org/wiki/Exhibition_of_Achievements_of_National_Economy", note: "under the old name VDNKh again, after a vote"}
+  closure:
+    - {from: "1941-07-01", until: "1954", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "for the war and the rebuilding; schools were led through the best kept pavilions in the first years after the war"}
+    - {from: "2020-03-28", until: "2020-06-01", source: "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства", note: "in the epidemic"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/vdnh/", note: "the grounds are free, day and night, all year; each museum and ride has its own ticket: the cable tram 500 roubles, 600 at weekends, the space centre 700, the ATOM museum 800, 950 at weekends and shut on Monday. No other price for foreigners is given (December 2026). The rink runs from late November to the end of February at least, shut on Monday, an adult 500-1,000 roubles, 1,100-1,200 in the New Year holidays, by vdnh.ru"}
+  visible: something
+  address: "Prospekt Mira 119"
+  website: "https://vdnh.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Exhibition_of_Achievements_of_National_Economy"
+  picture: "Moscow. VDNKh DSC 3753 2350.jpg"
+  outline: {osm: relation/1250525}
+kinds:
+  parks-and-gardens: {type: park}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Exhibition_of_Achievements_of_National_Economy"
+  - "https://ru.wikipedia.org/wiki/Выставка_достижений_народного_хозяйства"
+  - "https://vdnh.ru/"
+  - "https://vdnh.ru/katok/"
+  - "https://travelbelka.ru/ekskursii/mesta/vdnh/"
+unmodelled: []
+notes: |
+  A Soviet show ground of palaces, one for each republic and each branch of farming and industry, on a long axis of squares and
+  fountains. By the Russian article 49 of its buildings are protected. Few of the pavilions of 1939 are left; the old Northern
+  entrance is one of that year.
+  In the pavilions of December 2026: the space centre under the dome of pavilion 34 behind the Vostok rocket, the ATOM museum in
+  19, the Museum of Moscow Transport in 26 and Slovo, on Slavonic writing, in 58, the old pavilion of Ukraine.
+  Its pavilions and fountains have been restored since 2014; the Russian article has 26 of the 49 protected ones done.
+  A mock-up of the space shuttle Buran came from Gorky Park in 2014. A Tupolev Tu-154 that stood by the rocket was cut up on 13
+  September 2008. The statue of Stalin on the same square is gone.
+  The rink around the pavilions, first laid in November 2014, has 20,510 square metres of ice by the Russian article, which
+  calls it the largest of artificial ice in the world.
+  The size of the whole is told in many ways: 325 hectares by the guide, 240.2 without the park of Ostankino and the garden
+  beside it by the Russian article.

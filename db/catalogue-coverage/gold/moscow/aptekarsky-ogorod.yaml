@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aptekarsky-ogorod
+ids: {wikidata: Q4068273}
+statements:
+  name: Aptekarsky Ogorod
+  alias: [Аптекарский огород, Apothecary Garden, Moscow University Botanical Garden on Prospekt Mira]
+  shape: area
+  location: {lat: 55.77757, lon: 37.63521}
+  placed_in: Russia > Moscow
+  stood: {from: "1706", source: "https://ru.wikipedia.org/wiki/Аптекарский_огород", note: "by the order of Peter the Great, as a garden of healing herbs; the state's herb garden was moved here from under the walls of the Kremlin"}
+  construction:
+    - {from: "1834", until: "1860", source: "https://ru.wikipedia.org/wiki/Аптекарский_огород", note: "most of it made over in the English taste, with winding paths and lawns, while Alexander Fischer von Waldheim was its head"}
+    - {until: "1891", source: "https://ru.wikipedia.org/wiki/Аптекарский_огород", note: "the Palm Greenhouse"}
+    - {until: "1927", source: "https://ru.wikipedia.org/wiki/Аптекарский_огород", note: "the greenhouses built up again; ten of the twelve had been shut by 1920 for want of heat"}
+    - {from: "2010", until: "2013", source: "https://ru.wikipedia.org/wiki/Аптекарский_огород", note: "the Conifer Hills"}
+    - {from: "2013", until: "2014", source: "https://ru.wikipedia.org/wiki/Аптекарский_огород", note: "the Garden of Healing Herbs"}
+    - {until: "2021", source: "https://ru.wikipedia.org/wiki/Аптекарский_огород", note: "the Subtropical Greenhouse, twenty years in rebuilding"}
+  maker:
+    - {value: Kim Wilkie, role: designer, source: "https://ru.wikipedia.org/wiki/Аптекарский_огород", note: "the plan of the 1990s for its renewal"}
+  use:
+    - {value: medicinal garden, from: "1706", until: "1805-04-13", source: "https://ru.wikipedia.org/wiki/Аптекарский_огород", note: "of the Apothecary Office, then of the Moscow hospital, then of the medical academy"}
+    - {value: botanical garden, from: "1805-04-13", source: "https://ru.wikipedia.org/wiki/Аптекарский_огород", note: "of Moscow University, which bought it on 1 April by the old calendar; a branch since the university laid a new garden on the Lenin Hills in 1950"}
+  access: {value: open, source: "https://hortus.msu.ru/ticketprice.html", note: "500 roubles, 600 at weekends, reduced 350 and 400, greenhouses included. In December 2026 it is open daily 10:00-20:00, the last way in 19:00, by the garden's home page (https://hortus.msu.ru/), and in summer until 21:00, by travelbelka.ru. On most Mondays one of the three greenhouses is shut by turns. In the days of big festivals the price may be another. No other price for foreigners is given"}
+  visible: something
+  address: "Prospekt Mira 26 str. 1"
+  website: "https://hortus.msu.ru/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Аптекарский_огород"
+  picture: "Apothecary Garden 31.jpg"
+  outline: {osm: relation/14212255}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://ru.wikipedia.org/wiki/Аптекарский_огород"
+  - "https://hortus.msu.ru/"
+  - "https://hortus.msu.ru/rules.html"
+  - "https://hortus.msu.ru/ticketprice.html"
+  - "https://travelbelka.ru/ekskursii/mesta/aptekarskiy-ogorod/"
+unmodelled:
+  - fact: "At Aptekarsky Ogorod in Moscow the Palm Greenhouse is shut from 14 to 25 December 2026, while the garden and the other greenhouses are open."
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+  - fact: "The botanist Traugott Gerber was the first director of Aptekarsky Ogorod in Moscow, from 1735 to 1742"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The oldest botanical garden in Russia, by the Russian article: a small old park of 6.5 hectares behind the houses of Prospekt
+  Mira, with a pond of the 18th century and greenhouses of palms, orchids, plants that eat insects and plants of the desert.
+  An old white willow is held to be the oldest tree in the middle of Moscow. Peter is said to have
+  planted a spruce, a fir and a larch himself; the larch is shown still, though its wood puts it at about 1828.
+  Its first director, Traugott Gerber, gave his name to the gerbera.
+  In the cold months the festival Tropical Winter shows orchids in the Palm Greenhouse, and at the end of February thousands of
+  tulips are brought to flower early.
+  The fire of 1812 destroyed most of the buildings and greenhouses, and in 1814 some four hectares were sold for houses.
+  Since July 2022 the university's botanical garden, which this is a part of, bears the name of Peter I.
+  In the epidemic of Covid-19 it was shut for three months; the article gives no dates.
+  It has no English article.

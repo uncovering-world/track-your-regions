@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotel-leningradskaya
+ids: {wikidata: Q2269257}
+statements:
+  name: Hotel Leningradskaya
+  alias: [Hilton Moscow Leningradskaya, Гостиница «Ленинградская», Хилтон Москва Ленинградская]
+  shape: point
+  location: {lat: 55.77401, lon: 37.65173}
+  placed_in: Russia > Moscow
+  part_of: {value: seven-sisters, role: member, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"}
+  stood: {from: "1953-11-01", source: "https://ru.wikipedia.org/wiki/Ленинградская_(гостиница)", note: "the day it took its first guests; the building works ended in 1954"}
+  construction: {from: "1949", until: "1954", source: "https://ru.wikipedia.org/wiki/Ленинградская_(гостиница)", note: "the stone was laid on 7 September 1947"}
+  maker:
+    - {value: Leonid Polyakov, role: architect, source: "https://moscow-leningradskaya.ru/history"}
+    - {value: Alexander Boretsky, role: architect, source: "https://moscow-leningradskaya.ru/history"}
+    - {value: Yevgeny Myatlyuk, role: designer, source: "https://ru.wikipedia.org/wiki/Ленинградская_(гостиница)", note: "the engineer"}
+    - {value: Maria Engelke, role: artist, source: "https://moscow-leningradskaya.ru/history", note: "the painted ornament of the vaults and the patterns of the stucco; she advised the restorers in 2006"}
+  use: {value: hotel, from: "1953-11-01", source: "https://ru.wikipedia.org/wiki/Ленинградская_(гостиница)", note: "under the name of Hilton since 2008"}
+  closure: {from: "2004", until: "2008-08", source: "https://ru.wikipedia.org/wiki/Ленинградская_(гостиница)", note: "while the whole house was restored"}
+  access: {value: open, source: "https://moscow-leningradskaya.ru/", note: "a working hotel; its restaurant is in the main hall, and guests of the hotel are lent an audio guide to the old rooms. Its page offers visitors as well as guests breakfast in the restaurant and lunch and dinner in the lobby bar"}
+  visible: something
+  address: "Kalanchyovskaya ulitsa 21/40"
+  website: "https://moscow-leningradskaya.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hilton_Moscow_Leningradskaya"
+  picture: "Leningradskaya Hotel Moscow 2023-09-05 8396.jpg"
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hilton_Moscow_Leningradskaya"
+  - "https://ru.wikipedia.org/wiki/Ленинградская_(гостиница)"
+  - "https://moscow-leningradskaya.ru/"
+  - "https://moscow-leningradskaya.ru/history"
+  - "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"
+unmodelled: []
+notes: |
+  The smallest of the Seven Sisters, 136 m high with its star, on the square of three railway terminals. The inside is that of
+  an old Russian palace: a red and gold porch, wrought gates after those of a Kremlin church, bronze leopards on the stairs, and
+  a chandelier 15.5 m long that hangs through six flights of a stair.
+  Two years after it was finished its architects were stripped of their Stalin Prize for "architectural excesses".
+  In the 1990s a casino, Moskva, was in the rooms of the restaurant.
+  It keeps the name of Hilton in December 2026, by its own page.

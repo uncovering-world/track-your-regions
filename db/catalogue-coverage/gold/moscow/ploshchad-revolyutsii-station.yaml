@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ploshchad-revolyutsii-station
+ids: {wikidata: Q2721257}
+statements:
+  name: Ploshchad Revolyutsii station
+  alias: [Площадь Революции, Revolution Square station]
+  shape: point
+  location: {lat: 55.75639, lon: 37.62139}
+  placed_in: Russia > Moscow
+  within: {value: kitay-gorod, source: "https://www.openstreetmap.org/relation/4045505", note: "by its point, inside OpenStreetMap's outline"}
+  part_of: {value: moscow-metro, role: component, source: "https://en.wikipedia.org/wiki/Ploshchad_Revolyutsii_(Moscow_Metro)", note: "on the Arbatsko-Pokrovskaya line"}
+  stood: {from: "1938-03-13", source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)"}
+  construction:
+    - {until: "1938", source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)", note: "the hall and the west entrance"}
+    - {until: "1946-05-09", source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)", note: "the passage from the middle of the hall to Teatralnaya"}
+    - {until: "1947-12-21", source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)", note: "the east entrance on Bogoyavlensky pereulok"}
+    - {until: "1974", source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)", note: "the second passage to Teatralnaya"}
+  maker:
+    - {value: Alexey Dushkin, role: architect, source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)", note: "the station, the west entrance, which it shares with Teatralnaya, and a part in the east one"}
+    - {value: Matvey Manizer, role: artist, source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)", note: "the bronze figures, with a team of sculptors, cast in Leningrad"}
+    - {value: Yu. P. Zenkevich, role: architect, source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)", note: "the east entrance"}
+    - {value: N. I. Demchinsky, role: architect, source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)", note: "the east entrance"}
+    - {value: V. F. Borodichenko, role: artist, source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)", note: "the mosaic of the east entrance"}
+    - {value: N. N. Andrikanis, role: architect, source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)", note: "the passage of 1946"}
+  use: {value: metro station, from: "1938-03-13", source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)"}
+  access: {value: open, source: "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)", note: "every day 5:30-1:00, for the price of a ride: 75 to 90 roubles in 2026"}
+  visible: something
+  address: "ploshchad Revolyutsii"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ploshchad_Revolyutsii_(Moscow_Metro)"
+  picture: "Ploshchad revolyutsii Metro 2010.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ploshchad_Revolyutsii_(Moscow_Metro)"
+  - "https://ru.wikipedia.org/wiki/Площадь_Революции_(станция_метро,_Москва)"
+  - "https://msk1.ru/text/transport/2025/06/11/75577619/"
+  - "https://msk1.ru/text/transport/2025/10/28/76096322/"
+  - "https://msk1.ru/text/transport/2026/01/01/76149552/"
+  - "https://www.openstreetmap.org/relation/4045505"
+unmodelled:
+  - fact: "The east entrance of Ploshchad Revolyutsii station, on Bogoyavlensky pereulok, has been shut since 16 June 2025 for building works beside it, while the station works"
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+notes: |
+  A station 34 m under the square whose name it bears, known for 76 bronze figures of Soviet people crouching in its arches:
+  soldiers, workers, farmers, students, children. There were 80 at first; four were taken away in 1947. They were carried to
+  Central Asia in 1941 and came back in pieces in 1944.
+  Students rub the nose of the border guard's dog for luck in an exam, and its bronze has worn thin; the hen-keeper's cock is
+  said to bring bad luck.
+  In October 2025 the city announced a restoration of all the figures, with the lost pieces made anew and a protective coat, to
+  be done by 2028. By an activist who asks for copies in their place, until then only papers will be drawn up.
+  Its entrances were shut by turns for new escalators, the west one from 25 June 2002 to 25 December 2003 and the east one from
+  8 December 2008 to 29 March 2010; the trains stopped all the while.
+  The closing of the east entrance was announced for eight months; the Russian article, read in December 2026, still has it
+  shut.

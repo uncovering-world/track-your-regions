@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-metro
+ids: {wikidata: Q5499}
+statements:
+  name: Moscow Metro
+  alias: [Московский метрополитен, Московское метро, L. M. Kaganovich Metro, V. I. Lenin Metro]
+  shape: none
+  placed_in: Russia > Moscow
+  stood: {from: "1935-05-15", source: "https://en.wikipedia.org/wiki/Moscow_Metro", note: "the day passengers were let in at 7:00; the line was handed over on 6 February, by the Russian article"}
+  construction:
+    - {from: "1931-11", until: "1935", source: "https://ru.wikipedia.org/wiki/Московский_метрополитен", note: "the first line, from a trial stretch under Rusakovskaya ulitsa: 13 stations from Sokolniki to Park Kultury, with a branch to Smolenskaya"}
+    - {until: "1938-09", source: "https://ru.wikipedia.org/wiki/Московский_метрополитен", note: "two more lines before the war: to Kiyevskaya in 1937, to Kurskaya in March 1938, Sokol to the present Teatralnaya in September"}
+    - {from: "1940", until: "1944-01", source: "https://ru.wikipedia.org/wiki/Московский_метрополитен", note: "stopped at the start of the war and taken up again in May 1942"}
+    - {from: "1945~", until: "1954", source: "https://ru.wikipedia.org/wiki/Московский_метрополитен", note: "the Ring line, opened in 1950, 1952 and 1954, and the deep part of the Arbat line, opened in 1953"}
+    - {until: "2016-09-10", source: "https://ru.wikipedia.org/wiki/Московский_метрополитен", note: "the Moscow Central Circle, a freight railway of 1908 made over for passengers"}
+    - {until: "2023-03-01", source: "https://en.wikipedia.org/wiki/Moscow_Metro", note: "the whole of the Big Circle Line"}
+    - {until: "2026-09-05", source: "https://ru.wikipedia.org/wiki/Московский_метрополитен", note: "the first three new stations of the Rublyovo-Arkhangelskaya line"}
+  use:
+    - {value: underground railway, from: "1935-05-15", source: "https://en.wikipedia.org/wiki/Moscow_Metro", note: "named after Lazar Kaganovich until 29 November 1955 and after Lenin since, by the Russian article"}
+    - {value: air-raid shelter, from: "1941", until: "", source: "https://ru.wikipedia.org/wiki/Московский_метрополитен", note: "in the war with Germany, beside the trains; 217 children were born in it during the raids"}
+  closure: {from: "1941-10-16", until: "1941-10-16", source: "https://ru.wikipedia.org/wiki/Московский_метрополитен", note: "the only day it did not open, when it was to be destroyed; the order was withdrawn within hours and the first train ran at 18:45. The Gorky line followed a day later"}
+  access: {value: open, source: "https://msk1.ru/text/transport/2026/01/01/76149552/", note: "one price for a ride of any length, the same for a foreigner: from 2 January 2026 75 roubles with a Troika card, 83 with a bank card, 90 for a single ticket. The first trains run about 5:25-5:30 and the doors shut at 1:00, on every day, by the English article"}
+  visible: something
+  website: {value: "https://mosmetro.ru/", source: "https://en.wikipedia.org/wiki/Moscow_Metro", note: "it did not answer in December 2026 and was not read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Metro"
+  picture: "Metro MSK Line3 Arbatskaya (img1).jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Metro"
+  - "https://ru.wikipedia.org/wiki/Московский_метрополитен"
+  - "https://msk1.ru/text/transport/2026/01/01/76149552/"
+  - "https://www.mos.ru/news/item/174537073/"
+unmodelled: []
+notes: |
+  An underground railway whose stations of the 1930s to the 1950s were meant as palaces of the people: marble halls, chandeliers, mosaics,
+  bronze and stained glass. Each station has its own architects, so none is a maker of the whole. Ploshchad Revolyutsii, Komsomolskaya,
+  Mayakovskaya, Kiyevskaya and Novoslobodskaya have files of their own.
+  In August 2026 the city put 31 old stations under state protection, after they had been struck from the list of those put
+  forward for it.
+  The size depends on what is counted. The English article has 309 stations and 541.9 km in September 2026, with the Central Circle; the
+  Russian one has 278 stations and about 485 km. The deepest station is Park Pobedy.
+  It runs beyond the city's border, to Krasnogorsk, Reutov, Lyubertsy and Kotelniki.
+  A network has no one point; Wikidata's is the Kremlin's.
