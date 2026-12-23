@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kolomenskoye
+ids: {wikidata: Q652464}
+statements:
+  name: Kolomenskoye
+  alias: [Kolomenskoe, Kolomenskoye Museum-Reserve, Коломенское]
+  shape: area
+  location: {lat: 55.66767, lon: 37.66657}
+  placed_in: Russia > Moscow
+  founded: {from: "1923-10-10", source: "https://ru.wikipedia.org/wiki/Коломенское", note: "the museum; the village is first named in the will of Ivan Kalita of 1339"}
+  stood: {from: "1532", source: "https://en.wikipedia.org/wiki/Kolomenskoye", note: "the Church of the Ascension, its oldest building"}
+  construction:
+    - {from: "1528", until: "1532", source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском", note: "the Church of the Ascension, which has a file of its own"}
+    - {from: "1547~", until: "", source: "https://en.wikipedia.org/wiki/Kolomenskoye", note: "the Church of St John the Baptist in Dyakovo, on the next hill"}
+    - {from: "1649", until: "1653", source: "https://ru.wikipedia.org/wiki/Коломенское", note: "the Church of Our Lady of Kazan"}
+    - {from: "1666", until: "1672", source: "https://ru.wikipedia.org/wiki/Коломенский_дворец", note: "the wooden palace of Tsar Alexei, pulled down under Catherine II"}
+    - {from: "1671", until: "1673", source: "https://en.wikipedia.org/wiki/Kolomenskoye", note: "the Front Gates"}
+    - {from: "1672", source: "https://ru.wikipedia.org/wiki/Коломенское", note: "the Prikaz chambers beside the gates"}
+    - {from: "167X", until: "", source: "https://ru.wikipedia.org/wiki/Коломенское", note: "the water tower; Bogdan Puchin put its machine into it in 1675"}
+    - {from: "1766", until: "1767", source: "https://ru.wikipedia.org/wiki/Коломенское", note: "the palace of Catherine II, gone; the article on the wooden palace puts it in the 1770s"}
+    - {from: "1768", source: "https://ru.wikipedia.org/wiki/Коломенское", note: "a second floor on the chambers beside the Front Gates"}
+    - {from: "1825", until: "", source: "https://ru.wikipedia.org/wiki/Коломенский_дворец", note: "the palace of Alexander I, taken down in the 1870s; its pavilion is left"}
+    - {from: "1840", until: "1842", source: "https://ru.wikipedia.org/wiki/Коломенское", note: "the Church of St George, joined to a bell tower of the early 16th century"}
+    - {from: "2007", until: "2010", source: "https://www.mgomz.ru/ru/place/dvorets-tsaryaya-alekseya-mihailovicha/", note: "the wooden palace built again on another spot; it has a file of its own"}
+  maker:
+    - {value: Semyon Petrov, role: architect, source: "https://ru.wikipedia.org/wiki/Коломенский_дворец", note: "the wooden palace of 1672"}
+    - {value: Ivan Mikhailov, role: architect, source: "https://ru.wikipedia.org/wiki/Коломенский_дворец", note: "the wooden palace of 1672"}
+    - {value: P. V. Makulov, role: architect, source: "https://ru.wikipedia.org/wiki/Коломенское", note: "the palace of Catherine II; a prince"}
+    - {value: Yevgraf Tyurin, role: architect, source: "https://ru.wikipedia.org/wiki/Коломенский_дворец", note: "the palace of 1825"}
+  use:
+    - {value: royal estate, until: "1917", source: "https://ru.wikipedia.org/wiki/Коломенское", note: "of the grand princes of Moscow and the tsars; a village lived beside it"}
+    - {value: museum, from: "1923-10-10", source: "https://ru.wikipedia.org/wiki/Коломенское", note: "with wooden buildings brought to it from the north and from Siberia"}
+    - {value: public park, source: "https://travelbelka.ru/ekskursii/mesta/kolomenskoe/", note: "255 hectares"}
+  access: {value: open, source: "https://www.mgomz.ru/ru/pages/contacts_kolomenskoe", note: "the park is free, daily 5:30-23:00 from 1 October to 30 April, and to midnight in the warm half of the year. The museums in it are open from Tuesday to Sunday 10:00-18:00, each with its own ticket"}
+  visible: something
+  address: "prospekt Andropova 39"
+  website: "https://www.mgomz.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kolomenskoye"
+  picture: "Moscow Kolomenskoe Estate asv2018-08 img1.jpg"
+  outline: {osm: relation/1722886}
+kinds:
+  parks-and-gardens: {type: park}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kolomenskoye"
+  - "https://ru.wikipedia.org/wiki/Коломенское"
+  - "https://ru.wikipedia.org/wiki/Коломенский_дворец"
+  - "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском"
+  - "https://www.mgomz.ru/ru"
+  - "https://www.mgomz.ru/ru/pages/contacts_kolomenskoe"
+  - "https://www.mgomz.ru/ru/pages/blagoustroistvo-i-restavratsiya"
+  - "https://www.mgomz.ru/ru/place/dvorets-tsaryaya-alekseya-mihailovicha/"
+  - "https://travelbelka.ru/ekskursii/mesta/kolomenskoe/"
+unmodelled:
+  - fact: "In winter the inside of the Church of the Ascension, the Dutch House of Peter I, the tower of the Sumskoy fort and the water mill of Kolomenskoye are shut; the museum names the Church of St George both among the open houses and among the shut ones"
+    class: part-state
+    missing: "the season of one part of a place that is open all year"
+  - fact: "Works on the grounds of Kolomenskoye go on from 2024 to 2026, and a piece by the 1st Dyakovo Gorodishche street is fenced off"
+    class: part-state
+    missing: "works in one part of a place while the rest is open"
+notes: |
+  The country estate of the rulers of Moscow on the high bank of the Moskva, a museum since 1923 and part of the city since the
+  1960s. What is old in it: the Church of the Ascension, the church of Dyakovo, the gates and brick chambers of the 17th
+  century, the Kazan church. What is new: the great wooden palace, a copy of 2010 on another spot, and the water mill.
+  Brought from elsewhere under Pyotr Baranovsky and after him: a gate tower of the Nikolo-Korelsky Monastery, a tower of the Bratsk
+  stockade, a tower of the Sumskoy fort and a cabin of Peter the Great from the Northern Dvina. By the historian
+  I. M. Gostev the cabin is a free rebuilding from what was left of a palace of 1709-1710 in which Peter never was.
+  The Front Gates and the church stand near Kolomenskaya metro station, the wooden palace near Kashirskaya at the other end; a free
+  bus goes between them.
+  In 1662 the crowd of the Copper Riot came here to the tsar. In the 1930s a camp of prisoners who dug the Moscow Canal lay on the
+  bank.
+  The English article gives 390 hectares, the museum's own page 255. Museums are shut on Mondays; the park is not.

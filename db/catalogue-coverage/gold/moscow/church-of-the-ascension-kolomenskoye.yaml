@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: church-of-the-ascension-kolomenskoye
+ids: {wikidata: Q220951, whc: "634"}
+statements:
+  name: Church of the Ascension, Kolomenskoye
+  alias: [Ascension Church in Kolomenskoye, Church of the Ascension, White Column, Церковь Вознесения Господня в Коломенском]
+  shape: point
+  location: {lat: 55.66722, lon: 37.67083}
+  placed_in: Russia > Moscow
+  part_of: {value: kolomenskoye, role: feature, source: "https://en.wikipedia.org/wiki/Kolomenskoye"}
+  stood: {from: "1532-09-03", source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском", note: "the day of its consecration, by the chronicles"}
+  construction: {from: "1528", until: "1532", source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском", note: "the tent-shaped roof in the last year. The Russian article on the estate has it laid in 1532, at the birth of the heir, which the article on the church shows to be impossible"}
+  dedicated_to: {value: Q5686605, source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском"}
+  use:
+    - {value: church, from: "1532", until: "", source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском", note: "of the grand prince's household, to pray for an heir"}
+    - {value: museum, source: "https://travelbelka.ru/ekskursii/mesta/kolomenskoe/", note: "the show Iconostases of the Church of the Ascension, in the warm months; the ground floor was opened to visitors at the end of 2007, by the Russian article"}
+    - {value: church, from: "1994", source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском", note: "a metochion of the Patriarch, consecrated again on 8 December 2000; services since 2013"}
+  not_in_worship: {from: "1917~", until: "2013", source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском", note: "the end is the year from which the article counts regular services; the start is that of the revolution, after which, by the article on the estate, most of its churches were shut"}
+  access: {value: restricted, source: "https://travelbelka.ru/ekskursii/mesta/kolomenskoe/", note: "the outside and the terrace above the river are free with the park, daily from 5:30. The main room is shut for the winter and the ground floor is open (https://www.mgomz.ru/ru/pages/contacts_kolomenskoe); in the warm months the church is open from Tuesday to Sunday 10:00-18:00, 200 roubles (checked on 22 December 2026)"}
+  visible: something
+  address: "prospekt Andropova 39"
+  website: "https://www.mgomz.ru/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском"
+  picture: "Kolomenskoe Ascension Church only.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1994", source: "https://en.wikipedia.org/wiki/Kolomenskoye"}
+    criterion: [ii]
+  places-of-worship: {type: church}
+sources:
+  - "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском"
+  - "https://ru.wikipedia.org/wiki/Коломенское"
+  - "https://en.wikipedia.org/wiki/Kolomenskoye"
+  - "https://www.mgomz.ru/ru"
+  - "https://www.mgomz.ru/ru/pages/contacts_kolomenskoe"
+  - "https://travelbelka.ru/ekskursii/mesta/kolomenskoe/"
+unmodelled:
+  - fact: "The Church of the Ascension at Kolomenskoye is supposed to be by the Italian Petrok Maly, Pietro Francesco Annibale, who came to Moscow in 1528"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The main room of the Church of the Ascension at Kolomenskoye is open in the warm months alone and its ground floor in winter too, and no page gives the first and the last day of the season"
+    class: part-state
+    missing: "the season of one part of a place that is seen all year"
+notes: |
+  A white stone tower of a church on the bank of the Moskva, among the first in Russia with a stone tent for a roof in place of a dome,
+  and the reason why Kolomenskoye is on the World Heritage list. Grand Prince Vasily III had it built to pray for a son, the future Ivan
+  the Terrible, born in August 1530.
+  Its ground floor was faced again in brick in 1873 and its tent roof in 1914-1916; it was mended from 1972 to 1990 and from 2002 to 2007. The last
+  restoration ran from October 2023 to September 2025, and the church was to open again in May 2026. By the Russian article it is to be open in the
+  warm months alone, with services on great feasts and as a museum on other days, and to get a new show in the ground floor, open all year.
+  The icon of the Mother of God Reigning (Derzhavnaya) was found in its cellar on 2 (15) March 1917; it is in the Kazan church now.
+  The high bank under it slid in 1981 and 1987,
+  after an embankment of concrete had been laid.
+  Inside there is little more than 100 square metres: it is a church to look at from outside.
+  No page read gives the hectares of the World Heritage property.
+  No page read says how a visitor is to dress, or bars one who does not worship.

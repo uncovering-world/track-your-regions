@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: izmailovo-kremlin
+ids: {wikidata: Q25589}
+statements:
+  name: Izmailovo Kremlin
+  alias: [Kremlin in Izmailovo, Кремль в Измайлово]
+  shape: area
+  location: {value: {lat: 55.7943, lon: 37.7506}, source: "https://www.openstreetmap.org/way/127605811", note: "inside OpenStreetMap's outline of the kremlin; the articles' point, 55.79472, 37.75028, lies a few metres north of it"}
+  placed_in: Russia > Moscow
+  stood: {from: "2003", source: "https://ru.wikipedia.org/wiki/Кремль_в_Измайлове", note: "the first show rooms opened; many of the wooden buildings burned in 2005 and were built again"}
+  construction:
+    - {from: "1998", until: "2003", source: "https://ru.wikipedia.org/wiki/Кремль_в_Измайлове", note: "the first rooms, from the year Alexander Ushakov put the project before the city; the wooden Church of St Nicholas opened in 2001"}
+    - {from: "2005", until: "2007", source: "https://ru.wikipedia.org/wiki/Кремль_в_Измайлове", note: "after the fire of 2005: the burnt houses again, and two new ones, the Palace of the Russian Meal and a wedding palace"}
+  use: {value: centre of entertainment with small museums and workshops, from: "2003", source: "https://ru.wikipedia.org/wiki/Кремль_в_Измайлове"}
+  access: {value: open, source: "https://www.kremlin-izmailovo.com/", note: "the grounds are free, daily 9:00-21:00; each museum has hours of its own. A museum costs 200-350 roubles, the vodka museum 400, the big wheel 600 (https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-kreml/, August 2026)"}
+  visible: something
+  address: "Izmailovskoye shosse 73Zh"
+  website: "https://www.kremlin-izmailovo.com/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Кремль_в_Измайлове"
+  picture: "Kremlin in Izmaylovo.JPG"
+  outline: {osm: way/127605811}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Кремль_в_Измайлове"
+  - "https://www.kremlin-izmailovo.com/"
+  - "https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-kreml/"
+  - "https://www.openstreetmap.org/way/127605811"
+notes: |
+  Nothing here is old and nothing here was a fortress. The towers, gates and painted halls were put up between 1998 and 2007 in the manner
+  of the 16th and 17th centuries, for shows, weddings, meals and craft lessons, next to a souvenir market. It copies no one
+  building.
+  What is old is a short walk away on an island, and is another place: the royal estate of Izmailovo, of which two gates, a
+  cathedral and the Bridge Tower of the 17th century are left. The Russian article says that the new kremlin was put on the
+  estate's ground in one sentence and near it in another.
+  Inside are small private museums: of vodka, toys, bread, animation, and old machines that may be touched. The Church of St Nicholas, 46 m high and
+  of wood, is a working church under the Danilov Monastery; the guide of travelbelka.ru calls it the highest wooden church
+  of Russia, the article one of the highest wooden buildings.
+  A fire of 13 June 2019 took 50 square metres. The place asks visitors to bring cash.

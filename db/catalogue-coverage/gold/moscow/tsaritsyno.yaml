@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tsaritsyno
+ids: {wikidata: Q147994}
+statements:
+  name: Tsaritsyno
+  alias: [Tsaritsyno Palace, Tsaritsyno Museum-Reserve, Царицыно]
+  shape: area
+  location: {lat: 55.61683, lon: 37.68282}
+  placed_in: Russia > Moscow
+  stood: {from: "1722", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "the Church of Our Lady of the Life-giving Spring, its oldest building; most of Bazhenov's houses were done by 1785, and the Grand Palace never was until 2007"}
+  construction:
+    - {from: "1722", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "the Church of Our Lady of the Life-giving Spring, for Dmitry Kantemir"}
+    - {from: "1759", until: "1765", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "the church rebuilt whole, with a north side chapel"}
+    - {from: "1776", until: "1785", source: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace", note: "Bazhenov's houses, gates and bridges, more than 20 buildings; two of his palaces were pulled down in 1786"}
+    - {from: "1786", until: "1796", source: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace", note: "Kazakov's Grand Palace, left under a temporary roof when Catherine died"}
+    - {from: "180X", until: "", source: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace", note: "the stone pavilions of the park: Milovida, Nerastankino, the Temple of Ceres"}
+    - {from: "182X", until: "", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "the greenhouses made larger and rebuilt, eight in the end"}
+    - {from: "1883", until: "1885", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "the church rebuilt again, with a south side chapel"}
+    - {from: "1932", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "the First Cavalry Corps raised to three floors; the works of 1988 to 2003 gave it its first form again"}
+    - {from: "2005-09", until: "2007-09-02", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "the Grand Palace finished for the first time, with new roofs and with rooms that had never been; a glass roof over the court of the Bread House, new greenhouses, an underground entrance and a fountain"}
+  maker:
+    - {value: Vasily Bazhenov, role: architect, source: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace", note: "until 1785"}
+    - {value: Matvey Kazakov, role: architect, source: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace", note: "the Grand Palace, from 1786"}
+    - {value: Ivan Yegotov, role: architect, source: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace", note: "the pavilions of the early 19th century"}
+    - {value: Yevgraf Tyurin, role: architect, source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "the greenhouses of the 1820s; he worked on the park in the 1830s"}
+    - {value: P. N. Lavin, role: architect, source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "the church from 1883 to 1885"}
+    - {value: O. E. Galanicheva, role: architect, source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "the project of 2005"}
+    - {value: N. G. Mukhin, role: architect, source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "the project of 2005"}
+  use:
+    - {value: church, from: "1722", until: "1939", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "that of Our Lady of the Life-giving Spring"}
+    - {value: "summer cottages, let", from: "1865~", until: "", source: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace", note: "in some of the houses and on the land round them, after the railway came"}
+    - {value: seat of the local soviet, from: "1918-03", until: "", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "in the First Cavalry Corps; the seat of the district from 1932"}
+    - {value: museum, from: "1927-07-21", until: "1937", source: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace", note: "in the Third Cavalry Corps"}
+    - {value: village club, from: "1937", until: "", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "with a cinema, in the Third Cavalry Corps"}
+    - {value: transformer station, from: "1939", until: "", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "in the church"}
+    - {value: dwellings, from: "192X", until: "197X", source: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace", note: "shared flats in the Bread House"}
+    - {value: museum, from: "1984-02", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "at first of the decorative art of the peoples of the USSR"}
+    - {value: church, from: "1990", source: "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)", note: "a parish church again; its restoration ended in 1998"}
+    - {value: public park, source: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace", note: "open for walks from the reign of Alexander I"}
+  ruined: {from: "180X", until: "2005", source: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace", note: "the Grand Palace, unfinished and falling in; its roof came down in part in 1880 and was taken off"}
+  access: {value: open, source: "https://tsaritsyno-museum.ru/the_museum/press-center/news/rezhim-raboty-muzeya-i-parka-v-novogodnie-prazdniki/", note: "the park is free, daily 6:00-24:00. The museum's houses are shut on Mondays; Grand Palace and Bread House 750 roubles, six buildings 1,220 (https://travelbelka.ru/ekskursii/mesta/caricyno/, August 2026). Shut on 31 December 2026, 1 January and 11 January 2027"}
+  visible: something
+  address: "ul. Dolskaya 1"
+  website: "https://tsaritsyno-museum.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tsaritsyno_Palace"
+  picture: "Tsaritsino from helicopter-1.jpg"
+  outline: {osm: relation/6040040}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Tsaritsyno_Palace"
+  - "https://ru.wikipedia.org/wiki/Царицыно_(дворцово-парковый_ансамбль)"
+  - "https://tsaritsyno-museum.ru/"
+  - "https://tsaritsyno-museum.ru/the_museum/press-center/news/rezhim-raboty-muzeya-i-parka-v-novogodnie-prazdniki/"
+  - "https://travelbelka.ru/ekskursii/mesta/caricyno/"
+unmodelled:
+  - fact: "In August 2026 scaffolding hides part of the front of the Grand Palace of Tsaritsyno and the walk round it is cut off, while its rooms are open"
+    class: part-state
+    missing: "works in one building of a place while the rest is open"
+notes: |
+  A palace that nobody lived in. Catherine the Great bought the estate on 18 May 1775 (Julian) and had Bazhenov build a summer
+  town of red brick and white stone in a Gothic of his own, came to see it in June 1785, disliked it and put Kazakov in his
+  place; at her death in 1796 the works stopped, and Paul I forbade any more. For two centuries it was a park with a famous
+  ruin.
+  What is old: the walls of the Grand Palace, Bazhenov's Bread House, Opera House, Figured Gate and bridges, the park and its
+  pavilions, mostly restored between the mid-1980s and 2004. What is new: the roofs, floors and all the halls of the Grand Palace, made from 2005
+  to 2007. Critics called it a restoration of fantasy: it joins the walls as they were built with roofs of a design that had been dropped.
+  A ticket for the Bread House alone is not sold. Swimming and fishing in the ponds are forbidden.

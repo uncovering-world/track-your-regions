@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vysokopetrovsky-monastery
+ids: {wikidata: Q1648121}
+statements:
+  name: Vysokopetrovsky Monastery
+  alias: [High Monastery of St Peter, Upper St Peter Monastery, Высоко-Петровский монастырь]
+  shape: area
+  location: {lat: 55.76753, lon: 37.61433}
+  placed_in: Russia > Moscow
+  founded: {from: "1315?", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "by Metropolitan Peter, as is supposed; written sources know it from 1317. The English article says around the 1320s, another tradition gives Ivan Kalita as the founder"}
+  stood: {from: "1517", source: "https://en.wikipedia.org/wiki/Vysokopetrovsky_Monastery", note: "the Cathedral of St Peter, consecrated on 23 August 1517, its oldest building"}
+  construction:
+    - {from: "1514", until: "1517", source: "https://en.wikipedia.org/wiki/Vysokopetrovsky_Monastery", note: "the Cathedral of St Peter, long taken for a work of 1692, until the studies of the 1970s"}
+    - {from: "1612", until: "", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "a stone wall round the monastery, when it was set up again after the Poles"}
+    - {from: "1684", until: "1690", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the Church of the Bogolyubovo Icon, over the graves of the Naryshkins; its section gives 1684-1685, the text 1690 for the end, the English article 1687"}
+    - {from: "1690", until: "1694", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the Church of St Sergius with the refectory, the gate church of the Protection with the bell tower and the long house of the cells, paid for by the Naryshkins"}
+    - {from: "1702", until: "1705", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the vault and the five domes of the Church of St Sergius made anew"}
+    - {from: "1744", until: "1750", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the Church of the Tolga Icon"}
+    - {from: "1753", until: "1755", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the Church of St Pachomius, now of Sts Peter and Paul, above the south gate"}
+    - {from: "1890", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the house of cells next to the monks' house"}
+    - {from: "1905", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the chapel of the Kazan Icon in the south passage of the gate, a church since 2001"}
+  maker:
+    - {value: Aloisio the New, role: architect, source: "https://en.wikipedia.org/wiki/Vysokopetrovsky_Monastery", note: "the Cathedral of St Peter"}
+    - {value: S. V. Krygin, role: architect, source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the house of cells of 1890"}
+  use:
+    - {value: monastery, from: "1315?", until: "1929-06", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "closed on paper in 1918; from 1923 a secret community lived round its churches until the last was shut"}
+    - {value: theological school, from: "1822", until: "", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "moved here from the Zaikonospassky Monastery"}
+    - {value: dwellings, from: "1918", until: "1959~", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the houses and some of the churches; the tenants were moved out after the ministry of culture took the monastery in 1959"}
+    - {value: library, from: "1919", until: "", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the Central Medical Library, in the Church of St Sergius; a works and a sports hall followed it there"}
+    - {value: works, until: "1959~", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "repairs of farm machines in the Church of the Bogolyubovo Icon, a foundry in the cathedral"}
+    - {value: rehearsal hall, from: "198X", until: "", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "of the Beryozka dance company, in the Church of St Sergius"}
+    - {value: warehouse, until: "198X", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the cathedral, for a store of works of art of the ministry of culture"}
+    - {value: museum, from: "1971", until: "2014-12", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the State Museum of Literature, in the Naryshkin chambers; its first rooms in the monastery date from after 1959"}
+    - {value: church, from: "1992", until: "2009", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "a metochion of the Patriarch, with the Church's department of religious teaching"}
+    - {value: monastery, from: "2009-10-10", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "by a decision of the Synod; 11 monks in 2019"}
+  not_in_worship: {from: "1929-06", until: "1992", source: "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь", note: "the last to be shut was the Church of the Bogolyubovo Icon; services began again in that of St Sergius"}
+  dedicated_to: {value: Q1652445, source: "https://en.wikipedia.org/wiki/Vysokopetrovsky_Monastery", note: "the cathedral: St Peter, first metropolitan of Russia to sit in Moscow. An older dedication to the apostles Peter and Paul is told"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/vysoko-petrovskiy-monastyr/", note: "the grounds are free, with no ticket; the page gives no hours for them. Tours are daily 10:00-19:00 by order, and a joined one goes on Sundays at 13:00 (August 2026)"}
+  visible: something
+  address: "ul. Petrovka 28/2"
+  website: "https://vpmon.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vysokopetrovsky_Monastery"
+  picture: "VysokopetrovskyMonastery.JPG"
+  outline: {osm: relation/3138564}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Vysokopetrovsky_Monastery"
+  - "https://ru.wikipedia.org/wiki/Высоко-Петровский_монастырь"
+  - "https://vpmon.ru/"
+  - "https://travelbelka.ru/ekskursii/mesta/vysoko-petrovskiy-monastyr/"
+unmodelled:
+  - fact: "The Church of the Bogolyubovo Icon in the Vysokopetrovsky Monastery is under restoration in August 2026 and holds no services; other churches of the monastery open to a tour alone"
+    class: part-state
+    missing: "works in one building of a place while the rest is open"
+  - fact: "The buildings of the Vysokopetrovsky Monastery of the mid-18th century are perhaps to designs of Dmitry Ukhtomsky or Ivan Michurin"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  A walled monastery on the hill of Petrovka street, which has its name from it: an octagonal cathedral by an Italian of the
+  1510s among red-and-white buildings of the Naryshkins, the family of Peter the Great's mother, who made it their burial place
+  after two of them were killed in the revolt of 1682.
+  In 1812 a thousand French horsemen stood in it, and people accused of setting fire to Moscow were shot at its wall.
+  Its secret community of the 1920s, under Bishop Bartholomew Remov, went on at the Church of the Nativity in Putinki until the
+  arrests of 1935. Several of its monks who were shot are saints today.
+  Restored from 1953 to 1987 under Boris Dedushenko, who gave the cathedral back its form of the 16th century, and again in 2017 and 2018;
+  the vault of the Naryshkins was done in 2021. No page asks for a scarf.

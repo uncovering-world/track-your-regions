@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: andronikov-monastery
+ids: {wikidata: [Q1954245, Q4504313]}
+statements:
+  name: Andronikov Monastery
+  alias: [Andronikov Monastery of the Saviour, Spaso-Andronikov Monastery, Andrei Rublev Museum, Central Andrey Rublev Museum of Ancient Russian Culture and Art, Андроников монастырь, Музей имени Андрея Рублёва]
+  shape: area
+  location: {lat: 55.74889, lon: 37.67083}
+  placed_in: Russia > Moscow
+  founded: {from: "1357", source: "https://en.wikipedia.org/wiki/Andronikov_Monastery", note: "by Metropolitan Alexius, by the lives of the saints after a vow made in a storm on the way to Constantinople"}
+  stood:
+    - {from: "1357-08-16", until: "1368", reason: destroyed, source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "the first cathedral, of wood, from its consecration to a fire, in the version of the historians Wagner and Ulyanov"}
+    - {from: "1427", source: "https://en.wikipedia.org/wiki/Andronikov_Monastery", note: "the Cathedral of the Saviour, the oldest building of Moscow that stands whole; by the same two historians a stone cathedral was built before it, after the fire"}
+  construction:
+    - {from: "1420", until: "1427", source: "https://en.wikipedia.org/wiki/Andronikov_Monastery", note: "the Cathedral of the Saviour, of white stone; the historian Voronin has 1425 to 1427"}
+    - {from: "1504", until: "1506", source: "https://en.wikipedia.org/wiki/Andronikov_Monastery", note: "the refectory"}
+    - {from: "1690", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "the abbot's house by the Holy Gate"}
+    - {from: "1691", until: "1739", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "the Church of the Archangel Michael above the refectory, with the vault of the Lopukhins; the article's list of buildings and the English article begin it in 1694"}
+    - {from: "17XX", until: "", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "the monks' house, at the beginning of the century"}
+    - {from: "1747", until: "1756", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "the walls in stone, with the gate church; the list of the same article has walls and towers of the 17th and 18th centuries"}
+    - {from: "1795", until: "", source: "https://en.wikipedia.org/wiki/Andronikov_Monastery", note: "the bell tower over the gate, 73 m high, pulled down from 1929 to 1932"}
+    - {from: "1810", until: "1814", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "the church school"}
+    - {from: "1846", until: "1850", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "the cathedral rebuilt after the fire of 1812, with two side chapels and a tent roof"}
+    - {from: "1959", until: "1960", source: "https://en.wikipedia.org/wiki/Andronikov_Monastery", note: "the cathedral given back its old form: the dome and the gables were made anew, and the changes of 1846-1850 taken away"}
+  maker:
+    - {value: Rodion Kazakov, role: architect, source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "the bell tower that is gone"}
+    - {value: Pyotr Gerasimov, role: architect, source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "the cathedral as it was rebuilt from 1846 to 1850"}
+  use:
+    - {value: monastery, from: "1357", until: "1918", source: "https://en.wikipedia.org/wiki/Andronikov_Monastery"}
+    - {value: theological school, from: "18XX", until: "", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "in the 19th century"}
+    - {value: concentration camp, from: "1918~", until: "1922", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "of the Cheka, for officers and political opponents, with mass shootings; the English article says mostly for foreigners"}
+    - {value: colony for street children, from: "1922", until: "1928", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь"}
+    - {value: dwellings, from: "1928", until: "", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "200 rooms for workers of the Hammer and Sickle steel works, in the churches too; offices of the defence commissariat beside them in the 1930s and 1940s"}
+    - {value: museum, from: "1960", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "of old Russian art, named after Andrei Rublev; decreed by Stalin on 10 December 1947 and under its present name since 1985"}
+    - {value: church, from: "1989", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "the cathedral, a church of the Patriarch beside the museum; the English article has it handed back in 1991"}
+  not_in_worship: {from: "1918", until: "1989", source: "https://ru.wikipedia.org/wiki/Андроников_монастырь", note: "from the closing of the monastery; no article gives the last service"}
+  dedicated_to: {value: Q223246, source: "https://en.wikipedia.org/wiki/Andronikov_Monastery", note: "the image of the Saviour Not Made by Hands"}
+  access: {value: open, source: "https://www.rublev-museum.ru/visitors/address-and-opening-hours/", note: "the grounds are free, daily 9:00-21:00. The museum: on Mondays, Tuesdays and Fridays 11:00-19:00, on Thursdays 13:00-21:00, on Saturdays 11:00-19:00 and its exhibition hall 13:00-21:00, on Sundays 11:00-18:00; shut on Wednesdays; 450 roubles, foreigners 600 (https://travelbelka.ru/ekskursii/mesta/andronikov-monastyr/, checked on 22 December 2026). It is shut from 30 December 2026 to 2 January 2027"}
+  visible: something
+  address: "Andronyevskaya ploshchad 10"
+  website: "https://www.rublev-museum.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Andronikov_Monastery"
+  picture: "Moscow 05-2017 img29 Andronikov Monastery.jpg"
+  outline: {osm: relation/7064791}
+kinds:
+  places-of-worship: {type: church}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Andronikov_Monastery"
+  - "https://ru.wikipedia.org/wiki/Андроников_монастырь"
+  - "https://www.rublev-museum.ru/"
+  - "https://www.rublev-museum.ru/visitors/address-and-opening-hours/"
+  - "https://travelbelka.ru/ekskursii/mesta/andronikov-monastyr/"
+unmodelled:
+  - fact: "The icon painter Andrei Rublev was a monk of the Andronikov Monastery, painted its cathedral, died there about 1428 and was buried there; the grave is lost"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The archpriest Avvakum was held under arrest in the Andronikov Monastery in August 1653"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A monastery that was not opened again: since 1960 its buildings are the museum of old Russian icons that bears Andrei Rublev's
+  name. The cathedral alone is a church again, a metochion of the Patriarch, open to services and beside the museum. In 2019 the Church
+  asked for the whole ensemble, and the museum's director spoke against it.
+  Of the frescoes of Rublev and Daniil Chyorny only scraps of ornament are left. The name is that
+  of Andronik, the first abbot, a pupil of Sergius of Radonezh.
+  The graveyard, with soldiers of the Northern War and of 1812, was destroyed in 1927 by the Russian article and in 1928 by the English.
+  Its bell tower was second in Moscow to Ivan the Great alone; a small wooden belfry took its place later.
+  Pictures without a flash are in the price of the museum's ticket; inside the cathedral the priest gives leave.
+  No page read says how a visitor is to dress, or bars one who does not worship.

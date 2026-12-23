@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ostankino-palace
+ids: {wikidata: Q1144475}
+statements:
+  name: Ostankino Palace
+  alias: [Ostankino Estate, Останкинский дворец, Усадьба Останкино]
+  shape: area
+  location: {lat: 55.82538, lon: 37.61464}
+  placed_in: Russia > Moscow
+  stood: {from: "1683", source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)", note: "the Church of the Life-giving Trinity, its oldest building"}
+  construction:
+    - {from: "1678", until: "1683", source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)", note: "the brick Church of the Life-giving Trinity, for Prince Mikhail Cherkassky"}
+    - {from: "1792", until: "1793", source: "https://en.wikipedia.org/wiki/Ostankino_Palace", note: "the wooden palace round the theatre, with the Egyptian and Italian pavilions"}
+    - {from: "1793", until: "1798", source: "https://en.wikipedia.org/wiki/Ostankino_Palace", note: "the rooms; the Russian article has the palace finished in 1799"}
+    - {from: "1877", until: "1878", source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)", note: "the bell tower of the Trinity Church"}
+  maker:
+    - {value: Pavel Potekhin, role: architect, source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)", note: "a serf; the Trinity Church"}
+    - {value: Pavel Argunov, role: architect, source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)", note: "a serf of the Sheremetevs, who carried out and reworked the drawings with the two below"}
+    - {value: Alexei Mironov, role: architect, source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)"}
+    - {value: Grigory Dikushin, role: architect, source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)"}
+    - {value: Nikolai Sultanov, role: architect, source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)", note: "the bell tower of the Trinity Church"}
+  use:
+    - {value: summer residence and theatre, from: "1795-08-02", until: "1809", source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)", note: "the day of the first performance; the English article has the company cut down in 1800 and dissolved after the death of Sheremetev's wife, and Sheremetev dead in 1809"}
+    - {value: museum, from: "1919-05-01", source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)", note: "from 1938 the Palace-Museum of the Art of Serfs; the estate's name came back in 1982"}
+    - {value: public park, from: "1932", source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)", note: "the count's park, first as a park of culture named after Dzerzhinsky; Ostankino Park again since 1991"}
+  closure: {from: "2013-02", source: "https://ru.wikipedia.org/wiki/Останкино_(усадьба)", note: "the palace with its theatre, for restoration; two of its pavilions have opened since"}
+  access: {value: restricted, source: "https://travelbelka.ru/ekskursii/mesta/usadba-ostankino/", note: "checked on 22 December 2026: only the Egyptian and Italian pavilions, and only with a guided group; from Tuesday to Sunday 10:00-16:00 in winter. Shut on Mondays, on the last Tuesday of a month, on 31 December, 1 January and 4 January. The Egyptian pavilion 450 roubles in August 2026"}
+  visible: something
+  address: "1-ya Ostankinskaya ul. 5"
+  website: "https://ostankino-museum.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ostankino_Palace"
+  picture: "Ostdv5.jpg"
+  outline: {osm: relation/17970371}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Ostankino_Palace"
+  - "https://ru.wikipedia.org/wiki/Останкино_(усадьба)"
+  - "https://ostankino-museum.ru/"
+  - "https://ostankino-museum.ru/novosti/"
+  - "https://travelbelka.ru/ekskursii/mesta/usadba-ostankino/"
+unmodelled:
+  - fact: "The theatre and the state rooms of Ostankino Palace are shut for restoration in December 2026, while its Egyptian pavilion and, since 16 September 2026, its Italian pavilion receive visitors"
+    class: part-state
+    missing: "works in one building of a place while the rest is open"
+  - fact: "Ostankino Palace has no single architect: Francesco Camporesi, Ivan Starov and Vincenzo Brenna are named for parts of it, each with a different degree of certainty, and the older attribution to Vasily Bazhenov is rejected"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  A palace built round a theatre. The lands are named in 1558; Count Nikolai Sheremetev chose them for his theatre in 1790 and
+  had his serfs raise the palace of wood for his company of serf actors, one of whom, Praskovya Zhemchugova, became his wife. The
+  Russian article calls it the one theatre of the end of the 18th century left in Russia with its stage, hall and dressing
+  rooms. It played in public for one spring, that of 1797, by the English article.
+  A visitor of December 2026 sees two pavilions with their old parquet, chandeliers and gilding, and the palace itself from
+  outside under scaffolding and a cover. No page read gives a date for the theatre.
+  The palace has never been heated: dress for it. Visitors are given slippers for the parquet.
+  The Trinity Church beside it is in use by the church; the Russian article calls it a house of the patriarch in one place and of
+  the Optina hermitage in another, and has no services in it from 1935 to 1991. Part of the park is fenced off for the works.
+  The rooms of the Restoration and Storage Centre, with their show about the works, are shut for a time.
+  The home page of the museum still carried an old notice in December 2026 that the Egyptian pavilion is shut until spring 2026.
+  It has been one museum with Kuskovo since the autumn of 2022.

@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arkhangelskoye
+ids: {wikidata: [Q2861586, Q51995558]}
+statements:
+  name: Arkhangelskoye
+  alias: [Arkhangelskoye Palace, Arkhangelskoye Estate, Архангельское]
+  shape: area
+  location: {lat: 55.78528, lon: 37.28417}
+  placed_in: Russia > Moscow Oblast > Krasnogorsk
+  stood: {from: "166X", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the Church of the Archangel Michael, its oldest building. The English article dates it to 1646, but the church of that year was of wood by the Russian one"}
+  construction:
+    - {from: "166X", until: "", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the stone Church of the Archangel Michael"}
+    - {from: "1784", until: "182X", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the Great Palace, finished after the fire of January 1820"}
+    - {from: "1816", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the storeroom above the ravine, rebuilt"}
+    - {from: "1817", until: "1818", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the Gonzaga Theatre, opened on 8 June 1818 before Alexander I, and the rebuilding of the small palace Caprice"}
+    - {from: "1819", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the Temple of Catherine II"}
+    - {from: "1822", until: "1823", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the office wing, rebuilt"}
+    - {from: "1824", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the Holy Gate; the English article has 1825-1826"}
+    - {from: "1829", until: "1830", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the walls of the terraces, rebuilt, and the last works in the park"}
+    - {from: "1909", until: "1916", source: "https://en.wikipedia.org/wiki/Arkhangelskoye_Palace", note: "the Colonnade, meant as the burial church of the Yusupovs and never used as one"}
+    - {from: "1934", until: "1937", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the two blocks of the army sanatorium above the river, where the greenhouses had stood"}
+  maker:
+    - {value: Jacob Guerne, role: architect, source: "https://en.wikipedia.org/wiki/Arkhangelskoye_Palace", note: "the design of the palace, ordered in Paris in 1780; the Russian article thinks that he never came to Russia"}
+    - {value: Giacomo Trombara, role: architect, source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "led the building of the palace after its beginning"}
+    - {value: Yevgraf Tyurin, role: architect, source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the palace after the fire of 1820, the Caprice, the Temple of Catherine II and the office wing"}
+    - {value: Pietro Gonzaga, role: designer, source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the sketches of the theatre, and its painted scenes"}
+    - {value: Osip Bove, role: architect, source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the project of the theatre; the storeroom of 1816"}
+    - {value: V. G. Dregalov, role: architect, source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the walls of the terraces"}
+    - {value: Roman Klein, role: architect, source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the Colonnade"}
+    - {value: V. P. Apyshkov, role: architect, source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "the blocks of the sanatorium"}
+  use:
+    - {value: country estate, until: "1917", source: "https://en.wikipedia.org/wiki/Arkhangelskoye_Palace", note: "of the Golitsyns from 1703 to 1810 and then of the Yusupovs"}
+    - {value: porcelain painting works, from: "1814", until: "1839", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "of Prince Yusupov, with serfs for painters"}
+    - {value: museum, from: "1919-05-01", source: "https://ru.wikipedia.org/wiki/Архангельское_(музей-усадьба)"}
+    - {value: military sanatorium, from: "1933", source: "https://ru.wikipedia.org/wiki/Архангельское_(музей-усадьба)", note: "on a part of the ground; its two blocks were finished in 1937, and it was away from 1941 to May 1943"}
+    - {value: military hospital, until: "1942-08", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "in the blocks of the sanatorium"}
+    - {value: sports base, from: "1945", until: "199X", source: "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)", note: "of the army club CSKA, among others for football and ice hockey"}
+  access: {value: open, source: "https://arhangelskoe.su/for_visitor/working_hours/", note: "the park daily 10:00-20:00 in winter, last entry at 19:00; the houses that are open, from Tuesday to Sunday 10:00-18:00, and none on the last Tuesday of a month. Park 300 roubles, Colonnade 250, west wing 300, Caprice 400 (https://travelbelka.ru/ekskursii/mesta/arhangelskoe/, September 2026)"}
+  visible: something
+  address: "poselok Arkhangelskoye, Krasnogorsk"
+  website: "https://arhangelskoe.su/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arkhangelskoye_Palace"
+  picture: "Arkhangelskoe Palace.jpg"
+  outline: {osm: relation/2874968}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Arkhangelskoye_Palace"
+  - "https://ru.wikipedia.org/wiki/Архангельское_(усадьба)"
+  - "https://ru.wikipedia.org/wiki/Архангельское_(музей-усадьба)"
+  - "https://arhangelskoe.su/"
+  - "https://arhangelskoe.su/for_visitor/working_hours/"
+  - "https://travelbelka.ru/ekskursii/mesta/arhangelskoe/"
+unmodelled:
+  - fact: "In December 2026 the Great Palace of Arkhangelskoye is shut for restoration, except its west wing, while the park, the small palace Caprice, the Colonnade and the Gonzaga Theatre are open"
+    class: part-state
+    missing: "works in one building of a place while the rest is open"
+notes: |
+  The grandest of the estates round Moscow: a palace over terraces with marble statues, which step down to an old arm of the
+  Moskva. What is missing for a visitor of December 2026 is the palace itself. Its state rooms are under restoration, and the
+  museum names no day for them.
+  Open are the west wing, with carriages; the Caprice, with porcelain; the Colonnade, by hourly turns; and the Gonzaga Theatre,
+  where the exhibitions are open from Tuesday to Sunday and a guided tour starts at 13:30 at weekends. The exhibition rooms named Botanical
+  Greenhouses are shut while they are arranged anew; they hold no plants.
+  The theatre keeps its first curtain and four sets of scenes painted by Gonzaga in his own hand.
+  The Church of the Archangel Michael, above the river, is a working parish church outside the park's fence.
+  The French plundered the estate in 1812, and serfs in revolt broke much of what was left. Pushkin has a monument in the park, of 1903.
+  The guide of travelbelka.ru finds the park worth the trip for itself, and warns against the dearest joint ticket while the palace is shut.

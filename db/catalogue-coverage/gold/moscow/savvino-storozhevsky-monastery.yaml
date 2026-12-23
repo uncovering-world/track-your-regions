@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: savvino-storozhevsky-monastery
+ids: {wikidata: Q3656882}
+statements:
+  name: Savvino-Storozhevsky Monastery
+  alias: [Monastery of St Savva of Storozhi, Саввино-Сторожевский монастырь]
+  shape: area
+  location: {lat: 55.72778, lon: 36.81611}
+  placed_in: Russia > Moscow Oblast > Zvenigorod
+  founded: {from: "1398", source: "https://en.wikipedia.org/wiki/Savvino-Storozhevsky_Monastery", note: "by St Savva, a disciple of Sergius of Radonezh, for Prince Yuri of Zvenigorod"}
+  stood: {from: "1405?", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "the white-stone Cathedral of the Nativity of the Mother of God; the year is the traditional one and is disputed"}
+  construction:
+    - {from: "1405?", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "the cathedral; it stood when Savva was buried in it in 1407, by the English article"}
+    - {from: "1650", until: "1654", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "Tsar Alexei's works: the walls with seven towers, of which six are left, the gate church of the Trinity, the refectory, the Tsaritsa's Chambers and the north part of the tsar's palace"}
+    - {from: "1674", until: "1676", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "the tsar's palace made about 100 m long, on one floor"}
+    - {from: "1686", until: "1687", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "a second floor on the tsar's palace"}
+    - {from: "1695", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "the Transfiguration church by the refectory, for the regent Sophia; the English article puts it in 1650"}
+    - {from: "182X", until: "", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "the house of the church schools, in place of the treasurer's"}
+  maker:
+    - {value: Ivan Sharutin, role: architect, source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "the gate church, the walls and the towers"}
+    - {value: Dmitry Borisov, role: architect, source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "the house of the church schools"}
+  use:
+    - {value: monastery, from: "1398", until: "", source: "https://en.wikipedia.org/wiki/Savvino-Storozhevsky_Monastery", note: "no article gives the year of its closing: by the English one the monks were driven out after May 1918, by the Russian one it was closed by June 1921"}
+    - {value: country residence of the tsar, from: "1650", until: "", source: "https://en.wikipedia.org/wiki/Savvino-Storozhevsky_Monastery", note: "of Alexei, in two palaces inside the walls"}
+    - {value: labour camp, from: "1919-05-08", until: "1921-01", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "with children among the prisoners, and Polish prisoners of war in 1920"}
+    - {value: museum, from: "1921-06-25", until: "1939", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "shut from October 1927 to April 1928"}
+    - {value: labour commune for homeless children, from: "1927-10", until: "", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь"}
+    - {value: barracks, from: "1939", until: "", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь"}
+    - {value: military sanatorium, until: "1962", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "in the Tsaritsa's Chambers; the beginning is not told"}
+    - {value: museum, from: "1947", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "of Zvenigorod, first in the cathedral and from June 1968 in the Tsaritsa's Chambers. Its rooms there are shut in December 2026"}
+    - {value: monastery, from: "1995", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "beside the museum, under an agreement of 9 February 1995; the English article has the buildings assigned to the Danilov Monastery in 1985"}
+  not_in_worship: {until: "199X", source: "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь", note: "services began again in the cathedral at the museum's hours; neither the year they began nor that of the last before is told"}
+  dedicated_to: {value: Q501107, source: "https://en.wikipedia.org/wiki/Savvino-Storozhevsky_Monastery", note: "the Nativity of the Mother of God"}
+  access: {value: open, source: "https://savvastor.ru/", note: "daily from 6:00 to the end of the evening service; no ticket is asked. The belfry only with a tour, 300 roubles (https://travelbelka.ru/ekskursii/mesta/savvino-storozhevskiy/, August 2026)"}
+  visible: something
+  address: "Ratekhinskoye shosse 8, Zvenigorod"
+  website: "https://savvastor.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Savvino-Storozhevsky_Monastery"
+  picture: "Savvino-StorozhevskyMonastery DJI 0317.jpg"
+  outline: {osm: relation/1651838}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Savvino-Storozhevsky_Monastery"
+  - "https://ru.wikipedia.org/wiki/Саввино-Сторожевский_монастырь"
+  - "https://savvastor.ru/"
+  - "https://zvenmuseum.ru/posetitelyam/rezhim-raboty/"
+  - "https://travelbelka.ru/ekskursii/mesta/savvino-storozhevskiy/"
+unmodelled:
+  - fact: "In December 2026 the Zvenigorod museum's exhibitions in the Tsaritsa's Chambers of the Savvino-Storozhevsky Monastery are not working, while the monastery is open"
+    class: part-state
+    missing: "works in one building of a place while the rest is open"
+  - fact: "St Savva of Storozhi lived in a cave by the monastery he had founded and was buried in its cathedral in 1407"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A small white fortress on Storozhi hill above the Moskva, with a stone cathedral of the early 15th century, and the
+  palace where Tsar Alexei stayed on his way to pray.
+  The ground is shared by a monastery and a museum, and in December 2026 only the monastery receives. The museum's page of hours says
+  that its rooms in the Tsaritsa's Chambers do not work; it shows its things in the Manege in the town.
+  The kokoshnik gables that crown the cathedral were put back by Soviet restorers. The large bell of 35 tonnes was broken in 1941,
+  and a new one hangs in its place. The relics of St Savva came back in August 1998.
+  No beach or sports clothes; women in trousers or with a bare head are lent a skirt and a scarf at the gate. The buildings may be
+  photographed, the monks and the inside of the churches may not. No animals and no picnics.
+  The French held the monastery in 1812 and did not plunder it.
+  Outside the walls are the hermitage, a cave and a bath of spring water, which some pilgrims come for first.

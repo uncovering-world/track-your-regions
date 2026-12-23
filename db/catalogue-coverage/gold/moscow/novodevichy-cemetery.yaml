@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: novodevichy-cemetery
+ids: {wikidata: Q208175}
+statements:
+  name: Novodevichy Cemetery
+  alias: [Novodevichye Cemetery, Новодевичье кладбище]
+  shape: area
+  location: {lat: 55.72472, lon: 37.55417}
+  placed_in: Russia > Moscow
+  stood: {from: "1904", source: "https://ru.wikipedia.org/wiki/Новодевичье_кладбище", note: "the year it opened, from which its age is officially counted; the ground was set apart in 1898, which the English article gives for the opening"}
+  construction:
+    - {from: "1898", until: "1904", source: "https://ru.wikipedia.org/wiki/Новодевичье_кладбище", note: "the old cemetery, two hectares of kitchen gardens south of the convent, with brick walls and towers"}
+    - {from: "1949", until: "1956", source: "https://ru.wikipedia.org/wiki/Новодевичье_кладбище", note: "the new cemetery: the ground doubled in 1949, its walls, gate and service rooms built from 1950 to 1956"}
+    - {from: "197X", until: "", source: "https://ru.wikipedia.org/wiki/Новодевичье_кладбище", note: "the newest cemetery, laid out in the late 1970s on a filled-in pond and a stonecutters' yard"}
+  maker:
+    - {value: Ivan Mashkov, role: architect, source: "https://ru.wikipedia.org/wiki/Новодевичье_кладбище", note: "the old cemetery; he is buried in it"}
+    - {value: Sergey Rodionov, role: architect, source: "https://ru.wikipedia.org/wiki/Новодевичье_кладбище", note: "the old cemetery"}
+  use: {value: cemetery, from: "1904", source: "https://ru.wikipedia.org/wiki/Новодевичье_кладбище"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/novodevichye-kladbische/", note: "free, no ticket; daily 9:00-19:00 from May to September and 9:00-17:00 from October to April (checked on 22 December 2026). It is shut for some funerals of state figures"}
+  visible: something
+  address: "Luzhnetsky proyezd 2"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Novodevichy_Cemetery"
+  website: {value: "https://ritual.mos.ru/perechen/cemetery/novodevichy-cemetery.php", source: "https://ru.wikipedia.org/wiki/Новодевичье_кладбище", note: "the page of Ritual, the city's cemeteries service, which the infobox gives; it was not opened"}
+  picture: "Novodevichy Cemetery propylaea.jpg"
+  outline: {osm: relation/1543093}
+kinds:
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Novodevichy_Cemetery"
+  - "https://ru.wikipedia.org/wiki/Новодевичье_кладбище"
+  - "https://novodevichye.com/"
+  - "https://travelbelka.ru/ekskursii/mesta/novodevichye-kladbische/"
+notes: |
+  The burial ground of Soviet and Russian fame, outside the south wall of the Novodevichy Convent and with a gate of its own:
+  7.5 ha in an old, a new and a newest part, with about 26,000 people by the Russian article and more than 27,000 by the
+  English. Chekhov, Gogol, Shostakovich, Prokofiev, Bulgakov, Stanislavsky, Khrushchev, Yeltsin and Gorbachev lie in it; many
+  come for the sculpture of the tombs. Maps stood at the entrance in 2017.
+  Its rank came in the 1930s, when the burial grounds of the Simonov and Danilov monasteries were cleared and the
+  remains of Gogol and others were brought to it. From the 1970s one paid to get in, after damage to Khrushchev's grave; today one
+  does not. Funerals and family burials go on.
+  The Russian article counts the cemetery to the World Heritage property 1097; UNESCO's list names the convent alone.
+  The older graves of the convent itself stand within its walls.

@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: novodevichy-convent
+ids: {wikidata: Q270725, whc: "1097"}
+statements:
+  name: Novodevichy Convent
+  alias: [New Maiden Convent, New Maidens' Monastery, Ensemble of the Novodevichy Convent, Bogoroditse-Smolensky Monastery, Новодевичий монастырь]
+  shape: area
+  location: {lat: 55.72597, lon: 37.55658}
+  placed_in: Russia > Moscow
+  founded: {from: "1524-05-13", source: "https://en.wikipedia.org/wiki/Novodevichy_Convent", note: "by Grand Duke Vasily III, in thanks for the taking of Smolensk in 1514; the Russian article adds the Gregorian 23 May"}
+  stood: {from: "1525", source: "https://ru.wikipedia.org/wiki/Новодевичье_кладбище", note: "the Smolensky Cathedral, its oldest building, finished in 14 months"}
+  construction:
+    - {from: "1524", until: "1525", source: "https://en.wikipedia.org/wiki/Novodevichy_Convent", note: "the Smolensky Cathedral, by the documents; the article says that most scholars have it rebuilt in the 1550s or 1560s"}
+    - {from: "1598", until: "1605", source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "under Boris Godunov, elected tsar here in 1598, the years of his reign: stone walls and towers, some 15 to 20 m inside today's, and the Irina chambers with a church, now St Ambrose's"}
+    - {from: "168X", until: "1690", source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "for the regent Sophia: the walls and towers built anew, the refectory with the Church of the Dormition, the gate churches of the Transfiguration and of the Protection, and in 1690 the bell tower of 72 m. The English article has most of the churches in the 1680s"}
+    - {from: "1898", until: "1903", source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "the restoration that gave the cathedral another roof line and remade its gallery and porches"}
+  maker:
+    - {value: Sergey Rodionov, role: architect, source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "the works of 1898-1903"}
+    - {value: Ivan Mashkov, role: architect, source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "the cathedral in the works of 1898-1903"}
+  use:
+    - {value: convent, from: "1524", until: "1922", source: "https://en.wikipedia.org/wiki/Novodevichy_Convent", note: "in its first two centuries women of the ruling families were shut away in it, by the Russian article"}
+    - {value: military hospital, from: "1724", until: "", source: "https://en.wikipedia.org/wiki/Novodevichy_Convent"}
+    - {value: orphanage, from: "1724", until: "", source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "for 250 foundling girls, who were taught to make lace"}
+    - {value: museum, from: "1922", until: "2010", source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "first of Tsarevna Sophia and the Streltsy, then the Museum of Women's Emancipation; a branch of the State Historical Museum from 1934; the buildings were handed to the diocese on 22 March 2010"}
+    - {value: dwellings, until: "", source: "https://en.wikipedia.org/wiki/Novodevichy_Convent", note: "most of the buildings became flats, after the convent was closed"}
+    - {value: theological school, from: "1943", until: "1948", source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "courses in the Lopukhin chambers, from 14 June 1944 an institute; moved to the Trinity Lavra"}
+    - {value: workshops, from: "1949", until: "1961", source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "Sofrino's, for church goods, in the cellars of the Dormition Church and in the bell tower"}
+    - {value: residence of the Metropolitan of Krutitsy and Kolomna, from: "1964", until: "2021", source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "in the Lopukhin chambers; the English article has it since 1980"}
+    - {value: convent, from: "1994", source: "https://en.wikipedia.org/wiki/Novodevichy_Convent", note: "30 nuns in 2019, by the Russian article"}
+    - {value: museum, from: "2010", source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "the church museum of the Moscow diocese"}
+  not_in_worship: {from: "1929", until: "1944", source: "https://en.wikipedia.org/wiki/Novodevichy_Convent", note: "the convent was closed in 1922 and its cathedral last, in 1929; the gate church of the Transfiguration opened again in 1944, and the Church of the Dormition in 1945"}
+  dedicated_to: {value: Q1998132, source: "https://en.wikipedia.org/wiki/Novodevichy_Convent", note: "the icon Our Lady of Smolensk; the cathedral and the full old name are of it"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/novodevichiy-monastyr/", note: "the grounds are free for Russian citizens; foreigners pay 1,000 roubles for the grounds with the church museum. The museum is open daily 9:30-17:30, 500 roubles; a tour is booked two or three days ahead (prices of August 2026, hours checked on 22 December 2026). On great feasts the grounds can be shut (https://tonkosti.ru/Новодевичий_монастырь)"}
+  visible: something
+  address: "Novodevichy proyezd 1"
+  website: "https://novodev.msk.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Novodevichy_Convent"
+  picture: "2024 Novodevichy Convent in Moscow.jpg"
+  outline: {osm: relation/1543094}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2004", source: "https://en.wikipedia.org/wiki/Novodevichy_Convent"}
+    criterion: [i, iv, vi]
+    area_ha: {value: 5.18, source: "https://fr.wikipedia.org/wiki/Couvent_de_Novodievitchi", note: "the infobox"}
+    buffer_ha: {value: 47, source: "https://fr.wikipedia.org/wiki/Couvent_de_Novodievitchi", note: "the infobox"}
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Novodevichy_Convent"
+  - "https://ru.wikipedia.org/wiki/Новодевичий_монастырь"
+  - "https://ru.wikipedia.org/wiki/Новодевичье_кладбище"
+  - "https://fr.wikipedia.org/wiki/Couvent_de_Novodievitchi"
+  - "https://novodev.msk.ru/"
+  - "https://novodev.msk.ru/kontakty/"
+  - "https://travelbelka.ru/ekskursii/mesta/novodevichiy-monastyr/"
+  - "https://tonkosti.ru/Новодевичий_монастырь"
+unmodelled:
+  - fact: "The Smolensky Cathedral of the Novodevichy Convent is open at services alone and is not shown to tourists; the small church of St Ambrose is the one most often open"
+    class: part-state
+    missing: "the rule of access of one part of a place"
+  - fact: "The ensemble of the Novodevichy Convent and most of its buildings are given to the architect Pyotr Potapov by a document of the late 18th century"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The regent Sophia Alekseyevna, half-sister of Peter the Great, was shut up in the Novodevichy Convent from 1689 until her death in 1704"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Eudoxia Lopukhina, first wife of Peter the Great, lived in the Novodevichy Convent from 1727 until her death in 1731"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The restorer Pyotr Baranovsky lived in the Novodevichy Convent for about 50 years, and the artist Vladimir Tatlin had his workshop in its bell tower"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Yelena Sheremeteva, daughter-in-law of Ivan the Terrible, lived in the Novodevichy Convent from 1581 to 1587"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Irina Godunova, widow of Tsar Fyodor, lived in the Novodevichy Convent from January 1598 to 1603, at first with her brother Boris Godunov, until he became tsar"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A walled convent in a bend of the Moskva, some 5 ha, whose churches, walls and bell tower are mostly of the late 17th century:
+  the best-known example of the Moscow Baroque. It has its own museum, run by the church, and its own graves inside the walls:
+  the poet Denis Davydov, the general Brusilov, the historian Solovyov. Of some 2,000 tombs about 100 were left after the 1930s.
+  The Novodevichy Cemetery, outside the south wall, is another place with its own gate and file.
+  In 1571 the Crimean khan Devlet Giray burnt the convent. From 1610 to 1612 it went from hand to hand, and the cossacks of Ivan
+  Zarutsky sacked and burnt it. In 1744 it owned 14,489 peasants.
+  In 1812 the French, leaving Moscow, tried to blow it up; by the legend a nun put out the fuses.
+  Restoration began in 2014. A fire on 15 March 2015 burnt the scaffolding of the bell tower; by the Russian article part of the money
+  was stolen, by the deputy minister of culture Grigory Pirumov among others. The works were almost done in the autumn of 2024,
+  the convent's 500th year, and Patriarch Kirill consecrated the cathedral again on 26 October 2024. In November 2026
+  the Church of the Protection and that of St Ambrose were consecrated, by the convent's own news.
+  No page read says how a visitor is to dress.

@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: novospassky-monastery
+ids: {wikidata: Q2534058}
+statements:
+  name: Novospassky Monastery
+  alias: [New Monastery of the Saviour, Новоспасский монастырь]
+  shape: area
+  location: {lat: 55.7322, lon: 37.6562}
+  placed_in: Russia > Moscow
+  founded: {from: "1490", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "on this ground, by Ivan III, who moved out the monks of the Saviour in the Wood of the Kremlin, a house of about 1330; the English article gives 1491"}
+  stood: {from: "1494", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the first stone cathedral; the oldest part that stands is the wall of the 1640s"}
+  construction:
+    - {until: "1494", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the first stone Cathedral of the Transfiguration, which today's took the place of"}
+    - {from: "1640", until: "1642", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the stone walls, some 650 m long, in place of wooden ones, with five towers"}
+    - {from: "1645", until: "1649", source: "https://en.wikipedia.org/wiki/Novospassky_Monastery", note: "the Cathedral of the Transfiguration; the text of the Russian article has it consecrated in September 1647"}
+    - {until: "1652", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the monks' cells with the Church of St Nicholas"}
+    - {from: "1673", until: "1675", source: "https://en.wikipedia.org/wiki/Novospassky_Monastery", note: "the Church of the Protection with the refectory"}
+    - {from: "1759", until: "1785", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the bell tower, 78 m high, in place of one of 1622"}
+    - {from: "1791", until: "1795", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the Church of the Sign, burial church of the Sheremetevs"}
+    - {until: "185X", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the Church of the Resurrection, finished under Archimandrite Jonathan, abbot from 1853 to 1859"}
+    - {from: "1900", until: "1902", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the Church of St Roman in the burial vault of the Romanovs under the cathedral; another line of the article gives 1903"}
+    - {from: "1907", until: "1911", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the chapel over the grave of the nun Dosifeya"}
+    - {from: "1913", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the chapel for the 300 years of the house of Romanov"}
+    - {from: "1995", until: "2002-03-10", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the Church of St Roman and the vault made again, with a new entrance on the south"}
+  maker:
+    - {value: Ivan Zherebtsov, role: architect, source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the bell tower"}
+    - {value: Yelizvoy Nazarov, role: architect, source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the Church of the Sign"}
+    - {value: Sergey Solovyov, role: architect, source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the Church of St Roman of 1902"}
+  use:
+    - {value: monastery, from: "1490", until: "1918", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь"}
+    - {value: burial place of the Romanov family, from: "1498~", until: "", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the first grave is of 1497 or 1498; the boyars who came before the tsars, and the mother of the first tsar in 1631"}
+    - {value: concentration camp, from: "1918", until: "", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "set up in the year the monastery was closed"}
+    - {value: prison, from: "1925", until: "", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the Second House of Correction for Women"}
+    - {value: sobering-up station of the police, until: "", source: "https://en.wikipedia.org/wiki/Novospassky_Monastery", note: "after the prison; no year is given"}
+    - {value: warehouse, from: "1935", until: "", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "of the NKVD: its Moscow archive in the cathedral, seized furniture and potatoes in the Church of St Nicholas"}
+    - {value: dwellings, from: "1935", until: "", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the people were moved out from 1960 on"}
+    - {value: restoration workshops, from: "1985", until: "1990", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the works began after a decision of 1968, and the English article has restorers in it from the 1970s"}
+    - {value: monastery, from: "1991-04", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь"}
+    - {value: museum, from: "2011", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "of the monastery's own history"}
+  closure: {from: "1918", until: "1991", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "a camp, a prison, then stores and flats of the security police; no article has it open to visitors in these years"}
+  not_in_worship: {from: "1918", until: "1991", source: "https://ru.wikipedia.org/wiki/Новоспасский_монастырь", note: "the year of the closing and that of the monks' return; no article gives the last service in its churches"}
+  dedicated_to: {value: Q201201, source: "https://en.wikipedia.org/wiki/Novospassky_Monastery", note: "the cathedral"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/novospasskiy-monastyr/", note: "free, daily 7:00-20:00; the museum 10:00-17:00, 100 roubles (checked on 25 August 2026). Scarves and skirts are lent at the gate; no pictures inside the churches"}
+  visible: something
+  address: "Krestyanskaya ploshchad 10"
+  website: "https://новоспасский-монастырь.рф/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Novospassky_Monastery"
+  picture: "Новоспасский монастырь и церковь Сорока мучеников Севастийских.jpg"
+  outline: {osm: relation/7295268}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Novospassky_Monastery"
+  - "https://ru.wikipedia.org/wiki/Новоспасский_монастырь"
+  - "https://новоспасский-монастырь.рф/"
+  - "https://travelbelka.ru/ekskursii/mesta/novospasskiy-monastyr/"
+unmodelled:
+  - fact: "The vault of the Romanovs, the walls, the bell tower and some churches of the Novospassky Monastery are opened to guided groups alone"
+    class: part-state
+    missing: "the rule of access of one part of a place"
+notes: |
+  A fortress monastery on the Krutitsy hill above the Moskva, the family burial place of the Romanovs before they were tsars. The walls
+  and the cathedral are of the 1640s, paid for by the first tsar of the house.
+  The nun Dosifeya, buried in 1810, was by legend a daughter of the Empress Elizabeth, the true Princess Tarakanova; her remains
+  lie in the vault of the Romanovs now. The remains of Grand
+  Duke Sergei Alexandrovich, killed by a bomb in the Kremlin 90 years before, were brought to it in 1995; the cross over them is a copy of the one that
+  stood in the Kremlin.
+  The cemetery, which took two thirds of the ground, was razed from 1927 to 1930. A plan to pull the whole monastery down for blocks of
+  flats was not carried out. Lightning broke the top of the bell tower in 1957, and it was mended in the 1980s and 1990s. People were
+  shot in the 1920s in the Italian Courtyard, which has been open since 2012.
+  A daily tour at 12:00 and 15:00 costs 400 roubles, by the page of August 2026.

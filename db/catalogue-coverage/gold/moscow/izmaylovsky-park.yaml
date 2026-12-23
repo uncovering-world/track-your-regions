@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: izmaylovsky-park
+ids: {wikidata: Q1511291}
+statements:
+  name: Izmaylovsky Park
+  alias: [Izmailovo Park, Измайловский парк, Измайлово]
+  shape: area
+  location: {lat: 55.78, lon: 37.78}
+  placed_in: Russia > Moscow
+  founded: {from: "1930", source: "https://en.wikipedia.org/wiki/Izmaylovsky_Park", note: "as a public park, on the woods of a royal estate that Tsar Alexei had made his country residence in 1663"}
+  stood: {from: "1930", source: "https://en.wikipedia.org/wiki/Izmaylovsky_Park"}
+  construction:
+    - {from: "1936", until: "1941", source: "https://ru.wikipedia.org/wiki/Измайлово_(природно-исторический_парк)", note: "the general plan of the park"}
+    - {from: "1957", source: "https://ru.wikipedia.org/wiki/Измайлово_(природно-исторический_парк)", note: "the big wheel, 60 m high, for the World Festival of Youth"}
+  maker:
+    - {value: V. I. Dolganov, role: architect, source: "https://ru.wikipedia.org/wiki/Измайлово_(природно-исторический_парк)", note: "the general plan of 1936-1941"}
+    - {value: M. P. Korzhev, role: architect, source: "https://ru.wikipedia.org/wiki/Измайлово_(природно-исторический_парк)", note: "the general plan of 1936-1941"}
+    - {value: M. I. Prokhorova, role: architect, source: "https://ru.wikipedia.org/wiki/Измайлово_(природно-исторический_парк)", note: "the general plan of 1936-1941"}
+    - {value: Georgy Khromov, role: designer, source: "https://ru.wikipedia.org/wiki/Измайлово_(природно-исторический_парк)", note: "the big wheel"}
+  use:
+    - {value: royal estate, from: "1663", until: "1837", source: "https://ru.wikipedia.org/wiki/Измайлово_(природно-исторический_парк)", note: "of Tsar Alexei; the ground belonged to the palace office from 1654 to 1837. Empress Anna kept a menagerie for hunting from 1731"}
+    - {value: public park, from: "1930", source: "https://en.wikipedia.org/wiki/Izmaylovsky_Park", note: "named after Stalin until 1961, from 1932 by the Russian article and from 1939 by the English"}
+    - {value: protected nature park, from: "1998-07-21", source: "https://ru.wikipedia.org/wiki/Измайлово_(природно-исторический_парк)", note: "of regional rank"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-park/", note: "free, at any hour (checked on 29 September 2026). Rides and boats are paid: the big wheel 600 roubles in August 2026"}
+  visible: something
+  website: "https://www.izmailovsky-park.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Izmaylovsky_Park"
+  picture: "Вид на Большое колесо обозрения и Круглый пруд, Измайловский ПКиО.jpg"
+  outline: {osm: relation/1671018}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Izmaylovsky_Park"
+  - "https://ru.wikipedia.org/wiki/Измайлово_(природно-исторический_парк)"
+  - "https://www.izmailovsky-park.ru/"
+  - "https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-park/"
+notes: |
+  A forest inside the city: 1,608.1 ha, of which the western part, by the metro, is a park of rides, cafes and a big wheel and the
+  rest is woods of lime, oak, birch and old pines, with ponds along the Serebryanka. Both articles give that area; the English one
+  gives it to the forest alone.
+  A stadium named after Stalin, planned as the largest of the country, was begun and stopped by the war. The metro station Partizanskaya was made
+  for it, in 1944.
+  The Tsar's Apiary, a scientific bee yard of 1865, has been a nature centre since 2002. In winter there are ski tracks and an ice rink.
+  The island with the gates, the cathedral and the Bridge Tower of the tsars' estate lies in the ponds north-west of the woods and is
+  a museum's ground, not the park's.

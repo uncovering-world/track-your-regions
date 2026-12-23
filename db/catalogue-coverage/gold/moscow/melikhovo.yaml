@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: melikhovo
+ids: {wikidata: Q564901}
+statements:
+  name: Melikhovo
+  alias: [Chekhov's estate, Chekhov Museum-Reserve, Мелихово]
+  shape: area
+  location: {lat: 55.11537, lon: 37.64854}
+  placed_in: Russia > Moscow Oblast > Chekhovsky District > Melikhovo
+  stood: {from: "184X", source: "https://en.wikipedia.org/wiki/Melikhovo", note: "the wooden main house, which Chekhov bought in 1892; no page dates its loss under the state farm, and it was built anew on its old place by 1960. The oldest building left is the guest cottage of 1894"}
+  construction:
+    - {from: "184X", source: "https://en.wikipedia.org/wiki/Melikhovo", note: "the first main house, destroyed in the years of the state farm"}
+    - {from: "1894", source: "https://en.wikipedia.org/wiki/Melikhovo", note: "the guest cottage in the garden"}
+    - {from: "1957", until: "1960", source: "https://en.wikipedia.org/wiki/Melikhovo", note: "the main house again"}
+  maker: {value: Anton Chekhov, role: designer, source: "https://ru.wikipedia.org/wiki/Мелихово_(усадьба)", note: "the guest cottage"}
+  use:
+    - {value: dwelling of Anton Chekhov, from: "1892-03", until: "1899-08", source: "https://en.wikipedia.org/wiki/Melikhovo", note: "with his parents and sister; he also received the sick here as a doctor"}
+    - {value: summer house, from: "1899", until: "1917", source: "https://en.wikipedia.org/wiki/Melikhovo", note: "of Baron Stuart; the Russian article puts a manufacturer between Chekhov and the baron, until 1908"}
+    - {value: state farm, from: "1927", until: "196X", source: "https://en.wikipedia.org/wiki/Melikhovo", note: "its garages and grain stores stood a few metres from the house"}
+    - {value: museum, from: "1941-01", until: "1941", source: "https://en.wikipedia.org/wiki/Melikhovo", note: "shut some months after the German invasion"}
+    - {value: museum, from: "1944-09-25", source: "https://en.wikipedia.org/wiki/Melikhovo"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/melihovo/", note: "from Tuesday to Sunday 10:00-17:00, not on the last Friday of a month (checked on 29 September 2026). The grounds 150 roubles, the houses 500, all that is open 750. Shut on 31 December 2026, 1 January and 11 January 2027 (https://chekhovmuseum.com/news/4253)"}
+  visible: something
+  website: "https://chekhovmuseum.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Melikhovo"
+  picture: "Melihovo.jpg"
+  outline: {osm: way/305847307}
+kinds:
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/Melikhovo"
+  - "https://ru.wikipedia.org/wiki/Мелихово_(усадьба)"
+  - "https://chekhovmuseum.com/"
+  - "https://chekhovmuseum.com/news/4253"
+  - "https://travelbelka.ru/ekskursii/mesta/melihovo/"
+unmodelled:
+  - fact: "Anton Chekhov lived at Melikhovo from March 1892 to August 1899 and wrote The Seagull and Uncle Vanya there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "In 2026 the houses of Melikhovo are being restored in turn, so that one or two of them are usually shut while the rest are open"
+    class: part-state
+    missing: "works in one building of a place while the rest is open"
+notes: |
+  A village house with a garden, a pond and a bath house, where Chekhov lived for seven years, dug, planted, treated peasants, built
+  schools and wrote The Seagull in a cottage of two small floors.
+  What is old: the cottage, the kitchen, some limes and birches. What is not: the main house, of which nothing had been left but
+  the site; it was built again by 1960, and the piano and the writing desk are among the few things of his own that had stayed.
+  A ticket for the grounds opens no house. The museum's page of December 2026 names none of the houses here as shut; the guide says that one or two
+  usually are, and that it is worth asking first. The Museum of Chekhov's Letters, another place of the same museum, is under restoration.
+  About 70 km south of Moscow, near the town of Chekhov.

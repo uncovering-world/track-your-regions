@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wooden-palace-of-tsar-alexei
+ids: {wikidata: Q4228335}
+statements:
+  name: Palace of Tsar Alexei Mikhailovich
+  alias: [Wooden Palace of Tsar Alexei, Kolomenskoye Palace, Дворец царя Алексея Михайловича, Коломенский дворец]
+  shape: point
+  location: {lat: 55.65556, lon: 37.65694}
+  placed_in: Russia > Moscow
+  part_of: {value: kolomenskoye, role: feature, source: "https://en.wikipedia.org/wiki/Kolomenskoye"}
+  stood: {from: "2010", source: "https://ru.wikipedia.org/wiki/Коломенский_дворец", note: "the palace that stands, a new building; the old one, on another spot, was finished in 1672 and ordered to be pulled down in 1768"}
+  construction: {from: "2007", until: "2010", source: "https://www.mgomz.ru/ru/place/dvorets-tsaryaya-alekseya-mihailovicha/", note: "after the plans and measures taken under Catherine II; the Russian article begins it in 2008"}
+  use: {value: museum, from: "2010", source: "https://ru.wikipedia.org/wiki/Коломенский_дворец", note: "23 rooms made in the taste of the 17th century, with real icons, hangings and household things of the 17th and 18th centuries among the copies"}
+  access: {value: open, source: "https://www.mgomz.ru/ru/pages/contacts_kolomenskoe", note: "from Tuesday to Sunday 10:00-18:00; the tsar's rooms 450 roubles, the tsaritsa's 400, both 700 (https://travelbelka.ru/ekskursii/mesta/kolomenskoe/, August 2026)"}
+  visible: something
+  address: "prospekt Andropova 39, str. 69"
+  website: "https://www.mgomz.ru/ru/place/dvorets-tsaryaya-alekseya-mihailovicha/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Коломенский_дворец"
+  picture: "Kolomenskoe 1185.JPG"
+kinds:
+  history-museums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Коломенский_дворец"
+  - "https://en.wikipedia.org/wiki/Kolomenskoye"
+  - "https://www.mgomz.ru/ru/place/dvorets-tsaryaya-alekseya-mihailovicha/"
+  - "https://www.mgomz.ru/ru/pages/contacts_kolomenskoe"
+  - "https://travelbelka.ru/ekskursii/mesta/kolomenskoe/"
+unmodelled:
+  - fact: "The palace at Kolomenskoye is a copy, in full size, of the wooden palace that Semyon Petrov and Ivan Mikhailov built for Tsar Alexei from 1666 to 1672 and that Catherine II had pulled down"
+    class: lost-original
+    missing: "the original of a copy that no longer exists: replica_of names a place that stands"
+  - fact: "The Empress Elizabeth was born in the old palace of Kolomenskoye in 1709, and Peter the Great spent part of his childhood in it"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Not an old building: the wooden palace with its 270 rooms, called the eighth wonder of the world, was gone by the end of the 1760s.
+  This one was raised about a kilometre from the old spot, across the Golosov ravine on the land of the village of Dyakovo, so that
+  the oaks that had grown over the foundations could stay. Its columns and floors are of reinforced
+  concrete behind boards, its fronts of logs. The dig of the old foundations bore out the plans of the 1760s.
+  The Russian article dates the pulling down to 1767 in its box and to a decision of 1768 in its text.
+  The palace is by Kashirskaya metro station, at the other end of the park from the Church of the Ascension.
