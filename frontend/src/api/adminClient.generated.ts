@@ -575,6 +575,7 @@ export const DumpsDumpsItemKey = {
   'wikidata-redirects': 'wikidata-redirects',
   'wikivoyage-usage': 'wikivoyage-usage',
   'wikivoyage-pages': 'wikivoyage-pages',
+  'wikipedia-articles': 'wikipedia-articles',
   'osm-planet': 'osm-planet',
   gadm: 'gadm',
   'unesco-whc001': 'unesco-whc001',
@@ -608,6 +609,7 @@ export const DumpsDumpsItemInputOf = {
   'wikidata-redirects': 'wikidata-redirects',
   'wikivoyage-usage': 'wikivoyage-usage',
   'wikivoyage-pages': 'wikivoyage-pages',
+  'wikipedia-articles': 'wikipedia-articles',
   'osm-planet': 'osm-planet',
   gadm: 'gadm',
   'unesco-whc001': 'unesco-whc001',
@@ -623,7 +625,7 @@ export type DumpsDumpsItemKeepsBuilt = {
 } | null;
 
 /**
- * What the copy needs (#1583): nothing; a re-derive, the code now making its derived tables differently; a build from the newer dump the host lists; or a build from the dump, none being in place or the code now keeping or writing it differently.
+ * What the copy needs (#1583): nothing; a re-derive, the code now making its derived tables differently; a build from the newer dump the host lists; or a build from the dump, none being in place, a part of it missing, or the code now keeping or writing it differently.
  */
 export type DumpsDumpsItemKeepsNeeds = typeof DumpsDumpsItemKeepsNeeds[keyof typeof DumpsDumpsItemKeepsNeeds];
 
@@ -666,12 +668,8 @@ export interface DumpSchedule {
   everyDays: number | null;
   /** Whether an admin chose the interval; otherwise it is the default. */
   chosen: boolean;
-  /**
-     * The interval in force where no admin chose one.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  defaultEveryDays: number;
+  /** The interval in force where no admin chose one, or null for a copy only an admin updates, which takes no interval. */
+  defaultEveryDays: number | null;
 }
 
 /**
@@ -684,7 +682,7 @@ export type DumpsDumpsItemKeeps = {
   feeds: string;
   /** The build now in place: its dump date and when it was swapped in. */
   built: DumpsDumpsItemKeepsBuilt;
-  /** What the copy needs (#1583): nothing; a re-derive, the code now making its derived tables differently; a build from the newer dump the host lists; or a build from the dump, none being in place or the code now keeping or writing it differently. */
+  /** What the copy needs (#1583): nothing; a re-derive, the code now making its derived tables differently; a build from the newer dump the host lists; or a build from the dump, none being in place, a part of it missing, or the code now keeping or writing it differently. */
   needs: DumpsDumpsItemKeepsNeeds;
   /**
      * The newest complete dump the host lists, YYYY-MM-DD, as the dump worker last learnt it (asked at most once a day); null while not known.
@@ -714,6 +712,8 @@ export type DumpsDumpsItemKeeps = {
   followsInputs: boolean;
   /** For a copy that follows another: its `rebuild` is that input's move, every part being held and read as it stands meanwhile; false where a part is missing, or the copy needs nothing. */
   inputsMoved: boolean;
+  /** For a copy kept part by part (readership by month, the articles about houses by Wikipedia edition): its `rebuild` is for a part that was never kept, as after a build that was stopped. */
+  partMissing: boolean;
   /** The earlier years kept beside the current one, each by the month it ends on (YYYY-MM), oldest first (readership, #2230): asked for with `windowEnd` on a keeping build, kept through the cleanup, read by no run. Empty for every other keeper. */
   archives: string[];
 } | null;
@@ -762,6 +762,7 @@ export const DumpBuildProgressDump = {
   'wikidata-redirects': 'wikidata-redirects',
   'wikivoyage-usage': 'wikivoyage-usage',
   'wikivoyage-pages': 'wikivoyage-pages',
+  'wikipedia-articles': 'wikipedia-articles',
   'osm-planet': 'osm-planet',
   gadm: 'gadm',
   'unesco-whc001': 'unesco-whc001',
@@ -952,7 +953,7 @@ export interface DumpBuild {
      */
   lines: number;
   checksumKind: DumpBuildChecksumKind;
-  /** The published checksum matched, or, where none is published, the size and the end of stream did; never for a re-derive, which reads no file, nor for a sample or a trial, which read no file of the host's, nor for a keeping build that brought a kept copy forward (`broughtForward`). */
+  /** The published checksum matched, or, where none is published, the size and the end of stream did; never for a re-derive, which reads no file, nor for a sample or a trial, which read no file of the host's, nor for a keeping build that brought a kept copy forward (`broughtForward`), nor for one that read nothing of its file, what it keeps being recent enough or read already. */
   verified: boolean;
   /** Whether this keeping build brought a kept copy forward from its own source rather than reading a file of the host's: the OpenStreetMap layer's current planet, by the daily diffs (#1437). */
   broughtForward: boolean;
@@ -6996,7 +6997,7 @@ export const getAdminDumps = async ( options?: Parameters<typeof apiFetch>[1]): 
 
 
 
-export const getPostAdminDumpsByDumpBuildUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
+export const getPostAdminDumpsByDumpBuildUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
 
 
 
@@ -7008,7 +7009,7 @@ export const getPostAdminDumpsByDumpBuildUrl = (dump: 'wikidata-entities' | 'enw
  * Requires an admin.
  * @summary Start a build that reads the newest complete file of a dump, or the local copy's, and verifies it against its host
  */
-export const postAdminDumpsByDumpBuild = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001',
+export const postAdminDumpsByDumpBuild = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001',
     dumpBuildBody: DumpBuildBody, options?: Parameters<typeof apiFetch>[1]): Promise<DumpBuildStarted> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
@@ -7036,7 +7037,7 @@ return apiFetch<DumpBuildStarted>(getPostAdminDumpsByDumpBuildUrl(dump),
 
 
 
-export const getPostAdminDumpsByDumpKeepUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
+export const getPostAdminDumpsByDumpKeepUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
 
 
 
@@ -7048,7 +7049,7 @@ export const getPostAdminDumpsByDumpKeepUrl = (dump: 'wikidata-entities' | 'enwi
  * Requires an admin.
  * @summary Start a build that reads the newest complete file of a dump, or the local copy's, and keeps what is built from it, swapping it in whole
  */
-export const postAdminDumpsByDumpKeep = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001',
+export const postAdminDumpsByDumpKeep = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001',
     dumpBuildBody: DumpBuildBody, options?: Parameters<typeof apiFetch>[1]): Promise<DumpBuildStarted> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
@@ -7076,7 +7077,7 @@ return apiFetch<DumpBuildStarted>(getPostAdminDumpsByDumpKeepUrl(dump),
 
 
 
-export const getPostAdminDumpsByDumpRederiveUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
+export const getPostAdminDumpsByDumpRederiveUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
 
 
 
@@ -7088,7 +7089,7 @@ export const getPostAdminDumpsByDumpRederiveUrl = (dump: 'wikidata-entities' | '
  * Requires an admin.
  * @summary Start deriving again from what the build in place holds, without reading the dump: the Wikidata subset's tables, swapped in whole, or the outlines read from the OpenStreetMap layer
  */
-export const postAdminDumpsByDumpRederive = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001', options?: Parameters<typeof apiFetch>[1]): Promise<DumpBuildStarted> => {
+export const postAdminDumpsByDumpRederive = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001', options?: Parameters<typeof apiFetch>[1]): Promise<DumpBuildStarted> => {
 
   return apiFetch<DumpBuildStarted>(getPostAdminDumpsByDumpRederiveUrl(dump),
   {
@@ -7101,7 +7102,7 @@ export const postAdminDumpsByDumpRederive = async (dump: 'wikidata-entities' | '
 
 
 
-export const getPostAdminDumpsByDumpSampleUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
+export const getPostAdminDumpsByDumpSampleUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
 
 
 
@@ -7113,7 +7114,7 @@ export const getPostAdminDumpsByDumpSampleUrl = (dump: 'wikidata-entities' | 'en
  * Requires an admin.
  * @summary Start cutting a sample of the first part of a dump's local copy, kept beside it, for a trial of the build
  */
-export const postAdminDumpsByDumpSample = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001', options?: Parameters<typeof apiFetch>[1]): Promise<DumpBuildStarted> => {
+export const postAdminDumpsByDumpSample = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001', options?: Parameters<typeof apiFetch>[1]): Promise<DumpBuildStarted> => {
 
   return apiFetch<DumpBuildStarted>(getPostAdminDumpsByDumpSampleUrl(dump),
   {
@@ -7126,7 +7127,7 @@ export const postAdminDumpsByDumpSample = async (dump: 'wikidata-entities' | 'en
 
 
 
-export const getPostAdminDumpsByDumpTrialUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
+export const getPostAdminDumpsByDumpTrialUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
 
 
 
@@ -7138,7 +7139,7 @@ export const getPostAdminDumpsByDumpTrialUrl = (dump: 'wikidata-entities' | 'enw
  * Requires an admin.
  * @summary Start a trial of the build on the dump's sample: every step runs into copies that are then dropped, never swapped in
  */
-export const postAdminDumpsByDumpTrial = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001', options?: Parameters<typeof apiFetch>[1]): Promise<DumpBuildStarted> => {
+export const postAdminDumpsByDumpTrial = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001', options?: Parameters<typeof apiFetch>[1]): Promise<DumpBuildStarted> => {
 
   return apiFetch<DumpBuildStarted>(getPostAdminDumpsByDumpTrialUrl(dump),
   {
@@ -7151,7 +7152,7 @@ export const postAdminDumpsByDumpTrial = async (dump: 'wikidata-entities' | 'enw
 
 
 
-export const getPutAdminDumpsByDumpScheduleUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
+export const getPutAdminDumpsByDumpScheduleUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
 
 
 
@@ -7163,7 +7164,7 @@ export const getPutAdminDumpsByDumpScheduleUrl = (dump: 'wikidata-entities' | 'e
  * Requires an admin.
  * @summary Set how often the dump worker brings what is kept from a dump forward by itself (the OpenStreetMap layer): 1 to 30 days, or off
  */
-export const putAdminDumpsByDumpSchedule = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001',
+export const putAdminDumpsByDumpSchedule = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001',
     dumpScheduleBody: DumpScheduleBody, options?: Parameters<typeof apiFetch>[1]): Promise<DumpSchedule> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
@@ -7191,7 +7192,7 @@ return apiFetch<DumpSchedule>(getPutAdminDumpsByDumpScheduleUrl(dump),
 
 
 
-export const getPostAdminDumpsByDumpCancelUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
+export const getPostAdminDumpsByDumpCancelUrl = (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001',) => {
 
 
 
@@ -7203,7 +7204,7 @@ export const getPostAdminDumpsByDumpCancelUrl = (dump: 'wikidata-entities' | 'en
  * Requires an admin.
  * @summary Ask a running build of a dump to stop
  */
-export const postAdminDumpsByDumpCancel = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001', options?: Parameters<typeof apiFetch>[1]): Promise<DumpBuildCancelled> => {
+export const postAdminDumpsByDumpCancel = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'wikipedia-articles' | 'osm-planet' | 'gadm' | 'unesco-whc001', options?: Parameters<typeof apiFetch>[1]): Promise<DumpBuildCancelled> => {
 
   return apiFetch<DumpBuildCancelled>(getPostAdminDumpsByDumpCancelUrl(dump),
   {

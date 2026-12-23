@@ -1066,6 +1066,42 @@
    "writer": "services/sync/lifeHomes/readingStore.ts",
    "reader": "services/sync/lifeHomes/readingStore.ts",
    "when": "a run of Famous people's houses, a dry run included: one row per call to Jev about what one person did at the house one article is of"
+  },
+  {
+   "table": "house_articles",
+   "writer": "services/dumps/houseArticles/articleTables.ts",
+   "reader": "services/dumps/houseArticles/articleTables.ts",
+   "when": "a build of the wikipedia-articles copy, as each edition is read whole: one row per place that may have been somebody's home and has an article there, replaced for the edition"
+  },
+  {
+   "table": "house_article_links",
+   "writer": "services/dumps/houseArticles/articleTables.ts",
+   "reader": "services/dumps/houseArticles/articleTables.ts",
+   "when": "with house_articles: one row per title those articles link and name, and its item"
+  },
+  {
+   "table": "house_article_editions",
+   "writer": "services/dumps/houseArticles/articleTables.ts",
+   "reader": "services/dumps/houseArticles/articleTables.ts",
+   "when": "with house_articles: one row per edition kept, with every place looked for in it"
+  },
+  {
+   "table": "house_article_parts",
+   "writer": "services/dumps/houseArticles/articleTables.ts",
+   "reader": "services/dumps/houseArticles/articleTables.ts",
+   "when": "a build of the wikipedia-articles copy: one row per file of the edition being read, once the file is verified; emptied as the edition is kept"
+  },
+  {
+   "table": "house_article_staging",
+   "writer": "services/dumps/houseArticles/articleTables.ts",
+   "reader": "services/dumps/houseArticles/articleTables.ts",
+   "when": "a build of the wikipedia-articles copy, as each file is read: the places' articles; emptied as the edition is kept"
+  },
+  {
+   "table": "house_title_staging",
+   "writer": "services/dumps/houseArticles/articleTables.ts",
+   "reader": "services/dumps/houseArticles/articleTables.ts",
+   "when": "a build of the wikipedia-articles copy, as each file is read: every article's and redirect's title with its item; emptied as the edition is kept"
   }
  ],
  "column_writers": [

@@ -36,7 +36,7 @@ const dump = (keeps: Partial<Keeps>, progress: DumpsDumpsItem['progress'] = null
     schedule: { everyDays: 30, chosen: false, defaultEveryDays: 30 },
     currentTo: false,
     followsInputs: false,
-    inputsMoved: false,
+    inputsMoved: false, partMissing: false,
     archives: [],
     ...keeps,
   },
@@ -154,6 +154,20 @@ describe('the card of a copy built from a dump', () => {
     expect(screen.queryByText(/The last build took/)).toBeNull();
   });
 
+  it('says a build stopped before the end, not that the app was updated, for a copy kept part by part that no other copy feeds', () => {
+    show(dump({ needs: 'rebuild', partMissing: true, title: 'Articles about houses', schedule: { everyDays: null, chosen: false, defaultEveryDays: null } }));
+    expect(screen.getByText('Part of the copy is missing: a build stopped before the end.')).toBeTruthy();
+    expect(screen.getByText('The next build reads only what is missing. The catalogue keeps working as usual meanwhile.')).toBeTruthy();
+    expect(screen.queryByText(/The app was updated|schedule is off/)).toBeNull();
+  });
+
+  it('asks for nothing while the copy serves for the newer dump that is out, and does not claim none is', () => {
+    show(dump({ needs: 'nothing', newestDumpDate: '2026-10-19' }));
+    expect(screen.getByText('Up to date: a dump of 19 Oct 2026 is out, and this copy is still recent enough.')).toBeTruthy();
+    expect(screen.queryByText(/no newer finished dump/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Update' })).toBeNull();
+  });
+
   it("words readership's refold by its cause, the redirects, and keeps no claim the app was updated (#2415)", () => {
     const { unmount } = show(dump({ needs: 'rebuild', followsInputs: true, inputsMoved: true, title: 'Readership' }));
     expect(screen.getByText('The redirects were updated, so the copy is counted again with them.')).toBeTruthy();
@@ -167,7 +181,7 @@ describe('the card of a copy built from a dump', () => {
   });
 
   it('says a part is missing, not that the redirects moved, when a month of the year was never kept', () => {
-    show(dump({ needs: 'rebuild', followsInputs: true, inputsMoved: false, title: 'Readership' }));
+    show(dump({ needs: 'rebuild', followsInputs: true, partMissing: true, title: 'Readership' }));
     expect(screen.getByText('Part of the copy is missing, so the runs cannot read it.')).toBeTruthy();
     expect(screen.getByText('Its schedule starts this by itself. The next build reads what is missing, and counts again any month the redirects moved under.')).toBeTruthy();
     expect(screen.queryByText(/The redirects were updated/)).toBeNull();

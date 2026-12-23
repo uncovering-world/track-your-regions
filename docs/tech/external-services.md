@@ -130,13 +130,16 @@ and is switched off in June 2027, and its hostname does not move over.
   A source whose runs read the subset reads one Wikidata of one date (#3096): its *Fix pictures*
   reads the image from the copy too (`subsetImages` in `wikidataPictureRepair.ts`), so a picture
   Wikidata gained after the copy was built arrives with the next copy. A source on the subset
-  still asks the live service two things, and neither writes a field from a newer reading than its
-  runs':
+  still asks the live service three things, and the first two write no field from a newer reading
+  than its runs':
   - the subjects a candidate depicts that a copy built before ADR-0105's scope does not keep
     (`publicArt/subjects.ts`, through `liveSparql`), a bounded question inside the run that only
     decides what the run itself writes, until a copy built under that scope is in place;
   - a curator's picture suggestions near a point (`geocodeController.ts`), which write nothing
-    until the curator picks one, and then the curator owns the picture.
+    until the curator picks one, and then the curator owns the picture;
+  - where the listed people were born, lived, worked and died (`buildingsOfLives` in
+    `lifeHomes/statements.ts`), a question for every 400 people: asked by a run of Famous people's
+    houses, and by a build of the articles about houses, in the dump worker's process.
 - *Complies.* The hold a 429 puts on other runs is capped at three minutes
   (`SPARQL_BACKOFF_CEILING_MS`).
 
@@ -245,6 +248,8 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
   - `pages-articles` XML is not among them, and the sunset page says any change to it will be
     announced separately. The catalogue does not read it: English Wikivoyage's articles come from
     the monthly content export (`wikivoyage-pages`);
+  - the search indexes (`other/cirrus_search_index`, one run a week, four kept) are not named there.
+    Their text is Wikipedia's, CC BY-SA 4.0; the catalogue shows none of it (ADR-0300);
   - the SQL table dumps, the Wikidata JSON dumps and the pageview files have no end date; the
     sunset page says SQL, RDF and JSON dumps do not change.
 - *Code:* `services/dumps/fetch.ts` (`downloadTo` with ranged parts, bot UA with the purpose
@@ -252,7 +257,8 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
   and `dumps/newestOnHost.ts` (once a day per dump). The worker also starts a build by itself
   (`dumps/scheduledCopies.ts`, `copySchedule.ts`, ADR-0195): a keeping build of a copy an admin
   built before, once the host has a newer dump than the copy and the copy is older than its
-  interval (7 days by default, 30 for the Wikidata subset). That is about one download of each
+  interval (7 days by default, 30 for the Wikidata subset, never for the articles about houses, some
+  170 GB that only an admin's press downloads). That is about one download of each
   copy's files a month, as each dump is published. Readership is also refolded whenever the
   redirects copy moves (`followsInputs`). Where the server keeps local copies (`DUMPS_DIR`), the
   refold reads the twelve monthly files it keeps on disk (`retiredCopies`) and downloads nothing

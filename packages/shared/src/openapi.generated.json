@@ -5944,6 +5944,7 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
+                "wikipedia-articles",
                 "osm-planet",
                 "gadm",
                 "unesco-whc001"
@@ -6017,6 +6018,7 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
+                "wikipedia-articles",
                 "osm-planet",
                 "gadm",
                 "unesco-whc001"
@@ -6090,6 +6092,7 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
+                "wikipedia-articles",
                 "osm-planet",
                 "gadm",
                 "unesco-whc001"
@@ -6153,6 +6156,7 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
+                "wikipedia-articles",
                 "osm-planet",
                 "gadm",
                 "unesco-whc001"
@@ -6216,6 +6220,7 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
+                "wikipedia-articles",
                 "osm-planet",
                 "gadm",
                 "unesco-whc001"
@@ -6279,6 +6284,7 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
+                "wikipedia-articles",
                 "osm-planet",
                 "gadm",
                 "unesco-whc001"
@@ -6352,6 +6358,7 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
+                "wikipedia-articles",
                 "osm-planet",
                 "gadm",
                 "unesco-whc001"
@@ -30157,7 +30164,7 @@
           },
           "verified": {
             "type": "boolean",
-            "description": "The published checksum matched, or, where none is published, the size and the end of stream did; never for a re-derive, which reads no file, nor for a sample or a trial, which read no file of the host's, nor for a keeping build that brought a kept copy forward (`broughtForward`)."
+            "description": "The published checksum matched, or, where none is published, the size and the end of stream did; never for a re-derive, which reads no file, nor for a sample or a trial, which read no file of the host's, nor for a keeping build that brought a kept copy forward (`broughtForward`), nor for one that read nothing of its file, what it keeps being recent enough or read already."
           },
           "broughtForward": {
             "type": "boolean",
@@ -30285,6 +30292,7 @@
               "wikidata-redirects",
               "wikivoyage-usage",
               "wikivoyage-pages",
+              "wikipedia-articles",
               "osm-planet",
               "gadm",
               "unesco-whc001"
@@ -30528,10 +30536,17 @@
             "description": "Whether an admin chose the interval; otherwise it is the default."
           },
           "defaultEveryDays": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991,
-            "description": "The interval in force where no admin chose one."
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The interval in force where no admin chose one, or null for a copy only an admin updates, which takes no interval."
           }
         },
         "required": [
@@ -30583,6 +30598,7 @@
                     "wikidata-redirects",
                     "wikivoyage-usage",
                     "wikivoyage-pages",
+                    "wikipedia-articles",
                     "osm-planet",
                     "gadm",
                     "unesco-whc001"
@@ -30626,6 +30642,7 @@
                         "wikidata-redirects",
                         "wikivoyage-usage",
                         "wikivoyage-pages",
+                        "wikipedia-articles",
                         "osm-planet",
                         "gadm",
                         "unesco-whc001"
@@ -30700,7 +30717,7 @@
                             "newer-dump",
                             "rebuild"
                           ],
-                          "description": "What the copy needs (#1583): nothing; a re-derive, the code now making its derived tables differently; a build from the newer dump the host lists; or a build from the dump, none being in place or the code now keeping or writing it differently."
+                          "description": "What the copy needs (#1583): nothing; a re-derive, the code now making its derived tables differently; a build from the newer dump the host lists; or a build from the dump, none being in place, a part of it missing, or the code now keeping or writing it differently."
                         },
                         "newestDumpDate": {
                           "description": "The newest complete dump the host lists, YYYY-MM-DD, as the dump worker last learnt it (asked at most once a day); null while not known.",
@@ -30777,6 +30794,10 @@
                           "type": "boolean",
                           "description": "For a copy that follows another: its `rebuild` is that input's move, every part being held and read as it stands meanwhile; false where a part is missing, or the copy needs nothing."
                         },
+                        "partMissing": {
+                          "type": "boolean",
+                          "description": "For a copy kept part by part (readership by month, the articles about houses by Wikipedia edition): its `rebuild` is for a part that was never kept, as after a build that was stopped."
+                        },
                         "archives": {
                           "type": "array",
                           "items": {
@@ -30801,6 +30822,7 @@
                         "currentTo",
                         "followsInputs",
                         "inputsMoved",
+                        "partMissing",
                         "archives"
                       ],
                       "additionalProperties": false

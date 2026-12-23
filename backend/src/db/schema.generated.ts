@@ -1091,6 +1091,60 @@ export interface GroupCertificationsRow {
   members: number[];
 }
 
+/** The table `house_article_editions`. */
+export interface HouseArticleEditionsRow {
+  wiki: string;
+  dump_date: Date;
+  build_id: number;
+  looked_for: string[];
+  found: number;
+  kept_at: Date;
+}
+
+/** The table `house_article_links`. */
+export interface HouseArticleLinksRow {
+  wiki: string;
+  title: string;
+  item: string;
+}
+
+/** The table `house_article_parts`. */
+export interface HouseArticlePartsRow {
+  file_name: string;
+  looked_for: string[];
+  read_at: Date;
+}
+
+/** The table `house_article_staging`. */
+export interface HouseArticleStagingRow {
+  file_name: string;
+  item: string;
+  title: string;
+  revision: string;
+  opening: string;
+  further: string;
+  links: string[];
+}
+
+/** The table `house_articles`. */
+export interface HouseArticlesRow {
+  item: string;
+  wiki: string;
+  title: string;
+  revision: string;
+  opening: string;
+  further: string;
+  links: string[];
+}
+
+/** The table `house_title_staging`. */
+export interface HouseTitleStagingRow {
+  file_name: string;
+  title: string;
+  item: string;
+  redirect: boolean;
+}
+
 /** The table `import_runs`. */
 export interface ImportRunsRow {
   id: number;
@@ -2193,6 +2247,12 @@ export const RELATION_SCHEMAS = {
   gathered_work_venues: "workbench",
   geometry_computations: "public",
   group_certifications: "public",
+  house_article_editions: "workbench",
+  house_article_links: "workbench",
+  house_article_parts: "workbench",
+  house_article_staging: "workbench",
+  house_articles: "workbench",
+  house_title_staging: "workbench",
   import_runs: "public",
   lead_dedication_readings: "workbench",
   life_act_readings: "workbench",
@@ -2572,6 +2632,23 @@ export const COLUMN_WIDTHS = {
   },
   geometry_computations: {
     status: 20,
+  },
+  house_article_editions: {
+    wiki: 40,
+  },
+  house_article_links: {
+    wiki: 40,
+    item: 16,
+  },
+  house_article_staging: {
+    item: 16,
+  },
+  house_articles: {
+    item: 16,
+    wiki: 40,
+  },
+  house_title_staging: {
+    item: 16,
   },
   import_runs: {
     source_type: 50,

@@ -195,6 +195,13 @@ describe('a build in the dump worker (ADR-0106)', () => {
     expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'success', outcome: expect.stringMatching(/year ending 2025-09/) }));
   });
 
+  it('claims no file verified where the build read nothing of its own', async () => {
+    keepers.build.mockResolvedValue({ bytes: 0, lines: 0, checksumActual: null, ownUnread: true, summary: 'nothing to read' });
+    await runBuild({ id: 9, dump: 'osm-planet', request: { kind: 'keep', only: 'pageviews-202509-user.bz2', windowEnd: '2025-09' } }, new AbortController().signal);
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'success', outcome: expect.stringMatching(/^nothing to read/) }));
+    expect(ledger.closeBuild).not.toHaveBeenCalledWith(9, expect.objectContaining({ outcome: expect.stringMatching(/verified|swapped in/) }));
+  });
+
   it('derives again without finding or reading a file, and closes as a success (#1526)', async () => {
     await runBuild({ id: 9, dump: 'wikidata-entities', request: { kind: 'rederive' } }, new AbortController().signal);
     expect(keepers.rederive).toHaveBeenCalledWith(expect.objectContaining({ buildId: 9 }));

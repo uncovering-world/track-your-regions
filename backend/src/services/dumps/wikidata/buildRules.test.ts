@@ -53,6 +53,12 @@ describe('what the admin is asked to do about the copy (#1583)', async () => {
     expect(whatTheKeptNeeds({ ...built, needs: 'recompute' }, '2026-10-19')).toBe('newer-dump');
   });
 
+  it('asks for no build while the copy still serves for the newer dump', () => {
+    const served = { ...built, servesUntil: '2026-11-02' };
+    expect(whatTheKeptNeeds(served, '2026-11-02')).toBe('nothing');
+    expect(whatTheKeptNeeds(served, '2026-11-09')).toBe('newer-dump');
+  });
+
   it('asks for a re-derive, or nothing, while the copy is of the newest dump or none is known', () => {
     expect(whatTheKeptNeeds({ ...built, needs: 'recompute' }, '2026-10-05')).toBe('recompute');
     expect(whatTheKeptNeeds(built, null)).toBe('nothing');

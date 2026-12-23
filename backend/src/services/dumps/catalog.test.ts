@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   contentDirectories, datedDirectories, dumpNamed, md5Of, NotOnHost, sha1Of, sha256Of, wikipediaTableFile, wikiRunFile, type TextReader,
+  searchIndexPartOf,
+  searchIndexParts,
+  searchIndexRuns,
 } from './catalog.js';
 
 /**
@@ -116,6 +119,53 @@ describe('the dump catalog', () => {
     expect(articles.isFileName(part)).toBe(true);
     expect(articles.isFileName('enwikivoyage-20261001-pages-articles.xml.bz2')).toBe(false);
     expect(articles.isFileName('dewikivoyage-2026-10-01-p1p9000.xml.bz2')).toBe(false);
+  });
+
+  describe('the search index of the Wikipedias (ADR-0300)', () => {
+    const base = 'https://dumps.wikimedia.org/other/cirrus_search_index';
+    const part = (n: number, wiki = 'enwiki') => `${wiki}_content-20261220-0000${n}.json.bz2`;
+    const row = (name: string, size: string | number) => `<a href="${name}">${name}</a>      20-Dec-2026 09:05   ${size}`;
+    const listing = (...rows: string[]) => ['<h1>Index</h1><pre><a href="../">../</a>', ...rows, '</pre>'].join('\n');
+
+    it('takes the first file of the newest run that has finished English Wikipedia', async () => {
+      // The run of 27 December has no directory for the edition yet, and that of 3 January is writing it.
+      const read: TextReader = async (url) => {
+        if (url === `${base}/20261227/index_name=enwiki_content/`) throw new NotOnHost(url);
+        return pages({
+          [`${base}/`]: '<a href="20261220/">a</a><a href="20261227/">b</a><a href="20270103/">c</a>',
+          [`${base}/20270103/index_name=enwiki_content/`]: listing(row('enwiki_content-20270103-00000.json.bz2', 5)),
+          [`${base}/20261220/index_name=enwiki_content/`]: listing(row('_SUCCESS', 0), row(part(0), 630123456), row(part(1), 98500613)),
+        })(url);
+      };
+      const articles = dumpNamed('wikipedia-articles')!;
+      expect(await articles.resolve(read, noSize)).toEqual({
+        key: 'wikipedia-articles', fileName: part(0), url: `${base}/20261220/index_name=enwiki_content/${part(0)}`, date: '2026-12-20',
+        checksum: null, expectedBytes: 630123456, compression: 'bzip2',
+      });
+      expect(articles.isFileName(part(0))).toBe(true);
+      expect(articles.isFileName(part(1))).toBe(false);
+      expect(articles.readsAlso!(part(3, 'lbwiki'))).toBe(true);
+      expect(articles.readsAlso!('commonswiki_file-20261220-00000.json.bz2')).toBe(false);
+    });
+
+    const parts = (...rows: string[]) => searchIndexParts(pages({
+      [`${base}/20261220/index_name=lbwiki_content/`]: listing(row('_SUCCESS', 0), ...rows),
+    }), 'lbwiki', '20261220');
+
+    it('knows the wiki and the run of a part by its name, and lists the runs newest first', async () => {
+      expect(searchIndexPartOf(part(1, 'lbwiki'))).toEqual({ wiki: 'lbwiki', dir: '20261220' });
+      expect(searchIndexPartOf('enwiki-20261220-page.sql.gz')).toBeNull();
+      expect(await searchIndexRuns(pages({ [`${base}/`]: '<a href="20261213/">a</a><a href="20261220/">b</a>' }))).toEqual(['20261220', '20261213']);
+    });
+
+    it('lists the files in order, and refuses a listing that lacks one or its size', async () => {
+      expect((await parts(row(part(1, 'lbwiki'), 7), row(part(0, 'lbwiki'), 9)))!.map(({ fileName, expectedBytes }) => [fileName, expectedBytes]))
+        .toEqual([[part(0, 'lbwiki'), 9], [part(1, 'lbwiki'), 7]]);
+      await expect(parts(row(part(0, 'lbwiki'), 9), row(part(2, 'lbwiki'), 7))).rejects.toThrow('where part 1 is due');
+      await expect(parts(row(part(0, 'lbwiki'), '-'))).rejects.toThrow('gives no size');
+      await expect(parts()).rejects.toThrow('lists no part');
+      await expect(searchIndexParts(pages({}), '../enwiki', '20261220')).rejects.toThrow('Refusing');
+    });
   });
 
   it("refuses an export the host split into parts rather than read one of them", async () => {
