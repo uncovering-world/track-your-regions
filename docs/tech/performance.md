@@ -286,6 +286,31 @@ scripted interactions) to it. Making the
 CI lane itself see production-like data — a scaled synthetic fixture on
 pull requests, the golden dump nightly — is #647.
 
+**A branch's latency is compared with main's started the same way.** `npm run perf:api -- --api URL`
+measures any backend, a branch's own read-only one among them (`npm run dev:branch`). The stack's
+backend runs in a container beside the database, while a branch's runs on the host and reaches the
+database through a published port, and the heaviest reads take longer there whatever the code. On 2026-12-23
+(#3410, the mini PC) a branch on the host read Europe's list 24 ms slower than the stack's main and
+its locations 40 ms slower, twice in turn, though it had not touched the second read. With both on
+the host, asked in turn, the two read alike:
+
+| Read, Europe, p50 | main | branch |
+|---|---|---|
+| `GET /api/experiences/by-region/2428?includeChildren=true&limit=5000` | 400 ms | 402 ms |
+| `GET /api/experiences/by-region/2428/locations?includeChildren=true` | 217 ms | 218 ms |
+
+So serve both sides with `scripts/branch-preview.sh`, main's from a worktree of its own on other
+ports, and measure the two in turn:
+
+```bash
+npm run dev:branch                                        # in the branch's checkout: backend on 3091
+BRANCH_API_PORT=3092 BRANCH_PORT=5182 npm run dev:branch  # in a worktree of main: backend on 3092
+npm run perf:api -- --api http://localhost:3091           # then the same with 3092, and both again
+```
+
+No catalogue run may be on the database meanwhile (`experience_sync_logs`, `status = 'running'`):
+it loads one side more than the other.
+
 ## Baseline
 
 Recorded when the budgets were first set. Re-measure and replace the tables
