@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: addis-alem
+ids: {wikidata: Q353038}
+statements:
+  name: Addis Alem
+  alias: [Ejerie, Ejere, አዲስ ዓለም]
+  shape: area
+  location: {value: {lat: 9.04664, lon: 38.41239}, source: "https://www.openstreetmap.org/node/1592291824", note: "the town as the map has it; the articles give 9.03333, 38.4"}
+  placed_in: Ethiopia > Oromia > West Shewa
+  founded: {from: "1900", source: "https://en.wikipedia.org/wiki/Addis_Alem_(town)", note: "by Menelik II as his next capital, by the English and French articles; the Italian one has him start building in 1896, the German one has the 19th century"}
+  access: {value: open, source: "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks", note: "a town on the road to Ambo; no page read says when the church and its museum are open or what they cost. The British government's advice, read on 23 December 2026, is against all but essential travel on that road, the A4, and against all travel to West Shewa north of it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Addis_Alem_(town)"
+  picture: {rule: "the church of St Mary of Addis Alem", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/201297446}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.openstreetmap.org/node/1592291824"
+  - "https://www.wikidata.org/wiki/Q353038"
+  - "https://en.wikipedia.org/wiki/Addis_Alem_(town)"
+  - "https://de.wikipedia.org/wiki/Addis_Alem"
+  - "https://it.wikipedia.org/wiki/Addis_Alem"
+  - "https://fr.wikipedia.org/wiki/Addis-Alem"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled:
+  - fact: "Menelik II meant Addis Alem as his new capital and later used it as his summer residence"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject"
+notes: |
+  A town some 40 km west of Addis Ababa that was to have been the capital. One goes for the church of St Mary, a basilica known for its wall paintings, and for the museum beside it. Abebe Wolde Giorgis (1897–1967), who had studied in France, worked on the church's art. The museum burned down in 1997, and a new one has opened since.
+  When firewood ran short round Addis Ababa, Menelik II had a new city built here, with some 20,000 Oromo of Welega at work on it at one time, and Empress Taytu named it New World. He gave it up in 1903, by the Italian article once the fast-growing eucalyptus had come in, and kept the place as a summer residence. Work on the first paved road in Ethiopia, between the two towns, began in the same year.
+  Ethiopian resistance fighters attacked the Italian garrison here on 2 December 1940 and beat a cavalry group sent against them on 3 April 1941.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: awash-national-park
+ids: {wikidata: Q791635}
+statements:
+  name: Awash National Park
+  alias: [Parc national de l'Awash, Awash-Nationalpark]
+  shape: area
+  location: {value: {lat: 9.0, lon: 40.0}, source: "https://fr.wikipedia.org/wiki/Parc_national_de_l'Awash", note: "the bird area of the park has 8.9150, 40.0350, near the gate; the English article 9.1425, 40"}
+  placed_in:
+    - {value: Ethiopia > Afar, source: "https://en.wikipedia.org/wiki/Awash_National_Park"}
+    - {value: Ethiopia > Oromia, source: "https://en.wikipedia.org/wiki/Awash_National_Park"}
+  founded: {from: "1966", source: "https://en.wikipedia.org/wiki/Awash_National_Park", note: "the act that made it lawful passed three years later, and the German and Italian articles have 1969"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Awash_National_Park", note: "by a gate on the highway between Metehara and Awash; Wikivoyage warns against that road by night. No page read gives the price, and none says that the park was shut after the earthquakes of 2024 and 2025. The British government's advice, read on 23 December 2026, is against all but essential travel to this part of Afar and to East Shewa this far from the capital, and tells of attacks on vehicles on the A1 between Adama and Awash"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Awash_National_Park"
+  picture: "Parc national d'Awash-Ethiopie-Chutes d'eau (2).jpg"
+  outline: {osm: relation/4102252}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q791635"
+  - "https://en.wikipedia.org/wiki/Awash_National_Park"
+  - "https://fr.wikipedia.org/wiki/Parc_national_de_l'Awash"
+  - "https://de.wikipedia.org/wiki/Awash-Nationalpark"
+  - "https://it.wikipedia.org/wiki/Parco_nazionale_dell'Auasc"
+  - "https://am.wikipedia.org/wiki/የአዋሽ_በሔራዊ_ፓርክ"
+  - "https://en.wikivoyage.org/wiki/Awash_National_Park"
+  - "https://www.keybiodiversityareas.org/site/factsheet/6262"
+  - "https://www.thereporterethiopia.com/43391/"
+  - "https://www.vulkane.net/blogmobil/fentale-erneute-inflation-nach-bodenabsenkung/"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  Dry savanna 225 km east of Addis Ababa, cut in two by the highway to Dire Dawa and Djibouti. In the south, which an ordinary car can reach, are the plain with its beisa oryxes and the falls where the Awash drops into its gorge, fullest in the rains; crocodiles may be seen below them. In the north are the hot springs and palms of Filwoha, which need a strong car. The volcano Fentale stands over it, 2,007 metres high.
+  Its area is 827 square kilometres in the opening of the English article, 850 further down and 756 in the German, French, Italian and Amharic ones.
+  The park and the sugar estate beside it took grazing land from the Karayyu Oromo.
+  From September 2024 to March 2025 a chain of earthquakes shook the land round Fentale and opened cracks in the ground. In January 2025 more than 9,000 families had left their homes, by The Reporter of Addis Ababa. The ground at the volcano was rising again from June 2025, by a volcano watcher's site in September of that year.

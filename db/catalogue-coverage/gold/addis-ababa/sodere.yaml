@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sodere
+ids: {wikidata: Q1766609}
+statements:
+  name: Sodere
+  alias: [Sodere Resort, Sodere Hot Springs, ሶደሬ]
+  shape: area
+  location: {value: {lat: 8.39616, lon: 39.39755}, source: "https://www.openstreetmap.org/node/1104392569", note: "the hot spring itself; Wikidata has 8.4, 39.3833"}
+  placed_in: Ethiopia > Oromia > East Shewa
+  use: {value: bathing resort, source: "https://en.wikipedia.org/wiki/Sodere", note: "built by the state and in operation by 1963; the newspaper Capital wrote in January 2019 that the government had founded it 69 years before"}
+  closure: {from: "2018", until: "2019-01", source: "https://www.capitalethiopia.com/2019/01/16/sodere-resort-resumes-service-after-three-months/", note: "three months, after the Awash flooded it"}
+  stood: true
+  access: {value: open, source: "https://www.capitalethiopia.com/2019/01/16/sodere-resort-resumes-service-after-three-months/", note: "minibuses run from Adama. The large pool opens at weekends and a smaller one in the week, by Wikivoyage. It opened again in January 2019 after the flood; no page of 2025 or 2026 on it was found, nor a price. The British government's advice, read on 23 December 2026, is against all but essential travel to East Shewa this far from the capital"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sodere"
+  picture: "Panorama of swimming pool at Sodere, Ethiopia.jpg"
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.openstreetmap.org/node/1104392569"
+  - "https://www.wikidata.org/wiki/Q1766609"
+  - "https://en.wikipedia.org/wiki/Sodere"
+  - "https://fr.wikipedia.org/wiki/Sodere"
+  - "https://it.wikipedia.org/wiki/Sodere"
+  - "https://en.wikivoyage.org/wiki/Sodere"
+  - "https://en.wikivoyage.org/wiki/Adama"
+  - "https://www.capitalethiopia.com/2019/01/16/sodere-resort-resumes-service-after-three-months/"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A bathing resort on the Awash about 25 km south of Adama, with pools of hot spring water, one of them of Olympic size, in shady grounds where vervet monkeys and warthogs live. There are crocodiles in the river. People of Addis Ababa come at weekends.
+  The newspaper Capital counted 304 rooms and four pools in January 2019. Wikivoyage finds the rooms dear for what they are and sends people back to Adama for the night.
+  Peace talks between the parties of Somalia were held here in the middle of the 1990s, in 1997 by the French article.
+  That it still stands is taken from its opening again in 2019 and from the absence of any page that tells of its end.

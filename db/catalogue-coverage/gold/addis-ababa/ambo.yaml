@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ambo
+ids: {wikidata: Q1266796}
+statements:
+  name: Ambo
+  alias: [Hagere Hiywet, Hagere Hiwot, Amboo, አምቦ]
+  shape: area
+  location: {lat: 8.98333, lon: 37.85}
+  placed_in: Ethiopia > Oromia > West Shewa
+  access: {value: open, source: "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks", note: "a town. The British government's advice, read on 23 December 2026, is against all but essential travel on the A4 road from Addis Ababa as far as Cheliya, on which Ambo lies, and against all travel to West Shewa north of it; it names Ambo among the towns most touched by protests"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ambo,_Ethiopia"
+  picture: "Ambo ethiopia steffenwurzel.jpg"
+  outline: {osm: way/27185897}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1266796"
+  - "https://en.wikipedia.org/wiki/Ambo,_Ethiopia"
+  - "https://fr.wikipedia.org/wiki/Ambo_(Éthiopie)"
+  - "https://it.wikipedia.org/wiki/Ambo_(Etiopia)"
+  - "https://am.wikipedia.org/wiki/አምቦ"
+  - "https://en.wikipedia.org/wiki/Ambo_Mineral_Water"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled:
+  - fact: "Lij Iyasu was held prisoner at Ambo for a time after his capture"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject"
+  - fact: "Villas for Emperor Haile Selassie and other notables were built at Ambo by 1933"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject"
+notes: |
+  A spa town 2,101 metres up and about 120 km west of Addis Ababa, the seat of West Shewa. Its name is on Ethiopia's best-known mineral water, bottled outside the town since 1930; the water has its gas from the ground. The English article on the water says that the bottling plant can be visited.
+  By 1933 there were bath cabins, a couple of hotels of the European kind and villas for the emperor. No page of 2025 or 2026 that could be opened says whether one can bathe in the springs today or what it costs.
+  People stop here on the way to the crater lake of Wenchi to the south and to the falls of Guder and Huluka. Market days are Tuesday, Thursday and Saturday by the English article, Saturday by the Italian one.
+  The Italians built two forts and put up a monument in a cave to the dead of the Pusteria Division. No page gives a year for the town's founding.

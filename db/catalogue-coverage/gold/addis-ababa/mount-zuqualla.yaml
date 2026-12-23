@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-zuqualla
+ids: {wikidata: Q230269}
+statements:
+  name: Mount Zuqualla
+  alias: [Zuquala, Zikwala, Zukwala, Zeqwala, Chuqqaala, Zuqualla Abbo, ዝቋላ]
+  shape: area
+  location: {value: {lat: 8.54056, lon: 38.86167}, source: "https://de.wikipedia.org/wiki/Zuqualla", note: "the articles' points differ by up to 2 km; Wikidata has 8.55, 38.86667"}
+  placed_in: {value: Ethiopia > Oromia > East Shewa, source: "https://en.wikipedia.org/wiki/Mount_Zuqualla"}
+  construction:
+    - {from: "1880?", source: "https://en.wikipedia.org/wiki/Mount_Zuqualla", note: "of the monastery's church of Gebre Menfes Kidus, not of the mountain; Menelik II had it built. The Italian article says that sources place it anywhere from his reign to the early 20th century, and the one on St George's Cathedral has its architect taken prisoner at Adwa in 1896, which does not go with 1880"}
+    - {from: "1930", until: "1974", source: "https://en.wikipedia.org/wiki/Mount_Zuqualla", note: "of the monastery's second church, Kidane Mihret; the years are those of Haile Selassie's reign, in which it was built"}
+  maker: {value: Sebastiano Castagna, role: architect, source: "https://en.wikipedia.org/wiki/Mount_Zuqualla", note: "of the monastery's church of Gebre Menfes Kidus, not of the mountain"}
+  use:
+    - {value: monastery, until: "1531", source: "https://en.wikipedia.org/wiki/Mount_Zuqualla", note: "of the monastery in the crater, destroyed by Imam Ahmad ibn Ibrahim; by tradition Gebre Menfes Kidus had founded it, in 1168 of the Ethiopian calendar by a church society"}
+    - {value: monastery, from: "18XX", source: "https://eotcmk.org/a/?p=11063", note: "of the monastery in the crater, founded once more late in the century by the monk Gebre Hiwot"}
+  dedicated_to: {value: Q5515488, source: "https://en.wikipedia.org/wiki/Mount_Zuqualla", note: "Gebre Menfes Kidus, the saint of the monastery"}
+  access: {value: open, source: "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks", note: "pilgrims come to the monastery's two feasts, in March and October, by the Italian article. No page read says whether people of other faiths may enter the churches, how one should dress or what one pays. Armed men killed four monks here in February 2024. The British government's advice, read on 23 December 2026, is against all but essential travel to East Shewa beyond 10 km from the expressway"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mount_Zuqualla"
+  picture: "Mount Zuqualla crater lake.jpg"
+kinds:
+  natural-landmarks: {}
+  places-of-worship: {type: monastery}
+sources:
+  - "https://www.wikidata.org/wiki/Q230269"
+  - "https://en.wikipedia.org/wiki/Mount_Zuqualla"
+  - "https://fr.wikipedia.org/wiki/Mont_Zuqualla"
+  - "https://de.wikipedia.org/wiki/Zuqualla"
+  - "https://it.wikipedia.org/wiki/Monte_Zuqualla"
+  - "https://it.wikipedia.org/wiki/Cattedrale_di_San_Giorgio_(Addis_Abeba)"
+  - "https://en.wikipedia.org/wiki/Haile_Selassie"
+  - "https://am.wikipedia.org/wiki/ዝቋላ"
+  - "https://www.keybiodiversityareas.org/site/factsheet/6272"
+  - "https://eotcmk.org/a/?p=11063"
+  - "https://aciafrica.org/news/10355/weekend-of-gloom-as-catholics-killed-in-burkina-faso-monks-abducted-in-ethiopia"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  An extinct volcano that stands alone on the plain south of Bishoftu, with a forest, a lake and a monastery in its crater. One climbs it for the path round the crater, about 6 km long, and for the old juniper forest that the monks guard. Its height is 3,010 metres by the English article and 2,989 by the German, French and Italian ones.
+  The lake, called Dembel, is about a kilometre across. The English and German articles put the monastery on an island in it; the Italian one and the register of bird areas put it in the north-east of the crater.
+  Orthodox Christians and Oromo of the traditional faith both hold the mountain holy. The monastery's saint is Gebre Menfes Kidus, called Abbo, who is said to have lived here for centuries. Its two churches bear his name and that of Kidane Mihret.
+  Menelik II gave the monastery thirty slaves to put out forest fires, bury the monks and work for it, by the church society Mahibere Kidusan, which calls the people of Zuqualla their descendants.
+  On 22 February 2024 armed men attacked the monastery, and four monks were taken and killed. The church confirmed it; the charity Aid to the Church in Need said that it could not verify who was responsible.

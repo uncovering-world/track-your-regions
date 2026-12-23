@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: adadi-maryam
+ids: {wikidata: Q2823879}
+statements:
+  name: Adadi Maryam
+  alias: [Adadi Mariam, Adadi Mariam Rock-Hewn Church, አዳዲ ማርያም]
+  shape: point
+  location: {value: {lat: 8.63, lon: 38.49806}, source: "https://fr.wikipedia.org/wiki/Adadi_Mariam", note: "the English article has 8.630202, 38.502465; the Amharic one's point is far off"}
+  placed_in: {value: Ethiopia > Oromia > South West Shewa, source: "https://am.wikipedia.org/wiki/አዳዲ_ማርያም", note: "the infobox of the English article has North Shewa, which lies on the other side of Addis Ababa"}
+  part_of: {value: melka-kunture-adadi-maryam-tiya, role: member, ordinal: 2, source: "https://www.melkakunture.it/howto.html"}
+  stood: {from: "12XX?", source: "https://fr.wikipedia.org/wiki/Adadi_Mariam", note: "\"sans doute\" of the 13th century; the English article has the 12th, by the tradition that King Lalibela had it cut"}
+  construction: {from: "12XX?", source: "https://fr.wikipedia.org/wiki/Adadi_Mariam", note: "cut from the rock; the English article has the late 12th and early 13th century, by the legend of King Lalibela"}
+  not_in_worship: {from: "15XX", until: "1887?", source: "https://fr.wikipedia.org/wiki/Adadi_Mariam", note: "filled with earth and forgotten, then found again under Menelik II; by the Amharic article it was buried to save it. That article prints 1887 too, as a year of the Ethiopian calendar, so the French one may have taken the figure over; the find would then be seven or eight years later"}
+  dedicated_to: [Q345]
+  access: {value: open, source: "https://airial.travel/attractions/ethiopia/adadi-mariam-rock-hewn-church-ethiopia-ayXtFZij", note: "a church in use, best seen in daylight; about 600 birr for a foreigner by that page of 2026, and one visitor it quotes paid 10 dollars. Shoulders and knees are covered; that page says that pictures are generally allowed, a guide from Addis Ababa that they may be limited inside. Of the three stairs two are for priests and men and one for women, and two rooms are kept for the priests, by the French article. The British government's advice of 23 December 2026 does not name this part of Oromia, but tells of violence between armed groups and the security forces across the region, Shewa above all"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Adadi_Mariam"
+  picture: "Chiesa rupestre di adadi maryam, 03.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://www.wikidata.org/wiki/Q2823879"
+  - "https://en.wikipedia.org/wiki/Adadi_Mariam"
+  - "https://fr.wikipedia.org/wiki/Adadi_Mariam"
+  - "https://am.wikipedia.org/wiki/አዳዲ_ማርያም"
+  - "https://www.melkakunture.it/howto.html"
+  - "https://airial.travel/attractions/ethiopia/adadi-mariam-rock-hewn-church-ethiopia-ayXtFZij"
+  - "https://airial.travel/attractions/ethiopia/melka-kunture-archaeological-site-8BzwXEm9"
+  - "https://gowithguide.com/ethiopia/tour/addis-ababa-adadi-maryam-rock-hewn-church-tiya-stelae-22817"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A church cut whole out of the rock, 60 to 70 km from Addis Ababa, of the family of the churches of Lalibela but far to the south of them. One walks down into a trench round it; grass grows on its roof, so that it is hardly seen until one stands close.
+  It is 19.5 metres long, 16 wide and 6 high. A passage goes round the inner rooms, and cells for fasting and prayer are cut into the wall of the trench. No paintings are left.
+  Tradition has King Lalibela cut it after a visit to Gebre Menfes Kidus near Mount Zuqualla, where he saw Mary and her child in a vision. No page read names a maker known otherwise.
+  Thousands come on 29 January, a day of Mary, by the French article. It was restored over 18 months from 1998 by the Swiss commission for UNESCO. The same article counts 35,000 visitors a year, some 7,000 of them foreigners, without saying for which year.
+  A market is held in the town of Adadi on Thursday and Sunday.

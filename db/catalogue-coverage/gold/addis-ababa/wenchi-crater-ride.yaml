@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wenchi-crater-ride
+statements:
+  name: Riding down into the Wenchi crater and crossing the lake by boat
+  shape: none
+  placed_in: {value: Ethiopia > Oromia > Wenchi, source: "https://en.wikipedia.org/wiki/Wonchi_(volcano)"}
+  held_at: {value: wenchi-crater-lake, source: "https://gowithguide.com/ethiopia/tour/addis-ababa-wonchi-crater-lake-excursion-hiking-horseback-riding-island-monastery-23938", note: "from the rim down to the shore and over to the island"}
+  season_rule: {value: "Best from October to March; the rains of June to September can make the road and the paths hard to use", source: "https://www.routard.com/fr/guide/afrique/ethiopie/oromia/wonchi"}
+  access: {value: open, source: "https://www.routard.com/fr/guide/afrique/ethiopie/oromia/wonchi", note: "with a guide of the community's association, found at its office on the rim, which also hires out the horses and boats; paid in birr, and no page read gives the prices there. A guide from Addis Ababa took a group of up to four for 150 dollars in 2026, with the car, the entrance, the horses and the boat. The guidebook warns that Oromia is unsafe in early 2026. The British government's advice of 23 December 2026 does not name South West Shewa, but it is against all but essential travel on the A4, the way in by Ambo"}
+  visible: something
+  picture: {value: "Wonchi Lake of Ethiopia.jpg", note: "the lake from the rim, with the path in"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.routard.com/fr/guide/afrique/ethiopie/oromia/wonchi"
+  - "https://gowithguide.com/ethiopia/tour/addis-ababa-wonchi-crater-lake-excursion-hiking-horseback-riding-island-monastery-23938"
+  - "https://en.wikipedia.org/wiki/Wonchi_(volcano)"
+  - "https://tourism-villages.unwto.org/en/?p=5346"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  One leaves the car at the rim, at 3,300 metres, pays at the office of the association, and goes down 4 km into the crater on foot or on a hired horse, an hour to an hour and a half on foot. At the shore a small wooden boat crosses to the island with the monastery of Cherkos.
+  Round the lake there are hot springs and old watermills that still grind grain. Then one climbs or rides back up; with the walk along the lake it takes four to five hours. There is little to eat inside the crater.
+  Who has just flown in should mind the height.

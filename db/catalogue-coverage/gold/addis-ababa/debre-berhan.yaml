@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: debre-berhan
+ids: {wikidata: Q1181637}
+statements:
+  name: Debre Berhan
+  alias: [Debre Birhan, Debre Birham, ደብረ ብርሃን]
+  shape: area
+  location: {lat: 9.67861, lon: 39.53333}
+  placed_in: Ethiopia > Amhara > Debre Berhan
+  founded: {from: "14XX", source: "https://fr.wikipedia.org/wiki/Debre_Berhan", note: "by Emperor Zara Yaqob; the historian Richard Pankhurst dates its first church to 1456, by the English article"}
+  access: {value: open, source: "https://www.routard.com/fr/guide/afrique/ethiopie/amhara/debre-birham", note: "a town. That guide wrote in March 2026 that the French and Swiss governments advise firmly against any journey there; the British one, read on 23 December 2026, is against all travel to the whole of Amhara"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Debre_Birhan"
+  picture: {value: "Debre Birhan Central City View, 2025.jpg", note: "in 2025"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1181637"
+  - "https://en.wikipedia.org/wiki/Debre_Birhan"
+  - "https://fr.wikipedia.org/wiki/Debre_Berhan"
+  - "https://de.wikipedia.org/wiki/Debre_Berhan"
+  - "https://it.wikipedia.org/wiki/Debre_Berhan"
+  - "https://am.wikipedia.org/wiki/ደብረ_ብርሃን"
+  - "https://www.routard.com/fr/guide/afrique/ethiopie/amhara/debre-birham"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled:
+  - fact: "Emperor Zara Yaqob spent 12 of the last 14 years of his life at Debre Berhan"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject"
+notes: |
+  A cold, busy town 120 to 130 km north-east of Addis Ababa, more than 2,800 metres up, the seat of North Shewa. The English article calls it the highest town in Africa.
+  Its name means Mountain of Light. Zara Yaqob saw a light in the sky here in the 15th century, took it for a sign from God after heretics had been stoned, and built a church and a palace. His court left soon after his death.
+  The church of the Trinity, Selassie, was built again by Menelik II in 1906 and has many murals; it is not the famous church of the same name at Gondar. A statue of Zara Yaqob has been put up of late.
+  The town is known for woollen blankets, for its market, and as the way to Ankober, 42 km by road.

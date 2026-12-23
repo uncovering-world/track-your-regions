@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: portuguese-bridge
+statements:
+  name: Portuguese Bridge
+  alias: ["Ras Darge's Bridge", Debre Libanos Bridge, Gur Bridge, Pont portugais]
+  shape: point
+  location: {value: {lat: 9.73381, lon: 38.81383}, source: "https://en.wikipedia.org/wiki/List_of_bridges_in_Ethiopia"}
+  placed_in: {value: Ethiopia > Oromia > North Shewa, source: "https://en.wikipedia.org/wiki/List_of_bridges_in_Ethiopia"}
+  stood: {from: "18XX?", source: "https://boundlessethiopia.com/destinations/addis-ababa-and-around/the-gojjam-road/", note: "late in the century, built by Ras Darge, by a tour firm; others have the Portuguese of the 16th century, or the 17th. A newspaper counts it among the bridges of the time of Gondar, and finds no source for Portuguese builders"}
+  access: {value: open, source: "https://owen.org/?p=1924", note: "on foot from a car park off the main road, less than a kilometre past the turning to Debre Libanos; no page read names a ticket. The British government's advice, read on 23 December 2026, is against all travel on the A3 road in North Shewa, which is the road here, and to the country south and west of it"}
+  visible: something
+  picture: RasDargesBridge1.jpg
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_bridges_in_Ethiopia"
+  - "https://boundlessethiopia.com/destinations/addis-ababa-and-around/the-gojjam-road/"
+  - "https://owen.org/?p=1924"
+  - "https://www.thereporterethiopia.com/art/abandoned-historical-bridges"
+  - "https://www.pleasureethiopia.com/activities/debre-libanos-and-jemma-valleygorge-105-kms"
+  - "https://www.civitatis.com/en/adis-abeba/debre-libanos-monastery-day-trip/"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A stone footbridge of three arches, 33 metres long, over the river Gur just before it drops into the gorge. People come with a visit to the monastery of Debre Libanos, for the view, the geladas and, in the rains from July to September, the waterfall beside it.
+  Its name comes from the way it looks and not from its builders, by the tour firm Boundless Ethiopia: Ras Darge, an uncle of Menelik II, had it built late in the 19th century. Another writer tells both stories, and tour sellers give the 16th or 17th century.
+  Which of them is right no page read proves, so the century carries a question mark. No page names who designed the bridge or laid its stones.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-chelekleka
+ids: {wikidata: Q24031755}
+statements:
+  name: Lake Chelekleka
+  alias: [Chelekleka, Lake Cheleklaka, Chelekleka wetland]
+  shape: area
+  location: {lat: 8.76548, lon: 38.97091}
+  placed_in: Ethiopia > Oromia > Bishoftu
+  season_rule: {value: "Filled by the rains from June to September; the water lasts well into the dry season, and how much there is differs greatly from year to year", source: "https://www.keybiodiversityareas.org/site/factsheet/6267", note: "the months of the rains are the English article's on Bishoftu; a tour firm has the lake form in July and August and dry slowly from February on"}
+  access: {value: open, source: "https://www.rufford.org/projects/mebrat-teklemariam-gebrekidan/enhancing-local-community-based-conservation-effective-strategy-conserve-lesser-flamingo-habitat-chelekleka-wetland-bishoftu-ethiopia/", note: "a wetland with no protection; no page read names a ticket. The British government's advice of 23 December 2026 leaves the expressway and 10 km on either side of it, as far as Bishoftu, out of its warning for East Shewa"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bishoftu"
+  picture: {rule: "the shallow lake with its flamingos or cranes", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/26555351}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q24031755"
+  - "https://en.wikipedia.org/wiki/Bishoftu"
+  - "https://www.brilliant-ethiopia.com/bishoftu"
+  - "https://www.keybiodiversityareas.org/site/factsheet/6267"
+  - "https://www.rufford.org/projects/mebrat-teklemariam-gebrekidan/enhancing-local-community-based-conservation-effective-strategy-conserve-lesser-flamingo-habitat-chelekleka-wetland-bishoftu-ethiopia/"
+  - "https://media.rufford.org/media/project_reports/43103-2__Gebrekidan_Updated_Final_Report_to_upload_-_final.pdf"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A shallow pan at the edge of Bishoftu that fills in the rains and shrinks as the dry season goes on. One goes for the birds: common cranes in winter, ducks, and flamingos whose numbers cannot be foretold. A study of 2023 lists at least 246 kinds.
+  A count funded by the Rufford Foundation from December 2024 to March 2025 found at most 356 lesser flamingos, and only in December, far fewer than in the years before. In February 1996 there had been more than 3,000. No page of 2026 on its water was found.
+  It is filling with silt, and the town's storm water, which used to run into it, was led into Lake Bishoftu. A plan of the town would turn it into an artificial lake; by the foundation's report of July 2025 that was paused.

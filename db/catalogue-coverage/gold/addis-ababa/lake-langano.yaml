@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-langano
+ids: {wikidata: Q1804865}
+statements:
+  name: Lake Langano
+  alias: [Langano, Hora Langaanoo, ላንጋኖ ሐይቅ]
+  shape: area
+  location: {value: {lat: 7.596, lon: 38.754}, source: "https://www.keybiodiversityareas.org/site/factsheet/6281", note: "the bird area of the lake has 7.5950, 38.7640; the English article's point, 7.6, 38.71667, is by the western shore"}
+  placed_in:
+    - Ethiopia > Oromia > East Shewa
+    - {value: Ethiopia > Oromia > Arsi, source: "https://en.wikipedia.org/wiki/Lake_Langano", note: "on the border of the two zones"}
+  access: {value: open, source: "https://www.routard.com/fr/guide/afrique/ethiopie/oromia/lac-langano", note: "one bathes from the beaches of the lodges and hotels; no page read gives the price of a day there. That guide of 2026 warns of unrest and fighting in Oromia, and the British government's advice, read on 23 December 2026, is against all but essential travel to East Shewa this far south and to Arsi"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lake_Langano"
+  picture: {value: "The Southwestern shore of Lake Langano, Ethiopia, 2004-10-29.jpg", note: "in October 2004"}
+  outline: {osm: relation/2315590}
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1804865"
+  - "https://en.wikipedia.org/wiki/Lake_Langano"
+  - "https://fr.wikipedia.org/wiki/Lac_Langano"
+  - "https://de.wikipedia.org/wiki/Langano"
+  - "https://it.wikipedia.org/wiki/Lago_Langana"
+  - "https://www.keybiodiversityareas.org/site/factsheet/6281"
+  - "https://www.routard.com/fr/guide/afrique/ethiopie/oromia/lac-langano"
+  - "https://www.rainbowtours.co.uk/accommodation/ethiopia/sabana-beach-resort/"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A brown lake in the Rift Valley, 200 km by road south of Addis Ababa, where people of the capital go to bathe at weekends. It is 230 square kilometres large and 46 metres deep; the English article lays the colour to minerals, the Italian one to the silt of its rivers. The sandy beaches are mostly on the western shore.
+  Hotels hire out kayaks and sailing boats and take walkers and riders into the woods, for monkeys and more than 300 kinds of birds in the area.
+  Most pages call it free of bilharzia, the English, French and German articles and the Routard guide among them, and the German one lays it to the soda in the water. The Italian article tells the lake from the waters round it: a study of 2001 found people and snails infected with Schistosoma mansoni in the area of Kime, south-east of the lake.
+  An earthquake of 1906 opened a geyser 25 to 30 metres high on the island of Edo Laki, which died away about 1966 to 1970 and left a hot spring.

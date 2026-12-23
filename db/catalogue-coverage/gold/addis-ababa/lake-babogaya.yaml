@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-babogaya
+ids: {wikidata: [Q24031616, Q56302740]}
+statements:
+  name: Lake Babogaya
+  alias: [Lake Bishoftu Guda, Bishoftu-Guda, Lac Babogaya, Pawlo]
+  shape: area
+  location: {value: {lat: 8.787531, lon: 38.99298}, source: "https://fr.wikipedia.org/wiki/Lac_Babogaya", note: "the item Q24031616 has 8.78923, 38.99374, some 200 metres away"}
+  placed_in: Ethiopia > Oromia > Bishoftu
+  access: {value: open, source: "https://www.brilliant-ethiopia.com/bishoftu", note: "resorts stand on the shore; no page read names a price, or says whether one can reach the water without them. The British government's advice of 23 December 2026 leaves the expressway and 10 km on either side of it, as far as Bishoftu, out of its warning for East Shewa"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Lac_Babogaya"
+  picture: "Lac Babogaya at dawn Bishoftu 122017.jpg"
+  outline: {osm: way/26555344}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q24031616"
+  - "https://www.wikidata.org/wiki/Q56302740"
+  - "https://fr.wikipedia.org/wiki/Lac_Babogaya"
+  - "https://en.wikipedia.org/wiki/Bishoftu"
+  - "https://de.wikipedia.org/wiki/Bishoftu"
+  - "https://www.brilliant-ethiopia.com/bishoftu"
+  - "https://ejol.aau.edu.et/index.php/SINET/article/download/7021/7416/16352"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A round crater lake north of Bishoftu, beyond Lake Hora, with resorts on its shore. Bishoftu Guda, Babogaya and Pawlo are one lake: a study of its neighbour Kuriftu gives the three names together.
+  The tour firm Brilliant Ethiopia puts it and Kuriftu 1.5 km north of Hora, and calls the two the smallest of the five and among the easiest to reach.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-hora
+ids: {wikidata: Q24028207}
+statements:
+  name: Lake Hora
+  alias: [Hora Arsedi, Hora Arsadi, Hora Harsadi, Hora-Arsedi, Bete Mengist]
+  shape: area
+  location: {lat: 8.76447, lon: 38.99237}
+  placed_in: Ethiopia > Oromia > Bishoftu
+  access: {value: open, source: "https://www.brilliant-ethiopia.com/bishoftu", note: "boats with a captain wait at jetties along the shore, for 40 to 60 birr a boat by an undated page, which advises against swimming far out. No page read names a ticket for the shore. The British government's advice of 23 December 2026 leaves the expressway and 10 km on either side of it, as far as Bishoftu, out of its warning for East Shewa"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bishoftu"
+  picture: "Lake Hora, Debre Zeit.jpg"
+  outline: {osm: way/26555349}
+kinds:
+  natural-landmarks: {}
+  places-of-worship: {type: holy site}
+sources:
+  - "https://www.wikidata.org/wiki/Q24028207"
+  - "https://en.wikipedia.org/wiki/Bishoftu"
+  - "https://en.wikipedia.org/wiki/Irreechaa"
+  - "https://www.hrw.org/report/2017/09/19/fuel-fire/security-force-response-2016-irreecha-cultural-festival"
+  - "https://en.wikivoyage.org/wiki/Bishoftu"
+  - "https://www.brilliant-ethiopia.com/bishoftu"
+  - "https://ejol.aau.edu.et/index.php/SINET/article/download/7021/7416/16352"
+  - "https://fr.allafrica.com/stories/202610050224.html"
+  - "https://www.ena.et/web/eng/w/eng_7460360"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A crater lake about a kilometre north of Bishoftu, with many water birds and boats for hire. A tour firm calls it the largest of the town's five lakes.
+  It is holy to the Oromo. Irreecha, their thanksgiving at the end of the rains, is kept on its shore in late September or early October, and here the lake is called Hora Arsedi. In 2026 it was kept on 4 October, the day after Hora Finfinne in Addis Ababa, with thousands on the shore; in 2025 on 5 October.
+  On 2 October 2016 the feast ended in deaths. By Human Rights Watch the security forces used tear gas and fired their guns, and witnesses said that people were shot; in the stampede people fell into a deep trench or drowned in the lake. The government counted 55 dead, the opposition 678; Human Rights Watch writes of scores, possibly hundreds, and says that no independent count was made.
+  A study of the lake's neighbour Kuriftu gives Bete Mengist as another name of it.

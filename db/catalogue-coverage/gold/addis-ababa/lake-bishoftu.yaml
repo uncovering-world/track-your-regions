@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-bishoftu
+ids: {wikidata: Q24031615}
+statements:
+  name: Lake Bishoftu
+  alias: [Lac Bishoftu, Biscioftu]
+  shape: area
+  location: {value: {lat: 8.74207, lon: 38.98619}, source: "https://www.keybiodiversityareas.org/site/factsheet/6266", note: "Wikidata's point; the bird area of this lake has 8.7420, 38.9830 and the French article 8.73333, 38.9833"}
+  placed_in: Ethiopia > Oromia > Bishoftu
+  access: {value: open, source: "https://www.brilliant-ethiopia.com/bishoftu", note: "down a steep cattle path from the town; people swim in it, by the same page. No page read names a ticket. The British government's advice of 23 December 2026 leaves the expressway and 10 km on either side of it, as far as Bishoftu, out of its warning for East Shewa"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Lac_Bishoftu"
+  picture: "Lac Bishoftu (2).jpg"
+  outline: {osm: way/26555350}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q24031615"
+  - "https://fr.wikipedia.org/wiki/Lac_Bishoftu"
+  - "https://en.wikipedia.org/wiki/Bishoftu"
+  - "https://en.wikivoyage.org/wiki/Bishoftu"
+  - "https://www.brilliant-ethiopia.com/bishoftu"
+  - "https://www.keybiodiversityareas.org/site/factsheet/6266"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A round crater lake right below the town of Bishoftu, just south of its centre and of the main road. A few resorts stand on the rim and look down on it.
+  It is the deepest of the town's five lakes, 87 metres. By the French article the crater wall on the north side rises more than 150 metres above the water, and Nile tilapia are fished in it.
+  The register of bird areas calls the slopes steep and rocky and the water alkaline, with no outlet. An undated text there says that a tannery, a hotel and houses on the rim let their waste run into the lake, and that people swim and wash clothes in it all the same.

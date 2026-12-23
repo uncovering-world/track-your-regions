@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wenchi-crater-lake
+ids: {wikidata: Q30610871}
+statements:
+  name: Wenchi Crater Lake
+  alias: [Wonchi, Wanchi, Mount Wenchi, Wonchi Lake, Haroo Wancii]
+  shape: area
+  location: {value: {lat: 8.793, lon: 37.892}, source: "https://fr.wikipedia.org/wiki/Wonchi_(volcan)", note: "Wikidata has 8.8, 37.9; the English article's point, 8.84278, 38.01111, lies some 14 km to the east"}
+  placed_in: Ethiopia > Oromia > Wenchi
+  construction: {from: "2021", until: "2024-01-13", source: "https://fanabc.com/english/?p=55686", note: "the Wenchi-Dendi Eco Tourism Village: 43 km of access roads with lamps, power lines and a bridge of 72 metres, between the lakes of Wenchi and Dendi, opened by the prime minister that day. The project was launched on 20 March 2021"}
+  maker: {value: China Communications Construction Company, role: builder, source: "https://en.wikipedia.org/wiki/Wenchi_Project", note: "of the works of 2021 to 2024"}
+  access: {value: open, source: "https://www.routard.com/fr/guide/afrique/ethiopie/oromia/wonchi", note: "with a local guide of the community's association: a guidebook's page of 2026 says that no one may go alone. The association's office at the rim takes a park fee, and no page read gives the sum. The guidebook warns that Oromia is unsafe in early 2026. The British government's advice, read on 23 December 2026, does not name South West Shewa, but it is against all but essential travel on the A4, the way in by Ambo, and names Woliso, on the other way in, among the towns touched by protests"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wonchi_(volcano)"
+  picture: "Lake wenchi crater.jpg"
+  outline: {osm: relation/2512468}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q30610871"
+  - "https://en.wikipedia.org/wiki/Wonchi_(volcano)"
+  - "https://fr.wikipedia.org/wiki/Wonchi_(volcan)"
+  - "https://en.wikipedia.org/wiki/Wenchi_Project"
+  - "https://fanabc.com/english/?p=55686"
+  - "https://www.fanabc.com/english/wonchi-dendi-ecotourism-project-boosting-economic-capacity-of-local-residents/"
+  - "https://www.ena.et/web/eng/w/en_22794"
+  - "https://tourism-villages.unwto.org/en/?p=5346"
+  - "https://allafrica.com/stories/202604200152.html"
+  - "https://www.routard.com/fr/guide/afrique/ethiopie/oromia/wonchi"
+  - "https://gowithguide.com/ethiopia/tour/addis-ababa-wonchi-crater-lake-excursion-hiking-horseback-riding-island-monastery-23938"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A deep lake in the crater of an extinct volcano west of Addis Ababa, 115 to 155 km by road, midway between Ambo and Woliso. One goes for the view from the rim and for the way down, on foot or on a hired horse, to farms, hot springs, a waterfall and forest with colobus monkeys inside the crater.
+  The caldera is 4 by 4.8 km, and the lake lies about 450 metres below the rim. The English and French articles give the volcano 3,450 metres and call it the highest in Ethiopia.
+  On one of the lake's two islands stands the monastery of Cherkos, held to have been founded by Tekle Haymanot in the 13th century and rebuilt under Zara Yaqob in the 15th. It keeps a great bell said to have been Emperor Fasilides's.
+  The village looks after its visitors through an association of its own, WETA, since 2002, and in 2021 was named one of the Best Tourism Villages of the World Tourism Organization.
+  In January 2024 thirteen farmers' houses were ready as guest houses, by the minister who ran the project. The lodge that the prime minister opened in April 2026 is not here but above Lake Dendi, 13 km away.
