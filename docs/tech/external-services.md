@@ -137,9 +137,10 @@ and is switched off in June 2027, and its hostname does not move over.
     decides what the run itself writes, until a copy built under that scope is in place;
   - a curator's picture suggestions near a point (`geocodeController.ts`), which write nothing
     until the curator picks one, and then the curator owns the picture;
-  - where the listed people were born, lived, worked and died (`buildingsOfLives` in
-    `lifeHomes/statements.ts`), a question for every 400 people: asked by a run of Famous people's
-    houses, and by a build of the articles about houses, in the dump worker's process.
+  - of the listed people (`lifeHomes/statements.ts`), a question for every 400: what they are called in
+    the thirty languages of their houses' articles, since the copy keeps labels in eight; and where those
+    the copy was built without were born, lived, worked and died. A run of Famous people's houses asks
+    both, and a build of the articles about houses asks the second, in the dump worker's process.
 - *Complies.* The hold a 429 puts on other runs is capped at three minutes
   (`SPARQL_BACKOFF_CEILING_MS`).
 

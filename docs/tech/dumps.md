@@ -731,7 +731,7 @@ which reads the file twice through `readDump`, each pass verified:
    **Items asked about** (`askedItems.ts`, ADR-0300 decision 5) are kept besides, though no rule reaches
    them: everybody on the lists of famous people, and the items the articles about houses link and name
    (`house_article_links`, [below](#the-articles-about-houses)). A run of Famous people's houses asks this copy
-   whether such an item is a person. They are added after the first pass and are no part of its kept
+   whether such an item is a person, and where the listed people were born, lived, worked and died. They are added after the first pass and are no part of its kept
    result, so a new build of the articles costs the next Wikidata build no scan. A build cut in its second
    pass is picked up only where the same items are asked about. The build's summary says how many there were.
    Where no articles are kept, as after a crash of the database, which empties both copies, the build notes it:
@@ -1349,8 +1349,8 @@ page as JSON, with its opening and its whole text as plain text, its revision, t
 links, its redirects and its Wikidata item (`articleOfLine`, `indexLine.ts`).
 
 - **The places** are found as the run that reads them finds them (`candidateHomes`,
-  `services/sync/lifeHomes/pool.ts`): a question to Wikidata's live service for every 400 listed people,
-  and the rest from the local subset. Each is looked for by its item in one edition, the first of
+  `services/sync/lifeHomes/pool.ts`): from the local subset, and from Wikidata's live service for the
+  listed people the subset was built without. Each is looked for by its item in one edition, the first of
   `HOUSE_EDITIONS` that has an article.
 - **Kept of a place** (`house_articles`): the opening and the first of the text, as much of each as
   Jev is sent, and the titles the article links and names there. `house_article_links` gives the
