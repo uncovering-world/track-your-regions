@@ -477,7 +477,12 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   asked on 2026-12-20 (#3179): the models and question the rule takes. The pass also refuses a
   candidate jev-1.16.0 reads as another place at 0.9 or more, standing 150 m or more from its
   component (ADR-0271). Every such reading was read by hand on #3139 (2026-12-19) before that use,
-  and those of question version 6 are among them (#3179). And after a run the catalogue answers *two
+  and those of question version 6 are among them (#3179). The same pass asks a question of its own
+  about the item a component holds by its World Heritage number, where it stands 150 m or more off or
+  states no coordinate, and refuses one read as another place at 0.9 or more (ADR-0301). It was
+  evaluated on 1,600 parts on 2026-12-23 before that use, every refusal and a random hundred of the
+  suspicious kept ones read by hand. About 1,400 parts are asked about once, at most 1,000 a pass and
+  twelve a call, and later only those whose facts changed. And after a run the catalogue answers *two
   places* to a near pair jev-1.16.0 reads so at 0.9 or more, the two standing apart on the ground
   (ADR-0291). All 110 readings over that line were read by hand on #3370 (2026-12-22) before that use. Each
   acceptance, refusal and answer also passes the card's deterministic guards, and the history shows it
