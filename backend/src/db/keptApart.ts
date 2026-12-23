@@ -9,7 +9,9 @@
  *   catalogue's own *two places* is no such word: it rests on the two holding
  *   different items, which an item that arrives on both changes;
  * - a kind's record separated into a place of its own
- *   (`experience_separations`).
+ *   (`experience_separations`). The catalogue's own separation (ADR-0301) is no
+ *   such word: it rests on the item refused for the part, which a curator may
+ *   take back.
  *
  * The two are found by their places, never by the row of the question, and a
  * word on a place folded into one of them holds for what that place became part
@@ -19,6 +21,7 @@
  */
 
 import type { PoolClient } from 'pg';
+import { separatedByCatalogueSql } from './separations.js';
 
 /** Every pair of places a curator said are two, as `one` and `other`, in no order. */
 const KEPT_APART = `(
@@ -26,7 +29,7 @@ const KEPT_APART = `(
      UNION ALL
     SELECT place_a, place_b FROM experience_merge_proposals WHERE answer = 'two' AND NOT answered_by_catalogue
      UNION ALL
-    SELECT original_id, separated_id FROM experience_separations WHERE undone_at IS NULL)`;
+    SELECT original_id, separated_id FROM experience_separations sep WHERE undone_at IS NULL AND NOT ${separatedByCatalogueSql('sep')})`;
 
 /** The places a curator said the place `id` (an SQL expression) is not, as an `int[]`, with what each has become part of. */
 export const placesApartFromSql = (id: string): string => `ARRAY(

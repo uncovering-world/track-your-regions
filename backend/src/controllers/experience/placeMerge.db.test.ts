@@ -477,6 +477,14 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
       await expectApart();
     });
 
+    it("is not the catalogue's own separation, and still is a curator's whose account is gone (ADR-0301)", async () => {
+      const separated = `INSERT INTO experience_separations (original_id, separated_id, separated_by, moved) VALUES ($1, $2, NULL, $3)`;
+      await pool.query(separated, [SITE, WORSHIP, '{}']);
+      await expectApart();
+      await pool.query(`UPDATE experience_separations SET moved = '{"catalogue": "other-place"}' WHERE original_id = $1`, [SITE]);
+      expect((await joinPlacesClaimingOneItem([QID])).merged).toHaveLength(1);
+    });
+
     it('holds for the place that one of the two has become part of', async () => {
       await place(MUSEUM, 'Monuments & memorials', AT_THE_ROTUNDA);
       await pool.query(TWO, [MUSEUM, SITE, curatorId]);

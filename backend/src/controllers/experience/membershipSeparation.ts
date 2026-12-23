@@ -35,18 +35,28 @@
  * (`followTheirRecords`). The Archaeology side of a component of Ephesus, say,
  * if its item named another ruin: the site keeps its component.
  *
- * What keeps the two apart is the curator's word in the identifier registry
- * (ADR-0144 decision 4): where the original still claims the identifier the
- * membership carried — a World Heritage site's item, a line's item — the
- * separation writes a `refers` verdict on it, so the value identifies the new
- * place alone and the resolver and the join follow it there.
+ * The catalogue separates in one case of its own (ADR-0301): a kind's record
+ * joined a part of a World Heritage site by the item the part held, and that
+ * item turned out to be another place. Archaeology's record of the ring fort
+ * in Trelleborg, Sweden, was on the Danish fortress of Trelleborg. Every record
+ * that joined by the item leaves, for one new place. It names no curator and
+ * leaves no word on the item, since what keeps the two apart is the refusal
+ * of the item for the part, written in the same transaction; a curator who
+ * takes that back lets them join again. The picture and the text the kind had put on the part go by the
+ * step that asked for the separation (`heldItemStep.ts`).
+ *
+ * What keeps the two apart after a curator's separation is the curator's word
+ * in the identifier registry (ADR-0144 decision 4): where the original still
+ * claims the identifier the membership carried — a World Heritage site's item,
+ * a line's item — the separation writes a `refers` verdict on it, so the value
+ * identifies the new place alone and the resolver and the join follow it there.
  */
 
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
 import {
-  holdPairingShared, insertSeparatedExperience, lockExperience, lockPartsAndRegionKeys, returnSeparatedUnescoText,
+  holdPairingShared, insertSeparatedExperience, lockPartsAndRegionKeys, lockPlaces, returnSeparatedUnescoText,
   type LockedExperience,
 } from '../../db/experienceWriter.js';
 import { KINDS, MEMBERSHIPS, kindRecordSql } from '../../db/membership.js';
@@ -66,6 +76,8 @@ interface Refusal {
   error: string;
 }
 
+const NO_LONGER_APART: Refusal = { status: 409, error: 'The item is no longer read as another place' };
+
 /** What a separation moved and copied, its record (`experience_separations.moved`). */
 export interface SeparationRecord {
   membership: number;
@@ -74,6 +86,25 @@ export interface SeparationRecord {
   changes: number[];
   heldDecisions: number[];
   visitQuestions: number;
+  /** The records in further kinds that left with it, joined by the same item; none on a curator's. */
+  also?: number[];
+  /**
+   * The separation is the catalogue's (ADR-0301), and why
+   * (`separatedByCatalogueSql`).
+   */
+  catalogue?: 'other-place';
+}
+
+/** What the catalogue separates with (ADR-0301): everything under the locks of the part and its site. */
+export interface CatalogueSeparation {
+  /** The records in further kinds that joined by the same item, which leave for the same new place. */
+  also: readonly number[];
+  /** The site the part is in, locked before it. */
+  siteId: number;
+  /** Whether the reason still stands, asked before the first write. */
+  stillApart: (client: PoolClient) => Promise<boolean>;
+  /** What is written with the separation once the records have left the part: false takes all of it back. */
+  within: (client: PoolClient, locks: ReadonlyMap<number, { lock: LockedExperience }>) => Promise<boolean>;
 }
 
 /** The identifier a membership carries, in the registry's terms: a Wikidata source's item, or the World Heritage source's reference. */
@@ -83,32 +114,33 @@ interface Identifier {
 }
 
 interface Separable {
-  experience_id: number;
-  merged_into_id: number | null;
   source_id: number;
+  /** The sources of every record that leaves, this one's first. */
+  sources: number[];
   external_id: string;
   kind_id: number;
+  /** The kinds that leave, by name. */
   kind_name: string;
   memberships: number;
   /** A component of a serial site: a place by its site's list, whatever kinds it holds. */
   is_part: boolean;
 }
 
-/** The work links of a place that the membership places, split by whether another membership places them too. */
+/** The work links of a place that the memberships place, split by whether another membership places them too. */
 async function placedBy(
-  client: PoolClient, sql: string, placeId: number, membershipId: number,
+  client: PoolClient, sql: string, placeId: number, membershipIds: readonly number[],
 ): Promise<{ alone: number[]; shared: number[] }> {
-  const rows = (await client.query<{ id: number; alone: boolean }>(sql, [placeId, membershipId])).rows;
+  const rows = (await client.query<{ id: number; alone: boolean }>(sql, [placeId, membershipIds])).rows;
   return { alone: rows.filter(row => row.alone).map(row => row.id), shared: rows.filter(row => !row.alone).map(row => row.id) };
 }
 
 const LINKS_PLACED = `
-  SELECT p.link_id AS id, bool_and(p.membership_id = $2) AS alone
+  SELECT p.link_id AS id, bool_and(p.membership_id = ANY($2::int[])) AS alone
     FROM experience_treasure_placements p
     JOIN experience_treasures t ON t.id = p.link_id
    WHERE t.experience_id = $1
    GROUP BY p.link_id
-  HAVING bool_or(p.membership_id = $2)`;
+  HAVING bool_or(p.membership_id = ANY($2::int[]))`;
 
 /** The World Heritage source, whose membership ids are the sites' references (the registry's `whc` scheme). */
 const WORLD_HERITAGE_SOURCE_ID = 1;
@@ -120,24 +152,24 @@ function identifierOf(found: Separable): Identifier | null {
   return null;
 }
 
-/** Everything the membership takes along, in the order `db/locks.ts` asks: the objects are locked; their contents follow. */
+/** Everything the memberships take along, in the order `db/locks.ts` asks: the objects are locked; their contents follow. */
 async function moveWhatIsItsOwn(
-  client: PoolClient, from: LockedExperience, to: LockedExperience, membershipId: number, sourceId: number,
-): Promise<Omit<SeparationRecord, 'membership' | 'visitQuestions'>> {
-  const links = await placedBy(client, LINKS_PLACED, from.id, membershipId);
-  const copiedLinks = await copyLinksFor(client, from, to, membershipId, links.shared);
+  client: PoolClient, from: LockedExperience, to: LockedExperience, membershipIds: number[], sourceIds: readonly number[],
+): Promise<Pick<SeparationRecord, 'links' | 'copiedLinks' | 'changes' | 'heldDecisions'>> {
+  const links = await placedBy(client, LINKS_PLACED, from.id, membershipIds);
+  const copiedLinks = await copyLinksFor(client, from, to, membershipIds, links.shared);
   const movedLinks = await moveLinks(client, from, to, links.alone);
-  await moveMemberships(client, from, to, [membershipId]);
-  if (sourceId === WORLD_HERITAGE_SOURCE_ID) await moveSiteLineRecord(client, from, to);
+  await moveMemberships(client, from, to, membershipIds);
+  if (sourceIds.includes(WORLD_HERITAGE_SOURCE_ID)) await moveSiteLineRecord(client, from, to);
   const changeIds = (await client.query<{ id: string }>(
     `SELECT c.id FROM experience_sync_changes c JOIN experience_sync_logs run ON run.id = c.sync_log_id
-      WHERE c.experience_id = $1 AND run.source_id = $2`,
-    [from.id, sourceId],
+      WHERE c.experience_id = $1 AND run.source_id = ANY($2::int[])`,
+    [from.id, sourceIds],
   )).rows.map(row => Number(row.id));
   const changes = await moveChangesOfPlace(client, from, to, changeIds);
   const heldIds = (await client.query<{ id: string }>(
-    'SELECT id FROM experience_held_decisions WHERE experience_id = $1 AND source_id = $2',
-    [from.id, sourceId],
+    'SELECT id FROM experience_held_decisions WHERE experience_id = $1 AND source_id = ANY($2::int[])',
+    [from.id, sourceIds],
   )).rows.map(row => Number(row.id));
   const heldDecisions = await moveHeldDecisions(client, from, to, heldIds);
   return { links: movedLinks, copiedLinks, changes, heldDecisions };
@@ -175,17 +207,77 @@ async function claimOriginal(
   return null;
 }
 
+/** The records `membershipIds` of the place, as one: the first is what the separation is recorded under. Null unless all are its kinds'. */
+async function readSeparable(client: PoolClient, placeId: number, membershipIds: readonly number[]): Promise<Separable | null> {
+  const { rows } = await client.query<Separable>(
+    `SELECT m.source_id, m.external_id, m.kind_id, k.name AS kind_name,
+            -- Its kinds: a record in a whole, the site's record of its own
+            -- list line among them (ADR-0200), is no kind to separate from.
+            (SELECT count(*)::int FROM ${MEMBERSHIPS} other
+              WHERE other.experience_id = m.experience_id AND ${kindRecordSql('other')}) AS memberships,
+            EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.part_id = m.experience_id AND prt.reason = 'component') AS is_part
+       FROM ${MEMBERSHIPS} m JOIN ${KINDS} k ON k.id = m.kind_id
+      WHERE m.id = ANY($1::int[]) AND m.experience_id = $2
+      ORDER BY array_position($1::int[], m.id)`,
+    [membershipIds, placeId],
+  );
+  if (rows.length !== membershipIds.length) return null;
+  return { ...rows[0], sources: rows.map(row => row.source_id), kind_name: rows.map(row => row.kind_name).join(' and ') };
+}
+
+/**
+ * The curator's word that keeps the two apart (ADR-0144 decision 4): the
+ * identifier is the new place's, and only refers to the original. Answers
+ * whether it was written: not by the catalogue, which has no word, nor where
+ * the original claims the identifier no longer.
+ */
+async function writeRefers(
+  client: PoolClient, original: LockedExperience, separated: LockedExperience, identifier: Identifier | null, userId: number | null,
+): Promise<boolean> {
+  if (userId === null || identifier === null || !(await stillClaimedBy(client, original.id, identifier))) return false;
+  await writeIdentifierVerdict(client, {
+    experienceId: original.id, scheme: identifier.scheme, value: identifier.value, verdict: 'refers', userId,
+    note: `Separated into a place of its own (#${separated.id})`,
+  });
+  return true;
+}
+
+/** The separation in the history of both places, by their names. */
+async function logOnBoth(
+  client: PoolClient, original: LockedExperience, separated: LockedExperience,
+  act: { separationId: number; found: Separable; membershipId: number; identifier: Identifier | null; verdictWritten: boolean; userId: number | null; regionId: number | null },
+): Promise<void> {
+  const { rows } = await client.query<{ id: number; name: string }>(
+    'SELECT id, name FROM experiences WHERE id = ANY($1::int[])', [[original.id, separated.id]],
+  );
+  const nameOf = (id: number) => rows.find(row => row.id === id)?.name ?? null;
+  const { identifier, found } = act;
+  const details = {
+    separationId: act.separationId, originalId: original.id, originalName: nameOf(original.id), separatedId: separated.id,
+    separatedName: nameOf(separated.id), kind: found.kind_name,
+    identifier: identifier ? `${identifier.scheme}:${identifier.value}` : null, verdictWritten: act.verdictWritten,
+    ...(act.userId === null ? { catalogue: 'other-place' } : {}),
+  };
+  await logCurationActs(client, [original.id, separated.id].map(place => ({
+    experienceId: place, curatorId: act.userId, action: 'separated' as const, regionId: act.regionId,
+    membership: { id: act.membershipId, kindId: found.kind_id }, details,
+  })));
+}
+
 /**
  * Separate the membership `membershipId` of place `placeId` into a place of its
- * own, as the curator `separatedBy`. Refuses what is no separation, saying why,
- * and changes nothing then: the place's only membership (that is the place
- * itself), unless the place is a component part, which its site's list makes
- * a place; and a place merged into another.
+ * own, as the curator `separatedBy`, or as the catalogue where it is null
+ * (`CatalogueSeparation`): every record that joined by one item leaves then, for
+ * one new place, so each visitor of the part is asked once.
+ * Refuses what is no separation, saying why, and changes nothing then: the
+ * place's only membership (that is the place itself), unless the place is a
+ * component part, which its site's list makes a place; and a place merged into
+ * another.
  */
 export async function separateMembership(
-  { placeId, membershipId, separatedBy, regionId = null }: {
-    placeId: number; membershipId: number; separatedBy: number; regionId?: number | null;
-  },
+  { placeId, membershipId, separatedBy, regionId = null, catalogue }: {
+    placeId: number; membershipId: number; regionId?: number | null;
+  } & ({ separatedBy: number; catalogue?: undefined } | { separatedBy: null; catalogue: CatalogueSeparation }),
 ): Promise<{ result?: { separationId: number; originalId: number; separatedId: number }; refusal?: Refusal }> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -199,24 +291,14 @@ export async function separateMembership(
       unusable = await rollbackQuietly(client);
       return { refusal };
     };
-    const locked = await lockExperience<{ id: number; merged_into_id: number | null }>(client, placeId, 'id, merged_into_id');
-    if (!locked) return await refuse({ status: 404, error: 'Experience not found' });
-    if (locked.row.merged_into_id !== null) {
-      return await refuse({ status: 409, error: 'This place has been merged into another; separate it there' });
-    }
-    const found = (await client.query<Separable>(
-      `SELECT m.experience_id, e.merged_into_id, m.source_id, m.external_id, m.kind_id, k.name AS kind_name,
-              -- Its kinds: a record in a whole, the site's record of its own
-              -- list line among them (ADR-0200), is no kind to separate from.
-              (SELECT count(*)::int FROM ${MEMBERSHIPS} other
-                WHERE other.experience_id = e.id AND ${kindRecordSql('other')}) AS memberships,
-              EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.part_id = e.id AND prt.reason = 'component') AS is_part
-         FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id JOIN ${KINDS} k ON k.id = m.kind_id
-        WHERE m.id = $1`,
-      [membershipId],
-    )).rows[0];
-    if (!found || found.experience_id !== placeId) return await refuse({ status: 404, error: 'Membership not found on this place' });
-    const original = locked.lock;
+    const locks = await lockPlaces(client, catalogue ? [catalogue.siteId, placeId] : [placeId]);
+    if (!locks) return await refuse({ status: 404, error: 'Experience not found' });
+    const { lock: original, mergedInto } = locks.get(placeId)!;
+    if (mergedInto !== null) return await refuse({ status: 409, error: 'This place has been merged into another; separate it there' });
+    const membershipIds = [membershipId, ...(catalogue?.also ?? [])];
+    const found = await readSeparable(client, placeId, membershipIds);
+    if (!found) return await refuse({ status: 404, error: 'Membership not found on this place' });
+    if (catalogue && !(await catalogue.stillApart(client))) return await refuse(NO_LONGER_APART);
     const unfit = await claimOriginal(client, original, found);
     if (unfit) return await refuse(unfit);
     const identifier = identifierOf(found);
@@ -240,19 +322,11 @@ export async function separateMembership(
       });
     }
     separatedId = separated.id;
-    const moved = await moveWhatIsItsOwn(client, original, separated, membershipId, found.source_id);
+    const moved = await moveWhatIsItsOwn(client, original, separated, membershipIds, found.sources);
     // A part with no kind of its own left is named and placed for its line again;
     // one that still holds one is left alone (`followTheirRecords`).
     if (found.is_part) await followTheirRecords(client, original, null);
-    // The curator's word that keeps the two apart (ADR-0144 decision 4): the
-    // identifier is the new place's, and only refers to the original.
-    const verdictWritten = identifier !== null && await stillClaimedBy(client, original.id, identifier);
-    if (identifier && verdictWritten) {
-      await writeIdentifierVerdict(client, {
-        experienceId: original.id, scheme: identifier.scheme, value: identifier.value, verdict: 'refers', userId: separatedBy,
-        note: `Separated into a place of its own (#${separatedId})`,
-      });
-    }
+    const verdictWritten = await writeRefers(client, original, separated, identifier, separatedBy);
     const inserted = await client.query<{ id: number }>(
       `INSERT INTO experience_separations (original_id, separated_id, membership_id, scheme, value, verdict_written, separated_by, moved)
        VALUES ($1, $2, $3, $4, $5, $6, $7, '{}'::jsonb) RETURNING id`,
@@ -260,21 +334,13 @@ export async function separateMembership(
     );
     separationId = inserted.rows[0].id;
     const asked = await askSeparatedVisits(client, separationId, original.id);
-    const record: SeparationRecord = { membership: membershipId, ...moved, visitQuestions: asked };
-    await client.query('UPDATE experience_separations SET moved = $2 WHERE id = $1', [separationId, JSON.stringify(record)]);
-    const names = (await client.query<{ id: number; name: string }>(
-      'SELECT id, name FROM experiences WHERE id = ANY($1::int[])', [[original.id, separatedId]],
-    )).rows;
-    const nameOf = (id: number) => names.find(row => row.id === id)?.name ?? null;
-    const details = {
-      separationId, originalId: original.id, originalName: nameOf(original.id), separatedId,
-      separatedName: nameOf(separatedId), kind: found.kind_name,
-      identifier: identifier ? `${identifier.scheme}:${identifier.value}` : null, verdictWritten,
+    const record: SeparationRecord = {
+      membership: membershipId, ...moved, visitQuestions: asked,
+      ...(catalogue ? { also: [...catalogue.also], catalogue: 'other-place' as const } : {}),
     };
-    const membership = { id: membershipId, kindId: found.kind_id };
-    await logCurationActs(client, [original.id, separatedId].map(place => ({
-      experienceId: place, curatorId: separatedBy, action: 'separated' as const, regionId, membership, details,
-    })));
+    await client.query('UPDATE experience_separations SET moved = $2 WHERE id = $1', [separationId, JSON.stringify(record)]);
+    await logOnBoth(client, original, separated, { separationId, found, membershipId, identifier, verdictWritten, userId: separatedBy, regionId });
+    if (catalogue && !(await catalogue.within(client, locks))) return await refuse(NO_LONGER_APART);
     await client.query('COMMIT');
   } catch (error) {
     unusable = await rollbackQuietly(client);
@@ -303,7 +369,8 @@ export async function undoSeparation(
   const found = (await pool.query<{
     original_id: number; separated_id: number; undone_at: Date | null; scheme: string | null; value: string | null; verdict_written: boolean;
   }>(
-    'SELECT original_id, separated_id, undone_at, scheme, value, verdict_written FROM experience_separations WHERE id = $1', [separationId],
+    `SELECT s.original_id, s.separated_id, s.undone_at, s.scheme, s.value, s.verdict_written
+       FROM experience_separations s WHERE s.id = $1`, [separationId],
   )).rows[0];
   if (!found) return { refusal: { status: 404, error: 'Separation not found' } };
   if (found.undone_at !== null) return { refusal: { status: 409, error: 'Already answered: this separation was undone' } };

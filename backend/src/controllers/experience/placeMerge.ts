@@ -47,6 +47,7 @@ import { moveHeldDecisions } from './heldDecisions.js';
 import { moveMemberships, moveWholeRecords } from './membershipWriter.js';
 import { partsBarMerge } from './partWriter.js';
 import { SAME_GROUP } from '../../db/placeWholes.js';
+import { separatedRecordsSql } from '../../db/separations.js';
 import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { reopenMergedPair } from './mergeProposalAnswers.js';
 import { reopenSeriesQuestionOfMerge } from '../../db/seriesQuestionWriter.js';
@@ -484,9 +485,9 @@ export async function undoMerge(
     // (ADR-0144): what the record names is not on the survivor any more, and
     // undoing would leave the folded place with no membership.
     const separated = await client.query(
-      `SELECT 1 FROM experience_separations
-        WHERE original_id = $1 AND undone_at IS NULL
-          AND membership_id IN (SELECT jsonb_array_elements_text($2::jsonb)::int) LIMIT 1`,
+      `SELECT 1 FROM experience_separations s
+        WHERE s.original_id = $1 AND s.undone_at IS NULL
+          AND ${separatedRecordsSql('s')} && ARRAY(SELECT jsonb_array_elements_text($2::jsonb)::int) LIMIT 1`,
       [merge.survivor_id, JSON.stringify(merge.moved.memberships)],
     );
     if ((separated.rowCount ?? 0) > 0) {

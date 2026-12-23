@@ -98,8 +98,12 @@ ALTER TABLE user_visit_trips DROP CONSTRAINT IF EXISTS user_visit_trips_at_link_
 ALTER TABLE user_visit_trips ADD CONSTRAINT user_visit_trips_at_link_id_fkey
     FOREIGN KEY (at_link_id) REFERENCES experience_treasures(id) ON DELETE SET NULL;
 
--- The question which of two places a traveller visited, raised when a curator separated the place
--- they ticked into two (ADR-0144, #1887): the visit stays on the original place until they answer.
+-- What a separation is, beside the question it raises (the table: 01-schema.sql).
+COMMENT ON TABLE experience_separations IS 'One kind''s membership of a place separated into a place of its own, by a curator (ADR-0144) or by the catalogue (ADR-0301), which takes every record that joined a part by an item of another place and says so in moved (db/separations.ts): what moved, the identifier the two were set apart on and whether a curator''s word was written on it; undone by merging the two again, which merge_id names.';
+
+-- The question which of two places a traveller visited, raised when a curator or the catalogue
+-- separated the place they ticked into two (ADR-0144, ADR-0301, #1887): the visit stays on the
+-- original place until they answer.
 -- Writer: db/visitWriter.ts, for a separation and its reopening.
 CREATE TABLE IF NOT EXISTS separated_visit_questions (
     id            SERIAL CONSTRAINT separated_visit_questions_pkey PRIMARY KEY,
@@ -114,7 +118,7 @@ CREATE TABLE IF NOT EXISTS separated_visit_questions (
     CONSTRAINT separated_visit_questions_answered CHECK ((answer IS NULL) = (answered_at IS NULL)),
     CONSTRAINT separated_visit_questions_separation_id_visit_id_key UNIQUE (separation_id, visit_id)
 );
-COMMENT ON TABLE separated_visit_questions IS 'A traveller''s question which of two places they visited, raised when a curator separated the place they ticked (ADR-0144, #1887): the visit stays on the original place until they answer. Written by db/visitWriter.ts alone.';
+COMMENT ON TABLE separated_visit_questions IS 'A traveller''s question which of two places they visited, raised when a curator or the catalogue separated the place they ticked (ADR-0144, ADR-0301, #1887): the visit stays on the original place until they answer. Written by db/visitWriter.ts alone.';
 CREATE INDEX IF NOT EXISTS separated_visit_questions_user ON separated_visit_questions (user_id) WHERE answer IS NULL;
 
 -- A trip is held to what stood (#2653, #2891, ADR-0224 decision 6, ADR-0225 decisions 41, 43 and 44):

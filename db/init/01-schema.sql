@@ -3786,7 +3786,6 @@ CREATE TABLE IF NOT EXISTS experience_separations (
 );
 CREATE INDEX IF NOT EXISTS idx_experience_separations_original ON experience_separations(original_id);
 CREATE INDEX IF NOT EXISTS idx_experience_separations_separated ON experience_separations(separated_id);
-COMMENT ON TABLE experience_separations IS 'A curator''s separation of one kind''s membership of a place into a place of its own (ADR-0144): what moved, the identifier the two were set apart on and whether the curator''s word was written on it; undone by merging the two again, which merge_id names.';
 
 -- A place that is part of another (ADR-0100), derived from the records that
 -- claim it (ADR-0198 decision 5): parts_follow_records() is its one writer.
