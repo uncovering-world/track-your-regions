@@ -42,6 +42,67 @@
 -- decisions 9 and 13): experience_time_proposals holds what OpenStreetMap's opening_hours proposes,
 -- and a curator's yes writes a closed period (place_periods) or a season (place_seasons).
 
+-- Class (a): whether date a is stated later than date b: wholly after it, or under a later year. The twin of
+-- statedAfter() (@tyr/shared/lifetime), held to it by backend/src/db/lifetimeTwin.db.test.ts. NULL
+-- where either is not known: such a date is stated after nothing.
+CREATE OR REPLACE FUNCTION date_stated_after(
+    a_year INTEGER, a_month SMALLINT, a_day SMALLINT, a_span TEXT,
+    b_year INTEGER, b_month SMALLINT, b_day SMALLINT, b_span TEXT
+) RETURNS BOOLEAN
+LANGUAGE sql IMMUTABLE AS $$
+    SELECT public.date_first(a_year, a_month, a_day, a_span) > public.date_last(b_year, b_month, b_day, b_span)
+        OR a_year > b_year
+$$;
+
+-- Class (a): the periods of one list hold apart, in every table that keeps lists of periods. Of two
+-- periods of a list the one with the lower ordinal comes first: it has ended, and no date of the two
+-- is stated the other way round (date_stated_after()). The twin of comesBefore()
+-- (@tyr/shared/lifetime). A date that is not known holds nothing apart and refuses nothing: The
+-- Concert, stolen on a day nobody knows and back in 1995, is two periods.
+-- The trigger names what makes a list, its first column one an index starts with; after it, where the
+-- table says what a period says, the sayings that hold apart (stood, ruined and secular: a place has
+-- two uses at once) and those that do in any order (sited, whose ordinals say nothing of time).
+-- Deferred, so a writer may renumber a list inside one transaction.
+CREATE OR REPLACE FUNCTION periods_hold_apart() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  before CONSTANT text := '(%1$s.ended
+      AND date_stated_after(%1$s.from_year, %1$s.from_month, %1$s.from_day, %1$s.from_span, %2$s.from_year, %2$s.from_month, %2$s.from_day, %2$s.from_span) IS NOT TRUE
+      AND date_stated_after(%1$s.until_year, %1$s.until_month, %1$s.until_day, %1$s.until_span, %2$s.from_year, %2$s.from_month, %2$s.from_day, %2$s.from_span) IS NOT TRUE
+      AND date_stated_after(%1$s.from_year, %1$s.from_month, %1$s.from_day, %1$s.from_span, %2$s.until_year, %2$s.until_month, %2$s.until_day, %2$s.until_span) IS NOT TRUE)';
+  list text[] := string_to_array(TG_ARGV[0], ',');
+  apart text := 'NOT ' || format(before, 'a', 'b');
+  earlier smallint;
+  later smallint;
+BEGIN
+  IF TG_NARGS > 1 THEN
+    apart := format('CASE WHEN a.says = ANY (%1$L) THEN %2$s WHEN a.says = ANY (%3$L) THEN %2$s AND NOT %4$s ELSE false END',
+                    string_to_array(TG_ARGV[1], ','), apart, string_to_array(TG_ARGV[2], ','), format(before, 'b', 'a'));
+  END IF;
+  EXECUTE format(
+    'SELECT a.ordinal, b.ordinal FROM %1$s a JOIN %1$s b ON b.%2$I = a.%2$I AND b.ordinal > a.ordinal AND %3$s
+      WHERE a.%2$I = ($1).%2$I AND %4$s AND %5$s LIMIT 1',
+    TG_RELID::regclass, list[1],
+    (SELECT string_agg(format('a.%1$I IS NOT DISTINCT FROM b.%1$I', c), ' AND ') FROM unnest(list) c),
+    (SELECT string_agg(format('a.%1$I IS NOT DISTINCT FROM ($1).%1$I', c), ' AND ') FROM unnest(list) c),
+    apart) INTO earlier, later USING NEW;
+  IF earlier IS NOT NULL THEN
+    RAISE EXCEPTION 'periods % and % of one list in % overlap (%)', earlier, later, TG_TABLE_NAME,
+      (SELECT string_agg(c || ' ' || coalesce(to_jsonb(NEW) ->> c, 'none'), ', ') FROM unnest(list) c)
+      USING ERRCODE = 'exclusion_violation';
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+-- An event's time at each venue (experience_relation_periods, 01-schema.sql): the periods of one
+-- relation hold apart, two relations of one event may overlap, a festival held at two venues at once.
+DROP TRIGGER IF EXISTS periods_hold_apart ON experience_relation_periods;
+CREATE CONSTRAINT TRIGGER periods_hold_apart
+    AFTER INSERT OR UPDATE ON experience_relation_periods
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION periods_hold_apart('relation_id');
+
 -- What a source proposes of a place's closures and seasons, for a curator to confirm, complete or
 -- refuse: read from the opening_hours of the OpenStreetMap object that carries the place's item
 -- (ADR-0059: the object, the tag read and the layer's date). The Pergamon Museum's way/313659704
