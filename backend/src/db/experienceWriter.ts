@@ -614,6 +614,66 @@ export async function releaseUnescoText(client: PoolClient, place: LockedExperie
   );
 }
 
+/** The place `e` is a part its World Heritage site lists, a place whatever kinds it holds. */
+const LISTED_PART = `EXISTS (SELECT 1 FROM experience_parts listed WHERE listed.part_id = e.id AND listed.reason = 'component')`;
+
+/**
+ * Take off a part of a World Heritage site what its last kind wrote on it, once
+ * that kind's record has left: the names in other languages, the tags, and the
+ * keys `metadata` its source's runs write (`metadataOfSource`). Nothing but a
+ * kind writes them, so nobody would correct them on a part in none: the
+ * Danish Trelleborg would keep the website of the museum at the Swedish one.
+ * A field a curator claimed stays. Answers whether the part is in no kind now,
+ * so what else the kind wrote goes too (`kindContent.ts`).
+ *
+ * A part that still holds a kind keeps everything. The names and the tags are
+ * no one source's, and the next run of the kind that stays writes them anew
+ * and drops what only the one that left brought (`otherFamiliesFields`).
+ *
+ * The name, the subtitle, the picture, the coordinate and the article are not
+ * this function's: a part in a kind shows them by an order of its sources
+ * (`shown_reading()`, ADR-0287), and on one in none its site's own writers set
+ * them (`partFieldsWriter.ts`). Nor is the description, which UNESCO's source
+ * alone writes (`releaseUnescoText`).
+ */
+export async function clearKindFields(client: PoolClient, part: LockedExperience, metadata: readonly string[]): Promise<boolean> {
+  const cleared = await client.query(
+    `UPDATE experiences e
+        SET name_local = CASE WHEN ${claimedSql('e', 'name_local')} THEN e.name_local END,
+            tags = CASE WHEN ${claimedSql('e', 'tags')} THEN e.tags END,
+            metadata = e.metadata - ARRAY(SELECT key FROM unnest($2::text[]) AS key
+                                           WHERE 'metadata.' || key <> ALL(e.curated_fields)),
+            updated_at = NOW()
+      WHERE e.id = $1 AND ${LISTED_PART} AND NOT ${placeHoldsKindSql('e.id')}`,
+    [part.id, [...metadata]],
+  );
+  return (cleared.rowCount ?? 0) > 0;
+}
+
+/**
+ * Give a part back what `clearKindFields` took off it, from the place `folded`
+ * its kind comes back from, as that place holds it now. Only what the part
+ * holds nothing of, and never a field a curator claimed on either: a value
+ * written since is the newer word. Answers whether the place is such a part.
+ */
+export async function returnKindFields(
+  client: PoolClient, part: LockedExperience, folded: LockedExperience, metadata: readonly string[],
+): Promise<boolean> {
+  const filled = (column: string) => `COALESCE(e.${column}, CASE WHEN NOT ${claimedSql('e', column)} AND NOT ${claimedSql('f', column)} THEN f.${column} END)`;
+  const returned = await client.query(
+    `UPDATE experiences e
+        SET name_local = ${filled('name_local')}, tags = ${filled('tags')},
+            metadata = COALESCE((SELECT jsonb_object_agg(key, f.metadata -> key) FROM unnest($3::text[]) AS key
+                                  WHERE f.metadata ? key AND 'metadata.' || key <> ALL(e.curated_fields || f.curated_fields)), '{}'::jsonb)
+                       || COALESCE(e.metadata, '{}'::jsonb),
+            updated_at = NOW()
+       FROM experiences f
+      WHERE e.id = $1 AND f.id = $2 AND ${LISTED_PART}`,
+    [part.id, folded.id, [...metadata]],
+  );
+  return (returned.rowCount ?? 0) > 0;
+}
+
 /**
  * The membership `m` holds the outline the place `e`'s `metadata.osm` speaks
  * for: its view was read from the object the note says the extent came from
