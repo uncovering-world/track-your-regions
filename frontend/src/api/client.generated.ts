@@ -14512,31 +14512,44 @@ export type PastPositionChangeBody = {
 };
 
 /**
- * One period of a place's condition as the Dates section lists it: a ruin (#3135, ADR-0267) or a span not in worship (#3254, ADR-0274).
+ * Its ruins (`ruined`) or its spans not in worship (`secular`).
  */
-export interface ConditionPeriod {
+export type HeldDatedFactFact = typeof HeldDatedFactFact[keyof typeof HeldDatedFactFact];
+
+
+export const HeldDatedFactFact = {
+  ruined: 'ruined',
+  secular: 'secular',
+} as const;
+
+export interface HeldDatedFact {
+  /** Its ruins (`ruined`) or its spans not in worship (`secular`). */
+  fact: HeldDatedFactFact;
+  /** In time order, the one whose start is not known first. A change or a removal names one by sending it back as `seen`. */
+  periods: Period[];
   /**
-     * The row that holds it, which a curator dates, ends or takes it off by.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
+     * Whose word the list is: Curators, or the source a run read it from; null where none is held.
+     * @nullable
      */
-  id: number;
-  period: Period;
-  /** Whose word it is: Curators, or the source a run read it from. */
-  source: string;
+  source: string | null;
+  /** Whether one may be added on this place: a span not in worship only on a place in Places of worship. */
+  addable: boolean;
 }
 
 /**
- * When a place stood in ruins, or was not in worship, for the curate dialog: the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958.
+ * The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958.
  */
-export interface PlaceCondition {
-  /** In time order: the one whose start is not known first. */
-  periods: ConditionPeriod[];
+export interface PlaceDatedFacts {
+  facts: HeldDatedFact[];
 }
 
-export type RuinChangeBody = {
+export type DatedFactChangeBody = {
   act: 'add';
-  /** The first day it stood in ruins, or null where that is not known. */
+  /** Which fact: its ruins (`ruined`) or its spans not in worship (`secular`). */
+  fact: 'ruined' | 'secular';
+  /** The period as the curator says it. */
+  period: {
+  /** The first day of it, or null where that is not known. */
   from: {
   /**
      * @minimum -9007199254740991
@@ -14546,7 +14559,9 @@ export type RuinChangeBody = {
   month: number | null;
   day: number | null;
 } | null;
-  /** The last day it stood in ruins, rebuilt or cleared; null while it still does. */
+  /** Whether it has ended: false while it still holds. */
+  ended: boolean;
+  /** The last day of it; null while it still holds. */
   until: {
   /**
      * @minimum -9007199254740991
@@ -14556,98 +14571,9 @@ export type RuinChangeBody = {
   month: number | null;
   day: number | null;
 } | null;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
-  reasonCode: 'place-history' | 'official-notice' | 'other';
-  /** @maxLength 1000 */
-  note?: string;
-  /**
-     * The region the curator had open when acting, recorded as where they were working; grants nothing.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  regionId?: number;
-} | {
-  act: 'change';
-  /**
-     * The period, as the condition's read names it.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  periodId: number;
-  /** The first day it stood in ruins, or null where that is not known. */
-  from: {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-  /** The last day it stood in ruins, rebuilt or cleared; null while it still does. */
-  until: {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
-  reasonCode: 'place-history' | 'official-notice' | 'rebuilt' | 'other';
-  /** @maxLength 1000 */
-  note?: string;
-  /**
-     * The region the curator had open when acting, recorded as where they were working; grants nothing.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  regionId?: number;
-} | {
-  act: 'remove';
-  /**
-     * The period, as the condition's read names it.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  periodId: number;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
-  reasonCode: 'never-ruined' | 'other';
-  /** @maxLength 1000 */
-  note?: string;
-  /**
-     * The region the curator had open when acting, recorded as where they were working; grants nothing.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  regionId?: number;
 };
-
-export type NotInWorshipChangeBody = {
-  act: 'add';
-  /** The first day it was not in worship, or null where that is not known. */
-  from: {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-  /** The last day it was not in worship, before services were held again; null while it still is not. */
-  until: {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
-  reasonCode: 'place-history' | 'own-website' | 'official-notice' | 'other';
+  /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
+  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -14658,13 +14584,37 @@ export type NotInWorshipChangeBody = {
   regionId?: number;
 } | {
   act: 'change';
+  /** Which fact: its ruins (`ruined`) or its spans not in worship (`secular`). */
+  fact: 'ruined' | 'secular';
+  /** The period the act is on, as the read gave it when the form opened: its days to their precision, and whether it had ended. The period held is found by it, and a list that no longer holds it answers 409. */
+  seen: {
+  from: {
   /**
-     * The period, as the condition's read names it.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
      */
-  periodId: number;
-  /** The first day it was not in worship, or null where that is not known. */
+  year: number;
+  month: number | null;
+  day: number | null;
+  span: 'decade' | 'century' | 'millennium' | null;
+  circa: boolean;
+} | null;
+  ended: boolean;
+  until: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  span: 'decade' | 'century' | 'millennium' | null;
+  circa: boolean;
+} | null;
+};
+  /** The period as the curator says it. */
+  period: {
+  /** The first day of it, or null where that is not known. */
   from: {
   /**
      * @minimum -9007199254740991
@@ -14674,7 +14624,9 @@ export type NotInWorshipChangeBody = {
   month: number | null;
   day: number | null;
 } | null;
-  /** The last day it was not in worship, before services were held again; null while it still is not. */
+  /** Whether it has ended: false while it still holds. */
+  ended: boolean;
+  /** The last day of it; null while it still holds. */
   until: {
   /**
      * @minimum -9007199254740991
@@ -14684,8 +14636,9 @@ export type NotInWorshipChangeBody = {
   month: number | null;
   day: number | null;
 } | null;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
-  reasonCode: 'place-history' | 'own-website' | 'official-notice' | 'other';
+};
+  /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
+  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -14696,14 +14649,36 @@ export type NotInWorshipChangeBody = {
   regionId?: number;
 } | {
   act: 'remove';
+  /** Which fact: its ruins (`ruined`) or its spans not in worship (`secular`). */
+  fact: 'ruined' | 'secular';
+  /** The period the act is on, as the read gave it when the form opened: its days to their precision, and whether it had ended. The period held is found by it, and a list that no longer holds it answers 409. */
+  seen: {
+  from: {
   /**
-     * The period, as the condition's read names it.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
      */
-  periodId: number;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
-  reasonCode: 'services-held' | 'other';
+  year: number;
+  month: number | null;
+  day: number | null;
+  span: 'decade' | 'century' | 'millennium' | null;
+  circa: boolean;
+} | null;
+  ended: boolean;
+  until: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  span: 'decade' | 'century' | 'millennium' | null;
+  circa: boolean;
+} | null;
+};
+  /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
+  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -22947,21 +22922,21 @@ return apiFetch<ClosuresChanged>(getPostExperiencesByIdPastPositionsUrl(id),
 
 
 
-export const getGetExperiencesByIdRuinsUrl = (id: number,) => {
+export const getGetExperiencesByIdDatedFactsUrl = (id: number,) => {
 
 
 
 
-  return `/api/experiences/${encodeURIComponent(String(id))}/ruins`
+  return `/api/experiences/${encodeURIComponent(String(id))}/dated-facts`
 }
 
 /**
  * Requires a curator or an admin.
- * @summary When a place stood in ruins, and whose word each ruin is, for the curate dialog
+ * @summary The dated facts of a place a curator corrects, whose word each is and what may be added, for the curate dialog
  */
-export const getExperiencesByIdRuins = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceCondition> => {
+export const getExperiencesByIdDatedFacts = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceDatedFacts> => {
 
-  return apiFetch<PlaceCondition>(getGetExperiencesByIdRuinsUrl(id),
+  return apiFetch<PlaceDatedFacts>(getGetExperiencesByIdDatedFactsUrl(id),
   {
     ...options,
     method: 'GET'
@@ -22972,20 +22947,20 @@ export const getExperiencesByIdRuins = async (id: number, options?: Parameters<t
 
 
 
-export const getPostExperiencesByIdRuinsUrl = (id: number,) => {
+export const getPostExperiencesByIdDatedFactsUrl = (id: number,) => {
 
 
 
 
-  return `/api/experiences/${encodeURIComponent(String(id))}/ruins`
+  return `/api/experiences/${encodeURIComponent(String(id))}/dated-facts`
 }
 
 /**
  * Requires a curator or an admin.
- * @summary Say a place stood in ruins, date or end a ruin, or take one off
+ * @summary Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship
  */
-export const postExperiencesByIdRuins = async (id: number,
-    ruinChangeBody: RuinChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
+export const postExperiencesByIdDatedFacts = async (id: number,
+    datedFactChangeBody: DatedFactChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -23001,77 +22976,12 @@ export const postExperiencesByIdRuins = async (id: number,
     }
     return headers;
   };
-return apiFetch<ClosuresChanged>(getPostExperiencesByIdRuinsUrl(id),
+return apiFetch<ClosuresChanged>(getPostExperiencesByIdDatedFactsUrl(id),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(ruinChangeBody)
-  }
-);}
-
-
-
-export const getGetExperiencesByIdNotInWorshipUrl = (id: number,) => {
-
-
-
-
-  return `/api/experiences/${encodeURIComponent(String(id))}/not-in-worship`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary When a place of worship was not in worship, and whose word each span is, for the curate dialog
- */
-export const getExperiencesByIdNotInWorship = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceCondition> => {
-
-  return apiFetch<PlaceCondition>(getGetExperiencesByIdNotInWorshipUrl(id),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export const getPostExperiencesByIdNotInWorshipUrl = (id: number,) => {
-
-
-
-
-  return `/api/experiences/${encodeURIComponent(String(id))}/not-in-worship`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary Say a place of worship was not in worship, date or end such a span, or take one off
- */
-export const postExperiencesByIdNotInWorship = async (id: number,
-    notInWorshipChangeBody: NotInWorshipChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<ClosuresChanged>(getPostExperiencesByIdNotInWorshipUrl(id),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(notInWorshipChangeBody)
+    body: JSON.stringify(datedFactChangeBody)
   }
 );}
 

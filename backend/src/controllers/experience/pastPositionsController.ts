@@ -27,7 +27,7 @@ import { PAST_POSITION_REFUSED } from './heldPeriods.js';
 
 type PastPositionChange = z.output<typeof pastPositionChangeBodySchema>;
 
-/** The scope check every act here makes, and a condition's (`conditionsController.ts`): where and how a place stood is the place's as a whole. */
+/** The scope check every act here makes, and a dated fact's (`datedFactsController.ts`): where and how a place stood is the place's as a whole. */
 export async function placeScope(experienceId: number, caller: Express.User): Promise<{ logRegionId: number | null }> {
   const sourceId = await answeredSourceId(experienceId, undefined, 'named');
   if (sourceId === null) throw notFound('Experience not found');

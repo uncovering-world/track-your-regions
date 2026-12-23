@@ -205,10 +205,12 @@ export const queryKeys = {
     placeClosures: (experienceId: Id) => ['curation', 'placeClosures', experienceId] as const,
     pastPositions: (experienceId: Id) => ['curation', 'pastPositions', experienceId] as const,
     /**
-     * A place's periods of one condition, its ruins (#3135) or its spans not in worship (#3254). A change invalidates
-     * the place's; a ruin's its standing too, which a ruin over a gap closes.
+     * The dated facts of a place a curator corrects (#3353). A change invalidates the place's, and its standing too, whose
+     * gap a ruin closes; so does whatever changes its kinds, which decide what may be added: a crowded city's Apply, which
+     * takes many places out of theirs, invalidates every one.
      */
-    condition: (experienceId: Id, says: 'ruined' | 'secular') => ['curation', 'condition', experienceId, says] as const,
+    datedFactsAll: ['curation', 'datedFacts'] as const,
+    datedFacts: (experienceId: Id) => ['curation', 'datedFacts', experienceId] as const,
     /** A place's uses (#3133). */
     uses: (experienceId: Id) => ['curation', 'uses', experienceId] as const,
     /** A place's parts and the wholes it is a part of (#2118). A word on a pair invalidates every place's, since it moves two cards. */

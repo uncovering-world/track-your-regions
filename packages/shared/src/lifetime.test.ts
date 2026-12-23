@@ -3,7 +3,7 @@ import { compareApproximate } from './approximateDates.js';
 import {
   bridgedStanding, comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth,
   longGapsOf, periodsFault, positionOrder, positionsFault, conditionOrder, conditionsFault, isCondition, PLACE_RUINED, PLACE_SECULAR, samePlaceDate,
-  sameUse, standsBy, startOrder, keyOfUse, type PlaceDate, type PlacePeriod,
+  samePeriod, standsBy, startOrder, keyOfUse, type PlaceDate, type PlacePeriod,
 } from './lifetime.js';
 
 const date = (year: number, rest: Partial<Omit<PlaceDate, 'year'>> = {}): PlaceDate =>
@@ -446,10 +446,10 @@ describe('a list of uses (#3133)', () => {
 
   it('tells one use from another by what it says and its days as stated', () => {
     const span = use('mosque', date(1453), date(1931), 'Q32815');
-    expect(sameUse(span, { ...span, useClass: null })).toBe(true);
-    expect(sameUse(span, use('mosque', date(1453), null, 'Q32815'))).toBe(false);
-    expect(sameUse(span, use('mosque', date(1453, { circa: true }), date(1931), 'Q32815'))).toBe(false);
-    expect(sameUse(use('church', date(537), date(1453)), use('church', date(537), date(1453)))).toBe(true);
-    expect(sameUse(use(null, null, date(1420)), use(null, null, date(1420)))).toBe(true);
+    expect(samePeriod(span, { ...span, useClass: null })).toBe(true);
+    expect(samePeriod(span, use('mosque', date(1453), null, 'Q32815'))).toBe(false);
+    expect(samePeriod(span, use('mosque', date(1453, { circa: true }), date(1931), 'Q32815'))).toBe(false);
+    expect(samePeriod(use('church', date(537), date(1453)), use('church', date(537), date(1453)))).toBe(true);
+    expect(samePeriod(use(null, null, date(1420)), use(null, null, date(1420)))).toBe(true);
   });
 });

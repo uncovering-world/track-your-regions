@@ -86,8 +86,12 @@ const loggedDate = (date: PlaceDate | null) =>
 /** Whose word a held list is: "Curators" for a curator's, else its source's name; null where none is held. */
 export async function whoseWord(client: Pick<PoolClient, 'query'>, held: HeldPeriods | undefined): Promise<string | null> {
   if (!held) return null;
-  if (decidedByCurator(held)) return 'Curators';
-  const { rows: [source] } = await client.query<{ name: string }>('SELECT name FROM experience_sources WHERE id = $1', [held.sourceId]);
+  return decidedByCurator(held) ? 'Curators' : sourceNameOf(client, held.sourceId);
+}
+
+/** The source whose view a held list is, by name: Curators, or the source a run read it from, a view a curator confirmed included. */
+export async function sourceNameOf(client: Pick<PoolClient, 'query'>, sourceId: number): Promise<string | null> {
+  const { rows: [source] } = await client.query<{ name: string }>('SELECT name FROM experience_sources WHERE id = $1', [sourceId]);
   return source?.name ?? null;
 }
 

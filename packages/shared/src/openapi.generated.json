@@ -19775,10 +19775,10 @@
         }
       }
     },
-    "/api/experiences/{id}/ruins": {
+    "/api/experiences/{id}/dated-facts": {
       "get": {
-        "operationId": "getExperiencesByIdRuins",
-        "summary": "When a place stood in ruins, and whose word each ruin is, for the curate dialog",
+        "operationId": "getExperiencesByIdDatedFacts",
+        "summary": "The dated facts of a place a curator corrects, whose word each is and what may be added, for the curate dialog",
         "tags": [
           "experiences"
         ],
@@ -19807,7 +19807,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaceCondition"
+                  "$ref": "#/components/schemas/PlaceDatedFacts"
                 }
               }
             }
@@ -19825,8 +19825,8 @@
         }
       },
       "post": {
-        "operationId": "postExperiencesByIdRuins",
-        "summary": "Say a place stood in ruins, date or end a ruin, or take one off",
+        "operationId": "postExperiencesByIdDatedFacts",
+        "summary": "Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship",
         "tags": [
           "experiences"
         ],
@@ -19854,115 +19854,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RuinChangeBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClosuresChanged"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/experiences/{id}/not-in-worship": {
-      "get": {
-        "operationId": "getExperiencesByIdNotInWorship",
-        "summary": "When a place of worship was not in worship, and whose word each span is, for the curate dialog",
-        "tags": [
-          "experiences"
-        ],
-        "description": "Requires a curator or an admin.",
-        "x-access": "curator",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlaceCondition"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "operationId": "postExperiencesByIdNotInWorship",
-        "summary": "Say a place of worship was not in worship, date or end such a span, or take one off",
-        "tags": [
-          "experiences"
-        ],
-        "description": "Requires a curator or an admin.",
-        "x-access": "curator",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/NotInWorshipChangeBody"
+                "$ref": "#/components/schemas/DatedFactChangeBody"
               }
             }
           }
@@ -26273,31 +26165,6 @@
         "additionalProperties": false,
         "description": "A ruin or a span not in worship on the list's date, today or a past year (ADR-0267, ADR-0274): the place is open to visit, so its row is not greyed. Its own card says it in its dates line (`time.ruined`, `time.secular`)."
       },
-      "ConditionPeriod": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991,
-            "description": "The row that holds it, which a curator dates, ends or takes it off by."
-          },
-          "period": {
-            "$ref": "#/components/schemas/Period"
-          },
-          "source": {
-            "type": "string",
-            "description": "Whose word it is: Curators, or the source a run read it from."
-          }
-        },
-        "required": [
-          "id",
-          "period",
-          "source"
-        ],
-        "additionalProperties": false,
-        "description": "One period of a place's condition as the Dates section lists it: a ruin (#3135, ADR-0267) or a span not in worship (#3254, ADR-0274)."
-      },
       "Confidence": {
         "type": "string",
         "enum": [
@@ -29171,6 +29038,660 @@
         ],
         "additionalProperties": false,
         "description": "Every assertion over the catalogue's rows."
+      },
+      "DatedFactChangeBody": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "add"
+              },
+              "fact": {
+                "type": "string",
+                "enum": [
+                  "ruined",
+                  "secular"
+                ],
+                "description": "Which fact: its ruins (`ruined`) or its spans not in worship (`secular`)."
+              },
+              "period": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "year": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "month": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 12
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "day": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 31
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "year",
+                          "month",
+                          "day"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The first day of it, or null where that is not known."
+                  },
+                  "ended": {
+                    "type": "boolean",
+                    "description": "Whether it has ended: false while it still holds."
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "year": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "month": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 12
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "day": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 31
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "year",
+                          "month",
+                          "day"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The last day of it; null while it still holds."
+                  }
+                },
+                "required": [
+                  "from",
+                  "ended",
+                  "until"
+                ],
+                "description": "The period as the curator says it."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "place-history",
+                  "official-notice",
+                  "other",
+                  "rebuilt",
+                  "never-ruined",
+                  "own-website",
+                  "services-held"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`)."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "fact",
+              "period",
+              "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "change"
+              },
+              "fact": {
+                "type": "string",
+                "enum": [
+                  "ruined",
+                  "secular"
+                ],
+                "description": "Which fact: its ruins (`ruined`) or its spans not in worship (`secular`)."
+              },
+              "seen": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "year": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "month": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "day": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "span": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "decade",
+                                  "century",
+                                  "millennium"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "circa": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "year",
+                          "month",
+                          "day",
+                          "span",
+                          "circa"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "ended": {
+                    "type": "boolean"
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "year": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "month": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "day": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "span": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "decade",
+                                  "century",
+                                  "millennium"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "circa": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "year",
+                          "month",
+                          "day",
+                          "span",
+                          "circa"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "from",
+                  "ended",
+                  "until"
+                ],
+                "description": "The period the act is on, as the read gave it when the form opened: its days to their precision, and whether it had ended. The period held is found by it, and a list that no longer holds it answers 409."
+              },
+              "period": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "year": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "month": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 12
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "day": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 31
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "year",
+                          "month",
+                          "day"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The first day of it, or null where that is not known."
+                  },
+                  "ended": {
+                    "type": "boolean",
+                    "description": "Whether it has ended: false while it still holds."
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "year": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "month": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 12
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "day": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 31
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "year",
+                          "month",
+                          "day"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The last day of it; null while it still holds."
+                  }
+                },
+                "required": [
+                  "from",
+                  "ended",
+                  "until"
+                ],
+                "description": "The period as the curator says it."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "place-history",
+                  "official-notice",
+                  "other",
+                  "rebuilt",
+                  "never-ruined",
+                  "own-website",
+                  "services-held"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`)."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "fact",
+              "seen",
+              "period",
+              "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "remove"
+              },
+              "fact": {
+                "type": "string",
+                "enum": [
+                  "ruined",
+                  "secular"
+                ],
+                "description": "Which fact: its ruins (`ruined`) or its spans not in worship (`secular`)."
+              },
+              "seen": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "year": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "month": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "day": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "span": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "decade",
+                                  "century",
+                                  "millennium"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "circa": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "year",
+                          "month",
+                          "day",
+                          "span",
+                          "circa"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "ended": {
+                    "type": "boolean"
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "year": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "month": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "day": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "span": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "decade",
+                                  "century",
+                                  "millennium"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "circa": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "year",
+                          "month",
+                          "day",
+                          "span",
+                          "circa"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "from",
+                  "ended",
+                  "until"
+                ],
+                "description": "The period the act is on, as the read gave it when the form opened: its days to their precision, and whether it had ended. The period held is found by it, and a list that no longer holds it answers 409."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "place-history",
+                  "official-notice",
+                  "other",
+                  "rebuilt",
+                  "never-ruined",
+                  "own-website",
+                  "services-held"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`)."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "fact",
+              "seen",
+              "reasonCode"
+            ]
+          }
+        ],
+        "type": "object"
       },
       "DbSearchResult": {
         "type": "object",
@@ -35375,6 +35896,44 @@
         ],
         "additionalProperties": false,
         "description": "The server up, and its database answering."
+      },
+      "HeldDatedFact": {
+        "type": "object",
+        "properties": {
+          "fact": {
+            "type": "string",
+            "enum": [
+              "ruined",
+              "secular"
+            ],
+            "description": "Its ruins (`ruined`) or its spans not in worship (`secular`)."
+          },
+          "periods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Period"
+            },
+            "description": "In time order, the one whose start is not known first. A change or a removal names one by sending it back as `seen`."
+          },
+          "source": {
+            "description": "Whose word the list is: Curators, or the source a run read it from; null where none is held.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "addable": {
+            "type": "boolean",
+            "description": "Whether one may be added on this place: a span not in worship only on a place in Places of worship."
+          }
+        },
+        "required": [
+          "fact",
+          "periods",
+          "source",
+          "addable"
+        ],
+        "additionalProperties": false
       },
       "HeldPart": {
         "type": "object",
@@ -41621,314 +42180,6 @@
         "additionalProperties": false,
         "description": "A work that was at the place and left on a stated day (#2622)."
       },
-      "NotInWorshipChangeBody": {
-        "oneOf": [
-          {
-            "type": "object",
-            "properties": {
-              "act": {
-                "type": "string",
-                "const": "add"
-              },
-              "from": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "year": {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      "month": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 12
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "day": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 31
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "year",
-                      "month",
-                      "day"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "The first day it was not in worship, or null where that is not known."
-              },
-              "until": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "year": {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      "month": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 12
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "day": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 31
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "year",
-                      "month",
-                      "day"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "The last day it was not in worship, before services were held again; null while it still is not."
-              },
-              "reasonCode": {
-                "type": "string",
-                "enum": [
-                  "place-history",
-                  "own-website",
-                  "official-notice",
-                  "other"
-                ],
-                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
-              },
-              "note": {
-                "type": "string",
-                "maxLength": 1000
-              },
-              "regionId": {
-                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 2147483647
-              }
-            },
-            "required": [
-              "act",
-              "from",
-              "until",
-              "reasonCode"
-            ]
-          },
-          {
-            "type": "object",
-            "properties": {
-              "act": {
-                "type": "string",
-                "const": "change"
-              },
-              "periodId": {
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 2147483647,
-                "description": "The period, as the condition's read names it."
-              },
-              "from": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "year": {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      "month": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 12
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "day": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 31
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "year",
-                      "month",
-                      "day"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "The first day it was not in worship, or null where that is not known."
-              },
-              "until": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "year": {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      "month": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 12
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "day": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 31
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "year",
-                      "month",
-                      "day"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "The last day it was not in worship, before services were held again; null while it still is not."
-              },
-              "reasonCode": {
-                "type": "string",
-                "enum": [
-                  "place-history",
-                  "own-website",
-                  "official-notice",
-                  "other"
-                ],
-                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
-              },
-              "note": {
-                "type": "string",
-                "maxLength": 1000
-              },
-              "regionId": {
-                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 2147483647
-              }
-            },
-            "required": [
-              "act",
-              "periodId",
-              "from",
-              "until",
-              "reasonCode"
-            ]
-          },
-          {
-            "type": "object",
-            "properties": {
-              "act": {
-                "type": "string",
-                "const": "remove"
-              },
-              "periodId": {
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 2147483647,
-                "description": "The period, as the condition's read names it."
-              },
-              "reasonCode": {
-                "type": "string",
-                "enum": [
-                  "services-held",
-                  "other"
-                ],
-                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
-              },
-              "note": {
-                "type": "string",
-                "maxLength": 1000
-              },
-              "regionId": {
-                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 2147483647
-              }
-            },
-            "required": [
-              "act",
-              "periodId",
-              "reasonCode"
-            ]
-          }
-        ],
-        "type": "object"
-      },
       "NotYetExperience": {
         "type": "object",
         "properties": {
@@ -45019,23 +45270,6 @@
         "additionalProperties": false,
         "description": "A place's closures and seasons as the curate dialog shows them (#2649, mock C7)."
       },
-      "PlaceCondition": {
-        "type": "object",
-        "properties": {
-          "periods": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ConditionPeriod"
-            },
-            "description": "In time order: the one whose start is not known first."
-          }
-        },
-        "required": [
-          "periods"
-        ],
-        "additionalProperties": false,
-        "description": "When a place stood in ruins, or was not in worship, for the curate dialog: the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958."
-      },
       "PlaceCorrected": {
         "type": "object",
         "properties": {
@@ -45079,6 +45313,22 @@
         ],
         "additionalProperties": false,
         "description": "What a curator's correction to a place's name, position, picture or description did."
+      },
+      "PlaceDatedFacts": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HeldDatedFact"
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false,
+        "description": "The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958."
       },
       "PlaceFocus": {
         "type": "object",
@@ -53542,313 +53792,6 @@
         ],
         "additionalProperties": false,
         "description": "One suggestion of a rule review, applied."
-      },
-      "RuinChangeBody": {
-        "oneOf": [
-          {
-            "type": "object",
-            "properties": {
-              "act": {
-                "type": "string",
-                "const": "add"
-              },
-              "from": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "year": {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      "month": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 12
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "day": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 31
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "year",
-                      "month",
-                      "day"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "The first day it stood in ruins, or null where that is not known."
-              },
-              "until": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "year": {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      "month": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 12
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "day": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 31
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "year",
-                      "month",
-                      "day"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "The last day it stood in ruins, rebuilt or cleared; null while it still does."
-              },
-              "reasonCode": {
-                "type": "string",
-                "enum": [
-                  "place-history",
-                  "official-notice",
-                  "other"
-                ],
-                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
-              },
-              "note": {
-                "type": "string",
-                "maxLength": 1000
-              },
-              "regionId": {
-                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 2147483647
-              }
-            },
-            "required": [
-              "act",
-              "from",
-              "until",
-              "reasonCode"
-            ]
-          },
-          {
-            "type": "object",
-            "properties": {
-              "act": {
-                "type": "string",
-                "const": "change"
-              },
-              "periodId": {
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 2147483647,
-                "description": "The period, as the condition's read names it."
-              },
-              "from": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "year": {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      "month": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 12
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "day": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 31
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "year",
-                      "month",
-                      "day"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "The first day it stood in ruins, or null where that is not known."
-              },
-              "until": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "year": {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      "month": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 12
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "day": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 31
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "year",
-                      "month",
-                      "day"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "The last day it stood in ruins, rebuilt or cleared; null while it still does."
-              },
-              "reasonCode": {
-                "type": "string",
-                "enum": [
-                  "place-history",
-                  "official-notice",
-                  "rebuilt",
-                  "other"
-                ],
-                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
-              },
-              "note": {
-                "type": "string",
-                "maxLength": 1000
-              },
-              "regionId": {
-                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 2147483647
-              }
-            },
-            "required": [
-              "act",
-              "periodId",
-              "from",
-              "until",
-              "reasonCode"
-            ]
-          },
-          {
-            "type": "object",
-            "properties": {
-              "act": {
-                "type": "string",
-                "const": "remove"
-              },
-              "periodId": {
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 2147483647,
-                "description": "The period, as the condition's read names it."
-              },
-              "reasonCode": {
-                "type": "string",
-                "enum": [
-                  "never-ruined",
-                  "other"
-                ],
-                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
-              },
-              "note": {
-                "type": "string",
-                "maxLength": 1000
-              },
-              "regionId": {
-                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 2147483647
-              }
-            },
-            "required": [
-              "act",
-              "periodId",
-              "reasonCode"
-            ]
-          }
-        ],
-        "type": "object"
       },
       "RuleReviewResult": {
         "type": "object",

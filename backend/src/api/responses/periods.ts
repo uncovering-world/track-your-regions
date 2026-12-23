@@ -4,6 +4,7 @@
  */
 
 import { z } from 'zod/v4';
+import { DATED_FACTS, type DatedFact } from '@tyr/shared/datedFacts';
 import { CLOSURE_REASONS, DATE_SPANS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 
 /** One end of a period as a source or a curator states it (`db/placePeriodsWriter.ts`). */
@@ -84,16 +85,18 @@ export const PlacePastPositions = z.strictObject({
 }).describe("The sites a place stood at before, for the curate dialog (#2893).");
 export type PlacePastPositions = z.infer<typeof PlacePastPositions>;
 
-export const ConditionPeriod = z.strictObject({
-  id: z.number().int().describe('The row that holds it, which a curator dates, ends or takes it off by.'),
-  period: Period,
-  source: z.string().describe('Whose word it is: Curators, or the source a run read it from.'),
-}).describe("One period of a place's condition as the Dates section lists it: a ruin (#3135, ADR-0267) or a span not in worship (#3254, ADR-0274).");
+/** The periods of one dated fact, with whose word they are and whether one may be added to them. */
+export const HeldDatedFact = z.strictObject({
+  fact: z.enum(Object.keys(DATED_FACTS) as [DatedFact, ...DatedFact[]]).describe('Its ruins (`ruined`) or its spans not in worship (`secular`).'),
+  periods: z.array(Period).describe('In time order, the one whose start is not known first. A change or a removal names one by sending it back as `seen`.'),
+  source: z.string().nullable().describe('Whose word the list is: Curators, or the source a run read it from; null where none is held.'),
+  addable: z.boolean().describe('Whether one may be added on this place: a span not in worship only on a place in Places of worship.'),
+});
 
-export const PlaceCondition = z.strictObject({
-  periods: z.array(ConditionPeriod).describe('In time order: the one whose start is not known first.'),
-}).describe('When a place stood in ruins, or was not in worship, for the curate dialog: the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958.');
-export type PlaceCondition = z.infer<typeof PlaceCondition>;
+export const PlaceDatedFacts = z.strictObject({
+  facts: z.array(HeldDatedFact),
+}).describe("The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958.");
+export type PlaceDatedFacts = z.infer<typeof PlaceDatedFacts>;
 
 export const PlaceUse = z.strictObject({
   use: z.string().describe('Its identity (`keyOfUse`), which a curator dates, renames or takes it off by.'),

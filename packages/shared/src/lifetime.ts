@@ -275,7 +275,7 @@ interface UseShape {
  * vocabulary, `@tyr/shared/placeTypes`), whether it ended, and its days as stated,
  * whichever class it was read from. What a curator's answer names each use
  * the place holds by, so a list that changed under the card is told from the
- * one the card showed (`sameUse`).
+ * one the card showed (`samePeriod`).
  */
 export function keyOfUse(use: UseShape): string {
   const day = (date: PlaceDate | null) => (date ? [date.year, date.month ?? '', date.day ?? '', date.span ?? '', date.circa ? 'c' : ''].join('.') : '');
@@ -293,12 +293,14 @@ export function namesUse(use: { what?: string | null }): boolean {
 }
 
 /**
- * Whether two uses are the same use: the same type over the same days as
- * stated (`keyOfUse`). Hagia Sophia's mosque from 1453 until 1931 that the
- * place holds and the one a source reads are one; one from 1453 still open is
- * another.
+ * Whether two periods of one list are the same: the same days as stated, ended
+ * or not, and for a use the same type (`keyOfUse`). Hagia Sophia's mosque from
+ * 1453 until 1931 that the place holds and the one a source reads are one; one
+ * from 1453 still open is another, and so is one from around 1453. How the
+ * period a curator corrects is found from the one their form opened on
+ * (#3353, ADR-0302).
  */
-export function sameUse(a: UseShape, b: UseShape): boolean {
+export function samePeriod(a: UseShape, b: UseShape): boolean {
   return keyOfUse(a) === keyOfUse(b);
 }
 

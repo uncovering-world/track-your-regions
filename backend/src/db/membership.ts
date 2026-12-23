@@ -953,19 +953,6 @@ export function placeHasKindSql(experience: string, kindExpr: string): string {
 }
 
 /**
- * The place is offered in this kind (`membershipOfferedSql`): the kinds its
- * card and the curate dialog list (`placeKindsSql`). What a curator's word
- * that only one kind's places take is asked against, as the screen asks it:
- * a span not in worship is added on a place in Places of worship and on no
- * other (#3254).
- */
-export function placeOfferedInKindSql(experience: string, kindExpr: string): string {
-  return `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ${INNER}
-        WHERE ${INNER}.experience_id = ${experience}.id AND ${INNER}.kind_id = ${kindExpr}
-          AND ${membershipOfferedSql(INNER)})`;
-}
-
-/**
  * The place is shown in this kind: the kinds a region list's row carries
  * (`placeKindsSql`, `shownOnly`), asked of one of them, so a list read in one
  * kind holds exactly the rows the whole list shows under it. `shownSql` is what

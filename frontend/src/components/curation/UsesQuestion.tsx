@@ -20,7 +20,7 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES } from '@tyr/shared/curationLog';
-import { sameUse, keyOfUse } from '@tyr/shared/lifetime';
+import { samePeriod, keyOfUse } from '@tyr/shared/lifetime';
 import { addableUses } from '@tyr/shared/placeTypes';
 
 import { answerHeldPeriod, type HeldPeriod, type HeldPeriodAnswerBody } from '../../api/curation';
@@ -82,11 +82,11 @@ const rowKey = (of: UseRow['of'], period: Period): string => `${of}:${keyOfUse(p
 /**
  * The table's rows: the uses the place holds now, so the answer drops none
  * the curator did not see, then the source's, each one the place already
- * holds shown once, as the place's (`sameUse`).
+ * holds shown once, as the place's (`samePeriod`).
  */
 function tableRows(held: Pick<HeldPeriod, 'current' | 'proposed'>): UseRow[] {
   const current = held.current.map((period, index): UseRow => ({ key: rowKey('current', period), of: 'current', index, period }));
-  const proposed = held.proposed.flatMap((period, index): UseRow[] => (held.current.some((own) => sameUse(own, period))
+  const proposed = held.proposed.flatMap((period, index): UseRow[] => (held.current.some((own) => samePeriod(own, period))
     ? []
     : [{ key: rowKey('proposed', period), of: 'proposed', index, period }]));
   return [...current, ...proposed];

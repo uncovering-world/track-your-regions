@@ -1,0 +1,217 @@
+/**
+ * The one path of a curator's correction of a dated fact (#3353, ADR-0302),
+ * over a ruin (#3135) and a span not in worship (#3254). A period added by
+ * hand joins the others, one dated or ended replaces itself and nothing else,
+ * one taken off leaves the rest, and one no longer there is said so. The
+ * period an act is on is found by what the form opened on. A span not in
+ * worship is added only on a place in Places of worship.
+ */
+
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('../../db/index.js', async (original) => {
+  const pool = { query: vi.fn(async () => ({ rows: [] })) };
+  const statements: string[] = [];
+  return {
+    ...await original<typeof import('../../db/index.js')>(), pool, statements,
+    inTransaction: async (work: (client: unknown) => Promise<unknown>) => {
+      try {
+        const result = await work(pool);
+        statements.push('COMMIT');
+        return result;
+      } catch (error) {
+        statements.push('ROLLBACK');
+        throw error;
+      }
+    },
+  };
+});
+vi.mock('./pastPositionsController.js', () => ({ placeScope: vi.fn(async () => ({ logRegionId: null })) }));
+vi.mock('../../middleware/auth.js', () => ({ loggedRegion: vi.fn(async () => null) }));
+vi.mock('../../db/experienceWriter.js', async (original) => ({
+  ...await original<typeof import('../../db/experienceWriter.js')>(), lockExperience: vi.fn(async () => ({ lock: { id: 0 } })),
+}));
+vi.mock('../../db/placePeriodsWriter.js', async (original) => ({
+  ...await original<typeof import('../../db/placePeriodsWriter.js')>(),
+  heldPeriodsOf: vi.fn(async () => ({})), writeConditions: vi.fn(async () => ({ bridged: false })), refuseAskedStanding: vi.fn(),
+}));
+vi.mock('../../db/curationLogWriter.js', () => ({ logCurationAct: vi.fn() }));
+
+import type { PlaceDate } from '@tyr/shared/lifetime';
+import type { DatedFact } from '@tyr/shared/datedFacts';
+import * as db from '../../db/index.js';
+import { heldPeriodsOf, refuseAskedStanding, writeConditions, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import { logCurationAct } from '../../db/curationLogWriter.js';
+import { Refusal } from '../../middleware/errorHandler.js';
+import { datedFactChangeBodySchema, type DatedFactChange } from '../../types/index.js';
+import { DATED_FACT_RULES } from './datedFacts.js';
+import { changeDatedFact, listAfter, moveOf } from './datedFactsController.js';
+
+const on = (year: number): SourcedDate => ({ year, month: null, day: null, span: null, circa: false, property: null, statement: null });
+const day = (year: number) => ({ year, month: null, day: null });
+/** A period as the curator sends it, ended where it has a last day. */
+const said = (from: number | null, until: number | null) =>
+  ({ from: from === null ? null : day(from), ended: until !== null, until: until === null ? null : day(until) });
+/** The period as the form had read it: what the act is found by. */
+const seenAs = ({ from, ended, until }: SourcedPeriod) => {
+  const shown = (d: PlaceDate | null) => d && { year: d.year, month: d.month, day: d.day, span: d.span, circa: d.circa };
+  return { from: shown(from), ended, until: shown(until) };
+};
+const parsed = (body: object): DatedFactChange => datedFactChangeBodySchema.parse(body);
+/** The list as an act on a fact leaves it, or null where the period it is on is not there. */
+const after = (held: readonly SourcedPeriod[], body: object) => {
+  const move = moveOf(held, parsed(body));
+  return move && listAfter(held, move);
+};
+
+/** Urakami Cathedral in Nagasaki: in ruins from 1945 until 1958. */
+const URAKAMI: SourcedPeriod = { from: on(1945), ended: true, until: on(1958), ending: null, what: null };
+
+describe('an act on a ruin (#3135), and on a span not in worship alike (#3254)', () => {
+  it('adds a ruin beside the held one, open where no end is given', () => {
+    expect(after([URAKAMI], { act: 'add', fact: 'ruined', period: said(1600, null), reasonCode: 'place-history' })).toEqual([
+      URAKAMI, { from: on(1600), ended: false, until: null, ending: null, what: null },
+    ]);
+  });
+
+  it('dates or ends the ruin it names and nothing else', () => {
+    const older: SourcedPeriod = { from: on(1600), ended: true, until: on(1700), ending: null, what: null };
+    expect(after([older, URAKAMI], { act: 'change', fact: 'ruined', seen: seenAs(URAKAMI), period: said(1945, 1959), reasonCode: 'rebuilt' })).toEqual([
+      older, { ...URAKAMI, until: on(1959) },
+    ]);
+  });
+
+  it('keeps an end the curator left as it was, with its precision and its source', () => {
+    // The Odeon of Herodes Atticus, held in ruins from about 267, a source's reading, until 1953.
+    const sacked: SourcedDate = { ...on(267), span: 'decade', circa: true, property: 'P576', statement: 'Q211184$x' };
+    const odeon: SourcedPeriod = { from: sacked, ended: true, until: on(1953), ending: null, what: null };
+    const until1950 = { act: 'change', fact: 'ruined', seen: seenAs(odeon), period: said(267, 1950), reasonCode: 'rebuilt' };
+    expect(after([odeon], until1950)).toEqual([{ from: sacked, ended: true, until: on(1950), ending: null, what: null }]);
+    // The history names what was written: the start kept as about the 260s, not a typed 267.
+    expect(DATED_FACT_RULES.ruined.logged(moveOf([odeon], parsed(until1950))!)).toEqual({
+      act: 'change',
+      from: { year: 267, month: null, day: null, span: 'decade', circa: true },
+      until: { year: 1950, month: null, day: null, span: null, circa: false },
+      was: {
+        from: { year: 267, month: null, day: null, span: 'decade', circa: true },
+        until: { year: 1953, month: null, day: null, span: null, circa: false },
+      },
+    });
+    // A year the curator typed anew is theirs, exact and with no citation.
+    expect(after([odeon], { act: 'change', fact: 'ruined', seen: seenAs(odeon), period: said(268, 1953), reasonCode: 'place-history' })).toEqual([
+      { from: on(268), ended: true, until: on(1953), ending: null, what: null },
+    ]);
+  });
+
+  it('takes one off, and says so where the ruin named is already gone', () => {
+    const seen = seenAs({ ...URAKAMI, until: on(1959) });
+    expect(after([URAKAMI], { act: 'remove', fact: 'ruined', seen: seenAs(URAKAMI), reasonCode: 'never-ruined' })).toEqual([]);
+    expect(after([URAKAMI], { act: 'remove', fact: 'ruined', seen, reasonCode: 'never-ruined' })).toBeNull();
+    expect(after([URAKAMI], { act: 'change', fact: 'ruined', seen, period: said(null, null), reasonCode: 'other' })).toBeNull();
+  });
+});
+
+describe('the period an act is on is found as the form had read it (#3353)', () => {
+  const period = (from: SourcedDate | null, ended: boolean, until: SourcedDate | null): SourcedPeriod => ({ from, ended, until, ending: null, what: null });
+  const APPROXIMATE = { ...on(1700), circa: true };
+  const CENTURY: SourcedDate = { ...on(1700), span: 'century' };
+  /** Periods that differ from one another in how a day is known, and in nothing else. */
+  const HELD = [
+    period(null, false, null), period(null, true, null), period(null, true, on(1700)), period(null, true, APPROXIMATE),
+    period(on(1700), false, null), period(on(1700), true, null), period(APPROXIMATE, false, null), period(CENTURY, false, null),
+    period({ ...on(1700), month: 6 }, false, null), period({ ...on(1700), month: 6, day: 1 }, false, null),
+  ];
+
+  it.each(HELD.map((one, index) => [index, one] as const))('finds period %i and no other', (index, one) => {
+    const seen = seenAs(one);
+    expect(moveOf(HELD, parsed({ act: 'remove', fact: 'ruined', seen, reasonCode: 'other' }))?.was).toBe(HELD[index]);
+    expect(moveOf(HELD.filter((held) => held !== one), parsed({ act: 'remove', fact: 'ruined', seen, reasonCode: 'other' }))).toBeNull();
+  });
+
+  it('finds a period a run read from another statement meanwhile: what it says is the same', () => {
+    const read = period({ ...on(1943), property: 'P576', statement: 'Q1$new' }, false, null);
+    expect(moveOf([read], parsed({ act: 'remove', fact: 'ruined', seen: seenAs(period(on(1943), false, null)), reasonCode: 'other' }))?.was).toBe(read);
+  });
+});
+
+describe('the body of an act', () => {
+  const seen = seenAs(URAKAMI);
+  it.each<[boolean, string, object]>([
+    [false, 'a ruin taken off, not saying which', { act: 'remove', fact: 'ruined', reasonCode: 'other' }],
+    [false, 'a day still ahead', { act: 'add', fact: 'ruined', period: said(3000, null), reasonCode: 'other' }],
+    [true, 'a ruin rebuilt', { act: 'change', fact: 'ruined', seen, period: said(1945, 1959), reasonCode: 'rebuilt' }],
+    [false, "another act's reason", { act: 'add', fact: 'ruined', period: said(1945, 1959), reasonCode: 'rebuilt' }],
+    [false, "another fact's reason", { act: 'remove', fact: 'ruined', seen, reasonCode: 'services-held' }],
+    [false, 'a ruin ended on a day not known', { act: 'add', fact: 'ruined', period: { ...said(1945, null), ended: true }, reasonCode: 'other' }],
+  ])('%s: %s', (taken, _name, body) => {
+    expect(datedFactChangeBodySchema.safeParse(body).success).toBe(taken);
+  });
+});
+
+describe('the steps of a correction', () => {
+  /** The Old Synagogue in Kraków, in Places of worship; the Czartoryski Museum, in no kind of worship. */
+  const OLD_SYNAGOGUE = 10145;
+  const CZARTORYSKI_MUSEUM = 9897;
+  const { statements } = db as unknown as { statements: string[] };
+  const query = vi.mocked(db.pool.query) as unknown as ReturnType<typeof vi.fn>;
+  const hold = (fact: DatedFact, periods: SourcedPeriod[], sourceId = 11) =>
+    vi.mocked(heldPeriodsOf).mockResolvedValueOnce({ [fact]: { periods, sourceId, decidedBy: sourceId === 11 ? 1 : null } });
+  const change = (id: number, body: object) =>
+    changeDatedFact({ params: { id }, caller: { id: 1, role: 'curator' } as Express.User, body: parsed(body) });
+  const refusedWith = (status: number, words: string) => (error: unknown) =>
+    error instanceof Refusal && error.statusCode === status && error.body.error === words;
+  const since1958 = { act: 'add', fact: 'secular', period: said(1958, null), reasonCode: 'place-history' };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    statements.length = 0;
+    query.mockImplementation(async (_sql: string, params: unknown[] = []) => ({ rows: params[0] === OLD_SYNAGOGUE ? [{ kind_id: 4 }] : [{ kind_id: 2 }] }));
+  });
+
+  it('takes a span not in worship on the Old Synagogue, asking which kinds offer it', async () => {
+    await change(OLD_SYNAGOGUE, since1958);
+    const [[sql, params]] = query.mock.calls;
+    expect(params).toEqual([OLD_SYNAGOGUE]);
+    // Asked as the dialog lists a place's kinds: a membership offered in it, not one refused or still pending.
+    expect(sql).toContain("admission <> 'refused'");
+    expect(sql).toContain("curation_state <> 'pending'");
+    expect(writeConditions).toHaveBeenCalledOnce();
+    expect(statements).toEqual(['COMMIT']);
+  });
+
+  it('refuses one on a museum with what a curator can do, and writes nothing', async () => {
+    await expect(change(CZARTORYSKI_MUSEUM, since1958)).rejects.toSatisfy(refusedWith(409,
+      'Only a place in Places of worship can be not in worship. Nothing was saved. Add the place to Places of worship first'));
+    expect(writeConditions).not.toHaveBeenCalled();
+    expect(logCurationAct).not.toHaveBeenCalled();
+    expect(statements).toEqual(['ROLLBACK']);
+  });
+
+  it('still lets a span held on a place since taken out of the kind be dated and taken off', async () => {
+    hold('secular', [URAKAMI]);
+    await change(CZARTORYSKI_MUSEUM, { act: 'change', fact: 'secular', seen: seenAs(URAKAMI), period: said(1945, 1959), reasonCode: 'place-history' });
+    hold('secular', [URAKAMI]);
+    await change(CZARTORYSKI_MUSEUM, { act: 'remove', fact: 'secular', seen: seenAs(URAKAMI), reasonCode: 'services-held' });
+    expect(writeConditions).toHaveBeenCalledTimes(2);
+  });
+
+  it("settles a source's held view of the standing where a ruin closed a gap in it, and says so in the log", async () => {
+    vi.mocked(writeConditions).mockResolvedValueOnce({ bridged: true });
+    await change(CZARTORYSKI_MUSEUM, { act: 'add', fact: 'ruined', period: said(1945, 2005), reasonCode: 'place-history', note: 'Rubble until 1994' });
+    expect(refuseAskedStanding).toHaveBeenCalledOnce();
+    expect(logCurationAct).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
+      action: 'ruin_changed', reasonCode: 'place-history',
+      details: expect.objectContaining({ act: 'add', bridged: true, note: 'Rubble until 1994' }),
+    }));
+  });
+
+  it("refuses a change that changes nothing of a curator's list, and takes one that confirms a run's", async () => {
+    const same = { act: 'change', fact: 'ruined', seen: seenAs(URAKAMI), period: said(1945, 1958), reasonCode: 'place-history' };
+    hold('ruined', [URAKAMI]);
+    await expect(change(CZARTORYSKI_MUSEUM, same)).rejects.toSatisfy(refusedWith(409, 'Already answered: nothing here differs from what is recorded'));
+    expect(writeConditions).not.toHaveBeenCalled();
+    hold('ruined', [URAKAMI], 4);
+    await change(CZARTORYSKI_MUSEUM, same);
+    expect(writeConditions).toHaveBeenCalledOnce();
+  });
+});

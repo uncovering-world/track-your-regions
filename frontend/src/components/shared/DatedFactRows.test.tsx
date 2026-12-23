@@ -1,45 +1,51 @@
 /**
- * The curate dialog's condition rows: Ruins (#3135, ADR-0267) and Not in
- * worship (#3254, ADR-0274). The
+ * The curate dialog's rows and form of a dated fact (#3353, ADR-0302), one for
+ * each of its facts. Ruins (#3135, ADR-0267) and Not in worship (#3254,
+ * ADR-0274): the
  * Kaiser-Wilhelm-Gedächtniskirche has stood in ruins since 22 November 1943:
  * the curator adds the ruin with its day and how they know, and the button
  * says what it records. The Church of Our Lady in Dresden's ruin is ended in
  * 2005 by *Change…*, which starts from the days it holds; a ruin that never
  * was one is taken off with its reason. The Old Synagogue in Kraków has not
  * been in worship since 1958: the same row, in its own words, offered only on
- * a place in Places of worship.
+ * a place in Places of worship. An act names the period as the form opened on it.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ConditionName, ConditionPeriod, PlaceCondition } from '../../api/conditions';
+import type { DatedFact } from '@tyr/shared/datedFacts';
+import type { Period } from '../../api/datedFacts';
 
 import { ApiError } from '../../api/fetchUtils';
 
-vi.mock('../../api/conditions', () => ({ fetchCondition: vi.fn(), changeCondition: vi.fn() }));
+vi.mock('../../api/datedFacts', () => ({ fetchDatedFacts: vi.fn(), changeDatedFact: vi.fn() }));
 
-import { changeCondition, fetchCondition } from '../../api/conditions';
-import { ConditionRows } from './ConditionRows';
+import { changeDatedFact, fetchDatedFacts } from '../../api/datedFacts';
+import { DatedFactRows } from './DatedFactRows';
 
-const mockedFetch = vi.mocked(fetchCondition);
-const mockedChange = vi.mocked(changeCondition);
+const mockedFetch = vi.mocked(fetchDatedFacts);
+const mockedChange = vi.mocked(changeDatedFact);
 
 const on = (year: number, month: number | null = null, day: number | null = null) =>
   ({ year, month, day, span: null, circa: false, property: null, statement: null });
-const DRESDEN: ConditionPeriod = { id: 61, period: { from: on(1945), ended: false, until: null, ending: null }, source: 'Curators' };
-const KRAKOW: ConditionPeriod = { id: 62, period: { from: on(1958), ended: false, until: null, ending: null }, source: 'Places of worship' };
+/** A day as the form sends it. */
+const day = (year: number, month: number | null = null, d: number | null = null) => ({ year, month, day: d });
+const period = (from: number, until: number | null): Period =>
+  ({ from: on(from), ended: until !== null, until: until === null ? null : on(until), ending: null });
+const DRESDEN = period(1945, null);
+const KRAKOW = period(1958, null);
 
-async function show(periods: ConditionPeriod[], condition: ConditionName = 'ruined', addable = true) {
-  mockedFetch.mockResolvedValue({ periods } satisfies PlaceCondition);
+async function show(periods: Period[], fact: DatedFact = 'ruined', addable = true) {
+  mockedFetch.mockResolvedValue({ facts: [{ fact, periods, source: fact === 'ruined' ? 'Curators' : 'Places of worship', addable }] });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
-      <ConditionRows condition={condition} experienceId={3135} name="A church" addable={addable} regionId={7} onAnswered={vi.fn()} />
+      <DatedFactRows fact={fact} experienceId={3135} name="A church" regionId={7} onAnswered={vi.fn()} />
     </QueryClientProvider>,
   );
-  if (addable) await screen.findByRole('button', { name: condition === 'ruined' ? 'It stood in ruins…' : 'It was not in worship…' });
-  if (periods.length > 0) await screen.findByRole('button', { name: 'Change…' });
+  if (addable) await screen.findByRole('button', { name: fact === 'ruined' ? 'It stood in ruins…' : 'It was not in worship…' });
+  if (periods.length > 0) expect(await screen.findAllByRole('button', { name: 'Change…' })).toHaveLength(periods.length);
 }
 
 /** Picks the option of the pop-up list labelled `label`. */
@@ -51,7 +57,7 @@ function choose(label: string, option: RegExp | string) {
 const type = (label: string, value: string, index = 0) =>
   fireEvent.change(screen.getAllByRole('textbox', { name: label })[index], { target: { value } });
 
-describe('ConditionRows', () => {
+describe('the rows of a ruin and of a span not in worship', () => {
   beforeEach(() => {
     mockedChange.mockReset();
     mockedChange.mockResolvedValue({ experienceId: 3135 });
@@ -66,8 +72,8 @@ describe('ConditionRows', () => {
     choose('How do you know?', /history says so/);
     // The day reads in the reader's locale: "22 Nov 1943", "Nov 22, 1943".
     fireEvent.click(screen.getByRole('button', { name: /^Save: in ruins since .*1943$/ }));
-    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, 'ruined', {
-      act: 'add', from: { year: 1943, month: 11, day: 22 }, until: null, reasonCode: 'place-history', regionId: 7,
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, {
+      act: 'add', fact: 'ruined', period: { from: day(1943, 11, 22), ended: false, until: null }, reasonCode: 'place-history', regionId: 7,
     }));
   });
 
@@ -81,10 +87,18 @@ describe('ConditionRows', () => {
     type('Year', '2005', 1);
     choose('How do you know?', /Rebuilt/);
     fireEvent.click(screen.getByRole('button', { name: 'Save: in ruins from 1945 until 2005' }));
-    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, 'ruined', {
-      act: 'change', periodId: 61, from: { year: 1945, month: null, day: null }, until: { year: 2005, month: null, day: null },
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, {
+      act: 'change', fact: 'ruined', seen: DRESDEN, period: { from: day(1945), ended: true, until: day(2005) },
       reasonCode: 'rebuilt', regionId: 7,
     }));
+  });
+
+  it('lists two ruins of days not known as two rows, each its own', async () => {
+    const warned = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const unknown: Period = { from: null, ended: true, until: null, ending: null };
+    await show([unknown, { ...unknown }]);
+    expect(warned).not.toHaveBeenCalled();
+    warned.mockRestore();
   });
 
   it('closes the form when the ruin it changes is no longer there, and keeps it open on a refusal of its dates', async () => {
@@ -108,8 +122,8 @@ describe('ConditionRows', () => {
     fireEvent.click(within(screen.getByRole('menu')).getByRole('menuitem', { name: 'It was never a ruin' }));
     expect(mockedChange).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: /^Remove: / }));
-    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, 'ruined', {
-      act: 'remove', periodId: 61, reasonCode: 'never-ruined', regionId: 7,
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, {
+      act: 'remove', fact: 'ruined', seen: DRESDEN, reasonCode: 'never-ruined', regionId: 7,
     }));
   });
 
@@ -120,8 +134,8 @@ describe('ConditionRows', () => {
     type('Year', '1939');
     choose('How do you know?', /history says so/);
     fireEvent.click(screen.getByRole('button', { name: 'Save: not in worship since 1939' }));
-    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, 'secular', {
-      act: 'add', from: { year: 1939, month: null, day: null }, until: null, reasonCode: 'place-history', regionId: 7,
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, {
+      act: 'add', fact: 'secular', period: { from: day(1939), ended: false, until: null }, reasonCode: 'place-history', regionId: 7,
     }));
   });
 
@@ -137,8 +151,8 @@ describe('ConditionRows', () => {
     expect(within(screen.getByRole('menu')).getByText('Why? It stays in Places of worship either way')).toBeTruthy();
     fireEvent.click(within(screen.getByRole('menu')).getByRole('menuitem', { name: 'Services are held there' }));
     fireEvent.click(screen.getByRole('button', { name: /^Remove: / }));
-    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, 'secular', {
-      act: 'remove', periodId: 62, reasonCode: 'services-held', regionId: 7,
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, {
+      act: 'remove', fact: 'secular', seen: KRAKOW, reasonCode: 'services-held', regionId: 7,
     }));
   });
 

@@ -5,11 +5,12 @@ import { lockExperience } from '../../db/experienceWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import { conditionsOf, writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { Refusal } from '../../middleware/errorHandler.js';
-import { changePlaceNotInWorship, changePlaceRuin } from './conditionsController.js';
+import type { DatedFactChange } from '../../types/index.js';
+import { changeDatedFact } from './datedFactsController.js';
 
 /**
- * A curator's word on a place's conditions, against PostgreSQL: the endpoints
- * the Dates section's Ruins (#3135, ADR-0267) and Not in worship (#3254,
+ * A curator's word on a place's conditions, against PostgreSQL: the endpoint
+ * (`dated-facts`, #3353) the Dates section's Ruins (#3135, ADR-0267) and Not in worship (#3254,
  * ADR-0274) rows write through. The Kaiser-Wilhelm-Gedächtniskirche in
  * Berlin has stood in ruins since 22 November 1943; the Old Synagogue in
  * Kraków has not been in worship since 1958, and a museum never was. What
@@ -27,11 +28,12 @@ const period = (from: SourcedDate | null, until: SourcedDate | null, ending: Sou
   ({ from, ended: until !== null, until, ending, what: null });
 const day = (year: number) => ({ year, month: null, day: null });
 const caller = () => ({ id: curator, role: 'admin' }) as Express.User;
-const add = (from: number, until: number | null) => changePlaceRuin({
-  params: { id: PLACE }, caller: caller(),
-  body: { act: 'add', from: day(from), until: until === null ? null : day(until), reasonCode: 'place-history' },
-});
-const ids = async () => (await conditionsOf(pool, PLACE, PLACE_RUINED)).map((one) => one.id);
+const change = (body: DatedFactChange) => changeDatedFact({ params: { id: PLACE }, caller: caller(), body });
+/** A period as the curator sends it, ended where it has a last day. */
+const said = (from: number, until: number | null) => ({ from: day(from), ended: until !== null, until: until === null ? null : day(until) });
+/** A held period as the read gives it to the form. */
+const shown = ({ from, ended, until }: SourcedPeriod) => ({ from, ended, until });
+const add = (from: number, until: number | null) => change({ act: 'add', fact: 'ruined', period: said(from, until), reasonCode: 'place-history' });
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = $1', [PLACE]);
@@ -93,16 +95,13 @@ describe('the Ruins row of the Kaiser-Wilhelm-Gedächtniskirche', () => {
     expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toHaveLength(1);
   });
 
-  it('never hands a changed ruin\'s id to another, so a stale word is refused', async () => {
+  it('refuses a stale word on a ruin another curator has changed', async () => {
     await add(1943, null);
-    const [first] = await ids();
-    await changePlaceRuin({
-      params: { id: PLACE }, caller: caller(),
-      body: { act: 'change', periodId: first, from: { year: 1943, month: 11, day: 22 }, until: null, reasonCode: 'place-history' },
+    const [{ period: seen }] = await conditionsOf(pool, PLACE, PLACE_RUINED);
+    await change({
+      act: 'change', fact: 'ruined', seen: shown(seen), period: { ...said(1943, null), from: { year: 1943, month: 11, day: 22 } }, reasonCode: 'place-history',
     });
-    await expect(changePlaceRuin({
-      params: { id: PLACE }, caller: caller(), body: { act: 'remove', periodId: first, reasonCode: 'never-ruined' },
-    })).rejects.toSatisfy((error) => error instanceof Refusal && error.statusCode === 409);
+    await expect(change({ act: 'remove', fact: 'ruined', seen: shown(seen), reasonCode: 'never-ruined' })).rejects.toSatisfy((error) => error instanceof Refusal && error.statusCode === 409);
     expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toMatchObject([{ period: { from: { year: 1943, month: 11, day: 22 } } }]);
   });
 });
@@ -112,11 +111,8 @@ describe('the Not in worship row of the Old Synagogue in Kraków', () => {
     await seed('Old Synagogue, Kraków', [period(on(1407), null)]);
   });
 
-  const notInWorship = (body: Parameters<typeof changePlaceNotInWorship>[0]['body']) =>
-    changePlaceNotInWorship({ params: { id: PLACE }, caller: caller(), body });
-
   it('adds a span as the curator\'s, logged as a change of worship and kept off the ruins', async () => {
-    await notInWorship({ act: 'add', from: day(1958), until: null, reasonCode: 'own-website' });
+    await change({ act: 'add', fact: 'secular', period: said(1958, null), reasonCode: 'own-website' });
     expect(await conditionsOf(pool, PLACE, PLACE_SECULAR)).toMatchObject([{ sourceId: CURATOR_SOURCE_ID, period: { from: { year: 1958 }, ended: false } }]);
     expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toEqual([]);
     const { rows } = await pool.query<{ action: string; reason_code: string; details: Record<string, unknown> }>(
@@ -126,12 +122,12 @@ describe('the Not in worship row of the Old Synagogue in Kraków', () => {
   });
 
   it('dates it in its own words, and takes it off when services are held', async () => {
-    await notInWorship({ act: 'add', from: day(1958), until: null, reasonCode: 'place-history' });
-    await expect(notInWorship({ act: 'add', from: day(1960), until: day(1970), reasonCode: 'place-history' })).rejects.toSatisfy(
+    await change({ act: 'add', fact: 'secular', period: said(1958, null), reasonCode: 'place-history' });
+    await expect(change({ act: 'add', fact: 'secular', period: said(1960, 1970), reasonCode: 'place-history' })).rejects.toSatisfy(
       (error) => error instanceof Refusal && error.body.error
         === 'A span not in worship that has not ended would come before another. End the earlier one first, or choose other dates');
-    const [first] = (await conditionsOf(pool, PLACE, PLACE_SECULAR)).map((one) => one.id);
-    await notInWorship({ act: 'remove', periodId: first, reasonCode: 'services-held' });
+    const [{ period: seen }] = await conditionsOf(pool, PLACE, PLACE_SECULAR);
+    await change({ act: 'remove', fact: 'secular', seen: shown(seen), reasonCode: 'services-held' });
     expect(await conditionsOf(pool, PLACE, PLACE_SECULAR)).toEqual([]);
   });
 });
@@ -143,9 +139,7 @@ describe('the Not in worship row of a museum that never held services', () => {
   });
 
   it('refuses a span with what a curator can do, and writes nothing', async () => {
-    await expect(changePlaceNotInWorship({
-      params: { id: PLACE }, caller: caller(), body: { act: 'add', from: day(1958), until: null, reasonCode: 'place-history' },
-    })).rejects.toSatisfy((error) => error instanceof Refusal && error.statusCode === 409
+    await expect(change({ act: 'add', fact: 'secular', period: said(1958, null), reasonCode: 'place-history' })).rejects.toSatisfy((error) => error instanceof Refusal && error.statusCode === 409
       && error.body.error === 'Only a place in Places of worship can be not in worship. Nothing was saved. Add the place to Places of worship first');
     expect(await conditionsOf(pool, PLACE, PLACE_SECULAR)).toEqual([]);
     const { rows } = await pool.query('SELECT 1 FROM experience_curation_log WHERE experience_id = $1', [PLACE]);
