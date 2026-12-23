@@ -1,12 +1,11 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { keyOfUse } from '@tyr/shared/lifetime';
 import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { writePlacePeriods, writeRecordPeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { Refusal } from '../../middleware/errorHandler.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
-import type { UseChange } from '../../types/index.js';
-import { changePlaceUse, getPlaceUses } from './usesController.js';
+import type { DatedFactChange } from '../../types/index.js';
+import { changeDatedFact, getDatedFacts } from './datedFactsController.js';
 
 /**
  * A curator adds, changes and takes off a place's uses (#3133, ADR-0274),
@@ -31,8 +30,12 @@ let userId = 0;
 
 const caller = () => ({ id: userId, role: 'admin' }) as Express.User;
 const day = (year: number) => ({ year, month: null, day: null });
-const change = (body: UseChange) => changePlaceUse({ params: { id: CORDOBA }, body, caller: caller() });
-const read = () => getPlaceUses({ params: { id: CORDOBA }, caller: caller() });
+/** A use as the curator sends it, ended where it has a last day. */
+const said = (what: string, from: number, until: number | null) =>
+  ({ what, from: day(from), ended: until !== null, until: until === null ? null : day(until) });
+type Act = DatedFactChange extends infer Change ? Change extends unknown ? Omit<Change, 'fact'> : never : never;
+const change = (body: Act) => changeDatedFact({ params: { id: CORDOBA }, body: { ...body, fact: 'used' } as DatedFactChange, caller: caller() });
+const read = async () => (await getDatedFacts({ params: { id: CORDOBA }, caller: caller() })).facts.find(({ fact }) => fact === 'used')!;
 
 /** The place's uses as rows: what, from, until, and whose word. */
 async function rows() {
@@ -93,26 +96,25 @@ afterAll(async () => {
 describe("a curator's uses of a place (#3133)", () => {
   it('offers the types of its kinds, adds a mosque and a cathedral in time order, changes one and takes one off', async () => {
     const before = await read();
-    expect(before.uses).toEqual([]);
+    expect(before.periods).toEqual([]);
     expect(before.choices.map((choice) => choice.value)).toEqual(expect.arrayContaining(['mosque', 'cathedral', 'church']));
     expect(before.choices.map((choice) => choice.value)).not.toContain('cultural');
 
-    await change({ act: 'add', what: 'cathedral', from: day(1236), until: null, reasonCode: 'place-history' });
-    await change({ act: 'add', what: 'mosque', from: day(785), until: day(1236), reasonCode: 'place-history' });
+    await change({ act: 'add', period: said('cathedral', 1236, null), reasonCode: 'place-history' });
+    await change({ act: 'add', period: said('mosque', 785, 1236), reasonCode: 'place-history' });
     expect(await rows()).toEqual([
       { what: 'mosque', from_year: 785, until_year: 1236, source_id: CURATOR_SOURCE_ID, decided_by: userId },
       { what: 'cathedral', from_year: 1236, until_year: null, source_id: CURATOR_SOURCE_ID, decided_by: userId },
     ]);
 
-    const mosque = (await read()).uses[0];
-    const on = (year: number) => ({ year, month: null, day: null, span: null, circa: false });
-    expect(mosque.use).toBe(keyOfUse({ what: 'mosque', from: on(785), ended: true, until: on(1236) }));
-    await change({ act: 'change', use: mosque.use, what: 'mosque', from: day(786), until: day(1236), reasonCode: 'official-notice' });
+    const mosque = (await read()).periods[0];
+    expect(mosque).toMatchObject({ what: 'mosque', from: { year: 785 }, ended: true, until: { year: 1236 } });
+    await change({ act: 'change', seen: mosque, period: said('mosque', 786, 1236), reasonCode: 'official-notice' });
     expect((await rows())[0]).toMatchObject({ what: 'mosque', from_year: 786, until_year: 1236 });
     const after = await read();
     expect(after.source).toBe('Curators');
 
-    await change({ act: 'remove', use: after.uses[0].use, reasonCode: 'other', note: 'Testing' });
+    await change({ act: 'remove', seen: after.periods[0], reasonCode: 'other', note: 'Testing' });
     expect(await rows()).toEqual([expect.objectContaining({ what: 'cathedral', from_year: 1236 })]);
 
     const { rows: logged } = await pool.query<{ action: string; details: { use: unknown } }>(
@@ -130,8 +132,8 @@ describe("a curator's uses of a place (#3133)", () => {
       const locked = await lockExperience(client, CORDOBA);
       await writePlacePeriods(client, locked!.lock, 'used', [mosqueRead], { sourceId: record.source_id, decidedBy: null });
     });
-    const [held] = (await read()).uses;
-    await change({ act: 'change', use: held.use, what: 'mosque', from: { year: 786, month: 6, day: null }, until: day(1236), reasonCode: 'place-history' });
+    const [held] = (await read()).periods;
+    await change({ act: 'change', seen: held, period: { ...said('mosque', 786, 1236), from: { year: 786, month: 6, day: null } }, reasonCode: 'place-history' });
     const classOf = async () => (await pool.query<{ use_class: string | null }>(
       `SELECT use_class FROM place_periods WHERE experience_id = $1 AND says = 'used'`, [CORDOBA])).rows[0].use_class;
     expect(await classOf()).toBe('Q32815');
@@ -139,16 +141,16 @@ describe("a curator's uses of a place (#3133)", () => {
       'SELECT details FROM experience_curation_log WHERE experience_id = $1', [CORDOBA]);
     expect(logged.details.use).toMatchObject({ old: { from: day(786) }, new: { from: { year: 786, month: 6, day: null } } });
 
-    await change({ act: 'change', use: (await read()).uses[0].use, what: 'church', from: day(786), until: day(1236), reasonCode: 'place-history' });
+    await change({ act: 'change', seen: (await read()).periods[0], period: said('church', 786, 1236), reasonCode: 'place-history' });
     expect(await classOf()).toBeNull();
   });
 
   it('keeps a use that ended on a day not known ended through a change', async () => {
-    await change({ act: 'add', what: 'church', from: day(1920), until: null, ended: true, reasonCode: 'place-history' });
-    const [church] = (await read()).uses;
-    expect(church.period).toMatchObject({ ended: true, until: null });
-    await change({ act: 'change', use: church.use, what: 'church', from: day(1921), until: null, ended: true, reasonCode: 'place-history' });
-    expect((await read()).uses[0].period).toMatchObject({ from: { year: 1921 }, ended: true, until: null });
+    await change({ act: 'add', period: { ...said('church', 1920, null), ended: true }, reasonCode: 'place-history' });
+    const [church] = (await read()).periods;
+    expect(church).toMatchObject({ ended: true, until: null });
+    await change({ act: 'change', seen: church, period: { ...said('church', 1921, null), ended: true }, reasonCode: 'place-history' });
+    expect((await read()).periods[0]).toMatchObject({ from: { year: 1921 }, ended: true, until: null });
   });
 
   it("leaves a source's asked uses asked until the curator's list holds them all", async () => {
@@ -159,9 +161,9 @@ describe("a curator's uses of a place (#3133)", () => {
     });
     await pool.query(`INSERT INTO record_period_questions (record_id, of_membership, says, asked_at) VALUES ($1, false, 'used', NOW())`, [record.id]);
 
-    await change({ act: 'add', what: 'cathedral', from: day(1236), until: null, reasonCode: 'place-history' });
+    await change({ act: 'add', period: said('cathedral', 1236, null), reasonCode: 'place-history' });
     expect(await usesAsked()).toBe(true);
-    await change({ act: 'add', what: 'mosque', from: day(786), until: day(1236), reasonCode: 'place-history' });
+    await change({ act: 'add', period: said('mosque', 786, 1236), reasonCode: 'place-history' });
     expect(await usesAsked()).toBe(false);
   });
 
@@ -172,26 +174,27 @@ describe("a curator's uses of a place (#3133)", () => {
       const locked = await lockExperience(client, CORDOBA);
       await writePlacePeriods(client, locked!.lock, 'used', [museum], { sourceId: CURATOR_SOURCE_ID, decidedBy: userId });
     });
-    const [held] = (await read()).uses;
-    await change({ act: 'change', use: held.use, what: 'museum', from: day(1932), until: day(1987), reasonCode: 'place-history' });
+    const [held] = (await read()).periods;
+    await change({ act: 'change', seen: held, period: said('museum', 1932, 1987), reasonCode: 'place-history' });
     expect(await rows()).toEqual([expect.objectContaining({ what: 'museum', from_year: 1932 })]);
-    await change({ act: 'add', what: 'cathedral', from: day(1236), until: null, reasonCode: 'place-history' });
-    const cathedral = (await read()).uses.find((use) => use.what === 'cathedral')!;
-    await expect(change({ act: 'change', use: cathedral.use, what: 'museum', from: day(1236), until: null, reasonCode: 'place-history' }))
+    await change({ act: 'add', period: said('cathedral', 1236, null), reasonCode: 'place-history' });
+    const cathedral = (await read()).periods.find((use) => use.what === 'cathedral')!;
+    await expect(change({ act: 'change', seen: cathedral, period: said('museum', 1236, null), reasonCode: 'place-history' }))
       .rejects.toMatchObject({ statusCode: 400 });
   });
 
   it('refuses a use no kind of the place names, one no longer there, one already there, and an end before its start, and writes nothing', async () => {
-    const refused = async (body: UseChange) => change(body).then(() => null, (error: unknown) => error);
-    const hospital = await refused({ act: 'add', what: 'hospital', from: day(1500), until: null, reasonCode: 'place-history' });
+    const refused = async (body: Act) => change(body).then(() => null, (error: unknown) => error);
+    const hospital = await refused({ act: 'add', period: said('hospital', 1500, null), reasonCode: 'place-history' });
     expect(hospital).toBeInstanceOf(Refusal);
     expect(hospital).toMatchObject({ statusCode: 400, body: { error: 'That is not a type of any kind this place is in. Nothing was saved. Choose one from the list' } });
-    expect(await refused({ act: 'add', what: 'cultural', from: day(1984), until: null, reasonCode: 'place-history' })).toMatchObject({ statusCode: 400 });
-    expect(await refused({ act: 'remove', use: 'mosque@785', reasonCode: 'place-history' })).toMatchObject({ statusCode: 409 });
+    expect(await refused({ act: 'add', period: said('cultural', 1984, null), reasonCode: 'place-history' })).toMatchObject({ statusCode: 400 });
+    const mosque = { what: 'mosque', from: { ...day(785), span: null, circa: false }, ended: false, until: null };
+    expect(await refused({ act: 'remove', seen: mosque, reasonCode: 'place-history' })).toMatchObject({ statusCode: 409 });
 
-    await change({ act: 'add', what: 'cathedral', from: day(1236), until: null, reasonCode: 'place-history' });
-    expect(await refused({ act: 'add', what: 'cathedral', from: day(1236), until: null, reasonCode: 'place-history' })).toMatchObject({ statusCode: 409 });
-    expect(await refused({ act: 'add', what: 'mosque', from: day(1240), until: day(1236), reasonCode: 'place-history' })).toMatchObject({ statusCode: 400 });
+    await change({ act: 'add', period: said('cathedral', 1236, null), reasonCode: 'place-history' });
+    expect(await refused({ act: 'add', period: said('cathedral', 1236, null), reasonCode: 'place-history' })).toMatchObject({ statusCode: 409 });
+    expect(await refused({ act: 'add', period: said('mosque', 1240, 1236), reasonCode: 'place-history' })).toMatchObject({ statusCode: 400 });
     expect(await rows()).toEqual([expect.objectContaining({ what: 'cathedral', from_year: 1236 })]);
   });
 });

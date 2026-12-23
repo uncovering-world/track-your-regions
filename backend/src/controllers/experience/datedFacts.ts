@@ -1,19 +1,27 @@
 /**
  * What each dated fact of a place brings to the one path a curator corrects it
  * by (`datedFactsController.ts`, #3353, ADR-0302): the words of one period,
- * whether this place takes one, the write with what moves with it, and how
- * the place's history names the act. What the form and the endpoint must agree
- * on is `DATED_FACTS` (`@tyr/shared/datedFacts`); a new fact is an entry there
- * and one here.
+ * whose word its list is, what a period of it may be on this place, the write
+ * with what moves with it, and how the place's history names the act. What
+ * the form and the endpoint must agree on is `DATED_FACTS`
+ * (`@tyr/shared/datedFacts`); a new fact is an entry there and one here.
  */
 
 import type { PoolClient } from 'pg';
 import type { CurationLogAction } from '@tyr/shared/curationLog';
 import type { DatedFact, DatedFactAct } from '@tyr/shared/datedFacts';
-import { PLACE_RUINED, PLACE_SECULAR, PLACES_OF_WORSHIP_KIND_ID, type PlaceCondition } from '@tyr/shared/lifetime';
+import {
+  keyOfUse, latestDayOnEarth, periodsFault, PLACE_RUINED, PLACE_SECULAR, PLACE_USED, PLACES_OF_WORSHIP_KIND_ID, startOrder, type PlaceCondition,
+} from '@tyr/shared/lifetime';
+import { usesOfKinds } from '@tyr/shared/placeTypes';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
-import { refuseAskedStanding, writeConditions, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import {
+  refuseAskedStanding, writeConditions, writePlacePeriods, type HeldPeriods, type SourcedDate, type SourcedPeriod,
+} from '../../db/placePeriodsWriter.js';
+import { MOST_USES } from '../../types/index.js';
+import { settleOtherUses } from './heldPeriods.js';
+import { sourceNameOf, whoseWord } from './kindStart.js';
 
 /** Why an act writes nothing, as the curator reads it. */
 export interface DatedFactRefusal { status: 400 | 409; error: string }
@@ -21,14 +29,20 @@ export interface DatedFactRefusal { status: 400 | 409; error: string }
 /** The act as the place's history names it: the period before, absent on an add, and after, absent on a removal. */
 export interface DatedFactMove { act: DatedFactAct; was?: SourcedPeriod; now?: SourcedPeriod }
 
+type Client = Pick<PoolClient, 'query'>;
+
 export interface DatedFactRule {
-  /** "ruin", "span not in worship": what a refusal calls one period. */
+  /** "ruin", "span not in worship", "use": what a refusal calls one period. */
   one: string;
-  action: Extract<CurationLogAction, 'ruin_changed' | 'worship_changed'>;
+  action: Extract<CurationLogAction, 'ruin_changed' | 'worship_changed' | 'edited'>;
+  /** Whose word the list is, as its rows name it. */
+  whose(client: Client, held: HeldPeriods | undefined): Promise<string | null>;
+  /** What a period may be named on a place offered in these kinds; none where a period has no name. */
+  choices(kindIds: readonly number[]): readonly { value: string; label: string }[];
   /** Whether a period may be added on a place offered in these kinds. */
   addable(kindIds: readonly number[]): boolean;
-  /** Why a place offered in these kinds does not take the act, or null. */
-  barred(act: DatedFactAct, kindIds: readonly number[]): DatedFactRefusal | null;
+  /** Why the period sent may not be one of this place's, or null. */
+  barred(move: DatedFactMove, kindIds: readonly number[]): DatedFactRefusal | null;
   /**
    * Write the list as the curator's, with what moves with it, and what of
    * that the log names; or why it was not written.
@@ -72,6 +86,8 @@ function loggedDays(period: SourcedPeriod | undefined) {
 const condition = (says: PlaceCondition, { one, action }: Pick<DatedFactRule, 'one' | 'action'>): DatedFactRule => ({
   one,
   action,
+  whose: async (client, held) => (held ? sourceNameOf(client, held.sourceId) : null),
+  choices: () => [],
   addable: () => true,
   barred: () => null,
   async write(client, lock, periods, curatorId) {
@@ -85,14 +101,50 @@ const condition = (says: PlaceCondition, { one, action }: Pick<DatedFactRule, 'o
 
 const inWorship = (kindIds: readonly number[]): boolean => kindIds.includes(PLACES_OF_WORSHIP_KIND_ID);
 
+/** A use as the log keeps it: what it says, its days, and whether it ended. */
+function loggedUse(use: SourcedPeriod | undefined) {
+  const day = (d: SourcedDate | null) => (d ? { year: d.year, month: d.month, day: d.day } : null);
+  return use ? { what: use.what, from: day(use.from), until: use.ended ? day(use.until) : null, ended: use.ended } : null;
+}
+
 export const DATED_FACT_RULES: Readonly<Record<DatedFact, DatedFactRule>> = {
   ruined: condition(PLACE_RUINED, { one: 'ruin', action: 'ruin_changed' }),
   secular: {
     ...condition(PLACE_SECULAR, { one: 'span not in worship', action: 'worship_changed' }),
     addable: inWorship,
     // Only an add is bound to the kind: a span held on a place since taken out of it can still be dated or taken off.
-    barred: (act, kindIds) => (act === 'add' && !inWorship(kindIds)
+    barred: ({ act }, kindIds) => (act === 'add' && !inWorship(kindIds)
       ? { status: 409, error: 'Only a place in Places of worship can be not in worship. Nothing was saved. Add the place to Places of worship first' }
       : null),
+  },
+  /**
+   * What the place was used as (ADR-0217 decision 2, ADR-0274 decision 2),
+   * each a type of a kind it is in (`usesOfKinds`): World Heritage's criteria
+   * are none. A use names no kind, so no list moves. A source's asked uses are
+   * settled only where the list holds them all, as the card's answer settles
+   * them (`settleOtherUses`); one the list leaves out stays asked.
+   */
+  used: {
+    one: 'use',
+    action: 'edited',
+    whose: whoseWord,
+    choices: usesOfKinds,
+    addable: (kindIds) => usesOfKinds(kindIds).length > 0,
+    // A change that keeps the use's name is dated whatever its kind offers now: a type of a kind the place has left stays its own.
+    barred: ({ was, now }, kindIds) => (now && now.what !== was?.what && !usesOfKinds(kindIds).some(({ value }) => value === now.what)
+      ? { status: 400, error: 'That is not a type of any kind this place is in. Nothing was saved. Choose one from the list' }
+      : null),
+    async write(client, lock, periods, curatorId) {
+      const uses = [...periods].sort(startOrder);
+      if (uses.length > MOST_USES) return refusal(400, `A place holds at most ${MOST_USES} uses. Take one off first`);
+      if (periodsFault(PLACE_USED, uses, latestDayOnEarth(new Date()))) {
+        return refusal(400, 'Those years do not fit: a use ends after it starts, and neither is still ahead');
+      }
+      if (new Set(uses.map(keyOfUse)).size < uses.length) return refusal(409, 'That use is already there, with those years. Nothing was saved');
+      await writePlacePeriods(client, lock, PLACE_USED, uses, { sourceId: CURATOR_SOURCE_ID, decidedBy: curatorId });
+      await settleOtherUses(client, lock, null, uses, curatorId);
+      return { moved: {} };
+    },
+    logged: ({ was, now }) => ({ use: { old: loggedUse(was), new: loggedUse(now) } }),
   },
 };

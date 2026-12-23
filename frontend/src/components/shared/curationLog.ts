@@ -37,7 +37,7 @@ import { plural } from '../../utils/plural';
 import { formatCoordinates } from '../../utils/coordinateParser';
 import { dayWords, type PickedDay } from './DayChoice';
 import { madeWords, periodDateWords, type PeriodDate } from './periodWords';
-import { daysOfUse } from './stayWords';
+import { periodDays } from './stayWords';
 import { wordsOfUse } from './noLongerWords';
 import type { MadeDate } from '../../api/experiences';
 import { creators } from '../../utils/creatorList';
@@ -287,11 +287,11 @@ function datesChangeWords(field: string, val: { kind?: unknown; part?: unknown }
 export const partListingLabel = (value: unknown): string =>
   `${String((value as { part?: unknown }).part ?? 'A part')} on the World Heritage List`;
 
-/** A use as the log keeps it (`usesController.ts`), in its Dates row's words, to the month and day it states, or "none". */
+/** A use as the log keeps it (`datedFacts.ts` in the backend), in its Dates row's words, to the month and day it states, or "none". */
 function loggedUseWords(value: unknown): string {
   const use = value as { what?: string | null; from?: PickedDay | null; until?: PickedDay | null; ended?: boolean } | null;
   if (!use) return 'none';
-  return `${use.what ? wordsOfUse(use.what) ?? use.what : 'In use'} ${daysOfUse(use.from ?? null, use.ended === true, use.until ?? null)}`;
+  return `${use.what ? wordsOfUse(use.what) ?? use.what : 'In use'} ${periodDays(use.from ?? null, use.ended === true, use.until ?? null)}`;
 }
 
 /**

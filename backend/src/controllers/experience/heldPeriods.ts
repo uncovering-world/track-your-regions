@@ -411,7 +411,7 @@ const loggedUse = (period: SourcedPeriod) => ({
  * its card shows the list as it now stands beside it. Source A's end of use
  * of 1420 at the Registan stays asked when the curator answers source B's
  * museum, unless the list kept it. A curator's own list from the Dates
- * section (`usesController.ts`) answers no record, so it weighs every one.
+ * section (`datedFacts.ts`) answers no record, so it weighs every one.
  */
 export async function settleOtherUses(
   client: PoolClient, lock: LockedExperience, answered: RecordList | null, periods: readonly SourcedPeriod[], userId: number,

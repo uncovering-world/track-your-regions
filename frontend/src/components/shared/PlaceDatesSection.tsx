@@ -20,8 +20,8 @@
  * has its row: when the place became what the kind offers it as, which a
  * curator sets, changes or takes off (`KindStarts`, #3133); its dates are not
  * listed again under it where they are no more than that start. The place's
- * uses follow (`UseRows`, #3133); its ruins and its spans not in worship have
- * rows of one kind (`DatedFactRows`, #3353).
+ * uses, its ruins and its spans not in worship have rows of one kind
+ * (`DatedFactRows`, #3353).
  */
 
 import { useState } from 'react';
@@ -43,7 +43,6 @@ import { FoundingEdit } from './FoundingEdit';
 import { PastPositionsRows } from './PastPositionsRows';
 import { DatedFactRows } from './DatedFactRows';
 import { KindStarts } from './KindStarts';
-import { UseRows } from './UseRows';
 
 /** How a place's standing may end, in the order the list offers them; a kind's closing is not among them. */
 export type PlaceEndingChoice = Exclude<PlaceEnding, 'closed'>;
@@ -247,7 +246,7 @@ export function PlaceDatesSection({ experienceId, name, kindIds, kindNames, regi
         })}
         onEnd={openKindEnd}
       />
-      <UseRows experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
+      <DatedFactRows fact="used" experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
       {/* The sites it stood at before (#2893), which lists of past years draw it at. */}
       <PastPositionsRows experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
       {/* When it stood in ruins (#3135), and when a place of worship was not in worship (#3254): conditions, never an end, which the card says. */}

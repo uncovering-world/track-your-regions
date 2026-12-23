@@ -29,7 +29,6 @@ import { membershipOfferedSql, MEMBERSHIPS } from '../../db/membership.js';
 import { statedByCurator } from '../../db/statedBy.js';
 import { DATED_FACT_RULES, type DatedFactMove, type DatedFactRefusal } from './datedFacts.js';
 import { sourcedDay } from './kindListingController.js';
-import { sourceNameOf } from './kindStart.js';
 import { placeScope } from './pastPositionsController.js';
 
 /** The kinds the place is offered in, those its card and the curate dialog list. */
@@ -54,12 +53,13 @@ export async function getDatedFacts(
   const kindIds = await kindsOf(pool, experienceId);
   return {
     facts: await Promise.all((Object.keys(DATED_FACT_RULES) as DatedFact[]).map(async (fact) => {
-      const list = held[fact];
+      const rule = DATED_FACT_RULES[fact];
       return {
         fact,
-        periods: (list?.periods ?? []).map(({ from, ended, until, ending }) => ({ from, ended, until, ending })),
-        source: list ? await sourceNameOf(pool, list.sourceId) : null,
-        addable: DATED_FACT_RULES[fact].addable(kindIds),
+        periods: (held[fact]?.periods ?? []).map(({ from, ended, until, ending, what }) => ({ from, ended, until, ending, ...(what ? { what } : {}) })),
+        source: await rule.whose(pool, held[fact]),
+        addable: rule.addable(kindIds),
+        choices: [...rule.choices(kindIds)],
       };
     })),
   };
@@ -78,7 +78,8 @@ function keptEnd(sent: { year: number; month: number | null; day: number | null 
 
 /**
  * The act as the list takes it: the period it is on, `was`, and the period it
- * writes, `now`, which keeps each end the curator left as it was. Null where
+ * writes, `now`, which keeps each end the curator left as it was and, where
+ * its name stays, the Wikidata class it was read as (`useClass`). Null where
  * the list no longer holds the period.
  */
 export function moveOf(held: readonly SourcedPeriod[], body: DatedFactChange): DatedFactMove | null {
@@ -86,8 +87,14 @@ export function moveOf(held: readonly SourcedPeriod[], body: DatedFactChange): D
   const was = act === 'add' ? undefined : held.find((one) => samePeriod(one, body.seen));
   if (act !== 'add' && !was) return null;
   if (act === 'remove') return { act, was };
-  const { from, ended, until } = body.period;
-  return { act, was, now: { from: keptEnd(from, was?.from), ended, until: keptEnd(until, was?.until), ending: null, what: null } };
+  const { from, ended, until, what = null } = body.period;
+  return {
+    act, was,
+    now: {
+      from: keptEnd(from, was?.from), ended, until: keptEnd(until, was?.until), ending: null, what,
+      ...(was?.useClass && was.what === what ? { useClass: was.useClass } : {}),
+    },
+  };
 }
 
 /** The list as the act leaves it, the changed period where the held one was; its fact's writer puts it in time order. */
@@ -126,7 +133,7 @@ export async function changeDatedFact(
     if (held && was && now && samePeriod(was, now) && statedByCurator(held)) {
       return refuse({ status: 409, error: 'Already answered: nothing here differs from what is recorded' });
     }
-    const barred = rule.barred(move.act, await kindsOf(client, experienceId));
+    const barred = now && rule.barred(move, await kindsOf(client, experienceId));
     if (barred) return refuse(barred);
     const written = await rule.write(client, locked.lock, listAfter(periods, move), caller.id);
     if ('refusal' in written) return refuse(written.refusal);

@@ -70,7 +70,6 @@ vi.mock('../../api/findSiteLinks', () => ({
 }));
 
 // Closures and seasons have their own test (ClosuresSection.test.tsx); here a place holds none.
-vi.mock('../../api/uses', () => ({ fetchUses: vi.fn(async () => ({ uses: [], source: null, choices: [] })), changeUse: vi.fn() }));
 vi.mock('../../api/datedFacts', () => ({ fetchDatedFacts: vi.fn(async () => ({ facts: [] })), changeDatedFact: vi.fn() }));
 vi.mock('../../api/closures', () => ({
   fetchPlaceClosures: vi.fn(async () => ({ closures: [], seasons: [] })),

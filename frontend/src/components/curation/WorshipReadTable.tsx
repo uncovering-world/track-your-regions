@@ -10,7 +10,7 @@
 import { Box, Link, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import type { HeldPeriod } from '../../api/curation';
-import { daysOfUse } from '../shared/stayWords';
+import { periodDays } from '../shared/stayWords';
 
 /** One row of the table: what was read, its value, and whether the value is the one the question turns on. */
 export interface WorshipRow {
@@ -28,7 +28,7 @@ export function worshipRows(proposed: HeldPeriod['proposed']): WorshipRow[] {
     if (!period.from && !period.ended) {
       return [{ read, value: what, marked: true }, { read: 'Since', value: 'not stated', marked: false }];
     }
-    return [{ read, value: `${what} ${daysOfUse(period.from, period.ended, period.until)}`, marked: true }];
+    return [{ read, value: `${what} ${periodDays(period.from, period.ended, period.until)}`, marked: true }];
   });
 }
 

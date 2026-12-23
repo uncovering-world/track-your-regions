@@ -2,16 +2,16 @@
  * One dated fact of a place in the curate dialog's Dates section (#3353,
  * ADR-0302): "In ruins · since 22 Nov 1943 (Curators) · Change… · Remove" and
  * "It stood in ruins…", which opens the form (`PeriodDialog`). Its ruins
- * (#3135, ADR-0267) and a place of worship's spans not in worship (#3254,
- * ADR-0274) are rows of the same kind, each in its own words
- * (`DATED_FACT_WORDS`). Every fact is read in one request, which says whether
- * a period may be added here; a period held is always listed.
+ * (#3135, ADR-0267), a place of worship's spans not in worship (#3254,
+ * ADR-0274) and its uses (#3133) are rows of the same kind, each in its own
+ * words (`DATED_FACT_WORDS`). Every fact is read in one request, which says
+ * whether a period may be added here; a period held is always listed.
  */
 
 import { useState } from 'react';
 import { Alert, Box, Button, Stack, Typography } from '@mui/material';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { datedFactReasons, type DatedFact, type DatedFactReason } from '@tyr/shared/datedFacts';
+import { DATED_FACTS, datedFactReasons, type DatedFact, type DatedFactReason } from '@tyr/shared/datedFacts';
 import { keyOfUse } from '@tyr/shared/lifetime';
 import { changeDatedFact, fetchDatedFacts, type DatedFactChangeBody, type Period } from '../../api/datedFacts';
 import { queryKeys } from '../../api/queryKeys';
@@ -19,7 +19,7 @@ import { ApiError } from '../../api/fetchUtils';
 import { ReasonedButton, type PickedReason } from './ReasonPick';
 import { DATED_FACT_WORDS } from './datedFactWords';
 import { PeriodDialog, type SaidPeriod } from './PeriodDialog';
-import { conditionDays } from './stayWords';
+import { periodDays } from './stayWords';
 
 interface Props {
   fact: DatedFact;
@@ -77,6 +77,8 @@ export function DatedFactRows({ fact, experienceId, name, regionId, onAnswered }
   }
   const held = facts.data?.facts.find((one) => one.fact === fact);
   if (!held) return null;
+  // A period with a name is dated by its own, though no kind of the place offers it now; one with none needs a name to pick.
+  const nameable = (period: Period) => !DATED_FACTS[fact].named || held.choices.length > 0 || !!period.what;
 
   return (
     <>
@@ -85,12 +87,12 @@ export function DatedFactRows({ fact, experienceId, name, regionId, onAnswered }
           {/* Two spans of days not known are alike in every word, so the row's place tells them apart. */}
           {held.periods.map((period, row) => (
             <Box key={`${row}:${keyOfUse(period)}`} sx={{ display: 'contents' }}>
-              <Typography component="dt" variant="body2" color="text.secondary">{words.row}</Typography>
+              <Typography component="dt" variant="body2" color="text.secondary">{words.row(period.what)}</Typography>
               <Stack component="dd" direction="row" spacing={1} alignItems="center" sx={{ m: 0 }} flexWrap="wrap" useFlexGap>
                 <Typography variant="body2">
-                  {conditionDays(period.from, period.until)}{held.source ? ` (${held.source})` : ''}
+                  {periodDays(period.from, period.ended, period.until)}{held.source ? ` (${held.source})` : ''}
                 </Typography>
-                <Button size="small" variant="text" disabled={change.isPending} onClick={() => open(period)}>Change…</Button>
+                <Button size="small" variant="text" disabled={change.isPending || !nameable(period)} onClick={() => open(period)}>Change…</Button>
                 <ReasonedButton
                   label="Remove" heading={words.removeHeading} reasons={datedFactReasons(fact, 'remove')} size="small" variant="text"
                   disabled={change.isPending}
@@ -108,7 +110,7 @@ export function DatedFactRows({ fact, experienceId, name, regionId, onAnswered }
       )}
       {editing !== undefined && (
         <PeriodDialog
-          fact={fact} name={name} editing={editing} busy={change.isPending} error={change.error}
+          held={held} name={name} editing={editing} busy={change.isPending} error={change.error}
           onSave={save} onClose={() => setEditing(undefined)}
         />
       )}

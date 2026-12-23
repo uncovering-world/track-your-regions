@@ -14512,7 +14512,7 @@ export type PastPositionChangeBody = {
 };
 
 /**
- * Its ruins (`ruined`) or its spans not in worship (`secular`).
+ * Its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`).
  */
 export type HeldDatedFactFact = typeof HeldDatedFactFact[keyof typeof HeldDatedFactFact];
 
@@ -14520,10 +14520,16 @@ export type HeldDatedFactFact = typeof HeldDatedFactFact[keyof typeof HeldDatedF
 export const HeldDatedFactFact = {
   ruined: 'ruined',
   secular: 'secular',
+  used: 'used',
 } as const;
 
+export type HeldDatedFactChoicesItem = {
+  value: string;
+  label: string;
+};
+
 export interface HeldDatedFact {
-  /** Its ruins (`ruined`) or its spans not in worship (`secular`). */
+  /** Its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`). */
   fact: HeldDatedFactFact;
   /** In time order, the one whose start is not known first. A change or a removal names one by sending it back as `seen`. */
   periods: Period[];
@@ -14532,12 +14538,14 @@ export interface HeldDatedFact {
      * @nullable
      */
   source: string | null;
-  /** Whether one may be added on this place: a span not in worship only on a place in Places of worship. */
+  /** Whether one may be added on this place: a span not in worship only on a place in Places of worship, a use only where a kind of the place names one. */
   addable: boolean;
+  /** What a use may be named: the types of the kinds the place is in, World Heritage's criteria left out. Empty for a fact whose periods have no name. */
+  choices: HeldDatedFactChoicesItem[];
 }
 
 /**
- * The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958.
+ * The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236.
  */
 export interface PlaceDatedFacts {
   facts: HeldDatedFact[];
@@ -14545,8 +14553,8 @@ export interface PlaceDatedFacts {
 
 export type DatedFactChangeBody = {
   act: 'add';
-  /** Which fact: its ruins (`ruined`) or its spans not in worship (`secular`). */
-  fact: 'ruined' | 'secular';
+  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`). */
+  fact: 'ruined' | 'secular' | 'used';
   /** The period as the curator says it. */
   period: {
   /** The first day of it, or null where that is not known. */
@@ -14561,7 +14569,7 @@ export type DatedFactChangeBody = {
 } | null;
   /** Whether it has ended: false while it still holds. */
   ended: boolean;
-  /** The last day of it; null while it still holds. */
+  /** The last day of it; null while it still holds, or where it ended on a day not known, which only a use may. */
   until: {
   /**
      * @minimum -9007199254740991
@@ -14571,6 +14579,12 @@ export type DatedFactChangeBody = {
   month: number | null;
   day: number | null;
 } | null;
+  /**
+     * With a use, and only there: a type of a kind the place is in (`mosque`), one of the `choices` the read lists.
+     * @minLength 1
+     * @maxLength 40
+     */
+  what?: string;
 };
   /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
   reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held';
@@ -14584,9 +14598,9 @@ export type DatedFactChangeBody = {
   regionId?: number;
 } | {
   act: 'change';
-  /** Which fact: its ruins (`ruined`) or its spans not in worship (`secular`). */
-  fact: 'ruined' | 'secular';
-  /** The period the act is on, as the read gave it when the form opened: its days to their precision, and whether it had ended. The period held is found by it, and a list that no longer holds it answers 409. */
+  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`). */
+  fact: 'ruined' | 'secular' | 'used';
+  /** The period the act is on, as the read gave it when the form opened: its days to their precision, whether it had ended, and a use's name. The period held is found by it, and a list that no longer holds it answers 409. */
   seen: {
   from: {
   /**
@@ -14611,6 +14625,11 @@ export type DatedFactChangeBody = {
   span: 'decade' | 'century' | 'millennium' | null;
   circa: boolean;
 } | null;
+  /**
+     * @minLength 1
+     * @maxLength 40
+     */
+  what?: string;
 };
   /** The period as the curator says it. */
   period: {
@@ -14626,7 +14645,7 @@ export type DatedFactChangeBody = {
 } | null;
   /** Whether it has ended: false while it still holds. */
   ended: boolean;
-  /** The last day of it; null while it still holds. */
+  /** The last day of it; null while it still holds, or where it ended on a day not known, which only a use may. */
   until: {
   /**
      * @minimum -9007199254740991
@@ -14636,6 +14655,12 @@ export type DatedFactChangeBody = {
   month: number | null;
   day: number | null;
 } | null;
+  /**
+     * With a use, and only there: a type of a kind the place is in (`mosque`), one of the `choices` the read lists.
+     * @minLength 1
+     * @maxLength 40
+     */
+  what?: string;
 };
   /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
   reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held';
@@ -14649,9 +14674,9 @@ export type DatedFactChangeBody = {
   regionId?: number;
 } | {
   act: 'remove';
-  /** Which fact: its ruins (`ruined`) or its spans not in worship (`secular`). */
-  fact: 'ruined' | 'secular';
-  /** The period the act is on, as the read gave it when the form opened: its days to their precision, and whether it had ended. The period held is found by it, and a list that no longer holds it answers 409. */
+  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`). */
+  fact: 'ruined' | 'secular' | 'used';
+  /** The period the act is on, as the read gave it when the form opened: its days to their precision, whether it had ended, and a use's name. The period held is found by it, and a list that no longer holds it answers 409. */
   seen: {
   from: {
   /**
@@ -14676,144 +14701,14 @@ export type DatedFactChangeBody = {
   span: 'decade' | 'century' | 'millennium' | null;
   circa: boolean;
 } | null;
+  /**
+     * @minLength 1
+     * @maxLength 40
+     */
+  what?: string;
 };
   /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
   reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held';
-  /** @maxLength 1000 */
-  note?: string;
-  /**
-     * The region the curator had open when acting, recorded as where they were working; grants nothing.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  regionId?: number;
-};
-
-export type PlaceUsesChoicesItem = {
-  value: string;
-  label: string;
-};
-
-export interface PlaceUse {
-  /** Its identity (`keyOfUse`), which a curator dates, renames or takes it off by. */
-  use: string;
-  /**
-     * What the place was used as, a type of a kind (`mosque`); null on an end of use no source names.
-     * @nullable
-     */
-  what: string | null;
-  period: Period;
-}
-
-/**
- * What a place was used as, for the curate dialog (#3133): the Mosque-Cathedral of Córdoba a mosque until 1236 and a cathedral since.
- */
-export interface PlaceUses {
-  /** In time order: the one whose start is not known first. */
-  uses: PlaceUse[];
-  /**
-     * Whose word the list is: Curators, or the source a run read it from; null where none is held.
-     * @nullable
-     */
-  source: string | null;
-  /** What a use may be named: the types of the kinds the place is in, World Heritage's criteria left out. */
-  choices: PlaceUsesChoicesItem[];
-}
-
-export type UseChangeBody = {
-  act: 'add';
-  /**
-     * A type of a kind the place is in (`mosque`), as `usesOfKinds` (`@tyr/shared/placeTypes`) lists them.
-     * @minLength 1
-     * @maxLength 40
-     */
-  what: string;
-  /** The first day of the use, or null where that is not known. */
-  from: {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-  /** The last day of the use; null while it still holds, or where it ended on a day not known. */
-  until: {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-  /** Whether the use has ended: true with a null `until` where it ended on a day not known. A last day says it ended. */
-  ended?: boolean;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
-  reasonCode: 'place-history' | 'own-website' | 'official-notice' | 'other';
-  /** @maxLength 1000 */
-  note?: string;
-  /**
-     * The region the curator had open when acting, recorded as where they were working; grants nothing.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  regionId?: number;
-} | {
-  act: 'change';
-  /**
-     * The use as the row showed it, by its identity (`keyOfUse`, `@tyr/shared/lifetime`).
-     * @maxLength 400
-     */
-  use: string;
-  /**
-     * A type of a kind the place is in (`mosque`), as `usesOfKinds` (`@tyr/shared/placeTypes`) lists them.
-     * @minLength 1
-     * @maxLength 40
-     */
-  what: string;
-  /** The first day of the use, or null where that is not known. */
-  from: {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-  /** The last day of the use; null while it still holds, or where it ended on a day not known. */
-  until: {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-  /** Whether the use has ended: true with a null `until` where it ended on a day not known. A last day says it ended. */
-  ended?: boolean;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
-  reasonCode: 'place-history' | 'own-website' | 'official-notice' | 'other';
-  /** @maxLength 1000 */
-  note?: string;
-  /**
-     * The region the curator had open when acting, recorded as where they were working; grants nothing.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  regionId?: number;
-} | {
-  act: 'remove';
-  /**
-     * The use as the row showed it, by its identity (`keyOfUse`, `@tyr/shared/lifetime`).
-     * @maxLength 400
-     */
-  use: string;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
-  reasonCode: 'place-history' | 'own-website' | 'official-notice' | 'other';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -22957,7 +22852,7 @@ export const getPostExperiencesByIdDatedFactsUrl = (id: number,) => {
 
 /**
  * Requires a curator or an admin.
- * @summary Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship
+ * @summary Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses
  */
 export const postExperiencesByIdDatedFacts = async (id: number,
     datedFactChangeBody: DatedFactChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
@@ -22982,71 +22877,6 @@ return apiFetch<ClosuresChanged>(getPostExperiencesByIdDatedFactsUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(datedFactChangeBody)
-  }
-);}
-
-
-
-export const getGetExperiencesByIdUsesUrl = (id: number,) => {
-
-
-
-
-  return `/api/experiences/${encodeURIComponent(String(id))}/uses`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary What a place was used as, whose word that is, and what a use may be named, for the curate dialog
- */
-export const getExperiencesByIdUses = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceUses> => {
-
-  return apiFetch<PlaceUses>(getGetExperiencesByIdUsesUrl(id),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export const getPostExperiencesByIdUsesUrl = (id: number,) => {
-
-
-
-
-  return `/api/experiences/${encodeURIComponent(String(id))}/uses`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary Add one of a place's uses, date or rename one, or take one off
- */
-export const postExperiencesByIdUses = async (id: number,
-    useChangeBody: UseChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<ClosuresChanged>(getPostExperiencesByIdUsesUrl(id),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(useChangeBody)
   }
 );}
 

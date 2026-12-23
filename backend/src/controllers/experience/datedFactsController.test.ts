@@ -1,10 +1,11 @@
 /**
  * The one path of a curator's correction of a dated fact (#3353, ADR-0302),
- * over a ruin (#3135) and a span not in worship (#3254). A period added by
- * hand joins the others, one dated or ended replaces itself and nothing else,
- * one taken off leaves the rest, and one no longer there is said so. The
- * period an act is on is found by what the form opened on. A span not in
- * worship is added only on a place in Places of worship.
+ * over its three facts: a ruin (#3135), a span not in worship (#3254) and a
+ * use (#3133). A period added by hand joins the others, one dated or ended
+ * replaces itself and nothing else, one taken off leaves the rest, and one no
+ * longer there is said so. The period an act is on is found by what the form
+ * opened on. A span not in worship is added only on a place in Places of
+ * worship.
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -50,12 +51,12 @@ import { changeDatedFact, listAfter, moveOf } from './datedFactsController.js';
 const on = (year: number): SourcedDate => ({ year, month: null, day: null, span: null, circa: false, property: null, statement: null });
 const day = (year: number) => ({ year, month: null, day: null });
 /** A period as the curator sends it, ended where it has a last day. */
-const said = (from: number | null, until: number | null) =>
-  ({ from: from === null ? null : day(from), ended: until !== null, until: until === null ? null : day(until) });
+const said = (from: number | null, until: number | null, what?: string) =>
+  ({ from: from === null ? null : day(from), ended: until !== null, until: until === null ? null : day(until), ...(what ? { what } : {}) });
 /** The period as the form had read it: what the act is found by. */
-const seenAs = ({ from, ended, until }: SourcedPeriod) => {
+const seenAs = ({ from, ended, until, what }: SourcedPeriod) => {
   const shown = (d: PlaceDate | null) => d && { year: d.year, month: d.month, day: d.day, span: d.span, circa: d.circa };
-  return { from: shown(from), ended, until: shown(until) };
+  return { from: shown(from), ended, until: shown(until), ...(what ? { what } : {}) };
 };
 const parsed = (body: object): DatedFactChange => datedFactChangeBodySchema.parse(body);
 /** The list as an act on a fact leaves it, or null where the period it is on is not there. */
@@ -134,14 +135,58 @@ describe('the period an act is on is found as the form had read it (#3353)', () 
   });
 });
 
+describe('an act on a use (#3133)', () => {
+  const CATHEDRAL: SourcedPeriod = { from: on(1236), ended: false, until: null, ending: null, what: 'cathedral' };
+  const MOSQUE: SourcedPeriod = { from: on(786), ended: true, until: on(1236), ending: null, what: 'mosque' };
+  const change = (held: SourcedPeriod, period: object) =>
+    ({ act: 'change', fact: 'used', seen: seenAs(held), period, reasonCode: 'place-history' });
+  const remove = (held: SourcedPeriod) => ({ act: 'remove', fact: 'used', seen: seenAs(held), reasonCode: 'place-history' });
+
+  it('changes the use named and nothing else, and takes one off', () => {
+    expect(after([CATHEDRAL], { act: 'add', fact: 'used', period: said(786, 1236, 'mosque'), reasonCode: 'place-history' })).toEqual([CATHEDRAL, MOSQUE]);
+    expect(after([MOSQUE, CATHEDRAL], change(MOSQUE, said(785, 1236, 'mosque')))).toEqual([{ ...MOSQUE, from: on(785) }, CATHEDRAL]);
+    expect(after([MOSQUE, CATHEDRAL], remove(MOSQUE))).toEqual([CATHEDRAL]);
+  });
+
+  it("keeps a source's circa or century where the curator leaves that day as it was", () => {
+    const circa: SourcedPeriod = { ...MOSQUE, from: { ...on(786), circa: true, property: 'P580', statement: 'Q1$a' } };
+    const [kept] = after([circa], change(circa, said(786, 1238, 'mosque')))!;
+    expect(kept.from).toEqual(circa.from);
+    expect(kept.until).toMatchObject({ year: 1238, circa: false });
+    const [moved] = after([circa], change(circa, said(785, 1236, 'mosque')))!;
+    expect(moved.from).toMatchObject({ year: 785, circa: false, property: null });
+  });
+
+  it('keeps the class a use was read as while its type stays, and an end on a day not known', () => {
+    const read = { ...MOSQUE, useClass: 'Q32815' };
+    expect(after([read], change(read, said(785, 1236, 'mosque')))).toEqual([{ ...read, from: on(785) }]);
+    expect(after([read], change(read, said(786, 1236, 'church')))).toEqual([{ ...MOSQUE, what: 'church' }]);
+    expect(after([], { act: 'add', fact: 'used', period: { from: day(1920), ended: true, until: null, what: 'church' }, reasonCode: 'place-history' }))
+      .toEqual([{ from: on(1920), ended: true, until: null, ending: null, what: 'church' }]);
+  });
+
+  it('says a use no longer there is gone, rather than changing another', () => {
+    expect(after([CATHEDRAL], remove(MOSQUE))).toBeNull();
+    expect(after([CATHEDRAL], change(MOSQUE, said(786, null, 'church')))).toBeNull();
+    // The same years under another name are another use.
+    expect(after([{ ...MOSQUE, what: 'church' }], remove(MOSQUE))).toBeNull();
+  });
+});
+
 describe('the body of an act', () => {
   const seen = seenAs(URAKAMI);
+  const mosque = { ...seen, what: 'mosque' };
   it.each<[boolean, string, object]>([
-    [false, 'a ruin taken off, not saying which', { act: 'remove', fact: 'ruined', reasonCode: 'other' }],
-    [false, 'a day still ahead', { act: 'add', fact: 'ruined', period: said(3000, null), reasonCode: 'other' }],
+    [true, 'a use with its name', { act: 'add', fact: 'used', period: said(786, 1236, 'mosque'), reasonCode: 'place-history' }],
+    [true, 'a use taken off', { act: 'remove', fact: 'used', seen: mosque, reasonCode: 'other' }],
+    [false, 'a use taken off, not saying which', { act: 'remove', fact: 'used', reasonCode: 'other' }],
+    [false, 'a use with no name', { act: 'change', fact: 'used', seen: mosque, period: said(786, null), reasonCode: 'place-history' }],
+    [false, 'a reason the act does not offer', { act: 'add', fact: 'used', period: said(786, null, 'mosque'), reasonCode: 'source-page' }],
+    [false, 'a day still ahead', { act: 'add', fact: 'used', period: said(3000, null, 'mosque'), reasonCode: 'other' }],
     [true, 'a ruin rebuilt', { act: 'change', fact: 'ruined', seen, period: said(1945, 1959), reasonCode: 'rebuilt' }],
     [false, "another act's reason", { act: 'add', fact: 'ruined', period: said(1945, 1959), reasonCode: 'rebuilt' }],
     [false, "another fact's reason", { act: 'remove', fact: 'ruined', seen, reasonCode: 'services-held' }],
+    [false, 'a ruin with a name', { act: 'add', fact: 'ruined', period: said(1945, 1959, 'mosque'), reasonCode: 'other' }],
     [false, 'a ruin ended on a day not known', { act: 'add', fact: 'ruined', period: { ...said(1945, null), ended: true }, reasonCode: 'other' }],
   ])('%s: %s', (taken, _name, body) => {
     expect(datedFactChangeBodySchema.safeParse(body).success).toBe(taken);
