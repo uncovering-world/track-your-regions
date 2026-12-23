@@ -34,6 +34,7 @@
 
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
+import { joinKeptApart } from '../../db/keptApart.js';
 import {
   holdPairingShared, lockPartsAndRegionKeys, lockTwoExperiences, markFolded, showAgain, shownWithoutAKind,
   type LockedExperience, type ShownFields,
@@ -154,6 +155,9 @@ export async function mergePlaces(
     const folded = locked.get(foldedId)!;
     if (survivor.mergedInto !== null || folded.mergedInto !== null) {
       return await refuse({ status: 409, error: 'One of the two places has already been merged into another' });
+    }
+    if (await joinKeptApart(client, reason, survivorId, foldedId)) {
+      return await refuse({ status: 409, error: 'A curator said the two are not one place' });
     }
     // ADR-0203, narrowed by ADR-0218 decision 13: a serial object is never
     // merged, a place is never merged with its own part, and two parts of one

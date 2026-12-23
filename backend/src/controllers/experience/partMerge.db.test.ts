@@ -196,14 +196,15 @@ describe('a part merged with another kind\'s place (ADR-0100 decision 4)', () =>
               accepted_image_credit = '{"author": "Lake"}', accepted_wikipedia_url = 'https://en.wikipedia.org/wiki/Karnak'
         WHERE experience_id = $1 AND kind_id IS NOT NULL`, [COMPLEX],
     );
-    const fold = () => mergePlaces({ survivorId: templeId, foldedId: COMPLEX, mergedBy: null, reason: 'equal_wikidata_item' });
+    const pair = { survivorId: templeId, foldedId: COMPLEX };
 
-    const first = await fold();
+    const first = await mergePlaces({ ...pair, mergedBy: null, reason: 'equal_wikidata_item' });
     expect(await shown()).toMatchObject({ subtitle: 'The complex', author: 'Lake', article: 'https://en.wikipedia.org/wiki/Karnak' });
     expect((await undoMerge(first.result!.mergeId, adminId)).refusal).toBeUndefined();
     expect(await shown()).toEqual(before);
 
-    const second = await fold();
+    // No run joins the two again after that: a curator does (#3428).
+    const second = await mergePlaces({ ...pair, mergedBy: adminId, reason: 'curator' });
     await pool.query(`UPDATE experiences SET subtitle = 'Mine', curated_fields = '{subtitle}' WHERE id = $1`, [templeId]);
     expect((await undoMerge(second.result!.mergeId, adminId)).refusal).toBeUndefined();
     expect(await shown()).toEqual({ ...before, subtitle: 'Mine' });

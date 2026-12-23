@@ -20,7 +20,9 @@
  * decision 3, ADR-0218 decision 13), and a pair of two parts of one whole,
  * which the merge refuses: the rule is stated where the join reads it, so
  * neither a curator's word that a whole is an item nor a cast group's claim
- * of its work's item (ADR-0253) makes it join.
+ * of its work's item (ADR-0253) makes it join. It leaves out two places a
+ * curator said are not one (`db/keptApart.ts`), and the merge asks that again
+ * under its locks.
  *
  * Each such item is joined into one place, one place at a time. The place
  * some kind offers, with the lowest id, keeps its id and its address: the
@@ -36,6 +38,7 @@
  */
 
 import { pool } from '../../db/index.js';
+import { curatorKeepsApartSql } from '../../db/keptApart.js';
 import { placeHoldsKindSql, placeJoinsByItemSql, placeOfferedSql } from '../../db/membership.js';
 import { mergePlaces } from './placeMerge.js';
 
@@ -85,12 +88,9 @@ function sharedItemsSql(onlyParam: string): string {
       WHERE NOT EXISTS (SELECT 1 FROM experience_parts pa
                           JOIN experience_parts pb ON pb.whole_id = pa.whole_id AND pb.part_id <> pa.part_id
                          WHERE pa.part_id = ANY(g.place_ids) AND pb.part_id = ANY(g.place_ids))
-        -- A pair a curator took apart is not joined again: the undone merge's record
-        -- is their word that the two are not one place, which stands until they say
-        -- otherwise; the registry goes on listing the item for them to settle.
-        AND NOT EXISTS (SELECT 1 FROM experience_merges undone
-                         WHERE undone.undone_at IS NOT NULL
-                           AND undone.survivor_id = ANY(g.place_ids) AND undone.folded_id = ANY(g.place_ids))`;
+        -- Two places a curator keeps apart are not joined: their word stands until
+        -- they say otherwise, and the registry goes on listing the item for them.
+        AND NOT ${curatorKeepsApartSql('g.place_ids')}`;
 }
 
 /** The items `sharedItemsSql` finds, in item order. */

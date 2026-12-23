@@ -5,6 +5,7 @@ import { joinPlacesClaimingOneItem } from './equalItemMerges.js';
 import { getExperience } from './experienceQueryController.js';
 import { getCurationLog } from './curationLogController.js';
 import { assignRegionsForExperiences } from '../../services/sync/regionAssignmentService.js';
+import { placesApartFromSql } from '../../db/keptApart.js';
 import { admissionAnsweredSql } from '../../db/membership.js';
 
 /**
@@ -39,6 +40,7 @@ let curatorId = 0;
 
 async function clear(): Promise<void> {
   const places = [MUSEUM, WORSHIP, SITE];
+  await pool.query('DELETE FROM experience_separations WHERE original_id = ANY($1) OR separated_id = ANY($1)', [places]);
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1) OR folded_id = ANY($1)', [places]);
   await pool.query("DELETE FROM experience_sync_logs WHERE error_details @> '[{\"fixture\": \"merge\"}]'");
   await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1)', [places]);
@@ -432,6 +434,55 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
 
     expect(again).toEqual({ merged: [], refused: [] });
     expect((await placesOf([SITE]))[0].merged_into_id).toBeNull();
+  });
+
+  describe('a word that two places are not one (#3428)', () => {
+    const TWO = `INSERT INTO experience_merge_proposals
+      (place_a, place_b, distance_m, name_similarity, exact, reach_m, answer, answered_by, answered_at, answered_by_catalogue)
+      VALUES ($1, $2, 12, 0.9, false, 300, 'two', $3, NOW(), $3::int IS NULL)`;
+    const REFUSED = { refusal: { status: 409, error: 'A curator said the two are not one place' } };
+    const joinPair = () => mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
+
+    /** The places a curator said `id` is not, as a run of the markers reads them. */
+    const apartFrom = async (id: number) =>
+      (await pool.query<{ apart: number[] }>(`SELECT ${placesApartFromSql('e.id')} AS apart FROM experiences e WHERE e.id = $1`, [id])).rows[0].apart;
+
+    /** Every reader keeps the two apart, the join's merge too, where the word came after the join read its pairs. */
+    async function expectApart(): Promise<void> {
+      expect(await apartFrom(WORSHIP)).toContain(SITE);
+      expect(await apartFrom(SITE)).toContain(WORSHIP);
+      expect(await joinPlacesClaimingOneItem([QID])).toEqual({ merged: [], refused: [] });
+      expect(await joinPair()).toEqual(REFUSED);
+      expect((await placesOf([SITE]))[0].merged_into_id).toBeNull();
+    }
+
+    it("holds as a curator's two places on the pair, and a curator may still merge the two by hand", async () => {
+      await pool.query(TWO, [WORSHIP, SITE, curatorId]);
+      await expectApart();
+      const byHand = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: curatorId, reason: 'curator' });
+      expect(byHand.refusal).toBeUndefined();
+    });
+
+    it("is not the catalogue's own two places, given before both claimed the item", async () => {
+      await pool.query(TWO, [WORSHIP, SITE, null]);
+      expect(await apartFrom(WORSHIP)).toEqual([]);
+      expect((await joinPlacesClaimingOneItem([QID])).merged).toHaveLength(1);
+    });
+
+    it("holds as a curator's separation of one from the other", async () => {
+      await pool.query(
+        `INSERT INTO experience_separations (original_id, separated_id, separated_by, moved) VALUES ($1, $2, $3, '{}')`,
+        [SITE, WORSHIP, curatorId],
+      );
+      await expectApart();
+    });
+
+    it('holds for the place that one of the two has become part of', async () => {
+      await place(MUSEUM, 'Monuments & memorials', AT_THE_ROTUNDA);
+      await pool.query(TWO, [MUSEUM, SITE, curatorId]);
+      expect((await mergePlaces({ survivorId: WORSHIP, foldedId: MUSEUM, mergedBy: curatorId, reason: 'curator' })).refusal).toBeUndefined();
+      await expectApart();
+    });
   });
 
   it('keeps a visit a traveller wrote to after the merge when it is undone', async () => {
