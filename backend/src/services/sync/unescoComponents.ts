@@ -7,8 +7,10 @@
  * carrying that reference as their World Heritage Site ID (P757). The run
  * records the item on the line's record, site by site (`resolveComponents`,
  * `writeLineItems`), and keeps a count for its own log: how many components of
- * each site resolved, and which references more than one item carries, read
- * where an admin reads the run. What the item says about the component — its
+ * each site resolved, which references more than one item carries, and which
+ * lines hold the number of another part (`componentNumbers.ts`), read where
+ * an admin reads the run. What a part holds by such a number is taken back
+ * first (`releaseNumberItems`). What the item says about the component — its
  * picture, its description and its article — becomes its part's own
  * (#1270, #1963, `writeComponentContents`).
  */
@@ -16,8 +18,9 @@
 import { pool } from '../../db/index.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import type { ImageCredit } from './imageCredit.js';
-import { writeLineItems } from './componentLineWriter.js';
+import { readLines, writeLineItems } from './componentLineWriter.js';
 import { writeComponentContents } from './componentContentWriter.js';
+import { releaseNumberItems } from './componentItemRelease.js';
 import type { ComponentItemsReport } from './syncUtils.js';
 import type { ContentItemChange } from './types.js';
 import {
@@ -26,15 +29,20 @@ import {
 } from './unescoWikidata.js';
 import type { WikidataLine } from './unescoWikidataComponents.js';
 
-/** The part of a processed site this reads: its components' references. */
+/** The part of a processed site this reads: its list's lines. */
 interface SiteComponents {
-  locations: ReadonlyArray<{ externalRef: string | null }>;
+  locations: ReadonlyArray<{ name: string | null; externalRef: string; lon: number; lat: number }>;
 }
 
+/** What recording a site's components changed or held, and the parts whose item was taken back. */
+export interface ComponentsRecorded {
+  changed: ContentItemChange[];
+  released: number[];
+}
 
 /** The run's record of its components' items, as it accumulates. */
 export function newComponentReport(): ComponentItemsReport {
-  return { resolved: 0, total: 0, failedSites: 0, ambiguous: [], unresolvedSites: [] };
+  return { resolved: 0, total: 0, failedSites: 0, ambiguous: [], notBelieved: [], unresolvedSites: [] };
 }
 
 /** The sites listed with components left without an item: the fifty that left most. */
@@ -82,6 +90,8 @@ export async function componentPicturesToCredit(
  * what each item says about its component — picture, credit, subtitle, article —
  * on its part (#1270, ADR-0156). Answers what that write changed or held, for the run's
  * contents record. A site the list gives no component has nothing to resolve.
+ * The lines are numbered as their records are (`readLines`), after
+ * `writeComponentLines` wrote them.
  */
 export async function resolveSiteComponents(
   facts: WorldHeritageIndex,
@@ -91,11 +101,10 @@ export async function resolveSiteComponents(
   report: ComponentItemsReport,
   run: { sourceId: number; syncLogId: number | null },
   credits: ReadonlyMap<string, ImageCredit>,
-): Promise<ContentItemChange[]> {
-  const refs = processed.locations.map(line => line.externalRef).filter((ref): ref is string => !!ref);
-  if (refs.length === 0) return [];
-  const site = String(record.id_no);
-  return recordResolution(facts, record, resolveComponents(facts, site, refs), experienceId, report, run, credits);
+): Promise<ComponentsRecorded> {
+  const lines = readLines(processed.locations.map(({ name, externalRef: ref, lon, lat }) => ({ name, ref, lon, lat })));
+  if (lines.length === 0) return { changed: [], released: [] };
+  return recordResolution(facts, record, resolveComponents(facts, String(record.id_no), lines), experienceId, report, run, credits);
 }
 
 /**
@@ -111,15 +120,16 @@ export function recordWikidataComponents(
   report: ComponentItemsReport,
   run: { sourceId: number; syncLogId: number | null },
   credits: ReadonlyMap<string, ImageCredit>,
-): Promise<ContentItemChange[]> {
-  if (lines.length === 0) return Promise.resolve([]);
+): Promise<ComponentsRecorded> {
+  if (lines.length === 0) return Promise.resolve({ changed: [], released: [] });
   return recordResolution(facts, record, wikidataLinesResolution(lines), experienceId, report, run, credits);
 }
 
 /**
  * The lines a site took from Wikidata, as a resolution: a line carrying one
  * item resolves to it; one several items carry is ambiguous and resolves to
- * none, as a reference several items carry does (`resolveComponents`).
+ * none, as a reference several items carry does (`resolveComponents`). Each
+ * line was read off its item, so no line can hold another's.
  */
 export function wikidataLinesResolution(lines: readonly WikidataLine[]): ComponentResolution {
   return {
@@ -127,6 +137,7 @@ export function wikidataLinesResolution(lines: readonly WikidataLine[]): Compone
     points: lines.length,
     resolved: lines.filter(line => line.items.length === 1).length,
     ambiguous: lines.filter(line => line.items.length > 1).map(line => ({ ref: line.ref, items: [...line.items].sort() })),
+    notBelieved: [],
   };
 }
 
@@ -145,35 +156,41 @@ async function recordResolution(
   report: ComponentItemsReport,
   run: { sourceId: number; syncLogId: number | null },
   credits: ReadonlyMap<string, ImageCredit>,
-): Promise<ContentItemChange[]> {
+): Promise<ComponentsRecorded> {
   const site = String(record.id_no);
   const known = resolvedComponents(resolution);
   const indexed = new Set(componentCandidates(facts, site, known.map(one => one.ref)).map(candidate => candidate.item?.split('/').pop()));
-  let changed: ContentItemChange[];
+  const recorded: ComponentsRecorded = { changed: [], released: [] };
   try {
+    const taken = await releaseNumberItems(experienceId, resolution.notBelieved, run);
+    recorded.released = taken.parts;
+    recorded.changed = taken.changed;
     await writeLineItems(experienceId, known);
     const described = known.filter(one => indexed.has(one.item));
-    changed = await writeComponentContents(experienceId, componentContents(facts, site, described).map(one => ({
+    const written = await writeComponentContents(experienceId, componentContents(facts, site, described).map(one => ({
       ref: one.ref,
+      ordinal: one.ordinal,
       imageUrl: one.image,
       imageCredit: (one.image && credits.get(one.image)) || null,
       subtitle: one.description,
       articleUrl: one.article,
     })), run);
+    recorded.changed = [...taken.changed, ...written];
   } catch (error) {
     // The site and its lines are written already; a side record that failed
     // is counted on the report and the site is not turned into an error.
     console.error('[UNESCO Sync] Could not record the components of site %s:', site, error);
     report.failedSites += 1;
-    return [];
+    return recorded;
   }
   report.total += resolution.points;
   report.resolved += resolution.resolved;
   report.ambiguous.push(...resolution.ambiguous.map(one => ({ site, ...one })));
+  report.notBelieved?.push(...resolution.notBelieved.map(({ ref, name, item, label }) => ({ site, ref, name, item, label })));
   if (resolution.resolved < resolution.points) {
     report.unresolvedSites.push({
       site, name: record.name_en || `Site ${site}`, resolved: resolution.resolved, total: resolution.points,
     });
   }
-  return changed;
+  return recorded;
 }

@@ -47,6 +47,7 @@ import {
 } from '../../db/partFieldsWriter.js';
 import { isCommonsPictureUrl, isStorableHttpUrl } from '../../types/urlSafety.js';
 import type { FieldChange } from './changeSet.js';
+import { lineOfRecordSql } from './componentLineWriter.js';
 import { filedAs, gateVerdict, writes } from './gate.js';
 import { proposeHeldParts } from './heldProposalPointer.js';
 import type { ImageCredit } from './imageCredit.js';
@@ -55,6 +56,8 @@ import type { ContentItemChange } from './types.js';
 /** What the source offers one component: a picture, the credit fetched for it, a subtitle and an article. */
 export interface ComponentContent {
   ref: string;
+  /** The line's position in the list, where the list gives its reference to several lines (`lineOfRecordSql`). */
+  ordinal?: number;
   imageUrl: string | null;
   /** The credit fetched for `imageUrl` this run, or null where none was fetched. */
   imageCredit: ImageCredit | null;
@@ -188,9 +191,9 @@ const readingSql = (reading: 'reported' | 'accepted', alias = 'rec') => `jsonb_b
 
 /**
  * Write each component's picture, credit, subtitle and article on the site's
- * parts, each found by its record in the site under the component's reference
- * (case folded). Answers what it changed or held, in the run's contents
- * record's vocabulary, for the run to report with the lines it wrote.
+ * parts, each found by its line's record in the site (`lineOfRecordSql`).
+ * Answers what it changed or held, in the run's contents record's vocabulary,
+ * for the run to report with the lines it wrote.
  */
 export async function writeComponentContents(
   experienceId: number,
@@ -216,8 +219,8 @@ export async function writeComponentContents(
     }
     const compared = await client.query<ContentRow>(
       `WITH incoming AS (
-         SELECT * FROM unnest($2::text[], $3::text[], $4::text[], $5::text[], $7::text[])
-                    AS i(ref, image_url, credit, subtitle, article)
+         SELECT * FROM unnest($2::text[], $3::text[], $4::text[], $5::text[], $7::text[], $8::int[])
+                    AS i(ref, image_url, credit, subtitle, article, ordinal)
        ),
        -- The credit a place already holds for each offered file. A credit is
        -- the file's, not the place's, and the run asks Commons only about files
@@ -250,7 +253,7 @@ export async function writeComponentContents(
               END AS new_credit,
               i.subtitle AS new_subtitle, i.article AS new_article
          FROM ${MEMBERSHIPS} rec
-         JOIN incoming i ON lower(rec.external_id) = lower(i.ref)
+         JOIN incoming i ON ${lineOfRecordSql('rec', 'i')}
          JOIN experiences part ON part.id = rec.experience_id
          LEFT JOIN LATERAL ${kindReadingOfItemSql('rec', 'kind')} ON true
         WHERE rec.whole_id = $1 AND rec.source_id = ${COMPONENT_SOURCE_ID} AND ${partRecordSql('rec')}
@@ -273,6 +276,7 @@ export async function writeComponentContents(
         offered.map(one => one.subtitle),
         run.sourceId,
         offered.map(one => one.articleUrl),
+        offered.map(one => one.ordinal ?? null),
       ],
     );
     const decided = compared.rows.map(row => {

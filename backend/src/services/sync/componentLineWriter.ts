@@ -61,7 +61,7 @@ import { inscribedAreaSql } from '../../db/inscription.js';
 import { reopenDropped } from '../../db/listingWriter.js';
 import {
   COMPONENT_SOURCE_ID, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID, contentArrivesHeldSql, kindRecordSql,
-  membershipVisibleSql, placeJoinsByItemSql, placeOfferedSql, siteMembershipSql,
+  membershipVisibleSql, partRecordSql, placeJoinsByItemSql, placeOfferedSql, siteMembershipSql,
 } from '../../db/membership.js';
 import { followTheirRecords, partsBehindSql } from '../../db/partFieldsWriter.js';
 import { shortMovePassesSql } from '../../db/shortMove.js';
@@ -144,9 +144,11 @@ const NOTHING: LinesWritten = {
  * of spaces), a line the list repeats with its reference and coordinate read
  * once, numbered in the list's order, and how roughly each places its
  * component (`approximateReasons`, #1853: on a whole minute of arc, or a
- * coordinate the list gives two components).
+ * coordinate the list gives two components). The number is the line's record's
+ * too (`listing_ordinal`) once the lines are written, which no gate holds, so
+ * it tells two lines under one reference apart (`lineOfRecordSql`).
  */
-function readLines(offered: readonly ComponentLine[]): Line[] {
+export function readLines(offered: readonly ComponentLine[]): Line[] {
   const seen = new Set<string>();
   const lines: ComponentLine[] = [];
   for (const line of offered) {
@@ -636,17 +638,28 @@ async function itemsOffered(client: PoolClient, lines: readonly Line[]): Promise
   return new Set(rows.map(row => row.item));
 }
 
-/** A component's reference and the Wikidata item it resolved to. */
+/** A component and the Wikidata item it resolved to: `ordinal` set where the list gives its reference to several lines. */
 export interface ComponentItem {
   ref: string;
+  ordinal?: number;
   item: string;
+}
+
+/**
+ * The record `rec` holds the line `line` names, a row with a `ref` and an
+ * `ordinal` (null where the reference is one line's alone): under its
+ * reference, case folded, and at its position in the list where the list
+ * gives the reference to several lines.
+ */
+export function lineOfRecordSql(rec: string, line: string): string {
+  return `lower(${rec}.external_id) = lower(${line}.ref) AND ${rec}.listing_ordinal IS NOT DISTINCT FROM COALESCE(${line}.ordinal, ${rec}.listing_ordinal)`;
 }
 
 /**
  * Write each component's Wikidata item on the site's record of its line
  * (#1269, ADR-0156 decision 2, ADR-0200): a part's record in the site, or the
  * site's record of its own line, under the reference the item states as its
- * World Heritage Site ID, case folded. A reference that resolved to no item is
+ * World Heritage Site ID (`lineOfRecordSql`). A reference that resolved to no item is
  * never passed (`resolvedComponents`): the run does not know the item, and the
  * record keeps the one it holds. A curator's item, which the component-items
  * card's confirmation writes and its take-back clears (#1317), is never
@@ -666,12 +679,12 @@ export async function writeLineItems(siteId: number, items: readonly ComponentIt
     const written = await client.query(
       `UPDATE ${MEMBERSHIPS} rec
           SET wikidata_items = ARRAY[r.item], updated_at = NOW()
-         FROM unnest($2::text[], $3::text[]) AS r(ref, item)
+         FROM unnest($2::text[], $3::text[], $4::int[]) AS r(ref, item, ordinal)
         WHERE rec.source_id = ${COMPONENT_SOURCE_ID} AND rec.whole_id = $1
-          AND lower(rec.external_id) = lower(r.ref)
+          AND ${lineOfRecordSql('rec', 'r')}
           AND NOT ${claimedSql('rec', 'wikidata_items')}
           AND rec.wikidata_items IS DISTINCT FROM ARRAY[r.item]`,
-      [siteId, items.map(one => one.ref), items.map(one => one.item)],
+      [siteId, items.map(one => one.ref), items.map(one => one.item), items.map(one => one.ordinal ?? null)],
     );
     await client.query('COMMIT');
     return written.rowCount ?? 0;
@@ -681,4 +694,23 @@ export async function writeLineItems(siteId: number, items: readonly ComponentIt
   } finally {
     client.release(unusable);
   }
+}
+
+/**
+ * Take the Wikidata item off the part records `recordIds` of the locked site:
+ * the item its World Heritage number gave each, once the number is not
+ * believed (`componentItemRelease.ts`). A curator's item is never taken off.
+ * Answers the records written.
+ */
+export async function clearLineItems(client: PoolClient, site: LockedExperience, recordIds: readonly number[]): Promise<number[]> {
+  if (recordIds.length === 0) return [];
+  const { rows } = await client.query<{ id: number }>(
+    `UPDATE ${MEMBERSHIPS} rec
+        SET wikidata_items = NULL, updated_at = NOW()
+      WHERE rec.id = ANY($2::int[]) AND rec.whole_id = $1 AND ${partRecordSql('rec')}
+        AND NOT ${claimedSql('rec', 'wikidata_items')}
+      RETURNING rec.id`,
+    [site.id, recordIds],
+  );
+  return rows.map(row => row.id);
 }

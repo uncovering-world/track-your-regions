@@ -102,9 +102,12 @@ async function runComponents(gated: boolean) {
   const { id: sourceId, requires_curation: wasGated } = source.rows[0];
   await pool.query('UPDATE experience_sources SET requires_curation = $2 WHERE id = $1', [sourceId, gated]);
   try {
-    const changed = await resolveSiteComponents(
+    const { changed } = await resolveSiteComponents(
       facts, { id_no: 1239, name_en: 'Berlin Modernism Housing Estates' },
-      { locations: [{ externalRef: '1239bis-005' }, { externalRef: '1239bis-006' }] },
+      { locations: [
+        { name: 'Weiße Stadt', externalRef: '1239bis-005', lon: 13.33, lat: 52.56 },
+        { name: 'Großsiedlung Siemensstadt (Ringsiedlung)', externalRef: '1239bis-006', lon: 13.33, lat: 52.56 },
+      ] },
       BERLIN, report, { syncLogId: null, sourceId }, new Map(),
     );
     return { changed, report };
@@ -190,7 +193,8 @@ describe('a component the list numbers under another property number (#3127)', (
       await pool.query('UPDATE experience_sources SET requires_curation = false WHERE id = $1', [sourceId]);
       try {
         await resolveSiteComponents(
-          facts, { id_no: 275, name_en: 'Jesuit Missions of the Guaranis' }, { locations: [{ externalRef: '291-004' }] },
+          facts, { id_no: 275, name_en: 'Jesuit Missions of the Guaranis' },
+          { locations: [{ name: 'Nuestra Señora de Loreto', externalRef: '291-004', lon: -55.53, lat: -27.33 }] },
           GUARANI, newComponentReport(), { syncLogId: null, sourceId }, new Map(),
         );
       } finally {

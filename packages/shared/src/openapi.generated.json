@@ -25799,6 +25799,46 @@
             },
             "description": "Component references more than one Wikidata item carries: resolved to none."
           },
+          "notBelieved": {
+            "description": "Components whose number Wikidata gives to an item the site's own list says is another part (ADR-0298): resolved to none. Absent from a run made before the rule.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "site": {
+                  "type": "string"
+                },
+                "ref": {
+                  "type": "string"
+                },
+                "name": {
+                  "description": "The component as the list names it.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "item": {
+                  "type": "string"
+                },
+                "label": {
+                  "description": "The item's English label.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "site",
+                "ref",
+                "name",
+                "item",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
           "unresolvedSites": {
             "type": "array",
             "items": {
