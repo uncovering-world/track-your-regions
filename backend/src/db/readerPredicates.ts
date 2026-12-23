@@ -24,7 +24,8 @@
  * so the sync writers, which gate what they overwrite on the same questions,
  * import them too; a literal `curation_state <> 'pending'` anywhere but here
  * and in `membership.ts` fails the backend lint, and so do `stands_today` and
- * a read of a standing period outside these three modules.
+ * a read of a standing or a listing period anywhere but in `readDays.ts`, save
+ * for the modules `eslint.config.mjs` names with a reason.
  *
  * A place's standing is its periods (`place_periods`, ADR-0217 decision 5):
  * a run writes the ones its source reports through the gate, and a curator's

@@ -58,7 +58,7 @@ const written = (ruins: SourcedPeriod[]) => inTransaction(async (client) => {
 });
 const standing = async () => (await heldPeriodsOf(pool, PLACE)).stood?.periods ?? [];
 const stoodIn = async (year: number) => (await pool.query<{ fits: boolean }>(
-  'SELECT place_stood_within($1, date_first($2, NULL, NULL, NULL), date_last($2, NULL, NULL, NULL)) AS fits', [PLACE, year],
+  'SELECT trip_misfit($1, NULL, NULL, date_first($2, NULL, NULL, NULL), date_last($2, NULL, NULL, NULL)) IS NULL AS fits', [PLACE, year],
 )).rows[0].fits;
 
 beforeEach(async () => {

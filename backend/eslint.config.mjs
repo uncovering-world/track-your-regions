@@ -84,8 +84,8 @@ const ROUTE_REGISTRY_RULES = [
 /**
  * A reader predicate spelled out rather than composed (#791). Whether a row is
  * one a reader may see is asked by a named fragment — `publishedContentSql`
- * in `src/db/readerPredicates.ts`, `placeOfferedSql` and `membershipVisibleSql`
- * in `src/db/membership.ts`, `placeStandsSql` in `src/db/readDays.ts` — and those files are
+ * and `readableByIdSql` in `src/db/readerPredicates.ts`, `placeOfferedSql` and
+ * `membershipVisibleSql` in `src/db/membership.ts` — and those two files are
  * the only ones that may spell the SQL. A copy elsewhere is the one that
  * misses the next term the question gains. Read in a string's text or a
  * template's literal parts, so a TypeScript comment naming the predicate is
@@ -107,9 +107,9 @@ const ROUTE_REGISTRY_RULES = [
  * to the join that already asks it.
  */
 const READER_PREDICATE = 'A reader predicate is composed, not spelled: use publishedContentSql / '
-  + 'partRecordShownSql (src/db/readerPredicates.ts), placeStandsSql / standsSql (src/db/readDays.ts), the experiences.gone column, or membershipVisibleSql / placeOfferedSql / placeShownSql / membershipCandidateSql (src/db/membership.ts) '
-  + '(#791, #2584).';
-const READER_PREDICATE_TEXT = "/curation_state\\s*<>\\s*'pending'|\\bstands_today\\b|\\bsays\\s*=\\s*'stood'/";
+  + 'partRecordShownSql (src/db/readerPredicates.ts) or membershipVisibleSql / placeOfferedSql / placeShownSql (src/db/membership.ts) '
+  + '(#791).';
+const READER_PREDICATE_TEXT = "/curation_state\\s*<>\\s*'pending'/";
 const RECORD_SHAPE = 'A record\'s shape is composed, not spelled: use shownByPartsSql / hasPinSql (src/db/readerPredicates.ts), '
   + 'never a test of location or pin being NULL or of shape against a word (ADR-0218).';
 const RECORD_SHAPE_TEXT = "/(?<!\\w)(location|pin)\\s+IS\\s+(NOT\\s+)?NULL|(?<!\\w)(?<!\\bSET\\s+)shape\\s*(=|<>|!=|(NOT\\s+)?IN\\s*\\(|IS\\s+(NOT\\s+)?DISTINCT\\s+FROM)\\s*\\(?'/i";
@@ -119,6 +119,43 @@ const READER_PREDICATE_RULES = [
   { selector: `TemplateElement[value.raw=${RECORD_SHAPE_TEXT}]`, message: RECORD_SHAPE },
   { selector: `Literal[value=${RECORD_SHAPE_TEXT}]`, message: RECORD_SHAPE },
 ];
+
+/**
+ * Whether a place stands, and whether its source lists it, asked past the one
+ * question (ADR-0283 decision 2.4, #3352). `src/db/readDays.ts` alone reads the
+ * derived column, a standing period and a listing period for the answer, and
+ * its functions take the days the read is of, so a screen that shows a list
+ * as of a year cannot ask today's column. Two families, since a listing period
+ * is also read for what it says besides: the modules of `LISTING_READERS`,
+ * each with what it reads one for.
+ *
+ * Out of a selector's reach: a table named by a variable
+ * (`heritageFactsSql`), and `source_membership`, the column a run and a
+ * curator's questions read as the source's own answer.
+ */
+const STANDING_READ = 'Whether a place stands is asked of the read\'s days: use placeStandsSql / standsSql (src/db/readDays.ts), '
+  + 'or shownSql / placeShownSql / noLongerSql (src/db/membership.ts), and the experiences.gone column for a place that is gone today '
+  + '(#2584, #3352).';
+const STANDING_READ_TEXT = "/\\bstands_today\\b|\\bsays\\s*=\\s*'stood'/";
+const STANDING_READ_RULES = [
+  { selector: `TemplateElement[value.raw=${STANDING_READ_TEXT}]`, message: STANDING_READ },
+  { selector: `Literal[value=${STANDING_READ_TEXT}]`, message: STANDING_READ },
+];
+const LISTING_READ = 'Whether a source lists a place is asked of the read\'s days: use listedSql (src/db/readDays.ts). A read of '
+  + 'record_listings for anything else is named in LISTING_READERS with its reason (#3352).';
+const LISTING_READ_TEXT = '/\\b(FROM|JOIN)\\s+(public\\.)?record_listings(?!\\w)/i';
+const LISTING_READ_RULES = [
+  { selector: `TemplateElement[value.raw=${LISTING_READ_TEXT}]`, message: LISTING_READ },
+  { selector: `Literal[value=${LISTING_READ_TEXT}]`, message: LISTING_READ },
+];
+const LISTING_READERS = {
+  'src/controllers/experience/noLongerSection.ts': 'the date and the ending a section\'s mark names, of the period the one question picked',
+  'src/db/pastPositions.ts': 'the serial sites with a part listed only after the days, read from the few listings that begin then',
+  'src/db/inscription.ts': 'the year a listed site was inscribed',
+  'src/db/shownReading.ts': 'whether a run listing the record again reopens a listing another entry took in',
+  'src/services/sync/componentListingStarts.ts': 'the start a part\'s record holds, which the run compares with its own',
+  'src/services/goldStandard/compare/catalogue.ts': 'every listing with its dates, compared with the gold standard\'s',
+};
 
 /**
  * A write to `experiences` outside the modules that write it (ADR-0069, #791).
@@ -652,7 +689,7 @@ const OUTSIDE_ANSWER_RULES = [{
  * a family added here reaches every block at once, exemptions included.
  */
 const SOURCE_RULE_FAMILIES = [
-  TRANSACTION_RULES, RESPONSE_SHAPE_RULES, ERROR_TEXT_RULES, READER_PREDICATE_RULES,
+  TRANSACTION_RULES, RESPONSE_SHAPE_RULES, ERROR_TEXT_RULES, READER_PREDICATE_RULES, STANDING_READ_RULES, LISTING_READ_RULES,
   EXPERIENCE_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES, REGION_PERIOD_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
   PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, LINK_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, SUBJECT_WRITE_RULES, MAKER_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES, SERIES_QUESTION_WRITE_RULES, BORDER_ANSWER_WRITE_RULES, BORDER_LEAVES_WRITE_RULES, RECORD_GEOMETRY_WRITE_RULES,
@@ -825,9 +862,23 @@ export default [
   // The two modules the reader predicates are spelled in (#791): every entry
   // above but that one, since a later block's options replace an earlier one's.
   {
-    files: ['src/db/readDays.ts', 'src/db/readerPredicates.ts', 'src/db/membership.ts'],
+    files: ['src/db/readerPredicates.ts', 'src/db/membership.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(READER_PREDICATE_RULES),
+    },
+  },
+  // The one question about a day (#3352), and the modules that read a listing
+  // for something else, each for the reason LISTING_READERS gives.
+  {
+    files: ['src/db/readDays.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(STANDING_READ_RULES, LISTING_READ_RULES),
+    },
+  },
+  {
+    files: Object.keys(LISTING_READERS),
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(LISTING_READ_RULES),
     },
   },
   // The modules that write `experiences` (ADR-0069): every entry above but
@@ -943,7 +994,7 @@ export default [
   {
     files: ['src/db/listingWriter.ts'],
     rules: {
-      'no-restricted-syntax': restrictedSyntaxWithout(LISTING_WRITE_RULES),
+      'no-restricted-syntax': restrictedSyntaxWithout(LISTING_WRITE_RULES, LISTING_READ_RULES),
     },
   },
   {
