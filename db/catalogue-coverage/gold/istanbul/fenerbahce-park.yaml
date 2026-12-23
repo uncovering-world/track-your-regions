@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fenerbahce-park
+ids: {wikidata: Q6035259}
+statements:
+  name: Fenerbahçe Park
+  alias: [Fenerbahçe Parkı]
+  shape: area
+  location: {value: {lat: 40.96778, lon: 29.0342}, source: "https://www.openstreetmap.org/way/235392135"}
+  outline: {osm: way/235392135}
+  placed_in: Turkey > Istanbul > Kadıköy
+  construction:
+    - {from: "1967", until: "1967", source: "https://tr.wikipedia.org/wiki/Fenerbahçe_Parkı", note: "two fountains"}
+    - {from: "1990", until: "1990", source: "https://tr.wikipedia.org/wiki/Fenerbahçe_Parkı", note: "given the shape it has today by Çelik Gülersoy"}
+  use: {value: public park, source: "https://tr.wikipedia.org/wiki/Fenerbahçe_Parkı"}
+  access: {value: open, source: "https://istanbul-tourist-information.com/fenerbahce-park/", note: "at any time of the year; a bath of the Ottoman time inside, the Fener Köşkü Hamamı, was under restoration in 2024, by https://tr.wikipedia.org/wiki/Fenerbahçe_Parkı. No page read gives hours"}
+  visible: something
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Fenerbahçe_Parkı"
+  stood: true
+  picture: "Fenerbahçe Parkı (23032026) 02.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://tr.wikipedia.org/wiki/Fenerbahçe_Parkı"
+  - "https://en.wikipedia.org/wiki/Fenerbahçe,_Kadıköy"
+  - "https://tr.wikipedia.org/wiki/Fenerbahçe,_Kadıköy"
+  - "https://istanbul-tourist-information.com/fenerbahce-park/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://www.openstreetmap.org/way/235392135"
+unmodelled: []
+notes: |
+  A park that fills most of the small peninsula called Fenerbahçe Island, between the bays of Kalamış and Fenerbahçe, with picnic lawns, cafés, steps down to the Sea of
+  Marmara and a view of the Princes' Islands. Fener Kalamış Caddesi leads to it past the marina.
+  The lighthouse that gave the place its name, "lighthouse garden", stands at the western tip: of 1562, built
+  again taller in 1849 and anew in 1856. In antiquity this was Hieria, where Justinian had a palace and a church council met in 754;
+  the Ottomans made the palace grounds an imperial garden. The football club took its name from the quarter.

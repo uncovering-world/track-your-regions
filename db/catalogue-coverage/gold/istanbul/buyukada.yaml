@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: buyukada
+ids: {wikidata: Q989883}
+statements:
+  name: Büyükada
+  alias: [Prinkipo, Prinkipos, Πρίγκηπος, Πρίγκιπος]
+  shape: area
+  location: {lat: 40.85778, lon: 29.12}
+  outline: {osm: relation/7590784}
+  placed_in: Turkey > Istanbul > Adalar
+  part_of: {value: princes-islands, role: component, source: "https://en.wikipedia.org/wiki/Princes'_Islands", note: "the largest of the nine"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands", note: "ferries of the city line from Eminönü, Kabataş, Kadıköy and Bostancı, by the article; no private cars, but small electric buses (guide of June 2026). Bicycles for hire by the pier. The private beaches took from 500 to 2,000 TL in the summer of 2026, by https://www.sozcu.com.tr/istanbul-da-plajlar-sezona-hazir-giris-ucreti-2-bin-lira-olan-var-p325456"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Büyükada"
+  picture: "Büyükada.JPG"
+kinds:
+  natural-landmarks: {}
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Büyükada"
+  - "https://tr.wikipedia.org/wiki/Büyükada"
+  - "https://en.wikipedia.org/wiki/Princes'_Islands"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands"
+  - "https://www.sozcu.com.tr/istanbul-da-plajlar-sezona-hazir-giris-ucreti-2-bin-lira-olan-var-p325456"
+  - "https://tr.wikipedia.org/wiki/Adalar"
+unmodelled:
+  - fact: "Leon Trotsky lived on Büyükada from April 1929 until July 1933, in the Yanaros mansion, a ruin today"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The artist Fahrelnissa Zeid was born on Büyükada in 1901"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The footballer Lefter Küçükandonyadis, the writer Reşat Nuri Güntekin and, in 1933-34, the future Pope John XXIII lived on Büyükada"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The Byzantine empresses Irene, Euphrosyne, Theophano, Zoe and Anna Dalassena were exiled to a convent on Büyükada"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Atatürk came every year from the summer of 1928 to the Yacht Club on Büyükada, by the Turkish article on the islands"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The writer Cevat Şakir Kabaağaçlı spent much of his youth on Büyükada, and the writer Krikor Zohrab rented a summer house there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The largest of the Princes' Islands, 5.4 square kilometres, and the one most day trippers choose: streets of wooden mansions behind the
+  pier, pine woods in the south, small beaches, and a road of 15 km round it. On the southern hill, Yücetepe, 202 or 203 m, stands
+  the monastery of Saint George, which has a file of its own; on the northern one, 164 m, the Greek orphanage of 1898, one of the largest wooden
+  buildings in the world, falls to ruin behind a fence. The Museum of the Islands is on the eastern shore.
+  Justin II built a palace and a convent here in 569, and Byzantine empresses were exiled to it, Irene and Zoe among them. A hoard of 207 gold coins of
+  Philip of Macedon, found in 1930, is the oldest trace. After the ferry began in 1846 wealthy Greeks, Armenians and Jews spent
+  their summers here; most of the Greeks left after 1923, 1955 and 1966.
+  Horse-drawn carriages were the way round the island until 2020. A page that still promises a carriage ride is out of date.

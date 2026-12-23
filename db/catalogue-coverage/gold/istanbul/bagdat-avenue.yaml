@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bagdat-avenue
+ids: {wikidata: Q2873544}
+statements:
+  name: Bağdat Avenue
+  alias: [Bağdat Caddesi, Baghdad Avenue, Cadde]
+  shape: line
+  location: {value: {lat: 40.96215, lon: 29.07701}, source: "https://en.wikipedia.org/wiki/Bağdat_Avenue", note: "in the part with the shops; Wikidata's point is at the Bostancı end"}
+  line: [{osm: way/1239892256}, {osm: way/712255012}, {osm: way/712255011}, {osm: way/712255010}, {osm: way/712255009}, {osm: way/712255013}, {osm: way/182572979}, {osm: way/549560880}, {osm: way/1548865816}, {osm: way/1548865815}, {osm: way/1081579824}, {osm: way/712255014}, {osm: way/1081579823}, {osm: way/712255015}, {osm: way/1548865818}, {osm: way/1548865817}, {osm: way/712255016}, {osm: way/712255017}, {osm: way/712255019}, {osm: way/712255018}, {osm: way/712255020}, {osm: way/680549716}, {osm: way/712255021}, {osm: way/364038396}, {osm: way/680545313}, {osm: way/659774203}, {osm: way/723694109}, {osm: way/680545311}, {osm: way/44178506}, {osm: way/44178494}]
+  length_km: {value: 14, source: "https://en.wikipedia.org/wiki/Bağdat_Avenue", note: "about; the 6 km from Bostancı to Kızıltoprak are what people come for"}
+  placed_in:
+    - {value: Turkey > Istanbul > Kadıköy, source: "https://en.wikipedia.org/wiki/Bağdat_Avenue"}
+    - {value: Turkey > Istanbul > Maltepe, source: "https://en.wikipedia.org/wiki/Bağdat_Avenue", note: "its eastern part"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "a street with one-way traffic, open at any time; most shops open on all seven days, by the article. Marmaray trains stop near it at Feneryolu, Suadiye and Bostancı"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bağdat_Avenue"
+  stood: true
+  picture: "Bağdat Street in a cloud day.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Bağdat_Avenue"
+  - "https://tr.wikipedia.org/wiki/Bağdat_Caddesi"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+unmodelled: []
+notes: |
+  The high street of the Asian side's well-off quarters, parallel to the Sea of Marmara, with old plane trees, wide pavements, fashion shops,
+  restaurants and cafés. It is busiest between Suadiye and Caddebostan. The architecture is modern; a few wooden mansions of the time of
+  Abdülhamid II remain. Wikivoyage finds the traffic too heavy for strolling.
+  It was the road from Constantinople into Anatolia, and is called after the march of Murad IV to Baghdad in 1638. The avenue of
+  today took the name in 1934. Traffic has run one way since 1987, and the pavements were widened in 2005.
+  On 29 October a march for Republic Day has been held on it since 1994, and Fenerbahçe's titles are celebrated here.

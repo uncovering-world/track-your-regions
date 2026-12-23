@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kilyos
+ids: {wikidata: Q389921}
+statements:
+  name: Kilyos
+  alias: [Kumköy]
+  shape: area
+  location: {lat: 41.24861, lon: 29.03639}
+  placed_in: {value: Turkey > Istanbul > Sarıyer, source: "https://en.wikipedia.org/wiki/Kilyos"}
+  access: {value: open, source: "https://www.sozcu.com.tr/istanbul-da-plajlar-sezona-hazir-giris-ucreti-2-bin-lira-olan-var-p325456", note: "the private beaches took 600 TL on weekdays and 750 at weekends in the summer of 2026. The castle stands in a military zone and is shut to the public, by the article. The strong currents, in places a dangerous undertow, make swimming risky, by https://en.wikipedia.org/wiki/Sarıyer"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kilyos"
+  picture: "TuerkeiKilyosSchwarzeMeer.jpg"
+kinds:
+  beaches-and-swimming: {}
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kilyos"
+  - "https://tr.wikipedia.org/wiki/Kilyos"
+  - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"
+  - "https://www.sozcu.com.tr/istanbul-da-plajlar-sezona-hazir-giris-ucreti-2-bin-lira-olan-var-p325456"
+  - "https://en.wikipedia.org/wiki/Sarıyer"
+unmodelled: []
+notes: |
+  A seaside village on the Black Sea on the European side, about 10 km from Sarıyer, close enough to the city for a day on the beach.
+  It became a resort from the 1970s, when bathing in the Bosphorus and the Marmara grew difficult and their beaches shut one after another.
+  Restaurants keep it going out of season too.
+  A Genoese castle of the 14th century, restored under Mahmud II, has a cistern, eight cannon and a plane tree 26 m high within its walls.
+  Kumköy, sand village, is the official name; everyone says Kilyos.

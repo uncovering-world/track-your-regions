@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camlica-hill
+ids: {wikidata: Q2414579}
+statements:
+  name: Çamlıca Hill
+  alias: [Büyük Çamlıca, Büyük Çamlıca Tepesi, Çamlıca Tepesi, Büyük Çamlıca Korusu, Big Çamlıca Hill, Great Çamlıca Hill]
+  shape: area
+  location: {lat: 41.0275, lon: 29.06833}
+  outline: {osm: relation/9948513}
+  placed_in: Turkey > Istanbul > Üsküdar
+  use: {value: public park, source: "https://en.wikipedia.org/wiki/Çamlıca_Hill", note: "run by the city; the Turkish article says that Çelik Gülersoy of the Touring Club restored it for the public and gives no year"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus", note: "free; no page read gives hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Çamlıca_Hill"
+  picture: "Çamlıca Hill public park.jpg"
+kinds:
+  viewpoints: {}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Çamlıca_Hill"
+  - "https://tr.wikipedia.org/wiki/Büyük_Çamlıca_Tepesi"
+  - "https://visit.istanbul/camlica-hill"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+unmodelled: []
+notes: |
+  The hill above Üsküdar from which one sees the Bosphorus, the Sea of Marmara and the old city, at sunset above all. On top is
+  a park with old trees, flower beds, fountains, cafés and a restaurant in Ottoman dress, playgrounds and picnic tables;
+  people come to watch birds of passage too.
+  Its height is 288 m by the English article and Wikivoyage, 262 by the Turkish article and about 268 by the city's guide.
+  The park measures 154,147 square metres.
+  Until 2021 masts for radio and television crowded the summit. They were taken down when the Çamlıca Tower took over
+  their work; the tower, with an observation deck of its own, stands on the lower hill, Küçük Çamlıca. The Çamlıca Mosque of 2019, the
+  largest of Turkey, with room for 63,000 people, is on the northern edge of this hill. Neither has a file.

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nezahat-gokyigit-botanical-garden
+ids: {wikidata: Q17138662}
+statements:
+  name: Nezahat Gökyiğit Botanical Garden
+  alias: [Nezahat Gökyiğit Botanik Bahçesi, NGBB]
+  shape: area
+  location: {lat: 40.99661, lon: 29.11858}
+  placed_in: {value: Turkey > Istanbul > Ataşehir, source: "https://tr.wikipedia.org/wiki/Nezahat_Gökyiğit_Botanik_Bahçesi", note: "by its text and by visit.istanbul; the infobox and one of the garden's two addresses say Ümraniye, and it has a gate in each district"}
+  founded: {from: "1995", source: "https://ngbb.org.tr/en/tarihce-en.html", note: "the agreement with the roads directorate and the start of the memorial park"}
+  construction:
+    - {from: "1995", until: "2002", source: "https://ngbb.org.tr/en/tarihce-en.html", note: "the soil mended and some 50,000 trees and shrubs planted"}
+    - {from: "2005", until: "2016", source: "https://ngbb.org.tr/en/tarihce-en.html", note: "further islands opened: Ertuğrul 2005, the picnic island 2009, Istanbul 2010, the arboretum 2011, oaks 2014, Anatolia 2015, Thrace 2016"}
+  use:
+    - {value: memorial park, from: "2002", until: "2003", source: "https://ngbb.org.tr/en/tarihce-en.html"}
+    - {value: botanical garden, from: "2003", source: "https://ngbb.org.tr/en/tarihce-en.html"}
+  access: {value: open, source: "https://ngbb.org.tr/ziyaretci.html", note: "free; from 09:30 but on Mondays, November to February until 17:00, March, September and October until 18:00, April to August until 19:00, last entry an hour before. In December 2026 the Ümraniye gate and the Arboretum Island were shut for a time, by https://ngbb.org.tr/. No picnics and no pets"}
+  visible: something
+  address: "Atatürk Mahallesi, Rıfat Danışman Sokak Yan Yolu, 34758 Ataşehir"
+  website: "https://ngbb.org.tr/"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Nezahat_Gökyiğit_Botanik_Bahçesi"
+  stood: {from: "2002", source: "https://ngbb.org.tr/en/tarihce-en.html", note: "opened to the public as a memorial park"}
+  picture: "Tema Nezahat Gokyigit Park 05204-a.jpg"
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://tr.wikipedia.org/wiki/Nezahat_Gökyiğit_Botanik_Bahçesi"
+  - "https://ngbb.org.tr/"
+  - "https://ngbb.org.tr/ziyaretci.html"
+  - "https://ngbb.org.tr/en/tarihce-en.html"
+  - "https://ngbb.org.tr/en/index.html"
+  - "https://ngbb.org.tr/duyuru.html"
+  - "https://visit.istanbul/nezahat-gokyigit-botanical-garden"
+unmodelled:
+  - fact: "the Arboretum Island of the Nezahat Gökyiğit Botanical Garden is shut for public works in December 2026, and so is its Ümraniye gate, while the rest of the garden is open"
+    class: part-state
+    missing: "a closure of a part: closure said of the whole would tell a traveller that the garden is shut"
+notes: |
+  A botanical garden on the islands of land inside a great motorway junction of the Asian side. Ali Nihat Gökyiğit had the soil
+  mended and some 50,000 trees and shrubs planted there in memory of his wife. Each part is called an island: a
+  central one, and those of Istanbul, Anatolia, Thrace, oaks, Ertuğrul and the arboretum. It teaches children and gardeners and keeps a herbarium.
+  Its size is 32 hectares by its own page and 50 by the city's guide, which also has it founded by Nezahat herself and
+  open daily 09:00-18:00: the garden's own pages are followed. The other address, of the Ümraniye gate, is Çamlık
+  Mahallesi, Şenol Güneş Bulvarı 9.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sukru-saracoglu-stadium
+ids: {wikidata: Q222865}
+statements:
+  name: Şükrü Saracoğlu Stadium
+  alias: [Chobani Stadyumu, Ülker Stadyumu, Fenerbahçe Şükrü Saracoğlu Spor Kompleksi, Fenerbahçe Stadium, Union Club Field, İttihatspor Sahası]
+  shape: area
+  location: {lat: 40.98778, lon: 29.03694}
+  outline: {osm: way/66321024}
+  placed_in: Turkey > Istanbul > Kadıköy
+  construction:
+    - {from: "1908", until: "1908-09-17", source: "https://en.wikipedia.org/wiki/Şükrü_Saracoğlu_Stadium", note: "the field of the Union Club, levelled, sown with English grass and given small stands, by the Turkish article"}
+    - {from: "1929", until: "1932-05", source: "https://tr.wikipedia.org/wiki/Fenerbahçe_Şükrü_Saracoğlu_Stadyumu", note: "two new stands"}
+    - {from: "1949", until: "1949", source: "https://tr.wikipedia.org/wiki/Fenerbahçe_Şükrü_Saracoğlu_Stadyumu", note: "the stands enlarged to 25,000 places"}
+    - {from: "1965", until: "1982-09-19", source: "https://en.wikipedia.org/wiki/Şükrü_Saracoğlu_Stadium", note: "a new stadium in place of the old one"}
+    - {from: "1999-09", until: "2006", source: "https://tr.wikipedia.org/wiki/Fenerbahçe_Şükrü_Saracoğlu_Stadyumu", note: "the four stands pulled down and built again one after another, while matches went on"}
+  maker: {value: Aksu Mimarlık, role: architect, source: "https://en.wikipedia.org/wiki/Şükrü_Saracoğlu_Stadium", note: "AZAKSU Architects by the article, A&Z Aksu Mimarlık, as the contractor, by the Turkish one: of the stadium of today"}
+  use:
+    - {value: stadium, from: "1908-09-17", until: "1964", source: "https://en.wikipedia.org/wiki/Şükrü_Saracoğlu_Stadium", note: "Fenerbahçe's home; the club leased it in 1929 and bought it in 1932 or 1933"}
+    - {value: stadium, from: "1982-09-19", source: "https://en.wikipedia.org/wiki/Şükrü_Saracoğlu_Stadium"}
+    - {value: museum, source: "https://tr.wikipedia.org/wiki/Fenerbahçe_Şükrü_Saracoğlu_Stadyumu", note: "of the club, under the Maraton stand"}
+  closure: {from: "1964", until: "1965", source: "https://en.wikipedia.org/wiki/Şükrü_Saracoğlu_Stadium", note: "then pulled down"}
+  access: {value: restricted, source: "https://www.dunya.com/spor/fenerbahcede-stadyum-projesi-tamamlandi-kapasite-64-bin-olacak-haberi-839371", note: "with a ticket for a match. A year of works is to raise it to 64,000 seats, with matches going on in it but for a few when the roof is lifted (page of September 2026); no page read says that the works had begun by December. The club's museum under the Maraton stand and the tours, held since 6 March 2018, are told by https://tr.wikipedia.org/wiki/Fenerbahçe_Şükrü_Saracoğlu_Stadyumu; the club's own site refuses programs, so the hours are not known here"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Şükrü_Saracoğlu_Stadium"
+  stood:
+    - {from: "1908-09-17", until: "1965", reason: demolished, source: "https://en.wikipedia.org/wiki/Şükrü_Saracoğlu_Stadium"}
+    - {from: "1982-09-19", source: "https://en.wikipedia.org/wiki/Şükrü_Saracoğlu_Stadium", note: "its stands are of 2000-2006"}
+  picture: "Sukrusaracoglu.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Şükrü_Saracoğlu_Stadium"
+  - "https://tr.wikipedia.org/wiki/Fenerbahçe_Şükrü_Saracoğlu_Stadyumu"
+  - "https://www.dunya.com/spor/fenerbahcede-stadyum-projesi-tamamlandi-kapasite-64-bin-olacak-haberi-839371"
+  - "https://www.sozcu.com.tr/fenerbahce-ye-stat-mujdesi-hazirlanan-proje-tamamlandi-p356750"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+unmodelled: []
+notes: |
+  The football ground of Fenerbahçe, at the start of Bağdat Avenue, on what was the Priest's Meadow, where the English and
+  Greek young men of Moda played football. Istanbul's league played its first matches here. It was the first football
+  stadium owned by a Turkish club.
+  It is named after Şükrü Saracoğlu, president of the club and later prime minister, since 22 July 1998, and has carried a
+  sponsor's name in front: Ülker from 2015, Chobani since 30 July 2025. It has 47,911 seats by the club and 47,430 by the
+  football federation. The last UEFA Cup final was played here on 20 May 2009.
+  Statues of players stand before it, Lefter Küçükandonyadis among them.
+  By the Turkish article the works were to start in November 2026 and end a year later.

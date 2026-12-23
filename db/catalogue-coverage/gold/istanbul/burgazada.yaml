@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: burgazada
+ids: {wikidata: Q1014806}
+statements:
+  name: Burgazada
+  alias: [Burgaz Adası, Burgaz, Antigoni, Αντιγόνη]
+  shape: area
+  location: {lat: 40.87944, lon: 29.06167}
+  outline: {osm: way/4515736}
+  placed_in: Turkey > Istanbul > Adalar
+  part_of: {value: princes-islands, role: component, source: "https://en.wikipedia.org/wiki/Princes'_Islands", note: "the third largest"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands", note: "ferries of the city line from Eminönü, Kabataş, Kadıköy and Bostancı, by the article; no private cars, but small electric buses (guide of June 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Burgazada"
+  picture: "Adalar 5517.jpg"
+kinds:
+  natural-landmarks: {}
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Burgazada"
+  - "https://tr.wikipedia.org/wiki/Burgazada"
+  - "https://en.wikipedia.org/wiki/Princes'_Islands"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands"
+unmodelled:
+  - fact: "The short-story writer Sait Faik Abasıyanık lived part of his life on Burgazada, where many of his stories are set, and his house is a museum"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The patriarch Methodios was held prisoner on Burgazada for seven years, it is said, by the enemies of icons"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The novelist Halide Edib Adıvar, the surgeon Marko Paşa and the film director Halit Refiğ are named among the residents of Burgazada"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A round, hilly island, the third of the Princes' Islands, with one summit, Bayraktepe, 170 m by the English article and 176 by the
+  Turkish one. People come for its wooden houses, the row of fish restaurants left of the pier, and the sunset from the cape of
+  Kalpazankaya, the counterfeiter's rock.
+  The house of the writer Sait Faik was open Wednesday to Sunday 10:30-16:00 in 2026. The Greek church of Saint John the Baptist, of 1899,
+  opens for mass on Sunday mornings; the monastery church of Saint George, of 1897, was closed in 2026.
+  The Greek name is that of Antigonus, a general of Alexander, whose son Demetrius built a fort here by the English article; the Turkish one comes from the Greek for tower.
+  A fire on 6 October 2003 burnt much of the pine wood, which was planted again.

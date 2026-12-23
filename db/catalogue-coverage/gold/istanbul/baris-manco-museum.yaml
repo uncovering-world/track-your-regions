@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baris-manco-museum
+ids: {wikidata: Q132681948}
+statements:
+  name: Barış Manço Museum
+  alias: [Barış Manço Evi, Barış Manço House Museum, Whittall Mansion, Whittall Köşkü, Tower House]
+  shape: point
+  location: {value: {lat: 40.98174, lon: 29.02493}, source: "https://www.openstreetmap.org/way/235271667"}
+  outline: {osm: way/235271667}
+  placed_in: Turkey > Istanbul > Kadıköy
+  within: {value: moda, source: "https://en.wikipedia.org/wiki/Whittall_Mansion,_Moda"}
+  construction: {from: "1895", until: "1900", source: "https://en.wikipedia.org/wiki/Whittall_Mansion,_Moda", note: "for the British merchant James William Whittall"}
+  maker:
+    - {value: Pape, role: architect, source: "https://en.wikipedia.org/wiki/Whittall_Mansion,_Moda", note: "an Ottoman Greek; the article gives no other name of his"}
+    - {value: Ayhan Doğan, role: designer, source: "https://barismanco.kadikoy.bel.tr/ev-hakkinda", note: "of the showcases of the museum, not of the house"}
+  use:
+    - {value: residence, from: "1900", until: "1999", source: "https://en.wikipedia.org/wiki/Whittall_Mansion,_Moda", note: "of the Whittalls, then of several owners, and of Barış Manço from 1984"}
+    - {value: museum, from: "2010-06-09", source: "https://barismanco.kadikoy.bel.tr/ev-hakkinda", note: "of his life, set up by Kadıköy's municipality with his family"}
+  access: {value: open, source: "https://barismanco.kadikoy.bel.tr/iletisim", note: "Tuesday to Sunday 09:00-16:00, last tickets 15:30; shut on Mondays and on public and religious holidays. Tickets are sold only online, on Mobilet; 82 TL, students 49 TL on the house's page, which has no date, and 100 TL by https://en.wikivoyage.org/wiki/Istanbul/Kadıköy in March 2026"}
+  visible: something
+  address: "Caferağa Mahallesi, Yusuf Kamil Paşa Sok. No:5"
+  website: "https://barismanco.kadikoy.bel.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Whittall_Mansion,_Moda"
+  stood: {from: "1900", source: "https://en.wikipedia.org/wiki/Whittall_Mansion,_Moda"}
+  picture: "Barış Manço’nun Evi.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Whittall_Mansion,_Moda"
+  - "https://barismanco.kadikoy.bel.tr/ev-hakkinda"
+  - "https://barismanco.kadikoy.bel.tr/iletisim"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://www.openstreetmap.org/way/235271667"
+unmodelled:
+  - fact: "The rock musician Barış Manço lived in the house of the Barış Manço Museum from 1984 until he died in 1999, and made his works there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The soldier and statesman Mahmud Muhtar Pasha took shelter in the Whittall Mansion, now the Barış Manço Museum, in April 1909"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The house of Barış Manço (1943-1999), whose address, Moda 81300, all Turkey knew by heart, by the museum. The showcases
+  in the shape of instruments and the notes of his songs on the walls are by Ayhan Doğan, and the writer Sunay Akın
+  advised; the same two made the Istanbul Toy Museum.
+  It has two storeys and an attic, and was called the Tower House. Whittall had bought the slope between Moda's avenue and
+  the sea in 1870 and built houses on it for his children.
+  The coordinates of the English article fall 300 m to the west; Wikidata's and Wikivoyage's are on the street.

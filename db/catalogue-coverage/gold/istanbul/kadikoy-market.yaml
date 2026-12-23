@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kadikoy-market
+statements:
+  name: Kadıköy Market
+  alias: [Kadıköy Çarşısı, Kadıköy Balık Pazarı]
+  shape: area
+  location: {value: {lat: 40.9905, lon: 29.0252}, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"}
+  placed_in: Turkey > Istanbul > Kadıköy
+  within: {value: kadikoy, source: "https://tr.wikipedia.org/wiki/Kadıköy"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "daily 09:00-20:30 (guide of March 2026); the lanes themselves are streets"}
+  visible: something
+  address: "Güneşlibahçe Sokak"
+  stood: true
+  picture: "Osmanaga, Istanbul (LRM 20191210 184543-RR).jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://en.wikipedia.org/wiki/Kadıköy"
+  - "https://tr.wikipedia.org/wiki/Kadıköy"
+unmodelled: []
+notes: |
+  The food market in the lanes up from the ferry quay, round Güneşlibahçe Sokak: fish first of all, then other fresh food, herbs and olive-oil soap, and
+  in the upper streets second-hand bookshops. It begins beside the Osman Ağa Mosque and is mostly closed to cars. The English article calls it the biggest food market of
+  Turkey, which no other page confirms.
+  Many people come to eat: Çiya Sofrası, which many foreign visitors seek out, is in the same street. The Armenian church Surp Takavor stands by the fish
+  stalls and is seldom open.
+  This is not the Tuesday Market, Salı Pazarı, which is held every day in Hasanpaşa, further inland.

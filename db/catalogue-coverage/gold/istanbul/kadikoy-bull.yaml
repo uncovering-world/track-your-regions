@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kadikoy-bull
+ids: {wikidata: Q97709411}
+statements:
+  name: Kadıköy Bull Statue
+  alias: [Boğa Heykeli, Kadıköy Boğa Heykeli, Bull Statue]
+  shape: point
+  location: {value: {lat: 40.99049, lon: 29.02921}, source: "https://www.openstreetmap.org/node/2892392880"}
+  placed_in: Turkey > Istanbul > Kadıköy
+  within: {value: kadikoy, source: "https://en.wikipedia.org/wiki/Kadıköy", note: "at the crossing Altıyol, at the top of the shopping streets"}
+  construction: {from: "1864", until: "1864", source: "https://tr.wikipedia.org/wiki/Kadıköy_Boğa_Heykeli", note: "cast in bronze at the Thiebaut foundry; the English article has it made in Paris"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "on a street corner, a popular place to meet"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kadıköy_bull_statue"
+  stood: {from: "1987", source: "https://tr.wikipedia.org/wiki/Kadıköy_Boğa_Heykeli", note: "at Altıyol; the Turkish article on Kadıköy has the move in the 1990s"}
+  picture: "Istanbul, Turkey (November 2023) - 246.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/Kadıköy_bull_statue"
+  - "https://tr.wikipedia.org/wiki/Kadıköy_Boğa_Heykeli"
+  - "https://en.wikipedia.org/wiki/Kadıköy"
+  - "https://tr.wikipedia.org/wiki/Kadıköy"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://www.openstreetmap.org/node/2892392880"
+unmodelled:
+  - fact: "The Kadıköy Bull Statue is given to Isidore Bonheur by Wikivoyage, to Rouillard by the English article, and to both by the Turkish one"
+    class: attributed-maker
+    missing: "a maker told as one of several, apart from one known for certain"
+notes: |
+  A bronze bull with its head down, the mark of Kadıköy and the place where people meet, at the crossing of six streets.
+  How it came to Istanbul is not known for sure. By one story Sultan Abdülaziz ordered it with some two dozen animals after
+  he had seen it in Paris, and set it in the garden of Beylerbeyi Palace; by the other, held to be weaker, the
+  Germans took it from France as booty and gave it to Enver Pasha.
+  It wandered: from Yıldız to a farm of Enver Pasha's in the 1910s, to Kadıköy's government house in the 1940s, to the sports hall
+  in 1949, back to Kadıköy after 1969, and to Altıyol in 1987. The state's palaces asked for it in 2013. The city mended it
+  in 2022. A bull like it stands at Beylerbeyi, a copy in Eskişehir, and more of the same cast in England, Belgium,
+  Spain and the United States.

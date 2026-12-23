@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fethi-pasa-korusu
+ids: {wikidata: Q5182750}
+statements:
+  name: Fethi Paşa Korusu
+  alias: [Fethipaşa Korusu, Fethi Pasha Grove]
+  shape: area
+  location: {lat: 41.0315, lon: 29.0255}
+  outline: {osm: relation/8310515}
+  placed_in: Turkey > Istanbul > Üsküdar
+  within: {value: kuzguncuk, source: "https://www.openstreetmap.org/relation/9463313", note: "by its point, inside OpenStreetMap's outline"}
+  construction: {from: "1985", until: "1987", source: "https://kultur.istanbul/arsiv/www.kultur.istanbul/tr/cemil-mericin-hatirasi-fethipasa-korusunda-14-yil-kaldigi-bu-evde-yasiyor-haber-845.html", note: "paths, lights, viewing places and a café laid out by the city, after the grove had run wild since 1960"}
+  use:
+    - {value: private estate, until: "1958", source: "https://kultur.istanbul/arsiv/www.kultur.istanbul/tr/cemil-mericin-hatirasi-fethipasa-korusunda-14-yil-kaldigi-bu-evde-yasiyor-haber-845.html", note: "of Fethi Ahmet Pasha and then his heirs; https://visit.istanbul/fethi-pasha-grove has him buy it in 1858, the year he died. One heir's part went to the city in 1958 and most of the rest later; https://en.wikipedia.org/wiki/Üsküdar still calls the land private, let to the state on condition that it stays a park"}
+    - {value: public park, from: "1987", source: "https://kultur.istanbul/arsiv/www.kultur.istanbul/tr/cemil-mericin-hatirasi-fethipasa-korusunda-14-yil-kaldigi-bu-evde-yasiyor-haber-845.html", note: "the year the city's works ended"}
+  access: {value: open, source: "https://visit.istanbul/fethi-pasha-grove", note: "decks with a view, playgrounds, paths, picnic grounds and a café of the city (page of 2026); no page read gives hours or a price"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fethi_Paşa_Korusu"
+  stood: {from: "1987", source: "https://kultur.istanbul/arsiv/www.kultur.istanbul/tr/cemil-mericin-hatirasi-fethipasa-korusunda-14-yil-kaldigi-bu-evde-yasiyor-haber-845.html", note: "as a park laid out for the public"}
+  picture: "Fethipasakorusu1.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Fethi_Paşa_Korusu"
+  - "https://tr.wikipedia.org/wiki/Fethipaşa_Korusu"
+  - "https://en.wikipedia.org/wiki/Üsküdar"
+  - "https://visit.istanbul/fethi-pasha-grove"
+  - "https://www.openstreetmap.org/relation/9463313"
+  - "https://kultur.istanbul/arsiv/www.kultur.istanbul/tr/cemil-mericin-hatirasi-fethipasa-korusunda-14-yil-kaldigi-bu-evde-yasiyor-haber-845.html"
+  - "https://en.wikipedia.org/wiki/Ahmed_Fethi_Pasha"
+unmodelled:
+  - fact: "The writer Cemil Meriç lived from 1946 to 1960 in a house in Fethi Paşa Korusu, a café and restaurant of the city today"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A wooded hillside that comes down to the Bosphorus at Paşalimanı, between Kuzguncuk and Sultantepe. One looks from it
+  at the first Bosphorus bridge and the European shore, and birdwatchers come too.
+  It bears the name of Fethi Ahmet Pasha, governor, ambassador and minister, who had a house in the area.
+  Its size is 134,150 square metres by the Turkish article and about 16 hectares by the city's guide.

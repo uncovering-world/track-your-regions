@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hasbahce-park
+statements:
+  name: Hasbahçe Park
+  alias: [Hasbahçe, Hasbahçe Parkı]
+  shape: area
+  location: {value: {lat: 41.07479, lon: 28.96647}, source: "https://en.wikivoyage.org/wiki/Istanbul/New_City"}
+  outline: {osm: way/559113185}
+  placed_in: Turkey > Istanbul > Kağıthane
+  access: {value: open, source: judgement, note: "a public park; the only page read that names it tells nothing of hours or a price"}
+  visible: something
+  stood: true
+  picture: {rule: "the lawns and paths of the park", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikivoyage.org/wiki/Istanbul/New_City"
+  - "https://tr.wikipedia.org/wiki/Kâğıthane"
+unmodelled: []
+notes: |
+  A park in Kağıthane on the European side, north of the Golden Horn. The guide that lists it gives its name and its point and no more.
+  The Turkish article on Kağıthane names a Hasbahçe sports ground in the quarter Merkez, with pitches for football, basketball,
+  volleyball, wrestling and jereed; it does not say that it is in the park.

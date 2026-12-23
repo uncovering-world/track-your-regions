@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: heybeliada
+ids: {wikidata: Q253317}
+statements:
+  name: Heybeliada
+  alias: [Halki, Chalki, Χάλκη, Heybeli Ada, Demonesos]
+  shape: area
+  location: {lat: 40.875, lon: 29.08944}
+  outline: {osm: way/23004626}
+  placed_in: Turkey > Istanbul > Adalar
+  part_of: {value: princes-islands, role: component, source: "https://en.wikipedia.org/wiki/Princes'_Islands", note: "the second largest"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands", note: "ferries of the city line from Eminönü, Kabataş, Kadıköy and Bostancı, by the article; no private cars, but small electric buses (guide of June 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Heybeliada"
+  picture: "Heybeliada from Büyükada.jpg"
+kinds:
+  natural-landmarks: {}
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Heybeliada"
+  - "https://tr.wikipedia.org/wiki/Heybeliada"
+  - "https://en.wikipedia.org/wiki/Princes'_Islands"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands"
+unmodelled:
+  - fact: "İsmet İnönü, second president of Turkey, had a house on Heybeliada from 1924, a museum today"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Edward Barton, ambassador of Elizabeth I, spent his last days on Heybeliada in 1598, in flight from the plague, and was buried there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The novelist Hüseyin Rahmi Gürpınar and the writer Ahmet Rasim lived on Heybeliada"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The poet Nâzım Hikmet studied at the Naval Cadet School on Heybeliada from 1913 to 1918"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The second of the Princes' Islands, quieter than Büyükada: pine woods over four hills, 19th-century mansions, a town by the pier.
+  Seen from afar it looks like a saddlebag laid on the ground, and that is what its name says. The Greek name comes from the
+  copper once dug here.
+  On the Hill of Hope stands the Halki Seminary, which has a file of its own. The Naval High School by the pier was closed on 31 July 2016;
+  within its grounds, not open to the public, is the last church the Byzantines built before 1453. The sanatorium of 1924 is derelict and fenced off. The house of İnönü was
+  open Tuesday to Sunday in June 2026, for 320 TL; that of the novelist Gürpınar has been shut since 2013. The park of
+  Değirmenburnu, on the north headland, takes a fee.
+  Some 4,400 people live here in winter and about 30,000 in summer. Horse-drawn carriages were withdrawn in 2020.

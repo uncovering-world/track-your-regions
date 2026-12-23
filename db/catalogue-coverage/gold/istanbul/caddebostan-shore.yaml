@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: caddebostan-shore
+statements:
+  name: Caddebostan Shore
+  alias: [Caddebostan Sahili, Caddebostan Coast, Caddebostan Plajı, Caddebostan Beaches]
+  shape: area
+  location: {value: {lat: 40.96417, lon: 29.05816}, source: "https://www.openstreetmap.org/way/239932367"}
+  placed_in: Turkey > Istanbul > Kadıköy
+  construction:
+    - {from: "1926", until: "1926", source: "https://en.wikipedia.org/wiki/Caddebostan", note: "the first beach, with sand brought from Marmara Ereğlisi"}
+    - {from: "1928", until: "1928", source: "https://en.wikipedia.org/wiki/Caddebostan", note: "the second beach, with a restaurant"}
+    - {from: "1985", until: "1985", source: "https://en.wikipedia.org/wiki/Caddebostan", note: "the shore filled in and laid out as a public promenade"}
+  use:
+    - {value: beach, from: "1926", source: "https://en.wikipedia.org/wiki/Caddebostan", note: "the first, with sand brought from Marmara Ereğlisi; a second opened in 1928. No page read says whether they stayed open through the filling of the shore"}
+    - {value: promenade, from: "1985", source: "https://en.wikipedia.org/wiki/Caddebostan"}
+  access: {value: open, source: "https://www.sozcu.com.tr/istanbul-da-plajlar-sezona-hazir-giris-ucreti-2-bin-lira-olan-var-p325456", note: "the promenade at any time; besides free public beaches there are private ones, 500 TL on weekdays and 700 at weekends in the summer of 2026, sunshade and lounger included. All the city's beaches were to be open by 15 June"}
+  visible: something
+  stood: {from: "1926", source: "https://en.wikipedia.org/wiki/Caddebostan", note: "the shore as it is today is of 1985"}
+  picture: "Caddebostan Plajı Yürüyüş Yolu 11-2026.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Caddebostan"
+  - "https://tr.wikipedia.org/wiki/Caddebostan"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://www.sozcu.com.tr/istanbul-da-plajlar-sezona-hazir-giris-ucreti-2-bin-lira-olan-var-p325456"
+  - "https://www.gzt.com/ekonomi/2026-istanbul-plaj-ve-beach-giris-ucretleri-giris-ucretleri-2-bin-liraya-kadar-cikti-ekonomi-haberleri-4229616"
+  - "https://www.openstreetmap.org/way/239932367"
+unmodelled: []
+notes: |
+  A seaside promenade below Bağdat Avenue, with playgrounds, sports grounds, a cycle lane and three small sandy beaches on the Sea of Marmara.
+  People walk, run and cycle here, and a windsurfing centre is based on it.
+  It had two sea baths, one for men and one for women, and then the first beaches. The mansion of Ragıp Pasha, built by August
+  Jasmund in 1906, lost its own sea front to the filling and stands derelict, like his daughter's next door.
+  A new pier announced in 2022 was still a plan in 2023.
+  The survey names no item, and Wikidata's Q6058785 is the quarter Caddebostan.

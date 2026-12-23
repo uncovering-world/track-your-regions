@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ataturk-arboretum
+ids: {wikidata: Q24192239}
+statements:
+  name: Atatürk Arboretum
+  alias: [Atatürk Arboretumu]
+  shape: area
+  location: {lat: 41.17639, lon: 28.985}
+  outline: {osm: way/516901046}
+  placed_in: Turkey > Istanbul > Sarıyer
+  within: {value: belgrad-forest, source: "https://tr.wikipedia.org/wiki/Atatürk_Arboretumu", note: "laid out in the natural growth of the forest"}
+  founded: {from: "1949", source: "https://en.wikipedia.org/wiki/Atatürk_Arboretum", note: "proposed by Hayrettin Kayacık, a professor of forestry; work began on 38 hectares"}
+  construction: {from: "1949", until: "1982", source: "https://tr.wikipedia.org/wiki/Atatürk_Arboretumu", note: "drawn up in 1959-1961; the planting went on slowly for want of money"}
+  maker: {value: Camille Guinet, role: designer, source: "https://en.wikipedia.org/wiki/Atatürk_Arboretum", note: "planned the network of roads"}
+  use: {value: arboretum, from: "1982-07-12", source: "https://en.wikipedia.org/wiki/Atatürk_Arboretum"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus", note: "with a ticket, 30 TL and 60 at weekends in October 2024, paid by card; Tuesday to Sunday 09:00-17:00, closed on Mondays, as https://www.flypgs.com/blog/sariyerde-bir-cennet-ataturk-arboretumu/ of 2024 says too. The city's page says that it is closed at weekends, which no other page confirms. No food may be brought in. Its own site did not answer in December 2026: look at the hours again before going"}
+  visible: something
+  website: "https://ataturkarboretumu.ogm.gov.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Atatürk_Arboretum"
+  stood: {from: "1982-07-12", source: "https://en.wikipedia.org/wiki/Atatürk_Arboretum"}
+  picture: "AtatürkArboretum (2).jpg"
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Atatürk_Arboretum"
+  - "https://tr.wikipedia.org/wiki/Atatürk_Arboretumu"
+  - "https://visit.istanbul/ataturk-arboretum"
+  - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"
+  - "https://www.flypgs.com/blog/sariyerde-bir-cennet-ataturk-arboretumu/"
+  - "https://www.sozcu.com.tr/istanbulun-gizli-bahcesi-ataturk-arboretumu-wp2320928"
+unmodelled: []
+notes: |
+  A living collection of more than 2,000 kinds of trees and shrubs in the oak woods by Bahçeköy, kept for foresters and
+  students and loved by walkers and photographers. It is a museum in the open and not a picnic ground.
+  The Forestry Directorate owns it, and the forestry faculty of Istanbul University advises it. The dam of Kirazlıbent, of 1818, and
+  a tree nursery of 1916 lie inside.
+  It took Atatürk's name for the hundredth year of his birth: in 1982 by both articles, in 1981 by a newspaper.
+  Its size is 296 hectares by the English article and the other pages. From the last metro stop, Hacıosman, a bus goes on to Bahçeköy.
