@@ -311,6 +311,49 @@ export const gapClassesFileSchema = z.array(z.discriminatedUnion('verdict', [
 ]));
 export type GapClass = z.infer<typeof gapClassesFileSchema>[number];
 
+/** What a difference of the comparison is on: a field of the table, a subject's kinds, or whether it was found at all. */
+const DIFFERENCES = ['missing', 'other shape', 'differ', 'review', 'only in the catalogue', 'only in the gold'] as const;
+export type DifferenceOutcome = typeof DIFFERENCES[number];
+
+/** The differences a cause takes: every part a selector names must hold. */
+const selectorSchema = z.strictObject({
+  field: z.string().regex(/^[a-z][a-z_]*$/),
+  outcome: z.array(z.enum(DIFFERENCES)).min(1),
+  /** one of the subject's kinds, or for a kind's own field the kind it is stated under */
+  kinds: z.array(z.string().regex(SLUG)).min(1).optional(),
+  /** a subject the product has a kind for (true), or one of proposed kinds only (false) */
+  live: z.boolean().optional(),
+  sort: z.enum(['place', 'work']).optional(),
+  /** words the gold's or the catalogue's side of the difference holds */
+  gold: z.string().min(1).optional(),
+  catalogue: z.string().min(1).optional(),
+  /** these subjects alone, by key: 'rome/pantheon' */
+  subjects: z.array(z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/)).min(1).optional(),
+});
+export type Selector = z.infer<typeof selectorSchema>;
+
+const causeBase = { cause: z.string().regex(SLUG), finding: z.string().min(1), match: z.array(selectorSchema).min(1) };
+
+/**
+ * The causes of the comparison's differences over all the cities (#3473), each with what became of it: open issues own
+ * it, the ranking of the missing kinds of place does, or nothing is done, with the reason.
+ */
+export const findingsFileSchema = z.array(z.discriminatedUnion('verdict', [
+  z.strictObject({ ...causeBase, verdict: z.literal('asked'), issues: z.array(z.number().int().positive()).min(1) }),
+  z.strictObject({ ...causeBase, verdict: z.literal('kinds') }),
+  z.strictObject({ ...causeBase, verdict: z.literal('accepted'), reason: z.string().min(1) }),
+]));
+export type Finding = z.infer<typeof findingsFileSchema>[number];
+
+/** The last reading of the causes, written by `gold:review --write`. */
+export const findingsReadSchema = z.strictObject({
+  read: z.iso.date(),
+  cities: z.array(z.string()),
+  causes: z.record(z.string(), z.strictObject({ facts: z.number(), subjects: z.number(), cities: z.record(z.string(), z.number()) })),
+  without_cause: z.number(),
+});
+export type FindingsRead = z.infer<typeof findingsReadSchema>;
+
 /** Whether a statement is written whole, as an object with its qualifiers: a point or a named ground is a value itself. */
 export function isWhole(statement: unknown): statement is Statement {
   return statement !== null && typeof statement === 'object' && !Array.isArray(statement)

@@ -16,6 +16,7 @@ import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { defaultCoverageDir, readCoverageFiles } from '../services/catalogueCoverage/files.js';
 import { goldFileSchema } from '../services/goldStandard/fileSchema.js';
+import { findingsProblems } from '../services/goldStandard/findings.js';
 import { REGISTRY_FILE, goldRegistry, renderRegistry } from '../services/goldStandard/registry.js';
 import { goldKinds, validateGold } from '../services/goldStandard/validate.js';
 
@@ -51,8 +52,10 @@ function main(): void {
     }
     if (held !== text) problems.push(`${name} is not what the field table and the gold file's schema give: run npm --prefix backend run gold:check -- --write`);
   }
-  const { subjects, problems: found } = validateGold(goldDir, registry, coverage);
+  const { subjects, complete, problems: found } = validateGold(goldDir, registry, coverage);
   problems.push(...found);
+  // held here and not by validateGold: the review reads the comparison, which needs a gold without problems
+  problems.push(...findingsProblems(goldDir, complete, new Set(subjects.keys())));
   if (problems.length > 0) {
     for (const problem of problems) console.error(problem);
     console.error(`\n${problems.length} problem(s) in the gold standard`);

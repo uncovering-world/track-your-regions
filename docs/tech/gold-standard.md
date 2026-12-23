@@ -19,6 +19,8 @@ db/catalogue-coverage/gold/
   registry.generated.json   the field table as JSON, for a reader outside the backend
   schema.generated.json     the JSON Schema of a gold file, for an editor
   gap-classes.yaml          the classes of what the model could not hold, each with its definition and its verdict
+  findings.yaml             the causes of what the catalogue gets wrong over all the cities, each with its verdict
+  findings.generated.json   the last reading of those causes: what each counts, city by city
   <city>/                   a city, named by its survey region's slug (regions.jsonl)
     city.yaml               whether the city is complete, the fields it has annotated, and the survey lines
                             it leaves out, each with its reason
@@ -243,6 +245,9 @@ database. `backend/src/services/goldStandard/validate.ts` reports every problem 
 - a relation sourced by Wikidata alone;
 - a gap whose class `gap-classes.yaml` does not define, a class defined twice, and a class no gap is in;
 - a class with no `verdict`, or one `asked` of the model that names no issue;
+- a complete city whose differences were not read with the other cities' (§ The review over all cities), a cause
+  the last reading does not count, one it counts that is no cause any more, one written twice, one `asked`
+  that names no issue, and one that names no gold subject;
 - in a city's declaration, a field the table retired or does not have, a machinery field, and a field at
   another version than the table's;
 - a statement, on the subject or under a kind, in a field its city has not declared.
@@ -254,7 +259,8 @@ npm run gold:compare -- --city rome > rome.md     # the city's report, in Markdo
 ```
 
 `gold:compare` holds the live catalogue to a city's gold (ADR-0270 decision 5). It reads the gold folder,
-which `gold:check` must pass, and the database in one `BEGIN READ ONLY` transaction that it rolls back. It
+whose files must hold to the format (it stops on the faults `gold:check` finds in them, not on a city that is
+still to be read with the others), and the database in one read-only transaction that it rolls back. It
 never blocks a merge: it reads a database every run changes (decision 3). On the dev stack, a run takes a
 measurement slot from the stack's keeper. The code is `backend/src/services/goldStandard/compare/`, in four
 steps:
@@ -299,6 +305,44 @@ steps:
    fields the city has not annotated and the declared fields the live model does not hold yet.
 
 Every difference is adjudicated: a gold that was wrong is corrected with a source (decision 3).
+
+## The review over all cities
+
+```bash
+npm run gold:review                   # the causes over all the complete cities, and what moved, in Markdown
+npm run gold:review -- --cause X      # the differences one cause takes, for its issue
+npm run gold:review -- --write        # keep the reading in findings.generated.json
+```
+
+A difference in one city's report is one record. The same one in many cities has a cause, and a cause can be given
+to an issue and a priority. `gold:review` compares every complete city as `gold:compare` does, all in one read-only
+transaction, and sorts the differences by the causes written in `gold/findings.yaml`:
+
+```yaml
+- cause: missing-art-museums
+  finding: Art museums that hold no famous work are missing
+  verdict: asked                 # or kinds, or accepted with a reason
+  issues: [628]
+  match:
+    - {field: found, outcome: [missing], live: true, kinds: [art-museums]}
+```
+
+- **A difference goes to the first cause that takes it**, so a narrow cause stands above a wide one. A selector
+  names a field and its outcomes, and may name kinds, the sort, whether the product has one of the subject's
+  kinds (`live`), words on either side, or single subjects. `found` stands for a subject the catalogue lacks or
+  holds in another shape. The differences are an agreement's opposite in § The comparison, step 3.
+- **A verdict** says what became of the cause. `asked`: the issues named own it. `kinds`: its places wait for a
+  kind that is only proposed, which the coverage report ranks (`docs/tech/catalogue-coverage.md`). `accepted`:
+  nothing is done, with the reason.
+- **A group is owed a cause** when no cause takes five or more differences in one field with one outcome, and they
+  come from two cities or more (`GROUP_FACTS`, `GROUP_CITIES` in `review.ts`). A smaller group is single records.
+  `--write` refuses while a group is owed one.
+- **The reading is committed**, so the next one says what moved: a cause that grew, one that closed, a city that is
+  new. A reading that counts the same keeps its day.
+
+`gold:check` refuses a complete city the last reading does not name, so no city closes without its differences being
+read. It cannot see a count grown old, since it reads no database: the counts are those of the day `read` names. The
+review is done with `/gold-review`, which also looks up the issues and proposes priorities.
 
 ## The traveller's view
 
