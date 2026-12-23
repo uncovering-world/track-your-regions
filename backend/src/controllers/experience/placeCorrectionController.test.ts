@@ -15,14 +15,12 @@ vi.mock('../../db/index.js', () => ({
   },
 }));
 
-vi.mock('./publishContents.js', () => ({ placeAfterRelease: vi.fn(async () => []) }));
 vi.mock('../../services/sync/osm/outlinesAfterCommit.js', () => ({ readOutlinesAfterCommit: vi.fn() }));
 // Commons is somebody else's server: the credit a picture is named by is
 // answered here.
 vi.mock('../../services/sync/imageCredit.js', () => ({ creditForOneImage: vi.fn(async () => null) }));
 
 import { pool } from '../../db/index.js';
-import { placeAfterRelease } from './publishContents.js';
 import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { creditForOneImage } from '../../services/sync/imageCredit.js';
 import { correctPlaceBodySchema } from '../../types/index.js';
@@ -33,7 +31,6 @@ const patchPlace = routeAt(experienceCurationRoutes, '/:id/place', 'patch');
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const mockedConnect = pool.connect as unknown as ReturnType<typeof vi.fn>;
-const mockedPlace = placeAfterRelease as unknown as ReturnType<typeof vi.fn>;
 const outlinesRead = vi.mocked(readOutlinesAfterCommit);
 
 function makeRes() {
@@ -76,8 +73,6 @@ describe('correctPlace', () => {
   beforeEach(() => {
     mockedQuery.mockReset();
     mockedConnect.mockReset();
-    mockedPlace.mockClear();
-    mockedPlace.mockResolvedValue([]);
     outlinesRead.mockClear();
     (creditForOneImage as unknown as ReturnType<typeof vi.fn>).mockClear();
   });
@@ -118,19 +113,17 @@ describe('correctPlace', () => {
     expect(typeof details === 'string' ? JSON.parse(details) : details).toEqual({
       placeId: LUXOR, location: { old: { lon: 32.639, lat: 25.6995 }, new: { lon: 32.6391, lat: 25.6996 } },
     });
-    expect(mockedPlace).toHaveBeenCalledWith(LUXOR, expect.any(String));
     // The moved part's outline is asked for once the correction has committed (#3293).
     expect(outlinesRead).toHaveBeenCalledWith([LUXOR]);
     const committed = client.query.mock.invocationCallOrder[queries.findIndex(q => q.sql === 'COMMIT')];
     expect(outlinesRead.mock.invocationCallOrder[0]).toBeGreaterThan(committed);
   });
 
-  it('places nothing again after a rename, and reads no outline', async () => {
+  it('reads no outline after a rename', async () => {
     found({ is_part: true });
     const { client } = makeClient();
     mockedConnect.mockResolvedValue(client);
     await answerRoute(patchPlace, { params: { id: String(LUXOR) }, body: { name: 'Temple of Luxor' }, user: CURATOR } as never, makeRes() as never);
-    expect(mockedPlace).not.toHaveBeenCalled();
     expect(outlinesRead).not.toHaveBeenCalled();
   });
 

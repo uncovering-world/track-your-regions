@@ -380,7 +380,6 @@ describe('the crowded cities tab', () => {
       answered: [{ membershipId: SCHLOSSPLATZ, experienceId: 1014, name: 'Schloßplatz', answer: 'list', pin: 'list', published: true, refused: false }],
       refused: [],
       outOfScope: 0,
-      placementFailed: [],
     });
     const { onApplied } = renderTab();
     await berlinOpen();
@@ -395,7 +394,7 @@ describe('the crowded cities tab', () => {
   });
 
   it('keeps each group’s answers to itself: Apply sends the group’s own, and a group left keeps them', async () => {
-    mockedAnswer.mockResolvedValue({ answered: [], refused: [], outOfScope: 0, placementFailed: [] });
+    mockedAnswer.mockResolvedValue({ answered: [], refused: [], outOfScope: 0 });
     renderTab();
     await berlinOpen();
     fireEvent.click(rowOf('Schloßplatz').getByRole('button', { name: 'Show anyway' }));
@@ -438,7 +437,6 @@ describe('the crowded cities tab', () => {
       answered: [{ membershipId: SCHLOSSPLATZ, experienceId: 1014, name: 'Schloßplatz', answer: 'list', pin: 'list', published: true, refused: false }],
       refused: [],
       outOfScope: 0,
-      placementFailed: [],
     });
     const { onSelect } = renderTab();
     await berlinOpen();
@@ -464,7 +462,7 @@ describe('the crowded cities tab', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Apply 1 answer' }));
     await waitFor(() => expect(line('Rome · churches')).toHaveClass('Mui-disabled'));
 
-    finish({ answered: [], refused: [], outOfScope: 0, placementFailed: [] });
+    finish({ answered: [], refused: [], outOfScope: 0 });
     await waitFor(() => expect(line('Rome · churches')).not.toHaveClass('Mui-disabled'));
   });
 

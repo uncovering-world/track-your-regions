@@ -17,31 +17,19 @@
 
 import { vi } from 'vitest';
 import { pool } from '../../db/index.js';
-import {
-  assignRegionsForExperiences, worldViewsWithGeometry,
-} from '../../services/sync/regionAssignmentService.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
 
 export const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 export const mockedConnect = pool.connect as unknown as ReturnType<typeof vi.fn>;
-export const mockedPlace = assignRegionsForExperiences as unknown as ReturnType<typeof vi.fn>;
-export const mockedWorldViews = worldViewsWithGeometry as unknown as ReturnType<typeof vi.fn>;
 
 /**
  * What every case of the `publishController*.test.ts` files starts from: no
- * statement recorded, and placement that succeeds — three regions, over the two
- * world views that carry geometry. A file calling this mocks
- * `regionAssignmentService.js` as well as the pool; the other users of this
- * module mock placement too but reset only the pool.
+ * statement recorded.
  */
 export function resetPublishMocks(): void {
   mockedQuery.mockReset();
   mockedConnect.mockReset();
-  mockedPlace.mockReset();
-  mockedPlace.mockResolvedValue(3);
-  mockedWorldViews.mockReset();
-  mockedWorldViews.mockResolvedValue([1, 4]);
 }
 
 export function makeRes() {

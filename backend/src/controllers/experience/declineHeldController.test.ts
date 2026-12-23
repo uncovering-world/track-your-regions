@@ -26,11 +26,7 @@ vi.mock('../../db/index.js', () => ({
   },
 }));
 
-// A refusal moves nothing, so it places nothing: the spec pins that placement is never asked.
-vi.mock('./publishContents.js', () => ({ placeAfterRelease: vi.fn() }));
-
 import { pool } from '../../db/index.js';
-import { placeAfterRelease } from './publishContents.js';
 import { OBJECT_LOCK } from '../../db/locks.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
@@ -129,7 +125,6 @@ describe('declineHeldValue', () => {
   beforeEach(() => {
     mockedQuery.mockReset();
     mockedConnect.mockReset();
-    vi.mocked(placeAfterRelease).mockReset().mockResolvedValue([]);
     mockedQuery.mockResolvedValue({ rows: [{ id: 1138, source_id: 1 }] });
   });
 
@@ -378,7 +373,6 @@ describe('declineHeldValue', () => {
     const res = await decline({ fields: ['location'], expectedSyncLogId: 68 }, client);
 
     expect(queries.some(q => /^\s*UPDATE\s+(experiences|source_records\s+rec)\b/.test(q.sql))).toBe(false);
-    expect(placeAfterRelease).not.toHaveBeenCalled();
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ declinedFields: ['location'] }));
   });
 });

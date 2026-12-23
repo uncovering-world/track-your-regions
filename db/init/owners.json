@@ -709,7 +709,7 @@
    "does": "writes where each place's ground lies in one world view (its coordinate, outline, line, nearest leaf, or a record of shape none's kind records' points), each leaf with the regions above it",
    "called_by": [
     "db/init/19-derived-at-commit.sql (settle_place_ground: the places a transaction moved, at its commit)",
-    "backend/src/services/sync/regionAssignmentService.ts (placement: a run's moved places, a curator's re-place, the admin panel's Region Assignment)"
+    "backend/src/services/sync/regionAssignmentService.ts (placement: a run's moved places, the admin panel's Region Assignment)"
    ]
   },
   {

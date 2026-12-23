@@ -20938,19 +20938,6 @@
       "AcceptSourceResult": {
         "type": "object",
         "properties": {
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
-          },
           "experienceId": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -22121,19 +22108,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "Works shown to readers now."
-          },
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
           },
           "admission": {
             "type": "string",
@@ -23410,19 +23384,6 @@
       "BorderAnswered": {
         "type": "object",
         "properties": {
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
-          },
           "experienceId": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -27120,42 +27081,12 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "Answers about places outside the curator's scope, counted rather than named."
-          },
-          "placementFailed": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "membershipId": {
-                  "type": "integer",
-                  "minimum": -9007199254740991,
-                  "maximum": 9007199254740991
-                },
-                "name": {
-                  "type": "string"
-                },
-                "worldViews": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PlacementFailure"
-                  }
-                }
-              },
-              "required": [
-                "membershipId",
-                "name",
-                "worldViews"
-              ],
-              "additionalProperties": false
-            },
-            "description": "The arrivals published whose re-placement did not land."
           }
         },
         "required": [
           "answered",
           "refused",
-          "outOfScope",
-          "placementFailed"
+          "outOfScope"
         ],
         "additionalProperties": false,
         "description": "The report of a curator's answers to a crowded city, applied together (#2282)."
@@ -32961,19 +32892,6 @@
       "ExperienceEditResult": {
         "type": "object",
         "properties": {
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
-          },
           "success": {
             "type": "boolean",
             "const": true
@@ -43910,19 +43828,6 @@
       "PartRecordStateResult": {
         "type": "object",
         "properties": {
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
-          },
           "recordId": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -45529,19 +45434,6 @@
       "PlaceCorrected": {
         "type": "object",
         "properties": {
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
-          },
           "success": {
             "type": "boolean",
             "const": true
@@ -48058,36 +47950,6 @@
         },
         "description": "Every region of the world view holding at least one experience, most first."
       },
-      "PlacementFailure": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The world view, or null where listing the world views is what failed, so none was attempted."
-          },
-          "name": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "name"
-        ],
-        "additionalProperties": false,
-        "description": "A world view whose regions the publication could not recompute."
-      },
       "PlacesMarked": {
         "type": "object",
         "properties": {
@@ -48850,19 +48712,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "Works shown to readers now."
-          },
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
           }
         },
         "required": [
@@ -48956,19 +48805,6 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
-          },
-          "placementFailed": {
-            "description": "The publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
           }
         },
         "required": [
@@ -49496,19 +49332,6 @@
       "RefuseContentsResult": {
         "type": "object",
         "properties": {
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
-          },
           "experienceId": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -52165,44 +51988,13 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "Rows outside the curator's scope, counted rather than named."
-          },
-          "placementFailed": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "integer",
-                  "minimum": -9007199254740991,
-                  "maximum": 9007199254740991
-                },
-                "name": {
-                  "type": "string"
-                },
-                "worldViews": {
-                  "minItems": 1,
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PlacementFailure"
-                  }
-                }
-              },
-              "required": [
-                "id",
-                "name",
-                "worldViews"
-              ],
-              "additionalProperties": false
-            },
-            "description": "The objects whose answer landed and whose re-placement did not."
           }
         },
         "required": [
           "answer",
           "answered",
           "refused",
-          "outOfScope",
-          "placementFailed"
+          "outOfScope"
         ],
         "additionalProperties": false,
         "description": "The report of one batch answer (#852)."
@@ -53926,19 +53718,6 @@
           "shapeRestored": {
             "type": "boolean",
             "description": "The shape the answer pinned was taken back, so the place stands as its sources say."
-          },
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
           }
         },
         "required": [
@@ -54232,19 +54011,6 @@
               }
             ],
             "description": "The merge the same place ran, which its Undo in the history takes back and asks again; null for the other answers."
-          },
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
           }
         },
         "required": [
@@ -57801,19 +57567,6 @@
       "UnrefuseContentsResult": {
         "type": "object",
         "properties": {
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
-          },
           "experienceId": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -58169,19 +57922,6 @@
       "ViewsChosen": {
         "type": "object",
         "properties": {
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
-          },
           "experienceId": {
             "type": "integer",
             "minimum": -9007199254740991,

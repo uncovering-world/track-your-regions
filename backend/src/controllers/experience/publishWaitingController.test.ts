@@ -197,35 +197,6 @@ describe('publishWaiting', () => {
     expect(payload.refused[0].id).toBe(2);
   });
 
-  it('carries a placement failure through, since the curator is the only one who can report it', async () => {
-    mockSelection([{ id: 6206, name: 'Museo Nacional del Prado', kind: 'contents' }]);
-    mockedPublish.mockResolvedValue({
-      result: {
-        locationsPublished: 1,
-        treasureLinksPublished: 0,
-        treasuresPublished: 0,
-        placementFailed: true,
-        placementFailedWorldViews: [{ id: 4, name: 'Continents' }],
-      },
-    });
-    const res = makeRes();
-
-    await answerRoute(postSourcesPublishWaiting, REQ, res as never);
-
-    // Rebuilding a world view is an admin's job, so the curator's one useful act
-    // is naming the object and the world views to an admin. Dropped here, a
-    // publication that landed with stale regions reads as an unqualified success.
-    expect(res.json.mock.calls[0][0].published[0]).toEqual({
-      id: 6206,
-      name: 'Museo Nacional del Prado',
-      locationsPublished: 1,
-      treasureLinksPublished: 0,
-      treasuresPublished: 0,
-      placementFailed: true,
-      placementFailedWorldViews: [{ id: 4, name: 'Continents' }],
-    });
-  });
-
   it('counts only the held changes the caller could be asked about', async () => {
     mockSelection([], 0);
 
@@ -334,8 +305,7 @@ describe('publishWaiting', () => {
   it('sends the report when the closing count fails, with the count as null', async () => {
     // The count is the last statement, and a throw from it must not reach
     // `express-async-errors` and answer 500 — that discards a report about publications
-    // that are already committed, including the world-view names that reach a person
-    // through this response and nowhere else. `null` says "not counted"; a `0` here
+    // that are already committed. `null` says "not counted"; a `0` here
     // would be a claim about the source that nothing checked.
     mockedQuery
       .mockResolvedValueOnce({ rows: [{ id: 6206, name: 'Museo Nacional del Prado', kind: 'arrival' }] })
@@ -345,8 +315,6 @@ describe('publishWaiting', () => {
         locationsPublished: 1,
         treasureLinksPublished: 0,
         treasuresPublished: 0,
-        placementFailed: true,
-        placementFailedWorldViews: [{ id: 4, name: 'Wikivoyage' }],
       },
     });
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -357,7 +325,6 @@ describe('publishWaiting', () => {
     const body = res.json.mock.calls[0][0];
     expect(body.heldLeftForReview).toBeNull();
     expect(body.published).toHaveLength(1);
-    expect(body.published[0].placementFailedWorldViews).toEqual([{ id: 4, name: 'Wikivoyage' }]);
     expect(errorSpy).toHaveBeenCalled();
     errorSpy.mockRestore();
   });

@@ -15,7 +15,7 @@ function answered(over: Partial<Answered>): Answered {
 }
 
 function result(over: Partial<ReviewAnswerResult>): ReviewAnswerResult {
-  return { answer: 'accept', answered: [], refused: [], outOfScope: 0, placementFailed: [], ...over };
+  return { answer: 'accept', answered: [], refused: [], outOfScope: 0, ...over };
 }
 
 describe('answerNoticeFor', () => {

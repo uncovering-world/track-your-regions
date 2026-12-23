@@ -13,7 +13,7 @@
  * than assigned, by one function, because they are one shape.
  *
  * `publishController.ts` holds the other half: the lock, the staleness check, the
- * contents, the released withdrawal, the placement and the audit line.
+ * contents, the released withdrawal and the audit line.
  */
 
 import { changeFieldsSql } from '../../db/changeFields.js';

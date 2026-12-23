@@ -24,11 +24,6 @@ vi.mock('../../db/index.js', () => ({
   },
 }));
 
-vi.mock('../../services/sync/regionAssignmentService.js', () => ({
-  worldViewsWithGeometry: vi.fn(async () => [1, 4]),
-  assignRegionsForExperiences: vi.fn(async () => 3),
-}));
-
 import { grantScope, makeClient, mockedConnect, mockedQuery, publish } from './publishController.fixtures.js';
 import { takenLineWrites } from '../../services/sync/subjectWrites.js';
 import type { HeldLines } from '../../db/subjectWriter.js';

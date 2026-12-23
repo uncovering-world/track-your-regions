@@ -93,7 +93,7 @@ export function answerRowsFor(rows: QueueRow[]): ReviewAnswerRow[] {
 }
 
 function empty(answer: ReviewAnswer): ReviewAnswerResult {
-  return { answer, answered: [], refused: [], outOfScope: 0, placementFailed: [] };
+  return { answer, answered: [], refused: [], outOfScope: 0 };
 }
 
 function merge(into: ReviewAnswerResult, from: ReviewAnswerResult): ReviewAnswerResult {
@@ -102,7 +102,6 @@ function merge(into: ReviewAnswerResult, from: ReviewAnswerResult): ReviewAnswer
     answered: [...into.answered, ...from.answered],
     refused: [...into.refused, ...from.refused],
     outOfScope: into.outOfScope + from.outOfScope,
-    placementFailed: [...into.placementFailed, ...from.placementFailed],
   };
 }
 

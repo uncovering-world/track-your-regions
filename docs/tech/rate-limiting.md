@@ -160,8 +160,8 @@ applied to the whole admin mount, because the bulk workflows above legitimately
 issue many requests a minute and must not inherit a limit sized for this.
 
 `/:id/publish` is here because of one branch, not the whole endpoint: where a
-publication releases a deferred withdrawal (ADR-0025), it re-places the object
-into every world view with geometry after committing — deleting and reinserting
+publication moves the place, its commit places it in every world view with
+geometry (`settle_place_ground()`) — deleting and reinserting
 region rows. That is expensive regardless of who sends it, which is the test this
 section states.
 
@@ -175,36 +175,28 @@ cards.
 
 `/:id/admission` carries the same limiter, because it is the same branch and not
 merely a similar one. Overriding a refusal on a gated arrival publishes its
-contents through the shared `publishContents`, so it can release a deferred
-withdrawal, and `setExperienceAdmission` then calls `placeAfterAdmissionRelease`
-→ `placeAfterRelease` after releasing its client — the identical post-commit
-placement, on the identical `withdrawalsReleased > 0` trigger. An earlier version
-of this section said the siblings it then listed — `/:id/state`, `/:id/admission`,
-`/:id/accept-source` and `/review/queue` — had "no post-commit work"; that was true of
-all but `/:id/admission` and the criterion decides per branch, not per endpoint.
+contents through the shared `publishContents`, and a kind put back can move the place
+to its source's coordinate, which the commit places. The criterion decides per branch,
+not per endpoint.
 
-`/:id/decline-held` carries it for the same reason since ADR-0083: refusing an
-object's held coordinate turns down the unread point that is the same move, and a
-refused point is re-placed through `placeAfterRelease` after the client is
-released, on `movedPointRefused` being set.
+`/:id/decline-held` carries it as an ordinary authenticated curator answer: a refused
+held value writes nothing a reader sees and moves no place.
 
 The ones that remain — `/:id/state`, `/:id/decline-source`,
 `/:id/works/:treasureId/edit`, `/:id/find-links/:treasureId`, `/review/queue` — stay
-exempt, checked rather than assumed: nothing follows any of their `client.release()`.
+exempt, checked rather than assumed: none of them moves a place, and nothing follows
+any of their `client.release()`.
 `/:id/find-links/:treasureId` (#2242) writes one row of `find_site_links` and moves no
 pin, since a link between a find and a site places nothing.
 `/:id/decline-source` is the plainest of
 them: it writes one small row per field and does not touch the experience at all,
 because the value it refuses had already won every run. `/:id/works/:treasureId/edit` (#720) is the newest and is the one worth reading
 against its own sibling: `/:id/place` is in the table above
-because a corrected coordinate always re-places the place, and a work has no
-coordinate — one locked object, one locked row, an audit row, and nothing after
-the commit. Resemblance to a limited route is not the criterion; reaching
-`placeAfterRelease` is. `/:id/accept-source` was on this list until
-accepting a coordinate started moving a pin; it is in the table above now, for the
-reason given below it. That is the second time a route has left this list by
-growing post-commit work, which is why the list is re-read against the handlers
-rather than carried forward. `/review/queue` is the case that re-reading catches
+because a corrected coordinate always places the place again, and a work has no
+coordinate — one locked object, one locked row and an audit row. Resemblance to a
+limited route is not the criterion; moving a place is. A route leaves this list when
+its handler starts to move one, as `/:id/accept-source` did, so the list is re-read
+against the handlers rather than carried forward. `/review/queue` is the case that re-reading catches
 in the other direction: #805 rebuilt it into one keys statement over the union of
 the kinds — `missing`, `refused`, `conflicts`, `arrivals`, `held`, `contents` and
 `withdrawn` — one hydrating statement per kind the page actually holds, and the
@@ -226,30 +218,24 @@ a part's line the list withdrew (ADR-0026, ADR-0216) — carries `authenticatedL
 and it is worth saying why the obvious reading is wrong. The endpoint looks like
 `/:id/state`: one locked record, one write, one audit row, and an answer that leaves
 the part where it was is exactly that. An answer that **changes what a reader sees**
-is not, in either direction: a part shown or hidden changes what its whole is placed
-by, so it calls `placeAfterRelease` after committing — the same post-commit placement
-`/:id/publish` is limited for — or a region goes on counting a place nobody is shown.
-The criterion decides per branch, again.
+is not, in either direction: a part shown or hidden rewrites its whole's rows in every
+region that counts it, in the same transaction, or a region would go on counting a place
+nobody is shown. The criterion decides per branch, again.
 
 `PATCH /api/experiences/:id/place` — a curator's correction to one
 place (ADR-0029, #2652) — carries the same limiter, and it is the plainest case of the
 criterion because there is no branch to decide. Its sibling above has an answer that
 costs one locked row; this one does not: a coordinate a curator moved may fall in a
-different region, so every correction that touches the coordinate calls
-`placeAfterRelease` after committing, which is the same post-commit placement
-`/:id/publish` is limited for. A correction that leaves the coordinate alone — a name,
+different region, so every correction that touches the coordinate is placed by its
+commit, the work `/:id/publish` is limited for. A correction that leaves the coordinate alone — a name,
 a picture, a description (#1270) — places nothing, and it is not worth a second limiter
 to separate them. A new picture costs one outbound request instead: the photographer is
 asked of Commons with a five-second deadline before the transaction opens
 (`creditForOneImage`), which the same limiter bounds.
 
-`POST /api/experiences/:id/accept-source` joined them when accepting a coordinate
-stopped being a pure claim release. Handing the object's `location` back also hands
-back the pin that carried it, and the pin is put on the coordinate that run offered
-rather than left for the next one to retire the row — so a place moves, and a place
-that moves has to be re-placed after committing, exactly as the correction above does.
-Since #2222 it writes the object's own coordinate at once as well, which re-places the place
-the same way. The other fields it writes place nothing, and the endpoint asks the criterion per
+`POST /api/experiences/:id/accept-source` carries it because accepting a coordinate
+writes it on the place at once, and the commit places a place that moves, exactly as
+the correction above. The other fields it writes place nothing, and the endpoint asks the criterion per
 request the way `/state` does; the limiter is on the route either way, because a route
 is what a limiter can be attached to.
 
@@ -295,20 +281,18 @@ location, so no number is written here.
 `POST /api/experiences/sources/:sourceId/publish-waiting` carries
 `authenticatedLimiter`, and it is the clearest case of the criterion rather than a
 borderline one: it runs the publish transaction once per waiting object, so its
-cost scales with the source's backlog instead of with the request, and it can
-reach the post-commit placement on any of them. Named in full rather than as "the
+cost scales with the source's backlog instead of with the request, and any of
+them can move its place. Named in full rather than as "the
 same limiter" — the sentence used to sit at the end of the paragraph above, where
 the nearest antecedent was the gate switch, a route that carries none.
 
 `POST /api/experiences/review/answer` (#852) carries `authenticatedLimiter` on the
 same criterion with the same force: it answers up to a page of review rows — the
 queue's own maximum of 100 — each through the writer its single-row card calls,
-one transaction per object, and five of those writers reach the post-commit
-placement: a publish or an overriding admission verdict can release a deferred
-withdrawal, an accepted source coordinate moves a pin, a verdict on a
-withdrawn row places the object once per point it answers, and a rejected
-row holding an unread point re-places the object, since a turned-down point
-counts toward no region any more.
+one transaction per object, and five of those writers can write a place's region
+rows: a publish, an overriding admission verdict or an accepted source coordinate
+can move the place, and a verdict on a withdrawn row or a refused unread part
+changes which regions count its whole.
 Sixty a minute bounds a runaway client at 6 000 objects a minute and is invisible
 to a curator, whose all-matching walk sends one request per hundred rows.
 The crowding answers (#2282, ADR-0180) carry it on the same criterion: up to a
@@ -324,11 +308,11 @@ one transaction, touching nothing a reader sees — the row was hidden already �
 with nothing after its `client.release()`. `POST
 /:id/refuse-contents` carries `authenticatedLimiter`, for the branch
 `/:id/publish` is limited for: a refused point counts toward no region any more
-(placement's insert carries `refused_at IS NULL`, ADR-0053) — so the object is
-re-placed into every world view with geometry after the commit, through the same `placeAfterRelease`. `POST
+(ADR-0053), so its whole's region rows are rewritten in every world view with
+geometry, in the same transaction. `POST
 /:id/unrefuse-contents` (#859) is limited for the same branch read backwards: a
-point asked about again counts toward its regions once more, so it re-places the
-object after its commit exactly as its opposite does.
+point asked about again counts toward its regions once more, and its whole's rows are
+rewritten exactly as its opposite's are.
 
 CodeQL raises `js/missing-rate-limiting` on every route this section exempts, on
 either router — the curator ones in `experienceRoutes.ts` and the admin ones in

@@ -457,7 +457,7 @@ function useSectionAnswers(group: GatedGroup, item: ReviewQueueItem, heading: st
   });
 
   // The other answer to one row (#722), its own call because it is its own act: publishing
-  // writes columns, releases contents and can re-place the object, while refusing writes
+  // writes columns, releases contents and can move the object, while refusing writes
   // nothing to the row at all and closes the question for that value alone. Refusing writes
   // nothing, so the object's caches need no re-read, but the queue's counts do, and they ride
   // on the same re-read the publish path uses rather than a second, narrower one.
@@ -475,8 +475,8 @@ function useSectionAnswers(group: GatedGroup, item: ReviewQueueItem, heading: st
     outcome: () => keptOutOutcomeFor(item, true, {}),
   });
   // A no to unread rows — one work, one point, or the arrived section's all —
-  // which stay hidden and stop being asked about. Refusing a point re-places
-  // the object, since the point counts toward no region now. Through the section's membership
+  // which stay hidden and stop being asked about. A part turned
+  // down counts toward no region of the object from then on. Through the section's membership
   // (#1290): the no reaches the rows this kind placed and no other section's.
   // A part's no leaves the card asking about the rest, so it never steps the card aside.
   const turnDown = (body: RefuseContentsBody) => answer.press({

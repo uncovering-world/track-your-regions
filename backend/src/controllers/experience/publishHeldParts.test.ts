@@ -27,14 +27,6 @@ vi.mock('../../db/index.js', () => ({
   },
 }));
 
-// Mocked as a module rather than through the pool: placement opens its own
-// transaction on its own connection, so driving it through the fake client would
-// prove nothing about whether it ran off this one.
-vi.mock('../../services/sync/regionAssignmentService.js', () => ({
-  worldViewsWithGeometry: vi.fn(async () => [1, 4]),
-  assignRegionsForExperiences: vi.fn(async () => 3),
-}));
-
 import {
   grantScope, makeClient, membershipWrite, mockedConnect, mockedQuery, none, noWrites, only, type ProposedPart, publish,
 } from './publishController.fixtures.js';

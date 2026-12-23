@@ -25,9 +25,9 @@
  *
  * What it *does* restore beyond the question is region membership: a whole is
  * placed by the parts it may show, and a turned-down part shows nowhere, so a
- * part asked about again has to count again — hence `placeAfterRelease` after
- * the commit, and hence `authenticatedLimiter` on the route, for the same
- * reason the refusal carries it.
+ * part asked about again has to count again. The write of the part's record
+ * lists the whole again itself (`place_regions_follow_changed_leaves()`), hence
+ * `authenticatedLimiter` on the route, for the same reason the refusal carries it.
  */
 
 import type { z } from 'zod/v4';
@@ -37,8 +37,6 @@ import { MEMBERSHIPS, membershipToAnswerSql } from '../../db/membership.js';
 import type { idParamSchema, refuseContentsBodySchema } from '../../types/index.js';
 import { answerThroughScope } from './curatorRefusalController.js';
 import { contentsMembershipId } from './experienceScope.js';
-import { placeAfterRelease } from './publishContents.js';
-import { placementReport } from './placementReport.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 import { contentsAnswerableSql, contentsMembershipToAnswerSql, partRecordsReachedSql } from './waitingCounts.js';
 import { lockExperience } from '../../db/experienceWriter.js';
@@ -86,7 +84,7 @@ export async function unrefuseContentsUnderLock(
   const anyNamed = recordIds !== undefined || treasureIds !== undefined;
   const client = await pool.connect();
   let unusable: Error | undefined;
-  // Read by the placement and the reply after the transaction settles, so they
+  // Read by the reply after the transaction settles, so they
   // have to be hoisted out of the `try` block that assigns them.
   let restoredParts: number[] = [];
   let restoredLinks: number[] = [];
@@ -184,21 +182,11 @@ export async function unrefuseContentsUnderLock(
     client.release(unusable);
   }
 
-  // A part asked about again counts toward its whole's regions again, so the
-  // rows the refusal's re-place dropped have to come back. After the COMMIT and after this request's client is back
-  // in the pool, for the reason the refusal states: placement takes its own
-  // connections per world view, and holding this one across the sweep would be
-  // the one place a curator's answer could exhaust the pool.
-  const placementFailures = restoredParts.length > 0
-    ? await placeAfterRelease(experienceId, 'A curator asked again about a part of experience %d')
-    : [];
-
   return { result: {
     experienceId,
     locationsRestored: restoredParts.length,
     treasureLinksRestored: restoredLinks.length,
     recordIds: restoredParts,
     treasureIds: restoredLinks,
-    ...placementReport(placementFailures),
   } };
 }

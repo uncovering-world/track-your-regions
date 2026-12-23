@@ -83,8 +83,7 @@
  *   writes where their ground lies (`experience_shape_regions`, which only
  *   placement writes, ADR-0207) and their `experience_regions` rows
  *   (`refresh_place_regions()`). Its reach into `experiences` is a key share,
- *   compatible with the mode below. Placement is always post-commit on the
- *   curator routes.
+ *   compatible with the mode below.
  * - `assignExperiencesToRegions` — the admin's full rebuild of a world view —
  *   shares the trees and runs the same two statements over every place in one
  *   transaction (#1152),

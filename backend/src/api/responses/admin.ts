@@ -18,9 +18,7 @@ import { CLOSED_SYNC_STATUSES, SYNC_LOG_STATUSES, SYNC_RUN_MODES } from '@tyr/sh
 import { CURATION_LOG_ACTIONS } from '@tyr/shared/curationLog';
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
-import { placementTogether } from '../placementTogether.js';
 import { CuratorScope, UserRole } from './auth.js';
-import { PlacementFailure } from './curation.js';
 import { OperationProgressAnswer } from './operation.js';
 import { ChangedField } from './reviewQueue.js';
 import { ImageCredit } from './experiences.js';
@@ -239,11 +237,7 @@ export const PublishedWaitingObject = z.strictObject({
   treasureLinksPublished: z.number().int()
     .describe('Works passed as being here. With `treasuresPublished`, because a work passed in one venue and unread in another moves the link and not the row.'),
   treasuresPublished: z.number().int(),
-  placementFailed: z.literal(true).optional()
-    .describe('The publication landed and re-placing the object into its regions did not.'),
-  placementFailedWorldViews: z.array(PlacementFailure).min(1).optional()
-    .describe('Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.'),
-}).superRefine(placementTogether).describe('One object a source\'s backlog released, and what came with it.');
+}).describe('One object a source\'s backlog released, and what came with it.');
 export type PublishedWaitingObject = z.infer<typeof PublishedWaitingObject>;
 
 export const RefusedWaitingObject = z.strictObject({

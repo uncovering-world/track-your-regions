@@ -28,9 +28,9 @@ import { createError, notFound, Refusal } from '../../middleware/errorHandler.js
 import type { chooseViewsBodySchema, idParamSchema } from '../../types/index.js';
 import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
 import { userAgent } from '../../config/userAgent.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { resolveEverySourceScope } from './experienceScope.js';
-import { groundOf, placeMoved } from './movedGround.js';
-import { placementReport } from './placementReport.js';
+import { groundOf } from './movedGround.js';
 import { recordViewChoices, type ViewChoice } from './viewChoices.js';
 
 /** Why a picture is not taken: a photograph is never shown without its photographer (ADR-0043). */
@@ -172,12 +172,12 @@ async function applyChoice(
   };
 }
 
-/** What the choices did, and the world views the place could not be placed in where they moved it. */
-type ChoicesMade = Pick<ViewsChosen, 'fields' | 'changed' | 'placementFailed' | 'placementFailedWorldViews'>;
+/** What the choices did. */
+type ChoicesMade = Pick<ViewsChosen, 'fields' | 'changed'>;
 
 /**
- * Apply and record the choices under the place's lock, and place the place
- * again where they moved it. Refuses, changing nothing, a field no longer
+ * Apply and record the choices under the place's lock, and have the outline
+ * read where they moved the place. Refuses, changing nothing, a field no longer
  * asked about — answered meanwhile, or a source that changed its view — and a
  * membership that is not a standing view of that field on this place.
  */
@@ -241,8 +241,9 @@ export async function chooseViewsUnderLock(
   } finally {
     client.release(unusable);
   }
-  const failures = moved ? await placeMoved(experienceId, 'A curator chose where experience %d stands') : [];
-  return { result: { fields: choices.map(choice => choice.field), changed, ...placementReport(failures) } };
+  // The outline at the place's new ground, read after the response (#3293).
+  if (moved) readOutlinesAfterCommit([experienceId]);
+  return { result: { fields: choices.map(choice => choice.field), changed } };
 }
 
 /**

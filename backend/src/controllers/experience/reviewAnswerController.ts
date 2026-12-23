@@ -17,11 +17,9 @@
  *
  * Rate-limited (`authenticatedLimiter`) on the criterion `docs/tech/
  * rate-limiting.md` § 5 states: a request is expensive to the system whoever
- * sends it. A hundred publishes, and five of the writers it dispatches to
- * re-place the object after their commit — a publish that released a deferred
- * withdrawal, an overriding admission verdict that released one, an accepted
- * source coordinate, a verdict on a withdrawn point (once per point), and a
- * turned-down point that counts toward no region any more.
+ * sends it. A hundred publishes, each placing at its commit what it moved in
+ * every world view: a published coordinate, an admission verdict that changes
+ * where a place stands, an accepted source coordinate.
  */
 
 import { randomUUID } from 'node:crypto';
@@ -96,7 +94,7 @@ export async function answerReviewRows(
     found.rows.map(r => [r.id as number, { name: r.name as string }]));
 
   const result: ReviewAnswerResult = {
-    answer, answered: [], refused: [], outOfScope: 0, placementFailed: [],
+    answer, answered: [], refused: [], outOfScope: 0,
   };
 
   for (const row of distinct) {
@@ -129,9 +127,6 @@ export async function answerReviewRows(
         continue;
       }
       result.answered.push({ kind: row.kind, id: row.id, name: object.name, answer, did: outcome.did });
-      if (outcome.placement) {
-        result.placementFailed.push({ id: row.id, name: object.name, ...outcome.placement });
-      }
     } catch (error) {
       // A literal format string: a template literal here trips the
       // unsafe-formatstring rule, and the id belongs in the arguments anyway.

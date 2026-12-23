@@ -5,8 +5,6 @@
 
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
-import { placement } from './curation.js';
-import { placementTogether } from '../placementTogether.js';
 
 const Leaf = z.strictObject({
   regionId: z.number().int(),
@@ -30,10 +28,10 @@ export const BorderAsk = z.strictObject({
 }).describe('A point place near another leaf of the base-layer world view, asked which side it is on (#2999).');
 export type BorderAsk = z.infer<typeof BorderAsk>;
 
-export const BorderAnswered = placement.extend({
+export const BorderAnswered = z.strictObject({
   experienceId: z.number().int(),
   answer: z.enum(CHECK_VALUES.experience_border_answers.answer),
-}).superRefine(placementTogether).describe(
+}).describe(
   'A border ask answered: the place stands where its point is, its point was moved, or the line is reported as drawn off. No answer places the place in a region.',
 );
 export type BorderAnswered = z.infer<typeof BorderAnswered>;

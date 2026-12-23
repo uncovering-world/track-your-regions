@@ -157,7 +157,7 @@ describe('the dispatch table', () => {
         kind: 'waiting', id: 5, name: 'Chartres Cathedral',
         did: expect.objectContaining({ published: 1, locations: 2, treasureLinks: 3 }),
       })],
-      refused: [], outOfScope: 0, placementFailed: [],
+      refused: [], outOfScope: 0,
     }));
   });
 
@@ -309,11 +309,10 @@ describe('the dispatch table', () => {
   it("answers every open line of a withdrawn row, each through the part record's writer", async () => {
     const line = { source_membership: 'present', gone: false, missing_since: new Date() };
     poolAnswers({ lines: [{ id: 801, ...line }, { id: 802, ...line }, { id: 803, ...line }] });
-    const failed = { placementFailed: true, placementFailedWorldViews: [{ id: 5, name: 'Administrative' }] };
     mockedRecordState
-      .mockResolvedValueOnce({ result: { recordId: 801, ...failed } })
+      .mockResolvedValueOnce({ result: { recordId: 801 } })
       .mockResolvedValueOnce({ refusal: { status: 409, error: 'Someone else answered this first' } })
-      .mockResolvedValueOnce({ result: { recordId: 803, ...failed } });
+      .mockResolvedValueOnce({ result: { recordId: 803 } });
     const res = makeRes();
 
     await answerRoute(postReviewAnswer, req([{ kind: 'withdrawn', id: 5 }], 'lost'), res as never);
@@ -324,8 +323,6 @@ describe('the dispatch table', () => {
     });
     const result = res.json.mock.calls[0][0];
     expect(result.answered[0].did).toEqual({ points: 2, pointsRefused: 1 });
-    // One world view failed twice, named once: the sentence is for an admin.
-    expect(result.placementFailed).toEqual([{ id: 5, name: 'Chartres Cathedral', worldViews: [{ id: 5, name: 'Administrative' }] }]);
   });
 
   it("keeps the batch's words with each line of a withdrawn row recorded as lost", async () => {
