@@ -9,9 +9,11 @@
  * transaction: the comparison reads a database every run changes, never writes it
  * (ADR-0270 decision 3).
  */
+import type { MadeDate } from '@tyr/shared/lifetime';
 import type { PoolClient } from 'pg';
 import { MEMBERSHIPS, membershipAdmittedSql, membershipOfferedSql, placeAdmittedSql } from '../../../db/membership.js';
 import { linkedForReaderSql, placeOrPartOfferedSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { madeJsonSql } from '../../../db/workColumns.js';
 import { catalogueKey, type CatalogueStatement, type CatalogueSubject } from './types.js';
 
 /** What to read: the places standing in the city's box, and every place or work a gold identifier names. */
@@ -258,8 +260,12 @@ async function readMemberships(
 
 interface WorkRow {
   id: number; name: string; external_id: string | null; image_url: string | null; wikipedia_url: string | null;
-  artists: string[] | null; treasure_type: string | null; is_iconic: boolean; found_at_item: string | null;
+  artists: string[] | null; treasure_type: string | null; is_iconic: boolean; found_at_item: string | null; made: MadeDate | null;
 }
+
+/** When a work was made in the gold's form: one date as its `from` alone, a range as both its ends. */
+export const madeStatement = (made: MadeDate): CatalogueStatement =>
+  ({ from: edtfEnd(made), ...(made.until ? { until: edtfEnd(made.until) } : {}) });
 
 /** A work's own columns as statements: its makers are names alone, with no role. */
 function workOf(work: WorkRow): CatalogueSubject {
@@ -271,6 +277,7 @@ function workOf(work: WorkRow): CatalogueSubject {
   for (const [field, value] of columns) if (value !== null && value !== undefined) add(statements, field, { value });
   for (const artist of work.artists ?? []) add(statements, 'maker', { value: artist });
   if (work.is_iconic) add(statements, 'iconic', {});
+  if (work.made) add(statements, 'made', madeStatement(work.made));
   return {
     sort: 'work', id: work.id, name: work.name, names: [work.name],
     ids: { wikidata: work.external_id ? [work.external_id] : [], whc: [], osm: [] }, point: null, statements, kinds: {},
@@ -280,7 +287,7 @@ function workOf(work: WorkRow): CatalogueSubject {
 /** The works in scope: those a gold item names, and those published at a place read. */
 async function readWorks(client: PoolClient, scope: CatalogueScope, placeIds: number[]): Promise<CatalogueSubject[]> {
   const works = await rows<WorkRow>(client, `
-    SELECT t.id, t.name, t.external_id, t.image_url, t.wikipedia_url, t.artists, t.treasure_type, t.is_iconic, t.found_at_item
+    SELECT t.id, t.name, t.external_id, t.image_url, t.wikipedia_url, t.artists, t.treasure_type, t.is_iconic, t.found_at_item, ${madeJsonSql('t')} AS made
       FROM treasures t
      WHERE ${publishedContentSql('t')}
        AND (t.external_id = ANY($1::text[])

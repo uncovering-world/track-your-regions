@@ -75,15 +75,15 @@ function show(work: WorkToCorrect, onDone = vi.fn()) {
 
 const save = () => screen.getByRole('button', { name: 'Save' });
 
-/** Open the made date's ▾ list and pick the option whose words match. */
-function pickMade(words: RegExp) {
-  fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Made' }));
+/** Open a ▾ list of the made date and pick the option whose words match. */
+function pickMade(words: RegExp, field: 'Made' | 'Last date' = 'Made') {
+  fireEvent.mouseDown(screen.getByRole('combobox', { name: field }));
   fireEvent.click(within(screen.getByRole('listbox')).getByText(words));
 }
 
 /** Pick another date and type its year. */
-function typeMadeYear(year: string) {
-  pickMade(/Another date/);
+function typeMadeYear(year: string, field: 'Made' | 'Last date' = 'Made') {
+  pickMade(/Another date/, field);
   fireEvent.change(screen.getByRole('textbox', { name: 'Year' }), { target: { value: year } });
 }
 
@@ -210,6 +210,62 @@ describe('WorkCorrection', () => {
     fireEvent.click(save());
 
     await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(6185, 2562, { made: null }));
+  });
+
+  describe('the range a work is dated to (#3354)', () => {
+    const day = (year: number) => ({ year, month: null, day: null });
+    const kept = (year: number) => ({ ...day(year), kept: true });
+    const exact = (year: number) => ({ ...day(year), span: null, circa: false });
+    const SUPPER: WorkToCorrect = { ...VISITATION, made: { ...exact(1494), until: exact(1498) } };
+    const lastDate = () => screen.queryByRole('combobox', { name: 'Last date' });
+
+    it('shows a last date only where the work has one, and adds one to a work of one date', async () => {
+      show(VISITATION);
+      expect(lastDate()).toHaveTextContent('Only one date');
+      typeMadeYear('1520', 'Last date');
+      fireEvent.click(save());
+      await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(6185, 2562, { made: { ...kept(1517), until: day(1520) } }));
+    });
+
+    it('sends both ends when one is corrected, and says them in the outcome', async () => {
+      const onDone = show(SUPPER);
+      expect(screen.getByRole('combobox', { name: 'Made' })).toHaveTextContent('1494');
+      expect(lastDate()).toHaveTextContent('1498');
+      expect(save()).toBeDisabled();
+      typeMadeYear('1495');
+      fireEvent.click(save());
+      await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(6185, 2562, { made: { ...day(1495), until: kept(1498) } }));
+      await waitFor(() => expect(onDone).toHaveBeenCalledWith(expect.stringContaining('dated 1495–1498')));
+    });
+
+    it('takes "about" off the one end typed again, and leaves the other its own', async () => {
+      const onDone = show({ ...VISITATION, made: { ...exact(1494), circa: true, until: { ...exact(1498), circa: true } } });
+      typeMadeYear('1494');
+      fireEvent.click(save());
+      await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(6185, 2562, { made: { ...day(1494), until: kept(1498) } }));
+      await waitFor(() => expect(onDone).toHaveBeenCalledWith(expect.stringContaining('dated 1494 – about 1498')));
+    });
+
+    it('takes the last date off, and asks for none where the first is not known', async () => {
+      show(SUPPER);
+      pickMade(/Only one date/, 'Last date');
+      fireEvent.click(save());
+      await waitFor(() => expect(mockedEdit).toHaveBeenLastCalledWith(6185, 2562, { made: kept(1494) }));
+      pickMade(/Not known/);
+      expect(lastDate()).toBeNull();
+      fireEvent.click(save());
+      await waitFor(() => expect(mockedEdit).toHaveBeenLastCalledWith(6185, 2562, { made: null }));
+    });
+
+    it('refuses a last date before the first in words, and one not typed yet', () => {
+      show(SUPPER);
+      pickMade(/Another date/, 'Last date');
+      expect(save()).toBeDisabled();
+      expect(screen.queryByText('The last date is before the first.')).toBeNull();
+      typeMadeYear('1490', 'Last date');
+      expect(screen.getByText('The last date is before the first.')).toBeInTheDocument();
+      expect(save()).toBeDisabled();
+    });
   });
 
   it('asks nothing of an undated work left undated', () => {

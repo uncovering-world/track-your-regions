@@ -9913,6 +9913,21 @@ export interface CatalogueRefusalTakenBack {
   item: string;
 }
 
+/**
+ * The last date, only where the work is dated to a range.
+ */
+export type EditWorkBodyMadeUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** This end is as it was: it keeps its century or its "about". */
+  kept?: true;
+};
+
 export type EditWorkBodyMade = {
   /**
      * @minimum -9007199254740991
@@ -9921,6 +9936,10 @@ export type EditWorkBodyMade = {
   year: number;
   month: number | null;
   day: number | null;
+  /** This end is as it was: it keeps its century or its "about". */
+  kept?: true;
+  /** The last date, only where the work is dated to a range. */
+  until?: EditWorkBodyMadeUntil;
 } | null;
 
 export interface EditWorkBody {

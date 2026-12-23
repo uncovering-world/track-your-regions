@@ -129,6 +129,16 @@ describe('a work as the works domain file holds it', () => {
     });
   });
 
+  it("keeps both ends of a curator's correction at the next run (#3354)", async () => {
+    const corrected = { ...WORKS.monaLisa.made, until: { ...WORKS.monaLisa.made.until, year: 1519 } };
+    const { rowCount } = await pool.query(
+      "UPDATE treasures SET made_until_year = 1519, curated_fields = '{made}' WHERE external_id = $1", [WORKS.monaLisa.externalId],
+    );
+    expect(rowCount).toBe(1);
+    await run('louvre', artMuseums, [WORKS.monaLisa, WORKS.altarpiece]);
+    expect((await work(WORKS.monaLisa.externalId)).made).toEqual(corrected);
+  });
+
   it('holds a work dated to its century as the century, never a year', async () => {
     expect(await work(WORKS.altarpiece.externalId)).toMatchObject({ made_year: 1550, made_span: 'century', made_until_year: null, made: WORKS.altarpiece.made });
   });

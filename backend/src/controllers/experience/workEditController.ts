@@ -18,6 +18,7 @@
  * below.
  */
 
+import { correctedMade } from '@tyr/shared/lifetime';
 import type { z } from 'zod/v4';
 import type { WorkEditResult } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
@@ -80,8 +81,6 @@ export async function editWork(
   // picture at all, and the two must not collapse: one drops a photograph and
   // its credit, the other leaves both alone.
   const picture = imageUrl === undefined ? undefined : (imageUrl || null);
-  // A typed date says what the curator knows, never a span or circa.
-  const made = madeDay === undefined ? undefined : madeDay && { ...madeDay, span: null, circa: false };
 
   // **The work is judged through the experience the curator came from.**
   //
@@ -117,7 +116,7 @@ export async function editWork(
 
   // What this edit claims, decided once: the transaction writes it onto the row
   // and the response reports it, and the two must be the same list.
-  const claims = claimsOf({ name, artists, made, picture });
+  const claims = claimsOf({ name, artists, made: madeDay, picture });
 
   // Whose photograph the new one is, asked before the transaction opens: it is
   // a request to somebody else's server, and a lock held across one is a lock
@@ -154,6 +153,10 @@ export async function editWork(
     // an unlocked read and this write would be undone by the rewrite below.
     const before = await lockWork(client, locked.lock, treasureId);
     if (!before) throw notFound('Work not found in this experience');
+
+    // Asked of the date held, since an end the curator left as it was keeps its span and circa.
+    const made = madeDay && correctedMade(before.made, madeDay);
+    if (madeDay && !made) throw createError('The last date is before the first', 400);
 
     await correctWork(client, locked.lock, treasureId, {
       name, artists, made, picture, credit,

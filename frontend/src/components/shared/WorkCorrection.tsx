@@ -48,14 +48,14 @@ import { tidyLabel } from '@tyr/shared/labels';
 import { MakerList, MAX_MAKERS } from './MakerList';
 import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type PickedDay, type TypedDay } from './DayChoice';
 import { madeWords } from './periodWords';
-import { EARLIEST_MADE_YEAR } from '@tyr/shared/lifetime';
+import { correctedMade, EARLIEST_MADE_YEAR, type GivenDay, type GivenMade } from '@tyr/shared/lifetime';
 import { PictureWithCredit } from './PictureWithCredit';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { queryKeys } from '../../api/queryKeys';
 import type { MadeDate } from '../../api/experiences';
 import type { WorkToCorrect } from './workToCorrect';
 
-type Correction = { name?: string; artists?: string[]; made?: PickedDay | null; imageUrl?: string };
+type Correction = { name?: string; artists?: string[]; made?: GivenMade | null; imageUrl?: string };
 
 /** What the curator changed, as one line for wherever the caller reports its answers. */
 export function correctionOutcome(work: WorkToCorrect, correction: Correction, reply: WorkEditResult): string {
@@ -70,7 +70,7 @@ export function correctionOutcome(work: WorkToCorrect, correction: Correction, r
   if (correction.made !== undefined) {
     changes.push(correction.made === null
       ? 'left undated'
-      : `dated ${madeWords({ ...correction.made, span: null, circa: false })}`);
+      : `dated ${madeWords(correctedMade(work.made, correction.made))}`);
   }
   if (correction.imageUrl !== undefined) {
     // Read off the reply rather than promised: Commons may name nobody, or may
@@ -184,20 +184,40 @@ export function refusals(name: string, picture: string, makers: string[] = []) {
   return { nameCleared, pictureRefused, tooManyMakers };
 }
 
-/**
- * When the work was made, as the date field holds it: the stored date where
- * there is one, as precisely as it is stored, and another typed in or none
- * known. The stored date stands while it is picked; a date typed in is sent
- * once it is a day, and "not known" over a stored date clears it.
- */
-function useMadeChoice(stored: MadeDate | null) {
+/** One end of the made date, as its date field holds it: the stored day while it is picked (`kept`), another typed in, or none. */
+function useEndChoice(stored: Omit<MadeDate, 'until'> | null) {
   const offer: PickedDay | null = stored && { year: stored.year, month: stored.month, day: stored.day };
   const [pick, setPick] = useState<DayPick>(stored ? 'source' : 'unknown');
   const [typed, setTyped] = useState<TypedDay>(NOTHING_TYPED);
-  const made = chosenDay(pick, offer, typed, EARLIEST_MADE_YEAR);
-  const incomplete = pick === 'other' && made === undefined;
-  const redated = pick === 'other' ? made !== undefined : pick === 'unknown' && stored !== null;
-  return { offer, pick, setPick, typed, setTyped, made, incomplete, redated };
+  const chosen = chosenDay(pick, offer, typed, EARLIEST_MADE_YEAR);
+  const day: GivenDay | null | undefined = chosen && pick === 'source' ? { ...chosen, kept: true } : chosen;
+  const changed = pick === 'other' || (pick === 'unknown' && stored !== null);
+  const offerLabel = madeWords(stored && { ...stored, until: undefined }) ?? undefined;
+  return { day, changed, field: { offer, offerLabel, pick, onPick: setPick, typed, onType: setTyped } };
+}
+
+/** The made date two ends give: null where the first is not known, undefined while either is not a day yet. */
+function madeOf(first: GivenDay | null | undefined, last: GivenDay | null | undefined): GivenMade | null | undefined {
+  if (first === null) return null;
+  if (!first || last === undefined) return undefined;
+  return last ? { ...first, until: last } : first;
+}
+
+/**
+ * When the work was made: its one date or the first of a range, and the last
+ * date, empty unless the work has one (#3354). Both are one fact, sent whole
+ * once either changed and each is a day. A first date not known leaves no
+ * range, and clears a stored date. A last date before the first is refused
+ * here in words, by the rule the server holds it to (`correctedMade`).
+ */
+function useMadeChoice(stored: MadeDate | null) {
+  const first = useEndChoice(stored);
+  const last = useEndChoice(stored?.until ?? null);
+  const undated = first.day === null;
+  const made = madeOf(first.day, last.day);
+  const backwards = made ? correctedMade(stored, made) === null : false;
+  const redated = made !== undefined && (first.changed || (last.changed && !undated));
+  return { first, last, undated, made, incomplete: made === undefined, backwards, redated };
 }
 
 export function WorkCorrection({ work, onDone, onCancel }: {
@@ -268,7 +288,7 @@ export function WorkCorrection({ work, onDone, onCancel }: {
   // is sent" would silently drop it, which is the bug it was added to fix.
   const refused = nameCleared
     || (pictureRefused && repictured)
-    || madeChoice.incomplete
+    || madeChoice.incomplete || madeChoice.backwards
     || (tooManyMakers && makersClaimed);
 
   const save = useMutation({
@@ -349,16 +369,11 @@ export function WorkCorrection({ work, onDone, onCancel }: {
       {/* The date field every curator's date is picked in (`DayChoice`): the
           stored date as precisely as it is stored, "16th century" rather than
           a year that stands for it, and a year alone is enough for another. */}
-      <DayChoice
-        label="Made"
-        offer={madeChoice.offer}
-        offerLabel={madeWords(work.made) ?? undefined}
-        pick={madeChoice.pick}
-        onPick={madeChoice.setPick}
-        typed={madeChoice.typed}
-        onType={madeChoice.setTyped}
-        withEra
-      />
+      <DayChoice label="Made" {...madeChoice.first.field} withEra />
+      {!madeChoice.undated && <DayChoice label="Last date" {...madeChoice.last.field} unknownLabel="Only one date" withEra />}
+      {madeChoice.backwards && (
+        <Typography variant="caption" color="error">The last date is before the first.</Typography>
+      )}
 
       <Stack spacing={0.5}>
         <TextField

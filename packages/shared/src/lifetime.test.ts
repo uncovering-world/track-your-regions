@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compareApproximate } from './approximateDates.js';
 import {
-  bridgedStanding, comparePlaceDates, madeDateFrom, sameMadeDate, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth,
+  bridgedStanding, comparePlaceDates, correctedMade, madeDateFrom, sameMadeDate, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth,
   longGapsOf, periodsFault, positionOrder, positionsFault, conditionOrder, conditionsFault, isCondition, PLACE_RUINED, PLACE_SECULAR, samePlaceDate,
   samePeriod, standsBy, startOrder, keyOfUse, type PlaceDate, type PlacePeriod,
 } from './lifetime.js';
@@ -469,6 +469,25 @@ describe('when a work was made: one date, or a range (#3354, ADR-0306)', () => {
   it('is none where the last date is before the first', () => {
     expect(madeDateFrom(date(1498), date(1494))).toBeNull();
     expect(madeDateFrom(date(-125), date(-150))).toBeNull();
+  });
+
+  it("is a curator's word exactly, and keeps the span and circa of an end left as it was (ADR-0302)", () => {
+    const day = (year: number) => ({ year, month: null, day: null });
+    const kept = (year: number) => ({ ...day(year), kept: true as const });
+    const augustus = { ...date(-20, { circa: true }), until: date(37, { circa: true }) };
+    expect(correctedMade(augustus, { ...kept(-20), until: day(14) })).toEqual({ ...date(-20, { circa: true }), until: date(14) });
+    expect(correctedMade(augustus, { ...day(-27), until: kept(37) })).toEqual({ ...date(-27), until: date(37, { circa: true }) });
+    const century = date(1550, { span: 'century' });
+    expect(correctedMade(century, { ...kept(1550), until: day(1610) })).toEqual({ ...century, until: date(1610) });
+    // One date of a range, and one date taken as it stands: about 100 BC, now 100 BC.
+    expect(correctedMade(augustus, kept(-20))).toEqual(date(-20, { circa: true }));
+    expect(correctedMade(date(-100, { circa: true }), day(-100))).toEqual(date(-100));
+    expect(correctedMade(augustus, { ...day(-20), until: day(37) })).toEqual({ ...date(-20), until: date(37) });
+    // One end typed again as it was, to take its "about" away: the other keeps its own.
+    expect(correctedMade(augustus, { ...day(-20), until: kept(37) })).toEqual({ ...date(-20), until: date(37, { circa: true }) });
+    // Kept of a date the work no longer holds is the day alone.
+    expect(correctedMade(date(-27, { circa: true }), kept(-20))).toEqual(date(-20));
+    expect(correctedMade(null, { ...day(1498), until: day(1494) })).toBeNull();
   });
 
   it('is the same as another only with the same last date', () => {

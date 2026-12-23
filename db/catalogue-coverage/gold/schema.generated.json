@@ -4253,6 +4253,20 @@
                   }
                 }
               ]
+            },
+            "made": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema156"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema156"
+                  }
+                }
+              ]
             }
           },
           "additionalProperties": false
@@ -5161,6 +5175,53 @@
     "__schema155": {
       "type": "string",
       "minLength": 1
+    },
+    "__schema156": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
     }
   }
 }

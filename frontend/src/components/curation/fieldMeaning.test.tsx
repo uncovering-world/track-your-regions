@@ -97,6 +97,8 @@ describe('values as readers see them', () => {
     expect(said('made', made(1550, 'century'))).toBe('16th century');
     expect(said('made', made(-100, null, true))).toBe('about 100 BC');
     expect(said('made', made(-400000))).toBe('400,000 BC');
+    // A held change of a range reads by both its ends (#3354).
+    expect(said('made', { ...made(1536), until: made(1541) })).toBe('1536–1541');
     expect(said('made', null)).toBe('not known');
   });
 
