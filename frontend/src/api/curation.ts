@@ -65,7 +65,7 @@ export type {
   ExperienceStateResult, PlaceCorrected, PartRecordStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeUndone, NearbyPicture,
   NearbyPictures, PointNamesakesAnswer, WebsiteCheckResult, WebsiteChecks, PictureClassResult, PictureClasses,
   AdmissionPin, AdmissionPinHandedBack, AdmissionPins, HandBackPinBody,
-  PartNotFound, PinQuestionAnswerBody, PinQuestionAnswered, PlaceIdentifier, PlaceIdentifiers, IdentifierSettled, IdentifierVerdictBody, PartItems, PartItemPreview, PartItemSet, PointItemTakenBack, CatalogueRefusalTakenBack, MergeProposalTakenBack, LiesWithinRefused, ViewsChosen, ViewSuggestions, VisitQuestionAnswerBody, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswerBody, PlannedKindAnswered, PlacementFailure, PublishResult, RefuseArrivalResult, RefuseContentsBody,
+  PartNotFound, PinQuestionAnswerBody, PinQuestionAnswered, PlaceIdentifier, PlaceIdentifiers, IdentifierSettled, IdentifierVerdictBody, PartItems, PartItemPreview, PartItemSet, PointItemTakenBack, CatalogueRefusalTakenBack, MergeProposalTakenBack, LiesWithinRefused, ViewsChosen, ViewSuggestions, VisitQuestionAnswerBody, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswerBody, PlannedKindAnswered, PublishResult, RefuseArrivalResult, RefuseContentsBody,
   RefuseContentsResult,
   RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   KeepOutOfKindBody, KeptOutOfKind, PlaceKindStanding, PlaceKindStandings,
@@ -131,9 +131,7 @@ export async function answerHeldPeriod(experienceId: number, body: HeldPeriodAns
  *
  * The answer can move visibility either way: `former` and `gone` each hide a
  * part that was shown, and taking one back shows it again only where the other
- * is not holding it. Which is why the reply says `offeredToReaders` outright,
- * and why it may carry `placementFailed`: a verdict that changes what a reader
- * sees places the object again, in either direction.
+ * is not holding it. Which is why the reply says `offeredToReaders` outright.
  */
 export async function setPartRecordState(
   experienceId: number,

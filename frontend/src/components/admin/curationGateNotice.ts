@@ -18,7 +18,7 @@
 
 import type { PublishWaitingResult } from '../../api/admin';
 import { plural } from '../../utils/plural';
-import { outOfScopeClause, refusalClauses, stalePlacementClause } from '../../utils/noticeClauses';
+import { outOfScopeClause, refusalClauses } from '../../utils/noticeClauses';
 
 /**
  * The opening clause: what happened to the source, not to the request.
@@ -43,19 +43,6 @@ function openingClause(result: PublishWaitingResult): string {
     && result.outOfScope === 0
     && result.heldLeftForReview === 0;
   return nothingThere ? 'Nothing was waiting.' : 'Nothing was published.';
-}
-
-/**
- * Publications that landed with their regions left stale, named rather than counted
- * — the shared clause, fed the shape this response carries. The same sentence the
- * single-object card says, through the same helper: a second implementation of it
- * rendered "world view null" for the shape the server sends when *listing* the world
- * views is what failed.
- */
-function staleClause(published: PublishWaitingResult['published']): string[] {
-  return stalePlacementClause(
-    published.filter(o => o.placementFailed).map(o => ({ name: o.name, worldViews: o.placementFailedWorldViews })),
-  );
 }
 
 /**
@@ -104,7 +91,6 @@ export function noticeFor(result: PublishWaitingResult): string {
     ...refusalClauses(result.refused),
   ];
   parts.push(...outOfScopeClause(result.outOfScope));
-  parts.push(...staleClause(result.published));
   if (result.heldLeftForReview === null) {
     // The count failed after the publications committed, so the reply arrived without
     // it. Points at where the number lives rather than promising one will be there: the

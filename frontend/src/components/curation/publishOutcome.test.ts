@@ -110,61 +110,6 @@ describe('publishOutcomeFor', () => {
     expect(line).not.toContain('imageUrl');
   });
 
-  it('asks for one world view in the singular', () => {
-    const line = publishOutcomeFor(item, result({
-      locationsPublished: 1,
-      placementFailed: true,
-      placementFailedWorldViews: [{ id: 4, name: 'Continents' }],
-    }));
-
-    expect(line).toContain('not recomputed in Continents (world view 4)');
-    expect(line).toContain('tell one this object and that world view.');
-  });
-
-  it('asks for several in the plural, which is the ordinary shape', () => {
-    // One failure per world view: a publication that failed in three of them printed a
-    // list and then said "that world view", in the sentence meant to be forwarded as is.
-    const line = publishOutcomeFor(item, result({
-      locationsPublished: 1,
-      placementFailed: true,
-      placementFailedWorldViews: [
-        { id: 4, name: 'Continents' },
-        { id: 7, name: 'Oceans' },
-        { id: 9, name: 'Empires' },
-      ],
-    }));
-
-    expect(line).toContain('tell one this object and those world views.');
-    expect(line).not.toContain('that world view');
-  });
-
-  it('takes the plural for an empty list', () => {
-    const line = publishOutcomeFor(item, result({
-      locationsPublished: 1,
-      placementFailed: true,
-      placementFailedWorldViews: [],
-    }));
-
-    expect(line).toContain('its world views');
-    expect(line).toContain('those world views');
-  });
-
-  it('takes the plural for the one entry that stands for all of them', () => {
-    // `placeAfterRelease` returns a single `{id: null}` when listing the world views is
-    // itself what failed, so nothing was placed anywhere. It is one array element and it
-    // names no world view — counting it as "one" put a singular phrase under
-    // `worldViewList`'s "every world view — they could not even be listed".
-    const line = publishOutcomeFor(item, result({
-      locationsPublished: 1,
-      placementFailed: true,
-      placementFailedWorldViews: [{ id: null, name: null }],
-    }));
-
-    expect(line).toContain('every world view — they could not even be listed');
-    expect(line).toContain('those world views');
-    expect(line).not.toContain('that world view');
-  });
-
   it('says the card is still standing after a one-row publish', () => {
     // The symmetry a refusal already had: publishing one of six leaves the rest
     // waiting, and the refetch shows a card that looks unanswered otherwise. A
@@ -231,8 +176,7 @@ describe('heldRefusalOutcomeFor', () => {
 
 describe('one answer sent as two requests (#1599)', () => {
   it('reports the held half from the first response and the contents from the second', () => {
-    const held = result({ appliedFields: ['subtitle'], fromSyncLogId: 169, placementFailed: true,
-      placementFailedWorldViews: [{ id: 5, name: 'Administrative' }] });
+    const held = result({ appliedFields: ['subtitle'], fromSyncLogId: 169 });
     const contents = result({ treasuresPublished: 1, treasureLinksPublished: 1 });
 
     expect(mergedPublishResult(held, contents)).toEqual({
@@ -240,8 +184,6 @@ describe('one answer sent as two requests (#1599)', () => {
       appliedFields: ['subtitle'],
       fromSyncLogId: 169,
       partsNotFound: undefined,
-      placementFailed: true,
-      placementFailedWorldViews: [{ id: 5, name: 'Administrative' }],
     });
   });
 });

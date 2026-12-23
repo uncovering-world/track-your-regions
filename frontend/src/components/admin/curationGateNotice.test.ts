@@ -123,54 +123,6 @@ describe('what did not happen', () => {
       .toContain('3 objects outside your scope, left alone.');
   });
 
-  it('names the objects and world views a publication left stale', () => {
-    // Rebuilding a world view is an admin's job, so the curator's one useful act is
-    // naming which object and which world view. A count would reduce them to
-    // "something about regions failed".
-    const notice = noticeFor(result({
-      published: [
-        object({
-          locationsPublished: 1,
-          placementFailed: true,
-          placementFailedWorldViews: [{ id: 4, name: 'Continents' }],
-        }),
-        object({ id: 2, name: 'Rijksmuseum', locationsPublished: 1 }),
-      ],
-    }));
-
-    // The id travels with the name, through the same helper the single-object card uses:
-    // the curator reports the name, the admin searches by the number.
-    expect(notice).toContain('Museo Nacional del Prado in Continents (world view 4)');
-    expect(notice).toContain('Tell an admin');
-    expect(notice).not.toContain('Rijksmuseum');
-  });
-
-  it('keeps the handover line to one level of brackets with several world views', () => {
-    // `worldViewList` returns `Name (world view N)` and joins several with commas, so
-    // wrapping each object's list in brackets nested a comma-separated list inside
-    // parentheses inside a semicolon-separated list. One world view per object hides it;
-    // two do not, and this line exists to be forwarded to an admin word for word.
-    const notice = noticeFor(result({
-      published: [
-        object({
-          name: 'Prado',
-          placementFailed: true,
-          placementFailedWorldViews: [{ id: 1, name: 'GADM' }, { id: 4, name: 'Continents' }],
-        }),
-        object({
-          id: 2,
-          name: 'Rijksmuseum',
-          placementFailed: true,
-          placementFailedWorldViews: [{ id: 4, name: 'Continents' }],
-        }),
-      ],
-    }));
-
-    expect(notice).toContain('Prado in GADM (world view 1), Continents (world view 4); '
-      + 'Rijksmuseum in Continents (world view 4).');
-    expect(notice).not.toContain('))');
-  });
-
   it('agrees with the count when talking about held changes', () => {
     expect(noticeFor(result({ heldLeftForReview: 1 })))
       .toContain('1 held change still waiting on its own card.');

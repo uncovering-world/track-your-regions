@@ -261,18 +261,15 @@ describe("a curator's series answer in the history (#2126)", () => {
     mockedTakeBackSeries.mockReset();
   });
 
-  it('takes back the answer of its row, and says where the place could not be re-placed', async () => {
+  it('takes back the answer of its row', async () => {
     mockedLog.mockResolvedValue([ANSWERED]);
     mockedTakeBackSeries.mockResolvedValue({
-      experienceId: 13534, withdrawn: 1, shapeRestored: true,
-      placementFailed: true, placementFailedWorldViews: [{ id: 4, name: 'Wikivoyage' }],
-    });
+      experienceId: 13534, withdrawn: 1, shapeRestored: true, });
     openHistory(13534);
 
     expect(await screen.findByText('A group of places: Catacomb of Priscilla')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Take back this answer' }));
     await waitFor(() => expect(mockedTakeBackSeries).toHaveBeenCalledWith(13534, 30));
-    expect(await screen.findByText(/It could not be re-placed into .*Wikivoyage.*\. Tell an admin\./)).toBeTruthy();
   });
 
   it('says it is asked again only where the take-back made it a question again', async () => {
@@ -307,7 +304,7 @@ describe("a place a curator took out of a kind, in its history (#3084)", () => {
 
   it('says why it was taken out, and takes it back into the kind from its row', async () => {
     mockedLog.mockResolvedValue([KEPT_OUT]);
-    mockedTakeBackKept.mockResolvedValue({ admission: 'admitted', published: false, placementFailed: false, placementFailedWorldViews: [] });
+    mockedTakeBackKept.mockResolvedValue({ admission: 'admitted', published: false });
     openHistory(1011);
 
     fireEvent.click(await screen.findByRole('button', { name: 'Why' }));

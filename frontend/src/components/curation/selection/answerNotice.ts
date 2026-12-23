@@ -5,14 +5,14 @@
  * clause is a claim about what happened, assembled from separate builders so
  * each can be tested on its own. What became visible first, then what stopped
  * being shown, then everything that did not happen — refusals grouped by
- * reason and capped, what was out of scope, what could not be re-placed. A
+ * reason and capped, what was out of scope. A
  * batch that stopped on a transport error says which objects may already be
  * answered, since each was its own transaction.
  */
 
 import type { ReviewAnswer, ReviewAnswerResult } from '../../../api/reviewQueue';
 import { plural } from '../../../utils/plural';
-import { outOfScopeClause, refusalClauses, stalePlacementClause } from '../../../utils/noticeClauses';
+import { outOfScopeClause, refusalClauses } from '../../../utils/noticeClauses';
 import type { AnswerStopped } from './answerRows';
 
 type Kind = ReviewAnswerResult['answered'][number]['kind'];
@@ -166,7 +166,6 @@ export function answerNoticeFor(result: ReviewAnswerResult): string {
     ...releasedClause(result.answered),
     ...refusalClauses(result.refused),
     ...outOfScopeClause(result.outOfScope),
-    ...stalePlacementClause(result.placementFailed, 'answered'),
   ].join(' ');
 }
 

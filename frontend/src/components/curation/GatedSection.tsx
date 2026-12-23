@@ -29,7 +29,6 @@ import {
 import { namedMembership } from '../../utils/namedMembership';
 import type { HeldPart, ProposedField, ReviewQueueItem } from '../../api/reviewQueue';
 import { plural } from '../../utils/plural';
-import { worldViewList } from '../../utils/worldViewList';
 import { CHANGE_ANSWERS, CHANGE_COLUMNS, SAID } from './selection/answerWords';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
@@ -453,8 +452,7 @@ function useSectionAnswers(group: GatedGroup, item: ReviewQueueItem, heading: st
     },
     said: alone ? said : undefined,
     // Say what landed. The card steps aside, so this is the only place a released
-    // withdrawal or a failed re-placement can be reported — and a publication whose
-    // regions went stale must not read as an unqualified success.
+    // withdrawal can be reported.
     outcome: data => publishOutcomeFor(item, data),
   });
 
@@ -634,16 +632,10 @@ function keptOutOutcomeFor(
     points > 0 ? plural(points, 'unread point') : null,
     works > 0 ? plural(works, 'unread work') : null,
   ].filter(Boolean).join(' and ');
-  // The re-placement a refused point calls for — it counts toward no region
-  // now — where it failed: named for an admin, through the same helper every
-  // other placement line uses.
-  const stale = data?.placementFailed
-    ? ` ${name} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
-    : '';
   // Where they come back from, said in the line that put them there (#859): the
   // list is collapsed at the foot of this page and nothing else shows them.
   return `${parts || 'Nothing'} under ${placeInSentence(item.name)} turned down. They stay hidden and are no longer `
-    + `asked about. They come back from the turned-down list at the foot of this page.${stale}`;
+    + `asked about. They come back from the turned-down list at the foot of this page.`;
 }
 
 /** The kind whose rule admits a museum by the famous works it holds (ADR-0023); no other kind weighs them. */

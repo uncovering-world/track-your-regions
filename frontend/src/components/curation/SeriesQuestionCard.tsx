@@ -43,7 +43,6 @@ import { formatDayMonth } from '../../utils/dateFormat';
 import { distanceLabel } from '../../utils/moveDescription';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
-import { worldViewList } from '../../utils/worldViewList';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { ChoiceButton, NotSure, saveLabel } from '../shared/ReasonPick';
@@ -365,9 +364,6 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
         queryKey: queryKeys.curation.seriesCandidates(item.id, question.readAt),
       }),
       said: saidWords(picked, parts, same),
-      outcome: (data) => (data.placementFailed
-        ? `${placeInSentence(item.name, 'start')} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
-        : undefined),
       // Answered elsewhere, or its parts changed: the queue is read again.
       onRefused: (error) => {
         if (error instanceof ApiError && error.status === 409) {

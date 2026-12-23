@@ -22,7 +22,6 @@ import {
 } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatDateTime } from '../../utils/dateFormat';
-import { worldViewList } from '../../utils/worldViewList';
 import { ItemHeader } from './queueCard';
 import { FieldRows } from './FieldRows';
 import { footLine, proposedOf, rowsByField } from './fieldRowWords';
@@ -310,17 +309,6 @@ export function outcomeFor(
   // wrote, and the card said nothing about a photographer. Without this line
   // the name under the picture simply stops being there.
   if (data.releasedCredit) parts.push('its picture credit dropped with it');
-  // Through `worldViewList`, like every other placement report, and in the same
-  // sentence rather than a second one: a pin that moved and whose region rows
-  // did not follow is a place on the map and absent from the country's list, and
-  // the curator cannot re-assign anything themselves. Read before the empty check
-  // below, because a failure nobody is told about is worse than a line with
-  // nothing else in it.
-  const stale = data.placementFailed
-    ? ` The place moved, but its regions could not be recomputed in ${worldViewList(data.placementFailedWorldViews)}`
-      + ' — they are out of date until an admin re-runs placement.'
-    : '';
-  const place = placeInSentence(item.name, 'start');
-  if (parts.length === 0) return stale === '' ? undefined : `${place}:${stale}`;
-  return `${place}: ${parts.join('; ')} — from run ${data.fromSyncLogId}.${stale}`;
+  if (parts.length === 0) return undefined;
+  return `${placeInSentence(item.name, 'start')}: ${parts.join('; ')} — from run ${data.fromSyncLogId}.`;
 }

@@ -239,15 +239,6 @@ describe('correctionOutcome', () => {
     expect(blocked).toContain('answering this place’s own question first');
   });
 
-  it('carries the placement handover where the regions did not follow', () => {
-    const line = correctionOutcome(place(), { latitude: 49.0442, longitude: 3.97 }, {
-      ...reply,
-      placementFailed: true,
-      placementFailedWorldViews: [{ id: 4, name: 'Base layer' }],
-    });
-    expect(line).toContain('could not be re-placed in Base layer (world view 4)');
-  });
-
   it('claims both where both changed', () => {
     const line = correctionOutcome(place(), { name: 'X', latitude: 49.0442, longitude: 3.97 }, reply);
     expect(line).toContain('renamed to “X” and moved 1.1 km east.');

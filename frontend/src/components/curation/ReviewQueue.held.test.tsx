@@ -332,66 +332,6 @@ describe('ReviewQueue', () => {
       expect(await screen.findByText(/2 points and 12 works now visible/)).toBeInTheDocument();
     });
 
-    it('does not report a publication with stale regions as an unqualified success', async () => {
-      mockedPublish.mockResolvedValue({
-        ...PUBLISHED, locationsPublished: 1, placementFailed: true,
-        placementFailedWorldViews: [{ id: 4, name: 'Wikivoyage' }],
-      });
-      mockedFetch
-        .mockResolvedValueOnce({
-          missing: [], refused: [], conflicts: [], held: [HELD_PAIR], limit: 25,
-        })
-        .mockResolvedValue({ missing: [], refused: [], conflicts: [], limit: 25 });
-      renderQueue();
-
-      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
-
-      expect(await screen.findByText(/were not recomputed/)).toBeInTheDocument();
-    });
-
-    it('names the world views a curator has to report, since they cannot re-place them', async () => {
-      mockedPublish.mockResolvedValue({
-        ...PUBLISHED, placementFailed: true,
-        placementFailedWorldViews: [{ id: 4, name: 'Wikivoyage' }, { id: 7, name: null }],
-      });
-      mockedFetch
-        .mockResolvedValueOnce({
-          missing: [], refused: [], conflicts: [], held: [HELD_PAIR], limit: 25,
-        })
-        .mockResolvedValue({ missing: [], refused: [], conflicts: [], limit: 25 });
-      renderQueue();
-
-      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
-
-      // Region assignment is admin-only end to end, and this page's ordinary
-      // reader is a scoped curator. "Something about regions failed" is not a
-      // thing they can hand to an admin; a named world view is. The id rides
-      // along because that is what the admin works from.
-      const notice = await screen.findByText(/were not recomputed/);
-      expect(notice).toHaveTextContent('Wikivoyage (world view 4)');
-      expect(notice).toHaveTextContent('world view 7');
-      expect(notice).toHaveTextContent(/only an admin can run a re-assignment/);
-    });
-
-    it('says nothing was even attempted when the world views could not be listed', async () => {
-      mockedPublish.mockResolvedValue({
-        ...PUBLISHED, placementFailed: true,
-        placementFailedWorldViews: [{ id: null, name: null }],
-      });
-      mockedFetch
-        .mockResolvedValueOnce({
-          missing: [], refused: [], conflicts: [], held: [HELD_PAIR], limit: 25,
-        })
-        .mockResolvedValue({ missing: [], refused: [], conflicts: [], limit: 25 });
-      renderQueue();
-
-      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
-
-      // A different fact from a named world view refusing: nothing was placed at
-      // all, and there is no world view to name.
-      expect(await screen.findByText(/could not even be listed/)).toBeInTheDocument();
-    });
-
     it('drops the object\'s own caches, not only this queue', async () => {
       mockedFetch.mockResolvedValue({
         missing: [], refused: [], conflicts: [], held: [HELD_PAIR], limit: 25,
