@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kamla-nagar-market
+statements:
+  name: Kamla Nagar Market
+  alias: [Kamla Nagar, कमला नगर]
+  shape: area
+  location: {value: {lat: 28.68, lon: 77.2}, source: "https://en.wikivoyage.org/wiki/Delhi/North", note: "a rounded point"}
+  placed_in: India > Delhi
+  stood: {from: "195X", source: "https://en.wikipedia.org/wiki/Kamla_Nagar,_Delhi", note: "the colony was built in the 1950s, and its streets turned to shops later"}
+  access: {value: open, source: "https://lbb.in/delhi/lbb-market-guide", note: "10:00 to 22:00, closed on Monday (guide of 2025)"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/kamla_nagar.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kamla_Nagar,_Delhi"
+  picture: {rule: "Shops and students on Bungalow Road or at one of the two roundabouts", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kamla_Nagar,_Delhi"
+  - "https://delhitourism.gov.in/shopping/kamla_nagar.html"
+  - "https://lbb.in/delhi/lbb-market-guide"
+  - "https://en.wikivoyage.org/wiki/Delhi/North"
+unmodelled: []
+notes: |
+  The students' market, next to the North Campus of Delhi University: cheap clothes, brand shops, booksellers and spicy street
+  food. The streets run out from two roundabouts, Bada Gol Chakkar and Chhota Gol Chakkar, the big and the small circle;
+  Bungalow Road has the books. People live on the upper floors.
+  The quarter is named after Kamala Nehru, a campaigner for independence and the wife of Jawaharlal Nehru. Wikidata has items
+  for the neighbourhood only.

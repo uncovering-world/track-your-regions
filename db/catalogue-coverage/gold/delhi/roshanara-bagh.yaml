@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: roshanara-bagh
+ids: {wikidata: Q7368825}
+statements:
+  name: Roshanara Bagh
+  alias: [Roshanara Garden, Raushanara's Garden, "रोशनारा बाग"]
+  shape: area
+  location: {lat: 28.67306, lon: 77.19778}
+  placed_in: India > Delhi
+  stood: {from: "1650", source: "https://en.wikipedia.org/wiki/Roshanara_Bagh", note: "work began in that year by the article; laid out in it by Wikivoyage"}
+  construction: {from: "1650", until: "", source: "https://en.wikipedia.org/wiki/Roshanara_Bagh", note: "the garden and the tomb in it, for Roshanara Begum, daughter of Shah Jahan"}
+  use: {value: tomb, from: "1671", source: "https://en.wikipedia.org/wiki/Roshanara_Bagh", note: "Roshanara Begum was buried in her pavilion"}
+  access: {value: open, source: "https://www.indiatvnews.com/lifestyle/news/delhi-s-mughal-era-garden-roshanara-bagh-refurbished-here-s-what-has-changed-2024-03-21-922572", note: "a public garden of the city; no page read gives its hours. The club beside it is for members"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Roshanara_Bagh"
+  picture: "Tomb of Roshanara Begum, north Delhi.jpg"
+  outline: {osm: way/290559810}
+kinds:
+  parks-and-gardens: {type: garden}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Roshanara_Bagh"
+  - "https://en.wikivoyage.org/wiki/Delhi/North"
+  - "https://www.indiatvnews.com/lifestyle/news/delhi-s-mughal-era-garden-roshanara-bagh-refurbished-here-s-what-has-changed-2024-03-21-922572"
+  - "https://thepatriot.in/reports/delhi-roshanara-bagh-to-get-a-complete-makeover-by-october-end-54143"
+  - "https://www.millenniumpost.in/delhi/l-g-saxena-unveils-restored-roshanara-club-calls-it-big-moment-for-delhiites-620527"
+unmodelled: []
+notes: |
+  A Mughal princess's garden in the north of the city. Roshanara, a daughter of Shah Jahan, sided with her brother
+  Aurangzeb in the war for the throne and was for some years the first lady of the empire; she fell from favour and died in
+  1671. Her tomb, a brick pavilion with a small domed kiosk at each corner, is by the article all that is left of the garden
+  as it was; Patriot names an old gate too.
+  Works were done of late: by March 2024 the city had cleaned and refilled the lake of four acres, long a rubbish dump, with
+  treated water, and laid paths and play grounds; in July 2024 the Archaeological Survey was mending the tomb's lattices, the
+  gate and the tank, to be done by October. No later page was read on how it looks now. Water birds come to the lake in
+  winter.
+  The Roshanara Club beside it, opened in 1922, is held to be the birthplace of India's cricket board. The state took it over
+  in September 2023 and opened it again, restored, on 27 July 2025.

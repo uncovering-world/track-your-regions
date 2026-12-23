@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: south-extension-market
+statements:
+  name: South Extension Market
+  alias: [South Ex, South Extension, NDSE]
+  shape: area
+  location: {value: {lat: 28.56856, lon: 77.22033}, source: "https://en.wikivoyage.org/wiki/Delhi/South_East"}
+  placed_in: India > Delhi
+  stood: true
+  access: {value: open, source: "https://lbb.in/delhi/lbb-market-guide", note: "10:00 to 20:30, closed on Monday (guide of 2025); Sunday is the busiest day by Delhi Tourism"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/south_ext.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/South_Extension"
+  picture: {rule: "The shop fronts along the Ring Road in Part I or Part II", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/South_Extension"
+  - "https://delhitourism.gov.in/shopping/south_ext.html"
+  - "https://lbb.in/delhi/lbb-market-guide"
+  - "https://en.wikivoyage.org/wiki/Delhi/South_East"
+unmodelled: []
+notes: |
+  Brand shops, jewellers and sari houses on the two sides of the Ring Road, Part I and Part II, just east of the hospital
+  called AIIMS. It is among the dear markets of the city: wedding clothes, gold, silk and shawls rather than bargains. The
+  metro station South Extension is on the pink line.
+  Two domed tombs known as Bade Khan's and Chote Khan's stand in the quarter behind, the larger of the 16th century. Wikidata
+  has an item for the neighbourhood only.

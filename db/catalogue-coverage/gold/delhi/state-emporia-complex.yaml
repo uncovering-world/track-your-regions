@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: state-emporia-complex
+statements:
+  name: State Emporia Complex
+  alias: [State Emporiums, State Emporium, Baba Kharak Singh Marg emporia]
+  shape: line
+  placed_in: India > Delhi
+  within: {value: connaught-place, source: "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi", note: "on Baba Kharak Singh Marg, one of the roads that run out from its circles"}
+  stood: {from: "197X", source: "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi", note: "it came up at the same time as Palika Bazaar, in the late 1970s"}
+  access: {value: open, source: "https://delhitourism.gov.in/shopping/baba_kharak.html", note: "a row of shops, each run by a state; the page, undated, gives no hours"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/baba_kharak.html"
+  address: "Baba Kharak Singh Marg, New Delhi"
+  picture: "State Emporia Complex - Baba Kharak Singh Marg - New Delhi 2014-05-14 3540-3541.TIF"
+kinds:
+  markets: {}
+sources:
+  - "https://delhitourism.gov.in/shopping/baba_kharak.html"
+  - "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/North"
+unmodelled: []
+notes: |
+  The states of India side by side on one road, each with a shop of its own crafts. Among them are Zoon of Kashmir for shawls,
+  Poompuhar of Tamil Nadu for bronze, Cauvery of Karnataka for silk, Amrapali of Bihar for Madhubani paintings, Rajasthali and
+  Gurjari for printed cotton, Manjusha of West Bengal for saris and tea, Mrignayani of Madhya Pradesh for carved wood, and
+  Purbasha of Tripura for bamboo and cane.
+  The Rajiv Gandhi Handicrafts Bhavan is beside them. One can bargain a little in some, says Wikivoyage.
+  No location is stated: the only point found, Wikivoyage's, lies more than a kilometre from the Hanuman Temple, which is on
+  the same road. No Wikidata item was found.

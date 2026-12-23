@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-imperial
+ids: {wikidata: Q15707404}
+statements:
+  name: The Imperial
+  alias: [Imperial Hotel, The Imperial New Delhi, "द इम्पीरियल"]
+  shape: point
+  location: {lat: 28.6255, lon: 77.2158}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: judgement, note: "on Janpath, the cross axis of the quarter's plan"}
+  stood: {from: "1936", source: "https://en.wikipedia.org/wiki/The_Imperial,_New_Delhi", note: "Wikivoyage and the Hindi article have 1931"}
+  construction:
+    - {until: "1936", source: "https://en.wikipedia.org/wiki/The_Imperial,_New_Delhi", note: "for S. B. S. Ranjit Singh, a landowner"}
+  maker:
+    - {value: F. B. Blomfield, role: architect, source: "https://en.wikipedia.org/wiki/The_Imperial,_New_Delhi", note: "an associate of Edwin Lutyens"}
+  use: {value: hotel, from: "1936", source: "https://en.wikipedia.org/wiki/The_Imperial,_New_Delhi"}
+  access: {value: open, source: "https://www.theimperialindia.com/restaurants-and-bars/1911-restaurant", note: "for guests of the hotel and of its restaurants and bars: 1911 from 6:30 to 23:45, the bar Patiala Peg from 11:30 to 0:30, afternoon tea in The Atrium from 15:00 to 18:00 at 2,850 rupees and tax, by the hotel's pages read in December 2026"}
+  visible: something
+  website: "https://www.theimperialindia.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Imperial,_New_Delhi"
+  address: "Janpath, New Delhi"
+  picture: "The Imperial, New Delhi.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Imperial,_New_Delhi"
+  - "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/North"
+  - "https://hi.wikipedia.org/wiki/द_इम्पीरियल,_नई_दिल्ली"
+  - "https://www.theimperialindia.com/restaurants-and-bars/1911-restaurant"
+  - "https://www.theimperialindia.com/restaurants-and-bars/the-atrium"
+  - "https://www.theimperialindia.com/restaurants-and-bars/patiala-peg"
+  - "https://www.theimperialindia.com/history-of-the-imperial"
+unmodelled: []
+notes: |
+  New Delhi's first grand hotel, on Janpath close to Connaught Place, in a mix of Art Deco, Victorian and colonial styles. It
+  belongs to the Akoi family. The Viceroy, Lord Willingdon, opened it in 1936; his wife chose the name and the lion of its
+  crest. The hotel says that its architect Blomfield planned it in 1934. It was restored from 1996 to 2001.
+  In its rooms Nehru, Gandhi, Jinnah and Mountbatten met to talk over the Partition of India and the making of Pakistan. The
+  house keeps a large collection of colonial and later art, with a gallery and a museum of its own.
+  Those who do not stay come for its bars and restaurants. The hotel names 1911, The Spice Route, San Gimignano, The Atrium
+  and the bars Patiala Peg, 1911 and The Hardinge.

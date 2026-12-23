@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yoga
+ids: {wikidata: Q9350}
+statements:
+  name: Yoga class
+  alias: [Yoga in Delhi]
+  shape: none
+  is_class: true
+  placed_in: {value: India > Delhi, source: "https://sivananda.org.in/delhi/"}
+  held_at:
+    - {value: lodi-gardens, source: "https://dailypioneer.com/delhi/yoga-day-ndmc-to-host-sessions-at-8-key-sites-on-sunday", note: "the open-air session of 21 June 2026"}
+    - {value: talkatora-gardens, source: "https://dailypioneer.com/delhi/yoga-day-ndmc-to-host-sessions-at-8-key-sites-on-sunday", note: "the open-air session of 21 June 2026"}
+    - {value: kartavya-path, source: "https://dailypioneer.com/delhi/yoga-day-ndmc-to-host-sessions-at-8-key-sites-on-sunday", note: "the open-air session of 21 June 2026"}
+    - {value: nehru-park, source: "https://en.wikipedia.org/wiki/Nehru_Park,_Delhi", note: "morning classes"}
+  access: {value: open, source: "https://sivananda.org.in/delhi/", note: "classes every morning and evening at the Sivananda centre in Kailash Colony; a newcomer takes a trial class or the beginners' course first, and after the course may drop in (page of December 2026)"}
+  website: "https://sivananda.org.in/delhi/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yoga"
+  picture: "The participants in the mass performance of Common Yoga Protocol, on the occasion of the 4th International Day of Yoga -2018, at Nehru Park, in New Delhi on June 21, 2018.JPG"
+kinds:
+  wellness: {}
+sources:
+  - "https://sivananda.org.in/delhi/"
+  - "https://sivananda.org.in/delhi/classes/"
+  - "https://dailypioneer.com/delhi/yoga-day-ndmc-to-host-sessions-at-8-key-sites-on-sunday"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/embark-on-a-journey-of-wellness-in-delhi"
+  - "https://en.wikipedia.org/wiki/Nehru_Park,_Delhi"
+  - "https://en.wikipedia.org/wiki/Yoga"
+unmodelled:
+  - fact: "Yoga is taught at many centres and in many parks of Delhi"
+    class: one-of-many-places
+    missing: "an open set of centres and parks, which held_at would have to name whole"
+  - fact: "Yoga is an Indian practice taught all over the country and the world, and Delhi is one place among many to take a class"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect"
+notes: |
+  Postures, breathing and rest in the country where the practice began. For a visitor of a few days the simplest is a trial
+  class at a centre used to newcomers. The Sivananda centre, founded in 1992 and near the Kailash Colony metro station,
+  teaches a set order: breathing, sun salutation, twelve basic postures, rest.
+  India's tourism office names also the state's Morarji Desai National Institute of Yoga, with courses from three months, and
+  the houses of the Art of Living, Isha and Osho.
+  On 21 June, the International Day of Yoga, people practise together in the parks; for 2026 the city council announced
+  sessions at eight places and expected over 5,000.
+  Wikidata's item is yoga as a whole.

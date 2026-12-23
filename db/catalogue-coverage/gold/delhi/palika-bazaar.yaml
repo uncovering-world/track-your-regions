@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palika-bazaar
+ids: {wikidata: Q7127533}
+statements:
+  name: Palika Bazaar
+  alias: [Palika Bazar, "पालिका बाज़ार"]
+  shape: area
+  location: {lat: 28.631, lon: 77.2186}
+  placed_in: India > Delhi
+  within: {value: connaught-place, source: "https://en.wikipedia.org/wiki/Palika_Bazaar", note: "between the inner and the outer circle"}
+  stood: {from: "1979", source: "https://en.wikipedia.org/wiki/Palika_Bazaar", note: "in the late 1970s by Delhi Tourism"}
+  use: {value: covered market, from: "1979", source: "https://en.wikipedia.org/wiki/Palika_Bazaar"}
+  access: {value: open, source: "https://delhitourism.gov.in/shopping/palika_bazar.html", note: "closed on Sunday (page undated)"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/palika_bazar.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Palika_Bazaar"
+  picture: "পালিকা বাজার, দিল্লি.jpg"
+  outline: {osm: way/1393736849}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Palika_Bazaar"
+  - "https://delhitourism.gov.in/shopping/palika_bazar.html"
+  - "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi"
+unmodelled: []
+notes: |
+  An underground, air-conditioned market below Connaught Place with 380 numbered shops. It sells cheap clothes, shoes and
+  electronic goods, and one bargains hard. The main gate faces Central Park, with the car park on its left.
+  The United States has had it on its list of notorious markets since 2009, for counterfeit goods and pirated software. After
+  two shopkeepers raped a customer in April 2007 the police advised women not to go in alone, and the press wrote of harassment. Custom has fallen
+  since the 1990s, and the city council has plans to renew it.

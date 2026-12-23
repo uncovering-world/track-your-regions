@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guru-tegh-bahadur-memorial
+statements:
+  name: Guru Tegh Bahadur Memorial
+  alias: [Guru Tegh Bahadur Smarak, GTB Memorial]
+  shape: area
+  location: {value: {lat: 28.8542, lon: 77.1265}, source: "https://en.wikivoyage.org/wiki/Delhi/North"}
+  placed_in: India > Delhi
+  stood: true
+  commemorates: {value: Q2019145, source: "https://delhitourism.gov.in/tourist_place/gtb.html", note: "Guru Tegh Bahadur, the ninth Guru of the Sikhs"}
+  access: {value: open, source: "https://delhitourism.gov.in/tourist_place/gtb.html", note: "10:00 to 18:00 from March to October, 8:00 to 17:30 from November to February; 10 rupees, 5 for a child under 12 (page undated)"}
+  visible: something
+  website: "https://delhitourism.gov.in/tourist_place/gtb.html"
+  address: "GT Karnal Road, Singhu Border, Delhi"
+  picture: {rule: "The tall pylon with its petals and the three C-shaped arches", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://delhitourism.gov.in/tourist_place/gtb.html"
+  - "https://www.tribuneindia.com/news/delhi/renovation-of-guru-tegh-bahadurs-memorial-at-singhu-border-on-cards"
+  - "https://www.tribuneindia.com/news/delhi/minister-sirsa-vows-revamp-of-guru-tegh-bahadur-memorial"
+  - "https://en.wikivoyage.org/wiki/Delhi/North"
+  - "https://en.wikipedia.org/wiki/Gurdwara_Sis_Ganj_Sahib"
+unmodelled:
+  - fact: "The sound and light show at the Guru Tegh Bahadur Memorial in Delhi does not run"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  A memorial garden beside the highway at the city's northern border, to the ninth Guru of the Sikhs, beheaded in 1675 on the
+  order of the Mughal emperor Aurangzeb. A pylon 24 metres high with petals at its foot stands for him, three arches shaped
+  like a C for his three followers, and ten blocks of stone carry sayings of the ten Gurus. There are 11.87 acres of lawns and
+  a cafe.
+  In April 2025 two ministers found it run down, its lights broken and its show out of order; in June the city announced a
+  renovation and a new daily show. No page read says that either is done, and Delhi Tourism's page still marks the show as not
+  working.
+  The place of his death is marked by the Gurdwara Sis Ganj Sahib in Old Delhi. No page read dates the memorial. No Wikidata
+  item was found.

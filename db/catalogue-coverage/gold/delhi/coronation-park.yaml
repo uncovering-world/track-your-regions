@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coronation-park
+ids: {wikidata: Q5172223}
+statements:
+  name: Coronation Park
+  alias: [Coronation Durbar Park, Coronation Durbar Site, Coronation Memorial]
+  shape: area
+  location: {lat: 28.72301, lon: 77.19689}
+  placed_in: India > Delhi
+  stood: {from: "1911", source: "https://en.wikipedia.org/wiki/Coronation_Park,_Delhi", note: "by the article's box; the obelisk marks the durbar of 12 December 1911, and no page read gives its own year. The ground served the durbars of 1877 and 1903 too"}
+  commemorates: [Q761614]
+  access: {value: open, source: "https://delhitourism.gov.in/dt/explore_the_city/coronation_durbar_park.html", note: "every day from sunrise to sunset (page undated)"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/explore_the_city/coronation_durbar_park.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coronation_Park,_Delhi"
+  picture: "Coronation Park, Delhi 51.JPG"
+  outline: {osm: way/290620874}
+kinds:
+  historical-sites: {}
+  parks-and-gardens: {type: park}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Coronation_Park,_Delhi"
+  - "https://delhitourism.gov.in/dt/explore_the_city/coronation_durbar_park.html"
+  - "https://www.outlookindia.com/national/coronation-park-where-the-statues-of-the-raj-rest-in-ruins-photos-82480"
+  - "https://en.wikipedia.org/wiki/India_Gate"
+  - "https://en.wikivoyage.org/wiki/Delhi/North"
+  - "https://thepatriot.in/delhi-ncr/delhis-forgotten-king-92952"
+  - "https://thepatriot.in/culture/history/after-lutyens-a-changing-colonial-landscape-82389"
+unmodelled: []
+notes: |
+  The open ground in the far north of the city where the British held three great assemblies, or durbars: on 1 January 1877 to
+  proclaim Queen Victoria Empress of India, on 1 January 1903 for Edward VII, and on 12 December 1911 for George V, who came
+  himself and declared that the capital would move from Calcutta to Delhi. A sandstone obelisk on a stepped base marks the
+  spot.
+  After independence it became the last stop of statues taken down in the city. A George V, 15 metres high by the article and
+  21 by Outlook, came from the canopy by India Gate, where he was taken down in late 1968 by the article on the gate and in
+  the mid-1960s by that on the park. The viceroys Hardinge, Chelmsford, Willingdon and Irwin stand round him, by Patriot with
+  Sir Guy Fleetwood Wilson and Sir John Lewis Jenkins; other pages count four men. Most of the plinths made for others are empty.
+  The restoration by INTACH for the centenary of 2011 missed its dates; Outlook still found it unfinished in February 2022.
+  Patriot found the park neglected in March 2026, and in December 2026 George V with a broken nose. The ground is of 52 acres. The nearest metro station is GTB Nagar.

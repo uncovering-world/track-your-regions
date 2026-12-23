@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: janpath-market
+ids: {wikidata: Q3635068}
+statements:
+  name: Janpath Market
+  alias: [Janpath, Tibetan Market, Janpath Flea Market, Queensway]
+  shape: line
+  location: {lat: 28.62782, lon: 77.21896}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/Janpath", note: "its street is part of Lutyens's plan"}
+  stood: {from: "1931", source: "https://en.wikipedia.org/wiki/Janpath", note: "the street, first called Queensway"}
+  length_km: {value: 1.5, source: "https://en.wikipedia.org/wiki/Janpath", note: "the market, from the Outer Circle to Windsor Place"}
+  use: {value: market, from: "1950", source: "https://en.wikipedia.org/wiki/Janpath", note: "the year of its oldest shops"}
+  access: {value: open, source: "https://lbb.in/delhi/lbb-market-guide", note: "the Tibetan Market 10:00 to 20:00, closed on Sunday (guide of 2025); the pavement stalls are on a public street"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/janpath.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Janpath"
+  picture: "Tibet Market, Janpath in New Delhi 04.jpg"
+  line: [{osm: way/24577096}, {osm: way/563679821}, {osm: way/596373332}, {osm: way/596373338}, {osm: way/596373342}, {osm: way/596373346}, {osm: way/614071995}, {osm: way/614071999}, {osm: way/614072000}, {osm: way/712992070}]
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Janpath"
+  - "https://delhitourism.gov.in/shopping/janpath.html"
+  - "https://lbb.in/delhi/lbb-market-guide"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/North"
+unmodelled: []
+notes: |
+  Two markets on one street that runs south from Connaught Place. Small kiosks and hawkers sell cotton clothes, many of them
+  left over from export orders, with curios and costume jewellery; one bargains and looks closely. The Tibetan Market is the
+  row of shops between Fire Lane and the Imperial Hotel, with silver, brass, painted scrolls, beads and shawls.
+  Its traders came as refugees, from Pakistan after the Partition and from Tibet. The metro station Janpath is on the violet
+  line.
+  Wikidata's item and the article are of the whole street, which goes on past Kartavya Path to the south; the market is its
+  northern part. This Tibetan Market is not the one at Majnu ka Tilla, which Delhi Tourism lists under the same name.

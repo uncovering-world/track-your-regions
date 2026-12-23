@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maidens-hotel
+ids: {wikidata: [Q6735451, Q111402185]}
+statements:
+  name: Maidens Hotel
+  alias: [Oberoi Maidens, The Oberoi Maidens, "Maiden's Metropolitan Hotel", "मेडन्स होटल"]
+  shape: area
+  location: {value: {lat: 28.67438, lon: 77.226}, source: "https://www.wikidata.org/wiki/Q111402185", note: "the hotel's second item; the point of the first and of the article, 28.56445, 77.22619, is wrong by 12 km"}
+  placed_in: India > Delhi
+  stood: {from: "1903", source: "https://en.wikipedia.org/wiki/Maidens_Hotel,_Delhi", note: "1902 in the Hindi article"}
+  construction: {until: "1903", source: "https://en.wikipedia.org/wiki/Maidens_Hotel,_Delhi"}
+  founded: {from: "1894", source: "https://en.wikipedia.org/wiki/Maidens_Hotel,_Delhi", note: "the Metropolitan Hotel of the two Maiden brothers, at an earlier address"}
+  use: {value: hotel, from: "1903", source: "https://en.wikipedia.org/wiki/Maidens_Hotel,_Delhi"}
+  access: {value: open, source: "https://hi.wikipedia.org/wiki/मेडन्स_होटल,_दिल्ली", note: "for guests of the hotel and of its restaurant, coffee shop and bar; no page that may be read gives their hours or an afternoon tea"}
+  visible: something
+  website: {value: "https://www.maidenshotel.com", source: "https://en.wikivoyage.org/wiki/Delhi/South_East", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maidens_Hotel,_Delhi"
+  address: "7 Sham Nath Marg, Civil Lines, Delhi"
+  picture: "Oberoi Maidens Hotel, Delhi.jpg"
+  outline: {osm: way/1476768272}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Maidens_Hotel,_Delhi"
+  - "https://hi.wikipedia.org/wiki/मेडन्स_होटल,_दिल्ली"
+  - "https://www.wikidata.org/wiki/Q111402185"
+  - "https://en.wikivoyage.org/wiki/Delhi/South_East"
+  - "https://www.heritagehotelsofindia.com/new-delhi/the-oberoi-maidens.html"
+  - "https://victorianweb.org/history/empire/india/106.html"
+unmodelled:
+  - fact: "Edwin Lutyens lived at the Maidens Hotel in Delhi while he was designing New Delhi"
+    class: person-tie
+    missing: "a person who lived in a place that is in the gold for another reason"
+notes: |
+  A white hotel with tall arched windows and lawns in Civil Lines, the old British quarter north of the walls, run now by the
+  Oberoi company. It has 55 rooms, wooden floors and an old banyan by the pool.
+  Two English brothers named Maiden kept a hotel in Delhi from 1894, and one of them opened this house. When Lord Curzon held
+  the durbar of January 1903 for Edward VII, it was the dearest and most sought-after lodging in the city. The camp of the
+  durbar was of tents and light buildings, so the hotel is one of the few things left of it. It was painted red then.
+  Edwin Lutyens stayed here while he planned New Delhi; a suite has his name, and his plans hang on the walls.
+  The Hindi article names the Curzon Room for dinner, the Garden Terrace for coffee in a courtyard and the Cavalry Bar,
+  without a date.

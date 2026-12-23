@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karol-bagh
+statements:
+  name: Karol Bagh market
+  alias: [Karol Bagh, करोल बाग]
+  shape: area
+  location: {value: {lat: 28.653, lon: 77.18902}, source: "https://www.openstreetmap.org/node/2711124358", note: "OpenStreetMap's node of the quarter; no page read gives its coordinates"}
+  placed_in: India > Delhi
+  stood: true
+  access: {value: open, source: "https://lbb.in/delhi/lbb-market-guide", note: "10:00 to 22:00, closed on Monday (guide of 2025)"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/karol_bagh.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Karol_Bagh"
+  picture: "Karol Bagh Market.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Karol_Bagh"
+  - "https://delhitourism.gov.in/shopping/karol_bagh.html"
+  - "https://lbb.in/delhi/lbb-market-guide"
+  - "https://www.tribuneindia.com/news/delhi/after-encroachment-ban-karol-bagh-roads-breathe-freely"
+  - "https://thepatriot.in/culture/history/fewer-pagdis-less-punjabi-still-karol-bagh-85783"
+  - "https://www.openstreetmap.org/node/2711124358"
+unmodelled: []
+notes: |
+  A wide shopping quarter west of the centre where each street keeps to its trade: Ajmal Khan Road for clothes, Bank Street
+  for wedding jewellery, Arya Samaj Road for second-hand books, Ghaffar Market for phones, watches and imported goods.
+  It filled in the 1920s with villagers moved here to make room for Connaught Place, and after 1947 with traders who had fled
+  West Punjab and Sindh. Patriot wrote in May 2026 that the Urdu signs they put up are almost gone.
+  Most of its people were Muslims until they fled to Pakistan in 1947. Shops were burnt in the violence against Sikhs in 1984,
+  and a bomb went off in Ghaffar Market in 2008.
+  Since the autumn of 2025 delivery vehicles and electric rickshaws may not park in the market streets from 10:00 to 20:00,
+  and in October of that year The Tribune found the roads clear of hawkers.
+  The metro station Karol Bagh is on the blue line. No location is stated: the one point found is that of the article on the
+  neighbourhood. Wikidata has an item for the neighbourhood only.

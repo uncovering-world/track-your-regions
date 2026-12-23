@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ayurvedic-treatment
+ids: {wikidata: Q132325}
+statements:
+  name: Ayurvedic treatment
+  alias: [Ayurvedic massage, Panchakarma, Ayurveda]
+  shape: none
+  is_class: true
+  placed_in: {value: India > Delhi, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/embark-on-a-journey-of-wellness-in-delhi"}
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/embark-on-a-journey-of-wellness-in-delhi", note: "at centres in the city, for a consultation and treatment; no page read gives a price or hours of 2026 (page undated)"}
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/embark-on-a-journey-of-wellness-in-delhi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ayurveda"
+  picture: {rule: "A massage with warm oil at an Ayurvedic centre in Delhi", note: "no good picture of it from Delhi was found on Commons in December 2026: the one there is shows an empty treatment table"}
+kinds:
+  wellness: {}
+sources:
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/embark-on-a-journey-of-wellness-in-delhi"
+  - "https://www.kairali.com/ayurveda-treatment-centres.aspx"
+  - "https://en.wikipedia.org/wiki/Ayurveda"
+unmodelled:
+  - fact: "Ayurvedic treatment is offered at many centres, clinics and hotel spas of Delhi"
+    class: one-of-many-places
+    missing: "an open set of centres, which held_at would have to name whole"
+  - fact: "Ayurveda is practised all over India and Nepal, and Delhi is one place among many to try it"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect"
+notes: |
+  Oil massage, steam, herbs and diet after the old Indian teaching of three humours in balance. At Kairali one first sees the
+  doctor and then takes a course of treatment.
+  India's tourism office names for Delhi the All India Institute of Ayurveda, a state hospital and school, and the private
+  centres Kairali, Jiva and Ayurveda Kendra. Kairali says that it opened its first centre here in 1989.
+  What it does for health is the claim of those who sell it. The English article calls its theory and practice
+  pseudoscientific, and warns that many of its preparations hold toxic amounts of lead, mercury or arsenic, which matters to
+  anybody offered pills or powders to take home.
+  Wikidata's item is Ayurveda as a whole.

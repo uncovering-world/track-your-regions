@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mutiny-memorial
+ids: {wikidata: Q6943944}
+statements:
+  name: Mutiny Memorial
+  alias: [Ajitgarh, "अजीतगढ़"]
+  shape: point
+  location: {value: {lat: 28.67111, lon: 77.21056}, source: "https://en.wikipedia.org/wiki/Mutiny_Memorial", note: "the item's point lies about 330 metres to the east"}
+  placed_in: India > Delhi
+  within: {value: kamla-nehru-ridge, source: "https://en.wikipedia.org/wiki/Delhi_Ridge"}
+  stood: {from: "1863", source: "https://en.wikipedia.org/wiki/Mutiny_Memorial"}
+  construction: {until: "1863", source: "https://en.wikipedia.org/wiki/Mutiny_Memorial"}
+  maker:
+    - {value: Public Works Department, role: builder, source: "https://en.wikipedia.org/wiki/Mutiny_Memorial", note: "of British India; the article names no architect"}
+  commemorates: {value: Q129864, source: "https://delhitourism.gov.in/heritage/lesser_known_monuments.html", note: "the dead of the Delhi Field Force from 30 May to 20 September 1857, and since 1972 those who rose against it"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Delhi/North", note: "seen from its platform; no page read gives hours. Under repair in May 2025"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mutiny_Memorial"
+  picture: "Mutiny memorial - A sad reminder.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Mutiny_Memorial"
+  - "https://en.wikipedia.org/wiki/Delhi_Ridge"
+  - "https://en.wikivoyage.org/wiki/Delhi/North"
+  - "https://delhitourism.gov.in/heritage/lesser_known_monuments.html"
+  - "https://thepatriot.in/reports/delhi-20-forgotten-monuments-get-a-much-needed-facelift-69783"
+  - "https://dailypioneer.com/india/dda-to-organise-heritage-walk-at-northern-ridge"
+unmodelled:
+  - fact: "The stair inside the tower of the Mutiny Memorial in Delhi is closed to visitors"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  A Gothic tower of red sandstone in four tiers, about 33 metres high, put up by the British for the men of their army who
+  died taking Delhi back in 1857, Indian soldiers of that army among them. Its tablets count the killed, wounded and missing
+  and call the other side the enemy.
+  In 1972, for 25 years of independence, the Indian government named it Ajitgarh, the place of the unvanquished, and set a
+  second tablet: the "enemy" of the inscriptions "were those who rose against colonial rule and fought bravely for national
+  liberation in 1857". The two readings now hang on one tower.
+  It was meant to overtop Ashoka's pillar, 200 metres away. Across from it is the Hindu Rao Hospital.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: connaught-place
+ids: {wikidata: Q2341950}
+statements:
+  name: Connaught Place
+  alias: [CP, Rajiv Chowk, कनॉट प्लेस]
+  shape: area
+  location: {lat: 28.63278, lon: 77.21972}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi", note: "built as a showpiece of Lutyens' Delhi, at its northern edge"}
+  stood: {from: "1933", source: "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi"}
+  construction: {from: "1929", until: "1933", source: "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi"}
+  maker:
+    - {value: Robert Tor Russell, role: architect, source: "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi", note: "W. H. Nicholls had planned a plaza here before he left India in 1917"}
+  access: {value: open, source: "https://dailypioneer.com/news/cp-decongestion-plan-triggers-debate-over-business-impact", note: "streets and arcades, always open. Cars drive round the Inner Circle; the city council asked in September 2026 whether to keep them out at set hours, and the traders said no"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/connaught_place.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi"
+  picture: "Skyline at Rajiv Chowk.JPG"
+kinds:
+  squares-and-streets: {type: square}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi"
+  - "https://delhitourism.gov.in/shopping/connaught_place.html"
+  - "https://dailypioneer.com/news/cp-decongestion-plan-triggers-debate-over-business-impact"
+  - "https://www.millenniumpost.in/delhi/ndmc-carries-out-trial-run-to-make-cp-area-car-free-zone-360768"
+unmodelled: []
+notes: |
+  The white colonnaded ring at the heart of New Delhi: two storeys of shops round a park, with an inner, a middle and an outer
+  circle and radial roads between them. Blocks A to F stand on the Inner Circle, G to P on the Outer. It was meant as the new
+  capital's business centre, in a Georgian manner taken from the Royal Crescent in Bath.
+  Its name is that of Prince Arthur, Duke of Connaught, a son of Queen Victoria. The official name is Rajiv Chowk, after Rajiv
+  Gandhi, and the metro station below bears it; the article dates the change to 1995 in its first lines and to 2013 further
+  on. Hardly anybody uses it for the place. The Outer Circle is officially Indira Chowk.
+  The people of the villages Madhoganj, Jaisingh Pura and Raja ka Bazaar were moved to Karol Bagh to clear the ground. The
+  Hanuman temple, a Jain temple and the Jantar Mantar were left standing.
+  A car-free Inner Circle has been planned and tried more than once and never kept: a plan of January 2017 was dropped, and a
+  trial ran for 12 hours on 30 June 2019. On some Sundays it is given over to walkers and cyclists under the name Raahgiri.
+  Palika Bazaar and the Tibetan Market nearby shut on Sunday; no page read says which day the shops of the circles take.

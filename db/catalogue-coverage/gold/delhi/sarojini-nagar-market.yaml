@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sarojini-nagar-market
+statements:
+  name: Sarojini Nagar Market
+  alias: ["सरोजिनी नगर मार्केट"]
+  shape: area
+  location: {value: {lat: 28.5771, lon: 77.1964}, source: "https://en.wikivoyage.org/wiki/New_Delhi/South"}
+  placed_in: India > Delhi
+  stood: true
+  access: {value: open, source: "https://lbb.in/delhi/lbb-market-guide", note: "10:00 to 21:00, closed on Monday; new stock comes in on Tuesday (guide of 2025). Delhi Tourism too has it shut on Monday; the English article has it open all seven days"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/sarojini_nagar.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sarojini_Nagar"
+  picture: "Sarojini Nagar Market.jpg"
+  outline: {osm: way/287240064}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sarojini_Nagar"
+  - "https://delhitourism.gov.in/shopping/sarojini_nagar.html"
+  - "https://lbb.in/delhi/lbb-market-guide"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/South"
+  - "https://curlytales.com/ndmc-demolishes-150-shops-in-delhis-sarojini-nagar-market-under-mega-encroachment-removal-drive/"
+  - "https://www.livelaw.in/high-court/delhi-high-court/stop-unauthorised-construction-or-encroachment-in-sarojini-nagar-market-delhi-high-court-to-ndmc-299693"
+  - "https://www.tribuneindia.com/news/delhi/sarojini-nagar-market-among-delhis-3-shopping-spots-to-undergo-major-revamp-ndmc/"
+unmodelled: []
+notes: |
+  The place for cheap fashion: clothes left over from export orders or turned down by their buyers, on racks and heaps along
+  the lanes, with shoes, bags and trinkets. One bargains, and the street stalls have no room to try things on. Babu Market is
+  a part with rows of enclosed shops, Subzi Mandi the part for fruit and vegetables.
+  Two sorts of trade share it, the shops with a lease and the stalls in front of them. On the night of 17 May 2025 the city
+  council and the police tore down 150 to 200 stalls and structures put up without leave, and on a hawkers' plea the High
+  Court told the council that summer to stop unlawful building by the shopkeepers. In November 2024 a plan was shown to
+  rebuild the market on several floors. No page read of 2026 says how either went on; the market itself is trading.
+  A bomb here on 29 October 2005 killed 37 people. Wikidata has an item for the neighbourhood only.
