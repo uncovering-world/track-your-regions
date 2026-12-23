@@ -14143,12 +14143,12 @@ ADR-0077 decision 2)**, read by every runtime that asks. It takes the claims and
 metadata and answers the bare key names: every `metadata.<key>` claim whose key the row still
 carries — by presence, so a value a curator cleared and still claims stays theirs — except the keys
 the run computes about its own pass (`SYNC_OWNED_METADATA_KEYS`), which no claim can freeze. The
-upsert binds that list, worked out from the row it read under the lock, and its metadata arm puts
-exactly those keys back over the source's object instead of parsing `curated_fields` in SQL; the
-diff reads the same list to mark those keys `protectedByClaim`; and publishing a held proposal reads
-it to put the claimed keys back after the entries are merged. A claimed key is kept like any
+diff reads that list to mark those keys `protectedByClaim`; the upsert binds it with the keys the
+diff held (`keptByTheGate`), and its metadata arm puts the stored value of each back over the
+source's object; and publishing a held proposal reads the list to put the claimed keys back
+after the entries are merged. A claimed key is kept like any
 other field: the run records the source's disagreement as a conflict rather than as applied,
-because the write and the record read one list. A kind's own fact is on its membership, not the
+because the write follows the record. A kind's own fact is on its membership, not the
 place, so no place claim names one (migration 180 refuses to run over one, #2068).
 
 **The flag answers protection; the name answers addressability, and the two agree because the
@@ -14157,7 +14157,7 @@ queue through `CURATED_KEY_BY_FIELD` and its fallback, `accept-source`, `decline
 publishing's skip list through `claimKeyFor` — resolves `metadata.<key>` to itself, which is the
 claim that protected it: accepting `metadata.website` releases that claim and no other, declining
 it records a refusal of it, and publishing skips it under a claim made after the run. The upsert
-keeps the stored object whole only for the gate's hold; a claim re-applies its own key. For every
+keeps the stored value key by key, a held key and a claimed one alike. For every
 metadata key, the claim key the queue reads, the claim the upsert honours and the key
 `computeChangeSet` files — the very field rows and `curatedConflicts` the queue reads — are
 one string.
@@ -15203,8 +15203,7 @@ proposed for ever and applied never.
 - **`metadata`**, reported **one key at a time** (ADR-0039) — `metadata.<key>` for every key that
   differs, and nothing at all for the keys the run computes about its own pass. Two rules sit on
   top of the merge here: the credit follows the picture (see "The credit belongs to the picture"
-  above), and the keys a curator's claims hold are re-applied from what is stored — the same
-  `claimedMetadataKeys` list the upsert re-applies.
+  above), and the keys a curator's claims hold are re-applied from what is stored (`claimedMetadataKeys`).
 - **`name_local`**, reported **one language at a time** (#728) — `nameLocal.<lang>` for every
   language that differs. Neither extra rule applies: a language map holds no fact belonging to
   another column, and no per-language claim can exist, because `claimedSql(..., 'name_local')` is

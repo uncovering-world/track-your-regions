@@ -189,9 +189,8 @@ export function metadataPassesTheGate(key: string, old: unknown, next: unknown, 
 
 /** Whether a rewrite of a metadata key no reader is shown passes the gate. */
 function metadataKeyPassesUnseen(key: string, next: unknown): boolean {
-  // A key the incoming record lacks is no rewrite the held row can take: the
-  // upsert merges only the keys the record carries (`PASSING_SLICE`), so a
-  // removal stays a question. A key sent as null is written.
+  // A key the incoming record lacks says nothing of the fact, so its removal
+  // stays a question. A key sent as null is written.
   return next !== undefined && passesAsUnseen(`${METADATA_CLAIM_PREFIX}${key}`);
 }
 
@@ -440,12 +439,11 @@ interface RawDiff {
    *
    * Every field but a metadata key answers this from `curated_fields` and
    * `claimKeyFor`. A metadata key cannot: a per-key claim holds only the keys
-   * `claimedMetadataKeys` answers for the stored row — the list the upsert
-   * binds — so an orphaned claim falls through and the source's value lands,
-   * and filing it as a conflict would offer a curator "accept" on a value
-   * already applied. That is a fact about the stored row, so the answer comes
-   * from `metadataChanges`, which has it, rather than from a name lookup that
-   * does not.
+   * `claimedMetadataKeys` answers for the stored row, so an orphaned claim
+   * falls through and the source's value lands, and filing it as a conflict
+   * would offer a curator "accept" on a value already applied. That is a fact
+   * about the stored row, so the answer comes from `metadataChanges`, which
+   * has it, rather than from a name lookup that does not.
    *
    * It answers **protection**; the name answers **addressability**, and the two
    * agree because a metadata claim is always per key (ADR-0077 decision 3).
@@ -597,31 +595,13 @@ function creditMayPass(sameImage: boolean, curatedFields: string[]): boolean {
 }
 
 /**
- * The metadata keys the upsert writes past the gate on a held row (#1353): the
- * per-key rewrites `metadataChanges` files as passed, by the same rule — so the
- * write and the record cannot disagree.
- */
-export function passingMetadataKeys(
-  before: Record<string, unknown> | null,
-  incoming: Record<string, unknown> | null,
-  curatedFields: string[],
-  sameImage: boolean,
-  refused?: RefusedValues | null,
-): string[] {
-  return metadataChanges(before, incoming, curatedFields, creditMayPass(sameImage, curatedFields))
-    .map(diff => withoutRefusedPass(diff, refused))
-    .filter(diff => diff.passedTheGate && !diff.protectedByClaim)
-    .map(diff => diff.field.slice(METADATA_CLAIM_PREFIX.length));
-}
-
-/**
  * The place's coordinate as a diff, or none within `LOCATION_UNCHANGED_METERS`,
  * and none for a dispersed whole, which holds no coordinate (ADR-0210). A
  * coordinate derived from a place's points (a serial site's anchor, ADR-0095)
  * moving says nothing a reader sees, so it is minor and written past the
  * gate, recorded rather than asked. A short move (`shortMovePasses`,
  * ADR-0140) passes the gate as `short-move`; the distance is checked here too,
- * so the write, which follows this diff (`passingColumns`), and the record agree.
+ * so the write, which follows this diff (`keptByTheGate`), and the record agree.
  * A part's coordinate on its own object passes as `named-object`.
  */
 function locationDiff(before: ExperienceSnapshot, incoming: ExperienceSnapshot): RawDiff | null {
@@ -788,32 +768,6 @@ function collectDifferences(
   return diffs.map(diff => withoutRefusedPass(diff, before.refused));
 }
 
-/**
- * The place's columns a held row takes all the same, by the classes that pass
- * (#1834): `passingMetadataKeys`'s counterpart for the guarded columns, by the
- * same diff, so the write and the record cannot disagree. A column passes only
- * when every change filed under it passes and no claim protects it; the local
- * names are one column, reported one language at a time.
- */
-const PASSING_COLUMNS: ReadonlySet<string> = new Set([
-  'name', 'name_local', 'subtitle', 'description', 'location',
-]);
-
-export function passingColumns(
-  before: ExperienceSnapshot,
-  incoming: ExperienceSnapshot,
-  curatedFields: string[],
-): string[] {
-  const curated = new Set(curatedFields);
-  const verdicts = new Map<string, boolean>();
-  for (const diff of collectDifferences(before, incoming, curatedFields)) {
-    const column = claimKeyFor(diff.field);
-    if (!PASSING_COLUMNS.has(column)) continue;
-    verdicts.set(column, (verdicts.get(column) ?? true) && diff.passedTheGate !== undefined && !curated.has(column));
-  }
-  return [...verdicts].filter(([, passes]) => passes).map(([column]) => column);
-}
-
 /** One difference through the gate (`gateVerdict`), filed under its verdict. */
 function fileDiff(filed: FiledChanges, diff: RawDiff, curated: ReadonlySet<string>, held: boolean): void {
   // A claim key is not always a column: 'metadata.website' is claimed under
@@ -847,11 +801,10 @@ function fileDiff(filed: FiledChanges, diff: RawDiff, curated: ReadonlySet<strin
  * about it changed. Both refusals are still reported: the value the source
  * proposed exists nowhere else, and it is what a curator is being asked about.
  *
- * `held` is the statement's own answer, not a rule re-applied here: the hold is
- * decided in SQL, against the stored row as the write locked it, and
- * `experienceUpsert.ts` hands that answer back (`was_held`). Re-deriving it on this side
- * is what let the write and the report disagree about one run — see the note on
- * `RETURNING` there.
+ * `held` says whether the run's source holds the place's changes, as
+ * `experienceUpsert.ts` read it under the place's lock (`was_held`). The upsert
+ * asks this before it writes, and its statement keeps what this files as held
+ * or claimed (`keptByTheGate`), so the write and the report cannot disagree.
  */
 export function computeChangeSet(
   before: ExperienceSnapshot | null,
@@ -868,6 +821,35 @@ export function computeChangeSet(
   const filed = nothingFiled();
   for (const diff of collectDifferences(before, incoming, curatedFields)) fileDiff(filed, diff, curated, held);
   return withFiled({ changeType: 'unchanged', ...nothing }, filed);
+}
+
+/**
+ * What the place keeps of its own under the change set's verdicts: the columns
+ * and the metadata keys of every difference the gate held or a claim refused,
+ * for the statement that writes the rest (`experienceUpsert.ts`). A claimed
+ * column or key (`claims`, a key as `stored` still carries it) is kept whether
+ * or not the run's value differs: two values the diff reads as one may still
+ * be spelled apart, and a website a curator cleared is no difference from a
+ * run that names none, yet dropped with its key the claim would hold nothing.
+ * A column of several entries, the local names, is kept where any of them is. On a held
+ * place, whose incoming metadata is `heldFrom`, the keys a run computes about
+ * its own pass and did not send this time stay too.
+ */
+export function keptByTheGate(
+  { heldFields, curatedConflicts }: Pick<ChangeSetResult, 'heldFields' | 'curatedConflicts'>,
+  claims: readonly string[],
+  stored: Record<string, unknown> | null,
+  heldFrom: Record<string, unknown> | null,
+): { columns: string[]; metadataKeys: string[] } {
+  const fields = [...heldFields, ...curatedConflicts].map(change => change.field);
+  const ofMetadata = (field: string) => field.startsWith(METADATA_CLAIM_PREFIX);
+  const unsent = heldFrom === null ? [] : SYNC_OWNED_METADATA_KEYS.filter(key => !Object.hasOwn(heldFrom, key));
+  return {
+    columns: [...new Set([...claims, ...fields.map(claimKeyFor)].filter(column => !ofMetadata(column)))],
+    metadataKeys: [...new Set([
+      ...claimedMetadataKeys(claims, stored), ...fields.filter(ofMetadata).map(field => field.slice(METADATA_CLAIM_PREFIX.length)), ...unsent,
+    ])],
+  };
 }
 
 /**
