@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeChangeSet, passingColumns, type ExperienceSnapshot } from './changeSet.js';
+import { computeChangeSet, type ExperienceSnapshot } from './changeSet.js';
 
 /**
  * A name where the place holds its own Wikidata item as its name passes the
@@ -34,7 +34,6 @@ describe('a name where the place holds its own item as its name (#3164)', () => 
     const result = computeChangeSet(snapshot(), snapshot({ name: NAME }), [], HELD);
     expect(result.heldFields).toEqual([]);
     expect(result.changedFields.map(f => [f.field, f.held, f.passedTheGate])).toEqual([['name', false, 'first-name']]);
-    expect(passingColumns(snapshot(), snapshot({ name: NAME }), [])).toEqual(['name']);
   });
 
   it('holds a name that only looks like an id: "Q22" is a skyscraper\'s name, its item Q15661493', () => {
@@ -52,6 +51,5 @@ describe('a name where the place holds its own item as its name (#3164)', () => 
   it("keeps a curator's claim on the name", () => {
     const result = computeChangeSet(snapshot(), snapshot({ name: NAME }), ['name'], HELD);
     expect(result.changedFields).toEqual([]);
-    expect(passingColumns(snapshot(), snapshot({ name: NAME }), ['name'])).toEqual([]);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeChangeSet, passingColumns, type ExperienceSnapshot } from './changeSet.js';
+import { computeChangeSet, keptByTheGate, type ExperienceSnapshot } from './changeSet.js';
 
 /**
  * A field no reader is shown, and a text rewritten only in its typesetting,
@@ -85,19 +85,27 @@ describe('a field no reader is shown', () => {
   });
 });
 
-describe('the columns a held row takes all the same', () => {
-  it('names each passing column once, the local names whole', () => {
-    expect(passingColumns(
-      snapshot({ nameLocal: { ar: 'a', ru: 'b' } }),
-      snapshot({ nameLocal: { ar: 'c', ru: 'd' }, description: GONDWANA.replace('’', "'"), subtitle: 'A line' }),
-      [],
-    ).sort()).toEqual(['description', 'name_local', 'subtitle']);
+describe('what a held place keeps of its own', () => {
+  const kept = (after: Partial<ExperienceSnapshot>, claims: string[] = [], before: Partial<ExperienceSnapshot> = {}) =>
+    keptByTheGate(computeChangeSet(snapshot(before), snapshot(after), claims, HELD), claims, null, {}).columns;
+
+  it('is no column whose every rewrite passes', () => {
+    expect(kept(
+      { nameLocal: { ar: 'c', ru: 'd' }, description: GONDWANA.replace('’', "'"), subtitle: 'A line' }, [], { nameLocal: { ar: 'a', ru: 'b' } },
+    )).toEqual([]);
   });
 
-  it('leaves out a column with any held change, and a claimed one', () => {
-    expect(passingColumns(snapshot(), snapshot({ description: 'Another paragraph.' }), [])).toEqual([]);
-    expect(passingColumns(snapshot(), snapshot({ name: 'Gondwana Rainforests of Australia ' }), ['name'])).toEqual([]);
-    // The extent, the picture and the coordinate are written by arms of their own.
-    expect(passingColumns(snapshot(), snapshot({ lon: 150 }), [])).toEqual([]);
+  it('is a column with any change held or claimed, the local names whole', () => {
+    expect(kept({ description: 'Another paragraph.' })).toEqual(['description']);
+    expect(kept({ name: 'Gondwana Rainforests of Australia ' }, ['name'])).toEqual(['name']);
+    expect(kept({ nameLocal: { ar: 'c', ru: 'd' } }, ['name_local'], { nameLocal: { ar: 'a', ru: 'b' } })).toEqual(['name_local']);
+    expect(kept({ lon: 150 })).toEqual(['location']);
+  });
+
+  it('is a run\'s own measurement only where the run sent none', () => {
+    const measured = (after: Record<string, unknown>) =>
+      keptByTheGate(computeChangeSet(snapshot({ metadata: { sitelinksCount: 40 } }), snapshot({ metadata: after }), [], HELD), [], null, after).metadataKeys;
+    expect(measured({ sitelinksCount: 41 })).not.toContain('sitelinksCount');
+    expect(measured({})).toContain('sitelinksCount');
   });
 });

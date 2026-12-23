@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { metadataPassesTheGate, passingMetadataKeys } from './changeSet.js';
+import { computeChangeSet, keptByTheGate, metadataPassesTheGate, type ExperienceSnapshot } from './changeSet.js';
+
+/** The metadata keys a held place keeps of its own when a run brings `after`, its picture the same. */
+function keptKeys(before: Record<string, unknown>, after: Record<string, unknown>, claims: string[] = []): string[] {
+  const place = (metadata: Record<string, unknown>): ExperienceSnapshot => ({
+    name: 'Ajanta Caves', nameLocal: {}, subtitle: null, description: null, type: null, tags: [], lon: 75.7, lat: 20.55, imageUrl: null, metadata,
+  });
+  return keptByTheGate(computeChangeSet(place(before), place(after), claims, true), claims, before, null).metadataKeys;
+}
 
 /** Which metadata rewrites pass the gate unasked (#1353), on the rows the queue held on 2026-10-10. */
 describe('a metadata rewrite a visitor would not notice', () => {
@@ -24,15 +32,15 @@ describe('a metadata rewrite a visitor would not notice', () => {
     const kuhn = credit('Stefan Kühn', 'CC BY-SA 3.0');
     expect(metadataPassesTheGate('imageCredit', null, kuhn, true)).toBe('same-file-credit');
     expect(metadataPassesTheGate('imageCredit', undefined, kuhn, true)).toBe('same-file-credit');
-    expect(passingMetadataKeys({ unescoUrl: 'https://whc.unesco.org/en/list/373' }, { unescoUrl: 'https://whc.unesco.org/en/list/373', imageCredit: kuhn }, [], true))
-      .toEqual(['imageCredit']);
+    expect(keptKeys({ unescoUrl: 'https://whc.unesco.org/en/list/373' }, { unescoUrl: 'https://whc.unesco.org/en/list/373', imageCredit: kuhn }))
+      .toEqual([]);
   });
 
   it('holds a first credit beside another picture, one naming no licence, and one a curator owns', () => {
     expect(metadataPassesTheGate('imageCredit', null, credit('A'), false)).toBeNull();
     expect(metadataPassesTheGate('imageCredit', null, { author: 'A' }, true)).toBeNull();
     expect(metadataPassesTheGate('imageCredit', null, { author: 'A', license: '' }, true)).toBeNull();
-    expect(passingMetadataKeys({}, { imageCredit: credit('A') }, ['image_url'], true)).toEqual([]);
+    expect(keptKeys({}, { imageCredit: credit('A') }, ['image_url'])).toEqual(['imageCredit']);
   });
 
   it('re-measures no metadata key: an article\'s editions are a count, and a different statement', () => {
@@ -49,8 +57,8 @@ describe("the Wikidata item a place holds none of (#1794)", () => {
   it('passes the item arriving where the place holds none', () => {
     expect(metadataPassesTheGate('wikidataQid', undefined, 'Q184427', true)).toBe('own-item');
     expect(metadataPassesTheGate('wikidataQid', null, 'Q184427', false)).toBe('own-item');
-    expect(passingMetadataKeys({ unescoUrl: 'https://whc.unesco.org/en/list/242' }, { unescoUrl: 'https://whc.unesco.org/en/list/242', wikidataQid: 'Q184427' }, [], true))
-      .toEqual(['wikidataQid']);
+    expect(keptKeys({ unescoUrl: 'https://whc.unesco.org/en/list/242' }, { unescoUrl: 'https://whc.unesco.org/en/list/242', wikidataQid: 'Q184427' }))
+      .toEqual([]);
   });
 
   it('holds an item replaced by another, and anything that is not an item', () => {
@@ -65,8 +73,14 @@ describe('a credit beside a picture a curator owns (#1353)', () => {
   it('never passes: the credit is the claim\'s', () => {
     const before = { imageCredit: { author: 'A', license: 'CC BY 4.0' } };
     const incoming = { imageCredit: { author: 'B', license: 'CC BY 4.0' } };
-    expect(passingMetadataKeys(before, incoming, [], true)).toEqual(['imageCredit']);
-    expect(passingMetadataKeys(before, incoming, ['image_url'], true)).toEqual([]);
+    expect(keptKeys(before, incoming)).toEqual([]);
+    expect(keptKeys(before, incoming, ['image_url'])).toEqual(['imageCredit']);
+  });
+});
+
+describe('a key a curator cleared and still claims (#488)', () => {
+  it('is kept against a run that names none, which is no difference', () => {
+    expect(keptKeys({ website: null }, {}, ['metadata.website'])).toEqual(['website']);
   });
 });
 
@@ -78,9 +92,7 @@ describe('a field no reader is shown (#1834)', () => {
   });
 
   it('holds a key the incoming record lacks, which the held row would not take', () => {
-    // A run that sends no count; the held metadata arm merges only the keys sent.
     expect(metadataPassesTheGate('sitelinksCount', 40, undefined, true)).toBeNull();
-    expect(passingMetadataKeys({ sitelinksCount: 40 }, {}, [], true)).toEqual([]);
   });
 
   it('holds a key a reader is shown, and a key with no mark', () => {

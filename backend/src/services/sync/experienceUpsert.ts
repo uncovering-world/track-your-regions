@@ -92,7 +92,7 @@ import { withFiled } from './gate.js';
 import { previewMakers, reportedMakers, writeUpsertMakers, type UpsertedPlace } from './makerWrites.js';
 import type { Maker } from '@tyr/shared/makers';
 import {
-  claimedMetadataKeys, computeChangeSet, nothingProposed, passesAsUnseen, passingColumns, passingMetadataKeys, SYNC_OWNED_METADATA_KEYS,
+  computeChangeSet, keptByTheGate, nothingProposed, passesAsUnseen,
   type BoundarySnapshot, type ChangeSetResult, type ExperienceSnapshot, type RefusedValues,
 } from './changeSet.js';
 import { tidiedParams } from './upsertParamsTidy.js';
@@ -296,50 +296,17 @@ const REFUSED_WRITER = `(${GATE} AND ${OWN_REFUSED})`;
 const HELD = '(SELECT held FROM hold)';
 
 /**
- * A new membership waits for a curator: one a curator must see first (`$33`,
+ * A new membership waits for a curator: one a curator must see first (`$14`,
  * `arrivesHeld`) whatever the source, and any other under a gated source,
  * but for an arrival whose place no longer stands and whose end its source
  * dates (`$25`, `entersGone`, ADR-0228).
  */
-const ARRIVES_HELD = '($33::boolean OR ((SELECT requires_curation FROM gate) AND NOT $25::boolean))';
+const ARRIVES_HELD = '($14::boolean OR ((SELECT requires_curation FROM gate) AND NOT $25::boolean))';
 /** A membership the statement inserted that the gate would have held, let in because its source dates its end. */
-const ENTERED_GONE = '(xmax = 0 AND $25::boolean AND (SELECT requires_curation FROM gate) AND NOT $33::boolean)';
+const ENTERED_GONE = '(xmax = 0 AND $25::boolean AND (SELECT requires_curation FROM gate) AND NOT $14::boolean)';
 
-/**
- * The part of the incoming metadata this run owns outright, as an object to
- * merge over whatever the guards above decided (#571).
- *
- * `$14` is `SYNC_OWNED_METADATA_KEYS`, bound rather than spelled into the
- * statement so the key list stays one constant and no SQL is assembled by
- * concatenation. `jsonb_object_agg` over an empty set is NULL, which is what the
- * COALESCE is for; the presence guard is what keeps a source that sends none of
- * these keys from writing a null-valued one into every row, since the aggregate
- * rejects a null key and accepts a null value.
- */
-const SYNC_OWNED_SLICE = `COALESCE((
-                 SELECT jsonb_object_agg(owned.k, EXCLUDED.metadata -> owned.k)
-                 FROM unnest($14::text[]) AS owned(k)
-                 WHERE EXCLUDED.metadata ? owned.k
-               ), '{}'::jsonb)`;
-
-/**
- * Whether a held row takes the incoming value of a column all the same
- * (#1834): `$29`, the columns `passingColumns` (`changeSet.ts`) answers for the
- * stored row read under the lock, by the rule the diff files them with.
- */
-const PASSES = (column: string): string => `('${column}' = ANY($29::text[]))`;
-
-/**
- * The keys of the incoming metadata a held row takes all the same (#1353): a
- * number re-measured by a little (`passingMetadataKeys`, `changeSet.ts`).
- * `$26`, worked out in TS from the stored row read under the lock and filed by
- * the diff with the same rule.
- */
-const PASSING_SLICE = `COALESCE((
-                 SELECT jsonb_object_agg(passed.k, EXCLUDED.metadata -> passed.k)
-                 FROM unnest($26::text[]) AS passed(k)
-                 WHERE EXCLUDED.metadata ? passed.k
-               ), '{}'::jsonb)`;
+/** Whether the place keeps its own value of a column: `$26`, the columns `keptByTheGate` (`changeSet.ts`) answers. */
+const KEPT = (column: string): string => `('${column}' = ANY($26::text[]))`;
 
 /** The metadata keys of the shown picture's credit and the shown article, as the place holds them: the derivation writes them. */
 const SHOWN_SLICE = `COALESCE((
@@ -917,24 +884,6 @@ function fileKeyMove(changeSet: ChangeSetResult, from: string | undefined, to: s
   if (changeSet.changeType === 'unchanged') changeSet.changeType = 'updated';
 }
 
-/** What `metadataToWrite` reads of the place as it stood under the lock. */
-interface HeldMetadata {
-  metadata: Record<string, unknown> | null;
-  curated_fields: string[] | null;
-  image_url: string | null;
-  refused?: RefusedValues | null;
-}
-
-/**
- * The keys of the run's metadata whose rewrite passes the gate, read over the
- * place's metadata as the diff files them. `held` is the stored place when the
- * gate holds it, null otherwise.
- */
-function passingMetadataOf(written: ExperienceUpsertParams, held: HeldMetadata | null): string[] {
-  if (held === null) return [];
-  return passingMetadataKeys(held.metadata, written.metadata, held.curated_fields ?? [], held.image_url === written.imageUrl, held.refused);
-}
-
 /**
  * The run's record as the stored place would take it: its view fields as the
  * place would show them, another family's as it holds them. A new place takes
@@ -999,7 +948,12 @@ async function writeUnderLock(
 
   const shortMove = stored !== null && !onNamedObject
     && await shortMovePasses(client, stored.id as number, stored, written, held);
-  const passing = passingMetadataOf(written, held ? stored : null);
+  const incoming = snapshotFromParams(written, await incomingOutline(client, params, stored), shortMove, onNamedObject);
+  // The gate, asked under the lock and before the statement, which keeps what it answers.
+  const claims = claimsOnOwnOutline(withTypeClaim((stored?.curated_fields ?? null) as string[] | null, stored?.type_claimed), stored ?? {});
+  const before = stored && snapshotFromRow(stored);
+  const own = computeChangeSet(before, incoming, claims, held);
+  const kept = keptByTheGate(own, claims, before?.metadata ?? null, held ? written.metadata : null);
   const admittedWhy = params.admissionWhy ?? null;
 
   const result = await client.query(
@@ -1026,13 +980,10 @@ async function writeUnderLock(
       ON CONFLICT (id) DO UPDATE SET
         -- The name, subtitle, picture and coordinate are derived from what is accepted of
         -- the place's sources (shown_reading(), ADR-0287), so no arm writes one.
-        -- A held row keeps each of these unless its rewrite passes the gate:
-        -- typesetting alone for the text, and every rewrite of a field no reader is
-        -- shown, the local names (ADR-0139). A curator's claim keeps it always.
-        name_local = CASE WHEN ${claimedSql('experiences', 'name_local')} OR (${HELD} AND NOT ${PASSES('name_local')})
-                          THEN experiences.name_local ELSE EXCLUDED.name_local END,
-        description = CASE WHEN ${claimedSql('experiences', 'description')} OR (${HELD} AND NOT ${PASSES('description')})
-                           THEN experiences.description ELSE EXCLUDED.description END,
+        -- Each of these is kept where the gate, asked of the diff before this
+        -- statement, holds its rewrite or finds a claim on it (keptByTheGate()).
+        name_local = CASE WHEN ${KEPT('name_local')} THEN experiences.name_local ELSE EXCLUDED.name_local END,
+        description = CASE WHEN ${KEPT('description')} THEN experiences.description ELSE EXCLUDED.description END,
         -- Behind a claim but not behind the gate. Tags are labels the import
         -- derives from facts it also stores by name -- the landmark's type --
         -- and no reader-facing read returns them, so there is nothing a reader
@@ -1044,41 +995,19 @@ async function writeUnderLock(
         -- computeChangeSet reports tags nowhere, so nothing written here waits
         -- on anybody.
         tags = CASE WHEN ${claimedSql('experiences', 'tags')} THEN experiences.tags ELSE EXCLUDED.tags END,
-        -- A claim on this column is always per key -- 'metadata.website',
-        -- 'metadata.wikipediaUrl' -- and re-applies just that key over whatever the
-        -- source sent, so an unclaimed key still updates (#488). No claim holds
-        -- the whole column: the bare name is refused by a CHECK on
-        -- curated_fields, so a protected key is always one a curator can be
-        -- asked about (ADR-0077 decision 3). The first arm is the gate's hold.
-        --
-        -- The keys a run computes about its own pass stand outside both guards:
-        -- a claim cannot hold them because nobody can be right about a
-        -- measurement, and the gate does not hold them because they are not
-        -- content a reader sees. That is the standing the membership's last_seen_at has,
-        -- and the one the treasures upsert gives sitelinks_count. Refusing them
-        -- froze the Louvre's stored fame sum at the value it had when the gate
-        -- went up, while every run went on asking a curator about the difference
-        -- (#571). Each arm reaches that its own way: the refusing arm merges the
-        -- slice over the stored object, and the writing arm has it already,
-        -- inside the source's own object, provided the claimed-key
-        -- re-application below leaves it alone. computeChangeSet keeps the
-        -- identical keys out of the diff, so nothing written here is reported as
-        -- a change or waits on anybody.
+        -- Kept key by key ($27, keptByTheGate()): a key the gate holds or a
+        -- curator claimed stays as the place has it, one the place lacks
+        -- included, and every other follows the source (#488, ADR-0077). The
+        -- keys a run computes about its own pass are no difference the gate is
+        -- asked about, so they are written whatever it says (#571).
         --
         -- The credit of the shown picture and the shown article are the
         -- derivation's, as the columns above are, and stay as the place has them.
-        metadata = ((CASE
-          WHEN ${HELD}
-            THEN COALESCE(experiences.metadata, '{}'::jsonb) || ${SYNC_OWNED_SLICE} || ${PASSING_SLICE}
-          ELSE COALESCE(EXCLUDED.metadata, '{}'::jsonb) || COALESCE((
-                 SELECT jsonb_object_agg(claimed.k, experiences.metadata -> claimed.k)
-                 FROM unnest($27::text[]) AS claimed(k)
-                 -- The keys the curator's per-key claims hold: worked out in
-                 -- TS by claimedMetadataKeys from the row read under the lock,
-                 -- the list the diff files as the curator's, so the two cannot
-                 -- disagree about a key (ADR-0077 decision 2).
-               ), '{}'::jsonb)
-        END) - ARRAY['imageCredit', 'wikipediaUrl']) || ${SHOWN_SLICE},
+        metadata = (((COALESCE(EXCLUDED.metadata, '{}'::jsonb) - $27::text[]) || COALESCE((
+                 SELECT jsonb_object_agg(kept.k, experiences.metadata -> kept.k)
+                   FROM unnest($27::text[]) AS kept(k)
+                  WHERE experiences.metadata ? kept.k
+               ), '{}'::jsonb)) - ARRAY['imageCredit', 'wikipediaUrl']) || ${SHOWN_SLICE},
         updated_at = NOW()
       RETURNING id, (xmax = 0) AS inserted, curated_fields,
                 ${snapshotSelect()},
@@ -1120,21 +1049,14 @@ async function writeUnderLock(
              CASE WHEN ${ARRIVES_HELD} THEN NULL ELSE NOW() END,
              $13, $13, NOW(),
              $18, $19, $20, ST_SetSRID(ST_MakePoint($21, $22), 4326), $23::jsonb, $30::text, $24::text[], $31::text,
-             $32::jsonb, $34::text, $35::jsonb
+             $32::jsonb, $28::text, $29::jsonb
         FROM ins
       ON CONFLICT (source_id, external_id) WHERE kind_id IS NOT NULL DO UPDATE SET
         tier = EXCLUDED.tier,
         -- The type within the kind is the membership's (ADR-0084), behind the
         -- membership's own claim and behind the gate, as the place's content is
-        -- -- except a type that is a word of the kind's vocabulary ($28), which
-        -- replaces none, a word outside it, or another of its words: the diff's
-        -- 'type-outside-vocabulary' (ADR-0135) and 'type-within-vocabulary'
-        -- (ADR-0193).
-        type = CASE WHEN ${claimedSql(MEMBERSHIPS, 'type')} THEN ${MEMBERSHIPS}.type
-                    WHEN ${HELD} AND NOT ($28::text[] IS NOT NULL
-                                          AND EXCLUDED.type IS NOT NULL
-                                          AND EXCLUDED.type = ANY($28::text[]))
-                    THEN ${MEMBERSHIPS}.type ELSE EXCLUDED.type END,
+        -- (keptByTheGate(), which passes a word of the kind's vocabulary: ADR-0135, ADR-0193).
+        type = CASE WHEN ${KEPT('type')} THEN ${MEMBERSHIPS}.type ELSE EXCLUDED.type END,
         pending_change_sync_log_id = CASE WHEN ${HELD}
                                          THEN ${MEMBERSHIPS}.pending_change_sync_log_id
                                          ELSE NULL END,
@@ -1177,10 +1099,7 @@ async function writeUnderLock(
       written.imageUrl,
       JSON.stringify(written.metadata),
       syncLogId,
-      // The key list the refusing metadata arm merges, bound. A text[] rather
-      // than a literal built into the statement, so the constant in
-      // `changeSet.ts` stays the only place these names are written down.
-      [...SYNC_OWNED_METADATA_KEYS],
+      options.arrivesHeld ?? false,
       held,
       params.tier ?? null,
       locked?.id ?? null,
@@ -1198,12 +1117,10 @@ async function writeUnderLock(
       reportedCreditOf(params, stored?.curated_fields),
       params.wikidataItems ?? null,
       goneSince !== null,
-      passing,
-      // The metadata keys the claims hold, off the locked row: the declaration
-      // the diff below reads too (ADR-0077 decision 2).
-      claimedMetadataKeys(stored?.curated_fields ?? [], stored?.metadata ?? null),
-      params.typeVocabulary ? [...params.typeVocabulary] : null,
-      held && stored ? passingColumns(snapshotFromRow(stored), snapshotFromParams(written, null, shortMove, onNamedObject), stored.curated_fields ?? []) : [],
+      kept.columns,
+      kept.metadataKeys,
+      admittedWhy?.code ?? null,
+      admittedWhy ? JSON.stringify(admittedWhy.evidence) : null,
       // The article the run reported, the last field of its view (#1975).
       reportedArticle(params),
       // The label before a twin's suffix, which the next record's twin check
@@ -1211,17 +1128,12 @@ async function writeUnderLock(
       sent.name,
       // The run's view of the place's makers, as it read them (#2651); none from a run that reads none.
       reportedMakers(params.makers),
-      options.arrivesHeld ?? false,
-      admittedWhy?.code ?? null,
-      admittedWhy ? JSON.stringify(admittedWhy.evidence) : null,
     ]
   );
 
   const row = result.rows[0];
   await logEnteredGone(client, row, goneSince, syncLogId);
   await writeOwnOutline(client, row.membership_id as number, params);
-  const before = stored && !row.inserted ? snapshotFromRow(stored) : null;
-  const incoming = snapshotFromParams(written, await incomingOutline(client, params, stored ?? null), shortMove, onNamedObject);
   const dates = await writeOwnLifetime(client, locked, row, params, lifetime, Boolean(stored?.seen));
   const heritage = await writeOwnHeritage(client, locked, row, params, options.heritage, held);
   const subjects = await writeOwnSubjects(client, locked, row, params, held);
@@ -1229,7 +1141,6 @@ async function writeUnderLock(
   await relistOwnMembership(client, locked, row);
   await writeRuleReads(client, row.membership_id as number, params.ruleReads, params.admittedFor);
   // A refusing run proposes none of its subject lines, makers or held periods either (#2391): they are the place's fields.
-  const own = computeChangeSet(before, incoming, claimsOnOwnOutline(withTypeClaim(row.curated_fields, stored?.type_claimed), stored ?? {}), held);
   await acceptRunReadings(client, locked, row, params, { stored, held, heldFields: own.heldFields, would: written });
   // What the place shows of it now, derived as the readings were accepted.
   const shows = (await client.query<{ name: string; lon: number | null; lat: number | null }>(

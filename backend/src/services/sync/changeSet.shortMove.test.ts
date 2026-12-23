@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeChangeSet, passingColumns, type ExperienceSnapshot } from './changeSet.js';
+import { computeChangeSet, type ExperienceSnapshot } from './changeSet.js';
 
 /**
  * A short move of a held place passes the gate (#1837, ADR-0140): the Choragic
@@ -27,7 +27,6 @@ describe('a short move of a place readers see', () => {
   it('is written past the gate where the database found it a short move', () => {
     const result = computeChangeSet(snapshot(), snapshot({ ...ONTO_THE_MONUMENT, shortMovePasses: true }), [], HELD);
     expect(filed(result)).toEqual({ written: [['location', 'short-move']], held: [] });
-    expect(passingColumns(snapshot(), snapshot({ ...ONTO_THE_MONUMENT, shortMovePasses: true }), [])).toEqual(['location']);
   });
 
   it('is held where it did not: another place nearer, another division', () => {
@@ -40,7 +39,6 @@ describe('a short move of a place readers see', () => {
     expect(filed(computeChangeSet(snapshot(), far, [], HELD))).toEqual({ written: [], held: ['location'] });
     const claimed = computeChangeSet(snapshot(), snapshot({ ...ONTO_THE_MONUMENT, shortMovePasses: true }), ['location'], HELD);
     expect(claimed.curatedConflicts.map(f => f.field)).toEqual(['location']);
-    expect(passingColumns(snapshot(), snapshot({ ...ONTO_THE_MONUMENT, shortMovePasses: true }), ['location'])).toEqual([]);
   });
 });
 

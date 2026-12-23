@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeChangeSet, passingColumns, passingMetadataKeys, type ExperienceSnapshot } from './changeSet.js';
+import { computeChangeSet, keptByTheGate, type ExperienceSnapshot } from './changeSet.js';
 
 /**
  * A pass writes what nobody has to be asked. A curator who was asked and said
@@ -31,12 +31,9 @@ describe('a value a curator refused', () => {
   });
 
   it('is kept out of what the statement writes, by the same rule', () => {
-    const before = square({ refused: REFUSED });
-    expect(passingColumns(square(), incoming(), [])).toEqual(['name', 'subtitle']);
-    expect(passingColumns(before, incoming(), [])).toEqual([]);
-    const keys = (refused?: Record<string, unknown>) => passingMetadataKeys(before.metadata, incoming().metadata, [], true, refused);
-    expect(keys()).toEqual(['wikipediaUrl']);
-    expect(keys(REFUSED)).toEqual([]);
+    const kept = (refused?: Record<string, unknown>) => keptByTheGate(computeChangeSet(square({ refused }), incoming(), [], true), [], null, null);
+    expect(kept()).toEqual({ columns: [], metadataKeys: [] });
+    expect(kept(REFUSED)).toEqual({ columns: ['name', 'subtitle'], metadataKeys: ['wikipediaUrl'] });
   });
 
   it('says nothing of another value: that is a new question, and passes', () => {

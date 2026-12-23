@@ -24,7 +24,6 @@ vi.mock('../../db/index.js', () => ({
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { membershipAdmittedSql, placeOfferedSql, placeVisibleSql } from '../../db/membership.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
-import { SYNC_OWNED_METADATA_KEYS } from './changeSet.js';
 
 /** The hold and the refused writer as the snapshot read selects them (#2391). */
 const GATE = '(SELECT requires_curation FROM experience_sources WHERE id = $1)';
@@ -633,20 +632,17 @@ describe('one transaction per object, the row locked first', () => {
 });
 
 describe('metadata is guarded per claimed key, not per column', () => {
-  it('keeps a key the curator claimed and takes the rest from the source', async () => {
+  it('keeps the keys the gate or a claim holds and takes the rest from the source', async () => {
     await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
     const [text] = upsert();
-    // No claim holds the whole column (ADR-0077 decision 3): the arm that keeps
-    // the stored object is the gate's hold alone...
+    // No claim holds the whole column (ADR-0077 decision 3), and neither does the
+    // gate: every key it holds or a curator claimed is bound ($27, `keptByTheGate`),
+    // taken off the source's object and put back as the place has it.
     expect(text).not.toMatch(/\('metadata' = ANY\((?:experiences\.)?curated_fields\)\)/);
-    const metadata = assignmentsOf(text).get('metadata') ?? '';
-    expect(metadata).toMatch(/^\(\(CASE\s+WHEN \(SELECT held FROM hold\)\s+THEN/);
-    expect(metadata.match(/\bWHEN\b/g)).toHaveLength(1);
-    // ...and a per-key claim re-applies just the keys bound as $27 —
-    // `claimedMetadataKeys`, the list the diff reads too — over the source
-    // object, which is the LEFT operand of `||` so the claim wins for its key.
-    expect(text).toMatch(/ELSE COALESCE\(EXCLUDED\.metadata, '\{\}'::jsonb\) \|\| COALESCE\(\(\s*SELECT jsonb_object_agg\(claimed\.k, experiences\.metadata -> claimed\.k\)\s*FROM unnest\(\$27::text\[\]\) AS claimed\(k\)/);
+    const metadata = collapse(assignmentsOf(text).get('metadata') ?? '');
+    expect(metadata).not.toContain('CASE');
+    expect(metadata).toContain("(COALESCE(EXCLUDED.metadata, '{}'::jsonb) - $27::text[]) || COALESCE(( SELECT jsonb_object_agg(kept.k, experiences.metadata -> kept.k) FROM unnest($27::text[]) AS kept(k) WHERE experiences.metadata ? kept.k ), '{}'::jsonb)");
     expect(text).not.toMatch(/unnest\(experiences\.curated_fields\)/);
   });
 
@@ -684,48 +680,27 @@ describe('the keys a run computes about its own pass go past both guards', () =>
    * A mocked pool proves none of that. What it can hold is the shape those runs
    * went through.
    */
-  it('binds the key list rather than spelling it into the statement', async () => {
+  it('names no such key in the statement, and binds none as kept that the run sent', async () => {
     await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
     const [sql, params] = upsert();
-    // One constant, in changeSet.ts, read by the diff and by this statement. A
-    // list built into the SQL text here could drift from the one the diff
-    // ignores, and the pair that disagreed would either ask about a value it had
-    // just written or freeze a value nothing reports.
-    expect(params[13]).toEqual([...SYNC_OWNED_METADATA_KEYS]);
-    // $14, which is what the refusing metadata arm reads it as; then the hold, the
-    // membership's work and the place the lock found, which
-    // are this statement's own, and the run's view of the place with its
-    // picture's credit (#1246), the items another id resolves to (#1248), and
-    // whether the place arrives gone at a dated end, which it does not (#2682).
-    // Then the claims' metadata keys, the kind's words (`typeVocabulary`, #1807),
-    // the columns a held row takes (`passingColumns`, #1834), and the article the
-    // run reports, its view's (#1975), and the label it sent, before a twin's
-    // suffix (#1967), the run's view of the makers, none here (#2651), and
-    // whether a new membership waits for a curator whatever the gate (#2648),
-    // and the code and figures of the door that alone admitted it, none here (#2650).
-    expect(params).toHaveLength(35);
+    // $14, whether a new membership waits whatever the gate (#2648), and $25,
+    // whether the place arrives gone at a dated end (#2682): neither here. Then
+    // what the gate has the place keep ($26, $27), the door that alone admitted
+    // it (#2650), the article the run reports (#1975), the label it sent, before
+    // a twin's suffix (#1967), and its view of the makers (#2651).
+    expect(params).toHaveLength(32);
+    expect(params[13]).toBe(false);
     expect(params[24]).toBe(false);
-    expect(params.slice(28)).toEqual([[], null, PARAMS.name, null, false, null, null]);
-    expect(sql).toContain('FROM unnest($14::text[]) AS owned(k)');
+    expect(params.slice(25)).toEqual([[], [], null, null, null, PARAMS.name, null]);
     expect(sql).not.toContain("'sitelinksCount'");
   });
 
-  it('merges the run-owned slice over the arm that refuses everything else', async () => {
+  it('keeps on a held place the ones the run did not send', async () => {
+    given(storedRow({ was_held: true, metadata: { ...PARAMS.metadata, osm: { verdict: 'ruin' } } }), writtenRow({}));
     await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
-    const arm = assignmentsOf(upsert()[0]).get('metadata');
-    // The arm a hold takes. Without the merge it
-    // is `THEN experiences.metadata` and the counter never moves again — which
-    // is the state the Louvre was found in, its stored sum four runs stale while
-    // the queue asked about the difference every time.
-    expect(arm).toMatch(/THEN COALESCE\(experiences\.metadata, '\{\}'::jsonb\) \|\|\s*COALESCE\(\(\s*SELECT jsonb_object_agg\(owned\.k/);
-    // Read off EXCLUDED, not off the stored row: the point is the value this run
-    // computed. And guarded by presence, or a source that sends neither key —
-    // every UNESCO row — would have `"sitelinksCount": null` merged
-    // in, since jsonb_object_agg refuses a null key and accepts a null value.
-    expect(arm).toContain('EXCLUDED.metadata -> owned.k');
-    expect(arm).toContain('WHERE EXCLUDED.metadata ? owned.k');
+    expect(upsert()[1][26]).toContain('osm');
   });
 });
 
@@ -772,13 +747,13 @@ describe('the membership the run writes beside the place', () => {
     // The two move together: a pending membership has no publication moment,
     // and an auto one's publication moment is now. Anchored on the gate, so
     // neither can be written without the other having been decided.
-    // A delisted site taken in from Wikidata waits whatever the gate ($33, #2648); an arrival gone at
+    // A delisted site taken in from Wikidata waits whatever the gate ($14, #2648); an arrival gone at
     // a dated end passes it ($25, #2682).
-    const waits = '($33::boolean OR ((SELECT requires_curation FROM gate) AND NOT $25::boolean))';
+    const waits = '($14::boolean OR ((SELECT requires_curation FROM gate) AND NOT $25::boolean))';
     expect(cte).toContain(`CASE WHEN ${waits} THEN 'pending' ELSE 'auto' END`);
     expect(cte).toContain(`CASE WHEN ${waits} THEN NULL ELSE NOW() END`);
     // The run logs the act only for a membership the statement inserted under a gate (`goneArrival.test.ts`).
-    expect(upsert()[0]).toContain('(xmax = 0 AND $25::boolean AND (SELECT requires_curation FROM gate) AND NOT $33::boolean) AS entered_gone');
+    expect(upsert()[0]).toContain('(xmax = 0 AND $25::boolean AND (SELECT requires_curation FROM gate) AND NOT $14::boolean) AS entered_gone');
     // And on the membership alone: the place no longer carries a state.
     const placeInsert = upsert()[0].slice(0, upsert()[0].indexOf('ON CONFLICT (id)'));
     expect(placeInsert).not.toContain('curation_state');
@@ -805,47 +780,34 @@ describe('the membership the run writes beside the place', () => {
 });
 
 describe('a gated run holds a visible place\'s content, not an unread one\'s', () => {
-  // Declared once, and reused verbatim as the `HELD` constant in
-  // experienceUpsert.ts, so the test and the SQL cannot drift apart in wording
-  // while both look right: the answer the locked read gave, bound as $15 and
-  // read off its own CTE.
+  /** The answer the locked read gave, bound as $15 and read off its own CTE. */
   const HOLD = '(SELECT held FROM hold)';
 
-  it('guards every content column with the hold condition as well as the claim', async () => {
+  it('keeps every content column by what the gate answered, bound', async () => {
     await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
     const assigned = assignmentsOf(upsert()[0]);
-    // Named individually rather than counted: a count goes stale the moment a
-    // twelfth content column is added, and the failure would read as a passing
-    // test with one column unguarded. Each column's own expression is examined,
-    // so a lost hold on one column cannot pass by matching the text of
-    // another's arm.
-    // `tags` is not in this list, and its absence is the point of the test
-    // below this one: derived labels nobody reads are written past the gate.
-    for (const column of [
-      'name_local', 'description', 'metadata',
-      // `boundary` and `area_km2` are deliberately **not** here — the extent
-      // follows the source through the gate, and the test below says why. Every
-      // other content column a run writes belongs on this list the moment it
-      // gains a writer, since this list going stale is how a column ends up
-      // unguarded while the test still passes.
-    ]) {
-      const arm = assigned.get(column);
-      expect(arm, `${column} is not assigned`).toBeDefined();
-      expect(arm, `${column} has no CASE arm`).toMatch(/^(\(\()?CASE/);
-      expect(arm, `${column} is not held`).toContain(HOLD);
-      // Unless its rewrite passes the gate, by the columns the run binds (#1834).
-      if (column !== 'metadata') expect(arm).toContain(`NOT ('${column}' = ANY($29::text[]))`);
+    // Named one by one, and each column's own expression examined, so a lost
+    // guard on one cannot pass by matching another's arm. `tags` is not among
+    // them: derived labels nobody reads are written past the gate (below).
+    for (const column of ['name_local', 'description']) {
+      expect(assigned.get(column), column).toMatch(new RegExp(`^CASE WHEN \\('${column}' = ANY\\(\\$26::text\\[\\]\\)\\) THEN experiences\\.${column} ELSE EXCLUDED\\.${column} END`));
     }
+    expect(assigned.get('metadata')).toContain('$27::text[]');
     // What the place shows of its sources' views is the database's to derive (ADR-0287).
     for (const column of ['name', 'subtitle', 'location', 'image_url']) expect(assigned.has(column), `${column} is assigned`).toBe(false);
-    // The type within the kind is the membership's (ADR-0084), held and
-    // claimed there, and the place carries none.
+    // The type within the kind is the membership's (ADR-0084), and the place carries none.
     expect(assigned.has('type')).toBe(false);
-    const typeArm = assignmentsIn(membershipSetListOf(upsert()[0])).get('type');
-    expect(typeArm).toMatch(/^CASE WHEN \('type' = ANY\(source_records\.curated_fields\)\) THEN source_records\.type/);
-    expect(typeArm).toContain(HOLD);
-    expect(typeArm).toContain('THEN source_records.type ELSE EXCLUDED.type END');
+    expect(assignmentsIn(membershipSetListOf(upsert()[0])).get('type'))
+      .toBe("CASE WHEN ('type' = ANY($26::text[])) THEN source_records.type ELSE EXCLUDED.type END,");
+  });
+
+  it('binds the columns and the keys the gate held or a claim refused', async () => {
+    given(storedRow({ was_held: true, description: 'Another paragraph.', metadata: { ...PARAMS.metadata, website: 'https://a.example' } }), writtenRow({}));
+    await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
+
+    expect(upsert()[1][25]).toContain('description');
+    expect(upsert()[1][26]).toContain('website');
   });
 
   it('writes tags past the gate, and keeps them behind a claim', async () => {
@@ -1197,11 +1159,11 @@ describe('a picture a run may not store', () => {
 });
 
 describe('the credit of the shown picture and the shown article', () => {
-  it('stay as the place has them in both arms, since the derivation writes them', async () => {
+  it('stay as the place has them, since the derivation writes them', async () => {
     await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
     const metadata = collapse(assignmentsOf(upsert()[0]).get('metadata') ?? '');
-    expect(metadata).toMatch(/END\) - ARRAY\['imageCredit', 'wikipediaUrl'\]\) \|\| COALESCE\(\( SELECT jsonb_object_agg\(shown\.k, experiences\.metadata -> shown\.k\)/);
+    expect(metadata).toMatch(/'\{\}'::jsonb\)\) - ARRAY\['imageCredit', 'wikipediaUrl'\]\) \|\| COALESCE\(\( SELECT jsonb_object_agg\(shown\.k, experiences\.metadata -> shown\.k\)/);
   });
 });
 

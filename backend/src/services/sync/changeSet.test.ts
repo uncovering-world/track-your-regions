@@ -14,12 +14,12 @@ import {
 } from './changeSet.js';
 
 /**
- * What the upsert answered about the row it just wrote — `was_held`, handed back
- * by the statement rather than recomputed here.
+ * What the upsert read of the place under its lock — `was_held`, handed to the
+ * diff rather than recomputed here.
  *
  * The rule behind the answer (gated **and** the row is not `pending`) is SQL and
  * is tested as SQL: `experienceUpsert.test.ts` pins the expression's text and
- * that the guards and the report use the same one, and the live scenarios in
+ * that the statement keeps what the diff answers, and the live scenarios in
  * `.superpowers/sdd/.../task-7-report.md` walk a pending row and a visible one
  * through a real gated run. What is testable here is what the diff does with the
  * answer.
@@ -371,10 +371,9 @@ describe('a metadata key claimed per key', () => {
   it('lets an orphaned claim fall through as applied, because the guard would too', () => {
     // The claim survives in curated_fields, but the key itself is gone from
     // the stored row — e.g. wiped by a run that predates this guard. The
-    // upsert re-applies only the keys `claimedMetadataKeys` answers, which
-    // needs the key present, so the source's value is written; the report
-    // reads the same list, and raises no conflict over a write that already
-    // happened.
+    // diff protects only the keys `claimedMetadataKeys` answers, which needs
+    // the key present, so it files no conflict, and the upsert, which keeps
+    // what the diff filed, writes the source's value.
     const orphanedBefore = snapshot({ metadata: { wikipediaUrl: 'https://en.wikipedia.org/wiki/Serengeti' } });
     const result = computeChangeSet(orphanedBefore, incoming, ['metadata.website'], WROTE);
 

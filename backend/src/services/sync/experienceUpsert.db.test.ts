@@ -688,6 +688,16 @@ describe('a claim on a metadata key (#727, ADR-0077 decision 2)', () => {
     expect(outcome.changeSet.heldFields).toEqual([]);
     expect(outcome.changeSet.curatedConflicts.map(f => f.field)).toEqual(['metadata.website']);
     expect(outcome.changeSet.changedFields.map(f => f.field)).toEqual(['metadata.wikipediaUrl']);
+
+    // The website cleared: a run that names none leaves the cleared key, so a later run's website is still refused.
+    await pool.query(`UPDATE experiences SET metadata = metadata || '{"website": null}' WHERE id = $1`, [created.experienceId]);
+    await upsertExperienceRecord(site({}));
+    const later = await upsertExperienceRecord(site({ website: 'https://old.example' }));
+    expect(later.changeSet.curatedConflicts.map(f => f.field)).toEqual(['metadata.website']);
+    const cleared = await pool.query<{ metadata: Record<string, unknown> }>(
+      'SELECT metadata FROM experiences WHERE id = $1', [created.experienceId],
+    );
+    expect(cleared.rows[0].metadata).toHaveProperty('website', null);
   });
 });
 
