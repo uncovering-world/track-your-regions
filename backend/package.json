@@ -22,6 +22,7 @@
     "catalogue:coverage": "tsx src/scripts/catalogueCoverageReport.ts",
     "catalogue:coverage:lookup": "tsx src/scripts/catalogueCoverageLookup.ts",
     "gold:check": "tsx src/scripts/goldStandardCheck.ts",
+    "kinds:rank": "tsx src/scripts/rankMissingKinds.ts",
     "gold:gaps": "tsx src/scripts/goldStandardGaps.ts",
     "gold:compare": "tsx src/scripts/goldStandardCompare.ts",
     "gold:view": "tsx src/scripts/goldStandardView.ts",

@@ -29,6 +29,7 @@
     "lint": "npm --prefix backend run lint && npm --prefix frontend run lint && npm --prefix packages/shared run lint",
     "lint:fix": "npm --prefix backend run lint:fix && npm --prefix frontend run lint:fix && npm --prefix packages/shared run lint:fix",
     "gold:check": "npm --prefix backend run -s gold:check",
+    "kinds:rank": "npm --prefix backend run -s kinds:rank --",
     "gold:gaps": "npm --prefix backend run -s gold:gaps",
     "gold:compare": "npm --prefix backend run -s gold:compare --",
     "gold:view": "npm --prefix backend run -s gold:view --",

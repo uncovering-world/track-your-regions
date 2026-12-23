@@ -6091,7 +6091,7 @@ CREATE INDEX IF NOT EXISTS idx_coverage_expectation_kinds_kind
 COMMENT ON TABLE coverage_kinds IS 'The register of kinds of experience, live and proposed, loaded from db/catalogue-coverage/kinds.jsonl (ADR-0081). A copy: the file is the source of truth.';
 COMMENT ON COLUMN coverage_kinds.form IS 'What a member of the kind is. An expectation is filed only under a kind whose form is its own type.';
 COMMENT ON COLUMN coverage_kinds.in_venue IS 'True when a member exists only inside a place: a work shown there, something done there. An expectation filed under such a kind names its venue.';
-COMMENT ON COLUMN coverage_kinds.issue_number IS 'The issue that owns building a proposed kind. Its priority and order live there, never here (ADR-0079).';
+COMMENT ON COLUMN coverage_kinds.issue_number IS 'The issue that owns building a proposed kind. Its priority and milestone live there (ADR-0079); the order of the kinds is db/catalogue-coverage/missing-kinds.md (ADR-0307).';
 COMMENT ON TABLE workbench.coverage_regions IS 'The surveyed regions, loaded from db/catalogue-coverage/regions.jsonl (ADR-0081).';
 COMMENT ON TABLE workbench.coverage_expectations IS 'What two or more independent sources recommend in a surveyed region, loaded from db/catalogue-coverage/expectations/ (ADR-0081). Identified by wikidata_id, same_as and unesco_id, never by name.';
 COMMENT ON COLUMN workbench.coverage_expectations.same_as IS 'Other Wikidata items that are this same place: a building and the museum inside it.';

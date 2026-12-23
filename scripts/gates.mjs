@@ -36,7 +36,7 @@ import { READ_EXTENSIONS } from './lint-line-pointers.mjs';
 const TOOL_SCRIPTS = [
   'adr-issues.sh', 'affected-specs.mjs', 'board.sh', 'catalogue-coverage.sh', 'check-commit-message.mjs', 'check-screen-allowance.mjs', 'check-shrunk-files.mjs', 'ci-graph-measure.mjs', 'db-cli.sh', 'db-migrate.sh',
   'db-types.sh', 'gate-cache.mjs', 'gates.mjs', 'gates-base.mjs', 'gates-run.mjs', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs',
-  'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'pr-description.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
+  'kind-issues.mjs', 'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'pr-description.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
   'require-python-312.sh', 'retired-model.json', 'review-surface.mjs', 'scan-image.sh', 'scan-secrets.sh', 'setup.sh',
   'setup-integrations.sh', 'test-db-migrate.sh', 'test-migrate-on-rows.sh',
   // The commit-msg hook git runs and the script that installs it, never a lane (#3190).
@@ -87,7 +87,7 @@ export const INPUTS = [
     id: 'database',
     // All of db/ but the coverage lists, the gold standard and its quality sheets, which are
     // data with classes of their own below. Anything else that lands beside them stays here.
-    paths: [/^db\/(?!catalogue-coverage\/.*\.jsonl$|catalogue-coverage\/(?:gold|quality)\/)/],
+    paths: [/^db\/(?!catalogue-coverage\/.*\.jsonl$|catalogue-coverage\/missing-kinds\.md$|catalogue-coverage\/(?:gold|quality)\/)/],
     note:
       'The schema, the migrations and the loaders: what a database is built'
       + ' from. The backend unit lane reads db/ through repoFile() — the schema'
@@ -153,14 +153,16 @@ export const INPUTS = [
   },
   {
     id: 'coverage',
-    paths: [/^db\/catalogue-coverage\/.*\.jsonl$/],
+    paths: [/^db\/catalogue-coverage\/.*\.jsonl$/, 'db/catalogue-coverage/missing-kinds.md'],
     note:
       'The catalogue-coverage register, regions, survey lists and calibration lists (ADR-0081, #1864) are data'
       + ' with one reader, services/catalogueCoverage/files.ts, and one spec that'
       + ' reads the committed files whole, files.test.ts, in the backend unit'
       + ' lane. The load and the report read them from a command, and their'
       + ' specs use fixtures; no lint, build or stack lane sees a line of them.'
-      + ' The Semgrep scan does, for a secret in what agents copied from the web.',
+      + ' The Semgrep scan does, for a secret in what agents copied from the web.'
+      + ' missing-kinds.md, the order of the kinds the lists ask for, is generated from them and held to them by'
+      + ' kinds:rank (ADR-0307).',
   },
   {
     id: 'gold',
@@ -464,6 +466,8 @@ export const GATES = [
   // the gold standard (#3176, #3249): the registry and the schema written from the field table, which the backend
   // holds, and every gold file held to both, to each other and to its city's declared fields
   { id: 'gold:check', tier: 'check', inputs: ['gold', 'coverage', 'backend', 'shared'], command: ['npm', 'run', 'gold:check'], job: 'check', setup: 'node' },
+  // the order of the kinds the catalogue lacks (ADR-0307), which a new survey list moves
+  { id: 'kinds:rank', tier: 'check', inputs: ['coverage', 'backend', 'shared'], command: ['npm', 'run', 'kinds:rank'], job: 'check', setup: 'node' },
   { id: 'sql:gate', tier: 'check', inputs: ['sql-target', 'sql-gates'], command: ['npm', 'run', 'sql:gate'], job: 'check', setup: 'node', config: ['backend/package-lock.json'] },
   { id: 'sql:owners', tier: 'check', inputs: ['sql-target', 'sql-gates'], command: ['npm', 'run', 'sql:owners'], job: 'check', setup: 'node', config: ['backend/package-lock.json'] },
   // A screen-text allowance only goes down unless a commit names why (#2433):

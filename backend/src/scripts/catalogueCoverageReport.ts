@@ -1,7 +1,9 @@
 import { pathToFileURL } from 'node:url';
-import { coverageReport } from '../controllers/admin/catalogueCoverage/report.js';
+import { coverageReport, inRankingOrder } from '../controllers/admin/catalogueCoverage/report.js';
 import { renderCoverageReport } from '../controllers/admin/catalogueCoverage/reportText.js';
 import { pool } from '../db/index.js';
+import { defaultCoverageDir, readCoverageFiles } from '../services/catalogueCoverage/files.js';
+import { rankMissingKinds } from '../services/catalogueCoverage/missingKinds.js';
 
 /** The values of every `--region <slug>` on the command line. */
 function regionArgs(argv: string[]): string[] {
@@ -18,7 +20,8 @@ async function main(): Promise<void> {
   // those lines go to stderr, so stdout carries the report alone and `--json` stays data.
   const print = console.log.bind(console);
   console.log = console.error.bind(console);
-  const report = await coverageReport(asked.length > 0 ? asked : undefined);
+  const ranking = rankMissingKinds(readCoverageFiles(defaultCoverageDir())).ranked.map(({ kind }) => kind.slug);
+  const report = inRankingOrder(await coverageReport(asked.length > 0 ? asked : undefined), ranking);
   await pool.end();
   // A slug that matched nothing is a typing mistake, and a report narrowed to nothing says nothing.
   const unknown = asked.filter(slug => !report.regions.some(region => region.slug === slug));

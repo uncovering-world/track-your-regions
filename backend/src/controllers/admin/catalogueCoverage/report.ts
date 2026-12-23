@@ -109,6 +109,8 @@ export interface ProposedKindDemand {
   issue: number | null;
   /** Expectations filed under the kind, and the regions they come from. */
   expected: number;
+  /** Of them, those filed under no live kind: what the order of the missing kinds counts. */
+  ranked: number;
   regions: number;
   /** Of them, those a reader already sees through another kind. */
   offeredElsewhere: number;
@@ -269,6 +271,7 @@ export interface StaleRowJudgement extends Judgement {
 
 export interface CoverageReport {
   regions: RegionCoverage[];
+  /** By slug; what prints them puts them in the ranking's (`inRankingOrder`). */
   proposedKinds: ProposedKindDemand[];
   liveKinds: LiveKindGaps[];
   expectations: ExpectationResult[];
@@ -589,6 +592,15 @@ function judgedByCause(missing: Pick<MissingEntry, 'judgement'>[]): JudgedCause[
   return [...counted.values()].map(entry => ({ ...entry, issues: [...entry.issues].sort((a, b) => a - b) }));
 }
 
+/**
+ * The report with its proposed kinds in the order of the ranking of the missing
+ * kinds (ADR-0307), the one order there is; a kind the ranking leaves off comes last.
+ */
+export function inRankingOrder(report: CoverageReport, ranking: readonly string[]): CoverageReport {
+  const place = (slug: string) => (ranking.includes(slug) ? ranking.indexOf(slug) : ranking.length);
+  return { ...report, proposedKinds: [...report.proposedKinds].sort((a, b) => place(a.slug) - place(b.slug)) };
+}
+
 export function buildCoverageReport(facts: CoverageFacts): CoverageReport {
   const kinds = new Map(facts.kinds.map(kind => [kind.slug, kind]));
   const matches = group(facts.matches);
@@ -646,13 +658,13 @@ export function buildCoverageReport(facts: CoverageFacts): CoverageReport {
         inVenue: kind.in_venue,
         issue: kind.issue_number,
         expected: filed.length,
+        ranked: filed.filter(result => !result.kinds.some(slug => kinds.get(slug)?.status === 'live')).length,
         regions: new Set(filed.map(result => result.regionSlug)).size,
         offeredElsewhere: filed.filter(result => result.verdict === 'offered').length,
         examples: [...filed].sort(byRenown).slice(0, EXAMPLES).map(result => result.name),
       };
     })
-    .filter(demand => demand.expected > 0)
-    .sort((a, b) => b.regions - a.regions || b.expected - a.expected || a.slug.localeCompare(b.slug));
+    .filter(demand => demand.expected > 0);
 
   const sourceNames = new Map(facts.calibrationSources.map(source => [source.slug, source.name]));
   const kindNames = new Map(facts.kinds.filter(kind => kind.experience_kind_id !== null).map(kind => [kind.experience_kind_id as number, kind.name]));
