@@ -34,7 +34,7 @@ import {
 } from '../../controllers/experience/reviewQueueVocabulary.js';
 import { CURATION_REASON_CODES } from '@tyr/shared/curationLog';
 import { AdmissionWhy } from './admission.js';
-import { CardCrowding, ContentKind, PlacementFailure } from './curation.js';
+import { CardCrowding, ContentKind } from './curation.js';
 import { DescriptionSource, ImageCredit, LinkedPlace, MadeDate, WorkArticle, WorkVenue } from './experiences.js';
 
 export const RegionCrossing = z.strictObject({
@@ -842,8 +842,5 @@ export const ReviewAnswerResult = z.strictObject({
     kind: QueueKind, id: z.number().int(), name: z.string(), error: z.string(),
   })).describe('The rows the server would not answer, each with its reason. The batch goes on without them.'),
   outOfScope: z.number().int().describe("Rows outside the curator's scope, counted rather than named."),
-  placementFailed: z.array(z.strictObject({
-    id: z.number().int(), name: z.string(), worldViews: z.array(PlacementFailure).min(1),
-  })).describe('The objects whose answer landed and whose re-placement did not.'),
 }).describe('The report of one batch answer (#852).');
 export type ReviewAnswerResult = z.infer<typeof ReviewAnswerResult>;

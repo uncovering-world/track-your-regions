@@ -59,7 +59,7 @@ type CrowdingAnswer = AnswerRow['answer'];
 
 /** What one answer did, as the report names it. */
 type Answered = CrowdingAnswered['answered'][number];
-type Outcome = { answered: Answered; placement?: CrowdingAnswered['placementFailed'][number] } | { refusal: AnswerRefusal };
+type Outcome = { answered: Answered } | { refusal: AnswerRefusal };
 
 /** The pin each answer leaves; a refusal leaves none, since a refused place is no candidate. */
 const PIN_OF: Record<CrowdingAnswer, CrowdingPin | null> = {
@@ -83,7 +83,7 @@ export async function answerCrowding(
   );
   const memberships = new Map(found.rows.map(row => [row.id, row]));
 
-  const result: CrowdingAnswered = { answered: [], refused: [], outOfScope: 0, placementFailed: [] };
+  const result: CrowdingAnswered = { answered: [], refused: [], outOfScope: 0 };
   let published = false;
   for (const { membershipId, answer, reasonCode, note: words } of distinct) {
     const membership = memberships.get(membershipId);
@@ -108,7 +108,6 @@ export async function answerCrowding(
       }
       result.answered.push(outcome.answered);
       published ||= outcome.answered.published;
-      if (outcome.placement) result.placementFailed.push(outcome.placement);
     } catch (error) {
       console.error('[crowding-answer] membership %d failed:', membershipId, error);
       result.refused.push({ ...named, status: 500, error: 'The answer failed on the server — reload and try this one again' });
@@ -165,13 +164,7 @@ async function answerOne(who: Answerer, answer: CrowdingAnswer): Promise<Outcome
       // Read before the lock as an arrival; asked again under it, so one published meanwhile is refused.
       { arrivalOnly: answer === 'publish' });
     if (outcome.refusal) return refused(outcome.refusal.status, outcome.refusal.error);
-    const r = outcome.result!;
-    return {
-      answered: { ...answered(who, answer), published: true },
-      placement: r.placementFailed
-        ? { membershipId: who.membershipId, name: who.name, worldViews: r.placementFailedWorldViews ?? [] }
-        : undefined,
-    };
+    return { answered: { ...answered(who, answer), published: true } };
   } catch (error) {
     if (error instanceof Refusal) return refused(error.statusCode, error.body.error);
     throw error;

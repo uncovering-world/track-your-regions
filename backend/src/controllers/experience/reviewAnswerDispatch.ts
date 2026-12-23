@@ -68,7 +68,6 @@ import { arrivalWaitingSql, contentsWaitingSql, heldWaitingSql } from './waiting
 
 // A batch names a row by its question's class and answers with one of the three
 // answers, in the queue's own words (`reviewQueueVocabulary.ts`).
-import type { PlacementFailure, PublishResult } from '../../api/responses/curation.js';
 import type { ReviewAnswerDid } from '../../api/responses/reviewQueue.js';
 import type { QueueKind as AnswerKind, ReviewAnswer as Answer } from './reviewQueueVocabulary.js';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
@@ -88,13 +87,8 @@ export interface AnswerRow {
 /** What one answer did, counted: the answer's schema, `ReviewAnswerDid` (ADR-0066). */
 export type Did = ReviewAnswerDid;
 
-/** The world views an answer's re-placement failed for, in `PublishResult`'s words. */
-export interface Placement {
-  worldViews: PlacementFailure[];
-}
-
 export type Outcome =
-  | { did: Did; placement?: Placement }
+  | { did: Did }
   | { refusal: AnswerRefusal };
 
 type Answerer = {
@@ -168,12 +162,6 @@ function refusedBy(refusal: { status?: number; error: string }): Outcome {
   return { refusal: { ...refusal, status: refusal.status ?? 409 } };
 }
 
-function placementOf(
-  result: Pick<PublishResult, 'placementFailed' | 'placementFailedWorldViews'>,
-): Placement | undefined {
-  return result.placementFailed ? { worldViews: result.placementFailedWorldViews ?? [] } : undefined;
-}
-
 const RELOAD_RUN = 'This row names no run — reload to see which run proposed it';
 
 /** The membership a row named, as a writer's input takes it: absent where it named none (#1264). */
@@ -236,7 +224,6 @@ async function acceptWaiting(who: Answerer, subs: WaitingSubs): Promise<Outcome>
       treasureLinks: r.treasureLinksPublished,
       treasures: r.treasuresPublished,
     },
-    placement: placementOf(r),
   };
 }
 
@@ -258,7 +245,6 @@ async function rejectWaiting(who: Answerer, subs: WaitingSubs): Promise<Outcome>
   const { experienceId, userId, logRegionId, runId, membershipId } = who;
   if (subs.arrival) return turnArrivalAway(who);
   const did: Did = {};
-  let placement: Placement | undefined;
   if (subs.held) {
     const outcome = await refuseUnderLock(
       experienceId, userId, logRegionId, null, runId as number, membershipId, who.batchId,
@@ -278,9 +264,8 @@ async function rejectWaiting(who: Answerer, subs: WaitingSubs): Promise<Outcome>
     if (outcome.refusal && !subs.held) return refusedBy(outcome.refusal);
     did.locations = (did.locations ?? 0) + (outcome.result?.locationsRefused ?? 0);
     did.treasureLinks = outcome.result?.treasureLinksRefused ?? 0;
-    if (outcome.result) placement = placementOf(outcome.result) ?? placement;
   }
-  return { did, placement };
+  return { did };
 }
 
 async function answerConflict(who: Answerer, answer: Answer): Promise<Outcome> {
@@ -290,10 +275,7 @@ async function answerConflict(who: Answerer, answer: Answer): Promise<Outcome> {
     const outcome = await acceptSourceUnderLock(experienceId, userId, logRegionId, 'all', runId, who.batchId);
     if (outcome.refusal) return refusedBy(outcome.refusal);
     const r = outcome.result!;
-    return {
-      did: { fields: r.applied.length + r.released.length },
-      placement: placementOf(r),
-    };
+    return { did: { fields: r.applied.length + r.released.length } };
   }
   const outcome = await declineSourceUnderLock(experienceId, userId, logRegionId, 'all', runId, undefined, who.batchId);
   if (outcome.refusal) return refusedBy(outcome.refusal);
@@ -315,7 +297,7 @@ async function answerSources(who: Answerer, answer: Answer): Promise<Outcome> {
   if (choices.length === 0) return refused(409, 'The sources no longer disagree about this place — reload to see where it stands');
   const outcome = await chooseViewsUnderLock(experienceId, userId, logRegionId, choices, scopedSourceIds);
   if (outcome.refusal) return refusedBy(outcome.refusal);
-  return { did: { fields: outcome.result!.fields.length }, placement: placementOf(outcome.result!) };
+  return { did: { fields: outcome.result!.fields.length } };
 }
 
 /**
@@ -446,7 +428,6 @@ async function answerRefused(who: Answerer, answer: Answer): Promise<Outcome> {
       treasureLinks: r.treasureLinksPublished,
       treasures: r.treasuresPublished,
     },
-    placement: placementOf(r),
   };
 }
 
@@ -555,7 +536,7 @@ function lineVerdictFor(answer: Answer, line: LineAxes, note: string | undefined
 
 /**
  * Every part's line the list withdrew, each through the record's writer — its
- * own lock, its own audit row, its own placement — so the batch's unit of work
+ * own lock, its own audit row — so the batch's unit of work
  * is the card's, and a line that moved refuses on its own without taking the
  * others with it.
  */
@@ -566,7 +547,6 @@ async function answerWithdrawn(who: Answerer, answer: Answer): Promise<Outcome> 
     return refused(409, 'Already answered: this object has no part waiting on a decision');
   }
   const did: Did = { points: 0, pointsRefused: 0 };
-  const worldViews: Placement['worldViews'] = [];
   let firstRefusal: AnswerRefusal | null = null;
   for (const line of lines) {
     const verdict = lineVerdictFor(answer, line, who.note);
@@ -577,13 +557,7 @@ async function answerWithdrawn(who: Answerer, answer: Answer): Promise<Outcome> 
       continue;
     }
     did.points! += 1;
-    // Once per world view, not once per line: every line of the row places
-    // on its own, and a broken world view fails each of them with the same
-    // entry — a sentence meant for an admin must not name it three times.
-    for (const view of placementOf(outcome.result!)?.worldViews ?? []) {
-      if (!worldViews.some(seen => seen.id === view.id)) worldViews.push(view);
-    }
   }
   if (did.points === 0 && firstRefusal) return { refusal: firstRefusal };
-  return { did, ...(worldViews.length === 0 ? {} : { placement: { worldViews } }) };
+  return { did };
 }

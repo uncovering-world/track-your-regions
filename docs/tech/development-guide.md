@@ -571,7 +571,7 @@ The schema describes the wire, meaning what `JSON.parse` yields on the client:
 - A vocabulary is read from where it is stated: `z.enum(CHECK_VALUES.…)` for a CHECK list, or the backend constant that holds it.
 - A fixed-length array is a `z.tuple`, which the generator renders as `[number, number]`, and a tuple with a rest element is refused. `FocusBbox` and `AnchorPoint` in `responses/regions.ts` are the camera frame the map's reads carry.
 - A field's meaning goes in `.describe()`, which reaches the generated type as JSDoc and later the OpenAPI document. Why the handler does what it does stays in comments.
-- A rule across keys is a refinement (`superRefine`) on the schema. An example is a flag that comes only with a non-empty list, as with the placement pair in `responses/curation.ts`.
+- A rule across keys is a refinement (`superRefine`) on the schema.
   - Zod's `toJSONSchema` does not carry a refinement, so the rule reaches neither the generated type nor the JSON Schema. Only `respond()`'s parse holds it, and only outside production.
   - A refinement that a second module needs lives beside `respond()` in `backend/src/api/`, because a response module exports schemas only.
 - A schema module imports only `zod/v4`, the generated row types, vocabulary constants, the schemas of other response modules, and the pure helpers beside `respond()` in `backend/src/api/`. The generator imports every schema module, so nothing a schema imports may open a pool or read the environment.
@@ -581,7 +581,6 @@ The handler sends the body with `respond(res, Schema, body)`, from `backend/src/
 TypeScript checks only the keys a literal writes itself, so build the body to write every key:
 - An optional key is written as `key: cond ? value : undefined`, never as `...(cond ? { key } : {})`. JSON drops the `undefined`.
 - A fragment spread into the body is typed as a `Pick` of the schema's type.
-  - The placement pair is one such fragment. An answer whose call re-places the object spreads `placementReport(failures)` (`controllers/experience/placementReport.ts`), which is typed as `PublishResult`'s two keys, rather than mapping `placeAfterRelease`'s failures itself.
 - Rows are typed from the generated row types (§ Database Queries) and mapped key by key, never passed through as `result.rows`. An untyped row is `any`, and `any` satisfies every type.
 - A resource that several endpoints answer with is one schema and one mapper over one SELECT. Every region answer is `regionOf` over `REGION_SELECT_SQL` (`controllers/worldView/regionAnswerRows.ts`), and a write answers with that read rather than with its own `RETURNING`. A narrower copy for one endpoint drifts from what the client does with the answer, which is the same thing whichever endpoint it came from.
 

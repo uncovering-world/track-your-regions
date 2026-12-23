@@ -5878,26 +5878,9 @@ export interface EditExperienceBody {
 }
 
 /**
- * A world view whose regions the publication could not recompute.
- */
-export interface PlacementFailure {
-  /** The world view, or null where listing the world views is what failed, so none was attempted. */
-  id: number | null;
-  /** @nullable */
-  name: string | null;
-}
-
-/**
  * What a curator's edit of an object's fields did.
  */
 export interface ExperienceEditResult {
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
   success: true;
   /**
      * @minimum -9007199254740991
@@ -9239,17 +9222,6 @@ export type ReviewAnswerResultRefusedItem = {
   error: string;
 };
 
-export type ReviewAnswerResultPlacementFailedItem = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  name: string;
-  /** @minItems 1 */
-  worldViews: PlacementFailure[];
-};
-
 /**
  * The report of one batch answer (#852).
  */
@@ -9264,8 +9236,6 @@ export interface ReviewAnswerResult {
      * @maximum 9007199254740991
      */
   outOfScope: number;
-  /** The objects whose answer landed and whose re-placement did not. */
-  placementFailed: ReviewAnswerResultPlacementFailedItem[];
 }
 
 export type CrowdingGroupGroup = {
@@ -9709,16 +9679,6 @@ export type CrowdingAnsweredRefusedItem = {
   error: string;
 };
 
-export type CrowdingAnsweredPlacementFailedItem = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  membershipId: number;
-  name: string;
-  worldViews: PlacementFailure[];
-};
-
 /**
  * The report of a curator's answers to a crowded city, applied together (#2282).
  */
@@ -9732,8 +9692,6 @@ export interface CrowdingAnswered {
      * @maximum 9007199254740991
      */
   outOfScope: number;
-  /** The arrivals published whose re-placement did not land. */
-  placementFailed: CrowdingAnsweredPlacementFailedItem[];
 }
 
 export type PlaceStateBodyMembership = typeof PlaceStateBodyMembership[keyof typeof PlaceStateBodyMembership];
@@ -9856,13 +9814,6 @@ export const PartRecordStateResultSourceMembership = {
  * A part's line the list withdrew, as a curator's verdict on its record left it.
  */
 export interface PartRecordStateResult {
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -9902,13 +9853,6 @@ export interface CorrectPlaceBody {
  * What a curator's correction to a place's name, position, picture or description did.
  */
 export interface PlaceCorrected {
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
   success: true;
   /**
      * @minimum -9007199254740991
@@ -10332,13 +10276,6 @@ export interface AdmissionResult {
      * @maximum 9007199254740991
      */
   treasuresPublished: number;
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
   /** The verdict now standing: `admitted` after an override, `refused` after a confirm. */
   admission: AdmissionResultAdmission;
   /** Whether this override also made the object visible. True only where the object was unread and the verdict was `override`: putting a gated arrival back is what publishes it (ADR-0025), while overriding the refusal of a visible object says nothing about whether anyone has read it. */
@@ -10984,13 +10921,6 @@ export interface AcceptSourceBody {
  * What taking the source's value for claimed fields did.
  */
 export interface AcceptSourceResult {
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -11188,13 +11118,6 @@ export const ViewsChosenChangedItem = {
  * A curator's choice between two sources' views of a place (#1246): the place shows the chosen source's value of each field, and the question stays answered until a source sends something different.
  */
 export interface ViewsChosen {
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -11544,13 +11467,6 @@ export interface RefuseContentsBody {
  * What turning down the unread points and works of an object did.
  */
 export interface RefuseContentsResult {
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -11572,13 +11488,6 @@ export interface RefuseContentsResult {
  * What asking again about turned-down points and works did.
  */
 export interface UnrefuseContentsResult {
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -11709,13 +11618,6 @@ export interface PublishedWaitingObject {
      * @maximum 9007199254740991
      */
   treasuresPublished: number;
-  /** The publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
 }
 
 /**
@@ -11882,13 +11784,6 @@ export interface PublishResult {
      * @maximum 9007199254740991
      */
   treasuresPublished: number;
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
 }
 
 export interface CertificationBody {
@@ -12542,13 +12437,6 @@ export interface SeriesQuestionAnswered {
   members: number[];
   /** The merge the same place ran, which its Undo in the history takes back and asks again; null for the other answers. */
   mergeId: number | null;
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
 }
 
 export interface SeriesTakeBackBody {
@@ -12577,13 +12465,6 @@ export interface SeriesAnswerTakenBack {
   withdrawn: number;
   /** The shape the answer pinned was taken back, so the place stands as its sources say. */
   shapeRestored: boolean;
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
 }
 
 export type PartItemsKeepsItemField = typeof PartItemsKeepsItemField[keyof typeof PartItemsKeepsItemField];
@@ -14769,13 +14650,6 @@ export const BorderAnsweredAnswer = {
  * A border ask answered: the place stands where its point is, its point was moved, or the line is reported as drawn off. No answer places the place in a region.
  */
 export interface BorderAnswered {
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991

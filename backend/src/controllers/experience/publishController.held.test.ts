@@ -23,14 +23,6 @@ vi.mock('../../services/sync/mergeProposalFinder.js', () => ({
   drainPairing: vi.fn(async () => ({ places: 0, wholeCatalogue: false, open: 0, fromWikidata: 0, fromList: 0 })),
 }));
 
-// Mocked as a module rather than through the pool: placement opens its own
-// transaction on its own connection, so driving it through the fake client would
-// prove nothing about whether it ran off this one.
-vi.mock('../../services/sync/regionAssignmentService.js', () => ({
-  worldViewsWithGeometry: vi.fn(async () => [1, 4]),
-  assignRegionsForExperiences: vi.fn(async () => 3),
-}));
-
 import { OBJECT_LOCK } from '../../db/locks.js';
 import { computeChangeSet, type ExperienceSnapshot } from '../../services/sync/changeSet.js';
 

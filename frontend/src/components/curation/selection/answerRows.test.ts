@@ -35,7 +35,7 @@ function report(names: string[], over: Partial<ReviewAnswerResult> = {}): Review
   return {
     answer: 'accept',
     answered: names.map((name, i) => ({ kind: 'waiting', id: i, name, answer: 'accept', did: {} })),
-    refused: [], outOfScope: 0, placementFailed: [], ...over,
+    refused: [], outOfScope: 0, ...over,
   };
 }
 

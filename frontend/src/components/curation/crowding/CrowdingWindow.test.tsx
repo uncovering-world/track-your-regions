@@ -562,7 +562,6 @@ describe('answers applied together', () => {
       ],
       refused: [],
       outOfScope: 0,
-      placementFailed: [],
     });
     const onApplied = renderWindow();
     await screen.findByRole('heading', { name: 'Schloßplatz', level: 3 });
@@ -599,7 +598,6 @@ describe('answers applied together', () => {
       answered: [{ membershipId: LEIPZIGER_PLATZ, experienceId: 1011, name: 'Leipziger Platz', answer: 'refuse', pin: null, published: false, refused: true }],
       refused: [],
       outOfScope: 0,
-      placementFailed: [],
     });
     renderWindow();
     await inRegion();
@@ -621,7 +619,7 @@ describe('answers applied together', () => {
   it('re-reads the kinds and the dates of a place an Apply took out, which decide what a curator may add', async () => {
     mockedAnswer.mockResolvedValue({
       answered: [{ membershipId: LEIPZIGER_PLATZ, experienceId: 1011, name: 'Leipziger Platz', answer: 'refuse', pin: null, published: false, refused: true }],
-      refused: [], outOfScope: 0, placementFailed: [],
+      refused: [], outOfScope: 0,
     });
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const stale = [queryKeys.curation.placeKinds(1011), queryKeys.curation.datedFacts(1011)];
@@ -641,7 +639,6 @@ describe('answers applied together', () => {
       answered: [{ membershipId: SCHLOSSPLATZ, experienceId: 1014, name: 'Schloßplatz', answer: 'refuse', pin: null, published: false, refused: true }],
       refused: [],
       outOfScope: 0,
-      placementFailed: [],
     });
     renderWindow();
     await screen.findByRole('heading', { name: 'Schloßplatz', level: 3 });
@@ -658,7 +655,6 @@ describe('answers applied together', () => {
       answered: [{ membershipId: SCHLOSSPLATZ, experienceId: 1014, name: 'Schloßplatz', answer: 'refuse', pin: null, published: false, refused: true }],
       refused: [],
       outOfScope: 0,
-      placementFailed: [],
     }, new Error('The connection was lost')));
     renderWindow();
     await screen.findByRole('heading', { name: 'Schloßplatz', level: 3 });
@@ -675,7 +671,6 @@ describe('answers applied together', () => {
       answered: [{ membershipId: SCHLOSSPLATZ, experienceId: 1014, name: 'Schloßplatz', answer: 'list', pin: 'list', published: true, refused: false }],
       refused: [],
       outOfScope: 0,
-      placementFailed: [],
     }, new Error('The connection was lost')));
     renderWindow();
     await inRegion();
@@ -703,7 +698,6 @@ describe('answers applied together', () => {
       answered: [{ membershipId: SCHLOSSPLATZ, experienceId: 1014, name: 'Schloßplatz', answer: 'list', pin: 'list', published: true, refused: false }],
       refused: [],
       outOfScope: 0,
-      placementFailed: [],
     });
     expect(await screen.findByRole('button', { name: 'Apply 1 answer' })).toBeEnabled();
     expect(rowOf('Nollendorfplatz').getByRole('button', { name: 'Shadow' })).toHaveAttribute('aria-pressed', 'true');
@@ -718,7 +712,6 @@ describe('answers applied together', () => {
       }],
       refused: [],
       outOfScope: 0,
-      placementFailed: [],
     };
 
     async function changeTheReasonWhileItGoes(settle: (finish: (value: unknown) => void, fail: (error: unknown) => void) => void) {

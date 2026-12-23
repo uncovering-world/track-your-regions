@@ -25,10 +25,10 @@ import type { CheckValue } from '../../db/schema.generated.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { loggedRegion } from '../../middleware/auth.js';
 import type { experienceAdmissionBodySchema, idParamSchema, placeStateBodySchema } from '../../types/index.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { contentsReached, publishContents } from './publishContents.js';
-import { groundOf, placeMoved } from './movedGround.js';
-import { placementReport } from './placementReport.js';
+import { groundOf } from './movedGround.js';
 import { answerAdmissionOnMembership, answerListings } from './membershipWriter.js';
 import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 import { answerKindListingUnderLock, sourcedDay, type ListingDay } from './kindListingController.js';
@@ -414,8 +414,8 @@ async function keepOutStillStands(
 }
 
 /**
- * The verdict itself, under the row lock, and the placement that may follow
- * it — the half of `setExperienceAdmission` a batch answer (#852) calls per
+ * The verdict itself, under the row lock, and the read of the outline where it
+ * moved the place — the half of `setExperienceAdmission` a batch answer (#852) calls per
  * row. The handler keeps the 404, the scope and the status code.
  */
 export async function answerAdmissionUnderLock(
@@ -575,10 +575,10 @@ export async function answerAdmissionUnderLock(
     client.release(unusable);
   }
 
-  const failures = moved ? await placeMoved(experienceId, 'A verdict on a kind of experience %d moved it') : [];
+  // The outline at the place's new ground, read after the response (#3293).
+  if (moved) readOutlinesAfterCommit([experienceId]);
   return { result: {
     experienceId,
-    ...placementReport(failures),
     admission: admitted ? 'admitted' : 'refused',
     published: publishes,
     // The rest mirrors `publish`'s own response, deliberately: a curator who

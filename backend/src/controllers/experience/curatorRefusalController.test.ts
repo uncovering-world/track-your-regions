@@ -24,12 +24,7 @@ vi.mock('./experienceScope.js', async importOriginal => ({
   resolveExperienceScope: vi.fn(),
 }));
 
-vi.mock('./publishContents.js', () => ({
-  placeAfterRelease: vi.fn(async () => []),
-}));
-
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { placeAfterRelease } from './publishContents.js';
 import { OBJECT_LOCK } from '../../db/locks.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { placedLinkSql } from '../../db/readerPredicates.js';
@@ -98,7 +93,6 @@ beforeEach(() => {
   mockedQuery.mockReset();
   mockedConnect.mockReset();
   mockedScope.mockReset();
-  (placeAfterRelease as unknown as ReturnType<typeof vi.fn>).mockClear();
   mockedQuery.mockResolvedValue({ rows: [{ id: 5, source_id: 4 }] });
   mockedScope.mockResolvedValue({ permitted: true, logRegionId: 12 });
 });
@@ -211,38 +205,6 @@ describe('refuseContents', () => {
     expect(res.json).toHaveBeenCalledWith({
       experienceId: 5, locationsRefused: 1, treasureLinksRefused: 1,
     });
-  });
-
-  it('re-places the object after a refused part, and carries a failed world view', async () => {
-    // Placement's insert takes no part a curator turned down while its clear
-    // is unfiltered, so the refused part's region rows have to go and the union
-    // be recomputed — after the COMMIT, as every other re-place does it.
-    const mockedPlace = placeAfterRelease as unknown as ReturnType<typeof vi.fn>;
-    mockedPlace.mockResolvedValueOnce([{ worldViewId: 5, worldViewName: 'Administrative' }]);
-    const client = makeClient(VISIBLE);
-    const res = makeRes();
-
-    await answerRoute(postRefuseContents, { params: { id: '5' }, user: CURATOR, body: {} } as never, res as never);
-
-    const commitAt = client.queries.findIndex(q => q.sql === 'COMMIT');
-    expect(commitAt).toBeGreaterThan(0);
-    expect(mockedPlace).toHaveBeenCalledWith(5, expect.stringContaining('turned down'));
-    // After this request's client is back in the pool: placement takes its
-    // own connections per world view, and holding this one across the sweep
-    // would be where a curator's answer could exhaust the pool.
-    expect(client.release.mock.invocationCallOrder[0]).toBeLessThan(mockedPlace.mock.invocationCallOrder[0]);
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
-      placementFailed: true,
-      placementFailedWorldViews: [{ id: 5, name: 'Administrative' }],
-    }));
-  });
-
-  it('re-places nothing when no part was refused', async () => {
-    makeClient(VISIBLE);
-    await answerRoute(postRefuseContents, 
-      { params: { id: '5' }, user: CURATOR, body: { treasureIds: [88] } } as never, makeRes() as never);
-    // And no re-place: a refused link moves no pin and counts toward no region.
-    expect(placeAfterRelease).not.toHaveBeenCalled();
   });
 
   it('touches no part when only works are named, and records the ids', async () => {

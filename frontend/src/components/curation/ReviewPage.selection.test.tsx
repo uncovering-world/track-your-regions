@@ -66,7 +66,7 @@ describe('answering a selection', () => {
         { kind: 'waiting', id: 55, name: 'Museo Soumaya', answer: 'accept', did: { published: 1, locations: 1 } },
         { kind: 'waiting', id: 56, name: 'Museo Jumex', answer: 'accept', did: { published: 1 } },
       ],
-      refused: [], outOfScope: 0, placementFailed: [],
+      refused: [], outOfScope: 0,
     });
   });
 

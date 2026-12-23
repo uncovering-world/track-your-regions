@@ -6,9 +6,9 @@
  * take-back restores the question and nothing a reader sees; in particular a
  * link stays `pending`, because the refusal set it so to say nobody had passed
  * the work *here*. **It reaches only rows the list showed**: the mark, and
- * offered rows, through the same fragments the refusal used. **A restored point
- * counts toward its regions again**, so the object is re-placed after the
- * commit, exactly as turning it down re-placed it.
+ * offered rows, through the same fragments the refusal used. **A restored part
+ * counts toward the object's regions again** by the write of its record alone
+ * (`place_regions_follow_changed_leaves()`, `placeRegions.db.test.ts`).
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -25,12 +25,7 @@ vi.mock('./experienceScope.js', async importOriginal => ({
   resolveExperienceScope: vi.fn(),
 }));
 
-vi.mock('./publishContents.js', () => ({
-  placeAfterRelease: vi.fn(async () => []),
-}));
-
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { placeAfterRelease } from './publishContents.js';
 import { OBJECT_LOCK } from '../../db/locks.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { contentsAnswerableSql, partRecordsReachedSql } from './waitingCounts.js';
@@ -43,7 +38,6 @@ const postUnrefuseContents = routeAt(experienceCurationRoutes, '/:id/unrefuse-co
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const mockedConnect = pool.connect as unknown as ReturnType<typeof vi.fn>;
 const mockedScope = resolveExperienceScope as unknown as ReturnType<typeof vi.fn>;
-const mockedPlace = placeAfterRelease as unknown as ReturnType<typeof vi.fn>;
 
 const CURATOR = { id: 7, role: 'curator' as const };
 
@@ -98,7 +92,6 @@ beforeEach(() => {
   mockedQuery.mockReset();
   mockedConnect.mockReset();
   mockedScope.mockReset();
-  mockedPlace.mockClear();
   mockedQuery.mockResolvedValue({ rows: [{ id: 5, source_id: 4 }] });
   mockedScope.mockResolvedValue({ permitted: true, logRegionId: 12 });
 });
@@ -202,37 +195,6 @@ describe('unrefuseContents', () => {
     expect(points.queries.some(q => q.sql.includes('UPDATE experience_treasures'))).toBe(false);
   });
 
-  it('re-places the object after a part comes back, and carries a failed world view', async () => {
-    // Placement reads a whole's parts by their records' gate, so a part asked about
-    // again has to be counted toward its regions once more — after the COMMIT
-    // and after this client is back in the pool, as its opposite does it.
-    mockedPlace.mockResolvedValueOnce([{ worldViewId: 5, worldViewName: 'Administrative' }]);
-    const client = makeClient(VISIBLE);
-    const res = makeRes();
-
-    await answerRoute(postUnrefuseContents, { params: { id: '5' }, user: CURATOR, body: {} } as never, res as never);
-
-    expect(client.queries.some(q => q.sql === 'COMMIT')).toBe(true);
-    expect(mockedPlace).toHaveBeenCalledWith(5, expect.stringContaining('asked again'));
-    expect(client.release.mock.invocationCallOrder[0]).toBeLessThan(mockedPlace.mock.invocationCallOrder[0]);
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
-      locationsRestored: 1,
-      treasureLinksRestored: 1,
-      recordIds: [31],
-      treasureIds: [88],
-      placementFailed: true,
-      placementFailedWorldViews: [{ id: 5, name: 'Administrative' }],
-    }));
-  });
-
-  it('does not re-place when only a work came back', async () => {
-    // A work link moves no pin and counts toward no region.
-    makeClient(VISIBLE);
-    await answerRoute(postUnrefuseContents, 
-      { params: { id: '5' }, user: CURATOR, body: { treasureIds: [88] } } as never, makeRes() as never);
-    expect(mockedPlace).not.toHaveBeenCalled();
-  });
-
   it('asks the database for the precondition rather than restating it', async () => {
     // One spelling of "may this object's contents be asked about again", read
     // here under the lock and by the list that draws the button. Two spellings is
@@ -280,7 +242,6 @@ describe('unrefuseContents', () => {
     }));
     expect(client.queries.some(q => q.sql.includes('experience_curation_log'))).toBe(false);
     expect(rollbackQuietly).toHaveBeenCalledWith(client);
-    expect(mockedPlace).not.toHaveBeenCalled();
   });
 
   it('rolls back and rethrows when a statement fails', async () => {
@@ -301,6 +262,5 @@ describe('unrefuseContents', () => {
     // and without this the case passes with the rollback deleted.
     expect(rollbackQuietly).toHaveBeenCalledWith(client);
     expect(client.release).toHaveBeenCalled();
-    expect(mockedPlace).not.toHaveBeenCalled();
   });
 });

@@ -40,8 +40,6 @@ import { createError, notFound, Refusal } from '../../middleware/errorHandler.js
 import type { idParamSchema, refuseArrivalBodySchema, refuseContentsBodySchema } from '../../types/index.js';
 import { answerPartRecords, refuseOnMembership } from './membershipWriter.js';
 import { answeredSourceId, contentsMembershipId, resolveExperienceScope } from './experienceScope.js';
-import { placeAfterRelease } from './publishContents.js';
-import { placementReport } from './placementReport.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 import { contentsAnswerableSql, contentsMembershipToAnswerSql, partRecordsReachedSql } from './waitingCounts.js';
 import { lockExperience, type UnderLock } from '../../db/experienceWriter.js';
@@ -239,7 +237,7 @@ export async function refuseContentsUnderLock(
   const anyNamed = recordIds !== undefined || treasureIds !== undefined;
   const client = await pool.connect();
   let unusable: Error | undefined;
-  // Read by the placement and the reply after the transaction settles, so
+  // Read by the reply after the transaction settles, so
   // they have to be hoisted out of the `try` block that assigns them.
   let partsRefused = 0;
   let treasureLinksRefused = 0;
@@ -336,23 +334,10 @@ export async function refuseContentsUnderLock(
     client.release(unusable);
   }
 
-  // A refused part is a placement event: its whole is placed by the parts it
-  // shows, and a refused one never will be shown, so its region rows have to
-  // go or the object keeps counting toward a region it will never show a pin
-  // in. After the
-  // COMMIT and after this request's client is back in the pool — placement
-  // takes its own connections per world view, and holding this one across
-  // the sweep would be the one place a curator's answer could exhaust the
-  // pool — which is the reason the route carries `authenticatedLimiter`.
-  const placementFailures = partsRefused > 0
-    ? await placeAfterRelease(experienceId, 'A curator turned down a part of experience %d')
-    : [];
-
   return { result: {
     experienceId,
     locationsRefused: partsRefused,
     treasureLinksRefused,
-    ...placementReport(placementFailures),
   } };
 }
 

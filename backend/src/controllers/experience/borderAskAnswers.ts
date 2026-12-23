@@ -7,8 +7,8 @@
  * - **moved**: the point is off. The coordinate correction writes the new
  *   point (`correctUnderLock`, the place dialog's own), the leaves near it are
  *   written again in the same transaction, and the answer is recorded at the
- *   new point, so it is not asked again for the point just placed. Placement
- *   follows after the commit, as after any correction: Drobeta, moved onto
+ *   new point, so it is not asked again for the point just placed. The
+ *   commit places it, as any correction's does: Drobeta, moved onto
  *   the castrum, is in Mehedinți.
  * - **line**: the line is drawn off here. The place stays where its point
  *   lies, and the answer is the line report the canon reads: the leaf it is
@@ -32,9 +32,7 @@ import { createError, notFound } from '../../middleware/errorHandler.js';
 import type { borderAnswerBodySchema, idParamSchema } from '../../types/index.js';
 import { borderAskOpenSql } from './borderAskPredicates.js';
 import { correctionScope, correctUnderLock } from './placeCorrectionController.js';
-import { placeAfterRelease } from './publishContents.js';
 import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
-import { placementReport } from './placementReport.js';
 
 type Body = z.output<typeof borderAnswerBodySchema>;
 
@@ -139,12 +137,7 @@ export async function answerBorderAsk(
     client.release(unusable);
   }
 
-  // A moved point is placed again after the commit, as after any correction,
-  // and never fatal to the answer.
-  const failures = body.answer === 'moved'
-    ? await placeAfterRelease(placeId, 'A curator moved experience %d off a border')
-    : [];
   // The outline at the point where it now stands, read after the response (#3293).
   if (body.answer === 'moved') readOutlinesAfterCommit([placeId]);
-  return { experienceId: placeId, answer: body.answer, ...placementReport(failures) };
+  return { experienceId: placeId, answer: body.answer };
 }

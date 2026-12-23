@@ -21,16 +21,7 @@ vi.mock('../../db/index.js', () => ({
   },
 }));
 
-// Mocked as a module rather than through the pool: placement opens its own
-// transaction on its own connection, so driving it through the fake client
-// would prove nothing about whether it ran off this one — the same reason
-// `publishController.test.ts` mocks it this way.
-vi.mock('../../services/sync/regionAssignmentService.js', () => ({
-  worldViewsWithGeometry: vi.fn(async () => [1, 4]),
-  assignRegionsForExperiences: vi.fn(async () => 3),
-}));
-
-// The pairing an override that publishes asks for (#1800), mocked for the same reason.
+// The pairing an override that publishes asks for (#1800), which opens a transaction of its own.
 vi.mock('../../services/sync/pairingAfterCommit.js', () => ({
   pairAfterCommit: vi.fn(),
 }));
@@ -42,7 +33,6 @@ import { OBJECT_LOCK } from '../../db/locks.js';
 const MEMBERSHIP_UPDATE = /^\s*UPDATE\s+source_records\b(?!\s+rec\b)/;
 /** The statement that answers a place's parts' records in its whole (ADR-0213). */
 const PART_RECORDS_ANSWER = /^\s*UPDATE\s+source_records\s+rec\s+SET/;
-import { assignRegionsForExperiences } from '../../services/sync/regionAssignmentService.js';
 import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
@@ -54,11 +44,8 @@ const postAdmission = routeAt(experienceCurationRoutes, '/:id/admission', 'post'
 /** A put-back as every surface sends it: with the reason the curator picked (#863). */
 const PUT_BACK = { decision: 'override', reasonCode: 'missing-from-rule' } as const;
 
-const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
-
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const mockedConnect = pool.connect as unknown as ReturnType<typeof vi.fn>;
-const mockedPlace = assignRegionsForExperiences as unknown as ReturnType<typeof vi.fn>;
 
 function makeRes() {
   return { json: vi.fn(), status: vi.fn().mockReturnThis() };
@@ -450,8 +437,6 @@ describe('setExperienceAdmission', () => {
   beforeEach(() => {
     mockedQuery.mockReset();
     mockedConnect.mockReset();
-    mockedPlace.mockClear();
-    mockedPlace.mockResolvedValue(3);
     vi.mocked(pairAfterCommit).mockClear();
   });
 
@@ -700,22 +685,6 @@ describe('setExperienceAdmission', () => {
     expect(JSON.parse(String(log.params[4]))).toMatchObject({
       locations: 2, treasureLinks: 12, treasures: 12,
     });
-  });
-
-  it('does not place the object when the publish moved nothing', async () => {
-    // "Publish places" reads as the obvious symmetry and is wrong: placing
-    // every arrival on override would delete and reinsert region rows for no
-    // change at all.
-    poolAnswers();
-    const { client } = refusedClient({ curation_state: 'pending' }, {
-      'UPDATE source_records rec SET curation_state': 1,
-    });
-    mockedConnect.mockResolvedValue(client);
-
-    await answerRoute(postAdmission, 
-      { params: { id: '5' }, user: ADMIN, body: PUT_BACK } as never, makeRes() as never);
-
-    expect(mockedPlace).not.toHaveBeenCalled();
   });
 
   it('overriding a refused auto row changes neither curation_state nor published_at, and publishes no content', async () => {

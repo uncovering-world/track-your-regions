@@ -36,8 +36,6 @@ import {
 import { isSubjectOnBothLines, placeSubjectLines, writeSubjectLines, type HeldLines } from '../../db/subjectWriter.js';
 import { MAKERS_FIELD, type Maker } from '@tyr/shared/makers';
 import { placeMakers, withHeldArticles, writeMakers } from '../../db/makerWriter.js';
-import { placeAfterRelease } from './publishContents.js';
-import { placementReport } from './placementReport.js';
 
 type IdParams = z.output<typeof idParamSchema>;
 
@@ -434,16 +432,6 @@ export function oneLineRefusal(error: unknown, payload: Pick<EditPayload, 'comme
 }
 
 /**
- * A shape chosen changes what the place stands on: an area that gives up its
- * coordinate is placed by its outline (ADR-0232 decision 5). After the commit,
- * like every placement a curator's act asks for; nothing for an edit that
- * chose none.
- */
-async function placeAfterShape(experienceId: number, shapeChosen: boolean): Promise<Awaited<ReturnType<typeof placeAfterRelease>>> {
-  return shapeChosen ? placeAfterRelease(experienceId, 'A curator chose the shape of experience %d') : [];
-}
-
-/**
  * Edit an experience's fields
  * PATCH /api/experiences/:id/edit
  * Body: { name?, description?, subtitle?, type?, imageUrl?, tags?, websiteUrl?, wikipediaUrl?, descriptionAdapted?, commemorates?, inscription?, depicts?, makers?, shape? }
@@ -585,6 +573,5 @@ export async function editExperience(
     client.release(unusable);
   }
 
-  const placement = placementReport(await placeAfterShape(experienceId, payload.shape !== undefined));
-  return { success: true, experienceId, curatedFields: newCurated, ...placement };
+  return { success: true, experienceId, curatedFields: newCurated };
 }

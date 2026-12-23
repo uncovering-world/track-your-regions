@@ -210,7 +210,6 @@ describe('the report of an Apply', () => {
         error: 'This place holds a work a reader is shown, so it is always shown and takes no pin (ADR-0173)',
       }],
       outOfScope: 1,
-      placementFailed: [],
     });
     expect(lines).toEqual([
       '1 place shown anyway (1 new, published): Schloßplatz.',

@@ -28,14 +28,6 @@ vi.mock('../../db/index.js', () => ({
   },
 }));
 
-// Placement opens its own transaction on its own connection, so driving it
-// through the fake client would prove nothing; mocked as a module, as the two
-// sibling files mock it.
-vi.mock('../../services/sync/regionAssignmentService.js', () => ({
-  worldViewsWithGeometry: vi.fn(async () => [1, 4]),
-  assignRegionsForExperiences: vi.fn(async () => 3),
-}));
-
 /** A place-owned key beside the credit, and the run's rewrite of it. */
 const U1 = 'https://whc.unesco.org/en/list/1264';
 const U2 = 'https://whc.unesco.org/en/list/1264/';

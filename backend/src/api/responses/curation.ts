@@ -21,7 +21,6 @@ import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { CONTENT_KINDS } from '../../services/sync/types.js';
 import { WEBSITE_OUTCOMES, WEBSITE_REASONS } from '../../services/websiteCheck/checkWebsite.js';
 import { PICTURE_CLASSES } from '../../services/pictureClass/classifyPicture.js';
-import { placementTogether } from '../placementTogether.js';
 import { AdmissionWhy } from './admission.js';
 import { PartsAnItemHolds } from './parts.js';
 import { ImageCredit, LinkedPlace, MadeDate } from './experiences.js';
@@ -37,22 +36,6 @@ export const MembershipCurationState = z.enum(CHECK_VALUES.source_records.curati
     + ' `auto` and `verified` are shown to readers, `verified` because a person passed it.',
   );
 export type MembershipCurationState = z.infer<typeof MembershipCurationState>;
-
-/**
- * A world view whose regions are stale after a publication.
- *
- * Named rather than counted, because a curator cannot fix any of it: a
- * re-assignment is admin-only, and what a region- or source-scoped curator can
- * do is tell an admin which object and which world views. The reason each one
- * gave stays in the server's log. It is a database error string, the curator
- * can do nothing with it, and an admin reading the log has it in full.
- */
-export const PlacementFailure = z.strictObject({
-  id: z.number().int().nullable()
-    .describe('The world view, or null where listing the world views is what failed, so none was attempted.'),
-  name: z.string().nullable(),
-}).describe('A world view whose regions the publication could not recompute.');
-export type PlacementFailure = z.infer<typeof PlacementFailure>;
 
 export const AppliedPart = z.strictObject({
   kind: ContentKind,
@@ -76,7 +59,7 @@ export const PartNotFound = z.strictObject({
 }).describe('A part the held proposal names that publishing could not write to. Nothing readers see changed.');
 export type PartNotFound = z.infer<typeof PartNotFound>;
 
-const publication = z.strictObject({
+export const PublishResult = z.strictObject({
   experienceId: z.number().int(),
   curationState: MembershipCurationState.describe("The object's own state after the call. A contents publish leaves it as it was."),
   appliedFields: z.array(z.string()).describe('Held fields written now.'),
@@ -97,17 +80,7 @@ const publication = z.strictObject({
   locationsPublished: z.number().int().describe("Parts of a serial site shown to readers now."),
   treasureLinksPublished: z.number().int().describe("Links to the object's works shown to readers now."),
   treasuresPublished: z.number().int().describe('Works shown to readers now.'),
-  // The flag and the list travel together or not at all. A flag without the
-  // list is a dead end for the curator, and a list without the flag would make
-  // every reader re-derive "did it fail" from an array's length.
-  placementFailed: z.literal(true).optional()
-    .describe('Set when the publication landed and re-placing the object into its regions did not.'),
-  placementFailedWorldViews: z.array(PlacementFailure).min(1).optional()
-    .describe('Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.'),
-});
-
-export const PublishResult = publication.superRefine(placementTogether)
-  .describe('What a publication did, so the page can say it before the refetch.');
+}).describe('What a publication did, so the page can say it before the refetch.');
 export type PublishResult = z.infer<typeof PublishResult>;
 
 export const AdmissionPin = z.strictObject({
@@ -315,7 +288,7 @@ export type IdentifierSettled = z.infer<typeof IdentifierSettled>;
  * `/publish`'s question, so the fields that report one are pinned to their
  * empty values here rather than only described as empty.
  */
-export const AdmissionResult = publication.omit({ partsNotFound: true }).extend({
+export const AdmissionResult = PublishResult.omit({ partsNotFound: true }).extend({
   admission: z.enum(CHECK_VALUES.source_records.admission)
     .describe('The verdict now standing: `admitted` after an override, `refused` after a confirm.'),
   published: z.boolean().describe(
@@ -333,13 +306,8 @@ export const AdmissionResult = publication.omit({ partsNotFound: true }).extend(
     'Always zero: an override answers no held row, so it leaves none open either. A row holding a proposal keeps'
     + ' its pointer and its own card through an override.',
   ),
-}).superRefine(placementTogether).describe('What answering a refusal did.');
+}).describe('What answering a refusal did.');
 export type AdmissionResult = z.infer<typeof AdmissionResult>;
-
-// The pair every answer carries whose call may re-place the object, in
-// `PublishResult`'s words. A partial of `publication` so each schema below takes
-// the same two keys with the same descriptions, and `placementTogether` holds them.
-export const placement = publication.pick({ placementFailed: true, placementFailedWorldViews: true });
 
 const SourceMembership = z.enum(CHECK_VALUES.experiences.source_membership)
   .describe('Whether the source still lists it: `former` once it has delisted it.');
@@ -358,7 +326,7 @@ export const ExperienceStandingResult = z.strictObject({
 }).describe("Whether a place stands, as a curator's answer left it.");
 export type ExperienceStandingResult = z.infer<typeof ExperienceStandingResult>;
 
-export const PartRecordStateResult = placement.extend({
+export const PartRecordStateResult = z.strictObject({
   recordId: z.number().int(),
   experienceId: z.number().int().describe('The place whose card asked, which the answer was logged under.'),
   sourceMembership: z.enum(CHECK_VALUES.source_records.source_membership),
@@ -366,10 +334,10 @@ export const PartRecordStateResult = placement.extend({
     "Whether the part is gone from the world: a curator said so, and its standing periods are closed.",
   ),
   offeredToReaders: z.boolean().describe('Whether a reader is shown the part now.'),
-}).superRefine(placementTogether).describe("A part's line the list withdrew, as a curator's verdict on its record left it.");
+}).describe("A part's line the list withdrew, as a curator's verdict on its record left it.");
 export type PartRecordStateResult = z.infer<typeof PartRecordStateResult>;
 
-export const PlaceCorrected = placement.extend({
+export const PlaceCorrected = z.strictObject({
   success: z.literal(true),
   placeId: z.number().int(),
   imageCredit: ImageCredit.nullable().optional().describe(
@@ -377,7 +345,7 @@ export const PlaceCorrected = placement.extend({
     + ' picture was taken off, where it is an /images/ path we host, and where Commons did not answer in time; a'
     + ' credit whose author is null is Commons answering with a licence and nobody named.',
   ),
-}).superRefine(placementTogether).describe(
+}).describe(
   "What a curator's correction to a place's name, position, picture or description did.",
 );
 export type PlaceCorrected = z.infer<typeof PlaceCorrected>;
@@ -431,14 +399,14 @@ export const FindSiteLinkAnswerResult = z.strictObject({
 }).describe("A curator's answer on where a find comes from.");
 export type FindSiteLinkAnswerResult = z.infer<typeof FindSiteLinkAnswerResult>;
 
-export const AcceptSourceResult = placement.extend({
+export const AcceptSourceResult = z.strictObject({
   experienceId: z.number().int(),
   applied: z.array(z.string()).describe("The fields now holding the source's value."),
   released: z.array(z.string()).describe("Fields whose claim was given up without a write: a dispersed whole's coordinate, which it holds none of."),
   releasedCredit: z.boolean()
     .describe("Whether taking the source's picture also dropped the credit the curator's own edit wrote for it."),
   fromSyncLogId: z.number().int().describe('The run whose proposal was taken.'),
-}).superRefine(placementTogether).describe("What taking the source's value for claimed fields did.");
+}).describe("What taking the source's value for claimed fields did.");
 export type AcceptSourceResult = z.infer<typeof AcceptSourceResult>;
 
 export const DeclineSourceResult = z.strictObject({
@@ -472,20 +440,20 @@ export const RefuseArrivalResult = z.strictObject({
 }).describe("A curator's no to an arrival (ADR-0053).");
 export type RefuseArrivalResult = z.infer<typeof RefuseArrivalResult>;
 
-export const RefuseContentsResult = placement.extend({
+export const RefuseContentsResult = z.strictObject({
   experienceId: z.number().int(),
   locationsRefused: z.number().int(),
   treasureLinksRefused: z.number().int(),
-}).superRefine(placementTogether).describe('What turning down the unread points and works of an object did.');
+}).describe('What turning down the unread points and works of an object did.');
 export type RefuseContentsResult = z.infer<typeof RefuseContentsResult>;
 
-export const UnrefuseContentsResult = placement.extend({
+export const UnrefuseContentsResult = z.strictObject({
   experienceId: z.number().int(),
   locationsRestored: z.number().int(),
   treasureLinksRestored: z.number().int(),
   recordIds: z.array(z.number().int()).describe('Exactly which points came back.'),
   treasureIds: z.array(z.number().int()).describe('Exactly which works came back, by treasure id.'),
-}).superRefine(placementTogether).describe('What asking again about turned-down points and works did.');
+}).describe('What asking again about turned-down points and works did.');
 export type UnrefuseContentsResult = z.infer<typeof UnrefuseContentsResult>;
 
 export const RegionMembershipResult = z.strictObject({
@@ -495,7 +463,7 @@ export const RegionMembershipResult = z.strictObject({
 }).describe("What rejecting, unrejecting, assigning, unassigning or removing an object in a region did: it is done.");
 export type RegionMembershipResult = z.infer<typeof RegionMembershipResult>;
 
-export const ExperienceEditResult = placement.extend({
+export const ExperienceEditResult = z.strictObject({
   success: z.literal(true),
   experienceId: z.number().int(),
   curatedFields: z.array(z.string()).describe("Every field the curator now claims on the object, this edit's included."),
@@ -585,11 +553,11 @@ export type SeparationUndone = z.infer<typeof SeparationUndone>;
 
 const ViewFieldWord = z.enum(VIEW_FIELDS);
 
-export const ViewsChosen = placement.extend({
+export const ViewsChosen = z.strictObject({
   experienceId: z.number().int(),
   fields: z.array(ViewFieldWord).describe('The fields answered.'),
   changed: z.array(ViewFieldWord).describe('The fields whose value the place now shows differently.'),
-}).superRefine(placementTogether).describe('A curator\'s choice between two sources\' views of a place (#1246): the place shows the chosen source\'s value of each field, and the question stays answered until a source sends something different.');
+}).describe('A curator\'s choice between two sources\' views of a place (#1246): the place shows the chosen source\'s value of each field, and the question stays answered until a source sends something different.');
 export type ViewsChosen = z.infer<typeof ViewsChosen>;
 
 export const ComponentItemsAnswered = z.strictObject({

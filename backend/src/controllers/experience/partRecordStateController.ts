@@ -27,8 +27,6 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { componentRecordParamsSchema, lifecycleStateBodySchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { placeAfterRelease } from './publishContents.js';
-import { placementReport } from './placementReport.js';
 import { lockPlaces, type LockedExperience } from '../../db/experienceWriter.js';
 import { END_NOT_KNOWN, setPlaceStanding } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
@@ -188,11 +186,10 @@ export async function setPartRecordState(
 }
 
 /**
- * The verdict itself, under the whole's lock and then the part's, and the
- * placement that may follow it: the half of `setPartRecordState` a batch
- * answer (#852) calls per open line. `answererId` is the place whose card
- * asked (`recordAnswererSql`), the whole or the part itself: the answer is
- * logged under it, and placed again from it.
+ * The verdict itself, under the whole's lock and then the part's: the half of
+ * `setPartRecordState` a batch answer (#852) calls per open line. `answererId`
+ * is the place whose card asked (`recordAnswererSql`), the whole or the part
+ * itself: the answer is logged under it.
  */
 export async function answerPartRecordStateUnderLock(
   recordId: number,
@@ -207,7 +204,6 @@ export async function answerPartRecordStateUnderLock(
   let nextGone: boolean;
   let partId = 0;
   let isVisible = false;
-  let visibilityChanged = false;
   try {
     await client.query('BEGIN');
     const refuse = async (refusal: Refused) => {
@@ -250,11 +246,9 @@ export async function answerPartRecordStateUnderLock(
     if (refusal) return await refuse(refusal);
     if (actions.length === 0) actions.push('location_missing_dismissed');
 
-    const wasVisible = await partShown(client, partId);
     await writeVerdict(client, { whole: wholeLock, part: partLock }, recordId, line,
       { membership: nextMembership, gone: nextGone, clearFlag }, userId);
     isVisible = await partShown(client, partId);
-    visibilityChanged = isVisible !== wasVisible;
 
     for (const action of actions) {
       // Against the place that answers, the trail a curator reads, naming the part's record.
@@ -276,18 +270,11 @@ export async function answerPartRecordStateUnderLock(
     client.release(unusable);
   }
 
-  // After the commit, as every caller of placement: a part shown or hidden
-  // changes what the regions of the place that answers count.
-  const placementFailures = visibilityChanged
-    ? await placeAfterRelease(answererId, 'A verdict on a part of experience %d changed what a reader sees')
-    : [];
-
   return { result: {
     recordId,
     experienceId: answererId,
     sourceMembership: nextMembership,
     gone: nextGone,
     offeredToReaders: isVisible,
-    ...placementReport(placementFailures),
   } };
 }

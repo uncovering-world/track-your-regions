@@ -12,7 +12,7 @@
  * So this is `declineSourceController.ts`'s shape one gate over, and deliberately
  * its own file for the same reason that one is: the two answers to a held row are
  * opposite acts with nothing in common but the lock. Publishing writes columns,
- * releases contents, re-places the object and stamps a state. Refusing writes
+ * releases contents and stamps a state. Refusing writes
  * nothing at all to the row — the stored value has already won every run since
  * the gate first held this one. What it writes is the *question* being closed.
  *

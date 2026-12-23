@@ -14,7 +14,6 @@
 
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
-import { PlacementFailure } from './curation.js';
 import { ImageCredit } from './experiences.js';
 
 const CrowdingPin = z.enum(CHECK_VALUES.source_records.crowding_pin)
@@ -165,8 +164,5 @@ export const CrowdingAnswered = z.strictObject({
     error: z.string(),
   })).describe('The answers the server would not apply, each with its reason. The rest go on without them.'),
   outOfScope: z.number().int().describe("Answers about places outside the curator's scope, counted rather than named."),
-  placementFailed: z.array(z.strictObject({
-    membershipId: z.number().int(), name: z.string(), worldViews: z.array(PlacementFailure),
-  })).describe('The arrivals published whose re-placement did not land.'),
 }).describe("The report of a curator's answers to a crowded city, applied together (#2282).");
 export type CrowdingAnswered = z.infer<typeof CrowdingAnswered>;

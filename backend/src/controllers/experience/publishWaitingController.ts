@@ -154,14 +154,6 @@ export async function publishWaiting(
       locationsPublished: outcome.result?.locationsPublished ?? 0,
       treasureLinksPublished: outcome.result?.treasureLinksPublished ?? 0,
       treasuresPublished: outcome.result?.treasuresPublished ?? 0,
-      // Carried rather than dropped, for the reason `publishController.ts` gives
-      // where it decided to name them: rebuilding a world view is an admin's job,
-      // so the curator's one useful act is telling an admin *which* object and
-      // *which* world views — and this is the only caller who could.
-      ...(outcome.result?.placementFailed ? {
-        placementFailed: true as const,
-        placementFailedWorldViews: outcome.result.placementFailedWorldViews,
-      } : {}),
     });
   }
 
@@ -186,10 +178,8 @@ export async function publishWaiting(
   // the last statement is where it matters most: another `pool.query` running another
   // recursive CTE, issued after a loop that may have run for minutes. A throw here
   // reaches `errorHandler` through `express-async-errors` and answers 500 — discarding a
-  // report about publications that are already committed, including the
-  // `placementFailedWorldViews` names that reach a person through this response and
-  // nowhere else. Losing the count costs a sentence; losing the report costs the only
-  // copy of it. So `null` means "could not be counted", which the panel says outright:
+  // report about publications that are already committed. Losing the count costs a
+  // sentence; losing the report costs the only copy of it. So `null` means "could not be counted", which the panel says outright:
   // a `0` there would be a claim about the source that nothing checked.
   // What is left is what a card can still show, which since #722 is narrower than
   // what the runs held: a row a curator published or refused one field at a time

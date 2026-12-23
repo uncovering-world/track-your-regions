@@ -50,7 +50,7 @@ export class CrowdingPartlyApplied extends Error {
  * pages before it applied, and the error carries what they did.
  */
 export async function answerCrowding(answers: readonly CrowdingAnswerRow[], note?: string): Promise<CrowdingAnswered> {
-  const merged: CrowdingAnswered = { answered: [], refused: [], outOfScope: 0, placementFailed: [] };
+  const merged: CrowdingAnswered = { answered: [], refused: [], outOfScope: 0 };
   for (let at = 0; at < answers.length; at += CROWDING_ANSWERS_MAX) {
     let page: CrowdingAnswered;
     try {
@@ -64,7 +64,6 @@ export async function answerCrowding(answers: readonly CrowdingAnswerRow[], note
     merged.answered.push(...page.answered);
     merged.refused.push(...page.refused);
     merged.outOfScope += page.outOfScope;
-    merged.placementFailed.push(...page.placementFailed);
   }
   return merged;
 }

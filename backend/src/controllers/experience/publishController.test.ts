@@ -26,15 +26,7 @@ vi.mock('../../db/index.js', () => ({
   },
 }));
 
-// Mocked as a module rather than through the pool: placement opens its own
-// transaction on its own connection, so driving it through the fake client would
-// prove nothing about whether it ran off this one.
-vi.mock('../../services/sync/regionAssignmentService.js', () => ({
-  worldViewsWithGeometry: vi.fn(async () => [1, 4]),
-  assignRegionsForExperiences: vi.fn(async () => 3),
-}));
-
-// Mocked as a module for the same reason: the pairing a published arrival asks
+// Mocked as a module: the pairing a published arrival asks
 // for (#1800) opens its own transaction once the publish has committed, off the
 // request (#2719).
 vi.mock('../../services/sync/pairingAfterCommit.js', () => ({

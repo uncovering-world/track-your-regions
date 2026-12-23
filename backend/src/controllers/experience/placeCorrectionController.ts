@@ -24,8 +24,6 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { badRequest, createError, notFound } from '../../middleware/errorHandler.js';
 import type { correctPlaceBodySchema, idParamSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { placeAfterRelease } from './publishContents.js';
-import { placementReport } from './placementReport.js';
 import { correctPlace as writeCorrection, lockPlaces, type PlaceCorrection } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { userAgent } from '../../config/userAgent.js';
@@ -166,12 +164,6 @@ export async function correctPlace(
     client.release(unusable);
   }
 
-  // A place in a new spot may belong to other regions: placed again from
-  // scratch after the commit, and never fatal to the correction. A rename
-  // changes no region.
-  const placementFailures = moves
-    ? await placeAfterRelease(placeId, 'A curator moved experience %d')
-    : [];
   // The outline the layer in place gives the point where it now stands, read after the response (#3293).
   if (moves) readOutlinesAfterCommit([placeId]);
 
@@ -181,6 +173,5 @@ export async function correctPlace(
     // Who is named under the new picture, answered rather than promised: a
     // Commons file whose credit request timed out is stored with none.
     ...(edit.picture === undefined ? {} : { imageCredit: credit }),
-    ...placementReport(placementFailures),
   };
 }

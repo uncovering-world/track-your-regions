@@ -16,6 +16,7 @@ import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { acceptSourceBodySchema, idParamSchema } from '../../types/index.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { mayAnswerHeritage, openAnswerRefusal } from './heritageScope.js';
 import { claimKeyFor, METADATA_CLAIM_PREFIX } from '../../services/sync/changeSet.js';
@@ -23,8 +24,7 @@ import { answeredHeldRows, heldRowKey, tidyNameValue } from './heldDecisions.js'
 import { acceptedWrites, type PictureCredit } from './acceptedWrites.js';
 import { creditForOneImage } from '../../services/sync/imageCredit.js';
 import { userAgent } from '../../config/userAgent.js';
-import { groundOf, placeMoved } from './movedGround.js';
-import { placementReport } from './placementReport.js';
+import { groundOf } from './movedGround.js';
 import { recordTakenViews } from './viewChoices.js';
 import { conflictChangeOpenSql } from './reviewQueuePredicates.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
@@ -87,8 +87,9 @@ export async function acceptSourceValue(
 }
 
 /**
- * The acceptance under the lock and the placement that may follow it — the
- * half of `acceptSourceValue` a batch answer (#852) calls per row. `fields` is
+ * The acceptance under the lock, whose commit places the place where it moved
+ * it (`settle_place_ground()`), and the read of its outline after — the half of
+ * `acceptSourceValue` a batch answer (#852) calls per row. `fields` is
  * the fields the caller names, or `'all'` for every field the proposal still
  * holds open, which is what a whole-card answer means and what a batch sends:
  * resolved under the same lock as the proposal, so nothing is spelled twice.
@@ -114,13 +115,8 @@ export async function acceptSourceUnderLock(
     applied, released, releasedCredit, fromSyncLogId, movesPlace,
   } = outcome;
 
-  // A place put back on the source's coordinate is a region fact,
-  // exactly as a curator moving it is: the `auto` rows were computed from where
-  // it used to be. After the commit, like every other placement here — a placement
-  // inside the transaction would hold the row lock across a world-view sweep.
-  const placementFailures = movesPlace
-    ? await placeMoved(experienceId, 'A curator accepted the source coordinate for experience %d')
-    : [];
+  // The outline at the place's new ground, read after the response (#3293).
+  if (movesPlace) readOutlinesAfterCommit([experienceId]);
 
   return { result: {
     experienceId,
@@ -131,7 +127,6 @@ export async function acceptSourceUnderLock(
     // what a curator needs to know is that the line under their photograph is
     // gone, and the value itself is in the `edited` row that wrote it.
     releasedCredit,
-    ...placementReport(placementFailures),
     fromSyncLogId,
   } };
 }
@@ -458,7 +453,7 @@ async function applyProposedFields(
         // Only when there were any, so the trail of every other accepted field
         // reads as it did before this rule existed. Both lists, because they are
         // different facts: a released point kept its coordinate, a moved one was
-        // put back on the source's, and only the second is a placement event.
+        // put back on the source's, and only the second moved the place.
         // The credit deleted with the picture, on the same footing as the pin and
         // for the same reason: the value dropped is always the curator's own —
         // `editExperience` claims `image_url` only when it wrote the picture, and

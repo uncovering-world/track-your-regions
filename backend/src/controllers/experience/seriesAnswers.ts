@@ -52,10 +52,8 @@ import { addSelectedPlaces } from './seriesAdditions.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 import { withdrawCuratorPartRecord } from './membershipWriter.js';
-import { placementReport } from './placementReport.js';
 import { addWithin, holdPartWords, readPair, settle, type Authority } from './partRecordController.js';
 import { mergePlaces } from './placeMerge.js';
-import { placeAfterRelease } from './publishContents.js';
 import { seriesQuestionOpenSql, seriesQuestionUnansweredSql } from './seriesQuestionPredicates.js';
 import { withdrawStatementPartRecord } from '../../services/sync/statementPartWriter.js';
 import { placeInSentence } from '@tyr/shared/commemorates';
@@ -146,12 +144,9 @@ export async function answerSeriesQuestionRoute(
   const members = [...new Set(body.members ?? [])];
   if (members.includes(placeId)) throw badRequest('A place cannot be a part of itself');
   const regions = await scopeOver(caller, [placeId, ...members]);
-  const answered = settle(body.answer === 'series'
+  return settle(body.answer === 'series'
     ? await answerGroupUnderLock(placeId, caller, members, regions, body.additions, body.certify)
     : await answerOnePlaceUnderLock(placeId, caller.id, regions.get(placeId) ?? null));
-  // A group gives its pin up, and is placed by its parts: as every shape a curator pins.
-  if (answered.answer !== 'series') return answered;
-  return { ...answered, ...placementReport(await placeAfterRelease(placeId, 'A curator answered that experience %d is a group of places')) };
 }
 
 /** *A group of places*, with its parts ticked, under the locks; `regions` names the region each place's history records. */
@@ -319,7 +314,7 @@ export async function takeBackSeriesAnswer(
   );
   const members = live.rows.map(row => row.id);
   const regions = await scopeOver(caller, [placeId, ...members]);
-  const taken = settle(await underLocks(placeId, members, async (client, locks): Promise<Outcome<SeriesAnswerTakenBack>> => {
+  return settle(await underLocks(placeId, members, async (client, locks): Promise<Outcome<SeriesAnswerTakenBack>> => {
     // The history row the take-back was offered on is the answer's own act: written at its moment.
     const now = await client.query<Answered & { pin_is_answer: boolean; shown: boolean }>(
       `SELECT q.answer, q.member_ids, q.answered_by_catalogue AS catalogue,
@@ -358,8 +353,6 @@ export async function takeBackSeriesAnswer(
     });
     return { result: { experienceId: placeId, withdrawn: withdrawn.length, shapeRestored: row.pin_is_answer } };
   }));
-  if (asked.answer !== 'series') return taken;
-  return { ...taken, ...placementReport(await placeAfterRelease(placeId, 'A curator took back that experience %d is a group of places')) };
 }
 
 /**

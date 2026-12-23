@@ -7,8 +7,6 @@
 
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
-import { placementTogether } from '../placementTogether.js';
-import { placement } from './curation.js';
 import { PartPlace } from './parts.js';
 
 const item = z.string().describe('A Wikidata item, "Q741051".');
@@ -54,14 +52,12 @@ export const SeriesQuestionAnswered = z.strictObject({
   members: z.array(z.number().int()).describe('The places made its parts, for a group of places.'),
   mergeId: z.number().int().nullable()
     .describe('The merge the same place ran, which its Undo in the history takes back and asks again; null for the other answers.'),
-  ...placement.shape,
-}).superRefine(placementTogether).describe('A series question answered.');
+}).describe('A series question answered.');
 export type SeriesQuestionAnswered = z.infer<typeof SeriesQuestionAnswered>;
 
 export const SeriesAnswerTakenBack = z.strictObject({
   experienceId: z.number().int(),
   withdrawn: z.number().int().describe('How many of the parts the answer made left it again.'),
   shapeRestored: z.boolean().describe('The shape the answer pinned was taken back, so the place stands as its sources say.'),
-  ...placement.shape,
-}).superRefine(placementTogether).describe('A series answer taken back: the question is asked again.');
+}).describe('A series answer taken back: the question is asked again.');
 export type SeriesAnswerTakenBack = z.infer<typeof SeriesAnswerTakenBack>;

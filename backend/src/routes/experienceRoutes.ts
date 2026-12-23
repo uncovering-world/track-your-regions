@@ -581,8 +581,7 @@ export const experienceCurationRoutes = [
   // answer above and below, answering each object through the writer its own
   // card calls, one transaction and one audit row per object. Rate-limited on
   // § 5's criterion with `publish-waiting`'s force — up to a hundred publishes,
-  // and a verdict on a withdrawn point re-places the object after its commit,
-  // once per point. Two segments under `review/`, so `/:id/…` cannot take it.
+  // each its own transaction. Two segments under `review/`, so `/:id/…` cannot take it.
   defineRoute({
     method: 'post', path: '/review/answer', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
     summary: 'Give one answer (accept, reject or lost) to a selection of review rows',
@@ -596,7 +595,7 @@ export const experienceCurationRoutes = [
   // nothing about (#3084), and the answers applied together. Under `review/crowding/`, so
   // `/:id/…` cannot take them. The group counts the rule for each of its tail's
   // places, up to a thousand, the circle for each of up to 500 places, and the
-  // answers publish or refuse a page of places at most, each re-placed and
+  // answers publish or refuse a page of places at most, each placed and
   // recounted as it commits: all three are limited on § 5's criterion, as the
   // batch answer is.
   defineRoute({
@@ -642,7 +641,7 @@ export const experienceCurationRoutes = [
   // part's record in its whole (ADR-0216, `partRecordStateController.ts`).
   // Rate-limited where its object-level twin is not, and on the criterion rather
   // than on resemblance (`docs/tech/rate-limiting.md` § 5): a part shown or
-  // hidden places its whole again, `placeAfterRelease` after committing, and it
+  // hidden rewrites its whole's region rows, and it
   // costs the same regardless of who sends it.
   defineRoute({
     method: 'post', path: '/:id/part-records/:recordId/state', access: 'curator', cache: 'no-store',
@@ -713,7 +712,7 @@ export const experienceCurationRoutes = [
   // has no coordinate, so nothing it writes can move a pin. That puts it beside
   // `/:id/decline-source` rather than beside its own
   // sibling `/:id/place`, which is limited precisely because a corrected
-  // coordinate always re-places the object.
+  // coordinate always places the object again.
   defineRoute({
     method: 'patch', path: '/:id/works/:treasureId/edit', access: 'curator', cache: 'no-store',
     summary: 'Correct a work\'s name, makers, year or picture, for every venue that holds it',
@@ -754,11 +753,9 @@ export const experienceCurationRoutes = [
   }),
   // Rate-limited for the same reason `/:id/publish` below is, and it is the same
   // branch rather than a similar one: overriding a refusal on a gated arrival
-  // publishes its contents through the shared `publishContents`, so it can release
-  // a deferred withdrawal, and `setExperienceAdmission` then calls
-  // `placeAfterAdmissionRelease` → `placeAfterRelease` after its client is
-  // released — `assignRegionsForExperiences` once per world view with geometry.
-  // Post-commit work that is expensive regardless of who sends it, which is the
+  // publishes its contents through the shared `publishContents`, and a kind put back
+  // can move the place, which the commit places in every world view with geometry.
+  // Expensive regardless of who sends it, which is the
   // criterion in `docs/tech/rate-limiting.md` § 5.
   defineRoute({
     method: 'post', path: '/:id/admission', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
@@ -846,10 +843,8 @@ export const experienceCurationRoutes = [
     response: AdmissionPinHandedBack,
     handler: handBackPin,
   }),
-  // Joined the limited set when accepting a coordinate stopped being a pure claim
-  // release: it puts the object's pin back on the source's coordinate, and a pin
-  // that moves is a region fact, so this too reaches `placeAfterRelease` after its
-  // client is released — the same post-commit sweep as the three routes above.
+  // Limited because accepting a coordinate puts the place back on the source's, and
+  // the commit places a place that moves, as for the three routes above.
   defineRoute({
     method: 'post', path: '/:id/accept-source', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
     summary: 'Accept the source\'s proposed values for fields a curator had edited, releasing the edits',
@@ -872,10 +867,8 @@ export const experienceCurationRoutes = [
     handler: declineSourceValue,
   }),
   // The same answer one gate over (#722): "not this" to a value the source's gate
-  // held, rather than to one a curator had claimed. Limited on the criterion the
-  // line above states, since ADR-0083: refusing the object's held coordinate turns
-  // down the unread point that is the same move, and a refused point is re-placed
-  // through `placeAfterRelease` after the commit, as `/:id/publish` re-places.
+  // held, rather than to one a curator had claimed. Limited as an ordinary
+  // authenticated answer: it moves no place.
   defineRoute({
     method: 'post', path: '/:id/decline-held', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
     summary: 'Refuse named fields or parts of a change a gated run held back, writing none of it',
@@ -949,8 +942,8 @@ export const experienceCurationRoutes = [
   // touches nothing a reader sees — the row was hidden already — and schedules
   // nothing after the commit, so it is exempt. Refusing contents is limited, for
   // the branch `/:id/publish` is limited for: a refused point counts toward no
-  // region any more, so the object is re-placed into every world view with
-  // geometry after the commit.
+  // region any more, so its whole's region rows are rewritten in every world view
+  // with geometry.
   defineRoute({
     method: 'post', path: '/:id/refuse-arrival', access: 'curator', cache: 'no-store',
     summary: 'Keep out an unread arrival from a gated source, so readers never see it',
@@ -983,8 +976,8 @@ export const experienceCurationRoutes = [
   // follow-up. The same body names the same rows — the ids of the points and works,
   // or neither for all of them — so it is validated by the same schema rather than
   // a copy that could drift from it. Limited for the reason its opposite is: a point
-  // asked about again counts toward its regions once more, so the object is
-  // re-placed after the commit.
+  // asked about again counts toward its regions once more, and its whole's rows
+  // are rewritten.
   defineRoute({
     method: 'post', path: '/:id/unrefuse-contents', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
     summary: 'Return turned-down points and works of an experience to review, named ones or all',
@@ -1059,9 +1052,8 @@ export const experienceCurationRoutes = [
   // analyser's: `docs/tech/rate-limiting.md` § 5 exempts curator routes because the
   // *attack* surface needs a compromised account, and says the exemption stops
   // applying when a request is expensive to the system regardless of who sends it.
-  // This one can be: where a publish releases a deferred withdrawal it re-places
-  // the object into every world view with geometry after committing, deleting and
-  // reinserting region rows. The rule is the branch, not the endpoint — which is
+  // This one can be: where a publish moves the place, its commit places it in every
+  // world view with geometry, deleting and reinserting region rows. The rule is the branch, not the endpoint — which is
   // why the override shares it.
   //
   // `authenticatedLimiter` (60/min) rather than `expensiveAdminLimiter` (5/min)
