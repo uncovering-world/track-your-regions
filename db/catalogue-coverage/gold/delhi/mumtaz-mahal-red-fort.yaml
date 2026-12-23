@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mumtaz-mahal-red-fort
+ids: {wikidata: Q16895550}
+statements:
+  name: Mumtaz Mahal
+  alias: [Jewel Palace, मुमताज़ महल, ممتاز محل]
+  shape: point
+  location: {lat: 28.65449, lon: 77.24345}
+  placed_in: India > Delhi
+  part_of: {value: red-fort, role: feature, source: "https://en.wikipedia.org/wiki/Mumtaz_Mahal_(Red_Fort)"}
+  stood: {from: "1648", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "with the fort; no page dates the pavilion by itself"}
+  construction: {from: "1639", until: "1648", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the years of the fort"}
+  use:
+    - {value: women's palace, from: "1648", until: "1857", source: "https://en.wikipedia.org/wiki/Mumtaz_Mahal_(Red_Fort)", note: "part of the zenana; the years are the emperors' in the fort"}
+    - {value: prison camp, from: "1857", until: "", source: "https://en.wikipedia.org/wiki/Mumtaz_Mahal_(Red_Fort)", note: "after the British took the fort"}
+    - {value: mess hall, until: "", source: "https://en.wikipedia.org/wiki/Red_Fort_Archaeological_Museum", note: "of British troops, before the museum"}
+    - {value: museum, source: "https://en.wikipedia.org/wiki/Red_Fort_Archaeological_Museum", note: "of Mughal paintings, calligraphy and cloth; it began in 1911 in the Naubat Khana and moved here in a year no page gives. The Red Fort's article says that this museum has been closed and its pieces moved to the museums of 2019"}
+  access: {value: open, source: "https://incredibleindia.gov.in/en/delhi/delhi/red-fort", note: "with its museum by the tourism office's undated page; whether the rooms can be entered in 2026 no dated page says. It is not among the six buildings shut in September 2026 (https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mumtaz_Mahal_(Red_Fort)"
+  picture: "Red Fort 8.JPG"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mumtaz_Mahal_(Red_Fort)"
+  - "https://en.wikipedia.org/wiki/Red_Fort_Archaeological_Museum"
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://incredibleindia.gov.in/en/delhi/delhi/red-fort"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+unmodelled: []
+notes: |
+  The southernmost of the marble pavilions along the old river front of the Red Fort: six apartments divided by arched piers,
+  once painted with flowers inside.
+  The pages disagree on what is in it now. Its own article, the museum's article, Wikivoyage and Incredible India have the
+  Red Fort Archaeological Museum here; the Red Fort's article says that the Mumtaz Mahal Museum was closed and its
+  pieces taken to the museums opened in the barracks in 2019. Ask at the gate. The museum has no file of its own: its item is
+  Q16899203. Not the Taj Mahal, the tomb of the empress of the same name.

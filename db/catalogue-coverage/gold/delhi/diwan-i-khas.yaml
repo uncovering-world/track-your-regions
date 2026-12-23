@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diwan-i-khas
+ids: {wikidata: Q16829867}
+statements:
+  name: Diwan-i-Khas
+  alias: [Hall of Private Audience, Shah Mahal, دیوان خاص]
+  shape: point
+  location: {lat: 28.65643, lon: 77.2436}
+  placed_in: India > Delhi
+  part_of: {value: red-fort, role: feature, source: "https://en.wikipedia.org/wiki/Diwan-i-Khas_(Red_Fort)"}
+  stood: {from: "1648", source: "https://en.wikipedia.org/wiki/Diwan-i-Khas_(Red_Fort)"}
+  construction:
+    - {until: "1648", source: "https://en.wikipedia.org/wiki/Diwan-i-Khas_(Red_Fort)"}
+    - {from: "1911", until: "1911", source: "https://en.wikipedia.org/wiki/Diwan-i-Khas_(Red_Fort)", note: "the ceiling of today, of wood by the Red Fort's article"}
+  use: {value: audience hall, from: "1648", until: "1857", source: "https://en.wikipedia.org/wiki/Diwan-i-Khas_(Red_Fort)", note: "for courtiers and guests of state; plundered after the rebellion of 1857"}
+  access: {value: restricted, source: "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works", note: "seen from outside: one of six buildings of the fort that visitors were kept out of on 14 September 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Diwan-i-Khas_(Red_Fort)"
+  picture: "20191203 Diwan-i-Khas, Red Fort, Delhi 0503 6358 DxO.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Diwan-i-Khas_(Red_Fort)"
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+unmodelled: []
+notes: |
+  The white marble pavilion where the emperor met his courtiers, 90 by 67 feet, with inlaid flowers on the lower piers and
+  gilt above. The verse of Amir Khusrow is written over its corner arches: "If there be a paradise on earth, it is this, it
+  is this, it is this." The Peacock Throne stood in it; Nadir Shah took the first one away in 1739. The silver of the ceiling
+  was stripped, by the Red Fort's article in 1760 by the Marathas, and by the hall's own by the Jats or the Marathas. The
+  courts before it were destroyed after 1857.
+  The point is the article's: Wikidata gives the point of the hall of the same name in Agra. No page says when the keeping out
+  began.

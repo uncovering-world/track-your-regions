@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {whc: "231"}
+statements:
+  name: Red Fort Complex
+  alias: [लाल क़िला परिसर]
+  shape: area
+  location: {lat: 28.6584, lon: 77.2404}
+  placed_in: India > Delhi
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Salimgarh_Fort", note: "entered by the Red Fort's gates; an arched bridge leads on from the Red Fort to Salimgarh Fort"}
+  visible: something
+  picture: "Salimgarh Fort and the Red fort palace.jpg"
+  outline: {osm: way/967618493}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2007", source: "https://en.wikipedia.org/wiki/Salimgarh_Fort", note: "the committee's 31st session, held in Christchurch in June 2007"}
+    criterion: [ii, iii, vi]
+    area_ha: {value: 49.1815, source: "https://www.wikidata.org/wiki/Q45957", note: "Wikidata gives no reference; the press release of the Archaeological Survey, in https://en.wikipedia.org/wiki/Salimgarh_Fort, has about 50 hectares for both forts"}
+    buffer_ha: {value: 43.4309, source: "https://www.wikidata.org/wiki/Q45957", note: "over 40 hectares by the same press release"}
+sources:
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://hi.wikipedia.org/wiki/लाल_क़िला"
+  - "https://en.wikipedia.org/wiki/Salimgarh_Fort"
+  - "https://incredibleindia.gov.in/en/delhi/delhi/red-fort"
+  - "https://www.wikidata.org/wiki/Q45957"
+unmodelled: []
+notes: |
+  The World Heritage property 231: Shah Jahan's Red Fort and, north of it across a bridge, the older Salimgarh Fort,
+  which each have a file and are its components. The survey's line and Wikidata's Q45957, which holds the property's
+  number, are the Red Fort's, so they are written there. A judgement, as Historic Cairo's.
+  The Archaeological Survey sent a first proposal in 1992 and took it back, for the army still held much of the
+  ground; the second, of 2006, was accepted the year after. The Red Fort's article gives 103.06 ha to the Red Fort alone, which cannot
+  be: a wall of 2.41 km, by the same article, encloses 46 ha at the most. The point is midway between the two forts, by their own
+  points. The picture is an old watercolour that shows both.

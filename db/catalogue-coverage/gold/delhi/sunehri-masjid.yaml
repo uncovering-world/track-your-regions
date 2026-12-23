@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sunehri-masjid
+ids: {wikidata: Q16900897}
+statements:
+  name: Sunehri Masjid
+  alias: [Golden Mosque, Sunehri Masjid of Chandni Chowk, सुनहरी मस्जिद, سنہری مسجد]
+  shape: point
+  location: {lat: 28.65605, lon: 77.23189}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1722", source: "https://en.wikipedia.org/wiki/Sunehri_Masjid_(Chandni_Chowk)"}
+  construction: {from: "1721", until: "1722", source: "https://en.wikipedia.org/wiki/Sunehri_Masjid_(Chandni_Chowk)", note: "for the noble Roshan-ud-Daula, in honour of his teacher Shah Bhik"}
+  use:
+    - {value: madrasa, from: "1897", until: "1917", source: "https://en.wikipedia.org/wiki/Sunehri_Masjid_(Chandni_Chowk)", note: "the Madrasa Aminia"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sunehri_Masjid_(Chandni_Chowk)"
+  picture: "Sunehri Masjid, Chandni Chowk, Delhi.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sunehri_Masjid_(Chandni_Chowk)"
+  - "https://en.wikipedia.org/wiki/Chandni_Chowk"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+unmodelled: []
+notes: |
+  A small mosque with three gilded domes, up a flight of stairs near the Gurdwara Sis Ganj Sahib. On 11 March 1739 Nadir
+  Shah of Persia gave the order here for the massacre of the people of Delhi and looked on from the top for hours. Later
+  extensions have changed its look, and new walls went up by 2022; the picture is of 2009, before them. No page read says who may enter or when.
+  Delhi has another Sunehri Masjid, by the Red Fort, which is not this one.

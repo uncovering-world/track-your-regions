@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bhagirath-palace
+statements:
+  name: Bhagirath Palace
+  alias: [Begum Samru's Palace, Bhagirath Palace electrical market]
+  shape: area
+  location: {lat: 28.657406, lon: 77.233539}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1806", source: "https://en.wikipedia.org/wiki/Shahjahanabad"}
+  construction: {from: "1806", until: "", source: "https://en.wikipedia.org/wiki/Begum_Samru", note: "for Begum Samru, in a garden Akbar Shah gave her when he came to the throne in that year"}
+  use:
+    - {value: residence of Begum Samru, from: "1806", until: "", source: "https://en.wikipedia.org/wiki/Begum_Samru"}
+    - {value: market of electrical goods and lamps, source: "https://en.wikipedia.org/wiki/Chandni_Chowk", note: "the old house and the lanes round it"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Chandni_Chowk", note: "the market; the old house belongs to the Central Bank of India, which has a branch in it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Begum_Samru"
+  picture: "Begum Samru's Palace in Chandni Chawak, Delhi 07.jpg"
+  outline: {osm: way/58745785}
+kinds:
+  markets: {}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Begum_Samru"
+  - "https://en.wikipedia.org/wiki/Shahjahanabad"
+  - "https://en.wikipedia.org/wiki/Chandni_Chowk"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.indiatvnews.com/news/india/bhagirath-palace-fire-delhi-chandni-chowk-firefighters-toil-to-douse-market-flames-fourth-day-rescue-operation-underway-latest-updates-2022-11-27-826928"
+  - "https://thepatriot.in/cover-story/disaster-waiting-to-happen-again-in-old-crowded-markets-43845"
+unmodelled: []
+notes: |
+  The house of Begum Samru, a dancing girl who came to command an army and rule Sardhana, now sunk among the shops behind
+  Chandni Chowk: tall columns show above the signs and wires. In and round it is perhaps India's largest market of
+  electrical goods, lamps and light fittings.
+  A fire that began on 24 November 2022 and burned for days damaged some 200 shops, and three buildings fell (India TV, 27 November
+  2022). A year later The Patriot, which counts some
+  250 shops gutted, found the lanes still congested, with wires hanging overhead
+  (https://thepatriot.in/cover-story/disaster-waiting-to-happen-again-in-old-crowded-markets-43845).
+  The point is Wikivoyage's (https://en.wikivoyage.org/wiki/Delhi/Old_Delhi). No Wikidata item of the house or the market
+  was found; the picture is of 2018.

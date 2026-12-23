@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kashmere-gate
+ids: {wikidata: [Q1196073, Q84463769]}
+statements:
+  name: Kashmere Gate
+  alias: [Kashmiri Gate, Cashmere Gate, Kashmir Gate, कश्मीरी गेट]
+  shape: point
+  location: {lat: 28.66639, lon: 77.22889}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1649~", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "one of the fourteen gates of the walled city Shah Jahan built"}
+  construction:
+    - {until: "1649~", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "with the wall of the city"}
+    - {from: "1835", until: "1835", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "made over by the British into a gate of two openings, one in and one out"}
+  maker: {value: Robert Smith, role: builder, source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "a British major; of the work of 1835"}
+  access: {value: restricted, source: "https://scroll.in/article/1079945/in-photos-a-walk-through-the-gates-of-old-delhi", note: "a monument behind fences, with guards; free to look at from the street"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kashmiri_Gate,_Delhi"
+  picture: "Kashmiri Gate( front view).JPG"
+kinds:
+  city-gates-and-walls: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kashmiri_Gate,_Delhi"
+  - "https://en.wikipedia.org/wiki/Gates_of_Delhi"
+  - "https://hi.wikipedia.org/wiki/कश्मीरी_गेट,_दिल्ली"
+  - "https://scroll.in/article/1079945/in-photos-a-walk-through-the-gates-of-old-delhi"
+  - "https://thepatriot.in/culture/delhi-agencies-fall-short-of-delivering-on-promises-under-asis-adopt-a-heritage-2-0-67861"
+unmodelled: []
+notes: |
+  The northern gate of the walled city, on the road to Kashmir, and the only one of the old gates with two openings. On the
+  morning of 14 September 1857 British soldiers blew in a leaf of it with gunpowder and stormed the city held by the rebels;
+  marks of cannonballs are still in the wall, and a plaque tells of it. A piece of the gate was pulled down in 1965 for
+  traffic. The longest stretch of the city wall still standing runs from here along Nicholson Road (Scroll, 16 March 2025).
+  A firm took it on in 2025 with a promise of ramps, signs and lights, largely absent when The Patriot looked in March
+  2025.
+  The quarter round it bears its name, with a bus terminal and a metro station. Two items are written: Q1196073 has the
+  articles, which tell of gate and quarter together, and Q84463769 is of the gate alone.

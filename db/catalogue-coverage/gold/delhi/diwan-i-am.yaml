@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diwan-i-am
+ids: {wikidata: Q16829863}
+statements:
+  name: Diwan-i-Am
+  alias: [Diwan-i-Aam, Hall of Public Audience, Hall of Audience, दीवान-ए-आम]
+  shape: point
+  location: {lat: 28.65571, lon: 77.24228}
+  placed_in: India > Delhi
+  part_of: {value: red-fort, role: feature, source: "https://en.wikipedia.org/wiki/Diwan-i-Am_(Red_Fort)"}
+  stood: {from: "1648", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "with the fort; no page dates the hall by itself"}
+  construction: {from: "1639", until: "1648", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the years of the fort"}
+  use: {value: audience hall, from: "1648", until: "1857", source: "https://en.wikipedia.org/wiki/Diwan-i-Am_(Red_Fort)", note: "where Shah Jahan and his successors heard the people; the years are the emperors' in the fort, from https://en.wikipedia.org/wiki/Red_Fort"}
+  access: {value: open, source: "https://incredibleindia.gov.in/en/delhi/delhi/red-fort", note: "on the way in of the fort, the India Biennale pass until 21 March 2027; not one of the six buildings shut in September 2026 (https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Diwan-i-Am_(Red_Fort)"
+  picture: "India-0071 - Flickr - archer10 (Dennis).jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Diwan-i-Am_(Red_Fort)"
+  - "https://hi.wikipedia.org/wiki/दीवान-ए-आम_(लाल_किला)"
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://incredibleindia.gov.in/en/delhi/delhi/red-fort"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+unmodelled:
+  - fact: "The inlaid stone panels behind the throne of the Red Fort's Diwan-i-Am are reputedly by Austin de Bordeaux"
+    class: attributed-maker
+    missing: "a maker held by repute, apart from a maker known for certain, and of one part of the hall"
+notes: |
+  The hall of red sandstone in which the emperor sat above the crowd: open on three sides, 100 by 60 feet, with nine arches on
+  the front. Its shell plaster and gilding are gone, and so are the arcades that closed the court before it, which was 540 by
+  420 feet. In the middle of the eastern wall stand the marble canopy of the throne and a marble dais; behind them
+  are panels of flowers and birds in coloured stones, and one of Orpheus with the animals.
+  Lord Curzon had the hall restored, and the Florentine Mennegatti repaired the inlay.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: delhi-gate
+ids: {wikidata: Q5253759}
+statements:
+  name: Delhi Gate
+  alias: [Dilli Darwaza, दिल्ली गेट, दिल्ली दरवाजा]
+  shape: point
+  location: {lat: 28.6412, lon: 77.24051}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1649~", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "with the wall of the city; the gate's own article has 1638, the year the city was only begun"}
+  construction: {until: "1649~", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "for Shah Jahan, in the wall of his city"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Delhi_Gate,_Delhi"
+  picture: "Delhi Gate, Delhi 01.JPG"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Delhi_Gate,_Delhi"
+  - "https://en.wikipedia.org/wiki/Gates_of_Delhi"
+  - "https://hi.wikipedia.org/wiki/दिल्ली_दरवाजा,_दिल्ली"
+  - "https://scroll.in/article/1079945/in-photos-a-walk-through-the-gates-of-old-delhi"
+  - "https://thepatriot.in/culture/delhi-agencies-fall-short-of-delivering-on-promises-under-asis-adopt-a-heritage-2-0-67861"
+unmodelled: []
+notes: |
+  The southern gate of the walled city, in the middle of the road at the edge of Daryaganj, where Old Delhi meets New. The
+  emperor passed through it to pray at Jama Masjid. It is of sandstone, carved with vines and lotuses, and was the largest of the
+  gates; tall trees shade it. The Archaeological Survey of India keeps it.
+  Whether one may walk through it no page read says, so no access is written; it is seen from the road.
+  The Red Fort has a Delhi Gate too, which is another gate. A firm took this one on in 2025 with a promise of ramps, signs
+  and lights, largely absent when The Patriot looked in March 2025.

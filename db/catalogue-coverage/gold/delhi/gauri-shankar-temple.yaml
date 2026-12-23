@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gauri-shankar-temple
+statements:
+  name: Gauri Shankar Temple
+  alias: [Shri Gauri Shankar Mandir, गौरी शंकर मंदिर]
+  shape: point
+  location: {lat: 28.65563, lon: 77.23562}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1761", source: "https://en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir"}
+  construction: {until: "1761", source: "https://en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir", note: "for Appa Gangadhar, a Maratha in the service of Scindia"}
+  access: {value: open, source: "https://www.bhaktibharat.com/en/mandir/shri-gauri-shankar-mandir", note: "5:00 to 10:00 and 17:00 to 22:00 by the page's table, while its text runs them together"}
+  visible: something
+  website: "https://www.bhaktibharat.com/en/mandir/shri-gauri-shankar-mandir"
+  picture: "Gauri shankar mandir, chandni chowk by ashish.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir"
+  - "https://en.wikipedia.org/wiki/Chandni_Chowk"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.bhaktibharat.com/en/mandir/shri-gauri-shankar-mandir"
+unmodelled: []
+notes: |
+  A temple of Shiva next to the Jain Lal Mandir, at the Red Fort end of Chandni Chowk. Its brown lingam, ringed by marble
+  snakes, is said to be 800 years old, older than the temple. By the legend Appa Gangadhar, a soldier, vowed the temple when
+  he was gravely ill, and got well. No photographs are taken during worship. The great day is Maha Shivaratri, when a
+  procession goes out along Chandni Chowk. The point is from Bhakti Bharat, whose page gives the hours. No Wikidata item was found.
+  No page read says whether people of other faiths may go in, or how to dress.

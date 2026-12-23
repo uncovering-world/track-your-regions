@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sound-and-light-show-at-the-red-fort
+statements:
+  name: Sound and light show at the Red Fort
+  alias: [Jai Hind, Jai Hind Sound and Light Show]
+  shape: none
+  placed_in: {value: India > Delhi, source: judgement, note: "the fort's"}
+  held_at: {value: red-fort, source: "https://www.district.in/events/jai-hind-sound-light-show-2026-buy-tickets"}
+  season_rule: {value: "Tuesday to Sunday after dark, two shows of an hour: 18:00 and 19:15 on the dates on sale in late December 2026; the first in Hindi, the second in English from Tuesday to Thursday and in Hindi from Friday to Sunday", source: "https://www.district.in/events/jai-hind-sound-light-show-2026-buy-tickets", note: "the same page's answers have 18:45 and 19:45; https://chalbanjare.com/blog/delhi/red-fort-delhi-entry-fee-timings has 18:45 and 20:00 for October and November"}
+  access: {value: open, source: "https://www.district.in/events/jai-hind-sound-light-show-2026-buy-tickets", note: "by ticket, ₹500 to ₹2,250 in December 2026, apart from the fort's; entry begins one hour before the show, and an identity card is asked for"}
+  website: "https://www.district.in/events/jai-hind-sound-light-show-2026-buy-tickets"
+  picture: "Red Fort at Night.jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://www.district.in/events/jai-hind-sound-light-show-2026-buy-tickets"
+  - "https://www.tribuneindia.com/news/delhi/red-fort-to-remain-closed-to-public-from-july-15-to-august-15/"
+  - "https://incredibleindia.gov.in/en/delhi/delhi/red-fort"
+  - "https://chalbanjare.com/blog/delhi/red-fort-delhi-entry-fee-timings"
+unmodelled: []
+notes: |
+  An hour of projections on the fort, live actors and puppets that tells India's story from the 17th century to independence:
+  Dara Shikoh and Aurangzeb, Nader Shah, the Marathas, 1857 and the Indian National Army. Amitabh Bachchan speaks the Hindi
+  and Kabir Bedi the English. Only the English evenings help a visitor without Hindi. The fort itself opens on Mondays now,
+  the show does not. It stops with the fort before Independence Day, in 2026 from 15 July to 15 August.
+  No picture of the show was found on Commons; the one written is the fort lit at night, from the street. Incredible India also
+  names the show. No Wikidata item was found.

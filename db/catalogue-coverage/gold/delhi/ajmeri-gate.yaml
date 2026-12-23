@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ajmeri-gate
+ids: {wikidata: Q12413243}
+statements:
+  name: Ajmeri Gate
+  alias: [अजमेरी गेट]
+  shape: point
+  location: {lat: 28.64611, lon: 77.22389}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1644", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi"}
+  construction: {until: "1644", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "for the wall of Shah Jahan's city"}
+  access: {value: restricted, source: "https://scroll.in/article/1079945/in-photos-a-walk-through-the-gates-of-old-delhi", note: "behind a fence; free to look at from the street"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gates_of_Delhi"
+  picture: "View of Ajmeri gate.JPG"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gates_of_Delhi"
+  - "https://hi.wikipedia.org/wiki/अजमेरी_गेट,_दिल्ली"
+  - "https://scroll.in/article/1079945/in-photos-a-walk-through-the-gates-of-old-delhi"
+  - "https://thepatriot.in/culture/delhi-agencies-fall-short-of-delivering-on-promises-under-asis-adopt-a-heritage-2-0-67861"
+unmodelled: []
+notes: |
+  The south-western gate of the walled city, on the road to Ajmer: a square building with high arches, well kept, in a
+  park at a crossing full of eateries, autorickshaws and vendors, on the way in to New Delhi railway station. There was
+  fighting here in 1857.
+  Near it is the old Madrasa Ghaziuddin, now a school. A firm took the gate on in 2025 with a promise of ramps, signs
+  and lights, largely absent when The Patriot looked in March 2025.

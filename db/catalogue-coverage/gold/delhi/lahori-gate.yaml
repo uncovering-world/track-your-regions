@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lahori-gate
+ids: {wikidata: Q16931856}
+statements:
+  name: Lahori Gate
+  alias: [Lahore Gate, लाहौरी गेट]
+  shape: point
+  location: {lat: 28.65592, lon: 77.23846}
+  placed_in: India > Delhi
+  part_of: {value: red-fort, role: feature, source: "https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi", note: "the main entrance, on the western wall"}
+  stood: {from: "1648", source: "https://www.tribuneindia.com/news/delhi/red-fort-sheds-its-red-lahori-gate-restored-to-its-1648-look/"}
+  construction:
+    - {until: "1648", source: "https://www.tribuneindia.com/news/delhi/red-fort-sheds-its-red-lahori-gate-restored-to-its-1648-look/", note: "the gate, with the fort"}
+    - {from: "1658", until: "1707", source: "https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi", note: "the barbican before it, by Aurangzeb: the years of his reign"}
+  use: {value: gate of the fort, from: "1648", source: "https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi", note: "still the main way in"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi", note: "one passes through it into the fort; bags are X-rayed"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi"
+  picture: "Lahori Gate (Red Fort), Delhi, India (2017).jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi"
+  - "https://hi.wikipedia.org/wiki/लाहौरी_गेट,_दिल्ली"
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.tribuneindia.com/news/delhi/red-fort-sheds-its-red-lahori-gate-restored-to-its-1648-look/"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+unmodelled:
+  - fact: "In September 2026 the well area of the Lahori Gate at the Red Fort was under conservation"
+    class: part-state
+    missing: "works on one part of a place while the rest is open"
+notes: |
+  The western gate of the Red Fort, named for the road to Lahore: three storeys of red sandstone between two towers with open
+  pavilions. The Prime Minister raises the flag and speaks from it every 15 August. Shah Jahan, shut up by his son, is said
+  to have written that Aurangzeb's barbican made the fort a bride and set a veil on it. In the 1980s the tower windows
+  were blocked against snipers and a lift was added.
+  In 2026 the Archaeological Survey took off layers of later red paint, so the round court of the gate is now a lighter earthy brown (The
+  Tribune, 21 September 2026). The picture is of 2017 and shows the red. The walled city had a Lahori Gate too, which is
+  another gate.

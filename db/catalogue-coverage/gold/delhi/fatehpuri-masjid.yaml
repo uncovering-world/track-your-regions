@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fatehpuri-masjid
+ids: {wikidata: Q1110101}
+statements:
+  name: Fatehpuri Masjid
+  alias: [Fatehpuri Mosque, फ़तेहपुरी मस्जिद, فتح پوری مسجد]
+  shape: point
+  location: {lat: 28.65667, lon: 77.2225}
+  placed_in: India > Delhi
+  within: old-delhi
+  part_of: {value: old-delhi-walk, role: member, ordinal: 3, source: "https://www.outlooktraveller.com/destinations/india/guide-to-chandni-chowk-delhi"}
+  stood: {from: "1650", source: "https://en.wikipedia.org/wiki/Fatehpuri_Mosque"}
+  construction: {until: "1650", source: "https://en.wikipedia.org/wiki/Fatehpuri_Mosque", note: "for Fatehpuri Begum, a wife of Shah Jahan"}
+  not_in_worship: {from: "1857", until: "1877", source: "https://en.wikipedia.org/wiki/Fatehpuri_Mosque", note: "sold by the British to a merchant, and given back at the Durbar of 1877"}
+  access: {value: open, source: "https://thepatriot.in/reports/women-who-opened-the-door-to-mosques-31924", note: "tourists come in numbers; shoes come off (https://en.wikipedia.org/wiki/Fatehpuri_Mosque)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fatehpuri_Mosque"
+  picture: "Fatehpuri Masjid in Delhi 19.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Fatehpuri_Mosque"
+  - "https://hi.wikipedia.org/wiki/फ़तेहपुरी_मस्जिद,_दिल्ली"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.outlooktraveller.com/destinations/india/guide-to-chandni-chowk-delhi"
+  - "https://thepatriot.in/reports/women-who-opened-the-door-to-mosques-31924"
+unmodelled: []
+notes: |
+  The mosque that closes the western end of Chandni Chowk, facing the Red Fort down the whole length of the street: red
+  sandstone, one fluted dome, two minarets and a prayer hall of seven arches, round a courtyard with a tank.
+  After 1857 Lala Chunnamal bought it for ₹19,000 and kept it locked; in 1877 the government got it back for four villages
+  and returned it to the Muslims, whom the British had driven out of the city. It is in use for prayer, and visitors sit by the tank; no page read gives a rule for the hours of prayer. Khari Baoli begins beside it.

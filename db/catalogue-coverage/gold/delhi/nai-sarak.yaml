@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nai-sarak
+ids: {wikidata: Q17057005}
+statements:
+  name: Nai Sarak
+  alias: [Egerton Road, नई सड़क]
+  shape: line
+  location: {lat: 28.65333, lon: 77.22855}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1857~", source: "https://en.wikipedia.org/wiki/Nai_Sarak", note: "made by the British after the rebellion of 1857"}
+  construction: {from: "1857~", until: "", source: "https://en.wikipedia.org/wiki/Nai_Sarak", note: "officially Egerton Road"}
+  use: {value: wholesale and retail book market, source: "https://en.wikipedia.org/wiki/Nai_Sarak", note: "above all school and college textbooks"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Nai_Sarak", note: "most shops shut on Sunday"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nai_Sarak"
+  picture: "Makeshift book stall at Nai Sarak, Delhi, India - 2017-04-14.jpg"
+  line: {osm: way/44141299}
+kinds:
+  markets: {}
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Nai_Sarak"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://thepatriot.in/market/the-changing-fortunes-of-nai-saraks-calendar-market-44444"
+unmodelled: []
+notes: |
+  The street of books between Chandni Chowk and Chawri Bazar: textbooks above all, stationery, saris,
+  and second-hand books on stalls along the pavement. The name means New Road. Publishers from Lahore settled here after the
+  Partition of 1947, and many moved on to Daryaganj from the 1970s.
+  The trade has thinned: many shops had closed by 2017, and in January 2024 The Patriot found fewer buyers for the
+  calendars sold here around the New Year.

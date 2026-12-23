@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: red-fort
+ids: {wikidata: Q45957}
+statements:
+  name: Red Fort
+  alias: [Lal Qila, Lal Quila, Qila-i-Mubarak, लाल क़िला, لال قلعہ]
+  shape: area
+  location: {lat: 28.65583, lon: 77.24083}
+  placed_in: India > Delhi
+  within: old-delhi
+  part_of:
+    - {value: red-fort-complex, role: component, source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the World Heritage property 231, with Salimgarh Fort"}
+    - {value: old-delhi-walk, role: member, ordinal: 1, source: "https://www.outlooktraveller.com/destinations/india/guide-to-chandni-chowk-delhi"}
+  stood: {from: "1648-04-06", source: "https://en.wikipedia.org/wiki/Red_Fort"}
+  construction:
+    - {from: "1639-05-12", until: "1648-04-06", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the fort and its palace, for Shah Jahan; the article's text and the Hindi article begin it in 1638"}
+    - {from: "1658", until: "1707", source: "https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi", note: "the years of Aurangzeb, who set a barbican before each of the two main gates"}
+    - {from: "1842~", until: "1842~", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "Zafar Mahal, the red pavilion in the dry pool of the garden, by Bahadur Shah Zafar"}
+    - {from: "1857", until: "", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the line of British stone barracks, over the harem, the servants' quarters and the gardens pulled down after the rebellion"}
+  use:
+    - {value: residence of the Mughal emperors, from: "1648", until: "1857-09-17", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the day Bahadur Shah Zafar left it; the captured emperor was brought back and tried there in 1858"}
+    - {value: army garrison, from: "1857", until: "2003-12-22", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the British army, then the Indian one, which gave it over to the Archaeological Survey"}
+    - {value: military court, from: "1945-11", until: "1945-12", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the first of the trials of officers of the Indian National Army"}
+  access: {value: open, source: "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/", note: "until 21 March 2027 on the India Biennale pass alone: ₹100 for one day, ₹200 for three, ₹400 for seven, ₹50 for students and disabled visitors, free under six (https://www.outlooktraveller.com/experiences/places-of-interest/how-to-plan-your-india-biennale-visit-venues-passes-transport-and-what-to-see). Before and after it on the Archaeological Survey's ticket, ₹35 online and ₹50 at the counter for Indians, ₹550 and ₹600 for foreigners (https://chalbanjare.com/blog/delhi/red-fort-delhi-entry-fee-timings, December 2026)"}
+  closure:
+    - {from: "2025-11-11", until: "2025-11-16", source: "https://www.newsx.com/india/asi-reopens-red-fort-days-after-deadly-blast-reviving-visitor-rush-amid-heightened-security-and-lingering-suspense-110802", note: "after the car blast of 10 November beside the Lal Quila metro station; the day the reopening was announced for"}
+    - {from: "2025-12-05", until: "2025-12-16", source: "https://thepatriot.in/delhi-ncr/after-unesco-meet-delhis-red-fort-to-reopen-for-visitors-from-tuesday-79630", note: "for a UNESCO committee's meeting inside the fort"}
+  season_rule: {value: "Every day, Mondays too since 16 February 2026; shut for some weeks before Independence Day, in 2026 from 15 July to 15 August", source: "https://thepatriot.in/delhi-ncr/red-fort-to-remain-closed-to-public-till-august-15-87666", note: "such an order is given every year; the Mondays by https://www.devdiscourse.com/article/entertainment/3812941-red-fort-now-open-7-days-a-week-to-visitors"}
+  visible: something
+  website: "https://incredibleindia.gov.in/en/delhi/delhi/red-fort"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Red_Fort"
+  picture: "Red Fort, Delhi by alexfurr.jpg"
+  outline: {osm: way/264863907}
+kinds:
+  castles-and-fortresses: {}
+  palaces-and-residences: {}
+sources:
+  - "https://www.outlooktraveller.com/destinations/india/guide-to-chandni-chowk-delhi"
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://hi.wikipedia.org/wiki/लाल_क़िला"
+  - "https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://incredibleindia.gov.in/en/delhi/delhi/red-fort"
+  - "https://www.outlooktraveller.com/experiences/places-of-interest/how-to-plan-your-india-biennale-visit-venues-passes-transport-and-what-to-see"
+  - "https://www.outlooktraveller.com/News/national-museum-revises-ticket-prices-for-india-biennale-2026"
+  - "https://chalbanjare.com/blog/delhi/red-fort-delhi-entry-fee-timings"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+  - "https://www.newsx.com/india/asi-reopens-red-fort-days-after-deadly-blast-reviving-visitor-rush-amid-heightened-security-and-lingering-suspense-110802"
+  - "https://thepatriot.in/delhi-ncr/after-unesco-meet-delhis-red-fort-to-reopen-for-visitors-from-tuesday-79630"
+  - "https://thepatriot.in/delhi-ncr/red-fort-to-remain-closed-to-public-till-august-15-87666"
+  - "https://www.devdiscourse.com/article/entertainment/3812941-red-fort-now-open-7-days-a-week-to-visitors"
+  - "https://en.wikipedia.org/wiki/2025_Delhi_car_explosion"
+  - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
+unmodelled:
+  - fact: "The design of the Red Fort is attributed to Ustad Ahmad Lahori, the architect of the Taj Mahal"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "In September 2026 visitors were kept out of six buildings inside the Red Fort: the Hammam, Moti Masjid, Diwan-i-Khas, Khas Mahal, Rang Mahal and Sheesh Mahal"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole, and the Hammam and the Khas Mahal have no file"
+  - fact: "Bahadur Shah Zafar, the last Mughal emperor, lived in the Red Fort until 17 September 1857 and was tried there by the British in 1858"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Shah Jahan's fort and palace, the heart of Shahjahanabad and for some two hundred years the seat of the Mughal emperors.
+  What a visitor sees is what was left: after 1857 the British pulled down 80% of the buildings, among them the arcades of
+  the courts, and put barracks in their place. The Persian Nadir Shah had plundered it in 1739 and carried off the Peacock
+  Throne; in 1760 the Marathas melted down the silver ceiling of the Diwan-i-Khas. The water channels are dry.
+  Two entrances, the Lahore Gate on the west and the Delhi Gate on the south; bags are X-rayed. Six buildings are seen from
+  outside alone (Daily Pioneer, 14 September 2026). Incredible India still prints a Monday closing that ended in February 2026.
+  From 4 December 2026 to 21 March 2027 the India Biennale has exhibitions inside, and its pass has taken the place of the
+  ticket at the fort. Chal Banjare, the page of the ordinary prices, gives sunrise to 21:00; the Biennale has 7:00 to 21:00.
+  The blast of 10 November 2025, in a car at the metro station by the fort, killed 15 people; the searches at the gates were
+  made stricter after it. An attack inside the fort on 22 December 2000 killed two soldiers and a civilian.
+  On 15 August 1947 Nehru raised the flag over the Lahori Gate. Gate, bazaar, halls, museum, show and ceremony have files.

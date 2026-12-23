@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moti-masjid-red-fort
+ids: {wikidata: Q2991448}
+statements:
+  name: Moti Masjid
+  alias: [Pearl Mosque, "Moti Masjid, Delhi", मोती मस्जिद, موتی مسجد]
+  shape: point
+  location: {lat: 28.65682, lon: 77.24314}
+  placed_in: India > Delhi
+  part_of: {value: red-fort, role: feature, source: "https://en.wikipedia.org/wiki/Moti_Masjid_(Red_Fort)"}
+  stood: {from: "1663", source: "https://en.wikipedia.org/wiki/Moti_Masjid_(Red_Fort)"}
+  construction:
+    - {from: "1658~", until: "1663", source: "https://en.wikipedia.org/wiki/Moti_Masjid_(Red_Fort)", note: "five years' work, begun soon after Aurangzeb came to the throne; the Red Fort's article has it built in 1659"}
+    - {from: "1857", until: "", source: "https://en.wikipedia.org/wiki/Moti_Masjid_(Red_Fort)", note: "the domes, made anew in white marble by the British some time after their gilded copper was stripped in 1857"}
+  use: {value: private mosque of the emperor, from: "1663", until: "1857", source: "https://en.wikipedia.org/wiki/Moti_Masjid_(Red_Fort)", note: "the end is the fort's fall, when soldiers looted it"}
+  not_in_worship: {from: "1857", source: "https://en.wikipedia.org/wiki/Moti_Masjid_(Red_Fort)", note: "the article calls it a former mosque, not open for worship; no page gives the day it stopped"}
+  access: {value: none, source: "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works", note: "shut to visitors for years, because its marble and inlay are fragile; seen from outside"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moti_Masjid_(Red_Fort)"
+  picture: "Fuerte Rojo Delhi 3.JPG"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Moti_Masjid_(Red_Fort)"
+  - "https://hi.wikipedia.org/wiki/मोती_मस्जिद"
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+unmodelled: []
+notes: |
+  Aurangzeb's own small mosque of white marble with three domes, west of the baths of the Red Fort; its inside measures 9 by
+  15 metres. Shah Jahan had gone to Jama Masjid for his prayers, and his fort had no mosque. The walls round it hide most of it from outside.
+  British prize agents stripped the gilded copper of the domes in 1857 and sold it at auction, and rain then spoiled the
+  ceiling. The Pearl Mosque of Agra Fort is Shah Jahan's and another building.

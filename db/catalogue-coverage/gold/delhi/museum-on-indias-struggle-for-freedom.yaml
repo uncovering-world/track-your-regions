@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-on-indias-struggle-for-freedom
+statements:
+  name: Museum on India's Struggle for Freedom
+  alias: [Swatantra Sangram Museum, Swatantra Sangram Sangrahalaya, Museum of the Freedom Struggle, Indian Freedom Fighters' Museum, Kranti Mandir]
+  shape: point
+  location: {lat: 28.6571, lon: 77.2413}
+  placed_in: India > Delhi
+  part_of: {value: red-fort, role: feature, source: "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi", note: "inside the fort, to the left after the Chhatta Chowk"}
+  founded: {from: "1995-10-02", source: "https://en.wikipedia.org/wiki/Salimgarh_Fort", note: "opened as the Swatantra Sangram Museum in the grounds of Salimgarh Fort"}
+  stood: {from: "1857", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the British barracks it is in, put up after the rebellion of 1857; no page gives their year"}
+  construction: {from: "1857", until: "", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the barracks"}
+  use:
+    - {value: barracks, from: "1857", until: "2003-12-22", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "until the army left the fort"}
+    - {value: museum, from: "2019-02-01", source: "https://www.outlooktraveller.com/News/pm-modi-inaugurates-four-new-museums-in-red-fort", note: "the first day for the public of the four museums in the barracks"}
+  access: {value: open, source: "https://thepatriot.in/heritage/shahjehan-returns-to-red-fort-amid-unesco-cheer-for-delhi-79324", note: "galleries on the freedom struggle, 1857 and Bose by the page of 9 December 2025; no later page read names their state. On the way in of the fort, on the India Biennale pass until 21 March 2027; a museum ticket may be asked for on top (https://chalbanjare.com/blog/delhi/red-fort-delhi-entry-fee-timings, December 2026)"}
+  visible: something
+  picture: "British barracks within Red Fort, Delhi.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://en.wikipedia.org/wiki/Salimgarh_Fort"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.outlooktraveller.com/News/pm-modi-inaugurates-four-new-museums-in-red-fort"
+  - "https://thepatriot.in/heritage/shahjehan-returns-to-red-fort-amid-unesco-cheer-for-delhi-79324"
+  - "https://chalbanjare.com/blog/delhi/red-fort-delhi-entry-fee-timings"
+unmodelled: []
+notes: |
+  The Red Fort's museum of the fight against British rule. Guides still name the older one; by the Red Fort's article it was
+  closed and its pieces moved to the four museums that opened in 2019 in the British barracks, together called Kranti Mandir.
+  This file is that museum as a visitor finds it in 2026: a judgement.
+  Barrack B1 tells of the rebellion of 1857; B2, Yaad-e-Jallian, of the massacre at Jallianwala Bagh and the Indian soldiers
+  of the First World War; B3 of Subhas Chandra Bose and the Indian National Army, whose officers were tried in the fort in
+  1945; B4, Drishyakala, is a gallery of paintings from the 16th century to independence. Other barracks have new galleries: nearly
+  300 objects of Air India's collection were on show in one in December 2025.
+  The point is a judgement, set on the ground left of the bazaar; no page prints one. No Wikidata item was found.

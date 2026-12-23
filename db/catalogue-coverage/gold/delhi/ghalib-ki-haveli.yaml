@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ghalib-ki-haveli
+ids: {wikidata: Q15816551}
+statements:
+  name: Ghalib ki Haveli
+  alias: [Ghalib's Mansion, Haveli of Mirza Ghalib, ग़ालिब की हवेली]
+  shape: point
+  location: {lat: 28.65431, lon: 77.22558}
+  placed_in: India > Delhi
+  within: old-delhi
+  address: Gali Qasim Jan, Ballimaran
+  stood: {source: "https://en.wikipedia.org/wiki/Ghalib_ki_Haveli", note: "a house of the late Mughal years; no page dates it"}
+  construction: {from: "1999", until: "2000", source: "https://en.wikipedia.org/wiki/Ghalib_ki_Haveli", note: "the portion that is the museum, restored with lakhori bricks and a wooden gate"}
+  use:
+    - {value: residence of the poet Mirza Ghalib, until: "1869", source: "https://en.wikipedia.org/wiki/Ghalib_ki_Haveli"}
+    - {value: shops, until: "1999", source: "https://en.wikipedia.org/wiki/Ghalib_ki_Haveli"}
+    - {value: museum, from: "2000-12-27", source: "https://en.wikipedia.org/wiki/Ghalib_ki_Haveli", note: "of the Government of Delhi"}
+  commemorates: Q107000
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Ghalib_ki_Haveli", note: "free, 11:00 to 18:00; closed on Monday"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ghalib_ki_Haveli"
+  picture: "Bust of Mirza Ghalib.JPG"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ghalib_ki_Haveli"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+unmodelled:
+  - fact: "Mirza Ghalib, the poet of Urdu and Persian, lived in the Ghalib ki Haveli for a long part of his life and until his death in 1869"
+    class: person-tie
+    missing: "a person's life at a place, with its dates"
+notes: |
+  Part of the house, in a lane of Ballimaran, where the poet Mirza Ghalib lived after he came from Agra and wrote his Urdu and
+  Persian verse. A physician who loved his poetry gave it to him. After years as shops the government took over a portion in
+  1999 and restored it with the small lakhori bricks, sandstone and a wooden gate.
+  Inside are poems in his hand, his books, his couplets on the walls, portraits of the poets of his time, a life-size figure
+  of him with a hookah, and a bust by Bhagwan Rampure unveiled on 27 December 2010.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-delhi-street-food-walk
+statements:
+  name: Street-food walk in Old Delhi
+  alias: [Old Delhi food walk]
+  shape: none
+  placed_in: {value: India > Delhi, source: "https://delhitourism.gov.in/eating_out/purani_delhi_food.html"}
+  held_at:
+    - {value: old-delhi, source: "https://delhitourism.gov.in/eating_out/purani_delhi_food.html", note: "Chandni Chowk and the lanes by Jama Masjid"}
+    - {value: chandni-chowk, source: "https://delhitourism.gov.in/eating_out/purani_delhi_food.html"}
+    - {value: paranthe-wali-gali, source: "https://delhitourism.gov.in/eating_out/purani_delhi_food.html"}
+  access: {value: open, source: "https://www.outlooktraveller.com/experiences/places-of-interest/7-unusual-walks-to-take-around-delhi", note: "alone, or with a guide: DelhiByFoot's breakfast walk of the monsoon was of 3.5 hours, from ₹750 a head, in August 2024"}
+  website: "https://delhitourism.gov.in/eating_out/purani_delhi_food.html"
+  picture: "Street Food of Old Delhi.jpg"
+kinds:
+  food-experiences: {}
+sources:
+  - "https://delhitourism.gov.in/eating_out/purani_delhi_food.html"
+  - "https://curlytales.com/india/food/the-best-winter-food-trails-in-old-delhi-a-delicious-guide-through-fog-history-street-classics/"
+  - "https://www.outlooktraveller.com/experiences/places-of-interest/7-unusual-walks-to-take-around-delhi"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+unmodelled:
+  - fact: "Food walks of Old Delhi are led by several guides, each with stops of their own between Chandni Chowk, Jama Masjid and Chawri Bazar"
+    class: one-of-many-places
+    missing: "a round offered by an open set of guides with stops of their own, which held_at would have to name whole"
+notes: |
+  Eating one's way through the old city: chaat and jalebis on Chandni Chowk, stuffed flatbreads in Paranthe Wali Gali, kebabs
+  and slow-cooked nihari in Matia Mahal and Gali Kababian by Jama Masjid. Karim's has been there since 1913, and the
+  jalebi shop at the corner of Dariba Kalan since 1884.
+  Winter has dishes of its own: daulat ki chaat, a foam of milk that lives only in the cold, and halwa of red carrots
+  (Curly Tales, 25 November 2025).
+  No Wikidata item.

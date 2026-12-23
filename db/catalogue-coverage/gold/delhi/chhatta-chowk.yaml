@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chhatta-chowk
+ids: {wikidata: Q16208863}
+statements:
+  name: Chhatta Chowk
+  alias: [Chatta Chowk, Meena Bazaar, Bazaar-i-Musaqaf, Chatta-bazaar, Chhatta Bazaar]
+  shape: point
+  location: {lat: 28.65585, lon: 77.23926}
+  placed_in: India > Delhi
+  part_of: {value: red-fort, role: feature, source: "https://en.wikipedia.org/wiki/Chhatta_Chowk", note: "the covered passage behind the Lahori Gate"}
+  stood: {from: "1648", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "with the fort, of which it is the way in; no page dates the bazaar by itself"}
+  construction: {from: "1646", until: "1648", source: "https://en.wikipedia.org/wiki/Chhatta_Chowk", note: "Shah Jahan had seen a covered bazaar in Peshawar in 1646 and had one like it built; the end is the fort's, by https://en.wikipedia.org/wiki/Red_Fort"}
+  use: {value: market, from: "1648", source: "https://en.wikipedia.org/wiki/Chhatta_Chowk", note: "silk, brocade, gold and gems for the imperial household then, souvenirs now"}
+  access: {value: open, source: "https://incredibleindia.gov.in/en/delhi/delhi/red-fort", note: "inside the Lahori Gate, on the way in of the fort, the India Biennale pass until 21 March 2027"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chhatta_Chowk"
+  picture: "Bazaar in Red Fort.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chhatta_Chowk"
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://incredibleindia.gov.in/en/delhi/delhi/red-fort"
+  - "https://www.tribuneindia.com/news/delhi/red-fort-sheds-its-red-lahori-gate-restored-to-its-1648-look/"
+unmodelled: []
+notes: |
+  The roofed street of shops one walks through from the Lahori Gate to the palace: two storeys of flats with 32 arched bays that serve as shops.
+  Bazaars of the Mughals were as a rule in the open air, and this one sold luxuries to the court. The plans of the bazaar in
+  Peshawar, the work of Ali Mardan Khan, were sent to Makramat Khan, who oversaw the building of the fort. The arches were
+  walled up in the 20th century, and the ceiling was once painted. The Tribune of 21 September 2026 says that the
+  Archaeological Survey has restored the bazaar.
+  Shops now sell bags, jewellery, shawls and painted plates. Another Meena Bazaar stands by Jama Masjid.

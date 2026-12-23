@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q2336156}
+statements:
+  name: Salimgarh Fort
+  alias: [Salim's Fort, Swatantrata Senani Smarak, Nurghar]
+  shape: area
+  location: {value: {lat: 28.66116, lon: 77.24255}, source: "https://www.openstreetmap.org/way/80431096", note: "inside OpenStreetMap's outline of the fort; the articles' point, 28.661, 77.24, lies 100 m west of it"}
+  placed_in: India > Delhi
+  part_of: {value: red-fort-complex, role: component, source: "https://en.wikipedia.org/wiki/Salimgarh_Fort", note: "the core of the property is the Red Fort and Salimgarh Fort"}
+  stood: {from: "1546", source: "https://en.wikipedia.org/wiki/Salimgarh_Fort"}
+  construction:
+    - {from: "1546", until: "1546", source: "https://en.wikipedia.org/wiki/Salimgarh_Fort", note: "by Salim Shah Suri, also called Islam Shah, on what was an island of the Yamuna"}
+    - {from: "1622~", until: "1622~", source: "https://en.wikipedia.org/wiki/Shahjahanabad", note: "the arched bridge, by Emperor Jahangir"}
+    - {from: "1854", until: "1855", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "the Bahadur Shahi Gate, by Bahadur Shah Zafar"}
+  use:
+    - {value: prison, from: "1658", until: "1707", source: "https://en.wikipedia.org/wiki/Salimgarh_Fort", note: "of Aurangzeb, who held his brother Murad Baksh and, it is said, his daughter Zebunnisa there; the years are his reign's, from the article on the Lahori Gate, https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi"}
+    - {value: army camp, from: "1857", until: "2003-12", source: "https://en.wikipedia.org/wiki/Salimgarh_Fort", note: "British artillery, then the Indian army; the article also says that soldiers stayed until 2005"}
+    - {value: prison, from: "1945", until: "1947-08", source: "https://en.wikipedia.org/wiki/Salimgarh_Fort", note: "for men of the Indian National Army"}
+    - {value: museum, from: "1995-10-02", until: "", source: "https://en.wikipedia.org/wiki/Salimgarh_Fort", note: "of the freedom struggle; the Red Fort's article has the older museums closed"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Salimgarh_Fort", note: "from inside the Red Fort, over the arched bridge; a building and a toilet block were under repair in September 2026 (https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Salimgarh_Fort"
+  picture: "Entry to salimgarh Fort.JPG"
+  outline: {osm: way/80431096}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Salimgarh_Fort"
+  - "https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+  - "https://en.wikipedia.org/wiki/Shahjahanabad"
+  - "https://en.wikipedia.org/wiki/Gates_of_Delhi"
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://www.openstreetmap.org/way/80431096"
+unmodelled:
+  - fact: "Aurangzeb held his brother Murad Baksh in Salimgarh Fort, and by tradition his daughter Zebunnisa until her death"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Bahadur Shah Zafar, the last Mughal emperor, was held in Salimgarh Fort for a short time after his capture in 1857"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The older neighbour of the Red Fort, a triangle of thick rubble walls with round bastions, built when the Sur dynasty had
+  driven out the Mughal emperor Humayun. The survey has no line for it; it is written because the World Heritage property
+  is the two forts together. A judgement.
+  Bahadur Shah Zafar was held in it for a short time after his capture. Its name today, Swatantrata Senani Smarak, is Freedom
+  Fighters' Memorial, for the prisoners of the Indian National Army who died there. A railway line cuts it from the Red Fort,
+  and the traffic is loud. A museum of the freedom struggle opened there in 1995: see museum-on-indias-struggle-for-freedom.

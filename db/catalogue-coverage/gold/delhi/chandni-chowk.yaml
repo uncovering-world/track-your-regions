@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chandni-chowk
+ids: {wikidata: Q3236763}
+statements:
+  name: Chandni Chowk
+  alias: [Moonlight Square, चाँदनी चौक, چاندنی چوک]
+  shape: line
+  location: {lat: 28.65596, lon: 77.23392}
+  placed_in: India > Delhi
+  within: old-delhi
+  part_of: {value: old-delhi-walk, role: member, ordinal: 2, source: "https://www.outlooktraveller.com/destinations/india/guide-to-chandni-chowk-delhi"}
+  stood: {from: "1650", source: "https://en.wikipedia.org/wiki/Chandni_Chowk"}
+  construction:
+    - {until: "1650", source: "https://en.wikipedia.org/wiki/Chandni_Chowk", note: "the bazaar, 1,520 yards long, with 1,560 shops and a pool in the middle"}
+    - {until: "2021", source: "https://en.wikipedia.org/wiki/Chandni_Chowk", note: "the paved street for walkers, over 1.3 km"}
+  maker: {value: Jahanara Begum, role: designer, source: "https://en.wikipedia.org/wiki/Chandni_Chowk", note: "Shah Jahan's daughter"}
+  length_km: {value: 1.3, source: "https://en.wikipedia.org/wiki/Chandni_Chowk"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi", note: "no motor traffic from 9:00 to 21:00 since 2021, not always enforced"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chandni_Chowk"
+  picture: "Chandni Chowk, 2008 (10).JPG"
+  line: [{osm: way/44141357}, {osm: way/80940694}, {osm: way/1136687918}, {osm: way/1136687919}, {osm: way/1147871209}, {osm: way/1147871210}]
+kinds:
+  squares-and-streets: {type: street}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chandni_Chowk"
+  - "https://hi.wikipedia.org/wiki/चाँदनी_चौक"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.outlooktraveller.com/destinations/india/guide-to-chandni-chowk-delhi"
+  - "https://thepatriot.in/delhi-ncr/delhi-chandni-chowks-rs-140-crore-revamp-buckles-under-poor-maintenance-tardy-sanitation-and-chaos-of-rickshaws-72589"
+  - "https://www.livelaw.in/high-court/delhi-high-court/mcd-police-ensure-chandni-chowk-encroachment-free-accessible-to-pedestrians-558047"
+unmodelled: []
+notes: |
+  The main street of Shah Jahan's city, from the Red Fort west to the Fatehpuri Masjid, and still one of the busiest markets
+  of India. Moonlight in its pool gave it the name; the pool gave way to a clock tower, gone too, and the canal
+  down the middle was closed. Temples, a gurdwara, a church and mosques stand along it, and the bazaars of the side
+  lanes each keep a trade: silver and gold in Dariba Kalan, books on Nai Sarak, spices in Khari Baoli.
+  On 11 March 1739 the soldiers of Nadir Shah killed some 30,000 people in the city, while he looked on from the top of the
+  Sunehri Masjid. The street was rebuilt for walkers in 2021 for ₹140 crore. In July 2025 The Patriot found broken stone,
+  filthy washrooms and, by the traders, 4,000 rickshaws where 400 are permitted
+  (https://thepatriot.in/delhi-ncr/delhi-chandni-chowks-rs-140-crore-revamp-buckles-under-poor-maintenance-tardy-sanitation-and-chaos-of-rickshaws-72589).
+  In November 2026 the High Court told the city and the police to keep the main street free of vendors and open to walkers
+  (https://www.livelaw.in/high-court/delhi-high-court/mcd-police-ensure-chandni-chowk-encroachment-free-accessible-to-pedestrians-558047).
+  The picture is of 2008, before the rebuilding; none of the new street was found on Commons.
