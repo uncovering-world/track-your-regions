@@ -1080,6 +1080,12 @@
    "when": "a run of Famous people's markers, a dry run included: one row per call to Jev about what one person did where one inscription says their life was"
   },
   {
+   "table": "commons_credits",
+   "writer": "services/sync/commonsCredits.ts",
+   "reader": "services/sync/commonsCredits.ts",
+   "when": "a run that writes pictures, a dry run included, and the repair of missing pictures: one row per picture Commons answered about, as each run's questions are answered"
+  },
+  {
    "table": "life_home_readings",
    "writer": "services/sync/lifeHomes/readingStore.ts",
    "reader": "services/sync/lifeHomes/readingStore.ts",

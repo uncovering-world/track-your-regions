@@ -33,6 +33,7 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   ai_settings: 'workbench',
   ai_usage_log: 'workbench',
   attributions: 'serving',
+  commons_credits: 'workbench',
   countries: 'serving',
   coverage_calibration_entries: 'workbench',
   coverage_calibration_entry_sources: 'workbench',

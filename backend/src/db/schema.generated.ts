@@ -87,6 +87,13 @@ export interface AttributionsRow {
   no_country_basis: string | null;
 }
 
+/** The table `commons_credits`. */
+export interface CommonsCreditsRow {
+  image_url: string;
+  credit: unknown | null;
+  read_at: Date;
+}
+
 /** The table `countries`. */
 export interface CountriesRow {
   id: number;
@@ -2152,6 +2159,7 @@ export const RELATION_SCHEMAS = {
   ai_settings: "workbench",
   ai_usage_log: "workbench",
   attributions: "public",
+  commons_credits: "workbench",
   countries: "public",
   coverage_calibration_entries: "workbench",
   coverage_calibration_entry_sources: "workbench",
