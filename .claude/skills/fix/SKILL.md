@@ -110,6 +110,7 @@ Where it waits, say in the chat what goes wrong, why and what the fix will chang
 ### 6. Implement the fix
 
 - If the bug is on a screen, take its *before* picture first (`docs/tech/development-guide.md` § Screenshots in a pull request) and keep it in a scratch directory of your own, outside the checkout, where `/pr-create` finds it
+- If the fix changes a rule of the catalogue (what a run admits, matches, joins or writes, or what a reader is offered), say which sources it reaches: `/lists-compare` runs them on a copy before the pull request opens (ADR-0308)
 - Make the minimal change needed to fix the bug
 - Follow existing code patterns and the conventions in `docs/tech/development-guide.md`
 - **Search for existing utilities** before writing new helper code — reuse shared code

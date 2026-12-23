@@ -439,6 +439,15 @@ Both run against the active database, the one `npm run db:migrate` would use.
 
 The report reads the tables, never the files: after a list changes, load before reporting.
 
+Two more keep what the catalogue holds of all the lists at a moment, the gold standard among them,
+and print what two moments differ in (ADR-0308). When a branch owes them is
+`docs/tech/development-guide.md` § What a changed rule did to the lists:
+
+```bash
+./scripts/catalogue-coverage.sh state before.json          # the lists, the gold's cities and every row a reader is offered; reads alone
+./scripts/catalogue-coverage.sh diff before.json after.json [--whole] [--other-data]   # as Markdown; needs no database. Refused over other lists or another copy of Wikidata, unless --other-data asks for what both ask alike
+```
+
 A third subcommand is what a survey looks things up with, so that an identifier on a list is
 one a search returned and a distance confirmed. It reads the web, and touches no database but
 for `unesco`:
@@ -466,7 +475,7 @@ ground does not place in Zimbabwe, and a property at sea that no region holds is
 until a curator places it, so a survey looks such a property up by its id. It runs where the
 catalogue's database answers.
 
-## The two skills
+## The skills
 
 `/coverage-survey <region>` compiles a region's list: the surveyor's own list written before
 anything is read, Wikivoyage, the open pages of commercial guides, one of them in a language
@@ -474,7 +483,7 @@ visitors to the region read, a source written from inside the country, UNESCO's 
 the merge, the identifiers, the kinds, and the file. `/coverage-check` loads the lists, reads the
 report and says what each finding asks for: a defect and its issue, a place to record under
 `same_as`, an entry to sort. `/coverage-check kinds` needs no database: it brings the issues of the
-missing kinds into step with their order. What the gold standard finds beside a missing kind is
+missing kinds into step with their order. `/lists-compare` says what a branch's rule did to the lists. What the gold standard finds beside a missing kind is
 `/gold-review`'s (#3473). Both are
 `SKILL.md` files under `.claude/skills/`, and the procedure is stated there and nowhere else.
 

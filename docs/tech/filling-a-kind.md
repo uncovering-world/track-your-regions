@@ -1027,7 +1027,8 @@ group's size raises its line. The Skyscrapers kind merged without this check: it
 other kinds and admitted 8. Among them were the cathedral and the main square of Santa Cruz de la Sierra,
 whose group fell from 28 places to 24, under the floor that then closed the editions and readers tests
 (#3095, #3094; ADR-0266 raises the line there instead). So a pull request that adds a kind, or changes the classes of one, runs the dry run of the
-surroundings pool and carries the table it prints:
+surroundings pool and carries the table it prints, in the section *What it did to the lists* beside the
+comparison with the lists (`docs/tech/development-guide.md` § What a changed rule did to the lists):
 
 ```bash
 # A new kind: this checkout's pool without the classes of the kind its source fills, against the whole pool
@@ -1046,7 +1047,7 @@ refuse the temporary table the pool is built in. It runs from a checkout whose `
 development database, never inside the stack's backend container. Both pools are whole, which took
 19 minutes and 2.3 GB of memory at its peak on 2026-12-17. That is a heavy run on the development
 stack, so the branch asks the dev stack's keeper for it before the pull request opens ([ADR-0223](../decisions/0223-a-queue-keeps-two-pull-requests-open-at-most-and-the-dev-stacks-keeper-holds-no-queue.md)
-decision 2), and the table it prints goes into the pull request. It holds the copies it reads for as
+decision 2), and the table it prints goes into that section. It holds the copies it reads for as
 long as it reads them, as the place pass does (`holdCopiesForReading`), so a newer subset or
 readership year cannot land between the two pools and pass for the change's doing. Members saved
 with `--save-members` name the subset dump they were read from, and `--before` refuses them on a

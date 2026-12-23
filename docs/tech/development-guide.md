@@ -1298,7 +1298,7 @@ below it, folded (#3372). `.github/PULL_REQUEST_TEMPLATE.md` has the sections in
 |---|---|
 | *Where to start* | The file or the rule to read first, and what is easy to misread. |
 | *How it works* | What the diff does not show: the reasons, the measurements with their commands, what was deleted, how a decision record and an issue were reconciled, the reason for a surface over the budget (§ Review Surface). |
-| *What it did to the lists* | Owed where the order of the missing kinds moved (`npm run kinds:rank -- --since origin/main`), and left out elsewhere: which kinds moved, and what `/coverage-check kinds` did about their issues (ADR-0307). "*Kinds that moved:* tombs-and-mausoleums went from place 33 to 32. *Their issues:* its counts are corrected in its issue, and the epic is in the new order." |
+| *What it did to the lists* | Owed where a rule of the catalogue changed: what the lists lost and gained by it (§ What a changed rule did to the lists). Owed too where the order of the missing kinds moved (`npm run kinds:rank -- --since origin/main`): which kinds moved, and what `/coverage-check kinds` did about their issues (ADR-0307). "*Kinds that moved:* tombs-and-mausoleums went from place 33 to 32. *Their issues:* its counts are corrected in its issue, and the epic is in the new order." |
 | *After the merge* | A numbered list for whoever keeps a running copy, in the order of the work: a migration and whether it rewrites rows, `db:migrate`, a restart, a build, a run, a measurement, a setting. Each with its command and what to see when it worked. Left out where the change needs only the pull. |
 | *Answers* | The questions below. |
 
@@ -1312,7 +1312,7 @@ and a tick are no answers. What a hook or CI checks is not asked.
 
 - `node scripts/pr-description.mjs <file> --title "<title>"` checks what a script can: the sections and the
   answers are there, the first part keeps its length and names nothing from the code. It compares the branch with `origin/main`
-  (`--base` names another) and asks for *What it did to the lists* where a kind moved. A contribution by hand
+  (`--base` names another) and asks for *What it did to the lists* where a kind moved or a rule may have changed. A contribution by hand
   is not held up by it, since no check on GitHub runs it.
 - The agent `plain-reader`, which has read nothing of the project, reads the part for a person. It says what
   changes and for whom, and lists every word it did not understand. The text is rewritten until the first is
@@ -1327,6 +1327,56 @@ before anybody is asked to review it. Anthropic asks an agent for [evidence, not
 that it works. Over 23,247 pull requests by coding agents, those whose description disagreed with the code
 were merged in 28 % of cases against 80 % ([Gong et al., 2026](https://arxiv.org/abs/2601.04886), an
 association and not a proof), and the commonest fault was a change described and never made.
+
+### What a changed rule did to the lists
+
+Three hand-made descriptions say what the catalogue should hold: the survey lists, the calibration lists and
+the gold standard (`docs/tech/catalogue-coverage.md`). A pull request that changes a rule of the catalogue
+says what the rule did to them, before it merges (ADR-0308). `/lists-compare` makes the comparison.
+
+**What owes it:**
+
+| The change | For example |
+|---|---|
+| What a kind admits or refuses: its classes, lines, tiers, exceptions | Skyscrapers joins the pass, and the cathedral of Santa Cruz de la Sierra leaves |
+| A source added, or read in another way | Houses of famous people read from weekly files |
+| How records are matched, merged or parted | A wrong Wikidata entry is taken off a World Heritage part |
+| Which name, type, date, point, picture or relation is shown | Sacré-Cœur becomes a church and is no chapel |
+| What a list offers, or a crowded city hides | Discover's lists for Europe show every place |
+
+A change of a screen, a refactoring that moves no row and a change of the lists themselves owe none.
+`npm run gates -- run stack` names the comparison from the files the branch touches, and
+`scripts/pr-description.mjs` asks for the section by the same files. Those files hold more than rules. A branch
+that moves no row writes one line: "*Compared:* no row moves. The specs of `placeTypes` hold every answer as it was."
+
+**How the state after is known before the merge.** A rule read with a page needs no run: the state is read twice
+on the development database, with each side's code, and both again where the last run they name is not the same.
+A rule a run applies is run on a copy (`scripts/rule-copy.sh`):
+
+- The stand's keeper makes the base, `track_regions_base`, once a week after a regular run, and drops it before
+  the next dump build. A build a schedule makes due waits while a copy stands, and one an admin starts is refused.
+  A branch clones the base in seconds.
+- The copy is made without the branch's migrations, and the state before is read then. `run` applies them first, or
+  `migrate` alone where nothing runs, so what a migration does to the lists is a part of the difference.
+- The branch's code runs the sources on its copy as the admin panel would, with the steps after a run. It asks no
+  language model unless told to, and live services stay under a run's own limit (ADR-0303).
+- A copy without a dump's copy the runs read is refused, by `make` and by `run` (`copiesMissing`). A crash of the
+  database empties those tables, and a run would turn places away for what it could not read.
+- Before and after stand on the same rows, dumps and lists by construction. Both states name their commit, date,
+  database, last run and dump of Wikidata, and two that read different lists are not compared: an entry edited
+  between them would look like a place lost.
+- Some inputs are not the copy's. World Heritage reads UNESCO's list as it is that day, and a source whose Wikidata
+  reader is `live` (`wikidata_reader` in `experience_sources`) asks the live service. What changed there since the
+  base was made shows beside what the rule did.
+- A run on the stand itself is started from the admin panel alone: the command refuses any database but a copy.
+
+**What the comparison does not see.** It reads which places and works are shown in each kind and with which
+values. It does not run a region's list, so a change of its order or of how many it draws moves nothing here: such a
+change is seen on the screen itself.
+
+**What the section says**: the command and both commits; each entry lost, with a word on it; what was gained;
+and how many places outside the lists moved, with a few read by eye. "Nothing moved" is a report too. The
+description cuts a list at twenty lines, and the whole of it goes into a comment.
 
 ### Screenshots in a pull request
 
