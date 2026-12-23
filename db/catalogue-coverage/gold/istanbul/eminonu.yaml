@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eminonu
+ids: {wikidata: Q1767191}
+statements:
+  name: Eminönü
+  alias: [Pérama, Εμίνονου, Эминёню]
+  shape: area
+  location: {lat: 41.01722, lon: 28.97111}
+  placed_in: Turkey > Istanbul > Fatih
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "streets, a square and quays; tram T1, tram T5 along the Golden Horn and the ferries stop here. In February 2025 the Golden Horn ferry called across the bridge at Karaköy instead"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eminönü"
+  picture: "Eminönü (8394894494).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Eminönü"
+  - "https://tr.wikipedia.org/wiki/Eminönü"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://istanbulclues.com/best-neighborhoods-istanbul/"
+  - "https://istanbul-tourist-information.com/neighborhoods/"
+unmodelled: []
+notes: |
+  The low ground at the mouth of the Golden Horn, where the Galata Bridge and the ferries land. The New Mosque and the
+  Spice Bazaar stand over its busy square; the shopping streets of Tahtakale and Mahmutpaşa climb from it towards
+  Beyazıt, and Sirkeci joins it on the south-east. Street vendors sell chestnuts and fish sandwiches, and the lower deck
+  of the bridge is lined with fish restaurants. It is a place of daily errands more than of sights, and busiest in
+  Ramadan (Istanbul Clues).
+  It has been a harbour since Byzantium was founded. Merchants of Venice, Amalfi, Genoa and Pisa had wharves along it
+  by the 12th century, when this shore was called Pérama, the crossing. The present name comes from the customs
+  office of the Ottoman harbour, whose head was the emin. A community of Jews was moved out to Hasköy to make room for
+  the New Mosque.
+  Until 7 March 2008 there was a municipality of Eminönü as well, which reached over Sultanahmet and Beyazıt and is now
+  part of Fatih; this file is of the quarter by the bridge.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galatasaray-hamami
+ids: {wikidata: Q131738556}
+statements:
+  name: Galatasaray Hamamı
+  alias: [Galatasaray Hammam, Galatasaray Bathhouse]
+  shape: point
+  location: {value: {lat: 41.03282, lon: 28.97989}, source: "https://www.openstreetmap.org/way/247862537"}
+  outline: {osm: way/247862537}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://www.openstreetmap.org/relation/1765892", note: "by its point, inside OpenStreetMap's outline"}
+  construction: {from: "1481", until: "1481", source: "https://www.galatasarayhamami.com/tarihce/", note: "with the Galatasaray complex, by order of Bayezid II; istanbulclues traces it to 1461"}
+  use: {value: bathhouse, from: "1481", source: "https://www.galatasarayhamami.com/tarihce/", note: "the pupils of the Galatasaray school bathed in it too"}
+  access: {value: open, source: "https://istanbulclues.com/best-turkish-bath-in-istanbul/", note: "scrub and foam wash about 65 euros, with an oil massage about 100 euros, by the guide's list for 2026; 09:00-21:00 by the bath's own page, https://www.galatasarayhamami.com/en/galatasaray-hammam/. No page read tells how men and women are parted"}
+  visible: something
+  address: "Turnacıbaşı Caddesi No. 8"
+  website: "https://www.galatasarayhamami.com/"
+  stood: {from: "1481", source: "https://www.galatasarayhamami.com/tarihce/"}
+  picture: "Galatasaray Hamamı.jpg"
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.galatasarayhamami.com/"
+  - "https://www.galatasarayhamami.com/tarihce/"
+  - "https://www.galatasarayhamami.com/en/galatasaray-hammam/"
+  - "https://istanbulclues.com/best-turkish-bath-in-istanbul/"
+  - "https://www.hmdb.org/m.asp?m=84877"
+  - "https://www.openstreetmap.org/way/247862537"
+  - "https://www.openstreetmap.org/relation/1765892"
+notes: |
+  The old bath of Beyoğlu, near the Galatasaray school and İstiklal Avenue. By its own legend the holy man Gül Baba asked
+  Bayezid II for a school and a domed bath on this ground.
+  A plaque on it lists additions under Selim II, Mehmed IV and Ahmed III and a restoration by Hüseyin Yumuşak in 1964. The picture shows
+  the door of the women's bath, with the same man's name.

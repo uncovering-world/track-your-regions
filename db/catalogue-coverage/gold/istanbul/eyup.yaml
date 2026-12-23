@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eyup
+ids: {wikidata: Q673073}
+statements:
+  name: Eyüp
+  alias: [Eyüpsultan, Kosmidion, Κοσμίδιον]
+  shape: area
+  location: {lat: 41.04795, lon: 28.93379}
+  placed_in: Turkey > Istanbul > Eyüpsultan
+  access: {value: open, source: "https://istanbulclues.com/best-neighborhoods-istanbul/", note: "streets and squares; busiest on Fridays and in Ramadan. Ferries and tram T5 come here, and a cable car goes up to the café on Pierre Loti Hill, by https://en.wikivoyage.org/wiki/Istanbul/Golden_Horn"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eyüpsultan"
+  picture: "Cuerno de Oro desde el mirador Pierre Loti Café (Eyüp Sultan).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Eyüpsultan"
+  - "https://tr.wikipedia.org/wiki/Eyüpsultan"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Golden_Horn"
+  - "https://istanbulclues.com/best-neighborhoods-istanbul/"
+  - "https://istanbulclues.com/best-walking-routes-istanbul/"
+  - "https://turkeytravelplanner.com/go/Istanbul/Sights/WesternDistricts/loti_cafe.html"
+unmodelled:
+  - fact: "Emperor Michael IV gave up the throne and died as a monk in the monastery of Kosmidion, today's Eyüp"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The old quarter outside the land walls, near the head of the Golden Horn, grown round the tomb of Abu Ayyub al-Ansari, a
+  companion of the Prophet Muhammad. Pilgrims come to it, and boys are brought in the dress of an Ottoman prince before
+  their circumcision. Behind the mosque the cemetery climbs under cypresses to Pierre Loti Hill and its café, 15 minutes
+  on foot or a ride by cable car, with the view down the Golden Horn that the picture shows. New sultans were girded with
+  the sword here.
+  In Byzantine times this was Kosmidion, a village round the monastery of Saints Cosmas and Damian. After the conquest it
+  was the first settlement the Turks made outside the walls, by the Turkish article, and it was renamed after the saint.
+  Factories filled the shore later, the fez factory Feshane first among them, and most have closed.
+  Wikidata's item is the whole district of Eyüpsultan, which reaches from the Golden Horn to the Black Sea, and its point
+  lies north of the quarter. This file is of the quarter a traveller walks, and the point is that of the mosque.

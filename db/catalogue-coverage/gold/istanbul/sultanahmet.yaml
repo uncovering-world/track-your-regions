@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sultanahmet
+ids: {wikidata: Q2147870}
+statements:
+  name: Sultanahmet
+  alias: [Sultan Ahmet, Султанахмет]
+  shape: area
+  location: {lat: 41.00788, lon: 28.97783}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: historic-areas-of-istanbul, source: "https://ru.wikipedia.org/wiki/Султанахмет", note: "one of the Historic Areas of Istanbul, by the article"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "streets and squares; Divan Yolu is closed to vehicles up to Beyazıt, and tram T1 runs the length of it"}
+  visible: something
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Sultan_Ahmet,_Fatih"
+  picture: "Sultanahmet neighbourhood 2018.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://tr.wikipedia.org/wiki/Sultan_Ahmet,_Fatih"
+  - "https://ru.wikipedia.org/wiki/Султанахмет"
+  - "https://nl.wikipedia.org/wiki/Sultanahmet"
+  - "https://it.wikipedia.org/wiki/Sultanahmet_(Fatih)"
+  - "https://istanbulclues.com/best-neighborhoods-istanbul/"
+  - "https://istanbul-tourist-information.com/neighborhoods/"
+  - "https://istanbul-tourist-information.com/sultanahmet-guide/"
+  - "https://www.hurriyetdailynews.com/istanbuls-historic-core-moves-toward-pedestrianization-212609"
+unmodelled: []
+notes: |
+  The quarter at the tip of the old city's peninsula where most first visits begin. Hagia Sophia, the Blue Mosque, the
+  Basilica Cistern, Topkapı Palace and the Hippodrome lie within a 15-minute walk of one another, by Istanbul Tourist
+  Information. Under the streets lie remains of the Great Palace of the Byzantine emperors. It is named after sultan
+  Ahmed I, by the Dutch article, or after his mosque, by the Russian one.
+  The traveller's Sultanahmet is wider than the municipal quarter of that name, one of the 57 of Fatih, which borders on
+  Binbirdirek, Küçükayasofya and Cankurtaran by the Italian article.
+  It is full of visitors by day and quieter at night. In 2025 the city announced a zone for pedestrians only, with private
+  cars shut out, for the quarter and its surroundings; no page read says that it has begun.
+  The English article Wikidata names for the quarter leads to the one on the whole district of Fatih, so the address here is
+  the Turkish one.

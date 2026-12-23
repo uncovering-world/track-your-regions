@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ecumenical-patriarchate-st-george
+ids: {wikidata: Q1346546}
+statements:
+  name: Church of St George (Ecumenical Patriarchate)
+  alias: [Patriarchal Cathedral Church of St. George, "Aya Yorgi Kilisesi", Aya Yorgi Patrikhane Kilisesi, Πατριαρχικός Ναός του Αγίου Γεωργίου]
+  shape: point
+  location: {lat: 41.02909, lon: 28.95182}
+  outline: {osm: way/526875901}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: fener, source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Istanbul", note: "in the Fener (Phanar) district, by the article"}
+  dedicated_to: {value: Q48438, source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Istanbul", note: "the martyr Saint George; the south aisle is given to Saint Euphemia and the north to the Three Hierarchs, by the Patriarchate's page"}
+  construction:
+    - {from: "1614", until: "1614", source: "https://ec-patr.org/oikoymeniko-patriarxeio/istoria/patriarchikos-naos/", note: "an earlier church on the ground rebuilt and enlarged under Patriarch Timothy"}
+    - {from: "1720", until: "1720", source: "https://ec-patr.org/oikoymeniko-patriarxeio/istoria/patriarchikos-naos/", note: "rebuilt from its foundations and larger under Patriarch Jeremias III, after a fire: the three-aisled basilica that stands"}
+    - {from: "1836", until: "1836", source: "https://ec-patr.org/oikoymeniko-patriarxeio/istoria/patriarchikos-naos/", note: "the roof rebuilt at its present height and the marble doorway set in, under Patriarch Gregory VI"}
+  maker: {value: Hatzi-Nikolis, role: architect, source: "https://ec-patr.org/oikoymeniko-patriarxeio/istoria/patriarchikos-naos/", note: "designed and carried out the raised roof of Gregory VI's years; no page read names the architect of the basilica"}
+  use:
+    - {value: monastery church, until: "1600~", source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Istanbul", note: "of a convent; the Patriarchate's page has it a small nunnery, by tradition"}
+    - {value: cathedral, from: "1600~", source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Istanbul", note: "of the Ecumenical Patriarch, whose seat Matthew II moved here in 1597; most historians say about 1600, by the Patriarchate's page"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "daily 08:30-16:00, free, as the guide had it in February 2025; the English article says 08:00-16:30. Everyone passes a strict security check. In services it is a church at prayer"}
+  visible: something
+  address: "Dr. Sadık Ahmet Caddesi No. 19"
+  website: "https://ec-patr.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Istanbul"
+  stood:
+    - {from: "1614", until: "17XX", reason: destroyed, source: "https://ec-patr.org/oikoymeniko-patriarxeio/istoria/patriarchikos-naos/", note: "burnt early in the 18th century"}
+    - {from: "1720", source: "https://ec-patr.org/oikoymeniko-patriarxeio/istoria/patriarchikos-naos/", note: "rebuilt from the foundations on the same ground"}
+  picture: "Church of St. George, Istanbul (August 2010).jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Istanbul"
+  - "https://tr.wikipedia.org/wiki/Aya_Yorgi_Patrikhane_Kilisesi"
+  - "https://ec-patr.org/oikoymeniko-patriarxeio/istoria/patriarchikos-naos/"
+  - "https://orthodoxtimes.com/solemn-celebration-of-feast-of-saint-george-at-patriarchal-church-at-the-phanar-photos/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://en.wikipedia.org/wiki/Fener"
+unmodelled:
+  - fact: "The Ecumenical Patriarch was hanged at the gate of the Patriarchate in 1821, when Greece rose"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The church of the Patriarch of Constantinople, first among equals of the Orthodox. It is small and modest outside and lavish
+  within. A traveller looks for the patriarchal throne, believed to be of the 5th century, the mosaic icons, and the relics of
+  Gregory the Theologian and John Chrysostom, given back by Pope John Paul II in 2004: Chrysostom's were taken by the Fourth Crusade,
+  Gregory's went to Rome in the 8th century by the Patriarchate's page and with the Crusade by the English article.
+  Pages disagree on the fires. The English article has the church severely damaged again in 1738 and dates what stands largely from
+  the works of 1797. The Patriarchate's own page says that the fire of 1738 struck the Patriarchate and spared the church, that Gregory V's
+  works of 1798 strengthened it and added two altars, and that Jeremias III's basilica is the one of today. The Patriarchate is followed.
+  A fire of 1941 damaged it; it was not fully restored until 1991. A bomb injured a deacon on 3 December 1997.
+  Saint George's feast is kept with a liturgy of the Patriarchate on 23 April, as in 2026.

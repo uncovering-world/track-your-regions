@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: phanar-greek-orthodox-college
+ids: {wikidata: Q3555000}
+statements:
+  name: Phanar Greek Orthodox College
+  alias: [Phanar Roman Orthodox Lyceum, Great School of the Nation, Özel Fener Rum Lisesi, Fener Rum Erkek Lisesi, Red School, Red Castle, Μεγάλη του Γένους Σχολή]
+  shape: point
+  location: {lat: 41.02921, lon: 28.94936}
+  outline: {osm: way/708006751}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: fener, source: "https://en.wikipedia.org/wiki/Phanar_Greek_Orthodox_College", note: "in the neighbourhood of Fener, near the Church of St George"}
+  founded: {from: "1454", source: "https://en.wikipedia.org/wiki/Phanar_Greek_Orthodox_College", note: "the school, by Patriarch Gennadius Scholarius; the Greek article gives 6 January 1454"}
+  construction: {from: "1881", until: "1883", source: "https://en.wikipedia.org/wiki/Phanar_Greek_Orthodox_College", note: "the building of today; the Greek article also gives a foundation stone of 30 January 1880 and an inauguration on 12 September 1882"}
+  maker: {value: Konstantinos Dimadis, role: architect, source: "https://en.wikipedia.org/wiki/Phanar_Greek_Orthodox_College"}
+  use: {value: school, from: "1882-09-12", source: "https://el.wikipedia.org/wiki/Μεγάλη_του_Γένους_Σχολή", note: "in this building; no page read says whether lessons go on in it after the ministry's order of autumn 2025 to leave it"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "a school: no visits, by the guide. In December 2024 it opened to visitors for its New Year fair, by Türkiye Gazetesi"}
+  visible: something
+  address: "Sancaktar Yokuşu"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Phanar_Greek_Orthodox_College"
+  stood: {from: "1882-09-12", source: "https://el.wikipedia.org/wiki/Μεγάλη_του_Γένους_Σχολή", note: "opened that day by the Greek and Turkish articles; the English one has it finished in 1883"}
+  picture: "Fener Rum Erkek Lisesi 2026-02-16 11.35.38 1790969052.jpg"
+kinds:
+  architecture: {}
+  historic-colleges: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Phanar_Greek_Orthodox_College"
+  - "https://tr.wikipedia.org/wiki/Fener_Rum_Erkek_Lisesi"
+  - "https://el.wikipedia.org/wiki/Μεγάλη_του_Γένους_Σχολή"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://www.hurriyetdailynews.com/fener-greek-orthodox-school-seeks-new-building-amid-quake-safety-risk-214682"
+  - "https://bianet.org/haber/571-yillik-fener-rum-okulu-egitime-devam-edebilmek-icin-bina-ariyor-312455"
+  - "https://www.turkiyegazetesi.com.tr/yasam/fatih-sultan-mehmedin-verdigi-izinle-kuruldu-ozel-fener-rum-ortaokulu-ve-lisesi-ziyarete-acildi-1080135"
+unmodelled:
+  - fact: "Dimitrie Cantemir, prince of Moldavia and historian, studied at the Phanar Greek Orthodox College, before its house of today was built"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The castle of red brick above Fener that is often taken for the Patriarchate. It is a school, of the Greeks of the city, and
+  is seen from the street. Under its dome is an observatory with a large old telescope. The bricks came from France.
+  Before this building the school moved between houses in Fener, and from 1804 to 1849, with a break, it was at Kuruçeşme on the Bosphorus,
+  by the Greek article.
+  In autumn 2025 the Ministry of Education ordered it to leave the building within 90 days because it was not safe in an earthquake.
+  Strengthening it would cost more than 10 million euros, which the school did not have. No page read tells what came of it in 2026.

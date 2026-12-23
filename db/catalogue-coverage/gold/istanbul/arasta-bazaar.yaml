@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arasta-bazaar
+ids: {wikidata: Q120829207}
+statements:
+  name: Arasta Bazaar
+  alias: [Arasta Çarşısı, Sipahi Çarşısı, Sipahi Bazaar]
+  shape: point
+  location: {lat: 41.00491, lon: 28.97786}
+  outline: {osm: way/25512785}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://www.inyourpocket.com/istanbul/arasta-bazaar_175731v", note: "a craft bazaar in Sultanahmet, by the guide"}
+  part_of: {value: blue-mosque, role: component, source: "https://www.inyourpocket.com/istanbul/arasta-bazaar_175731v", note: "built as part of the mosque's complex; its rents still go to the mosque's upkeep"}
+  construction: {from: "16XX", until: "16XX", source: "https://turkisharchaeonews.net/object/arasta-bazaar-istanbul", note: "early in the 17th century, for the income of the new mosque"}
+  use:
+    - {value: market, from: "16XX", until: "1912", source: "https://turkisharchaeonews.net/object/arasta-bazaar-istanbul", note: "the Sipahi Bazaar, where cavalrymen bought their gear"}
+    - {value: market, from: "198X", source: "https://turkisharchaeonews.net/object/arasta-bazaar-istanbul"}
+  closure: {from: "1912", until: "198X", source: "https://turkisharchaeonews.net/object/arasta-bazaar-istanbul", note: "in ruins after a fire, until it was restored"}
+  access: {value: open, source: "https://istanbul-tourist-information.com/arasta-bazaar-arasta-sipahi-carsisi/", note: "a street of shops, open on Sunday as well, 08:45 to 01:00 by the guide"}
+  visible: something
+  stood: {from: "16XX", source: "https://turkisharchaeonews.net/object/arasta-bazaar-istanbul", note: "in ruins from 1912 until the 1980s"}
+  picture: "PXL 20241209 161651842 Arasta Bazaar Istanbul Turkiye 03.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.inyourpocket.com/istanbul/arasta-bazaar_175731v"
+  - "https://turkisharchaeonews.net/object/arasta-bazaar-istanbul"
+  - "https://www.titanic.com.tr/titanic-port-bakirkoy/things-to-do/arasta-bazaar"
+  - "https://istanbul-tourist-information.com/arasta-bazaar-arasta-sipahi-carsisi/"
+notes: |
+  One gently sloping street of small vaulted shops along the back of the Blue Mosque, quieter than the Grand Bazaar: carpets, ceramics in
+  the İznik manner, textiles, lamps. Pages count about 40 shops or nearly seventy.
+  Digs of the 1930s found floors of mosaic from the Great Palace of the Byzantine emperors on the ground; the museum that shows them is entered nearby.
+  One guide has the building meant at first as stables for the rulers' horses; the others tell only of the shops.

@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sirkeci-station
+ids: {wikidata: Q800974}
+statements:
+  name: Sirkeci Station
+  alias: [Sirkeci railway station, Sirkeci Terminal, Istanbul railway station, Sirkeci Garı, İstanbul Garı, Müşir Ahmet Paşa Station]
+  shape: point
+  location: {value: {lat: 41.01522, lon: 28.97682}, source: "https://www.openstreetmap.org/relation/21063255"}
+  outline: {osm: relation/21063255}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: eminonu, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "the guide counts the station with the low ground of Eminönü; Sirkeci, the corner of it that the station names, has no file"}
+  construction:
+    - {until: "1872-07-22", source: "https://tr.wikipedia.org/wiki/Sirkeci_Garı", note: "a first small station on the ground; the English article has a temporary one of 1873"}
+    - {from: "1888-02-11", until: "1890-11-03", source: "https://en.wikipedia.org/wiki/Sirkeci_railway_station", note: "the terminal that stands, in place of the first one"}
+  maker: {value: August Jasmund, role: architect, source: "https://en.wikipedia.org/wiki/Sirkeci_railway_station", note: "of the terminal of 1890"}
+  use:
+    - {value: railway station, from: "1872-07-22", until: "2013", source: "https://tr.wikipedia.org/wiki/Sirkeci_Garı", note: "trains ended on 19 March by the English article, on 12 August by the Turkish one"}
+    - {value: museum, from: "2005-09", until: "2025", source: "https://en.wikipedia.org/wiki/Sirkeci_railway_station", note: "the Istanbul Railway Museum, in its halls; shut for the works"}
+    - {value: railway station, from: "2024-02-26", source: "https://tr.wikipedia.org/wiki/Sirkeci_Garı", note: "for the line along the coast to Kazlıçeşme"}
+  access: {value: restricted, source: "https://www.yeniankara.com.tr/guncel/marmaray-sirkeci-istasyonunda-10-gunluk-duzenleme-tarihi-gar-kapisi-kapaniyor-194523", note: "the historic station has been closed to visitors since 2025 for works, whose first stage is to end in 2027, by the paper in December 2026; trains to Kazlıçeşme still use its platforms, and the Marmaray station below is open, from 20 December 2026 for ten days only by the door on the Cağaloğlu side"}
+  visible: something
+  address: "Ankara Caddesi, Hocapaşa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sirkeci_railway_station"
+  stood: {from: "1872-07-22", source: "https://tr.wikipedia.org/wiki/Sirkeci_Garı", note: "the first small station; the terminal of today took its place on 3 November 1890"}
+  picture: "Bahnhofsfront-Istanbul-Sirkeci retouched.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sirkeci_railway_station"
+  - "https://tr.wikipedia.org/wiki/Sirkeci_Garı"
+  - "https://de.wikipedia.org/wiki/Bahnhof_Istanbul_Sirkeci"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://www.yeniankara.com.tr/guncel/marmaray-sirkeci-istasyonunda-10-gunluk-duzenleme-tarihi-gar-kapisi-kapaniyor-194523"
+  - "https://www.hurriyetdailynews.com/istanbuls-historic-sirkeci-station-under-restoration-for-cultural-revival-212522"
+  - "https://www.turkiyegazetesi.com.tr/gundem/bakan-ersoy-sirkeci-gariyla-ilgili-iddialara-son-noktayi-koydu-avm-ya-da-otel-olmayacak-1147951"
+  - "https://www.openstreetmap.org/relation/21063255"
+unmodelled:
+  - fact: "The historic halls of Sirkeci Station and the Istanbul Railway Museum in them, opened in September 2005, have been shut since 2025 for restoration, while trains go on running from the station"
+    class: part-state
+    missing: "a closure of a part: closure said of the whole station would deny its trains"
+notes: |
+  The terminal where the Orient Express ended. The first of those trains left Paris on 4 October 1883, when a temporary
+  station stood here, and the direct one was withdrawn on 19 May 1977. August Jasmund, a Prussian sent to Istanbul to
+  study Ottoman architecture, drew the building: a front of stone and brick, a carved entrance after Seljuk ones,
+  windows with horseshoe arches and stained glass, and two clock towers beside the entrance. In the 1950s and 1960s
+  writers and journalists met in its restaurant, which was cleared out in the summer of 2025.
+  No regular international train has come in since 2013: trains for Europe leave from Halkalı, in the western suburbs. The Orient
+  Express for tourists has reached it again, by the Turkish article.
+  The museum of about 300 railway things was free and open from Tuesday to Sunday in February 2025, by Wikivoyage. It is
+  to come back beside a museum of the workers who left for Europe from here in the 1960s, a library, galleries and a
+  stage. The minister promised the first stage for 2026, and later for 2027.
+  The survey's alias "Orient Express terminus" says what the station was, and "Istanbul Railway Museum" names a part of
+  it; neither is copied.

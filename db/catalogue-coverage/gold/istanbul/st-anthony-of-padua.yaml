@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-anthony-of-padua
+ids: {wikidata: Q810122}
+statements:
+  name: Church of St Anthony of Padua
+  alias: [Sent Antuan Kilisesi, Sent Antuan Bazilikası, "S. Antonio di Padova", "Sant'Antonio di Padova"]
+  shape: point
+  location: {lat: 41.03232, lon: 28.97723}
+  outline: {osm: way/112619334}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: istiklal-avenue, source: "https://en.wikipedia.org/wiki/Church_of_Saint_Anthony_of_Padua,_Istanbul", note: "on the avenue, by the article"}
+  dedicated_to: {value: Q167477, source: "https://www.sentantuan.com/kilisemiz/tarih/", note: "Saint Anthony of Padua"}
+  construction: {from: "1906", until: "1911", source: "https://www.sentantuan.com/kilisemiz/tarih/", note: "stopped in 1907 for want of money and taken up again in 1910; the English article has it finished in 1912"}
+  maker:
+    - {value: Giulio Mongeri, role: architect, source: "https://www.sentantuan.com/kilisemiz/sanat/"}
+    - {value: Eduardo de Nari, role: architect, source: "https://www.sentantuan.com/kilisemiz/sanat/", note: "named with Mongeri by the church's own page"}
+    - {value: Guglielmo Semprini, role: builder, source: "https://it.wikipedia.org/wiki/Basilica_di_Sant'Antonio_di_Padova_(Istanbul)"}
+  use: {value: church, from: "1912-02-15", source: "https://www.sentantuan.com/kilisemiz/tarih/", note: "opened for worship on that day, consecrated on 16 November 1913, a basilica since 1932"}
+  access: {value: open, source: "https://www.sentantuan.com/ayin/ayin-saatleri/", note: "daily, on most days 08:00-19:30 and on Sunday 09:00-19:30, by the church's own page. Sunday Mass in English at 10:00, in Italian and in Polish at 11:30, in Turkish at 19:00 and in winter at 18:00; on weekdays in English at 08:00 and in Turkish at 19:00"}
+  visible: something
+  address: "İstiklal Caddesi No. 171"
+  website: "https://www.sentantuan.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_Saint_Anthony_of_Padua,_Istanbul"
+  stood: {from: "1911", source: "https://www.sentantuan.com/kilisemiz/tarih/"}
+  picture: "Istanbul asv2021-11 img71 StAnthony of Padua Church.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://www.sentantuan.com/kilisemiz/tarih/"
+  - "https://www.sentantuan.com/kilisemiz/sanat/"
+  - "https://www.sentantuan.com/ayin/ayin-saatleri/"
+  - "https://www.sentantuan.com/iletisim/"
+  - "https://en.wikipedia.org/wiki/Church_of_Saint_Anthony_of_Padua,_Istanbul"
+  - "https://it.wikipedia.org/wiki/Basilica_di_Sant'Antonio_di_Padova_(Istanbul)"
+unmodelled:
+  - fact: "Angelo Roncalli, later Pope John XXIII, preached in St Anthony of Padua in Istanbul for ten years as the Vatican's envoy, between 1934 and 1944"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The largest Catholic church of Istanbul, in red brick with bands of marble, behind a yard on İstiklal Avenue. It is kept by the
+  Conventual Franciscans, whose order has been in the city since 1221.
+  Their earlier church of St Anthony in Pera, of 1724, had to be pulled down for the new tramway, by the church's own history. The
+  English and Italian articles have the new church on the ground of the old one, which they date to 1725; it was rebuilt after a fire in 1763.
+  A bronze of Pope John XXIII has stood before the front since 2006. The first Mass a pope said on Turkish soil was Paul VI's, in this church.
+  Since 2016 a dispute has run over an attempt to sell the property, by the English article.

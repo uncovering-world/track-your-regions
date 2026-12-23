@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hagia-triada-taksim
+ids: {wikidata: Q5638730}
+statements:
+  name: Hagia Triada Greek Orthodox Church (Taksim)
+  alias: [Aya Triada Rum Ortodoks Kilisesi, Aya Triada, Holy Trinity, Ιερός Ναός Αγίας Τριάδος]
+  shape: point
+  location: {lat: 41.0355, lon: 28.9842}
+  outline: {osm: way/206855035}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://www.openstreetmap.org/relation/1765892", note: "by its point, inside OpenStreetMap's outline"}
+  dedicated_to: {value: Q37090, source: "https://en.wikipedia.org/wiki/Hagia_Triada_Church,_Istanbul", note: "the Holy Trinity"}
+  construction: {from: "1876-08-13", until: "1880-09-14", source: "https://en.wikipedia.org/wiki/Hagia_Triada_Church,_Istanbul", note: "the Greek article has it begun in 1867 with a foundation stone in 1869"}
+  maker:
+    - {value: Vasilakis Ioannidis, role: builder, source: "https://visit.istanbul/hagia-triada-greek-orthodox-church", note: "an imperial master builder, who took over when the first designer, Potesaros, moved to Paris, by the Greek article"}
+    - {value: Sakellarios Megaklis, role: artist, source: "https://en.wikipedia.org/wiki/Hagia_Triada_Church,_Istanbul", note: "the paintings of the interior"}
+    - {value: Alexandros Krikelis, role: artist, source: "https://en.wikipedia.org/wiki/Hagia_Triada_Church,_Istanbul", note: "the marble works"}
+  use: {value: church, from: "1880-09-14", source: "https://en.wikipedia.org/wiki/Hagia_Triada_Church,_Istanbul"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Hagia_Triada_Church,_Istanbul", note: "in use every day; no page read gives hours. The way in is from the first side street on the left of İstiklal Avenue, by Wikivoyage"}
+  visible: something
+  address: "Meşelik Sokak"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hagia_Triada_Church,_Istanbul"
+  stood: {from: "1880", source: "https://en.wikipedia.org/wiki/Hagia_Triada_Church,_Istanbul"}
+  picture: "Agia Triada Greek Orthodox Churchi İstanbul-3.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Hagia_Triada_Church,_Istanbul"
+  - "https://tr.wikipedia.org/wiki/Aya_Triada_Rum_Ortodoks_Kilisesi_(Beyoğlu)"
+  - "https://el.wikipedia.org/wiki/Ναός_της_Αγίας_Τριάδος_Σταυροδρομίου"
+  - "https://visit.istanbul/hagia-triada-greek-orthodox-church"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://www.openstreetmap.org/relation/1765892"
+unmodelled:
+  - fact: "The architect of Hagia Triada in Istanbul is Potesaros by the Greek and Turkish articles and visit.istanbul, and P. Kampanaki by the English article"
+    class: attributed-maker
+    missing: "two rival makers, apart from one known for certain"
+notes: |
+  The big domed church with two bell towers beside Taksim Square, called the largest Greek Orthodox church of Istanbul by the English
+  article and one of the largest by the Turkish. By the same English article it was the first church with a dome allowed in the city since 1453.
+  It was built on the ground of a Greek cemetery and of a wooden church, dedicated to Saint George, which were cleared for it.
+  A mob wrecked it in the riot of 6-7 September 1955 and tried to burn it down. It was repaired over two years with the gift
+  of the industrialist Panagiotis Angelopoulos and inaugurated anew on 23 March 2003; no page read says that it was shut meanwhile.

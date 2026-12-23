@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hamam
+ids: {wikidata: Q28077}
+statements:
+  name: A Turkish bath (hamam)
+  alias: [Hamam, Hammam, Turkish bath, Türk hamamı]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Hammam", note: "many historic baths work on, for locals or for tourists"}
+    - {value: Morocco, source: "https://en.wikipedia.org/wiki/Hammam", note: "many serve locals in historic cities such as Fez and Marrakesh"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Hammam", note: "in Damascus, mostly in the old city"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Hammam", note: "in historic districts of cities like Isfahan"}
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Hammam", note: "eight in Cairo by the start of the 21st century"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Hammam", note: "Delhi, Hyderabad and Bhopal have working ones"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Hammam", note: "the oldest one open in Baku is of the 18th century"}
+    - {value: Cyprus, source: "https://en.wikipedia.org/wiki/Hammam", note: "two baths in Nicosia"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Hammam", note: "two still work, one of them in Rhodes"}
+    - {value: Hungary, source: "https://en.wikipedia.org/wiki/Hammam", note: "in Budapest and Eger"}
+  held_at:
+    - {value: cemberlitas-hamami, source: "https://istanbulclues.com/best-turkish-bath-in-istanbul/", note: "one of the guide's ten"}
+    - {value: cagaloglu-hamami, source: "https://istanbul-tourist-information.com/turkish-bath-hammam/"}
+    - {value: hurrem-sultan-hamami, source: "https://istanbul-tourist-information.com/turkish-bath-hammam/"}
+    - {value: suleymaniye-hamami, source: "https://istanbulclues.com/best-turkish-bath-in-istanbul/", note: "couples and families only"}
+    - {value: galatasaray-hamami, source: "https://istanbulclues.com/best-turkish-bath-in-istanbul/", note: "one of the guide's ten"}
+  access: {value: open, source: "https://istanbul-tourist-information.com/turkish-bath-hammam/", note: "in Istanbul from about 35 to 110 euros a person for 60 to 120 minutes, by the guide of 2026; men and women have separate rooms or, in smaller baths, separate hours, by https://turkeytravelplanner.com/special/hamam/index.html"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hammam"
+  picture: {value: "Alaaddin Hamamı, Avanos - hot room with göbek taşı.jpg", note: "taken in Avanos, in Cappadocia, not in Istanbul: the hot room with its belly stone"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hammam"
+  - "https://tr.wikipedia.org/wiki/Türk_hamamı"
+  - "https://de.wikipedia.org/wiki/Hamam"
+  - "https://turkeytravelplanner.com/special/hamam/index.html"
+  - "https://istanbul-tourist-information.com/turkish-bath-hammam/"
+  - "https://istanbulclues.com/best-turkish-bath-in-istanbul/"
+unmodelled:
+  - fact: "The steam bath is kept across the Islamic world and the lands the Ottomans held, and a traveller in Istanbul expects to take one there"
+    class: belongs-elsewhere
+    missing: "a custom of many countries that a city's travellers expect: its countries are placed, and nothing says that Istanbul's visitor looks for it"
+  - fact: "Beside the five baths with files, Istanbul has Ağa Hamamı in Cihangir, Kılıç Ali Paşa Hamamı in Tophane, Aziziye Hamamı in Kadıköy and plain neighbourhood baths beside them"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of houses, most of which have no file that held_at could name"
+notes: |
+  The steam bath that the Islamic world took over from the Roman one. The bather leaves shoes and clothes in a cool room,
+  ties on a loincloth, the peştamal, and goes on to the hot room to sweat and to rinse with water. An attendant of the
+  same sex, the tellak, scrubs with a rough mitten, the kese, and washes and kneads the bather on the belly stone, the
+  göbek taşı. Tea in the cool room ends the visit, and the tellak expects a tip (Turkey Travel Planner).
+  Until the middle of the 20th century these were the only baths in Turkey, by the same guide, and women gathered in them
+  as company; now many Turks never go, and some keep the visit before their wedding. Every Turkish town still has at
+  least one, plain and cheap, while Istanbul's historic ones live on visitors.
+  Ağa Hamamı, dated to 1454 by the guides, takes couples together, and so does the Süleymaniye bath; as a rule the
+  sexes are kept apart. By the Turkish article Sinan built about 45 baths in Istanbul.
+  The countries are those where the English article says baths still work; it names more where they only stand. The
+  bathhouses are written as places of their own. A class object: a tick on it is "I went to one".

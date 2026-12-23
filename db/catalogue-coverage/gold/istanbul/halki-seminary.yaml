@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: halki-seminary
+ids: {wikidata: Q692970}
+statements:
+  name: Halki Seminary (Heybeliada)
+  alias: [Theological School of Halki, Heybeliada Ruhban Okulu, Monastery of the Holy Trinity, Aya Triada Manastırı, Θεολογική Σχολή Χάλκης]
+  shape: area
+  location: {lat: 40.88222, lon: 29.095}
+  outline: {osm: way/235498055}
+  placed_in: Turkey > Istanbul > Adalar
+  within: {value: heybeliada, source: "https://en.wikipedia.org/wiki/Halki_seminary", note: "on the Hill of Hope of the island"}
+  dedicated_to: {value: Q37090, source: "https://ec-patr.org/oikoymeniko-patriarxeio/idrymata-organismoi/iera-sxoli-chalkis", note: "the Holy Trinity, the dedication of the monastery the school is housed in"}
+  founded: {from: "1844-10-01", source: "https://ec-patr.org/oikoymeniko-patriarxeio/idrymata-organismoi/iera-sxoli-chalkis", note: "the school; the monastery is Byzantine and its date is not known, and the English article has it founded by Patriarch Photius I"}
+  construction:
+    - {until: "1844-10-01", source: "https://ec-patr.org/oikoymeniko-patriarxeio/idrymata-organismoi/iera-sxoli-chalkis", note: "the wooden school of Patriarch Germanos IV"}
+    - {from: "1852", until: "1853", source: "https://ec-patr.org/oikoymeniko-patriarxeio/idrymata-organismoi/iera-sxoli-chalkis", note: "a library of two storeys, used until 1894"}
+    - {until: "1896-10-06", source: "https://ec-patr.org/oikoymeniko-patriarxeio/idrymata-organismoi/iera-sxoli-chalkis", note: "rebuilt after the earthquake of 28 June 1894, which left only the church; the date is that of the inauguration"}
+  maker: {value: Periklis Fotiadis, role: architect, source: "https://ec-patr.org/oikoymeniko-patriarxeio/idrymata-organismoi/iera-sxoli-chalkis"}
+  use:
+    - {value: monastery, source: "https://ec-patr.org/09/06/23/05/o-oikoymenikos-patriarchis-proesti-ti-4/", note: "of the Holy Trinity, which houses the school and keeps its feast on the Monday of the Holy Spirit, after Pentecost"}
+    - {value: school, from: "1844-10-01", until: "1971", source: "https://ec-patr.org/oikoymeniko-patriarxeio/idrymata-organismoi/iera-sxoli-chalkis", note: "of theology, for the Ecumenical Patriarchate; closed when Turkey barred private higher education; the high school went on a little longer, by the Turkish article"}
+    - {value: naval school, from: "1918", until: "1918", source: "https://tr.wikipedia.org/wiki/Heybeliada_Ruhban_Okulu", note: "the navy ministry had seized the building"}
+    - {value: barracks, from: "1918-12-05", until: "", source: "https://tr.wikipedia.org/wiki/Heybeliada_Ruhban_Okulu", note: "of 750 German soldiers"}
+    - {value: refugee shelter, until: "", source: "https://tr.wikipedia.org/wiki/Heybeliada_Ruhban_Okulu", note: "for 250 to 500 Russians, under the occupation"}
+  access: {value: restricted, source: "https://www.sozcu.com.tr/ruhban-okulu-tam-gaz-p351584", note: "a building site under guard, with scaffolding on the front and the street taped off, when Sözcü saw it in August 2026; the works begun in 2023 were to end in September 2026. The Patriarchate's page tells of pilgrims and symposia before. No page read says whether a visitor is let in since"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Halki_seminary"
+  stood:
+    - {from: "1844", until: "1894-06-28", reason: destroyed, source: "https://ec-patr.org/oikoymeniko-patriarxeio/idrymata-organismoi/iera-sxoli-chalkis", note: "all but the church fell in the earthquake; the church is older"}
+    - {from: "1896-10-06", source: "https://ec-patr.org/oikoymeniko-patriarxeio/idrymata-organismoi/iera-sxoli-chalkis"}
+  picture: "Halki seminary (cropped).jpg"
+kinds:
+  places-of-worship: {type: monastery}
+  historic-colleges: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Halki_seminary"
+  - "https://tr.wikipedia.org/wiki/Heybeliada_Ruhban_Okulu"
+  - "https://de.wikipedia.org/wiki/Seminar_von_Chalki"
+  - "https://el.wikipedia.org/wiki/Ιερά_Θεολογική_Σχολή_της_Χάλκης"
+  - "https://ec-patr.org/oikoymeniko-patriarxeio/idrymata-organismoi/iera-sxoli-chalkis"
+  - "https://ec-patr.org/10/07/13/20/epitheorisi-ton-ergon-stin-iera-theolog/"
+  - "https://ec-patr.org/09/06/23/05/o-oikoymenikos-patriarchis-proesti-ti-4/"
+  - "https://greekcitytimes.com/2026/05/11/halki-seminary-renovation-reopening-pending/"
+  - "https://www.sozcu.com.tr/ruhban-okulu-tam-gaz-p351584"
+  - "https://www.turkishminute.com/2026/06/19/turkey-weighs-reopening-halki-seminary-as-university-report/"
+unmodelled:
+  - fact: "Bartholomew I, the Ecumenical Patriarch, studied at the Halki Seminary"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The school that trained the clergy of the Ecumenical Patriarchate, Patriarch Bartholomew among them, on the Hill of Hope of the island
+  the Greeks call Halki. It has had no students since 1971, and whether it may teach again is argued over between states.
+  Three things are to be kept apart. The school has been closed since 1971. The monastery's church is in use: the Patriarch held its
+  feast there in June 2025. The buildings have been under repair since 2023, paid by Athanasios and Marina Martinos.
+  In May 2026 the Patriarchate's spokesman said that the ceremony of September would open the building and not the school, which had no
+  licence. In June 2026 the government was said to weigh a university in its place. The library holds over 120,000 books.
