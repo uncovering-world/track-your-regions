@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Zamalek"
   picture: "Zamalek Island-Cairo.jpg"
+  outline: {value: {dataset: "https://www.geoboundaries.org/api/current/gbOpen/EGY/ADM2/", feature: "Zamalik (37247803B72756565577460)", licence: "CC BY 3.0 IGO"}, note: "the ward, which is the whole island; its western shore is drawn up to 100 m short"}
 kinds:
   neighbourhoods: {}
 sources:

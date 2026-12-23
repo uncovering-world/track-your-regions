@@ -56,3 +56,5 @@ notes: |
   data of December 2026. A place with neither is one OpenStreetMap draws only as a point, or does not draw, as most
   mountains, small museums and treks are, or draws otherwise than the place its pages describe, as its own notes say.
   Manu National Park reaches beyond the extract that was read, so it has no outline here.
+  On 23 December 2026 the places without an outline were looked for in other open data. None was found that fits;
+  the server of the parks service, which draws Manu, did not answer.

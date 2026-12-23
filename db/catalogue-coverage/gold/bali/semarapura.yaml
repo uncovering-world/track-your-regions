@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Semarapura
   picture: "Semarapura01s.jpg"
+  outline: {value: {dataset: "https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_DESAKEL_AR/MapServer/0", feature: "Semarapura Kaja, Kangin, Kauh, Tengah, Klod and Klod Kangin", licence: "not stated"}, note: "the six urban wards together"}
 kinds:
   towns-and-villages: {}
 sources:
