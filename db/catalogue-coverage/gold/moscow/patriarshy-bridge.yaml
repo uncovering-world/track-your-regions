@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: patriarshy-bridge
+ids: {wikidata: Q4347018}
+statements:
+  name: Patriarshy Bridge
+  alias: [Patriarch's Bridge, Patriarchal Bridge, Патриарший мост]
+  shape: point
+  location: {lat: 55.74333, lon: 37.60889}
+  placed_in: Russia > Moscow
+  stood: {from: "2004-09", source: "https://ru.wikipedia.org/wiki/Патриарший_мост", note: "the span over the Moskva; the part over the canal opened on 1 September 2007"}
+  construction:
+    - {from: "2002", until: "2004-09", source: "https://ru.wikipedia.org/wiki/Патриарший_мост"}
+    - {from: "2006", until: "2007-09-01", source: "https://ru.wikipedia.org/wiki/Патриарший_мост", note: "led on over the island and the canal"}
+  maker:
+    - {value: Mikhail M. Posokhin, role: architect, source: "https://ru.wikipedia.org/wiki/Патриарший_мост"}
+    - {value: Zurab Tsereteli, role: artist, source: "https://ru.wikipedia.org/wiki/Патриарший_мост"}
+    - {value: A. M. Kolchin, role: designer, source: "https://ru.wikipedia.org/wiki/Патриарший_мост", note: "engineer"}
+    - {value: O. I. Chemerinsky, role: designer, source: "https://ru.wikipedia.org/wiki/Патриарший_мост", note: "engineer"}
+  use: {value: footbridge, from: "2004-09", source: "https://en.wikipedia.org/wiki/Patriarshy_Bridge"}
+  access: {value: open, source: "https://www.m24.ru/news/14062026/910365", note: "a bridge for people on foot, open day and night by the city guide of 6 October 2026. From Christ the Saviour over the river to the island one can walk: the guide's walk of 31 October 2026 goes that way. At the far end, over the canal, one came down to the Yakimanskaya Embankment by temporary ways on 14 June 2026, and a round stair with a lift is to be ready there in 2027. On 4 April 2025 fences had said that the way across was shut (msk1.ru). No page read is of December 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Patriarshy_Bridge"
+  picture: "Wiki patriarshy 1.jpg"
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Patriarshy_Bridge"
+  - "https://ru.wikipedia.org/wiki/Патриарший_мост"
+  - "https://www.m24.ru/news/14062026/910365"
+  - "https://travel2moscow.com/walking/zamoskvorechye-peshkom-marshrut/"
+  - "https://travel2moscow.com/attractions/smotrovye-ploshchadki-moskvy-2026/"
+  - "https://msk1.ru/text/gorod/2025/04/04/75305939/"
+  - "https://msk1.ru/text/gorod/2026/06/18/76486370/"
+unmodelled: []
+notes: |
+  A steel footbridge from the Cathedral of Christ the Saviour over the river to the island and on over the canal to Yakimanka, with a view of
+  the Kremlin, the House on the Embankment and Tsereteli's Peter the Great.
+  The first part is 203 m long and 10 m wide, with one span of 105 m. The halves were put together along the banks and swung out to
+  meet each other. The lace of trusses is only for show, by the English article: the bridge is a plain steel box.
+  It got its name on 14 June 2005, and plaques of 2009 give it to the memory of Patriarch Alexy II.
+  President Medvedev recorded his New Year speeches on it from 2008 to 2011. Tour boats stop at piers beside it.

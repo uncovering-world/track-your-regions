@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tsoi-wall
+ids: {wikidata: Q4441628}
+statements:
+  name: Tsoi Wall
+  alias: [Tsoi's Wall, "Стена Цоя"]
+  shape: point
+  location: {lat: 55.7491, lon: 37.5909}
+  placed_in: Russia > Moscow
+  within: {value: arbat-street, source: "https://ru.wikipedia.org/wiki/Стена_Цоя", note: "the wall of No. 37, on the side of Krivoarbatsky Lane"}
+  stood: {from: "1990-08-15", source: "https://en.wikipedia.org/wiki/Tsoi_Wall", note: "the first words were written on the day of his death; the house itself, once the main house of Count Bobrinsky's estate, is of the end of the 18th century, by the Russian article of the street"}
+  construction:
+    - {from: "1990-08-15", source: "https://ru.wikipedia.org/wiki/Стена_Цоя", until: "", note: "first written on, and covered with writing since"}
+    - {from: "2006", until: "2006", source: "https://ru.wikipedia.org/wiki/Стена_Цоя", note: "painted over by strangers, the group Art Destroy Project by the English article, and written on anew by the fans"}
+  commemorates: {value: Q487125, source: "https://en.wikipedia.org/wiki/Tsoi_Wall", note: "the musician, who died on 15 August 1990, and his band Kino"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Tsoi_Wall", note: "in a lane off the Arbat; no page read tells of a gate or hours"}
+  visible: something
+  address: "ulitsa Arbat 37, from Krivoarbatsky pereulok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tsoi_Wall"
+  picture: "Tsoi Wall 2022.jpg"
+kinds:
+  public-art: {type: street-art}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Tsoi_Wall"
+  - "https://ru.wikipedia.org/wiki/Стена_Цоя"
+  - "https://www.bfm.ru/news/571455"
+  - "https://en.wikipedia.org/wiki/Arbat_Street"
+  - "https://ru.wikipedia.org/wiki/Арбат"
+unmodelled: []
+notes: |
+  A wall the fans of Viktor Tsoi and his band Kino have covered with lines of the songs, words of love and "Tsoi is alive". It began
+  with "Viktor Tsoi has died today", to which another hand answered. Teenagers kept watch by it from August 1990 till the frosts, and it was
+  a kind of post office for hippies, who left notes there for friends.
+  By custom a fan leaves a broken lit cigarette in an ashtray by the wall.
+  In 2009 the authorities wished to paint the writing over, by the Russian article, or to renovate the wall, by the English one; after
+  protests they dropped it. In the night to 20 June 2016 somebody wrote "Tsoi is dead" along the whole of it, which was painted over that morning.
+  It was spoilt twice in April 2025. On the 10th a large word Technik, for a rapper who had died, was laid over it; artists covered that from the 13th and restored
+  one of the portraits. On the 23rd it was spoilt again, and one man was detained. What is on it changes: the picture is of 2022.
+  Other cities have walls of Tsoi too, Minsk and Dnipro among them.

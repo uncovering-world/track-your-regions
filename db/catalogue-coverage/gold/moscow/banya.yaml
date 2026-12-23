@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: banya
+ids: {wikidata: Q1759615}
+statements:
+  name: Banya
+  alias: [Russian bathhouse, Russian steam bath, Баня, Русская баня]
+  shape: none
+  is_class: true
+  placed_in: {value: Russia, source: "https://en.wikipedia.org/wiki/Banya_(sauna)", note: "a custom of the whole country"}
+  held_at:
+    - {value: sanduny, source: "https://en.wikipedia.org/wiki/Banya_(sauna)", note: "the most renowned of the public ones, in the article's words"}
+  access: {value: open, source: "https://travel2moscow.com/building/sandunovskie-bani-razryady-ceny/", note: "public baths let in anybody with a ticket, men and women apart; at Sanduny from 3,500 RUB for two hours in October 2026. A room to oneself is hired by the hour"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Banya_(sauna)"
+  picture: "Typical Russian Banya.jpg"
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Banya_(sauna)"
+  - "https://ru.wikipedia.org/wiki/Баня"
+  - "https://travel2moscow.com/building/sandunovskie-bani-razryady-ceny/"
+unmodelled:
+  - fact: "Sanduny is one of Moscow's public baths, and the only one of them with a file"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+  - fact: "the banya is a custom of all Russia that travellers expect to find in Moscow"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in Russia it is not listed in Moscow, and placing it in Moscow too would claim it as Moscow's"
+  - fact: "the bathhouse of the Rus is told of in the Primary Chronicle of the 12th century, which has Princess Olga burn her enemies in one in 945"
+    class: first-date
+    missing: "the date a class of objects first appeared in a place; a class object has no period of its own"
+notes: |
+  The Russian steam bath: a hot room where water is thrown on stones, often above 93 degrees Celsius.
+  Bathers wear felt hats against the heat and beat themselves, or have themselves beaten, with a venik, a bunch of leafy birch or oak twigs
+  dipped in hot water. Then they cool off in cold water or snow, drink tea or beer, and go in again.
+  In a white banya the smoke leaves by a pipe; in a black one it goes out through a hole in the ceiling and darkens the wood.
+  Going to the banya before New Year is part of the plot of the film The Irony of Fate, of 1976, still watched on New Year's Eve.
+  In the old tales a spirit, the Bannik, lives behind the stove.

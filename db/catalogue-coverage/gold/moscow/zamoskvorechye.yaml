@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zamoskvorechye
+ids: {wikidata: Q4185912}
+statements:
+  name: Zamoskvorechye
+  alias: [Замоскворечье, Zarechye, Заречье]
+  shape: area
+  location: {lat: 55.73861, lon: 37.62833}
+  placed_in: Russia > Moscow
+  founded: {from: "120X", source: "https://ru.wikipedia.org/wiki/Замоскворечье_(исторический_район)", note: "the quarter began to take shape at the start of the 1200s, along the road to the Golden Horde; it is first named in a document of 1365"}
+  use: {value: "old quarter of houses, churches and museums", source: "https://travel2moscow.com/walking/zamoskvorechye-peshkom-marshrut/"}
+  access: {value: open, source: "https://travel2moscow.com/walking/zamoskvorechye-peshkom-marshrut/", note: "streets; the guide's walk is of 3 km, two or three hours with a look into the churches, which are free"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Замоскворечье_(исторический_район)"
+  picture: "Moscow, Bolshaya Ordynka 12-10-8-6.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Замоскворечье_(исторический_район)"
+  - "https://en.wikipedia.org/wiki/Zamoskvorechye_District"
+  - "https://ru.wikipedia.org/wiki/Замоскворечье_(административный_район)"
+  - "https://travel2moscow.com/walking/zamoskvorechye-peshkom-marshrut/"
+unmodelled:
+  - fact: "Leo Tolstoy rented a flat on Pyatnitskaya Street in Zamoskvorechye in the mid-1850s"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+  - fact: "Anna Akhmatova stayed with the Ardov family on Bolshaya Ordynka in Zamoskvorechye on her visits to Moscow"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+  - fact: "The playwright Alexander Ostrovsky was born in a house on Malaya Ordynka in Zamoskvorechye, whose merchants are the people of his plays"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  The low quarter over the river from the Kremlin, whose name says beyond the Moskva. Gardeners of the tsar, his weavers of Kadashi,
+  Tatars and, from 1550, the musketeers lived here in settlements of their own; then it was the merchants' side.
+  Towers and wide avenues hardly touched it, by the city guide: between Pyatnitskaya, Ordynka and Polyanka stand churches of the 17th to 19th centuries,
+  merchants' houses and tenements. The largest church is St Clement's, finished by 1769, by the city guide, or in 1762, by the Russian article; others are the
+  Resurrection in Kadashi of 1687-1695 and the Convent of Martha and Mary, founded in 1909, with paintings by Mikhail Nesterov.
+  The Tretyakov Gallery is in the quarter, though in another municipal district, Yakimanka. The district called Zamoskvorechye
+  is the eastern part.
+  Here Minin and Pozharsky beat the Polish army on 24 August 1612, and in the fighting nearly the whole quarter was laid waste.
+  In 1922 the Bolsheviks looted and closed 22 churches here and in Yakimanka.
+  The river flooded it nearly every year; a canal was dug in 1783-1786, after one more flood, to ease that.

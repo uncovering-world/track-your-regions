@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lubyanka-building
+ids: {wikidata: Q646334}
+statements:
+  name: Lubyanka Building
+  alias: [Lubyanka, KGB headquarters, Лубянка, "Здание органов госбезопасности на Лубянке"]
+  shape: area
+  location: {lat: 55.76022, lon: 37.62859}
+  placed_in: Russia > Moscow
+  stood: {from: "1898", source: "https://en.wikipedia.org/wiki/Lubyanka_Building", note: "the Russian article has the works ended in 1902, or by other pages in 1898"}
+  construction:
+    - {from: "1897", until: "1898", source: "https://en.wikipedia.org/wiki/Lubyanka_Building", note: "the insurance company's house, now the left half; until 1902 by the main text of the Russian article"}
+    - {until: "1902", source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "a second block to the right, across Malaya Lubyanka Street"}
+    - {from: "1932", until: "1933", source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "the block on Furkasovsky Lane, behind; the prison in the court was raised by four storeys about then"}
+    - {from: "1944", until: "1948", source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "the right half and the middle, with the street between the two houses built over; the English article gives 1940-1947"}
+    - {from: "1983", until: "1985", source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "the old left half was rebuilt to match, which made the front even"}
+  maker:
+    - {value: Nikolai Proskurnin, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "the house of the 1890s, with the two below"}
+    - {value: Alexander Ivanov, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "he also drew the block of 1902"}
+    - {value: Viktor Velichkin, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке"}
+    - {value: Arkady Langman, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "the block of 1932-1933, with Bezrukov, and the four storeys on the prison"}
+    - {value: Ivan Bezrukov, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке"}
+    - {value: Alexei Shchusev, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "the rebuilding of 1944-1948 and the plan of the whole front"}
+    - {value: Gleb Makarevich, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "the left half in 1983-1985"}
+  use:
+    - {value: "house of flats and shops to let", from: "1898", until: "1919", source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "of the insurance company Rossiya, whose property the state took in 1918; the last tenants were put out in 1919"}
+    - {value: "headquarters of the state security", from: "1919", source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "the Cheka, the OGPU, the NKVD and the KGB in turn, and the FSB since 1996; the English article has the Cheka move in in 1918"}
+    - {value: prison, from: "1920", until: "1961", source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "the inner prison, in a house in the court; some hold that it was shut four years sooner"}
+  access: {value: none, source: "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке", note: "the seat of a secret service. Six cells of the prison are kept as a museum, for those cleared to see secret papers. The outside is seen from the square"}
+  visible: something
+  address: "Bolshaya Lubyanka 2"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lubyanka_Building"
+  picture: "Lubyanka CDM view from Panoramic view point 05-2015 img03.jpg"
+  outline: {osm: relation/10595747}
+kinds:
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lubyanka_Building"
+  - "https://ru.wikipedia.org/wiki/Здание_органов_госбезопасности_на_Лубянке"
+unmodelled:
+  - fact: "Raoul Wallenberg was held in the Lubyanka prison in Moscow, where he reportedly died in 1947"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+  - fact: "Osip Mandelstam, Nikolai Bukharin, Vsevolod Meyerhold, Patriarch Tikhon and Alexander Solzhenitsyn were held in the inner prison of the Lubyanka in Moscow"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  The yellow block over Lubyanka Square from which the Soviet secret police was run, now a building of its successor, the FSB. The Russian
+  article calls it the main building of the organs of state security since 1919.
+  By the same article the prison held "the most important counter-revolutionaries and spies" while their cases were looked into, in words that it quotes: 118
+  cells, 94 of them for one person, and up to 350 people in 1936. Most were moved after questioning to the Butyrka or the Lefortovo prison. In 1937 alone
+  2,857 were brought in and 24 let go. Historians and former prisoners, it says, tell of interrogations that went on for days without a break. Talk of cellars
+  ten storeys deep and of a crematorium was not confirmed, it says, but some prisoners affirmed that people were put to death in the cellars. The English
+  article speaks of those "executed at Lubyanka (more than a thousand people from 1944 to 1969)".
+  The English article says that Raoul Wallenberg was held here and reportedly died here in 1947. Its joke has it the tallest building in Moscow,
+  as Siberia could be seen from its basement.
+  The statue of Felix Dzerzhinsky, the first head of the Cheka, by Yevgeny Vuchetich, stood on the square from 1958 to August 1991; it is now in the Muzeon park.
+  The leaders of the KGB moved to a new house across Bolshaya Lubyanka, built in 1979-1982. The Solovetsky Stone, to the
+  victims of political repression, is across the square.
+  People who picket at the walls have been detained, by the Russian article: about 50 on 14 March 2020, at pickets against the change of the constitution, six on
+  21 August 2021, over news media declared foreign agents, and the journalists Grigory Potemkin and Yulia Petrova, who
+  was filming him, on 6 May 2025.

@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: patriarch-ponds
+ids: {wikidata: Q962445}
+statements:
+  name: Patriarch's Ponds
+  alias: [Patriarch Ponds, Patriarshiye Prudy, Патриаршие пруды, Pioneer Ponds, Пионерские пруды]
+  shape: area
+  location: {lat: 55.76389, lon: 37.59194}
+  placed_in: Russia > Moscow
+  founded: {from: "1683", source: "https://ru.wikipedia.org/wiki/Патриаршие_пруды", note: "Patriarch Joachim had three fish ponds dug in the Goat Marsh; the patriarch's settlement on the ground is older, of the early 17th century"}
+  construction:
+    - {from: "1683", source: "https://ru.wikipedia.org/wiki/Патриаршие_пруды", note: "three ponds dug"}
+    - {from: "1830", until: "1831", source: "https://en.wikipedia.org/wiki/Patriarch_Ponds", note: "the one pond that was kept got its present shape; the other two had been filled in after the fire of 1812, by the Russian article"}
+    - {until: "1986", source: "https://ru.wikipedia.org/wiki/Патриаршие_пруды", note: "the pavilion by the water, in stone, on the place of a wooden one of 1938; it keeps mouldings of the old one. The English article has the wooden boathouse built in 1946"}
+  maker:
+    - {value: Boris Paluy, role: architect, source: "https://ru.wikipedia.org/wiki/Патриаршие_пруды", note: "the pavilion of 1986, with the three below"}
+    - {value: Dmitry Lukaev, role: architect, source: "https://ru.wikipedia.org/wiki/Патриаршие_пруды"}
+    - {value: Lyudmila Motina, role: architect, source: "https://ru.wikipedia.org/wiki/Патриаршие_пруды"}
+    - {value: Mikhail Khazanov, role: architect, source: "https://ru.wikipedia.org/wiki/Патриаршие_пруды"}
+  use: {value: "quarter of flats, cafes and bars round a pond with a garden", source: "https://en.wikipedia.org/wiki/Patriarch_Ponds"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/patriarshie-prudy/", note: "free, open day and night (checked by the page on 25 August 2026); from the metro one walks 12 to 15 minutes, by the city guide"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Patriarch_Ponds"
+  picture: "Patriarch Ponds.jpg"
+  outline: {osm: relation/6897180}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Patriarch_Ponds"
+  - "https://ru.wikipedia.org/wiki/Патриаршие_пруды"
+  - "https://travel2moscow.com/walking/patriarshie-prudy-moskva-2026/"
+  - "https://travelbelka.ru/ekskursii/mesta/patriarshie-prudy/"
+unmodelled:
+  - fact: "Mikhail Bulgakov and his wife Yelena Shilovskaya lived in the area of Patriarch's Ponds in Moscow in the 1930s"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+  - fact: "The poet Marina Tsvetaeva was born in Tryokhprudny Lane, by Patriarch's Ponds"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  One pond of 9,900 square metres in a garden of 2.2 hectares, and the costly streets about it. There were three once, as the name says.
+  Mikhail Bulgakov's novel The Master and Margarita begins here, and here its Berlioz falls under a tram.
+  No line ever ran round the pond by the English article, only a service track in the 1930s. A sign in the garden forbids talking to strangers.
+  A plan of 1999 for a large monument to Bulgakov was given up after the neighbours protested, and he has none by the water. His flat is a museum, ten minutes
+  away on foot.
+  Houses to look at near by: the mansion of Gavriil Tarasov on Spiridonovka, by Ivan Zholtovsky, of 1912; the House with Lions in Yermolayevsky Lane, by Mikhail
+  Dzisko and Nikolai Gaigarov of his workshop, of 1945, for the high command; and the Patriarch, by Sergei Tkachenko, of 2002, with a model of Tatlin's Tower on top.
+  A monument of 1974 to the fable writer Ivan Krylov stands there with twelve of his creatures; the guide dates it to 1976.
+  The Russian article has a skating rink on the pond every year; by the guide of October 2026 it was not laid in each of the last winters and hangs on the frost.
+  From 1932 to 1992 these were the Pioneer Ponds.

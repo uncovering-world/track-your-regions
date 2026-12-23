@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chistye-prudy
+ids: {wikidata: Q2458029}
+statements:
+  name: Chistye Prudy
+  alias: [Clean Ponds, Chistye Ponds, Чистые пруды, Чистый пруд]
+  shape: area
+  location: {value: {lat: 55.76097, lon: 37.64521}, source: "https://www.openstreetmap.org/relation/9051984", note: "inside OpenStreetMap's outline of the pond; the articles' point, 55.76083, 37.64472, is on its bank"}
+  placed_in: Russia > Moscow
+  within: {value: boulevard-ring, source: "https://ru.wikipedia.org/wiki/Чистопрудный_бульвар", note: "on Chistoprudny Boulevard, the second longest of the ring"}
+  founded: {from: "182X", source: "https://ru.wikipedia.org/wiki/Чистые_пруды", note: "the pond was made on the ditch of the White City; the English article has ponds here in the 17th century, dammed on the river Rachka"}
+  construction:
+    - {from: "182X", source: "https://ru.wikipedia.org/wiki/Чистые_пруды", note: "the pond dug on the ditch of the White City"}
+    - {from: "1960", until: "1966", source: "https://ru.wikipedia.org/wiki/Чистые_пруды", note: "the banks were set in stone, and six years later in concrete"}
+  use: {value: "boulevard with a pond, for walking", source: "https://ru.wikipedia.org/wiki/Чистые_пруды"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/chistye-prudy/", note: "free, in every season; in winter the pond is frozen and the summer stages are shut (page of 2026)"}
+  visible: something
+  address: "Chistoprudny bulvar"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Clean_Ponds"
+  picture: "Clean Ponds, an Evening, October 2023.jpg"
+  outline: {osm: relation/9051984}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Clean_Ponds"
+  - "https://ru.wikipedia.org/wiki/Чистые_пруды"
+  - "https://ru.wikipedia.org/wiki/Чистопрудный_бульвар"
+  - "https://travelbelka.ru/ekskursii/mesta/chistye-prudy/"
+  - "https://travel2moscow.com/walking/chistye-prudy-progulka-marshrut/"
+  - "https://www.openstreetmap.org/relation/9051984"
+unmodelled: []
+notes: |
+  One pond of 1.2 hectares, in spite of the name, on a boulevard with cafes, and the Sovremennik theatre, which has been in the former cinema
+  Coliseum since the 1970s.
+  The name is older than the pond. Another one, up the hill inside the wall, was called the Foul Pond until Alexander Menshikov had it cleaned
+  in 1703. It was gone by the time of Catherine the Great, whose plan showed three new ponds, and only one was dug.
+  A statue of Alexander Griboyedov of 1959 stands at the metro. Since the 1990s the boulevard has been a meeting place of rockers and punks, and of
+  political rallies.
+  There were boats in summer until 1958 and again from 1999. In winter people skate on the ice by themselves, by the Russian article. Ducks live on the pond.
+  From 1912 the panorama of Borodino was shown in a wooden pavilion here; the picture was taken away in 1915, and the pavilion stood until 1918.
+  The metro station was called Kirovskaya until 1990.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: circus
+statements:
+  name: A show at the Moscow circus
+  alias: [Moscow Circus, Moscow State Circus, Nikulin Circus, Bolshoi Circus, Цирк, Цирк Никулина на Цветном бульваре, Большой Московский цирк]
+  shape: none
+  is_class: true
+  placed_in: {value: Russia > Moscow, source: "https://en.wikipedia.org/wiki/Moscow_Circus_on_Tsvetnoy_Boulevard"}
+  access: {value: open, source: "https://travel2moscow.com/theaters/cirk-nikulina-na-cvetnom-bulvare-2026-2027/", note: "by ticket. For the winter of 2026-2027 at the Nikulin Circus New Year's Labyrinth from 11 December to 24 January, 1,500-8,000 RUB, up to 10,000 RUB on 2-6 January, and the ticket has to be printed; at the Bolshoi Circus Lepota from 12 December to 23 February, 1,500-10,000 RUB. Tigers, elephants and bears are in the shows"}
+  picture: "Moscow Nikulin Circus on Tsvetnoy Boulevard 2025-09 187.jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Circus_on_Tsvetnoy_Boulevard"
+  - "https://en.wikipedia.org/wiki/Moscow_State_Circus"
+  - "https://travel2moscow.com/theaters/cirk-nikulina-na-cvetnom-bulvare-2026-2027/"
+  - "https://travel2moscow.com/theaters/bolshoy-moskovskiy-cirk-na-vernadskogo/"
+  - "https://travel2moscow.com/theaters/cirk-nikulina-ili-cirk-na-vernadskogo/"
+unmodelled:
+  - fact: "Moscow has two standing circuses, the Nikulin Circus at Tsvetnoy Boulevard 13 and the Bolshoi Circus at Prospekt Vernadskogo 7, and neither has a file"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Two houses, often mixed up. The Nikulin Circus on Tsvetnoy Boulevard is the old one, in the centre: Albert Salamonsky gave the first show there
+  on 20 October 1880, by the city guide, or on the 12th, by the English article. The hall of today, on the same spot, was built in 1989 and has about 2,000
+  seats. It bears the name of the clown Yuri Nikulin, who worked in it for 33 years and ran it from 1981. Karandash and Oleg Popov were clowns here.
+  The Bolshoi Circus on Prospekt Vernadskogo has 3,400 seats under a folded dome and arenas that are changed during the show. It opened on 30 April 1971, and
+  its architects were Yakov Belopolsky and Yefim Vulykh. In October 2026 the city said that it would get a new house in Mnyovniki by 2029.
+  Many shows abroad have called themselves the Moscow State Circus and may have had nothing to do with either.
+  The Nikulin Circus had no shows in October and November 2026. Animals perform at both, which not everybody wants to see.

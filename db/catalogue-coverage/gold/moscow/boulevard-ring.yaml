@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boulevard-ring
+ids: {wikidata: Q895086}
+statements:
+  name: Boulevard Ring
+  alias: [Bulvarnoye Koltso, Бульварное кольцо, Кольцо А]
+  shape: line
+  location: {lat: 55.76106, lon: 37.60211}
+  placed_in: Russia > Moscow
+  stood: {from: "1796", source: "https://en.wikipedia.org/wiki/Boulevard_Ring", note: "the year of its first part, Tverskoy Boulevard; the ring was complete in the 1820s"}
+  construction:
+    - {from: "1796", until: "182X", source: "https://en.wikipedia.org/wiki/Boulevard_Ring", note: "laid out where the wall of the White City had stood, for the most part after the fire of 1812"}
+    - {from: "1947", until: "1947", source: "https://ru.wikipedia.org/wiki/Бульварное_кольцо", note: "a cast-iron railing, new benches and more than 4,000 trees for the city's 800th year"}
+    - {until: "1954", source: "https://travel2moscow.com/walking/bulvarnoe-kolco-moskvy/", note: "Pokrovsky Boulevard took its shape, the last of the ten"}
+  maker:
+    - {value: S. Karin, role: architect, source: "https://ru.wikipedia.org/wiki/Бульварное_кольцо", note: "Tverskoy Boulevard, 1796"}
+    - {value: Vitaly Dolganov, role: architect, source: "https://ru.wikipedia.org/wiki/Бульварное_кольцо", note: "head of the project of 1947"}
+  use: {value: "chain of boulevards for walking", from: "1796", source: "https://travel2moscow.com/walking/bulvarnoe-kolco-moskvy/"}
+  access: {value: open, source: "https://travel2moscow.com/walking/bulvarnoe-kolco-moskvy/", note: "free, day and night. The walk clockwise from Kropotkinskaya station takes about two and a half hours without stops (page of May 2026). Trams run on a part of it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boulevard_Ring"
+  picture: "Tverskoy bul'var (31235590206).jpg"
+  length_km: {value: 9, source: "https://ru.wikipedia.org/wiki/Бульварное_кольцо", note: "with the squares between its ten boulevards"}
+  line: {osm: relation/3367979}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Boulevard_Ring"
+  - "https://ru.wikipedia.org/wiki/Бульварное_кольцо"
+  - "https://travel2moscow.com/walking/bulvarnoe-kolco-moskvy/"
+  - "https://ru.wikipedia.org/wiki/Тверской_бульвар"
+unmodelled: []
+notes: |
+  Ten boulevards with trees and squares between them, 9 km in all, in a horseshoe round the old town. In spite of its name it is no
+  ring: both ends come out on the river, and plans to close it on the far bank were never carried through.
+  The wall it replaced was built in the late 16th century by Fyodor Kon, with 10 km of brick and white stone. It was taken down in the 1770s
+  and 1780s by the Russian article; the English one says that it was razed in 1760. The squares are still called gates after its
+  towers.
+  The longest is Tverskoy Boulevard, 875 m, and the shortest Sretensky, 214 m. Gogolevsky has three levels, the bank of a stream that ran
+  there, Strastnoy is up to 123 m wide, and Rozhdestvensky is the steepest.
+  A horse tram ran on it from 1887 and an electric one from 1911. It is protected as a work of garden art since 1978.
+  In the winter of 2011 marches of protest against the election went along it.

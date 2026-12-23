@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maly-theatre
+ids: {wikidata: Q1369676}
+statements:
+  name: Maly Theatre
+  alias: [Small Theatre, "House of Ostrovsky", Малый театр]
+  shape: point
+  location: {lat: 55.75969, lon: 37.62061}
+  placed_in: Russia > Moscow
+  founded: {from: "1806-04-11", source: "https://en.wikipedia.org/wiki/Maly_Theatre_(Moscow)", note: "the company, whose first plays were at the Pashkov House; the article's text has that first night on 11 April 1808; the theatre itself counts from 1756, when the company of Moscow University began, and others from its first play in this house in 1824"}
+  stood: {from: "1824", source: "https://www.maly.ru/pages?name=zdanie"}
+  construction:
+    - {from: "1821", until: "1824", source: "https://www.maly.ru/pages?name=zdanie", note: "a merchant's house, V. V. Vargin's, remade as a theatre in 1824"}
+    - {from: "1838", until: "1840", source: "https://en.wikipedia.org/wiki/Maly_Theatre_(Moscow)", note: "made larger, to its present size, with the inside laid out anew"}
+    - {from: "1946", source: "https://ru.wikipedia.org/wiki/Малый_театр", note: "a rebuilding; the English article has the mouldings and small cornices of the front added in 1945"}
+  maker:
+    - {value: Joseph Bové, role: architect, source: "https://www.maly.ru/pages?name=zdanie"}
+    - {value: A. F. Elkinsky, role: architect, source: "https://ru.wikipedia.org/wiki/Малый_театр", note: "remade the house to Bové's design"}
+    - {value: Konstantin Thon, role: architect, source: "https://en.wikipedia.org/wiki/Maly_Theatre_(Moscow)", note: "1838-1840"}
+    - {value: A. P. Velikanov, role: architect, source: "https://ru.wikipedia.org/wiki/Малый_театр", note: "1946"}
+  use: {value: drama theatre, from: "1824-10-26", source: "https://ru.wikipedia.org/wiki/Малый_театр"}
+  access: {value: open, source: "https://travel2moscow.com/theaters/malyi-teatr/", note: "by ticket, 100-7,100 RUB in November 2026; plays nearly every day in December 2026. Tours of an hour and a half on set days, with prices that change on 1 January 2027, by the theatre's own page"}
+  visible: something
+  address: "Teatralny proezd 1"
+  website: "https://www.maly.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maly_Theatre_(Moscow)"
+  picture: "Maly Theatr.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Maly_Theatre_(Moscow)"
+  - "https://ru.wikipedia.org/wiki/Малый_театр"
+  - "https://www.maly.ru/pages?name=zdanie"
+  - "https://www.maly.ru/pages/excursions"
+  - "https://travel2moscow.com/theaters/malyi-teatr/"
+unmodelled:
+  - fact: "Alexander Ostrovsky wrote for the Maly Theatre in Moscow for thirty years, and Maria Yermolova joined its company in 1870"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  The "small" theatre to the Bolshoi's "large", on the same square: plays here, opera and ballet there. Once the two were one company,
+  with common wardrobes, and an underground passage ran between them.
+  Alexander Ostrovsky's plays made it the "House of Ostrovsky", and his statue of 1929, by N. Andreyev, is at the door. By the English article 40 of his 54
+  plays were first given here; the Russian one says that all his 48 plays have been staged here. Gogol's The Government Inspector had its first Moscow night
+  here in 1836.
+  It keeps to old plays in an old manner, and has an orchestra and a choir of its own.
+  Look which house is on the ticket: the second stage is at Bolshaya Ordynka 69, in Zamoskvorechye, and has been the Maly's since 1943.
+  In October 1941 the company was sent to Chelyabinsk.
+  It was restored in 2014-2017 with the look of the 19th century kept, by the Russian article.

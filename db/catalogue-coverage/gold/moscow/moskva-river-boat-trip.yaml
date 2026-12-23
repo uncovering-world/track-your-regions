@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moskva-river-boat-trip
+statements:
+  name: Boat trip on the Moskva River
+  alias: [Moscow river cruise, River cruise, Речная прогулка, Прогулка по Москве-реке]
+  shape: none
+  is_class: true
+  placed_in: {value: Russia > Moscow, source: "https://travel2moscow.com/walking/moskva-reka-rechnye-progulki-i-kruizy/"}
+  season_rule: {value: "Most boats from the end of April to the middle of November; ice-class boats with heated saloons all year", source: "https://teplohod-segodnya.ru/moskva/navigatsiya-v-moskve"}
+  access: {value: open, source: "https://www.radisson-cruise.ru/", note: "by ticket, in winter too. The Radisson yachts, for two and a half hours, 2,400-2,700 RUB in the main saloon in December 2026 and 1,900-2,200 RUB for a child; first class 4,000-4,200 RUB; New Year's cruises far dearer. Electric boats go in winter from the piers Kitay-gorod and Gorky Park 2 nearly every hour, by teplohod-segodnya.ru"}
+  picture: "Moscow - 2025 - Montana ship near the Kremlin.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://travel2moscow.com/capital/progulki-na-teplohode-po-moskve-luchshie-marshruty-i-sovety/"
+  - "https://travel2moscow.com/walking/moskva-reka-rechnye-progulki-i-kruizy/"
+  - "https://www.radisson-cruise.ru/"
+  - "https://www.radisson-cruise.ru/flights/"
+  - "https://teplohod-segodnya.ru/moskva/navigatsiya-v-moskve"
+  - "https://city-sightseeing.ru/boatticketsmsk"
+unmodelled:
+  - fact: "several firms run boats on the Moskva River in Moscow, from seven piers in the middle of the city and others farther out"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The Kremlin, the Cathedral of Christ the Saviour, Gorky Park and the towers of the City from the water, in an hour or in two and a half.
+  In summer the common round, by a guide of 2023, is that of the river trams, from the Kiyevsky Terminal to Novospassky Bridge, which stop on the way.
+  In winter the boats that still go are those built to break the ice: the white yachts of the Radisson fleet, from the Hotel Ukraina and Gorky Park,
+  and the electric boats from Kitay-gorod.
+  In 2026 the summer season was opened on 24 April and summed up by the city on 17-19 November. For 2027 no day was set by December.
+  Works on the river can shut a stretch: in late October 2026 parts of the middle were closed for some days.

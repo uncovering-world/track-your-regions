@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-pushkin
+ids: {wikidata: Q15272755}
+statements:
+  name: Café Pushkin
+  alias: [Cafe Pushkin, Café Pouchkine, Кафе Пушкинъ, Кафе Пушкин]
+  shape: point
+  location: {lat: 55.76231, lon: 37.60379}
+  placed_in: Russia > Moscow
+  within: {value: boulevard-ring, source: "https://ru.wikipedia.org/wiki/Кафе_Пушкинъ", note: "on Tverskoy Boulevard"}
+  stood: {from: "1999", source: "https://ru.wikipedia.org/wiki/Кафе_Пушкинъ"}
+  construction: {until: "1999", source: "https://ru.wikipedia.org/wiki/Кафе_Пушкинъ", note: "a new house in an old style"}
+  use: {value: restaurant, from: "1999", source: "https://cafe-pushkin.ru/", note: "of Russian cooking, opened by Andrei Dellos"}
+  closure: {from: "2023-07", source: "https://ru.wikipedia.org/wiki/Кафе_Пушкинъ", until: "", note: "for a time after a fire on the roof on 6 July 2023, by the news of that evening (bfm.ru); the Russian article has 6 June. The owners said that the cafe itself had not burnt; no page read gives the day it opened again"}
+  access: {value: open, source: "https://cafe-pushkin.ru/", note: "in December 2026 round the clock from Thursday to Sunday, 9:00-24:00 from Monday to Wednesday. Breakfast until 12:00, at weekends until 14:00; a set lunch Monday to Friday 12:00-16:00. A table can be booked"}
+  visible: something
+  address: "Tverskoy bulvar 26A"
+  website: "https://cafe-pushkin.ru/"
+  picture: "Moscow Pouchkine Café 2026-05-19 9130.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Кафе_Пушкинъ"
+  - "https://cafe-pushkin.ru/"
+  - "https://www.bfm.ru/news/529091"
+unmodelled: []
+notes: |
+  A restaurant dressed as a nobleman's house of Pushkin's day, with one hall like a pharmacy and one like a library, which holds books of the
+  18th to early 20th centuries. It is not old: house and restaurant are of 1999.
+  The name comes from a song. In "Nathalie" the French singer Gilbert Bécaud sang of a Café Pouchkine in Moscow, which did not exist then.
+  Andrei Makhov has been its chef from the start; he made the menu out of hundreds of old recipes. The Michelin guide recommended it in October 2021.
+  To build it the old estate of the Rimsky-Korsakovs was pulled down, where Pushkin had been a guest. Local historians, the Russian article says, call that
+  one of the most shameful episodes in the city's history of late decades.

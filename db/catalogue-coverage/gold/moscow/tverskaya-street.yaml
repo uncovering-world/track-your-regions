@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tverskaya-street
+ids: {wikidata: Q1644209}
+statements:
+  name: Tverskaya Street
+  alias: [Tverskaya, Тверская улица, Gorky Street, улица Горького]
+  shape: line
+  location: {lat: 55.76389, lon: 37.60639}
+  placed_in: Russia > Moscow
+  stood: {from: "11XX?", source: "https://ru.wikipedia.org/wiki/Тверская_улица_(Москва)", note: "the road to Tver was here in the 12th century already, by some accounts; no page dates the street itself. It was led on to the line of the Garden Ring after the late 16th century"}
+  construction:
+    - {from: "1935", until: "195X", source: "https://en.wikipedia.org/wiki/Tverskaya_Street", note: "made up to 56 m wide, by the Russian article, under the plan of 1935: churches and most old houses were torn down, some were rolled back, and big blocks rose in their place"}
+    - {from: "2016", until: "2017", source: "https://ru.wikipedia.org/wiki/Тверская_улица_(Москва)", note: "wider pavements, new paving and rows of trees, from Okhotny Ryad to Nastasyinsky Lane first; the rest was planned for 2017"}
+  maker:
+    - {value: Sergei Chernyshyov, role: architect, source: "https://ru.wikipedia.org/wiki/Тверская_улица_(Москва)", note: "head of the office that laid out the widened street"}
+    - {value: Alexei Shchusev, role: architect, source: "https://ru.wikipedia.org/wiki/Тверская_улица_(Москва)", note: "the first blocks at the lower end, until 1937, with the two below"}
+    - {value: I. L. Markuze, role: architect, source: "https://ru.wikipedia.org/wiki/Тверская_улица_(Москва)"}
+    - {value: A. Ya. Izakson, role: architect, source: "https://ru.wikipedia.org/wiki/Тверская_улица_(Москва)"}
+    - {value: Arkady Mordvinov, role: architect, source: "https://en.wikipedia.org/wiki/Tverskaya_Street", note: "the blocks from 1937"}
+    - {value: West 8, role: designer, source: "https://ru.wikipedia.org/wiki/Тверская_улица_(Москва)", note: "the works of 2016 on the lower part"}
+    - {value: Plan B, role: designer, source: "https://ru.wikipedia.org/wiki/Тверская_улица_(Москва)", note: "the upper part"}
+  use: {value: "main street with shops, offices and flats", source: "https://ru.wikipedia.org/wiki/Тверская_улица_(Москва)"}
+  access: {value: open, source: "https://travel2moscow.com/walking/progulka-po-tverskoy-ulitse/", note: "1.6 km from end to end, some 25 minutes on foot; the guide would have one walk it from Mayakovskaya down to the Kremlin, as it slopes. At No. 10 the old hotel Lux with Filippov's bakery has been taken apart behind its front since 3 December 2026 (msk1.ru)"}
+  visible: something
+  address: "Tverskaya ulitsa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tverskaya_Street"
+  picture: "Tverskaya Street2.jpg"
+  length_km: {value: 1.6, source: "https://ru.wikipedia.org/wiki/Тверская_улица_(Москва)"}
+  line: [{osm: way/25059730}, {osm: way/28399785}, {osm: way/30489787}, {osm: way/44949556}, {osm: way/152073934}, {osm: way/152073936}, {osm: way/179969373}, {osm: way/179969379}, {osm: way/179969382}, {osm: way/179969384}, {osm: way/179969385}, {osm: way/179969386}, {osm: way/427579314}, {osm: way/427579315}, {osm: way/427579316}, {osm: way/427579317}, {osm: way/427579318}, {osm: way/427579319}, {osm: way/427579326}, {osm: way/427579327}, {osm: way/427579328}, {osm: way/427579329}, {osm: way/427579330}, {osm: way/427579331}, {osm: way/427579332}, {osm: way/427579333}, {osm: way/427579334}, {osm: way/427579336}, {osm: way/427579338}, {osm: way/427579339}, {osm: way/427579340}, {osm: way/427579341}, {osm: way/1151034682}, {osm: way/1158646125}, {osm: way/1176312945}, {osm: way/1176312947}, {osm: way/1176312948}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Tverskaya_Street"
+  - "https://ru.wikipedia.org/wiki/Тверская_улица_(Москва)"
+  - "https://travel2moscow.com/walking/progulka-po-tverskoy-ulitse/"
+  - "https://msk1.ru/text/gorod/2026/12/05/76812448/"
+unmodelled:
+  - fact: "Alexander Solzhenitsyn lived at No. 12 Tverskaya Street until his arrest on 12 February 1974, and again from 1994 to 2002; the flat is a museum"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  The main street of the city, from Manezhnaya Square by the Kremlin up to Triumfalnaya Square on the Garden Ring. In the 17th century
+  the tsar and foreign embassies drove along it, and later the emperors, coming from Saint Petersburg to the Kremlin.
+  In places it was less than nine metres wide then. Under Stalin it became an avenue: the governors' house, now the mayor's, was
+  moved back by nearly 14 m in 1939, the eye hospital was moved and turned, and the Savvinskoye Podvorye was hidden in the court of No. 6.
+  It was Gorky Street from 1932 to 1990, with the stretch beyond; the first words of the English article say 1935.
+  Along it stand the hotel National of 1901-1903, the Central Telegraph, the city hall with the statue of Yuri Dolgoruky before it, and
+  the shut shop of Eliseyev at No. 14. The statue is of 1954 by the Russian article and of 1947 by the English.
+  Some of the first asphalt in Moscow was laid here in 1876.

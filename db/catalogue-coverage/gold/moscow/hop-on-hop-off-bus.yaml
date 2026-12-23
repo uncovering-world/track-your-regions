@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hop-on-hop-off-bus
+statements:
+  name: Hop-on hop-off bus
+  alias: [City Sightseeing Moscow, Экскурсионный двухэтажный автобус]
+  shape: none
+  placed_in: {value: Russia > Moscow, source: "https://city-sightseeing.ru/moscow"}
+  access: {value: open, source: "https://city-sightseeing.ru/moscow-map", note: "every day all year, a bus every 15-35 minutes from 10:00; the last leaves Bolotnaya Square at 17:00. A ticket is good for 24 or 48 hours and is sold on board too. In November 2026 a day's ticket was 2,400 RUB, and 3,400 RUB for those who do not live in Russia, by okmoscow.ru"}
+  website: "https://city-sightseeing.ru/moscow"
+  picture: "Moscow - 2025 - Tour bus, Zaryadye.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://city-sightseeing.ru/moscow"
+  - "https://city-sightseeing.ru/moscow-map"
+  - "https://city-sightseeing.ru/faq"
+  - "https://okmoscow.ru/hop-on-hop-off/"
+unmodelled:
+  - fact: "the hop-on hop-off bus of Moscow calls at about ten stops round the centre, from Bolotnaya Square to the Bolshoi Theatre"
+    class: one-of-many-places
+    missing: "the open set of stops of a line, which held_at would have to name whole"
+notes: |
+  A red double-decker that goes round the centre in about two hours; one gets off at a sight and takes a later bus.
+  There is one line now, called Heart and Soul of Moscow. It starts at Bolotnaya Square, by the statue of Repin, or opposite the Bolshoi Theatre, by that of Karl Marx.
+  An audio guide speaks ten languages, English among them. The roof is opened in the warm months only.
+  The time runs from the first ride with a ticket bought on the site, and from the receipt with one bought on board.
+  The round changes when streets are shut for the city's events.
