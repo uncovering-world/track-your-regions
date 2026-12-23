@@ -452,6 +452,13 @@ describe('a list of uses (#3133)', () => {
     expect(samePeriod(use('church', date(537), date(1453)), use('church', date(537), date(1453)))).toBe(true);
     expect(samePeriod(use(null, null, date(1420)), use(null, null, date(1420)))).toBe(true);
   });
+
+  it('tells two standings apart by how they ended', () => {
+    const gone = { from: null, ended: true, until: date(1931), ending: 'demolished' };
+    expect(samePeriod(gone, { ...gone })).toBe(true);
+    expect(samePeriod(gone, { ...gone, ending: 'destroyed' })).toBe(false);
+    expect(samePeriod({ ...gone, ending: null }, { from: null, ended: true, until: date(1931) })).toBe(true);
+  });
 });
 
 describe('when a work was made: one date, or a range (#3354, ADR-0306)', () => {

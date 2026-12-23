@@ -19860,7 +19860,7 @@
       },
       "post": {
         "operationId": "postExperiencesByIdDatedFacts",
-        "summary": "Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses, its founding, its start in a kind",
+        "summary": "Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses, its founding, its start in a kind, its standing",
         "tags": [
           "experiences"
         ],
@@ -28981,12 +28981,13 @@
                   "secular",
                   "used",
                   "founded",
-                  "began"
+                  "began",
+                  "stood"
                 ],
-                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`) or when it became what a kind offers it as (`began`)."
+                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`), when it became what a kind offers it as (`began`) or whether and until when it stood (`stood`)."
               },
               "of": {
-                "description": "With began, and only there: the kind the start is in, one the read lists.",
+                "description": "With began, always: the kind the start is in, one the read lists. With stood: the kind whose standing it is, absent for the place's own. Nowhere else.",
                 "type": "object",
                 "properties": {
                   "kindId": {
@@ -29003,6 +29004,7 @@
                 "type": "object",
                 "properties": {
                   "from": {
+                    "description": "The first day of it, or null where that is not known, which a founding and a start in a kind may not be; absent on a standing, and only there, which keeps the start it has.",
                     "anyOf": [
                       {
                         "type": "object",
@@ -29046,8 +29048,7 @@
                       {
                         "type": "null"
                       }
-                    ],
-                    "description": "The first day of it, or null where that is not known, which a founding and a start in a kind may not be."
+                    ]
                   },
                   "ended": {
                     "type": "boolean",
@@ -29098,7 +29099,25 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The last day of it; null while it still holds, or where it ended on a day not known, which only a use may."
+                    "description": "The last day of it; null while it still holds, or where it ended on a day not known, which only a use and a standing may."
+                  },
+                  "ending": {
+                    "description": "With a standing that ended, and only there: how, or null where that is not known; closed only in a kind: a museum closes, its building does not.",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "destroyed",
+                          "demolished",
+                          "removed",
+                          "collapsed",
+                          "closed"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "what": {
                     "description": "With a use, and only there: a type of a kind the place is in (`mosque`), one of the `choices` the read lists.",
@@ -29108,7 +29127,6 @@
                   }
                 },
                 "required": [
-                  "from",
                   "ended",
                   "until"
                 ],
@@ -29124,7 +29142,9 @@
                   "never-ruined",
                   "own-website",
                   "services-held",
-                  "source-page"
+                  "source-page",
+                  "missing-from-rule",
+                  "never-gone"
                 ],
                 "description": "Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`)."
               },
@@ -29160,12 +29180,13 @@
                   "secular",
                   "used",
                   "founded",
-                  "began"
+                  "began",
+                  "stood"
                 ],
-                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`) or when it became what a kind offers it as (`began`)."
+                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`), when it became what a kind offers it as (`began`) or whether and until when it stood (`stood`)."
               },
               "of": {
-                "description": "With began, and only there: the kind the start is in, one the read lists.",
+                "description": "With began, always: the kind the start is in, one the read lists. With stood: the kind whose standing it is, absent for the place's own. Nowhere else.",
                 "type": "object",
                 "properties": {
                   "kindId": {
@@ -29316,6 +29337,23 @@
                       }
                     ]
                   },
+                  "ending": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "destroyed",
+                          "demolished",
+                          "removed",
+                          "collapsed",
+                          "closed"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "what": {
                     "type": "string",
                     "minLength": 1,
@@ -29327,12 +29365,13 @@
                   "ended",
                   "until"
                 ],
-                "description": "The period the act is on, as the read gave it when the form opened: its days to their precision, whether it had ended, and a use's name. The period held is found by it, and a list that no longer holds it answers 409."
+                "description": "The period the act is on, as the read gave it when the form opened: its days to their precision, whether it had ended and how, and a use's name. The period held is found by it, and a list that no longer holds it answers 409."
               },
               "period": {
                 "type": "object",
                 "properties": {
                   "from": {
+                    "description": "The first day of it, or null where that is not known, which a founding and a start in a kind may not be; absent on a standing, and only there, which keeps the start it has.",
                     "anyOf": [
                       {
                         "type": "object",
@@ -29376,8 +29415,7 @@
                       {
                         "type": "null"
                       }
-                    ],
-                    "description": "The first day of it, or null where that is not known, which a founding and a start in a kind may not be."
+                    ]
                   },
                   "ended": {
                     "type": "boolean",
@@ -29428,7 +29466,25 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The last day of it; null while it still holds, or where it ended on a day not known, which only a use may."
+                    "description": "The last day of it; null while it still holds, or where it ended on a day not known, which only a use and a standing may."
+                  },
+                  "ending": {
+                    "description": "With a standing that ended, and only there: how, or null where that is not known; closed only in a kind: a museum closes, its building does not.",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "destroyed",
+                          "demolished",
+                          "removed",
+                          "collapsed",
+                          "closed"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "what": {
                     "description": "With a use, and only there: a type of a kind the place is in (`mosque`), one of the `choices` the read lists.",
@@ -29438,7 +29494,6 @@
                   }
                 },
                 "required": [
-                  "from",
                   "ended",
                   "until"
                 ],
@@ -29454,7 +29509,9 @@
                   "never-ruined",
                   "own-website",
                   "services-held",
-                  "source-page"
+                  "source-page",
+                  "missing-from-rule",
+                  "never-gone"
                 ],
                 "description": "Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`)."
               },
@@ -29491,12 +29548,13 @@
                   "secular",
                   "used",
                   "founded",
-                  "began"
+                  "began",
+                  "stood"
                 ],
-                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`) or when it became what a kind offers it as (`began`)."
+                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`), when it became what a kind offers it as (`began`) or whether and until when it stood (`stood`)."
               },
               "of": {
-                "description": "With began, and only there: the kind the start is in, one the read lists.",
+                "description": "With began, always: the kind the start is in, one the read lists. With stood: the kind whose standing it is, absent for the place's own. Nowhere else.",
                 "type": "object",
                 "properties": {
                   "kindId": {
@@ -29647,6 +29705,23 @@
                       }
                     ]
                   },
+                  "ending": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "destroyed",
+                          "demolished",
+                          "removed",
+                          "collapsed",
+                          "closed"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "what": {
                     "type": "string",
                     "minLength": 1,
@@ -29658,7 +29733,7 @@
                   "ended",
                   "until"
                 ],
-                "description": "The period the act is on, as the read gave it when the form opened: its days to their precision, whether it had ended, and a use's name. The period held is found by it, and a list that no longer holds it answers 409."
+                "description": "The period the act is on, as the read gave it when the form opened: its days to their precision, whether it had ended and how, and a use's name. The period held is found by it, and a list that no longer holds it answers 409."
               },
               "reasonCode": {
                 "type": "string",
@@ -29670,7 +29745,9 @@
                   "never-ruined",
                   "own-website",
                   "services-held",
-                  "source-page"
+                  "source-page",
+                  "missing-from-rule",
+                  "never-gone"
                 ],
                 "description": "Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`)."
               },
@@ -35909,12 +35986,13 @@
               "secular",
               "used",
               "founded",
-              "began"
+              "began",
+              "stood"
             ],
-            "description": "Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), its founding (`founded`) or its start in a kind (`began`)."
+            "description": "Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), its founding (`founded`), its start in a kind (`began`) or its standing (`stood`)."
           },
           "of": {
-            "description": "With a start in a kind: the kind it is in.",
+            "description": "With a start in a kind, and a standing in one: the kind it is in.",
             "type": "object",
             "properties": {
               "kindId": {
@@ -35950,7 +36028,7 @@
             "items": {
               "$ref": "#/components/schemas/Period"
             },
-            "description": "In time order, the one whose start is not known first. A change or a removal names one by sending it back as `seen`."
+            "description": "In time order, the one whose start is not known first; a standing none is held of is one open period, its start not known. A change or a removal names one by sending it back as `seen`."
           },
           "source": {
             "description": "Whose word the list is: Curators, or the source a run read it from; null where none is held.",
@@ -35958,6 +36036,38 @@
               "string",
               "null"
             ]
+          },
+          "readFrom": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string"
+                  },
+                  "item": {
+                    "description": "The Wikidata item that source knows the place by, where its ids are Wikidata's.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "source",
+                  "item"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The source a run read the list from; null where none is held, and on a curator's own."
+          },
+          "byCurator": {
+            "type": "boolean",
+            "description": "Whether a curator set the list, or decided the source's view."
           },
           "addable": {
             "type": "boolean",
@@ -35988,6 +36098,8 @@
           "fact",
           "periods",
           "source",
+          "readFrom",
+          "byCurator",
           "addable",
           "choices"
         ],
@@ -45391,14 +45503,14 @@
             "items": {
               "$ref": "#/components/schemas/HeldDatedFact"
             },
-            "description": "One entry a fact; a start in a kind once for each kind the place is in that reads one, none held where it was that since it was built."
+            "description": "One entry a fact; a start in a kind once for each kind the place is in that reads one, none held where it was that since it was built; a standing once for the place and once for each kind that holds one of its own."
           }
         },
         "required": [
           "facts"
         ],
         "additionalProperties": false,
-        "description": "The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830, the Valentin pens a memorial since 2015."
+        "description": "The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830, the Valentin pens a memorial since 2015, Nelson's Pillar standing until 1966."
       },
       "PlaceFocus": {
         "type": "object",

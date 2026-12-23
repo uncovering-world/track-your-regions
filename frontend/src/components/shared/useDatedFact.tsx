@@ -45,7 +45,8 @@ interface DatedFactEdit {
   busy: boolean;
   /** Open the form on a period of the fact, or to add one. */
   open: (held: HeldDatedFact, period: Period | null) => void;
-  remove: (held: HeldDatedFact, period: Period, why: PickedReason<DatedFactReason>) => void;
+  /** Record a period in place of the one shown (`seen`), or none, which takes that one off; with no `seen`, one more. */
+  save: (held: HeldDatedFact, seen: Period | null, period: SaidPeriod | null, why: PickedReason<DatedFactReason>) => void;
   /** Why the last act was refused, where no form is open to say it. */
   refused: ReactElement | null;
   form: ReactElement | null;
@@ -84,9 +85,8 @@ export function useDatedFact(
     fact, ...(of ? { of: { kindId: of.kindId } } : {}),
     reasonCode: why.reasonCode, ...(why.note ? { note: why.note } : {}), ...(regionId ? { regionId } : {}),
   });
-  const remove: DatedFactEdit['remove'] = (held, seen, why) => change.mutate({ act: 'remove', seen, ...said(held, why) });
-  const save = (held: HeldDatedFact, seen: Period | null, period: SaidPeriod | null, why: PickedReason<DatedFactReason>) => {
-    if (seen && !period) return remove(held, seen, why);
+  const save: DatedFactEdit['save'] = (held, seen, period, why) => {
+    if (seen && !period) change.mutate({ act: 'remove', seen, ...said(held, why) });
     if (period) change.mutate(seen ? { act: 'change', seen, period, ...said(held, why) } : { act: 'add', period, ...said(held, why) });
   };
 
@@ -98,7 +98,7 @@ export function useDatedFact(
       change.reset();
       setEditing({ held, period });
     },
-    remove,
+    save,
     refused: change.isError && !editing
       ? <Alert severity="error" sx={{ mt: 1, flexBasis: '100%' }}>Could not change it: {change.error.message}</Alert> : null,
     form: editing && (

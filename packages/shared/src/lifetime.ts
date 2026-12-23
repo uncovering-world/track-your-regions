@@ -268,6 +268,7 @@ interface UseShape {
   until: PlaceDate | null;
   what?: string | null;
   useClass?: string | null;
+  ending?: string | null;
 }
 
 /**
@@ -294,14 +295,15 @@ export function namesUse(use: { what?: string | null }): boolean {
 
 /**
  * Whether two periods of one list are the same: the same days as stated, ended
- * or not, and for a use the same type (`keyOfUse`). Hagia Sophia's mosque from
+ * or not, for a use the same type (`keyOfUse`), and for a standing the same way
+ * it ended. Hagia Sophia's mosque from
  * 1453 until 1931 that the place holds and the one a source reads are one; one
  * from 1453 still open is another, and so is one from around 1453. How the
  * period a curator corrects is found from the one their form opened on
  * (#3353, ADR-0302).
  */
 export function samePeriod(a: UseShape, b: UseShape): boolean {
-  return keyOfUse(a) === keyOfUse(b);
+  return keyOfUse(a) === keyOfUse(b) && (a.ending ?? null) === (b.ending ?? null);
 }
 
 /**

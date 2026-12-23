@@ -43,8 +43,8 @@ const DRESDEN = period(1945, null);
 const KRAKOW = period(1958, null);
 
 /** The rows of one fact of a place, over what the read gives of it. */
-function draw(held: HeldDatedFact & { fact: SpanFact }, name: string, regionId?: number) {
-  mockedFetch.mockResolvedValue({ facts: [held] });
+function draw(held: Omit<HeldDatedFact, 'readFrom' | 'byCurator'> & { fact: SpanFact }, name: string, regionId?: number) {
+  mockedFetch.mockResolvedValue({ facts: [{ ...held, readFrom: null, byCurator: false }] });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>

@@ -40,7 +40,7 @@ export function DatedFactRows({ fact, ...props }: DatedFactProps & { fact: SpanF
                 <ReasonedButton
                   label="Remove" heading={words.removeHeading} reasons={datedFactReasons(fact, 'remove')} size="small" variant="text"
                   disabled={edit.busy}
-                  onRecord={(reasonCode, note) => edit.remove(held, period, { reasonCode, note })}
+                  onRecord={(reasonCode, note) => edit.save(held, period, null, { reasonCode, note })}
                 />
               </Stack>
             </Box>

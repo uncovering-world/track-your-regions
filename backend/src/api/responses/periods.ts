@@ -1,6 +1,6 @@
 /**
  * A place's periods as the curator's screens read them (#2649, ADR-0217):
- * one period, its two ends, and a place's standing with whose view it is.
+ * one period, its two ends, and the lists of them with whose view each is.
  */
 
 import { z } from 'zod/v4';
@@ -83,10 +83,15 @@ const FactKind = z.strictObject({
 
 /** The periods of one dated fact, with whose word they are and what may be added to them. */
 export const HeldDatedFact = z.strictObject({
-  fact: z.enum(Object.keys(DATED_FACTS) as [DatedFact, ...DatedFact[]]).describe('Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), its founding (`founded`) or its start in a kind (`began`).'),
-  of: FactKind.optional().describe('With a start in a kind: the kind it is in.'),
-  periods: z.array(Period).describe('In time order, the one whose start is not known first. A change or a removal names one by sending it back as `seen`.'),
+  fact: z.enum(Object.keys(DATED_FACTS) as [DatedFact, ...DatedFact[]]).describe('Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), its founding (`founded`), its start in a kind (`began`) or its standing (`stood`).'),
+  of: FactKind.optional().describe('With a start in a kind, and a standing in one: the kind it is in.'),
+  periods: z.array(Period).describe('In time order, the one whose start is not known first; a standing none is held of is one open period, its start not known. A change or a removal names one by sending it back as `seen`.'),
   source: z.string().nullable().describe('Whose word the list is: Curators, or the source a run read it from; null where none is held.'),
+  readFrom: z.strictObject({
+    source: z.string(),
+    item: z.string().nullable().describe("The Wikidata item that source knows the place by, where its ids are Wikidata's."),
+  }).nullable().describe("The source a run read the list from; null where none is held, and on a curator's own."),
+  byCurator: z.boolean().describe("Whether a curator set the list, or decided the source's view."),
   addable: z.boolean().describe('Whether one may be added on this place: a span not in worship only on a place in Places of worship, a use only where a kind of the place names one, a founding on an art museum or where a curator took one off, and no second founding or start.'),
   choices: z.array(z.strictObject({ value: z.string(), label: z.string() }))
     .describe("What a use may be named: the types of the kinds the place is in, World Heritage's criteria left out. Empty for a fact whose periods have no name."),
@@ -95,8 +100,8 @@ export const HeldDatedFact = z.strictObject({
 export type HeldDatedFact = z.infer<typeof HeldDatedFact>;
 
 export const PlaceDatedFacts = z.strictObject({
-  facts: z.array(HeldDatedFact).describe('One entry a fact; a start in a kind once for each kind the place is in that reads one, none held where it was that since it was built.'),
-}).describe("The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830, the Valentin pens a memorial since 2015.");
+  facts: z.array(HeldDatedFact).describe('One entry a fact; a start in a kind once for each kind the place is in that reads one, none held where it was that since it was built; a standing once for the place and once for each kind that holds one of its own.'),
+}).describe("The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830, the Valentin pens a memorial since 2015, Nelson's Pillar standing until 1966.");
 export type PlaceDatedFacts = z.infer<typeof PlaceDatedFacts>;
 
 /** Where a closure or a season was read before a curator confirmed it (ADR-0059 decision 2). */

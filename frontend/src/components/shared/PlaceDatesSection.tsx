@@ -26,12 +26,12 @@
 
 import { useState } from 'react';
 import {
-  Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Divider, Link, MenuItem, Stack, TextField, Typography,
+  Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Divider, Link, Stack, Typography,
 } from '@mui/material';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { GONE_REASON_CODES, PERIOD_CORRECTION_REASON_CODES, STANDS_REASON_CODES } from '@tyr/shared/curationLog';
 import type { DatedFact } from '@tyr/shared/datedFacts';
-import { MEMBERSHIP_ENDING, PLACE_ENDINGS, ENDING_WORDS, type PlaceEnding } from '@tyr/shared/lifetime';
+import { MEMBERSHIP_ENDING, type PlaceEnding } from '@tyr/shared/lifetime';
 import { fetchExperienceStanding, setExperienceStanding, type PlaceStanding } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { safeHref } from '../../utils/safeHref';
@@ -39,6 +39,7 @@ import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { HelpHint } from '../curation/HelpHint';
 import { ReasonedButton, ReasonPick, type PickedReason } from './ReasonPick';
 import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type PickedDay } from './DayChoice';
+import { EndingChoice, KIND_ENDING_CHOICES, PLACE_ENDING_CHOICES, type PlaceEndingChoice } from './EndingChoice';
 import { placeDateRows, standingRows, type PeriodDate } from './periodWords';
 import { FoundingEdit } from './FoundingEdit';
 import { PastPositionsRows } from './PastPositionsRows';
@@ -46,29 +47,8 @@ import { DatedFactRows } from './DatedFactRows';
 import { KindStarts } from './KindStarts';
 import { useDatedFacts } from './useDatedFact';
 
-/** How a place's standing may end, in the order the list offers them; a kind's closing is not among them. */
-export type PlaceEndingChoice = Exclude<PlaceEnding, 'closed'>;
 /** A reason the end form offers: a correction's where the place is gone already, else a *gone*'s. */
 type EndReason = (typeof PERIOD_CORRECTION_REASON_CODES)[number] | (typeof GONE_REASON_CODES)[number];
-
-export const PLACE_ENDING_CHOICES = PLACE_ENDINGS.filter((ending): ending is PlaceEndingChoice => ending !== MEMBERSHIP_ENDING);
-/** How a kind's standing may end: as a place's, or closed, as the Rodin Gallery closed as a museum in 2016. */
-const KIND_ENDING_CHOICES: readonly PlaceEnding[] = [MEMBERSHIP_ENDING, ...PLACE_ENDING_CHOICES];
-
-/** The "How it ended" pop-up list: the place's endings (`choices`, a kind's where it is a kind's end), and none known (''). */
-export function EndingChoice<E extends PlaceEnding = PlaceEndingChoice>({ value, onChange, choices }: {
-  value: E | ''; onChange: (ending: E | '') => void; choices?: readonly E[];
-}) {
-  return (
-    <TextField
-      select size="small" label="How it ended" value={value} sx={{ maxWidth: 220 }}
-      onChange={(e) => onChange(e.target.value as E | '')}
-    >
-      {(choices ?? (PLACE_ENDING_CHOICES as readonly PlaceEnding[] as readonly E[])).map((ending) => <MenuItem key={ending} value={ending}>{ENDING_WORDS[ending]}</MenuItem>)}
-      <MenuItem value="">Not known</MenuItem>
-    </TextField>
-  );
-}
 
 interface Props {
   experienceId: number;

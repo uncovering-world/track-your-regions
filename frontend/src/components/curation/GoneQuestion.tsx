@@ -25,7 +25,7 @@ import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { AnswerChoice, answerNote, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
 import { chosenDay, DayChoice, dayWords, NOTHING_TYPED, type DayPick, type PickedDay } from '../shared/DayChoice';
-import { EndingChoice, type PlaceEndingChoice } from '../shared/PlaceDatesSection';
+import { EndingChoice, type PlaceEndingChoice } from '../shared/EndingChoice';
 import { SAID } from './selection/answerWords';
 import { placeInSentence } from '@tyr/shared/commemorates';
 import { SentenceWithPlaces } from '../shared/PlaceTitle';

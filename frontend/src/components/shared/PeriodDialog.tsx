@@ -1,22 +1,26 @@
 /**
  * The one form a curator dates a period in (#3353, ADR-0302), whatever the
- * fact: a ruin, a span not in worship, a use, a founding, a start in a kind.
- * It says the place and what the fact means for a reader, asks what it was
- * where a period has a name, since when, until when or that it still holds,
- * and how the curator knows, and has one button that says what it records:
+ * fact: a ruin, a span not in worship, a use, a founding, a start in a kind,
+ * the end of a standing. It says the place and what the fact means for a
+ * reader, asks what it was where a period has a name, since when, until when
+ * or that it still holds, and how the curator knows, and has one button that
+ * says what it records:
  * "Save: in ruins from 1945 until 2005", "Save: a mosque from 786 until 1236".
  * A fact that is one day alone, a founding or a start, asks for that day, and
  * its list of days offers none, which takes the held one off: "Save: no
- * founding". On a change it opens on the period as it is held. Rendered while
- * it is open, so each opening starts anew.
+ * founding". One that is an end alone asks for that day, or none known, and how
+ * it ended: "Save: destroyed 8 March 1966". On a change it opens on the period
+ * as it is held. Rendered while it is open, so each opening starts anew.
  */
 
 import { useState, type ReactNode } from 'react';
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { DATED_FACTS, datedFactReasons, type DatedFactReason } from '@tyr/shared/datedFacts';
+import type { PlaceEnding } from '@tyr/shared/lifetime';
 import type { DatedFactChangeBody, HeldDatedFact, Period } from '../../api/datedFacts';
-import { recordsWords, wordsOf, type StartWords, type TypedPeriod } from './datedFactWords';
+import { recordsWords, wordsOf, type EndWords, type SpanWords, type StartWords, type TypedPeriod } from './datedFactWords';
 import { chosenDay, DayChoice, typedOf, type DayPick, type PickedDay } from './DayChoice';
+import { EndingChoice } from './EndingChoice';
 import { ReasonPick, saveLabel, type PickedReason } from './ReasonPick';
 
 /** How a period's end is given: a day, none since it still holds, or ended on a day not known. */
@@ -58,51 +62,73 @@ function untilOpened(editing: Period | null, addsStill: boolean, endsUnknown: bo
 const daysOffered = (start: StartWords | null, changing: boolean) =>
   (start ? { listed: changing || start.listedOnAdd, unknownLabel: changing ? start.none : null } : {});
 
+/** The words by which days the fact takes: one of the three, the others null. */
+function byDays(words: SpanWords | StartWords | EndWords): { span: SpanWords | null; start: StartWords | null; end: EndWords | null } {
+  const none = { span: null, start: null, end: null };
+  if ('none' in words) return { ...none, start: words };
+  return 'ended' in words ? { ...none, end: words } : { ...none, span: words };
+}
+
+/** What the form asks the reason under: how the curator knows, or, of an end, why it is one or why it is another than the source's. */
+function whyLabel(isEnd: boolean, changing: boolean): string {
+  if (!isEnd) return 'How do you know?';
+  return changing ? 'Why does it differ from the source?' : 'Why?';
+}
+
 export function PeriodDialog({ held, name, editing, busy, error, effect, onSave, onClose }: Props) {
   const { fact, choices } = held;
   const words = wordsOf(held);
-  const [span, start] = 'none' in words ? [null, words] : [words, null];
+  const { span, start, end } = byDays(words);
   const { named, endsUnknown } = DATED_FACTS[fact];
+  // The period whose days the form opens on: of an end alone, only one that has ended.
+  const dated = end && !editing?.ended ? null : editing;
+  const heldDay = (end ? dated?.until : dated?.from) ?? null;
   const [what, setWhat] = useState(editing?.what ?? '');
-  const [fromPick, setFromPick] = useState<DayPick>(editing && !editing.from ? 'unknown' : 'other');
-  const [fromTyped, setFromTyped] = useState(typedOf(editing?.from ?? null));
+  const [dayPick, setDayPick] = useState<DayPick>(dated && !heldDay ? 'unknown' : 'other');
+  const [dayTyped, setDayTyped] = useState(typedOf(heldDay));
+  const [ending, setEnding] = useState<PlaceEnding | ''>(end?.endings.find((one) => one === dated?.ending) ?? '');
   const [untilPick, setUntilPick] = useState(untilOpened(editing, !span || span.addsStill, endsUnknown));
   const [untilTyped, setUntilTyped] = useState(typedOf(editing?.until ?? null));
   const [why, setWhy] = useState<PickedReason<DatedFactReason> | null>(null);
 
+  const day = chosenDay(dayPick, null, dayTyped);
   const period: TypedPeriod = {
     what,
-    from: chosenDay(fromPick, null, fromTyped),
+    from: day,
     ended: untilPick !== 'still',
     until: untilPick === 'other' ? chosenDay('other', null, untilTyped) : null,
   };
-  const { from, ended, until } = period;
-  const said: SaidPeriod | null = from === undefined || until === undefined || (named && !what)
-    ? null : { from, ended, until, ...(named ? { what } : {}) };
-  // A fact of one day has no day not known: none takes it off.
-  const takenOff = start !== null && from === null;
+  const { ended, until } = period;
+  const saidOf = (): SaidPeriod | null => {
+    if (day === undefined || until === undefined || (named && !what)) return null;
+    if (end) return { ended: true, until: day, ending: ending || null };
+    return { from: day, ended, until, ...(named ? { what } : {}) };
+  };
+  const said = saidOf();
+  // A start has no day not known: none takes it off.
+  const takenOff = start !== null && day === null;
   const changes = takenOff ? 'remove' : 'change';
-  const pickFrom = (pick: DayPick) => {
-    setFromPick(pick);
+  const pickDay = (pick: DayPick) => {
+    setDayPick(pick);
     // Taking a day off asks other reasons than dating it.
     if (start) setWhy(null);
   };
 
   return (
     <Dialog open onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>{editing ? words.changeTitle : words.addTitle}</DialogTitle>
+      <DialogTitle>{dated ? words.changeTitle : words.addTitle}</DialogTitle>
       <DialogContent>
         <Typography variant="body2" sx={{ mb: 1 }}>{name}</Typography>
         {span && <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>{span.meaning(period, editing !== null)}</Typography>}
-        {from !== undefined && effect?.(from)}
-        <Stack spacing={2} sx={{ mt: start ? 1 : 0 }}>
+        {day !== undefined && effect?.(day)}
+        <Stack spacing={2} sx={{ mt: span ? 0 : 1 }}>
           {named && (
             <TextField select size="small" label="What it was" value={what} sx={{ maxWidth: 320 }} onChange={(e) => setWhat(e.target.value)}>
               {namesOffered(choices, editing?.what).map((choice) => <MenuItem key={choice.value} value={choice.value}>{choice.label}</MenuItem>)}
             </TextField>
           )}
           <DayChoice
-            label={words.since} offer={null} pick={fromPick} onPick={pickFrom} typed={fromTyped} onType={setFromTyped} withEra
+            label={words.since} offer={null} pick={dayPick} onPick={pickDay} typed={dayTyped} onType={setDayTyped} withEra
             {...daysOffered(start, editing !== null)}
           />
           {span && (
@@ -120,10 +146,13 @@ export function PeriodDialog({ held, name, editing, busy, error, effect, onSave,
               )}
             </Stack>
           )}
+          {end && <EndingChoice<PlaceEnding> value={ending} onChange={setEnding} choices={end.endings} />}
           <ReasonPick
-            label="How do you know?" reasons={datedFactReasons(fact, editing ? changes : 'add')} value={why} onChange={setWhy} disabled={busy}
+            label={whyLabel(end !== null, dated !== null)} value={why} onChange={setWhy} disabled={busy}
+            reasons={datedFactReasons(fact, editing ? changes : 'add', editing?.ended, end ? true : editing?.ended)}
           />
           {start && <Typography variant="caption" color="text.secondary">Later runs keep what you set here.</Typography>}
+          {end && <Typography variant="caption" color="text.secondary">Your date stays. A later run that reads otherwise asks you first.</Typography>}
           {error && <Alert severity="error">Could not save it: {error.message}</Alert>}
         </Stack>
       </DialogContent>
