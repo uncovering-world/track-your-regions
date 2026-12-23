@@ -294,8 +294,10 @@ a curator's *lost* closes a missing card through the standing alone. A place who
 still ahead is one the source may drop and be asked about. Crowding counts only a membership that is
 admitted and stands (`membershipCandidateSql`, `crowding_above()`, `recount_crowding()`,
 `refresh_crowding()`), and a change of a membership's standing recounts around it. The
-backend lint refuses `stands_today`, and a read of a standing period (`says = 'stood'`), spelled
-anywhere else.
+backend lint refuses `stands_today`, a read of a standing period (`says = 'stood'`) and a read of
+`record_listings` anywhere but `db/readDays.ts` (`STANDING_READ_RULES`, `LISTING_READ_RULES`). A
+module that reads a listing for something else, as a section's mark reads the date it names, is an
+entry of `LISTING_READERS` in `backend/eslint.config.mjs` with its reason.
 
 **A curator's *lost* is the end of the place's standing** (ADR-0217 decision 5, ADR-0225 slice B2,
 #2584, #2649). Whether a place still stands is its own answer, apart from whether its sources still
@@ -10554,10 +10556,10 @@ verdicts to a curator: a source outage must not change what anyone sees.
 `placeStandsSql` (`db/readDays.ts`) and `lifecycleSelectSql` (`db/readerPredicates.ts`) are not
 inline, because the predicate goes
 into a dozen queries built by string concatenation and the one that forgets it is the one that
-lies. The rule holds by construction since #791: a literal `curation_state <> 'pending'`,
-`stands_today` or a read of a standing period (`says = 'stood'`) in a statement anywhere but
-`db/readDays.ts`, `db/readerPredicates.ts` and `db/membership.ts` fails the backend lint
-(`READER_PREDICATE_RULES` in `backend/eslint.config.mjs`), the sync writers included. Two traps it has already caught: `searchExperiences` needs brackets round its two name
+lies. The rule holds by construction since #791: a literal `curation_state <> 'pending'` in a
+statement anywhere but `db/readerPredicates.ts` and `db/membership.ts` fails the backend lint
+(`READER_PREDICATE_RULES` in `backend/eslint.config.mjs`), and so does the standing's column or
+period anywhere but `db/readDays.ts`, the sync writers included. Two traps it has already caught: `searchExperiences` needs brackets round its two name
 alternatives (unbracketed, `OR` binds looser than the lifecycle `AND` and every lost object
 matching by trigram comes straight back), and the by-region **count** has to carry the same
 rule as the list or the page says one number and shows another. `listKinds` carries both
@@ -10633,7 +10635,7 @@ House anywhere and as of 1980 holds it under *Not yet listed*; Dublin's Monument
 of 1960 list Nelson's Pillar; the Cathedral of Christ the Saviour as of 1980 is under *No longer
 there*; Pyongyang as of 2019 lists the Arch of Reunification. `pastLists.db.test.ts` holds
 those, the counts against the list kind by kind, and `placeStandsSql` to one
-answer with `place_stood_within()`, the rule a dated trip is held to, which the read spells as two
+answer with `trip_misfit()`, the rule a dated trip is held to, which the read spells as two
 `EXISTS` rather than calls: a SQL function whose body holds a subquery is never inlined, and the
 United Kingdom's list as of 2015 took 245 ms through it against 54 ms spelled. A past list read
 with its subregions (Discover) reads the region's placements first, materialized
@@ -11157,7 +11159,8 @@ not known closes no day: the Pergamon Museum's, held with only its end, 2027, re
 curator gives it its start, 23 October 2023, as the table below has it. The rule is one function,
 `trip_misfit()` (`db/init/12-visits.sql`, `tripMisfitSql` in `db/visits.ts`), which answers why a
 trip does not fit (`place`, `link`, `closed`, and `region` for a trip on a region outside its period,
-#2891) or NULL. Every trip a traveller adds or dates is held to
+#2891) or NULL. It asks `seen_within()` whether one day of the trip had the place standing, then
+the work there, then the place open. Every trip a traveller adds or dates is held to
 it in the statement that writes it, under the visit's lock (`addTrip`, `addTrips`, `changeTrip`,
 `changeTrips` in `db/visitWriter.ts`). A trip refused writes nothing, the tick it would have made
 included, and a batch with one trip refused writes none; a visit that already holds its 365th trip

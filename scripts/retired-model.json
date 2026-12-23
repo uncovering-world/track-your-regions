@@ -590,6 +590,28 @@
       ],
       "pattern": "'border-countries'|\\bborderCountries\\b|/:id/countries\\b|/:id/border-countries\\b",
       "issue": 2973
+    },
+    {
+      "id": "day-question-twins",
+      "what": "a place's standing and its listing asked by one function for today and another for a past year; the one question that takes the days (backend/src/db/readDays.ts, db/membership.ts), and in the schema seen_within(), which trip_misfit() asks",
+      "names": [
+        "place_stood_within",
+        "work_seen_within",
+        "hideLostSql",
+        "membershipStandsTodaySql",
+        "membershipListedSql",
+        "membershipShownSql",
+        "standsOnDaysSql",
+        "stoodAtLevelOnDaysSql",
+        "goneBeforeDaysSql",
+        "listedOnDaysSql",
+        "delistedBeforeDaysSql",
+        "offeredOnDaySql",
+        "shownOnDaySql",
+        "placeShownOnDaySql",
+        "noLongerOnDaySql"
+      ],
+      "issue": 3352
     }
   ],
   "allow": [
@@ -617,6 +639,18 @@
       "entry": "source-countries",
       "path": "backend/src/db/placeRegionsSchema.test.ts",
       "why": "the guard that no placement function reads a country a source names: it names the retired column and functions it refuses"
+    },
+    {
+      "entry": "day-question-twins",
+      "path": "db/init/12-visits.sql",
+      "text": "DROP FUNCTION IF EXISTS place_stood_within(integer, integer, integer);",
+      "why": "the file is applied again to a database that holds the function, and drops it there"
+    },
+    {
+      "entry": "day-question-twins",
+      "path": "db/init/12-visits.sql",
+      "text": "DROP FUNCTION IF EXISTS work_seen_within(integer, integer, integer, integer, boolean);",
+      "why": "the file is applied again to a database that holds the function, and drops it there"
     }
   ]
 }

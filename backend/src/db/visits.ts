@@ -472,7 +472,7 @@ const yearOfDaySql = (day: string): string => `floor(${day} / 372.0)::int`;
  * one of its days, all as `trip_misfit()` reads them (`period_meets()`, a
  * period that ended on a day not known meeting every day after it began).
  * A place's and a work's venue's stood periods that name no kind
- * (`place_stood_within()`), a region's own period (`region_existed_within()`).
+ * (`seen_within()`), a region's own period (`region_existed_within()`).
  * NULL where none is held, and a trip of any date fits. Nelson's Pillar,
  * 1809 to 1966: one span, not today.
  */

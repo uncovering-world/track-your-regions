@@ -21,9 +21,10 @@
  * offers the place, and a place with no period stood, and was listed, at every
  * date.
  *
- * **Spelled here alone**: `stands_today` and a read of a standing period
- * (`says = 'stood'`), which fail the backend lint outside this module,
- * `readerPredicates.ts` and `membership.ts`.
+ * **Spelled here alone**: `stands_today`, a read of a standing period
+ * (`says = 'stood'`) and a read of `record_listings` in any other module fail
+ * the backend lint, but for the modules `eslint.config.mjs` names with a
+ * reason.
  */
 
 /** The days of a read of today's catalogue. */

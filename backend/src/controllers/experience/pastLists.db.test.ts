@@ -5,9 +5,10 @@ import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { writeListings, type StoredListing } from '../../db/listingWriter.js';
 import { writeConditions, writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
-import { placeStandsSql } from '../../db/readDays.js';
+import { placeStandsSql, type PastDays } from '../../db/readDays.js';
 import { yearDaysSql } from '../../db/readerPredicates.js';
 import { readRegionCounts, readRegionList } from './experienceQueryController.js';
+import { writeComponentLines } from '../../services/sync/componentLineWriter.js';
 import { markVisited } from './experienceVisitController.js';
 import { addTrip } from './tripController.js';
 
@@ -86,7 +87,9 @@ async function sourceOf(name: string): Promise<Source> {
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [TRAVELLER]);
-  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[...PLACES, EUSTON, HAGIA]]);
+  await pool.query(
+    `DELETE FROM experiences WHERE id = ANY($1::int[])
+        OR id IN (SELECT experience_id FROM source_records WHERE whole_id = ANY($1::int[]))`, [[...PLACES, EUSTON, HAGIA]]);
 }
 
 /** A place in one kind, published, placed in the region, with its standing, its listings and its standing in the kind. */
@@ -296,6 +299,23 @@ describe('a place that is in no list for another reason than its dates (#3352)',
     }
   });
 
+  it("shows a part of Liverpool in no list, count or section of its own, though it stands and is listed", async () => {
+    const before = await Promise.all([2015, 2022, undefined].map(counted));
+    await writeComponentLines(LIVERPOOL, [
+      { name: 'Pier Head (past fixture)', ref: '1150-001', lon: 10, lat: 50, listedSince: 'with-site' },
+      { name: 'Albert Dock (past fixture)', ref: '1150-002', lon: 10.01, lat: 50, listedSince: 'with-site' },
+    ], { sourceId: (await sourceOf('UNESCO World Heritage Sites')).id, syncLogId: null }, {});
+    const [{ part }] = (await pool.query<{ part: number }>('SELECT part_id AS part FROM experience_parts WHERE whole_id = $1 ORDER BY part_id', [LIVERPOOL])).rows;
+    await pool.query(
+      `INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'manual')
+       ON CONFLICT (experience_id, region_id) DO UPDATE SET assignment_type = 'manual', listing = 'offered'`, [part, region.id]);
+    for (const year of [2015, 2022, undefined]) {
+      expect(await rows(year)).toContain(LIVERPOOL);
+      expect(await rows(year)).not.toContain(part);
+    }
+    expect(await Promise.all([2015, 2022, undefined].map(counted))).toEqual(before);
+  });
+
   it('reads today apart from the year it is in: a place that ended this year is gone today, and on the list of the year', async () => {
     const year = new Date().getFullYear();
     await seed(EUSTON, await sourceOf('Monuments & memorials'), [stood(on(1837), on(year))]);
@@ -350,18 +370,29 @@ describe('a tick on a place that left its list (R16)', () => {
 });
 
 describe('the standing of a place on a past day', () => {
-  it('answers at the place\'s level as the rule a dated trip is held to, place_stood_within(), for every year and place', async () => {
-    const days = yearDaysSql('y.year');
-    const { rows } = await pool.query<{ id: number; year: number; spelled: boolean; called: boolean }>(
-      `SELECT e.id, y.year,
-              ${placeStandsSql('e', days)} AS spelled,
-              place_stood_within(e.id, ${days.first}, ${days.last}) AS called
-         FROM experiences e
-        CROSS JOIN (VALUES (1808), (1809), (1931), (1932), (1966), (1967), (1972), (1973), (1999), (2000), (2024), (2025)) AS y(year)
-        WHERE e.id = ANY($1::int[])`,
-      [PLACES],
-    );
-    expect(rows).toHaveLength(PLACES.length * 12);
-    expect(rows.filter(row => row.spelled !== row.called)).toEqual([]);
+  it('is one answer for a list and for a dated trip, trip_misfit(), for every year and place', async () => {
+    // Beside the fixture's: an end known to its decade, a start not known, and neither end known.
+    const monuments = await sourceOf('Monuments & memorials');
+    await seed(EUSTON, monuments, [stood(on(1837), inDecade(1960))]);
+    await seed(HAGIA, monuments, [{ ...stood(on(537), on(1931)), from: null }]);
+    const undated = LIVERPOOL;
+    await inTransaction(async (client) => {
+      const locked = await lockExperience(client, undated);
+      await writePlacePeriods(client, locked!.lock, 'stood', [{ from: null, ended: true, until: null, ending: 'demolished', what: null }],
+        { sourceId: monuments.id, decidedBy: null });
+    });
+    const ids = [...PLACES, EUSTON, HAGIA];
+    const answers = async (days: PastDays) => (await pool.query<{ id: number; year: number; list: boolean; trip: boolean }>(
+      `SELECT e.id, y.year, ${placeStandsSql('e', days)} AS list, trip_misfit(e.id, NULL, NULL, ${days.first}, ${days.last}) IS NULL AS trip
+         FROM experiences e CROSS JOIN generate_series(1800, 2027) AS y(year)
+        WHERE e.id = ANY($1::int[])`, [ids],
+    )).rows;
+    for (const days of [yearDaysSql('y.year'), { first: 'day_index(y.year, 3, 8)', last: 'day_index(y.year, 3, 8)' }]) {
+      const rows = await answers(days);
+      expect(rows).toHaveLength(ids.length * 228);
+      expect(rows.filter(row => row.list !== row.trip)).toEqual([]);
+      expect(new Set(rows.map(row => row.list))).toEqual(new Set([true, false]));
+      expect(rows.filter(row => row.id === undated && !row.list)).toEqual([]);
+    }
   });
 });

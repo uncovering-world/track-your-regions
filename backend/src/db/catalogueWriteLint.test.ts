@@ -27,6 +27,8 @@ async function reported(code: string, filePath: string): Promise<string[]> {
 }
 
 const PREDICATE = /reader predicate is composed/;
+const STANDING_READ = /^Whether a place stands is asked of the read's days/;
+const LISTING_READ = /^Whether a source lists a place is asked of the read's days/;
 const WRITE = /^experiences is written by its writer modules only/;
 const WORK_WRITE = /^treasures, experience_treasures and experience_treasure_placements are written by their writer modules only/;
 const REGION_WRITE = /^regions is written by its writer modules only/;
@@ -55,9 +57,6 @@ describe('the catalogue lint rules', () => {
     ['a template in a controller', "export const q = (a: string) => `SELECT 1 FROM t WHERE ${a}.curation_state <> 'pending'`;\n", 'src/controllers/lint-fixture.ts'],
     ['a plain string in a sync service', "export const q = \"SELECT 1 FROM e WHERE curation_state <> 'pending'\";\n", 'src/services/sync/lint-fixture.ts'],
     ['a SQL comment inside a statement', "export const q = `SELECT 1 -- curation_state <> 'pending'\n  FROM e`;\n", 'src/services/lint-fixture.ts'],
-    ['a place\'s standing read in a controller (#1719)', 'export const q = `SELECT id FROM experiences e WHERE e.stands_today`;\n', 'src/controllers/lint-fixture.ts'],
-    ['a membership\'s standing in a sync service', "export const q = 'SELECT 1 FROM source_records m WHERE NOT m.stands_today';\n", 'src/services/sync/lint-fixture.ts'],
-    ['a place\'s stood periods read in a controller (#2584)', "export const q = `SELECT 1 FROM place_periods p WHERE p.says = 'stood' AND NOT p.ended`;\n", 'src/controllers/lint-fixture.ts'],
   ])('refuses a spelled-out reader predicate: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => PREDICATE.test(m))).toBe(true);
   });
@@ -65,9 +64,35 @@ describe('the catalogue lint rules', () => {
   it.each([
     ['a TypeScript comment naming it', "// curation_state <> 'pending' is asked by publishedContentSql\nexport const x = 1;\n", 'src/controllers/lint-fixture.ts'],
     ['the module that defines it', "export const q = (a: string) => `${a}.curation_state <> 'pending'`;\n", 'src/db/readerPredicates.ts'],
-    ['the membership module defining a membership\'s standing', 'export const q = (a: string) => `${a}.stands_today`;\n', 'src/db/membership.ts'],
   ])('lets a reader predicate stand: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => PREDICATE.test(m))).toBe(false);
+  });
+
+  it.each([
+    ['a place\'s standing in a controller (#1719)', 'export const q = `SELECT id FROM experiences e WHERE e.stands_today`;\n', 'src/controllers/lint-fixture.ts'],
+    ['a membership\'s standing in a sync service', "export const q = 'SELECT 1 FROM source_records m WHERE NOT m.stands_today';\n", 'src/services/sync/lint-fixture.ts'],
+    ['a membership\'s standing in the membership module', 'export const q = (a: string) => `${a}.stands_today`;\n', 'src/db/membership.ts'],
+    ['a place\'s stood periods in a controller (#2584)', "export const q = `SELECT 1 FROM place_periods p WHERE p.says = 'stood' AND NOT p.ended`;\n", 'src/controllers/lint-fixture.ts'],
+  ])('refuses a place\'s standing asked past the one question (#3352): %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => STANDING_READ.test(m))).toBe(true);
+  });
+
+  it.each([
+    ['a listing in a controller', 'export const q = `SELECT 1 FROM record_listings l WHERE l.record_id = $1 AND NOT l.ended`;\n', 'src/controllers/experience/lint-fixture.ts'],
+    ['a listing joined in a service', "export const q = 'SELECT 1 FROM source_records m JOIN public.record_listings l ON l.record_id = m.id';\n", 'src/services/lint-fixture.ts'],
+    ['a listing in the membership module', 'export const q = `SELECT 1 FROM record_listings l`;\n', 'src/db/membership.ts'],
+  ])('refuses whether a source lists a place asked past the one question (#3352): %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => LISTING_READ.test(m))).toBe(true);
+  });
+
+  it.each([
+    ['the module of the question', "export const q = (a: string) => `${a}.stands_today OR p.says = 'stood' OR EXISTS (SELECT 1 FROM record_listings)`;\n", 'src/db/readDays.ts'],
+    ['a module that reads a listing for its date', 'export const q = `SELECT l.from_year FROM record_listings l`;\n', 'src/db/inscription.ts'],
+    ['the writer reading the list it writes', 'export const q = `SELECT * FROM record_listings WHERE record_id = $1`;\n', 'src/db/listingWriter.ts'],
+    ['a place that is gone, by its column', 'export const q = `SELECT 1 FROM experiences e WHERE e.gone`;\n', 'src/controllers/lint-fixture.ts'],
+    ['another period', "export const q = `SELECT 1 FROM place_periods p WHERE p.says = 'closed'`;\n", 'src/controllers/lint-fixture.ts'],
+  ])('lets a read of a standing or a listing stand: %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => STANDING_READ.test(m) || LISTING_READ.test(m))).toBe(false);
   });
 
   it.each([
