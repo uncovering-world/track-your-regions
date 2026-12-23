@@ -1239,6 +1239,18 @@ export interface LifeHomeReadingsRow {
   asked_at: Date;
 }
 
+/** The table `life_marker_addresses`. */
+export interface LifeMarkerAddressesRow {
+  marker: string;
+  street: string | null;
+  street_en: string | null;
+  house_number: string | null;
+  house_name: string | null;
+  house_name_en: string | null;
+  read_from: string | null;
+  build_id: number;
+}
+
 /** The table `life_marker_photos`. */
 export interface LifeMarkerPhotosRow {
   marker: string;
@@ -2275,6 +2287,7 @@ export const RELATION_SCHEMAS = {
   life_act_readings: "workbench",
   life_home_act_readings: "workbench",
   life_home_readings: "workbench",
+  life_marker_addresses: "workbench",
   life_marker_photos: "workbench",
   life_marker_readings: "workbench",
   membership_crowding: "public",
@@ -2686,6 +2699,10 @@ export const COLUMN_WIDTHS = {
     text_sha256: 64,
     model: 40,
     reading: 8,
+  },
+  life_marker_addresses: {
+    marker: 40,
+    read_from: 40,
   },
   life_marker_photos: {
     marker: 40,

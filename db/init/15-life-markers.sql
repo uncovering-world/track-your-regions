@@ -78,6 +78,34 @@ CREATE TABLE IF NOT EXISTS workbench.life_marker_photos (
     asked_at timestamptz NOT NULL DEFAULT now()
 );
 
+-- The address each listed person's marker hangs at (#3462, ADR-0309): node/6035389440, the plaque that says
+-- Pushkin lived there in 1831, hangs at 53 Галерная улица. One row per marker of the layer a build replaced,
+-- and a marker the map gives no address of has a row of NULLs: one with no row was not looked at. Filled whole by
+-- every build of the OpenStreetMap layer. Writer: services/sync/lifeMarkers/addressStore.ts. Reader: nothing,
+-- until the list shows a person once and opens each of their places with its address.
+CREATE TABLE IF NOT EXISTS workbench.life_marker_addresses (
+    -- the marker's OpenStreetMap object: 'node/6035389440'
+    marker        varchar(40) NOT NULL CONSTRAINT life_marker_addresses_pkey PRIMARY KEY
+        CONSTRAINT life_marker_addresses_marker_check CHECK (source_id_fits_scheme('osm-object', marker)),
+    -- as the map names them there, and in English where the map does: 'ელენე ახვლედიანის ქუჩა', 'Elene Akhvlediani Street'
+    street        text CONSTRAINT life_marker_addresses_street_check CHECK (street <> ''),
+    street_en     text CONSTRAINT life_marker_addresses_street_en_check CHECK (street_en <> ''),
+    -- the number of the house the marker hangs on, null where the map leaves a doubt: '53', '39-41', '34 bis'
+    house_number  text CONSTRAINT life_marker_addresses_house_number_check CHECK (house_number <> ''),
+    -- that house's name: 'Palais Wilczek'
+    house_name    text CONSTRAINT life_marker_addresses_house_name_check CHECK (house_name <> ''),
+    house_name_en text CONSTRAINT life_marker_addresses_house_name_en_check CHECK (house_name_en <> ''),
+    -- the object the address was read from, which its credit names (ADR-0059): the marker itself, the building
+    -- or the address point that holds the number, else the named house, else the object that says the street
+    read_from     varchar(40) CONSTRAINT life_marker_addresses_read_from_check CHECK (source_id_fits_scheme('osm-object', read_from)),
+    -- the build of the OpenStreetMap layer that read it
+    build_id      integer NOT NULL REFERENCES workbench.dump_builds(id),
+    CONSTRAINT life_marker_addresses_number_on_a_street CHECK (house_number IS NULL OR street IS NOT NULL),
+    CONSTRAINT life_marker_addresses_english_beside_local
+        CHECK ((street_en IS NULL OR street IS NOT NULL) AND (house_name_en IS NULL OR house_name IS NOT NULL)),
+    CONSTRAINT life_marker_addresses_read_from_an_object CHECK ((read_from IS NULL) = (street IS NULL AND house_name IS NULL))
+);
+
 -- What Jev read a listed person did at the place their marker marks, for a pair life_marker_readings
 -- holds as life: which of the five acts the inscription says, and whether it speaks of a house or a
 -- site near the marker rather than at it. Ada Lovelace's plaque at Fordhook in London says she lived
