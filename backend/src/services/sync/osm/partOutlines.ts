@@ -529,8 +529,9 @@ function partsOffTheirLineSql(recordFilter: string): string {
  * every part an object in the layer names by two ids (a curator's kept outline
  * whose object is gone names it no longer), and every part not where its line
  * puts it, so a part a stopped build left behind is moved by the next. Each
- * site's parts under the site's lock, one site at a time, as the site's run writes them. With `places`, only the parts of the sites of
- * those places (`sitesOfPlacesSql`). Answers those parts, for placement.
+ * site's parts under the site's lock, one site at a time, as the site's run
+ * writes them. With `places`, only the parts of the sites of those places
+ * (`sitesOfPlacesSql`). Answers those parts.
  */
 export async function followPartOutlines(changed: readonly number[], places?: readonly number[]): Promise<number[]> {
   const scope = (record: string) => (places ? sitesOfPlacesSql(`${record}.whole_id`, 2) : 'TRUE');
@@ -564,8 +565,6 @@ export interface PartOutlinesRead {
   held: number;
   /** The parts whose outline was added, changed or removed. */
   changed: number[];
-  /** The parts whose point an outline decides, which followed it (`followPartOutlines`), for placement. */
-  followed: number[];
 }
 
 /**
@@ -587,7 +586,6 @@ export const PART_READ_PASSES = 4;
  */
 export async function readPartOutlines(layerInstant: Date, places?: readonly number[]): Promise<PartOutlinesRead> {
   const changed = new Set<number>();
-  const followed = new Set<number>();
   let held = 0;
   for (let pass = 0; pass < PART_READ_PASSES; pass++) {
     const written = await writePartOutlines(layerInstant, places);
@@ -596,8 +594,7 @@ export async function readPartOutlines(layerInstant: Date, places?: readonly num
     // The first pass follows every part an object names or left; a later one
     // only the parts it changed, and none once a pass changes nothing.
     if (pass > 0 && written.changed.length === 0) break;
-    for (const id of await followPartOutlines(written.changed, places)) followed.add(id);
+    await followPartOutlines(written.changed, places);
   }
-  const byId = (a: number, b: number) => a - b;
-  return { held, changed: [...changed].sort(byId), followed: [...new Set([...changed, ...followed])].sort(byId) };
+  return { held, changed: [...changed].sort((a, b) => a - b) };
 }

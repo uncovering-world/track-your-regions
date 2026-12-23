@@ -42,7 +42,7 @@ vi.mock('../experience/equalItemMerges.js', () => ({
 }));
 vi.mock('../../services/sync/osm/placesOutlines.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/sync/osm/placesOutlines.js')>()),
-  readPlacesOutlines: vi.fn(async () => ({ sites: [], parts: [2914], lines: [], placed: [2914], waiting: [] })),
+  readPlacesOutlines: vi.fn(async () => ({ sites: [], parts: [2914], lines: [], waiting: [] })),
 }));
 
 import { pool } from '../../db/index.js';
@@ -241,15 +241,15 @@ describe('the steps after a run', () => {
     expect(drainPairing).toHaveBeenCalledTimes(1);
   });
 
-  it('does nothing for a preview, and keeps a partial verdict', async () => {
+  it('does nothing for a preview, and keeps a failed verdict', async () => {
     runningSyncs.set(4, ended(301, 'complete', true));
     await afterRun(4, [4], accept);
     expect(joinPlacesClaimingOneItem).not.toHaveBeenCalled();
 
-    const partial = ended(302, 'partial');
-    runningSyncs.set(4, partial);
+    const failed = ended(302, 'failed');
+    runningSyncs.set(4, failed);
     await afterRun(4, [4], accept);
-    expect(partial.status).toBe('partial');
+    expect(failed.status).toBe('failed');
   });
 
   it('names a failed step, still runs the steps after it, and restores the verdict', async () => {

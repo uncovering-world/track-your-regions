@@ -33,10 +33,9 @@
  *    Heritage site's and square's among them, and every part's of the serial
  *    sites they are or are parts of, with the parts following the outlines
  *    they stand on; each bridge's, street's and promenade's line among them,
- *    by the rules the layer was cut by; and the places whose outline or line
- *    changed placed again. A place moved after the layer's build no longer
- *    waits for the next build, and a bridge, a street or a square the layer was
- *    not cut for is read live (`liveOutlines.ts`, ADR-0278).
+ *    by the rules the layer was cut by. A place moved after the layer's build
+ *    no longer waits for the next build, and a bridge, a street or a square the
+ *    layer was not cut for is read live (`liveOutlines.ts`, ADR-0278).
  *    After the search, whose items tier 4 reads, and before the pairing,
  *    since a part may move onto its outline. No layer held, nothing is read.
  * 5. The places whose pairing inputs the run changed — created, renamed,
@@ -228,7 +227,7 @@ async function readMovedOutlines(
   if (read === null) operation.note('No OpenStreetMap layer is held: no outline or line read');
   else {
     operation.note(`Read the outlines and lines of ${places.length} places: ${read.sites.length + read.parts.length} outlines `
-      + `and ${read.lines.length} lines changed, ${read.placed.length} placed again, ${read.waiting.length} wait for the next layer build`);
+      + `and ${read.lines.length} lines changed, ${read.waiting.length} wait for the next layer build`);
   }
   return placesOutlinesSentence(read);
 }

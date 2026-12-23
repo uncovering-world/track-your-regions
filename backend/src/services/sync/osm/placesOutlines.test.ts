@@ -12,16 +12,11 @@ vi.mock('../../../db/recordGeometryWriter.js', async (importOriginal) => ({
   writeRecordViews: vi.fn(async () => ({ changed: [], held: 0 })),
 }));
 vi.mock('../../dumps/osm/layerTables.js', () => ({ layerState: vi.fn() }));
-vi.mock('../regionAssignmentService.js', () => ({
-  assignRegionsForExperiences: vi.fn(async () => 0),
-  worldViewsWithGeometry: vi.fn(async () => [1, 7]),
-}));
 
 import { pool } from '../../../db/index.js';
 import { LINE_REACH_M, writeLines } from '../../../db/pathWriter.js';
 import { writeRecordViews } from '../../../db/recordGeometryWriter.js';
 import { layerState } from '../../dumps/osm/layerTables.js';
-import { assignRegionsForExperiences } from '../regionAssignmentService.js';
 import { followPartOutlines, readPartOutlines, writePartOutlines } from './partOutlines.js';
 import { placesOutlinesSentence, readPlacesOutlines } from './placesOutlines.js';
 import { writeSiteOutlines } from './siteOutlines.js';
@@ -40,7 +35,6 @@ beforeEach(() => {
   query.mockReset();
   views.mockClear();
   vi.mocked(layerState).mockReset();
-  vi.mocked(assignRegionsForExperiences).mockClear();
 });
 
 describe('a read kept to some places', () => {
@@ -127,7 +121,7 @@ describe('a read kept to some places', () => {
   it('keeps every pass of the parts\' read to the places', async () => {
     query.mockResolvedValue({ rows: [] });
     views.mockResolvedValueOnce({ changed: [2914], held: 7 }).mockResolvedValueOnce({ changed: [], held: 7 });
-    expect(await readPartOutlines(AT, [2914])).toEqual({ held: 7, changed: [2914], followed: [2914] });
+    expect(await readPartOutlines(AT, [2914])).toEqual({ held: 7, changed: [2914] });
     expect(views).toHaveBeenCalledTimes(2);
     for (const [, write] of views.mock.calls) expect(write.params).toEqual([[2914]]);
     for (const [, params] of query.mock.calls) expect(params).toContainEqual([2914]);
@@ -149,7 +143,7 @@ describe('the read of the moved places\' outlines', () => {
     expect(views).not.toHaveBeenCalled();
   });
 
-  it('reads the places\' outlines current to the layer, and places again every place whose outline changed', async () => {
+  it('reads the places\' outlines current to the layer, and names every place whose outline changed', async () => {
     vi.mocked(layerState).mockResolvedValue({ buildId: 12, currentTo: AT, drawn: null, selection: null, streets: null });
     query.mockResolvedValueOnce({ rowCount: 1, rows: [{}] });
     // The site and square read, then the parts' two passes, each followed.
@@ -160,7 +154,7 @@ describe('the read of the moved places\' outlines', () => {
     // The objects the layer holds as points: none.
     query.mockResolvedValue({ rows: [] });
 
-    expect(await readPlacesOutlines([2914, 4100], SILENT)).toEqual({ sites: [4100], parts: [2914], lines: [], placed: [2914, 4100], waiting: [] });
+    expect(await readPlacesOutlines([2914, 4100], SILENT)).toEqual({ sites: [4100], parts: [2914], lines: [], waiting: [] });
     for (const [, write] of views.mock.calls) expect(write.readAt).toBe(AT);
     expect(asked(0).params).toContainEqual([2914, 4100]);
     expect(asked(1).params).toEqual([[2914, 4100]]);
@@ -168,13 +162,9 @@ describe('the read of the moved places\' outlines', () => {
     expect(views).toHaveBeenCalledTimes(5);
     expect(asked(3).params).toContainEqual([2914, 4100]);
     expect(asked(4).params).toContainEqual([2914, 4100]);
-    // Each world view with geometry, the changed places only: never every outline's place.
-    expect(assignRegionsForExperiences).toHaveBeenCalledTimes(2);
-    expect(assignRegionsForExperiences).toHaveBeenCalledWith([2914, 4100], 1);
-    expect(assignRegionsForExperiences).toHaveBeenCalledWith([2914, 4100], 7);
   });
 
-  it('places again every place whose line changed, a bridge\'s or a street\'s', async () => {
+  it('names every place whose line changed, a bridge\'s or a street\'s', async () => {
     vi.mocked(layerState).mockResolvedValue({ buildId: 12, currentTo: AT, drawn: null, selection: null, streets: null });
     query.mockResolvedValue({ rowCount: 1, rows: [] });
     // No outline changes; the bridge read then the street read each change one line.
@@ -184,16 +174,13 @@ describe('the read of the moved places\' outlines', () => {
       .mockResolvedValueOnce({ changed: [5200], held: 1 })
       .mockResolvedValueOnce({ changed: [5100], held: 1 });
 
-    expect(await readPlacesOutlines([5100, 5200], SILENT)).toEqual({ sites: [], parts: [], lines: [5100, 5200], placed: [5100, 5200], waiting: [] });
-    expect(assignRegionsForExperiences).toHaveBeenCalledWith([5100, 5200], 1);
-    expect(assignRegionsForExperiences).toHaveBeenCalledWith([5100, 5200], 7);
+    expect(await readPlacesOutlines([5100, 5200], SILENT)).toEqual({ sites: [], parts: [], lines: [5100, 5200], waiting: [] });
   });
 
-  it('places nothing where no outline or line changed', async () => {
+  it('names nothing where no outline or line changed', async () => {
     vi.mocked(layerState).mockResolvedValue({ buildId: 12, currentTo: AT, drawn: null, selection: null, streets: null });
     query.mockResolvedValue({ rowCount: 1, rows: [] });
-    expect(await readPlacesOutlines([2914], SILENT)).toEqual({ sites: [], parts: [], lines: [], placed: [], waiting: [] });
-    expect(assignRegionsForExperiences).not.toHaveBeenCalled();
+    expect(await readPlacesOutlines([2914], SILENT)).toEqual({ sites: [], parts: [], lines: [], waiting: [] });
   });
 });
 
@@ -204,21 +191,21 @@ describe('what the closing line says of the read', () => {
   });
 
   it('counts the outlines and the lines that changed, and says nothing where none did', () => {
-    expect(placesOutlinesSentence({ sites: [4100], parts: [2914, 2915], lines: [], placed: [2914, 2915, 4100], waiting: [] }))
+    expect(placesOutlinesSentence({ sites: [4100], parts: [2914, 2915], lines: [], waiting: [] }))
       .toBe('3 outlines read again from OpenStreetMap');
-    expect(placesOutlinesSentence({ sites: [], parts: [2914], lines: [], placed: [2914], waiting: [] }))
+    expect(placesOutlinesSentence({ sites: [], parts: [2914], lines: [], waiting: [] }))
       .toBe('1 outline read again from OpenStreetMap');
-    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [5100], placed: [5100], waiting: [] }))
+    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [5100], waiting: [] }))
       .toBe('1 line read again from OpenStreetMap');
-    expect(placesOutlinesSentence({ sites: [4100], parts: [], lines: [5100, 5200], placed: [4100, 5100, 5200], waiting: [] }))
+    expect(placesOutlinesSentence({ sites: [4100], parts: [], lines: [5100, 5200], waiting: [] }))
       .toBe('1 outline and 2 lines read again from OpenStreetMap');
-    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [], placed: [], waiting: [] })).toBeNull();
+    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [], waiting: [] })).toBeNull();
   });
 
   it('says which places wait for a build since the map did not answer, beside what was read', () => {
-    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [5100], placed: [5100], waiting: [5200] }))
+    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [5100], waiting: [5200] }))
       .toBe('1 line read again from OpenStreetMap; 1 place waits for the next OpenStreetMap layer build, since its line or outline could not be read from OpenStreetMap');
-    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [], placed: [], waiting: [5100, 5200] }))
+    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [], waiting: [5100, 5200] }))
       .toBe('2 places wait for the next OpenStreetMap layer build, since their line or outline could not be read from OpenStreetMap');
   });
 });
