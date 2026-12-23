@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: whirling-dervishes
+ids: {wikidata: Q113025294}
+statements:
+  name: Whirling dervishes' ceremony
+  alias: [Mevlevi Sema Ceremony, Mevlevi sema, Sema, Whirling dervishes, Mevlevî Sema Töreni]
+  shape: none
+  placed_in: Turkey > Istanbul
+  held_at: {value: galata-mevlevi-lodge, source: "https://www.nomadotravel.app/en/guides/istanbul-whirling-dervishes-guide", note: "on Sundays by this page; stopped for the time being as of 2024 by https://istanbulclues.com/galata-mevlevi-house-museum/ ; the other two houses, the Hodjapasha Culture Center and the Kasımpaşa lodge, have no file"}
+  season_rule: {value: "Hodjapasha every day at 19:00; Kasımpaşa lodge on Wednesday, Friday and Sunday at 17:00", source: "https://hodjapasha.com/en/whirling-dervishes-sema-ceremony/", note: "as of December 2026; the lodge's days from https://kasimpasamevlevihanesi.com/en/visit"}
+  access: {value: open, source: "https://hodjapasha.com/en/whirling-dervishes-sema-ceremony/", note: "with a ticket, best booked ahead; about 60 minutes, from the age of 7, no photographs, no way in for a wheelchair at Hodjapasha. The Kasımpaşa lodge sells tickets on its page and has lifts, by https://kasimpasamevlevihanesi.com/en/visit"}
+  website: "https://hodjapasha.com/en/whirling-dervishes-sema-ceremony/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sama_(Sufism)"
+  picture: "Whirling Dervish (224083915).jpeg"
+kinds:
+  intangible-heritage:
+    listed: {from: "2008", source: "https://tr.wikipedia.org/wiki/Sema_(tasavvuf)", note: "UNESCO's Representative List, as the Mevlevi Sema Ceremony; proclaimed a masterpiece in 2005"}
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sama_(Sufism)"
+  - "https://tr.wikipedia.org/wiki/Sema_(tasavvuf)"
+  - "https://hodjapasha.com/en/whirling-dervishes-sema-ceremony/"
+  - "https://kasimpasamevlevihanesi.com/en/visit"
+  - "https://www.nomadotravel.app/en/guides/istanbul-whirling-dervishes-guide"
+  - "https://istanbulclues.com/galata-mevlevi-house-museum/"
+unmodelled:
+  - fact: "The Mevlevi sema is seen in Istanbul in several houses with days of their own: every evening at the Hodjapasha Culture Center in Sirkeci, three afternoons a week at the Kasımpaşa lodge"
+    class: one-of-many-places
+    missing: "a custom held at many houses, each with its own days"
+notes: |
+  The rite of the Mevlevi order, the followers of Rumi: to reed flute, drums and song the dervishes drop their black cloaks and turn,
+  the right hand up and the left hand down, in white skirts and tall felt hats that stand for the shroud and the tombstone
+  of the self. It has seven parts, and four of them are bouts of turning. It is a rite and not a dance show, and the houses ask for quiet.
+  Its rules were set in the 15th century. The lodges were closed by law in 1925. In the 1950s the full ceremony came back in Konya, where it
+  is held on 17 December, the night Rumi died.
+  Hodjapasha is a restored bath of the 15th century in Sirkeci. The Kasımpaşa lodge, the third of the city, opened as a cultural centre in
+  2024 (Wikivoyage), and tells the ceremony to its guests as it goes.
+  The survey's item, Q2513655, is the sama of all Sufis and not this ceremony, so it is not written; the one above is the ceremony's own.

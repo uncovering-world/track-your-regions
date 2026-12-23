@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galata-bridge
+ids: {wikidata: Q81523}
+statements:
+  name: Galata Bridge
+  alias: [Galata Köprüsü, Cisr-i Cedid, Valide Köprüsü]
+  shape: point
+  location: {lat: 41.02, lon: 28.97306}
+  outline: {osm: way/280961352}
+  length_km: {value: 0.49, source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "https://de.wikipedia.org/wiki/Galatabrücke has 466 m, which the English one gives for the bridge of 1912"}
+  placed_in:
+    - Turkey > Istanbul > Beyoğlu
+    - Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1845", until: "1845", source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "the first on this line, of wood, at the wish of the queen mother Bezmiâlem"}
+    - {from: "1863", until: "1863", source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "the second, of wood"}
+    - {from: "1872", until: "1875", source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "the third, 480 m on 24 pontoons"}
+    - {from: "1912", until: "1912", source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "the fourth, a floating bridge of 466 m"}
+    - {from: "1937", until: "1938", source: "https://de.wikipedia.org/wiki/Galatabrücke", note: "the pontoons of the fourth renewed"}
+    - {from: "1992", until: "1994-12", source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "the fifth, a bascule bridge a few metres from the fourth; the infobox has it begun in 1992, the text says that it was under construction when the fourth burned. https://de.wikipedia.org/wiki/Galatabrücke has it opened in 1992"}
+  maker:
+    - {value: Ethem Pertev Paşa, role: builder, source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "of the bridge of 1863"}
+    - {value: G. Wells, role: builder, source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "a British firm; of the bridge of 1875"}
+    - {value: MAN, role: builder, source: "https://de.wikipedia.org/wiki/Galatabrücke", note: "its works at Gustavsburg; the pontoons of 1937 to 1938"}
+    - {value: STFA, role: builder, source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "of the bridge of 1994"}
+    - {value: Thyssen, role: builder, source: "https://de.wikipedia.org/wiki/Galatabrücke", note: "of the bridge of 1994, with STFA"}
+  use:
+    - {value: bridge, from: "1845", source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "for a toll until 31 May 1930"}
+    - {value: restaurants, until: "1992", source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "under the deck of the fourth bridge"}
+    - {value: restaurants, from: "2003", source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "under the deck of today's bridge; since 2002 by https://de.wikipedia.org/wiki/Galatabrücke"}
+  access: {value: open, source: "https://viatravelers.com/places/galata-bridge/", note: "free, day and night, on foot or on tram T1 (page of September 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Galata_Bridge"
+  stood:
+    - {from: "1845", until: "1863", reason: removed, source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "the first bridge"}
+    - {from: "1863", until: "1875", reason: removed, source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "the second"}
+    - {from: "1875", until: "1912", reason: removed, source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "the third, towed up the Golden Horn"}
+    - {from: "1912", until: "1992-05-16", reason: destroyed, source: "https://tr.wikipedia.org/wiki/Galata_Köprüsü", note: "the fourth, by fire"}
+    - {from: "1994-12", source: "https://en.wikipedia.org/wiki/Galata_Bridge", note: "the bridge of today"}
+  picture: "Galata Bridge From Tower.JPG"
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Galata_Bridge"
+  - "https://tr.wikipedia.org/wiki/Galata_Köprüsü"
+  - "https://de.wikipedia.org/wiki/Galatabrücke"
+  - "https://viatravelers.com/places/galata-bridge/"
+  - "https://www.thetraveler.org/karakoy-guide-for-first-time-istanbul-visitors/"
+unmodelled:
+  - fact: "Who designed the Galata Bridge of 1994 the articles tell in two ways: GAMB (Göncer Ayalp) by the English and the Turkish one, Fritz Leonhardt's firm by the German one"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "Who built the Galata Bridge of 1912 the articles tell in two ways: Hüttenwerk Oberhausen by the English one, MAN by the Turkish and the German one"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  The bridge between Eminönü and Karaköy, over the mouth of the Golden Horn. Anglers stand along the rail of the upper deck at almost any
+  hour, trams run down its middle, and fish restaurants and tea houses line the lower deck, nearly level with the water
+  (The Traveler). It is the fifth on this line and the first that does not float; its middle, 80 m wide, opens for ships.
+  Leonardo da Vinci drew a bridge for Bayezid II in 1502, a single arch that was never built. Michelangelo was asked as well and declined.
+  The first bridge was free for three days, and then every foot passenger, animal and carriage paid, by the English article from
+  25 November 1845 and by the Turkish one from 25 October.
+  The fourth burned on 16 May 1992; why is not known. What was left of it was put up again between Balat or Ayvansaray and
+  Hasköy and taken away in 2016 but for a piece at the shore. On that bridge the bar Kemancı stood, where Turkish rock bands began.
+  The lifting leaves of the new bridge were taken out for repair between 2000 and 2001, by the German article.

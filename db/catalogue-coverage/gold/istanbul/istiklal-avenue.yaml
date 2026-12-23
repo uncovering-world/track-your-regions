@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: istiklal-avenue
+ids: {wikidata: Q344348}
+statements:
+  name: İstiklal Avenue
+  alias: [İstiklal Caddesi, Istiklal Street, Independence Avenue, Grande Rue de Péra, Cadde-i Kebir, Grand Avenue of Pera, Μεγάλη Οδός του Πέραν]
+  shape: line
+  location: {lat: 41.03417, lon: 28.97889}
+  line: {osm: way/485070951}
+  outline: {osm: way/485068606}
+  length_km: {value: 1.4, source: "https://en.wikipedia.org/wiki/İstiklal_Avenue"}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://en.wikipedia.org/wiki/İstiklal_Avenue"}
+  use: {value: pedestrian street, from: "1990", source: "https://tr.wikipedia.org/wiki/İstiklal_Caddesi", note: "closed to cars together with its side streets, in works of about seven months"}
+  access: {value: open, source: "https://www.thetraveler.org/best-things-to-do-in-taksim-square-and-istiklal-avenue/", note: "a pedestrian street, open at any time; metro M2 at Taksim and Şişhane (page of September 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/İstiklal_Avenue"
+  stood: true
+  picture: "Istanbul, İstiklâl Caddesi, 2023.jpg"
+kinds:
+  squares-and-streets: {type: street}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/İstiklal_Avenue"
+  - "https://tr.wikipedia.org/wiki/İstiklal_Caddesi"
+  - "https://www.thetraveler.org/best-things-to-do-in-taksim-square-and-istiklal-avenue/"
+unmodelled: []
+notes: |
+  The pedestrian high street of Beyoğlu, from Tünel Square to Taksim Square, with a red tram down its middle and crowds at almost any hour. Its fronts are
+  mostly of the 19th and early 20th centuries, from Neo-Gothic to Art Nouveau; behind them are chain shops, bookshops,
+  cinemas, galleries, and arcades that lead to the parallel streets. Galatasaray Square marks the middle, with the old lycée and a monument of 1973
+  for fifty years of the Republic.
+  It was a narrow road among vineyards and graveyards outside the walls of Galata, and took its present look from the second half of the
+  19th century, as the Grande Rue de Péra. It has been called Independence since the Republic was declared in 1923.
+  In the pogrom of 6 and 7 September 1955 the shops of its Greeks were wrecked. Bombs killed people here on 19 March 2016, five by the English article and
+  four by the Turkish one, and on 13 November 2022, when six died. Marches have in effect been banned on it since the Gezi protests of 2013.

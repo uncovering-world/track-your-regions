@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-botter
+ids: {wikidata: Q99852364}
+statements:
+  name: Casa Botter
+  alias: [Botter House, Botter Apartmanı, Botter Apartment, Casa Botter Sanat ve Tasarım Merkezi]
+  shape: point
+  location: {lat: 41.02922, lon: 28.9754}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: istiklal-avenue, source: "https://en.wikipedia.org/wiki/İstiklal_Avenue"}
+  construction: {from: "1900", until: "1901", source: "https://en.wikipedia.org/wiki/Raimondo_D'Aronco"}
+  maker: {value: "Raimondo D'Aronco", role: architect, source: "https://en.wikipedia.org/wiki/Raimondo_D'Aronco"}
+  use:
+    - {value: fashion house, from: "1901", until: "", source: "https://tr.wikipedia.org/wiki/Botter_Apartmanı", note: "the ground floor, with the workshop above it"}
+    - {value: residence, from: "1901", until: "", source: "https://tr.wikipedia.org/wiki/Botter_Apartmanı", note: "the upper floors, of the Botter family"}
+    - {value: offices, from: "1939~", until: "", source: "https://tr.wikipedia.org/wiki/Botter_Apartmanı", note: "the lower floors, let by the widow"}
+    - {value: bank, from: "1960", until: "", source: "https://tr.wikipedia.org/wiki/Botter_Apartmanı", note: "a branch"}
+    - {value: arts centre, from: "2023-04-15", source: "https://tr.wikipedia.org/wiki/Botter_Apartmanı"}
+  access: {value: open, source: "https://www.arkitera.com/etkinlik/sevgilerle-bedri-rahmi-eyuboglu/", note: "during exhibitions: the one of 28 January to 29 March 2026 was open 10:00-21:00 except Monday, free. No page read tells what is on in December 2026"}
+  visible: something
+  address: "İstiklal Caddesi 235"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Botter_Apartmanı"
+  stood: {from: "1901", source: "https://en.wikipedia.org/wiki/Raimondo_D'Aronco"}
+  picture: "Botter Apartment.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Botter_Apartmanı"
+  - "https://en.wikipedia.org/wiki/Raimondo_D'Aronco"
+  - "https://en.wikipedia.org/wiki/İstiklal_Avenue"
+  - "https://www.arkitera.com/etkinlik/sevgilerle-bedri-rahmi-eyuboglu/"
+unmodelled:
+  - fact: "The tailor Jean Botter lived and worked in Casa Botter, and the writer Ferit Edgü had his advertising agency on its third floor and later lived there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The first Art Nouveau building of Istanbul by the Turkish article, seven floors with the cellar, near the lower end of İstiklal beside the Swedish consulate.
+  Roses on long stems climb round the door, and women's faces look out from the front; the balcony, its lamps and brackets are the
+  architect's own designs.
+  Abdülhamid II had it built for his tailor, the Dutchman Jean Botter, to live and work in. The shop had a gallery for fashion shows, taken out
+  when a bank moved in in 1960. The Botters left for Paris after a son's death and sold the house. It fell into neglect while the heirs of a later owner went to law;
+  the city's heritage office restored it and opened it on 15 April 2023.

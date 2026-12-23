@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beyoglu
+ids: {wikidata: Q217411}
+statements:
+  name: Beyoğlu
+  alias: [Pera, Péra, Πέρα]
+  shape: area
+  location: {lat: 41.03194, lon: 28.97611}
+  outline: {osm: relation/1765892}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  access: {value: open, source: "https://www.thetraveler.org/beyoglu-guide-for-first-time-istanbul-visitors/", note: "streets; metro M2 stops at Taksim and Şişhane, the Tünel climbs from Karaköy, and tram T1 runs along the shore (page of August 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beyoğlu"
+  picture: "Istiklal busy afternoon.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beyoğlu"
+  - "https://tr.wikipedia.org/wiki/Beyoğlu"
+  - "https://www.thetraveler.org/beyoglu-guide-for-first-time-istanbul-visitors/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+unmodelled: []
+notes: |
+  The district north of the Golden Horn, with 225,920 people in 2022, and above all the old Pera on its ridge: İstiklal Avenue, Taksim Square and
+  the steep streets that run off them. Galata, Karaköy, Cihangir, Tophane and Kasımpaşa belong to it too. It is where the city goes out in the
+  evening, for meyhanes, bars, cinemas and music.
+  Pera is Greek for across. Beyoğlu, the bey's son, is by the prevailing theory made from Bailo, the title of Venice's envoy, or tells of Alvise
+  Gritti, a doge's son who lived here. In the 19th century embassies, theatres and shops lined its high street, and most of the people in it were foreigners, Levantines,
+  local Christians and Jews. They left through the 20th century, after the tax of 1942, the pogrom of 1955 and the expulsions of 1964
+  and 1965; the houses fell into decay and have been done up since the 1980s and 1990s.
+  Wikivoyage finds the great days of its nightlife, the 1990s to the 2010s, over, and the quarter still lively.

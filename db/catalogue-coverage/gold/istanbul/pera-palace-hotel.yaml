@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pera-palace-hotel
+ids: {wikidata: Q924603}
+statements:
+  name: Pera Palace Hotel
+  alias: [Pera Palas, Pera Palas Oteli, Pera Palace]
+  shape: point
+  location: {lat: 41.03099, lon: 28.97359}
+  outline: {osm: way/252672894}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://en.wikipedia.org/wiki/Pera_Palace_Hotel"}
+  construction: {from: "1892", until: "1895", source: "https://perapalace.com/en/about-us/", note: "1893 for the start in some of the sources of https://tr.wikipedia.org/wiki/Pera_Palas"}
+  maker: {value: Alexandre Vallaury, role: architect, source: "https://perapalace.com/en/about-us/"}
+  use:
+    - {value: hotel, from: "1895", source: "https://perapalace.com/en/about-us/", note: "for the passengers of the Orient Express"}
+    - {value: museum, from: "1981", source: "https://perapalace.com/en/about-us/", note: "Room 101 alone, Atatürk's"}
+  closure: {from: "2006", until: "2010-09-01", source: "https://en.wikipedia.org/wiki/Pera_Palace_Hotel", note: "for restoration; shut only in 2008 by https://de.wikipedia.org/wiki/Pera_Palas"}
+  access: {value: open, source: "https://perapalace.com/en/campaigns/journey-through-history-at-pera-palace-hotel/", note: "a working hotel (read in December 2026): afternoon tea in the Kubbeli Lounge 15:00-18:00. For Atatürk's Room 101 the page gives 10:00-11:00 or 15:00-16:00 as part of a package with a stay; whether a visitor from the street is let into it now, ask at the desk"}
+  visible: something
+  address: "Meşrutiyet Cad. No:52, Tepebaşı"
+  website: "https://perapalace.com/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pera_Palace_Hotel"
+  stood: {from: "1895", source: "https://en.wikipedia.org/wiki/Pera_Palace_Hotel"}
+  picture: "Istanbul asv2020-02 img39 Pera Palace Hotel.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pera_Palace_Hotel"
+  - "https://tr.wikipedia.org/wiki/Pera_Palas"
+  - "https://de.wikipedia.org/wiki/Pera_Palas"
+  - "https://perapalace.com/en/about-us/"
+  - "https://perapalace.com/en/campaigns/journey-through-history-at-pera-palace-hotel/"
+  - "https://visit.istanbul/pera-palace-ataturk-museum"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+unmodelled:
+  - fact: "Mustafa Kemal Atatürk stayed in Room 101 of the Pera Palace Hotel, by the hotel's page many times between December 1915 and October 1917"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and a stay in a hotel is no residence"
+  - fact: "Agatha Christie was a frequent guest of the Pera Palace Hotel from 1926 to 1932, and Room 411 bears her name"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and a stay in a hotel is no residence"
+  - fact: "Room 101 of the Pera Palace Hotel has been a museum of Atatürk since 1981, with hours of its own, inside a hotel that is open all day"
+    class: part-state
+    missing: "which part of a building is a museum, since when, and when it lets people in"
+  - fact: "Ernest Hemingway stayed at the Pera Palace Hotel after the First World War, as a reporter"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The hotel built for the passengers of the Orient Express, above the Golden Horn at Tepebaşı. Its architect also made the Ottoman Bank's
+  head office, now SALT Galata. The front is neoclassical; inside are an old electric lift in a cage and the Kubbeli hall under its
+  small domes. The hotel says that it was the first in the city with electricity and with an electric lift; the Turkish article has the
+  sources disagree on such firsts.
+  Room 101 was made a museum in 1981, a hundred years after Atatürk's birth, by the hotel. The city's guide has it a museum
+  after his death in 1938.
+  The Turkish article has the hotel's registers begin in 1917 and a ministry place Atatürk here after 4 January 1918; the city's guide
+  has him here from 1917 to 1938.
+  That Agatha Christie wrote Murder on the Orient Express in Room 411 is a rumour by the hotel's own page; Wikivoyage thinks that the
+  first draft was more likely written at Arpachiyah in Iraq.
+  On 11 March 1941 a bomb went off in the luggage of the British legation that had come from Sofia. The English article counts five dead,
+  a study of 2025 that the Turkish one names counts six.

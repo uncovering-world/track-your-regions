@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balik-pazari-beyoglu
+statements:
+  name: Fish Market of Beyoğlu
+  alias: [Balık Pazarı, Beyoğlu Balık Pazarı, Beyoglu Fish Market]
+  shape: point
+  location: {lat: 41.03444, lon: 28.97719}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://en.wikivoyage.org/wiki/Istanbul/Galata", note: "beside Çiçek Pasajı, off İstiklal Avenue"}
+  access: {value: open, source: "judgement", note: "streets, open at any time; no page read gives the hours of the stalls"}
+  visible: something
+  stood: true
+  picture: "Balikci Sahne sokak beyoglu Istanbul 4680.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://en.wikipedia.org/wiki/Çiçek_Pasajı"
+  - "https://en.wikipedia.org/wiki/İstiklal_Avenue"
+  - "https://istanbulclues.com/istanbul-istiklal-street/"
+  - "https://istanbulclues.com/istanbul-mesrutiyet-street/"
+  - "https://tr.wikipedia.org/wiki/Avrupa_Pasajı"
+unmodelled: []
+notes: |
+  The market lanes behind Çiçek Pasajı, round Sahne Street, opposite Galatasaray High School: fishmongers, and small counters that sell fried mussels in
+  bread. Üç Yıldız sells Turkish delight here (Istanbul Clues). It is no fish market of the Bosphorus shore.
+  Two sights open from it. The Armenian church of the Three Altars, Üç Horan, stands behind a door in the market. The
+  Avrupa Pasajı, an arcade of 1874 by Domenico Pulgher with 22 shops, statues between its windows and once mirrors behind its lamps, joins it to Meşrutiyet Street; it sells
+  gifts and old things. Nevizade Sokak, the street of taverns, runs off the market and has a file of its own.
+  No page read says when the market began.

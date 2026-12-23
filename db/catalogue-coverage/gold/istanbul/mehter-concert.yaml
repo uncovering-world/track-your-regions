@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mehter-concert
+ids: {wikidata: Q1261629}
+statements:
+  name: Mehter band concert at the Military Museum
+  alias: [Janissary band, Mehter, Mehter Takımı, Ottoman military band]
+  shape: none
+  placed_in: Turkey > Istanbul
+  held_at:
+    - {value: military-museum, until: "2026-05-31", source: "https://istanbulclues.com/istanbul-military-museum-entrance/", note: "in its Atatürk Hall; the museum has been shut since 1 June 2026, by https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4"}
+    - {value: topkapi-palace, source: "https://www.hurriyetdailynews.com/mehter-performances-return-to-national-palaces-222914", note: "in summer, at the Babüssaade, the gate of the third court"}
+  season_rule: {value: "in the summer of 2026, until 30 September, at 11:00: Tuesday at Dolmabahçe Palace, Wednesday at Topkapı Palace, Thursday at Yıldız Palace", source: "https://www.hurriyetdailynews.com/mehter-performances-return-to-national-palaces-222914", note: "at the museum it was every day at 15:00-16:00 while it was open, by https://istanbulclues.com/istanbul-military-museum-entrance/ of December 2023"}
+  access: {value: restricted, source: "https://www.hurriyetdailynews.com/mehter-performances-return-to-national-palaces-222914", note: "none at the museum, which is shut; at the palaces for their visitors, about 30 minutes, in summer only (page of June 2026). No page read names a place to hear it in winter"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ottoman_military_band"
+  picture: "Istanbul Military Museum Mehter show in 2016 20 9320.jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ottoman_military_band"
+  - "https://tr.wikipedia.org/wiki/Mehter"
+  - "https://www.hurriyetdailynews.com/mehter-performances-return-to-national-palaces-222914"
+  - "https://istanbulclues.com/istanbul-military-museum-entrance/"
+  - "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4"
+unmodelled:
+  - fact: "The Mehter band plays in Istanbul at several places with days of their own: in the summer of 2026 at Dolmabahçe, Topkapı and Yıldız palaces, and until May 2026 at the Military Museum"
+    class: one-of-many-places
+    missing: "a show held at several houses, each with its own days and season"
+  - fact: "The Mehter band was brought back at Istanbul's military museum in 1914 and again in 1952"
+    class: first-date
+    missing: "when a show began; an activity states no stood"
+notes: |
+  The band of the Ottoman army in its old dress: kettledrums, bass drums, cymbals, trumpets and oboes, and slow marches such as
+  "Ceddin Deden". It went before the sultan's troops, and was abolished in 1826 with the Janissaries.
+  The years of its return differ: 1914 and 1952 by the Turkish article, a first try in 1911 and 1953 by the English one.
+  The Wikidata item is that of the band in general, not of the concert at the museum. The concert that the survey names cannot be
+  heard as long as the museum is shut. The band that plays at the palaces is the one of the Ministry of National Defence, which also runs the museum.

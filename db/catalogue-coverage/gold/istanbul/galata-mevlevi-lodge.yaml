@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galata-mevlevi-lodge
+ids: {wikidata: [Q6090478, Q133093317]}
+statements:
+  name: Galata Mevlevi Lodge
+  alias: [Galata Mevlevihanesi, Kulekapı Mevlevihanesi, Galip Dede Tekkesi, Galata Mevlevi Lodge Museum, Galata Mevlevihanesi Müzesi, Divan Edebiyatı Müzesi, Divan Literature Museum]
+  shape: point
+  location: {lat: 41.02803, lon: 28.97513}
+  outline: {osm: way/165718178}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://en.wikivoyage.org/wiki/Istanbul/Galata", note: "just below the lower end of İstiklal Avenue; in 1491 it was wild land outside the walls of Galata"}
+  founded: {from: "1491", source: "https://en.wikipedia.org/wiki/Galata_Mevlevi_Lodge_Museum", note: "the first Mevlevi lodge of the city"}
+  construction:
+    - {from: "1491", until: "", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the first lodge, for İskender Pasha"}
+    - {from: "1649", until: "1649", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the two fountains of Hasan Ağa"}
+    - {from: "1650", until: "1650", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "building works of İsmail Efendi, which the page does not name one by one"}
+    - {from: "1766", until: "1766", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the lodge built again in the year it burned"}
+    - {from: "1791", until: "1791", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the hall for the sema built again and the wooden cells renewed, under Sheikh Galib"}
+    - {from: "1819", until: "1819", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the library, the clock room, the fountain house and the tomb of Halet Efendi; the tomb of İsmail Ankaravî built again"}
+    - {until: "1835", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the kitchen, the prayer room and nine cells, lost in the fire of 1824"}
+    - {from: "1847", until: "1847", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "a cistern, a fountain and a wash house, for Âdile Sultan"}
+    - {from: "1851", until: "1851", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the kitchen, for Abdülmecid I"}
+    - {from: "1859", until: "1859", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the main building of today, with the hall and the cells; 1855 by https://en.wikivoyage.org/wiki/Istanbul/Galata"}
+  maker: {value: Manas Kalfa, role: builder, source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "of the works finished in 1835"}
+  use:
+    - {value: Mevlevi lodge, from: "1491", until: "1925-10-25", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "from the second half of the 16th century to 1608 in the hands of the Halveti order"}
+    - {value: Halveti lodge and classroom, from: "15XX", until: "1608", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi"}
+    - {value: community centre, from: "1925~", until: "", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the main building, as a people's house for a time after 1925"}
+    - {value: primary school, until: "", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the main building, after 1925"}
+    - {value: staff housing, from: "1946~", until: "", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "for people who worked at Topkapı Palace"}
+    - {value: police station, from: "1946", until: "", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the library"}
+    - {value: museum, from: "1975-12-27", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the Museum of Divan Literature until 2007, the lodge's own museum since 21 November 2011"}
+  closure: {from: "2007-05-20", until: "2011-11-21", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "for restoration"}
+  not_in_worship: {from: "1925-10-25", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "closed by the law that shut all lodges"}
+  access: {value: open, source: "https://muze.gov.tr/muze-detay?SectionId=GLT01&DistId=MRK", note: "09:00-18:30, ticket office to 17:30; EUR 7 (read in December 2026). The page names no sema"}
+  season_rule: {value: "every day but Monday", source: "https://muze.gov.tr/muze-detay?SectionId=GLT01&DistId=MRK"}
+  visible: something
+  address: "Galip Dede Cad. No:15, Tünel"
+  website: "https://muze.gov.tr/muze-detay?SectionId=GLT01&DistId=MRK"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Galata_Mevlevi_Lodge_Museum"
+  stood:
+    - {from: "1491", until: "1766", reason: destroyed, source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "the first lodge, by the fire of Tophane"}
+    - {from: "1766", source: "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi", note: "built again in the same year; the main building of today is of 1859"}
+  picture: "Istanbul Galata Mevlevihanesi Grounds Main Building in 2016 3088.jpg"
+kinds:
+  history-museums: {}
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Galata_Mevlevi_Lodge_Museum"
+  - "https://tr.wikipedia.org/wiki/Galata_Mevlevihanesi"
+  - "https://muze.gov.tr/muze-detay?SectionId=GLT01&DistId=MRK"
+  - "https://istanbulclues.com/galata-mevlevi-house-museum/"
+  - "https://www.nomadotravel.app/en/guides/istanbul-whirling-dervishes-guide"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+unmodelled:
+  - fact: "İbrahim Müteferrika and Humbaracı Ahmed Pasha are buried at the Galata Mevlevi Lodge, where their graves were moved in 1942"
+    class: person-tie
+    missing: "who lies buried in a place, and since when"
+  - fact: "The poet Sheikh Galib was sheikh of the Galata Mevlevi Lodge from 9 June 1791 to his death in 1798, and İsmail Ankaravî until his death in 1631"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The oldest dervish lodge of the city, a museum now: a wooden building with an eight-sided hall for the whirling ceremony,
+  dervishes' cells, instruments, calligraphy and marbled paper, behind a gate in the street from the Galata Tower to İstiklal. Its garden is a
+  graveyard with the tombs of the poet Sheikh Galib and of Halet Efendi.
+  Whether the ceremony can be seen here now the pages tell in two ways. The Turkish article has it every Sunday, and an undated guide
+  of nomadotravel.app has tickets sold here from Saturday noon for Sunday at 17:00. Istanbul Clues says that it was stopped for the time
+  being as of 2024, on a page dated December 2026. The museum's own page says nothing of it: ask before you count on it. Other houses are in the file whirling-dervishes.

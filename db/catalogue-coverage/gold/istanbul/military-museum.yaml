@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: military-museum
+ids: {wikidata: Q12808583}
+statements:
+  name: Military Museum (Harbiye)
+  alias: [Istanbul Military Museum, Askerî Müze, Harbiye Askerî Müzesi, Harbiye Military Museum and Cultural Center]
+  shape: point
+  location: {lat: 41.0484, lon: 28.9883}
+  placed_in: Turkey > Istanbul > Şişli
+  founded: {from: "1846", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "in the church of Hagia Irene, by Ahmed Fethi Pasha; in its modern form in 1959 by https://en.wikipedia.org/wiki/Istanbul_Military_Museum"}
+  construction:
+    - {from: "1841", until: "1846", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "begun as a hospital, opened as the military academy on 10 October 1846"}
+    - {from: "1848", until: "1848", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "classrooms for staff officers"}
+    - {from: "1850", until: "1851", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "a riding school"}
+    - {until: "1864", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "rebuilt after a fire in the years of the Crimean War; 1862 by https://tr.wikipedia.org/wiki/Askerî_Müze_(İstanbul)"}
+    - {from: "1966", until: "1993", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "made over into a museum, with a new front on Cumhuriyet Caddesi and a hall of 500 seats for the band; done in 1991 by https://tr.wikipedia.org/wiki/Askerî_Müze_(İstanbul)"}
+  maker:
+    - {value: Garabed Balyan, role: architect, source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "of the building and of its rebuilding of 1864"}
+    - {value: Smith, role: architect, source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "of the riding school; the page calls him an English architect and gives no first name"}
+    - {value: Nezih Eldem, role: architect, source: "https://tr.wikipedia.org/wiki/Askerî_Müze_(İstanbul)", note: "of the works that made it a museum"}
+  use:
+    - {value: military academy, from: "1846-10-10", until: "1936", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "with breaks, one as a French hospital in the Crimean War"}
+    - {value: hospital, from: "185X", until: "185X", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "of the French, in the Crimean War"}
+    - {value: army offices and school for reserve officers, from: "1936", until: "1966", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4"}
+    - {value: museum, from: "1959", until: "", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "in the academy's gymnasium"}
+    - {value: museum, from: "1993-02-10", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4"}
+  closure: {from: "2026-06-01", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "for restoration; no page read says until when"}
+  access: {value: none, source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "closed to visitors for restoration since 1 June 2026, and so says https://www.nomadotravel.app/tr/attractions/military-museum-harbiye (both read in December 2026). In December 2023 it was open 09:00-16:30 except Monday, for 200 TL"}
+  visible: something
+  address: "Cumhuriyet Caddesi, Harbiye"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Military_Museum"
+  stood:
+    - {from: "1846", until: "185X", reason: destroyed, source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4", note: "by a fire in the years of the Crimean War; the page gives it no year of its own"}
+    - {from: "1864", source: "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4"}
+  picture: "Askeri muze Istanbul.jpg"
+kinds:
+  history-museums: {}
+  famous-peoples-places: {type: place-of-study}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Military_Museum"
+  - "https://tr.wikipedia.org/wiki/Askerî_Müze_(İstanbul)"
+  - "https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4"
+  - "https://www.nomadotravel.app/tr/attractions/military-museum-harbiye"
+  - "https://istanbulclues.com/istanbul-military-museum-entrance/"
+unmodelled:
+  - fact: "Mustafa Kemal Atatürk studied at the military academy in Harbiye, the Military Museum of today, from 1899 to 1905, and a classroom is arranged as it was then"
+    class: person-tie
+    missing: "who did what in a place and when: the kind says a place of study, and not whose or in which years"
+notes: |
+  The arms of the Ottoman and Turkish armies in the old military academy: some 5,000 things out of about 50,000 on show, the
+  sultans' campaign tents, swords, armour of men and horses, cannons in the yard, and the chain that is said to have closed the Golden Horn in 1453.
+  The Mehter band played here every afternoon; that is the file mehter-concert.
+  The collection was in Hagia Irene until 1940, was brought back to the Maçka armoury in 1949 after the war, and was shown in the academy's gymnasium
+  from 1959. The English article has it move to Harbiye in 1950.
+  The English article also reports that the museum is criticised for its one-sided telling, with a hall that denies the Armenian genocide.

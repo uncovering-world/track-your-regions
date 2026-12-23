@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arter
+ids: {wikidata: Q25338955}
+statements:
+  name: Arter
+  shape: point
+  location: {lat: 41.0409, lon: 28.9787}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://en.wikipedia.org/wiki/Beyoğlu", note: "in Dolapdere, down the hill behind Taksim"}
+  founded: {from: "2010-05-08", source: "https://en.wikipedia.org/wiki/Arter_(art_center)", note: "by the Vehbi Koç Foundation"}
+  construction: {from: "2015", until: "2019", source: "https://tr.wikipedia.org/wiki/Arter_(sanat_mekanı)"}
+  maker: {value: Grimshaw Architects, role: architect, source: "https://tr.wikipedia.org/wiki/Arter_(sanat_mekanı)", note: "winners of a competition of 2013"}
+  use: {value: museum, from: "2019-09-09", source: "https://en.wikipedia.org/wiki/Arter_(art_center)"}
+  closure: {from: "2020-03-14", until: "2020-06-16", source: "https://tr.wikipedia.org/wiki/Arter_(sanat_mekanı)", note: "the Covid-19 pandemic"}
+  access: {value: open, source: "https://gazeteoksijen.com/koc-100-yil-gazetesi/cagdas-sanat-icin-bir-alan-arter-275958", note: "with exhibitions, talks and a learning programme running (page of May 2026). It gives no days, hours or price, and Arter's own site could not be read"}
+  visible: something
+  address: "Irmak Caddesi No: 13, Dolapdere"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arter_(art_center)"
+  stood: {from: "2019", source: "https://tr.wikipedia.org/wiki/Arter_(sanat_mekanı)"}
+  picture: "Arter Dolapdere.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Arter_(art_center)"
+  - "https://tr.wikipedia.org/wiki/Arter_(sanat_mekanı)"
+  - "https://en.wikipedia.org/wiki/Beyoğlu"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://gazeteoksijen.com/koc-100-yil-gazetesi/cagdas-sanat-icin-bir-alan-arter-275958"
+unmodelled: []
+notes: |
+  The contemporary art museum of the Vehbi Koç Foundation, in a new building of 18,000 square metres: galleries round a central atrium, two halls for
+  performances and talks, a library, a bookshop and a bistro. Its collection holds more than 1,500 works by some 424 artists, by Gazete Oksijen.
+  From 2010 to 2018 it was in Meymenet Han on İstiklal Avenue, which is an exhibition house of the same foundation now, Meşher.
+  A shuttle runs from Taksim and Tepebaşı by the Turkish article; on foot it is 10 to 15 minutes from Taksim.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: macka-park
+ids: {wikidata: Q6098591}
+statements:
+  name: Maçka Park
+  alias: [Maçka Democracy Park, Maçka Demokrasi Parkı, Maçka Parkı]
+  shape: area
+  location: {lat: 41.04406, lon: 28.99367}
+  outline: {osm: way/26970150}
+  placed_in: Turkey > Istanbul > Şişli
+  use: {value: public park, from: "18XX", source: "https://en.wikipedia.org/wiki/Maçka_Park", note: "since the middle of the century; renewed and given its longer name in 1993"}
+  access: {value: open, source: "https://visit.istanbul/macka-democracy-park", note: "every day from early morning until late at night, free (page of March 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maçka_Park"
+  stood: {from: "18XX", source: "https://en.wikipedia.org/wiki/Maçka_Park"}
+  picture: "Maçka Demokrasi Parkı, October 2021 (1).jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Maçka_Park"
+  - "https://tr.wikipedia.org/wiki/Maçka_Demokrasi_Parkı"
+  - "https://en.wikipedia.org/wiki/Maçka_Gondola"
+  - "https://visit.istanbul/macka-democracy-park"
+unmodelled: []
+notes: |
+  The wooded valley between Nişantaşı and Taksim, running down towards Dolmabahçe: paths, playgrounds, a chain of nine pools and two cafés. The city
+  laid it out again in 2021. The Turkish article counts a part of it to Beşiktaş.
+  Until the middle of the 19th century it was part of the gardens of Dolmabahçe Palace.
+  A cable car of 333.5 metres, the Maçka Gondola, has crossed the valley since 11 April 1993, from Maçka to Taşkışla near Taksim, in three and a half
+  minutes.
+  On 10 December 2016 a bomber killed himself, four police officers and a passer-by in the park, moments after a car bomb outside the stadium below.

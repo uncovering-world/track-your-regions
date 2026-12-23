@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rahmi-koc-museum
+ids: {wikidata: Q3404565}
+statements:
+  name: Rahmi M. Koç Museum
+  alias: [Rahmi M. Koç Müzesi, Rahmi M. Koç Industrial Museum]
+  shape: area
+  location: {lat: 41.04227, lon: 28.94926}
+  outline: {osm: relation/4297527}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://www.openstreetmap.org/relation/1765892", note: "by its point, inside OpenStreetMap's outline"}
+  founded: {from: "1994-12-13", source: "https://en.wikipedia.org/wiki/Rahmi_M._Koç_Museum", note: "the day it opened; the article also gives 1991, when the first building was bought"}
+  construction:
+    - {from: "1703", until: "1730", source: "https://en.wikipedia.org/wiki/Rahmi_M._Koç_Museum", note: "the Lengerhane, in the reign of Ahmed III, on foundations of a Byzantine building of the 12th century by https://tr.wikipedia.org/wiki/Rahmi_M._Koç_Müzesi"}
+    - {until: "1861", source: "https://tr.wikipedia.org/wiki/Rahmi_M._Koç_Müzesi", note: "the dockyard of the ferry company Şirket-i Hayriye, across the road on the shore"}
+    - {until: "1994", source: "https://en.wikipedia.org/wiki/Rahmi_M._Koç_Museum", note: "the Lengerhane restored after its roof had burned, and made a museum"}
+  use:
+    - {value: anchor and chain foundry, from: "17XX", until: "", source: "https://en.wikipedia.org/wiki/Rahmi_M._Koç_Museum", note: "the Lengerhane, for the navy"}
+    - {value: warehouse, until: "1951", source: "https://en.wikipedia.org/wiki/Rahmi_M._Koç_Museum", note: "the Lengerhane, of the state tobacco monopoly"}
+    - {value: dockyard, from: "1861", until: "", source: "https://tr.wikipedia.org/wiki/Rahmi_M._Koç_Müzesi", note: "for the upkeep of the ferries"}
+    - {value: museum, from: "1994-12-13", source: "https://en.wikipedia.org/wiki/Rahmi_M._Koç_Museum", note: "the dockyard since July 2001"}
+  access: {value: open, source: "https://rmk-museum.org.tr/istanbul/en/visit-us/hours-and-prices", note: "Tuesday to Friday 09:30-17:30, Saturday and Sunday to 18:00, tickets until half an hour before closing; shut on 31 December, 1 January, and the eve and first day of the religious holidays; 1,000 TL, students 500 TL, a boat tour 250 TL more (read in December 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://rmk-museum.org.tr/istanbul/en/visit-us/hours-and-prices"}
+  visible: something
+  address: "Rahmi M. Koç Caddesi No: 3, Hasköy"
+  website: "https://rmk-museum.org.tr/istanbul/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rahmi_M._Koç_Museum"
+  stood: {from: "17XX", source: "https://en.wikipedia.org/wiki/Rahmi_M._Koç_Museum", note: "the Lengerhane; the dockyard since 1861"}
+  picture: "RMK Lengerhane - panoramio.jpg"
+kinds:
+  science-and-nature-museums: {}
+  mines-and-industrial-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rahmi_M._Koç_Museum"
+  - "https://tr.wikipedia.org/wiki/Rahmi_M._Koç_Müzesi"
+  - "https://rmk-museum.org.tr/istanbul/en/visit-us/hours-and-prices"
+  - "https://istanbulclues.com/rahmi-koc-museum-entrance-fee/"
+  - "https://www.openstreetmap.org/relation/1765892"
+unmodelled:
+  - fact: "The submarine TCG Uluçalireis left the Rahmi M. Koç Museum in 2023 and is shown in Çanakkale, while guides still send people to it here"
+    class: part-state
+    missing: "which part of a museum is gone, and since when"
+notes: |
+  Turkey's first important museum of industry, transport and communications, from the collection of the businessman Rahmi Koç: old cars, trams, engines, aeroplanes, a carriage of
+  the Tünel of 1876, the sultan's railway car, the sloop Kısmet in which Sadun Boro sailed round the world, toys and instruments. It fills a foundry
+  for anchors, a house of the 18th century, and an old dockyard on the water opposite.
+  The submarine that guides still name is gone: TCG Uluçalireis left in 2023 and is shown in Çanakkale now, by the Turkish article.
+  The roof of the Lengerhane burned in 1984 by the English article, in 1990 by the Turkish one. The foundation bought that house in 1991 and the dockyard in 1996 by the English article; the
+  Turkish one has the house bought on 22 August 1996, which is after the museum opened.

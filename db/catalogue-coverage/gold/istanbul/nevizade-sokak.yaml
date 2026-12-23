@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nevizade-sokak
+ids: {wikidata: Q97567822}
+statements:
+  name: Nevizade Sokak
+  alias: [Nevizade Street, Nevizade]
+  shape: point
+  location: {lat: 41.03481, lon: 28.97783}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://tr.wikipedia.org/wiki/Nevizade", note: "beside İstiklal Avenue and the fish market"}
+  use:
+    - {value: workshops, until: "197X", source: "https://tr.wikipedia.org/wiki/Nevizade", note: "body shops for cars and small industry"}
+    - {value: taverns and bars, from: "197X", source: "https://tr.wikipedia.org/wiki/Nevizade", note: "since the taverns of the Krepen Pasajı moved in when that arcade closed"}
+  access: {value: open, source: "https://www.yonder.fr/cityguides/istanbul/restaurants/nevizade-sokak", note: "its restaurants serve every day from noon to 1 in the morning; on weekend evenings the crowd is thick (page of February 2026)"}
+  visible: something
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Nevizade"
+  stood: true
+  picture: "Nevizade 2010.jpeg"
+kinds:
+  squares-and-streets: {type: street}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Nevizade"
+  - "https://www.yonder.fr/cityguides/istanbul/restaurants/nevizade-sokak"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://www.thetraveler.org/beyoglu-nightlife-guide-rooftops-meyhanes-late-nights/"
+unmodelled: []
+notes: |
+  A narrow lane of meyhanes a block from İstiklal Avenue: fish and rakı, and talk above all.
+  Bars with live music stand among them.
+  Fans of Galatasaray drink here before a match; at times they have been kept out in the club's colours, for the noise and the songs (Turkish article).

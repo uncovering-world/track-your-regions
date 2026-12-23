@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-innocence
+ids: {wikidata: Q15961492}
+statements:
+  name: Museum of Innocence
+  alias: [Masumiyet Müzesi, The Museum of Innocence]
+  shape: point
+  location: {value: {lat: 41.03085, lon: 28.97983}, source: "https://www.openstreetmap.org/way/247442912"}
+  outline: {osm: way/247442912}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://en.wikipedia.org/wiki/The_Museum_of_Innocence_(museum)", note: "in Çukurcuma, the quarter of antique shops between İstiklal and Tophane"}
+  founded: {from: "2012-04-28", source: "https://tr.wikipedia.org/wiki/Masumiyet_Müzesi_(müze)", note: "by the novelist Orhan Pamuk"}
+  construction:
+    - {from: "18XX", until: "18XX", source: "https://en.wikipedia.org/wiki/The_Museum_of_Innocence_(museum)", note: "the house"}
+    - {until: "2003", source: "https://tr.wikipedia.org/wiki/Masumiyet_Müzesi_(müze)", note: "made over into the museum's building"}
+  maker:
+    - {value: İhsan Bilgin, role: architect, source: "https://istanbulclues.com/the-museum-of-innocence-istanbul/", note: "of the museum in the house"}
+    - {value: Cem Yücel, role: architect, source: "https://istanbulclues.com/the-museum-of-innocence-istanbul/", note: "of the museum in the house"}
+    - {value: Gregor Sunder-Plassmann, role: architect, source: "https://istanbulclues.com/the-museum-of-innocence-istanbul/", note: "of the museum in the house; with Brigitte Sunder-Plassmann he also arranged what is shown, by https://tr.wikipedia.org/wiki/Masumiyet_Müzesi_(müze)"}
+  use:
+    - {value: apartment house, from: "18XX", until: "", source: "https://istanbulclues.com/the-museum-of-innocence-istanbul/", note: "the Brukner Apartment"}
+    - {value: museum, from: "2012-04-28", source: "https://tr.wikipedia.org/wiki/Masumiyet_Müzesi_(müze)"}
+  access: {value: open, source: "https://www.masumiyetmuzesi.org/en/zi-yaret-g%C3%BCn-ve-saatleri", note: "10:00-18:00, last entry 17:30; shut on 1 January and the first days of the two great feasts; 800 TL, 400 TL for Turkish citizens; the ticket printed in the last chapter of the novel lets one reader in free; a wheelchair gets to the ground floor only (read in December 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.masumiyetmuzesi.org/en/zi-yaret-g%C3%BCn-ve-saatleri"}
+  visible: something
+  address: "Çukurcuma Caddesi, Dalgıç Çıkmazı No: 2"
+  website: "https://www.masumiyetmuzesi.org/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Museum_of_Innocence_(museum)"
+  stood: {from: "18XX", source: "https://en.wikipedia.org/wiki/The_Museum_of_Innocence_(museum)"}
+  picture: "The Museum of Innocence.jpg"
+kinds:
+  history-museums: {}
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Museum_of_Innocence_(museum)"
+  - "https://tr.wikipedia.org/wiki/Masumiyet_Müzesi_(müze)"
+  - "https://www.masumiyetmuzesi.org/en/m%C3%BCze"
+  - "https://www.masumiyetmuzesi.org/en/zi-yaret-g%C3%BCn-ve-saatleri"
+  - "https://istanbulclues.com/the-museum-of-innocence-istanbul/"
+  - "https://istanbulclues.com/istanbul-best-museums/"
+  - "https://www.openstreetmap.org/way/247442912"
+unmodelled: []
+notes: |
+  A museum of a novel, made by the man who wrote it. Orhan Pamuk gathered things from the 1990s on for a book and a museum at once: the book came out in
+  2008. In it Kemal collects whatever Füsun, whom he loves, has touched, and this is the house of her family. The museum shows
+  what the people of the story wore, used and saw, in 83 cabinets for 83 chapters, and so daily life in Istanbul from
+  1950 to 2000. A large glass case holds 4,213 cigarette ends. The museum says that neither needs the other to be enjoyed.
+  It was the European Museum of the Year 2014.
+  The English article calls the house wooden. The Turkish one has the museum's building put on the plot of the Brukner Apartment
+  and finished in 2003, which leaves open how much of the old house stands. Istanbul Clues counts it with Cihangir.

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taksim-square
+ids: {wikidata: Q736072}
+statements:
+  name: Taksim Square
+  alias: [Taksim Meydanı, Taksim]
+  shape: area
+  location: {value: {lat: 41.03729, lon: 28.98535}, source: "https://www.openstreetmap.org/relation/4473230"}
+  outline: {osm: relation/4473230}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://en.wikipedia.org/wiki/Taksim_Square"}
+  construction:
+    - {from: "1732", until: "1733", source: "https://tr.wikipedia.org/wiki/Taksim_Meydanı", note: "the water house of Mahmud I, which gave the square its name"}
+    - {from: "1928", until: "1928", source: "https://tr.wikipedia.org/wiki/Taksim_Meydanı", note: "the Republic Monument set up in the middle, which made a square of an open field"}
+    - {from: "1939", until: "1943", source: "https://en.wikipedia.org/wiki/Taksim_Gezi_Park", note: "Gezi Park on the north side, in place of the artillery barracks, pulled down in 1940"}
+    - {from: "1946", until: "1969-04-12", source: "https://en.wikipedia.org/wiki/Atatürk_Cultural_Center", note: "the first cultural centre on the east side, halted from 1953 to 1956; pulled down in 2018"}
+    - {from: "2012", until: "2013-09", source: "https://tr.wikipedia.org/wiki/Taksim_Meydanı", note: "the traffic put underground and the square given to walkers"}
+    - {from: "2017-02-17", until: "2021-05-28", source: "https://en.wikipedia.org/wiki/Taksim_Mosque", note: "the Taksim Mosque on its west side"}
+    - {from: "2018", until: "2021-10-29", source: "https://tr.wikipedia.org/wiki/Taksim_Meydanı", note: "the Atatürk Cultural Centre on its east side, pulled down in February 2018 and built anew"}
+  maker:
+    - {value: Pietro Canonica, role: artist, source: "https://en.wikipedia.org/wiki/Taksim_Square", note: "the Republic Monument"}
+    - {value: Giulio Mongeri, role: architect, source: "https://tr.wikipedia.org/wiki/Taksim_Cumhuriyet_Anıtı", note: "the base and the setting of the monument"}
+    - {value: Henri Prost, role: designer, source: "https://en.wikipedia.org/wiki/Taksim_Square", note: "the plan of the square and of Gezi Park"}
+    - {value: Şefik Birkiye, role: architect, source: "https://en.wikipedia.org/wiki/Taksim_Mosque", note: "the mosque, with Selim Dalaman"}
+    - {value: Selim Dalaman, role: architect, source: "https://en.wikipedia.org/wiki/Taksim_Mosque", note: "the mosque"}
+    - {value: Hayati Tabanlıoğlu, role: architect, source: "https://en.wikipedia.org/wiki/Atatürk_Cultural_Center", note: "the first cultural centre"}
+    - {value: Murat Tabanlıoğlu, role: architect, source: "https://en.wikipedia.org/wiki/Atatürk_Cultural_Center", note: "the cultural centre of 2021"}
+  access: {value: open, source: "https://www.thetraveler.org/taksim-square-guide-for-first-time-istanbul-visitors/", note: "a public square; metro M2 below it, the funicular to Kabataş, the tram along İstiklal Avenue (page of August 2026). The police close it round sensitive dates, as on 1 May 2026, by https://www.birgun.net/haber/istanbul-abluka-altinda-metro-vapur-ve-yollar-kapatildi-709659"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taksim_Square"
+  stood: {from: "1928", source: "https://tr.wikipedia.org/wiki/Taksim_Meydanı", note: "a square only since the monument was put up; an open field and a crossroads before"}
+  picture: "Istanbul Taksim.png"
+kinds:
+  squares-and-streets: {type: square}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taksim_Square"
+  - "https://tr.wikipedia.org/wiki/Taksim_Meydanı"
+  - "https://en.wikipedia.org/wiki/Taksim_Mosque"
+  - "https://en.wikipedia.org/wiki/Atatürk_Cultural_Center"
+  - "https://tr.wikipedia.org/wiki/Taksim_Cumhuriyet_Anıtı"
+  - "https://www.thetraveler.org/taksim-square-guide-for-first-time-istanbul-visitors/"
+  - "https://www.birgun.net/haber/istanbul-abluka-altinda-metro-vapur-ve-yollar-kapatildi-709659"
+  - "https://www.openstreetmap.org/relation/4473230"
+  - "https://en.wikipedia.org/wiki/Taksim_Gezi_Park"
+unmodelled: []
+notes: |
+  The wide paved square at the upper end of İstiklal Avenue, the hub of the modern city: the metro, buses, big hotels, and
+  the Republic Monument, 11 m high, where people meet. It shows Atatürk as soldier on one side and as statesman on the other. The new mosque and the
+  new cultural centre, both of 2021, face each other across it, and Gezi Park lies on the north. Most visitors pass through in 15 to 30 minutes (The Traveler).
+  Taksim means division: water led from the forests north of the city was shared out from a stone house at the corner, which still stands.
+  The square is where the country has demonstrated. On 1 May 1977 shots were fired into the crowd of Labour Day; 34 people died by the Turkish article
+  and 36 by the English one. In 2013 the plan to rebuild the barracks in Gezi Park set off protests across Turkey. Since
+  then demonstrations have been banned on the square.

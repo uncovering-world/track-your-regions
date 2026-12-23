@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: istanbul-modern
+ids: {wikidata: Q1463961}
+statements:
+  name: İstanbul Modern
+  alias: [Istanbul Museum of Modern Art, İstanbul Modern Sanat Müzesi, Istanbul Modern]
+  shape: point
+  location: {value: {lat: 41.02591, lon: 28.98281}, source: "https://www.openstreetmap.org/node/5640069827"}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: karakoy, source: "https://www.istanbulmodern.org/en/corporate/history"}
+  founded: {from: "2004-12-11", source: "https://en.wikipedia.org/wiki/Istanbul_Modern"}
+  construction:
+    - {from: "1957", until: "1958", source: "https://www.istanbulmodern.org/en/corporate/history", note: "Antrepo No. 4, a warehouse for dry cargo, the museum's first house"}
+    - {from: "2004", until: "2004-12", source: "https://www.istanbulmodern.org/en/corporate/history", note: "the warehouse made over into a museum"}
+    - {from: "2018", until: "2022", source: "https://tr.wikipedia.org/wiki/İstanbul_Modern", note: "the museum that stands, in the warehouse's place"}
+  maker:
+    - {value: Sedad Hakkı Eldem, role: architect, source: "https://www.istanbulmodern.org/en/corporate/history", note: "of the warehouse, gone now"}
+    - {value: Tabanlıoğlu Architects, role: architect, source: "https://www.istanbulmodern.org/en/corporate/history", note: "made the warehouse over into a museum in 2004"}
+    - {value: Renzo Piano Building Workshop, role: architect, source: "https://www.istanbulmodern.org/en/corporate/history", note: "of the building that stands"}
+  use:
+    - {value: warehouse, from: "1958", until: "", source: "https://www.istanbulmodern.org/en/corporate/history"}
+    - {value: museum, from: "2004-12-11", until: "2018", source: "https://en.wikipedia.org/wiki/Istanbul_Modern"}
+    - {value: museum, from: "2023-05-04", source: "https://www.istanbulmodern.org/en/corporate/history"}
+  access: {value: open, source: "https://www.istanbulmodern.org/en/visit/museum", note: "10:00-18:00, Friday to 20:00, last entry 30 minutes before closing; shut on 1 January and the first day of the religious holidays; 1,000 TL, 650 TL reduced; for people who live in Turkey 600 TL, and free on Thursday 10:00-14:00 (read in December 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.istanbulmodern.org/en/visit/museum"}
+  visible: something
+  address: "Tophane İskele Caddesi No:1/1"
+  website: "https://www.istanbulmodern.org/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Modern"
+  stood:
+    - {from: "1958", until: "2018~", reason: demolished, source: "https://en.wikipedia.org/wiki/Istanbul_Modern", note: "the warehouse; the page tells of its demolition for the Galataport project without a day, after the museum left in 2018"}
+    - {from: "2022", source: "https://tr.wikipedia.org/wiki/İstanbul_Modern"}
+  picture: "Outside view of the Istanbul Modern, 2022.jpg"
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Modern"
+  - "https://tr.wikipedia.org/wiki/İstanbul_Modern"
+  - "https://www.istanbulmodern.org/en/corporate/history"
+  - "https://www.istanbulmodern.org/en/visit/museum"
+  - "https://www.openstreetmap.org/node/5640069827"
+unmodelled: []
+notes: |
+  Turkey's first museum of modern and contemporary art, on the Bosphorus in the Galataport cruise harbour. Turkish painting, sculpture,
+  photography and new media, changing exhibitions, a cinema and a library. The roof has a sheet of water a few centimetres deep, with a view of the
+  old city and the Galata Tower.
+  From 2018 to 2022, while its house was built anew, it was shown in the former Union Française in Beyoğlu, a building of 1896 by
+  Alexandre Vallaury.
+  The museum's own page has the new house rise where Antrepo No. 4 stood; the English article has it close to that place. Its five storeys are
+  covered in aluminium panels that change with the light. The museum moved in in 2022 and opened on 4 May 2023.
+  The Museum of Painting and Sculpture next to it, in Antrepo No. 5, is another institution.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cicek-pasaji
+ids: {wikidata: Q595289}
+statements:
+  name: Çiçek Pasajı
+  alias: [Flower Passage, Cité de Péra, Hristaki Pasajı, Sait Paşa Geçidi, Sait Paşa Pasajı]
+  shape: point
+  location: {lat: 41.03394, lon: 28.97792}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: istiklal-avenue, source: "https://en.wikipedia.org/wiki/Çiçek_Pasajı", note: "its main door is on the avenue, the other on Sahne Street"}
+  construction:
+    - {until: "1876", source: "https://tr.wikipedia.org/wiki/Çiçek_Pasajı", note: "on the ground of the Naum Theatre, which burned in 1870"}
+    - {until: "1988", source: "https://tr.wikipedia.org/wiki/Çiçek_Pasajı", note: "put up again after it fell in, true to its old look"}
+  maker: {value: Kleanthis Zannos, role: architect, source: "https://en.wikipedia.org/wiki/Çiçek_Pasajı"}
+  use:
+    - {value: shops and flats, from: "1876", until: "", source: "https://tr.wikipedia.org/wiki/Çiçek_Pasajı", note: "24 shops and 18 flats"}
+    - {value: flower shops, from: "1917~", until: "195X", source: "https://tr.wikipedia.org/wiki/Çiçek_Pasajı", note: "first Russian women who had fled the Revolution; flower auctions in the 1940s"}
+    - {value: taverns and restaurants, from: "194X", until: "1978-05-10", source: "https://tr.wikipedia.org/wiki/Çiçek_Pasajı", note: "taverns drew the crowd by the 1940s and filled the whole passage by the end of the 1950s"}
+    - {value: taverns and restaurants, from: "1988", source: "https://tr.wikipedia.org/wiki/Çiçek_Pasajı"}
+  closure: {until: "2005-12", source: "https://tr.wikipedia.org/wiki/Çiçek_Pasajı", note: "a short while, for the renewal of its front"}
+  access: {value: open, source: "https://www.tarihicicekpasaji.com/", note: "free to walk through; ten restaurants (page of December 2026, which gives no hours). In August 2026 the signs of an ice cream shop covered part of the front, by https://gazeteoksijen.com/turkiye/cicek-pasajinda-tartisma-yaratan-goruntu-285252"}
+  visible: something
+  address: "Hüseyinağa Mh., İstiklal Caddesi Saitpaşa Geçidi 176/6, 34435 Beyoğlu/İstanbul"
+  website: "https://www.tarihicicekpasaji.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Çiçek_Pasajı"
+  stood:
+    - {from: "1876", until: "1978-05-10", reason: collapsed, source: "https://tr.wikipedia.org/wiki/Çiçek_Pasajı", note: "it fell in overnight; 12 people died"}
+    - {from: "1988", source: "https://tr.wikipedia.org/wiki/Çiçek_Pasajı"}
+  picture: "Istanbul Çiçek Pasajı - Cité de Pera.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Çiçek_Pasajı"
+  - "https://tr.wikipedia.org/wiki/Çiçek_Pasajı"
+  - "https://www.tarihicicekpasaji.com/"
+  - "https://gazeteoksijen.com/turkiye/cicek-pasajinda-tartisma-yaratan-goruntu-285252"
+unmodelled: []
+notes: |
+  A covered arcade off İstiklal Avenue with a rich front of 1876, caryatids and a clock that no longer runs, and inside two rows of
+  meyhanes under a glass roof. The banker Hristaki Zografos had it built as a new sort of house, shops below and flats above.
+  The name Flower Passage comes from its flower sellers: Russian women first, who took shelter in it from the soldiers of the occupation, and from the
+  1940s the florists of Beyoğlu. Yahya Kemal, Sait Faik and other writers drank in it. In 1908 the grand vizier Said Pasha bought it.
+  It fell in one night in 1978 and lay in ruin for ten years, so what stands is largely a rebuilding; since then it has lived mostly from
+  tourists, by the Turkish article. The English one tells of the renewal of 1988 and not of the fall. It was painted again in 2022.
