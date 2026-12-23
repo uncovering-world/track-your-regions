@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: waiuku
+ids: {wikidata: Q584671}
+statements:
+  name: Waiuku
+  shape: area
+  location: {lat: -37.25, lon: 174.73333}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1851", source: "https://www.waiukutown.co.nz/waiukutown/waiuku-history", note: "marked out as a town by the government, which sold the lots that year; a port was here from about 1843, the year the German article gives"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/awhitu-peninsula", note: "about an hour by car from the city (page of December 2026)"}
+  visible: something
+  website: "https://www.waiukutown.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Waiuku"
+  picture: "Queen St, Waiuku near Wesley Methodist Church, looking north.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q584671"
+  - "https://en.wikipedia.org/wiki/Waiuku"
+  - "https://de.wikipedia.org/wiki/Waiuku"
+  - "https://www.waiukutown.co.nz/waiukutown/waiuku-history"
+  - "https://www.waiukutown.co.nz/waiukutown/attractions"
+  - "https://www.aucklandnz.com/explore/awhitu-peninsula"
+  - "https://www.aucklandnz.com/explore/glenbrook-vintage-railway"
+unmodelled:
+  - fact: "The writer Elsie Locke spent much of her childhood in Waiuku and set her children's book The End of the Harbour of 1968 there"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A country town at the end of a long arm of the Manukau Harbour. The Kentish Hotel, opened in 1851 by Edward Constable, calls itself the oldest hotel of the country that has held a licence without a break.
+  Behind it, in the Tamakae Reserve on the water, stand a few old buildings: a cottage, a creamery and the jail of 1865. A museum is close by, open Wednesday 10:00-12:00 and Sunday 13:30-16:00.
+  Canoes were carried over land here between the harbour and the Waikato River. In the Waikato War of 1863 and 1864 it was a frontier post with a blockhouse, and the trade was lost.
+  The name means water and a clay used as soap: Tamakae was washed with it when called from his garden to meet a woman of high rank, and she chose him.
+  On some Sundays and public holidays from late October to early June a steam train runs from Glenbrook to the edge of the town and back, 15 km in an hour.

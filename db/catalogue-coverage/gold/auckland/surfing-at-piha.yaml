@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: surfing-at-piha
+statements:
+  name: Surfing at Piha
+  shape: none
+  is_class: true
+  placed_in: New Zealand > Auckland
+  held_at: {value: piha, source: "https://en.wikipedia.org/wiki/Piha"}
+  access: {value: open, source: "https://pihasurfacademy.com/", note: "with Piha Surf Academy a group lesson of two hours costs 80 New Zealand dollars from the age of 10, a private one 139, board and wetsuit included; lessons start at 9:00, 11:00, 14:00 and 16:00 from the trailer at 23 Marine Parade South (page read in December 2026)"}
+  website: "https://pihasurfacademy.com/"
+  picture: "Surfers at Piha Beach (7187483494).jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Piha"
+  - "https://de.wikipedia.org/wiki/Piha"
+  - "https://pihasurfacademy.com/"
+  - "https://www.aucklandnz.com/explore/piha-surf-academy"
+  - "https://safeswim.org.nz/locations/piha-beach"
+  - "https://www.piha.co.nz/things-to-do/surfing/"
+unmodelled:
+  - fact: "Board riding began at Piha in 1958 by the English article, in 1956 by the German one"
+    class: first-date
+    missing: "when an activity was first done in a place"
+notes: |
+  The surf of the west coast on the beach where board riding began in New Zealand, in 1958 by the English article and 1956 by the German one. National and international championships have been held here.
+  The waves are strong and so are the rips. Beginners learn in the white water of South Piha with a coach beside them, no more than six to one coach.
+  When Auckland Council asked surfers, Piha came out as the most surfed and best-liked break of the region, by the village's site.

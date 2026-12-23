@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kumeu-chardonnay
+statements:
+  name: Kumeū Chardonnay
+  alias: [Kumeu Chardonnay]
+  shape: none
+  placed_in: {value: New Zealand > Auckland, source: "https://en.wikipedia.org/wiki/Auckland_wine_region"}
+  held_at:
+    - {value: kumeu-wine-country, source: "https://en.wikipedia.org/wiki/Auckland_wine_region", note: "where the grapes grow"}
+    - {value: kumeu-river-wines, source: "https://en.wikipedia.org/wiki/Auckland_wine_region"}
+    - {value: soljans-estate-winery, source: "https://en.wikipedia.org/wiki/Auckland_wine_region"}
+  website: "https://www.aucklandnz.com/inspire/wine-and-dine-the-ultimate-guide-to-aucklands-vine"
+  picture: "Bird netting on grapevines, Kumeu.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Auckland_wine_region"
+  - "https://en.wikipedia.org/wiki/Kumeū"
+  - "https://de.wikipedia.org/wiki/Kumeu"
+  - "https://www.aucklandnz.com/inspire/wine-and-dine-the-ultimate-guide-to-aucklands-vine"
+  - "https://www.aucklandnz.com/inspire/spotlight-on-aucklands-northwest"
+unmodelled:
+  - fact: "Kumeū Chardonnay carries the name of Kumeū, a protected geographical indication for wine"
+    class: product-label
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  The white wine that made the country north-west of Auckland known. Kumeu River's has the greatest name: the British critic Jancis Robinson and others often place it with the finest white Burgundies, such as Montrachet.
+  Chardonnay grows on 85 per cent of the vineyard land of Kumeū. Soljans and Coopers Creek make good ones too, the latter under the name Swamp Reserve.
+  Taste it at the wineries themselves.
+  No page read says who made the first one or when.

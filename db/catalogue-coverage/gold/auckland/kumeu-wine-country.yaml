@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kumeu-wine-country
+ids: {wikidata: Q267227}
+statements:
+  name: Kumeū wine country
+  alias: [Kumeu Wine Country]
+  shape: area
+  location: {value: {lat: -36.77583, lon: 174.55528}, source: "https://www.wikidata.org/wiki/Q267227", note: "the point of the town of Kumeū, round which the vineyards lie"}
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://www.aucklandnz.com/inspire/wine-and-dine-the-ultimate-guide-to-aucklands-vine", note: "by car, about 25 minutes from the centre. Each winery has its own gate and hours; there is no ticket for the region (page read in December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/kumeu"
+  picture: 'Tatura Trellis "V-shape" grape vine system.jpg'
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q267227"
+  - "https://en.wikipedia.org/wiki/Auckland_wine_region"
+  - "https://en.wikipedia.org/wiki/Kumeū"
+  - "https://de.wikipedia.org/wiki/Kumeu"
+  - "https://www.aucklandnz.com/explore/kumeu"
+  - "https://www.aucklandnz.com/inspire/wine-and-dine-the-ultimate-guide-to-aucklands-vine"
+  - "https://www.aucklandnz.com/inspire/spotlight-on-aucklands-northwest"
+  - "https://bushandbeach.co.nz/tour/auckland-wine-country/"
+unmodelled:
+  - fact: "Kumeū is a protected geographical indication for wine, within the larger one of Auckland, which was entered in 2018"
+    class: product-label
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  Family wineries among fields and orchards north-west of the city, round the towns of Kumeū, Huapai and Waimauku. The city's tourism site calls Kumeū and Waimauku Auckland's oldest wine regions. The grape is Chardonnay, on 85 per cent of the vineyard land.
+  Croatian families made it, such as the Nobilos and the Brajkoviches in the early 1940s; one article puts the first wineries in the late 19th century, when Croats dug kauri gum here.
+  Kumeu River and Soljans have files of their own. Among the others open to visitors are Coopers Creek, with jazz on summer Sundays, and Westbrook, with a lily pond.
+  A tour from the city takes in several cellar doors with lunch, so nobody has to drive.
+  The Wikidata item Q267227 and the articles on Kumeū are about the town; no item of the wine region was found.

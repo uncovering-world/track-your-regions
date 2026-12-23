@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: te-henga-walkway
+statements:
+  name: Te Henga Walkway
+  shape: line
+  placed_in: New Zealand > Auckland
+  length_km: {value: 1.8, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/muriwai-and-te-henga-area/tracks/te-henga-walkway/", note: "one way from Constable Road to Tirikohua Point, all that is left open; the whole walkway to Bethells Beach was 10 km, by https://freewalks.nz/te-henga-walkway/"}
+  closure: {from: "2023", until: "2024-11-05", source: "https://www.doc.govt.nz/news/media-releases/2024-media-releases/aucklands-te-henga-walkway-re-opens-to-viewing-point-post-cyclone-gabrielle/", note: "after some 20 landslides early in 2023; only the northern end was opened again"}
+  access: {value: restricted, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/muriwai-and-te-henga-area/tracks/te-henga-walkway/", note: "one goes in from Constable Road near Muriwai and must turn back at Tirikohua Point, 65 minutes one way. The way crosses private land with stock; no dogs, by https://freewalks.nz/te-henga-walkway/ (pages read in December 2026)"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/muriwai-and-te-henga-area/tracks/te-henga-walkway/"
+  picture: {rule: "the cliffs seen from the viewpoint of the walkway", note: "no picture of it was found on Commons in December 2026"}
+  line: [{osm: way/712735458}, {osm: way/712735457}, {osm: way/712735469}]
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/muriwai-and-te-henga-area/tracks/te-henga-walkway/"
+  - "https://www.doc.govt.nz/news/media-releases/2024-media-releases/aucklands-te-henga-walkway-re-opens-to-viewing-point-post-cyclone-gabrielle/"
+  - "https://freewalks.nz/te-henga-walkway/"
+  - "https://www.tripideas.nz/place/bethells-road-to-oneill-bay"
+  - "https://www.tripideas.nz/place/te-henga-walkway-muriwai"
+  - "https://www.aucklandnz.com/explore/te-henga-walkway"
+unmodelled:
+  - fact: "The Te Henga Walkway is closed from Tirikohua Point south to Bethells Beach, where the cliffs collapsed in early 2023"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  What is left of a famous walk along the cliffs between Muriwai and Bethells Beach. From Constable Road steep steps lead down to a farm valley and a natural viewpoint at 1.2 km, with the coast open to the north and south, then along the clifftop to Tirikohua Point.
+  Some 30,000 people a year used to walk the whole way. The Department of Conservation does not mean to build the lost part again, and is looking for a new name for the short one with Te Kawerau ā Maki. For them this is an old way between Muriwai and Te Henga, with forts and places where peace was made.
+  Pages disagree on the southern end, from Bethells Road to O'Neill Bay: a walkers' site changed on 21 October 2026 offers it, a travel site changed on 13 October has it shut for long, since a bridge was washed away.
+  The city's tourism page and a travel site of October 2026 still call the whole walkway closed; the department, which keeps the track, has the northern end open.
+  The track is slippery after rain.

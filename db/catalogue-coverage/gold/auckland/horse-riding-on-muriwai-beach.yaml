@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: horse-riding-on-muriwai-beach
+statements:
+  name: Horse riding on Muriwai Beach
+  shape: none
+  is_class: true
+  placed_in: New Zealand > Auckland
+  held_at: {value: muriwai-beach, source: "https://www.muriwaibeachhorsetreks.co.nz/horse-treks/"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/muriwai-beach-horse-treks", note: "with Muriwai Beach Horse Treks from the horse park on Coast Road, Tuesday to Sunday 8:30-17:00 (page of December 2026). Riders must be at least 5 years old and weigh no more than 95 kg; rides of one and two hours for beginners, longer ones for those who can trot and canter, by https://www.muriwaibeachhorsetreks.co.nz/horse-treks/, which gives no price"}
+  website: "https://www.muriwaibeachhorsetreks.co.nz/"
+  picture: {rule: "riders on the black sand of Muriwai Beach", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.muriwaibeachhorsetreks.co.nz/"
+  - "https://www.muriwaibeachhorsetreks.co.nz/horse-treks/"
+  - "https://www.muriwaibeachhorsetreks.co.nz/about/"
+  - "https://www.aucklandnz.com/explore/muriwai-beach-horse-treks"
+  - "https://en.wikipedia.org/wiki/Muriwai_Regional_Park"
+unmodelled: []
+notes: |
+  A ride up the black sand, through the dunes and back under the pines of Woodhill Forest, with a splash in a water hole when tide and weather allow. Beginners can be led on a rein. Rides for the experienced are from the age of 16 and up to 90 kg, and may not be offered in the hottest and the wettest months.
+  The regional park has a horse park just south of the Ōkiritoto Stream, where riders with horses of their own unload them, and trails for riding to the north of it.

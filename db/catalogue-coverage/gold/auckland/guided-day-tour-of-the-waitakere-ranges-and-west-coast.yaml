@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guided-day-tour-of-the-waitakere-ranges-and-west-coast
+statements:
+  name: Guided day tour of the Waitākere Ranges and the west coast
+  shape: none
+  is_class: true
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: waitakere-ranges, source: "https://bushandbeach.co.nz/tour/wilderness-experience-nature-tour/"}
+    - {value: arataki-visitor-centre, source: "https://bushandbeach.co.nz/tour/wilderness-experience-nature-tour/", note: "the first stop"}
+    - {value: piha, source: "https://bushandbeach.co.nz/tour/wilderness-experience-nature-tour/"}
+    - {value: karekare-falls, source: "https://bushandbeach.co.nz/tour/coast-rainforest-walk/", note: "on the longer tour only"}
+  access: {value: open, source: "https://bushandbeach.co.nz/tour/wilderness-experience-nature-tour/", note: "with Bush and Beach, every afternoon, five hours, 210 New Zealand dollars for an adult and 105 for a child, fetched from the hotel and brought back; the walking tour of seven hours with a picnic costs 325, by https://bushandbeach.co.nz/tour/coast-rainforest-walk/ (pages read in December 2026)"}
+  website: "https://bushandbeach.co.nz/"
+  picture: {rule: "a guide with a small group in the forest or on the black sand", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://bushandbeach.co.nz/"
+  - "https://bushandbeach.co.nz/tour/wilderness-experience-nature-tour/"
+  - "https://bushandbeach.co.nz/tour/coast-rainforest-walk/"
+  - "https://www.aucklandnz.com/explore/bush-and-beach"
+  - "https://www.aucklandnz.com/inspire/discover-these-incredible-tours-in-the-auckland-region"
+unmodelled: []
+notes: |
+  The forest and the black sand in one afternoon or a day, for those without a car. The guide stops at the visitor centre of Arataki, with its view and its Māori carvings, walks through the rainforest and goes down to Piha.
+  The longer tour visits Karekare Falls, a picnic place and a clifftop path. It has up to three walks of an hour each with many steps, so one must be fit.
+  Lunch is part of the longer tour only. The company runs it as a private tour too.

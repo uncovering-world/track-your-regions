@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: canyoning-in-the-waitakere-ranges
+statements:
+  name: Canyoning in the Waitākere Ranges
+  alias: [Piha canyoning]
+  shape: none
+  is_class: true
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: kitekite-falls, source: "https://awoladventures.co.nz/canyoning-adventures/piha-canyon/", note: "the descent begins with ropes over the falls"}
+    - {value: waitakere-ranges, source: "https://awoladventures.co.nz/canyoning-adventures/piha-canyon/", note: "the Piha Canyon"}
+  season_rule: {value: "All year in the Piha Canyon, best from October to April", source: "https://awoladventures.co.nz/2026/12/14/when-is-piha-canyoning-season/", note: "the company's page of questions says that it runs all year round"}
+  access: {value: open, source: "https://awoladventures.co.nz/canyoning-adventures/piha-canyon/", note: "with AWOL Adventures, when at least four people come: a full day 225 New Zealand dollars, from the age of 12, a half day 195, a trip by night 225, both from the age of 10; the ride from the city and back is 30 dollars more. Wetsuit, helmet and harness are lent (page read in December 2026)"}
+  website: "https://awoladventures.co.nz/"
+  picture: {rule: "people on ropes in the Piha Canyon or on Kitekite Falls", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://awoladventures.co.nz/"
+  - "https://awoladventures.co.nz/canyoning-adventures/piha-canyon/"
+  - "https://awoladventures.co.nz/canyoning-adventures/blue-canyon/"
+  - "https://awoladventures.co.nz/information/"
+  - "https://awoladventures.co.nz/2026/12/14/when-is-piha-canyoning-season/"
+  - "https://en.wikipedia.org/wiki/Kitekite_Falls"
+unmodelled:
+  - fact: "In December 2026 the Blue Canyon in the Waitākere Ranges cannot be visited, because the tracks to it were closed in 2018 against kauri dieback"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  Down a stream with ropes, on foot and by jumps, through a narrow volcanic gorge that no path reaches. The trip starts with a walk of 35 minutes through the forest; the longest drop on a rope is 50 metres. A cave, pools and the beach of Piha come after.
+  At night the walls are lit by glow-worms and one's own headlamp.
+  No experience is needed. One should weigh between 35 and 120 kg.
+  The other canyon the company used to go to, the Blue Canyon, has been out of reach since 2018. Climbing on Kitekite Falls without a licensed guide is forbidden.

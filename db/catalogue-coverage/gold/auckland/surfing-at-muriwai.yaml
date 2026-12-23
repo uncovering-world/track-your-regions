@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: surfing-at-muriwai
+statements:
+  name: Surfing at Muriwai
+  shape: none
+  is_class: true
+  placed_in: New Zealand > Auckland
+  held_at: {value: muriwai-beach, source: "https://www.aucklandnz.com/explore/muriwai-beach"}
+  season_rule: {value: "All year; the surf school is open daily", source: "https://www.muriwaisurfschool.co.nz/"}
+  access: {value: open, source: "https://www.muriwaisurfschool.co.nz/beginner-surf-lessons-auckland", note: "with Muriwai Surf School group lessons of two hours daily at 10:30 and 15:00 from the age of 9 for 80 New Zealand dollars, a private one of an hour and a half for 160, board and wetsuit included; five group lessons cost 350 (page read in December 2026). The school, at 458 Motutara Road, also hires out boards"}
+  website: "https://www.muriwaisurfschool.co.nz/"
+  picture: "Surfer and sea reflecting the sun (Unsplash).jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.aucklandnz.com/explore/muriwai-beach"
+  - "https://www.aucklandnz.com/explore/muriwai-surf-school"
+  - "https://www.muriwaisurfschool.co.nz/"
+  - "https://www.muriwaisurfschool.co.nz/beginner-surf-lessons-auckland"
+  - "https://de.wikipedia.org/wiki/Muriwai_Beach"
+unmodelled: []
+notes: |
+  Surf for every level on a long open beach. Learners stay on the main beach; those who know what they are doing go round the corner to Māori Bay, where the waves are rough.
+  The surf school stands less than a minute's walk from the sand and has taught for over 20 years. It says that there are waves all the year, with the best in the summer months.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lion-rock
+ids: {wikidata: Q32245922}
+statements:
+  name: Lion Rock
+  alias: [Te Piha, Whakaari]
+  shape: area
+  location: {lat: -36.95369, lon: 174.46609}
+  placed_in: New Zealand > Auckland
+  within: {value: piha, source: "https://en.wikipedia.org/wiki/Lion_Rock_(New_Zealand)", note: "on the beach, between its northern and southern parts"}
+  construction: {until: "1919-12", source: "https://en.wikipedia.org/wiki/Piha", note: "the memorial on the rock to local sawmillers who served in the First World War, unveiled then"}
+  use: {value: "fortified Māori village (pā), called Whakaari", until: "", source: "https://en.wikipedia.org/wiki/Lion_Rock_(New_Zealand)", note: "taken by a war party of Ngāti Whātua around 1700"}
+  access: {value: restricted, source: "https://www.tripideas.nz/place/lion-rock", note: "one walks round it on the beach, but the track up is closed because of storm damage, and the top had been shut for good before that because of falling rock (page of October 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/piha-beach"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lion_Rock_(New_Zealand)"
+  picture: "Lion Rock, Piha Beach.jpg"
+  outline: {osm: relation/14218600}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q32245922"
+  - "https://en.wikipedia.org/wiki/Lion_Rock_(New_Zealand)"
+  - "https://de.wikipedia.org/wiki/Lion_Rock_(Piha_Beach)"
+  - "https://en.wikipedia.org/wiki/Piha"
+  - "https://de.wikipedia.org/wiki/Piha"
+  - "https://www.aucklandnz.com/explore/piha-beach"
+  - "https://www.tripideas.nz/place/lion-rock"
+  - "https://insidegovernment.co.nz/piha-cordon-to-be-lifted/"
+unmodelled:
+  - fact: "In October 2026 the track up Lion Rock is closed because of storm damage, while one can walk round the rock on the beach"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  The rock that stands in the middle of Piha beach and looks like a lying lion from the land. It is the neck of a volcano some 16 million years old, left standing when the softer rock round it wore away.
+  Its village was the pā Whakaari, which means exposed to view. Terraces and platforms are left on the slopes, worn by erosion.
+  The track up was already reported damaged and closed in May 2023, after the storms of that year. The city's tourism page still invites visitors to climb it; the travel site that has it closed was changed in October 2026.
+  At its foot a bronze plaque of 1894 remembers Professor Thomas, who spoke up early for the protection of the ranges.
+  The height differs by source: 52 metres in the English article, a little over 80 in the German one, 101 on a travel site.

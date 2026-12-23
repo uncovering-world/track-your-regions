@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hillary-trail
+statements:
+  name: Hillary Trail
+  alias: [Te Ara Tūhura, Hillary Trail Te Ara Tūhura]
+  shape: line
+  placed_in: New Zealand > Auckland
+  within: {value: waitakere-ranges, source: "https://en.wikipedia.org/wiki/Waitākere_Ranges"}
+  length_km: {value: 77, source: "https://en.wikipedia.org/wiki/Waitākere_Ranges", note: "as it was opened, from the Arataki Visitor Centre to Muriwai; the village site of Piha has 75. No page read measures what is left"}
+  closure: {from: "2018", until: "", source: "https://en.wikipedia.org/wiki/Arataki_Visitor_Centre", note: "of the whole trail, against kauri dieback, and still so in 2023. The parts from Huia to Anawhata can be walked again, by https://www.tripideas.nz/place/hillary-trail-te-ara-tuhura; no page read says since when"}
+  access: {value: restricted, source: "https://www.tripideas.nz/place/hillary-trail-te-ara-tuhura", note: "in October 2026 one can walk from Huia by Whatipū, Karekare and Piha to Anawhata, in two days or more, with camp sites on the way; the rest is closed or damaged. The city no longer promotes it as one trail"}
+  visible: something
+  website: "https://www.tripideas.nz/place/hillary-trail-te-ara-tuhura"
+  picture: "Hillary trail marker.jpg"
+  line: {osm: relation/371816}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Waitākere_Ranges"
+  - "https://en.wikipedia.org/wiki/Arataki_Visitor_Centre"
+  - "https://www.tripideas.nz/place/hillary-trail-te-ara-tuhura"
+  - "https://www.piha.co.nz/things-to-do/hillary-trail/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/muriwai-and-te-henga-area/tracks/te-henga-walkway/"
+unmodelled:
+  - fact: "In October 2026 the Hillary Trail can be walked from Huia to Anawhata, while its stretch along the Te Henga Walkway is destroyed"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  A tramping route of several days through the forest and along the cliffs of the west coast, opened on 11 January 2010 and named after Sir Edmund Hillary. It went from the visitor centre at Arataki to Muriwai in four days.
+  First the kauri disease closed it, then the storms of 2023 broke it. The cliffs under the walkway north of Bethells Beach collapsed, and that part is closed. Hillary's markers still stand on the stretches that have opened.
+  Those have been made easier: gravel and boardwalk where there was mud, with many steps left.
+  The council's own pages could not be read, so what is open is told from one travel site, changed on 13 October 2026. Ask at Arataki before setting out.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: soljans-estate-winery
+statements:
+  name: Soljans Estate Winery
+  alias: [Soljans]
+  shape: area
+  location: {value: {lat: -36.78832, lon: 174.57859}, source: "https://www.openstreetmap.org/way/350577148", note: "the winery and its café"}
+  address: "366 State Highway 16, Kumeū"
+  placed_in: New Zealand > Auckland
+  within: {value: kumeu-wine-country, source: "https://www.aucklandnz.com/explore/soljans-estate-winery"}
+  founded: {from: "1937", source: "https://www.aucklandnz.com/explore/soljans-estate-winery", note: "at Henderson; the article on Kumeū says 1932"}
+  stood: {from: "2002", source: "https://www.aucklandnz.com/explore/soljans-estate-winery", note: "at Kumeū"}
+  use: {value: vineyard and winery, from: "2002", source: "https://www.aucklandnz.com/explore/soljans-estate-winery"}
+  access: {value: open, source: "https://www.nzwine.com/en/winery/soljans-estate-winery", note: "every day, with a cellar door and a café; tours and guided tastings for groups of ten or more, booked ahead (page read in December 2026, without a date)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/soljans-estate-winery"
+  picture: {rule: "the winery or its vines on State Highway 16", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.openstreetmap.org/way/350577148"
+  - "https://www.aucklandnz.com/explore/soljans-estate-winery"
+  - "https://www.nzwine.com/en/winery/soljans-estate-winery"
+  - "https://www.aucklandnz.com/inspire/wine-and-dine-the-ultimate-guide-to-aucklands-vine"
+  - "https://www.aucklandnz.com/inspire/spotlight-on-aucklands-northwest"
+  - "https://en.wikipedia.org/wiki/Kumeū"
+unmodelled: []
+notes: |
+  One of the old Croatian wine families, now in its fifth generation, with a café and a tasting counter about 20 minutes from the city, at the gate of Kumeū's wine country. Its best known bottle is Fusion, a sparkling Muscat.
+  The Soljans began at Henderson in the 1930s and came here in 2002. They call themselves the third oldest family winery of the country.
+  The wine is made on the spot, from their own grapes and from grapes of other regions.
+  The winery's own site could not be read, so the hours of the day are not known.

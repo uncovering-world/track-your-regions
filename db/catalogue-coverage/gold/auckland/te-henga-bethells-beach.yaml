@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: te-henga-bethells-beach
+ids: {wikidata: Q7690809}
+statements:
+  name: Te Henga (Bethells Beach)
+  alias: [Bethells Beach, Te Henga]
+  shape: area
+  location: {value: {lat: -36.88841, lon: 174.44949}, source: "https://www.openstreetmap.org/way/154982151", note: "on the beach; the item's point stands inland"}
+  placed_in: New Zealand > Auckland
+  within: {value: waitakere-ranges, source: "https://www.aucklandnz.com/explore/bethells-beach"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/bethells-beach", note: "by car, about 45 minutes from the centre, then on foot along the stream. Large waves and strong rip currents; lifeguards watch it at times from late spring to early autumn, and nobody should enter the water when the red and yellow flags are not up (page of 23 December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/bethells-beach"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Te_Henga_/_Bethells_Beach"
+  picture: "Bethels Beach - West Coast.jpg"
+  outline: {osm: way/154982151}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.openstreetmap.org/way/154982151"
+  - "https://www.wikidata.org/wiki/Q7690809"
+  - "https://en.wikipedia.org/wiki/Te_Henga_/_Bethells_Beach"
+  - "https://www.aucklandnz.com/explore/bethells-beach"
+  - "https://safeswim.org.nz/locations/bethells-beach"
+unmodelled: []
+notes: |
+  Two kilometres of black sand and high dunes where the Waitākere River runs into the sea. The village had 255 people at the census of 2023. Behind the dunes lie three lakes that the sand has dammed, among them Lake Wainamu, where people swim.
+  The article calls it the fourth most dangerous beach in the country to swim at.
+  Henga is the gunwale of a canoe turned over, which the long dunes look like. Bethells is the family that still owns much of the land. The double name was made official in 1976.
+  This was a main settlement of Te Kawerau ā Maki; shells at Kauwahaia Island show people here by 1600 at the latest. In the middle of the 19th century 1,180 hectares were set aside for them for ever, but the Native Land Court of 1865 turned the land into single titles and much of it was sold to settlers.
+  The storms of early 2023 flooded the river and did great damage to roads, bridges and houses.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piha
+ids: {wikidata: Q1001794}
+statements:
+  name: Piha
+  alias: [Piha Beach]
+  shape: area
+  location: {lat: -36.95, lon: 174.469}
+  placed_in: New Zealand > Auckland
+  within: {value: waitakere-ranges, source: "https://en.wikipedia.org/wiki/Piha", note: "on their western edge"}
+  use:
+    - {value: sawmill for kauri, from: "1910", until: "1921", source: "https://en.wikipedia.org/wiki/Kitekite_Falls", note: "on the ground of today's Stedfast Park"}
+    - {value: "Māori villages and forts (pā)", until: "", source: "https://en.wikipedia.org/wiki/Piha", note: "among them Whakaari on Lion Rock and one at Te Waha Point"}
+  closure: {from: "2023-02", until: "2023-05", source: "https://insidegovernment.co.nz/piha-cordon-to-be-lifted/", note: "to all but residents, after Cyclone Gabrielle"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/piha-beach", note: "by car over the hills, about an hour from the centre. Large waves and strong rip currents; lifeguards watch it at times from late spring to early autumn, and nobody should enter the water when the red and yellow flags are not up. Swimming in the lagoon is not advised because of the water, by https://safeswim.org.nz/locations/piha-lagoon (pages of 23 December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/piha-beach"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Piha"
+  picture: "Piha beach 2018.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://insidegovernment.co.nz/piha-cordon-to-be-lifted/"
+  - "https://en.wikipedia.org/wiki/Kitekite_Falls"
+  - "https://www.wikidata.org/wiki/Q1001794"
+  - "https://en.wikipedia.org/wiki/Piha"
+  - "https://de.wikipedia.org/wiki/Piha"
+  - "https://safeswim.org.nz/locations/piha-beach"
+  - "https://safeswim.org.nz/locations/piha-lagoon"
+  - "https://www.piha.co.nz/the-past/surf-clubs/"
+  - "https://www.aucklandnz.com/explore/piha-beach"
+  - "https://www.aucklandnz.com/inspire/8-easy-self-drive-day-trips-around-auckland"
+unmodelled: []
+notes: |
+  One of the most popular beaches near Auckland, on the wild side: black sand, heavy surf and Lion Rock in the middle, which parts it into a northern and a southern beach. The village behind had 1,044 people at the census of 2023.
+  The sand is dark from the iron of old volcanoes. At the southern end lies the Gap, a lagoon at low tide with a blowhole beside it; high tide cuts off the way to it.
+  Board riding began here in New Zealand, in 1958 by the English article and in 1956 by the German one. The Piha Surf Life Saving Club was founded in 1934, and a second club watches North Piha. The currents have taken many lives, most of them outside the hours of the lifeguards. The television series Piha Rescue was filmed with them.
+  The name comes from Te Piha, the old name of Lion Rock, for the pattern of waves breaking on it. The place belongs to the land of Te Kawerau ā Maki.
+  Cyclone Gabrielle brought floods and slips early in 2023, and the main road was closed to all but residents until May of that year.

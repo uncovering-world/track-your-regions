@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: west-wave-pool
+ids: {wikidata: Q118878544}
+statements:
+  name: West Wave Pool and Leisure Centre
+  alias: [West Wave, Ngā Puna Kaukau]
+  shape: point
+  location: {lat: -36.8759, lon: 174.6344}
+  address: "20 Alderman Drive, Henderson"
+  placed_in: New Zealand > Auckland
+  construction: {until: "1990", source: "https://en.wikipedia.org/wiki/Henderson,_New_Zealand", note: "for the Commonwealth Games of that year"}
+  stood: {from: "1990", source: "https://en.wikipedia.org/wiki/Henderson,_New_Zealand"}
+  use: {value: swimming pools and sports centre, source: "https://aucklandleisure.co.nz/locations/west-wave-pool-and-leisure-centre/"}
+  access: {value: open, source: "https://aucklandleisure.co.nz/locations/west-wave-pool-and-leisure-centre/", note: "Monday to Friday 5:30-21:30, Saturday and Sunday 6:00-19:00; shut on Christmas Day and Boxing Day. A swim is free up to the age of 16 and 8.50 New Zealand dollars for adults, the slides 5.60 more (page of 24 December 2026)"}
+  visible: something
+  website: "https://aucklandleisure.co.nz/locations/west-wave-pool-and-leisure-centre/"
+  picture: "West Wave 20240531 125224.jpg"
+kinds: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q118878544"
+  - "https://aucklandleisure.co.nz/locations/west-wave-pool-and-leisure-centre/"
+  - "https://aucklandleisure.co.nz/west-wave-centre-update"
+  - "https://en.wikipedia.org/wiki/Henderson,_New_Zealand"
+  - "https://en.wikivoyage.org/wiki/Auckland/West_Auckland"
+unmodelled:
+  - fact: "West Wave in Henderson is a public swimming centre with a wave pool and slides"
+    class: no-kind
+    missing: "a kind for a public swimming pool or water park"
+notes: |
+  A big public pool under a roof, for a day of bad weather. There are lanes for swimming, a diving pool, a wave pool, a slide, a lazy river, warm pools, a sauna and gyms.
+  The waves do not run all day: five minutes on and fifteen off, on weekdays from 16:00 to 17:30 and at weekends from 11:00 to 15:00. The slide has the same hours on weekdays.
+  It was built for the swimming of the Commonwealth Games of 1990.
+  Parts of it are shut for repairs in turn each year, in 2026 from 31 August to 13 September.

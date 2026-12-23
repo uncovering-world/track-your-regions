@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parakai-springs
+statements:
+  name: Kaipātiki Hot Springs
+  alias:
+    - {value: Parakai Springs, until: "", source: "https://www.kaipatikihotsprings.co.nz/about/", note: "its former name"}
+  shape: point
+  location: {value: {lat: -36.6606, lon: 174.4332}, source: "https://en.wikivoyage.org/wiki/Helensville"}
+  address: "150 Parkhurst Road, Parakai 0830"
+  placed_in: New Zealand > Auckland
+  stood: true
+  use: {value: bathing in hot spring water, source: "https://www.kaipatikihotsprings.co.nz/venue/"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/kaipatiki-hot-springs", note: "every day of the year: Monday, Wednesday and Sunday 10:00-20:00, Tuesday and Thursday 9:00-20:00, Friday and Saturday 10:00-21:00 (page of December 2026); bus 125 stops outside. Private spas and the sauna cost extra; the page of prices was empty"}
+  visible: something
+  website: "https://www.kaipatikihotsprings.co.nz/"
+  picture: {rule: "the outdoor pool or the slides of the baths at Parakai today", note: "only pictures of the baths of about 1912 were found on Commons in December 2026"}
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.kaipatikihotsprings.co.nz/about/"
+  - "https://www.kaipatikihotsprings.co.nz/venue/"
+  - "https://www.aucklandnz.com/explore/kaipatiki-hot-springs"
+  - "https://en.wikipedia.org/wiki/Parakai"
+  - "https://en.wikivoyage.org/wiki/Helensville"
+unmodelled: []
+notes: |
+  Hot pools beside the village of Parakai near Helensville, about 40 minutes by car from the city. There is a big outdoor pool with a shallow edge for small children, an indoor pool at 40 degrees, two long slides, private spas and a pool in the rocks for adults only.
+  The water is naturally hot and comes up through bores.
+  Older guides call it Parakai Springs. The new name is the old Māori one of the area, the swampy flat land where flounder were caught.
+  Robert Mair found one hot pool here in 1864. In 1905 a bore was sunk and a year later there was a bathhouse; for some twenty-five years people came to a resort with 24 private baths and a Massage Institute. By 1958 those swimming baths were closed. No page read says when today's pools were built.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kaipara-harbour
+ids: {wikidata: Q1721483}
+statements:
+  name: Kaipara Harbour
+  shape: area
+  location: {lat: -36.39, lon: 174.22}
+  placed_in:
+    - New Zealand > Auckland
+    - {value: New Zealand > Northland, source: "https://en.wikipedia.org/wiki/Kaipara_Harbour", note: "the northern part"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/kaipara", note: "from Helensville, about 45 minutes by car from the centre; cruises go out for half a day or longer (page read in December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/kaipara"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kaipara_Harbour"
+  picture: "New Zealand landfall - Kaipara Harbour, 16 Aug. 2010 - Flickr - PhillipC.jpg"
+  outline: {osm: relation/8659194}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1721483"
+  - "https://en.wikipedia.org/wiki/Kaipara_Harbour"
+  - "https://de.wikipedia.org/wiki/Kaipara_Harbour"
+  - "https://www.aucklandnz.com/explore/kaipara"
+  - "https://www.aucklandnz.com/explore/helensville"
+unmodelled: []
+notes: |
+  One of the largest harbours in the world: 947 square kilometres at high tide, of which 409 are bare mud and sand at low tide. It runs some 60 km from north to south, a system of river valleys that the sea has filled, and is mostly shallow.
+  The mouth is six kilometres wide, with moving sandbanks in front of it that sailors call the graveyard. At least 43 ships have been lost there, some say as many as 110, more than anywhere else in the country. A lighthouse of 1884 stands on the northern side, no longer in use.
+  In the 19th century kauri timber and gum went out this way. Today there are hardly any ships and no large town on its shores.
+  Ngāti Whātua are the people of the harbour. In tradition the chief Kahumatamomoe was served the root of the para fern here and named the place after it: kai is food.
+  In September some 30,000 wading birds arrive, some of them from Siberia.

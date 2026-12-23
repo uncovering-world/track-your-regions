@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: awhitu-peninsula
+ids: {wikidata: Q65040378}
+statements:
+  name: Āwhitu Peninsula
+  alias: [Awhitu Peninsula, Manukau Peninsula]
+  shape: area
+  location: {lat: -37.167, lon: 174.633}
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://www.aucklandnz.com/explore/awhitu-peninsula", note: "by car, about an hour from the city to Waiuku and 30 to 40 minutes more to the northern end; bring water, food and a full tank (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/awhitu-peninsula"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Āwhitu_Peninsula"
+  picture: "Āwhitu Peninsula 20220103 122022.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q65040378"
+  - "https://en.wikipedia.org/wiki/Āwhitu_Peninsula"
+  - "https://en.wikipedia.org/wiki/Āwhitu_Regional_Park"
+  - "https://www.aucklandnz.com/explore/awhitu-peninsula"
+  - "https://www.tripideas.nz/place/awhitu-regional-park"
+  - "https://freewalks.nz/auckland/awhitu-regional-park-walk/track/"
+unmodelled: []
+notes: |
+  Fifty kilometres of farmland between the Tasman Sea and the Manukau Harbour, with few people. The ocean side is cliffs and black sand, the harbour side slopes gently to quiet beaches. The whole of it is an old sand dune, built up over the last two million years.
+  At the northern tip the Manukau Heads rise to 285 metres, with the lighthouse that one may climb. In the regional park on the harbour are easy walks, two sandy beaches and the farmhouse of the Brook family of 1878, who sold the farm in 1971; the park opened in 1975. Swim there at high tide. No dogs, and the gate is locked at 21:00 while summer time is kept, at 19:00 in the rest of the year.
+  At Hamiltons Gap a stream has cut through to the wild western shore.
+  At Ōrua Bay chiefs of the Manukau and the Waikato signed the Treaty of Waitangi on 20 March 1840; several refused. Ngāti Te Ata are among the people of this land.
+  The name tells of the regret of Hoturoa, captain of the Tainui canoe, when he left.

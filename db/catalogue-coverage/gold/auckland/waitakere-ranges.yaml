@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: waitakere-ranges
+ids: {wikidata: Q1807035}
+statements:
+  name: Waitākere Ranges
+  alias: [Waitakere Ranges, Te Wao Nui o Tiriwa, Te Wao Nui a Tiriwa]
+  shape: area
+  location: {lat: -36.95, lon: 174.55}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1940", source: "https://en.wikipedia.org/wiki/Waitākere_Ranges", note: "the Auckland Centennial Memorial Park, put together from reserves held by the city council since 1895; the Waitākere Ranges Regional Park since 1964"}
+  construction:
+    - {until: "1948", source: "https://en.wikipedia.org/wiki/Waitākere_Ranges", note: "the Lower Nihotupu Reservoir"}
+    - {until: "1929", source: "https://en.wikipedia.org/wiki/Waitākere_Ranges", note: "the Huia Reservoir"}
+    - {until: "1923", source: "https://en.wikipedia.org/wiki/Waitākere_Ranges", note: "the Upper Nihotupu Reservoir"}
+    - {until: "1910", source: "https://en.wikipedia.org/wiki/Waitākere_Ranges", note: "the Waitākere Dam, over the Waitākere Falls"}
+  use:
+    - {value: regional park, from: "1964", source: "https://en.wikipedia.org/wiki/Waitākere_Ranges", note: "made one single park of 17,000 hectares by 1992"}
+    - {value: Auckland Centennial Memorial Park, from: "1940", until: "1964", source: "https://en.wikipedia.org/wiki/Waitākere_Ranges", note: "grown out of reserves the city council had held since 1895"}
+    - {value: drinking water for Auckland from five reservoirs, from: "1910", source: "https://en.wikipedia.org/wiki/Waitākere_Ranges", note: "the first was the Waitākere Dam, the last the Lower Nihotupu of 1948"}
+    - {value: felling of kauri timber, from: "183X", until: "192X", source: "https://en.wikipedia.org/wiki/Waitākere_Ranges", note: "23 mills worked here between 1840 and 1940; the article has the industry end in the 1920s"}
+  access: {value: open, source: "https://www.aucklandnz.com/inspire/a-guide-to-aucklands-regional-parks", note: "by car; keep to the open tracks and clean shoes at every station against kauri dieback. Dogs are kept off most tracks (page of September 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/te-wao-nui-o-tiriwa-waitakere-ranges"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Waitākere_Ranges"
+  picture: "Waitakere Ranges from Scenic Drive.jpg"
+  outline: {osm: relation/3659121}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1807035"
+  - "https://en.wikipedia.org/wiki/Waitākere_Ranges"
+  - "https://de.wikipedia.org/wiki/Waitākere_Ranges"
+  - "https://www.aucklandnz.com/explore/te-wao-nui-o-tiriwa-waitakere-ranges"
+  - "https://www.aucklandnz.com/inspire/a-guide-to-aucklands-regional-parks"
+  - "https://www.aucklandnz.com/inspire/8-easy-self-drive-day-trips-around-auckland"
+unmodelled:
+  - fact: "In September 2026 some tracks in the Waitākere Ranges remain closed to protect the kauri trees, while others have been upgraded and are open"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  The forested hills between Auckland and the Tasman Sea, 25 km west of the centre: cliffs, waterfalls, five reservoirs and the black-sand beaches of Piha, Karekare, Te Henga and Muriwai. The highest point is Te Toiokawharu, 474 metres. They are the eastern slopes of a large old volcano that stood to the west.
+  This is the land of Te Kawerau ā Maki. By the English article the government acquired around 100,000 acres of it in 1853 and 1854, bought from other tribes without consulting them, and by the 1950s almost all that was left had been partitioned and sold.
+  Loggers felled an estimated 120,000 trees. What grows today is mostly young forest coming back.
+  A disease of the kauri tree, found here in 2006, now decides where one may walk. Te Kawerau ā Maki laid a rāhui, a ban on entering, in 2017, and the council closed the forest with some exceptions from 1 May 2018. Tracks have reopened one by one since, with boardwalks and gravel. The article says that many are marked as permanently closed. The council's list of open tracks could not be read; the visitor centre at Arataki has it.
+  Volunteers have trapped introduced predators in the park since 2002, and kōkako, whitehead and robin were brought back.
+  Arthur Mead, the engineer who built the dams, talked the council and the landowners into enlarging the park.
+  The outline is of the regional park; the ranges with their foothills are larger, 27,720 hectares by the English article.
