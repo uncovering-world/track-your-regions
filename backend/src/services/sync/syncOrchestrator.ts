@@ -41,6 +41,7 @@ import type { SyncRunContext, SyncServiceConfig } from './syncContract.js';
 import type { SyncProgress, RunVerdict, ErrorDetail, SyncRunOptions } from './types.js';
 import { runningSyncs, isTerminalSyncStatus } from './types.js';
 import { passOf } from './passes.js';
+import { countingLiveRequests, liveRequestsOfRun, logLiveRequests } from '../liveRequests.js';
 import { refreshRobotsForRun } from '../robots/robotsSignals.js';
 import type { LifetimeView } from './lifetimeWrites.js';
 import { readLifetimes } from './places/lifetime.js';
@@ -256,11 +257,20 @@ function withdrawalSkipOf(own: string | null, scoped: string | null): string | n
  * writes everything except the experiences themselves. That makes a real source
  * delta reviewable without spending it.
  */
-export async function orchestrateSync<T>(
+export function orchestrateSync<T>(
   config: SyncServiceConfig<T>,
   triggeredBy: number | null,
   options: SyncRunOptions = {},
   pass?: PassSlot,
+): Promise<void> {
+  return countingLiveRequests(() => runSource(config, triggeredBy, options, pass), config.liveRequestsPerRun);
+}
+
+async function runSource<T>(
+  config: SyncServiceConfig<T>,
+  triggeredBy: number | null,
+  options: SyncRunOptions,
+  pass: PassSlot | undefined,
 ): Promise<void> {
   const { sourceId, logPrefix } = config;
   const dryRun = options.dryRun ?? false;
@@ -435,6 +445,7 @@ export async function orchestrateSync<T>(
     // poller see `running: false` while it is still going — and read a status
     // the placement may be about to downgrade.
     finishedStatus = finalStatus === 'failed' ? 'failed' : 'complete';
+    progress.liveRequests = liveRequestsOfRun();
     progress.statusMessage = completionMessage(progress, finalStatus, skipped);
 
     // Stopped before the close, so no progress write lands behind it.
@@ -460,6 +471,7 @@ export async function orchestrateSync<T>(
   } finally {
     // Both paths above have closed it already; this is for a path that forgot.
     await progressWriter.close();
+    logLiveRequests(logPrefix);
 
     // The run is not over, but it is no longer processing items: placement is
     // its own phase, and a window of its own on a first run, where the whole

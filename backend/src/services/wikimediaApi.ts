@@ -21,9 +21,13 @@
  * back whole, so a slow body neither overlaps the next request nor escapes the
  * pause a slow answer asks for. No more of a body is taken in than the caller's
  * `megabytes` (`outsideAnswer.ts`): one that is larger ends the request there.
+ *
+ * A run that has sent its share of requests (`liveRequests.ts`) is refused the
+ * turn: `LiveRequestsSpent`, which no caller tries again.
  */
 
 import { wikiAt } from './actionApiAnswer.js';
+import { spendLiveRequest } from './liveRequests.js';
 import { ANSWER_MEGABYTES, readBytesAnswer, readRefusalText } from './outsideAnswer.js';
 
 /** The gap between two requests that answered quickly: under five a second. */
@@ -180,6 +184,7 @@ async function oneTurn(url: string | URL, init: RequestInit, options: ActionApiO
   try {
     await Promise.race([previous, abortedOf(request.signal)]);
     if (stopped() || !(await waitUntil(Math.max(nextStartAt, heldUntil), stopped))) throw notSent(request.signal);
+    spendLiveRequest(address);
     const startedAt = Date.now();
     try {
       const signals = [request.signal, options.timeoutMs === undefined ? undefined : AbortSignal.timeout(options.timeoutMs)]

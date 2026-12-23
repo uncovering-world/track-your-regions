@@ -145,7 +145,14 @@ export function completionMessage(
     + lifeHomesSentence(progress.lifeHomes)
     + (progress.alone ? '; run alone, from the pass\'s whole gather: the pass\'s other kinds did not run' : '')
     + keptGatherSentence(progress.keptGather)
-    + unavailableModelSentence(progress.unavailableModel);
+    + unavailableModelSentence(progress.unavailableModel)
+    + liveRequestsSentence(progress.liveRequests);
+}
+
+/** That the run left something unread because it had sent its share of requests (ADR-0303); nothing otherwise. */
+function liveRequestsSentence(asked: SyncProgress['liveRequests']): string {
+  if (!asked?.stopped) return '';
+  return `. Wikipedia and Commons were asked ${asked.share} times, the most this run may, so some answers wait for the next run`;
 }
 
 /**

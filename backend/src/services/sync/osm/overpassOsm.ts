@@ -40,6 +40,7 @@ import {
   classifyOsmError, OSM_BACKOFF_CEILING_MS, OSM_MAX_RETRIES, OsmQuestionRefusedError, refuseOrRetry,
 } from './retry.js';
 import { assertTagValues, OSM_TAG_KEYS, type DigTags, type KeepWkt } from './types.js';
+import { countLiveRequest } from '../../liveRequests.js';
 import { ANSWER_MEGABYTES, readJsonAnswer } from '../../outsideAnswer.js';
 import { assertRobotsAllow } from '../../robots/robotsSignals.js';
 
@@ -283,6 +284,7 @@ async function askOverpass(
   await assertRobotsAllow(endpoint);
   const { signal, release } = abortOn(declaredTimeoutMs(query), options.isCancelled);
   try {
+    countLiveRequest(endpoint);
     const response = await (options.fetchImpl ?? fetch)(endpoint, {
       method: 'POST',
       headers: {

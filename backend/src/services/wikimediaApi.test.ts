@@ -5,6 +5,7 @@
  * work.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { countingLiveRequests, LIVE_REQUESTS_PER_RUN, LiveRequestsSpent, liveRequestsOfRun } from './liveRequests.js';
 import {
   ACTION_API_DEFAULT_HOLD_MS, ACTION_API_GAP_MS, ACTION_API_SLOW_PAUSE_MS, actionApiFetch, holdOf, resetActionApiTurn,
 } from './wikimediaApi.js';
@@ -137,6 +138,33 @@ describe('retryHeld', () => {
     await vi.runAllTimersAsync();
     expect((await done).status).toBe(200);
     expect(starts[1] - starts[0]).toBe(10_000);
+  });
+});
+
+describe('one run\'s share of requests (ADR-0303)', () => {
+  it('sends the fifty requests a run may send, refuses the next, and lets another run and a click through', async () => {
+    const fetchImpl = vi.fn(async () => answer()) as unknown as typeof fetch;
+    const run = countingLiveRequests(async () => {
+      for (let sent = 0; sent < LIVE_REQUESTS_PER_RUN; sent += 1) await actionApiFetch(API, {}, { fetchImpl });
+      await expect(actionApiFetch(API, {}, { fetchImpl })).rejects.toBeInstanceOf(LiveRequestsSpent);
+      return liveRequestsOfRun();
+    });
+    await vi.runAllTimersAsync();
+    expect(await run).toEqual({ share: 50, total: 50, byHost: { 'www.wikidata.org': 50 }, stopped: true });
+    const others = Promise.all([countingLiveRequests(() => actionApiFetch(API, {}, { fetchImpl })), actionApiFetch(API, {}, { fetchImpl })]);
+    await vi.runAllTimersAsync();
+    await others;
+    expect(fetchImpl).toHaveBeenCalledTimes(52);
+  });
+
+  it('counts a request asked again after a 429 twice', async () => {
+    const fetchImpl = vi.fn().mockResolvedValueOnce(answer(429)).mockResolvedValueOnce(answer()) as unknown as typeof fetch;
+    const run = countingLiveRequests(async () => {
+      await actionApiFetch(API, {}, { fetchImpl, retryHeld: true });
+      return liveRequestsOfRun();
+    });
+    await vi.runAllTimersAsync();
+    expect(await run).toMatchObject({ total: 2, stopped: false });
   });
 });
 

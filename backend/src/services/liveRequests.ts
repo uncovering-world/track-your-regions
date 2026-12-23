@@ -1,0 +1,103 @@
+/**
+ * How many requests one run sends to outside services, by host, and the most it
+ * may send (ADR-0303, #3439). ADR-0101 takes a read of more than fifty requests
+ * from a dump; this is where a run is held to it.
+ *
+ * Every door a run asks through counts its requests here, a retry included.
+ * The share is of questions to the Action API, which is Wikipedia, Commons and
+ * Wikidata's items: its door refuses once the run has asked fifty, or the
+ * larger number its source states (`SyncServiceConfig.liveRequestsPerRun`), and
+ * what reads through it goes on with what the catalogue holds. A reading of no
+ * use in part, as a whole kind's articles where the deployment holds no copy of
+ * them, throws instead, and that kind's run ends. The Wikidata Query
+ * Service, the two OpenStreetMap services, a file fetched whole and robots.txt
+ * are counted for the log and spend no share: a run asks the first three only
+ * where the deployment holds no copy to read instead, and without their
+ * answers it has nothing to write.
+ *
+ * Outside a run nothing is counted and nothing refused: a curator's click asks
+ * one small question.
+ */
+
+import { AsyncLocalStorage } from 'node:async_hooks';
+
+/** ADR-0101 decision 1: a read that sends more than this in one run is bulk. A source that needs more states it. */
+export const LIVE_REQUESTS_PER_RUN = 50;
+
+interface RunTally {
+  /** The most the run may spend. */
+  share: number;
+  byHost: Map<string, number>;
+  /** How many of them the run's share was spent on. */
+  spent: number;
+  /** Whether something was left unasked because the run had sent its share. */
+  stopped: boolean;
+}
+
+/** What a run asked outside, for its log and its closing line. */
+export interface LiveRequests {
+  total: number;
+  share: number;
+  byHost: Record<string, number>;
+  stopped: boolean;
+}
+
+const running = new AsyncLocalStorage<RunTally>();
+
+/** A request the run did not send, its share being spent: never tried again in the same run. */
+export class LiveRequestsSpent extends Error {
+  constructor(share: number) {
+    super(`The run has asked Wikipedia and Commons ${share} times, the most it may`);
+    this.name = 'LiveRequestsSpent';
+  }
+}
+
+/** Run `work` as one run: what it asks outside is counted together, and apart from any other run's. */
+export function countingLiveRequests<T>(work: () => Promise<T>, share = LIVE_REQUESTS_PER_RUN): Promise<T> {
+  return running.run({ share, byHost: new Map(), spent: 0, stopped: false }, work);
+}
+
+/** Count one request that is about to leave. */
+export function countLiveRequest(url: string | URL): void {
+  const tally = running.getStore();
+  if (!tally) return;
+  const { host } = new URL(url);
+  tally.byHost.set(host, (tally.byHost.get(host) ?? 0) + 1);
+}
+
+/** Whether the run has a request of its share left; a no is remembered, for the run says it stopped. */
+export function mayAskLive(): boolean {
+  const tally = running.getStore();
+  if (!tally || tally.spent < tally.share) return true;
+  tally.stopped = true;
+  return false;
+}
+
+/** Spend one request of the run's share on `url`, counted as any other; refuses where none is left. */
+export function spendLiveRequest(url: string | URL): void {
+  const tally = running.getStore();
+  if (tally) {
+    if (!mayAskLive()) throw new LiveRequestsSpent(tally.share);
+    tally.spent += 1;
+  }
+  countLiveRequest(url);
+}
+
+/** What the current run has asked so far; undefined outside a run. */
+export function liveRequestsOfRun(): LiveRequests | undefined {
+  const tally = running.getStore();
+  return tally && { share: tally.share, total: [...tally.byHost.values()].reduce((sum, n) => sum + n, 0), byHost: Object.fromEntries(tally.byHost), stopped: tally.stopped };
+}
+
+/** The run's own line of what it asked outside; nothing outside a run. */
+export function logLiveRequests(logPrefix: string): void {
+  const asked = liveRequestsOfRun();
+  if (asked) console.log(`${logPrefix} ${liveRequestsLine(asked)}`);
+}
+
+/** "Asked outside services 7 times: commons.wikimedia.org 5, en.wikipedia.org 2". */
+function liveRequestsLine({ total, share, byHost, stopped }: LiveRequests): string {
+  const hosts = Object.entries(byHost).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([host, n]) => `${host} ${n}`);
+  const counted = total === 0 ? 'Asked no outside service' : `Asked outside services ${total} times: ${hosts.join(', ')}`;
+  return stopped ? `${counted}; its share of ${share} is spent, the rest is left for the next run` : counted;
+}

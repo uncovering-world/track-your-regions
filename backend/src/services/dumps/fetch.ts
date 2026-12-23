@@ -24,6 +24,7 @@ import type { ReadableStream as WebReadableStream } from 'node:stream/web';
 import { userAgent } from '../../config/userAgent.js';
 import { NotOnHost } from './catalog.js';
 import { downloadRanges, RangeEndedEarly } from './rangedDownload.js';
+import { countLiveRequest } from '../liveRequests.js';
 import { ANSWER_MEGABYTES, readTextAnswer } from '../outsideAnswer.js';
 import { assertRobotsAllow } from '../robots/robotsSignals.js';
 
@@ -177,6 +178,7 @@ async function request(url: string, init: RequestInit = {}, timeoutMs?: number):
     const signals = [init.signal, timeoutMs === undefined ? undefined : AbortSignal.timeout(timeoutMs)]
       .filter((signal): signal is AbortSignal => !!signal);
     const signal = signals.length > 1 ? AbortSignal.any(signals) : signals[0];
+    countLiveRequest(url);
     const response = await fetch(url, { ...init, signal, headers: { ...init.headers, 'User-Agent': USER_AGENT }, redirect: 'follow' });
     return { response, release };
   } catch (error) {

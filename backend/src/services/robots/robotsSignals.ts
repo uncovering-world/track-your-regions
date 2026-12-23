@@ -33,6 +33,7 @@
  */
 
 import { BOT_PRODUCT_TOKEN, userAgent } from '../../config/userAgent.js';
+import { countLiveRequest } from '../liveRequests.js';
 import { ANSWER_MEGABYTES, readTextAnswer } from '../outsideAnswer.js';
 
 const CACHE_MS = 60 * 60 * 1000;
@@ -231,6 +232,7 @@ export function refreshRobotsForRun(): void {
 
 async function fetchRobots(origin: string, fetchImpl: typeof fetch): Promise<RobotsFile | null> {
   try {
+    countLiveRequest(origin);
     const response = await fetchImpl(`${origin}/robots.txt`, {
       headers: { 'User-Agent': userAgent({ bot: true }) },
       signal: AbortSignal.timeout(ROBOTS_TIMEOUT_MS),
