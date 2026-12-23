@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quesadillas
+ids: {wikidata: Q865325}
+statements:
+  name: Quesadillas
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Quesadilla"}
+    - {value: Mexico > Mexico City, source: "https://es.wikipedia.org/wiki/Quesadilla_(México)", note: "of raw maize dough, and without cheese unless one asks"}
+    - {value: Mexico > Baja California, source: "https://es.wikipedia.org/wiki/Quesadilla_(México)", note: "with fish or seafood in batter, in the way of Ensenada"}
+    - {value: Mexico > Sinaloa, source: "https://es.wikipedia.org/wiki/Quesadilla_(México)", note: "with dried shrimp, the taco gobernador"}
+    - {value: Mexico > Sonora, source: "https://es.wikipedia.org/wiki/Quesadilla_(México)", note: "with grilled beef"}
+    - {value: Mexico > Tamaulipas, source: "https://es.wikipedia.org/wiki/Quesadilla_(México)", note: "of wheat flour with stews, in Ciudad Victoria"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Quesadilla", note: "of wheat flour with Monterey Jack or Cheddar, at home in the Southwest"}
+  held_at:
+    - {value: mercado-de-la-merced, source: "https://es.wikipedia.org/wiki/Mercado_de_la_Merced", note: "long ones, often of blue maize"}
+    - {value: mercado-de-coyoacan, source: "https://es.wikipedia.org/wiki/Coyoacán"}
+    - {value: coyoacan, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/coyoacan-aroma-a-cafe-y-antojitos-tradicionales/?lang=es", note: "the Mercado de Antojitos"}
+    - {value: roma, source: "https://en.wikipedia.org/wiki/Colonia_Roma", note: "Jenni's Quesadillas, at the corner of Mérida and Colima"}
+    - {value: xochimilco-canals-and-chinampas, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/xochimilco-manjares-lacustres/?lang=es", note: "grilled on small boats"}
+    - {value: trajinera-ride-in-xochimilco, source: "https://www.infobae.com/mexico/2024/08/01/nuevas-tarifas-esto-cuesta-un-viaje-de-una-hora-en-trajinera-de-xochimilco-tras-aumento-de-precio/", note: "an order of snacks 130 pesos in August 2024"}
+    - {value: desierto-de-los-leones, source: "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones"}
+    - {value: casa-de-tono, source: "https://sucursales.lacasadetono.mx/cdmx/azcapotzalco/claveria/floresta"}
+    - {value: cafe-de-tacuba, source: "https://www.mexicodesconocido.com.mx/cafe-de-tacuba.html"}
+    - {value: contramar, source: "https://contramar.com.mx/"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/", note: "20 to 35 pesos each at a stall of the market of Coyoacán in June 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Quesadilla"
+  picture: "Mercado de Xochimilco - Quesadilla frying.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Quesadilla"
+  - "https://es.wikipedia.org/wiki/Quesadilla_(México)"
+  - "https://es.wikipedia.org/wiki/Mercado_de_la_Merced"
+  - "https://es.wikipedia.org/wiki/Coyoacán"
+  - "https://en.wikipedia.org/wiki/Colonia_Roma"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/coyoacan-aroma-a-cafe-y-antojitos-tradicionales/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/xochimilco-manjares-lacustres/?lang=es"
+  - "https://www.infobae.com/mexico/2024/08/01/nuevas-tarifas-esto-cuesta-un-viaje-de-una-hora-en-trajinera-de-xochimilco-tras-aumento-de-precio/"
+  - "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/"
+  - "https://sucursales.lacasadetono.mx/cdmx/azcapotzalco/claveria/floresta"
+  - "https://www.mexicodesconocido.com.mx/cafe-de-tacuba.html"
+  - "https://contramar.com.mx/"
+unmodelled:
+  - fact: "Quesadillas are fried or toasted at street stalls all over Mexico City, besides its markets"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The quesadilla goes back to colonial Mexico"
+    class: first-date
+    missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"
+notes: |
+  The capital's quesadilla is not the one travellers know. The seller presses it from raw maize dough, fills it with
+  squash flower, huitlacoche (the black fungus of maize), mushrooms, brains, pork crackling or minced meat, folds it and
+  fries it or toasts it on a griddle. Cheese comes only if one asks for it; in the rest of
+  Mexico a quesadilla has cheese by its very name.
+  Elsewhere in the country a ready tortilla is folded over melting cheese, of wheat flour in the north. In Oaxaca such
+  a thing is called an empanada. Two tortillas laid flat with ham and cheese are a sincronizada, not a quesadilla.

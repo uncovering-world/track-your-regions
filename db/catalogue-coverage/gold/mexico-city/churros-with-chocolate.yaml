@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: churros-with-chocolate
+ids: {wikidata: Q659636}
+statements:
+  name: Churros with chocolate
+  alias: [Chocolate con churros, Churros con chocolate]
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://es.wikipedia.org/wiki/Churro", note: "rolled in sugar and cinnamon, or filled with cajeta, chocolate or jam, and mostly served with chocolate"}
+    - {value: Mexico > Jalisco, source: "https://es.wikipedia.org/wiki/Churro", note: "old churro houses of Guadalajara"}
+    - {value: Spain, source: "https://es.wikipedia.org/wiki/Chocolate_con_churros", note: "its home, for breakfast or in the afternoon"}
+    - {value: Argentina, source: "https://es.wikipedia.org/wiki/Chocolate_con_churros", note: "above all in the cold months"}
+    - {value: Uruguay, source: "https://es.wikipedia.org/wiki/Churro", note: "with chocolate in the cold months"}
+    - {value: Peru, source: "https://es.wikipedia.org/wiki/Churro", note: "the thin ones without filling"}
+    - {value: Chile, source: "https://es.wikipedia.org/wiki/Churro", note: "called Spanish churros"}
+    - {value: Venezuela, source: "https://es.wikipedia.org/wiki/Churro"}
+  held_at:
+    - {value: churreria-el-moro, source: "https://elmoro.mx/"}
+    - {value: centro-historico, source: "https://es.wikipedia.org/wiki/Churro", note: "El Moro"}
+    - {value: coyoacan, source: "https://es.wikipedia.org/wiki/Coyoacán", note: "filled ones, a mark of its centre; El Moro is at Felipe Carrillo Puerto 32 by https://elmoro.mx/churrerias/"}
+    - {value: condesa, source: "https://elmoro.mx/churrerias/", note: "El Moro at Michoacán 27"}
+    - {value: roma, source: "https://elmoro.mx/churrerias/", note: "El Moro at Frontera 122"}
+    - {value: polanco, source: "https://elmoro.mx/churrerias/", note: "El Moro at Julio Verne 90"}
+    - {value: zona-rosa, source: "https://elmoro.mx/churrerias/", note: "El Moro at Génova 59"}
+    - {value: santa-maria-la-ribera, source: "https://elmoro.mx/churrerias/", note: "El Moro at Jaime Torres Bodet 152"}
+  access: {value: open, source: "https://elmoro.mx/", note: "at El Moro"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Chocolate_con_churros"
+  picture: "Churros and chocolate (42315011314).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Chocolate_con_churros"
+  - "https://en.wikipedia.org/wiki/Churro"
+  - "https://es.wikipedia.org/wiki/Churro"
+  - "https://es.wikipedia.org/wiki/Coyoacán"
+  - "https://elmoro.mx/"
+  - "https://elmoro.mx/historia/"
+  - "https://mexicocity.cdmx.gob.mx/venues/churreria-el-moro/?lang=es"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+  - "https://elmoro.mx/churrerias/"
+unmodelled:
+  - fact: "Churros with chocolate are a Spanish dish eaten in much of Latin America, and a traveller in Mexico City expects them"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Mexico it is not listed in Mexico City, and placing it in Mexico City would claim it as Mexico City's"
+  - fact: "Churros are sold in churro shops, bakeries and from wicker baskets on the corners of Mexico City, and at El Convento by the Museo de El Carmen"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Churros were first dipped in chocolate some time between the 19th century and the 1920s, by nobody knows whom"
+    class: first-date
+    missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"
+notes: |
+  A ridged stick of fried dough and a cup of thick hot chocolate to dip it in. The dough came from Spain and the chocolate
+  from Mexico; who first put the two together is unknown, some time between the 19th century and the early 20th.
+  In Mexico City a Spaniard, Francisco Iriarte, sold churros from a cart on the Zócalo from 1933 and opened El Moro in
+  1935, by the house. The house offers several chocolates; the one called Spanish is dense and sweet. In Coyoacán
+  churros come filled. Wikivoyage finds them not too popular in the city, but for Coyoacán.
+  Only countries of which a page tells the churro with chocolate are placed. El Salvador and
+  Paraguay are in the Spanish article's list too, by name alone.

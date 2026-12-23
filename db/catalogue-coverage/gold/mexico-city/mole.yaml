@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mole
+ids: {wikidata: Q1495652}
+statements:
+  name: Mole
+  alias: [Mōlli]
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Mole_(sauce)"}
+    - {value: Mexico > Puebla, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "mole poblano, the best known"}
+    - {value: Mexico > Oaxaca, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "\"the land of the seven moles\""}
+    - {value: Mexico > Mexico City > Milpa Alta, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "San Pedro Atocpan, home of the mole almendrado"}
+    - {value: Mexico > Tlaxcala, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "mole prieto"}
+    - {value: Mexico > Veracruz, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "mole xiqueño, from Xico"}
+    - {value: Mexico > Michoacán, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "mole michoacano"}
+    - {value: Mexico > Morelos, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "mole ranchero"}
+    - {value: Mexico > Tamaulipas, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "mole tamaulipeco"}
+    - {value: Mexico > Guerrero, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "the pink mole of Taxco"}
+    - {value: Mexico > Yucatán, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "chimole"}
+    - {value: Mexico > Querétaro, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "the women of Santa María Magdalena, known for theirs for a hundred years"}
+    - {value: Guatemala, source: "https://es.wikipedia.org/wiki/Mole", note: "mole guatemalteco"}
+    - {value: Belize, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "chimole, made at home and for feasts"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Mole_(sauce)", note: "a common food; Chicago has a yearly mole festival"}
+  held_at:
+    - {value: pujol, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/miguel-hidalgo-el-maridaje-de-la-alta-cocina-y-la-comida-urbana/?lang=es", note: "the mole madre"}
+    - {value: el-cardenal, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro"}
+    - {value: cafe-de-tacuba, source: "https://www.mexicodesconocido.com.mx/cafe-de-tacuba.html", note: "mole poblano"}
+    - {value: nicos, source: "https://escapadas.mexicodesconocido.com.mx/restaurantes/nicos/", note: "an almond mole, with a bean tamal"}
+    - {value: maximo-bistrot, source: "https://mexiconewsdaily.com/lifestyle/food/escamoles/", note: "over beef tongue"}
+    - {value: polanco, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/miguel-hidalgo-el-maridaje-de-la-alta-cocina-y-la-comida-urbana/?lang=es", note: "black mole with turkey at Guzina Oaxaca"}
+    - {value: mercado-de-xochimilco, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/xochimilco-manjares-lacustres/?lang=es", note: "at the stalls inside"}
+    - {value: san-andres-mixquic, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlahuac-la-ancestral-sazon-chinampera/?lang=es", note: "in the days of the dead"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/milpa-alta-el-santuario-del-mole-y-su-herencia-agricola/?lang=es", note: "in restaurants, and by weight as paste or powder in San Pedro Atocpan"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mole_(sauce)"
+  picture: "Mole en la Feria del Mole 2014 22.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mole_(sauce)"
+  - "https://es.wikipedia.org/wiki/Mole"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/milpa-alta-el-santuario-del-mole-y-su-herencia-agricola/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/miguel-hidalgo-el-maridaje-de-la-alta-cocina-y-la-comida-urbana/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/xochimilco-manjares-lacustres/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlahuac-la-ancestral-sazon-chinampera/?lang=es"
+  - "https://www.mexicodesconocido.com.mx/cafe-de-tacuba.html"
+  - "https://mexiconewsdaily.com/lifestyle/food/escamoles/"
+  - "https://escapadas.mexicodesconocido.com.mx/restaurantes/nicos/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Milpa_Alta"
+unmodelled:
+  - fact: "Mole is served in restaurants, markets and at family feasts all over Mexico City"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Twenty-two brands of mole may print Made in San Pedro Atocpan on their labels"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+  - fact: "Both Puebla and Oaxaca claim to be where mole was first made"
+    class: attributed-maker
+    missing: "two rival makers of a dish; maker holds one known for certain"
+  - fact: "Sauces called mollis were eaten in Mexico before the Conquest, as Sahagún wrote in the 16th century, and mole poblano is put in the 17th century by tradition"
+    class: first-date
+    missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"
+notes: |
+  A thick sauce of dried chillies ground with nuts, seeds, spices, bread and sometimes a little chocolate, cooked for
+  hours and served over turkey or chicken with rice. There are some fifty kinds, black, red, yellow, green and even pink.
+  "To go to a mole" means to go to a wedding.
+  The city has a capital of mole of its own. San Pedro Atocpan, a village in the hills of Milpa Alta, makes some 60% of
+  what Mexico eats, by both the English article and the city's page. Its shops sell paste and powder from buckets, its
+  restaurants serve the almond mole, and it holds the national mole fair each October, since 1977 by one line of the
+  English article; another has its first show of mole in 1978. The story of the nuns of Puebla who mixed all they had
+  for an archbishop is a legend by both articles. Before the Spaniards came there was a chilli sauce called molli,
+  without chocolate.
+  Mole de olla is a beef soup and no mole.

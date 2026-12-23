@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guajolota-torta-de-tamal
+ids: {wikidata: Q5613356}
+statements:
+  name: Guajolota
+  alias: [Torta de tamal]
+  shape: none
+  placed_in:
+    - {value: Mexico > Mexico City, source: "https://es.wikipedia.org/wiki/Guajolota", note: "\"típica de la Ciudad de México\""}
+    - {value: Mexico > State of Mexico, source: "https://en.wikipedia.org/wiki/Guajolota"}
+  held_at: {value: desierto-de-los-leones, source: "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/", note: "at the stalls by the entrance"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Guajolota", note: "at metro exits, parks and busy avenues, mostly for breakfast"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Guajolota"
+  picture: "Guajolota.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Guajolota"
+  - "https://es.wikipedia.org/wiki/Guajolota"
+  - "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/"
+unmodelled:
+  - fact: "Guajolotas are sold by street sellers outside metro stations, offices, schools and churches all over Mexico City"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The guajolota was born in Puebla at least two centuries ago, by the historian José N. Iturriaga"
+    class: first-date
+    missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"
+notes: |
+  A tamal in a white roll: starch in starch, eaten on the way to work. One chooses the tamal, green, red, with mole, with
+  chilli strips and cheese, sweet or fried, and a cup of hot atole makes it a guajolocombo.
+  It has 800 to 1,000 calories. Why it is named after a turkey hen has several explanations: its plump shape, what it
+  does to those who eat it, or a cheap bread once called guajolote.
+  By the historian José N. Iturriaga it was born in Puebla at least two centuries ago, with an enchilada and pork in the
+  roll, changed its filling in the capital and was forgotten in Puebla.

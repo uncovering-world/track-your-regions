@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nicos
+ids: {}
+statements:
+  name: Nicos
+  alias: [Restaurante Nicos]
+  shape: point
+  location: {value: {lat: 19.465267, lon: -99.177760}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Azcapotzalco"}
+  placed_in: Mexico > Mexico City > Azcapotzalco
+  founded: {from: "1957", source: "https://grupoanimal.mx/gastronomia/historias-cocina/restaurante-nicos", note: "by Raymundo Vázquez, as a soda fountain in another small shop of Clavería"}
+  construction: {until: "1959~", source: "https://grupoanimal.mx/gastronomia/historias-cocina/restaurante-nicos", note: "an industrial shed made over into the restaurant, two years after the start"}
+  use: {value: restaurant, from: "1959~", source: "https://grupoanimal.mx/gastronomia/historias-cocina/restaurante-nicos"}
+  access: {value: open, source: "https://www.nicos.mx/", note: "Monday to Wednesday 8:00-18:00, Thursday to Saturday 8:00-21:00, Sunday 8:00-17:00 (page read in December 2026)"}
+  visible: something
+  address: "Av. Cuitláhuac 3102, Clavería, 02080"
+  website: "https://www.nicos.mx/"
+  stood: true
+  picture: "Restaurante Nicos 3.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.nicos.mx/"
+  - "https://grupoanimal.mx/gastronomia/historias-cocina/restaurante-nicos"
+  - "https://foodandpleasure.com/nicos-restaurante-sustentable/"
+  - "https://escapadas.mexicodesconocido.com.mx/restaurantes/nicos/"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/azcapotzalco-el-reino-chintololo-sus-cafeterias-y-la-colosal-petrolera/?lang=es"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Azcapotzalco"
+unmodelled: []
+notes: |
+  A family restaurant in a former factory quarter of the north, which the city's food guide of 2026 calls the emblem of
+  its borough. Raymundo Vázquez sold coffee and milkshakes; his wife Elena Lugo began to cook for the workers of the
+  factories round about what she cooked at home, and wrote down the recipes of her family and friends. Their son
+  Gerardo Vázquez Lugo is the chef.
+  Come for breakfast or a long lunch. The dish to try is the sopa seca de natas, a cake of salt pancakes with chicken,
+  chilli strips, tomato and cream, from a convent of Guadalajara in the 19th century. The guacamole is made at the
+  table, there are chiles en nogada in their season, and chicken in an almond mole comes with a bean tamal. The wine
+  list, all of Mexico, has had an award of Wine Spectator (Animal Gourmet, 2022).
+  A second house is in the Perisur shopping centre in the south.
+  No Wikidata item.

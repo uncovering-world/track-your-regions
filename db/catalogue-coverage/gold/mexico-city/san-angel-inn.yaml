@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-angel-inn
+ids: {wikidata: Q134374826}
+statements:
+  name: San Ángel Inn
+  alias: [Antiguo San Ángel Inn, Hacienda Goicoechea]
+  shape: point
+  placed_in: Mexico > Mexico City > Álvaro Obregón
+  within: {value: san-angel, source: "https://mexicocity.cdmx.gob.mx/venues/san-angel-inn/?lang=en", note: "in the colonia San Ángel Inn"}
+  founded: {from: "1963-06-13", source: "https://www.sanangelinn.com/historia", note: "the restaurant of today"}
+  construction: {from: "17XX", source: "https://es.wikipedia.org/wiki/San_Ángel_Inn", note: "the main house, with changes and additions of the 19th and 20th centuries; https://en.wikipedia.org/wiki/San_Ángel_Inn dates its building to 1692"}
+  use:
+    - {value: hacienda, from: "1692", until: "1906", source: "https://es.wikipedia.org/wiki/San_Ángel_Inn", note: "cattle and pulque; in the 19th century a country house of its owners, by https://www.sanangelinn.com/historia"}
+    - {value: hotel, from: "1907", until: "", source: "https://www.sanangelinn.com/historia", note: "no page read says when it ended"}
+    - {value: school, from: "1955", until: "1961", source: "https://www.sanangelinn.com/historia", note: "architecture, design and art history at the Universidad Iberoamericana; until 1966 by https://en.wikipedia.org/wiki/San_Ángel_Inn"}
+    - {value: restaurant, from: "1963-06-13", source: "https://www.sanangelinn.com/historia"}
+  access: {value: open, source: "https://www.sanangelinn.com/restaurante", note: "Monday to Friday 12:30-24:00, Saturday 12:00-24:00, Sunday 12:00-22:00 (page read in December 2026); breakfast on the veranda until 12:00, by https://www.sanangelinn.com/veranda"}
+  visible: something
+  address: "Diego Rivera 50, San Ángel Inn, 01060"
+  website: "https://www.sanangelinn.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/San_Ángel_Inn"
+  stood: {from: "17XX", source: "https://es.wikipedia.org/wiki/San_Ángel_Inn"}
+  picture: "Vista interior San Angel Inn.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/San_Ángel_Inn"
+  - "https://es.wikipedia.org/wiki/San_Ángel_Inn"
+  - "https://www.sanangelinn.com/"
+  - "https://www.sanangelinn.com/historia"
+  - "https://www.sanangelinn.com/restaurante"
+  - "https://www.sanangelinn.com/veranda"
+  - "https://mexicocity.cdmx.gob.mx/venues/san-angel-inn/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/alvaro-obregon-elegancia-culinaria-y-la-sazon-del-mercado/?lang=es"
+unmodelled:
+  - fact: "Fanny Calderón de la Barca and the poet José Zorrilla both wrote about the patios of the hacienda that is now the San Ángel Inn in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "Carlos Prieto, industrialist and musician, owned the house of the San Ángel Inn in Mexico City from the late 1940s and gave concerts in it"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A hacienda turned restaurant, across the street from the studio houses of Diego Rivera and Frida Kahlo. One sits in the
+  patio by the fountain or in the garden with a margarita, for which the bar is known, and eats escamoles with epazote
+  or pancakes with huitlacoche. The house still has its chapel and orchard.
+  The house's own page begins with a grant of land in 1616. In 1692 it went to the Marquis of Sierra Nevada; Ramón
+  Goicoechea bought it in 1776 (1777 by the house's own page) and left it his name. The San Ángel Land Company bought
+  it in 1906, laid out the quarter of Altavista and made the house a hotel, which a Madame Roux ran from 1915 or 1918.
+  It was declared a Colonial Monument in 1937.
+  Two things told of it are not sure. The English article and the city's food guide call it a house of the Carmelites; the
+  other pages know only private owners. That Villa and Zapata met here in 1914 is a legend by the city's page and a
+  fact in the English article.
+  The Spanish article is about the quarter, which took its name from the house.

@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mezcal
+ids: {wikidata: Q726413}
+statements:
+  name: Mezcal
+  alias: [Mescal]
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Mezcal"}
+    - {value: Mexico > Oaxaca, source: "https://en.wikipedia.org/wiki/Mezcal", note: "some 90 percent of Mexico's mezcal"}
+    - {value: Mexico > Guerrero, source: "https://es.wikipedia.org/wiki/Mezcal", note: "in the denomination of origin since 1994"}
+    - {value: Mexico > Durango, source: "https://es.wikipedia.org/wiki/Mezcal", note: "since 1994"}
+    - {value: Mexico > San Luis Potosí, source: "https://es.wikipedia.org/wiki/Mezcal", note: "since 1994"}
+    - {value: Mexico > Zacatecas, source: "https://es.wikipedia.org/wiki/Mezcal", note: "since 1994"}
+    - {value: Mexico > Guanajuato, source: "https://es.wikipedia.org/wiki/Mezcal", note: "two municipalities, since 2001 and 2015"}
+    - {value: Mexico > Tamaulipas, source: "https://es.wikipedia.org/wiki/Mezcal", note: "11 municipalities"}
+    - {value: Mexico > Michoacán, source: "https://es.wikipedia.org/wiki/Mezcal", note: "29 municipalities"}
+    - {value: Mexico > Puebla, source: "https://es.wikipedia.org/wiki/Mezcal", note: "116 municipalities"}
+    - {value: Mexico > Aguascalientes, source: "https://es.wikipedia.org/wiki/Mezcal", note: "7 municipalities, since 2018"}
+    - {value: Mexico > Morelos, source: "https://es.wikipedia.org/wiki/Mezcal", note: "23 municipalities, since 2018"}
+    - {value: Mexico > State of Mexico, source: "https://es.wikipedia.org/wiki/Mezcal", note: "15 municipalities, since 2018"}
+    - {value: Mexico > Jalisco, source: "https://en.wikipedia.org/wiki/Mezcal", note: "agave spirits from old stills, outside the denomination"}
+  held_at:
+    - {value: museo-del-tequila-y-el-mezcal, source: "https://en.wikipedia.org/wiki/Plaza_Garibaldi", note: "a museum of it"}
+    - {value: salon-tenampa, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro"}
+    - {value: los-danzantes, source: "https://www.losdanzantescoyoacan.com/nosotros/", note: "the house has its own mezcal, from a palenque at Santiago Matatlán, Oaxaca, bought in 1997"}
+    - {value: coyoacan, source: "https://foodandpleasure.com/en-donde-comer-escamoles/", note: "Corazón de Maguey, at Parque Centenario 9A"}
+    - {value: el-hijo-del-cuervo, source: "https://mexicocity.cdmx.gob.mx/venues/el-hijo-del-cuervo/?lang=en"}
+    - {value: limantour, source: "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"}
+    - {value: quintonil, source: "https://en.wikipedia.org/wiki/Quintonil"}
+    - {value: nicos, source: "https://en.wikivoyage.org/wiki/Mexico_City/Azcapotzalco"}
+    - {value: roma, source: "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma", note: "Mano Santa, Insurgentes Sur 219"}
+    - {value: condesa, source: "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma", note: "La Clandestina, Álvaro Obregón 298"}
+  access: {value: open, source: "https://foodandpleasure.com/en-donde-comer-escamoles/", note: "at bars and restaurants"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mezcal"
+  picture: "Mezcal.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mezcal"
+  - "https://es.wikipedia.org/wiki/Mezcal"
+  - "https://en.wikipedia.org/wiki/Plaza_Garibaldi"
+  - "https://en.wikipedia.org/wiki/Los_Danzantes"
+  - "https://www.losdanzantescoyoacan.com/nosotros/"
+  - "https://en.wikipedia.org/wiki/Quintonil"
+  - "https://foodandpleasure.com/en-donde-comer-escamoles/"
+  - "https://mexicocity.cdmx.gob.mx/venues/el-hijo-del-cuervo/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Azcapotzalco"
+unmodelled:
+  - fact: "Mezcal is made in other states of Mexico, and a traveller in Mexico City expects to taste it"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Mexico it is not listed in Mexico City, and placing it in Mexico City would claim it as Mexico City's"
+  - fact: "Mezcal is poured in bars, cantinas and restaurants all over Mexico City, among them the mezcalerías of Roma and Condesa"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Mezcal of Mexico has a denomination of origin since 28 November 1994, first for Guerrero, Oaxaca, Durango, San Luis Potosí and Zacatecas"
+    class: product-label
+    missing: "a protected name of a drink and when it was granted"
+  - fact: "The first record of distilled agave spirits in Mexico is of 1619, by the cleric Domingo Lázaro de Arregui"
+    class: first-date
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+notes: |
+  A spirit distilled from the roasted heart of the maguey, the agave; the pit where the hearts are baked gives it the
+  smoke. It is drunk straight. Tequila is the mezcal of the blue agave alone. A label says how it was made: plain
+  mezcal, artesanal, or ancestral, which is crushed with mallets or stone and distilled in clay or wood.
+  Mexico City lies outside the denomination: it pours mezcal, and may not make it under that name.
+  The two articles differ on the states. The English one has Guanajuato, Michoacán and Tamaulipas outside the
+  denomination in one section and as makers of certified mezcal in another, and does not tell of Aguascalientes,
+  Morelos and the State of Mexico; the Spanish one lists all six. The Spanish one says in one place that four
+  municipalities of Sinaloa came in in 2021 and in another that the request is still open, so Sinaloa is not placed.
+  On its beginnings they differ too. The English article has stills brought by Filipino sailors in colonial times; the
+  Spanish one tells also of university research that dates distilling pots of clay to about 400 BC.

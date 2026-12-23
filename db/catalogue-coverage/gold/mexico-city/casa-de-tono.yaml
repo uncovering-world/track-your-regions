@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-de-tono
+ids: {wikidata: Q125259119}
+statements:
+  name: La Casa de Toño
+  shape: point
+  location: {value: {lat: 19.466774, lon: -99.186048}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Azcapotzalco"}
+  placed_in: Mexico > Mexico City > Azcapotzalco
+  founded: {from: "1978", source: "https://en.wikipedia.org/wiki/La_Casa_de_Toño", note: "by Marco Antonio Campos, called Toño, and his family, as a street stand in Clavería; in the garage of the family's house on Calle Floresta since 1985, which the Spanish article gives as the founding too"}
+  use:
+    - {value: residence, until: "", source: "https://en.wikipedia.org/wiki/La_Casa_de_Toño", note: "the Campos family's home; no page read says when they left"}
+    - {value: restaurant, from: "1985", source: "https://en.wikipedia.org/wiki/La_Casa_de_Toño"}
+  access: {value: open, source: "https://sucursales.lacasadetono.mx/cdmx/azcapotzalco/claveria/floresta", note: "8:00-23:00 (page read in December 2026)"}
+  visible: something
+  address: "Calle Floresta 77, Clavería, 02080"
+  website: "https://lacasadetono.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Casa_de_Toño"
+  stood: true
+  picture: {rule: "The house of La Casa de Toño on Calle Floresta in Clavería", note: "Commons had pictures of other branches only in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/La_Casa_de_Toño"
+  - "https://es.wikipedia.org/wiki/La_Casa_de_Toño"
+  - "https://lacasadetono.mx/"
+  - "https://sucursales.lacasadetono.mx/cdmx/azcapotzalco/claveria/floresta"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Azcapotzalco"
+unmodelled: []
+notes: |
+  Cheap and quick Mexican food at any hour of the day: red pozole above all, then quesadillas, flautas and enchiladas.
+  The family sold quesadillas on the street under the name Las Dos Poblanas; the customers said "Toño's house", and
+  that stuck. It is now a chain with 81 houses in and round the city by the English article, 72 by its own page of
+  December 2026, some of them open day and night, with a queue at most hours. The one in Santa María la Ribera is said
+  to be the prettiest.
+  This file is of the first house, which grew from the garage into the floor above and the two houses beside it.

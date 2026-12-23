@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-de-olla
+ids: {wikidata: Q5739217}
+statements:
+  name: Café de olla
+  alias: [Pot coffee]
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://es.wikipedia.org/wiki/Café_de_olla", note: "above all the countryside of the centre and the south"}
+    - {value: Mexico > Oaxaca, source: "https://es.wikipedia.org/wiki/Café_de_olla", note: "as café con panela"}
+  held_at:
+    - {value: cafe-el-jarocho, source: "https://www.sopitas.com/?p=1606731"}
+    - {value: desierto-de-los-leones, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/cuajimalpa-sabores-del-bosque/?lang=es", note: "in the wooden huts of the forest"}
+    - {value: coyoacan, source: "https://es.wikipedia.org/wiki/Coyoacán", note: "El Jarocho"}
+    - {value: mercado-de-coyoacan, source: "https://foodandpleasure.com/mercado-de-coyoacan/", note: "July 2026"}
+  season_rule: {value: "all year, mainly in winter", source: "https://es.wikipedia.org/wiki/Café_de_olla"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Café_de_olla", note: "all year, above all in winter"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Café_de_olla"
+  picture: "Café de olla - Restaurante Don Chon, Mexico.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Café_de_olla"
+  - "https://es.wikipedia.org/wiki/Café_de_olla"
+  - "https://es.wikipedia.org/wiki/Coyoacán"
+  - "https://www.sopitas.com/?p=1606731"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/cuajimalpa-sabores-del-bosque/?lang=es"
+  - "https://foodandpleasure.com/mercado-de-coyoacan/"
+unmodelled:
+  - fact: "Café de olla is the country coffee of all Mexico, and a traveller in Mexico City expects it"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Mexico it is not listed in Mexico City, and placing it in Mexico City would claim it as Mexico City's"
+  - fact: "Café de olla is poured in eating houses of Mexico City with no file"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Café de olla arose in Mexico in the time of the viceroys, after coffee came in the 18th century"
+    class: first-date
+    missing: "a drink's first date; construction is a building's period, and a drink has no field for when it was first made"
+notes: |
+  Coffee boiled in a clay pot with cinnamon and piloncillo, the dark cane sugar of Mexico; some add cloves, anise or
+  orange peel. The clay gives it part of its taste, and it is drunk from round clay cups.
+  The Spanish article puts its beginning in the time of the viceroys, after coffee came through the port of Veracruz
+  in the 18th century, and calls it a mistake that Moctezuma drank it. It warns that glazed clay pots can give off
+  lead.

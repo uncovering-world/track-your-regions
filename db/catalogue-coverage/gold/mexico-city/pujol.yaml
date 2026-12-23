@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pujol
+ids: {wikidata: Q7259065}
+statements:
+  name: Pujol
+  shape: point
+  location: {lat: 19.43239, lon: -99.19483}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: polanco, source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)"}
+  founded: {from: "2000-05-06", source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "by Enrique Olvera, on Francisco Petrarca Street"}
+  construction:
+    - {until: "195X", source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "the house on Tennyson Street"}
+    - {until: "2017", source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "made over for the restaurant: walls taken out, and an atrium between the two parts"}
+    - {from: "2025", until: "", source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "the terrace remodelled, with new bars and a fountain at the entrance; no page read gives the end"}
+  maker:
+    - {value: Javier Sánchez, role: architect, source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "the works of 2017 and of 2025"}
+    - {value: Micaela de Bernardi, role: designer, source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "the interior of 2017"}
+    - {value: Hugo Sánchez, role: designer, source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "landscape architect; the planting of 2025"}
+    - {value: Eduardo Prieto, role: designer, source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "the furniture of 2017"}
+    - {value: Aisha Ballesteros, role: architect, source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "with Javier Sánchez, 2017 and 2025"}
+    - {value: Benedikt Fahlbusch, role: architect, source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "with Javier Sánchez, 2017 and 2025"}
+  use: {value: restaurant, from: "2017", source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)"}
+  closure: {from: "2025", until: "", source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "for repairs; no page read gives the months"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/miguel-hidalgo-el-maridaje-de-la-alta-cocina-y-la-comida-urbana/?lang=es", note: "among the houses of Polanco in the city's food guide of 2026. By reservation, best made five to seven weeks ahead, by https://en.wikipedia.org/wiki/Pujol_(restaurant); 13:30-21:30 by https://en.wikivoyage.org/wiki/Mexico_City/Polanco, a line of 2023"}
+  visible: something
+  address: "Tennyson 133, Polanco IV Sección, 11550"
+  website: {value: "https://www.pujol.com.mx/en", source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pujol_(restaurant)"
+  stood: {from: "195X", source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)"}
+  picture: "Pujol Restaurant (40553682022).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pujol_(restaurant)"
+  - "https://es.wikipedia.org/wiki/Pujol_(restaurante)"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/miguel-hidalgo-el-maridaje-de-la-alta-cocina-y-la-comida-urbana/?lang=es"
+  - "https://elceo.com/actualidad/guia-michelin-mexico-2026-lista-de-los-restaurantes-que-se-sumaron-al-festival-culinario/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Polanco"
+unmodelled: []
+notes: |
+  Enrique Olvera's restaurant of Mexican cooking. There is no card: one takes a tasting menu of seven dishes at a
+  table, or nine to ten tacos and small dishes at the bar, the taco omakase. The two things to know are the baby corn
+  in a gourd with a sauce of coffee mayonnaise and chicatana ants, and the mole madre: an old black mole, heated again
+  and again and fed with fresh mole since 2013, served under a ring of new mole. On 23 July 2022 it was 2,852 days old.
+  It began with Asian and American dishes, turned to Mexican ones with a renovation in 2006, and moved from Francisco
+  Petrarca Street to this house in 2017. It has kept two
+  Michelin stars since the first guide of Mexico in 2024; in May 2026 it and Quintonil were the only two houses of the
+  country with two (El CEO). On the list of the World's 50 Best Restaurants it stood fifth in 2022, 33rd in 2024 and
+  60th in 2025.
+  Molino Pujol, its tortilla shop in Condesa, is of 2018 and another house.
+  Its own site was not read: it answered our request for its robots.txt with a refusal.

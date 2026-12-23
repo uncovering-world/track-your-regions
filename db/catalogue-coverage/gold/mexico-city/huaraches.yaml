@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: huaraches
+ids: {wikidata: Q11682627}
+statements:
+  name: Huaraches
+  shape: none
+  placed_in: {value: Mexico > Mexico City, source: "https://en.wikipedia.org/wiki/Huarache_(food)", note: "invented here by Carmen Gómez Medina"}
+  held_at:
+    - {value: mercado-de-la-merced, source: "https://en.wikivoyage.org/wiki/Mexico_City"}
+    - {value: mercado-medellin, source: "https://es.wikipedia.org/wiki/Mercado_de_Medellín", note: "the stall Los Canarios"}
+  maker: {value: Carmen Gómez Medina, role: creator, source: "https://es.wikipedia.org/wiki/Huarache_(comida)"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es", note: "at markets and street stalls"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Huarache_(food)"
+  picture: "Huarache nopal.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Huarache_(food)"
+  - "https://es.wikipedia.org/wiki/Huarache_(comida)"
+  - "https://es.wikipedia.org/wiki/Gastronomía_de_la_Ciudad_de_México"
+  - "https://es.wikipedia.org/wiki/Mercado_de_Medellín"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/iztacalco-la-capital-de-los-caldos-y-los-antojitos-gigantes/?lang=es"
+  - "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City"
+unmodelled:
+  - fact: "Huaraches were first made in Mexico City by Carmen Gómez Medina beside the canal of La Viga, in 1935 or the early 1930s"
+    class: first-date
+    missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"
+  - fact: "Huaraches are sold at markets and stalls all over Mexico City, best known of them the Mercado de Jamaica"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A long thick sole of maize dough with beans inside, fried and covered with salsa, cheese and a steak, a rib or cactus
+  leaves. It is as long as a sandal, which is what huarache means.
+  Carmen Gómez Medina sold tlacoyos and sopes by the canal of La Viga and made one longer than the rest. When the canal
+  was filled in she moved to the Mercado de Jamaica, opened in 1957, and then to a shop on Torno Street; her family
+  carried on. Two pages have it invented at the Mercado de Jamaica itself. The market, known for its flowers, still
+  sells them (Infobae, June 2026).

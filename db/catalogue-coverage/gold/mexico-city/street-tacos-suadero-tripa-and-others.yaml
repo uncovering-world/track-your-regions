@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: street-tacos-suadero-tripa-and-others
+ids: {wikidata: Q191655}
+statements:
+  name: Tacos de suadero and tripa
+  shape: none
+  placed_in: {value: Mexico > Mexico City, source: "https://grupoanimal.mx/gastronomia/tacos-de-suadero-las-mejores-taquerias-de-la-cdmx", note: "\"los auténticos y originales tacos chilangos\""}
+  held_at:
+    - {value: centro-historico, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/cuauhtemoc-el-corazon-gastronomico-de-la-capital/?lang=es", note: "El Torito at Mesones 48, and Los Cocuyos late at night"}
+    - {value: narvarte, source: "https://grupoanimal.mx/gastronomia/tacos-de-suadero-las-mejores-taquerias-de-la-cdmx", note: "Tacos Tony and El Chícharo"}
+    - {value: polanco, source: "https://grupoanimal.mx/gastronomia/tacos-de-suadero-las-mejores-taquerias-de-la-cdmx", note: "El Rey del Suadero at Horacio 206"}
+    - {value: mercado-de-la-merced, source: "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/", note: "in the aisle of cooked food (June 2026)"}
+    - {value: central-de-abasto, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/iztapalapa-la-matriz-de-los-sabores-el-oceano-de-asfalto-y-la-cocina-de-los-ocho-barrios/?lang=es", note: "Taquería San Antonio, tripa with suadero"}
+    - {value: desierto-de-los-leones, source: "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/", note: "suadero, at the stalls by the entrance"}
+    - {value: condesa, source: "https://grupoanimal.mx/gastronomia/recetas/taquerias-cdmx-guia-michelin-2026", note: "Maizajo, Fernando Montes de Oca 113"}
+  access: {value: open, source: "https://grupoanimal.mx/gastronomia/tacos-de-suadero-las-mejores-taquerias-de-la-cdmx", note: "once a taco of the night, now at all hours; 18 to 25 pesos each in January 2024"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taco"
+  picture: "TacoSuaderoDF.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taco"
+  - "https://es.wikipedia.org/wiki/Taco"
+  - "https://en.wikipedia.org/wiki/Suadero"
+  - "https://grupoanimal.mx/gastronomia/tacos-de-suadero-las-mejores-taquerias-de-la-cdmx"
+  - "https://grupoanimal.mx/gastronomia/recetas/taquerias-cdmx-guia-michelin-2026"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/cuauhtemoc-el-corazon-gastronomico-de-la-capital/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/iztapalapa-la-matriz-de-los-sabores-el-oceano-de-asfalto-y-la-cocina-de-los-ocho-barrios/?lang=es"
+  - "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/"
+  - "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/"
+unmodelled:
+  - fact: "Tacos de suadero are sold from tin stalls and taquerías all over Mexico City, among them El Torito and Los Cocuyos in the centre"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  The taco the capital calls its own. Suadero is a thin, fatty cut of beef from between the ribs and the skin; tripa is
+  gut. Both stew for hours in lard in a round metal pan, the choricera, beside longaniza sausage and small
+  onions, and are then crisped on the top of it. They come on two small tortillas with onion, coriander, lime and a red
+  or green salsa. One asks for tripa soft or crisp.
+  The cut itself is known elsewhere: as matambre in Argentina, Uruguay and Paraguay, where it is grilled or rolled round
+  a stuffing. That is another dish, and those countries are not placed.
+  El Califa de León in San Rafael, known for thin grilled beef, was the first taquería to have a Michelin
+  star, in 2024; in 2026 it is only recommended (Animal Gourmet).
+  The Wikidata item and the articles are those of the taco in general.

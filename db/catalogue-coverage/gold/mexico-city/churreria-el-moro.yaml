@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: churreria-el-moro
+ids: {wikidata: Q55074685}
+statements:
+  name: Churrería El Moro
+  alias: [El Moro]
+  shape: point
+  location: {lat: 19.43131, lon: -99.14121}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://en.wikipedia.org/wiki/Churrería_El_Moro"}
+  founded: {from: "1935", source: "https://elmoro.mx/historia/", note: "by Francisco Iriarte of Elizondo in Navarre, who had sold churros from a cart on the Zócalo since 1933"}
+  maker: {value: Cadena + Asociados, role: designer, source: "https://en.wikipedia.org/wiki/Churrería_El_Moro", note: "refurbishment and graphic identity, 2015; the article does not say of which shops"}
+  use: {value: cafe, from: "1935", source: "https://elmoro.mx/historia/", note: "churros and hot chocolate"}
+  access: {value: open, source: "https://elmoro.mx/churrerias/", note: "day and night, every day (page of November 2026)"}
+  visible: something
+  address: "Eje Central Lázaro Cárdenas 42, Centro, 06000"
+  website: "https://elmoro.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Churrería_El_Moro"
+  stood: {from: "1935", source: "https://elmoro.mx/historia/"}
+  picture: "Churrería El Moro entrance, Centro, Eje Central, December 2025.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Churrería_El_Moro"
+  - "https://elmoro.mx/"
+  - "https://elmoro.mx/historia/"
+  - "https://elmoro.mx/churrerias/"
+  - "https://mexicocity.cdmx.gob.mx/venues/churreria-el-moro/?lang=es"
+unmodelled:
+  - fact: "The comedians Cantinflas and Tin Tan and the writers Carlos Fuentes and Octavio Paz were customers of the Churrería El Moro in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Churros fried in sight of the street and dusted with sugar and cinnamon, with a cup of chocolate to dip them in:
+  Spanish (thick and sweet), French (with vanilla), Mexican (light and frothy, with cinnamon), Swiss (with whipped
+  cream) or the house's own. A consuelo is ice cream between two spirals of churro.
+  The name is that of a churro seller of Iriarte's home town. By the English article some sources have the brothers
+  Francisco and José open the shop, and the city's page puts the cart itself in 1935. Iriarte died in 1940, and three
+  brothers came from Spain to carry on; the family still owns it. The rooms are tiled in blue and white.
+  This file is of the first shop, the only one for almost eighty years. Since 2014 the family has opened others, 17 in
+  the city by November 2026, among them in Condesa, Roma, Polanco and Coyoacán; those shut at night.

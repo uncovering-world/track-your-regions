@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rosetta
+ids: {wikidata: Q126003155}
+statements:
+  name: Rosetta
+  shape: point
+  location: {lat: 19.41978, lon: -99.15978}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: roma, source: "https://en.wikipedia.org/wiki/Rosetta_(restaurant)"}
+  founded: {from: "2010-02", source: "https://en.wikipedia.org/wiki/Rosetta_(restaurant)", note: "by the chef Elena Reygadas"}
+  construction: {until: "1911~", source: "https://en.wikipedia.org/wiki/Rosetta_(restaurant)", note: "a mansion of the time of Porfirio Díaz, whose rule ended in 1911"}
+  use: {value: restaurant, from: "2010-02", source: "https://en.wikipedia.org/wiki/Rosetta_(restaurant)"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma", note: "Monday to Saturday 13:00-23:00, shut for an hour at 17:30 (a line of May 2025); booking strongly advised"}
+  visible: something
+  address: "Colima 166, Roma Norte"
+  website: "https://rosetta.com.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rosetta_(restaurant)"
+  stood: true
+  picture: "Rosetta (2026).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rosetta_(restaurant)"
+  - "https://es.wikipedia.org/wiki/Rosetta_(restaurante)"
+  - "https://rosetta.com.mx/"
+  - "https://rosetta.com.mx/salon-rosetta"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+  - "https://elceo.com/actualidad/guia-michelin-mexico-2026-lista-de-los-restaurantes-que-se-sumaron-al-festival-culinario/"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/cuauhtemoc-el-corazon-gastronomico-de-la-capital/?lang=es"
+unmodelled: []
+notes: |
+  Elena Reygadas's restaurant in a mansion of the time of Porfirio Díaz: Mexican dishes from what is in season, with
+  something of Italy in them, and pasta and bread made by hand. The mosaic floor of the house gave way to wood, and the
+  walls were painted in pastel colours. A small bar, Salón Rosetta, is on the second floor.
+  The bakery, Panadería Rosetta, is a house of its own at Colima 179, open 7:00-21:00 (Wikivoyage, March 2026). People
+  queue for its guava roll before it opens; the queue for takeaway moves fast. There is another at Puebla 242, and a
+  third, Café Nin, at Havre 73 in Juárez.
+  Rosetta has had one Michelin star since 2024 and is on the list of 2026 (El CEO). Reygadas was named the world's best
+  female chef by the World's 50 Best Restaurants in 2023; on that list the house stood 34th in 2024 and 46th in 2025,
+  and 96th on the longer list of 2026. The city's food guide of 2026 praises its bread.

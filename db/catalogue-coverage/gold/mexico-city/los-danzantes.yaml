@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: los-danzantes
+ids: {wikidata: Q142614736}
+statements:
+  name: Los Danzantes Coyoacán
+  alias: [Los Danzantes]
+  shape: point
+  location: {value: {lat: 19.34887, lon: -99.16368}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: coyoacan, source: "https://en.wikipedia.org/wiki/Los_Danzantes", note: "in front of the Jardín Centenario"}
+  founded: {from: "1995", source: "https://www.losdanzantescoyoacan.com/nosotros/", note: "by Gustavo Muñoz, by https://en.wikipedia.org/wiki/Los_Danzantes"}
+  use: {value: restaurant, from: "1995", source: "https://www.losdanzantescoyoacan.com/nosotros/"}
+  access: {value: open, source: "https://www.losdanzantescoyoacan.com/horarios-y-ubicacion/", note: "Monday to Wednesday 12:30-23:00, Thursday and Sunday 9:00-23:00, Friday and Saturday 9:00-24:00 (page read in December 2026)"}
+  visible: something
+  address: "Parque Centenario 12, Coyoacán"
+  website: "https://www.losdanzantescoyoacan.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Los_Danzantes"
+  stood: true
+  picture: "Traditional Restaurants and gastronomy.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Los_Danzantes"
+  - "https://www.losdanzantescoyoacan.com/"
+  - "https://www.losdanzantescoyoacan.com/nosotros/"
+  - "https://www.losdanzantescoyoacan.com/horarios-y-ubicacion/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/coyoacan-aroma-a-cafe-y-antojitos-tradicionales/?lang=es"
+  - "https://foodandpleasure.com/en-donde-comer-escamoles/"
+unmodelled: []
+notes: |
+  The first house of a group that has another in Oaxaca City. It stands in a colonial building on the Jardín Centenario,
+  with tables outside, and cooks the food of Oaxaca and new Mexican dishes: esquites with shrimp, soup of huitlacoche,
+  tlayudas of blue corn, and escamoles in their season. The rooms are done after the Aztec myth of the Five Suns.
+  The mezcal is the group's own: on 8 July 1997 it bought a disused still at Santiago Matatlán in Oaxaca, and it sells
+  Mezcal Los Danzantes and Alipús.
+  The Michelin star of 2024 is the Oaxaca house's, not this one's. The article has that house open since 2001, the
+  group's own page since 2021.
+  The article is about both houses.

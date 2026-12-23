@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pozole
+ids: {wikidata: Q515692}
+statements:
+  name: Pozole
+  alias: [Posole]
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Pozole"}
+    - {value: Mexico > Guerrero, source: "https://en.wikipedia.org/wiki/Pozole"}
+    - {value: Mexico > Jalisco, source: "https://en.wikipedia.org/wiki/Pozole"}
+    - {value: Mexico > Nayarit, source: "https://en.wikipedia.org/wiki/Pozole"}
+    - {value: Mexico > Sinaloa, source: "https://en.wikipedia.org/wiki/Pozole"}
+    - {value: Mexico > Michoacán, source: "https://en.wikipedia.org/wiki/Pozole"}
+    - {value: Mexico > Zacatecas, source: "https://en.wikipedia.org/wiki/Pozole"}
+    - {value: Mexico > Morelos, source: "https://en.wikipedia.org/wiki/Pozole"}
+    - {value: Costa Rica, source: "https://es.wikipedia.org/wiki/Pozole", note: "as pozol, with pork, in Cartago, Puntarenas and Guanacaste"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Pozole", note: "as posole in New Mexico; the Hopi make theirs with mutton"}
+  held_at:
+    - {value: casa-de-tono, source: "https://en.wikipedia.org/wiki/La_Casa_de_Toño", note: "the dish of the house, red only"}
+    - {value: cafe-de-tacuba, source: "https://www.mexicodesconocido.com.mx/cafe-de-tacuba.html"}
+    - {value: mercado-de-sonora, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es"}
+    - {value: coyoacan, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/coyoacan-aroma-a-cafe-y-antojitos-tradicionales/?lang=es", note: "the Mercado de Antojitos"}
+    - {value: mercado-roma, source: "https://es.wikipedia.org/wiki/Mercado_Roma"}
+  access: {value: open, source: "https://sucursales.lacasadetono.mx/cdmx/azcapotzalco/claveria/floresta", note: "at La Casa de Toño every day from 8:00 to 23:00"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pozole"
+  picture: "Pozole of La Casa de Toño Restaurant.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pozole"
+  - "https://es.wikipedia.org/wiki/Pozole"
+  - "https://en.wikipedia.org/wiki/La_Casa_de_Toño"
+  - "https://es.wikipedia.org/wiki/Mercado_Roma"
+  - "https://sucursales.lacasadetono.mx/cdmx/azcapotzalco/claveria/floresta"
+  - "https://www.mexicodesconocido.com.mx/cafe-de-tacuba.html"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/coyoacan-aroma-a-cafe-y-antojitos-tradicionales/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/7-ways-to-celebrate-el-grito-in-the-mexican-capital/"
+unmodelled:
+  - fact: "Pozole is a soup of all Mexico that a traveller in Mexico City expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Mexico it is not listed in Mexico City, and placing it in Mexico City would claim it as Mexico City's"
+  - fact: "Pozole is served in restaurants and markets all over Mexico City besides La Casa de Toño"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Pozole is first told of in the Florentine Codex of Bernardino de Sahagún, of the 16th century"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A deep bowl of large white maize grains, cooked with lime until they open like flowers, in a broth of pork or chicken.
+  It comes white, green or red, and each eater adds lettuce or cabbage, radish, onion, oregano, lime and chilli, with a
+  crisp tostada beside it. It is the dish of feasts, above all of the night of the Grito in September.
+  The Spanish article tells, after Sahagún and the anthropologists, that before the Conquest the stew was eaten after
+  sacrifices with the flesh of captives, and that pork took its place.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-hijo-del-cuervo
+ids: {}
+statements:
+  name: El Hijo del Cuervo
+  shape: point
+  location: {value: {lat: 19.349834, lon: -99.163810}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: coyoacan, source: "https://mexicocity.cdmx.gob.mx/venues/el-hijo-del-cuervo/?lang=en", note: "in front of the Jardín Centenario"}
+  founded: {from: "1986-12", source: "https://elhijodelcuervo.com.mx/acerca-de/", note: "by Carmen Boullosa and Alejandro Aura"}
+  use: {value: bar, from: "1986-12", source: "https://elhijodelcuervo.com.mx/acerca-de/", note: "with a stage for concerts and readings"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/el-hijo-del-cuervo/?lang=en", note: "Tuesday to Sunday, afternoon and evening, at weekends until 2:00 (page read in December 2026); https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan has it open on Monday too, from 16:00. A charge at the door on some Fridays and Saturdays"}
+  visible: something
+  address: "Jardín Centenario 17, Coyoacán, 04000"
+  website: "https://elhijodelcuervo.com.mx/"
+  stood: true
+  picture: "El Hijo del Cuervo.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  live-music-venues: {}
+sources:
+  - "https://elhijodelcuervo.com.mx/"
+  - "https://elhijodelcuervo.com.mx/acerca-de/"
+  - "https://elhijodelcuervo.com.mx/contacto/"
+  - "https://mexicocity.cdmx.gob.mx/venues/el-hijo-del-cuervo/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled:
+  - fact: "Café Tacvba, Julieta Venegas and Eugenia León played at El Hijo del Cuervo in Mexico City, and Álvaro Mutis and Sergio Ramírez took part in its readings and talks"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A rock bar in an old house on the square of Coyoacán, with tables outside. Bands and DJs play rock in Spanish and
+  English, and the room sings along; there are beer, mezcal, nachos and sopes, and students sit beside people who have
+  come for decades. It fills up early at weekends.
+  It grew out of El Cuervo, a small place on the square of La Conchita made by Jesusa Rodríguez and Liliana Felipe,
+  which the writers Boullosa and Aura took over in 1983. Café Tacvba, Julieta Venegas and Eugenia León have played in
+  the new house, and writers and politicians have read and spoken there (its own page).
+  No Wikidata item.
