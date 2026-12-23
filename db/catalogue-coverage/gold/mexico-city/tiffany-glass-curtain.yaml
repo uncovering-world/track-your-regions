@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: tiffany-glass-curtain
+ids: {}
+statements:
+  name: Glass curtain of the Palacio de Bellas Artes
+  alias: [Tiffany glass curtain, Telón de cristal, Cortina de cristal]
+  held_at: {value: palacio-de-bellas-artes, source: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes", note: "the fire curtain of the theatre hall"}
+  maker:
+    - {value: Tiffany Studios, role: artist, source: "https://www.infobae.com/america/mexico/2022/07/01/cual-es-el-tesoro-que-alberga-el-palacio-de-bellas-artes/", note: "the house of Louis Comfort Tiffany in New York, which got the order in 1909 or 1910"}
+    - {value: Harry Stoner, role: designer, source: "https://www.infobae.com/america/mexico/2022/07/01/cual-es-el-tesoro-que-alberga-el-palacio-de-bellas-artes/", note: "the view of the volcanoes, which Tiffany sent him to Mexico to draw"}
+  work_type: stained glass
+  iconic: true
+  picture: "Palacio de Bellas Artes - Cortina de Cristal de la Sala Principal.JPG"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes"
+  - "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/bellas-artes/?lang=en"
+  - "https://www.infobae.com/america/mexico/2022/07/01/cual-es-el-tesoro-que-alberga-el-palacio-de-bellas-artes/"
+  - "https://www.nomadotravel.app/es/attractions/palacio-de-bellas-artes"
+unmodelled:
+  - fact: "Tiffany made the glass curtain of the Palacio de Bellas Artes in Mexico City by 1911, and it was put together in the theatre in 1912"
+    class: work-date
+    missing: "when a work was made"
+  - fact: "Adamo Boari and Gerardo Murillo, called Dr. Atl, are also named as the mind behind the picture on the glass curtain of the Palacio de Bellas Artes in Mexico City, beside Harry Stoner who drew it"
+    class: attributed-maker
+    missing: "how sure an authorship is"
+notes: |
+  A curtain of stained glass that does not fold: 206 panels with about a million pieces of coloured glass, 12.5 m high
+  and 14.5 m wide, with the volcanoes Popocatépetl and Iztaccíhuatl over the Valley of Mexico. Boari wanted a curtain
+  that would hold back a fire. It weighs about 22 tonnes by Infobae and the Spanish article, 24 by the English one.
+  The English article has it inspired by a work of Gerardo Murillo, Dr. Atl; Infobae has Stoner draw a view Boari had
+  planned. It was shown in New York in 1911 and came to Mexico by ship the same year.
+  It is seen from inside the hall only, and not at every performance: by a guide of 2026 it is lowered at certain
+  events, so the programme is worth a look before a ticket is bought for its sake.

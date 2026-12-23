@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q67772495}
+statements:
+  name: Antigua Basílica de Guadalupe
+  alias: [Old Basilica of Guadalupe, Templo Expiatorio a Cristo Rey, Expiatory Temple of Christ the King]
+  shape: point
+  location: {lat: 19.48489, lon: -99.11695}
+  placed_in: Mexico > Mexico City > Gustavo A. Madero
+  construction:
+    - {from: "1695-03-25", until: "1709-04", source: "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_de_Guadalupe", note: "1682-1708 by the infobox of the same article"}
+    - {from: "1804~", until: "1836", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the inside made over in the neoclassical style, with a stop from 1810 to 1822"}
+    - {from: "1887", until: "1895", source: "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_de_Guadalupe", note: "made longer to the north, with the marble altar and its canopy"}
+    - {from: "1929", until: "1938-10", source: "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_de_Guadalupe", note: "the nave made longer and the inside made over"}
+  maker:
+    - {value: Pedro de Arrieta, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+    - {value: Agustín Paz, role: designer, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the inside of 1804-1836"}
+    - {value: Manuel Tolsá, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the inside of 1804-1836"}
+    - {value: Juan Agea, role: designer, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the marble altar of 1895; the article prints one name, Juan Agea Salomé Pina, which looks like two men"}
+    - {value: Carlo Nicoli, role: artist, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "he carved the marble altar"}
+    - {value: Luis G. Olvera, role: architect, source: "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_de_Guadalupe", note: "the works of 1929-1938"}
+    - {value: Bartolomé Galotti, role: artist, source: "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_de_Guadalupe", note: "the mosaics of the dome"}
+    - {value: Casa Víctor Marco, role: artist, source: "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_de_Guadalupe", note: "the stained glass"}
+  use: {value: church, from: "1709-05-01", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+  closure:
+    - {from: "1926", until: "1929", source: "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_de_Guadalupe", note: "during the quarrel of Church and State"}
+    - {from: "1976-10-12", until: "2000", source: "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_de_Guadalupe", note: "sinking and unsafe; shut the day the image moved to the new basilica"}
+  access: {value: open, source: "https://virgendeguadalupe.org.mx/horarios/", note: "free; masses Monday to Saturday 10:00, 12:30 and 17:00, Sunday 17:00"}
+  visible: something
+  address: "Plaza de las Américas, Villa Gustavo A. Madero"
+  website: "https://virgendeguadalupe.org.mx/horarios/"
+  stood: {from: "1709", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+  picture: "Templo Expiatorio a Cristo Rey (Antigua Basílica de Guadalupe) - Frente.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"
+  - "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_de_Guadalupe"
+  - "https://virgendeguadalupe.org.mx/horarios/"
+  - "https://mexicocity.cdmx.gob.mx/venues/old-basilica-de-guadalupe/?lang=en"
+unmodelled: []
+notes: |
+  The baroque church that held the image of the Virgin for 267 years, with four eight-sided towers and domes of yellow
+  and blue tiles. It is not on the survey by itself; it has a file because the image was kept here and because it is a
+  church apart from the basilica of 1976.
+  Built on the bed of the lake, it leans to the eye. From 1979 it was raised level on piles, as the cathedral was, and
+  it opened again in 2000 as the Templo Expiatorio a Cristo Rey. Inside it was made over in the neoclassical style
+  between 1804 and 1836, and in 1895 for the crowning of the image. It has been a basilica since 1904. On 14 November
+  1921 a bomb hidden among flowers went off on the altar; it bent a crucifix that is still shown and left the image
+  whole.

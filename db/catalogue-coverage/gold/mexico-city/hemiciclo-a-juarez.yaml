@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hemiciclo-a-juarez
+ids: {wikidata: Q4020213}
+statements:
+  name: Hemiciclo a Juárez
+  alias: [Benito Juárez Hemicycle, Juárez Hemicycle, Monumento a Juárez]
+  shape: point
+  location: {lat: 19.435, lon: -99.14417}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Hemiciclo_a_Juárez"}
+  part_of: {value: alameda-central, role: feature, source: "https://es.wikipedia.org/wiki/Hemiciclo_a_Juárez"}
+  construction: {from: "1910-08-03", until: "1910-09-16", source: "https://es.wikipedia.org/wiki/Hemiciclo_a_Juárez", note: "the infobox; https://en.wikipedia.org/wiki/Benito_Juárez_Hemicycle has it begun in 1906"}
+  maker:
+    - {value: Guillermo de Heredia, role: architect, source: "https://es.wikipedia.org/wiki/Hemiciclo_a_Juárez"}
+    - {value: Alessandro Lazzerini, role: artist, source: "https://es.wikipedia.org/wiki/Hemiciclo_a_Juárez", note: "the sculptures"}
+  commemorates: [Q182276]
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/benito-juarez-hemicycle/?lang=en", note: "in the open on the edge of the park; the page tells of no gate or ticket"}
+  visible: something
+  address: "Avenida Juárez, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Benito_Juárez_Hemicycle"
+  stood: {from: "1910", source: "https://es.wikipedia.org/wiki/Hemiciclo_a_Juárez", note: "inaugurated on 18 September"}
+  picture: "Hemiciclo Juarez 1.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Benito_Juárez_Hemicycle"
+  - "https://es.wikipedia.org/wiki/Hemiciclo_a_Juárez"
+  - "https://mexicocity.cdmx.gob.mx/venues/benito-juarez-hemicycle/?lang=en"
+unmodelled: []
+notes: |
+  A half circle of twelve Doric columns in Carrara marble round a seated Benito Juárez, whom the Fatherland crowns
+  with laurel while the Law looks on. It is a cenotaph: his grave is in the Panteón de San Fernando.
+  Porfirio Díaz had it made and inaugurated it for the hundred years of independence. The Kiosco Morisco had stood on
+  this spot until then. Marches start and end here, the students' of 1968 among them.

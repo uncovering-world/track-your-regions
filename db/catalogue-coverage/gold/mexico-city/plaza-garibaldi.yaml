@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-garibaldi
+ids: {wikidata: Q1471225}
+statements:
+  name: Plaza Garibaldi
+  alias: [Garibaldi Square, Mariachi Square]
+  shape: area
+  location: {lat: 19.44056, lon: -99.13889}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Plaza_Garibaldi", note: "in the middle north of the centre"}
+  construction:
+    - {until: "2010", source: "https://en.wikipedia.org/wiki/Plaza_Garibaldi", note: "bandstand and arcade pulled down, the square paved anew with a garden of agaves; the plan was of 2007"}
+    - {from: "2022", until: "2023-11-03", source: "https://www.infobae.com/mexico/2023/11/04/este-es-el-aspecto-de-plaza-garibaldi-despues-de-su-remodelacion/", note: "new paving, lamps, trees and a new bandstand"}
+  closure: {until: "2023-11-03", source: "https://www.infobae.com/mexico/2023/11/04/este-es-el-aspecto-de-plaza-garibaldi-despues-de-su-remodelacion/", note: "its accesses shut for the works announced in August 2022"}
+  use: {value: second-hand market, from: "1871", until: "", source: "https://es.wikipedia.org/wiki/Plaza_Garibaldi", note: "El Baratillo"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/garibaldi-plaza/?lang=en", note: "a public square, day and night, fullest in the small hours of the weekend; metro Garibaldi-Lagunilla. Musicians charge by the song"}
+  visible: something
+  address: "Eje Central Lázaro Cárdenas 43, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_Garibaldi"
+  stood: true
+  picture: "Plaza Garibaldi - Mexico 2024.jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Plaza_Garibaldi"
+  - "https://es.wikipedia.org/wiki/Plaza_Garibaldi"
+  - "https://mexicocity.cdmx.gob.mx/venues/garibaldi-plaza/?lang=en"
+  - "https://www.infobae.com/mexico/2023/11/04/este-es-el-aspecto-de-plaza-garibaldi-despues-de-su-remodelacion/"
+  - "https://www.infobae.com/mexico/2026/02/12/serenata-mexicana-cuanto-cobran-los-mariachis-en-garibaldi-para-san-valentin/"
+  - "https://www.mexicodesconocido.com.mx/garibaldi.html"
+  - "https://www.local.mx/musica/plaza-garibaldi/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled: []
+notes: |
+  The square of the mariachis: bands in charro dress wait here for whoever wants a song or a serenade, with norteño
+  groups, trios and players from Veracruz among them. The Salón Tenampa, the Museo del Tequila y el Mezcal and the
+  mariachi itself have files of their own. The food hall San Camilito on its side is open all night. Along República
+  de Honduras stand bronzes of the singers. The English article has it first called Plaza Santa Cecilia. It was the
+  Plazuela del Jardín under Spain and the Plaza del Baratillo from 1871, for a market of second-hand things. It was
+  renamed after Peppino Garibaldi, who fought beside Madero: in 1921 by the city's page and the Spanish article, in
+  1920 by the English one; México Desconocido has it named after his grandfather, the Italian hero, in 1909.
+  The years 2009 to 2013 gave it a name for thieves and fights. Wikivoyage, edited in 2026, finds it better policed
+  since 2020 and still advises going by day or keeping to where people are.

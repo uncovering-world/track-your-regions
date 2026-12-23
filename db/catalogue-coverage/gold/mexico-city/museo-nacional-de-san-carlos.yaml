@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-nacional-de-san-carlos
+ids: {wikidata: Q6940507}
+statements:
+  name: Museo Nacional de San Carlos
+  alias: [San Carlos National Museum, National Museum of San Carlos, Palacio del Conde de Buenavista, Palace of the Count of Buenavista]
+  shape: point
+  location: {lat: 19.43804, lon: -99.1519}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  construction:
+    - {from: "1798", until: "1805", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos", note: "the palace"}
+    - {from: "198X", until: "198X", source: "https://en.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos", note: "a wing beside it, in the middle of the decade"}
+  maker: {value: José Luis Benlliure, role: architect, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos", note: "the wing with the hall and the library"}
+  use:
+    - {value: legation, from: "1823", until: "1827", source: "https://en.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos", note: "the first British mission to Mexico"}
+    - {value: offices, until: "", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos", note: "of the national lottery and of ministries"}
+    - {value: school, from: "1958", until: "1965", source: "https://en.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos"}
+    - {value: museum, from: "1968", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos"}
+    - {value: residence, until: "", source: "https://www.local.mx/arte/museo-nacional-de-san-carlos-historia-y-exposiciones/", note: "of Marshal Bazaine, under Maximilian"}
+    - {value: tobacco factory, from: "1899", until: "1932", source: "https://www.local.mx/arte/museo-nacional-de-san-carlos-historia-y-exposiciones/"}
+  access: {value: open, source: "https://www.local.mx/arte/museo-nacional-de-san-carlos-historia-y-exposiciones/", note: "Tuesday to Sunday 10:00-18:00; 11:00-17:00, 60 pesos and free on Sundays by https://www.mexicodesconocido.com.mx/museo-san-carlos-arte.html"}
+  season_rule: {value: "every day but Monday", source: "https://www.local.mx/arte/museo-nacional-de-san-carlos-historia-y-exposiciones/"}
+  visible: something
+  address: "Avenida México-Tenochtitlan 50, Tabacalera"
+  website: {value: "https://mnsancarlos.inba.gob.mx/", source: "https://mexicocity.cdmx.gob.mx/venues/san-carlos-national-museum-conde-de-buenavista-palace/?lang=en", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos"
+  stood: {from: "1805", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos"}
+  picture: "MNSC, pátio oval.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos"
+  - "https://es.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos"
+  - "https://mexicocity.cdmx.gob.mx/venues/san-carlos-national-museum-conde-de-buenavista-palace/?lang=en"
+  - "https://www.local.mx/arte/museo-nacional-de-san-carlos-historia-y-exposiciones/"
+  - "https://www.mexicodesconocido.com.mx/museo-san-carlos-arte.html"
+  - "https://www.cronica.com.mx/cultura/2026/02/21/exposiciones-jazz-baile-y-karaoke-en-la-noche-de-museos-del-inbal/"
+unmodelled:
+  - fact: "The palace of the Museo Nacional de San Carlos in Mexico City is attributed to Manuel Tolsá, not known to be his"
+    class: attributed-maker
+    missing: "how sure an authorship is"
+  - fact: "Marshal Achille Bazaine was lent the palace of the Museo Nacional de San Carlos in Mexico City by the emperor Maximilian when he married Josefa de la Peña"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  European painting from the fourteenth century to the twentieth, gathered as models for the students of the Academia
+  de San Carlos, in a palace round an oval court. Cranach, Hals, Van Dyck and Ingres are among its names; a Holy
+  Family here was confirmed as a Botticelli in September 2025 (Spanish article). The palace was built for a count of
+  Buenavista who died before he could live in it. The building was given to the state's arts institute in 1966 by the
+  Spanish article, in 1968 by the English one; the museum opened in 1968 and became a national museum in 1994. Its
+  garden behind is a public park.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: tilma-of-juan-diego-image-of-our-lady-of-guadalupe
+ids: {wikidata: Q66764934}
+statements:
+  name: Tilma of Juan Diego
+  alias: [Image of Our Lady of Guadalupe, Virgen de Guadalupe, Ayate de Juan Diego, Tilma de San Juan Diego]
+  held_at:
+    - {value: basilica-de-santa-maria-de-guadalupe, from: "1976-10-12", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+    - {value: antigua-basilica-de-guadalupe, from: "1709", until: "1976-10-12", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "hidden away from 1926 to June 1929, with a copy by Rafael Aguirre in its place"}
+  iconic: true
+  work_type: painting
+  depicts: {value: Q31877, source: "https://en.wikipedia.org/wiki/Our_Lady_of_Guadalupe", note: "Our Lady of Guadalupe"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Our_Lady_of_Guadalupe"
+  picture: "Virgen de guadalupe1.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Our_Lady_of_Guadalupe"
+  - "https://es.wikipedia.org/wiki/Nuestra_Señora_de_Guadalupe_(México)"
+  - "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"
+  - "https://virgendeguadalupe.org.mx/horarios/"
+  - "https://mexicocity.cdmx.gob.mx/venues/new-basilica-santa-maria-de-guadalupe/?lang=en"
+unmodelled:
+  - fact: "The image of Our Lady of Guadalupe on the tilma in Mexico City dates from 12 December 1531 by the tradition of the Church, and was there by 1556 by the records"
+    class: work-date
+    missing: "when a work was made, and how sure it is"
+  - fact: "In 1556 a witness named the Indian painter Marcos as the author of the image of Our Lady of Guadalupe; the faithful hold that no hand painted it"
+    class: attributed-maker
+    missing: "how sure an authorship is"
+notes: |
+  It hangs above the main altar of the new basilica, every day 6:00-21:00, free, seen from the seats or from the
+  moving walkways below it. The most venerated picture of the Americas: a dark-faced Virgin in a cloak of stars,
+  standing on the moon within a sheaf of rays, on the coarse cloth of a peasant's mantle. By the story told in the
+  Nican Mopohua, Mary appeared to Juan Diego on the hill of Tepeyac in December 1531 and sent him to the bishop with
+  roses in his tilma; when he let them fall, her image was on the cloth. Some historians, Serge Gruzinski among them,
+  think it may have been ordered from a native workshop in the 1550s. The university's biologists found agave fibre in
+  1946; the restorer José Sol Rosales, in 1982, hemp and linen, and the means of a painter of the sixteenth century.
+  By tradition it hung in the Capilla de Indios from 1695 to 1709. The image was crowned in the Pope's name on 12
+  October 1895. It came through the bomb of 14 November 1921 unhurt.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-memoria-y-tolerancia
+ids: {wikidata: Q6033509}
+statements:
+  name: Museo Memoria y Tolerancia
+  alias: [Museum of Memory and Tolerance, Memory and Tolerance Museum]
+  shape: point
+  location: {lat: 19.43415, lon: -99.14467}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://www.myt.org.mx/myt"}
+  construction: {until: "2010", source: "https://es.wikipedia.org/wiki/Museo_Memoria_y_Tolerancia", note: "a part of the new Plaza Juárez from 2006, on ground laid waste by the earthquake of 1985"}
+  maker:
+    - {value: Arditti + RDT, role: architect, source: "https://es.wikipedia.org/wiki/Museo_Memoria_y_Tolerancia"}
+    - {value: Jan Hendrix, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Memoria_y_Tolerancia", note: "the hanging cube in the atrium, a memorial to the children killed in genocides"}
+  use: {value: museum, from: "2010-10-18", source: "https://es.wikipedia.org/wiki/Museo_Memoria_y_Tolerancia"}
+  access: {value: open, source: "https://www.myt.org.mx/myt", note: "Tuesday to Friday 9:00-18:00, Saturday and Sunday 10:00-19:00; 160 pesos for the permanent halls, 190 for all (read in December 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.myt.org.mx/myt"}
+  visible: something
+  address: "Avenida Juárez 8, Plaza Juárez, Centro"
+  website: "https://www.myt.org.mx/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_Memoria_y_Tolerancia"
+  stood: {from: "2010", source: "https://es.wikipedia.org/wiki/Museo_Memoria_y_Tolerancia"}
+  picture: "Museo Memoria y Tolerancia 2.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_Memoria_y_Tolerancia"
+  - "https://www.myt.org.mx/myt"
+  - "https://mexicocity.cdmx.gob.mx/venues/museum-of-memory-and-tolerance/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled: []
+notes: |
+  A museum of the genocides of the 20th century, the Holocaust, Rwanda, Guatemala, Cambodia and others, with a second
+  part on tolerance and human rights. It was founded by Sharon Zaga and Emily Cohen with families of survivors, out of
+  an association of 1999.
+  It stands on the south side of the Alameda, opposite the Hemiciclo a Juárez, in the complex with the foreign
+  ministry. The museum's own page gives an age for the permanent halls: they are meant for visitors from 15 up.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-de-las-tres-culturas
+ids: {wikidata: Q1851912}
+statements:
+  name: Plaza de las Tres Culturas
+  alias: [Square of the Three Cultures]
+  shape: area
+  location: {lat: 19.45167, lon: -99.13611}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  construction: {until: "1964-11-21", source: "https://es.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas", note: "day of the opening by President López Mateos; completed in 1966 by https://en.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas"}
+  maker: {value: Mario Pani, role: architect, source: "https://en.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas"}
+  use: {value: square, from: "1964", source: "https://es.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/plaza-de-las-tres-culturas/?lang=en", note: "a public square; metro Tlatelolco and Garibaldi-Lagunilla"}
+  visible: something
+  address: "Eje Central Lázaro Cárdenas and Ricardo Flores Magón, Tlatelolco"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas"
+  stood: {from: "1964", source: "https://es.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas"}
+  picture: "PLAZA DE LAS TRES CULTURAS-1.jpg"
+kinds:
+  squares-and-streets: {type: square}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas"
+  - "https://es.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas"
+  - "https://en.wikipedia.org/wiki/Tlatelolco_massacre"
+  - "https://mexicocity.cdmx.gob.mx/venues/plaza-de-las-tres-culturas/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/tlatelolco-university-cultural-center/?lang=en"
+  - "https://www.mexicodesconocido.com.mx/8-lugares-imperdibles-de-tlatelolco-en-la-cdmx.html"
+unmodelled: []
+notes: |
+  Three ages of Mexico on one square: the ruined temples of the Mexica city of Tlatelolco, the church of Santiago
+  built of their stones, and the towers of the housing estate of the 1960s. The ruins and the church have files of
+  their own.
+  On 2 October 1968, ten days before the Olympic Games, the army opened fire here on some 10,000 students. The
+  government of the day owned to about 40 dead; other counts run to 300 or 400; the analyst Kate Doyle documented the
+  deaths of 44. A stone of 1993 names those who are known. The former foreign ministry on the south side, now the
+  university's Centro Cultural Tlatelolco, holds the Memorial del 68. Another stone, before the church, recalls 13
+  August 1521, when Cuauhtémoc was taken and the Mexica lost their last battle. The Treaty of Tlatelolco of 1967,
+  which keeps nuclear weapons out of Latin America, was signed here.
+  The survey gives Tlatelolco as another name; that is the whole district and the city before it.

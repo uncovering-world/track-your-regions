@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capilla-del-pocito
+ids: {wikidata: Q48893130}
+statements:
+  name: Capilla del Pocito
+  alias: [Pocito Chapel, Chapel of the Well]
+  shape: point
+  location: {lat: 19.48535, lon: -99.11549}
+  placed_in: Mexico > Mexico City > Gustavo A. Madero
+  construction: {from: "1777", until: "1791", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+  maker: {value: Francisco Antonio de Guerrero y Torres, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+  use: {value: chapel, from: "1791", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+  access: {value: open, source: "https://virgendeguadalupe.org.mx/horarios/", note: "served from the parish of the Capuchinas; no hours of its own found"}
+  visible: something
+  address: "Plaza de las Américas 2, Villa Gustavo A. Madero"
+  website: "https://virgendeguadalupe.org.mx/horarios/"
+  stood: {from: "1791", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+  picture: "Mexico city Insigne y Nacional Basílica de Santa María de Guadalupe 9.JPG"
+kinds:
+  places-of-worship: {type: chapel}
+sources:
+  - "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"
+  - "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_de_Guadalupe"
+  - "https://mexicocity.cdmx.gob.mx/venues/pocito-chapel/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/new-basilica-santa-maria-de-guadalupe/?lang=en"
+  - "https://virgendeguadalupe.org.mx/horarios/"
+unmodelled: []
+notes: |
+  A small round church of red tezontle stone under domes of blue and white zigzag tiles, the jewel of the shrine's
+  baroque. By the articles no other round church of the eighteenth century is left in Mexico.
+  It covers a spring held to heal. So many sick people drank and washed there that the well spread disease; it was
+  shut off and roofed, and pilgrims came all the same. José María Morelos was let pray here in 1815 on the way to his
+  execution at Ecatepec.
+  It belongs to the shrine of Guadalupe, below the hill of Tepeyac, and stands apart from both basilicas with its own
+  door.

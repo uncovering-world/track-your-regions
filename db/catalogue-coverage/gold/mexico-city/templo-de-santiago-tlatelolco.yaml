@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: templo-de-santiago-tlatelolco
+ids: {}
+statements:
+  name: Templo de Santiago Tlatelolco
+  alias: [Church of Santiago Tlatelolco, Iglesia de Santiago Tlatelolco, Templo de Santiago]
+  shape: point
+  location: {lat: 19.45124, lon: -99.13714}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  construction: {until: "1609", source: "https://mexicocity.cdmx.gob.mx/venues/church-santiago-tlatelolco/?lang=en", note: "the present church, by the Franciscans"}
+  maker: {value: Juan de Torquemada, role: builder, source: "https://mexicocity.cdmx.gob.mx/venues/church-santiago-tlatelolco/?lang=en", note: "the friar who led the work"}
+  dedicated_to: {value: Q43999, source: "https://mexicocity.cdmx.gob.mx/venues/church-santiago-tlatelolco/?lang=en", note: "Saint James the Great"}
+  use:
+    - {value: church, from: "1524", until: "1861", source: "https://en.wikipedia.org/wiki/Colegio_de_Santa_Cruz_de_Tlatelolco", note: "the present church since 1609"}
+    - {value: winery, until: "", source: "https://en.wikipedia.org/wiki/Colegio_de_Santa_Cruz_de_Tlatelolco", note: "after 1861"}
+    - {value: military prison, until: "", source: "https://en.wikipedia.org/wiki/Colegio_de_Santa_Cruz_de_Tlatelolco", note: "after 1861"}
+    - {value: church, from: "1964", source: "https://mexicocity.cdmx.gob.mx/venues/church-santiago-tlatelolco/?lang=en"}
+  not_in_worship: {from: "1861", until: "1964", source: "https://mexicocity.cdmx.gob.mx/venues/church-santiago-tlatelolco/?lang=en"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/church-santiago-tlatelolco/?lang=en", note: "a parish church; no hours found"}
+  visible: something
+  address: "Plaza de las Tres Culturas, Tlatelolco"
+  stood: {from: "1524", source: "https://en.wikipedia.org/wiki/Colegio_de_Santa_Cruz_de_Tlatelolco", note: "the first church; the present one is of 1609"}
+  picture: "Igleisa Santiago de Tlatelolco 03.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://mexicocity.cdmx.gob.mx/venues/church-santiago-tlatelolco/?lang=en"
+  - "https://en.wikipedia.org/wiki/Colegio_de_Santa_Cruz_de_Tlatelolco"
+  - "https://es.wikipedia.org/wiki/Colegio_de_Santa_Cruz_de_Tlatelolco"
+  - "https://en.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas"
+  - "https://www.mexicodesconocido.com.mx/8-lugares-imperdibles-de-tlatelolco-en-la-cdmx.html"
+unmodelled:
+  - fact: "Juan Diego was baptised, by the articles, in the first church of Santiago Tlatelolco, and Bernardino de Sahagún lived in its college until his death in 1590"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The stark church on the Plaza de las Tres Culturas, built of the stones of the temples it stands among; part of a
+  carved god can still be seen at the back of the apse. It belonged to the friary of the Colegio de Santa Cruz of
+  1536, the first school of higher learning for the native people of the Americas, where Bernardino de Sahagún worked
+  on his history of New Spain.
+  The Reform took it from the Church in 1861, and its altarpieces were lost. It was made over and given back to
+  worship in 1964, with the square. Wikidata has no item for the church, and neither Wikipedia an article of its own.

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: basilica-de-santa-maria-de-guadalupe
+ids: {wikidata: Q305419}
+statements:
+  name: Basílica de Santa María de Guadalupe
+  alias: [Basilica of Our Lady of Guadalupe, Basílica de Guadalupe, Insigne y Nacional Basílica de Santa María de Guadalupe, New Basilica of Guadalupe]
+  shape: point
+  location: {lat: 19.48444, lon: -99.11722}
+  placed_in: Mexico > Mexico City > Gustavo A. Madero
+  founded: {from: "1531?", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the shrine at Tepeyac, by tradition"}
+  construction: {from: "1974", until: "1976", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the first stone laid on 12 December 1974 by the Spanish article"}
+  maker:
+    - {value: Pedro Ramírez Vázquez, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+    - {value: José Luis Benlliure, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+    - {value: Alejandro Schoenhofer, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+    - {value: Gabriel Chávez de la Mora, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "a friar"}
+    - {value: Antonio S. Gómez Palacio, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+    - {value: Javier García Lascuráin, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+    - {value: Manuel González Flores, role: designer, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the engineer; the 344 control piles"}
+    - {value: Pedro Medina Guzmán, role: artist, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the mural of the tabernacle, 1980"}
+  dedicated_to: {value: Q31877, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "Our Lady of Guadalupe"}
+  use: {value: basilica, from: "1976-10-12", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+  access: {value: open, source: "https://virgendeguadalupe.org.mx/horarios/", note: "free, every day 6:00-21:00; without a break from 6:00 on 11 December to 21:00 on the 12th by https://www.infobae.com/mexico/2026/12/08/calendario-de-peregrinaciones-a-la-basilica-de-guadalupe-por-el-dia-de-la-virgen/. Shoulders and knees covered"}
+  visible: something
+  address: "Fray Juan de Zumárraga 2, Villa Gustavo A. Madero"
+  website: "https://virgendeguadalupe.org.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"
+  stood: {from: "1976", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the present church; its forerunner still stands and has a file of its own"}
+  picture: "Mexico city Insigne y Nacional Basílica de Santa María de Guadalupe 7.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"
+  - "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_de_Guadalupe"
+  - "https://virgendeguadalupe.org.mx/horarios/"
+  - "https://mexicocity.cdmx.gob.mx/venues/new-basilica-santa-maria-de-guadalupe/?lang=en"
+  - "https://www.infobae.com/mexico/2026/12/08/calendario-de-peregrinaciones-a-la-basilica-de-guadalupe-por-el-dia-de-la-virgen/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/La_Villa_de_Guadalupe"
+unmodelled: []
+notes: |
+  The great shrine of Mexico, at the foot of the hill of Tepeyac: a round hall under one sweeping roof, built so that
+  the image of the Virgin above the altar is seen from every seat. Moving walkways carry visitors beneath it. Some
+  twenty million pilgrims come in a year, about nine million of them round 12 December. This file is the church of
+  1976. The survey's one line covers both basilicas; the old one, which leans beside it, has its own door and its own
+  masses, and so a file. The cloak with the image, the feast, the Capilla del Pocito and the Capilla del Cerrito have
+  files as well.
+  Also on the ground are the Capilla de Indios of 1649, the Capuchinas church with the museum of the basilica, and the
+  cemetery on the hill where Santa Anna lies. La Villa, which the survey gives as another name, is the quarter round
+  the shrine.

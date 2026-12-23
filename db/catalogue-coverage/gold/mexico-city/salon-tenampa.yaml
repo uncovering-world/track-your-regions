@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: salon-tenampa
+ids: {wikidata: Q25401046}
+statements:
+  name: Salón Tenampa
+  alias: [El Tenampa]
+  shape: point
+  location: {lat: 19.44106, lon: -99.13896}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Salón_Tenampa", note: "in the north of the centre"}
+  founded: {from: "1925", source: "https://tenampa.com.mx/historia/", note: "by Juan I. Hernández of Cocula; around 1923 by https://mexicocity.cdmx.gob.mx/venues/garibaldi-plaza/?lang=en"}
+  construction: {until: "1976", source: "https://tenampa.com.mx/historia/", note: "made larger, to its look of today"}
+  use: {value: cantina, from: "1925", source: "https://tenampa.com.mx/historia/"}
+  access: {value: open, source: "https://tenampa.com.mx/", note: "Sunday to Wednesday 13:00-2:00, Thursday to Saturday 13:00-3:00 (page of November 2026)"}
+  visible: something
+  address: "Plaza Garibaldi 12, Centro"
+  website: "https://tenampa.com.mx/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Salón_Tenampa"
+  stood: {from: "1925", source: "https://tenampa.com.mx/historia/"}
+  picture: "Interior del Salón Tenampa 1.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  live-music-venues: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Salón_Tenampa"
+  - "https://en.wikipedia.org/wiki/Plaza_Garibaldi"
+  - "https://tenampa.com.mx/"
+  - "https://tenampa.com.mx/historia/"
+  - "https://mexicocity.cdmx.gob.mx/venues/salon-tenampa/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/garibaldi-plaza/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "José Alfredo Jiménez, Chavela Vargas and Frida Kahlo were regulars of the Salón Tenampa in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+notes: |
+  The cantina that made Plaza Garibaldi the square of the mariachis. Its owner brought Concho Andrade's band from
+  Cocula, and from 1927 Cirilo Marmolejo's; one band played inside while the other played on the square. Murals of the
+  great singers cover the walls and the ceiling. Bands go from table to table and are paid by the song. The house is
+  known for birria and for pomegranate punch.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arena-mexico
+ids: {wikidata: Q641374}
+statements:
+  name: Arena México
+  alias: [La Catedral de la Lucha Libre, Cathedral of Lucha Libre]
+  shape: point
+  location: {lat: 19.42472, lon: -99.15194}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  construction: {from: "1954", until: "1956", source: "https://es.wikipedia.org/wiki/Arena_México"}
+  maker: {value: José Francisco Bullman, role: architect, source: "https://es.wikipedia.org/wiki/Arena_México"}
+  use:
+    - {value: wrestling arena, from: "1956", source: "https://cmll.com/arenas"}
+    - {value: boxing, from: "1956-04-28", until: "", source: "https://es.wikipedia.org/wiki/Arena_México", note: "the first evening of boxing; the boxing of the Olympic Games of 1968"}
+  access: {value: open, source: "https://cmll.com/arenas", note: "by ticket to a show: Tuesday 19:30, Friday 20:30, Sunday 17:00 (read in December 2026)"}
+  visible: something
+  address: "Dr. Lavista 189, Doctores"
+  website: "https://cmll.com/arenas"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arena_México"
+  stood: {from: "1956-04-27", source: "https://es.wikipedia.org/wiki/Arena_México", note: "opening of the present building"}
+  picture: "Lucha libre Arena México.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Arena_México"
+  - "https://es.wikipedia.org/wiki/Arena_México"
+  - "https://cmll.com/arenas"
+  - "https://cmll.com/historia"
+  - "https://mexicocity.cdmx.gob.mx/venues/arena-mexico-de-lucha-libre/?lang=en"
+  - "https://www.cronica.com.mx/deportes/2026/09/18/cmll-93-aniversario-horario-como-y-donde-ver-en-vivo-las-luchas-desde-la-arena-mexico/"
+unmodelled: []
+notes: |
+  The hall of the Consejo Mundial de Lucha Libre, the oldest of the wrestling companies, and by the articles the
+  largest built for wrestling. Seats: 16,500 by the English article. Lucha libre has a file of its own, and so has the
+  older Arena Coliseo.
+  On this ground stood the Arena Modelo, of between 1910 and 1920, where the company's first show was held on 21
+  September 1933. It was pulled down in 1954, and this building is new, so the Modelo's years are not in `stood`.
+  The Olympic boxing of 1968 was held here. A mural of 2013 by Miguel Valverde is over the entrance.
+  Salvador Lutteroth, promoter of the wrestling, had it built and owned it.

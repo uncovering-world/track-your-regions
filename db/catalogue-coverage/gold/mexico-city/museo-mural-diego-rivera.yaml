@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-mural-diego-rivera
+ids: {wikidata: Q6033558}
+statements:
+  name: Museo Mural Diego Rivera
+  alias: [Diego Rivera Mural Museum]
+  shape: point
+  location: {lat: 19.43604, lon: -99.14685}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Museo_Mural_Diego_Rivera"}
+  construction: {from: "1986", until: "", source: "https://es.wikipedia.org/wiki/Museo_Mural_Diego_Rivera", note: "built round the mural, which had been put in its place first"}
+  maker: {value: José Luis Benlliure Galán, role: architect, source: "https://en.wikipedia.org/wiki/Museo_Mural_Diego_Rivera"}
+  use: {value: museum, from: "1988-02-19", source: "https://es.wikipedia.org/wiki/Museo_Mural_Diego_Rivera"}
+  access: {value: open, source: "https://cityvoyagerhub.com/es/cultura-local/museo-mural-diego-rivera-visita/", note: "Tuesday to Sunday 10:00-18:00; 45 pesos by the arts institute and 50 by the ministry's directory, free on Sunday (November 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://cityvoyagerhub.com/es/cultura-local/museo-mural-diego-rivera-visita/"}
+  visible: something
+  address: "Avenida Balderas 202, Centro"
+  website: {value: "https://museomuraldiegorivera.inba.gob.mx/", source: "https://mexicocity.cdmx.gob.mx/venues/diego-rivera-mural-museum/?lang=en", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Mural_Diego_Rivera"
+  stood: {from: "1988", source: "https://en.wikipedia.org/wiki/Museo_Mural_Diego_Rivera", note: "the inauguration; the building was begun in 1986"}
+  picture: "Museo Mural Diego Rivera.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_Mural_Diego_Rivera"
+  - "https://es.wikipedia.org/wiki/Museo_Mural_Diego_Rivera"
+  - "https://mexicocity.cdmx.gob.mx/venues/diego-rivera-mural-museum/?lang=en"
+  - "https://cityvoyagerhub.com/es/cultura-local/museo-mural-diego-rivera-visita/"
+unmodelled: []
+notes: |
+  A museum made for one painting: Rivera's Sueño de una tarde dominical en la Alameda Central, which has a file of its
+  own. The mural came from the Hotel del Prado close by, wrecked by the earthquake of 1985; it was moved with the wall
+  behind it, 15 tonnes in a steel frame. Two more rooms hold passing shows. It stands at the western end of the
+  Alameda.

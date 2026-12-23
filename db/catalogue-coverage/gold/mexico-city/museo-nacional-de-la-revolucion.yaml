@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-nacional-de-la-revolucion
+ids: {wikidata: Q24510321}
+statements:
+  name: Museo Nacional de la Revolución
+  alias: [National Museum of the Revolution]
+  shape: point
+  location: {lat: 19.43615, lon: -99.15445}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  construction: {from: "2009", until: "2010", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_la_Revolución", note: "made larger by 1,325 m2"}
+  use: {value: museum, from: "1986-11-20", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_la_Revolución"}
+  access: {value: open, source: "https://mundoejecutivocdmx.com/turismo/noche-de-museos-especial-en-cdmx-de-mayo-2026-que-museos-participan-y-que-eventos-habra/", note: "it gave a tour played by actors in May 2026; free on Sundays by https://mexicocity.cdmx.gob.mx/venues/national-museum-revolution/?lang=en"}
+  visible: something
+  address: "Plaza de la República, Tabacalera"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_Nacional_de_la_Revolución"
+  stood: true
+  picture: "MX MM MUSEO NACIONAL DE LA REVOLUCIÓN (49726393311).jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_Nacional_de_la_Revolución"
+  - "https://es.wikipedia.org/wiki/Monumento_a_la_Revolución_(México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/national-museum-revolution/?lang=en"
+  - "https://www.mrm.mx/historia-del-monumento"
+  - "https://mundoejecutivocdmx.com/turismo/noche-de-museos-especial-en-cdmx-de-mayo-2026-que-museos-participan-y-que-eventos-habra/"
+unmodelled: []
+notes: |
+  The museum in the basement of the Monumento a la Revolución: Mexico from the constitution of 1857 to the end of the
+  revolution, with uniforms, flags, papers and a hall on the unfinished parliament whose foundations it fills. More
+  than 400 pieces are on show.
+  It has an entrance and a ticket of its own, so it states no `part_of` the monument, which has a file.
+  Rebuilt and enlarged in the restoration of 2009 and 2010; no page read says from what day to what day it was shut.
+  The hours the Spanish article of the monument gives are not repeated by any page of 2026.

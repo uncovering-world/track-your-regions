@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-de-artesanias-la-ciudadela
+ids: {wikidata: Q18347778}
+statements:
+  name: Mercado de Artesanías La Ciudadela
+  alias: [Ciudadela Market, Mercado de la Ciudadela, La Ciudadela Artisan Market]
+  shape: point
+  location: {lat: 19.43082, lon: -99.14917}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://en.wikipedia.org/wiki/Ciudadela_Market", note: "in its south-west corner"}
+  founded: {from: "1965", source: "https://en.wikipedia.org/wiki/Ciudadela_Market", note: "in preparation of the Olympic Games of 1968"}
+  construction: {from: "1970~", until: "", source: "https://en.wikipedia.org/wiki/Ciudadela_Market", note: "the permanent market, after the World Cup of 1970"}
+  use: {value: handicraft market, from: "1965", source: "https://en.wikipedia.org/wiki/Ciudadela_Market"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro", note: "Monday to Saturday 10:00-19:00, Sunday 10:00-18:00 (edited in March 2026)"}
+  visible: something
+  address: "Balderas, corner of Emilio Dondé, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ciudadela_Market"
+  stood: {from: "1965", source: "https://en.wikipedia.org/wiki/Ciudadela_Market"}
+  picture: "Pasillo Artesanal.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ciudadela_Market"
+  - "https://es.wikipedia.org/wiki/Mercado_de_la_Ciudadela"
+  - "https://mexicocity.cdmx.gob.mx/venues/la-ciudadela-artisan-market/?lang=en"
+  - "https://www.tusbuenasnoticias.com/noticias/mexico/2026/12/02/67845-cdmx-lanza-guia-gratuita-para-recorrer-sus-mercados-publicos"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled: []
+notes: |
+  Some 350 stalls with crafts from all over the country: textiles, hammocks, masks, mirrors in tin frames, silver,
+  lacquer trays and alebrijes. Traders were called to the city to sell to the guests of the Olympic Games and stayed;
+  the souvenirs of the World Cup of 1970 were sold here too, and a permanent market was built after that. By the
+  city's page it opened during the Games themselves. It is named after the Ciudadela, the old tobacco factory and
+  fortress across the square, which is a library now and another place. In December 2026 the city presented its guide
+  to the public markets here, in the market's 61st year.
+  On the square by it people dance danzón on Sunday.

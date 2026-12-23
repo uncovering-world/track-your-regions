@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-lagunilla
+ids: {wikidata: Q6463332}
+statements:
+  name: La Lagunilla
+  alias: [La Lagunilla Market, Mercado de La Lagunilla, Mercado Lagunilla, Tianguis de La Lagunilla]
+  shape: area
+  location: {lat: 19.44304, lon: -99.13622}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  construction:
+    - {from: "1912", until: "1913", source: "https://en.wikipedia.org/wiki/La_Lagunilla_Market", note: "the first market, wooden stalls under roofs"}
+    - {from: "195X", until: "195X", source: "https://mexicocity.cdmx.gob.mx/venues/mercado-lagunilla-ropa-y-telas/?lang=en", note: "the domed halls of today, in place of the stalls"}
+  maker:
+    - {value: Miguel Ángel de Quevedo, role: builder, source: "https://en.wikipedia.org/wiki/La_Lagunilla_Market", note: "the first market"}
+    - {value: Ernesto Canseco, role: builder, source: "https://en.wikipedia.org/wiki/La_Lagunilla_Market", note: "the first market"}
+    - {value: Pedro Ramírez Vázquez, role: architect, source: "https://en.wikipedia.org/wiki/La_Lagunilla_Market", note: "the halls of today"}
+  use: {value: market, from: "1913", source: "https://en.wikipedia.org/wiki/La_Lagunilla_Market"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/mercado-lagunilla-ropa-y-telas/?lang=en", note: "the clothing hall Monday to Saturday 10:00-18:00, Sunday 9:00-17:00; the antiques on the street on Sunday from 9:00 to about 15:00 by https://mexicocity.cdmx.gob.mx/venues/mercado-la-lagunilla/?lang=en"}
+  season_rule: {value: "the antiques market on Sundays", source: "https://mexicocity.cdmx.gob.mx/venues/mercado-la-lagunilla/?lang=en"}
+  visible: something
+  address: "Eje 1 Norte (Rayón) and Comonfort"
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Lagunilla_Market"
+  stood: {from: "1913", source: "https://en.wikipedia.org/wiki/La_Lagunilla_Market"}
+  picture: "Lagunilla ropa.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/La_Lagunilla_Market"
+  - "https://mexicocity.cdmx.gob.mx/venues/mercado-la-lagunilla/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/mercado-lagunilla-ropa-y-telas/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/lagunilla-furniture/?lang=en"
+  - "https://www.infobae.com/america/agencias/2026/06/13/mercado-mexicano-la-lagunilla-recibe-el-mundial-entre-menus-en-ingles-y-decadas-de-folclor/"
+  - "https://www.infobae.com/mexico/2026/08/24/balacera-en-la-lagunilla-deja-un-herido-y-seis-detenidos-dos-de-ellos-menores-de-edad/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "At La Lagunilla in Mexico City the halls for clothes and furniture trade all week, while the antiques market is held on the streets round Comonfort on Sundays only"
+    class: part-state
+    missing: "how a part of a place is entered, when it differs from the whole"
+notes: |
+  Three market halls, for clothes, furniture and food, in the quarter named after a small lagoon that was filled in
+  under Spain. Travellers come for the Sunday street market round them: antiques, old records, tin toys, photographs
+  and second-hand clothes. Further on it runs into the market of Tepito. Its forebear, the Baratillo, was driven from
+  the Zócalo more than once; the market held by the church of Santa Catarina was its other root. Carlos Monsiváis
+  found much of his collection here, now in the Museo del Estanquillo. On Sunday 23 August 2026 shots were fired in
+  the streets by the market and six people were held (Infobae). Wikivoyage advises to stay near Comonfort and
+  Francisco Bocanegra.

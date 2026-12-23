@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-del-tequila-y-el-mezcal
+ids: {wikidata: Q16609994}
+statements:
+  name: Museo del Tequila y el Mezcal
+  alias: [MUTEM, Museum of Tequila and Mezcal, Tequila and Mezcal Museum]
+  shape: point
+  location: {lat: 19.44057, lon: -99.13946}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Museo_del_Tequila_y_el_Mezcal"}
+  construction: {until: "2010", source: "https://es.wikipedia.org/wiki/Museo_del_Tequila_y_el_Mezcal", note: "built when the square was made over"}
+  maker:
+    - {value: Adriana Sepúlveda Vildósola, role: architect, source: "https://en.wikipedia.org/wiki/Plaza_Garibaldi"}
+    - {value: Felipe Leal, role: architect, source: "https://es.wikipedia.org/wiki/Museo_del_Tequila_y_el_Mezcal"}
+  use: {value: museum, from: "2010-12-15", source: "https://es.wikipedia.org/wiki/Museo_del_Tequila_y_el_Mezcal"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/11/24/diez-planes-para-disfrutar-la-ultima-noche-de-museos-de-2026-en-cdmx/", note: "it held an evening in November 2026. The hours are of an undated page, https://mexicocity.cdmx.gob.mx/venues/tequila-and-mezcal-museum/?lang=en: Sunday to Wednesday 11:00-21:00, Thursday to Saturday 11:00-24:00"}
+  visible: something
+  address: "Plaza Garibaldi, Centro"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_del_Tequila_y_el_Mezcal"
+  stood: {from: "2010-12-15", source: "https://es.wikipedia.org/wiki/Museo_del_Tequila_y_el_Mezcal"}
+  picture: "MuseumTequilaMezcalGaribaldi crop.JPG"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_del_Tequila_y_el_Mezcal"
+  - "https://en.wikipedia.org/wiki/Plaza_Garibaldi"
+  - "https://mexicocity.cdmx.gob.mx/venues/tequila-and-mezcal-museum/?lang=en"
+  - "https://www.infobae.com/mexico/2026/11/24/diez-planes-para-disfrutar-la-ultima-noche-de-museos-de-2026-en-cdmx/"
+  - "https://www.cronica.com.mx/metropoli/2026/10/27/noche-de-museos-octubre-cdmx-actividades-rumbo-al-dia-de-muertos/"
+unmodelled: []
+notes: |
+  A small glass-walled museum on Plaza Garibaldi: how agave becomes tequila and mezcal, and the story of the mariachi
+  and the square, with a tasting and a bar on the roof terrace above the bands. The glass is printed with agave leaves
+  and mariachis.
+  The Spanish article gives 375 m2, the English article of the square 220 m2.
+  Its old web address, which the city's page and the guides still print, belonged to a casino in December 2026, so no
+  website is stated.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-arte-popular
+ids: {wikidata: Q2723096}
+statements:
+  name: Museo de Arte Popular
+  alias: [MAP, Museum of Folk Art, Museum of Popular Art]
+  shape: point
+  location: {lat: 19.43378, lon: -99.1463}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Popular_(Ciudad_de_México)"}
+  construction:
+    - {until: "1927", source: "https://en.wikipedia.org/wiki/Museo_de_Arte_Popular", note: "a fire and police station, in Art Deco; 1928 by https://cityvoyagerhub.com/en/local-culture/museo-arte-popular-mexico-city-visit/"}
+    - {until: "2006", source: "https://en.wikipedia.org/wiki/Museo_de_Arte_Popular", note: "restored and made into a museum; the courtyard got its glass dome"}
+  maker:
+    - {value: Vicente Mendiola, role: architect, source: "https://en.wikipedia.org/wiki/Museo_de_Arte_Popular", note: "the fire station"}
+    - {value: Manuel Centurión, role: artist, source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Popular_(Ciudad_de_México)", note: "the reliefs of the front"}
+    - {value: Teodoro González de León, role: architect, source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Popular_(Ciudad_de_México)", note: "the restoration and the new inside"}
+  use:
+    - {value: fire station, from: "1927", until: "198X", source: "https://en.wikipedia.org/wiki/Museo_de_Arte_Popular"}
+    - {value: museum, from: "2006-03-01", source: "https://www.infobae.com/mexico/2026/03/04/museo-de-arte-popular-celebrara-20-anos-con-exposiciones-conmemorativas/"}
+  access: {value: open, source: "https://cityvoyagerhub.com/en/local-culture/museo-arte-popular-mexico-city-visit/", note: "60 pesos, free on Sunday (November 2026); Tuesday to Sunday 10:00-18:00 by https://www.infobae.com/mexico/2026/03/04/museo-de-arte-popular-celebrara-20-anos-con-exposiciones-conmemorativas/"}
+  season_rule: {value: "every day but Monday", source: "https://www.infobae.com/mexico/2026/03/04/museo-de-arte-popular-celebrara-20-anos-con-exposiciones-conmemorativas/"}
+  visible: something
+  address: "Revillagigedo 11, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_de_Arte_Popular"
+  stood: {from: "1927", source: "https://en.wikipedia.org/wiki/Museo_de_Arte_Popular"}
+  picture: "UpperStoriesMAPDF.JPG"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_de_Arte_Popular"
+  - "https://es.wikipedia.org/wiki/Museo_de_Arte_Popular_(Ciudad_de_México)"
+  - "https://cityvoyagerhub.com/en/local-culture/museo-arte-popular-mexico-city-visit/"
+  - "https://www.infobae.com/mexico/2026/03/04/museo-de-arte-popular-celebrara-20-anos-con-exposiciones-conmemorativas/"
+  - "https://mexicocity.cdmx.gob.mx/venues/museum-of-popular-art/?lang=en"
+unmodelled: []
+notes: |
+  Folk art from every state of Mexico in an old fire station of 1927 south of the Alameda: masks, textiles, pottery,
+  piñatas and alebrijes, the bright beasts of paper and wood. The shop on the ground floor buys from the craftsmen.
+  The museum runs the Noche de Alebrijes, a parade of giant alebrijes from the Zócalo to the Ángel de la Independencia
+  at the end of October, since 2007.
+  The station was given up in the 1980s and went to ruin, the more so after the earthquake of 1985.
