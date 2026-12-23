@@ -137,9 +137,10 @@ LANGUAGE sql IMMUTABLE AS $$
 $$;
 
 -- Today as the latest calendar day on Earth (UTC+14, latestDayOnEarth): a place that opens
--- on 1 June stands from the first moment it is 1 June anywhere.
+-- on 1 June stands from the first moment it is 1 June anywhere. Read by a CHECK of regions, so it
+-- names its schema for a restore, which loads the rows under an empty search_path.
 CREATE OR REPLACE FUNCTION current_day_index() RETURNS INTEGER LANGUAGE sql STABLE AS $$
-    SELECT day_index(EXTRACT(year FROM t)::int, EXTRACT(month FROM t)::int, EXTRACT(day FROM t)::int)
+    SELECT public.day_index(EXTRACT(year FROM t)::int, EXTRACT(month FROM t)::int, EXTRACT(day FROM t)::int)
       FROM (SELECT (now() AT TIME ZONE 'Etc/GMT-14')::date AS t) x
 $$;
 
