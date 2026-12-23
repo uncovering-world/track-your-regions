@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: labia-theatre
+ids: {wikidata: Q6467028}
+statements:
+  name: Labia Theatre
+  alias: [The Labia, Labia Cinema]
+  shape: point
+  location: {lat: -33.93, lon: 18.41222}
+  placed_in: South Africa > Western Cape > Cape Town
+  stood: true
+  use:
+    - {value: ballroom of the Italian embassy, until: "", source: "https://en.wikipedia.org/wiki/Labia_Theatre", note: "by the story told of it; the owner says that not all of it may be fact (https://www.capetownetc.com/things-to-do-cape-town/the-history-of-the-labia-theatre/)"}
+    - {value: theatre, from: "1949-05-16", until: "197X", source: "https://en.wikipedia.org/wiki/Labia_Theatre", note: "films were shown between the plays"}
+    - {value: cinema, from: "197X", source: "https://www.capetownetc.com/things-to-do-cape-town/the-history-of-the-labia-theatre/", note: "after a film festival held about 1974; https://af.wikipedia.org/wiki/Labia_(teater) has it a cinema since 1981"}
+  access: {value: open, source: "https://iol.co.za/travel/south-africa/2026-07-06-five-things-to-do-in-cape-town-for-under-r100/", note: "90 rand a film (page of July 2026)"}
+  visible: something
+  address: "68 Orange Street, Gardens"
+  website: "https://thelabia.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Labia_Theatre"
+  picture: "Labia Theatre, Cape Town (8490360519).jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Labia_Theatre"
+  - "https://af.wikipedia.org/wiki/Labia_(teater)"
+  - "https://thelabia.co.za/"
+  - "https://www.capetownetc.com/things-to-do-cape-town/the-history-of-the-labia-theatre/"
+  - "https://www.dailymaverick.co.za/article/2020-07-28-the-labia-reinvents-itself-again/"
+  - "https://iol.co.za/travel/south-africa/2026-07-06-five-things-to-do-in-cape-town-for-under-r100/"
+  - "https://sahistory.org.za/place/labia-theatre-cape-town"
+unmodelled: []
+notes: |
+  The oldest independent art-repertory cinema in South Africa, by its own page: four screens for art films, classics and some of the new
+  releases, with the old ticket booth and sweets counter, a bar and a garden terrace.
+  It is named after Princess Labia, who opened it as a theatre on 16 May 1949. The story goes that the house had been the ballroom of the Italian embassy next door.
+  Ludi Kraus has run it since 1989. In 2014 its public paid for digital projectors.
+  The programme is on its site.

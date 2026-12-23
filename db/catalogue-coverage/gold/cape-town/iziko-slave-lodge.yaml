@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iziko-slave-lodge
+ids: {wikidata: Q20981944}
+statements:
+  name: Iziko Slave Lodge
+  alias: [Slave Lodge, Slawelosie, Old Supreme Court, South African Cultural History Museum]
+  shape: point
+  location: {lat: -33.92506, lon: 18.42039}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "1679", until: "1679", source: "https://en.wikipedia.org/wiki/Slave_Lodge,_Cape_Town", note: "the lodge of the Dutch East India Company"}
+    - {from: "1809", until: "1815", source: "https://af.wikipedia.org/wiki/Slawelosie", note: "built in its present form"}
+    - {from: "192X", until: "192X", source: "https://af.wikipedia.org/wiki/Slawelosie", note: "the side on Adderley Street set back 15 metres into line with the street"}
+  maker:
+    - {value: Louis Michel Thibault, role: architect, source: "https://af.wikipedia.org/wiki/Slawelosie", note: "the building of 1809 to 1815, with Schutte and Anreith"}
+    - {value: Hermann Schutte, role: builder, source: "https://af.wikipedia.org/wiki/Slawelosie", note: "the building of 1809 to 1815"}
+    - {value: Anton Anreith, role: artist, source: "https://af.wikipedia.org/wiki/Slawelosie", note: "the building of 1809 to 1815"}
+  stood: {from: "1679", source: "https://en.wikipedia.org/wiki/Slave_Lodge,_Cape_Town"}
+  use:
+    - {value: lodge for the enslaved people of the Dutch East India Company, from: "1679", until: "1811", source: "https://en.wikipedia.org/wiki/Slave_Lodge,_Cape_Town"}
+    - {value: government offices, from: "1811", until: "1911", source: "https://en.wikipedia.org/wiki/Slave_Lodge,_Cape_Town"}
+    - {value: seat of the upper house of the Cape parliament, until: "", source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "until the Houses of Parliament were built, in 1884"}
+    - {value: supreme court, from: "1911", until: "196X", source: "https://en.wikipedia.org/wiki/Slave_Lodge,_Cape_Town", note: "https://af.wikipedia.org/wiki/Slawelosie counts the court among the offices in the house before that"}
+    - {value: museum, from: "1966-04-06", source: "https://af.wikipedia.org/wiki/Slawelosie", note: "as the South African Cultural History Museum, renamed the Slave Lodge in 1998; https://en.wikipedia.org/wiki/Slave_Lodge,_Cape_Town has it open to the public in 1967"}
+  access: {value: open, source: "https://www.iziko.org.za/visit/", note: "Monday to Friday 09:00-17:00 and Saturday 08:00-16:00, shut on Sundays; closed on 25 December and 1 May (read in December 2026)"}
+  visible: something
+  address: "Corner of Adderley and Wale Streets"
+  website: "https://www.iziko.org.za/museums/slave-lodge/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Slave_Lodge,_Cape_Town"
+  picture: "Slave Lodge museum.jpg"
+kinds:
+  history-museums: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Slave_Lodge,_Cape_Town"
+  - "https://af.wikipedia.org/wiki/Slawelosie"
+  - "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town"
+  - "https://www.iziko.org.za/museums/slave-lodge/"
+  - "https://www.iziko.org.za/visit/"
+unmodelled: []
+notes: |
+  The house in which the Dutch East India Company kept the people it enslaved, one of the oldest buildings of Cape Town.
+  They came from East Africa, Madagascar, India and Southeast Asia, up to 500 at first, in a closed and crowded house,
+  and worked for the Company in the fields, on its buildings and in its households.
+  The lower floor tells the long history of slavery in South Africa, under the theme "From human wrongs to human
+  rights". The upper galleries are older displays of ceramics, silver and Egyptian things, which do not deal with
+  slavery.
+  The architect Magda Sauer directed the restoration of the 1960s, before it became a museum. The upper house of the
+  first Cape parliament met in this building.

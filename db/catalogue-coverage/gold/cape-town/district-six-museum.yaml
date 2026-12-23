@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: district-six-museum
+ids: {wikidata: Q2616757}
+statements:
+  name: District Six Museum
+  shape: point
+  location: {lat: -33.9277, lon: 18.4237}
+  placed_in: South Africa > Western Cape > Cape Town
+  founded: {from: "1989", source: "https://www.districtsix.co.za/about-the-district-six-museum/", note: "the District Six Museum Foundation, after the Hands Off District Six Conference of 1988"}
+  stood: true
+  use:
+    - {value: Methodist church, until: "", source: "https://www.districtsix.co.za/about-the-district-six-museum/"}
+    - {value: museum, from: "1994-12-10", source: "https://www.districtsix.co.za/about-the-district-six-museum/"}
+  not_in_worship: {source: "https://en.wikipedia.org/wiki/District_Six_Museum", note: "an old Methodist church; no page read dates its last service"}
+  access: {value: open, source: "https://www.districtsix.co.za/museum-information/", note: "Monday to Saturday 09:00-16:00; the page asks to book through Quicket, and lets one walk in for a round of one's own. Tours with a former resident are booked ahead (read in December 2026)"}
+  visible: something
+  address: "25A Buitenkant Street"
+  website: "https://www.districtsix.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/District_Six_Museum"
+  picture: "District Six Museum looking west jeh.jpg"
+kinds:
+  history-museums: {}
+  places-of-worship: {}
+sources:
+  - "https://en.wikipedia.org/wiki/District_Six_Museum"
+  - "https://www.districtsix.co.za/"
+  - "https://www.districtsix.co.za/museum-information/"
+  - "https://www.districtsix.co.za/about-the-district-six-museum/"
+  - "https://www.districtsix.co.za/about-district-six/"
+  - "https://www.districtsix.co.za/the-homecoming-centre-2/"
+  - "https://www.districtsix.co.za/permanent-exhibition-digging-deeper/"
+unmodelled: []
+notes: |
+  The museum of a neighbourhood that was destroyed. On 11 February 1966 the apartheid government declared District Six a
+  white area under the Group Areas Act; by 1982 more than 60,000 people had been removed by force to the Cape Flats, and
+  bulldozers had flattened their houses.
+  It stands in a former Methodist church. A map of the district covers the floor, and on it
+  people who lived there have written where their houses stood; the old street signs hang beside it. The permanent exhibition,
+  Digging Deeper, has been shown since September 2000, when the church had been restored.
+  Former residents also lead walks over the empty ground of District Six, in good weather and by booking. The museum's second house, the
+  Homecoming Centre in the old Sacks Futeran warehouse at 15A Buitenkant Street, is used for programmes.

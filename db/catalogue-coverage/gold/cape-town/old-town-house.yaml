@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-town-house
+ids: {wikidata: Q13034442}
+statements:
+  name: Old Town House
+  alias: [Iziko Old Town House, Burgher Watch House, Burgerwaghuis]
+  shape: point
+  location: {lat: -33.92304, lon: 18.41988}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: greenmarket-square, source: "https://en.wikipedia.org/wiki/Greenmarket_Square", note: "on the square"}
+  construction:
+    - {from: "1755", until: "1761", source: "https://www.iziko.org.za/museums/old-town-house/", note: "in place of a smaller watch house"}
+    - {from: "1811~", until: "1811~", source: "https://af.wikipedia.org/wiki/Burgerwaghuis", note: "a balcony with a railing, where the earthquakes of 1809 and 1811 had thrown down the vases of the gable"}
+    - {from: "1913", until: "1916", source: "https://af.wikipedia.org/wiki/Burgerwaghuis", note: "the inside made into an art gallery, in the manner of a Dutch guildhall of the 17th century; commissioned in 1913. It opened in 1916 by https://www.iziko.org.za/museums/old-town-house/"}
+  maker: {value: J. M. Solomon, role: architect, source: "https://www.iziko.org.za/museums/old-town-house/", note: "the inside, as an art gallery"}
+  stood: {from: "1761", source: "https://af.wikipedia.org/wiki/Burgerwaghuis"}
+  use:
+    - {value: burgher watch house, from: "1761", until: "1795", source: "https://af.wikipedia.org/wiki/Burgerwaghuis"}
+    - {value: seat of the Burgher Senate, from: "1796", until: "1827", source: "https://af.wikipedia.org/wiki/Burgerwaghuis"}
+    - {value: "magistrate's court and police station", from: "1827", until: "1839", source: "https://sahistory.org.za/place/old-town-house-greenmarket-square-cape-town", note: "after the Senate was abolished, in 1827 by the Afrikaans article and in 1828 by this page"}
+    - {value: city hall, from: "1839", until: "1905", source: "https://sahistory.org.za/place/old-town-house-greenmarket-square-cape-town"}
+    - {value: art museum, from: "1916", source: "https://www.iziko.org.za/museums/old-town-house/"}
+  closure: {until: "2025-10-11", source: "https://www.codart.nl/museums/michaelis-collection-in-cape-town-reopens/", note: "for some years; the page does not say from when"}
+  access: {value: open, source: "https://www.iziko.org.za/visit/", note: "Monday to Saturday 09:00-17:00, shut on Sundays; closed on 25 December and 1 May (read in December 2026)"}
+  visible: something
+  address: "Greenmarket Square"
+  website: "https://www.iziko.org.za/museums/old-town-house/"
+  wikipedia_url: "https://af.wikipedia.org/wiki/Burgerwaghuis"
+  picture: "Old Town House, Greenmarket Square, Cape Town.JPG"
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://af.wikipedia.org/wiki/Burgerwaghuis"
+  - "https://en.wikipedia.org/wiki/Greenmarket_Square"
+  - "https://www.iziko.org.za/museums/old-town-house/"
+  - "https://www.iziko.org.za/visit/"
+  - "https://www.codart.nl/museums/michaelis-collection-in-cape-town-reopens/"
+  - "https://sahistory.org.za/place/old-town-house-greenmarket-square-cape-town"
+unmodelled:
+  - fact: "The bell turret of the Old Town House in Cape Town was probably put up by the master builder Hermann Schutte"
+    class: attributed-maker
+    missing: "a maker held by attribution"
+notes: |
+  The first city hall of Cape Town, a small Rococo building with a three-arched portico on Greenmarket Square. It holds the
+  Michaelis Collection, 17th-century Dutch and Flemish paintings with works by Frans Hals, Jan Steen, Jacob van Ruisdael
+  and Anthony van Dyck, which Max Michaelis gave to the nation in 1914. In the present hanging some abstract paintings
+  of the 20th century are set among them.
+  After years of closure it opened again on 11 October 2025.
+  The smaller watch house before it is of 1716 by the Afrikaans article and about 1716 by South African History Online;
+  the article on the square has one built in 1696. The library and the societies that met in the house after 1905 are told by the
+  Afrikaans article.

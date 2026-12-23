@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bree-street
+ids: {wikidata: Q130369186}
+statements:
+  name: Bree Street
+  shape: line
+  location: {value: {lat: -33.92113, lon: 18.41825}, source: "https://www.openstreetmap.org/way/636072966", note: "on OpenStreetMap's drawing of the street; no page read gives its coordinates"}
+  placed_in: South Africa > Western Cape > Cape Town
+  stood: true
+  access: {value: open, source: "https://www.capetownetc.com/lifestyle/cape-towns-bree-street-the-worlds-first-culinary-mile/", note: "a public street (page of February 2026)"}
+  visible: something
+  picture: "Bree St 81-83.jpg"
+  line: [{osm: way/5172556}, {osm: way/5172557}, {osm: way/5172558}, {osm: way/425009057}, {osm: way/425009058}, {osm: way/425009059}, {osm: way/425009060}, {osm: way/425009061}, {osm: way/425009062}, {osm: way/425009063}, {osm: way/425009064}, {osm: way/425517781}, {osm: way/425517782}, {osm: way/425517783}, {osm: way/425517784}, {osm: way/425517785}, {osm: way/425517786}, {osm: way/425517787}, {osm: way/636072966}, {osm: way/636072967}, {osm: way/636072980}, {osm: way/740753652}, {osm: way/740753653}, {osm: way/740753654}, {osm: way/740753658}, {osm: way/740753659}, {osm: way/741089400}, {osm: way/741089401}, {osm: way/741090001}, {osm: way/741090002}, {osm: way/741094371}, {osm: way/741098161}, {osm: way/741098165}, {osm: way/741098182}, {osm: way/741098191}, {osm: way/741098192}, {osm: way/741098193}, {osm: way/741099511}, {osm: way/741099512}, {osm: way/741099513}, {osm: way/741099514}, {osm: way/741099515}, {osm: way/741099516}, {osm: way/742009296}, {osm: way/742972343}, {osm: way/1055456791}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.capetownetc.com/lifestyle/cape-towns-bree-street-the-worlds-first-culinary-mile/"
+  - "https://www.capetownetc.com/things-to-do-cape-town/bree-street-restaurants/"
+  - "https://www.capetownmagazine.com/bree-street"
+  - "https://www.openstreetmap.org/way/636072966"
+unmodelled: []
+notes: |
+  One of Cape Town's oldest streets and today its street for eating out: just over a mile of restaurants, wine bars,
+  cafés, galleries and small shops in the city centre, with Signal Hill in view. Time Out ranked it
+  11th of the world's coolest streets in 2024.
+  On the first Thursday of a month its bars and galleries put on events in the evening.
+  Wikidata gives the street no point, so no location is written.

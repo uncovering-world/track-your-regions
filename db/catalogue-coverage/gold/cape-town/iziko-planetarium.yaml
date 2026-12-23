@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iziko-planetarium
+statements:
+  name: Iziko Planetarium and Digital Dome
+  alias: [Planetarium, Iziko Planetarium]
+  shape: point
+  location: {value: {lat: -33.9285, lon: 18.41497}, source: "https://www.openstreetmap.org/node/3461408974", note: "OpenStreetMap's node of the planetarium; no page read gives its coordinates"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: iziko-south-african-museum, source: "https://en.wikipedia.org/wiki/Iziko_South_African_Museum", note: "in the museum's building; the Planetarium has a ticket of its own"}
+  stood: true
+  use: {value: planetarium, source: "https://www.iziko.org.za/museums/planetarium/"}
+  access: {value: open, source: "https://www.iziko.org.za/museums/planetarium/", note: "Tuesday to Sunday, at the times of the shows, shut on Mondays; a programme of its own runs from 10 December 2026 to 12 January 2027; closed on 25 December and 1 May (read in December 2026)"}
+  visible: something
+  address: "25 Queen Victoria Street, Gardens"
+  website: "https://www.iziko.org.za/museums/planetarium/"
+  picture: "Planetarium at the South African Museum in Cape Town.JPG"
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - "https://www.iziko.org.za/museums/planetarium/"
+  - "https://www.iziko.org.za/visit/"
+  - "https://en.wikipedia.org/wiki/Iziko_South_African_Museum"
+  - "https://www.openstreetmap.org/node/3461408974"
+unmodelled: []
+notes: |
+  A dome for shows about the sky, and for films all round the viewer, in the building of the South African Museum.
+  Iziko calls it the most advanced digital planetarium on the African continent. Visitors come for a show at its hour,
+  not to walk round.
+  Tickets are apart from the museum's: 150 rand, or 100 for adults with a South African identity document, and the days on which
+  Iziko's museums are free do not count here. Iziko's own pages differ on Mondays in the school holidays: the
+  Planetarium's page keeps it shut then too, and the page of all visiting hours excepts them.

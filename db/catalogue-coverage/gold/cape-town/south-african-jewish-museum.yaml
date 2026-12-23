@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: south-african-jewish-museum
+ids: {wikidata: Q55978914}
+statements:
+  name: South African Jewish Museum
+  alias: [SA Jewish Museum]
+  shape: point
+  location: {value: {lat: -33.92985, lon: 18.41696}, source: "https://www.openstreetmap.org/way/203346853", note: "inside OpenStreetMap's outline of the building, where Wikidata and the English article have it too; the point on the museum's page of directions lies some 250 m south-west"}
+  placed_in: South Africa > Western Cape > Cape Town
+  founded: {from: "2000-12", source: "https://en.wikipedia.org/wiki/South_African_Jewish_Museum", note: "the present museum, on a plan of Mendel Kaplan's decided on in 1996; there was a small one in the Old Shul from 1958"}
+  construction:
+    - {from: "1863", until: "1863", source: "https://www.sajewishmuseum.co.za/museum-history", note: "the Old Shul, today its entrance"}
+    - {until: "2000-12", source: "https://en.wikipedia.org/wiki/South_African_Jewish_Museum", note: "the new building beside it, planned from 1996"}
+  stood: {from: "1863", source: "https://www.sajewishmuseum.co.za/museum-history", note: "the Old Shul; the new building is of 2000"}
+  use:
+    - {value: synagogue, from: "1863", until: "", source: "https://www.sajewishmuseum.co.za/museum-history", note: "the Old Shul"}
+    - {value: museum, from: "1958", source: "https://en.wikipedia.org/wiki/South_African_Jewish_Museum", note: "a small one in the Old Shul; the present museum opened in December 2000"}
+  not_in_worship: {source: "https://www.sajewishmuseum.co.za/faq", note: "the Old Shul has been deconsecrated; the page gives no year"}
+  access: {value: open, source: "https://www.sajewishmuseum.co.za/", note: "Sunday to Thursday 10:00-17:00 and Friday 10:00-14:00, shut on Saturdays and Jewish holidays; an identity document with a photograph is asked for (read in December 2026)"}
+  visible: something
+  address: "88 Hatfield Street, Gardens"
+  website: "https://www.sajewishmuseum.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/South_African_Jewish_Museum"
+  picture: "SA Jewish Museum CT.jpg"
+kinds:
+  history-museums: {}
+  places-of-worship: {}
+sources:
+  - "https://en.wikipedia.org/wiki/South_African_Jewish_Museum"
+  - "https://www.sajewishmuseum.co.za/"
+  - "https://www.sajewishmuseum.co.za/museum-history"
+  - "https://www.sajewishmuseum.co.za/faq"
+  - "https://www.sajewishmuseum.co.za/directions-parking"
+  - "https://www.sajewishmuseum.co.za/cape-town-jewish-community-campus"
+  - "https://ctholocaust.co.za/visit/"
+  - "https://www.openstreetmap.org/way/203346853"
+unmodelled: []
+notes: |
+  A museum of Jewish life in South Africa, entered through the country's first synagogue. Its main
+  show rebuilds a shtetl, the Lithuanian village many families came from. Nelson Mandela opened it in 2000. The Old Shul
+  was restored and opened again in 2023.
+  The Gardens Shul and the Cape Town Holocaust & Genocide Centre stand on the same campus. The Centre is a museum of its own, with
+  its own page and hours, and is no other name of this one.

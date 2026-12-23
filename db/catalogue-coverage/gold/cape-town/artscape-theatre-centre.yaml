@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: artscape-theatre-centre
+ids: {wikidata: Q557606}
+statements:
+  name: Artscape Theatre Centre
+  alias: [Artscape, Nico Malan Theatre Centre, Nico Malan Skouburg, Kunstekaap-teatersentrum]
+  shape: point
+  location: {lat: -33.92, lon: 18.4305}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction: {until: "1971-05-19", source: "https://www.artscape.co.za/history/", note: "the day it opened"}
+  maker:
+    - {value: "Kent, Miszewski, Hockly & Partners", role: architect, source: "https://www.artefacts.co.za/main/Buildings/bldgframes.php?bldgid=11663"}
+    - {value: "Naude, Papendorf, Van der Merwe & Meyer", role: architect, source: "https://www.artefacts.co.za/main/Buildings/bldgframes.php?bldgid=11663"}
+    - {value: "Murray & Roberts", role: builder, source: "https://en.wikipedia.org/wiki/Artscape_Theatre_Centre", note: "the article gives it the design as well"}
+  stood: {from: "1971", source: "https://www.artscape.co.za/history/"}
+  use: {value: theatre and opera house, from: "1971-05-19", source: "https://www.artscape.co.za/history/", note: "as the Nico Malan Theatre Centre; Artscape was launched on 27 March 1999, and the name was changed about 2000 by this page and in March 2001 by https://en.wikipedia.org/wiki/Artscape_Theatre_Centre"}
+  access: {value: open, source: "https://www.artscape.co.za/", note: "for its performances, by ticket (read in December 2026)"}
+  visible: something
+  address: "D.F. Malan Street, Foreshore"
+  website: "https://www.artscape.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Artscape_Theatre_Centre"
+  picture: "Artscape Theatre Centre (28522803654).jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Artscape_Theatre_Centre"
+  - "https://af.wikipedia.org/wiki/Kunstekaap-teatersentrum"
+  - "https://www.artscape.co.za/"
+  - "https://www.artscape.co.za/history/"
+  - "https://www.artefacts.co.za/main/Buildings/bldgframes.php?bldgid=11663"
+unmodelled: []
+notes: |
+  Cape Town's main house for opera, ballet, musicals and plays, on land won from the sea on the Foreshore. The opera house
+  seats 1,487, the theatre 540 and the arena about 140. The Cape Town Opera, the Cape Town City Ballet and the
+  Philharmonic Orchestra perform here.
+  It opened under apartheid, named after the province's administrator who had started the project; the English article tells that Verdi's Aida was to open
+  it, and the ballet Sylvia did when the singer fell ill.

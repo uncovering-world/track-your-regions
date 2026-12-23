@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: church-street
+statements:
+  name: Church Street
+  shape: line
+  location: {value: {lat: -33.92295, lon: 18.41868}, source: "https://www.openstreetmap.org/way/740782480", note: "on OpenStreetMap's drawing of the street; no page read gives its coordinates"}
+  placed_in: South Africa > Western Cape > Cape Town
+  stood: true
+  access: {value: open, source: "https://www.capetownmagazine.com/top-markets-in-the-city-centre", note: "a public street; its market is there Monday to Saturday 09:00-16:00 and packs up early on Saturdays (a page without a date)"}
+  visible: something
+  picture: {rule: "The pedestrian part of Church Street in the city centre with its antique stalls", note: "no picture of it was found on Commons in December 2026"}
+  line: [{osm: way/5173168}, {osm: way/740782480}, {osm: way/740782481}, {osm: way/8056678}]
+kinds:
+  squares-and-streets: {type: street}
+  markets: {}
+sources:
+  - "https://www.capetownmagazine.com/top-markets-in-the-city-centre"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://www.openstreetmap.org/way/740782480"
+unmodelled: []
+notes: |
+  A street of the city centre with a small market of antique and costume jewellery, vintage clothes, silverware and
+  curios among its eateries, on the stretch for people on foot between Burg and Long Streets. Wikivoyage sends buyers of authentic African artefacts, with their provenance, to its shops, and warns of
+  the prices.
+  Another stretch of the street runs up into the Bo-Kaap.

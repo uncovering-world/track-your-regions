@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iziko-maritime-centre
+ids: {wikidata: Q55978896}
+statements:
+  name: Iziko Maritime Centre
+  alias: [Iziko South African Maritime Centre, Maritime Museum]
+  shape: point
+  location: {lat: -33.90569, lon: 18.42014}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: victoria-and-alfred-waterfront, source: "https://sahistory.org.za/place/iziko-south-african-maritime-centre"}
+  founded: {from: "1990", source: "https://sahistory.org.za/place/iziko-south-african-maritime-centre", note: "the year it opened"}
+  stood: true
+  use: {value: museum, from: "1990", until: "2023~", source: "https://www.iziko.org.za/wp-content/uploads/2023/10/Iziko-Museums-of-South-Africa-Annual-Report-22-23.pdf", note: "the annual report of 2022/23 tells its end and gives no day; the year of opening is from https://sahistory.org.za/place/iziko-south-african-maritime-centre"}
+  access: {value: none, source: "https://www.iziko.org.za/wp-content/uploads/2023/10/Iziko-Museums-of-South-Africa-Annual-Report-22-23.pdf", note: "closed for good when its lease ended"}
+  visible: nothing
+  picture: "At Cape Town (MP) 2018 141.jpg"
+kinds:
+  science-and-nature-museums: {}
+  history-museums: {}
+sources:
+  - "https://www.iziko.org.za/wp-content/uploads/2023/10/Iziko-Museums-of-South-Africa-Annual-Report-22-23.pdf"
+  - "https://www.iziko.org.za/exhibitions/john-h-marsh-maritime-research-centre/"
+  - "https://www.iziko.org.za/visit/"
+  - "https://sahistory.org.za/place/iziko-south-african-maritime-centre"
+unmodelled: []
+notes: |
+  A museum of ships and of the port at the Waterfront, now gone. Iziko's report for 2022/23 says that it closed when the lease ended, that no other
+  place had been found for it, and that it is closed permanently; the page of Iziko's visiting hours does not name it.
+  It showed the oldest model of Table Bay harbour, made in 1885 by prisoners and warders of the Breakwater Prison, ship
+  models, the story of the Union-Castle Line and that of the SS Mendi, and kept a library of nearly 20,000 photographs of ships.
+  Older pages, South African History Online's among them, still call it open.

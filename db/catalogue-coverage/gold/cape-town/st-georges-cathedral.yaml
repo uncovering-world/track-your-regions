@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-georges-cathedral
+ids: {wikidata: Q2499579}
+statements:
+  name: St George's Cathedral
+  alias: ["Cathedral Church of St George the Martyr", "The People's Cathedral"]
+  shape: point
+  location: {lat: -33.925, lon: 18.4194}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "1830-04-23", until: "1834-12-21", source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town", note: "the first church, on the model of St Pancras in London; pulled down in the 1950s"}
+    - {from: "1901-08-22", until: "", source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town", note: "today's cathedral, from its foundation stone; no page read says when this first part was finished. The article has the foundations laid in 1904, the Cathedral's own page (https://sgcathedral.co.za/about-us/) the building begun in 1906, at the east end; the chapel of St John the Baptist was dedicated on 28 October 1909"}
+    - {from: "1930", until: "1936", source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town", note: "the north transept, from its memorial stone, which completed Baker's design"}
+    - {from: "1962", until: "1963", source: "https://sgcathedral.co.za/about-us/", note: "the Lady Chapel and the south aisle, completed in 1963; https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town has the chapel added in 1962"}
+    - {from: "1978", until: "1979", source: "https://sgcathedral.co.za/about-us/", note: "the bell tower and the Link, in 1978; https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town has the bells hung in it in 1979"}
+  maker:
+    - {value: John Skirrow, role: architect, source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town", note: "the first church"}
+    - {value: Hermann Schutte, role: builder, source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town", note: "the contractor of the first church"}
+    - {value: Herbert Baker, role: architect, source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town", note: "today's cathedral"}
+    - {value: Neil Black, role: builder, source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town", note: "master mason of the north transept and aisle"}
+    - {value: Frank Spears, role: artist, source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town", note: "the rose window, in the early 1930s, and four windows of the north aisle"}
+    - {value: Francis Skeat, role: artist, source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town", note: "the great north window, dedicated in 1951"}
+    - {value: Gabriel Loire, role: artist, source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town", note: "the great west window, its centre of 1982 and its sides of 2001, and the windows of the nave"}
+  stood: {from: "1834-12-21", source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town", note: "the first church stood until the 1950s, while the present one rose beside it"}
+  use:
+    - {value: parish church, from: "1834-12-21", until: "1847", source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town"}
+    - {value: cathedral, from: "1847", source: "https://sgcathedral.co.za/about-us/", note: "made one before the arrival of Robert Gray, the first Anglican bishop in Africa"}
+  dedicated_to: {value: Q48438, source: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town"}
+  access: {value: open, source: "https://sgcathedral.co.za/tour-guides/", note: "mass on Sundays at 09:30; tours are asked for at the Cathedral office by telephone; the page gives no opening hours (page of 2025)"}
+  visible: something
+  address: "5 Wale Street"
+  website: "https://sgcathedral.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town"
+  picture: "St George's Cathedral, Wale Street, Cape Town.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Cape_Town"
+  - "https://sgcathedral.co.za/"
+  - "https://sgcathedral.co.za/about-us/"
+  - "https://sgcathedral.co.za/tour-guides/"
+  - "https://iol.co.za/weekend-argus/news/2026-07-26-explore-7-must-visit-historic-buildings-in-cape-town/"
+  - "https://en.wikipedia.org/wiki/Desmond_Tutu"
+unmodelled:
+  - fact: "Desmond Tutu, the first black archbishop of the Anglican church in South Africa, was enthroned in St George's Cathedral in Cape Town on 7 September 1986 and led marches against apartheid from its steps; his funeral was held there on 1 January 2022, and his remains lie before its high altar"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Edward Laurie King was Dean of Cape Town from 1958 to 1988, and his remains were buried again in the chancel of St George's Cathedral on 20 July 2025"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The Anglican cathedral at the foot of the Company's Garden, the oldest cathedral in southern Africa by its own page: a cross-shaped
+  neo-Gothic church with a labyrinth in its courtyard. The tower is clad in Table Mountain sandstone.
+  It is called the People's Cathedral for its part in the struggle against apartheid, when people of all races met here
+  and Desmond Tutu led marches from its steps. In the great west window stands a black Christ in triumph.
+  Six trees on the steps mark where the pillars of the first church stood. Its pulpit, its lectern and its oldest glass
+  were kept. The windows are by many hands; the makers named are those of the largest ones.
+  The dates of its beginning differ: the infobox takes the foundation stone of 1901, laid by the later King George V.

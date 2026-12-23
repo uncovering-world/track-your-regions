@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castle-of-good-hope
+ids: {wikidata: Q1049562}
+statements:
+  name: Castle of Good Hope
+  alias: [Kasteel de Goede Hoop, Kasteel die Goeie Hoop, The Castle]
+  shape: area
+  location: {lat: -33.92591, lon: 18.42772}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "1666-01-02", until: "1679-04-26", source: "https://en.wikipedia.org/wiki/Castle_of_Good_Hope", note: "from the laying of the first stone to the naming of the five bastions; built in part by slave labour"}
+    - {from: "1682", until: "1682", source: "https://en.wikipedia.org/wiki/Castle_of_Good_Hope", note: "today's gate, in place of the old entrance that faced the sea"}
+    - {from: "1684", until: "1684", source: "https://en.wikipedia.org/wiki/Castle_of_Good_Hope", note: "the bell tower over the gate; its bell was cast in Amsterdam in 1697"}
+    - {from: "1685", until: "1685", source: "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop", note: "the Kat, the wall across the inner court"}
+    - {from: "1695", until: "1695", source: "https://en.wikipedia.org/wiki/Castle_of_Good_Hope", note: "the first Kat Balcony"}
+    - {from: "1701", until: "1701", source: "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop", note: "vaulted granaries against the Kat"}
+    - {from: "1786", until: "1790", source: "https://en.wikipedia.org/wiki/Castle_of_Good_Hope", note: "the Kat Balcony built again in its present form"}
+  maker:
+    - {value: Pieter Dombaer, role: builder, source: "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop", note: "the engineer who prepared the works with other craftsmen; named on the plaque at the entrance"}
+    - {value: Douwe Gerbrandt Steyn, role: builder, source: "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop", note: "master mason, with a key part in the building from 1672; named on the same plaque"}
+  stood: {from: "1679", source: "https://en.wikipedia.org/wiki/Castle_of_Good_Hope"}
+  use:
+    - {value: seat of government of the Dutch Cape Colony, until: "", source: "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop", note: "the governor lived here, and the Council of Policy and the court sat here, until the offices moved into the town"}
+    - {value: fortress, source: "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop", note: "about 400 soldiers were quartered in it in the Company's days; by the English article it is the home of the Cape Town Highlanders"}
+    - {value: prison, from: "1899", until: "1902", source: "https://en.wikipedia.org/wiki/Castle_of_Good_Hope", note: "a part of it, in the Second Boer War"}
+    - {value: prison of the Dutch East India Company, until: "", source: "https://castleofgoodhope.co.za/", note: "people were held and tortured in its cells"}
+    - {value: headquarters of the South African Army in the Western Cape, until: "", source: "https://en.wikipedia.org/wiki/Castle_of_Good_Hope"}
+    - {value: museum, from: "1952", source: "https://www.iziko.org.za/museums/the-castle-of-good-hope/", note: "the William Fehr Collection was first shown here in 1952"}
+  access: {value: open, source: "https://castleofgoodhope.co.za/index.php/plan-your-visit/guided-tours", note: "every day 09:00-16:00, last tickets at 15:15; guided tours at 11:00, 12:00, 14:00, 15:00 and 16:00, and the page asks visitors to confirm the last one; closed on 25 December and 1 May by Iziko (read in December 2026)"}
+  visible: something
+  address: "Corner of Castle and Darling Streets"
+  website: "https://castleofgoodhope.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Castle_of_Good_Hope"
+  picture: "Castle of Good Hope, Cape Town 01.jpg"
+  outline: {osm: relation/57263}
+kinds:
+  castles-and-fortresses: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Castle_of_Good_Hope"
+  - "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop"
+  - "https://castleofgoodhope.co.za/"
+  - "https://castleofgoodhope.co.za/index.php/plan-your-visit/guided-tours"
+  - "https://castleofgoodhope.co.za/index.php/visitors-information/general-information"
+  - "https://castleofgoodhope.co.za/index.php/visitors-information/castle-layout"
+  - "https://castleofgoodhope.co.za/index.php/history-heritage/castle-history"
+  - "https://castleofgoodhope.co.za/index.php/history-heritage/dungeons-historic-rooms/dungeons"
+  - "https://castleofgoodhope.co.za/index.php/history-heritage/dungeons-historic-rooms/historic-rooms"
+  - "https://www.iziko.org.za/museums/the-castle-of-good-hope/"
+unmodelled:
+  - fact: "The Kat Balcony of the Castle of Good Hope in Cape Town, rebuilt from 1786 to 1790, is given to the architect Louis Michel Thibault and the sculptor Anton Anreith by the English article; the Afrikaans one finds the ornament probably Anreith's and the design against all that Thibault stood for"
+    class: attributed-maker
+    missing: "a maker held by attribution"
+  - fact: "The two heraldic lions at the entrance of the Castle of Good Hope in Cape Town are attributed to Anton Anreith"
+    class: attributed-maker
+    missing: "a maker held by attribution"
+  - fact: "Cetshwayo, king of the Zulu, was banished to Cape Town in 1879 and held in the Castle of Good Hope"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Lady Anne Barnard lived for a time in the Castle of Good Hope in Cape Town, in the first years of British rule"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Fritz Joubert Duquesne was a prisoner in the Castle of Good Hope in Cape Town in the Second Boer War, and tried to dig his way out with an iron spoon"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Simon van der Stel was the first governor to live in the governor's house of the Castle of Good Hope in Cape Town, from 1691"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Adam Tas was held as a prisoner in the Castle of Good Hope in Cape Town"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The five-pointed stone fort of the Dutch East India Company, the oldest colonial building still standing in South Africa.
+  It took the place of the fort of clay and timber that Jan van Riebeeck built in 1652 on what is now the Grand Parade.
+  It stood on the shore of Table Bay; since land was won from the sea it lies about a kilometre inland. The bastions are Leerdam, Buuren,
+  Katzenellenbogen, Nassau and Oranje, for the titles of William of Orange.
+  The Castle's own page says that it stands on ancestral Khoekhoe and San land, and that its building was bound up with
+  their displacement and with enslaved labour. People were tortured and held in its cells. That page puts the present
+  torture chamber beneath the Nassau bastion; the Afrikaans article has it in Katzenellenbogen.
+  Behind the Kat Balcony hangs the William Fehr Collection of paintings, furniture and decorative arts, run by Iziko.
+  The Castle Military Museum in the walls has a file of its own, and there is a Cape Heritage Museum. Rooms may be shut
+  on a given day, and the dungeons are to be asked for before coming.
+  By the English article the Castle Guard opens the gate with the Key Ceremony at 10:00 on weekdays. An adult's ticket
+  was given as 50 rand and a child's as 25, on a page that asks to have the prices confirmed. The Castle was restored in
+  the 1980s.

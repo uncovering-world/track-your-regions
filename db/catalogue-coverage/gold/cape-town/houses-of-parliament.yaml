@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: houses-of-parliament
+ids: {wikidata: Q18125735}
+statements:
+  name: Houses of Parliament
+  alias: [Parliament of South Africa, Parlementsgebou]
+  shape: area
+  location: {lat: -33.92611, lon: 18.41917}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "1875-05-12", until: "1884", source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "the first building, now of the National Council of Provinces"}
+    - {from: "1910", until: "1910", source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "the Old Assembly building; the Afrikaans article has it in the 1920s"}
+    - {from: "1927", until: "1927", source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "changes to the Old Assembly building; it was given two wings in one of the three works of 1927, 1960 and 1979, and the page does not say which"}
+    - {from: "1960", until: "1960", source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "changes to the Old Assembly building"}
+    - {from: "1979", until: "1979", source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "changes to the Old Assembly building"}
+    - {from: "1983", until: "1985", source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "the National Assembly building"}
+    - {from: "2022", source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "the Old Assembly and National Assembly buildings built again after the fire; to be finished in June 2027"}
+  maker:
+    - {value: Charles Freeman, role: architect, source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "the first design, until he was dismissed in 1876"}
+    - {value: Henry Greaves, role: architect, source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "simplified Freeman's design and finished the building of 1884"}
+    - {value: Herbert Baker, role: architect, source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "the Old Assembly building"}
+    - {value: AB Reid and Company, role: builder, source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town", note: "the Old Assembly building"}
+  stood: {from: "1884", source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town"}
+  use:
+    - {value: parliament of the Cape Colony, from: "1884", until: "1910", source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town"}
+    - {value: parliament of South Africa, from: "1910", source: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town"}
+  access: {value: restricted, source: "https://www.parliament.gov.za/visiting-parliament", note: "tours are suspended until further notice; the page still tells how to book a seat to hear a debate, with 48 hours' notice and a passport (read in December 2026)"}
+  visible: something
+  address: "Visitors Centre, 120 Plein Street"
+  website: "https://www.parliament.gov.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town"
+  picture: "Houses of Parliament (Cape Town).jpg"
+  outline: {osm: relation/20736333}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Houses_of_Parliament,_Cape_Town"
+  - "https://af.wikipedia.org/wiki/Parlementsgebou_(Kaapstad)"
+  - "https://www.parliament.gov.za/visiting-parliament"
+  - "https://www.parliament.gov.za/"
+  - "https://www.dailymaverick.co.za/article/2026-08-07-from-ashes-to-assembly-as-parliament-targets-2027-return/"
+  - "https://en.wikipedia.org/wiki/Nelson_Mandela"
+  - "https://sahistory.org.za/people/nelson-rolihlahla-mandela"
+unmodelled:
+  - fact: "The National Assembly and Old Assembly buildings of the Houses of Parliament in Cape Town have been out of use since the fire of 2 January 2022 and are being rebuilt until June 2027, while the building of 1884 stands"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+  - fact: "Prime minister Hendrik Verwoerd was stabbed by the messenger Dimitri Tsafendas in the Old Assembly chamber of the Houses of Parliament in Cape Town in September 1966"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The British prime minister Harold Macmillan gave his Winds of Change speech in the Houses of Parliament in Cape Town in 1960"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Nelson Mandela was elected president of South Africa in Parliament in Cape Town on 9 May 1994, and gave his farewell speech there on 29 March 1999"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The seat of South Africa's Parliament, three buildings beside the Company's Garden: the neoclassical one of 1884, the
+  Old Assembly and the National Assembly. The front of 1884 is seen from the Garden.
+  A fire on 2 January 2022 badly damaged the Old Assembly and the National Assembly. In August 2026 the Daily Maverick
+  found a building site; the work on the National Assembly was then 76 per cent done by the English article, and
+  Parliament hoped to hold the State of the Nation Address of 2027 in it. Members have met elsewhere, among other places
+  in the City Hall and under a dome over a parking lot in Roeland Street.
+  In the years of apartheid only white members sat in the Old Assembly. The National Assembly building was put up for the parliament of
+  three chambers, for White, Coloured and Indian members.
+  The guides' tour of Parliament, free and booked ahead, is the one that is suspended.

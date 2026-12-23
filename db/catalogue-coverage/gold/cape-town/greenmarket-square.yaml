@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: greenmarket-square
+ids: {wikidata: Q5604316}
+statements:
+  name: Greenmarket Square
+  alias: [Groentemarkplein]
+  shape: area
+  location: {lat: -33.9228, lon: 18.42}
+  placed_in: South Africa > Western Cape > Cape Town
+  stood: {from: "1696", source: "https://en.wikipedia.org/wiki/Greenmarket_Square", note: "when a burgher watch house was put up on it; the place had grown before that as one where produce was sold"}
+  use:
+    - {value: slave market, until: "", source: "https://en.wikipedia.org/wiki/Greenmarket_Square", note: "people were sold here from soon after the market began; slavery ended at the Cape in 1834"}
+    - {value: produce market, until: "1905", source: "https://en.wikipedia.org/wiki/Greenmarket_Square", note: "trade moved to the Grand Parade when the City Hall was finished there in 1905"}
+    - {value: car park, from: "195X", until: "198X", source: "https://en.wikipedia.org/wiki/Greenmarket_Square"}
+    - {value: craft market, from: "198X", source: "https://en.wikipedia.org/wiki/Greenmarket_Square", note: "since the late 1980s; closed to cars in the early 2000s"}
+  access: {value: open, source: "https://www.capetownmagazine.com/top-markets-in-the-city-centre", note: "an open square; the market is there Monday to Friday 09:00-16:00 and Saturday 09:00-15:00 (a page without a date)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Greenmarket_Square"
+  picture: "Greenmarket square1.jpg"
+  outline: {osm: way/23893904}
+kinds:
+  squares-and-streets: {type: square}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Greenmarket_Square"
+  - "https://www.capetownmagazine.com/top-markets-in-the-city-centre"
+  - "https://www.southafrica.net/gl/en/travel/article/cape-town-s-greenmarket-square"
+  - "https://iol.co.za/capeargus/news/2026-06-01-new-trading-plans-approved-by-cape-town-city-council-to-support-informal-traders/"
+unmodelled: []
+notes: |
+  A cobbled square in the middle of old Cape Town with a market of African crafts, cloth, carvings and jewellery. The Old Town House
+  stands on it, and near its centre an old hand pump that brings up water from an underground river.
+  Around it are Art Deco buildings of the 1930s and the Central Metropolitan Church of 1879.
+  Vegetables and enslaved people were sold here. In September 1989 it was the centre of the Purple Rain Protest against apartheid.
+  In 2026 the city council approved a new trading plan for the square.

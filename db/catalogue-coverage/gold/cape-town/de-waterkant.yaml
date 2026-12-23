@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: de-waterkant
+ids: {wikidata: Q3020285}
+statements:
+  name: De Waterkant
+  shape: area
+  location: {lat: -33.91528, lon: 18.41889}
+  placed_in: South Africa > Western Cape > Cape Town
+  access: {value: open, source: "https://en.wikipedia.org/wiki/De_Waterkant", note: "public streets"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/De_Waterkant"
+  picture: "De Waterkant 44.jpg"
+  outline: {osm: relation/11347571}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/De_Waterkant"
+  - "https://af.wikipedia.org/wiki/De_Waterkant"
+  - "https://af.wikipedia.org/wiki/Bo-Kaap"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+unmodelled: []
+notes: |
+  Cape Town's gay village: cobbled streets of brightly painted houses between the city centre and Green Point, with
+  restaurants, shops and the Cape Quarter shopping mall. The city's first rainbow crossing was painted here in 2022, and the yearly Cape Town
+  Pride parade starts at it.
+  It was once a part of the Bo-Kaap, lived in by descendants of enslaved people. In 1966 the Group Areas Act was
+  turned on it: its Black and Coloured residents were moved to the Cape Flats and it became a white quarter.

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: mandelas-cell
+statements:
+  name: Nelson Mandela's cell
+  held_at: {value: robben-island, source: "https://en.wikipedia.org/wiki/Robben_Island", note: "in the former maximum-security prison"}
+  iconic: true
+  work_type: prison cell
+  picture: "Nelson Mandela's cell-Robben Island.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Robben_Island"
+  - "https://en.wikipedia.org/wiki/Nelson_Mandela"
+  - "https://www.southafrica.net/au/en/travel/article/robben-island-be-humbled-by-heroes"
+unmodelled: []
+notes: |
+  The cell in which Nelson Mandela was held for 18 years, from 1964 to 1982: a damp concrete room of 2.4 by 2.1 metres in
+  Section B, the part kept for political prisoners. He had a straw mat to sleep on.
+  The tour of the island shows it. Many come for it alone, to honour him.

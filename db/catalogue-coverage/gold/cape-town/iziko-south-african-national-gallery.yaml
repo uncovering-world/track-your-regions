@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iziko-south-african-national-gallery
+ids: {wikidata: Q1419469}
+statements:
+  name: Iziko South African National Gallery
+  alias: [South African National Gallery, Suid-Afrikaanse Nasionale Kunsmuseum]
+  shape: point
+  location: {lat: -33.92898, lon: 18.41717}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: companys-garden, source: "https://www.iziko.org.za/museums/south-african-national-gallery/"}
+  founded: {from: "1872", source: "https://en.wikipedia.org/wiki/Iziko_South_African_National_Gallery", note: "the collection, with the paintings Thomas Butterworth Bayley left"}
+  construction:
+    - {from: "1914", until: "1930-11-03", source: "https://en.wikipedia.org/wiki/Iziko_South_African_National_Gallery", note: "from the foundations to the opening"}
+    - {from: "1937", until: "1937", source: "https://en.wikipedia.org/wiki/Iziko_South_African_National_Gallery", note: "made larger"}
+  maker:
+    - {value: "Clelland & Mullins", role: architect, source: "https://af.wikipedia.org/wiki/Suid-Afrikaanse_Nasionale_Kunsmuseum"}
+    - {value: F. K. Kendall, role: architect, source: "https://af.wikipedia.org/wiki/Suid-Afrikaanse_Nasionale_Kunsmuseum"}
+  stood: {from: "1930", source: "https://en.wikipedia.org/wiki/Iziko_South_African_National_Gallery"}
+  use: {value: art museum, from: "1930-11-03", source: "https://en.wikipedia.org/wiki/Iziko_South_African_National_Gallery"}
+  closure: {from: "2022-05", until: "2022-10", source: "https://www.iziko.org.za/wp-content/uploads/2023/10/Iziko-Museums-of-South-Africa-Annual-Report-22-23.pdf", note: "for renovation"}
+  access: {value: open, source: "https://www.iziko.org.za/visit/", note: "Monday to Friday 09:00-17:00, Saturday and Sunday 08:00-16:00; closed on 25 December and 1 May (read in December 2026)"}
+  visible: something
+  address: "Government Avenue, Company's Garden"
+  website: "https://www.iziko.org.za/museums/south-african-national-gallery/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Iziko_South_African_National_Gallery"
+  picture: "South Africa National Gallery.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Iziko_South_African_National_Gallery"
+  - "https://af.wikipedia.org/wiki/Suid-Afrikaanse_Nasionale_Kunsmuseum"
+  - "https://www.iziko.org.za/museums/south-african-national-gallery/"
+  - "https://www.iziko.org.za/visit/"
+  - "https://www.iziko.org.za/wp-content/uploads/2023/10/Iziko-Museums-of-South-Africa-Annual-Report-22-23.pdf"
+unmodelled: []
+notes: |
+  The national art museum, on Government Avenue in the Company's Garden. It began with Dutch, French and British works
+  of the 17th to 19th centuries, and since the 1990s has gathered the art of Africa: sculpture, beadwork and
+  contemporary South African art. The hanging changes often, so a given work may not be on show; the best known is
+  Jane Alexander's The Butcher Boys.
+  Before this house opened the collection hung in Queen Victoria Street from 1875, and in a wing of the South African
+  Museum from 1900.

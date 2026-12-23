@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: companys-garden
+ids: {wikidata: Q590259}
+statements:
+  name: Company's Garden
+  alias: [The Company's Garden, Company Gardens, Kompanjiestuin]
+  shape: area
+  location: {lat: -33.92778, lon: 18.41694}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "168X", until: "168X", source: "https://en.wikipedia.org/wiki/Company's_Garden", note: "until 1680 it mainly grew vegetables; Simon van der Stel then laid the ground out afresh to beautify it"}
+    - {from: "1929", until: "1929", source: "https://en.wikipedia.org/wiki/Company's_Garden", note: "the rose garden"}
+  stood: {from: "1652-04-29", source: "https://en.wikipedia.org/wiki/Company's_Garden", note: "the day the gardener Hendrik Boom prepared the first ground for sowing. SA-Venues has that first garden a little closer to the coast; the public part was proclaimed for public use in 1848"}
+  use:
+    - {value: kitchen garden of the Dutch East India Company, from: "1652-04-29", until: "", source: "https://en.wikipedia.org/wiki/Company's_Garden", note: "fresh vegetables for the settlement and for passing ships"}
+    - {value: public park, from: "1848", source: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/district-parks/the-companys-garden/"}
+  access: {value: open, source: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/district-parks/the-companys-garden/", note: "every month from September to March 07:00-19:00 and from April to August 07:00-18:00 (read in December 2026)"}
+  visible: something
+  address: "19 Queen Victoria Street"
+  website: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/district-parks/the-companys-garden/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Company's_Garden"
+  picture: "Company's Garden Cape Town.jpg"
+  outline: {osm: way/8035472}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Company's_Garden"
+  - "https://af.wikipedia.org/wiki/Kompanjiestuin"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/district-parks/the-companys-garden/"
+  - "https://www.sa-venues.com/attractionswc/company-gardens.htm"
+  - "https://www.capetownetc.com/things-to-do-cape-town/how-to-spend-a-day-at-the-companys-garden/"
+unmodelled: []
+notes: |
+  The park that grew out of the vegetable garden of the Dutch East India Company, at the top of Adderley Street. The
+  English article calls it the oldest garden in South Africa. It has a pear tree of about 1652, a rose garden, a fish
+  pond, an aviary, a herb and succulent garden, a restaurant and lawns with benches. The Delville Wood memorial garden
+  remembers the South African soldiers who fell in France in the First World War.
+  Government Avenue, a paved walk lined with oaks, runs through it. The South African Museum, the Planetarium and the
+  National Gallery stand by it, and Parliament and Tuynhuys, the president's office, adjoin it.
+  Pages disagree on its size: 3.2 hectares by the English article and SA-Venues, eight by the city's own page. SA-Venues
+  adds that van Riebeeck's first garden lay a little closer to the coast and was moved here for better soil and shelter
+  from the wind. People feed the squirrels nuts; Cape Town Etc says that touching them is not encouraged (2024).

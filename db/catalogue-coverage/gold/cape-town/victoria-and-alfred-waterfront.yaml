@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: victoria-and-alfred-waterfront
+ids: {wikidata: Q2166975}
+statements:
+  name: Victoria & Alfred Waterfront
+  alias: [V&A Waterfront, The Waterfront]
+  shape: area
+  location: {lat: -33.90306, lon: 18.42278}
+  placed_in: South Africa > Western Cape > Cape Town
+  founded: {from: "1988-11", source: "https://en.wikipedia.org/wiki/V&A_Waterfront", note: "the company that turned the old docks into the Waterfront"}
+  construction: {from: "1860-09-17", until: "1920", source: "https://en.wikipedia.org/wiki/V&A_Waterfront", note: "the breakwater and the two harbour basins, the Alfred and the Victoria"}
+  stood: {from: "1860-09-17", source: "https://en.wikipedia.org/wiki/V&A_Waterfront", note: "the harbour, from the first stone tipped for its breakwater"}
+  use:
+    - {value: harbour, from: "1860-09-17", source: "https://en.wikipedia.org/wiki/V&A_Waterfront", note: "still a working one"}
+    - {value: "shops, restaurants, hotels, homes and offices round the harbour", from: "1988-11", source: "https://en.wikipedia.org/wiki/V&A_Waterfront"}
+  access: {value: open, source: "https://www.capetownetc.com/news/va-waterfront-upgrades-to-bring-temporary-free-weekend-parking/", note: "open through the repair of pipes under Dock Road, planned from the middle of April to the end of November 2026"}
+  visible: something
+  website: {value: "https://www.waterfront.co.za/", source: "https://www.wikidata.org/wiki/Q2166975", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/V&A_Waterfront"
+  picture: "Waterfront panorama.jpg"
+  outline: {osm: way/689159965}
+kinds:
+  harbours-and-marinas: {}
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/V&A_Waterfront"
+  - "https://af.wikipedia.org/wiki/Victoria_&_Alfred_Waterfront"
+  - "https://www.wikidata.org/wiki/Q2166975"
+  - "https://www.sa-venues.com/attractionswc/waterfront.htm"
+  - "https://www.capetownetc.com/news/va-waterfront-upgrades-to-bring-temporary-free-weekend-parking/"
+  - "https://sahistory.org.za/place/victoria-and-alfred-waterfront-cape-town"
+unmodelled: []
+notes: |
+  Cape Town's old harbour, rebuilt as a quarter of shops, restaurants, hotels and museums round its two Victorian basins, with
+  Table Mountain behind; the most visited place of the city. Fishing boats still work beside it, and fur seals rest
+  on the quays.
+  Prince Alfred, a son of Queen Victoria, tipped the first stones of the breakwater on 17 September 1860, after winter storms in 1858 had wrecked
+  more than 30 ships in the open bay. Convicts worked on it, and the Breakwater Prison of 1860 was built to hold them.
+  The ferries to Robben Island leave from the Nelson Mandela Gateway beside the Clock Tower. The Two Oceans Aquarium, the art museum Zeitz MOCAA
+  and Nobel Square stand here too.
+  The English article gives its size as 123 hectares in one place and as 23 in another.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-parade
+ids: {wikidata: Q15222018}
+statements:
+  name: Grand Parade
+  alias: [The Parade, Parade]
+  shape: area
+  location: {lat: -33.92472, lon: 18.42472}
+  placed_in: South Africa > Western Cape > Cape Town
+  stood: true
+  use:
+    - {value: parade ground, until: "", source: "https://af.wikipedia.org/wiki/Parade", note: "levelled for it when the first fort was pulled down, once the Castle was finished"}
+    - {value: market, source: "https://en.wikipedia.org/wiki/Grand_Parade_(Cape_Town)"}
+    - {value: car park, source: "https://en.wikipedia.org/wiki/Grand_Parade_(Cape_Town)"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Grand_Parade_(Cape_Town)", note: "a public square"}
+  visible: something
+  address: "Between Plein, Buitenkant, Darling and Castle Streets"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Parade_(Cape_Town)"
+  picture: "Cape Town City hall and Grand Parade panorama.JPG"
+  outline: {osm: way/5216621}
+kinds:
+  squares-and-streets: {type: square}
+  markets: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Grand_Parade_(Cape_Town)"
+  - "https://af.wikipedia.org/wiki/Parade"
+  - "https://www.capetown.gov.za/explore-and-enjoy/arts-and-culture/art-in-the-city/nelson-mandela-in-cape-town-legacy-exhibition/"
+unmodelled:
+  - fact: "Nelson Mandela spoke to the crowd on the Grand Parade in Cape Town on 11 February 1990, the day he was freed, and again on 9 May 1994 after his election as president"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The main public square of Cape Town, between the City Hall, the Castle and the railway station: a market place, a car
+  park and the ground of the city's great meetings. In 1849 a huge crowd met here against the British plan to make the
+  Cape a penal colony. In the football World Cup of 2010 matches were shown here on giant screens, after extensive works on the
+  square.
+  Jan van Riebeeck's first fort, of 1652, stood on this ground.
+  Only half of the old parade ground is still open. A statue of Edward VII stands on it, and a monument by William
+  Goscombe John to the men of Cape Town who fell on the British side in the Second Boer War.
+  The Afrikaans article prints 1624 as the year the first fort was pulled down, which cannot be right for a fort of 1652.
