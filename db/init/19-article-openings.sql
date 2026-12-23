@@ -1,0 +1,29 @@
+-- The opening of a Wikipedia article about a monument or a work of public art, kept as it was read
+-- (#3439, ADR-0303). Two readings of what a place commemorates start from it, and before it was kept
+-- a pass over these two kinds asked for about 1,700 openings each time.
+-- What a card shows is not read from here. Writer and reader: services/sync/places/articleOpenings.ts.
+CREATE TABLE IF NOT EXISTS workbench.article_openings (
+    wiki      text NOT NULL CONSTRAINT article_openings_wiki_check CHECK (wiki <> ''),   -- the edition: en, th
+    title     text NOT NULL CONSTRAINT article_openings_title_check CHECK (title <> ''), -- as the run asked it
+    -- the revision read and the wikitext of its section 0; both NULL where the edition has no such article
+    revid     bigint,
+    wikitext  text,
+    read_at   timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT article_openings_pkey PRIMARY KEY (wiki, title),
+    CONSTRAINT article_openings_read_whole_check CHECK ((revid IS NULL) = (wikitext IS NULL))
+);
+
+COMMENT ON TABLE workbench.article_openings IS 'The opening (section 0, as wikitext) of a Wikipedia article a run read to say what a place commemorates, by edition and title (#3439, ADR-0303): read once, renewed a few at a time after ninety days. A row with no revision is an answer too: the edition has no such article.';
+
+-- Which Wikidata item an article a run asked an edition about is of (#3439, ADR-0303). Asked only
+-- where the local copies do not say it: the article Монумент is of no item the copy keeps.
+-- Writer and reader: services/sync/places/articleItems.ts.
+CREATE TABLE IF NOT EXISTS workbench.article_items (
+    wiki      text NOT NULL CONSTRAINT article_items_wiki_check CHECK (wiki <> ''),   -- the edition: en, th
+    title     text NOT NULL CONSTRAINT article_items_title_check CHECK (title <> ''), -- as the run asked it
+    item      text CONSTRAINT article_items_item_check CHECK (item ~ '^Q[1-9][0-9]*$'), -- NULL where the edition names none
+    read_at   timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT article_items_pkey PRIMARY KEY (wiki, title)
+);
+
+COMMENT ON TABLE workbench.article_items IS 'Which Wikidata item an article is about, as its edition of Wikipedia says it, for the articles the local copies name no item for (#3439, ADR-0303): read once, renewed a few at a time after ninety days. A row with no item is an answer too.';
