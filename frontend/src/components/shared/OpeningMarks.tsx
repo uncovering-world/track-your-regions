@@ -13,6 +13,7 @@ import { Box, Chip, Tooltip } from '@mui/material';
 import type { ClosureMark, ConditionMark, Experience, SeasonMark } from '../../api/experiences';
 import { closureLabel, closureReason, seasonLabel } from './closureWords';
 import { conditionLabel } from './noLongerWords';
+import { usePastYear } from './pastYear';
 
 interface OpeningMarksProps {
   closure?: ClosureMark | null;
@@ -59,9 +60,16 @@ export function OpeningMarks({ closure, season, ruin, secular, withReason = true
  * The marks on a line of their own, above a place's dates line on its card;
  * nothing where it holds neither. A condition is not among them: the dates
  * line right below says it, to the day ("In ruins since 22 Nov 1943", "Not in
- * worship 1935–2020"), and a card says it once.
+ * worship 1935–2020"), and a card says it once. The closure is the one of the
+ * date the lists are read as of: the place's own today (`details`), and as of a
+ * past year its row's, which was read on that year's days. A row of a crowded
+ * city's tail then carries no closure (`useRegionTail`).
  */
-export function OpeningMarksLine({ closure, season }: Omit<OpeningMarksProps, 'ruin' | 'secular'>) {
+export function OpeningMarksLine({ row, details }: {
+  row: Pick<Experience, 'closure'>; details: Omit<OpeningMarksProps, 'ruin' | 'secular'> | undefined;
+}) {
+  const closure = usePastYear() === null ? details?.closure : row.closure;
+  const season = details?.season;
   if (!closure && !season) return null;
   return (
     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1 }}>

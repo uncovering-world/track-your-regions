@@ -416,7 +416,7 @@ function ExperienceExpandedDetailsComponent({
       )}
 
       {/* When it stood, and when it opened and closed as what its kind holds (#2649). */}
-      <OpeningMarksLine closure={details?.closure} season={details?.season} />
+      <OpeningMarksLine row={experience} details={details} />
       <DatesLine details={details} />
       <PastSitesLine details={details} onSeeIn={seeInYear.seeIn} canSeeIn={seeInYear.canSeeIn} />
       {/* Who made it, in what role (#2651). */}
