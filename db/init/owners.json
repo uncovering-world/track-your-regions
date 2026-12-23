@@ -73,6 +73,12 @@
   },
   {
    "trigger": "periods_hold_apart",
+   "table": "experience_relation_periods",
+   "function": "periods_hold_apart",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "periods_hold_apart",
    "table": "place_periods",
    "function": "periods_hold_apart",
    "kind": "invariant"
