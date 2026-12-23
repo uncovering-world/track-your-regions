@@ -13,6 +13,9 @@ import {
   componentContents, indexWorldHeritageFacts, factsForSite, resolveComponents, resolvedComponents, siteItems,
 } from './unescoWikidata.js';
 
+/** Lines of a site's list by their references alone: unnamed, so their items' names and points say nothing of them. */
+const refs = (...own: string[]) => own.map(ref => ({ ref, name: null, lon: 0, lat: 0 }));
+
 const COMMONS = 'http://commons.wikimedia.org/wiki/Special:FilePath/';
 
 function binding(whc: string, facts: { article?: string; image?: string } = {}): SparqlBinding {
@@ -324,6 +327,9 @@ describe('fetchWorldHeritageFacts', () => {
     const query = String(sparqlQuery.mock.calls[0][0]);
     expect(query).toMatch(/GROUP BY \?item \?whc \?label \?links/);
     expect(query).toContain('wikibase:sitelinks ?links');
+    // A site's components are told apart by their items' points (ADR-0298), a deprecated one left out.
+    expect(query).toMatch(/\?item p:P625 \?located .\s+\?located ps:P625 \?at ;\s+wikibase:rank \?located_rank .\s+FILTER\(\?located_rank != wikibase:DeprecatedRank\)/);
+    expect(query).toContain('(GROUP_CONCAT(DISTINCT STR(?at); separator="|") AS ?points)');
     vi.doUnmock('./wikidataUtils.js');
   });
 
@@ -379,7 +385,7 @@ describe('resolving components to their items', () => {
   ] as never);
 
   it('takes the one item a reference names, folding case and blanks', () => {
-    const resolution = resolveComponents(index, '1363', ['1363-061', ' 1363-061 ', '1363-099', '1363-070']);
+    const resolution = resolveComponents(index, '1363', refs('1363-061', ' 1363-061 ', '1363-099', '1363-070'));
     expect(resolution.items).toEqual([
       { ref: '1363-061', item: 'Q2108010' },
       { ref: ' 1363-061 ', item: 'Q2108010' },
@@ -396,14 +402,14 @@ describe('resolving components to their items', () => {
     // 1591-004 is Boseong's — an extension renumbered the parts, so the bare
     // number is not an identity. The finder proposes such an item; this does not.
     const getbol = indexWorldHeritageFacts([binding('1591-004', 'Q66311160')] as never);
-    expect(resolveComponents(getbol, '1591', ['1591bis-004']).items).toEqual([{ ref: '1591bis-004', item: null }]);
+    expect(resolveComponents(getbol, '1591', refs('1591bis-004')).items).toEqual([{ ref: '1591bis-004', item: null }]);
   });
 
   it("resolves a reference the list pads with a leading zero, and never folds Wikidata's (#1393)", () => {
     // Thebes: the list says 087-001 for the Temple of Karnak; Karnak Temple
     // Complex carries 87-001. A Wikidata value of 087-002 is a typo on the wiki.
     const thebes = indexWorldHeritageFacts([binding('87-001', 'Q522862'), binding('087-002', 'Q319841')] as never);
-    expect(resolveComponents(thebes, '87', ['087-001', '87-001', '087-002']).items).toEqual([
+    expect(resolveComponents(thebes, '87', refs('087-001', '87-001', '087-002')).items).toEqual([
       { ref: '087-001', item: 'Q522862' },
       { ref: '87-001', item: 'Q522862' },
       { ref: '087-002', item: null },
@@ -420,7 +426,7 @@ describe('resolving components to their items', () => {
       binding('291-004', 'Q681861'),
       binding('292-004', 'Q99999999'),
     ] as never);
-    const resolution = resolveComponents(guarani, '275', ['291-001', '291-002', '291-004']);
+    const resolution = resolveComponents(guarani, '275', refs('291-001', '291-002', '291-004'));
     expect(resolution.items).toEqual([
       { ref: '291-001', item: 'Q503828' },
       { ref: '291-002', item: null },
@@ -430,15 +436,75 @@ describe('resolving components to their items', () => {
   });
 
   it('resolves nothing for a site Wikidata names no component of', () => {
-    expect(resolveComponents(index, '1428', ['1428-001']).items).toEqual([{ ref: '1428-001', item: null }]);
+    expect(resolveComponents(index, '1428', refs('1428-001')).items).toEqual([{ ref: '1428-001', item: null }]);
   });
 
   it('takes no item from a statement that is only deprecated, and leaves the other carrier unambiguous', () => {
     const deprecated = { ...binding('1363-070', 'Q31828922'), rank: { type: 'literal', value: 'http://wikiba.se/ontology#DeprecatedRank' } };
     const ranked = indexWorldHeritageFacts([binding('1363-070', 'Q31828921'), deprecated] as never);
-    expect(resolveComponents(ranked, '1363', ['1363-070']).items).toEqual([{ ref: '1363-070', item: 'Q31828921' }]);
-    expect(resolveComponents(indexWorldHeritageFacts([deprecated] as never), '1363', ['1363-070']).items)
+    expect(resolveComponents(ranked, '1363', refs('1363-070')).items).toEqual([{ ref: '1363-070', item: 'Q31828921' }]);
+    expect(resolveComponents(indexWorldHeritageFacts([deprecated] as never), '1363', refs('1363-070')).items)
       .toEqual([{ ref: '1363-070', item: null }]);
+  });
+});
+
+/** A number the site's own list gives to another of its parts (#1944, ADR-0298). */
+describe('a component number that is not believed', () => {
+  const stating = (whc: string, item: string, label: string | null, points: string | null) => ({
+    whc: { type: 'literal', value: whc }, item: { type: 'uri', value: `http://www.wikidata.org/entity/${item}` },
+    ...(label ? { label: { type: 'literal', value: label } } : {}),
+    ...(points ? { points: { type: 'literal', value: points } } : {}),
+  });
+  const mongolDaguur = { ref: '1448rev-002', name: 'Mongol Daguur SPNA', lon: 115.0675, lat: 49.8294, ordinal: 1 };
+  const chuhNuur = { ref: '1448rev-003', name: 'Chuh-Nuur Lake cluster', lon: 114.6411, lat: 49.5464, ordinal: 4 };
+  const daursky = { ref: '1448rev-002', name: 'Daursky SNBR and Valley of Dzeren Nature Refuge', lon: 116, lat: 50.1972, ordinal: 5 };
+  const dauria = [mongolDaguur, chuhNuur, daursky];
+  const DAURSKY = 'Daursky SNBR and Valley of Dzeren Nature Refuge';
+
+  it('resolves to no item and is named, line by line where the list gives one reference to two', () => {
+    const facts = indexWorldHeritageFacts([
+      stating('1448rev-002', 'Q64787575', DAURSKY, 'Point(116.0 50.19722)'),
+      stating('1448rev-003', 'Q64787655', 'Mongol Daguur SPNA', 'Point(115.0675 49.82944)'),
+    ] as never);
+    const resolution = resolveComponents(facts, '1448', dauria);
+
+    expect(resolution.items).toEqual([
+      { ref: '1448rev-002', ordinal: 1, item: null },
+      { ref: '1448rev-003', item: null },
+      { ref: '1448rev-002', ordinal: 5, item: 'Q64787575' },
+    ]);
+    expect(resolution.notBelieved).toEqual([
+      { ref: '1448rev-002', ordinal: 1, name: 'Mongol Daguur SPNA', item: 'Q64787575', label: DAURSKY },
+      { ref: '1448rev-003', name: 'Chuh-Nuur Lake cluster', item: 'Q64787655', label: 'Mongol Daguur SPNA' },
+    ]);
+    expect(resolution).toMatchObject({ points: 3, resolved: 1, ambiguous: [] });
+    expect(componentContents(facts, '1448', resolvedComponents(resolution)).map(one => [one.ref, one.ordinal]))
+      .toEqual([['1448rev-002', 5]]);
+  });
+
+  it('is believed once Wikidata gives it to the right item', () => {
+    const corrected = indexWorldHeritageFacts([
+      stating('1448rev-003', 'Q64787667', 'Chuh-Nuur Lake cluster', 'Point(114.64111 49.54639)'),
+    ] as never);
+    const resolution = resolveComponents(corrected, '1448', dauria);
+    expect(resolution.items[1]).toEqual({ ref: '1448rev-003', item: 'Q64787667' });
+    expect(resolution.notBelieved).toEqual([]);
+  });
+
+  it('reads every point an item states, and none on another globe', () => {
+    const two = indexWorldHeritageFacts([
+      stating('1448rev-003', 'Q64787655', 'Mongol Daguur SPNA', 'Point(115.0675 49.82944)|Point(114.6411 49.5464)'),
+    ] as never);
+    expect(resolveComponents(two, '1448', dauria).notBelieved).toEqual([]);
+    const moon = indexWorldHeritageFacts([
+      stating('1448rev-003', 'Q64787655', 'Mongol Daguur SPNA', '<http://www.wikidata.org/entity/Q405> Point(115.0675 49.82944)'),
+    ] as never);
+    expect(resolveComponents(moon, '1448', dauria).notBelieved).toEqual([]);
+  });
+
+  it('contradicts nothing from an index that holds no names and no points', () => {
+    const bare = indexWorldHeritageFacts([stating('1448rev-003', 'Q64787655', null, null)] as never);
+    expect(resolveComponents(bare, '1448', dauria)).toMatchObject({ resolved: 1, notBelieved: [] });
   });
 });
 
@@ -457,7 +523,7 @@ describe("a component's picture and description", () => {
   ] as never);
 
   it("gives a resolved component its item's picture, description and article (#1963), and an item that states none takes them away", () => {
-    const resolution = resolveComponents(index, '1363', ['1363-002', '1363-061', '1363-099']);
+    const resolution = resolveComponents(index, '1363', refs('1363-002', '1363-061', '1363-099'));
     expect(componentContents(index, '1363', resolvedComponents(resolution))).toEqual([
       { ref: '1363-002', image: RIESI, description: 'prehistoric pile dwelling in Switzerland', article: 'https://en.wikipedia.org/wiki/Riesi' },
       { ref: '1363-061', image: null, description: null, article: null },
@@ -468,7 +534,7 @@ describe("a component's picture and description", () => {
     const guarani = indexWorldHeritageFacts([
       binding('291-004', 'Q681861', `${COMMONS}Loreto.jpg`, 'Jesuit reduction in Misiones'),
     ] as never);
-    expect(componentContents(guarani, '275', resolvedComponents(resolveComponents(guarani, '275', ['291-004'])))).toEqual([
+    expect(componentContents(guarani, '275', resolvedComponents(resolveComponents(guarani, '275', refs('291-004'))))).toEqual([
       { ref: '291-004', image: `${COMMONS}Loreto.jpg`, description: 'Jesuit reduction in Misiones', article: null },
     ]);
   });
@@ -480,7 +546,7 @@ describe("a component's picture and description", () => {
     const berlin = indexWorldHeritageFacts([
       binding('1239-005', 'Q251873', `${COMMONS}Weisse%20Stadt.jpg`, 'neighborhood'),
     ] as never);
-    const resolution = resolveComponents(berlin, '1239', ['1239bis-005']);
+    const resolution = resolveComponents(berlin, '1239', refs('1239bis-005'));
     expect(resolution.items).toEqual([{ ref: '1239bis-005', item: null }]);
     expect(resolvedComponents(resolution)).toEqual([]);
     expect(componentContents(berlin, '1239', resolvedComponents(resolution))).toEqual([]);

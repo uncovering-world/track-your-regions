@@ -1391,6 +1391,22 @@ export type ComponentItemsAmbiguousItem = {
   items: string[];
 };
 
+export type ComponentItemsNotBelievedItem = {
+  site: string;
+  ref: string;
+  /**
+     * The component as the list names it.
+     * @nullable
+     */
+  name: string | null;
+  item: string;
+  /**
+     * The item's English label.
+     * @nullable
+     */
+  label: string | null;
+};
+
 export type ComponentItemsUnresolvedSitesItem = {
   site: string;
   name: string;
@@ -1429,6 +1445,8 @@ export interface ComponentItems {
   failedSites: number;
   /** Component references more than one Wikidata item carries: resolved to none. */
   ambiguous: ComponentItemsAmbiguousItem[];
+  /** Components whose number Wikidata gives to an item the site's own list says is another part (ADR-0298): resolved to none. Absent from a run made before the rule. */
+  notBelieved?: ComponentItemsNotBelievedItem[];
   /** The sites with a component left without an item, most left first, at most fifty. */
   unresolvedSites: ComponentItemsUnresolvedSitesItem[];
 }

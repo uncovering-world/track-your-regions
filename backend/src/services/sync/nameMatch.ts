@@ -1,7 +1,8 @@
 /**
  * How well a Wikidata item's label answers to the name the World Heritage list
- * gives a site: the comparison that tells the property's own item from a part
- * of it (`unescoWikidata.ts`).
+ * gives a site or a component: the comparison that tells the property's own
+ * item from a part of it (`unescoWikidata.ts`), and one component of a site
+ * from another (`componentNumbers.ts`).
  */
 
 /** Words that say nothing about which place a name names. */

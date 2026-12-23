@@ -27,8 +27,9 @@
  * sorting ahead of it.
  */
 
+import { numbersNotBelieved } from './componentNumbers.js';
 import { nameMatch, nameWords } from './nameMatch.js';
-import { sayWait, sparqlQuery, type SparqlBinding, type WaitBudget } from './wikidataUtils.js';
+import { parseWktPoint, sayWait, sparqlQuery, type SparqlBinding, type WaitBudget } from './wikidataUtils.js';
 import type { SyncProgress } from './types.js';
 
 const LOG_PREFIX = '[UNESCO Sync]';
@@ -141,6 +142,8 @@ interface Candidate {
   images: string[];
   /** The item's English description: what a component's own card says it is (#1270). */
   description: string | null;
+  /** Every point on the Earth the item states, but a deprecated one: what tells one component of a site from another (#1944). */
+  points: Array<{ lon: number; lat: number }>;
   /**
    * Whether every statement by which the item carries the id is deprecated:
    * Wikidata's way of keeping a value it holds to be wrong. Read for a picture,
@@ -234,6 +237,7 @@ export function indexWorldHeritageFacts(bindings: SparqlBinding[]): WorldHeritag
       image: binding.image?.value ?? null,
       images: picturesOfBinding(binding.images?.value, binding.image?.value),
       description: binding.description?.value ?? null,
+      points: pointsOfBinding(binding.points?.value),
       deprecated: binding.rank?.value === DEPRECATED_RANK,
     });
   }
@@ -426,6 +430,16 @@ function picturesOfBinding(all: string | undefined, first: string | undefined): 
   return [...pictures].sort();
 }
 
+/** Between two of an item's points in one binding: a point's text holds a space, and never this. */
+const POINT_SEPARATOR = '|';
+
+/** An item's points off one binding. A point on another globe comes with the globe's IRI in front of it, and is none. */
+function pointsOfBinding(all: string | undefined): Candidate['points'] {
+  return (all ?? '').split(POINT_SEPARATOR)
+    .filter((wkt) => !wkt.trimStart().startsWith('<'))
+    .flatMap((wkt) => parseWktPoint(wkt) ?? []);
+}
+
 /**
  * Ask Wikidata about every World Heritage property at once.
  *
@@ -450,6 +464,9 @@ function picturesOfBinding(all: string | undefined, first: string | undefined): 
  * three rank names sort Deprecated, Normal, Preferred), so an item reads as
  * deprecated only where every one of them is.
  *
+ * The points are every one the item states but a deprecated one, for telling
+ * a site's components apart (`componentNumbers.ts`), never for placing them.
+ *
  * Answers `null` when Wikidata did not answer, and that is not the same as an
  * index with nothing in it. An empty answer says the properties have no
  * pictures; no answer says nothing about them at all — and a caller that read
@@ -465,7 +482,8 @@ export async function fetchWorldHeritageFacts(
   const query = `
     SELECT ?item ?whc ?label ?links (MIN(?a) AS ?article) (MIN(?img) AS ?image)
            (GROUP_CONCAT(DISTINCT STR(?img); separator=" ") AS ?images)
-           (MIN(?d) AS ?description) (MAX(STR(?r)) AS ?rank) WHERE {
+           (MIN(?d) AS ?description) (MAX(STR(?r)) AS ?rank)
+           (GROUP_CONCAT(DISTINCT STR(?at); separator="${POINT_SEPARATOR}") AS ?points) WHERE {
       ?item p:P757 ?statement ;
             wikibase:sitelinks ?links .
       ?statement ps:P757 ?whc ;
@@ -474,6 +492,12 @@ export async function fetchWorldHeritageFacts(
       OPTIONAL { ?a schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
       OPTIONAL { ?item wdt:P18 ?img . }
       OPTIONAL { ?item schema:description ?d . FILTER(LANG(?d) = "en") }
+      OPTIONAL {
+        ?item p:P625 ?located .
+        ?located ps:P625 ?at ;
+                 wikibase:rank ?located_rank .
+        FILTER(?located_rank != wikibase:DeprecatedRank)
+      }
     }
     GROUP BY ?item ?whc ?label ?links
   `;
@@ -528,16 +552,72 @@ export function componentCandidates(index: WorldHeritageIndex, site: string, ref
   return [...numbers].flatMap(number => index.bySite.get(number)?.component ?? []);
 }
 
+/** One line of a site's list, as its number is resolved: what the list says of the component. */
+export interface ListedComponent {
+  ref: string;
+  name: string | null;
+  lon: number;
+  lat: number;
+  /** The line's position in the list, which its record holds (`listing_ordinal`). */
+  ordinal?: number;
+}
+
+/**
+ * How a line's record is found: by its reference, and, where the list gives
+ * one reference to several lines, by the line's position too. 1448rev-002 is
+ * both Mongol Daguur and the Daursky reserve, and one item is right for the
+ * second only.
+ */
+export interface LineKey {
+  ref: string;
+  /** Set where another line of the site carries the reference too. */
+  ordinal?: number;
+}
+
+/** A line whose number one item states, and the site's own list says it describes another part (`componentNumbers.ts`). */
+export interface NumberNotBelieved extends LineKey {
+  name: string | null;
+  item: string;
+  /** The item's English label, or null where it has none. */
+  label: string | null;
+}
+
 /** How a site's components resolved to their Wikidata items (#1269). */
 export interface ComponentResolution {
-  /** Every distinct component reference of the site, with its item or none. */
-  items: Array<{ ref: string; item: string | null }>;
-  /** Component points: one per reference given, two points sharing a reference counted twice. */
+  /** Every line of the site's list, with its item or none. */
+  items: Array<LineKey & { item: string | null }>;
+  /** Component points: one per line, two lines sharing a reference counted twice. */
   points: number;
-  /** Of those, the points whose reference resolved. */
+  /** Of those, the points that resolved. */
   resolved: number;
   /** References more than one item carries: resolved to none, and named. */
   ambiguous: Array<{ ref: string; items: string[] }>;
+  /** Lines whose number names another part's item: resolved to none, and named (#1944). */
+  notBelieved: NumberNotBelieved[];
+}
+
+/** What the item stating a number says of itself, over every binding that names it. */
+interface StatingItem {
+  item: string;
+  label: string | null;
+  points: Candidate['points'];
+}
+
+/** The items that state each component number of the site, by the number as compared. */
+function itemsByNumber(index: WorldHeritageIndex, site: string, refs: readonly string[]): Map<string, Map<string, StatingItem>> {
+  const byRef = new Map<string, Map<string, StatingItem>>();
+  for (const candidate of componentCandidates(index, site, refs)) {
+    const item = itemId(candidate.item);
+    if (!item || candidate.deprecated) continue;
+    const key = comparableRef(candidate.ref.raw);
+    const stating = byRef.get(key) ?? new Map<string, StatingItem>();
+    const held = stating.get(item);
+    stating.set(item, {
+      item, label: held?.label ?? candidate.label, points: [...(held?.points ?? []), ...candidate.points],
+    });
+    byRef.set(key, stating);
+  }
+  return byRef;
 }
 
 /**
@@ -546,29 +626,34 @@ export interface ComponentResolution {
  * reference carries (`componentCandidates`), read through every statement
  * but one that is only deprecated: the item becomes the point's identity, which
  * #1250 merges on, and Wikidata keeps a deprecated value as wrong (ADR-0088
- * decision 1). One item resolves it; none leaves it without one; more
- * than one is ambiguous, resolved to none and reported, since choosing would
- * be guessing which place is meant. Only from an index Wikidata answered: one
- * read back from stored rows knows no items, and resolving against it would
- * clear every item the points hold.
+ * decision 1). One item resolves it, unless the site's own list says the item
+ * is another of its parts (`numbersNotBelieved`, ADR-0298); none leaves it
+ * without one; more than one is ambiguous, resolved to none and reported,
+ * since choosing would be guessing which place is meant. `lines` is the whole
+ * list of the site, since each line is judged against the others. Only from an
+ * index Wikidata answered: one read back from stored rows knows no items, and
+ * resolving against it would clear every item the points hold.
  */
-export function resolveComponents(index: WorldHeritageIndex, site: string, refs: readonly string[]): ComponentResolution {
-  const byRef = new Map<string, Set<string>>();
-  for (const candidate of componentCandidates(index, site, refs)) {
-    const item = itemId(candidate.item);
-    if (!item || candidate.deprecated) continue;
-    const key = comparableRef(candidate.ref.raw);
-    byRef.set(key, (byRef.get(key) ?? new Set()).add(item));
-  }
-  const items: ComponentResolution['items'] = [];
-  const ambiguous: ComponentResolution['ambiguous'] = [];
-  for (const ref of new Set(refs)) {
-    const found = [...(byRef.get(comparableRef(listRef(ref))) ?? [])].sort();
-    if (found.length > 1) ambiguous.push({ ref, items: found });
-    items.push({ ref, item: found.length === 1 ? found[0] : null });
-  }
-  const itemOf = new Map(items.map(one => [one.ref, one.item]));
-  return { items, points: refs.length, resolved: refs.filter(ref => itemOf.get(ref) != null).length, ambiguous };
+export function resolveComponents(index: WorldHeritageIndex, site: string, lines: readonly ListedComponent[]): ComponentResolution {
+  const byRef = itemsByNumber(index, site, lines.map(line => line.ref));
+  const keys = lines.map(line => comparableRef(listRef(line.ref)));
+  const stated = lines.map((line, i) => {
+    const found = [...(byRef.get(keys[i])?.values() ?? [])].sort((a, b) => (a.item < b.item ? -1 : 1));
+    const shared = keys.filter(key => key === keys[i]).length > 1;
+    const key: LineKey = { ref: line.ref, ...(shared && line.ordinal !== undefined ? { ordinal: line.ordinal } : {}) };
+    return { line, key, found, one: found.length === 1 ? found[0] : null };
+  });
+  const refused = numbersNotBelieved(stated.map(({ line, one }) => ({ name: line.name, lon: line.lon, lat: line.lat, item: one })));
+  const items = stated.map(({ key, one }, i) => ({ ...key, item: one && !refused.has(i) ? one.item : null }));
+  const several = new Map(stated.filter(({ found }) => found.length > 1).map(({ key, found }) => [key.ref, found.map(one => one.item)]));
+  return {
+    items,
+    points: lines.length,
+    resolved: items.filter(one => one.item !== null).length,
+    ambiguous: [...several].map(([ref, carriers]) => ({ ref, items: carriers })),
+    notBelieved: stated.flatMap(({ line, key, one }, i) =>
+      (one && refused.has(i) ? [{ ...key, name: line.name, item: one.item, label: one.label }] : [])),
+  };
 }
 
 /**
@@ -595,9 +680,8 @@ export function itemsWithoutArticle(
   return { bySite, components: [...components] };
 }
 
-/** A component reference the run resolved to its one item. */
-export interface ResolvedComponent {
-  ref: string;
+/** A component the run resolved to its one item. */
+export interface ResolvedComponent extends LineKey {
   item: string;
 }
 
@@ -607,15 +691,16 @@ export interface ResolvedComponent {
  * item carries it, several do, or Wikidata numbers the part under another
  * inscription: Weiße Stadt is `1239bis-005` on the list and `1239-005` on its
  * item) says the run does not know the item, never that the part has none, so
- * the run records no item for it and proposes nothing about its part.
+ * the run records no item for it and proposes nothing about its part. A number
+ * the site's own list contradicts says more, and is released
+ * (`componentItemRelease.ts`).
  */
 export function resolvedComponents(resolution: ComponentResolution): ResolvedComponent[] {
   return resolution.items.filter((one): one is ResolvedComponent => one.item !== null);
 }
 
 /** What a resolved component's item says about it: its picture and its description (#1270). */
-export interface ComponentContent {
-  ref: string;
+export interface ComponentContent extends LineKey {
   /** The item's picture, a Commons file, or null where it states none. */
   image: string | null;
   description: string | null;
@@ -643,10 +728,10 @@ export function componentContents(
     const item = itemId(candidate.item);
     if (item && !candidate.deprecated && !byItem.has(item)) byItem.set(item, candidate);
   }
-  return items.map(({ ref, item }) => {
+  return items.map(({ item, ...line }) => {
     const candidate = byItem.get(item);
     return {
-      ref,
+      ...line,
       image: candidate?.image ?? null,
       description: candidate?.description ?? null,
       article: candidate?.article ?? index.otherArticles?.get(item) ?? null,

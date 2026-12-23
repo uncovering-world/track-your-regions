@@ -751,6 +751,24 @@ export function syncUnescoSites(
     return [...records.map((listed) => ({ listed })), ...delisted.map((site) => ({ delisted: site }))];
   };
 
+  /** The site's components, resolved to their items and what those say of them, and the run's result with what that changed. */
+  const recordComponents = async (
+    record: UnescoApiRecord, processed: ProcessedExperience, read: readonly WikidataLine[] | null,
+    result: ProcessItemResult & { experienceId: number }, context: SyncRunContext,
+  ): Promise<ProcessItemResult> => {
+    const run = { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID };
+    const { changed, released } = read
+      ? await recordWikidataComponents(facts, record, read, result.experienceId, components, run, credits)
+      : await resolveSiteComponents(facts, record, processed, result.experienceId, components, run, credits);
+    // A released part no longer stands on the outline its item brought (`releaseNumberItems`): its ground is read again.
+    for (const part of released) context.onLocationsChanged(part);
+    // A component's new picture or description is a change to a part the
+    // run already holds, reported with the lines it wrote (ADR-0026).
+    const locations = result.contents?.locations;
+    if (changed.length === 0 || !locations) return result;
+    return { ...result, contents: { ...result.contents, locations: { ...locations, changed: [...locations.changed, ...changed] } } };
+  };
+
   const processListed = async (record: UnescoApiRecord, context: SyncRunContext): Promise<ProcessItemResult> => {
     const site = String(record.id_no).trim();
     const silent = silentSites.has(site);
@@ -773,16 +791,7 @@ export function syncUnescoSites(
       await recordComponentAreas(componentAreas, result.experienceId, refs, components);
     }
     if (!context.dryRun && factsAnswered && result.experienceId) {
-      const run = { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID };
-      const changed = read
-        ? await recordWikidataComponents(facts, record, read, result.experienceId, components, run, credits)
-        : await resolveSiteComponents(facts, record, processed, result.experienceId, components, run, credits);
-      // A component's new picture or description is a change to a part the
-      // run already holds, reported with the lines it wrote (ADR-0026).
-      const locations = result.contents?.locations;
-      if (changed.length > 0 && locations) {
-        return { ...result, contents: { ...result.contents, locations: { ...locations, changed: [...locations.changed, ...changed] } } };
-      }
+      return recordComponents(record, processed, read, { ...result, experienceId: result.experienceId }, context);
     }
     return result;
   };

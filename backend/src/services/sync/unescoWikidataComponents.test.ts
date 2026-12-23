@@ -57,7 +57,7 @@ describe("868's components, by their World Heritage ids", () => {
     expect(lines[0].items).toEqual(['Q334406', 'Q60336270']);
     expect(wikidataLinesResolution(lines)).toEqual({
       items: [{ ref: '868-034', item: null }], points: 1, resolved: 0,
-      ambiguous: [{ ref: '868-034', items: ['Q334406', 'Q60336270'] }],
+      ambiguous: [{ ref: '868-034', items: ['Q334406', 'Q60336270'] }], notBelieved: [],
     });
   });
 
