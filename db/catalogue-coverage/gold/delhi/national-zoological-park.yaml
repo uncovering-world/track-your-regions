@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-zoological-park
+ids: {wikidata: Q3364809}
+statements:
+  name: National Zoological Park
+  alias: [Delhi Zoo, National Zoological Park Delhi, "वन्य प्राणी उद्यान, दिल्ली"]
+  shape: area
+  location: {lat: 28.60444, lon: 77.2462}
+  placed_in: India > Delhi
+  stood: {from: "1959-11-01", source: "https://en.wikipedia.org/wiki/National_Zoological_Park_Delhi"}
+  construction: {from: "1956-12~", until: "1959", source: "https://nzpnewdelhi.gov.in/en/page/history", note: "the plan was approved on 31 December 1956, and the northern half was ready by the end of 1959"}
+  closure:
+    - {from: "2025-08-30", until: "2025-11-08", source: "https://thepatriot.in/delhi-ncr/delhi-zoo-reopens-for-visitors-after-two-month-closure-78015", note: "bird flu; it had closed for it in 2016 and 2021 too"}
+    - {from: "2026-09-11", until: "2026-09-13", source: "https://nzpnewdelhi.gov.in/press_releases?ln=en", note: "for the BRICS summit"}
+  maker:
+    - {value: Carl Hagenbeck, role: designer, source: "https://nzpnewdelhi.gov.in/en/page/history", note: "of Hamburg; the general plan with moats in place of bars"}
+    - {value: Aubrey Weinman, role: designer, source: "https://en.wikipedia.org/wiki/National_Zoological_Park_Delhi", note: "of the zoo of Ceylon; the first plan"}
+  access: {value: open, source: "https://nzpnewdelhi.gov.in/en/page/timing_and_tariff", note: "closed on Fridays; 8:30 to 17:30 from April to 15 October, 9:00 to 17:00 in the other months; ₹80, foreigners ₹400"}
+  visible: something
+  website: "https://nzpnewdelhi.gov.in/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Zoological_Park_Delhi"
+  picture: "White Tiger ~ Delhi Zoo (6940761221).jpg"
+  outline: {osm: way/80439686}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://nzpnewdelhi.gov.in/en/page/history"
+  - "https://nzpnewdelhi.gov.in/en/page/timing_and_tariff"
+  - "https://nzpnewdelhi.gov.in/press_releases?ln=en"
+  - "https://en.wikipedia.org/wiki/National_Zoological_Park_Delhi"
+  - "https://hi.wikipedia.org/wiki/वन्य_प्राणी_उद्यान,_दिल्ली"
+  - "https://thepatriot.in/delhi-ncr/delhi-zoo-reopens-for-visitors-after-two-month-closure-78015"
+unmodelled: []
+notes: |
+  The capital's zoo, 176 acres between Purana Qila and Humayun's Tomb (the Hindi article says 214). It opened as Delhi Zoo and has been the National Zoological Park since 1982. The Patriot counted 96 species in November 2025;
+  the English article says almost 130.
+  Its animals live behind moats: Asiatic lions, tigers, rhinoceroses, elephants, gharials and the brow-antlered deer, bred here since 1962. The Azimganj Sarai, a walled court where Mughal travellers put up,
+  stands in the grounds.
+  Food and most bags may not be brought in.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: okhla-bird-sanctuary
+ids: {wikidata: Q7081968}
+statements:
+  name: Okhla Bird Sanctuary
+  alias: [Okhla Sanctuary]
+  shape: area
+  location: {lat: 28.565, lon: 77.303}
+  placed_in: {value: India > Uttar Pradesh, source: "https://en.wikipedia.org/wiki/Okhla_Sanctuary", note: "in Noida, on the border with Delhi, where the Yamuna leaves the capital"}
+  founded: {from: "1990", source: "https://en.wikipedia.org/wiki/Okhla_Sanctuary", note: "the year Uttar Pradesh made it a sanctuary; the lake was made by the barrage of 1986"}
+  access: {value: open, source: "https://www.outlooktraveller.com/experiences/nature/5-places-to-go-birding-in-delhi", note: "on a ticket; 7:30 to 17:00 in winter, 7:00 to 17:30 in summer; no yearly closing was found"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Okhla_Sanctuary"
+  picture: "Okhla Bird Sanctuary Noida Delhi.jpg"
+  outline: {osm: way/28208892}
+kinds:
+  national-parks-and-reserves: {}
+  wildlife-encounters: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Okhla_Sanctuary"
+  - "https://www.outlooktraveller.com/experiences/nature/5-places-to-go-birding-in-delhi"
+  - "https://thepatriot.in/reports/winters-arrive-late-at-okhla-bird-sanctuary-32293"
+  - "https://thepatriot.in/reports/why-winged-visitors-dont-feel-welcomed-anymore-at-okhla-bird-sanctuary-62500"
+  - "https://www.downtoearth.org.in/wildlife-biodiversity/no-water-for-winged-visitors-to-delhi"
+unmodelled: []
+notes: |
+  A lake and marsh of about four square kilometres that the Okhla barrage made on the Yamuna, at the edge of Delhi and in Uttar Pradesh. Over 300 kinds of birds have been recorded. The winter guests come in December and January: ducks,
+  coots, painted storks and flamingos among them. Mornings are the best time.
+  The water is let out for repairs to the barrage every year in the autumn, for about 20 days in November 2022, and the birds then come late; Down To
+  Earth found the lake dry again in October 2025. No page read tells of the autumn of 2026.
+  Fewer birds come than before: the river is dirty, towers and power lines stand close round it. In late 2024 The Patriot wrote of broken toilets and of claims of false entry tickets, which the management denied.

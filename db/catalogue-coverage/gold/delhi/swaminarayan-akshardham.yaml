@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: swaminarayan-akshardham
+ids: {wikidata: Q1849858}
+statements:
+  name: Swaminarayan Akshardham
+  alias: [Akshardham Temple, Akshardham Delhi, "अक्षरधाम मंदिर, दिल्ली"]
+  shape: area
+  location: {lat: 28.6125, lon: 77.27722}
+  placed_in: India > Delhi
+  dedicated_to: [Q931506]
+  stood: {from: "2005-11-06", source: "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)"}
+  construction: {from: "2000-11-08", until: "2005-11-06", source: "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)"}
+  maker: {value: Virendra Trivedi, role: architect, source: "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)", note: "the temple, with swamis of the BAPS, the community that built it"}
+  access: {value: open, source: "https://www.delhitourism.gov.in/tourist_place/ak_visitors_info.html", note: "closed on Mondays; first entry 9:30, last 18:30, exhibitions 10:00 to 17:30; temple and gardens free, exhibitions and water show on tickets. No phone, camera or other electronics may be taken in: they stay in the cloakroom; shoulders and knees are covered, with wraps lent at the entrance against a deposit"}
+  visible: something
+  website: "https://www.delhitourism.gov.in/tourist_place/akshardham_temple.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)"
+  picture: "Akshardham Delhi.jpg"
+  outline: {osm: way/77011090}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)"
+  - "https://hi.wikipedia.org/wiki/अक्षरधाम_मंदिर,_दिल्ली"
+  - "https://www.delhitourism.gov.in/tourist_place/ak_visitors_info.html"
+  - "https://www.delhitourism.gov.in/tourist_place/akshardham_temple.html"
+  - "https://www.trivenicabs.in/blog/akshardham-temple-delhi-guide-2026"
+unmodelled: []
+notes: |
+  A Hindu temple campus by the Yamuna, built in just under five years by the BAPS community with 11,000 craftspeople and volunteers. The temple of pink sandstone and marble is 43 metres high, carved all over, with 234 pillars, nine domes
+  and a base of 148 stone elephants; it uses no steel or concrete. Under the main dome sits a figure of Swaminarayan, to whom it is dedicated.
+  Round it lie three exhibitions (robot scenes, a large-screen film and a boat ride), gardens with bronze figures and a stepwell where a water and light show is given in the evening.
+  A guide of 2026 gives ₹260 for the exhibitions and ₹110 for the water show; Delhi Tourism's page has older, lower prices.
+  Environmental groups objected that it stands on the river's flood plain; the Supreme Court held it lawful, and in 2009 said that the
+  site is not on the flood plain.
+  The temple's own site forbids automated reading, so its hours here are those of Delhi Tourism.

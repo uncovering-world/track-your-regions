@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-muhammad-shah
+ids: {wikidata: Q41514848}
+statements:
+  name: Tomb of Muhammad Shah
+  alias: ["Muhammad Shah's Tomb", मुहम्मद शाह का मकबरा]
+  shape: point
+  location: {lat: 28.59095, lon: 77.21829}
+  placed_in: India > Delhi
+  part_of: {value: lodi-gardens, role: feature, source: "https://en.wikipedia.org/wiki/Lodi_Gardens"}
+  commemorates: [Q11947897]
+  stood: {from: "1444", source: "https://en.wikipedia.org/wiki/Lodi_Gardens"}
+  construction: {from: "1444", until: "1444", source: "https://en.wikipedia.org/wiki/Lodi_Gardens", note: "by his son and successor Ala-ud-din Alam Shah; the German article has the sultan die in 1445"}
+  access: {value: open, source: "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283", note: "in the open park; no page read says whether one may go inside"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/lodhi-garden"
+  picture: "Delhi, Lodi Gardens, Tomb of Muhammad Shah Sayyid (15846138165).jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lodi_Gardens"
+  - "https://hi.wikipedia.org/wiki/लोधी_उद्यान,_दिल्ली"
+  - "https://de.wikipedia.org/wiki/Lodi-Gärten"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/South"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/lodhi-garden"
+  - "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283"
+unmodelled: []
+notes: |
+  The oldest tomb of the Lodi Gardens, in their south: an eight-sided building with an arched gallery round it, and about its dome small pavilions, each capped by a lotus.
+  Muhammad Shah was a sultan of the Sayyid dynasty. The English article calls him its last, though the son who built the tomb ruled after him. Seven graves lie inside, the middle one held to be his (Wikivoyage); the German article says that members of his family lie with him. The English article sees Hindu forms in its details.
+  This is not the Mughal emperor of the same name, who is buried at the Nizamuddin Dargah.
+  The tomb has no article of its own in English or Hindi.

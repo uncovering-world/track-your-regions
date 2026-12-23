@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iskcon-temple
+ids: {wikidata: Q4500907}
+statements:
+  name: ISKCON Temple
+  alias: ["ISKCON Temple, Delhi", Sri Sri Radha Parthasarathi Mandir, इस्कॉन मंदिर दिल्ली]
+  shape: point
+  location: {lat: 28.55806, lon: 77.24333}
+  placed_in: India > Delhi
+  dedicated_to: [Q2033068]
+  stood: {from: "1998-04-05", source: "https://en.wikipedia.org/wiki/ISKCON_Temple,_Delhi", note: "opened by the prime minister, Atal Bihari Vajpayee"}
+  construction: {from: "1993~", until: "1998", source: "https://en.wikipedia.org/wiki/ISKCON_Temple,_Delhi", note: "the architect took the work on in 1993"}
+  maker: {value: Achyut Kanvinde, role: architect, source: "https://en.wikipedia.org/wiki/ISKCON_Temple,_Delhi"}
+  access: {value: open, source: "https://www.bhaktibharat.com/en/mandir/iskcon-temple-delhi", note: "4:30 to 12:30 and 16:00 to 21:00 by this page of 2026; closed in the early afternoon"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/ISKCON_Temple,_Delhi"
+  picture: "Iskcon Delhi Temple.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/ISKCON_Temple,_Delhi"
+  - "https://www.bhaktibharat.com/en/mandir/iskcon-temple-delhi"
+unmodelled: []
+notes: |
+  A temple of the Hare Krishna movement on a hill at East of Kailash, near Nehru Place, dedicated to Krishna and Radha as Radha Parthasarathi. It is a working temple; Janmashtami, Krishna's birthday, is its greatest feast.
+  The Glory of India centre in the complex tells the Bhagavad Gita and the Mahabharata with robots, light and sound, and holds a printed Bhagavad Gita of 800 kilograms, unveiled on 26 February 2019. No page read gives its hours or price.
+  The temple's own site does not let robots in, so its hours here are those of a pilgrims' directory.
+  No page read says whether people of other faiths may go in.

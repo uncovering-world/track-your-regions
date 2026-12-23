@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: Humayun's Tomb World Heritage Site Museum
+  alias: ["Humayun's Tomb Museum", Humayun World Heritage Site Museum, "Humayun's Tomb Interpretation Centre"]
+  shape: point
+  location: {lat: 28.5940, lon: 77.2450}
+  placed_in: India > Delhi
+  founded: {from: "2024-07-29", source: "https://the.akdn/en/resources-media/whats-new/news-release/new-museum-celebrates-the-rich-cultural-heritage-of-delhi"}
+  stood: {from: "2024", source: "https://the.akdn/en/resources-media/whats-new/news-release/new-museum-celebrates-the-rich-cultural-heritage-of-delhi"}
+  construction: {from: "2015", until: "2025-09", source: "https://www.architecturalrecord.com/articles/18054-humayuns-tomb-museum-introduces-visitors-to-one-of-indias-most-cherished-mughal-landmarks", note: "the start by the Aga Khan network (https://the.akdn/en/resources-media/whats-new/news-release/new-museum-celebrates-the-rich-cultural-heritage-of-delhi); it opened in two steps, in August 2024 and December 2025"}
+  maker: {value: Vir.Mueller Architects, role: architect, source: "https://www.architecturalrecord.com/articles/18054-humayuns-tomb-museum-introduces-visitors-to-one-of-indias-most-cherished-mughal-landmarks"}
+  use: {value: museum, from: "2024-07-29", source: "https://the.akdn/en/resources-media/whats-new/news-release/new-museum-celebrates-the-rich-cultural-heritage-of-delhi"}
+  access: {value: open, source: "https://www.outlooktraveller.com/News/a-new-museum-in-delhi-explores-200-years-of-indian-craft-and-everyday-life", note: "the gallery of the Sanskriti collection in it, Tuesday to Sunday 10:00 to 18:00, last entry 17:30, shut on Mondays and national holidays, ₹50; the people of Nizamuddin Basti pay ₹10 for the museum (Architectural Record); no page read gives the hours or the ticket of the other galleries to others"}
+  visible: something
+  picture: {rule: "The sunken entrance court or a gallery, with the old finial of the tomb", note: "Commons had only coins and paintings shown in it in December 2026"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://the.akdn/en/resources-media/whats-new/news-release/new-museum-celebrates-the-rich-cultural-heritage-of-delhi"
+  - "https://www.architecturalrecord.com/articles/18054-humayuns-tomb-museum-introduces-visitors-to-one-of-indias-most-cherished-mughal-landmarks"
+  - "https://en.wikipedia.org/wiki/Humayun's_tomb"
+  - "https://www.outlooktraveller.com/News/a-new-museum-in-delhi-explores-200-years-of-indian-craft-and-everyday-life"
+unmodelled: []
+notes: |
+  An underground museum between Humayun's Tomb and Sunder Nursery, opened by the minister of culture and Prince Rahim Aga Khan. Ramps lead down to it from both, and tunnels
+  under the road join its two halves. The galleries lie six metres below the ground, because nothing new may rise more than three feet above it so near the
+  tomb. The gilded copper finial that a storm threw off the dome in 2014 stands in the middle; over 700 pieces, from miniatures and
+  coins to astrolabes, tell of Humayun and of seven centuries of Nizamuddin. There are a hall of 100 seats, a café and a library.
+  Since 1 August 2026 it also shows the Sanskriti collection of household things and textiles, for five years to begin with.
+  The Aga Khan Trust for Culture built it with the Archaeological Survey of India. The outside is faced with sandstone left over from the restoration.
+  The passage from one site to the other was the plan of 2024 and is described as built in March 2026; no page read says whether each side asks for its own ticket.
+  It is no part of the tomb: a visit to the one is no visit to the other.
+  No page prints a point: this one is a judgement, set on the ground between the way in of the tomb and Sunder Nursery. No Wikidata item was found.

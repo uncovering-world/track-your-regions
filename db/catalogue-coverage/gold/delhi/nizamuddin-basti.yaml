@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nizamuddin-basti
+statements:
+  name: Nizamuddin Basti
+  alias: [Hazrat Nizamuddin Basti, Ghiyaspur]
+  shape: area
+  location: {value: {lat: 28.59136, lon: 77.24195}, source: "https://hi.wikipedia.org/wiki/हज़रत_निज़ामुद्दीन_दरगाह", note: "the shrine's, in the middle of the settlement"}
+  placed_in: India > Delhi
+  access: {value: open, source: "https://www.nizamuddinrenewal.org/livelihoods/sair-e-nizamuddin.php", note: "lanes where people live; young people of the quarter lead walks through it"}
+  visible: something
+  website: "https://www.nizamuddinrenewal.org/"
+  picture: "Baoli and adjacent basti at Nizamuddin Dargah (3544981917).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hazrat_Nizamuddin_Dargah"
+  - "https://hi.wikipedia.org/wiki/हज़रत_निज़ामुद्दीन_दरगाह"
+  - "https://en.wikipedia.org/wiki/Nizamuddin_West"
+  - "https://www.nizamuddinrenewal.org/"
+  - "https://www.nizamuddinrenewal.org/livelihoods/sair-e-nizamuddin.php"
+  - "https://www.nizamuddinrenewal.org/conservation/chausath-khamba"
+  - "https://www.nizamuddinrenewal.org/conservation/ghalibs-tomb"
+  - "https://www.architecturalrecord.com/articles/18054-humayuns-tomb-museum-introduces-visitors-to-one-of-indias-most-cherished-mughal-landmarks"
+unmodelled:
+  - fact: "The poet Mirza Ghalib is buried in Nizamuddin Basti, in a court beside the Ghalib Academy on the lane to the dargah"
+    class: person-tie
+    missing: "a person's tie to a place that is neither making nor owning it"
+notes: |
+  The old settlement round the shrine of Nizamuddin Auliya: about 25,000 people, nine in ten of them Muslim, live in its lanes, and over four million visitors a year
+  come through them to the saint's tomb (Architectural Record, March 2026). It was the village of Ghiyaspur when the saint lived in it. Until the Partition of India mainly the saint's descendants lived here; then refugees settled and it
+  grew.
+  The lane to the shrine is lined with stalls. Beside it lies the poet Ghalib, who died in 1869, and behind him the Chausath Khamba, a tomb of 1623-24 with 64 pillars, all of
+  marble. The Urs Mahal, a court with a stage, is used for poetry and qawwali.
+  Sair-e-Nizamuddin, a group of young people of the quarter formed in 2010, leads heritage and food walks.
+  Wikidata's Q17079862 is Nizamuddin West, the well-off colony the settlement lies in, and its point stands over a kilometre off. No item of the settlement was found.

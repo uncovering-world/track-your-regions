@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-delhi-world-book-fair
+ids: {wikidata: Q7006852}
+statements:
+  name: New Delhi World Book Fair
+  alias: [World Book Fair, NDWBF, विश्व पुस्तक मेला]
+  shape: none
+  placed_in: India > Delhi
+  held_at: {value: bharat-mandapam, source: "https://www.nbtindia.gov.in/bookfairs/"}
+  season_rule: {value: "Once a year for nine days in winter, on dates set anew each time", source: "https://en.wikipedia.org/wiki/New_Delhi_World_Book_Fair", note: "yearly since 2013, every second year before"}
+  season: {value: "held:01/02~", source: "https://en.wikipedia.org/wiki/New_Delhi_World_Book_Fair"}
+  occurrence: {from: "2027-01-16", until: "2027-01-24", source: "https://www.nbtindia.gov.in/bookfairs/", note: "11:00 to 20:00 by the organiser's page"}
+  access: {value: open, source: "https://www.newsonair.gov.in/new-delhi-world-book-fair-2026-to-be-held-from-jan-10-to-jan-18/", note: "free for the first time in 2026; no page read gives the terms of 2027"}
+  website: "https://www.nbtindia.gov.in/bookfairs/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/New_Delhi_World_Book_Fair"
+  picture: "Pragati Maidan Book Fair 3.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.nbtindia.gov.in/bookfairs/"
+  - "https://www.newsonair.gov.in/new-delhi-world-book-fair-2026-to-be-held-from-jan-10-to-jan-18/"
+  - "https://www.tribuneindia.com/news/delhi/as-book-fair-nears-close-bharat-mandapam-thrums-with-life/"
+  - "https://en.wikipedia.org/wiki/New_Delhi_World_Book_Fair"
+  - "https://hi.wikipedia.org/wiki/विश्व_पुस्तक_मेला"
+unmodelled:
+  - fact: "The first New Delhi World Book Fair was held from 18 March to 4 April 1972"
+    class: first-date
+    missing: "the date a repeated event was first held; occurrence holds the days of one edition"
+notes: |
+  The capital's book fair, held by the National Book Trust in the halls of Bharat Mandapam, the former Pragati Maidan. The English article calls it the second oldest of India after Kolkata's.
+  The 53rd was set for 10 to 18 January 2026: over a thousand publishers from more than 35 countries were announced, with Qatar as guest of honour, Spain as focus country and a pavilion for children.

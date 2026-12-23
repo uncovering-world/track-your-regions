@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hazrat-nizamuddin-dargah
+ids: {wikidata: Q2983384}
+statements:
+  name: Hazrat Nizamuddin Dargah
+  alias: [Nizamuddin Dargah, "Nizam-ud-din's Shrine", हज़रत निज़ामुद्दीन दरगाह]
+  shape: point
+  location: {lat: 28.59136, lon: 77.24195}
+  placed_in: India > Delhi
+  within: {value: nizamuddin-basti, source: "https://en.wikipedia.org/wiki/Hazrat_Nizamuddin_Dargah"}
+  commemorates: [Q2427934]
+  stood: {from: "1325", source: "https://en.wikipedia.org/wiki/Hazrat_Nizamuddin_Dargah", note: "the saint's tomb; the mosque beside it is older"}
+  construction:
+    - {from: "1312", until: "1313", source: "https://en.wikipedia.org/wiki/Hazrat_Nizamuddin_Dargah", note: "the Jamat Khana mosque, by Khizr Khan; its two side halls about 1325"}
+    - {from: "1321", until: "1322", source: "https://www.nizamuddinrenewal.org/conservation/nizamuddin-baoli", note: "the stepwell"}
+    - {from: "1325", until: "1325", source: "https://en.wikipedia.org/wiki/Hazrat_Nizamuddin_Dargah", note: "the tomb, by Sultan Muhammad bin Tughluq"}
+    - {from: "1562", until: "1562", source: "https://en.wikipedia.org/wiki/Hazrat_Nizamuddin_Dargah", note: "the present dome, by Faridun Khan"}
+  access: {value: open, source: "https://www.nizamuddinaulia.org/", note: "every day 5:00 to 22:30, free, for people of all faiths; shoes are left at the entrance (https://thedelhiwalla.blog/2026/10/01/city-faith-hazrat-nizamuddins-723rd-urs-hazrat-nizamuddin-dargah/), and head and shoulders must be covered by the Hindi article"}
+  visible: something
+  website: "https://www.nizamuddinaulia.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hazrat_Nizamuddin_Dargah"
+  picture: "Nezamaldin complex 11-2010 (3).JPG"
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "https://en.wikipedia.org/wiki/Hazrat_Nizamuddin_Dargah"
+  - "https://hi.wikipedia.org/wiki/हज़रत_निज़ामुद्दीन_दरगाह"
+  - "https://www.nizamuddinaulia.org/"
+  - "https://www.nizamuddinaulia.org/urs-of-hazrat-nizamuddin-aulia-r-annual-festival-guide-spiritual-significance/"
+  - "https://www.nizamuddinrenewal.org/conservation/nizamuddin-baoli"
+  - "https://www.nizamuddinrenewal.org/conservation/jamaat-khana"
+  - "https://www.outlookindia.com/culture-society/pilgrimages-of-faith-tradition-and-gender"
+  - "https://www.verdictum.in/supreme-court/sabarimala-reference-justice-amanullah-institutional-norms-religious-management-nizam-pasha-1612984"
+  - "https://thedelhiwalla.blog/2026/10/01/city-faith-hazrat-nizamuddins-723rd-urs-hazrat-nizamuddin-dargah/"
+  - "https://chandkitarikh.in/urs-calendar/"
+unmodelled:
+  - fact: "Women may not enter the inner chamber with the saint's grave at the Nizamuddin Dargah; they pray from outside it"
+    class: part-state
+    missing: "a part of a place shut to some of its visitors: access speaks of the whole"
+  - fact: "The urs of Nizamuddin Auliya, the feast of the day he died, moves through the year with the moon; in 2026 its night of qawwali at the dargah was Friday 2 October"
+    class: moving-season
+    missing: "the season of a feast of the lunar calendar, which wanders through all the months"
+notes: |
+  The shrine of the Sufi saint Nizamuddin Auliya, who died in 1325, in the middle of a crowded quarter that bears his name. Hundreds of people come to pray every day. The white-domed tomb stands in a marble court behind carved screens, on which people tie threads for a wish. In the evening
+  lamps are lit and a keeper prays for all who have gathered. Free food is given out daily.
+  Men, and transgender pilgrims by a report in Outlook, go into the inner chamber; women have a hall of their own in the mosque. A petition against the
+  rule, begun by a law student who was stopped at the door, was before the Supreme Court in 2026, and no page read tells of a judgment.
+  Near the saint lie the poet Amir Khusrau, his disciple; the princess Jahanara; the emperor Muhammad Shah and the chronicler Ziauddin Barani. The red sandstone Jamat
+  Khana is the earliest mosque of Delhi still in use, by the restorers' site. The stepwell, partly fallen in 2008 and since repaired, is fed by
+  springs.
+  Thousands come for the urs of the saint and that of Khusrau, and in January or February for Basant, when the shrine is dressed in yellow. The urs is on
+  the 17th and 18th of an Islamic month: the English article prints Rabi al-awwal, a calendar of 2027 Rabi al-thani, which fits October 2026; the shrine's own site has
+  the 3rd of Rabi al-thani. The calendar gives 20 September 2027.
+  No page read tells of a rule on phones or cameras.

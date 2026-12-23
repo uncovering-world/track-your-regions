@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: humayuns-tomb
+ids: {wikidata: Q189648, whc: "232"}
+statements:
+  name: Humayun's Tomb
+  alias: ["Humayun's Tomb, Delhi", Maqbara-i Humayun, हुमायूँ का मकबरा]
+  shape: area
+  location: {lat: 28.59326, lon: 77.2506}
+  placed_in: India > Delhi
+  commemorates: [Q486188]
+  stood: {from: "1572", source: "https://en.wikipedia.org/wiki/Humayun's_tomb"}
+  construction:
+    - {from: "1565", until: "1572", source: "https://en.wikipedia.org/wiki/Humayun's_tomb", note: "the article's history; its head has 1558 for the order, the German one about 1562 to 1571, the Hindi one 1562 to 1571"}
+    - {from: "1560~", until: "1561~", source: "https://en.wikipedia.org/wiki/Humayun's_tomb", note: "the Arab Serai by the garden, by Bega Begum"}
+    - {from: "1590~", until: "1591~", source: "https://en.wikipedia.org/wiki/Humayun's_tomb", note: "the Barber's Tomb in the garden, by an inscription"}
+  maker:
+    - {value: Mirak Mirza Ghiyas, role: architect, source: "https://en.wikipedia.org/wiki/Humayun's_tomb", note: "by the chronicler Bada'uni, who lived at the time; he died before it was finished"}
+    - {value: Sayyid Muhammad, role: architect, source: "https://en.wikipedia.org/wiki/Humayun's_tomb", note: "his son, who completed it"}
+  use: {value: refugee camp, from: "1947-08", until: "1952~", source: "https://en.wikipedia.org/wiki/Humayun's_tomb", note: "of the Partition, for about five years"}
+  access: {value: open, source: "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/", note: "until 21 March 2027 only on the pass of the India Biennale: one day ₹100, three days ₹200, a week ₹400; 7:00 to 21:00 by the Biennale's page (https://indiabiennale.culture.gov.in/venues)"}
+  visible: something
+  website: "https://delhitourism.gov.in/tourist_place/humayun_tomb.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Humayun's_tomb"
+  picture: "Humayun Tomb UNESCO world heritage site.jpg"
+  outline: {osm: relation/2914318}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1993", source: "https://en.wikipedia.org/wiki/Humayun's_tomb"}
+    criterion: [ii, iv]
+    area_ha: 27.04
+    buffer_ha: 53.21
+  tombs-and-mausoleums: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Humayun's_tomb"
+  - "https://hi.wikipedia.org/wiki/हुमायूँ_का_मकबरा"
+  - "https://de.wikipedia.org/wiki/Humayun-Mausoleum"
+  - "https://en.wikivoyage.org/wiki/Delhi/South_East"
+  - "https://delhitourism.gov.in/tourist_place/humayun_tomb.html"
+  - "https://www.nizamuddinrenewal.org/conservation/humayun-tomb/"
+  - "https://www.nizamuddinrenewal.org/conservation/humayun-tomb/conservation.php"
+  - "https://www.nizamuddinrenewal.org/data/extension-worldheritage.php"
+  - "https://www.nizamuddinrenewal.org/case-studies/humayun-tomb-finial"
+  - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
+  - "https://thepatriot.in/heritage/humayuns-tomb-night-tourism-sparks-debate-over-heritage-conservation-63850"
+  - "https://thepatriot.in/reports/humayuns-and-safdarjungs-tombs-a-distant-view-of-night-tourism-68307"
+  - "https://indiabiennale.culture.gov.in/venues"
+unmodelled:
+  - fact: "The underground chamber of Humayun's Tomb with the emperor's grave is mostly closed; visitors see the cenotaph in the hall above it"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+  - fact: "The last Mughal emperor, Bahadur Shah Zafar, took refuge at Humayun's Tomb in 1857 and was captured there by the British officer Hodson"
+    class: person-tie
+    missing: "a person's tie to a place that is neither making nor owning it"
+notes: |
+  The garden tomb of the second Mughal emperor, ordered and paid for by his first wife, Bega Begum. The English article calls it the first
+  garden-tomb of the subcontinent; the Taj Mahal followed its pattern. Red sandstone and white marble rise 47 metres above a garden cut into squares by paths and
+  water channels. Over 100 graves lie in the complex by the article, 160 by the restorers' site; many are not inscribed, so whose they are
+  stays uncertain. Dara Shikoh is held to be among them.
+  Visitors enter by the west gate; the south gate, the Mughals' own, is shut. On the way in stand the tomb of Isa Khan and the garden
+  of Bu Halima.
+  In 1947 the tomb and Purana Qila were camps for Muslims leaving for Pakistan, and the camps were raided many times. In 1857 British troops captured the last emperor here.
+  Lord Curzon had the garden restored in 1903 to 1909, the Aga Khan Trust for Culture in 1999 to 2003, and the buildings from 2007 to 2013. A sandstorm
+  threw the finial off the dome on 30 May 2014; the new one was unveiled on 19 April 2016, and the old one is in the museum
+  beside the tomb.
+  The World Heritage property was extended in 2016 by garden tombs near by, some of them in Sunder Nursery. One file holds the property and the tomb.
+  The ordinary ticket was ₹40 for Indians and ₹600 for foreigners (Wikivoyage, February 2025). It is open every day from sunrise to sunset by Wikivoyage.
+  In January 2025 the closing hour was moved to 21:00, but that spring barriers went up at about 19:00 and the lit tomb was seen only from afar. The Biennale's page gives 7:00 to 21:00 until 21 March 2027.

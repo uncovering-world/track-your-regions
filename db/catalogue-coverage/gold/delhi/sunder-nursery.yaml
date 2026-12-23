@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sunder-nursery
+ids: {wikidata: Q15628824}
+statements:
+  name: Sunder Nursery
+  alias: [Sundar Nursery, Azim Bagh, Bagh-e-Azeem, सुंदर नर्सरी]
+  shape: area
+  location: {lat: 28.596874, lon: 77.245339}
+  placed_in: India > Delhi
+  stood: {from: "2018-02-21", source: "https://en.wikipedia.org/wiki/Sunder_Nursery", note: "the day the park opened to the public; the tree nursery on its ground is of the early 20th century (https://www.nizamuddinrenewal.org/environment/)"}
+  construction: {from: "2007", until: "2018", source: "https://en.wikipedia.org/wiki/Sunder_Nursery", note: "from tree nursery and waste ground to park"}
+  maker: {value: Mohammad Shaheer, role: designer, source: "https://en.wikipedia.org/wiki/Sunder_Nursery", note: "the infobox; Delhi Tourism names his office, Shaheer Associates"}
+  use: {value: tree nursery, from: "19XX", source: "https://www.nizamuddinrenewal.org/environment/"}
+  access: {value: open, source: "https://www.sundernursery.org/timing.php", note: "every day 7:00 to 22:00, last entry 21:00 or 21:30: its pages differ; ₹50 for Indians, ₹200 for foreigners. The India Biennale pass does not cover it (https://twogoplaces.com/delhi-monument-tickets-biennale-pass/)"}
+  visible: something
+  website: "https://www.sundernursery.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sunder_Nursery"
+  picture: "Sunder Nursery (Garden).jpg"
+  outline: {osm: way/1127484002}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Sunder_Nursery"
+  - "https://hi.wikipedia.org/wiki/सुंदर_नर्सरी"
+  - "https://delhitourism.gov.in/dt/explore_the_city/sunder_nursary.html"
+  - "https://www.sundernursery.org/timing.php"
+  - "https://www.sundernursery.org/visit-the-park.php"
+  - "https://www.sundernursery.org/direction.php"
+  - "https://www.sundernursery.org/book-tickets.php"
+  - "https://www.nizamuddinrenewal.org/environment/"
+  - "https://www.nizamuddinrenewal.org/data/extension-worldheritage.php"
+  - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
+  - "https://www.architecturalrecord.com/articles/18054-humayuns-tomb-museum-introduces-visitors-to-one-of-indias-most-cherished-mughal-landmarks"
+  - "https://indiabiennale.culture.gov.in/venues"
+unmodelled: []
+notes: |
+  A heritage park of 90 acres beside Humayun's Tomb, with fifteen old monuments among lawns, water channels, rose beds and a lake. Six of its garden tombs, among them Sunder Burj,
+  Sunderwala Mahal and Lakkarwala Burj, have belonged to the World Heritage property of Humayun's Tomb since 2016; the park itself is not in it.
+  The Mughals called the ground Azim Bagh. In the early 20th century trees for the new capital were raised in it, and plants are still sold there. The Aga Khan Trust for Culture made it
+  a park with the Public Works Department and the Archaeological Survey; about 1,000 lorries of rubble were taken away first. The article counts over
+  300 kinds of trees and 80 of birds, and calls it Delhi's first arboretum.
+  Its gate is on Mathura Road, by the site 100 metres from Humayun's Tomb. Since the museum opened between the two, a ramp leads down into it from the park.
+  Wild plots stand for the four natural grounds of Delhi: ridge, plain, river bank and marsh. Children from 5 to 12 pay ₹25 by its own page.
+  A market is held in it on Sundays from 8:00 to 13:00 in summer, on Saturdays and Sundays from 9:00 to 14:00 in winter. The Biennale's
+  page lists it among the places to come.
