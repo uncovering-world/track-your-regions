@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: medlands-beach
+ids: {wikidata: Q32276458}
+statements:
+  name: Medlands Beach
+  alias: [Oruawharo Bay]
+  shape: area
+  location: {lat: -36.2658, lon: 175.4937}
+  placed_in: New Zealand > Auckland
+  within: {value: great-barrier-island-aotea, source: "https://en.wikipedia.org/wiki/Medlands_Beach", note: "on the east coast"}
+  length_km: {value: 2.1, source: "https://en.wikipedia.org/wiki/Medlands_Beach"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/medlands-south-gbi", note: "parking by the campsite at the southern end, with toilets and an outdoor shower, and off Sandhills Road at the northern end, by https://safeswim.org.nz/locations/medlands-beach-north. No lifeguards; strong currents and rips are common (pages of December 2026). The campsite is to be booked with the Department of Conservation, 18 dollars a night for an adult, no dogs"}
+  visible: something
+  website: "https://safeswim.org.nz/locations/medlands-south-gbi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Medlands_Beach"
+  picture: "Medlands Beach, Great Barrier Island.jpg"
+  outline: {osm: way/147374517}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q32276458"
+  - "https://en.wikipedia.org/wiki/Medlands_Beach"
+  - "https://en.wikivoyage.org/wiki/Great_Barrier_Island"
+  - "https://safeswim.org.nz/locations/medlands-south-gbi"
+  - "https://safeswim.org.nz/locations/medlands-beach-north"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/medlands-beach-campsite/"
+  - "https://goodheavens.co.nz/different-stargazing-experiences-activities-attractions-aotea-great-barrier-island/"
+unmodelled:
+  - fact: "The photographer Henry Winkelmann bought 200 acres at Medlands Beach in November 1888 and named the land Ti Tree Flat"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The best-known beach of Great Barrier Island and the easiest to reach: a sweep of white sand with holiday huts behind the dunes and a small settlement, but no shop.
+  In the middle stands Memory Rock, which one can climb for the view over the bay. Shark Alley, at the south-eastern end, is the sheltered place to swim and to launch a boat, and the estuary by the campsite is safe for swimming by the Department of Conservation. Surfers take the northern end by the article; Safeswim, the water safety service, calls that end the calmer one for swimmers.
+  St John's Community Church is the only traditional church building on the island. On clear nights the guided star evenings are held in the dunes.

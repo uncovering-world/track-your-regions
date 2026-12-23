@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rotoroa-island
+ids: {wikidata: Q1392928}
+statements:
+  name: Rotoroa Island
+  alias: [Rotoroa, {value: Ruthe's Island, until: "", source: "https://en.wikipedia.org/wiki/Rotoroa_Island", note: "after the family that sold it to the Salvation Army"}]
+  shape: area
+  location: {lat: -36.815, lon: 175.19722}
+  placed_in: New Zealand > Auckland
+  within: {value: hauraki-gulf, source: "https://en.wikipedia.org/wiki/Rotoroa_Island", note: "east of Waiheke"}
+  construction:
+    - {from: "186X", until: "186X", source: "https://www.exploregroup.co.nz/auckland/rotoroa-island-things-to-do/", note: "the schoolhouse"}
+    - {until: "2011", source: "https://en.wikipedia.org/wiki/Rotoroa_Island", note: "the museum, in the style of a wool shed"}
+    - {from: "2010", until: "2011", source: "https://en.wikipedia.org/wiki/Rotoroa_Island", note: "the sculpture Kaitiaki at the southern point"}
+  maker:
+    - {value: Rick Pearson, role: architect, source: "https://en.wikipedia.org/wiki/Rotoroa_Island", note: "of the museum, with Pearson & Associates Architects"}
+    - {value: Chris Booth, role: artist, source: "https://en.wikipedia.org/wiki/Rotoroa_Island", note: "of the sculpture Kaitiaki, 2010-2011, at the southern point"}
+  use:
+    - {value: the Salvation Army's home for the treatment of alcohol and drug addiction, from: "1911", until: "2005", source: "https://de.wikipedia.org/wiki/Rotoroa_Island", note: "the Salvation Army bought the island in 1908, by the English article"}
+    - {value: "wildlife sanctuary open to visitors, with a museum", from: "2011-02", source: "https://en.wikipedia.org/wiki/Rotoroa_Island"}
+  access: {value: open, source: "https://www.exploregroup.co.nz/auckland/rotoroa-island/", note: "by the Explore ferry from Viaduct Harbour, 75 minutes, 110 dollars there and back for an adult, 55 for a child and 275 for a family, all the year; the city's tourism site has it sail from Wednesday to Sunday. Pets, bicycles and scooters stay behind, food comes in closed boxes, and a ranger checks bags on landing. No café (pages of December 2026)"}
+  visible: something
+  website: "https://www.exploregroup.co.nz/auckland/rotoroa-island/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rotoroa_Island"
+  picture: "Rotoroa Island Wharf And Shelter Building.jpg"
+  outline: {osm: relation/8536889}
+kinds:
+  natural-landmarks: {}
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1392928"
+  - "https://en.wikipedia.org/wiki/Rotoroa_Island"
+  - "https://de.wikipedia.org/wiki/Rotoroa_Island"
+  - "https://www.exploregroup.co.nz/auckland/rotoroa-island/"
+  - "https://www.exploregroup.co.nz/auckland/rotoroa-island-things-to-do/"
+  - "https://www.aucklandnz.com/explore/rotoroa-island"
+unmodelled: []
+notes: |
+  For most of the twentieth century this island off the end of Waiheke was where the Salvation Army dried out drinkers, New Zealand's first and longest-running treatment centre. Men were kept here, and women on Pakatoa next door.
+  After it closed in 2005, Neal and Annette Plowman took a lease of 99 years, had the pines felled and some 400,000 native plants set, and opened the island to the public in February 2011. It has been free of predators since 2015 by the ferry company.
+  Takahē, weka, saddleback and brown teal walk about in the open, and kiwi chicks from the Coromandel grow up here. The day is spent on short tracks, in four bays for swimming and in the museum, with the old jail, schoolhouse and butchery beside it.
+  A ranger leads a walk of 90 minutes at 11:00, 22 dollars for an adult, on Wednesdays, weekends and public holidays by the ferry company's page. One can stay the night in houses of the island's trust.
+  The size differs by source: 82 hectares in the English article, 89.7 in the German one, 80 on the city's tourism site.

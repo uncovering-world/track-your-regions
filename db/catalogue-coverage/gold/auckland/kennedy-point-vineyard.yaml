@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kennedy-point-vineyard
+statements:
+  name: Kennedy Point Vineyard
+  alias: [Kennedy Point]
+  shape: area
+  location: {value: {lat: -36.80746, lon: 175.02387}, source: "https://en.wikivoyage.org/wiki/Waiheke_Island"}
+  address: "44 Donald Bruce Road, Surfdale"
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://www.waihekewine.co.nz/pages/kennedy-point"}
+  founded: {from: "1996", source: "https://kennedypointvineyard.com/organic-wine/", note: "its first harvest was in 1999"}
+  stood: {from: "1996", source: "https://kennedypointvineyard.com/organic-wine/", note: "the vineyard; no page read dates its houses"}
+  use: {value: vineyard and winery, from: "1996", source: "https://kennedypointvineyard.com/organic-wine/"}
+  access: {value: open, source: "https://kennedypointvineyard.com/visit-kennedy-point-vineyard/", note: "the tasting room Friday and Saturday 11:00-16:00, or by appointment; closed on all public holidays; three wines for 20 New Zealand dollars, better booked. In 2026 it was closed over the winter until 1 October (page of June 2026)"}
+  visible: something
+  website: "https://kennedypointvineyard.com/"
+  picture: {rule: "the vines or the tasting room above Kennedy Bay", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://kennedypointvineyard.com/"
+  - "https://kennedypointvineyard.com/organic-wine/"
+  - "https://kennedypointvineyard.com/visit-kennedy-point-vineyard/"
+  - "https://kennedypointvineyard.com/stay-at-kennedy-point-vineyard/"
+  - "https://www.waihekewine.co.nz/pages/kennedy-point"
+  - "https://www.aucklandnz.com/explore/kennedy-point-vineyard-and-guest-house"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+unmodelled: []
+notes: |
+  A small organic vineyard among old pohutukawa trees above Kennedy Bay, on the road from the car ferry. It calls itself the only one on the island with an organic certificate, held since August 2010 and from BioGro since November 2015.
+  Syrah is its main wine; there are Bordeaux blends, Chardonnay and rosé too, and its own olive oil, which comes with the tasting. A platter can be had on the deck over the bay.
+  Two houses on the land are let to guests, the Hilltop House and the old cottage of the winemaker.

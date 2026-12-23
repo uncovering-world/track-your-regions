@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kawau-island
+ids: {wikidata: Q472640}
+statements:
+  name: Kawau Island
+  alias: [Kawau, Te Kawau Tumaro o Toi]
+  shape: area
+  location: {value: {lat: -36.4087, lon: 174.84923}, source: "https://www.openstreetmap.org/relation/2568781", note: "well inside the island; the item's point is in the water of its harbour"}
+  placed_in: New Zealand > Auckland
+  within: {value: hauraki-gulf, source: "https://en.wikipedia.org/wiki/Kawau_Island"}
+  construction:
+    - {from: "1849", until: "1849", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/kawau-island-historic-reserve/historic-kawau-island/", note: "the smelting works, now walls without a roof on Bon Accord Harbour"}
+    - {from: "1854", until: "1854", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/kawau-island-historic-reserve/historic-kawau-island/", note: "the engine house of the copper mine, a ruin by the water at Mine Point"}
+  use:
+    - {value: "Māori settlement with a fort (pā)", until: "", source: "https://en.wikipedia.org/wiki/Kawau_Island", note: "the fort was Momona, on the ridge near today's Mansion House"}
+    - {value: copper mine, from: "1844", until: "1852-06", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/kawau-island-historic-reserve/historic-kawau-island/", note: "until water filled it, with tries to start again in 1854-55 and 1900-02; closed in 1855 by the article on the house"}
+    - {value: private estate of Sir George Grey, from: "1862", until: "1888", source: "https://en.wikipedia.org/wiki/Mansion_House,_Kawau_Island"}
+    - {value: public historic reserve on a tenth of the island, from: "1967", source: "https://en.wikipedia.org/wiki/Mansion_House,_Kawau_Island", note: "the year the government bought the house and the land around it"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/kawau-island", note: "by ferry or water taxi from Sandspit Wharf near Warkworth, several times a day; the Royal Mail Run of Kawau Cruises leaves at 10:30 every day and comes back from Mansion House Bay at 14:00, at weekends, on holidays and in summer also at 16:30, by https://www.aucklandnz.com/explore/kawau-cruises. Cars stay at Sandspit. Nine tenths of the land is private; no dogs in the reserve (pages of December 2026)"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/kawau-island-historic-reserve/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kawau_Island"
+  picture: "Copper mine ruins from Dispute Cove (Kawau Island).jpg"
+  outline: {osm: relation/2568781}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.openstreetmap.org/relation/2568781"
+  - "https://www.wikidata.org/wiki/Q472640"
+  - "https://en.wikipedia.org/wiki/Kawau_Island"
+  - "https://de.wikipedia.org/wiki/Kawau_Island"
+  - "https://en.wikipedia.org/wiki/Mansion_House,_Kawau_Island"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/kawau-island-historic-reserve/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/kawau-island-historic-reserve/historic-kawau-island/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/kawau-island-historic-reserve/tracks/kawau-island-walks/"
+  - "https://www.aucklandnz.com/explore/kawau-island"
+  - "https://www.aucklandnz.com/explore/kawau-cruises"
+unmodelled:
+  - fact: "The Redwood Track on Kawau is closed for good because of falling trees and branches, and the way down to the beach at Ladies Bay is closed too, while the other tracks are open in December 2026"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  An island of bays and pine woods, 8 km by 5, reached by boat from Sandspit, an hour and a half's drive north of the city. Bon Accord Harbour, a drowned valley, nearly cuts it in two and has sheltered yachts for more than a century.
+  Copper was found by chance while miners dug for manganese; up to 300 people lived here for it, Cornish miners and Welsh smelters among them. The chimney of their engine house still stands over the water.
+  Governor Sir George Grey bought the island in 1862 and filled it with plants and animals from all over the world, wallabies, peacocks, kookaburras, zebras and monkeys. Three kinds of wallaby are left by the English article, four by the German one, and still eat the young forest, though control work has cut their number. He also let possums loose, in 1868-69, not the first in New Zealand; it was on Kawau that the harm they do to the forests was first noticed, in 1955.
+  His Mansion House has a file of its own. Marked walks lead from it to the mine and to the lookouts. Most of the houses can be reached only by water; 96 people lived on the island at the census of 2023.
+  The Māori name means shag, a cormorant. The sources differ on the distance from Auckland, 40 to 60 km.

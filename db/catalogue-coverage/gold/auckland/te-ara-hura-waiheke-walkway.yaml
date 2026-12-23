@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: te-ara-hura-waiheke-walkway
+statements:
+  name: Te Ara Hura (Waiheke walkway)
+  alias: [Te Ara Hura, Te Ara Hura Walk Waiheke Network]
+  shape: line
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://tourismwaiheke.co.nz/explore/walking/te-ara-hura-walkway-maps", note: "all round the island"}
+  length_km: {value: 100, source: "https://www.tourismwaiheke.co.nz/index.php/download_file/view/507/631/"}
+  access: {value: open, source: "https://tourismwaiheke.co.nz/explore/walking/te-ara-hura-walkway-maps", note: "on foot, from any point and in either direction, along red-plated marker posts; the maps can be downloaded there. Many stretches are steep or run along a cliff, and there is no drinking water on the way. Dogs are not allowed on parts of it (page checked in spring 2026)"}
+  visible: something
+  website: "https://tourismwaiheke.co.nz/explore/walking/te-ara-hura-walkway-maps"
+  picture: "Matiatia track 1.jpg"
+  line: {osm: relation/6170321}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://tourismwaiheke.co.nz/explore/walking/te-ara-hura-walkway-maps"
+  - "https://www.tourismwaiheke.co.nz/index.php/download_file/view/507/631/"
+  - "https://www.tourismwaiheke.co.nz/index.php/download_file/view/1292/631/"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+unmodelled:
+  - fact: "In spring 2026 parts of the network are closed or led round another way: Church Bay after storm damage, Onetangi Reserve against kauri dieback, and a stretch at Te Matuku Bay near Orapiu"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  Waiheke on foot: paths, quiet roads and beaches joined into one round of some 100 km. It can fill several days, with nights and meals on the way, or be taken in stages.
+  It has four parts. Headlands, by the ferry, brings the highlights together. Beaches 'n' Baches goes by the villages, Forest Heart through old native trees and wetland, and the Far End through the lonely east.
+  The leaflet gives the name as path of stories, and names Ngāti Hura, a hapū of Ngāti Paoa, as the people of the island. It says that the tracks were joined into a continuous way for the first time; no page read says in which year.
+  Every second summer the outdoor show Sculpture on the Gulf stands along the coast path at Matiatia.

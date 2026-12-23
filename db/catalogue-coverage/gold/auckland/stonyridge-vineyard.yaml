@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stonyridge-vineyard
+statements:
+  name: Stonyridge Vineyard
+  alias: [Stonyridge]
+  shape: area
+  location: {value: {lat: -36.79685, lon: 175.06625}, source: "https://www.openstreetmap.org/way/1160784019", note: "the winery and restaurant"}
+  address: "80 Onetangi Road"
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://www.waihekewine.co.nz/pages/stonyridge"}
+  founded: {from: "1982", source: "https://stonyridge.com/pages/history-of-stonyridge", note: "when Stephen White, with family and friends, planted the first vines and olive trees; the first vintage was in 1985"}
+  stood: {from: "1982", source: "https://stonyridge.com/pages/history-of-stonyridge", note: "the vineyard; no page read dates its buildings"}
+  use: {value: "vineyard, winery and olive grove", from: "1982", source: "https://stonyridge.com/pages/history-of-stonyridge"}
+  access: {value: open, source: "https://stonyridge.com/pages/visit-us", note: "every day from 11:00, Sunday to Friday to 16:00 and Saturday to 17:00, for lunch and wine. A guided tasting costs 35 New Zealand dollars, one of four old years of Larose 80, by https://stonyridge.com/pages/wine-tasting. Buses 50A and 50B from Matiatia (pages read in December 2026)"}
+  visible: something
+  website: "https://stonyridge.com/"
+  picture: {rule: "the vines and olive trees of Stonyridge with its veranda", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.openstreetmap.org/way/1160784019"
+  - "https://stonyridge.com/pages/history-of-stonyridge"
+  - "https://stonyridge.com/pages/visit-us"
+  - "https://stonyridge.com/pages/contact"
+  - "https://stonyridge.com/pages/wine-tasting"
+  - "https://stonyridge.com/pages/larose"
+  - "https://www.waihekewine.co.nz/pages/stonyridge"
+  - "https://www.waihekewine.co.nz/pages/history"
+  - "https://en.wikipedia.org/wiki/Waiheke_Island_wine_region"
+unmodelled: []
+notes: |
+  The vineyard whose wine carried the name of Waiheke abroad. The Larose of 1987, a red blend of Bordeaux grapes, was hailed as the greatest red New Zealand had made, by the house's own account, and the wine has been set beside the great names of Bordeaux since.
+  Stephen White, a sailor who had worked in wineries in France, Italy and California, looked for the right north-facing slope and found it here. The house says that its olive trees were the first commercial grove in the country.
+  One eats and drinks on a veranda above the vines. Several of the island's wine tours stop here.

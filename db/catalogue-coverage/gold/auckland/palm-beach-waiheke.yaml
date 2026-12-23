@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palm-beach-waiheke
+ids: {wikidata: Q97482290}
+statements:
+  name: Palm Beach (Waiheke)
+  alias: [Palm Beach, Mawhitipana]
+  shape: area
+  location: {value: {lat: -36.7799, lon: 175.0437}, source: "https://en.wikivoyage.org/wiki/Waiheke_Island"}
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://en.wikipedia.org/wiki/Palm_Beach,_New_Zealand", note: "on the north coast, between Oneroa and Onetangi"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Waiheke_Island", note: "by bus or car. Toilets, a shower, barbecues and a playground stand along the beach; the water is calm and safe for swimming, by the articles and the tourist office. No page read names lifeguards"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/waiheke-island"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Palm_Beach,_New_Zealand"
+  picture: "Palm beach on Waiheke Island.jpg"
+  outline: {osm: way/167759214}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q97482290"
+  - "https://en.wikipedia.org/wiki/Palm_Beach,_New_Zealand"
+  - "https://en.wikipedia.org/wiki/Waiheke_Island"
+  - "https://de.wikipedia.org/wiki/Waiheke_Island"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+  - "https://www.aucklandnz.com/explore/waiheke-island"
+unmodelled: []
+notes: |
+  A beach of white sand by a small settlement, with calm water and a large playground. The old phoenix palms at the eastern end gave it its name; the bay is Mawhitipana Bay.
+  A shop by the beach sells ice cream. At the western end lies Little Palm Beach, a small beach where by custom people bathe without clothes; a cliff at the eastern end cuts off another, private one, in Boatshed Bay.
+  The land was cut up for holiday houses in the 1920s.

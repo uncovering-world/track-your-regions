@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tiritiri-matangi-lighthouse
+ids: {wikidata: Q2436198}
+statements:
+  name: Tiritiri Matangi Lighthouse
+  alias: [Tiritiri Lighthouse]
+  shape: point
+  location: {lat: -36.60567, lon: 174.89744}
+  placed_in: New Zealand > Auckland
+  within: {value: tiritiri-matangi-island, source: "https://en.wikipedia.org/wiki/Tiritiri_Matangi_Lighthouse", note: "at the southern end"}
+  construction: {from: "1864", until: "1864-12", source: "https://www.maritimenz.govt.nz/about-us/who-we-are/our-history-and-heritage/lighthouses-of-new-zealand/tiritiri-matangi/", note: "of cast iron, made in Britain in parts and bolted together here"}
+  maker: {value: McLean and Stilman, role: designer, source: "https://www.maritimenz.govt.nz/about-us/who-we-are/our-history-and-heritage/lighthouses-of-new-zealand/tiritiri-matangi/", note: "civil engineers in London, in 1861"}
+  stood: {from: "1864", source: "https://www.maritimenz.govt.nz/about-us/who-we-are/our-history-and-heritage/lighthouses-of-new-zealand/tiritiri-matangi/"}
+  use:
+    - {value: lighthouse, from: "1865-01-01", source: "https://en.wikipedia.org/wiki/Tiritiri_Matangi_Lighthouse", note: "with keepers until 1984, except for the years after a first automatic lamp of 1925"}
+  access: {value: restricted, source: "https://www.maritimenz.govt.nz/about-us/who-we-are/our-history-and-heritage/lighthouses-of-new-zealand/tiritiri-matangi/", note: "one walks up to it and round it, but the tower is not open to visitors; the way is the ferry to the island"}
+  visible: something
+  website: "https://www.maritimenz.govt.nz/about-us/who-we-are/our-history-and-heritage/lighthouses-of-new-zealand/tiritiri-matangi/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tiritiri_Matangi_Lighthouse"
+  picture: "Tiritri Matangi lighthouse and macrocarpa tree.jpg"
+kinds:
+  lighthouses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2436198"
+  - "https://en.wikipedia.org/wiki/Tiritiri_Matangi_Lighthouse"
+  - "https://de.wikipedia.org/wiki/Tiritiri_Matangi_Lighthouse"
+  - "https://en.wikipedia.org/wiki/Tiritiri_Matangi_Island"
+  - "https://www.maritimenz.govt.nz/about-us/who-we-are/our-history-and-heritage/lighthouses-of-new-zealand/tiritiri-matangi/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/history/"
+unmodelled:
+  - fact: "Ray Walter, the last keeper of the Tiritiri Matangi light, stayed on the island as a ranger with his wife Barbara until they retired in 2006"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The oldest lighthouse still at work in New Zealand, and the first the government built: a white iron tower of 21 metres, its light 91 metres above the sea, on the way into Auckland. The article's infobox gives the tower 20 metres.
+  It was painted bright red at first. It burned rapeseed oil, then paraffin from 1880, then acetylene. A xenon lamp of 11 million candlepower made it one of the strongest lights in the world, from 1956 by the island's article and from 1965 by the Department of Conservation.
+  Today a white flash every 15 seconds carries 18 nautical miles, from a flashing LED beacon put in to replace the turning lamp.
+  The sources disagree on the first automatic lamp (1925 or 1926) on the keepers' return (1947 or 1949), and on the end of the keepers' time: 1984 by the article and Maritime New Zealand, 1990 by the Department of Conservation.
+  Around it stand the keepers' houses, a signal station and foghorns; the department calls it the only lighthouse settlement in the country that the public can reach easily. It is on the heritage list in Category 1, number 5403.

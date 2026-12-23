@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ziplining-on-waiheke
+statements:
+  name: Ziplining on Waiheke
+  shape: none
+  is_class: true
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: waiheke-island, source: "https://www.ecozipadventures.co.nz/ecozip-waiheke/", note: "with EcoZip on Trig Hill, in the middle of the island"}
+    - {value: man-o-war-vineyards, source: "https://www.manowar.co.nz/pages/the-story", note: "the Forest Flight, three double lines of over 900 metres in all through a kauri forest, launched in 2024"}
+  season_rule: {value: "All year, also in the rain; not when the wind stays above 35 knots", source: "https://www.ecozipadventures.co.nz/information/faq/waiheke-faqs/"}
+  access: {value: open, source: "https://www.ecozipadventures.co.nz/ecozip-waiheke/", note: "with EcoZip, 149 New Zealand dollars for an adult, 89 for a child of 15 or younger, 387 for a family, with the ride from and to the ferry at Matiatia; about three hours, better booked. One must weigh between 30 and 125 kg, by https://www.ecozipadventures.co.nz/information/faq/waiheke-faqs/ (pages of September and December 2026)"}
+  website: "https://www.ecozipadventures.co.nz/ecozip-waiheke/"
+  picture: {rule: "a person on a zipline above the forest or the vines of Waiheke", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.ecozipadventures.co.nz/ecozip-waiheke/"
+  - "https://www.ecozipadventures.co.nz/information/faq/waiheke-faqs/"
+  - "https://www.ecozipadventures.co.nz/contact/"
+  - "https://www.manowar.co.nz/pages/the-story"
+  - "https://www.manowar.co.nz/pages/eat-drink"
+  - "https://www.aucklandnz.com/explore/waiheke-island"
+unmodelled:
+  - fact: "EcoZip runs its three ziplines at 150 Trig Hill Road on Waiheke"
+    class: one-of-many-places
+    missing: "a place where an activity is offered that has no file of its own"
+notes: |
+  Hanging in a harness, one glides over a vineyard and the tops of an old forest with the towers of Auckland on the horizon. Two companies offer it.
+  EcoZip on Trig Hill has three pairs of lines, each about 200 metres long, so two people fly side by side; the last and steepest goes at more than 50 km an hour. A guided walk back up through the forest is part of it.
+  The Forest Flight at Man O' War goes through a kauri forest in the far east, with 660 metres of boardwalk between the lines, and ends at the beach with a tasting and lunch. Its pages give no price.

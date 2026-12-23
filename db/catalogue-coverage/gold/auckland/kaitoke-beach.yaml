@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kaitoke-beach
+ids: {wikidata: Q32232417}
+statements:
+  name: Kaitoke Beach
+  shape: area
+  location: {lat: -36.244737, lon: 175.479033}
+  placed_in: New Zealand > Auckland
+  within: {value: great-barrier-island-aotea, source: "https://en.wikipedia.org/wiki/Kaitoke_Beach", note: "on the east coast, by Claris and the airfield"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Kaitoke_Beach", note: "from Oceanview Road in the middle of the beach or Sugarloaf Road at its southern end; rips are a danger, and the article speaks of stingrays and hammerhead sharks. No page read names lifeguards"}
+  visible: something
+  website: "https://www.greatbarrier.co.nz/our-great-beaches/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kaitoke_Beach"
+  picture: "Approaching Great Barrier Aerodrome.jpg"
+  outline: {osm: way/144175549}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q32232417"
+  - "https://en.wikipedia.org/wiki/Kaitoke_Beach"
+  - "https://en.wikivoyage.org/wiki/Great_Barrier_Island"
+  - "https://www.greatbarrier.co.nz/our-great-beaches/"
+unmodelled: []
+notes: |
+  A long beach of golden sand and dunes on the ocean side of Great Barrier Island, seen by everyone who flies in to Claris. The surf is steady all the year and the place is rarely crowded.
+  Kaitoke Creek runs out at the northern end, from the swamp behind; at the southern end, under the Sugar Loaf, pools fill among the rocks. Beyond that hill lies Medlands Beach.
+  Brown teal and dotterels nest here. In January 2013 a fire burnt more than 100 hectares of the land near Claris and the beach.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wine-tasting-on-waiheke
+statements:
+  name: Wine tasting on Waiheke
+  shape: none
+  is_class: true
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: cable-bay-vineyards, source: "https://cablebay.nz/faq/"}
+    - {value: mudbrick-vineyard, source: "https://mudbrick.co.nz/tours-tasting/"}
+    - {value: stonyridge-vineyard, source: "https://stonyridge.com/pages/wine-tasting"}
+    - {value: tantalus-estate, source: "https://tantalus.co.nz/cellar-door/"}
+    - {value: batch-winery, source: "https://www.batchwinery.com/about/"}
+    - {value: man-o-war-vineyards, source: "https://www.manowar.co.nz/pages/eat-drink"}
+    - {value: kennedy-point-vineyard, source: "https://kennedypointvineyard.com/visit-kennedy-point-vineyard/"}
+    - {value: passage-rock-wines, source: "https://www.waihekewine.co.nz/pages/passage-rock"}
+  season_rule: {value: "All year; some cellar doors open in the summer months only or by appointment", source: "https://www.waihekewine.co.nz/pages/tasting"}
+  access: {value: open, source: "https://www.waihekewine.co.nz/pages/tasting", note: "at the cellar doors, mostly between 11:00 and 17:00. In 2026 a tasting costs 18 to 31 New Zealand dollars at Mudbrick, by https://mudbrick.co.nz/tours-tasting/, and 35 at Stonyridge, by https://stonyridge.com/pages/wine-tasting. One must be 18, and may be asked to prove it, by https://mudbrick.co.nz/faq/"}
+  website: "https://www.waihekewine.co.nz/pages/tasting"
+  picture: "Waiheke Island Vineyard.jpg"
+kinds:
+  food-experiences: {}
+sources:
+  - "https://www.waihekewine.co.nz/pages/tasting"
+  - "https://www.aucklandnz.com/explore/waiheke-wine-tours"
+  - "https://www.aucklandnz.com/explore/taste-of-waiheke"
+  - "https://www.waihekewinetours.co.nz/"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+  - "https://cablebay.nz/faq/"
+  - "https://mudbrick.co.nz/tours-tasting/"
+  - "https://mudbrick.co.nz/faq/"
+  - "https://stonyridge.com/pages/wine-tasting"
+  - "https://tantalus.co.nz/cellar-door/"
+  - "https://www.batchwinery.com/about/"
+  - "https://www.manowar.co.nz/pages/eat-drink"
+  - "https://kennedypointvineyard.com/visit-kennedy-point-vineyard/"
+  - "https://www.waihekewine.co.nz/pages/passage-rock"
+unmodelled:
+  - fact: "The tourist office counts over 30 vineyards on Waiheke, and most of those of the growers' association have a cellar door for tasting"
+    class: one-of-many-places
+    missing: "a place where an activity is offered that has no file of its own"
+notes: |
+  The classic day out from Auckland: the ferry in the morning, three vineyards with a few glasses at each, and a long lunch with a view at one of them.
+  A tour takes the driving off one's hands. A guide meets the 10:00 boat at Matiatia, and one such day goes to Cable Bay, Batch for lunch, Stonyridge and Mudbrick. The ferry company Fullers runs one too, called Taste of Waiheke, from Wednesday to Sunday in summer for 290 New Zealand dollars, not suitable for children, by Wikivoyage.
+  Without a guide Cable Bay can be reached on foot from the ferry, and Stonyridge by bus. A tasting takes from 20 to 60 minutes, and food is served at most of the houses, so it is worth booking the table first.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sea-kayaking-to-rangitoto
+statements:
+  name: Sea kayaking to Rangitoto
+  shape: none
+  is_class: true
+  placed_in: New Zealand > Auckland
+  held_at: {value: rangitoto-island, source: "https://www.aucklandseakayaks.co.nz/kayaking-to-rangitoto-guide/", note: "across the harbour from St Heliers Bay, about 5 km and an hour each way, and up to the summit on foot"}
+  season_rule: {value: "All year, by day and at sunset, when wind and sea allow", source: "https://www.aucklandseakayaks.co.nz/kayaking-to-rangitoto-guide/"}
+  access: {value: open, source: "https://www.aucklandseakayaks.co.nz/kayaking-to-rangitoto-guide/", note: "by booking with a guide, from 384 Tamaki Drive, St Heliers; no experience is needed, but one must be 14 or older and fit enough for the paddle and a walk of 7 km. From 220 New Zealand dollars a person with lunch or dinner (pages of September to November 2026)"}
+  website: "https://www.aucklandseakayaks.co.nz/kayaking-to-rangitoto-guide/"
+  picture: {rule: "people in sea kayaks with Rangitoto behind them", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.aucklandseakayaks.co.nz/kayaking-to-rangitoto-guide/"
+  - "https://www.aucklandseakayaks.co.nz/tours/rangitoto-day-sea-kayak-tour/"
+  - "https://www.aucklandseakayaks.co.nz/tours/sunsettourrangitoto/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/"
+unmodelled: []
+notes: |
+  Instead of the ferry one paddles to the volcano, walks to its top and paddles home. Auckland Sea Kayaks, whose pages were read, uses kayaks for two. The day tour stops for lunch on the island; the sunset tour cooks dinner on the shore and comes back in the dark towards the lights of the city, some evenings through glowing water.
+  Little penguins, shags and dolphins may show up, and now and then orca.
+  Experienced kayakers go by themselves: the Department of Conservation counts about two hours from Devonport or Takapuna Beach to Rangitoto Wharf. Shoes and bags must be clean of soil, seeds and pests.

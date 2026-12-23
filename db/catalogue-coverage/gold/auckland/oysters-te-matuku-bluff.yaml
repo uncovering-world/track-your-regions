@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oysters-te-matuku-bluff
+statements:
+  name: Te Matuku and Bluff oysters
+  alias: [Te Matuku oysters, Bluff oysters]
+  shape: none
+  placed_in: {value: New Zealand, source: "https://en.wikipedia.org/wiki/Dredge_oyster"}
+  held_at:
+    - {value: the-oyster-inn, source: "https://www.theoysterinn.co.nz/eat/", note: "which serves those of Te Matuku, as do the others here, by the list of the farm"}
+    - {value: batch-winery, source: "https://www.tematukuoysters.co.nz/restaurants"}
+    - {value: cable-bay-vineyards, source: "https://www.tematukuoysters.co.nz/restaurants"}
+    - {value: man-o-war-vineyards, source: "https://www.tematukuoysters.co.nz/restaurants"}
+    - {value: mudbrick-vineyard, source: "https://www.tematukuoysters.co.nz/restaurants", note: "in its garden bistro"}
+    - {value: passage-rock-wines, source: "https://www.tematukuoysters.co.nz/restaurants"}
+    - {value: stonyridge-vineyard, source: "https://www.tematukuoysters.co.nz/restaurants"}
+    - {value: tantalus-estate, source: "https://www.tematukuoysters.co.nz/restaurants"}
+  season_rule: {value: "Te Matuku oysters all year; Bluff oysters from 1 March to 31 August, or a shorter time in a poor year", source: "https://www.devdiscourse.com/article/law-order/3826613-bluff-oyster-season-opens-amid-cautious-outlook", note: "of Bluff oysters; of the others by https://www.tematukuoysters.co.nz/our-oysters"}
+  website: {value: "https://www.tematukuoysters.co.nz", source: "https://www.tematukuoysters.co.nz", note: "of the farm in Te Matuku Bay, so of one of the two"}
+  wikipedia_url: {value: "https://en.wikipedia.org/wiki/Dredge_oyster", source: "https://en.wikipedia.org/wiki/Dredge_oyster", note: "of the Bluff oyster alone"}
+  picture: "Bluff oysters on ice.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dredge_oyster"
+  - "https://www.tematukuoysters.co.nz"
+  - "https://www.tematukuoysters.co.nz/our-story"
+  - "https://www.tematukuoysters.co.nz/our-oysters"
+  - "https://www.tematukuoysters.co.nz/restaurants"
+  - "https://www.theoysterinn.co.nz/eat/"
+  - "https://www.devdiscourse.com/article/law-order/3826613-bluff-oyster-season-opens-amid-cautious-outlook"
+unmodelled:
+  - fact: "Both kinds of oyster are served in many restaurants that have no file here"
+    class: one-of-many-places
+    missing: "an open set of places where a thing is done, most of them without a file"
+notes: |
+  Two oysters to ask for, and they are not alike. The Te Matuku oyster is a Pacific oyster farmed in a bay of Waiheke, plump and creamy with a clean salt taste, and it is to be had all the year.
+  The Bluff oyster is a flat oyster of New Zealand and Chile, taken wild from the bottom of Foveaux Strait at the southern end of the South Island and named after the port of Bluff. It is a treat of the autumn and winter months, from March to August.
+  The wild beds have suffered badly from a parasite that killed an estimated billion oysters between 2000 and 2003, so the catch is kept small. They have been fished for more than 150 years. No page read says that one of the houses named here serves them.
+  The young oysters of Te Matuku come from the Nelson region, grow on in the Coromandel and spend their last 6 to 12 months in hanging baskets at Waiheke. Their growers advise ice and at most a splash of lemon juice or a shallot dressing.
+  The survey joins two foods in one line. No item is of the pair, and that of the Bluff oyster, Q7808747, is not written.

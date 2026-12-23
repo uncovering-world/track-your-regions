@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: waiheke-wine
+ids: {wikidata: Q117074428}
+statements:
+  name: Waiheke wine
+  alias: [Waiheke wines]
+  shape: none
+  placed_in: {value: New Zealand > Auckland, source: "https://en.wikipedia.org/wiki/Waiheke_Island_wine_region"}
+  held_at:
+    - {value: waiheke-island, source: "https://en.wikipedia.org/wiki/Waiheke_Island_wine_region", note: "the island where the grapes grow"}
+    - {value: stonyridge-vineyard, source: "https://en.wikipedia.org/wiki/Waiheke_Island_wine_region"}
+    - {value: man-o-war-vineyards, source: "https://en.wikipedia.org/wiki/Waiheke_Island_wine_region"}
+    - {value: cable-bay-vineyards, source: "https://en.wikipedia.org/wiki/Waiheke_Island_wine_region"}
+    - {value: mudbrick-vineyard, source: "https://en.wikipedia.org/wiki/Waiheke_Island_wine_region"}
+    - {value: passage-rock-wines, source: "https://www.waihekewine.co.nz/pages/passage-rock"}
+    - {value: kennedy-point-vineyard, source: "https://www.waihekewine.co.nz/pages/kennedy-point"}
+    - {value: tantalus-estate, source: "https://www.waihekewine.co.nz/pages/tantalus"}
+    - {value: batch-winery, source: "https://www.waihekewine.co.nz/pages/batch-winery"}
+  website: "https://www.waihekewine.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Waiheke_Island_wine_region"
+  picture: "Auckland vineyards on Waiheke.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q117074428"
+  - "https://en.wikipedia.org/wiki/Waiheke_Island_wine_region"
+  - "https://www.waihekewine.co.nz/pages/history"
+  - "https://www.waihekewine.co.nz/pages/passage-rock"
+  - "https://www.waihekewine.co.nz/pages/kennedy-point"
+  - "https://www.waihekewine.co.nz/pages/tantalus"
+  - "https://www.waihekewine.co.nz/pages/batch-winery"
+  - "https://www.aucklandnz.com/explore/taste-of-waiheke"
+  - "https://www.sealink.co.nz/explore/waiheke"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+unmodelled:
+  - fact: "The first vines of the classic European kind on Waiheke were planted by the Goldwater family in 1977"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+  - fact: "Waiheke Island is a protected geographical indication for wine, within the larger one of Auckland"
+    class: product-label
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  The island is warmer and drier than the city, and its small vineyards are known above all for full red wines: blends of Cabernet Sauvignon and Merlot in the manner of Bordeaux, and Syrah. Chardonnay and Pinot Gris are the usual whites.
+  In the 1950s the Gradiska family at Ostend made a fortified wine that Kim Goldwater called fairly ferocious. The Goldwaters came in 1977 and Stephen White of Stonyridge in 1982, and by 1997 the growers' association had 22 vineyards.
+  Little is made and land is dear, so it costs more than most: from about 30 New Zealand dollars a bottle for white and 40 for red in the shops of the island.
+  Larose from Stonyridge is the one with a name abroad.
+  The article and the item are of the wine region; the subject here is the wine.

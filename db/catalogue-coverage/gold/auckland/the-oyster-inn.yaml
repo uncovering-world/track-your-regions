@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-oyster-inn
+statements:
+  name: The Oyster Inn
+  alias: [The Oyster Inn Waiheke Island]
+  shape: point
+  location: {value: {lat: -36.78309, lon: 175.00973}, source: "https://en.wikivoyage.org/wiki/Waiheke_Island"}
+  address: "124 Ocean View Road, Oneroa"
+  placed_in: New Zealand > Auckland
+  within: {value: oneroa, source: "https://www.theoysterinn.co.nz/about/", note: "in the middle of the village"}
+  founded: {from: "2012", source: "https://www.theoysterinn.co.nz/about/", note: "by Jonathan Rutherfurd Best and Andrew Glenn"}
+  stood: true
+  use: {value: restaurant and hotel, from: "2012", source: "https://www.theoysterinn.co.nz/about/", note: "with three rooms"}
+  access: {value: open, source: "https://www.theoysterinn.co.nz/", note: "lunch on Monday, lunch and dinner Thursday to Sunday; its contact page and the tourist office have it open every day from 12:00. A table is better booked, and 15 % is added on public holidays (pages read in December 2026)"}
+  visible: something
+  website: "https://www.theoysterinn.co.nz/"
+  picture: {rule: "the veranda of The Oyster Inn above the street in Oneroa", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.theoysterinn.co.nz/"
+  - "https://www.theoysterinn.co.nz/about/"
+  - "https://www.theoysterinn.co.nz/eat/"
+  - "https://www.theoysterinn.co.nz/stay-rooms/"
+  - "https://www.theoysterinn.co.nz/contact/"
+  - "https://www.tematukuoysters.co.nz/restaurants"
+  - "https://www.aucklandnz.com/explore/the-oyster-inn"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+unmodelled: []
+notes: |
+  A bistro with a sunny veranda over the bay in the middle of Oneroa, and three rooms for the night. The oysters come every day from the farm in Te Matuku Bay on the same island and are opened to order; fish and chips are the other favourite.
+  It opened in 2012, so it is an institution of the island rather than an old house. No page read says when the building was put up.

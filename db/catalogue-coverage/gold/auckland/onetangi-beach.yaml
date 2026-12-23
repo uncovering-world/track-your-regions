@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: onetangi-beach
+ids: {wikidata: Q97482281}
+statements:
+  name: Onetangi Beach
+  alias: [Onetangi]
+  shape: area
+  location: {value: {lat: -36.7877, lon: 175.0811}, source: "https://en.wikivoyage.org/wiki/Waiheke_Island"}
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://en.wikipedia.org/wiki/Onetangi", note: "on the north coast"}
+  length_km: {value: 1.87, source: "https://en.wikipedia.org/wiki/Waiheke_Island", note: "2 km by https://safeswim.org.nz/locations/onetangi"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/onetangi", note: "by bus or taxi from Matiatia; some 5 metres of sand are left at high tide. A northerly wind brings chop, and boats anchor here; they are launched at the two ends only, by Le Roy Road and First Avenue. The page of December 2026 names no hours of lifeguards. The western end is by custom a beach for bathing without clothes, by https://en.wikipedia.org/wiki/Waiheke_Island"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/onetangi-beach"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Onetangi"
+  picture: "Waiheke Island Onetangi Beach.jpg"
+  outline: {osm: way/24635373}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q97482281"
+  - "https://en.wikipedia.org/wiki/Onetangi"
+  - "https://en.wikipedia.org/wiki/Waiheke_Island"
+  - "https://de.wikipedia.org/wiki/Waiheke_Island"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+  - "https://safeswim.org.nz/locations/onetangi"
+  - "https://www.aucklandnz.com/explore/onetangi-beach"
+unmodelled: []
+notes: |
+  The longest beach of Waiheke, open to the north, with soft white sand, a gentle slope and cafés and restaurants behind it. Great Barrier Island and the Coromandel keep the worst of the ocean off.
+  The name is usually given as weeping sands. The article on the place derives it from a battle of 1821 at a fortified village, Putiki o Kahu; the German article takes it from the sound of the waves and lists roaring, singing and sighing sands beside it.
+  By the article on the island Ngāpuhi and Ngāti Pāoa fought here, and many people of Ngāti Pāoa were killed on the beach.
+  Horse races are held on the sand, and there is a contest of sandcastles every year. The land behind was cut up for houses in 1921, and the Museum of Waiheke opened there in 1990.

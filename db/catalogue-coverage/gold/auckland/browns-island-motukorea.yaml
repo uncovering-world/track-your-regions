@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: browns-island-motukorea
+ids: {wikidata: Q4096135}
+statements:
+  name: Browns Island (Motukorea)
+  alias: [Motukorea, Browns Island, Motukorea / Browns Island]
+  shape: area
+  location: {lat: -36.8306, lon: 174.8948}
+  placed_in: New Zealand > Auckland
+  within: {value: hauraki-gulf, source: "https://en.wikipedia.org/wiki/Motukorea"}
+  part_of: {value: auckland-volcanic-field, role: member, source: "https://en.wikipedia.org/wiki/Motukorea", note: "one of the best preserved volcanoes of the field"}
+  use:
+    - {value: "Māori settlement with gardens and three forts (pā)", until: "", source: "https://en.wikipedia.org/wiki/Motukorea"}
+    - {value: farm, from: "1840-08-13", until: "", source: "https://en.wikipedia.org/wiki/Motukorea", note: "first a pig farm, by William Brown and Logan Campbell"}
+    - {value: picnic ground of the Devonport Steam Ferry Company, from: "192X", until: "", source: "https://en.wikipedia.org/wiki/Motukorea", note: "the company's owners bought the island in 1906"}
+    - {value: public reserve, from: "1955-07", source: "https://en.wikipedia.org/wiki/Motukorea", note: "a gift of Sir Ernest Davis to the people of Auckland; a part of the Hauraki Gulf Maritime Park since 1968"}
+  access: {value: open, source: "https://www.aucklandseakayaks.co.nz/guide-to-motukorea-browns-island/", note: "no ferry and no wharf: by kayak from St Heliers, about 5.5 km and an hour, or by a small private boat or a seaplane. No toilets, water or shops, so one takes everything along and brings the rubbish back; bags must be free of pests (page of September 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/motukorea-browns-island"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Motukorea"
+  picture: "Browns Island01.jpg"
+  outline: {osm: relation/8536583}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4096135"
+  - "https://en.wikipedia.org/wiki/Motukorea"
+  - "https://de.wikipedia.org/wiki/Browns_Island_(Neuseeland)"
+  - "https://www.aucklandnz.com/explore/motukorea-browns-island"
+  - "https://www.aucklandseakayaks.co.nz/guide-to-motukorea-browns-island/"
+unmodelled:
+  - fact: "William Brown and Logan Campbell bought Motukorea in 1840 and lived on it, Campbell until December 1840 and Brown until the February after, before they went into trade in Auckland"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A bare green volcano, 68 metres high, at the mouth of the Tāmaki River. It erupted about 25,000 years ago, when the harbour was a forested valley, by the article; the city's tourism site has the crater's last eruption 10,000 years ago.
+  Its Māori name means oystercatcher island. Ngāti Tamaterā sold it on 22 May 1840 to William Brown and Logan Campbell, who kept pigs here and waited for the town of Auckland to begin.
+  From its slopes the Barnard brothers flew gliders in June 1909, perhaps the first in New Zealand. The ferry company left the hulks of its old paddle steamers on the western shore: four by the article, five by the city's tourism site.
+  A plan of the drainage board to build a sewage works here, after it bought the island in 1946, was given up after protest. The mineral motukoreaite, found here in 1977, is named after the island.
+  From Crater Bay it is 25 minutes on foot to the top. The guided kayak trips are for those of 12 and older.

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: motuihe-island
+ids: {wikidata: Q1950106}
+statements:
+  name: Motuihe Island
+  alias: [Motuihe, Motuihe Island / Te Motu-a-Ihenga, Te Motu-a-Ihenga]
+  shape: area
+  location: {lat: -36.810212, lon: 174.947019}
+  placed_in: New Zealand > Auckland
+  within: {value: hauraki-gulf, source: "https://en.wikipedia.org/wiki/Motuihe_Island", note: "between Motutapu and Waiheke"}
+  construction:
+    - {from: "1873", until: "1873", source: "https://en.wikipedia.org/wiki/Motuihe_Island", note: "the quarantine station"}
+    - {from: "1941", until: "", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motuihe-island-recreation-reserve/historic-motuihe-island/", note: "the navy's buildings, new or enlarged; most were pulled down after it left"}
+  use:
+    - {value: "Māori settlement with gardens and forts", until: "", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motuihe-island-recreation-reserve/historic-motuihe-island/", note: "likely from about the thirteenth century"}
+    - {value: farm, from: "1843", until: "1872", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motuihe-island-recreation-reserve/historic-motuihe-island/"}
+    - {value: quarantine station for people and animals, from: "1873", until: "", source: "https://en.wikipedia.org/wiki/Motuihe_Island", note: "for almost 50 years; the island was bought for it on 24 December 1872"}
+    - {value: internment camp of the First World War, until: "1918", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motuihe-island-recreation-reserve/historic-motuihe-island/", note: "81 people had been held here by the end of the war"}
+    - {value: "quarantine again, then a health camp for children", from: "1918", until: "1933~", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motuihe-island-recreation-reserve/historic-motuihe-island/", note: "first for soldiers with the influenza of 1918"}
+    - {value: "naval training base, HMNZS Tamaki", from: "1941-01-20", until: "1963", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motuihe-island-recreation-reserve/historic-motuihe-island/", note: "the German article has it until about 1978"}
+    - {value: recreation reserve, source: "https://en.wikipedia.org/wiki/Motuihe_Island", note: "the public could come again from the summer of 1948-1949; the Hauraki Gulf Maritime Park Board took the island over in 1968, by the Department of Conservation"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/motuihe-island", note: "in the summer months by the Red Boats ferry from Westhaven, 45 minutes, by this page and the Department of Conservation, though the island's trust in November 2026 names only the water taxis Auckland Sea Shuttles and Dreamweaver; else by water taxi or charter boat, private boat or kayak. No dogs, no fires; bags are checked, cleaned and closed before the trip. Bring food and water: only a kiosk opens, on busy weekends. The campsite is to be booked with the Department of Conservation (pages of December 2026)"}
+  visible: something
+  website: "https://motuihe.org.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Motuihe_Island"
+  picture: "Motuihe Island From Above West 01.jpg"
+  outline: {osm: relation/8536585}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1950106"
+  - "https://en.wikipedia.org/wiki/Motuihe_Island"
+  - "https://de.wikipedia.org/wiki/Motuihe_Island_%2F_Te_Motu-a-Ihenga"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motuihe-island-recreation-reserve/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motuihe-island-recreation-reserve/historic-motuihe-island/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motuihe-island-recreation-reserve/things-to-do/motuihe-island-campsite/"
+  - "https://www.aucklandnz.com/explore/motuihe-island"
+  - "https://motuihe.org.nz/"
+unmodelled:
+  - fact: "Count Felix von Luckner, captain of the German raider Seeadler, was interned on Motuihe in 1917 and fled from it by boat on 13 December 1917"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "In December 2026 the historic water tower on Motuihe is fenced off as a danger, while the rest of the island is open"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  A small island of white beaches, 179 hectares, where the sick and the enemy were kept away from the city. After ships had come in with smallpox it was bought for a quarantine station; in the First World War it held Germans.
+  The best known of them, Count Felix von Luckner, used a Christmas play to prepare his escape in December 1917, took the commandant's boat and reached the Kermadec Islands before he was caught.
+  In the Second World War more than 6,000 navy recruits trained here. Most of the navy's buildings were pulled down afterwards. A walk over the headland passes olive trees of the 1860s and ends at the cemetery of the influenza of 1918.
+  The Motuihe Trust replants the forest and has brought back saddleback, little spotted kiwi and, in 2012, 60 tuatara. Rats and mice were gone by 1996 by the article, 1997 by the Department of Conservation.
+  The Māori half of the official name, Motuihe Island / Te Motu-a-Ihenga, means Ihenga's island, after an ancestor of the Te Arawa people.

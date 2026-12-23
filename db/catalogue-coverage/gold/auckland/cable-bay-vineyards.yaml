@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cable-bay-vineyards
+statements:
+  name: Cable Bay Vineyards
+  alias: [Cable Bay]
+  shape: area
+  location: {value: {lat: -36.7875, lon: 175.0003}, source: "https://en.wikivoyage.org/wiki/Waiheke_Island"}
+  address: "12 Nick Johnstone Drive, Oneroa"
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://cablebay.nz/about/", note: "on the west coast"}
+  founded: {from: "1998", source: "https://cablebay.nz/about/", note: "when the first vines were planted"}
+  construction:
+    - {from: "2007", until: "2007", source: "https://cablebay.nz/about/", note: "the year the winery, the cellar door and the dining room opened"}
+    - {from: "2013", until: "2013", source: "https://cablebay.nz/about/", note: "the Verandah restaurant opened"}
+    - {from: "2022", until: "2022", source: "https://cablebay.nz/about/", note: "the Verandah, designed anew"}
+  maker:
+    - {value: Leigh Pryde, role: designer, source: "https://cablebay.nz/about/", note: "of the Verandah as it is since 2022"}
+    - {value: Fearon Hay, role: architect, source: "https://cablebay.nz/faq/", note: "of the Bistro, a room for up to 120 guests"}
+  stood: {from: "1998", source: "https://cablebay.nz/about/", note: "the estate on this ground; the winery since 2007"}
+  use:
+    - {value: vineyard, from: "1998", source: "https://cablebay.nz/about/"}
+    - {value: winery and restaurant, from: "2007", source: "https://cablebay.nz/about/"}
+  access: {value: open, source: "https://cablebay.nz/faq/", note: "every day of the year; the cellar door 11:00-17:00, the Verandah restaurant from 11:00 into the evening, where a table is better booked. Tastings cost 25, 33 or 35 New Zealand dollars, by https://www.waihekewine.co.nz/pages/cable-bay. On foot 12 to 15 minutes from the ferry at Matiatia (pages of 2026)"}
+  visible: something
+  website: "https://cablebay.nz/"
+  picture: "Waiheke CBV Vineyard Views Pinot Gris Olives (1).jpg"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://cablebay.nz/"
+  - "https://cablebay.nz/about/"
+  - "https://cablebay.nz/faq/"
+  - "https://cablebay.nz/contact/"
+  - "https://cablebay.nz/wine/"
+  - "https://www.waihekewine.co.nz/pages/cable-bay"
+  - "https://www.aucklandnz.com/explore/cable-bay-vineyards"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+unmodelled: []
+notes: |
+  The vineyard to choose without a car: a path through native bush leads up from the ferry. From its terrace one looks over the gulf back to the towers of Auckland.
+  The Waiheke wines are Chardonnay, Syrah, Pinot Gris, Viognier with Marsanne and Bordeaux blends; others come from the house's own vines in the Awatere Valley in Marlborough, on the South Island. Its first Chardonnay won a gold medal in London in 2002.
+  Sculptures by artists of New Zealand such as Phil Price and Virginia King stand among the vines, and the house makes olive oil and honey. One can stay in a villa or a guesthouse.
+  Loukas Petrou owns it, and Ashton Hendriks makes the wine.
