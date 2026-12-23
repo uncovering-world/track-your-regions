@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lomas-de-chapultepec
+ids: {wikidata: Q1002727}
+statements:
+  name: Lomas de Chapultepec
+  alias: [Las Lomas, Chapultepec Heights]
+  shape: area
+  location: {lat: 19.42062, lon: -99.21901}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  maker: {value: José Luis Cuevas Pietrasanta, role: designer, source: "https://en.wikipedia.org/wiki/Lomas_de_Chapultepec", note: "planned it in 1922"}
+  founded: {from: "1922", source: "https://en.wikipedia.org/wiki/Lomas_de_Chapultepec", note: "the year of the plan; the company that developed it was formed on 28 September 1921"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Lomas_de_Chapultepec"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lomas_de_Chapultepec"
+  picture: "Lomas de Chapultepec.png"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lomas_de_Chapultepec"
+  - "https://es.wikipedia.org/wiki/Lomas_de_Chapultepec"
+unmodelled:
+  - fact: "The actor Cantinflas, the novelist Martín Luis Guzmán and the architect Antonio Rivas Mercado lived in Lomas de Chapultepec"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A quarter of big houses on the hills west of the wood, laid out as a garden city for the rich; Paseo de la Reforma
+  is its way in. It was sold as Chapultepec Heights until 1924, when foreign words were not allowed on its signs. The
+  streets bear the names of mountains. It had 20,440 inhabitants in 2005, and offices stand along its edges. A
+  traveller mostly passes through it.

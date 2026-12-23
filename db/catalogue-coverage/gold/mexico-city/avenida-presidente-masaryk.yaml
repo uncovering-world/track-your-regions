@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: avenida-presidente-masaryk
+ids: {wikidata: Q790480}
+statements:
+  name: Avenida Presidente Masaryk
+  alias: [Masaryk, Avenida Masaryk]
+  shape: line
+  length_km: {value: 2.8, source: "https://mexicocity.cdmx.gob.mx/venues/avenida-masaryk/?lang=en"}
+  location: {lat: 19.43165, lon: -99.19665}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: polanco, source: "https://es.wikipedia.org/wiki/Avenida_Presidente_Masaryk"}
+  construction: {from: "2014-01", until: "2015-08", source: "https://en.wikipedia.org/wiki/Avenida_Presidente_Masaryk", note: "remade with wider pavements"}
+  maker: {value: Bernardo Gómez Pimienta, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/avenida-masaryk/?lang=en", note: "he led the remaking of 2014-2015"}
+  stood: {from: "192X", source: "https://mexicocity.cdmx.gob.mx/venues/avenida-masaryk/?lang=en", note: "from the earliest days of the quarter; the Spanish infobox gives 1936, the year of its name"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Avenida_Presidente_Masaryk"}
+  visible: something
+  commemorates: {value: Q78492, source: "https://en.wikipedia.org/wiki/Avenida_Presidente_Masaryk"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Avenida_Presidente_Masaryk"
+  picture: "Avenida Presidente Masaryk, Polanco.jpg"
+kinds:
+  squares-and-streets: {type: street}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Avenida_Presidente_Masaryk"
+  - "https://es.wikipedia.org/wiki/Avenida_Presidente_Masaryk"
+  - "https://mexicocity.cdmx.gob.mx/venues/avenida-masaryk/?lang=en"
+unmodelled: []
+notes: |
+  The shopping street of Polanco, from Calzada General Mariano Escobedo in the east to Avenida Ferrocarril de
+  Cuernavaca in the west, past the restaurants of Polanquito. Cushman & Wakefield ranked its rents the highest of
+  Latin America in 2024. Lázaro Cárdenas named it after the first president of Czechoslovakia: in 1936 by the
+  articles, on his death in 1937 by the city's page. A statue of Masaryk, a gift of Prague, has stood at the crossing
+  with Arquímedes since 28 October 2000.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-jumex
+ids: {wikidata: Q5142722}
+statements:
+  name: Museo Jumex
+  alias: [Museo Júmex, Jumex Museum, Colección Jumex]
+  shape: point
+  location: {lat: 19.4406, lon: -99.2033}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: plaza-carso, source: "https://en.wikipedia.org/wiki/Plaza_Carso"}
+  construction: {from: "2009", until: "2013", source: "https://es.wikipedia.org/wiki/Museo_Jumex"}
+  maker: {value: David Chipperfield, role: architect, source: "https://www.fundacionjumex.org/es/fundacion/museojumex/arquitectura"}
+  stood: {from: "2013", source: "https://es.wikipedia.org/wiki/Museo_Jumex"}
+  use: {value: museum, from: "2013-11-19", source: "https://es.wikipedia.org/wiki/Museo_Jumex"}
+  access: {value: open, source: "https://www.fundacionjumex.org/es/visita", note: "Tuesday to Friday 10:00-17:00, Saturday 10:00-19:00, Sunday 10:00-17:00 (page read in December 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.fundacionjumex.org/es/visita"}
+  visible: something
+  address: "Bulevar Miguel de Cervantes Saavedra 303, Granada, 11520"
+  website: "https://www.fundacionjumex.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Colección_Jumex"
+  picture: "Museo Júmex front.jpg"
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Colección_Jumex"
+  - "https://es.wikipedia.org/wiki/Museo_Jumex"
+  - "https://en.wikipedia.org/wiki/Plaza_Carso"
+  - "https://www.fundacionjumex.org/es/fundacion/museojumex/arquitectura"
+  - "https://www.fundacionjumex.org/es/visita"
+unmodelled: []
+notes: |
+  Art of today in changing shows, from the collection that Eugenio López Alonso, of the Jumex juice company, began in
+  1994. The house, with a saw-tooth roof, is Chipperfield's first in Latin America: three floors of galleries over an
+  open ground floor, and a basement whose marble floor is a work by Martin Creed. From 2001 the collection was shown
+  at the juice plant in Ecatepec. What hangs in it changes: in December 2026 Richard Prince and others.

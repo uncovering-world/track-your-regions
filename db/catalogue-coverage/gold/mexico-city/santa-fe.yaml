@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-fe
+ids: {wikidata: Q1812900}
+statements:
+  name: Santa Fe
+  alias: [Zona Santa Fe]
+  shape: area
+  location: {lat: 19.35739, lon: -99.26525}
+  placed_in:
+    - {value: Mexico > Mexico City > Cuajimalpa, source: "https://en.wikipedia.org/wiki/Santa_Fe,_Mexico_City"}
+    - {value: Mexico > Mexico City > Álvaro Obregón, source: "https://en.wikipedia.org/wiki/Santa_Fe,_Mexico_City"}
+  founded: {from: "198X", source: "https://es.wikipedia.org/wiki/Santa_Fe_(Ciudad_de_México)", note: "the Universidad Iberoamericana began to build here in 1982 and the first working plan of the district is of 1987; the plan after La Défense is of the presidency of 1988-1994"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Santa_Fe,_Mexico_City"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Santa_Fe,_Mexico_City"
+  picture: "A view of Santa Fe.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Santa_Fe,_Mexico_City"
+  - "https://es.wikipedia.org/wiki/Santa_Fe_(Ciudad_de_México)"
+unmodelled: []
+notes: |
+  The business district at the western edge of the city: glass towers round the Centro Santa Fe, the Universidad
+  Iberoamericana and the Parque La Mexicana, on ground where sand was dug and rubbish then dumped; most of the dumps were
+  shut by 1987, the last in 1994. The name is older: Vasco de Quiroga founded the village and hospital of Santa Fe in
+  1532, and ruins of the hospital remain.
+  The commuter train El Insurgente stops beside the mall; since 2 February 2026 it runs the whole way to Observatorio,
+  on metro line 1. The two articles set their points about a kilometre apart, both in the district.

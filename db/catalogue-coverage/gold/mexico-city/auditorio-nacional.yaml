@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auditorio-nacional
+ids: {wikidata: Q286179}
+statements:
+  name: Auditorio Nacional
+  alias: [National Auditorium, Auditorio Municipal]
+  shape: area
+  location: {lat: 19.42472, lon: -99.19492}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: bosque-de-chapultepec, source: "https://www.chapultepec.org.mx/espacio/auditorio-nacional/", note: "listed among the places of the wood by its trust; it has its own door on Paseo de la Reforma"}
+  construction:
+    - {from: "1948~", until: "1952-06-25", source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html", note: "ordered on 15 August 1948 as a house for riding, and opened unfinished"}
+    - {from: "1952", until: "1955", source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html", note: "changed into a house for many uses; finished in 1953 by the Spanish article"}
+    - {from: "1989", until: "1991-09-06", source: "https://es.wikipedia.org/wiki/Auditorio_Nacional_(México)", note: "rebuilt round the old iron frame, in 18 months of works; begun in 1988 by another line of the article"}
+  maker:
+    - {value: Fernando Beltrán y Puga, role: architect, source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html", note: "the first project"}
+    - {value: Fernando Parra, role: architect, source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html", note: "the first project"}
+    - {value: Óscar de Buen, role: architect, source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html", note: "the first project; an engineer by the Spanish article"}
+    - {value: Guillermo Salazar, role: architect, source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html", note: "the first project; an engineer by the Spanish article"}
+    - {value: Hugo Enrique Díaz Moro, role: architect, source: "https://es.wikipedia.org/wiki/Auditorio_Nacional_(México)", note: "he directed the first project"}
+    - {value: Fernando Peña, role: architect, source: "https://es.wikipedia.org/wiki/Auditorio_Nacional_(México)", note: "the first building"}
+    - {value: Pedro Ramírez Vázquez, role: architect, source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html", note: "the change of 1952"}
+    - {value: Ramiro González de Sordo, role: architect, source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html", note: "the change of 1952"}
+    - {value: Teodoro González de León, role: architect, source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html", note: "the rebuilding"}
+    - {value: Abraham Zabludovsky, role: architect, source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html", note: "the rebuilding"}
+  stood: {from: "1952", source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html"}
+  closure:
+    - {from: "1952~", until: "1953", source: "https://mexicocity.cdmx.gob.mx/venues/auditorio-nacional/?lang=en", note: "shut six months after it opened, when the works stopped; the house's own page has it at work again in 1955"}
+    - {from: "1989", until: "1991-09-06", source: "https://es.wikipedia.org/wiki/Auditorio_Nacional_(México)", note: "for the rebuilding"}
+  use:
+    - {value: concert hall, from: "1955", source: "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html", note: "and for circus, fairs and mass meetings until the rebuilding"}
+    - {value: sports hall, from: "1954", until: "1968", source: "https://en.wikipedia.org/wiki/Auditorio_Nacional_(Mexico)", note: "volleyball and basketball of the Central American and Caribbean Games of 1954, and the gymnastics of the Olympic Games of 1968"}
+  access: {value: open, source: "https://www.auditorio.com.mx/", note: "to the holders of a ticket for a performance; its programme ran on in December 2026"}
+  visible: something
+  address: "Paseo de la Reforma 50, 11560"
+  website: "https://www.auditorio.com.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auditorio_Nacional_(Mexico)"
+  picture: "Ciudad de Mexico - 1194 - Auditorio Nacional.jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Auditorio_Nacional_(Mexico)"
+  - "https://es.wikipedia.org/wiki/Auditorio_Nacional_(México)"
+  - "https://www.auditorio.com.mx/"
+  - "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html"
+  - "https://www.chapultepec.org.mx/espacio/auditorio-nacional/"
+  - "https://mexicocity.cdmx.gob.mx/venues/auditorio-nacional/?lang=en"
+unmodelled:
+  - fact: "The Lunario, a smaller hall for 500 to 1,200 people, opened in the Auditorio Nacional in 2004"
+    class: part-state
+    missing: "the opening and use of one hall of a house"
+notes: |
+  Mexico's best known stage, with 9,366 seats, opposite the hotels of Polanco and beside metro Auditorio: concerts,
+  ballet, theatre and opera shown live from New York. The outside of chiselled concrete is of the rebuilding. The
+  organ, installed by Tamburini in 1958, took in the pipes of one of 1934 from the Palacio de Bellas Artes.

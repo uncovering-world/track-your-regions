@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kidzania
+ids: {wikidata: Q113417069}
+statements:
+  name: KidZania Santa Fe
+  alias: [KidZania, La Ciudad de los Niños]
+  shape: point
+  location: {value: {lat: 19.36238, lon: -99.27223}, source: "https://en.wikipedia.org/wiki/Centro_Santa_Fe", note: "the point of the mall it is in; the English article's, 19.36106, -99.2802, lies some 800 m to the west"}
+  placed_in: Mexico > Mexico City > Cuajimalpa
+  within: {value: centro-santa-fe, source: "https://en.wikipedia.org/wiki/KidZania"}
+  construction: {until: "1999", source: "https://en.wikipedia.org/wiki/KidZania"}
+  maker:
+    - {value: Luis Javier Laresgoiti, role: creator, source: "https://en.wikipedia.org/wiki/KidZania"}
+    - {value: Xavier López Ancona, role: creator, source: "https://en.wikipedia.org/wiki/KidZania"}
+  stood: {from: "1999", source: "https://en.wikipedia.org/wiki/KidZania"}
+  use: {value: theme park, from: "1999-09", source: "https://en.wikipedia.org/wiki/KidZania", note: "as La Ciudad de los Niños until it was renamed, in 2006 by the English article and in 2008 by the Spanish"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/kidzania-santa-fe/", note: "Tuesday to Sunday, mostly 09:00-19:00, in turns"}
+  season_rule: {value: "every day but Monday", source: "https://mexicocity.cdmx.gob.mx/venues/kidzania-santa-fe/"}
+  visible: something
+  address: "Avenida Vasco de Quiroga 3800, 05109"
+  wikipedia_url: "https://en.wikipedia.org/wiki/KidZania"
+  picture: "Edificio de rappel en Kidzania.jpg"
+kinds:
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/KidZania"
+  - "https://es.wikipedia.org/wiki/KidZania"
+  - "https://mexicocity.cdmx.gob.mx/venues/kidzania-santa-fe/"
+  - "https://en.wikipedia.org/wiki/Centro_Santa_Fe"
+unmodelled: []
+notes: |
+  A town on a child's scale under a roof, where children work at grown-up trades, earn kidZos and spend them. This is
+  the first KidZania of all; the firm now runs others round the world. The hours are those of the city's page, which
+  bears no date; the park's own page is drawn by a script and gave no text, so no dated page of 2026 confirms them.

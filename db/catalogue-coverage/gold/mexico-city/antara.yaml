@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: antara
+ids: {wikidata: Q4770975}
+statements:
+  name: Antara
+  alias: [Antara Fashion Hall, Antara Polanco]
+  shape: area
+  location: {lat: 19.43933, lon: -99.20247}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  construction: {until: "2006", source: "https://en.wikipedia.org/wiki/Antara_Polanco"}
+  maker: {value: Javier Sordo Madaleno, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/antara-fashion-hall/?lang=en"}
+  stood: {from: "2006", source: "https://en.wikipedia.org/wiki/Antara_Polanco"}
+  use: {value: shopping mall, from: "2006-05-03", source: "https://es.wikipedia.org/wiki/Antara_Fashion_Hall"}
+  access: {value: open, source: "https://www.antara.com.mx/", note: "every day 11:00-22:00 (page read in December 2026)"}
+  visible: something
+  address: "Avenida Ejército Nacional 843-B, Granada, 11520"
+  website: "https://www.antara.com.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Antara_Polanco"
+  picture: "Antara Set Dominguez.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Antara_Polanco"
+  - "https://es.wikipedia.org/wiki/Antara_Fashion_Hall"
+  - "https://mexicocity.cdmx.gob.mx/venues/antara-fashion-hall/?lang=en"
+  - "https://www.antara.com.mx/"
+unmodelled: []
+notes: |
+  An open-air mall of dear brands on the ground of a General Motors factory that was pulled down, with a cinema and
+  restaurants, a short walk from the Museo Soumaya and the Museo Jumex. Two office houses were built behind it after
+  2008. It lies in the colonia Granada, in what is called Nuevo Polanco.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jardin-botanico-chapultepec
+statements:
+  name: Jardín Botánico de Chapultepec
+  alias: [Chapultepec Botanical Garden, Jardín Botánico del Bosque de Chapultepec]
+  shape: area
+  location: {value: {lat: 19.42326, lon: -99.18253}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Chapultepec"}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: bosque-de-chapultepec, source: "https://www.chapultepec.org.mx/espacio/jardin-botanico/", note: "in the first section, with its main entrance on Paseo de la Reforma"}
+  construction: {until: "2006", source: "https://www.chapultepec.org.mx/espacio/jardin-botanico/"}
+  stood: {from: "2006", source: "https://es.wikipedia.org/wiki/Chapultepec"}
+  use: {value: botanical garden, from: "2006-10-12", source: "https://es.wikipedia.org/wiki/Chapultepec"}
+  access: {value: open, source: "https://www.chapultepec.org.mx/espacio/jardin-botanico/", note: "Tuesday to Sunday from 09:00; the page of July 2025 gives both 16:00 and 18:00 as the closing hour"}
+  season_rule: {value: "every day but Monday", source: "https://www.chapultepec.org.mx/espacio/jardin-botanico/"}
+  visible: something
+  address: "Paseo de la Reforma 126"
+  picture: "Pasillo del Jardín Botánico de Chapultepec.jpg"
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://es.wikipedia.org/wiki/Chapultepec"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Chapultepec"
+  - "https://www.chapultepec.org.mx/espacio/jardin-botanico/"
+  - "https://www.chapultepec.org.mx/conservacion-y-sustentabilidad/orquideario-de-chapultepec/"
+unmodelled: []
+notes: |
+  A garden of 5.3 ha beside Paseo de la Reforma, made where a children's playground, the Centro de Convivencia
+  Infantil, had been: more than 300 kinds of plants, among them agaves, cacti, wild dahlias and a bed for pollinators.
+  A charity, Plantando con Causa, has restored 22 of its spots since 2016. The orchid house has a glass dome and
+  stained glass.
+  Another garden, the Jardín Botánico of the university, is in the south of the city.
+  The orchid house reopened on 16 December 2026 after 16 weeks of works.

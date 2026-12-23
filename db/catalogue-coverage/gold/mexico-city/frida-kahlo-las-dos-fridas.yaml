@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: frida-kahlo-las-dos-fridas
+ids: {wikidata: Q3232010}
+statements:
+  name: The Two Fridas
+  alias: [Las dos Fridas]
+  held_at: {value: museo-de-arte-moderno, from: "1966-12-28", source: "https://en.wikipedia.org/wiki/The_Two_Fridas"}
+  maker: {value: Frida Kahlo, role: artist, source: "https://en.wikipedia.org/wiki/The_Two_Fridas"}
+  work_type: painting
+  iconic: true
+  depicts: {value: Q5588, source: "https://es.wikipedia.org/wiki/Las_dos_Fridas", note: "a double self-portrait"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Two_Fridas"
+  picture: {rule: "Kahlo's double self-portrait of 1939, two seated women hand in hand, whole and straight on", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Two_Fridas"
+  - "https://es.wikipedia.org/wiki/Las_dos_Fridas"
+  - "https://www.chapultepec.org.mx/espacio/museo-de-arte-moderno/"
+unmodelled:
+  - fact: "Frida Kahlo painted The Two Fridas in 1939"
+    class: work-date
+    missing: "the date a work was made"
+notes: |
+  An oil of 1939, the year Kahlo and Diego Rivera divorced: two Fridas side by side in different dress, hand in hand,
+  their open hearts joined by one blood vessel. She showed it in January 1940 at the International Surrealist
+  Exhibition in Mexico City and kept it until the Instituto Nacional de Bellas Artes bought it in 1947. The page of
+  the Chapultepec trust, of 2025, names it among the museum's chief pieces.

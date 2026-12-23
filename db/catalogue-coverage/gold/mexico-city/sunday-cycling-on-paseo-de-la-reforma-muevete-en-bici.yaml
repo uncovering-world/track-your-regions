@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sunday-cycling-on-paseo-de-la-reforma-muevete-en-bici
+ids: {wikidata: Q17623129}
+statements:
+  name: Muévete en Bici
+  alias: [Paseo Dominical, Paseo Dominical Muévete en Bici, Sunday cycling on Paseo de la Reforma]
+  shape: none
+  placed_in: Mexico > Mexico City
+  held_at: {value: paseo-de-la-reforma, source: "https://en.wikipedia.org/wiki/Muévete_en_Bici"}
+  season_rule: {value: "Sundays 08:00-14:00", source: "https://www.infobae.com/mexico/2026/03/15/muevete-en-bici-cdmx-horarios-rutas-y-talleres-para-que-disfrutes-tu-paseo-dominical/"}
+  length_km: {value: 55, source: "https://www.infobae.com/mexico/2026/03/15/muevete-en-bici-cdmx-horarios-rutas-y-talleres-para-que-disfrutes-tu-paseo-dominical/", note: "55 to 60 km of streets as a rule; about 61 km on 3 May 2026"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/05/03/muevete-en-bici-hoy-activate-con-un-paseo-dominical-para-recibir-mayo-mapa-y-actividades/", note: "free, and joined at any point of the route"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Muévete_en_Bici"
+  picture: "Paseo dominical en bici en Paseo de la Reforma 01.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Muévete_en_Bici"
+  - "https://www.infobae.com/mexico/2026/03/15/muevete-en-bici-cdmx-horarios-rutas-y-talleres-para-que-disfrutes-tu-paseo-dominical/"
+  - "https://www.infobae.com/mexico/2026/05/03/muevete-en-bici-hoy-activate-con-un-paseo-dominical-para-recibir-mayo-mapa-y-actividades/"
+  - "https://es.wikipedia.org/wiki/Muévete_En_Bici"
+unmodelled:
+  - fact: "Muévete en Bici was first held on 13 May 2007"
+    class: first-date
+    missing: "the date an event was first held"
+notes: |
+  On Sunday mornings the city shuts streets to cars for cyclists, skaters and people on foot, with Paseo de la Reforma
+  as the spine of the route, which goes on to La Villa in the north and through Roma and Condesa to the south. The
+  first route, of 2007, was about 10 km. By Wikipedia the fourth Sunday of the month is a longer round, the Ciclotón.
+  Bicycles and helmets are lent for free at five bicycle schools, among them one at the Diana and one at the
+  Caballito, for use on the spot. The Ciclovía de la Ciudad de México, a fixed cycle path, is another thing.
+  Night rides are held on some dates too, the first on 23 May 2010.

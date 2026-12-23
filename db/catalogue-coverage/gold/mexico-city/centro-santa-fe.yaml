@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-santa-fe
+ids: {wikidata: Q5761491}
+statements:
+  name: Centro Santa Fe
+  alias: [Centro Comercial Santa Fe, Santa Fe Shopping Mall]
+  shape: area
+  location: {lat: 19.36238, lon: -99.27223}
+  placed_in: Mexico > Mexico City > Cuajimalpa
+  within: {value: santa-fe, source: "https://en.wikipedia.org/wiki/Santa_Fe,_Mexico_City"}
+  construction:
+    - {until: "1993", source: "https://es.wikipedia.org/wiki/Centro_Santa_Fe"}
+    - {until: "2012", source: "https://en.wikipedia.org/wiki/Centro_Santa_Fe", note: "enlarged"}
+    - {until: "2016", source: "https://es.wikipedia.org/wiki/Centro_Santa_Fe", note: "a new part, Vía Santa Fe"}
+  maker: {value: Juan Sordo Madaleno, role: architect, source: "https://es.wikipedia.org/wiki/Centro_Santa_Fe"}
+  stood: {from: "1993", source: "https://es.wikipedia.org/wiki/Centro_Santa_Fe"}
+  use: {value: shopping mall, from: "1993-11-19", source: "https://es.wikipedia.org/wiki/Centro_Santa_Fe"}
+  access: {value: open, source: "https://centrosantafe.com.mx/", note: "Sunday to Friday 11:00-20:00, Saturday 11:00-21:00 (page read in December 2026)"}
+  visible: something
+  address: "Avenida Vasco de Quiroga 3800, 05348"
+  website: "https://centrosantafe.com.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Centro_Santa_Fe"
+  picture: "Centro Santa Fe.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Centro_Santa_Fe"
+  - "https://es.wikipedia.org/wiki/Centro_Santa_Fe"
+  - "https://en.wikipedia.org/wiki/Santa_Fe,_Mexico_City"
+  - "https://centrosantafe.com.mx/"
+unmodelled: []
+notes: |
+  The largest mall of Mexico by its own page and by both articles, with more than 500 shops and an ice rink. It stands
+  beside the station Santa Fe of the train El Insurgente. KidZania's first house is in it.

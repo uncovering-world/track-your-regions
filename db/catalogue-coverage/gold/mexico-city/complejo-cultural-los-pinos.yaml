@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: complejo-cultural-los-pinos
+ids: {wikidata: Q2418266}
+statements:
+  name: Complejo Cultural Los Pinos
+  alias: [Los Pinos, Residencia Oficial de Los Pinos, Rancho La Hormiga]
+  shape: area
+  location: {lat: 19.41556, lon: -99.19139}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: bosque-de-chapultepec, source: "https://www.chapultepec.org.mx/cultura-e-historia/complejo-cultural-los-pinos/", note: "in the first section, with gates of its own"}
+  construction:
+    - {from: "1853~", until: "", source: "https://www.chapultepec.org.mx/cultura-e-historia/complejo-cultural-los-pinos/", note: "the ranch La Hormiga, today's Casa Lázaro Cárdenas. The land was bought in 1853; the Spanish infobox dates the house January 1856, its text the end of the nineteenth century"}
+    - {from: "1947", until: "1952", source: "https://www.chapultepec.org.mx/cultura-e-historia/complejo-cultural-los-pinos/", note: "the Casa Miguel Alemán"}
+    - {from: "195X", until: "195X", source: "https://www.chapultepec.org.mx/cultura-e-historia/complejo-cultural-los-pinos/", note: "the house used for public acts, now with a crafts shop"}
+  maker:
+    - {value: Manuel Giraud Esteva, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/los-pinos/?lang=en", note: "the Casa Miguel Alemán; Girault in the Spanish article"}
+    - {value: Fernando Parra Hernández, role: designer, source: "https://es.wikipedia.org/wiki/Los_Pinos_(México)", note: "an engineer, who changed Giraud's first plan of the Casa Miguel Alemán"}
+  stood: {from: "1853~", source: "https://www.chapultepec.org.mx/cultura-e-historia/complejo-cultural-los-pinos/"}
+  use:
+    - {value: ranch, from: "1853~", until: "1917", source: "https://en.wikipedia.org/wiki/Los_Pinos", note: "of the physician José Pablo Martínez del Río, save for the years from 1865 to 1872, when it was Maximilian's and then the state's"}
+    - {value: official residence, from: "1917~", until: "1934", source: "https://www.chapultepec.org.mx/cultura-e-historia/complejo-cultural-los-pinos/", note: "housing for officials near the president, after Carranza took it for the state"}
+    - {value: presidential residence, from: "1934", until: "2018-11-30", source: "https://es.wikipedia.org/wiki/Los_Pinos_(México)"}
+    - {value: cultural centre, from: "2018-12-01", source: "https://www.chapultepec.org.mx/cultura-e-historia/complejo-cultural-los-pinos/"}
+  access: {value: open, source: "https://www.chapultepec.org.mx/cultura-e-historia/complejo-cultural-los-pinos/", note: "free, Tuesday to Sunday 10:00-18:00; some rooms keep hours of their own (December 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.chapultepec.org.mx/cultura-e-historia/complejo-cultural-los-pinos/"}
+  visible: something
+  address: "Puerta 1, Los Pinos"
+  website: "https://lospinos.cultura.gob.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Los_Pinos"
+  picture: "Los Pinos, Mexico 2018.jpg"
+kinds:
+  historic-houses: {}
+  palaces-and-residences: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/Los_Pinos"
+  - "https://es.wikipedia.org/wiki/Los_Pinos_(México)"
+  - "https://www.chapultepec.org.mx/cultura-e-historia/complejo-cultural-los-pinos/"
+  - "https://www.chapultepec.org.mx/espacio/complejo-cultural-los-pinos/"
+  - "https://mexicocity.cdmx.gob.mx/venues/los-pinos/?lang=en"
+  - "https://lospinos.cultura.gob.mx/"
+unmodelled:
+  - fact: "Lázaro Cárdenas lived in Los Pinos from March 1935, and after him every president of Mexico until 2018 but Adolfo López Mateos; Álvaro Obregón had lived there as minister of war"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Not every room of the Casa Miguel Alemán in Los Pinos is open, and which ones are changes from day to day"
+    class: part-state
+    missing: "the access of one house of a complex"
+notes: |
+  The house of Mexico's presidents from 1934 until 30 November 2018, open to all since the next day: houses, gardens
+  and a museum of maize, Cencalli, in the Molino del Rey (11:00-18:00). Cárdenas found the Castle too ostentatious for
+  a president, chose the ranch La Hormiga and named it after an orchard at Tacámbaro where he had met his wife.
+  Presidents after him lived mostly in the Casa Miguel Alemán, a house in the French taste; Adolfo López Mateos never
+  lived in it. The main gate, Puerta 1, is by metro Constituyentes, where line 3 of the Cablebús starts too.
+  Los Pinos is one name for two things: the whole ground, and the Casa Miguel Alemán alone. In 2020 doctors and nurses
+  were lodged in the complex.

@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paseo-de-la-reforma
+ids: {wikidata: Q1478843}
+statements:
+  name: Paseo de la Reforma
+  alias: [Reforma, Paseo de la Emperatriz]
+  shape: line
+  length_km: {value: 14.7, source: "https://es.wikipedia.org/wiki/Paseo_de_la_Reforma"}
+  location: {lat: 19.43444, lon: -99.15194}
+  placed_in:
+    - {value: Mexico > Mexico City > Cuauhtémoc, source: "https://es.wikipedia.org/wiki/Paseo_de_la_Reforma"}
+    - {value: Mexico > Mexico City > Miguel Hidalgo, source: "https://es.wikipedia.org/wiki/Paseo_de_la_Reforma"}
+    - {value: Mexico > Mexico City > Cuajimalpa, source: "https://es.wikipedia.org/wiki/Paseo_de_la_Reforma"}
+  construction:
+    - {from: "1864", until: "1865", source: "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "the first road, 20 m wide, laid for Maximilian from the edge of the old city towards Chapultepec"}
+    - {from: "1872", until: "1876", source: "https://es.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "the footways carried on to Chapultepec, trees planted and four roundabouts made"}
+    - {from: "1900", until: "1910", source: "https://es.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "widened, with side lanes, pavements and electric light"}
+    - {until: "1927~", source: "https://es.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "carried on west into Lomas de Chapultepec, as the Prolongación Paseo de la Reforma"}
+  maker:
+    - {value: Alois Bolland, role: designer, source: "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "a mining engineer; the road of 1864"}
+    - {value: Ferdinand von Rosenzweig, role: designer, source: "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "the road of 1864"}
+    - {value: Juan Agea, role: builder, source: "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "the road of 1864, with his brother Ramón"}
+    - {value: Ramón Agea, role: builder, source: "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "the road of 1864"}
+  stood: {from: "1865", source: "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "the first part of it"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "on Sunday mornings much of it is shut to cars and given to cyclists and walkers"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma"
+  picture: "Paseo de la Reforma desde el Monumento a Cuauhtémoc.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma"
+  - "https://es.wikipedia.org/wiki/Paseo_de_la_Reforma"
+  - "https://es.wikipedia.org/wiki/Glorieta_de_las_mujeres_que_luchan"
+unmodelled:
+  - fact: "The monument to Columbus stood on a roundabout of the Paseo de la Reforma until it was taken away on 10 October 2020"
+    class: part-state
+    missing: "the removal of one monument of a street that has no file of its own"
+notes: |
+  The great avenue of the city, laid out for Maximilian after the boulevards of Europe and first called Paseo de la
+  Emperatriz; it was opened to all on 17 February 1867 and took its name of today in 1872. It runs from Santa Fe and
+  the Lomas past Chapultepec and the towers of the business quarter to Tlatelolco. The point is Wikidata's, near the
+  old centre.
+  Along it stand statues of notable Mexicans, two given by each state between 1889 and 1895, and in its roundabouts
+  the Diana Cazadora, the Ángel de la Independencia and Cuauhtémoc, of 21 August 1887; by the wood, the Estela de Luz.
+  Columbus, by Charles Cordier, was put up in 1877 by the English article and in 1883 by the Spanish. On 25 September
+  2021 women set a purple wooden figure with a raised fist on the empty pedestal, and the place is now the Glorieta de
+  las Mujeres que Luchan. In February 2023 the city said Columbus would go to the museum at Tepotzotlán.
+  Under the regent Ernesto P. Uruchurtu it was cut some 2.6 km further, from the Caballito to Peralvillo; the Spanish
+  article gives no year. The surfaces of the road and the footways were made anew from 2003 to 2006.

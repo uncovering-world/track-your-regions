@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carcamo-de-dolores
+ids: {wikidata: Q3792956}
+statements:
+  name: Cárcamo de Dolores
+  alias: [Cárcamo del Lerma, Museo Jardín del Agua, Cárcamo Museum]
+  shape: point
+  location: {lat: 19.41274, lon: -99.19829}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: bosque-de-chapultepec, source: "https://www.chapultepec.org.mx/espacio/museo-jardin-del-agua-carcamo-de-dolores/", note: "in the second section"}
+  construction:
+    - {until: "1951", source: "https://es.wikipedia.org/wiki/Cárcamo_de_Dolores", note: "built in 1951 by the text; 1943-1951 in the infobox"}
+    - {from: "2010", until: "2011-07-16", source: "https://es.wikipedia.org/wiki/Cárcamo_de_Dolores", note: "restored whole, from 2008 by another line of the article; a stepped open-air forum was built in front of it, and the sound work Cámara Lambdoma inside"}
+  maker:
+    - {value: Ricardo Rivas, role: architect, source: "https://www.chapultepec.org.mx/espacio/museo-jardin-del-agua-carcamo-de-dolores/"}
+    - {value: Eduardo Molina, role: designer, source: "https://es.wikipedia.org/wiki/Cárcamo_de_Dolores", note: "the engineer"}
+    - {value: Diego Rivera, role: artist, source: "https://www.chapultepec.org.mx/espacio/museo-jardin-del-agua-carcamo-de-dolores/", note: "the Tlaloc fountain in front; the mural inside is a work of its own"}
+    - {value: Alberto Kalach, role: architect, source: "https://es.wikipedia.org/wiki/Cárcamo_de_Dolores", note: "the forum of 2010"}
+    - {value: Ariel Guzik, role: artist, source: "https://es.wikipedia.org/wiki/Cárcamo_de_Dolores", note: "the Cámara Lambdoma"}
+  stood: {from: "1951", source: "https://es.wikipedia.org/wiki/Cárcamo_de_Dolores"}
+  closure: {until: "2002", source: "https://es.wikipedia.org/wiki/Cárcamo_de_Dolores", note: "reopened to the public in 2002; the article does not say since when it had been shut"}
+  use:
+    - {value: waterworks, from: "1951", until: "1991~", source: "https://es.wikipedia.org/wiki/Cárcamo_de_Dolores", note: "the water of the Lerma ran through it until it was led round the building to save the mural"}
+    - {value: museum, from: "2002", source: "https://es.wikipedia.org/wiki/Cárcamo_de_Dolores", note: "in the care of the Museo de Historia Natural since 2010"}
+  access: {value: open, source: "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/", note: "Tuesday to Sunday 10:00-17:00 (October 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/"}
+  visible: something
+  address: "Av. Rodolfo Neri Vela, Segunda Sección"
+  depicts: {value: Q232870, role: fountain, source: "https://www.chapultepec.org.mx/espacio/museo-jardin-del-agua-carcamo-de-dolores/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cárcamo_de_Dolores"
+  picture: "Fuente de Tláloc en el Cárcamo de Dolores 22.jpg"
+kinds:
+  architecture: {}
+  public-art: {}
+  art-museums: {}
+  historic-waterworks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cárcamo_de_Dolores"
+  - "https://es.wikipedia.org/wiki/Cárcamo_de_Dolores"
+  - "https://es.wikipedia.org/wiki/Museo_de_Historia_Natural_(México)"
+  - "https://www.chapultepec.org.mx/espacio/museo-jardin-del-agua-carcamo-de-dolores/"
+  - "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/"
+unmodelled: []
+notes: |
+  The pavilion that ends the pipes bringing the city the water of the Lerma river. Rivera painted the tank and its
+  tunnel with El agua, origen de la vida, made to be seen under the water, which destroyed a fifth of it before the
+  restoration begun in 1991; the water no longer touches it. Outside lies his Tlaloc in a pool, a relief of stones and
+  mosaic made to be seen whole from the air. In 2010 two fifths of its stones that had come off were put back. The
+  Cámara Lambdoma turns the forces of nature into sound. The ticket was 34 pesos on the trust's page of July 2025.

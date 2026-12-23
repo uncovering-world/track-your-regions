@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-tamayo
+ids: {wikidata: Q3330551}
+statements:
+  name: Museo Tamayo
+  alias: [Museo Tamayo Arte Contemporáneo, Museo Rufino Tamayo, Museo de Arte Contemporáneo Internacional Rufino Tamayo]
+  shape: point
+  location: {lat: 19.42552, lon: -99.18173}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: bosque-de-chapultepec, source: "https://www.museotamayo.org/acerca", note: "in the first section, on the ground of a former golf club"}
+  construction:
+    - {from: "1979", until: "1981", source: "https://es.wikipedia.org/wiki/Museo_Tamayo_Arte_Contemporáneo"}
+    - {from: "2011", until: "2012", source: "https://es.wikipedia.org/wiki/Museo_Tamayo_Arte_Contemporáneo", note: "enlarged"}
+  maker:
+    - {value: Teodoro González de León, role: architect, source: "https://www.museotamayo.org/acerca", note: "the building, and its enlargement of 2011-2012"}
+    - {value: Abraham Zabludovsky, role: architect, source: "https://www.museotamayo.org/acerca", note: "the building"}
+  stood: {from: "1981", source: "https://es.wikipedia.org/wiki/Museo_Tamayo_Arte_Contemporáneo"}
+  closure: {from: "2011-08", until: "2012-08-21", source: "https://es.wikipedia.org/wiki/Museo_Tamayo_Arte_Contemporáneo"}
+  use: {value: museum, from: "1981-05-29", source: "https://es.wikipedia.org/wiki/Museo_Tamayo_Arte_Contemporáneo"}
+  access: {value: open, source: "https://www.museotamayo.org/visita", note: "Tuesday to Sunday 10:00-18:00, 95 pesos, free on Sundays (page read in December 2026)"}
+  season_rule: {value: "every day but Monday; shut while shows are changed", source: "https://www.museotamayo.org/visita"}
+  visible: something
+  address: "Paseo de la Reforma 51, Bosque de Chapultepec, 11580"
+  website: "https://www.museotamayo.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Rufino_Tamayo,_Mexico_City"
+  picture: "Museo Rufino Tamayo - Mexico 2024.jpg"
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_Rufino_Tamayo,_Mexico_City"
+  - "https://es.wikipedia.org/wiki/Museo_Tamayo_Arte_Contemporáneo"
+  - "https://www.museotamayo.org/acerca"
+  - "https://www.museotamayo.org/visita"
+unmodelled: []
+notes: |
+  A museum of modern and contemporary art of the world, grown from what the painter Rufino Tamayo and his wife Olga
+  collected; the page read shows changing exhibitions. The design was begun in 1972 and won its two architects the
+  national prize for the arts in 1982. Grupo Alfa and Televisa's foundation paid for it; it passed to the state's
+  Instituto Nacional de Bellas Artes, which reopened it on 9 September 1986. In the autumn of 2026 it was shut for the
+  hanging of new shows until 9 November.

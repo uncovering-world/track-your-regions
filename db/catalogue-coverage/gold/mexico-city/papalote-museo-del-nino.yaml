@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: papalote-museo-del-nino
+ids: {wikidata: Q6060078}
+statements:
+  name: Papalote Museo del Niño
+  alias: [Papalote Children's Museum, El Papalote]
+  shape: area
+  location: {lat: 19.41167, lon: -99.19444}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: bosque-de-chapultepec, source: "https://www.papalote.org.mx/nosotros", note: "in the second section"}
+  construction: {until: "1993", source: "https://es.wikipedia.org/wiki/Papalote_Museo_del_Niño"}
+  maker:
+    - {value: Ricardo Legorreta, role: architect, source: "https://www.papalote.org.mx/nosotros"}
+    - {value: Víctor Legorreta, role: architect, source: "https://www.papalote.org.mx/nosotros"}
+  stood: {from: "1993", source: "https://www.papalote.org.mx/nosotros"}
+  use: {value: museum, from: "1993-11-05", source: "https://www.papalote.org.mx/nosotros"}
+  access: {value: open, source: "https://www.papalote.org.mx/nosotros", note: "Tuesday to Friday 10:00-18:00, Saturday and Sunday 10:00-19:00 (page read in December 2026)"}
+  season_rule: {value: "every day but Monday, save some Mondays of holidays", source: "https://www.papalote.org.mx/nosotros"}
+  visible: something
+  address: "Av. Constituyentes 268, 11840"
+  website: "https://www.papalote.org.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Papalote_Museo_del_Niño"
+  picture: "Edifico en el Papalote Museo del Niño.jpg"
+kinds:
+  science-and-nature-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Papalote_Museo_del_Niño"
+  - "https://es.wikipedia.org/wiki/Papalote_Museo_del_Niño"
+  - "https://www.papalote.org.mx/"
+  - "https://www.papalote.org.mx/nosotros"
+  - "https://www.chapultepec.org.mx/espacio/papalote-museo-del-nino/"
+  - "https://mexicocity.cdmx.gob.mx/venues/papalote-children-s-museum/?lang=en"
+unmodelled: []
+notes: |
+  A museum for children to touch and play in, in a blue building of spheres, boxes and triangles clad with Mexican
+  tiles, with a digital dome. By its own page the first interactive children's museum of Mexico, an idea of Cecilia
+  Occelli of 1989. It was renewed in 2016. Papalote is the Nahuatl word for a kite; the butterfly of its sign is by
+  Lance Wyman. A second Papalote is in Cuernavaca.

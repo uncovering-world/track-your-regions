@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: piedra-del-sol-aztec-sun-stone
+ids: {wikidata: Q786806}
+statements:
+  name: Aztec Sun Stone
+  alias: [Piedra del Sol, Aztec Calendar Stone, Calendario Azteca, Sol Azteca, Sun Stone]
+  held_at:
+    - {value: museo-nacional-de-antropologia, from: "1964", source: "https://en.wikipedia.org/wiki/Aztec_sun_stone", note: "in the Mexica room"}
+    - {value: catedral-metropolitana, from: "1791-07-02", until: "1885-08", source: "https://en.wikipedia.org/wiki/Aztec_sun_stone", note: "on the outside of its west tower. From August 1885 to 1964 in the monolith gallery of the National Museum on Moneda street, which has no file"}
+  found_at: {value: zocalo-plaza-de-la-constitucion, source: "https://en.wikipedia.org/wiki/Aztec_sun_stone", note: "on 17 December 1790, 60 m west of the second door of the viceregal palace, half a yard under the ground"}
+  work_type: relief
+  iconic: true
+  depicts:
+    - {value: Q2441598, source: "https://en.wikipedia.org/wiki/Aztec_sun_stone", note: "Tonatiuh, the usual reading of the face in the middle"}
+    - {value: Q524654, source: "https://es.wikipedia.org/wiki/Piedra_del_Sol", note: "Tlaltecuhtli, the reading Navarrete and Heyden proposed in 1974 for the same face"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Aztec_sun_stone"
+  picture: "Monolito de la Piedra del Sol.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Aztec_sun_stone"
+  - "https://es.wikipedia.org/wiki/Piedra_del_Sol"
+unmodelled:
+  - fact: "The Piedra del Sol was carved between 1502 and 1521, under Moctezuma II, by the English article; the Spanish one tells of 1479 as the year the carving began"
+    class: work-date
+    missing: "the date a work was made"
+notes: |
+  A disc of olivine basalt with the Mexica reckoning of the ages of the world, 3.6 m across, 98 cm (1.22 m by the
+  Spanish infobox) thick and 24,590 kg heavy. Nobody knows who carved it. After the conquest it lay face up outside the
+  Templo Mayor for many years;
+  by Durán, Archbishop Alonso de Montúfar had it buried in the sixteenth century. It came to light while the square
+  was being paved, and hung on the cathedral, where all could see it, for 94 years; its move indoors angered people,
+  by both articles. It was made to lie flat, though it is shown upright. It is not a calendar one can tell the
+  date by, though the name has stuck.

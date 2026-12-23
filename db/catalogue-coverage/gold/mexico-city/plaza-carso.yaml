@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-carso
+ids: {wikidata: Q17085667}
+statements:
+  name: Plaza Carso
+  shape: area
+  location: {lat: 19.4427, lon: -99.20208}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  construction: {until: "2010~", source: "https://en.wikipedia.org/wiki/Plaza_Carso"}
+  maker: {value: Fernando Romero, role: architect, source: "https://es.wikipedia.org/wiki/Plaza_Carso", note: "the plan of the whole"}
+  stood: {from: "2010~", source: "https://en.wikipedia.org/wiki/Plaza_Carso", note: "its department store opened in 2010"}
+  use: {value: shopping mall, from: "2010~", source: "https://en.wikipedia.org/wiki/Plaza_Carso", note: "with offices, flats, a theatre and two museums"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Plaza_Carso"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_Carso"
+  picture: "Plaza Carso Mexico.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Plaza_Carso"
+  - "https://es.wikipedia.org/wiki/Plaza_Carso"
+unmodelled:
+  - fact: "The department store Saks Fifth Avenue ran in Plaza Carso from 2010 to 2020"
+    class: part-state
+    missing: "the use and closing of one shop of a mall that has no file of its own"
+notes: |
+  Carlos Slim's quarter of towers on the ground of a Vitro glass works in the colonias of Granada: three towers of
+  flats named after Dalí, Monet and Rodin, office towers over a mall, the Teatro Telcel, the Museo Soumaya and the
+  Museo Jumex. It is the ground a traveller crosses between the museums and the Acuario Inbursa rather than a sight.
+  No page read gives the day it opened or its hours; its own site did not answer in December 2026.

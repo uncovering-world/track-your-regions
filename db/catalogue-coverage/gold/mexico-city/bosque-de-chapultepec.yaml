@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bosque-de-chapultepec
+ids: {wikidata: Q523194}
+statements:
+  name: Bosque de Chapultepec
+  alias: [Chapultepec, Chapultepec Park, Chapultepec Forest]
+  shape: area
+  location: {lat: 19.41306, lon: -99.19778}
+  placed_in:
+    - {value: Mexico > Mexico City > Miguel Hidalgo, source: "https://es.wikipedia.org/wiki/Chapultepec"}
+    - {value: Mexico > Mexico City > Álvaro Obregón, source: "https://es.wikipedia.org/wiki/Chapultepec", note: "the ground of the fourth section, in Santa Fe"}
+  construction:
+    - {from: "1964", until: "1964", source: "https://es.wikipedia.org/wiki/Chapultepec", note: "the second section opened, between the Periférico and the Panteón Civil de Dolores"}
+    - {from: "1974", until: "1974", source: "https://es.wikipedia.org/wiki/Chapultepec", note: "the third section opened"}
+    - {from: "2019", until: "2024-09-24", source: "https://es.wikipedia.org/wiki/Chapultepec", note: "the project Chapultepec: Naturaleza y Cultura was announced in 2019; the fourth section, a former army ground, opened with line 3 of the Cablebús on 24 September 2024. The English article has the section inaugurated in 2021"}
+  stood: {from: "1530", source: "https://en.wikipedia.org/wiki/Chapultepec", note: "the year Charles V made it the property of the city and opened it to the public"}
+  closure: {from: "1985", until: "1985", source: "https://en.wikipedia.org/wiki/Chapultepec", note: "to exterminate rats and other pests"}
+  use: {value: public park, from: "1530", source: "https://en.wikipedia.org/wiki/Chapultepec"}
+  access: {value: open, source: "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/", note: "free. The first section opens Tuesday to Sunday and is shut on Mondays, the second is open 24 hours every day (October 2026)"}
+  visible: something
+  website: "https://www.chapultepec.org.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chapultepec"
+  picture: "Sobrevuelos CDMX HJ2A5116 (26515134738).jpg"
+kinds:
+  parks-and-gardens: {type: park}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chapultepec"
+  - "https://es.wikipedia.org/wiki/Chapultepec"
+  - "https://www.chapultepec.org.mx/"
+  - "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/"
+  - "https://www.chapultepec.org.mx/espacio/aztlan-parque-urbano/"
+  - "https://mexicocity.cdmx.gob.mx/venues/bosque-de-chapultepec/?lang=es"
+unmodelled:
+  - fact: "The first section of the Bosque de Chapultepec is shut on Mondays, while its second section is open every day and all night"
+    class: part-state
+    missing: "the days of one section of a park that has no file of its own"
+notes: |
+  A wood of 866 hectares on and around the hill of the Castle, in four sections. The first holds the hill, the Castle,
+  the zoo, the botanical garden, the two old lakes, Los Pinos and the museums of anthropology and of modern art, with
+  the Museo Tamayo; the second the Cárcamo de Dolores, the Museo de Historia Natural, the Papalote, two more lakes and
+  the running track El Sope; the third is ravines and thick growth, with the Panteón Civil de Dolores, and was made a
+  protected natural area in 1992; the fourth, in Santa Fe, is a former gunpowder works with the Cineteca Nacional
+  Chapultepec and the Bodega Nacional de Arte, reached by the Cablebús. The Calzada Flotante is the footway from the
+  first section to the second. Metro Chapultepec and Auditorio serve the first section, Constituyentes the second. The
+  city's own page has the first section open 05:00-18:00 and the other three open round the clock.
+  The first section was shut for works for a long time, and the year differs: 2005, for eight months, in the English
+  article; a year from 2004 in the Spanish one. La Feria, the funfair of the second section, shut in 2019 after a
+  fatal accident; Aztlán Parque Urbano stands on its ground, with a big wheel, open Tuesday to Sunday 10:00-23:00 by
+  the page of 2025.
+  From 11 to 13 September 1847 battles of the war with the United States were fought round the hill. Mexico put the
+  wood on its tentative list for World Heritage in 2001; it is not inscribed.

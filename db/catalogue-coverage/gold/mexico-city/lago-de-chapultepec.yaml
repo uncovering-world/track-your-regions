@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lago-de-chapultepec
+ids: {wikidata: Q137771777}
+statements:
+  name: Lago de Chapultepec
+  alias: [Chapultepec Lake, Lago Mayor de Chapultepec]
+  shape: area
+  location: {value: {lat: 19.42261, lon: -99.18505}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Chapultepec"}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  part_of: {value: bosque-de-chapultepec, role: feature, source: "https://www.chapultepec.org.mx/sobre-el-bosque/lago-de-chapultepec/", note: "in the first section, entered with it"}
+  construction: {from: "1901-09", until: "1902", source: "https://www.chapultepec.org.mx/sobre-el-bosque/lago-de-chapultepec/", note: "dug; the smaller lake was in use by March 1902"}
+  stood: {from: "1902", source: "https://www.chapultepec.org.mx/sobre-el-bosque/lago-de-chapultepec/"}
+  access: {value: open, source: "https://www.chapultepec.org.mx/sobre-el-bosque/lago-de-chapultepec/", note: "Tuesday to Sunday, with the first section; the boats are paid for at the landing (November 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.chapultepec.org.mx/sobre-el-bosque/lago-de-chapultepec/"}
+  visible: something
+  picture: "Lago de Chapultepec - panoramio.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+  outdoor-activities: {}
+sources:
+  - "https://www.chapultepec.org.mx/sobre-el-bosque/lago-de-chapultepec/"
+  - "https://www.chapultepec.org.mx/espacio/lago-mayor-y-menor-1era-seccion/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Chapultepec"
+unmodelled: []
+notes: |
+  The lake people mean by the name is the larger of the two joined lakes of the first section, the Lago Mayor, with
+  boats for hire and, on its shore, the Casa del Lago, built in 1908 for the Automobile Club and a cultural centre of
+  the university since 1959. The smaller one beside it, the Lago Menor, is quieter. Both are man-made, planned under
+  Porfirio Díaz as a pleasure ground like the Bois de Boulogne. On the first Saturday of the month films are shown to
+  people in boats, the Lanchacinema. An identity card is commonly asked for as a pledge for a boat.
+  The second section has two more lakes, of 1960 and 1964, open day and night.

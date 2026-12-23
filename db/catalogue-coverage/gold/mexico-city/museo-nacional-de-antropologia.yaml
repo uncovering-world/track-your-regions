@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-nacional-de-antropologia
+ids: {wikidata: Q524249}
+statements:
+  name: Museo Nacional de Antropología
+  alias: [National Museum of Anthropology, MNA]
+  shape: area
+  location: {lat: 19.42611, lon: -99.18611}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: bosque-de-chapultepec, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Antropología_(México)", note: "in the first section, with its own door on Paseo de la Reforma"}
+  founded: {from: "1825", source: "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)", note: "as the National Mexican Museum, by decree of Guadalupe Victoria"}
+  construction: {from: "1963-02", until: "1964-09-17", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Antropología_(México)"}
+  maker:
+    - {value: Pedro Ramírez Vázquez, role: architect, source: "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)"}
+    - {value: Rafael Mijares Alcérreca, role: architect, source: "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)"}
+    - {value: Jorge Campuzano, role: architect, source: "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)"}
+    - {value: Ricardo de Robina, role: architect, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Antropología_(México)", note: "with the other three"}
+    - {value: José Chávez Morado, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Antropología_(México)", note: "the bronze relief on the column of the Paraguas"}
+    - {value: Manuel Felguérez, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Antropología_(México)", note: "the aluminium lattice of the courtyard"}
+  stood: {from: "1964", source: "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)"}
+  use: {value: museum, from: "1964-09-17", source: "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)"}
+  access: {value: open, source: "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/", note: "Tuesday to Sunday 09:00-18:00 (October 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/"}
+  visible: something
+  address: "Paseo de la Reforma y Calzada Gandhi s/n, 11560"
+  website: {value: "https://www.mna.inah.gob.mx/", source: "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)"
+  picture: "Musee National Anthropologie-Entree.jpg"
+kinds:
+  archaeology: {type: museum}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)"
+  - "https://es.wikipedia.org/wiki/Museo_Nacional_de_Antropología_(México)"
+  - "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Chapultepec"
+  - "https://www.inah.gob.mx/images/boletines/2026/187/Boletin_187.pdf"
+unmodelled: []
+notes: |
+  Mexico's great museum of its ancient peoples: rooms of archaeology on the ground floor round a courtyard, under a
+  roof called the Paraguas that hangs from one column, and rooms of ethnography on the floor above. In the Mexica room
+  stand the Piedra del Sol and the Coatlicue; in the room of the Gulf coast two Olmec heads; outside, on Paseo de la
+  Reforma, the Monolito de Tláloc.
+  Before 1964 the museum was in the old mint at Moneda 13 in the centre, from 1865. It gave its natural history to the
+  Chopo building after 1906 and its historical collections to Chapultepec Castle from 1940.
+  Wikivoyage has it open until 19:00, for 210 pesos, 105 for residents (February 2026). The institute repaired it
+  before the World Cup, from September to December 2025 and again from March 2026, and expected to be done by the end
+  of May; it says nothing of a closure. On 25 December 1985 thieves took 124 pieces; most were found in 1989.
+  The ethnographic rooms were remade from 2020: two opened in 2024 and three on 7 January 2025.

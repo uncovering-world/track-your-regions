@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotel-camino-real-polanco
+ids: {wikidata: Q111415618}
+statements:
+  name: Hotel Camino Real Polanco
+  alias: [Camino Real Polanco México, Camino Real Hotel, Hotel Camino Real]
+  shape: area
+  location: {lat: 19.42799, lon: -99.17946}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  construction: {until: "1968", source: "https://www.grupocaminoreal.com/blog/historia-camino-real-polanco-un-hotel-iconico-en-cdmx"}
+  maker:
+    - {value: Ricardo Legorreta, role: architect, source: "https://www.grupocaminoreal.com/blog/historia-camino-real-polanco-un-hotel-iconico-en-cdmx"}
+    - {value: Luis Barragán, role: designer, source: "https://mexicocity.cdmx.gob.mx/venues/camino-real/?lang=en", note: "the inside of the lobby"}
+    - {value: Mathias Goeritz, role: artist, source: "https://www.grupocaminoreal.com/blog/historia-camino-real-polanco-un-hotel-iconico-en-cdmx", note: "the pink lattice at the entrance, Celosía, and the golden mural in the lobby"}
+  stood: {from: "1968", source: "https://www.grupocaminoreal.com/blog/historia-camino-real-polanco-un-hotel-iconico-en-cdmx"}
+  use: {value: hotel, from: "1968-07-25", source: "https://www.grupocaminoreal.com/blog/historia-camino-real-polanco-un-hotel-iconico-en-cdmx"}
+  access: {value: open, source: "https://www.grupocaminoreal.com/blog/historia-camino-real-polanco-un-hotel-iconico-en-cdmx", note: "a working hotel (page read in December 2026)"}
+  visible: something
+  address: "Calzada General Mariano Escobedo 700, Anzures, 11590"
+  picture: "Camino Real de Polanco (Mexico City).jpg"
+kinds:
+  architecture: {}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.grupocaminoreal.com/blog/historia-camino-real-polanco-un-hotel-iconico-en-cdmx"
+  - "https://www.grupocaminoreal.com/blog/camino-real-polanco-un-hotel-museo-perfecto-para-tu-boda-en-la-ciudad-de-mexico"
+  - "https://mexicocity.cdmx.gob.mx/venues/camino-real/?lang=en"
+unmodelled:
+  - fact: "Works by Rufino Tamayo, Pedro Friedeberg and Mathias Goeritz hang in the Hotel Camino Real Polanco"
+    class: field-scope
+    missing: "works that a place holds and that have no file of their own"
+notes: |
+  A low hotel of courts, coloured walls and long passages, opened on the eve of the Olympic Games of 1968, with a
+  fountain court behind Goeritz's pink lattice. By its owner it covers 33,000 square metres on six floors. Tamayo's
+  fresco El hombre frente al infinito is of 1971, Friedeberg's mural Las 16 adivinanzas de un astronauta hindú of
+  1968. A tapestry by Anni Albers was lost for decades and found in 2018. Despite its name it stands in the colonia
+  Anzures, beside Polanco.

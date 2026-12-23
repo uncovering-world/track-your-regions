@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-historia-natural
+ids: {wikidata: Q25399903}
+statements:
+  name: Museo de Historia Natural y Cultura Ambiental
+  alias: [Museo de Historia Natural, Museum of Natural History]
+  shape: area
+  location: {lat: 19.40999, lon: -99.20151}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: bosque-de-chapultepec, source: "https://www.chapultepec.org.mx/espacio/museo-de-historia-natural-y-cultura-ambiental/", note: "in the second section"}
+  construction: {until: "1964", source: "https://www.chapultepec.org.mx/espacio/museo-de-historia-natural-y-cultura-ambiental/"}
+  maker: {value: Leónides Guadarrama, role: architect, source: "https://www.chapultepec.org.mx/espacio/museo-de-historia-natural-y-cultura-ambiental/"}
+  stood: {from: "1964", source: "https://www.chapultepec.org.mx/espacio/museo-de-historia-natural-y-cultura-ambiental/"}
+  use: {value: museum, from: "1964-10-24", source: "https://www.chapultepec.org.mx/espacio/museo-de-historia-natural-y-cultura-ambiental/"}
+  access: {value: open, source: "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/", note: "Tuesday to Sunday 10:00-17:00 (October 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/"}
+  visible: something
+  address: "Avenida de los Compositores, Segunda Sección"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_Historia_Natural_(México)"
+  picture: "Museo de Historia Natural y Cultura Ambiental 05.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_de_Historia_Natural_(México)"
+  - "https://www.chapultepec.org.mx/espacio/museo-de-historia-natural-y-cultura-ambiental/"
+  - "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/"
+  - "https://mexicocity.cdmx.gob.mx/venues/museum-natural-history-environmental-culture/?lang=en"
+unmodelled:
+  - fact: "The cast of a Diplodocus in the Museo de Historia Natural stood in the Chopo building from 1931 to 1963"
+    class: field-scope
+    missing: "a work's earlier home that is a place without a file: held_at holds places with one"
+notes: |
+  Ten half-spheres in the second section of Chapultepec, with 7,500 square metres of rooms on the universe, the earth,
+  evolution and the life of Mexico. The best known piece is the cast of a Diplodocus, one of those that Andrew
+  Carnegie and after him his widow gave to museums of the world. Its forerunner was the museum of natural history in
+  the Chopo building, open from 1 December 1913 until 1964; the name was widened in 2008 to take in the environment.
+  The ticket was 38 pesos on the trust's page of July 2025. The nearest metro is Constituyentes. Wikidata's item bears
+  the architect's name as its English label.
