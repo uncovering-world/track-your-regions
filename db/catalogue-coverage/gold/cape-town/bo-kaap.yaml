@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bo-kaap
+ids: {wikidata: Q2418250}
+statements:
+  name: Bo-Kaap
+  alias: [Malay Quarter, Schotschekloof, Slamsebuurt, Maleierbuurt]
+  shape: area
+  location: {value: {lat: -33.92083, lon: 18.41528}, source: "https://en.wikipedia.org/wiki/Bo-Kaap", note: "the point of both articles; Wikidata's lies some 250 metres west of it, up Signal Hill"}
+  placed_in: South Africa > Western Cape > Cape Town
+  founded: {from: "1760", source: "https://en.wikipedia.org/wiki/Bo-Kaap", note: "the year Jan de Waal bought the first land; he built houses to let from 1763"}
+  access: {value: open, source: "https://iol.co.za/capetimes/news/2026-12-21-bo-kaap-tourism-restrictions-put-local-businesses-festive-season-trade-at-risk/", note: "public streets where people live. Since 1 December 2026 the residents' association asks tour operators from outside to bring no walking or bus groups; the city has not banned them, and visitors on their own may come. Buses of 36 seats or more may not enter Upper Wale Street"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bo-Kaap"
+  picture: "Bo-Kaap from roof of Strand South hotel, Cape Town.jpg"
+  outline: {osm: relation/2034623}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bo-Kaap"
+  - "https://af.wikipedia.org/wiki/Bo-Kaap"
+  - "https://www.iziko.org.za/museums/bo-kaap-museum/"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://iol.co.za/capetimes/news/2026-11-30-bo-kaap-residents-call-on-outside-tour-operators-to-stay-away-from-1-december/"
+  - "https://iol.co.za/capetimes/news/2026-12-21-bo-kaap-tourism-restrictions-put-local-businesses-festive-season-trade-at-risk/"
+  - "https://groundup.org.za/article/cape-town-failing-to-control-mass-tourism-says-bo-kaap-association/"
+unmodelled:
+  - fact: "Tuan Guru, Imam Abdullah Kadi Abdus Salaam, was the first imam of the Auwal Mosque in Cape Town's Bo-Kaap"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The old Muslim quarter on the slope of Signal Hill, with steep cobbled streets, houses in bright colours and mosques. Most of it was built
+  between 1760 and 1840, and it holds the largest concentration of architecture from before 1850 in South Africa.
+  Of the first tenants the pages tell differently: Jan de Waal let houses to people he held as slaves, by the English article, and craftsmen from Europe lived
+  here, by others. After the end of slavery in 1834 many freed people moved in, and it became the centre of Cape Malay culture. While they were let the houses were white; the custom of painting them seems to be of the late 20th
+  century.
+  The Auwal Mosque is held to be the first mosque of the country: of 1794 by the English article, of 1798 by the Afrikaans one. Under
+  apartheid parts of it were declared for Malays only by the Group Areas Act, and Christian Coloured, Indian and African families were
+  forced out, to places such as Gugulethu and Mitchell's Plain.
+  In 2026 its people protest against crowds of tour groups that gather before private houses and photograph them. The neighbourhood
+  is a home first, their association says; guides who live there go on working.

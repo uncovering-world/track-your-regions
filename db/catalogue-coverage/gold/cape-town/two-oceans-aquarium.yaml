@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: two-oceans-aquarium
+ids: {wikidata: Q1783786}
+statements:
+  name: Two Oceans Aquarium
+  shape: point
+  location: {lat: -33.90806, lon: 18.41767}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: victoria-and-alfred-waterfront, source: "https://www.aquarium.co.za/about"}
+  construction:
+    - {until: "1995-11-13", source: "https://en.wikipedia.org/wiki/Two_Oceans_Aquarium", note: "the day it opened"}
+    - {from: "2025-05", until: "2026-11-30", source: "https://www.aquarium.co.za/foundation/news/how-we-built-the-new-penguin-exhibit-at-the-two-oceans-aquarium", note: "the new Penguin Exhibit, where the Seal Pool was"}
+  stood: {from: "1995", source: "https://en.wikipedia.org/wiki/Two_Oceans_Aquarium"}
+  use: {value: aquarium, from: "1995-11-13", source: "https://en.wikipedia.org/wiki/Two_Oceans_Aquarium"}
+  access: {value: open, source: "https://www.aquarium.co.za/visit-us", note: "daily 09:30-18:00 (read in December 2026)"}
+  visible: something
+  address: "Dock Road, V&A Waterfront"
+  website: "https://www.aquarium.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Two_Oceans_Aquarium"
+  picture: "Two Oceans Aquarium entrance.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Two_Oceans_Aquarium"
+  - "https://www.aquarium.co.za/"
+  - "https://www.aquarium.co.za/about"
+  - "https://www.aquarium.co.za/visit-us"
+  - "https://www.aquarium.co.za/foundation/news/how-we-built-the-new-penguin-exhibit-at-the-two-oceans-aquarium"
+unmodelled: []
+notes: |
+  An aquarium of the two oceans that meet off southern Africa, the Atlantic and the Indian. Its best-known tank is a forest of
+  living kelp; others hold ragged-tooth sharks, rays and turtles, and one is seen from a glass tunnel 10 metres
+  long. The aquarium's own dive school takes people to dive in one of the tanks.
+  The penguins, African and northern rockhopper, have had a new home here since 30 November 2026.

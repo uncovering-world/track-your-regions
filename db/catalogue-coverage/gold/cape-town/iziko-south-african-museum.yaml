@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iziko-south-african-museum
+ids: {wikidata: Q6102031}
+statements:
+  name: Iziko South African Museum
+  alias: [South African Museum, Suid-Afrikaanse Museum]
+  shape: point
+  location: {lat: -33.92864, lon: 18.41522}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: companys-garden, source: "https://www.iziko.org.za/museums/south-african-museum/"}
+  founded: {from: "1825", source: "https://en.wikipedia.org/wiki/Iziko_South_African_Museum", note: "by the governor Lord Charles Somerset"}
+  stood: {from: "1897", source: "https://www.iziko.org.za/museums/south-african-museum/", note: "the year it moved to its present building"}
+  use: {value: museum, from: "1897", source: "https://www.iziko.org.za/museums/south-african-museum/"}
+  access: {value: open, source: "https://www.iziko.org.za/news/iziko-south-african-museum-offers-complimentary-multi-site-access-during-upgrades/", note: "some halls are shut for maintenance, by a page of June 2026 that names no end; until then the ticket also admits to the National Gallery, the Slave Lodge or the Bo-Kaap Museum. Hours by https://www.iziko.org.za/visit/: Monday to Friday 09:00-17:00, Saturday and Sunday 08:00-16:00; closed on 25 December and 1 May (read in December 2026)"}
+  visible: something
+  address: "25 Queen Victoria Street, Gardens"
+  website: "https://www.iziko.org.za/museums/south-african-museum/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Iziko_South_African_Museum"
+  picture: "Iziko South African Museum.JPG"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Iziko_South_African_Museum"
+  - "https://af.wikipedia.org/wiki/Suid-Afrikaanse_Museum"
+  - "https://www.iziko.org.za/museums/south-african-museum/"
+  - "https://www.iziko.org.za/visit/"
+  - "https://www.iziko.org.za/news/iziko-south-african-museum-offers-complimentary-multi-site-access-during-upgrades/"
+unmodelled:
+  - fact: "Some halls of the Iziko South African Museum in Cape Town were shut for maintenance in June 2026, with no end named; The Power of Rock Art, Home Coming, Sea and Us, Gaisphere, The Art of Science, Tata Madiba, and Humanity and Bees were open"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+  - fact: "Albert John Hesse was curator of the South African Museum in Cape Town from 1924 to 1974"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Frank Talbot, an expert on fishes, worked at the South African Museum in Cape Town from 1958 to 1964"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The country's first museum, by the English article, in the Company's Garden: more than a million and a half
+  specimens, from fossils to insects, with stone tools and rock art of the San beside them. The article describes a
+  whale well with a blue whale skeleton of 20.5 metres, the Lydenburg Heads, a cast of the first coelacanth and the
+  Karoo's mammal-like reptiles; whether these halls are among those shut in 2026 the museum's page does not say, so ask first.
+  From the early 20th century the museum made casts of living Khoi and San people and showed them as specimens. The Bushman Diorama, in which some
+  of the casts stood, was closed in April 2001.
+  The Planetarium in the same building has a file, hours and a ticket of its own.

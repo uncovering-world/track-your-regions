@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-nelson-hotel
+ids: {wikidata: Q18378411}
+statements:
+  name: Mount Nelson Hotel
+  alias: ["Mount Nelson, A Belmond Hotel, Cape Town", Belmond Mount Nelson Hotel, The Nellie, The Pink Lady]
+  shape: point
+  location: {lat: -33.93209, lon: 18.41167}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "1894", until: "1899-03-06", source: "https://www.theheritageportal.co.za/book-review/old-hotels-cape-town-1890-1911-michael-walker", note: "designed and built from 1894; the day of opening is from https://en.wikipedia.org/wiki/Belmond_Mount_Nelson_Hotel"}
+    - {from: "1897", until: "1901", source: "https://www.artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=325", note: "coal cellars, alterations and additions"}
+    - {from: "1922", until: "1922", source: "https://www.artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=325", note: "extensions"}
+    - {from: "1926", until: "1926", source: "https://www.artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=325", note: "remodelled"}
+    - {from: "1973", until: "1973", source: "https://en.wikipedia.org/wiki/Belmond_Mount_Nelson_Hotel", note: "the Oasis wing"}
+  maker:
+    - {value: "Dunn & Watson", role: architect, source: "https://www.theheritageportal.co.za/book-review/old-hotels-cape-town-1890-1911-michael-walker", note: "of London; Herbert Baker was their architect on the spot"}
+    - {value: "William Cubitt & Company", role: builder, source: "https://www.theheritageportal.co.za/book-review/old-hotels-cape-town-1890-1911-michael-walker"}
+    - {value: "Baker & Masey", role: architect, source: "https://www.artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=325", note: "the additions of 1897 to 1901"}
+    - {value: "Parker & Forsyth", role: architect, source: "https://www.artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=325", note: "the extensions of 1922"}
+    - {value: F. K. Kendall, role: architect, source: "https://www.artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=325", note: "the remodelling of 1926"}
+  stood: {from: "1899", source: "https://en.wikipedia.org/wiki/Belmond_Mount_Nelson_Hotel"}
+  use:
+    - {value: hotel, from: "1899-03-06", source: "https://en.wikipedia.org/wiki/Belmond_Mount_Nelson_Hotel"}
+    - {value: headquarters of the British command in the Boer War, from: "1899", until: "", source: "https://en.wikipedia.org/wiki/Belmond_Mount_Nelson_Hotel", note: "while it went on as a hotel; the war began in October 1899"}
+  closure: {from: "1993", until: "199X", source: "https://en.wikipedia.org/wiki/Belmond_Mount_Nelson_Hotel", note: "for six months, after an electrical fire"}
+  access: {value: open, source: "https://www.belmond.com/hotels/africa/south-africa/cape-town/belmond-mount-nelson-hotel/", note: "a working hotel; its restaurants and its afternoon tea are for visitors too (read in December 2026)"}
+  visible: something
+  address: "76 Orange Street, Gardens"
+  website: "https://www.belmond.com/hotels/africa/south-africa/cape-town/belmond-mount-nelson-hotel/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Belmond_Mount_Nelson_Hotel"
+  picture: "Mount Nelson Hotel (3464448937).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Belmond_Mount_Nelson_Hotel"
+  - "https://www.belmond.com/hotels/africa/south-africa/cape-town/belmond-mount-nelson-hotel/"
+  - "https://mediahub.belmond.com/celebrating-125-years-mount-nelson-a-belmond-hotel-cape-town-is-a-pioneer-of-south-africas-creative-spirit/"
+  - "https://www.theheritageportal.co.za/book-review/old-hotels-cape-town-1890-1911-michael-walker"
+  - "https://www.artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=325"
+unmodelled:
+  - fact: "Winston Churchill stayed as a young war correspondent at the Mount Nelson Hotel in Cape Town during the Boer War, which began in October 1899"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The pink hotel at the top of Government Avenue, in gardens under Table Mountain, known for its afternoon tea. Sir Donald
+  Currie of the Union-Castle Line built it for the first-class passengers of his ships, and it was the first hotel in South Africa
+  with hot and cold running water. It was painted pink in 1918, for peace, by its own page.
+  In the Boer War the British planned their campaign from it, and Winston Churchill stayed here as a war
+  correspondent. The gate and the drive of palms were made for the visit of the Prince of Wales in 1925.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: clock-tower
+ids: {wikidata: Q55634395}
+statements:
+  name: Clock Tower
+  alias: ["Port Captain's Office"]
+  shape: point
+  location: {lat: -33.90646, lon: 18.42217}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: victoria-and-alfred-waterfront, source: "https://en.wikipedia.org/wiki/V&A_Waterfront"}
+  construction: {until: "1882", source: "https://sahistory.org.za/place/clocktower-table-bay-harbour-cape-town"}
+  stood: {from: "1882", source: "https://sahistory.org.za/place/clocktower-table-bay-harbour-cape-town"}
+  use: {value: "port captain's office", from: "1882", until: "", source: "https://sahistory.org.za/place/clocktower-table-bay-harbour-cape-town"}
+  access: {value: open, source: "https://citysightseeing.co.za/en/cape-town/the-clock-tower", note: "daily 09:00-16:00, and until 19:00 from Friday to Sunday in the festive season, by the tour bus company (read in December 2026)"}
+  visible: something
+  picture: "Waterfront - Clocktower (Cape Town).jpg"
+kinds:
+  towers: {}
+sources:
+  - "https://en.wikipedia.org/wiki/V&A_Waterfront"
+  - "https://sahistory.org.za/place/clocktower-table-bay-harbour-cape-town"
+  - "https://www.sa-venues.com/attractionswc/waterfront.htm"
+  - "https://citysightseeing.co.za/en/cape-town/the-clock-tower"
+unmodelled: []
+notes: |
+  The red Victorian Gothic tower of the old docks, with pointed windows and a clock brought from Edinburgh. The port
+  captain watched the whole harbour from a room of mirrors on its second floor, and a gauge on the ground floor
+  told the level of the tide. It was restored in 1997, and its red matched to scrapings of the first paint.
+  It has begun to lean slightly, and the lean has been stopped. The ferries to Robben Island leave next to it.

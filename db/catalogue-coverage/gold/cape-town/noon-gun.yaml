@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: noon-gun
+ids: {wikidata: Q1776410}
+statements:
+  name: Noon Gun
+  alias: [Noon Day Gun, Signal Hill Gun, Middagkanon]
+  shape: none
+  placed_in: South Africa > Western Cape > Cape Town
+  held_at: {value: signal-hill, from: "1902-08-04", source: "https://en.wikipedia.org/wiki/Noon_Gun", note: "at Lion Battery, from its first signal there; the time gun was fired in the town before that"}
+  access: {value: restricted, source: "https://en.wikipedia.org/wiki/Noon_Gun", note: "the viewing place was closed to the public about 2021 by this article, and the firing is seen and heard from the parking lot outside the gate. https://www.sa-venues.com/attractionswc/noon-day-gun.htm, without a date, still invites visitors from 11:30"}
+  season_rule: {value: "Fires at 12:00 every day except Sundays and public holidays, as a time signal", source: "https://en.wikipedia.org/wiki/Noon_Gun"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Noon_Gun"
+  picture: "Noon Gun Firing Signal Hill Cape Town 4 September 2008.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Noon_Gun"
+  - "https://af.wikipedia.org/wiki/Middagkanon"
+  - "https://www.sa-venues.com/attractionswc/noon-day-gun.htm"
+  - "https://www.sa-venues.com/things-to-do/westerncape/watch-the-firing-of-the-noon-day-gun/"
+unmodelled: []
+notes: |
+  A cannon shot over the city at noon, a time signal of Cape Town since 1806. Two guns stand ready at Lion Battery, on Military Road on Signal
+  Hill, and the second fires if the first fails. They are 18-pounders cast by Walker & Co. in 1794, the oldest guns in daily
+  use in the world by the English article. The Navy loads them, and the astronomical observatory sets off the shot.
+  They were moved up here in 1902 because the noise troubled the people of the town.
+  You need not climb the hill to know it: the shot is heard across the city centre.

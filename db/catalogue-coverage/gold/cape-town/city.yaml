@@ -1,0 +1,71 @@
+complete: true
+# The fields Cape Town's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+fields:
+  name: 1
+  stood: 1
+  founded: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1
+skipped:
+  - {slug: nelson-mandela, reason: "A person, whom the model holds as a name a place's statement carries and never as a record; the places say how each is tied to them"}
+  - {slug: desmond-tutu, reason: "A person, whom the model holds as a name a place's statement carries and never as a record; the places say how each is tied to them"}
+  - {slug: jan-van-riebeeck, reason: "A person, whom the model holds as a name a place's statement carries and never as a record; the places say how each is tied to them"}
+  - {slug: long-walk-to-freedom, reason: "A book, which the model holds as a name a place's statement carries and never as a record"}
+notes: |
+  Four lines of the survey have no file: three persons and a book, by the rule in the guidelines. Two subjects are
+  added: the koesister, which the survey's line of the koeksister does not cover, and the rugby ground at Newlands.
+  The outlines and lines are read from OpenStreetMap's planet data of December 2026. Thirty-eight areas have no
+  outline, since the map draws no ground of theirs: the wine estates and districts, Table Mountain and its
+  neighbours, the capes and coves of the south, Hout Bay, Hermanus, Paarl, Simon's Town and Khayelitsha. It draws
+  only a part of the Jonkershoek reserve, of Tokai Forest and of the Hoerikwaggo Trail, so they have none either.
+  The trip round the peninsula states no line: each guide has a way of its own. The market of the Oranjezicht farm,
+  the trip, the trail and the winelands have no point.
+  What was shut late in 2026, by the pages read in December: the Maritime Centre for good, Newlands rugby ground
+  since 2021, tours of Parliament, Orange Kloof on Table Mountain, the tea room of the Rhodes Memorial, and two
+  overnight routes in the Hottentots Holland. The Franschhoek Pass is under repair and shuts again on 5 January
+  2027. A place wholly shut says so in its access, and a part shut is a gap of the class part-state.

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-town-city-hall
+ids: {wikidata: Q4817466}
+statements:
+  name: Cape Town City Hall
+  alias: [City Hall]
+  shape: point
+  location: {lat: -33.92528, lon: 18.42389}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {until: "1905", source: "https://en.wikipedia.org/wiki/Cape_Town_City_Hall", note: "after a competition approved in 1893; the infobox has it completed in 1900 and opened in 1905"}
+    - {from: "1925", until: "1925", source: "https://en.wikipedia.org/wiki/Cape_Town_City_Hall", note: "22 bells added to the carillon in the tower, a memorial of the First World War"}
+  maker:
+    - {value: Harry Austin Reid, role: architect, source: "https://en.wikipedia.org/wiki/Cape_Town_City_Hall", note: "Harry in the text of the article, Henry in its infobox"}
+    - {value: Frederick George Green, role: architect, source: "https://en.wikipedia.org/wiki/Cape_Town_City_Hall"}
+    - {value: T. Howard, role: builder, source: "https://en.wikipedia.org/wiki/Cape_Town_City_Hall"}
+    - {value: F. G. Scott, role: builder, source: "https://en.wikipedia.org/wiki/Cape_Town_City_Hall"}
+  stood: {from: "1905", source: "https://en.wikipedia.org/wiki/Cape_Town_City_Hall"}
+  use:
+    - {value: offices of the city, from: "1905", until: "", source: "https://en.wikipedia.org/wiki/Cape_Town_City_Hall", note: "they have moved to the Civic Centre; the council still meets here at times"}
+    - {value: concert hall, from: "1905", source: "https://iol.co.za/capeargus/news/2025-09-18-cape-town-city-hall-a-landmark-of-culture-and-history/", note: "the Grand Hall, today the main venue of the city's philharmonic orchestra"}
+    - {value: library, from: "1982", until: "2008", source: "https://en.wikipedia.org/wiki/Cape_Town_City_Hall", note: "the Central Library, now in the Old Drill Hall next door"}
+    - {value: exhibition on Nelson Mandela, source: "https://www.capetown.gov.za/explore-and-enjoy/arts-and-culture/art-in-the-city/nelson-mandela-in-cape-town-legacy-exhibition/", note: "permanent, on the first floor"}
+  access: {value: open, source: "https://www.capetown.gov.za/explore-and-enjoy/arts-and-culture/art-in-the-city/nelson-mandela-in-cape-town-legacy-exhibition/", note: "the Legacy Exhibition and the balcony, Tuesday to Friday 10:00-16:00, shut at weekends, on Mondays and on public holidays; the page asks visitors to write two days ahead. The Grand Hall is entered for a concert (read in December 2026)"}
+  visible: something
+  address: "Darling Street, on the Grand Parade"
+  website: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-signature-venues/cape-town-city-hall/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cape_Town_City_Hall"
+  picture: "Ayuntamiento, Ciudad del Cabo, Sudáfrica, 2018-07-19, DD 08.jpg"
+kinds:
+  architecture: {}
+  historical-sites: {}
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cape_Town_City_Hall"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-signature-venues/cape-town-city-hall/"
+  - "https://www.capetown.gov.za/explore-and-enjoy/arts-and-culture/art-in-the-city/nelson-mandela-in-cape-town-legacy-exhibition/"
+  - "https://iol.co.za/capeargus/news/2025-09-18-cape-town-city-hall-a-landmark-of-culture-and-history/"
+  - "https://sahistory.org.za/place/city-hall-cape-town"
+  - "https://en.wikipedia.org/wiki/Desmond_Tutu"
+unmodelled:
+  - fact: "Nelson Mandela gave his first public speech from the balcony of Cape Town City Hall on 11 February 1990, hours after his release from prison"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Desmond Tutu and Nelson Mandela met at Cape Town City Hall on 11 February 1990 for the first time in 35 years"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The Edwardian city hall of honey-coloured limestone shipped from Bath, on the Grand Parade. Its clock chimes the
+  Westminster quarters, and the organ in the Grand Hall has 3,165 pipes.
+  Nelson Mandela spoke from its balcony on the day he was freed. A life-size bronze of him by Xhanti Mpakama and Barry
+  Jackson has stood on that spot since 24 July 2018, and the exhibition lets visitors out onto the balcony. By the Cape
+  Argus of September 2025 a second permanent show, The Attic, of things the city has collected, is on the third floor.
+  After the fire at Parliament the State of the Nation Address of 10 February 2022 was moved here.

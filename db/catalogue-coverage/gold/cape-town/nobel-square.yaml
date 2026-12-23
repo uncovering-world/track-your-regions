@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nobel-square
+ids: {wikidata: Q1994692}
+statements:
+  name: Nobel Square
+  alias: [Nobelplein]
+  shape: area
+  location: {lat: -33.90658, lon: 18.41972}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: victoria-and-alfred-waterfront, source: "https://en.wikipedia.org/wiki/Nobel_Square"}
+  construction: {until: "2005-12", source: "https://en.wikipedia.org/wiki/Nobel_Square", note: "the month it opened"}
+  maker:
+    - {value: Claudette Schreuders, role: artist, source: "https://en.wikipedia.org/wiki/Nobel_Square", note: "the four laureates"}
+    - {value: Noria Mabasa, role: artist, source: "https://en.wikipedia.org/wiki/Nobel_Square", note: "Peace and Democracy"}
+  stood: {from: "2005-12", source: "https://en.wikipedia.org/wiki/Nobel_Square"}
+  commemorates: [Q212955, Q43033, Q151813, Q8023]
+  depicts: [Q212955, Q43033, Q151813, Q8023]
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Nobel_Square", note: "a public square"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nobel_Square"
+  picture: "Cape Town 16.08.2009 16-19-17.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+  squares-and-streets: {type: square}
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/Nobel_Square"
+  - "https://af.wikipedia.org/wiki/Nobelplein"
+  - "https://www.wikidata.org/wiki/Q1994692"
+  - "https://iol.co.za/capetimes/news/2026-10-14-western-cape-to-explore-honouring-navi-pillay-with-nobel-square-statue/"
+unmodelled: []
+notes: |
+  Four bronze figures, a little over life size, of the South Africans who had won the Nobel Peace Prize when the square was made: Albert
+  Luthuli, Desmond Tutu, F. W. de Klerk and Nelson Mandela. They stand in a half circle with Table Mountain behind them, and words of
+  each are cut into the ground at their feet. A fifth sculpture, Peace and Democracy, stands for the women and children
+  of the struggle against apartheid.
+  Navi Pillay won the prize in 2026, and the province is looking into adding a statue of her; there was none in October 2026.

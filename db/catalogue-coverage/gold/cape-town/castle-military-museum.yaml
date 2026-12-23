@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castle-military-museum
+statements:
+  name: Castle Military Museum
+  alias: [Military Museum, Castle of Good Hope Military Museum]
+  shape: point
+  location: {value: {lat: -33.92558, lon: 18.42787}, source: "https://commons.wikimedia.org/wiki/File:Interior_of_the_military_museum_at_the_Castle_of_Good_Hope_June_2026.jpg", note: "where a photograph of its rooms was taken in June 2026"}
+  placed_in: South Africa > Western Cape > Cape Town
+  part_of: {value: castle-of-good-hope, role: feature, source: "https://castleofgoodhope.co.za/index.php/visitors-information/castle-layout", note: "on the Castle's plan; it is reached through the Castle's gate and with its ticket"}
+  stood: {from: "1679", source: "https://en.wikipedia.org/wiki/Castle_of_Good_Hope", note: "the Castle it is housed in"}
+  use: {value: museum, source: "https://castleofgoodhope.co.za/index.php/history-heritage/dungeons-historic-rooms/historic-rooms"}
+  access: {value: open, source: "https://castleofgoodhope.co.za/index.php/visitors-information/general-information", note: "in the hours of the Castle, every day 09:00-16:00, last tickets at 15:15; no hours of its own are given (read in December 2026)"}
+  visible: something
+  address: "Castle of Good Hope, corner of Castle and Darling Streets"
+  website: "https://castleofgoodhope.co.za/index.php/history-heritage/dungeons-historic-rooms/historic-rooms"
+  picture: "Interior of the military museum at the Castle of Good Hope June 2026.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://castleofgoodhope.co.za/index.php/history-heritage/dungeons-historic-rooms/historic-rooms"
+  - "https://castleofgoodhope.co.za/index.php/visitors-information/castle-layout"
+  - "https://castleofgoodhope.co.za/index.php/visitors-information/general-information"
+  - "https://en.wikipedia.org/wiki/Castle_of_Good_Hope"
+  - "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop"
+  - "https://commons.wikimedia.org/wiki/File:Interior_of_the_military_museum_at_the_Castle_of_Good_Hope_June_2026.jpg"
+unmodelled: []
+notes: |
+  The museum inside the Castle of Good Hope on the Castle's long tie with defence and garrison life, and on the people
+  who served within its walls and beyond them. The year it opened stands on none of the pages read.

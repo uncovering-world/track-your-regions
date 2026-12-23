@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zeitz-mocaa
+ids: {wikidata: Q28003638}
+statements:
+  name: Zeitz Museum of Contemporary Art Africa
+  alias: [Zeitz MOCAA, Zeitz Museum van Kontemporêre Kuns Afrika]
+  shape: point
+  location: {lat: -33.90833, lon: 18.42278}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: victoria-and-alfred-waterfront, source: "https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa"}
+  construction:
+    - {from: "1921", until: "1924", source: "https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa", note: "the grain silo, built by indentured labourers"}
+    - {from: "2014", until: "2017", source: "https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa", note: "the silo turned into a museum"}
+  maker: {value: Heatherwick Studio, role: architect, source: "https://heatherwick.com/project/zeitz-mocaa/", note: "the museum in the silo"}
+  stood: {from: "1924", source: "https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa"}
+  use:
+    - {value: grain silo, from: "1924", until: "2001", source: "https://af.wikipedia.org/wiki/Zeitz_Museum_van_Kontemporêre_Kuns_Afrika", note: "the year it went out of use; the year it was finished is from https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa"}
+    - {value: art museum, from: "2017-09-22", source: "https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa"}
+  access: {value: open, source: "https://zeitzmocaa.museum/plan-your-visit", note: "daily 10:00-18:00, last entry 17:30; shut on 25 December 2026 and 1 January 2027 (read in December 2026)"}
+  visible: something
+  address: "Silo District, South Arm Road, V&A Waterfront"
+  website: "https://zeitzmocaa.museum/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa"
+  picture: "Zeitz Museum of Contemporary Art Africa, Cape Town ( 1050775).jpg"
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa"
+  - "https://af.wikipedia.org/wiki/Zeitz_Museum_van_Kontemporêre_Kuns_Afrika"
+  - "https://zeitzmocaa.museum/"
+  - "https://zeitzmocaa.museum/our-story"
+  - "https://zeitzmocaa.museum/plan-your-visit"
+  - "https://heatherwick.com/project/zeitz-mocaa/"
+unmodelled:
+  - fact: "Koyo Kouoh was executive director and chief curator of Zeitz MOCAA in Cape Town from May 2019 until her death in May 2025"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The largest museum of contemporary art from Africa and its diaspora, in a grain silo 57 metres high on the harbour.
+  The designers cut a tall hall out of its 42 concrete tubes; its form is taken from a single grain of corn, and
+  light falls in through their tops, covered with thick glass. The hall is as much a reason to come as the art.
+  The exhibitions change. Part of the art is Jochen Zeitz's collection, lent for his lifetime. On top of the museum is a garden of
+  sculpture, and the upper part of the building is a hotel.
+  African citizens who come between 10:00 and 13:00 on a Wednesday enter free.

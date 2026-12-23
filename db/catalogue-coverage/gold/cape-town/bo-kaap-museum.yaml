@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bo-kaap-museum
+ids: {wikidata: Q55904371}
+statements:
+  name: Iziko Bo-Kaap Museum
+  alias: [Bo-Kaap Museum]
+  shape: point
+  location: {lat: -33.92127, lon: 18.41473}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: bo-kaap, source: "https://www.iziko.org.za/museums/bo-kaap-museum/"}
+  construction:
+    - {until: "1768", source: "https://www.iziko.org.za/museums/bo-kaap-museum/", note: "the page dates the house back to 1768; both articles on the Bo-Kaap have it among the houses built from 1763"}
+    - {from: "197X", until: "197X", source: "https://www.iziko.org.za/museums/bo-kaap-museum/", note: "restored in the middle of the decade, with later changes taken away"}
+  maker: {value: Jan de Waal, role: builder, source: "https://af.wikipedia.org/wiki/Bo-Kaap"}
+  stood: {from: "1768", source: "https://www.iziko.org.za/museums/bo-kaap-museum/"}
+  use:
+    - {value: house, from: "1768", until: "", source: "https://www.iziko.org.za/museums/bo-kaap-museum/"}
+    - {value: museum, from: "1978-04-22", source: "https://www.iziko.org.za/museums/bo-kaap-museum/"}
+  access: {value: open, source: "https://www.iziko.org.za/visit/", note: "Monday to Friday 09:00-17:00 and Saturday 08:00-16:00, shut on Sundays; closed on 25 December, 1 May and 1 and 2 January (read in December 2026)"}
+  visible: something
+  address: "71 Wale Street, Bo-Kaap"
+  website: "https://www.iziko.org.za/museums/bo-kaap-museum/"
+  picture: "Bo-Kaap Museum 02 CT.jpg"
+kinds:
+  history-museums: {}
+  historic-houses: {}
+sources:
+  - "https://www.iziko.org.za/museums/bo-kaap-museum/"
+  - "https://www.iziko.org.za/visit/"
+  - "https://en.wikipedia.org/wiki/Bo-Kaap"
+  - "https://af.wikipedia.org/wiki/Bo-Kaap"
+unmodelled: []
+notes: |
+  A small museum of the Bo-Kaap and its Muslim community, in the only house built by Jan de Waal there that keeps its original form. It has a
+  curved Baroque parapet, a stoep with a seat at each end and a courtyard at the back.
+  It opened as a house furnished like that of a Cape Muslim family of the 19th century. Iziko itself calls that picture
+  stereotypical, and now tells the history of the community through forced removals and resistance.

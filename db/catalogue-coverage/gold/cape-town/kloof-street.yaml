@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kloof-street
+ids: {wikidata: Q138028440}
+statements:
+  name: Kloof Street
+  shape: line
+  location: {lat: -33.92806, lon: 18.41211}
+  length_km: {value: 1.4, source: "https://en.wikipedia.org/wiki/Kloof_Street"}
+  placed_in: South Africa > Western Cape > Cape Town
+  stood: true
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Kloof_Street", note: "a public street with pavements on both sides, and stops of the MyCiTi bus"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kloof_Street"
+  picture: "View Westwards Up Kloof Street, Towards Table Mountain, in Cape Town CBD, Cape Town.jpg"
+  line: [{osm: way/4828699}, {osm: way/4828706}, {osm: way/701922961}, {osm: way/740789113}, {osm: way/740789114}, {osm: way/740789115}, {osm: way/740789116}, {osm: way/740789190}, {osm: way/740789191}, {osm: way/740801900}, {osm: way/1267754040}, {osm: way/1273418623}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Kloof_Street"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+unmodelled:
+  - fact: "Harry Schwarz, later a politician against apartheid and South Africa's ambassador to the United States, stayed in a house on Kloof Street in Cape Town when he moved to the city in 1934"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A street of restaurants, cafés and shops through Gardens, from the edge of the city centre up towards Table Mountain and Lion's
+  Head; its name is the Afrikaans for ravine. Time Out ranked it 22nd of the world's coolest streets in
+  2025, and first in Africa.
+  The article's text has the street run east to west, with its upper end in the east; its own picture looks
+  up the street westwards, to Table Mountain.

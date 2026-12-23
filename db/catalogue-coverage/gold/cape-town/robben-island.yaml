@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: robben-island
+ids: {wikidata: Q192493, whc: "916"}
+statements:
+  name: Robben Island
+  alias: [Robbeneiland, Eyland Cornelia]
+  shape: area
+  location: {lat: -33.805, lon: 18.37}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {until: "1865", source: "https://en.wikipedia.org/wiki/Robben_Island", note: "the lighthouse"}
+    - {from: "1891-04", until: "", source: "https://en.wikipedia.org/wiki/Robben_Island", note: "11 houses for people with leprosy, from their cornerstones"}
+    - {from: "1939", until: "1940", source: "https://en.wikipedia.org/wiki/Robben_Island", note: "Murray's Bay Harbour"}
+    - {from: "1969", until: "1969", source: "https://en.wikipedia.org/wiki/Robben_Island", note: "the Moturu Kramat, the shrine of Sayed Abdurahman Moturu"}
+  use:
+    - {value: "place of banishment and prison, mostly for political prisoners", from: "1658", until: "", source: "https://en.wikivoyage.org/wiki/Robben_Island", note: "from Autshumato on, the first political prisoner"}
+    - {value: whaling station, from: "1806", until: "", source: "https://en.wikipedia.org/wiki/Robben_Island"}
+    - {value: leper colony, from: "1845", until: "", source: "https://en.wikipedia.org/wiki/Robben_Island"}
+    - {value: fortified military base, from: "1936", until: "", source: "https://en.wikipedia.org/wiki/Robben_Island", note: "in the Second World War; the army took over the island in 1936 by https://en.wikivoyage.org/wiki/Robben_Island"}
+    - {value: prison of the apartheid state, from: "1961", until: "1996", source: "https://en.wikipedia.org/wiki/Robben_Island", note: "the maximum-security prison for political prisoners closed in 1991, the medium-security one in 1996"}
+    - {value: museum, from: "1997", source: "https://en.wikipedia.org/wiki/Robben_Island"}
+  closure: {from: "2025-06-16", until: "2025-09-01", source: "https://iol.co.za/travel/south-africa/2025-06-05-robben-island-to-host-g20-delegations-tours-suspended-for-renovations/", note: "all public tours, for repairs; announced beforehand"}
+  access: {value: open, source: "https://iol.co.za/capetimes/news/2026-10-13-south-african-children-aged-15-and-under-can-visit-robben-island-free/", note: "only on the museum's tour, by ferry from the Nelson Mandela Gateway at the Waterfront, daily at 09:00, 11:00 and 13:00 (by a page of October 2026 on free tickets for children). It takes three and a half to four hours; the sea or a broken ferry can stop it, as on 1 December 2026, so confirm the sailing: https://www.capetownetc.com/news/robben-island-ferry-turns-back-as-festive-season-gets-under-way/"}
+  visible: something
+  website: {value: "http://www.robben-island.org.za", source: "https://www.wikidata.org/wiki/Q192493", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Robben_Island"
+  picture: "Robben Island - Cape Town, South Africa (3883849594).jpg"
+  outline: {osm: relation/2302069}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1999", source: "https://en.wikipedia.org/wiki/Robben_Island"}
+    criterion: [iii, vi]
+    area_ha: {value: 475, source: "https://www.wikidata.org/wiki/Q192493", note: "the item's figure in hectares; the island itself is of 5.18 square kilometres"}
+  historical-sites: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Robben_Island"
+  - "https://af.wikipedia.org/wiki/Robbeneiland"
+  - "https://en.wikipedia.org/wiki/Robben_Island_(prison)"
+  - "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_South_Africa"
+  - "https://en.wikivoyage.org/wiki/Robben_Island"
+  - "https://www.wikidata.org/wiki/Q192493"
+  - "https://www.southafrica.net/au/en/travel/article/robben-island-be-humbled-by-heroes"
+  - "https://iol.co.za/travel/south-africa/2025-06-05-robben-island-to-host-g20-delegations-tours-suspended-for-renovations/"
+  - "https://iol.co.za/capetimes/news/2026-10-13-south-african-children-aged-15-and-under-can-visit-robben-island-free/"
+  - "https://www.capetownetc.com/news/robben-island-ferry-turns-back-as-festive-season-gets-under-way/"
+unmodelled:
+  - fact: "Nelson Mandela was a prisoner on Robben Island from 1964 to 1982, 18 of the 27 years he was held"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Autshumato was held on Robben Island from 1658, its first political prisoner"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The Xhosa leader Makanda Nxele was banished to Robben Island for life after the rising of 1819, and drowned when he escaped"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Sayed Abdurahman Moturu, one of Cape Town's first imams, was banished to Robben Island in the 1740s and died there in 1754"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Tuan Guru was a prisoner on Robben Island from 1780 to 1793"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Robert Sobukwe, leader of the Pan Africanist Congress, was a prisoner on Robben Island; the tour passes the house called his"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Walter Sisulu, Govan Mbeki and Ahmed Kathrada were political prisoners on Robben Island with Nelson Mandela; Mbeki, sentenced to life in 1963, was released from the island in 1987"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Kgalema Motlanthe and Jacob Zuma, later presidents of South Africa, were political prisoners on Robben Island"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The flat island in Table Bay on which the apartheid state held its opponents, Nelson Mandela, Walter Sisulu, Robert Sobukwe and
+  Ahmed Kathrada among them. Three of its prisoners later became presidents of South Africa: Mandela, Kgalema Motlanthe and
+  Jacob Zuma.
+  A visit is a ferry crossing, a bus tour past the lime quarry where the prisoners worked and Sobukwe's house, and a walk through
+  the maximum-security prison, often led by a man who was held in it. Mandela's cell has a file of its own. Book well
+  ahead, and expect a rough sea in winter.
+  The Dutch, and then the British, had banished people here long before: Autshumato in 1658, imams and princes from the East Indies, the
+  Xhosa leader Makanda Nxele. From 1845 people with leprosy were moved here, at
+  first of their own will and from 1892 by law. African penguins breed on the island, and a lighthouse has stood on its
+  highest hill since 1865.
+  The article's infobox gives the criteria of the World Heritage listing as iii and vi, and the list of South Africa's sites
+  as iii and iv; the infobox is followed. UNESCO's own page was not read: it is closed to programs.

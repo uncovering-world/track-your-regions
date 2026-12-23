@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: long-street
+ids: {wikidata: Q6673252}
+statements:
+  name: Long Street
+  alias: [Langstraat]
+  shape: line
+  location: {lat: -33.9217, lon: 18.42}
+  placed_in: South Africa > Western Cape > Cape Town
+  stood: true
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Long_Street_(Cape_Town)", note: "a public street, one-way uphill for cars, with five stops of the MyCiTi bus 101"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Long_Street_(Cape_Town)"
+  picture: "Long Street 2026.jpg"
+  line: [{osm: way/61975965}, {osm: way/62324144}, {osm: way/62324163}, {osm: way/134294081}, {osm: way/213194729}, {osm: way/426101380}, {osm: way/740777912}, {osm: way/740777926}, {osm: way/740777927}, {osm: way/740777942}, {osm: way/740777943}, {osm: way/740782464}, {osm: way/740782476}, {osm: way/740782478}, {osm: way/740782479}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Long_Street_(Cape_Town)"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+unmodelled: []
+notes: |
+  The city centre's street for a night out, lined with bars, restaurants, clubs, bookshops and hostels, behind Victorian fronts with wrought
+  iron balconies. In the 1970s and 1980s several theatres here showed plays against apartheid; most have since become
+  restaurants or shops.
+  Wikivoyage calls it one of the few truly multi-racial nightspots of the city.
