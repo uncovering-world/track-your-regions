@@ -36,19 +36,17 @@ import {
   WaitBudget,
   SPARQL_DELAY_MS,
   SPARQL_WAIT_BUDGET_MS,
-  waitMessage,
-  WIKIDATA_USER_AGENT,
   wikidataDoor,
   type SparqlBinding,
 } from './wikidataUtils.js';
 import {
-  fetchCommonsCredits,
   readStoredCredits,
   readStoredTreasureCredits,
   creditToWrite,
   type ImageCredit,
   type StoredCredit,
 } from './imageCredit.js';
+import { creditsForRun } from './commonsCredits.js';
 import { makeWikidataPictureRepair } from './wikidataPictureRepair.js';
 import { readHandOvers } from './handOvers.js';
 import { articleHoldingsReader } from './museum/articleHoldings.js';
@@ -325,21 +323,10 @@ async function fetchWorshipItems(
   // requests instead of one per candidate the pools ever named. The treasures
   // are asked about in the same breath, so that a reliquary and the cathedral
   // holding it cannot end up crediting the same file differently.
-  progress.statusMessage = 'Asking Commons who took the pictures...';
-  const creditBudget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
-  imageCredits = await fetchCommonsCredits([
+  imageCredits = await creditsForRun([
     ...items.map((p) => p.imageUrl),
     ...items.flatMap((p) => p.artworks.map((a) => a.imageUrl)),
-  ], {
-    userAgent: WIKIDATA_USER_AGENT,
-    // Its own patience: the collection's is spent by the time this runs.
-    budget: creditBudget,
-    isCancelled: () => progress.cancel,
-    onWait: (wait) => {
-      progress.statusMessage = waitMessage('Commons', wait, creditBudget);
-    },
-    pause: () => delay(SPARQL_DELAY_MS),
-  });
+  ], progress);
 
   // What the subset cannot read is left as it is, not read as gone.
   // Its places were read through the pass's door and its works through its

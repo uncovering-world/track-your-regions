@@ -29,7 +29,8 @@ import { pool } from '../../../db/index.js';
 import { admissionPinnedSql, membershipAdmittedSql, sourcePlacesSql } from '../../../db/membership.js';
 import { layerState } from '../../dumps/osm/layerTables.js';
 import { readFamousPeople } from '../../famousPeople/people.js';
-import { creditToWrite, fetchCommonsCredits, readStoredCredits, type ImageCredit, type StoredCredit } from '../imageCredit.js';
+import { creditsForRun } from '../commonsCredits.js';
+import { creditNames, creditToWrite, readStoredCredits, type ImageCredit, type StoredCredit } from '../imageCredit.js';
 import { upsertExperienceRecord } from '../experienceUpsert.js';
 import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig } from '../syncContract.js';
 import { orchestrateSync } from '../syncOrchestrator.js';
@@ -40,7 +41,6 @@ import {
 } from '@tyr/shared/commemorates';
 import type { LifeMarkersTally, SyncProgress, SyncRunOptions } from '../types.js';
 import type { ActsReading } from '../../jev/actsQuestion.js';
-import { delay, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage, WIKIDATA_USER_AGENT } from '../wikidataUtils.js';
 import { readActs } from './acts.js';
 import { databaseActs } from './actsStore.js';
 import { pairKey } from './pairs.js';
@@ -130,19 +130,6 @@ interface RunState {
   who: ReadonlyMap<string, WhoTheyWere>;
 }
 
-/** Who took the chosen markers' pictures, asked of Commons as every run asks. */
-async function creditsOf(chosen: readonly ChosenMarker[], progress: SyncProgress): Promise<Map<string, ImageCredit>> {
-  progress.statusMessage = 'Asking Commons who took the pictures...';
-  const budget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
-  return fetchCommonsCredits(chosen.map(({ imageUrl }) => imageUrl), {
-    userAgent: WIKIDATA_USER_AGENT,
-    budget,
-    isCancelled: () => progress.cancel,
-    onWait: (wait) => { progress.statusMessage = waitMessage('Commons', wait, budget); },
-    pause: () => delay(SPARQL_DELAY_MS),
-  });
-}
-
 /** The lives of one marker whose acts Jev was asked and did not answer. */
 const unreadActs = ({ marker, lives, photo }: ChosenMarker, { acts }: Pick<RunState, 'acts'>): number =>
   (photo === undefined ? lives.filter(({ person }) => !acts.has(pairKey(person.wikidata, marker.inscription ?? ''))).length : 0);
@@ -198,7 +185,7 @@ async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers
   };
   state.currentTo = currentTo;
   state.stored = await readStoredCredits(LIFE_MARKERS_SOURCE_ID);
-  state.credits = await creditsOf(chosen, progress);
+  state.credits = await creditsForRun(chosen.map(({ imageUrl }) => imageUrl), progress);
   return {
     items: chosen,
     fetchedCount: markers.length,
@@ -210,7 +197,7 @@ async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers
 /**
  * The marker's picture with its credit, or neither: a file the map names may
  * be gone from Commons, and a picture whose author nobody could name is not
- * shown (ADR-0043). The credit the place already holds for the file stands
+ * shown (ADR-0043), so the link to the file's page is no credit here. The credit the place already holds for the file stands
  * where Commons did not answer.
  */
 export function creditedPicture(
@@ -220,7 +207,7 @@ export function creditedPicture(
   const credit = creditToWrite(imageUrl === null ? undefined : credits.get(imageUrl), stored, imageUrl);
   // A curator's own picture keeps its credit, and is not the run's to weigh.
   if (stored?.imageClaimed) return { imageUrl, credit };
-  return credit.imageCredit ? { imageUrl, credit } : { imageUrl: null, credit: {} };
+  return credit.imageCredit && creditNames(credit.imageCredit) ? { imageUrl, credit } : { imageUrl: null, credit: {} };
 }
 
 /** Why the rule admits a marker (ADR-0277): the people whose life it marks, and the world list where any of them is on it. */

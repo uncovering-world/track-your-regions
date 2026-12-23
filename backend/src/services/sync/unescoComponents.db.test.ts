@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { componentPicturesToCredit, newComponentReport, resolveSiteComponents } from './unescoComponents.js';
+import { componentPictures, newComponentReport, resolveSiteComponents } from './unescoComponents.js';
 import { indexWorldHeritageFacts } from './unescoWikidata.js';
 
 /**
@@ -211,8 +211,8 @@ describe('a component the list numbers under another property number (#3127)', (
     }
   });
 
-  it('asks Commons to credit the picture of a component read under the number its reference carries', async () => {
-    expect(await componentPicturesToCredit(facts, [{ site: 275, refs: ['291-004'] }])).toEqual([LORETO]);
-    expect(await componentPicturesToCredit(facts, [{ site: 275, refs: [] }])).toEqual([]);
+  it('asks Commons to credit the picture of a component read under the number its reference carries', () => {
+    expect(componentPictures(facts, [{ site: 275, refs: ['291-004'] }])).toEqual([LORETO]);
+    expect(componentPictures(facts, [{ site: 275, refs: [] }])).toEqual([]);
   });
 });

@@ -27,8 +27,8 @@
  * holds what that derivation would change (`would`). The article is the
  * part's own, never the site's: the site keeps its own item's article
  * (`factsForSite`). A hosted picture carries a credit (ADR-0043): the credit
- * the run fetched for the picture, or one a place already holds for that same
- * file, and none for a file it has no credit for.
+ * the run read for the picture, else one a place already holds for that same
+ * file, else the file's own page (`creditOnFilePage`, ADR-0303).
  *
  * Whatever becomes of a value on the part, the component's record keeps it as
  * its reading of the item (`reported_*`, #3350), and as its accepted one
@@ -53,7 +53,7 @@ import type { FieldChange } from './changeSet.js';
 import { lineOfRecordSql } from './componentLineWriter.js';
 import { filedAs, gateVerdict, writes } from './gate.js';
 import { proposeHeldParts } from './heldProposalPointer.js';
-import type { ImageCredit } from './imageCredit.js';
+import { creditNames, creditOnFilePage, type ImageCredit } from './imageCredit.js';
 import type { ContentItemChange } from './types.js';
 
 /** What the source offers one component: a picture, the credit fetched for it, a subtitle and an article. */
@@ -110,7 +110,8 @@ const CLAIM: Record<PartField, string> = {
  * the way the location writer flags a name — claimed, or held by the gate,
  * never both — and the values it writes, none on a part that holds a kind of its
  * own. A field a reader sees is held under a gate; the credit goes with the
- * picture where the picture changes, and on its own where only the credit does.
+ * picture where the picture changes, and on its own where only the credit does,
+ * where a file so far credited by its page has nobody's name to lose.
  */
 function decide(row: ContentRow): { changes: FieldChange[]; write: PartPlaceWrite['fields'] } {
   const claims = new Set(row.claims ?? []);
@@ -130,7 +131,7 @@ function decide(row: ContentRow): { changes: FieldChange[]; write: PartPlaceWrit
   };
   consider('image_url', row.old_image, row.old_image != null);
   if (!claims.has('image_url')) {
-    consider('metadata.imageCredit', row.old_credit, imageChanges ? row.old_image != null : row.old_credit != null);
+    consider('metadata.imageCredit', row.old_credit, imageChanges ? row.old_image != null : row.old_credit != null && creditNames(row.old_credit));
   }
   consider('subtitle', row.old_subtitle, row.old_subtitle != null);
   consider('metadata.wikipediaUrl', row.old_article, row.old_article != null);
@@ -224,19 +225,18 @@ export async function writeComponentContents(
     }
     const compared = await client.query<ContentRow>(
       `WITH incoming AS (
-         SELECT * FROM unnest($2::text[], $3::text[], $4::text[], $5::text[], $7::text[], $8::int[], $9::text[])
-                    AS i(ref, image_url, credit, subtitle, article, ordinal, item)
+         SELECT * FROM unnest($2::text[], $3::text[], $4::text[], $5::text[], $7::text[], $8::int[], $9::text[], $10::text[])
+                    AS i(ref, image_url, credit, subtitle, article, ordinal, file_page, item)
        ),
        -- The credit a place already holds for each offered file. A credit is
-       -- the file's, not the place's, and the run asks Commons only about files
-       -- no place holds a credit for (componentPicturesToCredit), so a second
-       -- part receiving a credited file takes the credit from here.
+       -- the file's, not the place's, so a part whose credit the run did not read
+       -- takes it from here, one that names somebody first.
        credited AS (
          SELECT DISTINCT ON (holder.image_url) holder.image_url, holder.metadata -> 'imageCredit' AS credit
            FROM experiences holder
           WHERE holder.image_url IN (SELECT image_url FROM incoming) AND holder.metadata ? 'imageCredit'
             AND jsonb_typeof(holder.metadata -> 'imageCredit') = 'object'
-          ORDER BY holder.image_url, holder.id
+          ORDER BY holder.image_url, (holder.metadata -> 'imageCredit' ->> 'license' IS NULL), holder.id
        )
        SELECT DISTINCT ON (part.id) part.id AS part_id, rec.id AS record_id, rec.reported_name AS name, rec.external_id AS external_ref,
               ${readingSql('reported')} AS reported, ${readingSql('accepted')} AS accepted,
@@ -258,12 +258,11 @@ export async function writeComponentContents(
          JOIN incoming i ON ${lineOfRecordSql('rec', 'i')}
          JOIN experiences part ON part.id = rec.experience_id
          LEFT JOIN LATERAL ${kindReadingOfItemSql('rec', 'kind')} ON true
-         -- The credit fetched for this file, else one a place holds for
-         -- the same file: never a credit of another photograph.
+         -- The credit read for this file, else one a place holds for the same
+         -- file, else its page: never a credit of another photograph.
          CROSS JOIN LATERAL (
            SELECT CASE WHEN i.image_url IS NULL THEN NULL
-                       WHEN i.credit IS NOT NULL THEN i.credit::jsonb
-                       ELSE (SELECT c.credit FROM credited c WHERE c.image_url = i.image_url) END AS credit) given
+                       ELSE COALESCE(i.credit::jsonb, (SELECT c.credit FROM credited c WHERE c.image_url = i.image_url), i.file_page::jsonb) END AS credit) given
          -- What a part in a kind would show with the item's values accepted, or, where a
          -- kind's record reads the item, with what is accepted there.
          LEFT JOIN LATERAL (
@@ -295,6 +294,7 @@ export async function writeComponentContents(
         run.sourceId,
         offered.map(one => one.articleUrl),
         offered.map(one => one.ordinal ?? null),
+        offered.map(one => (one.imageUrl ? JSON.stringify(creditOnFilePage(one.imageUrl)) : null)),
         offered.map(one => one.item ?? null),
       ],
     );

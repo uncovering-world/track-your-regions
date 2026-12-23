@@ -46,27 +46,12 @@ describe('writeFoundPicture', () => {
     expect(JSON.parse(String(params[1]))).toEqual({ imageCredit: CREDIT });
   });
 
-  it('takes the credit that was there off before putting the new picture on', async () => {
-    // A repair puts a different picture on the row than the one the stored
-    // credit described. Merged over rather than replaced, the old photographer's
-    // name would stand under the new photograph wherever Commons could not
-    // answer for it.
-    locked();
-    mockedQuery.mockResolvedValueOnce({ rowCount: 1 });
-
-    await writeFoundPicture(DOM, COMMONS, undefined);
-
-    const [sql, params] = mockedQuery.mock.calls[2] as [string, unknown[]];
-    expect(sql).toMatch(/- 'imageCredit'\)\s*\|\|\s*\$2::jsonb/);
-    expect(JSON.parse(String(params[1]))).toEqual({});
-  });
-
   it('refuses a file the product may not show, without asking the database', async () => {
     // Wikidata's "image file" rule on P18 is a constraint report, not an
     // enforcement: an item can carry a PDF. Written, that row would be
     // re-selected on every run and counted fixed again, for good.
     const wrote = await writeFoundPicture(
-      DOM, 'https://commons.wikimedia.org/wiki/Special:FilePath/Nomination.pdf', undefined,
+      DOM, 'https://commons.wikimedia.org/wiki/Special:FilePath/Nomination.pdf', CREDIT,
     );
 
     expect(wrote).toBe('refused');
@@ -74,7 +59,7 @@ describe('writeFoundPicture', () => {
   });
 
   it('refuses a picture from a host whose terms do not let us show it', async () => {
-    expect(await writeFoundPicture(DOM, 'https://whc.unesco.org/document/141884', undefined))
+    expect(await writeFoundPicture(DOM, 'https://whc.unesco.org/document/141884', CREDIT))
       .toBe('refused');
     expect(mockedQuery).not.toHaveBeenCalled();
   });

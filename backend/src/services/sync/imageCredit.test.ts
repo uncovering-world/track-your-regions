@@ -15,8 +15,11 @@ import {
   commonsFilePage,
   creditFromExtmetadata,
   creditToWrite,
+  askCommonsCredits,
+  creditOnFilePage,
   fetchCommonsCredits,
 } from './imageCredit.js';
+import { countingLiveRequests, LIVE_REQUESTS_PER_RUN, liveRequestsOfRun, spendLiveRequest } from '../liveRequests.js';
 import { authorText, cleanAuthor, creditText } from './creditAuthor.js';
 import { FEARLESS_GIRL, FUJI, IPATIEV, PHUKTAL, VALLICELLA } from './imageCredit.fixtures.js';
 import { WaitBudget } from './sourceRetry.js';
@@ -198,11 +201,14 @@ describe('what a run writes about the photographer', () => {
     // The source changed `wdt:P18` and the Commons batch for the new file
     // failed. Reusing the row's credit here would print the previous
     // photographer's name under a picture they did not take.
-    expect(creditToWrite(undefined, stored, OTHER)).toEqual({});
+    expect(creditToWrite(undefined, stored, OTHER)).toEqual({ imageCredit: creditOnFilePage(OTHER) });
   });
 
-  it('claims nothing where there is neither', () => {
-    expect(creditToWrite(undefined, undefined, SAME)).toEqual({});
+  it('points at the file page where there is neither, and gives way to a credit that names somebody (ADR-0303)', () => {
+    const page = { author: null, license: null, licenseUrl: null, detailsUrl: commonsFilePage(SAME), attributionRequired: true };
+    expect(creditToWrite(undefined, undefined, SAME)).toEqual({ imageCredit: page });
+    expect(creditToWrite(page, stored, SAME)).toEqual({ imageCredit: credit });
+    expect(creditToWrite(fetched, { ...stored, credit: page }, SAME)).toEqual({ imageCredit: fetched });
   });
 
   it('treats a picture the run may not write as no picture, whatever was fetched for it', () => {
@@ -403,6 +409,34 @@ describe('fetchCommonsCredits', () => {
     // A picture with no line under it is a shortcoming; a run that threw away
     // 128 museums because a metadata endpoint was down is a failure.
     expect(credits.size).toBe(0);
+  });
+
+  it('tells a file Commons does not have from one it said nothing of', async () => {
+    const file = (name: string) => `http://commons.wikimedia.org/wiki/Special:FilePath/${name}`;
+    fetchMock.mockResolvedValue(answer([page, { title: 'File:Gone.jpg', missing: true }, { title: 'File:Undescribed.jpg' }]));
+
+    const answers = await runWithTimers(askCommonsCredits([FILE_PATH, file('Gone.jpg'), file('Undescribed.jpg'), file('Left_out.jpg')], OPTIONS()));
+
+    expect([...answers.keys()]).toEqual([FILE_PATH, file('Gone.jpg')]);
+    expect(answers.get(file('Gone.jpg'))).toBeNull();
+  });
+
+  it('finds a file whose address begins with a small letter, which Commons answers with a capital', async () => {
+    fetchMock.mockResolvedValue(answer([page]));
+    const small = FILE_PATH.replace('/Church', '/church');
+
+    expect((await runWithTimers(fetchCommonsCredits([small], OPTIONS()))).get(small)?.author).toBe('Jane Doe');
+  });
+
+  it('asks no further batch once the run has spent its share (ADR-0303)', async () => {
+    fetchMock.mockImplementation(async () => answer([page]));
+    const files = Array.from({ length: 51 }, (_, n) => `http://commons.wikimedia.org/wiki/Special:FilePath/${n}.jpg`);
+
+    await runWithTimers(countingLiveRequests(async () => {
+      for (let n = 1; n < LIVE_REQUESTS_PER_RUN; n += 1) spendLiveRequest('https://en.wikipedia.org/w/api.php');
+      await askCommonsCredits(files, OPTIONS());
+      expect(liveRequestsOfRun()).toMatchObject({ byHost: { 'commons.wikimedia.org': 1 }, stopped: true });
+    }));
   });
 
   it('stops when the run is cancelled', async () => {

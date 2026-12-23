@@ -53,22 +53,18 @@ import { PUBLIC_ART_SOURCES } from './passes.js';
 import { SUBJECT_LINE_SOURCE_IDS } from '@tyr/shared/commemorates';
 import { withCache, type CacheDescriptor } from './wikidataCache.js';
 import {
-  delay,
   WaitBudget,
-  SPARQL_DELAY_MS,
   SPARQL_WAIT_BUDGET_MS,
-  WIKIDATA_USER_AGENT,
   wikidataDoor,
-  waitMessage,
 } from './wikidataUtils.js';
 import type { SparqlBinding } from './wikidataUtils.js';
 import {
-  fetchCommonsCredits,
   readStoredCredits,
   creditToWrite,
   type ImageCredit,
   type StoredCredit,
 } from './imageCredit.js';
+import { creditsForRun } from './commonsCredits.js';
 
 const LANDMARK_SOURCE_ID = 3;
 const LOG_PREFIX = '[Landmark Sync]';
@@ -545,17 +541,7 @@ async function fetchLandmarkItems(
   // After the decision, so the credit pass asks about the rows that will exist
   // rather than every candidate the pool named. Its own patience: the
   // collection's is spent by the time this runs.
-  progress.statusMessage = 'Asking Commons who took the pictures...';
-  const creditBudget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
-  credits.fetched = await fetchCommonsCredits([...items.map((l) => l.imageUrl), ...(held?.imageUrls ?? [])], {
-    userAgent: WIKIDATA_USER_AGENT,
-    budget: creditBudget,
-    isCancelled: () => progress.cancel,
-    onWait: (wait) => {
-      progress.statusMessage = waitMessage('Commons', wait, creditBudget);
-    },
-    pause: () => delay(SPARQL_DELAY_MS),
-  });
+  credits.fetched = await creditsForRun([...items.map((l) => l.imageUrl), ...(held?.imageUrls ?? [])], progress);
 
   // What the subset cannot read is left as it is, not read as gone.
   const unread = readsSubset(sparql) ? await unreadOnSubset(sourceId) : undefined;

@@ -31,6 +31,7 @@
  */
 
 import { z } from 'zod/v4';
+import { mayAskLive } from '../liveRequests.js';
 import { actionApiFetch } from '../wikimediaApi.js';
 import { extmetadataSchema, readActionApiAnswer, type PageOf } from '../actionApiAnswer.js';
 import { ANSWER_MEGABYTES, readRefusalText } from '../outsideAnswer.js';
@@ -165,6 +166,15 @@ export function commonsFileName(url: string | null | undefined): string | null {
   }
 }
 
+/**
+ * A file name as Commons titles it, by which an answer is told to its question:
+ * a title's first letter is never lower-case on Commons, whatever a stored
+ * address spells, and underscores are spaces already (`commonsFileName`).
+ */
+export function canonicalFileName(name: string): string {
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
 /** The human-readable page where a Commons file's licence and author are stated. */
 export function commonsFilePage(url: string | null | undefined): string | null {
   const name = commonsFileName(url);
@@ -209,15 +219,14 @@ export function creditFromExtmetadata(
 
 /**
  * A stored credit as a run resends it for the same picture: the author read the
- * way a fetched one is (`storedAuthor`). The UNESCO collector
- * asks Commons only about files new to a row, so a credit stored before the
- * reading changed would otherwise keep the old text for as long as the row
- * keeps its picture (#747, #2346). Tags a cut left open are dropped, and the
+ * way a fetched one is (`storedAuthor`). A run asks Commons once about a file
+ * (`commonsCredits.ts`), so a credit stored before the reading changed would
+ * otherwise keep the old text until it is renewed (#747, #2346). Tags a cut left open are dropped, and the
  * entities are not decoded again: stored text is decoded already. Not for a
  * claimed picture: the upsert keeps that row's stored credit whatever is sent,
  * so a reduced one would read as a change on every run.
  */
-function resent(credit: ImageCredit): ImageCredit {
+export function resent(credit: ImageCredit): ImageCredit {
   const author = credit.author && storedAuthor(credit.author);
   return author === credit.author ? credit : { ...credit, author };
 }
@@ -446,17 +455,32 @@ export async function readStoredTreasureCredits(): Promise<Map<string, StoredCre
   return creditsByExternalId(result.rows as StoredCreditRow[]);
 }
 
+/** Whether a credit says anybody or any licence, rather than only where that is stated. */
+export function creditNames(credit: Pick<ImageCredit, 'author' | 'license'>): boolean {
+  return !!(credit.author || credit.license);
+}
+
 /**
- * What a run should write about who took the picture: what it fetched, or what
- * the row already says.
+ * The credit of a picture nobody has read the credit of yet (ADR-0303): the
+ * file's own page on Commons, where its author and licence are stated. It is
+ * drawn as a link there (`ImageCreditLine`), which CC BY 4.0 § 3(a)(2) lets a
+ * credit be, so no picture is shown with nothing under it. The run that reads
+ * the credit replaces it.
+ */
+export function creditOnFilePage(imageUrl: string): ImageCredit {
+  return { author: null, license: null, licenseUrl: null, detailsUrl: commonsFilePage(imageUrl), attributionRequired: true };
+}
+
+/**
+ * What a run should write about who took the picture: what it fetched, what
+ * the row already says, or the file's own page where neither is known.
  *
  * The stored one is **resent**, not omitted, and that is the whole of the rule.
  * The sync upsert writes `COALESCE(EXCLUDED.metadata, '{}') || <claimed keys>`,
  * so the object a run sends replaces what is stored — a key left out is a key
  * dropped. A Commons 5xx during one batch would therefore strip the
  * photographer's name off every museum in it, which is the failure this exists
- * to prevent. Only a credit actually fetched replaces a stored one; where there
- * is neither, the key is absent and nothing is claimed about the picture.
+ * to prevent. Only a credit actually fetched replaces a stored one.
  */
 export function creditToWrite(
   fetched: ImageCredit | undefined,
@@ -478,14 +502,14 @@ export function creditToWrite(
   if (stored?.imageClaimed) {
     return stored.hasCredit ? { imageCredit: stored.credit } : {};
   }
-  if (fetched && imageUrl) return { imageCredit: fetched };
+  if (fetched && imageUrl && creditNames(fetched)) return { imageCredit: fetched };
   // Keyed by the **picture**, not by the row. A source's `wdt:P18` can change
   // between runs; if the Commons batch covering the new file then fails, falling
   // back on the row's stored credit would write the new photograph and the
   // previous photographer's name in one statement — a false claim about a real
   // person, which is the one thing this feature promises never to do.
   if (stored?.credit && stored.imageUrl === imageUrl) return { imageCredit: resent(stored.credit) };
-  return {};
+  return imageUrl ? { imageCredit: creditOnFilePage(imageUrl) } : {};
 }
 
 /**
@@ -516,8 +540,9 @@ export async function creditForOneImage(
 function groupByFile(urls: Array<string | null | undefined>): Map<string, string[]> {
   const byName = new Map<string, string[]>();
   for (const url of urls) {
-    const name = commonsFileName(url);
-    if (!name || !url) continue;
+    const named = commonsFileName(url);
+    if (!named || !url) continue;
+    const name = canonicalFileName(named);
     const held = byName.get(name) ?? [];
     held.push(url);
     byName.set(name, held);
@@ -525,11 +550,11 @@ function groupByFile(urls: Array<string | null | undefined>): Map<string, string
   return byName;
 }
 
-/** One batch, or an empty answer: a credit nobody could fetch is not a failed run. */
+/** One batch, or null where Commons did not answer: a credit nobody could fetch is not a failed run. */
 async function creditBatch(
   batch: string[],
   options: CreditOptions,
-): Promise<CommonsPage[]> {
+): Promise<CommonsPage[] | null> {
   try {
     return await withRetries(
       (attempt) => askCommons(
@@ -548,7 +573,7 @@ async function creditBatch(
     if (options.isCancelled?.()) throw error;
     const message = error instanceof Error ? error.message : String(error);
     console.warn(`${LOG_PREFIX} credit batch of ${batch.length} failed: ${message}`);
-    return [];
+    return null;
   }
 }
 
@@ -573,7 +598,7 @@ export async function fetchOneCommonsCredit(
   const [name] = groupByFile([url]).keys();
   if (name === undefined) return null;
   const pages = await creditBatch([name], options);
-  if (pages.length === 0) return null;
+  if (!pages?.length) return null;
   if (pages.some(page => page.missing)) return 'missing';
   // One title asked, so the one page answered is its file, whatever spelling Commons gives its title.
   const read = pages.map(readCredit).find(credit => credit !== null);
@@ -581,34 +606,55 @@ export async function fetchOneCommonsCredit(
 }
 
 /**
- * Credits for a set of image URLs, keyed by the URL the caller passed in.
+ * One batch's answer under every address its files were asked by. A file the
+ * answer leaves out, or names without its description, was not read.
+ */
+async function readBatch(
+  batch: string[], byName: ReadonlyMap<string, string[]>, options: CreditOptions,
+): Promise<Array<[string, ImageCredit | null]>> {
+  return (await creditBatch(batch, options) ?? []).flatMap((page): Array<[string, ImageCredit | null]> => {
+    if (!page.title || !(page.missing || page.imageinfo?.length)) return [];
+    const read = readCredit(page);
+    return (byName.get(page.title.replace(/^File:/, '')) ?? [])
+      .map((url) => [url, read && { ...read.credit, detailsUrl: commonsFilePage(url) }]);
+  });
+}
+
+/**
+ * What Commons says of a set of image URLs, keyed by the URL the caller passed
+ * in: the credit, or null where Commons has no such file.
  *
- * A URL that is not a Commons file is skipped rather than asked about, and a
- * batch that fails after its retries is logged and skipped rather than fatal: a
- * missing photographer is a missing line under a picture, not a reason to throw
- * away an import. A URL absent from the answer is therefore "not fetched", which
- * is a different thing from "nobody took it" — what a run does with that absence
- * is `creditToWrite`'s decision, not this function's.
+ * A URL that is not a Commons file is skipped rather than asked about. One
+ * absent from the answer was not read: its batch failed after its retries,
+ * which is logged and never fatal, or the run had sent its share of requests
+ * (`liveRequests.ts`), after which no further batch is asked.
+ */
+export async function askCommonsCredits(
+  urls: Array<string | null | undefined>,
+  options: CreditOptions,
+): Promise<Map<string, ImageCredit | null>> {
+  const answers = new Map<string, ImageCredit | null>();
+  const byName = groupByFile(urls);
+  for (const batch of batchTitles([...byName.keys()])) {
+    if (!mayAskLive()) break;
+    for (const [url, credit] of await readBatch(batch, byName, options)) answers.set(url, credit);
+    if (options.pause) await options.pause();
+  }
+  return answers;
+}
+
+/**
+ * The credits of a set of image URLs, for a caller that asks about a few at
+ * once and keeps the answers itself; a run asks through `creditsForRun`
+ * (`commonsCredits.ts`). A missing photographer is a missing line under a
+ * picture, not a reason to throw away an import: a URL absent from the answer
+ * is "not fetched", which is a different thing from "nobody took it", and what
+ * is done with that absence is `creditToWrite`'s decision.
  */
 export async function fetchCommonsCredits(
   urls: Array<string | null | undefined>,
   options: CreditOptions,
 ): Promise<Map<string, ImageCredit>> {
-  const credits = new Map<string, ImageCredit>();
-  const byName = groupByFile(urls);
-  if (byName.size === 0) return credits;
-
-  for (const batch of batchTitles([...byName.keys()])) {
-    for (const page of await creditBatch(batch, options)) {
-      const read = readCredit(page);
-      if (!read) continue;
-      for (const url of byName.get(read.name) ?? []) {
-        credits.set(url, { ...read.credit, detailsUrl: commonsFilePage(url) });
-      }
-    }
-    if (options.pause) await options.pause();
-  }
-
-  console.log(`${LOG_PREFIX} Credited ${credits.size} of ${byName.size} Commons files`);
-  return credits;
+  const answers = await askCommonsCredits(urls, options);
+  return new Map([...answers].filter((entry): entry is [string, ImageCredit] => entry[1] !== null));
 }

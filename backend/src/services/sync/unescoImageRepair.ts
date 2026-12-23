@@ -25,18 +25,15 @@ import { Operation } from '../operationProgress.js';
 import { sourcePlacesSql } from '../../db/membership.js';
 import { ReaderFacingError, sentenceFor } from '../../api/readerFacingError.js';
 import { isDisplayablePictureUrl } from '../../types/urlSafety.js';
-import {
-  fetchCommonsCredits, readStoredCredits, type ImageCredit, type StoredCredit,
-} from './imageCredit.js';
+import { creditOnFilePage, readStoredCredits, type ImageCredit, type StoredCredit } from './imageCredit.js';
+import { creditsForRun } from './commonsCredits.js';
 import { clearUnshowablePicture, writeFoundPicture } from './pictureRepair.js';
 import { WaitBudget } from './sourceRetry.js';
 import { isTerminalSyncStatus, runningSyncs, type SyncProgress } from './types.js';
 import {
   factsForSite, fetchWorldHeritageFacts, type WorldHeritageIndex,
 } from './unescoWikidata.js';
-import {
-  delay, sayWait, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WIKIDATA_USER_AGENT,
-} from './wikidataUtils.js';
+import { sayWait, SPARQL_WAIT_BUDGET_MS } from './wikidataUtils.js';
 
 const UNESCO_SOURCE_ID = 1;
 const LOG_PREFIX = '[UNESCO Sync]';
@@ -133,13 +130,7 @@ async function creditsFor(
   if (urls.length === 0) return new Map();
   progress.statusMessage = `Asking Commons who took ${urls.length} pictures...`;
   progress.operation?.step(STEP.credits, `Asking Commons who took ${urls.length} pictures`);
-  return fetchCommonsCredits(urls, {
-    userAgent: WIKIDATA_USER_AGENT,
-    budget,
-    isCancelled: () => progress.cancel,
-    onWait: (wait) => { sayWait(progress, 'Commons', wait, budget); },
-    pause: () => delay(SPARQL_DELAY_MS),
-  });
+  return creditsForRun(urls, progress, { budget, onWait: (wait) => { sayWait(progress, 'Commons', wait, budget); } });
 }
 
 /**
@@ -172,7 +163,7 @@ async function repairRows(
     // A file the product may not show — a PDF under a P18 — is answered exactly
     // as no picture is: written, it would be re-selected on every run.
     const wrote = picture
-      ? await writeFoundPicture(row, picture.url, credits.get(picture.url))
+      ? await writeFoundPicture(row, picture.url, credits.get(picture.url) ?? creditOnFilePage(picture.url))
       : 'refused';
     if (wrote === 'written') { report.fixed++; continue; }
     if (wrote === 'kept' || (wrote === 'declined' && !row.image_url)) { report.kept++; continue; }

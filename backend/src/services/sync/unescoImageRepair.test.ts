@@ -17,14 +17,15 @@ vi.mock('./unescoWikidata.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./unescoWikidata.js')>()),
   fetchWorldHeritageFacts: vi.fn(),
 }));
+vi.mock('./commonsCredits.js', () => ({ creditsForRun: vi.fn().mockResolvedValue(new Map()) }));
 vi.mock('./imageCredit.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./imageCredit.js')>()),
   readStoredCredits: vi.fn(async () => new Map()),
-  fetchCommonsCredits: vi.fn(async () => new Map()),
 }));
 
 import { pool } from '../../db/index.js';
 import { fetchWorldHeritageFacts, indexWorldHeritageFacts } from './unescoWikidata.js';
+import { creditOnFilePage } from './imageCredit.js';
 import { runningSyncs } from './types.js';
 import { fixUnescoImages, sitesNeedingAPicture } from './unescoImageRepair.js';
 
@@ -104,6 +105,16 @@ describe('fixUnescoImages', () => {
 
     expect(writes().filter(sql => sql.includes('image_url = $1'))).toHaveLength(0);
     expect(writes().filter(sql => sql.includes('image_url = NULL'))).toHaveLength(2);
+  });
+
+  it('credits a picture by its file page where Commons did not say who took it (ADR-0303)', async () => {
+    const dom = 'http://commons.wikimedia.org/wiki/Special:FilePath/Dom.jpg';
+    mockedFacts.mockResolvedValueOnce(indexWorldHeritageFacts([{ whc: { value: '292' }, image: { value: dom } }]));
+
+    await fixUnescoImages(null);
+
+    const [, params] = mockedQuery.mock.calls.find(([sql]) => String(sql).includes('image_url = $1')) ?? [];
+    expect((params as unknown[]).map(String)).toContain(JSON.stringify({ imageCredit: creditOnFilePage(dom) }));
   });
 
   it('treats a file the product may not show as no picture, not as one', async () => {

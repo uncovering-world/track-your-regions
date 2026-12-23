@@ -17,7 +17,7 @@ vi.mock('../../db/index.js', () => ({
 }));
 vi.mock('./pictureRepair.js', () => ({ writeFoundPicture: vi.fn() }));
 vi.mock('./museum/queries.js', () => ({ fetchEntityDetails: vi.fn(), isQid: vi.fn(), POOL_MIN_SITELINKS: 10 }));
-vi.mock('./imageCredit.js', () => ({ fetchCommonsCredits: vi.fn().mockResolvedValue(new Map()) }));
+vi.mock('./commonsCredits.js', () => ({ creditsForRun: vi.fn().mockResolvedValue(new Map()) }));
 vi.mock('./subset/reader.js', () => ({ wikidataReaderOf: vi.fn(async () => 'live') }));
 vi.mock('./subset/entities.js', () => ({ entitiesOf: vi.fn(async () => new Map()) }));
 vi.mock('../dumps/wikidata/subsetTables.js', () => ({ heldSubset: vi.fn(async () => ({ dumpDate: '2026-12-07' })) }));
@@ -32,6 +32,7 @@ vi.mock('./wikidataUtils.js', async (importOriginal) => ({
   wikidataDoor: vi.fn(() => vi.fn()),
 }));
 
+import { creditOnFilePage } from './imageCredit.js';
 import { pool } from '../../db/index.js';
 import { fetchEntityDetails, isQid } from './museum/queries.js';
 import { writeFoundPicture } from './pictureRepair.js';
@@ -124,7 +125,7 @@ describe('a source whose runs read the local Wikidata copy (#3096)', () => {
 
     expect(entitiesOf).toHaveBeenCalledWith(['Q13186128']);
     expect(fetchEntityDetails).not.toHaveBeenCalled();
-    expect(writeFoundPicture).toHaveBeenCalledWith(expect.objectContaining({ id: 11389 }), pictureUrl(FILE), undefined);
+    expect(writeFoundPicture).toHaveBeenCalledWith(expect.objectContaining({ id: 11389 }), pictureUrl(FILE), creditOnFilePage(pictureUrl(FILE)));
   });
 
   it('writes nothing where the copy holds no picture, though the live service may since', async () => {

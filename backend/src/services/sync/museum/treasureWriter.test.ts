@@ -55,7 +55,7 @@ import { treasureMetadata, upsertVenueTreasures as writeTreasures } from './trea
 import { ICONIC_SITELINKS, ICONIC_RELEASE } from './tier1.js';
 import type { TreasureCredits, TreasureWriteRun } from './treasureWriter.js';
 import type { ProcessedContent } from '../types.js';
-import type { ImageCredit, StoredCredit } from '../imageCredit.js';
+import { creditOnFilePage, type ImageCredit, type StoredCredit } from '../imageCredit.js';
 import { scriptedCatalogue } from './treasureWriter.fixtures.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
@@ -609,8 +609,9 @@ describe('what a run stores about a work photograph', () => {
     );
 
     // Naming the wrong person is worse than naming nobody: the source changed
-    // the picture and this run could not ask who took the new one.
-    expect(metadata).toBeNull();
+    // the picture and this run could not ask who took the new one, so its file's
+    // page is the credit until one does.
+    expect(metadata).toEqual(JSON.stringify({ imageCredit: creditOnFilePage('http://commons.wikimedia.org/wiki/Special:FilePath/Other.jpg') }));
   });
 
   it('writes no credit beside a picture a curator claimed', () => {
@@ -668,7 +669,7 @@ describe('what a run stores about a work photograph', () => {
     );
   });
 
-  it('writes nothing where the run has no credit to write', async () => {
+  it('writes the file page as the credit where the run has read none (ADR-0303)', async () => {
     scriptWorks('new');
 
     await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({ imageUrl: FILE })], {
@@ -679,7 +680,7 @@ describe('what a run stores about a work photograph', () => {
     const columns = /INSERT INTO treasures \(([\s\S]*?)\) VALUES/.exec(sql);
     const index = columns![1].split(',').map(c => c.trim()).indexOf('metadata');
     const params = treasureCall()[1] as unknown[];
-    expect(params[index]).toBeNull();
+    expect(params[index]).toBe(JSON.stringify({ imageCredit: creditOnFilePage(FILE) }));
   });
 });
 
