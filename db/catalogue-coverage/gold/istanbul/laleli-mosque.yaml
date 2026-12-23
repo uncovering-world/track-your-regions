@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: laleli-mosque
+ids: {wikidata: Q590900}
+statements:
+  name: Laleli Mosque
+  alias: [Laleli Camii, Tulip Mosque, Nur Mustafa]
+  shape: point
+  location: {lat: 41.01, lon: 28.95667}
+  outline: {osm: relation/7328116}
+  placed_in: Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1760-04-05", until: "1764-03-09", source: "https://en.wikipedia.org/wiki/Laleli_Mosque", note: "the Turkish articles have 1760-1763 and 1759-1763"}
+    - {from: "1763", until: "1763", source: "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html", note: "the tomb of Mustafa III"}
+    - {from: "1783", until: "1783", source: "https://en.wikipedia.org/wiki/Laleli_Mosque", note: "restored after a fire, in its first look; the infobox's year of completion"}
+    - {from: "1956", until: "1957", source: "https://tr.wikipedia.org/wiki/Laleli_Külliyesi", note: "the market beneath cleared of the earth that had filled it since the earthquake of 1766, and a row of vaulted shops built in place of the terrace wall"}
+  maker: {value: Mehmed Tahir Ağa, role: architect, source: "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html", note: "the tomb of Mustafa III, built in 1763; the mosque is his by attribution only"}
+  use:
+    - {value: mosque, from: "1764", source: "https://en.wikipedia.org/wiki/Laleli_Mosque"}
+    - {value: market, until: "", source: "https://de.wikipedia.org/wiki/Laleli-Moschee", note: "in the vaults beneath, until they were filled with earth after the earthquake of 1766"}
+    - {value: market, from: "1957", source: "https://de.wikipedia.org/wiki/Laleli-Moschee", note: "the vaults cleared in 1956-57"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-best-mosques/", note: "free; most mosques of the page's list let visitors in from about 08:30, to about 17:00 in winter and 19:30 in summer, with a pause round each prayer and longer round Friday noon. Modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  commemorates: {value: Q199484, source: "https://en.wikipedia.org/wiki/Laleli_Mosque", note: "Mustafa III, who built it and lies in its tomb"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Laleli_Mosque"
+  stood: {from: "1764", source: "https://en.wikipedia.org/wiki/Laleli_Mosque"}
+  picture: "Istanbul asv2020-02 img06 Laleli Mosque.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Laleli_Mosque"
+  - "https://tr.wikipedia.org/wiki/Laleli_Camii"
+  - "https://tr.wikipedia.org/wiki/Laleli_Külliyesi"
+  - "https://de.wikipedia.org/wiki/Laleli-Moschee"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled:
+  - fact: "Mehmed Tahir Ağa is the architect of the Laleli Mosque by attribution: no document of its time confirms it"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The tomb of Mustafa III at the Laleli Mosque keeps its own hours, 08:30-17:00 and shut on Mondays by the table for 1 October 2026 to 1 April 2027"
+    class: part-state
+    missing: "the hours and closing days of one building of a complex that has no file of its own"
+notes: |
+  A small imperial mosque of the Ottoman Baroque on a high terrace over vaulted shops, its walls faced with coloured
+  marbles. Mustafa III built it for himself. A writer of the time calls it Nur Mustafa, the Light of Mustafa; the
+  people named it Laleli, after the quarter by the English article, after the saint Laleli Baba by the Turkish one.
+  Damaged by the earthquake of 1766, three years after it was finished by the Turkish date, and by the fire of 1783.
+  The Turkish articles state the architect, Mehmed Tahir Ağa, without a doubt; the English one says that historians
+  attribute it to him. The restoration of 1783 is attributed to Seyit Mustafa Ağa. Its madrasa burned in 1911 and the
+  Tayyare Apartments, today a hotel, rose on the ground in 1922; its bath was pulled down.
+  Mustafa III lies here with his son Selim III.

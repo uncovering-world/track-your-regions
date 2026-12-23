@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q133817551}
+statements:
+  name: Harem of Topkapı Palace
+  alias: [Topkapı Palace Harem, Topkapı Harem, Imperial Harem, Harem-i Hümayûn, Harem Apartments]
+  shape: point
+  outline: {osm: relation/4743322}
+  placed_in: Turkey > Istanbul > Fatih
+  part_of: {value: topkapi-palace, role: feature, source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "one of the parts of the palace, entered from its second court"}
+  construction:
+    - {from: "1541~", until: "15XX", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the women's quarters moved here for Hürrem Sultan after the Old Palace burned in 1541; the article also says that the wing was added only at the end of the century"}
+    - {from: "1574", until: "", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "enlarged by Sinan, with the baths and the Privy Chamber of Murad III; istanbulclues has that chamber built in 1579"}
+    - {from: "1587", until: "1587", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "its vestibule, the Domed Cupboard Room, for Murad III"}
+    - {from: "1666", until: "1668", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the apartments of the queen mother rebuilt after the fire of 24 July 1665, which also cost the rooms round the eunuchs' court"}
+    - {until: "1754", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the kiosk of Osman III"}
+    - {from: "1790", until: "1790", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "a chamber for Selim III"}
+  maker: {value: Mimar Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "many of its rooms, the Privy Chamber of Murad III among them"}
+  use:
+    - {value: residence of the sultan's family, until: "", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "of his mother, consorts, children and their servants"}
+    - {value: museum, source: "https://istanbulclues.com/sultans-hidden-life-harem-of-topkapi-palace/", note: "no page read says since when"}
+  access: {value: open, source: "https://istanbulclues.com/sultans-hidden-life-harem-of-topkapi-palace/", note: "09:00-17:30, ticket offices to 17:00; only with a ticket for the palace, 2,750 TL for both and Hagia Irene, and 45 to 60 minutes of walking one way, from the second court to the third (page of July 2026)"}
+  season_rule: {value: "every day but Tuesday", source: "https://istanbulclues.com/sultans-hidden-life-harem-of-topkapi-palace/"}
+  visible: something
+  stood: {from: "15XX", source: "https://en.wikipedia.org/wiki/Topkapı_Palace"}
+  picture: "Imperial Harem, Topkapı Palace, Istanbul.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Topkapı_Palace"
+  - "https://istanbulclues.com/sultans-hidden-life-harem-of-topkapi-palace/"
+  - "https://istanbulclues.com/topkapi-palace-museum-in-istanbul/"
+unmodelled:
+  - fact: "The Harem of Topkapı Palace is open in part: the Black Eunuchs' Quarters since 2025, the tile gallery of the Mabeyn passage since December 2025, the rooms round the Courtyard of the Concubines since May 2026"
+    class: part-state
+    missing: "which rooms of a palace are open and since when"
+notes: |
+  The part of the palace where the sultan's mother, consorts and children lived, more than 400 rooms by the English article,
+  which further on counts probably over 100, few of them open. The survey names it in an alias of the palace; it is a thing of
+  its own that guides send travellers to, so it has this file.
+  The way through it passes the court of the Black Eunuchs, the queen mother's apartments, the Imperial Hall, the Privy Chamber
+  of Murad III and the Courtyard of the Favourites. The harem ticket is sold for 1,050 TL and cannot be used by itself.

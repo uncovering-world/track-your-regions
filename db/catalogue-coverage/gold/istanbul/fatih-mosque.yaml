@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fatih-mosque
+ids: {wikidata: Q756189}
+statements:
+  name: Fatih Mosque
+  alias: [Fatih Camii, Conqueror's Mosque]
+  shape: point
+  location: {lat: 41.01972, lon: 28.94972}
+  outline: {osm: relation/1661399}
+  placed_in: Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1463", until: "1470", source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul", note: "the first mosque and its complex, for Mehmed II; the Turkish text has 1462-1469 and its infobox these years"}
+    - {from: "1724", until: "1724", source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul", note: "the domed library joined to the mosque"}
+    - {from: "1767", until: "1771", source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul", note: "the mosque of today, to another plan, for Mustafa III after the earthquake; the tombs of Mehmed II and Gülbahar Hatun were rebuilt after it too"}
+    - {from: "1825", until: "1825", source: "https://tr.wikipedia.org/wiki/Fatih_Camii", note: "the fire pool by the gate of the court, for Mahmud II"}
+    - {from: "1900", until: "1900", source: "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html", note: "the tomb of Gazi Osman Pasha"}
+  maker:
+    - {value: Atik Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul", note: "the first mosque; Sinaüddin Yusuf bin Abdullah by the Turkish article. Not Mimar Sinan"}
+    - {value: Mehmed Tahir Ağa, role: architect, source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul", note: "the rebuilding of 1767-1771"}
+    - {value: Kemaleddin Bey, role: architect, source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul", note: "the tomb of Gazi Osman Pasha"}
+  use:
+    - {value: mosque, from: "1470", until: "1766-05-22", source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul"}
+    - {value: mosque, from: "1771", source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul"}
+    - {value: madrasa, from: "1470", until: "", source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul", note: "the Sahn-ı Seman, eight colleges for about a thousand students"}
+    - {value: shops, from: "198X", source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul", note: "in the caravanserai of the complex"}
+  closure:
+    - {from: "2008", until: "2012", source: "https://tr.wikipedia.org/wiki/Fatih_Camii", note: "its ground, found shifted after the earthquake of 1999, made firm and the mosque restored; opened to worship again in 2012. The English article dates that restoration 2009"}
+    - {from: "2019~", until: "2021", source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul", note: "a second restoration ten years after the one of 2009, reopened to worshippers in 2021"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-best-mosques/", note: "free; most mosques of the page's list let visitors in from about 08:30, to about 17:00 in winter and 19:30 in summer, with a pause round each prayer and longer round Friday noon. Modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  commemorates: {value: Q34503, source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul", note: "Mehmed II, the Conqueror, for whom it is named and whose tomb is in its graveyard"}
+  address: "Hattat Nafiz Caddesi 6"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul"
+  stood:
+    - {from: "1470", until: "1766-05-22", reason: destroyed, source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul", note: "the main dome fell in the earthquake and the walls were past repair"}
+    - {from: "1771", source: "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul"}
+  picture: "Sultan Muhammet Fatih camii (cropped).jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  historic-colleges: {}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul"
+  - "https://tr.wikipedia.org/wiki/Fatih_Camii"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled:
+  - fact: "The tombs of the Fatih Mosque keep their own hours by the table for 1 October 2026 to 1 April 2027: Mehmed II's every day 07:30-19:00, those of Gülbahar Hatun and Gazi Osman Pasha 08:30-17:00"
+    class: part-state
+    missing: "the hours and closing days of one building of a complex that has no file of its own"
+notes: |
+  The Conqueror's mosque is not what he built: that was the city's first great imperial mosque, on the ground of the
+  Byzantine Church of the Holy Apostles, the burial place of emperors. One Turkish scholar held that it was not built
+  over the church. Damaged in 1509, 1557 and 1754, it was destroyed on 22 May 1766. Of the first building stand the
+  court, the great door, the prayer niche and the lower parts of the minarets. The eight colleges are part of the
+  file; its hospital, kitchens, market and bath are gone. On 30 January 1932 the call to prayer was read here in
+  Turkish for the first time.
+  The tomb of Mehmed II is open every day, 07:30-19:00, and those of Gülbahar Hatun and Gazi Osman Pasha 08:30-17:00,
+  by the table for 1 October 2026 to 1 April 2027. The historians Halil İnalcık (2016) and İlber Ortaylı (2026) lie in
+  the graveyard.

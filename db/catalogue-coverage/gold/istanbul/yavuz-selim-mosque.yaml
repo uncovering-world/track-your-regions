@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yavuz-selim-mosque
+ids: {wikidata: Q2565329}
+statements:
+  name: Yavuz Selim Mosque
+  alias: [Yavuz Selim Camii, Yavuz Sultan Selim Mosque, Sultan Selim Mosque, Selim I Mosque]
+  shape: point
+  location: {lat: 41.02656, lon: 28.95133}
+  outline: {osm: relation/7328115}
+  placed_in: Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1520", until: "1528", source: "https://en.wikipedia.org/wiki/Yavuz_Selim_Mosque", note: "begun in 1520/21 and finished in 1527/28 by the infobox; the Turkish article gives 1522"}
+    - {from: "1520", until: "1523", source: "https://en.wikipedia.org/wiki/Yavuz_Selim_Mosque", note: "the tomb of Selim I, finished in 1523; the Tombs Museum has it ordered in 1520"}
+    - {from: "1556", until: "1556", source: "https://en.wikipedia.org/wiki/Yavuz_Selim_Mosque", note: "a second tomb by the article, for three sons of Süleyman I and two daughters of Selim I; the Tombs Museum dates it 1522-1523"}
+    - {from: "1861", until: "1861", source: "https://en.wikipedia.org/wiki/Yavuz_Selim_Mosque", note: "the tomb of Abdülmecid I, built shortly before he died in that year"}
+  maker: {value: Acem Ali, role: architect, source: "https://tr.wikipedia.org/wiki/Yavuz_Selim_Camii", note: "Alaüddin, called Acem Ali: the tomb of Selim I. The English article makes him the architect of the mosque too, which the Turkish one calls disputed"}
+  use:
+    - {value: mosque, from: "1528", source: "https://en.wikipedia.org/wiki/Yavuz_Selim_Mosque"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-best-mosques/", note: "free; most mosques of the page's list let visitors in from about 08:30, to about 17:00 in winter and 19:30 in summer, with a pause round each prayer and longer round Friday noon. Modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  commemorates: {value: Q494660, source: "https://en.wikipedia.org/wiki/Yavuz_Selim_Mosque", note: "Selim I: his son Süleyman built it in his memory, and his tomb is in the garden"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yavuz_Selim_Mosque"
+  stood: {from: "1528", source: "https://en.wikipedia.org/wiki/Yavuz_Selim_Mosque"}
+  picture: "İstanbul - Yavuz Selim Camii - Mart 2013 - r2.JPG"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yavuz_Selim_Mosque"
+  - "https://tr.wikipedia.org/wiki/Yavuz_Selim_Camii"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled:
+  - fact: "The architect of the Yavuz Selim Mosque is disputed: Alaüddin, called Acem Ali, is thought to have built it, and it has been given to Sinan without a document"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The tomb of the princes beside the Yavuz Selim Mosque is attributed to Mimar Sinan by one page and given to Acem Ali by another"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The tombs behind the Yavuz Selim Mosque keep their own hours by the table for 1 October 2026 to 1 April 2027: Selim I's every day 08:30-18:00, Hafsa Sultan's 08:30-17:00, the princes' shut on Mondays"
+    class: part-state
+    missing: "the hours and closing days of one building of a complex that has no file of its own"
+notes: |
+  The mosque on the fifth hill above Balat, on a terrace over the Golden Horn and beside the great open cistern of
+  Aspar. Süleyman the Magnificent built it for his father Selim I; the Turkish article has Selim himself order it. One
+  wide, shallow dome over a square room, with coloured tiles over the windows. The imperial mosques older than it are
+  few: the English article ranks it second among those that stand.
+  The tombs behind it: Selim I's is open every day, 08:30-18:00, and Hafsa Sultan's 08:30-17:00, by the table for 1
+  October 2026 to 1 April 2027; the princes' has its closing day on Monday; Abdülmecid's is not among the open ones.

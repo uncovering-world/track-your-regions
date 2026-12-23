@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gulhane-park
+ids: {wikidata: Q1560106}
+statements:
+  name: Gülhane Park
+  alias: [Gülhane Parkı, Rosehouse Park]
+  shape: area
+  location: {lat: 41.0127, lon: 28.9805}
+  outline: {osm: way/25542618}
+  placed_in: Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1912", until: "1912", source: "https://tr.wikipedia.org/wiki/Gülhane_Parkı", note: "a part of the palace's outer garden made into a public park"}
+    - {from: "2003", until: "2004", source: "https://tr.wikipedia.org/wiki/Gülhane_Parkı", note: "made over by the city into the park of today; the English article adds that the zoo, the funfair and concrete buildings were cleared away"}
+  maker: {value: Deroin, role: designer, source: "https://tr.wikipedia.org/wiki/Gülhane_Parkı", note: "Mösyö Deroin, named as the park's designer without a year"}
+  use:
+    - {value: palace garden, until: "", source: "https://en.wikipedia.org/wiki/Gülhane_Park", note: "part of the outer garden of Topkapı Palace, mostly a grove"}
+    - {value: public park, from: "1912", source: "https://en.wikipedia.org/wiki/Gülhane_Park"}
+    - {value: zoo, from: "1955", until: "2001", source: "https://tr.wikipedia.org/wiki/Gülhane_Parkı", note: "a small one, in a part of the park"}
+  access: {value: open, source: "https://visit.istanbul/gulhane-park", note: "free; no page read gives hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gülhane_Park"
+  stood: {from: "1912", source: "https://en.wikipedia.org/wiki/Gülhane_Park"}
+  picture: "Gülhane Park, Istanbul.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gülhane_Park"
+  - "https://tr.wikipedia.org/wiki/Gülhane_Parkı"
+  - "https://visit.istanbul/gulhane-park"
+unmodelled:
+  - fact: "The Byzantine cistern in Gülhane Park, long shut, is open as the art centre Gülhane Sanat"
+    class: part-state
+    missing: "the use and access of one building in a park that has no file of its own"
+notes: |
+  The lower garden of Topkapı Palace, between its walls and Sarayburnu, with a tree-lined road through it. The Edict
+  of Gülhane, which opened the reforms called Tanzimat, was read out in it on 3 November 1839. `stood` counts from the
+  year the city opened it to the public; the Turkish article also has it open to the people earlier, while the Imperial
+  Museum was being built. The English article gives it 9.7 ha; the Turkish one prints 117,026.95, which
+  in square metres is 11.7 ha.
+  In it: the Column of the Goths, 18.5 m high and Roman, at the Sarayburnu end; the museum of the history of science
+  in the old stables; the Alay Köşkü by the gate. The first statue of Atatürk, by Heinrich Krippel (3 October 1926),
+  stands on the Sarayburnu part, which the shore road of 1958 cut off. Tulips fill the park in April and May, when the
+  city's tulip festival is held in it.

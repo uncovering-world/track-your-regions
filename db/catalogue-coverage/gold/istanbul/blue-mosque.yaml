@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blue-mosque
+ids: {wikidata: Q80541}
+statements:
+  name: Blue Mosque
+  alias: [Sultan Ahmed Mosque, Sultanahmet Mosque, Sultanahmet Camii, Sultan Ahmet Camii]
+  shape: point
+  location: {lat: 41.00539, lon: 28.97682}
+  outline: {osm: relation/18055570}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: historic-areas-of-istanbul, source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul", note: "the infobox makes the mosque a part of the World Heritage property 356"}
+  construction:
+    - {from: "1609", until: "1617", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul", note: "opened with a ceremony in 1617; some of its inscriptions have 1616. The market street, the primary school and the bath were of these years too"}
+    - {from: "1617", until: "1620~", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul", note: "the soup kitchen, which stands inside the rectorate of Marmara University"}
+    - {from: "1609", until: "1620", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul", note: "the hospital, which no longer stands"}
+    - {from: "1619", until: "1622", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul", note: "the tomb of Ahmed I, begun after his death and finished under Osman II, who reigned to 1622; the Tombs Museum has it finished in 1619"}
+    - {from: "1982", until: "1985", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul", note: "the market street of the complex rebuilt from the ruin the fire of 1912 had left"}
+    - {from: "2018", until: "2023", source: "https://www.turkiyegazetesi.com.tr/yasam/2018den-beri-restorasyondaydi-sultanahmet-camii-ramazan-bayraminin-ilk-gunu-ibadete-acilacak-960151", note: "three minarets taken down stone by stone and put up again in the restoration"}
+  maker: {value: Sedefkâr Mehmed Ağa, role: architect, source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul", note: "a pupil of Sinan"}
+  use:
+    - {value: mosque, from: "1617", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-blue-mosque-sultanahmet/", note: "free; the sign of December 2026 has 08:30-12:00, 13:45-15:00 and 16:00-17:30, on Fridays from 14:30. In summer (1 April to 30 September) it is open to 19:00 by the mosque's association. Shoulders and knees covered, women's hair too, shoes off; clothes are lent in the garden"}
+  visible: something
+  commemorates: {value: Q114749, source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul", note: "Ahmed I, who built it and lies in the tomb by its wall"}
+  address: "At Meydanı No: 7, 34122 Sultanahmet - Fatih/İstanbul"
+  website: "https://www.sultanahmetcami.org"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul"
+  stood: {from: "1617", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul"}
+  picture: "Istanbul (34223582516) (cropped).jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul"
+  - "https://tr.wikipedia.org/wiki/Sultanahmet_Camii"
+  - "https://istanbulclues.com/istanbul-blue-mosque-sultanahmet/"
+  - "https://www.sultanahmetcami.org/sayfa.php?s=ziyaretci-rehberi"
+  - "https://www.sultanahmetcami.org/sayfa.php?s=ziyaretci-kurallari"
+  - "https://www.turkiyegazetesi.com.tr/yasam/2018den-beri-restorasyondaydi-sultanahmet-camii-ramazan-bayraminin-ilk-gunu-ibadete-acilacak-960151"
+  - "https://www.hurriyetdailynews.com/iconic-blue-mosque-goes-through-extensive-restoration-143563"
+  - "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled:
+  - fact: "The tomb of Ahmed I by the Blue Mosque keeps its own hours, 08:30-18:00 and shut on Mondays by the table for 1 October 2026 to 1 April 2027"
+    class: part-state
+    missing: "the hours and closing days of one building of a complex that has no file of its own"
+notes: |
+  Ahmed I's mosque on the old race course, opposite Hagia Sophia, with six minarets and more than 20,000 tiles of
+  İznik and Kütahya, which gave it its foreign name. The file is of the complex: its market street has a file, the
+  Arasta Bazaar; the madrasa of about 1620 stands north-east of the mosque;
+  the Qur'an school beside the tomb is a store of archives; the hospital is gone.
+  Ahmed I's tomb also holds Kösem Sultan, Osman II and Murad IV.
+  The last restoration began on 6 July 2017 by Hürriyet Daily News and in 2018 by the English article and Türkiye
+  Gazetesi, and ended with the Friday prayer of 21 April 2023. The mosque stayed in use: in five years it was shut for
+  about five months, by the head of the region's foundations, and no page gives which, so no closure is stated. The
+  guide still saw partial works outside in December 2026. The north-west minaret, found in 2013 to have shifted by 5
+  cm, was being rebuilt in 2015. In 1883 much of the painted decoration was replaced with stencils.

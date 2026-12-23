@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mihrimah-uskudar
+ids: {wikidata: Q2537376}
+statements:
+  name: Mihrimah Sultan Mosque, Üsküdar
+  alias: ["Mihrimah Sultan Camii (Üsküdar)", İskele Mosque, İskele Camii, Jetty Mosque]
+  shape: point
+  location: {lat: 41.02679, lon: 29.01598}
+  outline: {osm: way/333931123}
+  placed_in: Turkey > Istanbul > Üsküdar
+  construction:
+    - {from: "1543~", until: "1548", source: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Üsküdar", note: "the start is about 1543-44; the Turkish infobox has 1540"}
+  maker: {value: Mimar Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Üsküdar"}
+  use:
+    - {value: mosque, from: "1548", source: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Üsküdar"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Üsküdar", note: "a mosque in use; no page read gives its hours for visitors. The city's mosques by the rule of https://istanbulclues.com/istanbul-best-mosques/ pause visits round each prayer, longer round Friday noon, and ask for modest clothes, a headscarf for women and shoes off"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Üsküdar"
+  stood: {from: "1548", source: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Üsküdar"}
+  picture: "Iskele Mosque DSCF1117.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Üsküdar"
+  - "https://tr.wikipedia.org/wiki/Mihrimah_Sultan_Camii_(Üsküdar)"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://www.islamveihsan.com/uskudar-valide-i-cedid-camii-ibadete-hazir.html"
+unmodelled: []
+notes: |
+  The earlier of the two mosques of Mihrimah Sultan, daughter of Süleyman the Magnificent and wife of Rüstem Pasha:
+  this one stands on a raised platform by the ferry pier of Üsküdar, on the Asian side; the other, by the land walls
+  at Edirnekapı, has its own file. Before the coast road was built it stood at the water's edge. It has two minarets,
+  and one bears a carved sundial. Parts of its complex survive in other uses.
+  It had been restored shortly before 30 May 2015, by a page on the neighbouring Yeni Valide Mosque; no page read
+  gives the years.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sokollu-mehmed-pasha-mosque
+ids: {wikidata: Q1572472}
+statements:
+  name: Sokollu Mehmed Pasha Mosque
+  alias: [Sokollu Mehmet Paşa Camii, Sokollu Mehmet Pasha Mosque, "Sokollu Mehmed Pasha Mosque, Kadırga", Sokollu Mehmed Paşa Külliyesi]
+  shape: point
+  location: {lat: 41.00472, lon: 28.97194}
+  outline: {osm: relation/4567928}
+  placed_in: Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1568~", until: "1572", source: "https://en.wikipedia.org/wiki/Sokollu_Mehmed_Pasha_Mosque,_Kadırga", note: "begun about 1568; the inscription over the north entrance has AH 979, which is 1571/72"}
+  maker: {value: Mimar Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Sokollu_Mehmed_Pasha_Mosque,_Kadırga"}
+  use:
+    - {value: mosque, from: "1571", source: "https://tr.wikipedia.org/wiki/Sokollu_Mehmed_Paşa_Külliyesi"}
+    - {value: madrasa, from: "1571", until: "", source: "https://en.wikipedia.org/wiki/Sokollu_Mehmed_Pasha_Mosque,_Kadırga", note: "in the rooms round the court"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-best-mosques/", note: "free; most mosques of the page's list let visitors in from about 08:30, to about 17:00 in winter and 19:30 in summer, with a pause round each prayer and longer round Friday noon. Modest clothes, a headscarf for women, shoes off. Wikivoyage has it open 24 hours"}
+  visible: something
+  address: "Suterazisi Sokak"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sokollu_Mehmed_Pasha_Mosque,_Kadırga"
+  stood: {from: "1571", source: "https://tr.wikipedia.org/wiki/Sokollu_Mehmed_Paşa_Külliyesi"}
+  picture: "Sokollu Mehmet Pasha Mosque (7144822163) (cropped).jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Sokollu_Mehmed_Pasha_Mosque,_Kadırga"
+  - "https://tr.wikipedia.org/wiki/Sokollu_Mehmed_Paşa_Külliyesi"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+unmodelled: []
+notes: |
+  The mosque of Kadırga, on a steep street below the Hippodrome, paid for by the grand vizier Sokollu Mehmed Pasha and
+  his wife İsmihan Sultan, a daughter of Selim II. It is known for its İznik tiles and for pieces of the Black Stone
+  of the Kaaba set over the door, the pulpit and the prayer niche. The slope is met by a court over a row of shops,
+  with the rooms of a madrasa round it. An older brick minaret, broken off at its balcony, stands to the north.
+  Wikivoyage counts three mosques of his name in the city, the Turkish article two: the other is at Azapkapı. His tomb
+  is at Eyüp.

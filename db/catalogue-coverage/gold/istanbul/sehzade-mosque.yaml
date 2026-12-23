@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sehzade-mosque
+ids: {wikidata: Q644677}
+statements:
+  name: Şehzade Mosque
+  alias: [Şehzade Camii, Şehzade Mehmet Camii, Şehzadebaşı Camii, Sehzade Mosque, Sehzade Mehmet Mosque, Prince's Mosque]
+  shape: point
+  location: {lat: 41.01379, lon: 28.95718}
+  outline: {osm: relation/7656706}
+  placed_in: Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1543", until: "1548", source: "https://en.wikipedia.org/wiki/Şehzade_Mosque", note: "the prince's tomb was finished first, in 1544; the mosque and the rest were built in 1545-1548"}
+    - {from: "1560", until: "1561", source: "https://en.wikipedia.org/wiki/Şehzade_Mosque", note: "the tomb of Rüstem Pasha; its inscription has AH 968"}
+    - {from: "1603", until: "1603", source: "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html", note: "the tomb of İbrahim Pasha by the gate"}
+  maker:
+    - {value: Mimar Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Şehzade_Mosque", note: "the mosque, the prince's tomb and Rüstem Pasha's"}
+    - {value: Dalgıç Ahmed Ağa, role: architect, source: "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html", note: "the tomb of İbrahim Pasha, with his assistant Sefer"}
+  use:
+    - {value: mosque, from: "1548", source: "https://en.wikipedia.org/wiki/Şehzade_Mosque"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-best-mosques/", note: "free; most mosques of the page's list let visitors in from about 08:30, to about 17:00 in winter and 19:30 in summer, with a pause round each prayer and longer round Friday noon. Modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  commemorates: {value: Q2991195, source: "https://en.wikipedia.org/wiki/Şehzade_Mosque", note: "Prince Mehmed, son of Süleyman the Magnificent, who died in 1543: the complex is his memorial and holds his tomb"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Şehzade_Mosque"
+  stood: {from: "1548", source: "https://en.wikipedia.org/wiki/Şehzade_Mosque"}
+  picture: "Sehzade camisi.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Şehzade_Mosque"
+  - "https://tr.wikipedia.org/wiki/Şehzade_Camii"
+  - "https://de.wikipedia.org/wiki/Şehzade-Moschee"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://visit.istanbul/sehzade-mosque"
+  - "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled:
+  - fact: "The tombs of Prince Mehmed and of İbrahim Pasha at the Şehzade Mosque keep their own hours, 08:30-17:00 and shut on Mondays by the table for 1 October 2026 to 1 April 2027; Rüstem Pasha's tomb is not on that table's lists of open tombs"
+    class: part-state
+    missing: "the hours and closing days of one building of a complex that has no file of its own"
+notes: |
+  Süleyman the Magnificent's memorial to his son Mehmed, and one of Sinan's first great mosques: by the Turkish
+  article he called it the work of his apprenticeship. A central dome leans on four half-domes, a plan the Blue Mosque
+  took up. In the garden lie Prince Mehmed, with his brother Cihangir, and the grand viziers Rüstem Pasha and İbrahim
+  Pasha. Some historians think that the sultan first meant the mosque for himself, by the guide's page. Restored in
+  the 1990s by the German article. A bomb in a street nearby broke some of its windows in June 2016; no page read
+  tells of a closure.

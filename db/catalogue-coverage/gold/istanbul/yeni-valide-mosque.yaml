@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yeni-valide-mosque
+ids: {wikidata: Q2334567}
+statements:
+  name: Yeni Valide Mosque
+  alias: [Yeni Valide Camii, Valide-i Cedid Camii, "Yeni Valide Mosque, Üsküdar"]
+  shape: point
+  location: {lat: 41.02479, lon: 29.01511}
+  outline: {osm: relation/7321116}
+  placed_in: Turkey > Istanbul > Üsküdar
+  construction:
+    - {from: "1708", until: "1710", source: "https://en.wikipedia.org/wiki/Yeni_Valide_Mosque", note: "the Turkish article and the Tombs Museum have 1708-1711; the fountain is of 1709"}
+  maker: {value: Kayserili Mehmed Ağa, role: architect, source: "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html", note: "the tomb of Gülnuş Sultan, as chief architect of the time; his part in the mosque is unclear by the English article"}
+  use:
+    - {value: mosque, from: "1710", source: "https://en.wikipedia.org/wiki/Yeni_Valide_Mosque"}
+  closure: {until: "2015", source: "https://www.islamveihsan.com/uskudar-valide-i-cedid-camii-ibadete-hazir.html", note: "restored for about a year and a half and opened to worship with a Friday prayer; the page is dated 30 May 2015"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Yeni_Valide_Mosque", note: "a mosque in use; no page read gives its hours for visitors. The city's mosques by the rule of https://istanbulclues.com/istanbul-best-mosques/ pause visits round each prayer, longer round Friday noon, and ask for modest clothes, a headscarf for women and shoes off"}
+  visible: something
+  commemorates: {value: Q2745815, source: "https://en.wikipedia.org/wiki/Yeni_Valide_Mosque", note: "Gülnuş Sultan, mother of Ahmed III, whose open tomb stands by the street"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yeni_Valide_Mosque"
+  stood: {from: "1710", source: "https://en.wikipedia.org/wiki/Yeni_Valide_Mosque"}
+  picture: "Istanbul asv2021-11 img09 Yeni Valide Mosque.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yeni_Valide_Mosque"
+  - "https://tr.wikipedia.org/wiki/Yeni_Valide_Camii"
+  - "https://www.islamveihsan.com/uskudar-valide-i-cedid-camii-ibadete-hazir.html"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+  - "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled:
+  - fact: "Kayserili Mehmed Ağa's part in the Yeni Valide Mosque of Üsküdar is unclear: it was built under him as chief architect"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  The mosque by the station and the ferry square of Üsküdar, on the Asian side, not the New Mosque of Eminönü, which
+  was also called Yeni Valide and has its own file. Gülnuş Sultan is its founder by the Turkish article and by the
+  opening of the English one, which further on has her son Ahmed III build it in her honour. Her tomb is a cage of
+  bronze grilles under an open lattice dome, open round the clock by the winter table of 2026-2027; she died in 1715.
+  The complex also has a soup kitchen, a market, a school over the gate and bird houses on its walls.

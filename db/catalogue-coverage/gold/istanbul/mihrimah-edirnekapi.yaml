@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mihrimah-edirnekapi
+ids: {wikidata: Q1581190}
+statements:
+  name: Mihrimah Sultan Mosque, Edirnekapı
+  alias: ["Mihrimah Sultan Camii (Edirnekapı)", "Mihr-î-Mâh Sultan Camii", Edirnekapı Camii]
+  shape: point
+  location: {lat: 41.02917, lon: 28.93583}
+  outline: {osm: relation/7318379}
+  placed_in: Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1563~", until: "1570~", source: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Edirnekapı", note: "the Turkish article has 1563-1566 and the German 1562-1565"}
+    - {until: "", source: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Edirnekapı", note: "the lost outer portico built anew and the court paved, in the second phase of the last restoration, after the repairs of 2007-2010"}
+  maker: {value: Mimar Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Edirnekapı"}
+  use:
+    - {value: mosque, from: "1570~", source: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Edirnekapı"}
+    - {value: public bath, source: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Edirnekapı", note: "the double hamam of the complex, still in use"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-best-mosques/", note: "free; most mosques of the page's list let visitors in from about 08:30, to about 17:00 in winter and 19:30 in summer, with a pause round each prayer and longer round Friday noon. Modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Edirnekapı"
+  stood: {from: "1570~", source: "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Edirnekapı"}
+  picture: "Mihrimah Sultan Camii.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Edirnekapı"
+  - "https://tr.wikipedia.org/wiki/Mihrimah_Sultan_Camii_(Edirnekapı)"
+  - "https://de.wikipedia.org/wiki/Mihrimah-Sultan-Moschee_(Edirnekapı)"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+unmodelled: []
+notes: |
+  The later and larger of the two mosques of Mihrimah Sultan, daughter of Süleyman the Magnificent: this one stands by
+  the land walls on the sixth hill, on the European side. The other, by the ferry pier of Üsküdar, has its own file.
+  Its walls are mostly window.
+  Earthquakes: in 1719 the stairs of the minaret, in 1766 the minaret and the main dome, in 1894 the minaret, which
+  fell through the roof, in 1999 the dome. Repaired about 1910 and in the 1960s by the German article, in 1956-57 by
+  the English one; the last restoration ended in 2010 or 2011, and took eleven years by the Turkish one. No page read
+  says when it was shut.
+  Mihrimah lies in the Süleymaniye. A ruined tomb behind the mosque holds her daughter Ayşe Hümaşah, her son-in-law
+  and other kin.

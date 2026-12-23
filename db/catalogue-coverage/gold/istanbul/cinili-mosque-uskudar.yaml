@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cinili-mosque-uskudar
+ids: {wikidata: Q18515442}
+statements:
+  name: Çinili Mosque
+  alias: [Çinili Cami, Tiled Mosque, Orta Valide Camii, Mahpeyker Kösem Valide Sultan Camii]
+  shape: point
+  location: {lat: 41.01986, lon: 29.02919}
+  outline: {osm: way/238027309}
+  placed_in: Turkey > Istanbul > Üsküdar
+  construction:
+    - {from: "1638", until: "1640", source: "https://tr.wikipedia.org/wiki/Çinili_Cami", note: "the start and the end are the infobox's, and the text has it opened in 1640; the English article has 1640-41, which is AH 1050"}
+  maker: {value: Koca Kasım Ağa, role: architect, source: "https://tr.wikipedia.org/wiki/Çinili_Cami", note: "named in the infobox only"}
+  use:
+    - {value: mosque, from: "1640", source: "https://tr.wikipedia.org/wiki/Çinili_Cami"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Çinili_Mosque", note: "a mosque in use, whose restoration ended in 2018; no page read gives its hours for visitors. The city's mosques by the rule of https://istanbulclues.com/istanbul-best-mosques/ pause visits round each prayer, longer round Friday noon, and ask for modest clothes, a headscarf for women and shoes off"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Çinili_Mosque"
+  stood: {from: "1640", source: "https://tr.wikipedia.org/wiki/Çinili_Cami"}
+  picture: "Cinili Mosque (Uskudar) DSCF4374.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Çinili_Mosque"
+  - "https://tr.wikipedia.org/wiki/Çinili_Cami"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+unmodelled: []
+notes: |
+  A small mosque on sloping ground in Üsküdar, its walls covered inside with Kütahya tiles in blue, turquoise and
+  grey. Kösem Sultan founded it; she lies in the tomb of Ahmed I by the Blue Mosque. The minaret is later, of the
+  Ottoman Baroque. The madrasa and the ablution fountain stand within the same wall, and the complex has a school and
+  a bath. Repaired in 1938 and 1965; the last restoration was finished in 2018, and no page read says when it began or
+  whether the mosque was shut.

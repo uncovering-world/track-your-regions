@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: suleymaniye-mosque
+ids: {wikidata: Q178643}
+statements:
+  name: Süleymaniye Mosque
+  alias: [Süleymaniye Camii, Suleymaniye Mosque, Süleymaniye Külliyesi]
+  shape: point
+  location: {lat: 41.01611, lon: 28.96389}
+  outline: {osm: relation/1564032}
+  placed_in: Turkey > Istanbul > Fatih
+  part_of: {value: historic-areas-of-istanbul, role: component, source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "the mosque with its conservation area is one of the four components of the World Heritage property"}
+  construction:
+    - {from: "1550", until: "1559", source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "the inscription has the foundation in 1550 and the inauguration in 1557; the last expenses, for madrasas and Hürrem Sultan's tomb, are of 1559"}
+    - {from: "1566", until: "1568", source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "Süleyman's tomb, on the orders of his son Selim II"}
+    - {from: "1858", until: "1859", source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "repairs, and new rooms: the timekeeper's in the court and the keeper's in Süleyman's tomb"}
+    - {from: "1961", until: "1967", source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "the prayer hall: decoration of the 19th century taken off and older designs beneath it brought back"}
+  maker: {value: Mimar Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "the mosque and its complex; Süleyman's tomb is his by the Tombs Museum"}
+  use:
+    - {value: mosque, from: "1557", source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque"}
+    - {value: madrasa, from: "1559~", until: "", source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "four of them, and a medical school"}
+    - {value: hospital, from: "1559~", until: "", source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque"}
+    - {value: soup kitchen, from: "1559~", until: "", source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque"}
+    - {value: weapons depot, from: "1914", until: "1918", source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "the courtyard, during World War I; ammunition caught fire and the mosque burned"}
+    - {value: museum, from: "1914", until: "1983", source: "https://en.wikipedia.org/wiki/Turkish_and_Islamic_Arts_Museum", note: "what is now the Museum of Turkish and Islamic Arts, in the soup kitchen of the complex"}
+    - {value: library, from: "1918", source: "https://istanbulclues.com/istanbul-suleymaniye-mosque/", note: "the Süleymaniye Library, founded that year, in two of the madrasas"}
+    - {value: restaurant, source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "the former soup kitchen"}
+    - {value: printing works, source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "the Turkish army's, in the former hospital"}
+  closure: {from: "2007", until: "2010", source: "https://turkeytravelplanner.com/go/Istanbul/Sights/Beyazit/Suleymaniye.html", note: "three years of restoration by the page, reopened to visitors at the feast of Kurban Bayramı in 2010; the year 2007 is the English article's"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-suleymaniye-mosque/", note: "free, about 09:00-18:00 outside prayers and earlier in winter; visitors wait out from some 30 minutes before each call to prayer until the prayer is over, and on Fridays until about 14:30. Shoulders and knees covered, women's hair too, shoes off"}
+  visible: something
+  commemorates:
+    - {value: Q8474, source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "Süleyman the Magnificent, who built it and lies in his tomb behind it"}
+    - {value: Q255809, source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque", note: "Hürrem Sultan (Roxelana), in a tomb of her own beside his"}
+  address: "Prof. Sıddık Sami Onar Caddesi 1"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque"
+  stood: {from: "1557", source: "https://en.wikipedia.org/wiki/Süleymaniye_Mosque"}
+  picture: "SüleymaniyeMosqueIstanbul (cropped).jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Süleymaniye_Mosque"
+  - "https://tr.wikipedia.org/wiki/Süleymaniye_Camii"
+  - "https://en.wikipedia.org/wiki/Turkish_and_Islamic_Arts_Museum"
+  - "https://istanbulclues.com/istanbul-suleymaniye-mosque/"
+  - "https://turkeytravelplanner.com/go/Istanbul/Sights/Beyazit/Suleymaniye.html"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled:
+  - fact: "The tombs of the Süleymaniye Mosque keep their own hours and shut on Mondays while the mosque is open: Süleyman's 08:30-18:00 and Hürrem Sultan's 08:30-17:00 by the table for 1 October 2026 to 1 April 2027"
+    class: part-state
+    missing: "the hours and closing days of one building of a complex that has no file of its own"
+notes: |
+  Süleyman the Magnificent's mosque on the third hill, built on ground of the Old Palace, and the largest Ottoman
+  mosque of the city by both articles; the later Çamlıca Mosque is not Ottoman. The file is of the whole complex: the
+  mosque, the walled cemetery with the two octagonal tombs, four madrasas, a medical school, a hospital, a soup
+  kitchen and a bath. The bath and Sinan's own small tomb lie outside the wall of the court. Mihrimah Sultan, Süleyman
+  II and Ahmed II lie in Süleyman's tomb.
+  It burned in the great fire of 1660 and was restored; part of the dome fell in the earthquake of 1766; the painting
+  of the dome is the Fossati brothers', of the 19th century. The terrace looks over the Golden Horn.
+  Wikivoyage's hours, Saturday to Thursday 08:30-17:00 and Friday to 13:30, turn the Friday rule round.

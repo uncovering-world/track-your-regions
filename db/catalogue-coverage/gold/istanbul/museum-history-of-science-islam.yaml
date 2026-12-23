@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-history-of-science-islam
+ids: {wikidata: Q16850295}
+statements:
+  name: Istanbul Museum of the History of Science and Technology in Islam
+  alias: [İstanbul İslam Bilim ve Teknoloji Tarihi Müzesi, İslam Bilim ve Teknoloji Tarihi Müzesi]
+  shape: point
+  location: {lat: 41.01385, lon: 28.97956}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: gulhane-park, source: "https://en.wikipedia.org/wiki/Istanbul_Museum_of_the_History_of_Science_and_Technology_in_Islam"}
+  use:
+    - {value: imperial stables, until: "", source: "https://en.wikipedia.org/wiki/Istanbul_Museum_of_the_History_of_Science_and_Technology_in_Islam", note: "of Topkapı Palace; undated on the pages"}
+    - {value: museum, from: "2008-05-25", source: "https://en.wikipedia.org/wiki/Istanbul_Museum_of_the_History_of_Science_and_Technology_in_Islam", note: "both articles' day; the ministry's leaflet has 24 May"}
+  access: {value: open, source: "https://muze.gov.tr/muze-detay?SectionId=IBT01&DistId=MRK", note: "every day 09:00-18:30, ticket office to 17:30, EUR 10; the official table for 1 October 2026 to 1 April 2027 keeps those hours"}
+  season_rule: {value: "Open every day of the week", source: "https://muze.gov.tr/muze-detay?SectionId=IBT01&DistId=MRK"}
+  visible: something
+  address: "Can Kurtaran Mah. Alemdar Cad., Has Ahırlar Binası, Gülhane Parkı, Sirkeci"
+  website: "https://muze.gov.tr/muze-detay?SectionId=IBT01&DistId=MRK"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Museum_of_the_History_of_Science_and_Technology_in_Islam"
+  stood: true
+  picture: "Istanbul Museum of The History of Science and Technology in Islam.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Museum_of_the_History_of_Science_and_Technology_in_Islam"
+  - "https://tr.wikipedia.org/wiki/İslam_Bilim_ve_Teknoloji_Tarihi_Müzesi"
+  - "https://muze.gov.tr/muze-detay?SectionId=IBT01&DistId=MRK"
+  - "https://istanbul.ktb.gov.tr/TR-309630/islam-bilim-ve-teknoloji-tarihi-muzesi.html"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled: []
+notes: |
+  Models of instruments of Muslim scholars of the 9th to the 16th century in twelve sections, from astronomy and
+  clocks to medicine and war: the ministry's leaflet counts 585. Nearly all were made at Fuat Sezgin's institute in
+  Frankfurt from old texts and drawings, and few are originals; the English article warns that many are imagined. The
+  Elephant Clock of al-Jazari greets visitors in the entrance hall. The house is the old Imperial Stables (Has
+  Ahırlar) by the wall of the park; no page read gives its year. Another building of that name, in the palace's second
+  court, has the palace's Clock Museum.
+  On 22 December 2026 the ministry's page had it shut for the day's weather.
