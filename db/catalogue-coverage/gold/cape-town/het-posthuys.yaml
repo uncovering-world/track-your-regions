@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: het-posthuys
+statements:
+  name: Het Posthuys
+  alias: [Posthuys, De Post Huys, Stegmanns Rust]
+  shape: point
+  location: {value: {lat: -34.1103, lon: 18.4669}, source: "https://en.wikivoyage.org/wiki/Muizenberg", note: "a photograph of its door on Commons was taken at -34.11045, 18.46707"}
+  address: "182 Main Road, Muizenberg"
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "1979", until: "198X", source: "https://www.wesgro.co.za/travel/blog/little-museums-of-cape-town", note: "taken back to its look of the 17th century: later additions removed, thatch and floors renewed. The end, in the early 1980s, by https://sahistory.org.za/place/posthuys"}
+    - {until: "1673-02", source: "https://sahistory.org.za/place/rhodes-cottage-main-road-muizenberg", note: "also in the English article on Muizenberg; https://sahistory.org.za/place/posthuys says January 1663"}
+  stood: {from: "1673", source: "https://sahistory.org.za/place/rhodes-cottage-main-road-muizenberg", note: "whether the walls of today are the first ones is debated, by https://sahistory.org.za/place/posthuys"}
+  use:
+    - {value: museum, from: "198X", source: "https://sahistory.org.za/place/posthuys"}
+    - {value: lookout post of the Dutch East India Company, from: "1673", source: "https://sahistory.org.za/place/rhodes-cottage-main-road-muizenberg", until: "", note: "at other times a toll-house, police station, stables, ale house and brothel, in years no page read gives"}
+    - {value: house of the sergeant over the convicts who built the roads, from: "1814", until: "", source: "https://sahistory.org.za/place/posthuys"}
+    - {value: summer house let to holidaymakers, from: "184X", until: "", source: "https://sahistory.org.za/place/posthuys", note: "from the middle of the 1880s J. A. Stegmann's holiday home, Stegmanns Rust"}
+    - {value: quarters of the Defence Force, from: "1922", until: "1929", source: "https://sahistory.org.za/place/posthuys"}
+    - {value: private house, from: "1929", until: "", source: "https://sahistory.org.za/place/posthuys"}
+  access: {value: open, source: "https://www.wesgro.co.za/travel/blog/little-museums-of-cape-town", note: "Friday and Saturday 10:00-13:00, a donation of R30, by this page of January 2021; volunteers keep it, and https://sahistory.org.za/place/posthuys asks to book by telephone, 021 788 5951, as it opens only now and then"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Muizenberg"
+  picture: "Het Posthuys Museum Muizenberg.jpg"
+kinds:
+  historic-houses: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Muizenberg"
+  - "https://en.wikivoyage.org/wiki/Muizenberg"
+  - "https://sahistory.org.za/place/posthuys"
+  - "https://sahistory.org.za/place/rhodes-cottage-main-road-muizenberg"
+  - "https://www.wesgro.co.za/travel/blog/little-museums-of-cape-town"
+  - "https://www.sa-venues.com/things-to-do/westerncape/het-posthuys"
+  - "https://commons.wikimedia.org/wiki/File:Het_Posthuys_Museum_Muizenberg.jpg"
+notes: |
+  A low white house under thatch above the main road, put up to watch False Bay for enemy ships and counted among the oldest buildings in
+  the country. Inside are old photographs of Muizenberg and the story of the battle of 1795, when the British took the Cape and a cannon ball
+  hit its porch. A hearth with shells under the floor shows that Khoisan people had used the spot before.
+  Sergeant Muys, one of its first keepers, is said to have given Muizenberg its name; the same article also names Wynand Willem Muijs, who
+  commanded a post here in 1743.
+  Wikidata has no item for it. The one of the same name, Q14669326, is a house on the Dutch island of Vlieland.

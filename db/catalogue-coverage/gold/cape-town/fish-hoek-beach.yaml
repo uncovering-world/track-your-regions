@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fish-hoek-beach
+statements:
+  name: Fish Hoek Beach
+  shape: area
+  location: {value: {lat: -34.13444, lon: 18.43679}, source: "https://www.openstreetmap.org/relation/3007235", note: "inside OpenStreetMap's outline of the beach; no page read gives its coordinates"}
+  length_km: {value: 1.5, source: "https://en.wikipedia.org/wiki/Fish_Hoek"}
+  address: "Beach Road, Fish Hoek"
+  placed_in: South Africa > Western Cape > Cape Town
+  use: {value: whaling, from: "1817", until: "1868", source: "https://en.wikivoyage.org/wiki/Fish_Hoek", note: "from open boats"}
+  access: {value: open, source: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/fish-hoek-beach/", note: "with lifeguards and shark spotters, and paid parking for 600 cars; dogs only between the lighthouse and Clovelly (page of 2026)"}
+  visible: something
+  website: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/fish-hoek-beach/"
+  picture: "Fish Hoek beach (8871947802).jpg"
+  outline: {osm: relation/3007235}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q913974"
+  - "https://en.wikipedia.org/wiki/Fish_Hoek"
+  - "https://en.wikivoyage.org/wiki/Fish_Hoek"
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/fish-hoek-beach/"
+  - "https://www.capetown.gov.za/general/fish-hoek-shark-exclusion-net/"
+  - "https://www.bizcommunity.com/article/8-cape-town-beaches-secure-blue-flag-status-for-202627-292607a"
+  - "https://www.openstreetmap.org/relation/3007235"
+unmodelled:
+  - fact: "Fish Hoek Beach has the Blue Flag for the season 2026/27"
+    class: designation
+    missing: "an award given for a season, with its years"
+notes: |
+  A flat beach in the middle of a small bay, sheltered from the currents of False Bay, three minutes on foot from the railway station. Families
+  swim here, and the northern end belongs to the fishermen with their drag nets. Jager Walk runs along the rocks on the southern side.
+  A net against sharks is laid round a part of the water in the morning and taken in at the end of the day, 9:00-17:00 when the weather
+  allows: every day from November to March, at weekends and in school holidays in October and April. Sharks killed two swimmers here, in 2004 and
+  2010. Whales were hunted from this beach in the 19th century.

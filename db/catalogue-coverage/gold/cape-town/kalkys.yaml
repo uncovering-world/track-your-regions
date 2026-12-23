@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kalkys
+statements:
+  name: Kalky's
+  shape: point
+  location: {value: {lat: -34.12914, lon: 18.44884}, source: "https://www.openstreetmap.org/way/320361910", note: "inside OpenStreetMap's outline of the building; no page read gives its coordinates"}
+  address: "Kalk Bay Harbour"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: kalk-bay, source: "https://www.capetownmagazine.com/fish-and-chips"}
+  stood: true
+  use: {value: fish and chips restaurant, source: "https://www.capetownmagazine.com/fish-and-chips", note: "no page read says since when"}
+  access: {value: open, source: "https://www.capetownmagazine.com/fish-and-chips", note: "daily 10:00-18:00, on Thursday until 19:00, by a page without a date"}
+  visible: something
+  picture: "Kalk Bay Harbour, near Cape Town (5940896006).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.capetownmagazine.com/fish-and-chips"
+  - "https://en.wikivoyage.org/wiki/Kalk_Bay"
+  - "https://commons.wikimedia.org/wiki/File:Kalk_Bay_Harbour,_near_Cape_Town_(5940896006).jpg"
+  - "https://www.openstreetmap.org/way/320361910"
+notes: |
+  A plain place for fish and chips on the quay of Kalk Bay, next to the boats that bring the catch in. People also take the food away and eat it
+  on the harbour. The picture shows it by its sign, behind the boats.
+  Wikidata has no item for it, and no page read gives its point.

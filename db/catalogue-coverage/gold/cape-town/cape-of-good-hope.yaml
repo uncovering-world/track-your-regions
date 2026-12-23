@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-of-good-hope
+ids: {wikidata: Q4092}
+statements:
+  name: Cape of Good Hope
+  alias:
+    - Kaap die Goeie Hoop
+    - Cabo da Boa Esperança
+    - Cabo das Tormentas
+    - Stormkaap
+    - Kaap van Storms
+    - {value: Cape of Storms, from: "1488", source: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope", note: "Bartolomeu Dias's name for it, Cabo das Tormentas; John II of Portugal gave the present one later, in a year no page read gives"}
+  shape: area
+  location: {value: {lat: -34.35806, lon: 18.47194}, source: "https://www.wikidata.org/wiki/Q4092", note: "the Afrikaans article agrees; the English one has 18.47556, some 300 m further east"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope"}
+  part_of: {value: cape-peninsula-round-trip, role: member, ordinal: 6, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"}
+  access: {value: open, source: "https://capepoint.co.za/visitus/", note: "one gate and one ticket with Cape Point, from 1 November 2026 to 31 October 2027: a foreign adult pays R595 by this page and R592 by https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/, a child of 2 to 12 R288, a South African adult with proof of it R115. The gate is open 6:00-18:00 from October to March and 7:00-17:00 from April to September, and a car that leaves late is fined"}
+  visible: something
+  website: "https://capepoint.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope"
+  picture: "Cape of Good Hope (Zaian 2008).JPG"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4092"
+  - "https://en.wikipedia.org/wiki/Cape_of_Good_Hope"
+  - "https://af.wikipedia.org/wiki/Kaap_die_Goeie_Hoop"
+  - "https://en.wikipedia.org/wiki/Cape_Point"
+  - "https://af.wikipedia.org/wiki/Kaappunt"
+  - "https://en.wikivoyage.org/wiki/Table_Mountain_National_Park"
+  - "https://capepoint.co.za/visitus/"
+  - "https://capepoint.co.za/about/"
+  - "https://capepoint.co.za/best-short-walks-and-hikes-around-cape-point/"
+  - "https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/"
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+notes: |
+  A rocky headland on the Atlantic side of the peninsula's end. People come for the sign on the shore below it and for the view
+  from the top. It is reached by car, or on foot along a boardwalk from the car park of Cape Point: about 3.5 km, two to three hours there and back.
+  It is not Cape Point, which is another headland some 2.3 km east of it in the same reserve, with the lighthouses and the funicular.
+  Nor is it the southernmost point of Africa: that is Cape Agulhas, about 150 km to the east-southeast.
+  Dias Beach lies under the cliffs between the two; the currents are strong and swimming is dangerous.
+  The English article dates Dias's rounding of the cape to 1487 in one place and to 12 March 1488 in another; the park's operator says 1488.
+  The name is also that of the whole southern section of the national park, of a colony and of a province that is gone.
+  Baboons, ostriches and antelopes live here. The baboons take food from people and cars: they are not to be fed.

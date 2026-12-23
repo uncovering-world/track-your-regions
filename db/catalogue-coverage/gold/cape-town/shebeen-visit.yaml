@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shebeen-visit
+ids: {wikidata: Q497805}
+statements:
+  name: Visit to a shebeen
+  shape: none
+  is_class: true
+  placed_in: South Africa > Western Cape > Cape Town
+  access: {value: open, source: "https://www.southafrica.net/gl/en/travel/article/shebeens", note: "most are open for lunch and dinner six or seven days a week"}
+  website: "https://www.southafrica.net/gl/en/travel/article/shebeens"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shebeen"
+  picture: "Shebeen in Joe Slovo Park.JPG"
+kinds:
+  local-customs: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q497805"
+  - "https://www.southafrica.net/gl/en/travel/article/shebeens"
+  - "https://en.wikipedia.org/wiki/Shebeen"
+  - "https://sahistory.org.za/place/langa-township-cape-town"
+  - "https://commons.wikimedia.org/wiki/File:Shebeen_in_Joe_Slovo_Park.JPG"
+unmodelled:
+  - fact: "Shebeens are found in townships all over South Africa, in Cape Town as elsewhere"
+    class: belongs-elsewhere
+    missing: "that a custom belongs to a whole country and the city is one place to meet it"
+notes: |
+  A shebeen is a township bar, with beer, music and home cooking. A visitor goes with a guide or with somebody who lives
+  nearby, usually on a tour of the township.
+  The word is Irish, for a bar without a licence. In South Africa the Liquor Act of 1927 forbade Africans and Indians to sell alcohol or enter licensed bars. Women who
+  knew how to brew sold beer at home; they were called shebeen queens and were often arrested. People met there to talk about politics too.
+  In Langa brewing was forbidden until 1930, and the city built beer halls of its own in 1945. Many shebeens are legal today.
+  The one the tourist board names in the city, Mzoli's in Gugulethu, has since been taken over by another butchery and lounge. The picture shows one in Joe Slovo Park, in the north of Cape Town.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khayelitsha
+ids: {wikidata: Q741111}
+statements:
+  name: Khayelitsha
+  shape: area
+  location: {value: {lat: -34.04027778, lon: 18.67777778}, source: "https://en.wikipedia.org/wiki/Khayelitsha"}
+  placed_in: South Africa > Western Cape > Cape Town
+  founded: {from: "1983", source: "https://sahistory.org.za/place/khayelitsha-township", note: "announced and begun in that year; the first people lived in tents. The English article also has it established in 1985"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cape_Town", note: "a part of the city where people live; the guide advises to go with somebody who lives there or knows it well"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khayelitsha"
+  picture: "Khayelitsha at N2 road, Cape Town (2015).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q741111"
+  - "https://en.wikipedia.org/wiki/Khayelitsha"
+  - "https://af.wikipedia.org/wiki/Khayelitsha"
+  - "https://en.wikivoyage.org/wiki/Khayelitsha"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://sahistory.org.za/place/khayelitsha-township"
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/monwabisi-beach/"
+  - "https://www.dailymaverick.co.za/article/2026-12-14-south-africas-beaches-put-to-the-test-where-its-safe-to-swim"
+  - "https://ewn.co.za/2025/05/29/after-chris-hani-rail-corridor-reopened-hill-lewis-keen-to-see-full-train-service-resume-in-ct"
+notes: |
+  The largest township of Cape Town, between the N2 motorway and False Bay; 391,749 people were counted in 2011. The name is Xhosa for new home.
+  In 1983 the apartheid government announced that the Black people it counted as legal residents, those who had lived in the area for ten years, were to be housed
+  here, far from the centre. Some 100,000 others were sent away to the homelands of the Eastern Cape. Most of the first people came from Old Crossroads, where homes
+  were being destroyed and the Witdoeke, a vigilante group the government backed, attacked them. Many came later from the Eastern Cape to look for work. Today there are streets of brick
+  houses, new estates and large areas of shacks.
+  Visitors come with a guide who lives here, on foot, by bicycle or by taxi, to meet people and to climb Lookout Hill, which has a file of its own.
+  Trains from the city run again since May 2025; they had stopped in 2019 after theft and damage on the line.
+  The beach, Monwabisi, is three kilometres long with a tidal pool, but its water was rated poor for health over the past year, by an article of 14 December 2026.

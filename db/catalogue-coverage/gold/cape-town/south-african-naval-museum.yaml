@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: south-african-naval-museum
+ids: {wikidata: Q7565757}
+statements:
+  name: South African Naval Museum
+  alias: [SA Naval Museum]
+  shape: point
+  location: {value: {lat: -34.19194, lon: 18.42806}, source: "https://en.wikipedia.org/wiki/South_African_Naval_Museum"}
+  address: "St George's Street, Simon's Town"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: simons-town, source: "https://en.wikipedia.org/wiki/South_African_Naval_Museum"}
+  construction:
+    - {until: "1815", source: "https://sahistory.org.za/place/simons-town-cape-peninsula", note: "the mast house of the Royal Navy, with boat house and sail loft"}
+    - {until: "1743", source: "https://www.sahistory.org.za/place/south-african-naval-museum-formerly-navy-mast-house-and-dutch-store-house", note: "the Dutch store house beside it, part of the museum"}
+  stood: {from: "1815", source: "https://www.sahistory.org.za/place/south-african-naval-museum-formerly-navy-mast-house-and-dutch-store-house", note: "the mast house, its main building"}
+  use:
+    - {value: museum, from: "1993-04-01", source: "https://en.wikipedia.org/wiki/South_African_Naval_Museum"}
+    - {value: mast house of the Royal Navy, from: "1815", until: "", source: "https://www.sahistory.org.za/place/south-african-naval-museum-formerly-navy-mast-house-and-dutch-store-house"}
+    - {value: store house of the Dutch East India Company, from: "1743", until: "", source: "https://www.sahistory.org.za/place/south-african-naval-museum-formerly-navy-mast-house-and-dutch-store-house"}
+  access: {value: open, source: "https://www.capetowngreenmap.co.za/20-green-news/1566-sa-naval-museum-and-assegaai-submarine-museum-update-by-commander-leon-steyn-on-arts-round-up", note: "every day 9:30-15:30, free (page of April 2026); shut on Good Friday, Christmas Day and New Year's Day by https://en.wikipedia.org/wiki/South_African_Naval_Museum"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/South_African_Naval_Museum"
+  picture: "South African Naval Museum Simon's Town.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7565757"
+  - "https://en.wikipedia.org/wiki/South_African_Naval_Museum"
+  - "https://en.wikivoyage.org/wiki/Simon's_Town"
+  - "https://www.sahistory.org.za/place/south-african-naval-museum-formerly-navy-mast-house-and-dutch-store-house"
+  - "https://sahistory.org.za/place/simons-town-cape-peninsula"
+  - "https://www.sa-venues.com/things-to-do/westerncape/south-african-naval-museum"
+  - "https://www.assegaai-submarine.co.za/"
+  - "https://scenicsouth.co.za/place/south-african-naval-museum-simons-town"
+  - "https://www.capetowngreenmap.co.za/20-green-news/1566-sa-naval-museum-and-assegaai-submarine-museum-update-by-commander-leon-steyn-on-arts-round-up"
+notes: |
+  The navy's museum, in its old dockyard on the edge of the base: a mast house and sail loft of 1815 with a clock tower, and a Dutch store
+  house of 1743. It shows guns, torpedoes, a Wasp helicopter, and the story of race and gender in the navy.
+  The collection was first shown at the Castle in Cape Town in 1966, and later in the Martello Tower of Simon's Town and at Fort Wynyard.
+  The submarine SAS Assegaai belongs to it, but lies elsewhere in the town and has hours and a ticket of its own.
+  The museum's own old web address now leads to a stranger's site.

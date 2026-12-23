@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: just-nuisance-statue
+ids: {wikidata: Q129750651}
+statements:
+  name: Just Nuisance statue
+  alias: [Able Seaman Just Nuisance Statue]
+  shape: point
+  location: {value: {lat: -34.192794, lon: 18.433241}, source: "https://www.wikidata.org/wiki/Q129750651"}
+  address: "Jubilee Square, Simon's Town"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: simons-town, source: "https://en.wikipedia.org/wiki/Just_Nuisance"}
+  construction: {until: "1985", source: "https://en.wikipedia.org/wiki/Simon's_Town"}
+  maker: {value: Jean Doyle, role: artist, source: "https://www.capetownetc.com/things-to-do-cape-town/just-nuisance-collar-and-cap-returns/"}
+  stood: {from: "1985", source: "https://en.wikipedia.org/wiki/Simon's_Town"}
+  commemorates: Q958201
+  depicts: Q958201
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Just_Nuisance"
+  picture: "Just Nuisance Statue.JPG"
+kinds:
+  monuments-and-memorials: {type: memorial}
+  public-art: {type: sculpture}
+sources:
+  - "https://www.wikidata.org/wiki/Q129750651"
+  - "https://en.wikipedia.org/wiki/Just_Nuisance"
+  - "https://en.wikipedia.org/wiki/Simon's_Town"
+  - "https://en.wikivoyage.org/wiki/Simon's_Town"
+  - "https://www.capetownetc.com/things-to-do-cape-town/just-nuisance-collar-and-cap-returns/"
+notes: |
+  A bronze Great Dane on a rock in the square above the harbour. He rode the trains with the sailors, and to save him from being put down for it the
+  Royal Navy enlisted him on 25 August 1939, the only dog it ever took. He was born in Rondebosch in 1937 and died on 1 April 1944.
+  The collar and the sailor's cap were stolen in May 2019; the sculptor made new ones, put on that September.
+  His grave is another place, on the hill above the town (Q129401360), and the Simon's Town Museum has a display on him.

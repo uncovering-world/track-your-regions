@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bordjiesrif
+ids: {wikidata: Q31882518}
+statements:
+  name: Bordjiesrif
+  alias: [Bordjiesdrif, Bordjiesrif tidal pool]
+  shape: area
+  location: {value: {lat: -34.31667, lon: 18.4675}, source: "https://www.wikidata.org/wiki/Q31882518", note: "a point rounded to the minute, perhaps in the sea; the photograph of the pool on Commons was taken at -34.31361, 18.46188"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://capepoint.co.za/about/", note: "the pool is in the Cape Point reserve by https://capepoint.co.za/visitus/, and the reserve in the park by this page"}
+  access: {value: open, source: "https://capepoint.co.za/visitus/", note: "with the ticket of the Cape Point gate, while the gate is open"}
+  visible: something
+  website: "https://capepoint.co.za/visitus/"
+  picture: "Bordjiesrif Tidal Pool 2.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q31882518"
+  - "https://commons.wikimedia.org/wiki/File:Bordjiesrif_Tidal_Pool.jpg"
+  - "https://capepoint.co.za/visitus/"
+  - "https://capepoint.co.za/about/"
+notes: |
+  A tidal pool on the False Bay side of the Cape Point reserve, with places to picnic and short walks. The operator of Cape Point names it and Buffels Bay as the reserve's swimming spots.
+  No page read says when the wall of the pool was built.

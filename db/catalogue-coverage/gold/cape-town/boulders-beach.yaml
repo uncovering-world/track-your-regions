@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boulders-beach
+ids: {wikidata: Q895056}
+statements:
+  name: Boulders Beach
+  alias: [Boulders, Boulders Bay, Bouldersstrand, Boulders penguin colony]
+  shape: area
+  location: {value: {lat: -34.197, lon: 18.451}, source: "https://en.wikipedia.org/wiki/Boulders_Beach"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://en.wikipedia.org/wiki/Boulders_Beach"}
+  part_of: {value: cape-peninsula-round-trip, role: member, ordinal: 4, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"}
+  access: {value: open, source: "https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/", note: "with a ticket: R282 for a foreign adult and R138 for a child of 2 to 11, from 1 November 2026 to 31 October 2027. A page without a date has it open 7:00-19:30 in December and January, 8:00-18:30 in February, March, October and November, and 8:00-17:00 from April to September"}
+  visible: something
+  website: {value: "https://www.sanparks.org/parks/table-mountain", source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "the page of the whole park; it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boulders_Beach"
+  picture: "Boulders Beach Suedafrika.jpg"
+  outline: [{osm: way/46188677}, {osm: way/46188678}]
+kinds:
+  beaches-and-swimming: {}
+  wildlife-encounters: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q895056"
+  - "https://en.wikipedia.org/wiki/Boulders_Beach"
+  - "https://af.wikipedia.org/wiki/Boulders"
+  - "https://en.wikipedia.org/wiki/Table_Mountain_National_Park"
+  - "https://af.wikipedia.org/wiki/Simonstad"
+  - "https://en.wikivoyage.org/wiki/Simon's_Town"
+  - "https://www.capetownmagazine.com/things-to-do/sanparks/the-boulders-penguin-colony/190_52_53915"
+  - "https://www.da.org.za/2026/06/spike-in-african-penguin-breeding-pairs-at-boulders-welcomed-by-the-da"
+  - "https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/"
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+notes: |
+  Small sheltered coves between granite boulders 540 million years old, among the houses of Simon's Town, with a colony of African
+  penguins. Wild birds settled here: two pairs bred in 1982; the Afrikaans article on Simon's Town says the colony began in 1985.
+  The best view of them is from the boardwalk at Foxy Beach, which wheelchairs can use, by the entrance on Kleintuin Road. One swims
+  at Boulders Beach itself, beside the colony. The penguins bite and are not to be touched or fed.
+  The species was declared Critically Endangered in 2024. The count of 2026 found 782 breeding pairs here against 690 the year before,
+  by a statement of the party of the Democratic Alliance; the park's own site could not be read.
+  A few penguins can often be seen without a ticket at Seaforth Beach next to it.
+  It is about two kilometres from Simon's Town station, the last of the Southern Line.
