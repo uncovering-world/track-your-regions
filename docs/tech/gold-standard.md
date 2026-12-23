@@ -666,8 +666,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     Bilgola Beach.
 - **A dish, a drink, a festival and a route are places.** The model calls them so (`concepts.md` § 1).
   - A dish has the shape `none` and is `placed_in` its region.
-  - A dish many countries share lists each country a page gives a home or a way of making. Where the survey names
-    one country's own form of a wider family, as Egypt's ta'amiya beside falafel, the file is of that form: it is
+  - A dish many countries share lists each country where a page gives it a home, a custom or a way of making. Where the survey
+    names one country's own form of a wider family, as Egypt's ta'amiya beside falafel, the file is of that form: it is
     placed only where a page gives the thing that name, and it takes no item of the family.
     A page that says only where a word is used places no dish: the article on the poulet bicyclette, a breed of
     chicken, gives the name to four countries, and Bobo-Dioulasso's grilled chicken is placed in Burkina Faso alone.
@@ -677,6 +677,10 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     the note of `season_rule`.
   - A dish, a custom, a class or a festival is `held_at` each place with a file where a page says it is sold, kept or given
     today: a house, a market, a quarter. Those with no file are a gap of the class `one-of-many-places`.
+    A house from a guide with no date is looked for first: Şampiyon Kokoreç left its corner of Istanbul's Fish Market in
+    2020, and guides of 2026 still send readers there.
+    A festival names the venues of its latest edition with that edition's days, and those its pages name for some years
+    with no days and a note that says so.
   - A festival has the shape `none` and a `season` of `held:` wide enough for every year: the Infiorata
     of Genzano, at Corpus Domini, is `held:05/06~`. When its date moves, `occurrence` holds the latest
     edition a primary page gives, one edition and no more.
