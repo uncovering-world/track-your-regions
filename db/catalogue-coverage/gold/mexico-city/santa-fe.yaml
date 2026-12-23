@@ -15,6 +15,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Santa_Fe,_Mexico_City"
   picture: "A view of Santa Fe.jpg"
+  outline: {osm: relation/20060464}
 kinds:
   neighbourhoods: {}
 sources:

@@ -16,6 +16,7 @@ statements:
   address: "Campeche 101, Roma Sur"
   wikipedia_url: "https://es.wikipedia.org/wiki/Mercado_de_Medellín"
   picture: "Mercado Medellín.jpg"
+  outline: {osm: way/371523099}
 kinds:
   markets: {}
 sources:

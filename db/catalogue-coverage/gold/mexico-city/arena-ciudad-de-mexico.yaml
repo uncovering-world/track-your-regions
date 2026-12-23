@@ -6,7 +6,7 @@ statements:
   name: Arena Ciudad de México
   alias: [Arena CDMX, Mexico City Arena]
   shape: area
-  location: {lat: 19.49631, lon: -99.17543}
+  location: {value: {lat: 19.49754, lon: -99.17566}, source: "https://www.openstreetmap.org/way/284698840", note: "inside OpenStreetMap's outline of the arena; the point the pages give lies 60 m outside it"}
   placed_in: Mexico > Mexico City > Azcapotzalco
   construction: {from: "2009-03-18", until: "2012-02-25", source: "https://en.wikipedia.org/wiki/Mexico_City_Arena", note: "the end is the day it was opened"}
   maker:
@@ -22,6 +22,7 @@ statements:
   website: "https://www.arenacdmx.com/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Mexico_City_Arena"
   picture: "ACMX16.JPG"
+  outline: {osm: way/284698840}
 kinds:
   entertainment-venues: {}
   sports-venues: {}
@@ -30,6 +31,7 @@ sources:
   - "https://es.wikipedia.org/wiki/Arena_Ciudad_de_México"
   - "https://www.arenacdmx.com/"
   - "https://mexicocity.cdmx.gob.mx/venues/mexico-city-arena/"
+  - "https://www.openstreetmap.org/way/284698840"
 unmodelled: []
 notes: |
   A covered hall for up to 22,300 people, with a front that is one great screen of lights. Luis Miguel opened it. The

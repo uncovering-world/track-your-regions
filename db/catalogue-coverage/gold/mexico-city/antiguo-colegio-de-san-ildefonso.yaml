@@ -6,7 +6,7 @@ statements:
   name: Antiguo Colegio de San Ildefonso
   alias: [Colegio de San Ildefonso, San Ildefonso College, Museo de San Ildefonso, "Real y Más Antiguo Colegio de San Ildefonso"]
   shape: point
-  location: {lat: 19.43585, lon: -99.13058}
+  location: {value: {lat: 19.436, lon: -99.13077}, source: "https://www.openstreetmap.org/relation/6827573", note: "inside OpenStreetMap's outline of the museum; the point the pages give lies 4 m outside it"}
   placed_in: Mexico > Mexico City > Cuauhtémoc
   within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso"}
   founded: {from: "1588", source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso", note: "by the Jesuits, as in https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso; another passage of the Spanish article has it born in 1583 of the union of three seminaries"}
@@ -38,6 +38,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso"
   stood: {from: "1749", source: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso", note: "no page dates the first houses of the college on this ground"}
   picture: "Antiguo Colegio de San Ildefonso - 2026 - 74.jpg"
+  outline: {osm: relation/6827573}
 kinds:
   art-museums: {}
   historic-colleges: {}
@@ -48,6 +49,7 @@ sources:
   - "https://www.sanildefonso.org.mx/"
   - "https://mexicocity.cdmx.gob.mx/venues/colegio-san-ildefonso/?lang=en"
   - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+  - "https://www.openstreetmap.org/relation/6827573"
 unmodelled:
   - fact: "Octavio Paz, Carlos Fuentes and the presidents Miguel Alemán and Adolfo López Mateos were pupils of the National Preparatory School in San Ildefonso"
     class: person-tie

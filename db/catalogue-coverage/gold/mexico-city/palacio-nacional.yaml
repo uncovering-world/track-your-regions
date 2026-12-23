@@ -5,7 +5,7 @@ ids: {wikidata: Q1517884}
 statements:
   name: National Palace
   alias: [Palacio Nacional, Palacio Nacional de México, Palacio Virreinal, Palacio Imperial, Palace of the Viceroy]
-  shape: point
+  shape: area
   location: {lat: 19.4325, lon: -99.13139}
   placed_in: Mexico > Mexico City > Cuauhtémoc
   within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the infobox names the World Heritage ground 412-001"}
@@ -63,6 +63,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/National_Palace_(Mexico)"
   stood: {from: "1550", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "Cortés's palace finished; 1526 in the article's infobox. Half pulled down after the fire of 1692 and rebuilt"}
   picture: "Palacio Nacional, México D.F., México, 2013-10-16, DD 119.JPG"
+  outline: {osm: relation/6191295}
 kinds:
   palaces-and-residences: {}
   famous-peoples-places: {type: residence}

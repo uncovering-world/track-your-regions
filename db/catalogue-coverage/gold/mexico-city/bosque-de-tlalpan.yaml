@@ -16,6 +16,7 @@ statements:
   visible: something
   wikipedia_url: "https://es.wikipedia.org/wiki/Bosque_de_Tlalpan"
   picture: "Bosque de Tlalpan.jpg"
+  outline: {osm: relation/8212057}
 kinds:
   parks-and-gardens: {type: park}
 sources:

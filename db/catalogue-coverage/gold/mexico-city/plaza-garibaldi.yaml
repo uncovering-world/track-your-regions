@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_Garibaldi"
   stood: true
   picture: "Plaza Garibaldi - Mexico 2024.jpg"
+  outline: {osm: relation/15985584}
 kinds:
   squares-and-streets: {type: square}
 sources:

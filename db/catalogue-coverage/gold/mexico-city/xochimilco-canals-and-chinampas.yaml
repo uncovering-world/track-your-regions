@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Lake_Xochimilco"
   picture: "Paisaje del canal y chinampas en Xochimilco.JPG"
+  outline: {osm: relation/17495765}
 kinds:
   cultural-landscapes: {}
 sources:
@@ -43,3 +44,4 @@ notes: |
   The Wikidata item is the borough's, which carries the number of the World Heritage part, 412-002; the lake has one of
   its own, Q376095.
   The ride and the Isla de las Muñecas have files of their own.
+  The outline is the protected natural area, Ejidos de Xochimilco y San Gregorio Atlapulco, which holds the canals.

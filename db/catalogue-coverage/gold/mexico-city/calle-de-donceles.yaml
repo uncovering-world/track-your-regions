@@ -14,6 +14,7 @@ statements:
   wikipedia_url: "https://es.wikipedia.org/wiki/Calle_de_Donceles"
   stood: true
   picture: "Donceles.jpg"
+  line: {osm: way/24850149}
 kinds:
   squares-and-streets: {type: street}
   markets: {}

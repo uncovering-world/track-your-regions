@@ -18,6 +18,7 @@ statements:
   address: "Fernández Leal 58, La Concepción"
   wikipedia_url: "https://es.wikipedia.org/wiki/Plaza_e_Iglesia_de_la_Concepción_(Coyoacán)"
   picture: "Iglesia, Coyoacan.JPG"
+  outline: {osm: way/1187948152}
 kinds:
   squares-and-streets: {type: square}
   places-of-worship: {type: chapel}

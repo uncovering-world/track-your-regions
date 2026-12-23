@@ -16,6 +16,7 @@ statements:
   wikipedia_url: "https://es.wikipedia.org/wiki/Plaza_de_Santo_Domingo_(Ciudad_de_México)"
   stood: true
   picture: "Fuente de la Plaza de Santo Domingo.JPG"
+  outline: {osm: relation/9175123}
 kinds:
   squares-and-streets: {type: square}
 sources:

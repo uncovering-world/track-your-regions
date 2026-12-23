@@ -20,6 +20,7 @@ statements:
   visible: something
   wikipedia_url: "https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_Bautista_(Coyoacán)"
   picture: "Convento San Juan Bautista.JPG"
+  outline: {osm: relation/2168347}
 kinds:
   places-of-worship: {type: church}
 sources:

@@ -20,6 +20,7 @@ statements:
   address: "Plaza Villa de Madrid, at Oaxaca, Durango, Medellín and El Oro, Roma Norte"
   wikipedia_url: "https://en.wikipedia.org/wiki/Fuente_de_Cibeles_(Mexico_City)"
   picture: "FuenteDeLasCibelesp4v2.jpg"
+  outline: {osm: way/659613395}
 kinds:
   public-art: {type: fountain}
 sources:

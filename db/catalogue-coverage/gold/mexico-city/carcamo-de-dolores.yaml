@@ -6,7 +6,7 @@ statements:
   name: Cárcamo de Dolores
   alias: [Cárcamo del Lerma, Museo Jardín del Agua, Cárcamo Museum]
   shape: point
-  location: {lat: 19.41274, lon: -99.19829}
+  location: {value: {lat: 19.41285, lon: -99.19799}, source: "https://www.openstreetmap.org/way/154598643", note: "inside OpenStreetMap's outline of the building; the point the pages give lies 21 m outside it"}
   placed_in: Mexico > Mexico City > Miguel Hidalgo
   within: {value: bosque-de-chapultepec, source: "https://www.chapultepec.org.mx/espacio/museo-jardin-del-agua-carcamo-de-dolores/", note: "in the second section"}
   construction:
@@ -30,6 +30,7 @@ statements:
   depicts: {value: Q232870, role: fountain, source: "https://www.chapultepec.org.mx/espacio/museo-jardin-del-agua-carcamo-de-dolores/"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Cárcamo_de_Dolores"
   picture: "Fuente de Tláloc en el Cárcamo de Dolores 22.jpg"
+  outline: {osm: way/154598643}
 kinds:
   architecture: {}
   public-art: {}
@@ -41,6 +42,7 @@ sources:
   - "https://es.wikipedia.org/wiki/Museo_de_Historia_Natural_(México)"
   - "https://www.chapultepec.org.mx/espacio/museo-jardin-del-agua-carcamo-de-dolores/"
   - "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/"
+  - "https://www.openstreetmap.org/way/154598643"
 unmodelled: []
 notes: |
   The pavilion that ends the pipes bringing the city the water of the Lerma river. Rivera painted the tank and its

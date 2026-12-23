@@ -6,7 +6,7 @@ statements:
   name: Capilla del Pocito
   alias: [Pocito Chapel, Chapel of the Well]
   shape: point
-  location: {lat: 19.48535, lon: -99.11549}
+  location: {value: {lat: 19.48541, lon: -99.11501}, source: "https://www.openstreetmap.org/way/865169782", note: "inside OpenStreetMap's outline of the chapel; the point the pages give lies 38 m outside it"}
   placed_in: Mexico > Mexico City > Gustavo A. Madero
   construction: {from: "1777", until: "1791", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
   maker: {value: Francisco Antonio de Guerrero y Torres, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
@@ -17,6 +17,7 @@ statements:
   website: "https://virgendeguadalupe.org.mx/horarios/"
   stood: {from: "1791", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
   picture: "Mexico city Insigne y Nacional Basílica de Santa María de Guadalupe 9.JPG"
+  outline: {osm: way/865169782}
 kinds:
   places-of-worship: {type: chapel}
 sources:
@@ -25,6 +26,7 @@ sources:
   - "https://mexicocity.cdmx.gob.mx/venues/pocito-chapel/?lang=en"
   - "https://mexicocity.cdmx.gob.mx/venues/new-basilica-santa-maria-de-guadalupe/?lang=en"
   - "https://virgendeguadalupe.org.mx/horarios/"
+  - "https://www.openstreetmap.org/way/865169782"
 unmodelled: []
 notes: |
   A small round church of red tezontle stone under domes of blue and white zigzag tiles, the jewel of the shrine's

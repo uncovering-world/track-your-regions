@@ -5,7 +5,7 @@ ids: {wikidata: Q7698758}
 statements:
   name: Temple of the Feathered Serpent
   alias: [Templo de Quetzalcóatl, Temple of Quetzalcoatl, Feathered Serpent Pyramid, Pirámide de la Serpiente Emplumada]
-  shape: area
+  shape: point
   location: {lat: 19.6818, lon: -98.8461}
   placed_in: Mexico > State of Mexico > Teotihuacán
   part_of: {value: teotihuacan, role: feature, source: "https://en.wikipedia.org/wiki/Temple_of_the_Feathered_Serpent,_Teotihuacan", note: "inside the walled court of the Ciudadela"}
@@ -19,6 +19,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Temple_of_the_Feathered_Serpent,_Teotihuacan"
   stood: {from: "0200~", source: "https://en.wikipedia.org/wiki/Temple_of_the_Feathered_Serpent,_Teotihuacan"}
   picture: "ASb146-Teotihuacan-Templo Del Quetzalcoatl.jpg"
+  outline: {osm: way/16126827}
 kinds:
   archaeology: {type: site}
 sources:

@@ -5,7 +5,7 @@ ids: {wikidata: Q1072510}
 statements:
   name: Chapultepec Castle
   alias: [Castillo de Chapultepec, Museo Nacional de Historia, National Museum of History, Castillo de Miravalle]
-  shape: area
+  shape: point
   location: {lat: 19.42056, lon: -99.18167}
   placed_in: Mexico > Mexico City > Miguel Hidalgo
   within: {value: bosque-de-chapultepec, source: "https://www.chapultepec.org.mx/espacio/museo-nacional-de-historia-castillo-de-chapultepec/", note: "on the hill of the first section"}
@@ -55,6 +55,7 @@ statements:
   address: "Bosque de Chapultepec, Primera Sección"
   wikipedia_url: "https://en.wikipedia.org/wiki/Chapultepec_Castle"
   picture: "Vista aérea del Castillo de Chapultepec 7.jpg"
+  outline: {osm: relation/17314437}
 kinds:
   palaces-and-residences: {}
   history-museums: {}

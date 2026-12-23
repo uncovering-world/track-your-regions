@@ -5,9 +5,10 @@ ids: {wikidata: Q3377015}
 statements:
   name: Mercado de la Merced
   alias: [La Merced Market, La Merced]
-  shape: point
+  shape: area
   location: {lat: 19.42592, lon: -99.12406}
   placed_in: Mexico > Mexico City > Venustiano Carranza
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Mercado_de_la_Merced", note: "by its infobox; it stands inside OpenStreetMap's outline of the zone, relation/16865356"}
   founded: {from: "1863", source: "https://en.wikipedia.org/wiki/La_Merced_Market", note: "its first permanent buildings, on the ground of the monastery of La Merced; https://mexicocity.cdmx.gob.mx/venues/la-merced/?lang=en has them begun about 1862 and completed in 1880"}
   construction:
     - {until: "1957-09-24", source: "https://es.wikipedia.org/wiki/Central_de_Abasto_de_la_Ciudad_de_México", note: "the two halls of today, 88,000 m2, on another site than the first market; the end is their opening"}
@@ -21,6 +22,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/La_Merced_Market"
   stood: {from: "1957", source: "https://mexicocity.cdmx.gob.mx/venues/la-merced/?lang=en", note: "on its present site"}
   picture: "Hall2MercedDF.JPG"
+  outline: {osm: way/1163990583}
 kinds:
   markets: {}
 sources:
@@ -40,5 +42,5 @@ notes: |
   on 27 February 2013 some 70% of it, on 25 January 2014 about 400 stalls, and on 24 December 2019 another fire, after
   which the city had the main hall rebuilt. In August 2026 the city
   finished new wiring in the smaller hall, with 635 stalls, for 40 million pesos.
-  The Spanish article's infobox puts it in the Centro Histórico; it lies in Venustiano Carranza, east of the avenue
-  that bounds the quarter, so no `within` is stated.
+  It lies in Venustiano Carranza, east of the avenue the Spanish article on the Centro gives as its bound; the zone
+  drawn on OpenStreetMap takes it in, and so does the Spanish article on the market.

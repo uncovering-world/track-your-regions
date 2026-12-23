@@ -22,6 +22,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Cablebús"
   picture: "Cablebús Iztapalapa 01.jpg"
+  line: [{osm: relation/16949971}, {osm: relation/16949984}, {osm: relation/16949951}]
 kinds:
   iconic-transport: {}
 sources:
@@ -39,3 +40,4 @@ notes: |
   of Chapultepec to Vasco de Quiroga, with stops at the Cineteca Nacional and the PARCUR. Line 1 climbs from the metro
   Indios Verdes to Cuautepec.
   Lines 4, 5 and 6 were being built in December 2026, and none of them had opened.
+  The line drawn is the three lines that run.

@@ -7,9 +7,11 @@ statements:
   shape: line
   location: {value: {lat: 19.4336, lon: -99.1373}, source: "https://es.wikipedia.org/wiki/Avenida_Francisco_I._Madero_(Ciudad_de_México)", note: "a point of Calle Madero, which it follows"}
   placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: judgement, note: "all its stops stand in it"}
   access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/avenida-francisco-i-madero/?lang=es", note: "along a street without cars and through a park, open at any time"}
   visible: something
   picture: "Calle Francisco I. Madero - Mexico 2024.jpg"
+  line: [{osm: way/4780781}, {osm: way/616921713}]
 kinds:
   hiking-trails-and-walks: {}
 sources:
@@ -23,3 +25,4 @@ notes: |
   Bellas Artes and the Alameda Central. No page read gives its length. The city's own walking route has the same stops
   the other way round, from the Alameda, and adds the Hemiciclo a Juárez, Corpus Christi and the church of San
   Francisco. The ordinals of the stops follow the survey's direction. No Wikidata item of the walk was found.
+  The line drawn is Calle Madero and the Avenida Juárez along the Alameda.

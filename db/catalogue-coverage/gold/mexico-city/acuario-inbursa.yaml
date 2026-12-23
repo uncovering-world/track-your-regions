@@ -21,6 +21,7 @@ statements:
   website: "https://www.acuarioinbursa.com.mx/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Acuario_Inbursa"
   picture: "Acuario Inbursa entrance.jpg"
+  outline: {osm: way/508540301}
 kinds:
   zoos-and-aquariums: {}
 sources:

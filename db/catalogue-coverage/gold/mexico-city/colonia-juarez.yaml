@@ -14,6 +14,7 @@ statements:
   commemorates: {value: Q182276, source: "https://es.wikipedia.org/wiki/Colonia_Juárez_(Ciudad_de_México)", note: "Benito Juárez"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Colonia_Juárez,_Mexico_City"
   picture: "Reloj chino Bucareli.jpg"
+  outline: {osm: relation/16639973}
 kinds:
   neighbourhoods: {}
 sources:

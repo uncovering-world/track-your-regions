@@ -8,7 +8,9 @@ statements:
   shape: point
   location: {lat: 19.427, lon: -99.16771}
   placed_in: Mexico > Mexico City > Cuauhtémoc
-  within: {value: paseo-de-la-reforma, source: "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "on one of its roundabouts"}
+  within:
+    - {value: paseo-de-la-reforma, source: "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "on one of its roundabouts"}
+    - {value: colonia-juarez, source: judgement, note: "it stands inside OpenStreetMap's outline of the colonia, relation/16639973"}
   construction:
     - {from: "1902-01-02", until: "1910-09-16", source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "begun again in 1907, after the first shaft leaned in May 1906 and was taken down"}
     - {from: "1923", until: "1925", source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "a mausoleum made in the base"}
@@ -34,6 +36,7 @@ statements:
   commemorates: {value: Q68750, source: "https://en.wikipedia.org/wiki/Angel_of_Independence"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Angel_of_Independence"
   picture: "Angel de la independencia170409.jpg"
+  outline: {osm: way/1420845680}
 kinds:
   monuments-and-memorials: {type: column}
   tombs-and-mausoleums: {}

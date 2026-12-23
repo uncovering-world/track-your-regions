@@ -27,6 +27,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos"
   stood: {from: "1805", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_San_Carlos"}
   picture: "MNSC, pátio oval.jpg"
+  outline: {osm: relation/17770614}
 kinds:
   art-museums: {}
 sources:

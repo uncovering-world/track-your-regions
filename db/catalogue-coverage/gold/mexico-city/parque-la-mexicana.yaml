@@ -21,6 +21,7 @@ statements:
   website: "https://parquelamexicana.mx/"
   wikipedia_url: "https://es.wikipedia.org/wiki/Parque_La_Mexicana"
   picture: "Alejandravgl5.jpg"
+  outline: {osm: way/607127540}
 kinds:
   parks-and-gardens: {type: park}
 sources:

@@ -18,6 +18,7 @@ statements:
   commemorates: {value: Q78492, source: "https://en.wikipedia.org/wiki/Avenida_Presidente_Masaryk"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Avenida_Presidente_Masaryk"
   picture: "Avenida Presidente Masaryk, Polanco.jpg"
+  line: [{osm: way/4856193}, {osm: way/24984944}, {osm: way/24984976}, {osm: way/542510336}, {osm: way/619000193}, {osm: way/619000194}, {osm: way/619003485}, {osm: way/619003486}, {osm: way/619003488}, {osm: way/619003491}, {osm: way/619003492}, {osm: way/844024382}, {osm: way/848108343}, {osm: way/848108344}, {osm: way/848120703}, {osm: way/848120704}, {osm: way/936868338}, {osm: way/936868339}, {osm: way/1083379583}, {osm: way/1160624682}]
 kinds:
   squares-and-streets: {type: street}
   markets: {}

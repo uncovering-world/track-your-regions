@@ -19,6 +19,7 @@ statements:
   commemorates: {value: Q5983576, source: "https://es.wikipedia.org/wiki/Parque_Hundido", note: "the poet Luis G. Urbina"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Parque_Hundido"
   picture: "Reloj del Parque Hundido.jpg"
+  outline: {osm: way/30179062}
 kinds:
   parks-and-gardens: {type: park}
 sources:

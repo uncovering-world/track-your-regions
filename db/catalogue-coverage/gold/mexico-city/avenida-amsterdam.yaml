@@ -17,6 +17,7 @@ statements:
   visible: something
   wikipedia_url: "https://es.wikipedia.org/wiki/Avenida_Ámsterdam_(Ciudad_de_México)"
   picture: "Avenida Amsterdam - Colonia Condesa 2.JPG"
+  line: [{osm: way/4758890}, {osm: way/25208012}, {osm: way/25208086}, {osm: way/25208090}, {osm: way/1168352178}, {osm: way/1168352179}, {osm: way/1168352679}, {osm: way/1168352680}, {osm: way/1168352819}, {osm: way/1168352820}, {osm: way/1168352973}, {osm: way/1168352974}, {osm: way/1168353732}, {osm: way/1168353733}, {osm: way/1168353739}, {osm: way/1168353740}]
 kinds:
   squares-and-streets: {type: street}
 sources:

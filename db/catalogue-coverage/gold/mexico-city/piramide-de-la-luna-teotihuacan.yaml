@@ -21,6 +21,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon"
   stood: {from: "0100~", source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon"}
   picture: "Pirámide de la Luna, 2020.jpg"
+  outline: {osm: way/148480246}
 kinds:
   archaeology: {type: site}
 sources:

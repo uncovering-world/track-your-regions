@@ -31,6 +31,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Museo_del_Estanquillo"
   stood: {from: "1892", source: "https://mexicocity.cdmx.gob.mx/venues/estanquillo-museum/?lang=en"}
   picture: "MuseoEstanquillo20230702 ohs01.jpg"
+  outline: {osm: way/217323406}
 kinds:
   art-museums: {}
 sources:

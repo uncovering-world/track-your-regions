@@ -17,6 +17,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas"
   stood: {from: "1964", source: "https://es.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas"}
   picture: "PLAZA DE LAS TRES CULTURAS-1.jpg"
+  outline: {osm: way/146024221}
 kinds:
   squares-and-streets: {type: square}
   historical-sites: {}

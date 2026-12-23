@@ -19,6 +19,7 @@ statements:
   address: "Orizaba and Durango, Roma Norte"
   wikipedia_url: "https://es.wikipedia.org/wiki/Plaza_Río_de_Janeiro"
   picture: "Plaza Río de Janeiro Colonia Roma.JPG"
+  outline: {osm: way/30160210}
 kinds:
   squares-and-streets: {type: square}
 sources:

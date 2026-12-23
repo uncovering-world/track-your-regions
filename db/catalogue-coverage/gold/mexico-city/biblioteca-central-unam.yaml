@@ -21,6 +21,7 @@ statements:
   address: "Circuito Interior s/n, Ciudad Universitaria, 04510"
   wikipedia_url: "https://en.wikipedia.org/wiki/Central_Library_(UNAM)"
   picture: "UNAM main library building with base pavilion.jpg"
+  outline: {osm: way/437171951}
 kinds:
   universities-and-libraries: {}
   architecture: {}

@@ -5,7 +5,7 @@ ids: {}
 statements:
   name: Ex Convento del Desierto de los Leones
   alias: [Convento del Desierto de los Leones, Desierto de los Leones Monastery]
-  shape: point
+  shape: area
   location: {value: {lat: 19.31303, lon: -99.31043}, source: "https://www.wikidata.org/wiki/Q135431607", note: "the point of the museum inside it"}
   placed_in: Mexico > Mexico City > Cuajimalpa
   within: {value: desierto-de-los-leones, source: "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones"}
@@ -25,6 +25,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Desierto_de_los_Leones_National_Park"
   picture: "Antiguo covento del desierto de los leones.jpg"
+  outline: {osm: way/30557652}
 kinds:
   places-of-worship: {type: monastery}
   history-museums: {}

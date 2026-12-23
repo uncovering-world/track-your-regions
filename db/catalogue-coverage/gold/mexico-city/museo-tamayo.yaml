@@ -25,6 +25,7 @@ statements:
   website: "https://www.museotamayo.org/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Rufino_Tamayo,_Mexico_City"
   picture: "Museo Rufino Tamayo - Mexico 2024.jpg"
+  outline: {osm: way/55213083}
 kinds:
   art-museums: {}
   architecture: {}

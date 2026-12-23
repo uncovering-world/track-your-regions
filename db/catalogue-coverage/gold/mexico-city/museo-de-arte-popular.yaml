@@ -26,6 +26,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Museo_de_Arte_Popular"
   stood: {from: "1927", source: "https://en.wikipedia.org/wiki/Museo_de_Arte_Popular"}
   picture: "UpperStoriesMAPDF.JPG"
+  outline: {osm: relation/4584313}
 kinds:
   art-museums: {}
 sources:

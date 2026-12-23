@@ -22,6 +22,7 @@ statements:
   website: "https://www.papalote.org.mx/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Papalote_Museo_del_Niño"
   picture: "Edifico en el Papalote Museo del Niño.jpg"
+  outline: {osm: way/154605930}
 kinds:
   science-and-nature-museums: {}
   architecture: {}

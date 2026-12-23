@@ -8,7 +8,9 @@ statements:
   shape: point
   location: {lat: 19.425, lon: -99.17167}
   placed_in: Mexico > Mexico City > Cuauhtémoc
-  within: {value: paseo-de-la-reforma, source: "https://es.wikipedia.org/wiki/Fuente_de_la_Diana_Cazadora_(Ciudad_de_México)", note: "on the roundabout with Sevilla and Río Misisipi"}
+  within:
+    - {value: paseo-de-la-reforma, source: "https://es.wikipedia.org/wiki/Fuente_de_la_Diana_Cazadora_(Ciudad_de_México)", note: "on the roundabout with Sevilla and Río Misisipi"}
+    - {value: colonia-juarez, source: judgement, note: "it stands inside OpenStreetMap's outline of the colonia, relation/16639973"}
   founded: {from: "1942-10-10", source: "https://es.wikipedia.org/wiki/Fuente_de_la_Diana_Cazadora_(Ciudad_de_México)", note: "unveiled on its first site"}
   construction: {until: "1992-08-05", source: "https://es.wikipedia.org/wiki/Fuente_de_la_Diana_Cazadora_(Ciudad_de_México)", note: "set up here; the bronze is a new cast that took the place of the one of 1942"}
   maker:
@@ -20,6 +22,7 @@ statements:
   depicts: {value: Q132543, source: "https://en.wikipedia.org/wiki/Diana_the_Huntress_Fountain"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Diana_the_Huntress_Fountain"
   picture: "Fuente de la Diana Cazadora, México D.F., México, 2014-10-13, DD 17.JPG"
+  outline: {osm: way/1114974166}
 kinds:
   public-art: {type: fountain}
 sources:

@@ -39,6 +39,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes"
   stood: {from: "1934", source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "finished; the marble shell stood unfinished for years before"}
   picture: "Bellas Artes 01.jpg"
+  outline: {osm: way/157051087}
 kinds:
   entertainment-venues: {}
   architecture: {}

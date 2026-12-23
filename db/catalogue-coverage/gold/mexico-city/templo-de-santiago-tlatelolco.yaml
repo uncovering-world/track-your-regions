@@ -6,7 +6,7 @@ statements:
   name: Templo de Santiago Tlatelolco
   alias: [Church of Santiago Tlatelolco, Iglesia de Santiago Tlatelolco, Templo de Santiago]
   shape: point
-  location: {lat: 19.45124, lon: -99.13714}
+  location: {value: {lat: 19.45112, lon: -99.1366}, source: "https://www.openstreetmap.org/way/1298615719", note: "inside OpenStreetMap's outline of the church; the point the pages give lies 18 m outside it"}
   placed_in: Mexico > Mexico City > Cuauhtémoc
   construction: {until: "1609", source: "https://mexicocity.cdmx.gob.mx/venues/church-santiago-tlatelolco/?lang=en", note: "the present church, by the Franciscans"}
   maker: {value: Juan de Torquemada, role: builder, source: "https://mexicocity.cdmx.gob.mx/venues/church-santiago-tlatelolco/?lang=en", note: "the friar who led the work"}
@@ -22,6 +22,7 @@ statements:
   address: "Plaza de las Tres Culturas, Tlatelolco"
   stood: {from: "1524", source: "https://en.wikipedia.org/wiki/Colegio_de_Santa_Cruz_de_Tlatelolco", note: "the first church; the present one is of 1609"}
   picture: "Igleisa Santiago de Tlatelolco 03.jpg"
+  outline: {osm: way/1298615719}
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -30,6 +31,7 @@ sources:
   - "https://es.wikipedia.org/wiki/Colegio_de_Santa_Cruz_de_Tlatelolco"
   - "https://en.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas"
   - "https://www.mexicodesconocido.com.mx/8-lugares-imperdibles-de-tlatelolco-en-la-cdmx.html"
+  - "https://www.openstreetmap.org/way/1298615719"
 unmodelled:
   - fact: "Juan Diego was baptised, by the articles, in the first church of Santiago Tlatelolco, and Bernardino de Sahagún lived in its college until his death in 1590"
     class: person-tie

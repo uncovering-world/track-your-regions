@@ -19,6 +19,7 @@ statements:
   website: "https://www.inah.gob.mx/zonas/zona-arqueologica-cuicuilco"
   wikipedia_url: "https://en.wikipedia.org/wiki/Cuicuilco"
   picture: "Pirámide de Cuicuilco al Sur del Distrito Federal.jpg"
+  outline: {osm: way/54446511}
 kinds:
   archaeology: {type: site}
 sources:

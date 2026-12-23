@@ -6,7 +6,7 @@ statements:
   name: KidZania Santa Fe
   alias: [KidZania, La Ciudad de los Niños]
   shape: point
-  location: {value: {lat: 19.36238, lon: -99.27223}, source: "https://en.wikipedia.org/wiki/Centro_Santa_Fe", note: "the point of the mall it is in; the English article's, 19.36106, -99.2802, lies some 800 m to the west"}
+  location: {value: {lat: 19.36035, lon: -99.27607}, source: "https://www.openstreetmap.org/node/4575767255", note: "OpenStreetMap's node of it in the mall Centro Santa Fe; the English article's point, 19.36106, -99.2802, lies outside the mall"}
   placed_in: Mexico > Mexico City > Cuajimalpa
   within: {value: centro-santa-fe, source: "https://en.wikipedia.org/wiki/KidZania"}
   construction: {until: "1999", source: "https://en.wikipedia.org/wiki/KidZania"}
@@ -28,6 +28,7 @@ sources:
   - "https://es.wikipedia.org/wiki/KidZania"
   - "https://mexicocity.cdmx.gob.mx/venues/kidzania-santa-fe/"
   - "https://en.wikipedia.org/wiki/Centro_Santa_Fe"
+  - "https://www.openstreetmap.org/node/4575767255"
 unmodelled: []
 notes: |
   A town on a child's scale under a roof, where children work at grown-up trades, earn kidZos and spend them. This is

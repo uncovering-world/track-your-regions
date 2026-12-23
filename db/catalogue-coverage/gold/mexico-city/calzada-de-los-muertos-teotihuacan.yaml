@@ -18,6 +18,7 @@ statements:
   visible: something
   stood: {from: "0150~", source: "https://es.wikipedia.org/wiki/Teotihuacán"}
   picture: "Avenue of the Dead at Teotihuacan, view from Pirámide de la Luna 20150720 12 10 55.jpg"
+  line: [{osm: way/157388998}, {osm: way/158028366}, {osm: way/219752852}, {osm: way/372923831}, {osm: way/372923832}, {osm: way/372923833}, {osm: way/372923834}, {osm: way/372923835}, {osm: way/372923836}, {osm: way/372923837}, {osm: way/372923838}, {osm: way/372923839}, {osm: way/372923840}, {osm: way/372923841}, {osm: way/372923842}, {osm: way/372923843}, {osm: way/372923844}, {osm: way/372923846}, {osm: way/372923847}, {osm: way/372923848}, {osm: way/372923849}, {osm: way/372923852}, {osm: way/372923853}, {osm: way/372923854}, {osm: way/372923855}, {osm: way/372923856}, {osm: way/372923857}, {osm: way/372923858}, {osm: way/1074006695}]
 kinds:
   archaeology: {type: site}
 sources:

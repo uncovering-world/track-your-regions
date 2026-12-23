@@ -22,6 +22,7 @@ statements:
   website: "https://centrosantafe.com.mx/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Centro_Santa_Fe"
   picture: "Centro Santa Fe.jpg"
+  outline: {osm: way/30291947}
 kinds:
   markets: {}
 sources:

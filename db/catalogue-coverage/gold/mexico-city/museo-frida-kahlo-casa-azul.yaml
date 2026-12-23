@@ -6,7 +6,7 @@ statements:
   name: Frida Kahlo Museum
   alias: [Museo Frida Kahlo, La Casa Azul, The Blue House]
   shape: point
-  location: {lat: 19.35514, lon: -99.16252}
+  location: {value: {lat: 19.35514, lon: -99.16236}, source: "https://www.openstreetmap.org/way/176482295", note: "inside OpenStreetMap's outline of the house; the point the pages give lies 1 m outside it"}
   placed_in: Mexico > Mexico City > Coyoacán
   construction:
     - {from: "1904", until: "1904", source: "https://en.wikipedia.org/wiki/Frida_Kahlo_Museum"}
@@ -27,6 +27,7 @@ statements:
   website: "https://www.museofridakahlo.org.mx/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Frida_Kahlo_Museum"
   picture: "Museo Frida Kahlo.JPG"
+  outline: {osm: way/176482295}
 kinds:
   famous-peoples-places: {type: residence}
   art-museums: {}
@@ -37,6 +38,7 @@ sources:
   - "https://www.museofridakahlo.org.mx/"
   - "https://www.museofridakahlo.org.mx/museo/"
   - "https://mexicocity.cdmx.gob.mx/venues/frida-kahlo-museum-casa-azul/?lang=en"
+  - "https://www.openstreetmap.org/way/176482295"
 unmodelled:
   - fact: "Frida Kahlo was born in the Casa Azul in 1907 by the English article; it was her family's home all her life, she lived there for good from 1941, and she died in it on 13 July 1954"
     class: person-tie

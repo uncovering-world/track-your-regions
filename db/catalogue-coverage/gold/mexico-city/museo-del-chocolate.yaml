@@ -20,6 +20,7 @@ statements:
   address: "Milán 45, corner of Roma, Juárez"
   website: "https://www.mucho.org.mx/"
   picture: "Museo del Chocolate - Mexico 2024.jpg"
+  outline: {osm: way/1228776309}
 kinds:
   specialty-museums: {}
 sources:

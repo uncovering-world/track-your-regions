@@ -26,6 +26,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Nacional_de_Arte"
   stood: {from: "1911", source: "https://es.wikipedia.org/wiki/Palacio_de_la_Secretaría_de_Comunicaciones_y_Obras_Públicas"}
   picture: "Vista del MUNAL en la Ciudad de México.JPG"
+  outline: {osm: relation/14592229}
 kinds:
   art-museums: {}
   architecture: {}

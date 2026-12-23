@@ -28,6 +28,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México"
   stood: {from: "1907", source: "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México"}
   picture: "Palacio Postal Version 2.jpg"
+  outline: {osm: way/157051114}
 kinds:
   architecture: {}
 sources:

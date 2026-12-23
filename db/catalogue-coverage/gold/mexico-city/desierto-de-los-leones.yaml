@@ -15,6 +15,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Desierto_de_los_Leones_National_Park"
   picture: "Desierto de los leones.jpg"
+  outline: {osm: relation/930915}
 kinds:
   national-parks-and-reserves: {}
 sources:

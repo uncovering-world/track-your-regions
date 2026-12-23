@@ -6,6 +6,7 @@ statements:
   name: San Ángel Inn
   alias: [Antiguo San Ángel Inn, Hacienda Goicoechea]
   shape: point
+  location: {value: {lat: 19.3495, lon: -99.19814}, source: "https://www.openstreetmap.org/relation/1755100", note: "inside OpenStreetMap's outline of the restaurant; no page read gives its coordinates"}
   placed_in: Mexico > Mexico City > Álvaro Obregón
   within: {value: san-angel, source: "https://mexicocity.cdmx.gob.mx/venues/san-angel-inn/?lang=en", note: "in the colonia San Ángel Inn"}
   founded: {from: "1963-06-13", source: "https://www.sanangelinn.com/historia", note: "the restaurant of today"}
@@ -22,6 +23,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/San_Ángel_Inn"
   stood: {from: "17XX", source: "https://es.wikipedia.org/wiki/San_Ángel_Inn"}
   picture: "Vista interior San Angel Inn.jpg"
+  outline: {osm: relation/1755100}
 kinds:
   historic-hotels-and-restaurants: {}
 sources:
@@ -33,6 +35,7 @@ sources:
   - "https://www.sanangelinn.com/veranda"
   - "https://mexicocity.cdmx.gob.mx/venues/san-angel-inn/?lang=en"
   - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/alvaro-obregon-elegancia-culinaria-y-la-sazon-del-mercado/?lang=es"
+  - "https://www.openstreetmap.org/relation/1755100"
 unmodelled:
   - fact: "Fanny Calderón de la Barca and the poet José Zorrilla both wrote about the patios of the hacienda that is now the San Ángel Inn in Mexico City"
     class: person-tie

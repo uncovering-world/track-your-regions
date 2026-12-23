@@ -5,7 +5,7 @@ ids: {wikidata: Q3032842}
 statements:
   name: Museo de Arte Moderno
   alias: [Museum of Modern Art, MAM]
-  shape: point
+  shape: area
   location: {lat: 19.42274, lon: -99.17954}
   placed_in: Mexico > Mexico City > Miguel Hidalgo
   within: {value: bosque-de-chapultepec, source: "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/", note: "in the first section"}
@@ -24,6 +24,7 @@ statements:
   website: {value: "https://mam.inba.gob.mx/", source: "https://en.wikipedia.org/wiki/Museo_de_Arte_Moderno", note: "it refuses programs and was not opened"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Museo_de_Arte_Moderno"
   picture: "Museo de Arte Moderno DSC0023 (35557149325).jpg"
+  outline: {osm: way/370526901}
 kinds:
   art-museums: {}
 sources:
