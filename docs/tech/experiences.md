@@ -1309,6 +1309,12 @@ period of the list stops nothing. An end the curator left as it was keeps its pr
 citation (`keptEnd`). A change of nothing is refused (409) on a curator's own list, and makes a
 run's list the curator's.
 
+`routeBodies.test.ts` refuses another route under a place that takes a date, and `DayChoice.test.ts`
+another component that asks for one, unless it is named there with its reason: a place's standing,
+its founding, the start of a kind and the World Heritage dates are still to move (#3353), and a
+review card, a closure, a season, a past position and a life at a place are not dated facts of this
+form.
+
 ### A place's closures and seasons (#2649, [ADR-0217](../decisions/0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md) decisions 9 and 13)
 
 A closure is a period of the place that says `closed` (`kind_id` null: the place is closed in
