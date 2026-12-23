@@ -388,17 +388,39 @@ volume is not touched. A database with nothing worth keeping is set up again
 from the start (§ What `npm run setup` does). One worth keeping is moved:
 
 1. **Before the pull**, with no source run, dump build or geometry computation
-   going, stop what writes and take a dump:
+   going, stop what writes:
 
    ```bash
    docker compose stop backend dump-worker martin
+   ```
+
+   Ask the database whether it has migration 348:
+
+   ```bash
+   docker exec tyr-ng-db psql -U postgres -d track_regions \
+     -c "SELECT filename FROM schema_migrations WHERE filename LIKE '348-%'"
+   ```
+
+   With no row, a restore of its dump stops at the first region. Let the
+   function the table's check asks find the schema before the dump:
+
+   ```bash
+   docker exec tyr-ng-db psql -U postgres -d track_regions \
+     -c 'ALTER FUNCTION current_day_index() SET search_path = public'
+   ```
+
+   Then take the dump:
+
+   ```bash
    npm run db:dump
    ```
 
    Compare the free space with the database's size first: the disk holds the
    old volume, the dump and the new volume together.
 2. **Pull**, then start the database alone. It creates its new volume and the
-   schema.
+   schema. The server reads `db/init/` as its own user, so a checkout made under
+   `umask 077` stops this first start with "Permission denied": `chmod -R a+rX
+   db/init`, remove the half-made new volume, and start again.
 
    ```bash
    docker compose up -d --wait db
@@ -410,7 +432,13 @@ from the start (§ What `npm run setup` does). One worth keeping is moved:
    npm run db:restore <file.dump>
    ```
 
-4. **Check, then start the rest.** `spatial_ref_sys` holds 8,500 rows, the row
+   A dump taken without migration 348 and without step 1's `ALTER FUNCTION` is
+   loaded into an empty database in three runs of `pg_restore`: first
+   `--section=pre-data`, then that `ALTER FUNCTION` on the new database, then
+   `--section=data` and `--section=post-data`.
+
+4. **Migrate, check, then start the rest.** `npm run db:migrate` applies what the
+   dump had not seen. `spatial_ref_sys` holds 8,500 rows, the row
    counts of `experiences` and `administrative_divisions` match the old
    database's, and `npm run db:migrate:status` lists nothing pending. Then
    `VACUUM (ANALYZE)` over the database, and `npm run dev`.
