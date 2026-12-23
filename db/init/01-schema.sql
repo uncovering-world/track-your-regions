@@ -175,6 +175,58 @@ LANGUAGE sql IMMUTABLE AS $$
        AND (NOT p_ended OR p_until_last IS NULL OR p_until_last >= first_day);
 $$;
 
+-- Whether date a is stated later than date b: wholly after it, or under a later year. The twin of
+-- statedAfter() (@tyr/shared/lifetime), held to it by backend/src/db/lifetimeTwin.db.test.ts. NULL
+-- where either is not known: such a date is stated after nothing.
+CREATE OR REPLACE FUNCTION date_stated_after(
+    a_year INTEGER, a_month SMALLINT, a_day SMALLINT, a_span TEXT,
+    b_year INTEGER, b_month SMALLINT, b_day SMALLINT, b_span TEXT
+) RETURNS BOOLEAN
+LANGUAGE sql IMMUTABLE AS $$
+    SELECT public.date_first(a_year, a_month, a_day, a_span) > public.date_last(b_year, b_month, b_day, b_span)
+        OR a_year > b_year
+$$;
+
+-- Class (a): the periods of one list hold apart, in every table that keeps lists of periods. Of two
+-- periods of a list the one with the lower ordinal comes first: it has ended, and no date of the two
+-- is stated the other way round (date_stated_after()). The twin of comesBefore()
+-- (@tyr/shared/lifetime). A date that is not known holds nothing apart and refuses nothing: The
+-- Concert, stolen on a day nobody knows and back in 1995, is two periods.
+-- The trigger names what makes a list, its first column one an index starts with; after it, where the
+-- table says what a period says, the sayings that hold apart (stood, ruined and secular: a place has
+-- two uses at once) and those that do in any order (sited, whose ordinals say nothing of time).
+-- Deferred, so a writer may renumber a list inside one transaction.
+CREATE OR REPLACE FUNCTION periods_hold_apart() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  before CONSTANT text := '(%1$s.ended
+      AND date_stated_after(%1$s.from_year, %1$s.from_month, %1$s.from_day, %1$s.from_span, %2$s.from_year, %2$s.from_month, %2$s.from_day, %2$s.from_span) IS NOT TRUE
+      AND date_stated_after(%1$s.until_year, %1$s.until_month, %1$s.until_day, %1$s.until_span, %2$s.from_year, %2$s.from_month, %2$s.from_day, %2$s.from_span) IS NOT TRUE
+      AND date_stated_after(%1$s.from_year, %1$s.from_month, %1$s.from_day, %1$s.from_span, %2$s.until_year, %2$s.until_month, %2$s.until_day, %2$s.until_span) IS NOT TRUE)';
+  list text[] := string_to_array(TG_ARGV[0], ',');
+  apart text := 'NOT ' || format(before, 'a', 'b');
+  clash record;
+BEGIN
+  IF TG_NARGS > 1 THEN
+    apart := format('CASE WHEN a.says = ANY (%1$L) THEN %2$s WHEN a.says = ANY (%3$L) THEN %2$s AND NOT %4$s ELSE false END',
+                    string_to_array(TG_ARGV[1], ','), apart, string_to_array(TG_ARGV[2], ','), format(before, 'b', 'a'));
+  END IF;
+  EXECUTE format(
+    'SELECT a.ordinal AS one, b.ordinal AS other FROM %1$s a JOIN %1$s b ON b.%2$I = a.%2$I AND b.ordinal > a.ordinal AND %3$s
+      WHERE a.%2$I = ($1).%2$I AND %4$s AND %5$s LIMIT 1',
+    TG_RELID::regclass, list[1],
+    (SELECT string_agg(format('a.%1$I IS NOT DISTINCT FROM b.%1$I', c), ' AND ') FROM unnest(list) c),
+    (SELECT string_agg(format('a.%1$I IS NOT DISTINCT FROM ($1).%1$I', c), ' AND ') FROM unnest(list) c),
+    apart) INTO clash USING NEW;
+  IF clash.one IS NOT NULL THEN
+    RAISE EXCEPTION 'periods % and % of one list in % overlap (%)', clash.one, clash.other, TG_TABLE_NAME,
+      (SELECT string_agg(c || ' ' || coalesce(to_jsonb(NEW) ->> c, 'none'), ', ') FROM unnest(list) c)
+      USING ERRCODE = 'exclusion_violation';
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
 -- =============================================================================
 -- Schema Migrations (which files in db/migrations/ this database has seen)
 -- =============================================================================
@@ -6590,7 +6642,6 @@ ALTER TABLE regions ADD COLUMN IF NOT EXISTS counts boolean DEFAULT false NOT NU
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS ended boolean DEFAULT false NOT NULL;
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS from_circa boolean DEFAULT false NOT NULL;
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS from_day smallint;
-ALTER TABLE regions ADD COLUMN IF NOT EXISTS from_first integer;
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS from_month smallint;
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS from_property character varying(12);
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS from_span character varying(10);
@@ -6598,12 +6649,16 @@ ALTER TABLE regions ADD COLUMN IF NOT EXISTS from_statement text;
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS from_year integer;
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_circa boolean DEFAULT false NOT NULL;
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_day smallint;
-ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_last integer;
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_month smallint;
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_property character varying(12);
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_span character varying(10);
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_statement text;
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_year integer;
+-- The outer days, generated as every period's are (05-time.sql): after the columns they are read from.
+ALTER TABLE regions ADD COLUMN IF NOT EXISTS from_first integer
+    GENERATED ALWAYS AS (public.date_first(from_year, from_month, from_day, from_span)) STORED;
+ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_last integer
+    GENERATED ALWAYS AS (public.date_last(until_year, until_month, until_day, until_span)) STORED;
 COMMENT ON COLUMN regions.ended IS 'The region is closed as an entity, replaced by a change of country or power (ADR-0219 decision 6, ADR-0225 decision 36): kept with its ticks, drawn on no map of today, holding no derived placement and covering nothing. True exactly where its period has an end (until_*). Written with the period by db/regionWriter.ts alone (setRegionPeriod, #2891).';
 COMMENT ON COLUMN regions.from_year IS 'When the region began, with from_month and from_day, to the precision an admin gave it: South Sudan from 9 July 2011. A dated trip before it is refused (trip_misfit(), ADR-0225 decision 41). Written by db/regionWriter.ts alone (setRegionPeriod, #2891).';
 COMMENT ON COLUMN regions.until_year IS 'When the region ended, with until_month and until_day: Artsakh until 1 January 2024. An end closes the region (ended), and is entered only once its day has come (regions_end_come). Written by db/regionWriter.ts alone (setRegionPeriod, #2891).';
@@ -6976,7 +7031,8 @@ CREATE TABLE IF NOT EXISTS experience_relation_periods (
     until_circa BOOLEAN NOT NULL DEFAULT false,
     until_property VARCHAR(12) CONSTRAINT experience_relation_periods_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),        -- P582 end time
     until_statement TEXT CONSTRAINT experience_relation_periods_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
-    from_first INTEGER, until_last INTEGER,   -- outer days by periodOf (@tyr/shared/lifetime); every read compares these
+    from_first integer GENERATED ALWAYS AS (public.date_first(from_year, from_month, from_day, from_span)) STORED,
+    until_last integer GENERATED ALWAYS AS (public.date_last(until_year, until_month, until_day, until_span)) STORED,
     CONSTRAINT experience_relation_periods_pkey PRIMARY KEY (relation_id, ordinal),
     CONSTRAINT experience_relation_periods_ok CHECK (period_ok(from_year, from_month, from_day, from_span, from_circa, ended,
         until_year, until_month, until_day, until_span, until_circa, from_first, until_last))   -- period_ok() owns the signature
@@ -7081,31 +7137,6 @@ BEGIN
 END;
 $$;
 
--- One relation's periods do not overlap by outer days; two relations of one event may (a festival held
--- at two venues at once). An unknown start reaches back without bound, an open period forward without
--- bound, and an ended period whose end is unknown covers at least its own start.
-CREATE OR REPLACE FUNCTION relation_periods_no_overlap() RETURNS trigger
-LANGUAGE plpgsql AS $$
-DECLARE
-  clash record;
-BEGIN
-  SELECT a.ordinal AS one, b.ordinal AS other INTO clash
-    FROM experience_relation_periods a
-    JOIN experience_relation_periods b ON b.relation_id = a.relation_id AND b.ordinal > a.ordinal
-   WHERE a.relation_id = NEW.relation_id
-     AND COALESCE(a.from_first, -2147483648)
-         <= CASE WHEN NOT b.ended THEN 2147483647 ELSE COALESCE(b.until_last, b.from_first, 2147483647) END
-     AND COALESCE(b.from_first, -2147483648)
-         <= CASE WHEN NOT a.ended THEN 2147483647 ELSE COALESCE(a.until_last, a.from_first, 2147483647) END
-   LIMIT 1;
-  IF FOUND THEN
-    RAISE EXCEPTION 'periods % and % of relation % overlap', clash.one, clash.other, NEW.relation_id
-      USING ERRCODE = 'exclusion_violation';
-  END IF;
-  RETURN NULL;
-END;
-$$;
-
 -- The other half of the held_at-only rule: a relation that holds periods stays held_at. Turning the Gion
 -- Matsuri's held_at Yasaka Shrine into a replica_of while a period hangs on it is refused at commit; the writer
 -- deletes the periods first, in either order inside its transaction.
@@ -7160,11 +7191,12 @@ CREATE CONSTRAINT TRIGGER trg_relation_periods_held_at_only
     DEFERRABLE INITIALLY DEFERRED
     FOR EACH ROW EXECUTE FUNCTION relation_periods_held_at_only();
 
-DROP TRIGGER IF EXISTS trg_relation_periods_no_overlap ON experience_relation_periods;
-CREATE CONSTRAINT TRIGGER trg_relation_periods_no_overlap
+-- Two relations of one event may overlap: a festival held at two venues at once.
+DROP TRIGGER IF EXISTS periods_hold_apart ON experience_relation_periods;
+CREATE CONSTRAINT TRIGGER periods_hold_apart
     AFTER INSERT OR UPDATE ON experience_relation_periods
     DEFERRABLE INITIALLY DEFERRED
-    FOR EACH ROW EXECUTE FUNCTION relation_periods_no_overlap();
+    FOR EACH ROW EXECUTE FUNCTION periods_hold_apart('relation_id');
 
 DROP TRIGGER IF EXISTS trg_relation_keeps_its_periods_held_at ON experience_relations;
 CREATE CONSTRAINT TRIGGER trg_relation_keeps_its_periods_held_at

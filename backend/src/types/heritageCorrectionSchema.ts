@@ -9,7 +9,7 @@
  * no area), a stay that ends before it begins or begins on a day still ahead,
  * a stay before the Convention of 1972 that made the List, and two stays left
  * open. Two stays that overlap are refused by the schema's own hold
- * (`danger_periods_hold`), which the handler answers.
+ * (`periods_hold_apart`), which the handler answers.
  */
 
 import { z } from 'zod/v4';

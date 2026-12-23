@@ -1716,7 +1716,6 @@ export interface RegionsRow {
   ended: boolean;
   from_circa: boolean;
   from_day: number | null;
-  from_first: number | null;
   from_month: number | null;
   from_property: string | null;
   from_span: string | null;
@@ -1724,12 +1723,13 @@ export interface RegionsRow {
   from_year: number | null;
   until_circa: boolean;
   until_day: number | null;
-  until_last: number | null;
   until_month: number | null;
   until_property: string | null;
   until_span: string | null;
   until_statement: string | null;
   until_year: number | null;
+  from_first: number | null;
+  until_last: number | null;
 }
 
 /** The table `review_queue_admin_keys`. */

@@ -174,6 +174,14 @@ CREATE INDEX IF NOT EXISTS idx_place_periods_ruins ON place_periods (experience_
 CREATE INDEX IF NOT EXISTS idx_place_periods_secular ON place_periods (experience_id) WHERE says = 'secular';
 CREATE INDEX IF NOT EXISTS idx_place_periods_decided_by ON place_periods (decided_by) WHERE decided_by IS NOT NULL;
 
+-- A place has two uses at once and may be closed for two reasons; it stands, lies in ruins and is out
+-- of worship in one period at a time, and was at one past position at a time.
+DROP TRIGGER IF EXISTS periods_hold_apart ON place_periods;
+CREATE CONSTRAINT TRIGGER periods_hold_apart
+    AFTER INSERT OR UPDATE ON place_periods
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION periods_hold_apart('experience_id,kind_id,says', 'stood,ruined,secular', 'sited');
+
 -- A closure says why the place is closed in a closed list (CLOSURE_REASONS in @tyr/shared/lifetime),
 -- so a curator's answers can be counted, and names the proposal a curator confirmed it from, which
 -- carries its provenance (the Pergamon Museum: OpenStreetMap's way/313659704, "off").
@@ -301,6 +309,12 @@ ALTER TABLE record_periods ADD CONSTRAINT record_periods_sited_holds_a_point CHE
 ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_sited_has_ended;
 ALTER TABLE record_periods ADD CONSTRAINT record_periods_sited_has_ended
     CHECK (says <> 'sited' OR (ended AND until_year IS NOT NULL AND NOT of_membership));
+-- A source's view holds apart as the place's own periods do.
+DROP TRIGGER IF EXISTS periods_hold_apart ON record_periods;
+CREATE CONSTRAINT TRIGGER periods_hold_apart
+    AFTER INSERT OR UPDATE ON record_periods
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION periods_hold_apart('record_id,of_membership,says', 'stood,ruined,secular', 'sited');
 ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_location_off_null_island;
 ALTER TABLE record_periods ADD CONSTRAINT record_periods_location_off_null_island
     CHECK (location IS NULL OR public.ST_X(location) <> 0 OR public.ST_Y(location) <> 0);
@@ -402,6 +416,11 @@ CREATE TABLE IF NOT EXISTS record_listings (
     CONSTRAINT record_listings_decided_pair CHECK (decided_by IS NULL OR decided_at IS NOT NULL)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_record_listings_open ON record_listings (record_id) WHERE NOT ended;
+DROP TRIGGER IF EXISTS periods_hold_apart ON record_listings;
+CREATE CONSTRAINT TRIGGER periods_hold_apart
+    AFTER INSERT OR UPDATE ON record_listings
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION periods_hold_apart('record_id');
 
 COMMENT ON TABLE record_listings IS 'The periods a membership, or a part''s record in its whole, is listed (#2649, ADR-0217 decision 4); source_records.source_membership is derived from them. Written by db/listingWriter.ts alone (ADR-0069); read by db/inscription.ts and controllers/experience/noLongerSection.ts.';
 

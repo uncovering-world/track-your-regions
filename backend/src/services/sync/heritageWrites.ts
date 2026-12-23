@@ -87,9 +87,11 @@ export interface HeritageDecision extends FiledChanges {
 const NEVER = Number.POSITIVE_INFINITY;
 
 /**
- * The days a period may cover, as the schema's `danger_periods_hold` reads
- * them: from its start, or with none from always; to its end, or, ended at a
- * date not known, to its start, or with neither for ever.
+ * The days two sources' statements of a stay are matched by, to tell whether
+ * they state one stay: from its start, or with none from always; to its end,
+ * or, ended at a date not known, to its start, or with neither for ever. Not
+ * the rule a list is held to (`comesBefore`): two stays that hold apart may
+ * still be one, stated twice.
  */
 function spanOf(period: HeritagePeriod): { first: number; last: number } {
   const first = period.from ? periodOf(period.from).first : -NEVER;

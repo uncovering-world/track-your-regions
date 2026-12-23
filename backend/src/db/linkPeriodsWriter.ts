@@ -14,7 +14,7 @@
  * A link's periods are one history, written whole: the caller gives them in
  * time order, the writer numbers them, and the rule `linkPeriodsFault` states
  * is asked before anything is written, the rule the schema's
- * `link_periods_hold()` holds at the commit. *The Concert* was at the Isabella
+ * `periods_hold_apart()` and `link_periods_hold()` hold at the commit. *The Concert* was at the Isabella
  * Stewart Gardner Museum from 1892 until 18 March 1990, one period that ended
  * with the work lost; a link with no period is here at every date. Whether a
  * work is here today (`experience_treasures.here_today`) is not written here or
@@ -67,26 +67,20 @@ const dayOfToday = (today: CalendarDay): number =>
  * What is wrong with a link's periods, in the order given, or null where they
  * are a list the table holds. A place's standing rule (`periodsFault`), and
  * what a work's time at a place adds to it: no start begins after today and no
- * end may fall after it, so an end stated as this year waits for the year's end, an
- * ending is told only of a period that ended, and two periods share no day
- * they may be, with the end of the earlier and the start of the later known.
- * Guernica's link to MoMA may hold 1939 to 1981 and, had it come back, a
- * period from 1992; never a second one from 1958.
+ * end may fall after it, so an end stated as this year waits for the year's end, and an
+ * ending is told only of a period that ended. Guernica's link to MoMA may hold 1939 to 1981
+ * and, had it come back, a period from 1992; never a second one from 1958.
  */
 export function linkPeriodsFault(periods: readonly LinkPeriod[], today: CalendarDay): string | null {
   const fault = periodsFault(PLACE_STOOD, periods, today);
   if (fault) return fault;
   const now = dayOfToday(today);
-  for (const [index, period] of periods.entries()) {
+  for (const period of periods) {
     // As the schema reads it: a start whose first day, or an end whose last day, is after today.
     if ((period.from && periodOf(period.from).first > now) || (period.until && periodOf(period.until).last > now)) {
       return 'it lies in the future';
     }
     if (period.ending !== null && !period.ended) return 'only a period that ended says how';
-    const next = periods[index + 1];
-    if (next && (!period.until || !next.from || periodOf(next.from).first <= periodOf(period.until).last)) {
-      return 'two periods overlap';
-    }
   }
   return null;
 }

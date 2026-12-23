@@ -188,7 +188,7 @@ const REGION_WRITE_RULES = [
  */
 const REGION_PERIOD_WRITE = 'a region\'s period and its closing are written by setRegionPeriod only (#2891): call it from '
   + 'src/db/regionWriter.ts, which records the change and places the region\'s places again.';
-const REGION_PERIOD_COLUMNS = '(ended|(from|until)_(year|month|day|span|circa|property|statement)|from_first|until_last)';
+const REGION_PERIOD_COLUMNS = '(ended|(from|until)_(year|month|day|span|circa|property|statement))';
 const REGION_PERIOD_WRITE_TEXT = `/(\\bUPDATE\\s+regions(?!\\w)[^;]*\\b${REGION_PERIOD_COLUMNS}\\s*=|`
   + `\\bINSERT\\s+INTO\\s+regions\\s*\\([^)]*\\b${REGION_PERIOD_COLUMNS}\\b)/i`;
 const REGION_PERIOD_WRITE_RULES = [

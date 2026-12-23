@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compareApproximate } from './approximateDates.js';
 import {
-  bridgedStanding, comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth, outerDaysOf, periodOf,
+  bridgedStanding, comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth,
   longGapsOf, periodsFault, positionOrder, positionsFault, conditionOrder, conditionsFault, isCondition, PLACE_RUINED, PLACE_SECULAR, samePlaceDate,
   sameUse, standsBy, startOrder, keyOfUse, type PlaceDate, type PlacePeriod,
 } from './lifetime.js';
@@ -135,21 +135,6 @@ describe('a period of a place (#2578, ADR-0217)', () => {
     expect(standsBy(opening, { year: 2027, month: 5, day: 1 })).toBe(true);
   });
 
-  it('keeps the first day its start may be and the last day its end may be', () => {
-    const [first, second] = CATHEDRAL.map(outerDaysOf);
-    expect(first.fromFirst).toBe(periodOf(date(1883, { month: 1, day: 1 })).first);
-    expect(first.untilLast).toBe(periodOf(date(1931, { month: 12, day: 5 })).last);
-    expect(second).toEqual({ fromFirst: periodOf(date(2000, { month: 1, day: 1 })).first, untilLast: null });
-    // A trip of 1980 falls between the two periods' outer days.
-    const trip = periodOf(date(1980));
-    expect(first.untilLast !== null && second.fromFirst !== null
-      && first.untilLast < trip.first && trip.last < second.fromFirst).toBe(true);
-    // A century covers every year within a century either side of its year.
-    expect(outerDaysOf(ended(date(1250, { span: 'century' }), null))).toEqual({
-      fromFirst: periodOf(date(1151, { month: 1, day: 1 })).first, untilLast: null,
-    });
-  });
-
   it('holds a gap, an end with no date and a start that is not known', () => {
     expect(periodsFault('stood', CATHEDRAL, TODAY)).toBeNull();
     expect(periodsFault('stood', PILLAR, TODAY)).toBeNull();
@@ -163,6 +148,10 @@ describe('a period of a place (#2578, ADR-0217)', () => {
   it('refuses standing periods that overlap, are out of order or go on after an open one', () => {
     expect(periodsFault('stood', [ended(date(1883), date(1931)), open(date(1920))], TODAY)).toBe('two periods overlap');
     expect(periodsFault('stood', [open(date(1883)), open(date(2000))], TODAY)).toBe('a period that has not ended is followed by another');
+    // Neither the first's end nor the second's start is known, and the second still ended before the first began.
+    expect(periodsFault('stood', [ended(date(2000), null), ended(null, date(1950))], TODAY)).toBe('two periods overlap');
+    // A period with no known date between two that overlap hides nothing.
+    expect(periodsFault('stood', [ended(date(1900), date(1990)), ended(null, null), open(date(1950))], TODAY)).toBe('two periods overlap');
     expect(periodsFault('stood', [open(date(2000)), ended(date(1883), date(1931))], TODAY)).toBe('the periods are not in time order');
   });
 

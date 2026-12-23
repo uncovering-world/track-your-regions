@@ -515,10 +515,10 @@ export async function setRegionPeriod(
   await tx.query(`
     UPDATE regions
        SET from_year = $2, from_month = $3, from_day = $4, from_span = NULL, from_circa = false,
-           from_property = NULL, from_statement = NULL, from_first = date_first($2::int, $3::smallint, $4::smallint, NULL),
+           from_property = NULL, from_statement = NULL,
            ended = $5::int IS NOT NULL,
            until_year = $5, until_month = $6, until_day = $7, until_span = NULL, until_circa = false,
-           until_property = NULL, until_statement = NULL, until_last = date_last($5::int, $6::smallint, $7::smallint, NULL)
+           until_property = NULL, until_statement = NULL
      WHERE id = $1
   `, [regionId, from?.year ?? null, from?.month ?? null, from?.day ?? null, until?.year ?? null, until?.month ?? null, until?.day ?? null]);
   if (closing) {

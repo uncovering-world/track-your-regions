@@ -463,21 +463,6 @@ export function latestDayOnEarth(now: Date): CalendarDay {
 }
 
 /**
- * The outer days a period may cover, in the count `periodOf` orders days by:
- * the first day its start may be and the last day its end may be, each null
- * where that end has no date. They are what is stored beside a period and
- * compared by a read as of a date (ADR-0217 decisions 1 and 6): a trip of 1980
- * falls after `untilLast` of the cathedral's first period and before
- * `fromFirst` of its second.
- */
-export function outerDaysOf(period: PlacePeriod): { fromFirst: number | null; untilLast: number | null } {
-  return {
-    fromFirst: period.from ? periodOf(period.from).first : null,
-    untilLast: period.until ? periodOf(period.until).last : null,
-  };
-}
-
-/**
  * Whether a place with these standing periods stands on `today`: it holds
  * none, or one that is open and has begun. A place whose only standing period
  * opens on a day still ahead does not stand yet, as the schema's
@@ -523,8 +508,8 @@ function periodFault(period: PlacePeriod, says: PeriodSays, today: CalendarDay):
  *   only on a period that has ended, and no period ends before it starts.
  * - The list is in time order: no period starts later than the one that
  *   follows it.
- * - Standing periods do not overlap: each but the last has ended, and the next
- *   does not start before that end.
+ * - Standing periods do not overlap: each but the last has ended, and every two
+ *   of the list hold apart (`comesBefore`), neighbours or not.
  * - Later and before are as the dates are stated (`statedAfter`): wholly
  *   after, or under a later year, whatever span either is known to. Uses and closures may overlap.
  * - A standing period may begin on a day still ahead, and is then open: a
@@ -547,19 +532,37 @@ export function periodsFault(says: PeriodSays, periods: readonly PlacePeriod[], 
   }
   for (const [index, period] of periods.entries()) {
     const fault = periodFault(period, says, today)
-      ?? followerFault(says, period, periods[index + 1]);
+      ?? followersFault(says, period, periods.slice(index + 1));
     if (fault) return fault;
   }
   return null;
 }
 
-/** What is wrong with the period that follows `period` in a list of `says`, or null: its order, and an overlap where none may be. */
-function followerFault(says: PeriodSays, period: PlacePeriod, next: PlacePeriod | undefined): string | null {
+/**
+ * What is wrong with the periods that follow `period` in a list of `says`, or
+ * null: the order of the next one, and an overlap with any of them where none
+ * may be. All of them, as the schema asks: a period with no known date between
+ * two others holds apart from both and says nothing of the two.
+ */
+function followersFault(says: PeriodSays, period: PlacePeriod, later: readonly PlacePeriod[]): string | null {
+  const [next] = later;
   if (!next) return null;
   if (period.from && next.from && statedAfter(period.from, next.from)) return 'the periods are not in time order';
   if (says !== PLACE_STOOD && !isCondition(says)) return null;
   if (!period.ended) return 'a period that has not ended is followed by another';
-  return period.until && next.from && statedAfter(period.until, next.from) ? 'two periods overlap' : null;
+  return later.every((other) => comesBefore(period, other)) ? null : 'two periods overlap';
+}
+
+/**
+ * Whether two periods of one list hold apart, `earlier` first: it has ended,
+ * and no date of the two is stated the other way round (`statedAfter`). A date
+ * that is not known refuses nothing: *The Concert*, stolen on a day nobody
+ * knows and back in 1995, is two periods. The one overlap rule: the schema's
+ * `periods_hold_apart()` holds every table that keeps lists of periods to it.
+ */
+export function comesBefore(earlier: PlacePeriod, later: PlacePeriod): boolean {
+  const after = (a: PlaceDate | null, b: PlaceDate | null): boolean => a !== null && b !== null && statedAfter(a, b);
+  return earlier.ended && !after(earlier.from, later.from) && !after(earlier.until, later.from) && !after(earlier.from, later.until);
 }
 
 /**

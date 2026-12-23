@@ -64,7 +64,8 @@ CREATE TABLE IF NOT EXISTS record_danger_periods (
     until_circa boolean NOT NULL DEFAULT false,
     until_property varchar(12) CONSTRAINT record_danger_periods_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
     until_statement text CONSTRAINT record_danger_periods_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
-    from_first integer, until_last integer,
+    from_first integer GENERATED ALWAYS AS (public.date_first(from_year, from_month, from_day, from_span)) STORED,
+    until_last integer GENERATED ALWAYS AS (public.date_last(until_year, until_month, until_day, until_span)) STORED,
     -- Who said it: UNESCO (1) for the run's stays, Curators (11) for a curator's.
     source_id integer NOT NULL CONSTRAINT record_danger_periods_source_id_fkey REFERENCES experience_sources(id),
     decided_by integer CONSTRAINT record_danger_periods_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
@@ -135,40 +136,14 @@ CREATE TRIGGER trg_inscription_on_heritage_record
     BEFORE INSERT OR UPDATE OF record_id ON record_danger_periods
     FOR EACH ROW EXECUTE FUNCTION danger_stay_on_heritage_record();
 
--- Class (a): one record's stays on the Danger List hold together, which no CHECK can state across
--- rows: they do not overlap, their ordinals follow their beginnings (Cologne 2004 -> 2006 is stay 1,
--- a stay of 1990 -> 1991 cannot be stay 3), and a curator's stay (Curators, 11) stands only on a
--- membership whose curated_fields claim 'heritage.danger', so the next run leaves it. Deferred, so a
--- writer claims the field and writes the stays in either order.
+-- Class (a): a curator's stay on the Danger List (Curators, 11) stands only on a membership whose
+-- curated_fields claim 'heritage.danger', so the next run leaves it. Deferred, so a writer claims the
+-- field and writes the stays in either order.
 CREATE OR REPLACE FUNCTION danger_periods_hold() RETURNS trigger
 LANGUAGE plpgsql AS $$
-DECLARE
-  clash record;
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM record_danger_periods d WHERE d.record_id = NEW.record_id AND d.ordinal = NEW.ordinal) THEN
     RETURN NULL;
-  END IF;
-  SELECT a.ordinal AS one, b.ordinal AS other INTO clash
-    FROM record_danger_periods a
-    JOIN record_danger_periods b ON b.record_id = a.record_id AND b.ordinal > a.ordinal
-   WHERE a.record_id = NEW.record_id
-     AND COALESCE(a.from_first, -2147483648)
-         <= CASE WHEN NOT b.ended THEN 2147483647 ELSE COALESCE(b.until_last, b.from_first, 2147483647) END
-     AND COALESCE(b.from_first, -2147483648)
-         <= CASE WHEN NOT a.ended THEN 2147483647 ELSE COALESCE(a.until_last, a.from_first, 2147483647) END
-   LIMIT 1;
-  IF FOUND THEN
-    RAISE EXCEPTION 'danger stays % and % of record % overlap', clash.one, clash.other, NEW.record_id
-      USING ERRCODE = 'exclusion_violation';
-  END IF;
-  SELECT a.ordinal AS one, b.ordinal AS other INTO clash
-    FROM record_danger_periods a
-    JOIN record_danger_periods b ON b.record_id = a.record_id AND b.ordinal > a.ordinal
-   WHERE a.record_id = NEW.record_id AND a.from_first > b.from_first
-   LIMIT 1;
-  IF FOUND THEN
-    RAISE EXCEPTION 'danger stay % of record % begins after stay %: the ordinals follow time', clash.one, NEW.record_id, clash.other
-      USING ERRCODE = 'check_violation';
   END IF;
   IF EXISTS (SELECT 1 FROM record_danger_periods d
               WHERE d.record_id = NEW.record_id AND d.ordinal = NEW.ordinal AND d.source_id = 11)
@@ -186,6 +161,13 @@ CREATE CONSTRAINT TRIGGER trg_danger_periods_hold
     AFTER INSERT OR UPDATE ON record_danger_periods
     DEFERRABLE INITIALLY DEFERRED
     FOR EACH ROW EXECUTE FUNCTION danger_periods_hold();
+
+-- And one record's stays hold apart: Cologne's 2004 to 2006 is stay 1, a stay of 1990 to 1991 cannot be stay 3.
+DROP TRIGGER IF EXISTS periods_hold_apart ON record_danger_periods;
+CREATE CONSTRAINT TRIGGER periods_hold_apart
+    AFTER INSERT OR UPDATE ON record_danger_periods
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION periods_hold_apart('record_id');
 
 -- Class (b): the pairing pass's due set follows its inputs, and an inscribed area is one: the reach
 -- a site's area gives decides how far its points pair (candidatePairsSql), so a new area marks the

@@ -255,31 +255,13 @@ CREATE TABLE IF NOT EXISTS experience_treasure_period_views (
 
 COMMENT ON TABLE experience_treasure_period_views IS 'Each source''s view of a link''s periods (#2622, ADR-0217 decision 3, ADR-0084), written whole by its run. Written by db/linkPeriodsWriter.ts alone (ADR-0069); read by controllers/experience/publishHeldParts.ts.';
 
--- Class (a): a link's periods are one history: none overlapping another by the days its dates may
--- cover, each but the last ended, and none lying after today, since a work's time at a place is what
--- happened (ADR-0217 decision 2's rule, for links). Guernica's link to MoMA holds 1939 to 1981 and
--- no second period from 1958; an end in a year still ahead is refused. A start or an end that is not
--- known reaches as far as it may. Deferred, so a writer may renumber a link's periods inside one
--- transaction.
+-- Class (a): none of a link's periods lies after today, since a work's time at a place is what
+-- happened (ADR-0217 decision 2's rule, for links): an end in a year still ahead is refused.
 CREATE OR REPLACE FUNCTION link_periods_hold() RETURNS trigger
 LANGUAGE plpgsql AS $$
-DECLARE
-  today integer := current_day_index();
-  clash record;
 BEGIN
-  IF EXISTS (SELECT 1 FROM experience_treasure_periods p
-              WHERE p.link_id = NEW.link_id AND (p.until_last > today OR p.from_first > today)) THEN
+  IF greatest(NEW.from_first, NEW.until_last) > current_day_index() THEN
     RAISE EXCEPTION 'a period of work link % lies after today', NEW.link_id USING ERRCODE = 'check_violation';
-  END IF;
-  SELECT a.ordinal AS one, b.ordinal AS other INTO clash
-    FROM experience_treasure_periods a
-    JOIN experience_treasure_periods b ON b.link_id = a.link_id AND b.ordinal > a.ordinal
-   WHERE a.link_id = NEW.link_id
-     AND (NOT a.ended OR COALESCE(b.from_first, -2147483648) <= COALESCE(a.until_last, 2147483647))
-   LIMIT 1;
-  IF FOUND THEN
-    RAISE EXCEPTION 'periods % and % of work link % overlap', clash.one, clash.other, NEW.link_id
-      USING ERRCODE = 'exclusion_violation';
   END IF;
   RETURN NULL;
 END;
@@ -290,6 +272,19 @@ CREATE CONSTRAINT TRIGGER link_periods_hold
     AFTER INSERT OR UPDATE ON experience_treasure_periods
     DEFERRABLE INITIALLY DEFERRED
     FOR EACH ROW EXECUTE FUNCTION link_periods_hold();
+
+-- A link's periods hold apart, and so do each source's view of them: Guernica's link to MoMA holds
+-- 1939 to 1981 and no second period from 1958.
+DROP TRIGGER IF EXISTS periods_hold_apart ON experience_treasure_periods;
+CREATE CONSTRAINT TRIGGER periods_hold_apart
+    AFTER INSERT OR UPDATE ON experience_treasure_periods
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION periods_hold_apart('link_id');
+DROP TRIGGER IF EXISTS periods_hold_apart ON experience_treasure_period_views;
+CREATE CONSTRAINT TRIGGER periods_hold_apart
+    AFTER INSERT OR UPDATE ON experience_treasure_period_views
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION periods_hold_apart('link_id,source_id');
 
 -- Class (b): whether a work is at its place today (experience_treasures.here_today), derived from
 -- the link's periods: a link with none is here at every date, one with an open period is here, and
