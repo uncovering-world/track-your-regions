@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dressed-herring
+ids: {wikidata: Q2631681}
+statements:
+  name: Herring under a fur coat
+  alias: [Dressed herring, Selyodka pod shuboy, Shuba, Селёдка под шубой]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Dressed_herring", note: "a dish of the New Year table"}
+    - {value: Belarus, source: "https://en.wikipedia.org/wiki/Dressed_herring", note: "for New Year and Christmas"}
+    - {value: Ukraine, source: "https://en.wikipedia.org/wiki/Dressed_herring", note: "for New Year and Christmas"}
+    - {value: Poland, source: "https://en.wikipedia.org/wiki/Dressed_herring", note: "as śledź pod pierzynką, herring under a duvet"}
+    - {value: Lithuania, source: "https://en.wikipedia.org/wiki/Dressed_herring", note: "as silkė pataluose"}
+    - {value: Latvia, source: "https://en.wikipedia.org/wiki/Dressed_herring", note: "as siļķe kažokā, herring in a fur coat"}
+    - {value: Kazakhstan, source: "https://en.wikipedia.org/wiki/Dressed_herring", note: "for New Year and Christmas"}
+    - {value: Kyrgyzstan, source: "https://en.wikipedia.org/wiki/Dressed_herring", note: "for New Year and Christmas"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Dressed_herring", note: "for New Year and Christmas"}
+  held_at:
+    - {value: stolovaya-no-57, source: "https://gum.ru/cafe/stolovaya-57/", note: "made in the canteen"}
+    - {value: cafe-pushkin, source: "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf", note: "1,190 roubles (menu of September 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dressed_herring"
+  picture: "Selidi pod shuboi.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dressed_herring"
+  - "https://ru.wikipedia.org/wiki/Сельдь_под_шубой"
+  - "https://gum.ru/cafe/stolovaya-57/"
+  - "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf"
+unmodelled:
+  - fact: "Herring under a fur coat is eaten all over Russia, and a traveller in Moscow expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Herring under a fur coat is on the menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Herring under a fur coat spread as a dish of the late Soviet years, in the 1970s"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  A salad in layers: salt herring in pieces at the bottom, then onion, grated boiled potato and carrot, egg, and beetroot on top, with mayonnaise between them.
+  It stands beside the Olivier salad on the New Year table.
+  The Russian article tells two legends as such. In one the tavern keeper Aristarkh Prokoptsev made it in the hungry year 1918, and the letters of "shuba", fur coat,
+  stood for a slogan against chauvinism and decline; in the other the merchant Anastas Bogomilov meant the beetroot for the red flag. The article itself takes it for a Soviet dish that
+  grew out of a fish vinaigrette and got its mayonnaise in the 1960s and 1970s. Salads like it were known in Scandinavian and German cooking from the middle of the 19th century.
+  At a Moscow festival of 10 December 2018, "100 years of herring under a fur coat", a salad of 1,018 kg was made.
+  The infobox names a Moldovan cuisine too, of which the text says nothing.

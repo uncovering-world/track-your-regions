@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rostov-kremlin
+ids: {wikidata: Q4398506}
+statements:
+  name: Rostov Kremlin
+  alias: [Metropolitan's Court in Rostov, Ростовский кремль, Митрополичий двор]
+  shape: area
+  location: {lat: 57.184782, lon: 39.416551}
+  placed_in: Russia > Yaroslavl Oblast > Rostov
+  part_of: {value: golden-ring, role: member, source: "https://en.wikipedia.org/wiki/Golden_Ring_of_Russia", note: "Rostov's main sight on the route"}
+  stood: {from: "1512", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the Assumption Cathedral, its oldest building; the metropolitan's court beside it is of the 1650s to the 1680s"}
+  construction:
+    - {from: "1508", until: "1512", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the Assumption Cathedral, in the place of white-stone ones of the 1160s, destroyed in 1204, and of 1213 to 1231, by the English article"}
+    - {from: "1650", until: "1660", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the Judicial Office; the English article says the 1650s to the 1660s"}
+    - {from: "165X", until: "167X", source: "https://en.wikipedia.org/wiki/Rostov_Kremlin", note: "the Metropolitan's Chambers; a third floor was added in the 18th century"}
+    - {from: "1670~", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the gate church of the Resurrection"}
+    - {from: "1670", until: "1680", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the Red Chamber"}
+    - {from: "1675", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the Church of the Saviour, the metropolitan's own"}
+    - {from: "1675~", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the White Chamber, his dining hall"}
+    - {from: "167X", until: "168X", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the walls and towers"}
+    - {from: "1682", until: "1688", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the belfry"}
+    - {from: "1683~", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the gate church of St John the Theologian"}
+    - {from: "168X", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the Church of St Gregory the Theologian, and the walls and towers of the Metropolitan's Garden, which had more work in the middle of the 18th century"}
+    - {from: "1692", until: "1693", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the Church of the Hodegetria"}
+    - {from: "16XX", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the clock tower, the House on Cellars, the service building, the kitchen, the garden pavilion and, at the end of the century, the Stable Yard"}
+    - {from: "16XX", until: "17XX", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "Samuel's Building"}
+    - {from: "1754", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the Holy Gate"}
+  use:
+    - {value: residence of the metropolitan of Rostov, until: "1787", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "until the see moved to Yaroslavl"}
+    - {value: stores, from: "1787", until: "18XX", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "of several offices, after the see had left; no services were held in its churches"}
+    - {value: museum, from: "1883-10", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "of church antiquities, first in the White Chamber"}
+    - {value: cathedral, from: "1991", source: "https://ru.wikipedia.org/wiki/Ростовский_кремль", note: "the Assumption Cathedral with its belfry, given back to the Church; the rest stayed the museum's"}
+  access: {value: open, source: "https://www.rostmuseum.ru/posetitelyam/", note: "in the season from 5 October the grounds are open 9:00-20:00 from Sunday to Thursday and 9:00-21:00 on Friday and Saturday, the exhibitions daily 10:00-17:30, tickets until 17:00; the exhibitions shut on the first Tuesday of a month for cleaning, while the grounds stay open, and the Stable Yard on the second Wednesday. The viewing platform on the Water Tower is shut from 19 October until spring. The grounds 250 roubles, all exhibitions 1,500 (https://www.rostmuseum.ru/posetitelyam/stoimost-biletov/). Until 15:00 on 31 December 2026 and shut on 1 January 2027"}
+  season_rule: {value: "The grounds every day; the exhibitions every day but the first Tuesday of a month", source: "https://www.rostmuseum.ru/posetitelyam/"}
+  visible: something
+  website: "https://www.rostmuseum.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rostov_Kremlin"
+  picture: "Rostov Kremlin 9667.jpg"
+  outline: {osm: relation/7327619}
+kinds:
+  castles-and-fortresses: {}
+  history-museums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Ростовский_кремль"
+  - "https://en.wikipedia.org/wiki/Rostov_Kremlin"
+  - "https://en.wikipedia.org/wiki/Golden_Ring_of_Russia"
+  - "https://www.rostmuseum.ru/"
+  - "https://www.rostmuseum.ru/posetitelyam/"
+  - "https://www.rostmuseum.ru/posetitelyam/stoimost-biletov/"
+  - "https://www.rostmuseum.ru/museum/news/rezhim-raboty-rostovskogo-kremlya-v-novogodnie-prazdniki/"
+  - "https://tonkosti.ru/Как_добраться_до_Ростова_Великого"
+  - "https://ru.wikipedia.org/wiki/Ростов"
+  - "https://www.wikidata.org/wiki/Q4398506"
+unmodelled:
+  - fact: "Metropolitan Jonas Sysoevich thought out the Rostov Kremlin as one whole and had it built"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The viewing platform on the Water Tower of the Rostov Kremlin is shut from 19 October 2026 until spring, while the rest is open"
+    class: part-state
+    missing: "the season of one part of a place"
+notes: |
+  Not a fortress, though it looks one, with eleven towers: the court of a church prince, with walls and towers for show, broad gates and windows with carved frames where loopholes should be. Metropolitan Jonas wanted a garden of paradise with a pond in the middle.
+  No page read names an architect: of the Assumption Cathedral the English article says only that an Italian from Venice built it. The Dutch engineer Jan Cornelius van Rodenburg built the star-shaped earthen fort whose ramparts lie round it, under Tsar Michael; that is an older work.
+  The belfry has its whole set of 15 bells. The largest, the Sysoy of 1688, weighs 2,000 poods and was cast by Flor Terentyev; Philip and Cyprian Andreev cast the Polyeleiny and the Swan in 1682.
+  The Church of the Resurrection is covered with frescoes of the 1670s and has a stone iconostasis painted in fresco in place of a wooden one.
+  Merchants of Rostov paid for its repair in the 1860s to the 1880s, when it was near being sold for demolition. A tornado wrecked much of it on 24 August 1953; the restorer V. S. Banige had most of it whole again by 1957.
+  It is on Russia's tentative list for the World Heritage, not on the List itself. Leonid Gaidai filmed it as the Moscow of the 16th century in "Ivan Vasilievich Changes His Profession".
+  The ticket for the grounds opens no exhibition. Before travelling in winter see the museum's page, whose hours change with the season.
+  The town is Rostov Veliky, on Lake Nero, and not Rostov-on-Don. It lies a little over 200 km from Moscow. Trains from Yaroslavsky station take from 2 hours 39 minutes to 3 hours 22 minutes; suburban trains, with a change at Alexandrov, about five hours.

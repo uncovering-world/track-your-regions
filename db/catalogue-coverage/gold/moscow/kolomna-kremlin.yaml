@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kolomna-kremlin
+ids: {wikidata: Q1551216}
+statements:
+  name: Kolomna Kremlin
+  alias: [Коломенский кремль]
+  shape: area
+  location: {lat: 55.103397, lon: 38.752647}
+  placed_in: Russia > Moscow Oblast > Kolomna
+  stood:
+    - {from: "1307?", until: "152X", reason: demolished, source: "https://ru.wikipedia.org/wiki/Коломенский_кремль", note: "the wooden kremlin, begun not later than 1307; an older one had burnt with the town on 1 January 1238, when Batu took it. Tatar armies burnt it several times, as Edigey's did in 1408. What was left of it was taken down as the stone walls rose along its line"}
+    - {from: "1531", source: "https://ru.wikipedia.org/wiki/Коломенский_кремль", note: "the stone kremlin, of which seven towers and three pieces of wall are left"}
+  construction:
+    - {from: "1307?", source: "https://ru.wikipedia.org/wiki/Коломенский_кремль", note: "the wooden kremlin, not later than this year"}
+    - {from: "1330~", source: "https://ru.wikipedia.org/wiki/Коломенский_кремль", note: "its moat dug deeper and its rampart raised"}
+    - {from: "1525", until: "1531", source: "https://ru.wikipedia.org/wiki/Коломенский_кремль", note: "the stone walls and towers; both years are the chronicle's"}
+  use:
+    - {value: fortress, from: "1531", until: "16XX", source: "https://ru.wikipedia.org/wiki/Коломенский_кремль", note: "until the frontier moved away from Kolomna by the middle of the 17th century"}
+    - {value: dwellings, source: "https://travelbelka.ru/ekskursii/mesta/kolomenskiy-kreml/", note: "wooden houses with kitchen gardens inside the walls, lived in today"}
+  ruined: {from: "17XX", source: "https://ru.wikipedia.org/wiki/Коломенский_кремль", note: "townspeople took much of the walls and towers for building stone, until a decree of Nicholas I stopped it in 1826; seven towers and three pieces of wall stand"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/kolomenskiy-kreml/", note: "a quarter of the town: free, with no gate or desk. The walls and towers are climbed only with a guided tour, which is not always run (August 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kolomna_Kremlin"
+  picture: "View01.jpg"
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Коломенский_кремль"
+  - "https://en.wikipedia.org/wiki/Kolomna_Kremlin"
+  - "https://travelbelka.ru/ekskursii/mesta/kolomenskiy-kreml/"
+  - "https://travel2moscow.com/walking/kolomna-za-odin-den-marshrut/"
+  - "https://kolomnamuzej.ru/"
+  - "https://www.wikidata.org/wiki/Q1551216"
+unmodelled:
+  - fact: "By one version the Italian Aleviz Fryazin the Old led the building of the Kolomna Kremlin"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The walls and towers of the Kolomna Kremlin are climbed only with a guided tour, while the quarter inside them is open and free"
+    class: part-state
+    missing: "the rule of access of one part of a place that is otherwise open and free"
+notes: |
+  A brick and stone fortress of the size of a town quarter, 24 hectares, built in six years against the Crimean and Kazan Tatars. Its swallow-tailed battlements are northern Italian, as those of the Moscow Kremlin are.
+  It is no closed museum: streets, houses, two convents and the cathedral stand inside.
+  Seven towers are left of 17 by both articles, of 16 by the guide travelbelka. The round one at the corner is the Marinka tower: Marina Mniszech, wife of the False Dmitry, is said to have
+  been held and to have died in it, or to have flown out of its window as a bird. The Pyatnitskie Gate is the main way in from the old merchants' quarter.
+  The stone walls were never taken by storm; in October 1606 they held against Ivan Bolotnikov, who had taken the quarter outside.
+  The Assumption Cathedral on the square was first built in 1382; the one that stands is of 1672 to 1682 (travel2moscow.com), which the Russian article does not say.
+  The local history museum at Lazhechnikova Street 15 is a museum of its own with a ticket of 300 roubles, shut on Monday, Tuesday and the last Friday of a month.
+  About 114 km from Moscow by rail, two hours by suburban train from Kazansky station to Kolomna, which is the nearer of the town's two stations; or bus 460 from Kotelniki metro.

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yasnaya-polyana
+ids: {wikidata: Q749556}
+statements:
+  name: Yasnaya Polyana
+  alias: [Leo Tolstoy's estate, Tolstoy Estate Museum, Ясная Поляна]
+  shape: area
+  location: {lat: 54.0762, lon: 37.52629}
+  placed_in: Russia > Tula Oblast > Shchyokinsky District > Yasnaya Polyana
+  stood: {from: "17XX", source: "https://ru.wikipedia.org/wiki/Ясная_Поляна", note: "the Volkonsky House, the oldest stone building, probably older than Prince Nikolai Volkonsky's time; no page gives its year. The village is first named in 1652"}
+  construction:
+    - {from: "17XX", source: "https://ru.wikipedia.org/wiki/Ясная_Поляна", note: "the Volkonsky House"}
+    - {from: "180X", until: "182X", source: "https://ru.wikipedia.org/wiki/Ясная_Поляна", note: "by the prince, in the first quarter of the 19th century: the entrance towers, the park and ponds, and the two wings that are left"}
+    - {from: "1810", until: "1824", source: "https://en.wikipedia.org/wiki/Yasnaya_Polyana", note: "the great house, begun by the prince and finished by Tolstoy's father; the Russian article has the year it was done. It was sold in 1854 and taken away"}
+    - {from: "1871", source: "https://travelbelka.ru/ekskursii/mesta/yasnaya-polyana/", note: "the first enlargement of the wing where Tolstoy lived"}
+    - {from: "1894", source: "https://travelbelka.ru/ekskursii/mesta/yasnaya-polyana/", note: "the second"}
+  use:
+    - {value: country house, from: "1763", until: "1921-06-10", source: "https://ru.wikipedia.org/wiki/Ясная_Поляна", note: "of the Volkonskys and the Tolstoys; the Kartsevs held it before"}
+    - {value: dwelling of Leo Tolstoy, from: "1828-09-09", until: "1910-11-10", source: "https://ru.wikipedia.org/wiki/Ясная_Поляна", note: "with years away in Moscow and Kazan; more than 50 years in the wing that is now his museum"}
+    - {value: school for peasant children, from: "1859", until: "1862", source: "https://ru.wikipedia.org/wiki/Ясная_Поляна", note: "in the wing later called the Kuzminsky"}
+    - {value: workshops, until: "", source: "https://ru.wikipedia.org/wiki/Ясная_Поляна", note: "of linen, carpets and leather, in the Volkonsky House in the prince's time; in Tolstoy's the servants lived there, with a laundry and a kitchen"}
+    - {value: school for peasant children, from: "189X", source: "https://ru.wikipedia.org/wiki/Ясная_Поляна", note: "in the small house by the entrance towers, taught by Tolstoy's daughters Tatiana and Maria"}
+    - {value: museum, from: "1921-06-10", until: "1941", source: "https://ru.wikipedia.org/wiki/Ясная_Поляна", note: "first under Tolstoy's daughter Alexandra"}
+    - {value: hospital, from: "1941", until: "1941", source: "https://en.wikipedia.org/wiki/Yasnaya_Polyana", note: "of the German army, for the 45 days it held the estate; 47 by the Russian article. The soldiers who died were buried round Tolstoy's grave"}
+    - {value: museum, from: "1942-05-24", source: "https://ru.wikipedia.org/wiki/Ясная_Поляна"}
+  access: {value: open, source: "https://ypmuseum.ru/contact", note: "from Tuesday to Sunday; in December 2026 the desk 9:00-16:30, the grounds 9:00-17:00, tours of the house 9:30-15:30. The grounds 100 roubles; with a tour of the houses 600, at weekends and holidays 700. In summer the grounds stay open to 20:00 or 21:00 (https://travelbelka.ru/ekskursii/mesta/yasnaya-polyana/). The house is seen only on a tour, and is shut on the last Tuesday of a month, the Kuzminsky wing on the last Wednesday"}
+  season_rule: {value: "every day but Monday", source: "https://ypmuseum.ru/contact"}
+  visible: something
+  website: "https://ypmuseum.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yasnaya_Polyana"
+  picture: "Leo Tolstoy House 01.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yasnaya_Polyana"
+  - "https://ru.wikipedia.org/wiki/Ясная_Поляна"
+  - "https://ypmuseum.ru/"
+  - "https://ypmuseum.ru/contact"
+  - "https://travelbelka.ru/ekskursii/mesta/yasnaya-polyana/"
+  - "https://www.wikidata.org/wiki/Q749556"
+unmodelled:
+  - fact: "Leo Tolstoy was born at Yasnaya Polyana on 9 September 1828, lived there more than 50 years, wrote War and Peace and Anna Karenina there, and has lain in its wood since 23 November 1910"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Tolstoy's house at Yasnaya Polyana is seen only on a tour, while the grounds are open to anyone with a ticket"
+    class: part-state
+    missing: "the rule of access of one part of a place that is otherwise open"
+notes: |
+  Leo Tolstoy's home: two white wings of a house that is gone, ponds, an avenue of birches, orchards and woods, 400 hectares, kept as they were in 1910, the last year of his life.
+  He was born in the great house and lived most of his life in the wing he enlarged. War and Peace and Anna Karenina were written there; his library of 22,000 books and the leather sofa on which he was born are in it. The library is in UNESCO's Memory of the World register, which is not the World Heritage List.
+  His grave is a plain mound without a cross or a name at the edge of a ravine in the wood, where he had looked as a boy for the green stick with the secret of happiness on it.
+  He left at night on 10 November 1910 and died ten days later. By the Julian calendar he was born on 28 August.
+  Most of the collection had gone to Tomsk when the Germans came in 1941. They set the house on fire when they left, and it was put out; the upper floor was damaged, by the English article. In the 1950s the house was restored and some of the farm buildings were made anew, and the apple orchard, most of which had died of frost in the winter of 1939, was planted again from 1948.
+  The birches of the avenue are of 1965: Tolstoy's wife had put firs there in 1903.
+  The number of tours is limited, and tickets come on sale about two weeks ahead.
+  In the Shchyokinsky District, 12 km south-west of Tula by the English article and 14 by the Russian, about 200 km from Moscow: a fast train to Tula and then a bus or taxi, or by car on the M2.

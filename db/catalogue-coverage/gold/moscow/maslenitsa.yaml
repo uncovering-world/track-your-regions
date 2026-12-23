@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maslenitsa
+ids: {wikidata: Q913575}
+statements:
+  name: Maslenitsa in Moscow
+  alias: [Maslenitsa, Butter Week, Pancake Week, Shrovetide, Масленица]
+  shape: none
+  placed_in: Russia > Moscow
+  held_at: {value: boulevard-ring, source: "https://www.mos.ru/news/item/166487073/", note: "on Tverskoy Boulevard, the chief ground of the city's festival in 2026"}
+  season: {value: "held:02/03", source: "https://en.wikipedia.org/wiki/Maslenitsa"}
+  season_rule: {value: "The last week before Great Lent, the eighth before Orthodox Easter, from Monday to Forgiveness Sunday", source: "https://en.wikipedia.org/wiki/Maslenitsa"}
+  occurrence: {from: "2026-02-13", until: "2026-02-22", source: "https://www.mos.ru/news/item/166487073/", note: "the city's festival, on about 30 grounds; the week itself ran from 16 February"}
+  access: {value: open, source: "https://aif.ru/moscow/pahnet-detstvom-i-blinami-v-moskve-nachalas-maslenichnaya-nedelya", note: "in the street"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maslenitsa"
+  picture: "Maslenitsa-2013 in Moscow 04.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Maslenitsa"
+  - "https://ru.wikipedia.org/wiki/Масленица"
+  - "https://www.mos.ru/news/item/166487073/"
+  - "https://aif.ru/society/religion/kogda-budet-maslenica-v-2027-godu"
+  - "https://aif.ru/moscow/pahnet-detstvom-i-blinami-v-moskve-nachalas-maslenichnaya-nedelya"
+unmodelled:
+  - fact: "Maslenitsa is kept on about thirty grounds of the city's festival, and in homes and parishes all over Moscow"
+    class: one-of-many-places
+    missing: "the other places of a feast, which held_at would have to name whole"
+  - fact: "Moscow has held a yearly Maslenitsa festival beside Red Square since 2002"
+    class: first-date
+    missing: "the year a recurring feast was first held; occurrence holds the days of one edition"
+notes: |
+  The week of pancakes before the fast: meat is already given up, while butter, milk and eggs are still eaten. On the last day people ask each other's
+  forgiveness, and a straw figure, Lady Maslenitsa, is burnt.
+  In 2026 Tverskoy Boulevard had six stands baking blini, throwing of felt boots, trials of strength and tea. The city counted more than 50 kinds of blini and
+  1,500 workshops on its grounds. By the English article Moscow has held a festival beside Red Square since 2002.
+  Next: 8 to 14 March 2027, Easter being on 2 May.
+  The item and the articles are of the feast everywhere, not of Moscow's. The picture is of 2013.

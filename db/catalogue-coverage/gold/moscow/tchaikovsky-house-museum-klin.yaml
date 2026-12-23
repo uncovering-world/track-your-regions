@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tchaikovsky-house-museum-klin
+ids: {wikidata: Q4146796}
+statements:
+  name: Tchaikovsky House-Museum, Klin
+  alias: [Tchaikovsky State House-Museum, Дом-музей Чайковского в Клину, Музей-заповедник П. И. Чайковского]
+  shape: area
+  location: {lat: 56.32886, lon: 36.74686}
+  placed_in: Russia > Moscow Oblast > Klin
+  stood: {from: "187X", source: "https://en.wikipedia.org/wiki/Tchaikovsky_State_House-Museum", note: "the wooden house, built by its owner V. S. Sakharov"}
+  construction:
+    - {from: "187X", source: "https://en.wikipedia.org/wiki/Tchaikovsky_State_House-Museum", note: "the house"}
+    - {from: "189X", source: "https://en.wikipedia.org/wiki/Tchaikovsky_State_House-Museum", note: "a house beside it for the archive, built after the composer's death so that his own could stay as it was; the article gives no year"}
+    - {from: "1964", source: "https://en.wikipedia.org/wiki/Tchaikovsky_State_House-Museum", note: "the hall for concerts and exhibitions"}
+  use:
+    - {value: dwelling, from: "187X", until: "1892", source: "https://en.wikipedia.org/wiki/Tchaikovsky_State_House-Museum", note: "of the Sakharovs, who seldom used it"}
+    - {value: dwelling of Pyotr Tchaikovsky, from: "1892-05", until: "1893-10", source: "https://en.wikipedia.org/wiki/Tchaikovsky_State_House-Museum", note: "he left it on 7 October 1893 by the Julian calendar, and died in St Petersburg on 6 November by today's"}
+    - {value: museum, from: "1894-12-21", until: "1941", source: "https://ru.wikipedia.org/wiki/Государственный_мемориальный_музыкальный_музей-заповедник_П._И._Чайковского", note: "from its first visitors, on 9 December by the calendar of the time; made by his brother Modest and his nephew Vladimir Davydov"}
+    - {value: barracks, from: "1941", until: "1942", source: "https://en.wikipedia.org/wiki/Tchaikovsky_State_House-Museum", note: "German soldiers upstairs, their motorcycles on the ground floor"}
+    - {value: museum, from: "1945-05-06", source: "https://en.wikipedia.org/wiki/Tchaikovsky_State_House-Museum"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/dom-chaykovskogo-klin/", note: "daily but Wednesday and the last Monday of a month, 10:00-18:00, desk until 17:00. The house, park and wing 400 roubles, everything 650, for foreigners 850 (August 2026)"}
+  season_rule: {value: "every day but Wednesday and the last Monday of a month", source: "https://travelbelka.ru/ekskursii/mesta/dom-chaykovskogo-klin/"}
+  visible: something
+  website: "https://tchaikovsky.house/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tchaikovsky_State_House-Museum"
+  address: "Ulitsa Chaikovskogo 48, Klin"
+  picture: "Pjotr Tšaikovskin kotimuseo 2.jpg"
+  outline: {osm: relation/4629883}
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://travel2moscow.com/walking/poezdka-v-klin-na-odin-den/"
+  - "https://en.wikipedia.org/wiki/Tchaikovsky_State_House-Museum"
+  - "https://ru.wikipedia.org/wiki/Государственный_мемориальный_музыкальный_музей-заповедник_П._И._Чайковского"
+  - "https://travelbelka.ru/ekskursii/mesta/dom-chaykovskogo-klin/"
+  - "https://www.wikidata.org/wiki/Q4146796"
+unmodelled:
+  - fact: "Pyotr Tchaikovsky lived in the house at Klin from May 1892 to October 1893 and wrote his Sixth Symphony there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The last home of Tchaikovsky, a country house in its own garden, with his rooms as he left them: the Becker piano, the library, the plain table at which he wrote the Sixth Symphony.
+  He rented it, by both articles; the English one also says in passing that the Sakharovs sold it to him, and he had only thought of buying it. After his death Modest bought it in the name of the servant Sofronov.
+  The English article calls it the first musical memorial museum of Russia, the Russian one the oldest. Winners of the Tchaikovsky Competition have played his piano since 1958, and competitors planted oaks in the garden.
+  An anarchist moved in with his family in 1917 and shot at a portrait in a bedroom; he was arrested in April 1918. The collection was in Votkinsk, the composer's birthplace, while the Germans held the house: they came into Klin on 22 November 1941 and were driven out on 15 December. Four of the staff stayed and kept what had been left (travel2moscow.com); the Russian article says that the museum suffered much.
+  From 2 to 10 January 2027 the house is shown only on tours until 16:00.
+  The rooms are roped off and hardly labelled, so that a tour is worth taking. The only way in is through the modern hall, not the park gate.
+  85 km north-west of Moscow: the Lastochka trains from Leningradsky station that stop at Klin take about an hour, a suburban train about 1 hour 45 minutes, and a town bus goes on from there; or bus 437 from Khovrino metro.
+  The houses at Maidanovo and Frolovskoye, where he lived nearby before, are gone.

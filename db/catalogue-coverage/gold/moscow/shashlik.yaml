@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shashlik
+ids: {wikidata: Q15181}
+statements:
+  name: Shashlik
+  alias: [Shashlyk, Шашлык]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Shashlik", note: "the word came in the 18th century and the dish reached Moscow in the late 19th; a street food of its towns by the 1920s"}
+    - {value: Uzbekistan, source: "https://www.advantour.com/uzbekistan/uzbek-food.htm", note: "one of the chief meat dishes: mutton, beef, minced, liver or vegetables"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Shashlik", note: "in large pieces"}
+  held_at:
+    - {value: red-square, source: "https://travel2moscow.com/capital/gum-yarmarka-na-krasnoy-ploshchadi-2026-2027/", note: "at the winter fair by GUM, until 28 February 2027"}
+    - {value: izmailovo-kremlin, source: "https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-kreml/", note: "from the stalls on its main square"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shashlik"
+  picture: "Shashlik.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shashlik"
+  - "https://ru.wikipedia.org/wiki/Шашлык"
+  - "https://www.advantour.com/uzbekistan/uzbek-food.htm"
+  - "https://travel2moscow.com/capital/gum-yarmarka-na-krasnoy-ploshchadi-2026-2027/"
+  - "https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-kreml/"
+unmodelled:
+  - fact: "Shashlik is a dish of Western and Central Asia and the Caucasus, which a traveller in Moscow expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of other countries at home in a city: its countries are placed, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Shashlik is on the menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Pieces of meat, kept overnight in vinegar, dry wine or sour juice with onion and herbs, and grilled on a skewer over coals. It is also cooked outdoors at gatherings, like a barbecue.
+  The Crimean Tatar word for a spit gave it its name. The Russian article calls it at first a dish of Western and Central Asia and the Caucasus, without naming
+  countries, so the three placed here are those of which a page tells a way of making or a history. It sets Armenia's khorovats and
+  Georgia's mtsvadi beside it as dishes like it.

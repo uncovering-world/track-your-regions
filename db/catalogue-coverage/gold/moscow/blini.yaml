@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blini
+ids: {wikidata: Q815898}
+statements:
+  name: Blini
+  alias: [Bliny, Russian pancakes, Блины]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Blini", note: "its home, of wheat or buckwheat flour; the food of Maslenitsa"}
+    - {value: Ukraine, source: "https://en.wikipedia.org/wiki/Blini", note: "of buckwheat, sometimes called hrechanyky"}
+    - {value: Lithuania, source: "https://en.wikipedia.org/wiki/Blini", note: "of buckwheat, in Dzūkija, as grikių blynai"}
+    - {value: Belarus, source: "https://en.wikipedia.org/wiki/Blini", note: "widely eaten, beside its own nalistniki"}
+  held_at:
+    - {value: cafe-pushkin, source: "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf", note: "of wheat or of buckwheat, with caviar; filled with veal, or of buckwheat with duck, for 995-1,290 roubles (menu of September 2026)"}
+    - {value: red-square, source: "https://travel2moscow.com/capital/gum-yarmarka-na-krasnoy-ploshchadi-2026-2027/", note: "from two stalls of the winter fair by GUM, until 28 February 2027"}
+    - {value: izmailovo-kremlin, source: "https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-kreml/", note: "from the stalls on its main square"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Blini"
+  picture: "50 блінкоў на талерцы 240 мм.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Blini"
+  - "https://ru.wikipedia.org/wiki/Блины"
+  - "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf"
+  - "https://travel2moscow.com/capital/gum-yarmarka-na-krasnoy-ploshchadi-2026-2027/"
+  - "https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-kreml/"
+unmodelled:
+  - fact: "Blini is eaten all over Russia, and a traveller in Moscow expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Blini is on the menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Blini were known in Russian cooking no later than the 9th century"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Thin pancakes of the size of the pan, made with yeast or without, eaten with butter, sour cream, jam, honey or caviar, or folded round a filling.
+  Small thick ones are oladyi. At Maslenitsa, the last week before Lent, they are eaten most, and they are also a food of funerals.
+  The Russian article names the pancakes of many other peoples, such as the Bulgarian palachinki and the Breton galettes, as dishes of their own.

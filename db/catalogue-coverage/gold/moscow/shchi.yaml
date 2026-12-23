@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shchi
+ids: {wikidata: Q34292}
+statements:
+  name: Shchi
+  alias: [Schi, Cabbage soup, Щи]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Shchi", note: "a staple of its table; beef is the meat most often used"}
+    - {value: Ukraine, source: "https://en.wikipedia.org/wiki/Shchi", note: "with pork more often than beef"}
+  held_at:
+    - {value: cafe-pushkin, source: "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf", note: "day-old shchi of sauerkraut with veal, in a pot, 1,390 roubles (menu of September 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shchi"
+  picture: "Schi.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shchi"
+  - "https://ru.wikipedia.org/wiki/Щи"
+  - "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf"
+unmodelled:
+  - fact: "Shchi is eaten all over Russia, and a traveller in Moscow expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Shchi is on the menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Shchi is known from the 9th century, when cabbage came to Rus"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  A soup of cabbage with meat, or without it in a fast, garnished with sour cream and eaten with rye bread. Of sauerkraut it is called sour shchi; green shchi is made
+  of sorrel, spinach or nettles.
+  "Shchi and kasha are our food" is an old saying. In winter it was frozen and taken on a journey, and pieces were cut off as needed. William Pokhlyobkin counted 24 kinds, from the meatless "empty" ones
+  to the "rich" (the Russian article).

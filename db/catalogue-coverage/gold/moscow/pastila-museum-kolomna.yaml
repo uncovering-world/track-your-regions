@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pastila-museum-kolomna
+ids: {wikidata: Q4306071}
+statements:
+  name: Kolomna Pastila Museum
+  alias: [Pastila Museum, Museum of the vanished taste, Музей «Коломенская пастила», Музей исчезнувшего вкуса]
+  shape: point
+  location: {lat: 55.10466, lon: 38.7701}
+  placed_in: Russia > Moscow Oblast > Kolomna
+  founded: {from: "2009-01-24", source: "https://ru.wikipedia.org/wiki/Коломенская_пастила_(музей)", note: "the day it opened"}
+  stood: {from: "1800~", source: "https://en.wikipedia.org/wiki/Pastila", note: "the merchant's house it is in; the Russian article says the wing of the Suranov merchants' estate, with no year"}
+  use: {value: museum, from: "2009-01-24", source: "https://ru.wikipedia.org/wiki/Коломенская_пастила_(музей)"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/kolomenskiy-kreml/", note: "daily 10:00-20:00, but only by booking ahead, for an hour's programme with tea (August 2026). 1,100 roubles on weekdays and 1,200 at weekends, children of 3 to 16 years 900 and 1,000 (travel2moscow.com, https://travel2moscow.com/walking/kolomna-za-odin-den-marshrut/)"}
+  season_rule: {value: "every day", source: "https://travelbelka.ru/ekskursii/mesta/kolomenskiy-kreml/"}
+  visible: something
+  website: "https://kolomnapastila.ru/"
+  address: "Posadskaya ulitsa 13A, Kolomna"
+  picture: "Old Kolomna town - Pastila Museum 01.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Коломенская_пастила_(музей)"
+  - "https://en.wikipedia.org/wiki/Pastila"
+  - "https://travel2moscow.com/walking/kolomna-za-odin-den-marshrut/"
+  - "https://travelbelka.ru/ekskursii/mesta/kolomenskiy-kreml/"
+  - "https://kolomnapastila.ru/"
+  - "https://kolomnapastila.ru/museum/"
+  - "https://www.wikidata.org/wiki/Q4306071"
+notes: |
+  A play more than a museum: hosts in a merchant's house tell of the town and pour tea, and the guests taste several sorts of pastila, a sweet of dried apple paste beaten with egg white.
+  Natalia Nikitina and Elena Dmitrieva made it. Kolomna had a pastila works from 1735; the recipes were forgotten after the Revolution and worked out again in 2008, when the figure skating championship of Europe came to the town.
+  The programme changes several times a year. "Love for three apples and one orange" runs from 30 November 2026 to 10 January 2027; the museum's page lists those of 2027.
+  The factory museum, where pastila is made, is another place, in the old Chuprikov works in Polyanskaya Street.
+  In the merchants' quarter between Kolomna station and the kremlin, about 114 km from Moscow by rail, two hours by suburban train from Kazansky station.

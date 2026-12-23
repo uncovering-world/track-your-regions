@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: russian-tea
+ids: {wikidata: Q3699347}
+statements:
+  name: Tea, Russian style
+  alias: [Russian tea culture, Tea from a samovar, Чай, Чай в России]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Russian_tea_culture", note: "strong tea from a small pot, thinned in the cup with boiling water"}
+  held_at:
+    - {value: cafe-pushkin, source: "https://cafe-pushkin.ru/wp-content/uploads/2026/08/biblioteka-barnaya-karta-2026-08-26.pdf", note: "its own blend, 690 roubles (August 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Russian_tea_culture"
+  picture: "2026-04-04 tram show, samovar 01.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Russian_tea_culture"
+  - "https://ru.wikipedia.org/wiki/Чай_в_России"
+  - "https://cafe-pushkin.ru/wp-content/uploads/2026/08/biblioteka-barnaya-karta-2026-08-26.pdf"
+unmodelled:
+  - fact: "Tea is drunk all over Russia, and a traveller in Moscow expects it from a samovar"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Tea is poured in cafés, canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Tea came to the court in 1638, a gift of a Mongolian ruler to Tsar Michael"
+    class: first-date
+    missing: "a drink's first recorded date; a drink has no field for when it was first made or named"
+notes: |
+  The strong brew is called zavarka. Everyone thins it to taste with hot water, once from a samovar, now from an electric kettle, and adds sugar, lemon, honey, jam or milk. Sweet pastries go with it.
+  A treaty of 1679 brought it by camel from China for furs. Until the end of the 18th century tea was sold by retail only in Moscow. In 1847 the city had more than a hundred
+  tea shops and over three hundred houses that served it, and in the first half of that century it drank up to 60 per cent of all the tea brought into the empire (the Russian article).
+  Tula made the samovars: 28 factories by 1850. Tea grows in Russia only in Krasnodar Krai, in small amounts.
+  That two Cossack atamans found it in China in 1567 is a legend, from a manuscript held for a fake.
+  The picture shows a samovar at a show of trams in Moscow in April 2026.

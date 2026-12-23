@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-week
+statements:
+  name: Moscow Museum Week
+  alias: [Museum Week, Free museum week, Московская музейная неделя]
+  shape: none
+  placed_in: Russia > Moscow
+  held_at:
+    - {value: borodino-panorama, source: "https://www.mos.ru/news/item/176859073/", note: "on the Monday (October 2026)"}
+    - {value: multimedia-art-museum, source: "https://www.mos.ru/news/item/176859073/", note: "on the Tuesday (October 2026)"}
+    - {value: moscow-museum-of-modern-art, source: "https://www.mos.ru/news/item/176859073/", note: "on the Tuesday (October 2026)"}
+    - {value: museum-of-moscow, source: "https://travel2moscow.com/museums/besplatnye-muzei-moskvy-2026/", note: "on the Tuesday (November and December 2026)"}
+    - {value: tsaritsyno, source: "https://www.mos.ru/news/item/179827073/", note: "on Wednesday 16 December 2026"}
+    - {value: state-pushkin-museum, source: "https://www.m24.ru/articles/14122026/975644", note: "on Wednesday 16 December 2026"}
+    - {value: museum-of-cosmonautics, source: "https://www.mos.ru/news/item/179827073/", note: "on Thursday 17 December 2026"}
+    - {value: darwin-museum, source: "https://travel2moscow.com/museums/besplatnye-muzei-moskvy-2026/", note: "on the Friday (November and December 2026)"}
+    - {value: kolomenskoye, source: "https://aif.ru/moscow/poster/smotret-i-voshishchatsya-programma-muzeynoy-nedeli-s-14-po-20-dekabrya", note: "on Friday 18 December 2026"}
+    - {value: wooden-palace-of-tsar-alexei, source: "https://aif.ru/moscow/poster/smotret-i-voshishchatsya-programma-muzeynoy-nedeli-s-14-po-20-dekabrya", note: "on Friday 18 December 2026"}
+    - {value: zurab-tsereteli-art-gallery, source: "https://aif.ru/moscow/poster/smotret-i-voshishchatsya-programma-muzeynoy-nedeli-s-14-po-20-dekabrya", note: "not the gallery but the artist's studio in Bolshaya Gruzinskaya Street, on Tuesday 15 December 2026"}
+  season_rule: {value: "The third week of every month, from Monday to Sunday; each museum has a day of its own in it", source: "https://www.mos.ru/news/item/176859073/"}
+  occurrence: {from: "2026-12-14", until: "2026-12-20", source: "https://aif.ru/moscow/poster/smotret-i-voshishchatsya-programma-muzeynoy-nedeli-s-14-po-20-dekabrya", note: "the last of 2026. The page was written before it: a search on 23 December 2026 found none written after"}
+  access: {value: open, source: "https://aif.ru/moscow/poster/smotret-i-voshishchatsya-programma-muzeynoy-nedeli-s-14-po-20-dekabrya", note: "free, with an electronic ticket ordered ahead at Mosbilet under a Mos ID account; children under 18 and students get theirs at the desk"}
+  picture: {rule: "Visitors in a museum of Moscow in the Museum Week, or a poster of it at a museum's door", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.mos.ru/news/item/179827073/"
+  - "https://www.mos.ru/news/item/176859073/"
+  - "https://aif.ru/moscow/poster/smotret-i-voshishchatsya-programma-muzeynoy-nedeli-s-14-po-20-dekabrya"
+  - "https://travel2moscow.com/museums/besplatnye-muzei-moskvy-2026/"
+  - "https://aif.ru/moscow/sobyanin-rasskazal-chto-zhdet-gostey-sleduyushchey-moskovskoy-muzeynoy-nedeli"
+  - "https://www.m24.ru/articles/14122026/975644"
+unmodelled:
+  - fact: "The Moscow Museum Week has been held since 2019"
+    class: first-date
+    missing: "the year a recurring event was first held; occurrence holds the days of one edition"
+  - fact: "Dozens of museums and exhibition halls of the city's Department of Culture open free in the Museum Week"
+    class: one-of-many-places
+    missing: "the other places of an event, which held_at would have to name whole"
+notes: |
+  A week in every month when the city's own museums open free, each on one day. The state's museums, such as the Tretyakov Gallery, the Pushkin Museum of Fine Arts and the Kremlin, take no part.
+  Tickets come out five days before the week and go fast (travel2moscow.com). A foreigner without a Russian telephone number has to see whether a Mos ID account can be had: no page read tells.
+  More than a million people came in 2025. The dates of 2027 were not out in December 2026.
+  No Wikidata item and no Wikipedia article was found.

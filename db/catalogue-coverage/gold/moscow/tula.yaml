@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tula
+ids: {wikidata: Q2770}
+statements:
+  name: Tula
+  alias: [Тула]
+  shape: area
+  location: {lat: 54.2, lon: 37.61667}
+  placed_in: Russia > Tula Oblast > Tula
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tula,_Russia"
+  picture: "Tula asv2019-09 img04 Kremlin aerial view.jpg"
+  outline: {osm: relation/2538203}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tula,_Russia"
+  - "https://ru.wikipedia.org/wiki/Тула"
+  - "https://travel2moscow.com/walking/tula-za-odin-den-iz-moskvy/"
+  - "https://travelbelka.ru/ekskursii/mesta/tulskiy-kreml/"
+  - "https://tonkosti.ru/Как_добраться_до_Тулы"
+  - "https://www.wikidata.org/wiki/Q2770"
+unmodelled:
+  - fact: "Tula is first named under the year 1146, in the Nikon Chronicle of the 16th century; the first mention held for certain is of 1381"
+    class: first-date
+    missing: "the year a town is first named, which is no founding"
+notes: |
+  The city of arms, samovars and gingerbread, each of which has its museum there, round a brick kremlin of the 16th century.
+  The kremlin was built from 1514 to 1521 by both articles; another passage of the Russian one has 1520. Its walls are whole, its grounds free, with two cathedrals inside: the Assumption of the 1760s, whose belfry of 2012 to 2014 stands for one lost in the 1930s, and the Epiphany of 1855 to 1862, in memory of the men of Tula who fell in 1812, where the arms museum has a second show; a ticket for the exhibitions in two towers opens a short stretch of the wall walk, but not on Monday and Tuesday.
+  The arms museum has its main show since 2012 in a building shaped like a helmet, across the river Upa, 600 roubles; the collection goes back to 1724. The samovar museum is by the kremlin gate. In Metallistov Street a museum quarter opened in 2020, with branches of the State Historical Museum, Yasnaya Polyana, the Kulikovo Field and the Polenovo estate. The Kazan Embankment runs along the Upa below the walls.
+  Peter the Great had the first state arms works of Russia set up in Tula in 1712. "To go to Tula with one's own samovar" is the Russian coals to Newcastle.
+  The kremlin held against the Crimean khan Devlet Giray in 1552. Tsar Vasily Shuisky besieged Ivan Bolotnikov in Tula for four months in 1607 and dammed the Upa to flood the town. In 1941 the city held out against Guderian's tanks for 45 days, nearly surrounded.
+  The best days are from Wednesday to Sunday. The kremlin's halls are shut on the last Tuesday of a month, the arms museum on its last Monday, the samovars on its last Wednesday.
+  173 km south of Moscow by the Russian article, 193 by the English. The Lastochka from Kursky station takes about 2 hours 20 minutes; it is a long-distance train and asks for a passport. A suburban train takes an hour more.
+  Tolstoy's estate Yasnaya Polyana, some 12 to 15 km to the south, is another place, and travel2moscow.com holds that both do not fit into one day.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: krasny-oktyabr-chocolate
+statements:
+  name: Krasny Oktyabr chocolate
+  alias: [Red October chocolate, Alyonka, Шоколад «Красный Октябрь»]
+  shape: none
+  placed_in:
+    - {value: Russia > Moscow, source: "https://ru.wikipedia.org/wiki/Красный_Октябрь_(кондитерская_фабрика)", note: "made in Moscow since the workshop of 1851 on the Arbat; since 2007 in Malaya Krasnoselskaya Street"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Krasny_Oktyabr_(confectionery_brand)"
+  picture: "Alenka chocolate 2.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Krasny_Oktyabr_(confectionery_brand)"
+  - "https://ru.wikipedia.org/wiki/Красный_Октябрь_(кондитерская_фабрика)"
+  - "https://ru.wikipedia.org/wiki/Алёнка_(шоколад)"
+  - "https://travel2moscow.com/museums/muzey-shokolada-v-moskve/"
+  - "https://travel2moscow.com/attractions/stolichnye-suveniry-chto-privezti-iz-moskvy/"
+unmodelled:
+  - fact: "Krasny Oktyabr chocolate is sold in shops all over Moscow, among them the makers' own chain, Alyonka"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Alyonka, the best known bar, has been made since 1965"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Bars and sweets of the factory that Theodor Ferdinand von Einem began and his partner Julius Heuss built up; the Russian article counts the firm from 1849. It belongs to the holding United Confectioners. It was nationalised after the revolution of 1917 and took its name, Red October, in 1922.
+  Alyonka is milk chocolate with a blue-eyed girl in a headscarf on the wrapper, drawn by the factory's artist Mikhail Maslov after a photograph that Alexander Gerinas took of his daughter Elena in 1960, by the Russian article; the English one has the company deny that the girl was real. The bar of 100 g is cut into 15 pieces, each with the factory's name.
+  A guide to Moscow's souvenirs recommends the tins with views of the city.
+  The red-brick factory opposite the Cathedral of Christ the Saviour makes no chocolate now. The shop floor in Malaya Krasnoselskaya Street is shown on tours of the Museum of the History of Chocolate and Cocoa, booked ahead, 1,300 roubles (December 2026).
+  Q249717 is the item of the company and Q4063776 that of the one bar, Alyonka, so neither is given here.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mors
+ids: {wikidata: Q1761727}
+statements:
+  name: Mors
+  alias: [Морс, Berry drink]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Mors_(drink)", note: "a drink of lingonberries and cranberries, known from the 16th century"}
+    - {value: Ukraine, source: "https://en.wikipedia.org/wiki/Mors_(drink)", note: "popular there too"}
+  held_at:
+    - {value: ostankino-tower, source: "https://www.tvtower.ru/news/1989/", note: "of cranberries, in each of the restaurant's New Year sets"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mors_(drink)"
+  picture: "Mors (ru. Морс - прохладительный негазированный напиток).JPG"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mors_(drink)"
+  - "https://ru.wikipedia.org/wiki/Морс"
+  - "https://www.tvtower.ru/news/1989/"
+unmodelled:
+  - fact: "Mors is drunk all over Russia, and a traveller in Moscow expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Mors is poured in canteens, cafés and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Mors is named in the Domostroy, a household book of the 16th century"
+    class: first-date
+    missing: "a drink's first recorded date; a drink has no field for when it was first made or named"
+notes: |
+  A still drink of berries, most often cranberries or lingonberries, their juice mixed with sweetened water.
+  The Domostroy speaks of raspberry mors, and lingonberry water is drunk in Pushkin's "Eugene Onegin".
+  The English article finds it popular also in other Slavic and in Baltic countries, without naming them, so only Russia and Ukraine are placed.

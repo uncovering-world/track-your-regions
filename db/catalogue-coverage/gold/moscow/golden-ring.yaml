@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: golden-ring
+ids: {wikidata: Q61973}
+statements:
+  name: Golden Ring of Russia
+  alias: [Golden Ring, Золотое кольцо, Золотое кольцо России]
+  shape: line
+  placed_in:
+    - {value: Russia > Moscow Oblast, source: "https://ru.wikipedia.org/wiki/Золотое_кольцо_России", note: "Sergiev Posad"}
+    - {value: Russia > Yaroslavl Oblast, source: "https://ru.wikipedia.org/wiki/Золотое_кольцо_России", note: "Pereslavl-Zalessky, Rostov and Yaroslavl"}
+    - {value: Russia > Kostroma Oblast, source: "https://ru.wikipedia.org/wiki/Золотое_кольцо_России", note: "Kostroma"}
+    - {value: Russia > Ivanovo Oblast, source: "https://ru.wikipedia.org/wiki/Золотое_кольцо_России", note: "Ivanovo"}
+    - {value: Russia > Vladimir Oblast, source: "https://ru.wikipedia.org/wiki/Золотое_кольцо_России", note: "Suzdal and Vladimir"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Golden_Ring", note: "ordinary towns, reached by train and by bus; each sight has its own hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Golden_Ring_of_Russia"
+  picture: "Catedral de la Natividad de Súzdal 01.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Золотое_кольцо_России"
+  - "https://en.wikipedia.org/wiki/Golden_Ring_of_Russia"
+  - "https://en.wikivoyage.org/wiki/Golden_Ring"
+  - "https://www.wikidata.org/wiki/Q61973"
+unmodelled:
+  - fact: "The journalist Yuri Bychkov thought out the Golden Ring in 1965, drove it in the autumn of 1967 and gave it its name in a series of essays that November and December"
+    class: first-date
+    missing: "the year a route was first named; no field of a route holds it"
+notes: |
+  A circuit of old towns north-east of Moscow, with their kremlins, monasteries and onion domes.
+  Its towns are eight by both articles: Sergiev Posad, Pereslavl-Zalessky, Rostov, Yaroslavl, Kostroma, Ivanovo, Suzdal and Vladimir. Their mayors signed a union
+  in 2017. Whether others belong, as Alexandrov, Bogolyubovo, Murom, Uglich or Plyos, is disputed, and a proposal for the route's 60th year would add 49 places.
+  Further towns have been taken since into the national project of the same name: Uglich in 2018, Rybinsk on 5 June 2025 and Tver on 19 July 2026 (the Russian article).
+  Of the eight, the sights that have files of their own are the Trinity Lavra in Sergiev Posad, the kremlin of Rostov and the white monuments of Vladimir and Suzdal; they state their membership themselves.
+  They have no number in it: Bychkov drove from Moscow to Vladimir, Suzdal and Kostroma and back by Yaroslavl, Rostov and Pereslavl, and others go round the other way or see one town at a time.
+  From Moscow, Sergiev Posad, Rostov and Vladimir with Suzdal are each a day's trip by train; the whole circle is not.
+  A cast-iron column in Yaroslavl, set up in 2013, marks its zero kilometre.
+  The line is not drawn.

@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: olivier-salad
+ids: {wikidata: Q281278}
+statements:
+  name: Olivier salad
+  alias: [Russian salad, Stolichny salad, Салат оливье]
+  shape: none
+  placed_in:
+    - {value: Russia > Moscow, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "made in the 1860s at the Hermitage restaurant"}
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "the dish of the New Year table"}
+    - {value: Poland, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as sałatka jarzynowa, without meat, at Christmas and Easter"}
+    - {value: Czech Republic, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as bramborový salát, beside the carp of Christmas"}
+    - {value: Slovakia, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as zemiakový šalát"}
+    - {value: Hungary, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as franciasaláta, without meat"}
+    - {value: Romania, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as salată de boeuf, with beef or chicken and pickles"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as ruska salata, with salami or ham"}
+    - {value: Serbia, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as ruska salata, on the table of New Year and Christmas"}
+    - {value: North Macedonia, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as ruska salata"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as sallatë ruse"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as ruska salata, or francuska salata without meat"}
+    - {value: Croatia, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as francuska salata, without meat, some kinds with apple"}
+    - {value: Slovenia, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as francoska solata, without meat"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as rossiki salata, on almost every restaurant's menu"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as rus salatası, with pickled cucumber"}
+    - {value: Italy, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as insalata russa, mostly of vegetables only"}
+    - {value: Spain, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as ensaladilla rusa, a tapa"}
+    - {value: Portugal, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as salada russa"}
+    - {value: Norway, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as russisk salat, of carrot and peas"}
+    - {value: Finland, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as italiansalaatti, with ham, and pasta for the potatoes"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as salad-e olivieh, with chicken and egg, also a filling for sandwiches"}
+    - {value: Vietnam, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "with apple or pineapple"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "with apple or pineapple"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "with apple or pineapple"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "with apple or pineapple"}
+    - {value: Mongolia, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as Niislel, capital salad"}
+    - {value: China, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "in Shanghai, with a sausage made there"}
+    - {value: Argentina, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as ensalada rusa, also rolled in cold beef"}
+    - {value: Paraguay, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "a side dish of Christmas"}
+    - {value: Peru, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "a side dish of Christmas"}
+    - {value: Chile, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "a side dish of Christmas"}
+    - {value: Colombia, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "a side dish of Christmas"}
+    - {value: Venezuela, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "a side dish of Christmas"}
+    - {value: Dominican Republic, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "with beetroot, sometimes with maize"}
+    - {value: Brazil, source: "https://en.wikipedia.org/wiki/Olivier_salad", note: "as maionese"}
+  held_at:
+    - {value: stolovaya-no-57, source: "https://gum.ru/cafe/stolovaya-57/", note: "made in the canteen"}
+    - {value: cafe-pushkin, source: "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf", note: "in small tartlets with salmon roe, 1,590 roubles (menu of September 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Olivier_salad"
+  picture: "Салат Оливье 03.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Olivier_salad"
+  - "https://ru.wikipedia.org/wiki/Оливье_(салат)"
+  - "https://gum.ru/cafe/stolovaya-57/"
+  - "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf"
+unmodelled:
+  - fact: "Olivier salad is on the menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The salad is ascribed to Lucien Olivier, cook of the Hermitage restaurant"
+    class: attributed-maker
+    missing: "a maker held as probable: maker states him as known"
+  - fact: "A recipe of Olivier salad was first printed on 31 March 1894, in the magazine \"Nasha pishcha\""
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Diced boiled potato, carrot, pickled cucumber, peas and egg with chicken, sausage or ham, in mayonnaise.
+  The English article has Lucien Olivier make it in the 1860s at the Hermitage, one of Moscow's most celebrated restaurants, and a recipe of 1894 has hazel grouse, crayfish tails, capers and olives.
+  The Russian article gives a study of Kommersant of 2017 that finds no proof of the story: Lucien Olivier, by it, was presumably Nikolai Olivier, born in Moscow, who managed the hotel of the same name and was no cook of the restaurant.
+  The Hermitage closed in 1905, by the English article. The cheaper Soviet recipe put chicken or sausage for the grouse. Stolichny is the name of a kind of it with chicken.
+  The Dutch huzarensalade is a like salad with a history of its own, known already in the 1840s, and for France the English article gives only a name, macédoine de légumes, so the two are not placed.

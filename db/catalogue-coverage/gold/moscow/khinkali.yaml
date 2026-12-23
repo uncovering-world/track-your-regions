@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khinkali
+ids: {wikidata: Q971820}
+statements:
+  name: Khinkali
+  alias: [Georgian dumplings, Хинкали, ხინკალი]
+  shape: none
+  placed_in:
+    - {value: Georgia, source: "https://en.wikipedia.org/wiki/Khinkali", note: "from the mountains of Pshavi, Mtiuleti, Khevsureti and Mokheve"}
+  held_at:
+    - {value: tverskaya-street, source: "https://msk1.ru/text/food/2025/05/23/75484466/", note: "at a restaurant of the Dzhondzholi chain, sets of three for 370-410 roubles (page of May 2025)"}
+    - {value: zamoskvorechye, source: "https://msk1.ru/text/food/2025/05/23/75484466/", note: "the same chain, in Pyatnitskaya Street"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khinkali"
+  picture: "Khinkali, Restaurant Aragvi.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khinkali"
+  - "https://ru.wikipedia.org/wiki/Хинкали"
+  - "https://msk1.ru/text/food/2025/05/23/75484466/"
+unmodelled:
+  - fact: "Khinkali is a dish of Georgia that a traveller in Moscow expects to eat in its Georgian restaurants"
+    class: belongs-elsewhere
+    missing: "a dish of another country at home in a city: its country is placed, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Khinkali is served by Georgian restaurants all over Moscow, most of them without a file"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A large pleated dumpling with spiced meat and its broth inside. It is eaten with bare hands, and the broth is sucked out with the first bite; the tough knot on top is left
+  on the plate and serves to count how many were eaten.
+  Mushrooms, cheese and potato are fillings too. The English article tells a legend that the Mongols brought it in the 13th century.
+  The khinkal of Dagestan and Azerbaijan is another dish, pieces of boiled dough. The picture was taken in a restaurant in Toronto.

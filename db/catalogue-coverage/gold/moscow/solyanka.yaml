@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: solyanka
+ids: {wikidata: Q550490}
+statements:
+  name: Solyanka
+  alias: [Soljanka, Солянка]
+  shape: none
+  placed_in:
+    - {value: Russia > Moscow, source: "https://ru.wikipedia.org/wiki/Солянка_(суп)", note: "Moscow solyanka must hold sturgeon, salmon, pike-perch and pickled white mushrooms"}
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Solyanka", note: "its home, with meat, fish or mushrooms"}
+    - {value: Ukraine, source: "https://en.wikipedia.org/wiki/Solyanka", note: "common there"}
+    - {value: Belarus, source: "https://en.wikipedia.org/wiki/Solyanka", note: "common there; the Brest kind has sorrel by the Russian article"}
+    - {value: Germany, source: "https://en.wikipedia.org/wiki/Solyanka", note: "as Soljanka, a dish of East Germany, still sold in tins"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Solyanka"
+  picture: "Soljanka food 05.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Solyanka"
+  - "https://ru.wikipedia.org/wiki/Солянка_(суп)"
+unmodelled:
+  - fact: "Solyanka is eaten all over Russia, and a traveller in Moscow expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Solyanka is on the menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Solyanka is first written of in the 17th century"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  A thick, sour and salty soup of meat, fish or mushrooms, with pickled cucumbers, cabbage, sour cream and dill; the meat kind, of several meats, is the most popular. It is also called the hangover soup.
+  The first solyanka was a dish of stewed cabbage and meat, of the 17th century by the English article and of the 15th or 17th by the Russian one. The soup
+  came later: the cook Gerasim Stepanov wrote of it in 1834.
+  "Solyanka on a pan" is still another dish of stewed cabbage. The English article finds the soup common in the Baltic states and the whole former Eastern Bloc,
+  without naming the countries, so those are not placed.

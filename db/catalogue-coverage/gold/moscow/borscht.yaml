@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: borscht
+ids: {wikidata: Q4551}
+statements:
+  name: Borscht
+  alias: [Borsch, Borshch, Борщ]
+  shape: none
+  placed_in:
+    - {value: Ukraine, source: "https://en.wikipedia.org/wiki/Borscht", note: "its national dish"}
+    - {value: Russia > Moscow, source: "https://ru.wikipedia.org/wiki/Борщ", note: "Moscow borscht, on beef stock, with sausages and smoked meat and without potatoes"}
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Borscht", note: "Siberian with meatballs, Pskov with dried smelt, the Navy's with vegetables cut in squares, Kuban of a paler beetroot"}
+    - {value: Poland, source: "https://en.wikipedia.org/wiki/Borscht", note: "as barszcz, also a clear red broth, drunk on Christmas Eve"}
+    - {value: Lithuania, source: "https://en.wikipedia.org/wiki/Borscht", note: "cold, in summer"}
+    - {value: Belarus, source: "https://ru.wikipedia.org/wiki/Борщ", note: "without cabbage"}
+    - {value: Romania, source: "https://en.wikipedia.org/wiki/Borscht", note: "as borș, soured with fermented bran"}
+    - {value: Moldova, source: "https://en.wikipedia.org/wiki/Borscht", note: "as borș, soured with fermented bran"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Borscht", note: "with green peppers, chilli and coriander"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Borscht", note: "with green peppers, chilli and coriander"}
+    - {value: Georgia, source: "https://en.wikipedia.org/wiki/Borscht", note: "with green peppers, chilli and coriander"}
+    - {value: China, source: "https://en.wikipedia.org/wiki/Borscht", note: "as luosong tang, of red cabbage and tomato without beetroot, from Harbin"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Borscht", note: "cold and of beetroot, with sour cream, in the Jewish resorts of the Catskills; the Mennonites' without beetroot"}
+    - {value: Canada, source: "https://en.wikipedia.org/wiki/Borscht", note: "the Mennonites', of cabbage or sorrel, without beetroot, since the 1870s"}
+  held_at:
+    - {value: stolovaya-no-57, source: "https://gum.ru/cafe/stolovaya-57/", note: "made in the canteen"}
+    - {value: cafe-pushkin, source: "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf", note: "of smoked goose and several cabbages, 1,390 roubles (menu of September 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Borscht"
+  picture: "Borscht served.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Borscht"
+  - "https://ru.wikipedia.org/wiki/Борщ"
+  - "https://gum.ru/cafe/stolovaya-57/"
+  - "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf"
+unmodelled:
+  - fact: "Borscht is on the menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "A German merchant, Martin Gruneweg, wrote of borscht in Kyiv in 1584, one of the earliest possible mentions of it"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "UNESCO put the culture of Ukrainian borscht cooking on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding in 2022"
+    class: designation
+    missing: "UNESCO's listing of a living custom, its list and its year"
+notes: |
+  A sour soup, in its best known kind red with beetroot, with cabbage, potato, carrot, onion and tomato, and sour cream stirred in.
+  UNESCO's words are that borscht is also cooked in other communities of the region and that the listing "does not imply exclusivity, nor ownership". The Soviet food writer
+  William Pokhlyobkin called borscht of beetroot a dish of Ukrainian cookery.
+  Its first form was a soup of hogweed. A German merchant, Martin Gruneweg, wrote of borscht in Kyiv in 1584, one of the earliest possible mentions, and the Russian Domostroy knows the hogweed soup in the same century.
+  In North America it is linked with Jews and Mennonites, who brought it. Tokyo borscht is the dish of one chain of soup restaurants in Japan, which is not placed for it.

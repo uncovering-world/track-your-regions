@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: serpukhov
+ids: {wikidata: Q194067}
+statements:
+  name: Serpukhov
+  alias: [Серпухов]
+  shape: area
+  location: {lat: 54.91667, lon: 37.4}
+  placed_in: Russia > Moscow Oblast > Serpukhov
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Serpukhov"
+  picture: 'Вид на Серпухов из отеля "Корстон".jpg'
+  outline: {osm: way/557235151}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Serpukhov"
+  - "https://ru.wikipedia.org/wiki/Серпухов"
+  - "https://travel2moscow.com/walking/dostoprimechatelnosti-serpuhova-za-odin-den/"
+  - "https://travelbelka.ru/ekskursii/mesta/serpuhov/"
+  - "https://www.wikidata.org/wiki/Q194067"
+unmodelled:
+  - fact: "Serpukhov counts its age from 1339, the year held for the will of Ivan Kalita that first names it; scholars also date the will to 1327, 1328 or 1336"
+    class: first-date
+    missing: "the year a town is first named, which is no founding"
+notes: |
+  An old town on the river Nara near where it runs into the Oka, once a fortress on the southern frontier of Moscow, later a town of cotton mills.
+  Of the white-stone kremlin of 1556 two pieces of wall are left on Cathedral Hill, by the Trinity Cathedral of 1696. It had taken the place of the wooden kremlin of Prince Vladimir the Bold, of 1374. The walls were pulled down in 1934 to give stone for the Moscow metro, which in the end refused it. A common grave of the war with an eternal flame is on the hill.
+  Two monasteries stand above the Nara: the Vladychny convent, founded in 1360, and the Vysotsky monastery of 1374, which St Sergius of Radonezh consecrated. Pilgrims come for the icon of the Inexhaustible Chalice, which is told to help
+  against drink: it was found in the Vladychny and lost after the revolution, and the copy with a daily service is in the Vysotsky.
+  The art museum in the mansion of the Maraev mill owners, by the architect Roman Klein, has paintings by Aivazovsky, Shishkin and Levitan, 600 roubles. The Old Believers' Church of the Intercession by it, of 1908 to 1912 by Mechislav Piotrovich, is seen only on a tour, 400 roubles. The museum is shut on Monday and Tuesday; from October to April it opens at 10:30, until 17:00 on Wednesday
+  and Thursday, 19:00 on Friday and Saturday, and 18:00 on Sunday.
+  In October 1941 the German army stood a few kilometres west of the town and did not take it.
+  The bison reserve of Prioksko-Terrasny, about 12 km away, is another place.
+  99 km south of the centre of Moscow. The Lastochka from Kursky station takes about 1 hour 20 minutes and a suburban train about 1 hour 50; the station is 4 km from the old centre.

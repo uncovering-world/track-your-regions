@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-international-film-festival
+ids: {wikidata: Q749235}
+statements:
+  name: Moscow International Film Festival
+  alias: [MIFF, Московский международный кинофестиваль, ММКФ]
+  shape: none
+  placed_in: Russia > Moscow
+  held_at: {value: new-arbat-avenue, source: "https://msk1.ru/text/culture/2026/04/16/76370043/", note: "the cinema Oktyabr, the main one of the festival"}
+  season: {value: "held:04/04", source: "https://ru.wikipedia.org/wiki/Московский_международный_кинофестиваль", note: "since 2018; in June before, in October in 2020, in August and September in 2022"}
+  occurrence: {from: "2026-04-16", until: "2026-04-23", source: "https://expert.ru/kultura/marshrut-svyatogo-georgiya-postroen-v-indiyu", note: "the 48th; the day it began is of msk1.ru"}
+  access: {value: open, source: "https://fest.moscowfilmfestival.ru/", note: "with a ticket, sold through the festival's site"}
+  website: "https://fest.moscowfilmfestival.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_International_Film_Festival"
+  picture: "41st MIFF opening 05.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_International_Film_Festival"
+  - "https://ru.wikipedia.org/wiki/Московский_международный_кинофестиваль"
+  - "https://fest.moscowfilmfestival.ru/"
+  - "https://msk1.ru/text/culture/2026/04/16/76370043/"
+  - "https://msk1.ru/text/culture/2026/04/23/76382702/"
+  - "https://expert.ru/kultura/marshrut-svyatogo-georgiya-postroen-v-indiyu"
+unmodelled:
+  - fact: "The Moscow film festival was first held in 1935, and again from 1959"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Films of the Moscow International Film Festival are shown in other cinemas of the city beside the Oktyabr, and it opens and closes in the Moscow Musical Theatre on Pushkin Square"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+notes: |
+  A week of films from all over the world, with a competition for the Golden Saint George. In 2026 about 200 films from 43 countries were shown, and the prize went to
+  "Passion" by Fazil Razak of India.
+  The first, in 1935, had Sergei Eisenstein at the head of its jury by the festival's own site, and Boris Shumyatsky by the Russian article, which calls the festival the second oldest in the world after Venice's. It was held every
+  second year from 1959, not at all in 1998, and has been yearly since 1999, with Nikita Mikhalkov as its president. The federation of film producers, FIAPF, suspended its accreditation in 2022, after the
+  invasion of Ukraine.
+  Next edition: 22 to 29 April 2027.
