@@ -389,8 +389,9 @@ async function readTheDump(
     })
     : null;
   const result = built ?? (file.compression === 'none' ? await holdVerifiedCopy(file, options) : await readDump(file, countLines(), options));
-  const said = [verifiedMessage(file, result.lines, result.checksumActual), ...(built ? ['built and swapped in', ...(built.summary ? [built.summary] : [])] : [])];
-  return { result, said };
+  const did = built?.summary ? [built.summary] : [];
+  if (built?.ownUnread) return { result, said: did };
+  return { result, said: [verifiedMessage(file, result.lines, result.checksumActual), ...(built ? ['built and swapped in'] : []), ...did] };
 }
 
 /**

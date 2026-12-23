@@ -11,6 +11,8 @@
  */
 
 import type { DumpFile, DumpKey } from './catalog.js';
+import { buildArticles } from './houseArticles/articleBuild.js';
+import { latestArticles } from './houseArticles/articleTables.js';
 import { buildLayer, hasCurrentPlanet, readOutlinesAgain, updateLayer } from './osm/layerBuild.js';
 import { keptLayer } from './osm/layerRules.js';
 import { DEFAULT_EVERY_DAYS } from './osm/layerSchedule.js';
@@ -31,16 +33,28 @@ import { latestPages } from './wikivoyage/pageTables.js';
 import { buildUsage } from './wikivoyage/usageBuild.js';
 import { latestUsage } from './wikivoyage/usageTables.js';
 
+/** What a keeping build read of its own file, and what it did in words. */
+export interface KeptResult {
+  bytes: number;
+  lines: number;
+  checksumActual: string | null;
+  summary?: string;
+  /** Set where the build read nothing of the file its row names, which it then neither verified nor swapped in. */
+  ownUnread?: true;
+}
+
 export interface Kept {
   /** The dump date of the build now in place, and when it was swapped in. */
   dumpDate: string;
   swappedAt: Date;
+  /** For a copy not read again from every newer dump: the last dump date it still serves for (the articles about houses). */
+  servesUntil?: string;
   /** What it needs to match the code's rules (#1583): nothing, a re-derive, or a build from the dump. */
   needs: CopyNeeds;
   /**
-   * For a copy that follows another (`followsInputs`): whether the runs can
-   * read it as it stands, every part held though folded with an input since
-   * moved. Readership's twelve months held is readable; a month missing is not.
+   * For a copy kept part by part (`keepsAsItGoes`): whether every part is held,
+   * though one may be folded with an input since moved. Readership's twelve
+   * months held is readable; a month missing is not.
    */
   readable?: boolean;
   /**
@@ -65,7 +79,7 @@ export interface Keeper {
     /** The month the year built ends on, `YYYY-MM`, for a year kept beside the current one (readership, #2230). */
     windowEnd?: string;
   }):
-    Promise<{ bytes: number; lines: number; checksumActual: string | null; summary?: string }>;
+    Promise<KeptResult>;
   /** The earlier years kept beside the current one, each by the month it ends on, `YYYY-MM`, oldest first (readership, #2230). */
   archives?(): Promise<string[]>;
   /**
@@ -98,7 +112,7 @@ export interface Keeper {
   update?(options: ReadOptions & {
     buildId: number; onPhase: (message: string) => void; onMeasure?: (read: number, total: number) => void; asKept?: boolean;
   }):
-    Promise<{ bytes: number; lines: number; checksumActual: string | null; summary?: string }>;
+    Promise<KeptResult>;
   canUpdate?(): Promise<boolean>;
   /**
    * How often the dump worker brings the copy forward by itself, which an admin
@@ -107,7 +121,8 @@ export interface Keeper {
    * interval (`copySchedule.ts`), or, for the layer, once the daily diffs pass it.
    */
   schedule: {
-    defaultEveryDays: number;
+    /** Null for a copy that is built only when an admin starts it: it takes no interval (`setDumpSchedule`). */
+    defaultEveryDays: number | null;
     read(): Promise<CopySchedule>;
     set(everyDays: number | null, adminId: number): Promise<CopySchedule>;
   };
@@ -147,9 +162,11 @@ export interface Keeper {
  * A copy's schedule, read from `dump_schedules` with its default (ADR-0195).
  * Wikidata's entities dump is published weekly and its build takes the worker
  * most of a day, so its copy follows it monthly; every other copy's dump is
- * published monthly, and a week's interval brings it in soon after.
+ * published monthly, and a week's interval brings it in soon after. The articles
+ * about houses are cut from some 170 GB, and what one says of who lived there
+ * seldom changes, so an admin starts their build (ADR-0300).
  */
-const scheduled = (dump: DumpKey, defaultEveryDays: number): Keeper['schedule'] => ({
+const scheduled = (dump: DumpKey, defaultEveryDays: number | null): Keeper['schedule'] => ({
   defaultEveryDays,
   read: () => scheduleOf(dump, defaultEveryDays),
   set: (everyDays, adminId) => setScheduleOf(dump, everyDays, adminId),
@@ -162,6 +179,8 @@ export type Rederives = typeof REDERIVES[number];
 /** The interval a copy follows its dump at where no admin chose one. */
 const WEEKLY = 7;
 const MONTHLY = 30;
+/** Built only when an admin starts it. */
+const BY_HAND = null;
 
 const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
   'wikidata-entities': {
@@ -193,6 +212,11 @@ const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
     title: 'English Wikivoyage\'s articles', feeds: 'The Wikivoyage world-view extraction reads each region\'s page from this copy.', build: buildPages, latest: latestPages, samples: false, fromCopy: false, readByRuns: false,
     schedule: scheduled('wikivoyage-pages', WEEKLY),
   },
+  'wikipedia-articles': {
+    title: 'Articles about houses', feeds: 'Famous people\'s houses finds in them whose home a house was.', build: buildArticles, latest: latestArticles,
+    samples: false, fromCopy: false, keepsAsItGoes: true,
+    schedule: scheduled('wikipedia-articles', BY_HAND),
+  },
   // A build from the newest brings the kept current planet forward; a build
   // from a weekly copy on disk starts the current planet again from it, and
   // one from the local copy with no weekly copy cuts the current planet as it stands.
@@ -211,11 +235,11 @@ export const keeperOf = (key: DumpKey): Keeper | null => KEEPERS[key] ?? null;
  * What the copy built from a dump needs, for the admin (#1583): a build from
  * the dump where none is in place, where the code now keeps or writes it
  * differently, or where the host has a newer dump than the one it was built
- * from (`newest`, as last learnt); a re-derive where only the derived tables
+ * from, or still serves for (`newest`, as last learnt); a re-derive where only the derived tables
  * are made differently.
  */
 export function whatTheKeptNeeds(built: Kept | null, newest: string | null): 'nothing' | 'recompute' | 'newer-dump' | 'rebuild' {
   if (!built || built.needs === 'rebuild') return 'rebuild';
-  if (newest !== null && newest > built.dumpDate) return 'newer-dump';
+  if (newest !== null && newest > (built.servesUntil ?? built.dumpDate)) return 'newer-dump';
   return built.needs;
 }

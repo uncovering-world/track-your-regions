@@ -32,7 +32,7 @@ export function lastBuildTook(dump: DumpsDumpsItem): string | null {
 }
 
 /** What kind of copy a notice is about: one brought forward past its dump, or one that follows another copy. */
-type CopyKind = Pick<NonNullable<DumpsDumpsItem['keeps']>, 'currentTo' | 'followsInputs' | 'inputsMoved' | 'schedule'>;
+type CopyKind = Pick<NonNullable<DumpsDumpsItem['keeps']>, 'currentTo' | 'followsInputs' | 'inputsMoved' | 'partMissing' | 'schedule'>;
 
 /** What each state asks of the admin: the sentence, the button, and what pressing it costs. */
 export function noticeOf(
@@ -65,10 +65,11 @@ function rebuildNotice(built: boolean, kind: CopyKind, meanwhile: string) {
     // Readership after the edition redirects moved: counted again, read as it stood meanwhile.
     return { says: 'The redirects were updated, so the copy is counted again with them.', action: 'Update', costs: `${starts} The runs read the copy as it stood meanwhile.` };
   }
-  if (kind.followsInputs) {
-    // A part missing, such as a month a stopped build never kept: the runs read none of it until it is built.
+  if (kind.partMissing && kind.followsInputs) {
+    // A month a stopped build never kept: the runs read none of the year until it is built.
     return { says: 'Part of the copy is missing, so the runs cannot read it.', action: 'Update', costs: `${starts} The next build reads what is missing, and counts again any month the redirects moved under.` };
   }
+  if (kind.partMissing) return { says: 'Part of the copy is missing: a build stopped before the end.', action: 'Update', costs: `The next build reads only what is missing. ${meanwhile}` };
   return { says: 'The app was updated, and the copy needs a full update.', action: 'Update', costs: meanwhile };
 }
 
@@ -82,6 +83,14 @@ const CHECKED: Record<NonNullable<DumpsDumpsItem['keeps']>['newestChecked'], { s
   'not-yet': { says: 'Checking whether a newer dump is out…', sure: false },
   unreachable: { says: 'The dumps site did not answer, so a newer dump may be out. It is asked again within a day.', sure: false },
 };
+
+/** What an up-to-date copy says: that no newer dump is out, or that it is not read again from one so soon. */
+function currentWords({ keeps, datedBy }: DumpsDumpsItem): { says: string; sure: boolean } {
+  if (keeps?.built && keeps.newestDumpDate && keeps.newestDumpDate > keeps.built.dumpDate) {
+    return { says: `Up to date: a dump of ${dumpDate(keeps.newestDumpDate, datedBy)} is out, and this copy is still recent enough.`, sure: true };
+  }
+  return CHECKED[keeps?.newestChecked ?? 'not-yet'];
+}
 
 /** The card's lower half: the build running, or what needs doing, or that nothing does. */
 function CardState({ dump, notice, built, press, pressing, stop, stopping }: {
@@ -108,7 +117,7 @@ function CardState({ dump, notice, built, press, pressing, stop, stopping }: {
       </Alert>
     );
   }
-  const checked = CHECKED[dump.keeps?.newestChecked ?? 'not-yet'];
+  const checked = currentWords(dump);
   const asked = checkedWords(dump);
   return (
     <Box sx={{ mt: 1.5 }}>

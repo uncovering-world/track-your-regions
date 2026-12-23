@@ -41,13 +41,6 @@ function Columns() {
   return <colgroup>{COLUMN_WIDTHS.map((width, i) => <col key={i} style={{ width }} />)}</colgroup>;
 }
 
-/**
- * Whether a build read the dump's own file, which its host's checksum or size
- * verifies: not a keeping build that brought a kept copy forward from its own
- * source (the OpenStreetMap layer's current planet).
- */
-const readsTheDump = (build: DumpBuild) => (build.kind === 'verify' || build.kind === 'keep') && !build.broughtForward;
-
 /** What a build that ended well is called, by what it did; one that read the dump is verified, and a re-derive says what it made (`REDERIVE_WORDS`). */
 const DONE: Partial<Record<DumpBuild['kind'], string>> = { sample: 'Cut', trial: 'Tried' };
 
@@ -56,7 +49,7 @@ type Rederives = NonNullable<DumpsDumpsItem['keeps']>['rederives'] | undefined;
 
 /** What a verified build was checked against, in the words of the check; the other kinds read no file of the host's. */
 function checkedBy(build: DumpBuild): string {
-  if (build.status !== 'success' || !readsTheDump(build)) return '—';
+  if (!build.verified) return '—';
   return build.checksumKind ? `${build.checksumKind} matched` : 'size matched';
 }
 
@@ -65,7 +58,7 @@ export function outcomeLabel(build: DumpBuild, rederives?: Rederives): string {
   if (build.status !== 'success') return OUTCOME[build.status].label;
   if (build.kind === 'rederive') return REDERIVE_WORDS[rederives ?? 'subset'].done;
   if (DONE[build.kind]) return DONE[build.kind]!;
-  return readsTheDump(build) ? OUTCOME.success.label : 'Built';
+  return build.verified ? OUTCOME.success.label : 'Built';
 }
 
 /**

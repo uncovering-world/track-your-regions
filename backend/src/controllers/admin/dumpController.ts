@@ -42,6 +42,11 @@ export function inputsMoved(keeper: Pick<Keeper, 'followsInputs'>, needs: Return
   return Boolean(keeper.followsInputs) && needs === 'rebuild' && built?.readable === true;
 }
 
+/** Whether a copy kept part by part needs its rebuild because a part was never kept, as after a build that was stopped. */
+export function partMissing(keeper: Pick<Keeper, 'keepsAsItGoes'>, needs: ReturnType<typeof whatTheKeptNeeds>, built: Pick<Kept, 'readable'> | null): boolean {
+  return Boolean(keeper.keepsAsItGoes) && needs === 'rebuild' && built?.readable === false;
+}
+
 async function keepsOf(key: Dumps['dumps'][number]['key'], newest: Newest): Promise<Dumps['dumps'][number]['keeps']> {
   const keeper = keeperOf(key);
   if (!keeper) return null;
@@ -63,6 +68,7 @@ async function keepsOf(key: Dumps['dumps'][number]['key'], newest: Newest): Prom
     currentTo: Boolean(keeper.update),
     followsInputs: Boolean(keeper.followsInputs),
     inputsMoved: inputsMoved(keeper, needs, built),
+    partMissing: partMissing(keeper, needs, built),
     archives: keeper.archives ? await keeper.archives() : [],
   };
 }
@@ -122,8 +128,8 @@ export async function listDumps(): Promise<Dumps> {
         bytes: Number(build.bytes),
         lines: Number(build.lines),
         checksumKind: build.checksum_kind,
-        // A keeping build that brought a kept copy forward read no file of the host's.
-        verified: build.status === 'success' && (kindOf(build) === 'verify' || kindOf(build) === 'keep') && !broughtForward(build),
+        // A keeping build that brought a kept copy forward read no file of the host's, and one may have had nothing of its file to read.
+        verified: build.status === 'success' && (kindOf(build) === 'verify' || kindOf(build) === 'keep') && !broughtForward(build) && Number(build.bytes) > 0,
         broughtForward: broughtForward(build),
         queuedBy: queuedBy(build),
         status: build.status as Exclude<typeof build.status, 'queued'>,
@@ -199,6 +205,7 @@ export async function setDumpSchedule(
 ): Promise<DumpSchedule> {
   const schedule = keeperOf(dump)?.schedule;
   if (!schedule) throw createError(`Nothing is built from ${dump}, so it has no schedule`, 409);
+  if (schedule.defaultEveryDays === null && everyDays !== null) throw createError(`Only an admin starts a build of ${dump}, so it takes no schedule`, 409);
   return { ...await schedule.set(everyDays, caller.id), defaultEveryDays: schedule.defaultEveryDays };
 }
 

@@ -10,7 +10,8 @@
  * on 30 November (#2716). A copy built from another copy is also rebuilt, at
  * once, when that copy moves (`followerStale`): readership when the redirects
  * are updated, and its line says so. The OpenStreetMap layer takes the daily
- * changes past it, so it updates every that many days.
+ * changes past it, so it updates every that many days. A copy only an admin
+ * updates, the articles about houses, has no interval to choose (ADR-0300).
  */
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -29,6 +30,13 @@ export function DumpScheduleLine({ dump }: { dump: DumpsDumpsItem }) {
     onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.admin.dumps }),
   });
   if (!schedule) return null;
+  if (schedule.defaultEveryDays === null) {
+    return (
+      <Typography variant="caption" color="text.secondary" component="div" sx={{ mt: 0.5 }}>
+        Never updates itself: an admin starts each update
+      </Typography>
+    );
+  }
   const value = schedule.everyDays === null ? OFF : String(schedule.everyDays);
   const byDump = !dump.keeps?.currentTo;
   const interval = (days: number) => {

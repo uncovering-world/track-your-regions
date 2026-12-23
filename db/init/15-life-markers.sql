@@ -165,6 +165,74 @@ CREATE TABLE IF NOT EXISTS workbench.life_home_links (
     CONSTRAINT life_home_links_named CHECK ((person IS NULL) = (name IS NULL))
 );
 
+-- The Wikipedia articles of the places that may have been somebody's home, cut from Wikimedia's weekly
+-- search indexes (#3426, ADR-0300). UNLOGGED for the reason every copy of a dump is: each row is made
+-- again from it, and the record of the editions goes with the rows in a crash, so the next build
+-- reads again what is gone. Writer and reader: services/dumps/houseArticles/articleTables.ts.
+CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_articles (
+    -- the place's item: Finca Vigía's
+    item     varchar(16) NOT NULL CONSTRAINT house_articles_pkey PRIMARY KEY
+        CONSTRAINT house_articles_item_check CHECK (item ~ '^Q[1-9][0-9]*$'),
+    -- the edition it is read in, the first of HOUSE_EDITIONS that has an article, and the title there
+    wiki     varchar(40) NOT NULL,
+    title    text NOT NULL,
+    revision bigint NOT NULL,
+    -- as much of the opening and of the whole text as Jev is sent, each on one line; empty where the index has none
+    opening  text NOT NULL,
+    further  text NOT NULL,
+    -- the titles the article links and one of the two texts names: 'Martha Gellhorn'
+    links    text[] NOT NULL
+);
+CREATE INDEX IF NOT EXISTS house_articles_wiki ON workbench.house_articles (wiki);
+
+-- The item of each title those articles link and name, a redirect's title giving the item of the
+-- article it leads to. A title of a page with no item, or of no page, has no row.
+-- Writer and reader: services/dumps/houseArticles/articleTables.ts.
+CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_article_links (
+    wiki  varchar(40) NOT NULL,
+    title text NOT NULL,
+    item  varchar(16) NOT NULL CONSTRAINT house_article_links_item_check CHECK (item ~ '^Q[1-9][0-9]*$'),
+    CONSTRAINT house_article_links_pkey PRIMARY KEY (wiki, title)
+);
+
+-- Each edition kept: the run its articles are of, and every place that was looked for in it, found or
+-- not, so a build knows whether a place that joined the candidates since has to be looked for.
+-- Writer and reader: services/dumps/houseArticles/articleTables.ts.
+CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_article_editions (
+    wiki       varchar(40) NOT NULL CONSTRAINT house_article_editions_pkey PRIMARY KEY,
+    dump_date  date NOT NULL,
+    build_id   integer NOT NULL REFERENCES workbench.dump_builds(id),
+    looked_for text[] NOT NULL,
+    found      integer NOT NULL,
+    kept_at    timestamptz NOT NULL DEFAULT now()
+);
+
+-- The files read so far of the one edition being read, and what they held: a build the network cut
+-- goes on after them. Emptied once the edition is kept. Writer and reader: services/dumps/houseArticles/articleTables.ts.
+CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_article_parts (
+    file_name  text NOT NULL CONSTRAINT house_article_parts_pkey PRIMARY KEY,
+    looked_for text[] NOT NULL,
+    read_at    timestamptz NOT NULL DEFAULT now()
+);
+-- The places' articles of those files. Writer and reader: services/dumps/houseArticles/articleTables.ts.
+CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_article_staging (
+    file_name text NOT NULL,
+    item      varchar(16) NOT NULL,
+    title     text NOT NULL,
+    revision  bigint NOT NULL,
+    opening   text NOT NULL,
+    further   text NOT NULL,
+    links     text[] NOT NULL
+);
+-- Every title of the edition with its article's item, a redirect's too: some 18 million of English Wikipedia.
+-- Writer and reader: services/dumps/houseArticles/articleTables.ts.
+CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_title_staging (
+    file_name text NOT NULL,
+    title     text NOT NULL,
+    item      varchar(16) NOT NULL,
+    redirect  boolean NOT NULL
+);
+
 -- What Jev read in one place's article about one person: the place was part of their life (life) or
 -- not (none). One row per person asked about, since a call asks of everybody an article names and each
 -- row holds its share of what the call cost. Found and asked again by the rule of life_marker_readings,

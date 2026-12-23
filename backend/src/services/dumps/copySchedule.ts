@@ -30,7 +30,7 @@ export const QUEUED_LEAD_MS = 30 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** The schedule in force for `dump`: the admin's where one was chosen, `defaultEveryDays` otherwise. */
-export async function scheduleOf(dump: DumpKey, defaultEveryDays: number): Promise<CopySchedule> {
+export async function scheduleOf(dump: DumpKey, defaultEveryDays: number | null): Promise<CopySchedule> {
   const result = await pool.query<{ every_days: number | null }>('SELECT every_days FROM dump_schedules WHERE dump = $1', [dump]);
   const row = result.rows[0];
   return row ? { everyDays: row.every_days, chosen: true } : { everyDays: defaultEveryDays, chosen: false };

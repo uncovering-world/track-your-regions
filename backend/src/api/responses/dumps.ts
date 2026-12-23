@@ -52,7 +52,7 @@ export type DumpBuildProgress = z.infer<typeof DumpBuildProgress>;
 export const DumpSchedule = z.strictObject({
   everyDays: z.number().int().nullable().describe('The interval in days, 1 to 30, or null where the schedule is off and updates are started by hand.'),
   chosen: z.boolean().describe('Whether an admin chose the interval; otherwise it is the default.'),
-  defaultEveryDays: z.number().int().describe('The interval in force where no admin chose one.'),
+  defaultEveryDays: z.number().int().nullable().describe('The interval in force where no admin chose one, or null for a copy only an admin updates, which takes no interval.'),
 }).describe('How often the dump worker queues an update of what is kept by itself (ADR-0134 decision 6). A self-queued update waits 30 minutes as a queued build before the worker takes it.');
 export type DumpSchedule = z.infer<typeof DumpSchedule>;
 
@@ -65,7 +65,7 @@ export const DumpBuild = z.strictObject({
   bytes: z.number().int(),
   lines: z.number().int(),
   checksumKind: z.enum(CHECK_VALUES.dump_builds.checksum_kind).nullable(),
-  verified: z.boolean().describe('The published checksum matched, or, where none is published, the size and the end of stream did; never for a re-derive, which reads no file, nor for a sample or a trial, which read no file of the host\'s, nor for a keeping build that brought a kept copy forward (`broughtForward`).'),
+  verified: z.boolean().describe('The published checksum matched, or, where none is published, the size and the end of stream did; never for a re-derive, which reads no file, nor for a sample or a trial, which read no file of the host\'s, nor for a keeping build that brought a kept copy forward (`broughtForward`), nor for one that read nothing of its file, what it keeps being recent enough or read already.'),
   broughtForward: z.boolean().describe('Whether this keeping build brought a kept copy forward from its own source rather than reading a file of the host\'s: the OpenStreetMap layer\'s current planet, by the daily diffs (#1437).'),
   queuedBy: z.enum(['schedule', 'admin']).nullable()
     .describe('Who queued the build: the dump worker on the copy\'s schedule (ADR-0195), or an admin; null for a build from before either was recorded.'),
@@ -94,7 +94,7 @@ export const Dumps = z.strictObject({
       built: z.strictObject({ dumpDate: z.string(), swappedAt: timestamp }).nullable()
         .describe('The build now in place: its dump date and when it was swapped in.'),
       needs: z.enum(['nothing', 'recompute', 'newer-dump', 'rebuild'])
-        .describe('What the copy needs (#1583): nothing; a re-derive, the code now making its derived tables differently; a build from the newer dump the host lists; or a build from the dump, none being in place or the code now keeping or writing it differently.'),
+        .describe('What the copy needs (#1583): nothing; a re-derive, the code now making its derived tables differently; a build from the newer dump the host lists; or a build from the dump, none being in place, a part of it missing, or the code now keeping or writing it differently.'),
       newestDumpDate: z.string().nullable()
         .describe('The newest complete dump the host lists, YYYY-MM-DD, as the dump worker last learnt it (asked at most once a day); null while not known.'),
       newestChecked: z.enum(['not-yet', 'answered', 'unreachable'])
@@ -110,6 +110,7 @@ export const Dumps = z.strictObject({
       currentTo: z.boolean().describe('Whether what is kept is brought forward past its dump (the OpenStreetMap layer, by the planet\'s daily diffs), so `built.dumpDate` is the day it is current to rather than the date of a dump.'),
       followsInputs: z.boolean().describe('Whether the copy is built with another copy as input and is counted again once that copy moves (readership, folded with the edition redirects; `followsInputs`, ADR-0195): its `rebuild` is then the input\'s move, not an update of the app.'),
       inputsMoved: z.boolean().describe('For a copy that follows another: its `rebuild` is that input\'s move, every part being held and read as it stands meanwhile; false where a part is missing, or the copy needs nothing.'),
+      partMissing: z.boolean().describe('For a copy kept part by part (readership by month, the articles about houses by Wikipedia edition): its `rebuild` is for a part that was never kept, as after a build that was stopped.'),
       archives: z.array(z.string()).describe('The earlier years kept beside the current one, each by the month it ends on (YYYY-MM), oldest first (readership, #2230): asked for with `windowEnd` on a keeping build, kept through the cleanup, read by no run. Empty for every other keeper.'),
     }).nullable().describe('What a keeping build of this dump makes (the local Wikidata subset, readership), or null where nothing is built from it yet.'),
     localCopy: z.strictObject({

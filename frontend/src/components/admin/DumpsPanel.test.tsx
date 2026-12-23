@@ -67,6 +67,11 @@ describe('outcomeLabel', () => {
     expect(outcomeLabel(rederive, 'subset')).toBe('Derived');
   });
 
+  it('calls a build Verified where it read its file, and Built where it had nothing of it to read', () => {
+    expect(outcomeLabel(build({ status: 'success', verified: true }))).toBe('Verified');
+    expect(outcomeLabel(build({ status: 'success', verified: false }))).toBe('Built');
+  });
+
   it('calls an outline read that did not end well by how it ended, not by what it made', () => {
     expect(outcomeLabel(build({ kind: 'rederive', status: 'cancelled' }), 'outlines')).toBe('Cancelled');
     expect(outcomeLabel(build({ kind: 'rederive', status: 'failed' }), 'outlines')).not.toBe('Read');
