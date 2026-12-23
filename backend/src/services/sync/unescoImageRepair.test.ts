@@ -8,7 +8,11 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
+const client = vi.hoisted(() => ({ query: vi.fn() }));
+vi.mock('../../db/index.js', () => ({
+  pool: client,
+  inTransaction: (work: (c: typeof client) => Promise<unknown>) => work(client),
+}));
 vi.mock('./unescoWikidata.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./unescoWikidata.js')>()),
   fetchWorldHeritageFacts: vi.fn(),
@@ -33,6 +37,15 @@ const ROWS = [
   { id: 126, external_id: '292', name: 'Cologne Cathedral', image_url: PORTAL },
 ];
 
+/** Every site is there to lock, every write lands, and a curator declined a photo only where `declined` says so. */
+function answering(declined = false): void {
+  mockedQuery.mockImplementation(async (sql: string) => (
+    sql.includes('experience_held_decisions')
+      ? { rows: declined ? [{}] : [] }
+      : { rows: [{ id: 1 }], rowCount: 1 }
+  ));
+}
+
 /** The statements sent, after the read of the sites. */
 const writes = () => mockedQuery.mock.calls.slice(1).map(([sql]) => String(sql));
 
@@ -42,7 +55,7 @@ describe('fixUnescoImages', () => {
     mockedFacts.mockReset();
     runningSyncs.clear();
     mockedQuery.mockResolvedValueOnce({ rows: ROWS });
-    mockedQuery.mockResolvedValue({ rowCount: 1 });
+    answering();
   });
 
   it('stops, with the rows as they were, when Wikidata did not answer', async () => {
@@ -79,6 +92,18 @@ describe('fixUnescoImages', () => {
     expect(sent.filter(sql => sql.includes('image_url = $1'))).toHaveLength(1);
     expect(sent.filter(sql => sql.includes('image_url = NULL'))).toHaveLength(1);
     expect(runningSyncs.get(1)?.statusMessage).toMatch(/1 given a Commons picture, 1 left without one/);
+  });
+
+  it('takes a portal picture off a site whose Commons photo a curator declined, and puts none there', async () => {
+    answering(true);
+    mockedFacts.mockResolvedValueOnce(indexWorldHeritageFacts([
+      { whc: { value: '292' }, image: { value: 'http://commons.wikimedia.org/wiki/Special:FilePath/Dom.jpg' } },
+    ]));
+
+    await fixUnescoImages(null);
+
+    expect(writes().filter(sql => sql.includes('image_url = $1'))).toHaveLength(0);
+    expect(writes().filter(sql => sql.includes('image_url = NULL'))).toHaveLength(2);
   });
 
   it('treats a file the product may not show as no picture, not as one', async () => {

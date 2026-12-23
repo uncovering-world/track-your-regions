@@ -103,7 +103,8 @@ async function subsetImages(qids: string[], progress: SyncProgress): Promise<Map
  *
  * Three outcomes rather than two, because they have different causes and only
  * one of them is a problem: `fixed` is a picture written, `failed` is a row
- * Wikidata offered none for, and `kept` is a row whose picture a curator owns.
+ * Wikidata offered none for, and `kept` is a row whose picture a curator owns,
+ * or one where a curator declined the very file found.
  * Folding the last into either of the others would blame the source for a
  * person's decision, or claim a write that never happened.
  */
@@ -136,7 +137,7 @@ async function writeFixedImages(
     // writer refuses it, and this row is asked about again next time.
     const wrote = await writeFoundPicture(row, imageUrl, credits.get(imageUrl));
     if (wrote === 'written') fixed++;
-    else if (wrote === 'kept') kept++;
+    else if (wrote === 'kept' || wrote === 'declined') kept++;
     else failed++;
   }
 

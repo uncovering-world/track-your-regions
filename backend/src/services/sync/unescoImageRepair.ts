@@ -145,10 +145,11 @@ async function creditsFor(
 /**
  * Write what was found, and take away what may not stand.
  *
- * A curator's claim is what separates `kept` from the rest, and it is read from
- * the write's own answer rather than from a column read beforehand: the two
- * statements in `pictureRepair.ts` refuse a claimed row themselves, so a claim
- * made while this action runs is honoured rather than raced.
+ * A curator's claim, or the file found being one they declined, is what
+ * separates `kept` from the rest, and both are read from the write's own answer
+ * rather than from a column read beforehand: the writers in `pictureRepair.ts`
+ * refuse such a row themselves, so a claim or a decline made while this action
+ * runs is honoured rather than raced.
  */
 async function repairRows(
   rows: SiteRow[],
@@ -174,7 +175,7 @@ async function repairRows(
       ? await writeFoundPicture(row, picture.url, credits.get(picture.url))
       : 'refused';
     if (wrote === 'written') { report.fixed++; continue; }
-    if (wrote === 'kept') { report.kept++; continue; }
+    if (wrote === 'kept' || (wrote === 'declined' && !row.image_url)) { report.kept++; continue; }
     // Nothing to put there. A stored picture the product may not show still has
     // to go; a row that simply has none is left as it is.
     if (!row.image_url) {

@@ -9,8 +9,10 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+const client = vi.hoisted(() => ({ query: vi.fn() }));
 vi.mock('../../db/index.js', () => ({
-  pool: { query: vi.fn() },
+  pool: client,
+  inTransaction: (work: (c: typeof client) => Promise<unknown>) => work(client),
 }));
 
 import { pool } from '../../db/index.js';
@@ -23,16 +25,22 @@ const CREDIT = { author: 'Thomas Wolf', license: 'CC BY-SA 3.0 de', licenseUrl: 
 
 const DOM = { id: 126, external_id: 'Q4176' };
 
+/** The place locked, and what a curator declined for it read: nothing, unless said. */
+function locked(declined: unknown[] = []): void {
+  mockedQuery.mockResolvedValueOnce({ rows: [{ id: DOM.id }] }).mockResolvedValueOnce({ rows: declined });
+}
+
 describe('writeFoundPicture', () => {
   beforeEach(() => mockedQuery.mockReset());
 
   it('writes a Commons picture and its credit in one statement', async () => {
+    locked();
     mockedQuery.mockResolvedValueOnce({ rowCount: 1 });
 
     const wrote = await writeFoundPicture(DOM, COMMONS, CREDIT);
 
     expect(wrote).toBe('written');
-    const [sql, params] = mockedQuery.mock.calls[0] as [string, unknown[]];
+    const [sql, params] = mockedQuery.mock.calls[2] as [string, unknown[]];
     expect(sql).toContain('image_url = $1');
     expect(params[0]).toBe(COMMONS);
     expect(JSON.parse(String(params[1]))).toEqual({ imageCredit: CREDIT });
@@ -43,11 +51,12 @@ describe('writeFoundPicture', () => {
     // credit described. Merged over rather than replaced, the old photographer's
     // name would stand under the new photograph wherever Commons could not
     // answer for it.
+    locked();
     mockedQuery.mockResolvedValueOnce({ rowCount: 1 });
 
     await writeFoundPicture(DOM, COMMONS, undefined);
 
-    const [sql, params] = mockedQuery.mock.calls[0] as [string, unknown[]];
+    const [sql, params] = mockedQuery.mock.calls[2] as [string, unknown[]];
     expect(sql).toMatch(/- 'imageCredit'\)\s*\|\|\s*\$2::jsonb/);
     expect(JSON.parse(String(params[1]))).toEqual({});
   });
@@ -73,10 +82,18 @@ describe('writeFoundPicture', () => {
   it('leaves a picture a curator owns alone, and says so', async () => {
     // The statement's own guard refuses a claimed row; the answer is read off
     // the row count rather than off a column read beforehand.
+    locked();
     mockedQuery.mockResolvedValueOnce({ rowCount: 0 });
 
     expect(await writeFoundPicture(DOM, COMMONS, CREDIT)).toBe('kept');
-    expect(String(mockedQuery.mock.calls[0][0])).toContain("('image_url' = ANY(experiences.curated_fields))");
+    expect(String(mockedQuery.mock.calls[2][0])).toContain("('image_url' = ANY(experiences.curated_fields))");
+  });
+
+  it('leaves a photo a curator declined for the place unwritten, and says so (#3428)', async () => {
+    locked([{}]);
+
+    expect(await writeFoundPicture(DOM, COMMONS, CREDIT)).toBe('declined');
+    expect(mockedQuery).toHaveBeenCalledTimes(2);
   });
 });
 
