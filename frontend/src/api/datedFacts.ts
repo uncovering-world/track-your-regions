@@ -1,15 +1,16 @@
 /**
  * The dated facts of a place a curator corrects, as the curate dialog's Dates
- * section lists and changes them (#3353, ADR-0302): when it stood in ruins and
- * when a place of worship was not in worship. One read holds them all, and one
- * call adds a period of a fact, dates or ends one, or takes one off.
+ * section lists and changes them (#3353, ADR-0302): when it stood in ruins,
+ * when a place of worship was not in worship, and what it was used as. One
+ * read holds them all, and one call adds a period of a fact, dates or ends
+ * one, or takes one off.
  */
 
 import {
   getExperiencesByIdDatedFacts, postExperiencesByIdDatedFacts, type ClosuresChanged, type DatedFactChangeBody, type PlaceDatedFacts,
 } from './client.generated';
 
-export type { DatedFactChangeBody, Period, PlaceDatedFacts } from './client.generated';
+export type { DatedFactChangeBody, HeldDatedFact, Period, PlaceDatedFacts } from './client.generated';
 
 /** The place's periods of every dated fact, whose word each list is, and what may be added to it. */
 export async function fetchDatedFacts(experienceId: number): Promise<PlaceDatedFacts> {

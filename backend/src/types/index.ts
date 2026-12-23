@@ -39,7 +39,6 @@ export * from './curatorActSchemas.js';
 export * from './closureSchemas.js';
 // A curator's word on where a place stood before (#2893).
 export * from './pastPositionSchemas.js';
-export * from './conditionSchemas.js';
 export * from './datedFactSchemas.js';
 // What the reads of a region's list, and of its tail, accept.
 export * from './regionListSchemas.js';

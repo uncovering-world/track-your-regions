@@ -1,10 +1,10 @@
 /**
  * The dated facts of a place a curator corrects through one endpoint and one
- * form (#3353, ADR-0302), each with the reasons each act offers. The endpoint
- * refuses a body by this table and the form is drawn from it, so neither
- * offers what the other refuses. A fact is named as the periods it is held in
- * (`PERIOD_SAYS`, `lifetime.ts`), and every reason is one of
- * `CURATION_REASON_CODES` (`curationLog.ts`).
+ * form (#3353, ADR-0302), each with what its period holds besides its days
+ * and the reasons each act offers. The endpoint refuses a body by this table
+ * and the form is drawn from it, so neither offers what the other refuses. A
+ * fact is named as the periods it is held in (`PERIOD_SAYS`, `lifetime.ts`),
+ * and every reason is one of `CURATION_REASON_CODES` (`curationLog.ts`).
  */
 
 /** What a curator does to a fact's list of periods. */
@@ -17,6 +17,8 @@ export const DATED_FACTS = {
    * until it was rebuilt by 2005. Taken off where the place was never one.
    */
   ruined: {
+    named: false,
+    endsUnknown: false,
     reasons: {
       add: ['place-history', 'official-notice', 'other'],
       change: ['place-history', 'official-notice', 'rebuilt', 'other'],
@@ -29,13 +31,35 @@ export const DATED_FACTS = {
    * off where services are held there.
    */
   secular: {
+    named: false,
+    endsUnknown: false,
     reasons: {
       add: ['place-history', 'own-website', 'official-notice', 'other'],
       change: ['place-history', 'own-website', 'official-notice', 'other'],
       remove: ['services-held', 'other'],
     },
   },
-} as const satisfies Record<string, { reasons: Record<DatedFactAct, readonly string[]> }>;
+  /**
+   * What it was used as (#3133, ADR-0217 decision 2): the Mosque-Cathedral of
+   * Córdoba a mosque until 1236. Each period names its use, a type of a kind
+   * the place is in, and may have ended on a day nobody knows.
+   */
+  used: {
+    named: true,
+    endsUnknown: true,
+    reasons: {
+      add: ['place-history', 'own-website', 'official-notice', 'other'],
+      change: ['place-history', 'own-website', 'official-notice', 'other'],
+      remove: ['place-history', 'own-website', 'official-notice', 'other'],
+    },
+  },
+} as const satisfies Record<string, {
+  /** Whether a period names what it was (`what`). */
+  named: boolean;
+  /** Whether a period may have ended on a day not known. */
+  endsUnknown: boolean;
+  reasons: Record<DatedFactAct, readonly string[]>;
+}>;
 
 export type DatedFact = keyof typeof DATED_FACTS;
 

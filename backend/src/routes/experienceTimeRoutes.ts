@@ -3,14 +3,14 @@
  * page (#2649, ADR-0217), mounted at /api/experiences with the curation
  * routes (ADR-0071): whether it still stands, a list of its dates a run held
  * back, a closure or a season OpenStreetMap proposes, the closures and
- * seasons a curator confirmed, the sites the place stood at before (#2893), its
- * uses (#3133), and its dated facts, corrected through one route whatever the
- * fact (#3353, ADR-0302). Every write is limited as the curator's other writes are.
+ * seasons a curator confirmed, the sites the place stood at before (#2893),
+ * and its dated facts, corrected through one route whatever the fact (#3353,
+ * ADR-0302). Every write is limited as the curator's other writes are.
  */
 
 import { defineRoute } from '../api/route.js';
 import { ExperienceStandingResult } from '../api/responses/curation.js';
-import { ClosuresChanged, PlaceClosuresAndSeasons, PlaceDatedFacts, PlacePastPositions, PlaceStanding, PlaceUses } from '../api/responses/periods.js';
+import { ClosuresChanged, PlaceClosuresAndSeasons, PlaceDatedFacts, PlacePastPositions, PlaceStanding } from '../api/responses/periods.js';
 import { HeldPeriodAnswered, TimeProposalAnswered } from '../api/responses/reviewQueue.js';
 import { getExperienceStanding, setExperienceStanding } from '../controllers/experience/standingController.js';
 import { answerHeldPeriod } from '../controllers/experience/heldPeriods.js';
@@ -18,11 +18,10 @@ import { answerTimeProposalRoute } from '../controllers/experience/timeProposals
 import { changePlaceClosure, changePlaceSeason, getPlaceClosures } from '../controllers/experience/closuresController.js';
 import { changePlacePastPosition, getPlacePastPositions } from '../controllers/experience/pastPositionsController.js';
 import { changeDatedFact, getDatedFacts } from '../controllers/experience/datedFactsController.js';
-import { changePlaceUse, getPlaceUses } from '../controllers/experience/usesController.js';
 import { authenticatedLimiter } from '../middleware/rateLimiter.js';
 import {
   closureChangeBodySchema, datedFactChangeBodySchema, heldPeriodAnswerBodySchema, idParamSchema, pastPositionChangeBodySchema,
-  placeStandingBodySchema, seasonChangeBodySchema, timeProposalAnswerBodySchema, useChangeBodySchema,
+  placeStandingBodySchema, seasonChangeBodySchema, timeProposalAnswerBodySchema,
 } from '../types/index.js';
 
 export const experienceTimeRoutes = [
@@ -104,25 +103,10 @@ export const experienceTimeRoutes = [
   }),
   defineRoute({
     method: 'post', path: '/:id/dated-facts', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: 'Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship',
+    summary: 'Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses',
     params: idParamSchema,
     body: datedFactChangeBodySchema,
     response: ClosuresChanged,
     handler: changeDatedFact,
-  }),
-  defineRoute({
-    method: 'get', path: '/:id/uses', access: 'curator', cache: 'no-store',
-    summary: "What a place was used as, whose word that is, and what a use may be named, for the curate dialog",
-    params: idParamSchema,
-    response: PlaceUses,
-    handler: getPlaceUses,
-  }),
-  defineRoute({
-    method: 'post', path: '/:id/uses', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: "Add one of a place's uses, date or rename one, or take one off",
-    params: idParamSchema,
-    body: useChangeBodySchema,
-    response: ClosuresChanged,
-    handler: changePlaceUse,
   }),
 ];

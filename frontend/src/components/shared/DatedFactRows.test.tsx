@@ -8,14 +8,20 @@
  * 2005 by *Change…*, which starts from the days it holds; a ruin that never
  * was one is taken off with its reason. The Old Synagogue in Kraków has not
  * been in worship since 1958: the same row, in its own words, offered only on
- * a place in Places of worship. An act names the period as the form opened on it.
+ * a place in Places of worship.
+ *
+ * Uses (#3133): the Mosque-Cathedral of
+ * Córdoba gets "a mosque from 786 until 1236" from one button that says so,
+ * among the types of its kinds alone; the form says the card's dates do not
+ * show a use over before 1900. One that ended on a day not known reads
+ * "from 1920" and stays ended. An act names the period as the form opened on it.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { DatedFact } from '@tyr/shared/datedFacts';
-import type { Period } from '../../api/datedFacts';
+import type { HeldDatedFact, Period } from '../../api/datedFacts';
 
 import { ApiError } from '../../api/fetchUtils';
 
@@ -31,19 +37,24 @@ const on = (year: number, month: number | null = null, day: number | null = null
   ({ year, month, day, span: null, circa: false, property: null, statement: null });
 /** A day as the form sends it. */
 const day = (year: number, month: number | null = null, d: number | null = null) => ({ year, month, day: d });
-const period = (from: number, until: number | null): Period =>
-  ({ from: on(from), ended: until !== null, until: until === null ? null : on(until), ending: null });
+const period = (from: number, until: number | null, what?: string): Period =>
+  ({ from: on(from), ended: until !== null, until: until === null ? null : on(until), ending: null, ...(what ? { what } : {}) });
 const DRESDEN = period(1945, null);
 const KRAKOW = period(1958, null);
 
-async function show(periods: Period[], fact: DatedFact = 'ruined', addable = true) {
-  mockedFetch.mockResolvedValue({ facts: [{ fact, periods, source: fact === 'ruined' ? 'Curators' : 'Places of worship', addable }] });
+/** The rows of one fact of a place, over what the read gives of it. */
+function draw(held: HeldDatedFact, name: string, regionId?: number) {
+  mockedFetch.mockResolvedValue({ facts: [held] });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
-      <DatedFactRows fact={fact} experienceId={3135} name="A church" regionId={7} onAnswered={vi.fn()} />
+      <DatedFactRows fact={held.fact} experienceId={3135} name={name} regionId={regionId} onAnswered={vi.fn()} />
     </QueryClientProvider>,
   );
+}
+
+async function show(periods: Period[], fact: DatedFact = 'ruined', addable = true) {
+  draw({ fact, periods, source: fact === 'ruined' ? 'Curators' : 'Places of worship', addable, choices: [] }, 'A church', 7);
   if (addable) await screen.findByRole('button', { name: fact === 'ruined' ? 'It stood in ruins…' : 'It was not in worship…' });
   if (periods.length > 0) expect(await screen.findAllByRole('button', { name: 'Change…' })).toHaveLength(periods.length);
 }
@@ -162,5 +173,100 @@ describe('the rows of a ruin and of a span not in worship', () => {
     expect(screen.queryByRole('button', { name: 'It was not in worship…' })).toBeNull();
     await show([KRAKOW], 'secular', false);
     expect(screen.getByText('since 1958 (Places of worship)')).toBeTruthy();
+  });
+});
+
+describe('the rows of a use (#3133)', () => {
+  const CHOICES = [{ value: 'church', label: 'Church' }, { value: 'cathedral', label: 'Cathedral' }, { value: 'mosque', label: 'Mosque' }];
+  const showUses = (periods: Period[], choices = CHOICES) => draw({
+    fact: 'used', periods, source: periods.length > 0 ? 'Curators' : null, addable: choices.length > 0, choices,
+  }, 'Mosque-Cathedral of Córdoba');
+
+  beforeEach(() => {
+    mockedFetch.mockReset();
+    mockedChange.mockReset().mockResolvedValue({ experienceId: 3135 });
+  });
+
+  it('adds a mosque from 786 until 1236 among the types of its kinds, and says readers do not see a use over before 1900', async () => {
+    showUses([]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Add a use…' }));
+    const dialog = screen.getByRole('dialog');
+    fireEvent.mouseDown(within(dialog).getByRole('combobox', { name: 'What it was' }));
+    expect(within(screen.getByRole('listbox')).getAllByRole('option').map((option) => option.textContent)).toEqual(['Church', 'Cathedral', 'Mosque']);
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Mosque' }));
+    const [from, until] = within(dialog).getAllByLabelText('Year');
+    fireEvent.change(from, { target: { value: '786' } });
+    fireEvent.change(until, { target: { value: '1236' } });
+    expect(within(dialog).getByText(/The card's dates show uses held since 1900, so readers do not see this one\./)).toBeInTheDocument();
+    choose('How do you know?', /history says so/);
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save: a mosque from 786 until 1236' }));
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, {
+      act: 'add', fact: 'used', period: { what: 'mosque', from: day(786), ended: true, until: day(1236) }, reasonCode: 'place-history',
+    }));
+  });
+
+  it('adds a cathedral still in use, which the card shows', async () => {
+    showUses([]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Add a use…' }));
+    choose('What it was', 'Cathedral');
+    fireEvent.change(screen.getAllByLabelText('Year')[0], { target: { value: '1236' } });
+    choose('Until', 'Still in use');
+    expect(screen.getByText(/Readers see it in the card's dates\. Its lists do not change\./)).toBeInTheDocument();
+    choose('How do you know?', /history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: a cathedral since 1236' }));
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, expect.objectContaining({
+      act: 'add', period: { what: 'cathedral', from: day(1236), ended: false, until: null },
+    })));
+  });
+
+  it('says readers do not see a church from 1850 that ended on a day not known, as the dates line reads it', async () => {
+    showUses([]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Add a use…' }));
+    choose('What it was', 'Church');
+    fireEvent.change(screen.getAllByLabelText('Year')[0], { target: { value: '1850' } });
+    choose('Until', 'Ended, date not known');
+    expect(screen.getByText(/The card's dates show uses held since 1900, so readers do not see this one\./)).toBeInTheDocument();
+  });
+
+  it('keeps a held use whose type no kind of the place offers now in the menu its form opens with', async () => {
+    // A place now on no list that offers a use: its held use is still dated by its own name.
+    showUses([period(1931, 1987, 'museum')], []);
+    expect(screen.queryByRole('button', { name: 'Add a use…' })).toBeNull();
+    fireEvent.click(await screen.findByRole('button', { name: 'Change…' }));
+    expect(screen.getByRole('combobox', { name: 'What it was' })).toHaveTextContent('Museum');
+  });
+
+  it('lists each use with its dates and whose word it is, and changes one as the form opened on it', async () => {
+    const mosque = period(786, 1236, 'mosque');
+    showUses([mosque]);
+    expect(await screen.findByRole('term')).toHaveTextContent('A mosque');
+    expect(screen.getByRole('definition').textContent).toMatch(/^from AD 786 until 1236 \(Curators\)/);
+    fireEvent.click(screen.getByRole('button', { name: 'Change…' }));
+    expect(screen.getByRole('dialog')).toHaveTextContent('Change the use');
+    fireEvent.change(screen.getAllByLabelText('Year')[0], { target: { value: '785' } });
+    choose('How do you know?', /website says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: a mosque from 785 until 1236' }));
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, expect.objectContaining({
+      act: 'change', seen: mosque, period: { what: 'mosque', from: day(785), ended: true, until: day(1236) },
+    })));
+  });
+
+  it('words a use that ended on a day not known as the card does, and keeps it ended through a change', async () => {
+    showUses([{ ...period(1920, null, 'church'), ended: true }]);
+    expect((await screen.findByRole('definition')).textContent).toMatch(/^from 1920 \(Curators\)/);
+    fireEvent.click(screen.getByRole('button', { name: 'Change…' }));
+    expect(screen.getByRole('combobox', { name: 'Until' })).toHaveTextContent('Ended, date not known');
+    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '1921' } });
+    choose('How do you know?', /history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: a church from 1921' }));
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, expect.objectContaining({
+      act: 'change', period: { what: 'church', from: day(1921), ended: true, until: null },
+    })));
+  });
+
+  it('offers no use to add on a place whose kinds name no types', async () => {
+    showUses([], []);
+    await waitFor(() => expect(mockedFetch).toHaveBeenCalled());
+    expect(screen.queryByRole('button', { name: 'Add a use…' })).toBeNull();
   });
 });

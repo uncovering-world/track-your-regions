@@ -85,32 +85,20 @@ export const PlacePastPositions = z.strictObject({
 }).describe("The sites a place stood at before, for the curate dialog (#2893).");
 export type PlacePastPositions = z.infer<typeof PlacePastPositions>;
 
-/** The periods of one dated fact, with whose word they are and whether one may be added to them. */
+/** The periods of one dated fact, with whose word they are and what may be added to them. */
 export const HeldDatedFact = z.strictObject({
-  fact: z.enum(Object.keys(DATED_FACTS) as [DatedFact, ...DatedFact[]]).describe('Its ruins (`ruined`) or its spans not in worship (`secular`).'),
+  fact: z.enum(Object.keys(DATED_FACTS) as [DatedFact, ...DatedFact[]]).describe('Its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`).'),
   periods: z.array(Period).describe('In time order, the one whose start is not known first. A change or a removal names one by sending it back as `seen`.'),
   source: z.string().nullable().describe('Whose word the list is: Curators, or the source a run read it from; null where none is held.'),
-  addable: z.boolean().describe('Whether one may be added on this place: a span not in worship only on a place in Places of worship.'),
+  addable: z.boolean().describe('Whether one may be added on this place: a span not in worship only on a place in Places of worship, a use only where a kind of the place names one.'),
+  choices: z.array(z.strictObject({ value: z.string(), label: z.string() }))
+    .describe("What a use may be named: the types of the kinds the place is in, World Heritage's criteria left out. Empty for a fact whose periods have no name."),
 });
 
 export const PlaceDatedFacts = z.strictObject({
   facts: z.array(HeldDatedFact),
-}).describe("The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958.");
+}).describe("The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236.");
 export type PlaceDatedFacts = z.infer<typeof PlaceDatedFacts>;
-
-export const PlaceUse = z.strictObject({
-  use: z.string().describe('Its identity (`keyOfUse`), which a curator dates, renames or takes it off by.'),
-  what: z.string().nullable().describe('What the place was used as, a type of a kind (`mosque`); null on an end of use no source names.'),
-  period: Period,
-});
-
-export const PlaceUses = z.strictObject({
-  uses: z.array(PlaceUse).describe('In time order: the one whose start is not known first.'),
-  source: z.string().nullable().describe('Whose word the list is: Curators, or the source a run read it from; null where none is held.'),
-  choices: z.array(z.strictObject({ value: z.string(), label: z.string() }))
-    .describe("What a use may be named: the types of the kinds the place is in, World Heritage's criteria left out."),
-}).describe('What a place was used as, for the curate dialog (#3133): the Mosque-Cathedral of Córdoba a mosque until 1236 and a cathedral since.');
-export type PlaceUses = z.infer<typeof PlaceUses>;
 
 /** Where a closure or a season was read before a curator confirmed it (ADR-0059 decision 2). */
 const ReadFrom = z.strictObject({

@@ -24,12 +24,12 @@ export function conditionDays(from: StayDay | null, until: StayDay | null): stri
 }
 
 /**
- * The days of a use, as its row, its button and its log entry say them, and
+ * The days of a period of a dated fact, as its row, its button and a use's log entry say them, and
  * as the card's dates line does (`sentenceOfUse`): "since 1236" while it
  * holds, "from AD 786 until 1236", "from 1920" where it ended on a day not
  * known, "ended, its dates not known" where neither is known.
  */
-export function daysOfUse(from: StayDay | null, ended: boolean, until: StayDay | null): string {
+export function periodDays(from: StayDay | null, ended: boolean, until: StayDay | null): string {
   if (!ended) return conditionDays(from, null);
   return stayWords(from, until) || 'ended, its dates not known';
 }
