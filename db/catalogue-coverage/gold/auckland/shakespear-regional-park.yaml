@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shakespear-regional-park
+ids: {wikidata: Q7462762}
+statements:
+  name: Shakespear Regional Park
+  alias:
+    - {value: "Te Hāruhi", lang: mi, source: "https://www.aucklandnz.com/inspire/a-guide-to-aucklands-regional-parks", note: "also the name of its main bay"}
+    - Shakespear Open Sanctuary
+  shape: area
+  location: {lat: -36.608, lon: 174.823}
+  address: "1501 Whangaparaoa Road"
+  placed_in: New Zealand > Auckland
+  founded: {from: "1967", source: "https://en.wikipedia.org/wiki/Shakespear_Regional_Park", note: "the Shakespear family sold the land to the regional authority, which made the park"}
+  construction:
+    - {until: "2011-03", source: "https://en.wikipedia.org/wiki/Shakespear_Regional_Park", note: "the fence of 1.7 km across the peninsula that keeps out animals that hunt birds"}
+  use:
+    - {value: open sanctuary for birds, from: "2011", source: "https://en.wikipedia.org/wiki/Shakespear_Regional_Park", note: "the year the fence was finished and rats, stoats and other hunters were poisoned"}
+    - {value: regional park, from: "1967", source: "https://en.wikipedia.org/wiki/Shakespear_Regional_Park", note: "the year the Shakespear family sold the land"}
+    - {value: farm, from: "1883", until: "1967", source: "https://en.wikipedia.org/wiki/Shakespear_Regional_Park", note: "of the Shakespear family; sheep still graze there"}
+    - {value: "Māori settlement", until: "189X", source: "https://en.wikipedia.org/wiki/Shakespear_Regional_Park", note: "of Ngāti Kahu, round Te Haruhi Bay and Army Bay"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/shakespear-regional-park", note: "06:00-21:00; after 19:00, in summer after 21:00, one may drive out but not in, by https://www.sossi.org.nz/visit/. No pets inside the fence. In September 2026 the Waterfall Gully track was partly closed for two new bridges and was to be free again by the end of that month, by https://www.localmatters.co.nz/environment/keeping-shakespear-on-track/. No lifeguards at Army Bay, by https://safeswim.org.nz/locations/army-bay"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/shakespear-regional-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shakespear_Regional_Park"
+  picture: "Walking trails at Shakespear Regional Park.jpg"
+  outline: {osm: relation/9884507}
+kinds:
+  national-parks-and-reserves: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.aucklandnz.com/inspire/a-guide-to-aucklands-regional-parks"
+  - "https://en.wikipedia.org/wiki/Shakespear_Regional_Park"
+  - "https://www.aucklandnz.com/explore/shakespear-regional-park"
+  - "https://www.sossi.org.nz/visit/"
+  - "https://www.localmatters.co.nz/environment/keeping-shakespear-on-track/"
+  - "https://safeswim.org.nz/locations/army-bay"
+  - "https://www.localmatters.co.nz/environment/shakespear-open-sanctuary-celebrates-first-five-pest-free-years/"
+  - "https://www.aucklandnz.com/explore/shakespear-tiritiri-path"
+  - "https://www.localmatters.co.nz/hibiscus-news/kiwi-settling-in-at-shakespear-sanctuary/"
+  - "https://www.wikidata.org/wiki/Q7462762"
+  - "https://www.sossi.org.nz/news/"
+unmodelled: []
+notes: |
+  Beaches, sheep paddocks and bush at the tip of the Whangaparāoa Peninsula, about an hour from the city, with rare birds living free behind a fence.
+  The loop named Tiritiri, 5 km and about two hours, gives the wide views over the gulf to Tiritiri Matangi Island. Waterfall Gully is the shady walk to a small waterfall, where glow-worms shine after dark.
+  One may meet saddlebacks, robins and bellbirds by day. Twenty little spotted kiwi were let go here on 29 April 2017, and twenty more the year after.
+  The army took the northern end in the Second World War, and the forces still hold it; concrete gun posts of that time stand about the park.
+  The name is the farming family's and has no e at the end.

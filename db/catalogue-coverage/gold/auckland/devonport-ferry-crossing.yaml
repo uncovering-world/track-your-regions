@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: devonport-ferry-crossing
+statements:
+  name: {value: Devonport ferry, source: "https://www.aucklandnz.com/inspire/spotlight-on-devonport"}
+  shape: line
+  placed_in: New Zealand > Auckland
+  within: {value: devonport, source: "https://www.aucklandnz.com/inspire/spotlight-on-devonport", note: "where it lands; the other end is the ferry terminal in the city centre"}
+  use:
+    - {value: ferry for passengers only, from: "1959", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand", note: "the car ferries stopped when the Harbour Bridge was opened"}
+    - {value: ferry for passengers and vehicles, until: "1959", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand", note: "sailing boats from the 1840s, paddle steamers from 1860, screw ferries with two bows from 1904"}
+  access: {value: open, source: "https://at.govt.nz/about-us/news-events/media-centre/2026-media-releases/a-ferry-good-reason-to-visit-devonport-this-summer", note: "since 6 December 2026 every 20 minutes from the first boat until 20:00, every day; the crossing takes 12 minutes. One pays with a bank card or the city's AT HOP card, and there is no ticket office at Devonport, by https://www.teararoa.org.nz/sections/north-shore-coastal-walk/. No page read gives the fare"}
+  visible: something
+  website: "https://at.govt.nz/about-us/news-events/media-centre/2026-media-releases/a-ferry-good-reason-to-visit-devonport-this-summer"
+  picture: "Devonport Wharf Kea Ferry.jpg"
+  line: {osm: relation/2013722}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://www.aucklandnz.com/inspire/spotlight-on-devonport"
+  - "https://en.wikipedia.org/wiki/Devonport,_New_Zealand"
+  - "https://at.govt.nz/about-us/news-events/media-centre/2026-media-releases/a-ferry-good-reason-to-visit-devonport-this-summer"
+  - "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/"
+  - "https://at.govt.nz/about-us/news-events/media-centre/2026-media-releases/major-upgrade-coming-for-devonport-ferry-wharf-and-terminal"
+  - "https://at.govt.nz/about-us/news-events/media-centre/2026-media-releases/the-future-of-ferry-travel-in-auckland-has-arrived-with-the-city-s-first-electric-hybrid-vessel"
+unmodelled:
+  - fact: "Ferries have crossed from Devonport to the city since the 1840s"
+    class: first-date
+    missing: "the date a line began; a line that is no building states no stood"
+notes: |
+  The short crossing of the harbour that Aucklanders take to work and visitors take for the view: the towers of the city behind, the green hills of Devonport ahead. It is the city's best-used ferry.
+  It was a crossing by sailing boat at first. Until the Harbour Bridge was opened in 1959, cars went by ferry too. The last of the old boats with two bows, the Kestrel of 1905, left the line in 1988.
+  Waitematā 1, a boat for 300 people that runs partly on electricity, was put on the line in 2026, and a second is to follow.
+  The wharf at Devonport is to be rebuilt over three years, one pier after the other. The work was due to start in December 2026, and the boats go on running from the other pier.
+  No Wikidata item of the line was found; there is one of the wharf.

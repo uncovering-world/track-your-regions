@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matakana-village-farmers-market
+statements:
+  name: Matakana Village Farmers' Market
+  alias: [Matakana Farmers Market, Matakana Market, Matakana Markets]
+  shape: point
+  location: {value: {lat: -36.35142, lon: 174.71846}, source: "https://www.aucklandnz.com/explore/matakana-village-farmers-market"}
+  address: "2 Matakana Valley Road, Matakana"
+  placed_in: New Zealand > Auckland
+  within: {value: matakana, source: "https://www.aucklandnz.com/explore/matakana-village-farmers-market"}
+  founded: {from: "2004", source: "https://www.matakanavillage.co.nz/whats-new/mvfm-20-years", note: "its page of November 2024 keeps the twentieth anniversary"}
+  stood: {from: "2004", source: "https://www.matakanacoast.co.nz/meet-the-locals/the-didsburys-bringing-people-together", note: "it has a structure of its own on the square, with a kitchen"}
+  use:
+    - {value: market, from: "2004", source: "https://www.matakanacoast.co.nz/meet-the-locals/the-didsburys-bringing-people-together"}
+  season_rule: {value: "every Saturday of the year, in any weather", source: "https://www.matakanacoast.co.nz/listing/matakana-village-farmers-market"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/matakana-village-farmers-market", note: "Saturday 08:00-13:00; come early, as parking is hard to find, and bring cash and a bag"}
+  visible: something
+  website: "https://www.matakanavillage.co.nz/"
+  picture: "Matakana Markets.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.aucklandnz.com/explore/matakana-village-farmers-market"
+  - "https://www.matakanavillage.co.nz/whats-new/mvfm-20-years"
+  - "https://www.matakanacoast.co.nz/listing/matakana-village-farmers-market"
+  - "https://www.matakanavillage.co.nz/about"
+  - "https://www.aucklandnz.com/explore/matakana-coast"
+  - "https://www.aucklandnz.com/explore/matakana-village"
+  - "https://www.matakanacoast.co.nz/meet-the-locals/the-didsburys-bringing-people-together"
+unmodelled: []
+notes: |
+  The Saturday market that made the village known: people of the district sell what they have grown, baked or caught, on a square beside the river. One eats breakfast at the stalls while somebody plays.
+  Its rule from the start was local people selling food made here. Richard and Christine Didsbury founded it with Joe Polaischer and Trish Allen of Rainbow Valley Farm, and it tries to leave no waste.
+  The address is the village's. No Wikidata item of it was found.

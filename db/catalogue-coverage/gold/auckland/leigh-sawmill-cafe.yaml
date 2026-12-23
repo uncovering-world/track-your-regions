@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: leigh-sawmill-cafe
+statements:
+  name: Leigh Sawmill Café
+  alias: [Leigh Sawmill, Sawmill Cafe, Leigh Sawmill Cafe]
+  shape: point
+  location: {value: {lat: -36.28922, lon: 174.79893}, source: "https://www.leighsawmillcafe.co.nz/"}
+  address: "142 Pakiri Road, Leigh"
+  placed_in: New Zealand > Auckland
+  within: {value: leigh, source: "https://en.wikivoyage.org/wiki/Leigh_(New_Zealand)"}
+  stood: {from: "1996", source: "https://www.matakanacoast.co.nz/listing/leigh-sawmill-cafe-accommodation", note: "as the café built by the Guinness family; how much of an older sawmill is in it no page read says"}
+  founded: {from: "1996", source: "https://www.matakanacoast.co.nz/listing/leigh-sawmill-cafe-accommodation"}
+  use:
+    - {value: "bar, café and music venue", from: "1996", source: "https://www.matakanacoast.co.nz/listing/leigh-sawmill-cafe-accommodation"}
+  season_rule: {value: "Thursday to Sunday, and on the evenings of concerts", source: "https://www.leighsawmillcafe.co.nz/"}
+  access: {value: open, source: "https://www.leighsawmillcafe.co.nz/", note: "for sale and cut back: pizza and the bar on Thursday and Friday 17:00-19:45, Saturday and Sunday 12:00-15:00, and till late when there is a concert; nobody under 18 after 20:00 (pages of December 2026)"}
+  visible: something
+  website: "https://www.leighsawmillcafe.co.nz/"
+  picture: {rule: "the house or its garden, or a band on its stage", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.leighsawmillcafe.co.nz/"
+  - "https://en.wikivoyage.org/wiki/Leigh_(New_Zealand)"
+  - "https://www.matakanacoast.co.nz/listing/leigh-sawmill-cafe-accommodation"
+  - "https://www.leighsawmillcafe.co.nz/gig-guide"
+  - "https://www.matakanacoast.co.nz/listing/new-years-at-leigh-sawmill"
+  - "https://www.localmatters.co.nz/entertainment-news/leigh-sawmill-back-from-the-brink/"
+unmodelled: []
+notes: |
+  A country bar that lives from its concerts: bands from New Zealand and abroad play to a couple of hundred people at most, and there are three rooms to sleep in, in an old woodshed.
+  The Guinness family built it and ran it until late 2018, then let it to a restaurant owner from Auckland, and took it back in December 2023 after weeks of closed doors. In December 2026 it is up for sale, and its page says that it is still here: New Year's Eve and a summer jazz festival were on the programme. Look at the page before going out of one's way.
+  The Sawmill Brewery began in the building next door and has moved to Matakana; it is another business.
+  No Wikidata item of it was found.

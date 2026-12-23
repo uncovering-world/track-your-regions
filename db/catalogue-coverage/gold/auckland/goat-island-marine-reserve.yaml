@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: goat-island-marine-reserve
+ids: {wikidata: Q3457285}
+statements:
+  name: Goat Island Marine Reserve
+  alias: [Cape Rodney-Okakari Point Marine Reserve, Goat Island, "Te Hāwere-a-Maki / Goat Island", Motu Hāwere]
+  shape: area
+  location: {value: {lat: -36.26621, lon: 174.7991}, source: "https://www.openstreetmap.org/relation/2885055", note: "in the water between the beach and the island"}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1975", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/", note: "the year it was protected; open to the public two years later by the German article"}
+  use:
+    - {value: marine reserve, from: "1975", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/"}
+    - {value: "Māori fort (pā) on the island", until: "", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/", note: "of the Ngāti Manuhiri warrior Maeaea; the land beside it was a village and gardens until after the first Europeans came"}
+  access: {value: open, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/", note: "about an hour and a half's drive north of Auckland. No lifeguards, by https://safeswim.org.nz/locations/goat-island in December 2026. The department advises against going into the water with an east or north-east wind above 20 knots or a swell of more than a metre from there: people have died here. No dogs; nothing may be fished or taken. Parking has been free, and a charge was announced from December 2026, by https://www.localmatters.co.nz/mahurangi-news/parking-fees-coming-to-goat-island-this-summer/"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cape_Rodney-Okakari_Point_Marine_Reserve"
+  picture: "Goat-Island.jpg"
+  outline: {osm: relation/2885055}
+kinds:
+  national-parks-and-reserves: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.openstreetmap.org/relation/2885055"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/"
+  - "https://en.wikipedia.org/wiki/Cape_Rodney-Okakari_Point_Marine_Reserve"
+  - "https://safeswim.org.nz/locations/goat-island"
+  - "https://www.localmatters.co.nz/mahurangi-news/parking-fees-coming-to-goat-island-this-summer/"
+  - "https://de.wikipedia.org/wiki/Cape_Rodney-Okakari_Point_Marine_Reserve"
+  - "https://en.wikipedia.org/wiki/Goat_Island_(Auckland)"
+  - "https://www.aucklandnz.com/explore/te-hawere-a-maki-goat-island"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/tracks/goat-island-walkway/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/map-and-boundaries/"
+  - "https://www.localmatters.co.nz/environment/confusion-over-goat-island-reserve-markers/"
+  - "https://www.localmatters.co.nz/environment/concern-over-goat-island-parking-charges/"
+  - "https://www.wikidata.org/wiki/Q3457285"
+  - "https://en.wikipedia.org/wiki/Leigh_Marine_Laboratory"
+unmodelled:
+  - fact: "The biologist Bill Ballantine, first director of the marine laboratory at Leigh, was the driving force behind the reserve of 1975"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  New Zealand's first marine reserve, and the first in the world by the Department of Conservation: a strip of sea and rocky shore round a small wooded island just off the beach. Big snapper come close to anyone who wades in, and there are kelp forests, rays and rock lobsters.
+  Fishing has been forbidden since 1975. Before that the seabed had been grazed bare by sea urchins, as the snapper and lobsters that eat them had been fished out; the biologist Bill Ballantine of the marine laboratory on the cliff led the campaign for a full ban.
+  The first reserve ran 800 metres out from the shore between Cape Rodney and Okakari Point and measured 547 hectares, by the articles; an act that came into force in October 2025 tripled the protected area, by the department and a local paper. In 2026 the paper wrote that the old markers on the shore were wrong and were to be taken away: go by the map.
+  Ngāti Manuhiri hold the island dear, as their ancestors' canoe Moekākara landed nearby, and in 1901 they were given the title to the island. There are no goats on it now; sailors once put them there to feed the shipwrecked.
+  A path of 1.5 km along the cliff begins at the laboratory's drive and takes 45 minutes to an hour one way. The beach is of pebbles and steep.
+  The articles speak of some 200,000 visitors a year, the paper in 2026 of 300,000. The parking charge planned in August 2026 was 2.50 dollars for each half hour, some 40 for eight hours; no page read gives the final price.

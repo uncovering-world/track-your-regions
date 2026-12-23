@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: snorkelling-at-goat-island
+statements:
+  name: Snorkelling at Goat Island
+  shape: none
+  is_class: true
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: goat-island-marine-reserve, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/"}
+  access: {value: open, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/", note: "free from the beach with one's own gear. The department advises against it with an east or north-east wind above 20 knots or a swell of more than a metre from there, and names people who are unsure as better off out of the water. Goat Island Dive & Snorkel, at 142a Pakiri Road in Leigh, hires out gear and guides beginners and the practised, every day by its page of December 2026, https://www.goatislanddive.co.nz/"}
+  website: "https://www.goatislanddive.co.nz/"
+  picture: {rule: "a snorkeller in the water of the reserve, or its fish seen by one", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/"
+  - "https://www.goatislanddive.co.nz/"
+  - "https://safeswim.org.nz/locations/goat-island"
+  - "https://www.aucklandnz.com/explore/te-hawere-a-maki-goat-island"
+  - "https://www.aucklandnz.com/explore/snorkel-and-diving-experience-goat-island-dive"
+  - "https://www.matakanacoast.co.nz/listing/goat-island-dive-snorkel"
+  - "https://www.localmatters.co.nz/business/introducing-goat-island-dive-and-snorkel/"
+  - "https://www.localmatters.co.nz/news/guided-snorkelling-at-goat-island/"
+  - "https://en.wikipedia.org/wiki/Cape_Rodney-Okakari_Point_Marine_Reserve"
+  - "https://en.wikivoyage.org/wiki/Leigh_(New_Zealand)"
+unmodelled: []
+notes: |
+  The easiest place near Auckland to swim among big fish. As nothing is caught here, snapper, blue maomao and red moki hardly mind a swimmer; there are eagle rays, crayfish and a forest of kelp a short way from the shore.
+  The beach is of pebbles and steep, and there are no lifeguards. Currents may be strong: go with somebody. Feeding the fish is forbidden.
+  The tourist office recommends a guided tour with floats for those who are new to it. Diving courses are held as well. For mask, snorkel and fins an undated guide has 22 dollars, and 30 to 35 with a wetsuit; the shop's own page gives no price.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: warkworth-and-district-museum
+ids: {wikidata: Q115762209}
+statements:
+  name: {value: "Warkworth & District Museum", source: "https://warkworthmuseum.co.nz/visit-us/"}
+  alias: [Warkworth and District Museum, Warkworth Museum]
+  shape: point
+  location: {lat: -36.41628, lon: 174.66926}
+  address: "Tudor Collins Drive, Warkworth"
+  placed_in: New Zealand > Auckland
+  within: {value: warkworth, source: "https://en.wikipedia.org/wiki/Warkworth_&_District_Museum"}
+  stood: {from: "1980-09-21", source: "https://warkworthmuseum.co.nz/about-us/", note: "the first part opened; work on it began in August 1977"}
+  founded: {from: "1980-09-21", source: "https://warkworthmuseum.co.nz/about-us/", note: "opened; its society dates from 1980 by the museum, from 1979 by the article"}
+  construction:
+    - {from: "1977-08", until: "1980-09-21", source: "https://warkworthmuseum.co.nz/about-us/"}
+    - {until: "1983-09-18", source: "https://warkworthmuseum.co.nz/about-us/", note: "the Parry Wing, of two storeys"}
+    - {until: "1998", source: "https://en.wikipedia.org/wiki/Warkworth_&_District_Museum", note: "the Founders Wing"}
+    - {from: "1998", until: "2005", source: "https://en.wikipedia.org/wiki/Warkworth_&_District_Museum", note: "small old buildings moved here, among them the jail"}
+  use:
+    - {value: museum, from: "1980-09-21", source: "https://warkworthmuseum.co.nz/about-us/"}
+  season_rule: {value: "every day but Christmas Day, Good Friday and the morning of Anzac Day", source: "https://warkworthmuseum.co.nz/visit-us/"}
+  access: {value: open, source: "https://warkworthmuseum.co.nz/visit-us/", note: "10:00-15:00; adults $12, children from 6 to 16 $5, families $25. The upper floor is reached by a narrow stair, or from outside by arrangement"}
+  visible: something
+  website: "https://warkworthmuseum.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Warkworth_&_District_Museum"
+  picture: "Warkworth Museum - entrance.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://warkworthmuseum.co.nz/visit-us/"
+  - "https://en.wikipedia.org/wiki/Warkworth_&_District_Museum"
+  - "https://warkworthmuseum.co.nz/about-us/"
+  - "https://www.aucklandnz.com/explore/warkworth-museum"
+  - "https://www.matakanacoast.co.nz/listing/warkworth-districts-museum"
+  - "https://www.wikidata.org/wiki/Q115762209"
+unmodelled: []
+notes: |
+  A museum of country life run by the people of the district. Upstairs are rooms of the 1920s, among them a corner store, a kitchen, bedrooms, a smithy and a wash house with their tools and clothes.
+  Outside stand small buildings brought here: the old jail of Warkworth, an American army hut of the Second World War and the post office of Mahurangi Heads.
+  It stands in Parry Kauri Park, where a boardwalk leads among big kauri trees. The McKinney kauri is thought to be some 800 years old and has reached 38 metres.

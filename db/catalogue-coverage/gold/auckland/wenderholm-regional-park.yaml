@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wenderholm-regional-park
+ids: {wikidata: Q7982499}
+statements:
+  name: Wenderholm Regional Park
+  shape: area
+  location: {lat: -36.537, lon: 174.71}
+  address: {value: "37 Schischka Road, Waiwera", source: "https://couldreyhouse.org.nz/", note: "the address of Couldrey House, inside the park"}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1965-12-18", source: "https://www.localmatters.co.nz/environment/regional-park-milestone-celebrated-at-wenderholm/", note: "opened as the first regional park of Auckland"}
+  construction:
+    - {until: "1857", source: "https://en.wikipedia.org/wiki/Couldrey_House", note: "the house now called Couldrey House, moved in 1860 and enlarged later"}
+    - {from: "1957", until: "1960", source: "https://en.wikipedia.org/wiki/Couldrey_House", note: "the house moved again and done up in a Victorian style"}
+  use:
+    - {value: regional park, from: "1965-12-18", source: "https://www.localmatters.co.nz/environment/regional-park-milestone-celebrated-at-wenderholm/", note: "Auckland's first; the land was bought on 31 March 1965"}
+    - {value: "country house", from: "1857", until: "1973", source: "https://en.wikipedia.org/wiki/Couldrey_House"}
+    - {value: "house museum, in Couldrey House", from: "1980-02-23", source: "https://en.wikipedia.org/wiki/Couldrey_House", note: "three rooms at first, the whole house by 1981"}
+    - {value: "Māori settlement with a fort (pā)", until: "18XX", source: "https://en.wikipedia.org/wiki/Wenderholm_Regional_Park", note: "until late in the 19th century"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/wenderholm", note: "lifeguards on duty 11:00-18:00 on 24 and 25 December 2026 and 11:00-17:00 on the two days after; the currents at the river mouth are strong, most of all as the tide goes out. Cars in summer 06:00-21:00, in winter until 19:00, by https://de.wikipedia.org/wiki/Wenderholm_Regional_Park. Couldrey House opens 13:00-16:00 at weekends, and on weekdays from 26 December to Easter Monday; $7, by https://couldreyhouse.org.nz/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wenderholm_Regional_Park"
+  picture: "Wenderholm3.jpg"
+  outline: {osm: relation/12432910}
+kinds:
+  national-parks-and-reserves: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://couldreyhouse.org.nz/"
+  - "https://en.wikipedia.org/wiki/Couldrey_House"
+  - "https://www.localmatters.co.nz/environment/regional-park-milestone-celebrated-at-wenderholm/"
+  - "https://safeswim.org.nz/locations/wenderholm"
+  - "https://en.wikipedia.org/wiki/Wenderholm_Regional_Park"
+  - "https://de.wikipedia.org/wiki/Wenderholm_Regional_Park"
+  - "https://www.aucklandnz.com/explore/puhoi"
+  - "https://www.wikidata.org/wiki/Q7982499"
+unmodelled:
+  - fact: "Robert Graham, politician and founder of the hot springs at Waiwera, built the house at Wenderholm in 1857 as his holiday home; Queen Elizabeth II visited it in 1953"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A sandy beach under old pōhutukawa trees, between the mouths of two rivers and below a hill of bush. The trees flower red in summer.
+  A walk of two kilometres climbs the hill, Maungatauhoro, from a carved Māori post near the house. North Island robins were brought back to its forest in 1999.
+  Couldrey House is a museum with the rooms of the families who spent their summers here. Robert Graham built it and gave it the name Wenderholm, meant to say winter home in Swedish; Queen Elizabeth II came to visit in 1953.
+  Kayaks from Puhoi end their trip down the river here.
+  The park has a second name in Māori since July 2026; the page that gives it could not be read whole.

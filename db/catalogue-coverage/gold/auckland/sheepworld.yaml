@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sheepworld
+statements:
+  name: {value: Sheepworld, source: "https://www.sheepworldfarm.co.nz/our-story"}
+  alias: [Sheepworld Farm Park, SheepWorld]
+  shape: area
+  location: {value: {lat: -36.37108, lon: 174.62932}, source: "https://www.sheepworldfarm.co.nz/our-story"}
+  address: "324 State Highway 1, Warkworth"
+  placed_in: New Zealand > Auckland
+  founded: {from: "1987", source: "https://www.sheepworldfarm.co.nz/our-story", note: "by the Clark family; opened by Robert Muldoon, once prime minister"}
+  stood: {from: "1987", source: "https://www.sheepworldfarm.co.nz/our-story", note: "opened to visitors on this ground"}
+  use:
+    - {value: farm park with sheep and dog shows, from: "199X", source: "https://www.sheepworldfarm.co.nz/our-story"}
+    - {value: "shop for wool clothing and local crafts", from: "1987", source: "https://www.sheepworldfarm.co.nz/our-story", note: "how it began; the animals were brought in to draw customers"}
+  season_rule: {value: "every day but 24, 25 and 26 December and 1 January; in 2026 closed on 15 December as well", source: "https://www.sheepworldfarm.co.nz/faqs"}
+  access: {value: open, source: "https://www.sheepworldfarm.co.nz/faqs", note: "farm park 10:00-16:00, café 09:00-15:00. The shearing and dog show is daily at 11:00 from Boxing Day to Easter, with another at 14:00 on Saturday and Sunday; in winter from Wednesday to Sunday at 11:00. Adults $25, children from 4 to 12 $18, with the show $49 and $29, by https://www.sheepworldfarm.co.nz/ticket-prices"}
+  visible: something
+  website: "https://www.sheepworldfarm.co.nz/"
+  picture: {rule: "sheep and a sheepdog at the farm show, or the pink sheep, at Sheepworld itself", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://www.sheepworldfarm.co.nz/our-story"
+  - "https://www.sheepworldfarm.co.nz/faqs"
+  - "https://www.sheepworldfarm.co.nz/ticket-prices"
+  - "https://www.sheepworldfarm.co.nz/farmschedule"
+  - "https://www.matakanacoast.co.nz/listing/sheepworld-farm-park"
+  - "https://www.localmatters.co.nz/news/springboard-buys-sheepworld/"
+  - "https://www.localmatters.co.nz/entertainment-news/sheepworld-venture-proves-its-worth/"
+  - "https://en.wikivoyage.org/wiki/Warkworth"
+unmodelled: []
+notes: |
+  A farm for visitors on the main road north, where one may stroke and feed the animals. The show of 45 minutes has sheepdogs at work and a shearer taking the wool off a sheep, under a roof in any weather.
+  At 12:30 each day a farmer goes round with a wheelbarrow of food, and one may walk along and ask questions.
+  The place is known for its pink sheep. A bush path of ten minutes passes sculptures by the pottery Morris & James.
+  Since 2021 it has belonged to Springboard, a charity for vulnerable young people, who learn trades here.
+  No Wikidata item of it was found.

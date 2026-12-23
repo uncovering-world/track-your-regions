@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: omaha-beach
+ids: {wikidata: Q7089396}
+statements:
+  name: Omaha Beach
+  alias: ["Ōmaha Beach", Omaha, "Ōmaha"]
+  shape: area
+  location: {value: {lat: -36.32724, lon: 174.77956}, source: "https://www.openstreetmap.org/way/145871191", note: "on the beach; the item's point stands inland"}
+  placed_in: New Zealand > Auckland
+  length_km: {value: 4, source: "https://safeswim.org.nz/locations/omaha"}
+  construction:
+    - {until: "2012-08", source: "https://en.wikipedia.org/wiki/Ōmaha", note: "the fence that keeps cats, rats and stoats out of the dotterels' breeding ground"}
+    - {from: "197X", until: "197X", source: "https://www.localmatters.co.nz/environment/omaha-beach-groynes-get-major-overhaul/", note: "three groynes at the northern end against erosion, after the storm of July 1978 by https://en.wikipedia.org/wiki/Ōmaha"}
+    - {from: "197X", until: "1982", source: "https://en.wikipedia.org/wiki/Ōmaha", note: "the causeway and bridge to the spit, and the first houses and roads"}
+  use:
+    - {value: "seaside settlement, mostly of holiday homes", from: "197X", source: "https://en.wikipedia.org/wiki/Ōmaha", note: "after a causeway and a bridge to the spit had been built"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/omaha", note: "lifeguards on duty 10:00-18:00 on 24 December 2026 and 11:00-17:00 at the weekend after; swim between their flags, as rip currents are common and waves may dump on an outgoing tide. No dogs in the dotterels' ground at the northern end, by https://www.matakanacoast.co.nz/walking-hiking"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/omaha-beach"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ōmaha"
+  picture: "Omaha Beach vista.jpg"
+  outline: {osm: way/145871191}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.openstreetmap.org/way/145871191"
+  - "https://safeswim.org.nz/locations/omaha"
+  - "https://en.wikipedia.org/wiki/Ōmaha"
+  - "https://www.localmatters.co.nz/environment/omaha-beach-groynes-get-major-overhaul/"
+  - "https://www.aucklandnz.com/explore/omaha-beach"
+  - "https://www.matakanacoast.co.nz/walking-hiking"
+  - "https://mi.wikipedia.org/wiki/Omaha,_Aotearoa"
+  - "https://www.aucklandnz.com/explore/omaha"
+  - "https://www.wikidata.org/wiki/Q7089396"
+unmodelled: []
+notes: |
+  A long white beach on a narrow spit of sand between the open bay and Whangateau Harbour. The sand is over 70 % quartz, which makes it so pale.
+  Behind it lies a colony of holiday houses, old huts at one end and smart new ones at the other. A walk on the spit passes five carved posts of the local tribe, each for a guardian.
+  A storm on 19 July 1978 broke the first wooden barrier and damaged houses on the front. The rare New Zealand dotterel nests at the northern end.
+  The name means place of pleasure by the article, place of plenty by the city's tourist office.

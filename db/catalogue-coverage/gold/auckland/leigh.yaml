@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: leigh
+ids: {wikidata: Q1872746}
+statements:
+  name: Leigh
+  alias:
+    - {value: Little Omaha, until: "", source: "https://en.wikipedia.org/wiki/Leigh,_New_Zealand", note: "the older name, dropped as it was taken for Big Omaha"}
+  shape: area
+  location: {lat: -36.29, lon: 174.802}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "1915", source: "https://en.wikipedia.org/wiki/Leigh,_New_Zealand", note: "the church of St Michael and All Angels, opened on 29 October"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/te-hawere-a-maki-goat-island", note: "the nearest town to Goat Island, some minutes' drive from its beach"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Leigh,_New_Zealand"
+  picture: "Fishing Boats in Leigh Harbour New Zealand.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Leigh,_New_Zealand"
+  - "https://www.aucklandnz.com/explore/te-hawere-a-maki-goat-island"
+  - "https://www.aucklandnz.com/explore/leigh-eats"
+  - "https://en.wikivoyage.org/wiki/Leigh_(New_Zealand)"
+  - "https://en.wikipedia.org/wiki/Leigh_Marine_Laboratory"
+  - "https://www.wikidata.org/wiki/Q1872746"
+unmodelled: []
+notes: |
+  A village beside a small cove where fishing boats lie, 21 km from Warkworth, and the nearest to Goat Island. Some 600 people live here.
+  Mathesons Bay lies on its western side; a walk through the bush there leads to small waterfalls on the Kohuroa Stream. The Anglican church of 1915, in the Gothic Revival style, is on the list of historic places in its second category. In 1954 Leigh was made a county town.
+  Where the name comes from is not known; a man named Samuel Leigh is the article's guess. No page read says when the village began.

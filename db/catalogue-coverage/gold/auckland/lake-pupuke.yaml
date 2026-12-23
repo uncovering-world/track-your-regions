@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-pupuke
+ids: {wikidata: Q3407608}
+statements:
+  name: Lake Pupuke
+  alias:
+    - {value: Pupukemoana, lang: mi, source: "https://en.wikipedia.org/wiki/Lake_Pupuke"}
+    - {value: Pupuke Moana, lang: mi, source: "https://www.aucklandnz.com/explore/takapuna"}
+  shape: area
+  location: {lat: -36.78011, lon: 174.76618}
+  placed_in: New Zealand > Auckland
+  part_of: {value: auckland-volcanic-field, role: member, source: "https://en.wikipedia.org/wiki/Lake_Pupuke"}
+  construction:
+    - {until: "1894", source: "https://en.wikipedia.org/wiki/Lake_Pupuke", note: "the first pump house, replaced in 1906"}
+    - {until: "1906", source: "https://en.wikipedia.org/wiki/Lake_Pupuke", note: "the second pump house on the shore, now a theatre"}
+  use:
+    - {value: water supply of the district, from: "1894", until: "1944", source: "https://en.wikipedia.org/wiki/Lake_Pupuke"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/lake-pupuke", note: "there are several ways down to the water. No lifeguards; the lake is cold, the bottom drops away suddenly and thick weed grows under the surface. People have drowned here, by the English article"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/takapuna"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lake_Pupuke"
+  picture: "Pupuke lakeshore.jpg"
+  outline: {osm: way/4847408}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lake_Pupuke"
+  - "https://www.aucklandnz.com/explore/takapuna"
+  - "https://safeswim.org.nz/locations/lake-pupuke"
+  - "https://de.wikipedia.org/wiki/Lake_Pupuke"
+  - "https://www.wikidata.org/wiki/Q3407608"
+unmodelled: []
+notes: |
+  A lake in the shape of a heart, in the crater of one of the oldest of Auckland's known volcanoes. Two round craters joined to make it. It lies less than 200 metres from the sea, and its water is fresh.
+  The article dates the eruption to about 193,200 years ago; the German one to between 200,000 and 260,000. The lake is 57 metres deep.
+  No stream runs out of it. The water seeps through cracks in the lava and comes up as springs on the beaches between Takapuna and Milford.
+  Rowers, sailors and paddlers use it, and dragon boats race here. A route of 6.5 km goes round it, by the city's tourist office.
+  In a Māori story the lake was left where the home of two quarrelling giants, children of the fire god, was destroyed; Rangitoto rose from the sea to be their exile.
+  The PumpHouse Theatre plays in the old waterworks, with an open-air stage.

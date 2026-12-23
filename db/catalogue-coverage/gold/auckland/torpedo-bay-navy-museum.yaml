@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: torpedo-bay-navy-museum
+ids: {wikidata: Q7826736}
+statements:
+  name: {value: Torpedo Bay Navy Museum, source: "https://navymuseum.co.nz/"}
+  alias: [Navy Museum, National Museum of the Royal New Zealand Navy]
+  shape: point
+  location: {lat: -36.8287, lon: 174.8093}
+  address: "64 King Edward Parade, Devonport"
+  placed_in: New Zealand > Auckland
+  within: {value: devonport, source: "https://navymuseum.co.nz/visit/location/"}
+  stood: {from: "1896", source: "https://navymuseum.co.nz/about-us/"}
+  founded: {from: "1974", source: "https://en.wikipedia.org/wiki/Torpedo_Bay_Navy_Museum", note: "as one room in the naval base; in a small house on Spring Street from 1982"}
+  construction:
+    - {until: "1896", source: "https://navymuseum.co.nz/about-us/"}
+    - {from: "192X", source: "https://navymuseum.co.nz/about-us/torpedo-bay-timeline/", note: "the wharf rebuilt and the buildings done up; the main one a drill hall from 1926"}
+    - {until: "2010", source: "https://en.wikipedia.org/wiki/Torpedo_Bay_Navy_Museum", note: "made over for the museum"}
+    - {until: "2020", source: "https://navymuseum.co.nz/about-us/torpedo-bay-timeline/", note: "the old store for loaded mines restored, with new galleries"}
+  use:
+    - {value: museum of the navy, from: "2010-10-09", source: "https://en.wikipedia.org/wiki/Torpedo_Bay_Navy_Museum"}
+    - {value: "station for the sea mines that guarded the harbour", from: "1896", until: "1907", source: "https://navymuseum.co.nz/about-us/torpedo-bay-timeline/", note: "at work for only three years, from 1904; it is not believed that any mine was laid"}
+    - {value: army store, from: "1914", until: "1958", source: "https://navymuseum.co.nz/about-us/torpedo-bay-timeline/", note: "with cells for prisoners in the First World War; then the navy's"}
+  season_rule: {value: "every day but Good Friday, Christmas Day and Boxing Day", source: "https://navymuseum.co.nz/"}
+  access: {value: open, source: "https://navymuseum.co.nz/", note: "10:00-17:00; free for residents of New Zealand, visitors from abroad from 18 years $15. Twenty minutes on foot along the shore from the ferry, or bus 807; the wharf in front is closed, by https://navymuseum.co.nz/visit/location/"}
+  visible: something
+  website: "https://navymuseum.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Torpedo_Bay_Navy_Museum"
+  picture: "Torpedo Bay Navy Museum from W.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://navymuseum.co.nz/"
+  - "https://navymuseum.co.nz/visit/location/"
+  - "https://navymuseum.co.nz/about-us/"
+  - "https://en.wikipedia.org/wiki/Torpedo_Bay_Navy_Museum"
+  - "https://navymuseum.co.nz/about-us/torpedo-bay-timeline/"
+  - "https://navymuseum.co.nz/visit/"
+  - "https://www.aucklandnz.com/explore/torpedo-bay-navy-museum"
+  - "https://www.wikidata.org/wiki/Q7826736"
+unmodelled:
+  - fact: "Count Felix von Luckner, the German sea raider, was held for one night in a cell at Torpedo Bay after his recapture in 1917"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The story of New Zealand's sailors, told in old military buildings at the water's edge under North Head. Visitors can try on a uniform and tap out a message in Morse code, and there is a café with a view of the harbour.
+  A treasure is the piupiu, a Māori warrior's skirt given to the captain of the battlecruiser New Zealand in 1913. The captains wore it in the battles of the First World War to bring luck.
+  The buildings were put up to control sea mines at the mouth of the harbour, but the plan was dropped in 1907. By tradition the canoe Tainui landed in this bay.

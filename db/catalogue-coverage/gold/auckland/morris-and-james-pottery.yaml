@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: morris-and-james-pottery
+statements:
+  name: Morris & James Pottery
+  alias: [Morris & James, Morris and James]
+  shape: area
+  location: {value: {lat: -36.35483, lon: 174.72164}, source: "https://www.openstreetmap.org/node/5029984421", note: "where the pottery stood"}
+  address: "Tongue Farm Road, Matakana"
+  placed_in: New Zealand > Auckland
+  founded: {from: "1977", source: "https://www.morrisandjames.co.nz/history", note: "by Anthony Morris and Sue James"}
+  construction:
+    - {from: "1984", until: "", source: "https://www.morrisandjames.co.nz/history", note: "most of the workshops, built again after a fire in 1984"}
+    - {from: "200X", until: "200X", source: "https://www.morrisandjames.co.nz/history", note: "the gatehouse and the warehouse"}
+    - {from: "1995", until: "1997", source: "https://www.morrisandjames.co.nz/history", note: "the glazing building, the summer room for drying and the shed for seconds"}
+  stood: {from: "1977", source: "https://www.morrisandjames.co.nz/history", note: "the pottery on this ground; most of the workshops burned down in 1984 and were built again"}
+  use:
+    - {value: café, from: "1994", source: "https://www.morrisandjames.co.nz/history", note: "in the courtyard; kept by others than the pottery since 2006, and Café Nectar is still there, by https://www.morrisandjames.co.nz/the-matakana-site"}
+    - {value: pottery with showroom, from: "1977", until: "2025-11-16", source: "https://www.morrisandjames.co.nz/closing-down"}
+  closure: {from: "2025-11-16", source: "https://www.morrisandjames.co.nz/closing-down", note: "for good"}
+  access: {value: none, source: "https://www.morrisandjames.co.nz/closing-down", note: "the pottery and its showroom are shut and cleared; the café on the same ground is another business (pages of December 2026)"}
+  visible: something
+  website: "https://www.morrisandjames.co.nz/"
+  picture: {rule: "the pottery or its showroom, or a glazed pot made there", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://www.openstreetmap.org/node/5029984421"
+  - "https://www.morrisandjames.co.nz/history"
+  - "https://www.morrisandjames.co.nz/the-matakana-site"
+  - "https://www.morrisandjames.co.nz/closing-down"
+  - "https://www.morrisandjames.co.nz/the-next-chapter"
+  - "https://www.aucklandnz.com/explore/matakana-coast"
+unmodelled: []
+notes: |
+  For 47 years, by its own count, a pottery beside its own clay pit, known all over New Zealand for big garden pots and tiles in bright glazes. It is gone: guidebooks and even the city's tourist pages of 2026 still send people here.
+  Anthony Morris, who had learned the craft in England, bought the land for its clay in 1977. Coloured glazes came with the ceramist Mike Rose in 1985; the firm went into receivership in 1990 and traded its way out, and its staff bought it in 2009.
+  Visitors were shown round free every day at 11:30, the last time on 24 October 2025. The end was announced on 22 July 2025, and there were queues at the gate during the last sale, from 1 to 16 November.
+  The land still belongs to the Morris family's trust. Former staff keep a website of its story. No Wikidata item of it was found.

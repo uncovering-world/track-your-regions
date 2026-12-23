@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tawharanui-regional-park
+ids: {wikidata: Q49569262}
+statements:
+  name: Tāwharanui Regional Park
+  alias: [Tawharanui Regional Park, Tāwharanui Open Sanctuary, Tāwharanui]
+  shape: area
+  location: {lat: -36.37219, lon: 174.82695}
+  address: "1181 Takatu Road, Matakana"
+  placed_in: New Zealand > Auckland
+  founded: {from: "1973", source: "https://en.wikipedia.org/wiki/Tāwharanui_Regional_Park", note: "made from land the regional authority bought from the Georgetti family in that year"}
+  construction:
+    - {until: "2004", source: "https://en.wikipedia.org/wiki/Tāwharanui_Regional_Park", note: "the fence of 2.5 km across the peninsula that keeps out rats, stoats and cats"}
+  use:
+    - {value: open sanctuary for birds, from: "2006", source: "https://www.aucklandnz.com/explore/tawharanui-peninsula", note: "New Zealand's first; mice, rabbits and hedgehogs are still there by the article"}
+    - {value: regional park, from: "1973", source: "https://en.wikipedia.org/wiki/Tāwharanui_Regional_Park", note: "the year the land was bought from the Georgetti family"}
+    - {value: farm, from: "187X", source: "https://en.wikipedia.org/wiki/Tāwharanui_Regional_Park", note: "part of the park is still grazed"}
+    - {value: "Māori settlement with forts (pā)", until: "187X", source: "https://en.wikipedia.org/wiki/Tāwharanui_Regional_Park", note: "sold by its owners in 1873 to 1877 by the article on the peninsula, and settled for over 800 years; two forts by the article, five by the Department of Conservation"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/tawharanui-regional-park", note: "about 80 minutes by car from the city; free. No dogs or other pets at any time. No lifeguards, by https://safeswim.org.nz/locations/tawharanui in December 2026: rip currents are common beside the rocks. No shop or café; the campground must be booked. The park was closed for pest control until 7 August 2026, by https://www.localmatters.co.nz/environment/tawharanui-park-temporarily-closed/"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/tawharanui-regional-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tāwharanui_Regional_Park"
+  picture: "Tawharanui.jpg"
+  outline: {osm: relation/9884756}
+kinds:
+  national-parks-and-reserves: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tāwharanui_Regional_Park"
+  - "https://www.aucklandnz.com/explore/tawharanui-peninsula"
+  - "https://www.aucklandnz.com/explore/tawharanui-regional-park"
+  - "https://safeswim.org.nz/locations/tawharanui"
+  - "https://www.localmatters.co.nz/environment/tawharanui-park-temporarily-closed/"
+  - "https://en.wikipedia.org/wiki/Tāwharanui_Peninsula"
+  - "https://www.aucklandnz.com/inspire/a-guide-to-aucklands-regional-parks"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tawharanui-marine-reserve/"
+  - "https://www.matakanacoast.co.nz/walking-hiking"
+  - "https://www.wikidata.org/wiki/Q49569262"
+unmodelled: []
+notes: |
+  White beaches, farm hills and bush at the end of a long peninsula, behind a fence that keeps the hunters of birds out. Kiwi, brought back in 2006 and 2007, which one may hear and with luck see after dark, and the big blue takahē live here in the open.
+  Anchor Bay is the main beach, good for surf and rock pools; it has its name from the anchor of the Phoenix, wrecked in 1879. The sea on the northern side is a marine reserve of 394 hectares, protected since 1981, first as a marine park and since 2011 as a reserve.
+  The Ecology Trail is the walk most people take; others go out to the lookout on Tokatū Point, and take one to four hours.
+  The city's tourist office gives the park 588 hectares, the article 593.8. The name speaks of the edible flower leaves of the kiekie vine.

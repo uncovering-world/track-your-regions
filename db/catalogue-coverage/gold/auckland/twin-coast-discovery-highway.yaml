@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: twin-coast-discovery-highway
+ids: {wikidata: Q111337714}
+statements:
+  name: Twin Coast Discovery Highway
+  shape: line
+  length_km: {value: 800, source: "https://www.northlandnz.com/visit/northland-journeys/the-twin-coast-discovery-highway"}
+  placed_in:
+    - New Zealand > Auckland
+    - {value: New Zealand > Northland, source: "https://www.northlandnz.com/visit/northland-journeys/the-twin-coast-discovery-highway"}
+  access: {value: open, source: "https://www.northlandnz.com/visit/northland-journeys/the-twin-coast-discovery-highway", note: "by car; seven days are just enough. No page read says whether a road on it was shut in December 2026"}
+  visible: something
+  website: "https://www.northlandnz.com/visit/northland-journeys/the-twin-coast-discovery-highway"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Twin_Coast_Discovery_Highway"
+  picture: "Twin Coast Discovery Highway - Tauhoa.jpg"
+  line: {osm: relation/14143895}
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.northlandnz.com/visit/northland-journeys/the-twin-coast-discovery-highway"
+  - "https://en.wikipedia.org/wiki/Twin_Coast_Discovery_Highway"
+  - "https://www.northlandnz.com/visit/travel-trade/suggested-itineraries/twin-coast-discovery"
+  - "https://www.wikidata.org/wiki/Q111337714"
+unmodelled: []
+notes: |
+  A round trip by road from Auckland to the top of the country and back, up one coast and down the other.
+  On the west side it passes the Kauri Museum at Matakohe, the Waipoua Forest with Tāne Mahuta, the giant kauri tree, and Hokianga Harbour. Then come Ninety Mile Beach and Cape Reinga, where the seas meet and where, in Māori belief, the spirits of the dead leave the land.
+  The way back leads by Doubtless Bay and the Bay of Islands, with the grounds where the Treaty of Waitangi was signed.
+  It begins and ends at Auckland Airport. Most of it lies in Northland, a region of its own.
+  No page read says when it was laid out.

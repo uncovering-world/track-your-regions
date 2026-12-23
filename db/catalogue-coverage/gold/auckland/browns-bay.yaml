@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: browns-bay
+ids: {wikidata: Q4976634}
+statements:
+  name: Browns Bay
+  alias:
+    - {value: Taiaotea, lang: mi, source: "https://en.wikipedia.org/wiki/Browns_Bay,_New_Zealand", note: "clear environment; the name of the creek, and of the post office of 1919"}
+  shape: area
+  location: {lat: -36.716, lon: 174.742}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1916", source: "https://en.wikipedia.org/wiki/Browns_Bay,_New_Zealand", note: "the Brown family, here since 1876, divided up their farm; the first holiday houses stood by 1919, and the name was made official in 1926"}
+  use:
+    - {value: suburb with shops and a beach, from: "195X", source: "https://en.wikipedia.org/wiki/Browns_Bay,_New_Zealand", note: "after the Harbour Bridge was built"}
+    - {value: holiday place, from: "188X", until: "195X", source: "https://en.wikipedia.org/wiki/Browns_Bay,_New_Zealand"}
+    - {value: farm of the Brown family, from: "1876", until: "1916", source: "https://en.wikipedia.org/wiki/Browns_Bay,_New_Zealand"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/browns-bay", note: "no lifeguards; those who do not swim well are told to go to Mairangi Bay or Long Bay, which have them"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/browns-bay"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Browns_Bay,_New_Zealand"
+  picture: "Browns Bay from E.jpg"
+kinds:
+  neighbourhoods: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Browns_Bay,_New_Zealand"
+  - "https://safeswim.org.nz/locations/browns-bay"
+  - "https://www.aucklandnz.com/explore/browns-bay"
+  - "https://www.wikidata.org/wiki/Q4976634"
+unmodelled:
+  - fact: "Michael King, historian of New Zealand, and John Spencer, designer of boats, lived at Browns Bay"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A suburb whose shops stand right on its beach, where people eat ramen or ice cream with Rangitoto Island in front of them. The beach is a small crescent of sand with a playground on a seafaring theme and a skate park.
+  The path south along the cliffs leads to the next beach, Rothesay Bay, and is part of the coastal walk from Long Bay to Devonport.
+  In the 1920s the dance hall and cinema named 555 drew people in boats, and for a while the place was called Naughty Bay.
+  Since the 1990s many South Africans have made their home here; in 2003 Afrikaans was the second language of the suburb.

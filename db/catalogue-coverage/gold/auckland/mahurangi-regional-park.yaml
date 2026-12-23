@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mahurangi-regional-park
+ids: {wikidata: Q32251413}
+statements:
+  name: Mahurangi Regional Park
+  shape: area
+  location: {lat: -36.50951, lon: 174.71938}
+  address: "192 Ngarewa Drive, Mahurangi West"
+  placed_in: New Zealand > Auckland
+  founded: {from: "1988-09-04", source: "https://en.wikipedia.org/wiki/Mahurangi_Regional_Park", note: "officially opened by the Governor-General; the land was bought from 1967 on"}
+  construction:
+    - {until: "1875", source: "https://en.wikipedia.org/wiki/Mahurangi_Regional_Park", note: "Sullivan Homestead, on the western shore"}
+    - {until: "1877", source: "https://en.wikipedia.org/wiki/Mahurangi_Regional_Park", note: "Scott Homestead, a boarding house on the eastern shore"}
+  use:
+    - {value: regional park, from: "1988-09-04", source: "https://en.wikipedia.org/wiki/Mahurangi_Regional_Park", note: "opened by the Governor-General; the land was bought from 1967 on"}
+    - {value: "Māori settlement with forts (pā)", until: "", source: "https://www.matakanacoast.co.nz/blog/explore-matakana-coast-history", note: "the land of Ngāti Rongo, with four forts"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/mahurangi-regional-park", note: "06:00-21:00. The western part, where the campgrounds and most walks are, was shut from January 2026 by a slip on its only road and was due to open again on 19 December 2026, with one lane and delays, by https://www.localmatters.co.nz/mahurangi-news/regional-park-re-opening-causes-concern/ of October 2026; no page read says that it did, so ask before setting out. Sadler Point is reached only by water. No lifeguards at Sullivans Bay, by https://safeswim.org.nz/locations/sullivans-bay"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/mahurangi-regional-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mahurangi_Regional_Park"
+  picture: "Otuawaea Bay in the Mahurangi Harbor.jpg"
+  outline: {osm: relation/10705633}
+kinds:
+  national-parks-and-reserves: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mahurangi_Regional_Park"
+  - "https://www.aucklandnz.com/explore/mahurangi-regional-park"
+  - "https://www.localmatters.co.nz/mahurangi-news/regional-park-re-opening-causes-concern/"
+  - "https://safeswim.org.nz/locations/sullivans-bay"
+  - "https://www.localmatters.co.nz/environment/slip-cuts-off-mahurangi-west-peninsula/"
+  - "https://www.wikidata.org/wiki/Q32251413"
+  - "https://www.matakanacoast.co.nz/blog/explore-matakana-coast-history"
+unmodelled:
+  - fact: "Mahurangi West, one of the park's three parts, was closed from January 2026 by a road slip and was announced to open again on 19 December 2026"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  Quiet bays, farm hills and bush on both sides of Mahurangi Harbour. The park lies in three pieces with the water between them, and is a favourite stop of people with boats.
+  Sullivans Bay on the western side has the long sandy beach, grass for picnics and a camp ground. Loops of two and three kilometres lead from it to lookouts above the harbour.
+  The Mahurangi Regatta, first recorded in 1858 and held every year since 1977, sails on the weekend of Auckland's Anniversary Day.
+  The land came from families who had held it for generations, and many did not want to sell. The bay belonged to a Māori family, the Sullivans, who had lived there for at least 350 years; they cooked the feast when the park was opened.
