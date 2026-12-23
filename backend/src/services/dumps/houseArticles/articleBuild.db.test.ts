@@ -154,6 +154,19 @@ describe('buildArticles (ADR-0300)', () => {
     expect(await latestArticles()).toMatchObject({ dumpDate: '2026-12-20', needs: 'nothing' });
   });
 
+  it('writes what it keeps through the log, and what it stages with the record of the files outside it', async () => {
+    // A crash of the database empties the unlogged ones, all together.
+    const { rows: logged } = await pool.query<{ relname: string; logged: boolean }>(
+      `SELECT relname, relpersistence = 'p' AS logged FROM pg_class
+        WHERE relnamespace = 'workbench'::regnamespace AND relname = ANY($1::text[])`,
+      [TABLES],
+    );
+    expect(Object.fromEntries(logged.map(({ relname, logged }) => [relname, logged]))).toEqual({
+      house_articles: true, house_article_links: true, house_article_editions: true,
+      house_article_parts: false, house_article_staging: false, house_title_staging: false,
+    });
+  });
+
   it('goes on after a cut from the file it was at, and keeps nothing of that file twice', async () => {
     cut = 'enwiki-1';
     await expect(build()).rejects.toThrow('The connection was closed');
