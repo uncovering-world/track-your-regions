@@ -52,7 +52,6 @@ import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { reopenMergedPair } from './mergeProposalAnswers.js';
 import { reopenSeriesQuestionOfMerge } from '../../db/seriesQuestionWriter.js';
 import { reopenSeparationsUndoneBy } from './separationReopening.js';
-import { placeAfterRelease } from './publishContents.js';
 import { moveViewChoices } from './viewChoices.js';
 import { foldLinks, moveLinks, unfoldLinks, type FoldedLinks } from './workWriter.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
@@ -217,10 +216,6 @@ export async function mergePlaces(
   } finally {
     client.release(unusable);
   }
-  // The survivor holds the folded place's records now, and with them its
-  // ground; the folded place's own ground is placed nowhere any more.
-  await placeAfterRelease(survivorId, 'Merging into experience %d moved its records');
-  await placeAfterRelease(foldedId, 'Merging experience %d into another folded its ground');
   return { result: { mergeId } };
 }
 
@@ -522,8 +517,6 @@ export async function undoMerge(
   } finally {
     client.release(unusable);
   }
-  await placeAfterRelease(merge.survivor_id, 'Undoing a merge moved records off experience %d');
-  await placeAfterRelease(merge.folded_id, 'Undoing a merge moved records back to experience %d');
   return { result: { survivorId: merge.survivor_id, foldedId: merge.folded_id } };
 }
 

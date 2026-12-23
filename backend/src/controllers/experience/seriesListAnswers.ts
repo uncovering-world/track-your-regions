@@ -37,7 +37,6 @@ import {
 } from '../../db/seriesQuestionWriter.js';
 import { groupStatements } from '../../services/sync/seriesCandidates.js';
 import { writeGroupStatementParts } from '../../services/sync/statementPartWriter.js';
-import { placeAfterRelease } from './publishContents.js';
 import { namesOf, openQuestion, underLocks, type Outcome } from './seriesAnswers.js';
 import { seriesQuestionOpenSql } from './seriesQuestionPredicates.js';
 
@@ -89,8 +88,7 @@ async function answerable(): Promise<ListRead[]> {
 
 /**
  * Answer every open question the list answers (above), each under its own
- * locks and transaction, then place each group made, as a curator's answer
- * does. Answers how many it answered; one refused, or changed since it was
+ * locks and transaction. Answers how many it answered; one refused, or changed since it was
  * read, is left for a curator, or for the next run, and one that fails is
  * logged and leaves the others to be answered.
  */
@@ -104,7 +102,6 @@ export async function answerSeriesFromTheList(): Promise<number> {
         continue;
       }
       answered += 1;
-      await placeAfterRelease(read.experience_id, 'The World Heritage list answered that experience %d is a group of places');
     } catch (error) {
       console.error('[Series check] The World Heritage list\'s answer to experience %d failed:', read.experience_id, error);
     }
