@@ -1,11 +1,12 @@
--- restore-check.sql: what a dump and a restore need of the domain files (#2654). pg_restore loads the
+-- restore-check.sql: what a dump and a restore need of the schema (#2654). pg_restore loads the
 -- rows and builds the indexes with an empty search_path, so whatever a constraint, an index, a default,
 -- a generated column or a trigger's condition evaluates must find its objects without one.
 -- scripts/sql-db-check.mjs runs it as
 --   psql -X -v 'tables=["SCHEMA"."NAME", ...]' -v 'types=["SCHEMA"."NAME", ...]' -f restore-check.sql
--- in the database the domain files were loaded into; tables and types name what the domain files create,
--- so nothing of 01-schema.sql, which the gates leave out, is asked. What those objects reach is followed
--- into every schema of the database's own (public, workbench), legacy objects included. One line per finding, then one
+-- in the database the files were loaded into; tables and types name what they create, 01-schema.sql
+-- included, since a restore loads its rows too. The dump the gate restores holds the few rows the files
+-- write, so a CHECK or a generated column of an empty table is asked here alone. What those objects reach is
+-- followed into every schema of the database's own (public, workbench). One line per finding, then one
 -- verdict line: RESTORE_CHECK CLEAN or RESTORE_CHECK FAILED.
 \set ON_ERROR_STOP on
 \pset format unaligned
