@@ -210,7 +210,7 @@ of a list the one with the lower ordinal comes first: it has ended, and no date 
 the other way round (`statedAfter`). A date that is not known holds nothing apart and refuses nothing:
 a painting stolen on a day nobody knows and back in 1995 is two periods. So are two within one year:
 a place destroyed in 2010 and open again from 2010. `comesBefore` in `@tyr/shared/lifetime` states the
-rule, and the deferred trigger `periods_hold_apart()` (`db/init/01-schema.sql`) holds each table to
+rule, and the deferred trigger `periods_hold_apart()` (`db/init/05-time.sql`) holds each table to
 it, whose own trigger names the columns that make a list. Of what a place says, standing, a ruin and a time not
 in worship hold apart, a past position does in whatever order the list has, and uses and closures may overlap.
 `periodsHoldApart.db.test.ts` asks the same cases of every table and of `comesBefore`, and
