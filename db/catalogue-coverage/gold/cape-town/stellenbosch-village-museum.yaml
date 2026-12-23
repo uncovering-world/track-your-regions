@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stellenbosch-village-museum
+ids: {wikidata: Q15961417}
+statements:
+  name: Village Museum
+  alias: [Stellenbosch Village Museum, Dorpsmuseum, Stellenbosch Museum]
+  shape: area
+  location: {lat: -33.9374, lon: 18.8629}
+  address: "18 Ryneveld Street, Stellenbosch"
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: stellenbosch, source: "https://en.wikipedia.org/wiki/Stellenbosch_Museum", note: "in the centre of the town"}
+  founded: {from: "1962-03-23", source: "https://en.wikipedia.org/wiki/Stellenbosch_Museum", note: "the Stellenbosch Museum, by proclamation; it was then in Grosvenor House alone"}
+  construction:
+    - {from: "185X", until: "", source: "https://en.wikipedia.org/wiki/Stellenbosch_Museum", note: "an upper storey added to the house of O. M. Bergh, in the second half of the 19th century"}
+    - {until: "1709", source: "https://stelmus.co.za/village-museum/the-schreuderhuis/", note: "Schreuderhuis; August 1707 by https://en.wikipedia.org/wiki/Stellenbosch_Museum"}
+    - {from: "1781", until: "1782", source: "https://en.wikipedia.org/wiki/Stellenbosch_Museum", note: "Grosvenor House; it was added to until 1803, when it got its look of today, by https://stelmus.co.za/village-museum/grosvenor-house/"}
+    - {until: "1789", source: "https://stelmus.co.za/village-museum/blettermanhuis/", note: "Blettermanhuis; the English article says only between 1787 and 1817"}
+  maker:
+    - {value: Sebastian Schreuder, role: builder, source: "https://en.wikipedia.org/wiki/Stellenbosch_Museum", note: "of Schreuderhuis"}
+    - {value: Hendrik Lodewyk Bletterman, role: builder, source: "https://en.wikipedia.org/wiki/Stellenbosch_Museum", note: "of Blettermanhuis"}
+    - {value: Christiaan Ludolph Neethling, role: builder, source: "https://en.wikipedia.org/wiki/Stellenbosch_Museum", note: "of Grosvenor House"}
+  stood: {from: "1709", source: "https://stelmus.co.za/village-museum/the-schreuderhuis/", note: "the oldest of the four houses"}
+  use:
+    - {value: museum, from: "1962-03-23", source: "https://en.wikipedia.org/wiki/Stellenbosch_Museum"}
+    - {value: police headquarters, from: "1879~", until: "1969", source: "https://en.wikipedia.org/wiki/Stellenbosch_Museum", note: "Blettermanhuis"}
+    - {value: offices and courtroom of the magistrate, from: "1824", until: "", source: "https://en.wikipedia.org/wiki/Stellenbosch_Museum", note: "Blettermanhuis"}
+  access: {value: open, source: "https://stelmus.co.za/", note: "Monday to Saturday 09:00-17:00; Sunday 10:00-16:00 from September to April and 10:00-13:00 from May to August; closed on Good Friday, Easter Sunday and Christmas Day (page read in December 2026, without a date). 09:00-14:00 on 24, 26 and 31 December 2026 and closed on 1 January 2027, by https://www.visitstellenbosch.org/festive-season-operating-hours/"}
+  visible: something
+  website: "https://stelmus.co.za/village-museum/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Stellenbosch_Museum"
+  picture: "Bletterman House.JPG"
+kinds:
+  history-museums: {}
+  historic-houses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q15961417"
+  - "https://en.wikipedia.org/wiki/Stellenbosch_Museum"
+  - "https://af.wikipedia.org/wiki/Stellenbosch_Museum"
+  - "https://stelmus.co.za/"
+  - "https://stelmus.co.za/village-museum/"
+  - "https://stelmus.co.za/village-museum/the-schreuderhuis/"
+  - "https://stelmus.co.za/village-museum/blettermanhuis/"
+  - "https://stelmus.co.za/village-museum/grosvenor-house/"
+  - "https://stelmus.co.za/village-museum/berghhuis/"
+  - "https://stelmus.co.za/voc-kruit-huis/"
+  - "https://www.visitstellenbosch.org/festive-season-operating-hours/"
+  - "https://capewinelandsmuseums.co.za/"
+unmodelled: []
+notes: |
+  Four houses in the centre of the old town, each furnished as in a time of its own, with a garden to match.
+  Schreuderhuis is a cottage with a clay floor and a thatched roof, shown as in about 1709; the museum calls it the oldest restored and documented town
+  house of South Africa. Blettermanhuis, with its gables, is the house of a rich magistrate. Grosvenor House has two floors and a grand front in the
+  classical style. The house of O. M. Bergh, who lived there from 1836, is full of heavy furniture and trinkets, as the time of Queen Victoria liked it.
+  In an outbuilding of Blettermanhuis there was a school for slaves from 1825, and the police had the main house until 1969.
+  The museum also has the powder house of the Dutch East India Company on the Braak, finished in 1777, and a museum of toys and miniatures; both stand
+  elsewhere in the town. The powder house costs R10 and is open Monday to Friday 09:00-16:30.
+  An entrance fee is charged; no page read says how much.
+  The Wikidata item and the articles are on the whole Stellenbosch Museum, of which the Village Museum is the main part.

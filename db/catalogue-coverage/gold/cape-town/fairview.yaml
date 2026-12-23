@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fairview
+ids: {wikidata: Q5430892}
+statements:
+  name: Fairview
+  alias:
+    - Fairview Wine and Cheese
+    - {value: Bloemkoolfontein, from: "1693", until: "", source: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese", note: "the farm's name until late in the 19th century"}
+  shape: area
+  location: {lat: -33.7725, lon: 18.92361}
+  placed_in: South Africa > Western Cape > Cape Winelands > Drakenstein
+  within: {value: cape-winelands, source: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese"}
+  founded: {from: "1693", source: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese", note: "the farm, given to Steven Vervey"}
+  construction: {from: "1981", until: "1981", source: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese", note: "the goat tower"}
+  stood: {from: "1693", source: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese", note: "the farm on this ground"}
+  use:
+    - {value: wine farm, from: "1699", source: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese", note: "the first wine on record"}
+    - {value: cheese dairy, from: "1980", source: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese", note: "the tasting room every day of the week. No page that may be read gives the hours or the price of today"}
+  visible: something
+  website: {value: "https://www.fairview.co.za/", source: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese", note: "its terms refuse programs, and nothing here is taken from it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese"
+  picture: "FairviewGoatTower.JPG"
+kinds:
+  wineries-and-vineyards: {}
+  farms-and-workshops: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5430892"
+  - "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese"
+  - "https://sahistory.org.za/place/fairview-wine-and-cheese-estate-near-paarl"
+  - "https://southafrica.co.za/cape-winelands-paarl-fairview.html"
+unmodelled: []
+notes: |
+  A lively farm on the south-western slope of Paarl Mountain where wine is tasted together with the farm's own cheese of goat's and cow's milk, six wines
+  with six cheeses.
+  In front of the tasting room stands the goat tower of 1981, the home of a few Saanen goats; the rest of the herd, several hundred, lives across the
+  road. Charles Back had seen such a tower in Portugal.
+  There is a shop with cheese, bread and jam, and a restaurant, the Goatshed, in an old cellar.
+  Charles Back, who had come from Lithuania and begun as a butcher, bought the farm in 1937. His grandson of the same name runs it, and also owns the
+  wines called Goats do Roam.
+  Cyril Back began the cheese in 1980 with the help of Michele Agostinelli, an Italian who had come as a prisoner of war. Fairview was one of the first
+  farms to sell to visitors at the cellar door.

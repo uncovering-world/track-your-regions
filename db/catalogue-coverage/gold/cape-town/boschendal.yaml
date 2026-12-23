@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boschendal
+ids: {wikidata: Q390505}
+statements:
+  name: Boschendal
+  shape: area
+  location: {lat: -33.87417, lon: 18.97583}
+  address: "Helshoogte Road, R310, Pniel"
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: cape-winelands, source: "https://en.wikivoyage.org/wiki/Cape_Winelands"}
+  founded: {from: "1685", source: "https://en.wikipedia.org/wiki/Boschendal", note: "the date of the farm's title; the first owner, Jean le Long, came to the Cape later and had his deed written in 1713"}
+  construction:
+    - {until: "1812", source: "https://en.wikipedia.org/wiki/Boschendal", note: "the manor house, on the site of an older one"}
+    - {until: "1802", source: "https://nl.wikipedia.org/wiki/Boschendal", note: "the gables of the coach house and the wine cellar"}
+  stood: {from: "1685", source: "https://sahistory.org.za/place/boschendal-wine-estate-cape-town", note: "the estate on this ground"}
+  use:
+    - {value: wine farm, from: "1969", source: "https://en.wikipedia.org/wiki/Boschendal", note: "wine of its own name again, under the Anglo American company"}
+    - {value: fruit farm, from: "1897", source: "https://nl.wikipedia.org/wiki/Boschendal", note: "under Cecil Rhodes; fruit is grown to this day"}
+    - {value: wine farm, from: "1715", until: "1890", source: "https://sahistory.org.za/place/boschendal-wine-estate-cape-town", note: "of the De Villiers family, until 1879; an insect, phylloxera, killed the vines in 1890, by https://en.wikipedia.org/wiki/Boschendal"}
+  access: {value: open, source: "https://boschendal.com/experiences/wine-tasting/", note: "tasting every day, booked and paid ahead, or without booking if there is room: at the Cellar Door 09:30-16:30, in the Manor House 09:30-17:30, on Friday until 16:30 (page of December 2026). Visitors may walk freely over most of the farm, by https://af.wikipedia.org/wiki/Boschendal"}
+  visible: something
+  website: "https://boschendal.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boschendal"
+  picture: "Boschendal voorzijde.JPG"
+kinds:
+  wineries-and-vineyards: {}
+  historic-houses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q390505"
+  - "https://en.wikipedia.org/wiki/Boschendal"
+  - "https://af.wikipedia.org/wiki/Boschendal"
+  - "https://nl.wikipedia.org/wiki/Boschendal"
+  - "https://de.wikipedia.org/wiki/Boschendal"
+  - "https://boschendal.com/"
+  - "https://boschendal.com/experiences/wine-tasting/"
+  - "https://boschendal.com/contact-us/"
+  - "https://boschendalwines.com/about-boschendal/"
+  - "https://sahistory.org.za/place/boschendal-wine-estate-cape-town"
+  - "https://en.wikivoyage.org/wiki/Cape_Winelands"
+unmodelled:
+  - fact: "Cecil Rhodes owned Boschendal, between Stellenbosch and Franschhoek, from 1897 and made it a part of his fruit farms"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  One of the oldest wine farms in the country, between the Simonsberg and the Groot Drakenstein, with a white manor house of 1812 at the end of an
+  avenue. A visitor can taste wine in the house itself or at the Cellar Door, eat in a restaurant or a picnic on the lawns, walk and cycle, and stay the
+  night in a cottage.
+  Beside the drive stand the old coach house, the wine cellar and the quarters of the slaves, and in front of the house a slave bell.
+  Its first owners were Huguenots; the De Villiers family had it from 1715 for 164 years. Rhodes bought it in 1897 by the Dutch article and South African
+  History Online; the English article gives 1887 in one line and 1897 in another. The Anglo American company bought it in 1969 and it was sold on in 2003
+  and 2012.
+  Paul de Villiers had the manor house given its present form; his initials and those of his wife, Anna Susanna Louw, are on a gable. Herbert Baker restored the
+  house for Rhodes and Gawie Fagan after 1969, and it was opened to the public in 1976.
+  Boschendal's Blanc de Noir, a pale wine from red grapes, was a novelty in its time.

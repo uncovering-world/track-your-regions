@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stellenbosch-university-botanical-garden
+ids: {wikidata: Q7607242}
+statements:
+  name: Stellenbosch University Botanical Garden
+  alias: [Universiteit Stellenbosch Botaniese Tuin]
+  shape: area
+  location: {lat: -33.93611, lon: 18.86528}
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: stellenbosch-university, source: "https://af.wikipedia.org/wiki/Universiteit_Stellenbosch_Botaniese_Tuin", note: "among its buildings in the centre of the town"}
+  founded: {from: "1902", source: "https://en.wikipedia.org/wiki/Stellenbosch_University_Botanical_Garden", note: "Augusta Vera Duthie's plants for students, beside the Main Building"}
+  construction: {from: "1922", source: "https://en.wikipedia.org/wiki/Stellenbosch_University_Botanical_Garden", note: "laid out on the ground of today at the wish of Gert Cornelius Nel; 1921 by the Afrikaans article"}
+  stood: {from: "1922", source: "https://en.wikipedia.org/wiki/Stellenbosch_University_Botanical_Garden"}
+  use: {value: botanical garden, from: "1922", source: "https://en.wikipedia.org/wiki/Stellenbosch_University_Botanical_Garden"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Stellenbosch_University_Botanical_Garden", note: "open to the public. Over the holidays of 2026 it is open 08:00-17:00 on 26 and 31 December, 08:00-12:00 on 24 December, and closed on 25 December and 1 January, by https://www.visitstellenbosch.org/festive-season-operating-hours/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Stellenbosch_University_Botanical_Garden"
+  picture: "Stellenbosch University Botanical Garden - garden.jpg"
+  outline: {osm: way/304581903}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://www.wikidata.org/wiki/Q7607242"
+  - "https://en.wikipedia.org/wiki/Stellenbosch_University_Botanical_Garden"
+  - "https://af.wikipedia.org/wiki/Universiteit_Stellenbosch_Botaniese_Tuin"
+  - "https://www.visitstellenbosch.org/festive-season-operating-hours/"
+unmodelled: []
+notes: |
+  A small garden in the middle of the town with very many kinds of plants, the oldest university garden in South Africa. Hans Herre was its first
+  curator, from 1925.
+  To see: what is probably the largest collection of bonsai open to the public in the country, two houses for the plants of dry places, with
+  welwitschias, water lily ponds, insect-eating plants, and tall redwoods. Erica verticillata grows here, a heath that no longer grows in the wild.
+  It has a shop that serves as a visitor centre and a restaurant, Katjiepiering. No page read gives today's fee.

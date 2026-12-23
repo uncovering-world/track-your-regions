@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: huguenot-memorial-museum
+ids: {wikidata: Q2429656}
+statements:
+  name: Huguenot Memorial Museum
+  alias: [Hugenote-gedenkmuseum, Saasveld]
+  shape: point
+  location: {lat: -33.91401, lon: 19.12388}
+  address: "Lambrechts Street, Franschhoek"
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: franschhoek, source: "https://museum.co.za/"}
+  founded: {from: "1960", source: "https://museum.co.za/saasveld/", note: "the year it was proclaimed; it began in two rooms of the curator's house"}
+  construction:
+    - {until: "1976", source: "https://museum.co.za/annex/", note: "the Annex across the street"}
+    - {until: "1967-03-11", source: "https://museum.co.za/saasveld/", note: "Saasveld put up again here, with what was saved of the house of 1791 in Cape Town"}
+  maker:
+    - {value: Brian Mansergh, role: architect, source: "https://museum.co.za/saasveld/", note: "led the rebuilding"}
+    - {value: Franschhoek Meesterbouers, role: builder, source: "https://museum.co.za/saasveld/", note: "of the rebuilding"}
+  stood: {from: "1967", source: "https://museum.co.za/saasveld/", note: "in Franschhoek; the first Saasveld stood in Kloof Street in Cape Town from 1791 to 1954"}
+  use: {value: museum, from: "1967-03-11", source: "https://museum.co.za/saasveld/"}
+  access: {value: open, source: "https://museum.co.za/", note: "Monday to Saturday and public holidays 09:00-17:00, on Sunday only from October to April; closed on 1 January, Good Friday and 25 December. R100, students and children R50, last ticket at 16:15 (page read in December 2026)"}
+  visible: something
+  website: "https://museum.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Huguenot_Memorial_Museum"
+  picture: "Franschhoek Huguenot Museum.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2429656"
+  - "https://en.wikipedia.org/wiki/Huguenot_Memorial_Museum"
+  - "https://af.wikipedia.org/wiki/Hugenote-gedenkmuseum"
+  - "https://nl.wikipedia.org/wiki/Hugenote-Gedenkmuseum"
+  - "https://museum.co.za/"
+  - "https://museum.co.za/saasveld/"
+  - "https://museum.co.za/annex/"
+  - "https://sahistory.org.za/place/huguenot-memorial-museum-franschhoek"
+  - "https://museum.co.za/slave-lodge/"
+unmodelled:
+  - fact: "Saasveld, the house of the Huguenot Memorial Museum in Franschhoek, is generally accepted to have been designed by Louis Michel Thibault and decorated by Anton Anreith"
+    class: attributed-maker
+    missing: "a maker held by attribution"
+  - fact: "Saasveld was built in 1791 in Kloof Street, Cape Town, was pulled down in 1954 and rebuilt at Franschhoek as the Huguenot Memorial Museum by 1967"
+    class: reused-part
+    missing: "a house made in another place and set up here later, with its years there"
+notes: |
+  The story of the French Protestants who came to the Cape, told next to their monument: why they fled, what they brought, how they lived, and the many
+  families that go back to them. There are bibles, furniture, silver and papers.
+  One buys the ticket in the Annex, which has rooms on the town, its plants and the Khoisan, and crosses the street to Saasveld. The same visit takes in
+  the monument, a garden of wild flowers and a small museum of perfume, which calls itself the first in South Africa. It is in the building behind
+  Saasveld that the museum calls the slave lodge.
+  Saasveld was the house of Baron Willem Ferdinand van Reede van Oudtshoorn. When it was pulled down, the house had been measured and doors, slates and
+  ornaments were kept. Nine lorries of Franschhoek's farmers fetched them on 26 July 1957, and President C. R. Swart opened the museum on 11 March 1967.
+  The house goes by the museum's dates; South African History Online has the fight over pulling it down lost in 1957, not before 1954.

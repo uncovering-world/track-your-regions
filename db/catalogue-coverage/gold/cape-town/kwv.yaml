@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kwv
+ids: {wikidata: Q1719217}
+statements:
+  name: KWV Wine Emporium
+  alias: [KWV, KWV Emporium, Koöperatieve Wijnbouwers Vereniging van Zuid-Afrika]
+  shape: area
+  location: {value: {lat: -33.76308, lon: 18.96639}, source: "https://kwv.co.za/experience-kwv/experience-cathedral-cellar/", note: "the point the company gives; the item is on the company"}
+  address: "Kohler Street, Paarl"
+  placed_in: South Africa > Western Cape > Cape Winelands > Drakenstein
+  within: {value: paarl, source: "https://en.wikipedia.org/wiki/Paarl"}
+  founded: {from: "1918-01-08", source: "https://en.wikipedia.org/wiki/KWV_South_Africa", note: "the company, by the wine farmers of the Cape with Charles Kohler as chairman"}
+  construction:
+    - {until: "1926", source: "https://kwv.co.za/experience-kwv/house-of-fire/", note: "the House of Fire, where the first brandy was distilled in that year"}
+    - {until: "1930", source: "https://kwv.co.za/experience-kwv/experience-cathedral-cellar/", note: "the Cathedral Cellar"}
+  stood: {from: "1926", source: "https://kwv.co.za/experience-kwv/house-of-fire/", note: "the House of Fire, the older of the two buildings that a page dates"}
+  use: {value: winery, source: "https://kwv.co.za/experience-kwv/experience-emporium/"}
+  access: {value: open, source: "https://kwv.co.za/experience-kwv/experience-cathedral-cellar/", note: "a tour of the cellar with a tasting, R160, Monday to Friday at 10:00, 11:00 and 14:15, Saturday at 10:00, Sunday and public holidays at 10:00 if booked; closed shoes are asked for. Tastings from R90, by https://kwv.co.za/experience-kwv/experience-emporium/: Monday to Friday 09:00-16:00, Saturday until 15:00 and Sunday until 13:00, in December every day 09:00-17:00 (pages of late 2026)"}
+  visible: something
+  website: "https://kwv.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/KWV_South_Africa"
+  picture: "Cellier cathédrale de la KWV.jpg"
+  outline: {osm: way/228683216}
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1719217"
+  - "https://en.wikipedia.org/wiki/KWV_South_Africa"
+  - "https://af.wikipedia.org/wiki/KWV"
+  - "https://de.wikipedia.org/wiki/KWV_Holdings"
+  - "https://en.wikipedia.org/wiki/Paarl"
+  - "https://en.wikipedia.org/wiki/South_African_wine"
+  - "https://kwv.co.za/"
+  - "https://kwv.co.za/our-company/our-history/"
+  - "https://kwv.co.za/experience-kwv/experience-emporium/"
+  - "https://kwv.co.za/experience-kwv/experience-cathedral-cellar/"
+  - "https://kwv.co.za/experience-kwv/house-of-fire/"
+unmodelled: []
+notes: |
+  The cellars of the company that ruled South African wine for most of the 20th century. They cover over 22 hectares in Paarl, one of the largest cellar
+  complexes in the world by the company's own words.
+  The tour leads to the Cathedral Cellar, a long hall under a high round vault with tinted windows and 32 great vats of 12,000 litres. It has its name
+  from a Dutch poet, Antonie Donkersloot, who called it a cathedral of wine. The architect Johann Wessels renovated it by 2005. In another old building, the House of Fire, brandy was first distilled in
+  1926; it has a tour of its own, not for anyone under 18.
+  Wine farmers founded KWV as a co-operative in 1918, against a glut of wine that had ruined prices. The state gave it power over the making, sale and
+  export of wine and spirits, and it kept that power until the 1990s. In 1997 it became an ordinary company.
+  The survey's name is of the place a visitor goes to; the Wikidata item and the articles are on the company. No item of the cellars was found.

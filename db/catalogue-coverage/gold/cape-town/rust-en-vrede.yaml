@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rust-en-vrede
+ids: {wikidata: Q121077681}
+statements:
+  name: Rust en Vrede
+  alias: [Rust en Vrede Wine Estate, Bonterivier]
+  shape: area
+  location: {lat: -33.99749, lon: 18.85571}
+  address: "Annandale Road, Stellenbosch"
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: cape-winelands, source: "https://af.wikipedia.org/wiki/Rust_en_Vrede"}
+  founded: {from: "1694-03-12", source: "https://rustenvrede.com/", note: "the farm: the day of its title deed, from Simon van der Stel"}
+  construction:
+    - {from: "1984", until: "1984", source: "https://af.wikipedia.org/wiki/Rust_en_Vrede", note: "the underground cellar"}
+    - {until: "1780", source: "https://rustenvrede.com/a-brief-history/", note: "the old cellar; the manor house is of the late 18th century"}
+  maker:
+    - {value: Johan Lorenz Liebentreu, role: builder, source: "https://af.wikipedia.org/wiki/Rust_en_Vrede", note: "of the manor house, for his son"}
+    - {value: Gawie Fagan, role: architect, source: "https://af.wikipedia.org/wiki/Rust_en_Vrede", note: "of the underground cellar"}
+  stood: {from: "1694", source: "https://rustenvrede.com/", note: "the estate on this ground"}
+  use:
+    - {value: wine farm, from: "1978", source: "https://rustenvrede.com/a-brief-history/", note: "the first vintage after decades without wine"}
+    - {value: wine farm, until: "", source: "https://rustenvrede.com/a-brief-history/", note: "in an earlier time; the old cellar is of 1780"}
+    - {value: restaurant, from: "2007-11", source: "https://rustenvrede.com/a-brief-history/", note: "in the old cellar"}
+  access: {value: open, source: "https://rustenvrede.com/contact-us/", note: "tasting Monday to Saturday 09:00-17:00, Sunday 10:00-16:00, lunch 12:00-15:00; closed on Christmas Day and Good Friday (page read in December 2026). The manor house is lived in and is seen from outside"}
+  visible: something
+  website: "https://rustenvrede.com/"
+  wikipedia_url: "https://af.wikipedia.org/wiki/Rust_en_Vrede"
+  picture: "Rust en Vrede 9.JPG"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q121077681"
+  - "https://af.wikipedia.org/wiki/Rust_en_Vrede"
+  - "https://rustenvrede.com/"
+  - "https://rustenvrede.com/a-brief-history/"
+  - "https://rustenvrede.com/contact-us/"
+  - "https://rustenvrede.com/tasting-room/"
+  - "https://rustenvrede.com/restaurant/"
+unmodelled: []
+notes: |
+  A small farm of red wines at the foot of the Helderberg, south of Stellenbosch, with a white manor house of six gables under oaks. One tastes in the
+  cellar or under the trees, and the staff show the underground cellar if asked.
+  At midday there is a plain lunch of steak or salmon with a glass of wine, without booking. In the evening the restaurant in the old cellar serves a
+  menu of six courses, which must be booked.
+  Gawie Fagan restored the old buildings from 1977 on.
+  Jannie Engelbrecht and his wife Ellen bought the farm in 1977, and their son Jean owns it now. Nelson Mandela chose its wine for the Nobel dinner in
+  Oslo in 1993.
+  The farm of the grant was larger and was called Bonterivier.

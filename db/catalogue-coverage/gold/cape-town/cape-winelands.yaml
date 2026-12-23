@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-winelands
+ids: {wikidata: Q4805057}
+statements:
+  name: Cape Winelands
+  alias: [Winelands, Boland, Kaapse Wynland]
+  shape: area
+  placed_in: South Africa > Western Cape > Cape Winelands
+  access: {value: open, source: "https://www.visitstellenbosch.org/wine/", note: "each farm has its own gate and hours, and most charge a tasting fee; the page advises to look up the hours and the booking of each, above all at weekends and on public holidays, and to take three or four farms in a day (page of October 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boland,_Western_Cape"
+  picture: "Stellenbosch vineyards.jpg"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4805057"
+  - "https://en.wikipedia.org/wiki/Boland,_Western_Cape"
+  - "https://af.wikipedia.org/wiki/Boland"
+  - "https://de.wikipedia.org/wiki/Kapweinland"
+  - "https://en.wikipedia.org/wiki/Western_Cape_wine"
+  - "https://en.wikipedia.org/wiki/Cape_Winelands_District_Municipality"
+  - "https://en.wikipedia.org/wiki/Stellenbosch"
+  - "https://www.visitstellenbosch.org/wine/"
+  - "https://wineroute.co.za/about-us/pioneers/"
+  - "https://www.wosa.co.za/The-Industry/Winegrowing-Areas/Winelands-of-South-Africa/"
+  - "https://www.wosa.co.za/The-Industry/History/Three-Centuries-of-Cape-Wine/Research-Notes-by-Professor-DJ-Van-Zyl/"
+unmodelled:
+  - fact: "Stellenbosch, Paarl and Franschhoek in the Cape Winelands are districts of the Wine of Origin scheme, in its Coastal Region"
+    class: product-label
+    missing: "a protected designation of a wine's origin, and when it was granted"
+notes: |
+  The valleys and mountains east of Cape Town where most of the country's best known wine farms stand, many of them with white gabled houses of the
+  17th to the 19th century. Three towns are its heart for a visitor: Stellenbosch, Franschhoek and Paarl.
+  Slaves planted and tended these vines until slavery ended in 1834.
+  The region has no fixed border. The English article puts its core around Stellenbosch, Paarl and Worcester and says that it is about the
+  area of the district of the Cape Winelands, which was called the Boland until 2004. So it is placed in that district, and it has no point of its own:
+  the item gives none, and the Afrikaans article's -34, 19 is rounded to whole degrees.
+  The first wine route of South Africa opened here, at Stellenbosch, in 1971: Frans Malan of Simonsig, Niel Joubert of Spier and Spatz Sperling of
+  Delheim took the idea from Burgundy. Harvest is from January to March.
+  In 2004 the Winelands were put on South Africa's tentative list for World Heritage; they are not a World Heritage site.

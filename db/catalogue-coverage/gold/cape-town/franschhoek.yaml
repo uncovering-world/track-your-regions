@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: franschhoek
+ids: {wikidata: Q1025086}
+statements:
+  name: Franschhoek
+  alias:
+    - Fransche Hoek
+    - Le Coin Français
+    - French Corner
+    - {value: Olifantshoek, until: "", source: "https://en.wikipedia.org/wiki/Franschhoek", note: "the valley's older name, after its elephants"}
+  shape: area
+  location: {lat: -33.91667, lon: 19.13333}
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: cape-winelands, source: "https://en.wikivoyage.org/wiki/Franschhoek"}
+  founded: {from: "1688", source: "https://sahistory.org.za/place/franschhoek", note: "by the Huguenots, who were given land in the valley; the village itself grew around a chapel of 1833, by https://museum.co.za/village-develops/"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Franschhoek", note: "a town with one long main street, which is walked"}
+  visible: something
+  website: "https://franschhoek.org.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Franschhoek"
+  picture: "South Africa-Franschhoek-001.jpg"
+  outline: {osm: way/853245392}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1025086"
+  - "https://en.wikipedia.org/wiki/Franschhoek"
+  - "https://af.wikipedia.org/wiki/Franschhoek"
+  - "https://en.wikivoyage.org/wiki/Franschhoek"
+  - "https://franschhoek.org.za/"
+  - "https://museum.co.za/village-develops/"
+  - "https://sahistory.org.za/place/franschhoek"
+unmodelled:
+  - fact: "Franschhoek is a district of the Wine of Origin scheme"
+    class: product-label
+    missing: "a protected designation of a wine's origin, and when it was granted"
+notes: |
+  A small town closed in by mountains, about 75 km from Cape Town, known for its restaurants and for the wine farms around it, many of which still bear
+  the French names their first owners gave them.
+  These were Huguenots, Protestants who fled France after their faith was banned there in 1685. Almost 300 came to the Cape in 1688 and were given land in
+  this valley; the Afrikaans article counts 176. Khoisan people had lived here before them. The Huguenots' descendants lost the French language over the
+  generations; what is left of it is in the names of families and farms.
+  The village was laid out on parts of the farms La Cotte and Cabrière. In August 1860 it was renamed Roubaixdorp, after a member of parliament, and soon
+  got its old name back.
+  Since 2000 it has belonged to the municipality of Stellenbosch. In July there is a Bastille Festival, held since 1994.
+  To see in or by the town: the Huguenot Monument and museum, the wine tram, and the pass above it, which have files of their own.

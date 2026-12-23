@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: drakenstein-correctional-centre
+ids: {wikidata: Q5305654}
+statements:
+  name: Drakenstein Correctional Centre
+  alias:
+    - {value: Victor Verster Prison, until: "2000", source: "https://sahistory.org.za/place/victor-verster-prison"}
+    - Groot Drakenstein Prison
+    - Drakenstein-gevangenis
+  shape: area
+  location: {lat: -33.84361, lon: 19.01611}
+  address: "R301, between Paarl and Franschhoek"
+  placed_in: {value: South Africa > Western Cape > Cape Winelands > Drakenstein, source: "https://en.wikipedia.org/wiki/Drakenstein_Correctional_Centre"}
+  within: {value: cape-winelands, source: "https://www.southafrica.net/gl/en/travel/article/drakenstein-correctional-centre"}
+  stood: true
+  use: {value: prison, source: "https://en.wikipedia.org/wiki/Drakenstein_Correctional_Centre", note: "a working one, of low security"}
+  access: {value: restricted, source: "https://www.southafrica.net/gl/en/travel/article/drakenstein-correctional-centre", note: "a working prison, which the page calls an unofficial attraction; the statue stands outside the main gate. The house where Mandela lived is kept as a museum; no page read says how a visitor gets in"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Drakenstein_Correctional_Centre"
+  picture: "Mandela statue at Drakenstein Correctional Facility (13263918723).jpg"
+  outline: {osm: way/1353976677}
+kinds:
+  historical-sites: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5305654"
+  - "https://en.wikipedia.org/wiki/Drakenstein_Correctional_Centre"
+  - "https://af.wikipedia.org/wiki/Drakenstein-gevangenis"
+  - "https://nl.wikipedia.org/wiki/Drakenstein-gevangenis"
+  - "https://en.wikipedia.org/wiki/Paarl"
+  - "https://sahistory.org.za/place/victor-verster-prison"
+  - "https://sahistory.org.za/dated-event/mandela-moved-victor-verster-prison"
+  - "https://www.southafrica.net/gl/en/travel/article/drakenstein-correctional-centre"
+  - "https://www.sa-venues.com/attractionswc/groot-drakenstein-prison.htm"
+  - "https://www.ewn.co.za/2026/02/11/from-secret-meetings-to-reform-president-returns-to-mandela-s-final-prison-home"
+  - "https://www.sanews.gov.za/south-africa/nelson-mandela-rules-training-academy-offers-second-chance"
+unmodelled:
+  - fact: "Nelson Mandela was held in a house in the grounds of Victor Verster Prison near Paarl, now the Drakenstein Correctional Centre, from 9 December 1988 until he walked out free on 11 February 1990"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The prison from whose gate Nelson Mandela walked free on 11 February 1990, after 27 years, with television showing it live to the world. Prisoners are
+  still held here, so a visitor stops at the gate on the road among the vineyards and sees the statue.
+  The bronze figure, larger than life, has a raised fist and stands where he took his first steps outside. Jean Doyle made it for the family foundation
+  of Tokyo Sexwale, himself a prisoner on Robben Island for 13 years.
+  Mandela spent his last 14 months of prison here, in a warder's house with a garden, a swimming pool and a cook, where he received many visitors. The
+  house is a national heritage site. On 11 February 2026 President Ramaphosa was shown it, and opened a school for prison officers at the prison.
+  He came on 9 December 1988 by the encyclopedias; South African History Online gives 7 December, and says that he came from a clinic in Cape Town. The
+  prison he had been in before was Pollsmoor, not Robben Island, as one page has it.
+  No page read says when the prison was built.

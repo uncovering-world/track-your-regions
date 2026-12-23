@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-motte
+ids: {wikidata: Q1798961}
+statements:
+  name: La Motte
+  alias: [La Motte Wine Estate]
+  shape: area
+  location: {lat: -33.88192, lon: 19.073006}
+  address: {value: "R45 Main Road, Franschhoek Valley", source: "https://la-motte.com/contact-us"}
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: [{value: cape-winelands, source: "https://en.wikivoyage.org/wiki/Cape_Winelands"}, {value: franschhoek, source: "https://www.openstreetmap.org/way/853245392", note: "by its point, inside OpenStreetMap's outline"}]
+  founded: {from: "1695", source: "https://la-motte.com/our-story", note: "the farm, granted to Hans Hendrik Hattingh"}
+  construction:
+    - {from: "1770~", until: "1782~", source: "https://la-motte.com/our-story", note: "the old cellar and the water mill"}
+    - {until: "1758~", source: "https://la-motte.com/our-story", note: "the manor house; its front gable is of 1836"}
+    - {until: "1752~", source: "https://la-motte.com/our-story", note: "the Jonkershuis, first a stable"}
+  stood: {from: "1695", source: "https://la-motte.com/our-story", note: "the estate on this ground"}
+  use: {value: wine farm, from: "1752", source: "https://la-motte.com/our-story", note: "the first 4,000 vines, planted by Gabriël du Toit"}
+  access: {value: open, source: "https://la-motte.com/contact-us", note: "the tasting room every day 09:00-17:00; one shows a passport or another photo identity at the gate. Closed on 24-26 December 2026 (page of December 2026). Tastings R100 to R320, by https://la-motte.com/on-the-estate/proelokaal"}
+  visible: something
+  website: "https://la-motte.com/"
+  wikipedia_url: "https://af.wikipedia.org/wiki/La_Motte"
+  picture: "La Motte historic cellar.JPG"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1798961"
+  - "https://af.wikipedia.org/wiki/La_Motte"
+  - "https://de.wikipedia.org/wiki/La_Motte_(Weingut)"
+  - "https://la-motte.com/"
+  - "https://la-motte.com/our-story"
+  - "https://la-motte.com/contact-us"
+  - "https://la-motte.com/on-the-estate/proelokaal"
+  - "https://en.wikivoyage.org/wiki/Cape_Winelands"
+  - "https://www.openstreetmap.org/way/853245392"
+unmodelled: []
+notes: |
+  A wine farm on the R45 about 5 km west of Franschhoek, with four old buildings that the Rupert family restored: the manor house, the Jonkershuis, a
+  cellar of the 18th century and a water mill that still grinds.
+  Concerts of classical music are given in the old cellar; the owner, Hanneli Rupert, was a singer herself. There are a restaurant, a bakery, a farm shop
+  and a walk on the mountain, which is booked and must be begun by 14:00.
+  Pierre Joubert, a Huguenot who bought the farm in 1709, gave it the name of a village in Provence, La Motte d'Aigues. Anton Rupert bought it in 1970.
+  The German article says that Cecil Rhodes owned it in the 19th century; the farm's own history does not.
+  Three farms of the valley had this name in the 17th century; this is Hattingh's.

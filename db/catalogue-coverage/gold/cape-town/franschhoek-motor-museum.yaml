@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: franschhoek-motor-museum
+ids: {wikidata: Q26733323}
+statements:
+  name: Franschhoek Motor Museum
+  alias: [Franschhoek-motormuseum, FMM]
+  shape: point
+  location: {value: {lat: -33.87983, lon: 19.00301}, source: "https://www.openstreetmap.org/way/1238785064", note: "inside OpenStreetMap's outline of the building, by the item and the English article; the Afrikaans article's point lies 1.5 km west"}
+  address: "L'Ormarins Estate, R45, Franschhoek"
+  placed_in: {value: South Africa > Western Cape > Cape Winelands > Stellenbosch, source: "judgement", note: "the estate is in the valley of Franschhoek, which belongs to that municipality; no page read names the municipality of the farm"}
+  founded: {from: "2007-05-07", source: "https://sahistory.org.za/place/franschhoek-motor-museum", note: "the day it opened to the public; the collection goes back to a museum at Heidelberg opened in 1974"}
+  stood: true
+  use: {value: museum, from: "2007-05-07", source: "https://sahistory.org.za/place/franschhoek-motor-museum"}
+  access: {value: open, source: "https://www.fmm.co.za/", note: "Monday to Friday 10:00-17:00, last entry at 16:00; weekends and public holidays 10:00-16:00, last entry at 15:00; closed on Good Friday and Christmas Day. R90, children R50, no cash (page of December 2026)"}
+  visible: something
+  website: "https://www.fmm.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Franschhoek_Motor_Museum"
+  picture: "Franschhoek Motor Museum (29893308474).jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q26733323"
+  - "https://en.wikipedia.org/wiki/Franschhoek_Motor_Museum"
+  - "https://af.wikipedia.org/wiki/Franschhoek-motormuseum"
+  - "https://www.fmm.co.za/"
+  - "https://sahistory.org.za/place/franschhoek-motor-museum"
+  - "https://www.openstreetmap.org/way/1238785064"
+unmodelled: []
+notes: |
+  Cars, motorcycles and bicycles of more than a hundred years, in four halls around a yard on the wine and horse farm L'Ormarins. The museum has over 220
+  vehicles and shows about 80 at a time, changing them, set out in the order of their years. Among them are a motor tricycle of 1898 and cars built in
+  South Africa.
+  Anton Rupert opened the collection at the old railway station of Heidelberg in Gauteng in 1974. That museum was closed in 2003, and his son Johann
+  bought the cars and brought them here in 2004.
+  Motorcycles and buses of more than 23 seats may not enter the farm; they stop at the neighbouring Anthonij Rupert Wyne, and a tram takes their guests
+  on.

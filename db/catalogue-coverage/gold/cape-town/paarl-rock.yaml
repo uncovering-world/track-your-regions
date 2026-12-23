@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paarl-rock
+ids: {wikidata: Q1970001}
+statements:
+  name: Paarl Rock
+  alias: [Paarl Mountain, Paarlberg, Paarlrots, Pearl Rock, Tortoise Mountain]
+  shape: area
+  location: {value: {lat: -33.7403, lon: 18.94946}, source: "https://www.openstreetmap.org/node/534447483", note: "OpenStreetMap's node of the dome Paarl Rock; the item's point, -33.72278, 18.91444, and the Afrikaans article's, -33.7425, 18.9356, lie further west on the mountain"}
+  placed_in: South Africa > Western Cape > Cape Winelands > Drakenstein
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Paarl", note: "in the Paarl Mountain Nature Reserve, every day 07:00-18:00 by the guide; no page of the town's own could be read. One drives up on Jan Phillips Mountain Drive, which is not tarred, by https://www.sa-venues.com/game-reserves/paarl-mountain.php"}
+  visible: something
+  wikipedia_url: "https://af.wikipedia.org/wiki/Paarlberg"
+  picture: "Paarl mountains.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1970001"
+  - "https://af.wikipedia.org/wiki/Paarlberg"
+  - "https://nl.wikipedia.org/wiki/Paarlberg"
+  - "https://en.wikipedia.org/wiki/Paarl"
+  - "https://de.wikipedia.org/wiki/Paarl"
+  - "https://en.wikivoyage.org/wiki/Paarl"
+  - "https://sahistory.org.za/place/paarl"
+  - "https://www.sa-venues.com/game-reserves/paarl-mountain.php"
+  - "https://www.openstreetmap.org/node/534447483"
+unmodelled: []
+notes: |
+  Three smooth domes of granite on the mountain above Paarl: Paarl Rock, Gordon Rock and Bretagne Rock. The granite is about 500 million years old.
+  Guides call the mountain the second largest granite rock in the world; it is a common claim, and the articles do not agree on what the largest is.
+  People drive up for the view, which reaches to Table Mountain on a clear day, and climb Bretagne Rock. The faces of Paarl Rock are known to rock
+  climbers. A walk called Klipkers takes about two hours and begins at the Language Monument, and there is a garden of wild flowers with many proteas.
+  An old signal cannon stands on Paarl Rock. It was fired when a ship came into Table Bay, so that the farmers of the valley would bring their produce.
+  The mountain is 650 metres high by the Afrikaans article, 654 by the Dutch one and 728 by the German one on the town.
+  The Wikidata item and the articles are on the whole mountain, Paarlberg, and so is this file.

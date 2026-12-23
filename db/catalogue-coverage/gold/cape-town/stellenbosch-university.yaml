@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stellenbosch-university
+ids: {wikidata: Q1066492}
+statements:
+  name: Stellenbosch University
+  alias: [Universiteit Stellenbosch, University of Stellenbosch, Maties]
+  shape: area
+  location: {lat: -33.93278, lon: 18.86417}
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: stellenbosch, source: "https://en.wikipedia.org/wiki/Stellenbosch_University", note: "the main campus, in the middle of the town; four more campuses are elsewhere"}
+  founded: {from: "1918-04-02", source: "https://en.wikipedia.org/wiki/Stellenbosch_University", note: "the day the Victoria College became a university; it goes back to the Stellenbosch Gymnasium, which opened on 1 March 1866"}
+  use: {value: university, from: "1918-04-02", source: "https://en.wikipedia.org/wiki/Stellenbosch_University"}
+  visible: something
+  website: {value: "https://www.su.ac.za/", source: "https://en.wikipedia.org/wiki/Stellenbosch_University", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Stellenbosch_University"
+  picture: "Stellenbosch Ou Hoofgebou.jpg"
+  outline: {osm: relation/17241949}
+kinds:
+  universities-and-libraries: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1066492"
+  - "https://en.wikipedia.org/wiki/Stellenbosch_University"
+  - "https://af.wikipedia.org/wiki/Universiteit_Stellenbosch"
+  - "https://en.wikipedia.org/wiki/Stellenbosch"
+unmodelled: []
+notes: |
+  One of the oldest universities of South Africa, with 32,000 students, whose campus takes up a large part of the centre of the town.
+  It grew out of a school of the 1860s, which became the Stellenbosch College in 1881 and the Victoria College in 1887. It became a university of its own
+  thanks to £100,000 that Jannie Marais, a farmer of the town, left for it on his death in 1915, on condition that Dutch or Afrikaans stood equal to English.
+  The Afrikaans article has the school founded in 1865, the English one in 1864.
+  By 1930 hardly anything was taught in English. Since 2017 English stands on the same footing as Afrikaans, after a hard dispute.
+  Its botanical garden is open to visitors and has a file of its own. No page read gives rules for walking on the campus.

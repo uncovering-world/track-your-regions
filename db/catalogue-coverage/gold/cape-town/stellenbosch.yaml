@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stellenbosch
+ids: {wikidata: Q5460}
+statements:
+  name: Stellenbosch
+  alias: [Eikestad, City of Oaks]
+  shape: area
+  location: {lat: -33.93667, lon: 18.86139}
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: cape-winelands, source: "https://en.wikipedia.org/wiki/Boland,_Western_Cape", note: "one of the towns of its core"}
+  founded: {from: "1679", source: "https://en.wikipedia.org/wiki/Stellenbosch", note: "by the governor Simon van der Stel"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Stellenbosch", note: "a town; its centre is small enough to walk, by day"}
+  visible: something
+  website: "https://www.visitstellenbosch.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Stellenbosch"
+  picture: "StellenboschWC-Aerial.jpg"
+  outline: {osm: relation/20601962}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5460"
+  - "https://en.wikipedia.org/wiki/Stellenbosch"
+  - "https://af.wikipedia.org/wiki/Stellenbosch"
+  - "https://en.wikipedia.org/wiki/Boland,_Western_Cape"
+  - "https://en.wikivoyage.org/wiki/Stellenbosch"
+  - "https://www.visitstellenbosch.org/"
+  - "https://www.visitstellenbosch.org/wine/"
+  - "https://wineroute.co.za/about-us/our-story/"
+  - "https://wineroute.co.za/about-us/swr-quick-facts/"
+  - "https://moederkerk.co.za/wie-is-ons/geskiedenis/"
+unmodelled:
+  - fact: "Stellenbosch is a district of the Wine of Origin scheme"
+    class: product-label
+    missing: "a protected designation of a wine's origin, and when it was granted"
+notes: |
+  The second oldest town in South Africa, about 50 km east of Cape Town, with streets of old oaks and white houses, a university in its middle and wine farms
+  all round. On foot one goes along Dorp Street, to the Moederkerk, the Village Museum and the botanical garden, which have files of their own.
+  Simon van der Stel gave his name to an island in the Eerste River in 1679, the year the town counts from. Furrows led the river's water through the town
+  to a mill. A fire in 1710 left only two or three houses, and one in December 1803 only 80.
+  The farms around lived on the work of enslaved people. When these were freed in 1838, many moved to the town, and their quarter was Die Vlakte, in the
+  centre. In 1964 it was declared a white area under apartheid, and some 3,700 people, most of them coloured, left or were forced out; Black people were moved by force to Kayamandi. Of the old quarter its mosque still stands.
+  The municipality of the same name also holds Franschhoek and Pniel. The wine routes count around 130 members by the town's visitor
+  office and over 150 by an older page of their own.

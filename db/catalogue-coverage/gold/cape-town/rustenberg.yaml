@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rustenberg
+statements:
+  name: Rustenberg
+  alias:
+    - Rustenberg Wines
+    - {value: Rustenburg, from: "1682", until: "", source: "https://www.rustenberg.co.za/our-story/our-history/", note: "the first owner's name for it, after his home in Germany"}
+  shape: area
+  location: {value: {lat: -33.89531, lon: 18.89219}, source: "https://www.openstreetmap.org/node/12364598435", note: "OpenStreetMap's node of the farm; no page read gives its coordinates"}
+  address: "Rustenberg Road, Ida's Valley, Stellenbosch"
+  placed_in: {value: South Africa > Western Cape > Cape Winelands > Stellenbosch, source: "https://www.rustenberg.co.za/gardens-and-estate/the-estate/"}
+  within: [{value: cape-winelands, source: "https://en.wikivoyage.org/wiki/Cape_Winelands"}, {value: stellenbosch, source: "https://www.openstreetmap.org/relation/20601962", note: "by its point, inside OpenStreetMap's outline"}]
+  founded: {from: "1682", source: "https://www.rustenberg.co.za/our-story/our-history/", note: "the farm, granted to Roelof Pasman"}
+  construction:
+    - {from: "1987", until: "", source: "https://www.rustenberg.co.za/our-story/the-barlow-family/", note: "a new winery, under Simon Barlow; it was some time after he took over in 1987"}
+    - {until: "1800", source: "https://www.rustenberg.co.za/buy-our-wine/tasting-room/", note: "the stables, made a winery in 1978 and the tasting room in 1998"}
+    - {until: "1814", source: "https://www.rustenberg.co.za/gardens-and-estate/the-gardens/", note: "the manor house of Schoongezicht; the gables of the farm carry the dates 1800, 1812 and 1815, by https://www.rustenberg.co.za/gardens-and-estate/the-estate/"}
+  stood: {from: "1682", source: "https://www.rustenberg.co.za/our-story/our-history/", note: "the estate on this ground"}
+  use: {value: wine farm, from: "1682", source: "https://www.rustenberg.co.za/our-story/our-history/", note: "5,000 vines stood in 1691; wine has been bottled every year since 1892"}
+  access: {value: open, source: "https://www.rustenberg.co.za/buy-our-wine/tasting-room/", note: "tasting Monday to Friday 09:30-16:30, Saturday 10:00-16:00, Sundays and public holidays 10:00-15:00, best booked; R60 for six wines, nothing if one buys a bottle. Closed on Good Friday, Christmas Day, New Year's Day and election days (page read in December 2026)"}
+  visible: something
+  website: "https://www.rustenberg.co.za/"
+  picture: "Schoongezicht. Ida's Valley. Stellenbosch. Homestead..jpg"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.rustenberg.co.za/"
+  - "https://www.rustenberg.co.za/our-story/our-history/"
+  - "https://www.rustenberg.co.za/our-story/the-barlow-family/"
+  - "https://www.rustenberg.co.za/gardens-and-estate/the-estate/"
+  - "https://www.rustenberg.co.za/gardens-and-estate/the-gardens/"
+  - "https://www.rustenberg.co.za/buy-our-wine/tasting-room/"
+  - "https://en.wikivoyage.org/wiki/Cape_Winelands"
+  - "https://www.openstreetmap.org/node/12364598435"
+  - "https://www.openstreetmap.org/relation/20601962"
+unmodelled:
+  - fact: "John X. Merriman, later prime minister of the Cape, bought Schoongezicht, now a part of Rustenberg near Stellenbosch, in 1892"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A quiet farm of 880 hectares under the Simonsberg, with white gabled and thatched houses around a yard of oaks, cattle in the meadows and 120 hectares
+  of vines.
+  Beside the manor house of Schoongezicht is a garden of a hectare, with roses, a lily pond in what was a swimming pool, a pergola of the 1890s and a
+  labyrinth of brick and stone. It is open in the hours of the tasting room; the other garden, Rustenberg's own, opens once a year.
+  In 1810 the farm was divided in two, Rustenberg and Schoongezicht. Both went bankrupt in the bad years after; John X. Merriman and his brother-in-law
+  Jacob Barry bought them in 1892 and planted new vines. Peter Barlow bought Rustenberg in 1941 and Schoongezicht in 1945, and his family still runs the
+  farm.
+  No Wikidata item, no article and no page with a point of the farm was found.

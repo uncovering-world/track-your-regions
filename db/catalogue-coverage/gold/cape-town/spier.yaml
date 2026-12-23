@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spier
+ids: {wikidata: Q7577117}
+statements:
+  name: Spier Wine Farm
+  alias: [Spier, Spier estate, Spier-wynlandgoed]
+  shape: area
+  location: {lat: -33.9745, lon: 18.78277}
+  address: {value: "Baden Powell Drive, R310, Stellenbosch", source: "https://af.wikipedia.org/wiki/Spier-wynlandgoed"}
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: cape-winelands, source: "https://wineroute.co.za/about-us/pioneers/", note: "one of the farms that began the Stellenbosch wine route"}
+  founded: {from: "1692", source: "https://www.spier.co.za/our-story/", note: "the farm; the land was granted to Arnoud Jansz, by https://af.wikipedia.org/wiki/Spier-wynlandgoed"}
+  construction: {until: "1767", source: "https://af.wikipedia.org/wiki/Spier-wynlandgoed", note: "the old wine cellar, by the date on its gable"}
+  stood: {from: "1692", source: "https://www.spier.co.za/our-story/", note: "the estate on this ground"}
+  use:
+    - {value: wine farm, from: "1692", source: "https://www.spier.co.za/our-story/"}
+    - {value: hotel, source: "https://en.wikipedia.org/wiki/Spier_estate", note: "open again since March 2025 after works of a year"}
+  access: {value: open, source: "https://www.spier.co.za/visit/wine-tasting/", note: "wine tasting every day 09:00-17:00, the first at 09:30 and the last an hour before the end. From December to 15 January 2027 until 19:00 from Thursday to Saturday and until 18:00 on the other days (page of December 2026)"}
+  visible: something
+  website: "https://www.spier.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Spier_estate"
+  picture: "Spier Old Wine Cellar Full View.JPG"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7577117"
+  - "https://en.wikipedia.org/wiki/Spier_estate"
+  - "https://af.wikipedia.org/wiki/Spier-wynlandgoed"
+  - "https://www.spier.co.za/"
+  - "https://www.spier.co.za/our-story/"
+  - "https://www.spier.co.za/plan-your-visit/"
+  - "https://www.spier.co.za/visit/wine-tasting/"
+  - "https://wineroute.co.za/about-us/pioneers/"
+unmodelled: []
+notes: |
+  A large farm by the Eerste River on the road R310 south-west of Stellenbosch, where a visitor can spend a whole day: wine tasting indoors or on a
+  terrace, restaurants, picnics, walks by the river, a ride through the vineyards on a Segway, and one of the country's largest collections of
+  contemporary art.
+  The old houses stand around a wide yard under oaks, with a slave bell. The white cellar with the date 1767 on its gable is the oldest dated one in
+  South Africa, by the Afrikaans article.
+  The first owner planted vines; Hans Hendrik Hattingh, who bought the farm in 1712, pressed the first grapes. Later owners include Cecil Rhodes and Niel
+  Joubert, a founder of the first wine route. The Enthoven family has had it since 1993.
+  Chenin blanc is the grape it is proudest of.

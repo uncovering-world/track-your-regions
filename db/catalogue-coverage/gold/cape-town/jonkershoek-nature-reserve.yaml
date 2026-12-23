@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jonkershoek-nature-reserve
+ids: {wikidata: Q6275611}
+statements:
+  name: Jonkershoek Nature Reserve
+  alias: [Jonkershoek-natuurreservaat, Jonkershoek]
+  shape: area
+  location: {lat: -33.96944, lon: 18.93611}
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  part_of: {value: cape-floral-region-protected-areas, role: component, source: "https://www.capenature.co.za/reserves/jonkershoek-nature-reserve"}
+  access: {value: open, source: "https://www.capenature.co.za/reserves/jonkershoek-nature-reserve", note: "for a permit, from R55 a day, bought ahead or at the gate, where one is let in 07:00-16:00 from September to April and 08:00-16:00 from May to August; everybody must be out by 18:00. The long trails may not be begun after 10:00, the one to Sosyskloof not after 12:00 and the one to the waterfalls not after 14:00 (page of December 2026). Closed on 25 December 2026 and 1 January 2027, by https://www.visitstellenbosch.org/festive-season-operating-hours/"}
+  visible: something
+  website: "https://www.capenature.co.za/reserves/jonkershoek-nature-reserve"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jonkershoek_Nature_Reserve"
+  picture: "Jonkershoek Valley Twin Peaks.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6275611"
+  - "https://en.wikipedia.org/wiki/Jonkershoek_Nature_Reserve"
+  - "https://af.wikipedia.org/wiki/Jonkershoek-natuurreservaat"
+  - "https://www.capenature.co.za/reserves/jonkershoek-nature-reserve"
+  - "https://www.visitstellenbosch.org/festive-season-operating-hours/"
+unmodelled: []
+notes: |
+  A valley between steep mountains about 9 km from Stellenbosch, for people who walk. Trails run from an easy one of 5.3 km below Swartboskloof to one of
+  18 km over the plateau. The one along the Eerste River to two waterfalls is 6.4 km long. A round road of 10 km goes through the valley, open to the
+  first 20 cars of the day.
+  The rivers Eerste, Berg, Lourens and Riviersonderend rise in these mountains, and more than 1,100 kinds of plants grow here. Leopards live here but are
+  hardly ever seen. Look out for snakes: adders, boomslang and Cape cobras.
+  The reserve is about 9,800 hectares by CapeNature and about 11,000 by the English article. The small Assegaaibosch reserve lies inside it, with a
+  farmhouse that CapeNature dates 1792 and the article 1790.
+  The entrance is at 33 57 48.70 S, 18 55 31.98 E by CapeNature.
+  Mountain bikes ride on the forestry land next to it, for a fee of its own.
