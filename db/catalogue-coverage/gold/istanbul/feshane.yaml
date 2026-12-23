@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: feshane
+ids: {wikidata: [Q6059242, Q119911884]}
+statements:
+  name: Artİstanbul Feshane
+  alias: [Feshane, Feshâne-i Âmire, Feshane Dokuma Fabrikası]
+  shape: area
+  location: {lat: 41.04405, lon: 28.93754}
+  outline: {osm: way/1068175210}
+  placed_in: Turkey > Istanbul > Eyüpsultan
+  within: {value: eyup, source: "https://en.wikipedia.org/wiki/Eyüpsultan", note: "the first of the factories of the Eyüp area, beside the Golden Horn"}
+  construction:
+    - {until: "1868", source: "https://visit.istanbul/artistanbul-feshane", note: "rebuilt in the same place after the fire of 1866, which spared only the steam engine"}
+    - {from: "1894", until: "1894", source: "https://tr.wikipedia.org/wiki/Feshane", note: "enlarged"}
+    - {from: "1916", until: "1916", source: "https://tr.wikipedia.org/wiki/Feshane", note: "enlarged into the largest weaving mill of the country"}
+  use:
+    - {value: fez and cloth factory, from: "1833", until: "1989", source: "https://visit.istanbul/artistanbul-feshane", note: "moved here in 1833, in 1839 by the Turkish article, which has production stop in 1989. The city's guide has the tailoring moved away and most of the buildings pulled down in 1986"}
+    - {value: school, from: "1894", until: "", source: "https://visit.istanbul/artistanbul-feshane", note: "the Industrial Primary School, which taught weaving"}
+    - {value: exhibition centre, from: "1989", until: "2018", source: "https://www.hurriyetdailynews.com/artistanbul-feshane-opens-its-doors-to-visitors-184167", note: "for international fairs and congresses"}
+    - {value: arts centre, from: "2023-06-22", source: "https://tr.wikipedia.org/wiki/Feshane"}
+  closure: {from: "2018", until: "2023-06-22", source: "https://tr.wikipedia.org/wiki/Feshane", note: "restored by the Metropolitan Municipality"}
+  access: {value: open, source: "https://tr.euronews.com/2025/12/12/ibb-koleksiyonlari-ilk-kez-bir-arada-kentin-bellegi-feshanede", note: "daily except Monday 10:00-20:00, free: the hours of the show of the city's art collection, which was to run from 13 December 2025 for a year; no page read tells what followed it"}
+  visible: something
+  address: "Eski Feshane Caddesi, Eyüpsultan"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Feshane"
+  stood:
+    - {from: "1833", until: "1866", reason: destroyed, source: "https://visit.istanbul/artistanbul-feshane", note: "burnt; from 1839 by the Turkish article"}
+    - {from: "1868", source: "https://visit.istanbul/artistanbul-feshane"}
+  picture: "Artistanbul Feshane (14).jpg"
+kinds:
+  art-museums: {}
+  mines-and-industrial-heritage: {}
+sources:
+  - "https://visit.istanbul/artistanbul-feshane"
+  - "https://tr.wikipedia.org/wiki/Feshane"
+  - "https://www.hurriyetdailynews.com/artistanbul-feshane-opens-its-doors-to-visitors-184167"
+  - "https://tr.euronews.com/2025/12/12/ibb-koleksiyonlari-ilk-kez-bir-arada-kentin-bellegi-feshanede"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Golden_Horn"
+  - "https://en.wikipedia.org/wiki/Eyüpsultan"
+unmodelled: []
+notes: |
+  The fez factory of the Ottoman army on the shore of the Golden Horn, now the city's hall for large exhibitions, with a
+  library, a shop and a café in 8,000 square metres. It is on the water just east of the middle of Eyüp; the tram stop bears
+  its name.
+  Mahmud II set the factory up in Kadırga, in the old city, in 1827 by the city's guide, in 1833 by the Turkish article,
+  to dress the army that replaced the Janissaries. On this ground it took over a palace or its outbuildings, Beyhan
+  Sultan's by the one, Hatice Sultan's by the other. From 1843 steam machines drove it, and it wove cloth and carpets as
+  well. In 1925 the fez was forbidden. The factory went on as a weaving mill, under Sümerbank from 1937.
+  In 1986, when the shores of the Golden Horn were cleared, all was pulled down but the great weaving hall, which is what
+  stands. The Turkish article counts a first restoration in 1998.
+  The arts centre has an item of its own beside the factory's.

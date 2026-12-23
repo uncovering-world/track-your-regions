@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: crimean-memorial-church
+ids: {wikidata: Q5185447}
+statements:
+  name: Crimean Memorial Church
+  alias: [Crimea Memorial Church, Christ Church, Kırım Kilisesi, Kırım Anıt Kilisesi]
+  shape: point
+  location: {value: {lat: 41.02761, lon: 28.97708}, source: "https://www.openstreetmap.org/way/165717590"}
+  outline: {osm: way/165717590}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://www.openstreetmap.org/relation/1765892", note: "by its point, inside OpenStreetMap's outline"}
+  construction: {from: "1864", until: "1868", source: "https://en.wikipedia.org/wiki/Crimea_Memorial_Church", note: "to Street's design; the same article also gives 1858 to 1868 for the whole work"}
+  maker: {value: George Edmund Street, role: architect, source: "https://en.wikipedia.org/wiki/Crimea_Memorial_Church", note: "in place of William Burges, who won the competition of 1856 and was removed in 1863"}
+  not_in_worship: {from: "1978", until: "1991-09", source: "https://en.wikipedia.org/wiki/Crimea_Memorial_Church", note: "closed for lack of a congregation"}
+  use:
+    - {value: church, from: "1868", source: "https://en.wikipedia.org/wiki/Crimea_Memorial_Church", note: "of the Church of England; shut from 1978 to 1991"}
+    - {value: refugee hostel, from: "1991-09", source: "https://en.wikipedia.org/wiki/Crimea_Memorial_Church", note: "the crypt alone"}
+  closure: {from: "1978", until: "1991-09", source: "https://en.wikipedia.org/wiki/Crimea_Memorial_Church"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Crimea_Memorial_Church", note: "the Sunday service at 11:00 is open to all; the chaplaincy's own page of today says Sunday at 10:00. No page read gives other hours"}
+  visible: something
+  commemorates: [Q254106]
+  address: "Kumbaracıbaşı Yokuşu"
+  website: "https://anglicansistanbul.blogspot.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Crimea_Memorial_Church"
+  stood: {from: "1868", source: "https://en.wikipedia.org/wiki/Crimea_Memorial_Church"}
+  picture: "Crimea Memorial Church (Kırım Kilisesi) Beyoğlu, İstanbul - Mart 2013.JPG"
+kinds:
+  places-of-worship: {type: church}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Crimea_Memorial_Church"
+  - "https://tr.wikipedia.org/wiki/Kırım_Kilisesi"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://anglicansistanbul.blogspot.com/?m=1"
+  - "https://www.openstreetmap.org/way/165717590"
+  - "https://www.openstreetmap.org/relation/1765892"
+notes: |
+  An English church of the Gothic revival, built in memory of the British soldiers who died in the Crimean War, on land given by
+  Sultan Abdulmecid.
+  Much of the repair before it opened again was done by refugees from Sri Lanka who had fled Kuwait when Iraq invaded it. The crypt
+  has since been a hostel for refugees and migrants.
+  The wooden rood screen of 1923 remembers the dead of Gallipoli. The Scottish artist Mungo McCosh painted it between 1995 and 2005
+  with saints before the skyline of the city; their faces are those of people of the congregation, and the Christ child holds a simit.
+  The organ was made in England in 1911. The article's hour of the service is older than the chaplaincy's own page, which is not dated.

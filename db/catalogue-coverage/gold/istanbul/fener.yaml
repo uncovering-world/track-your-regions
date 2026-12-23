@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fener
+ids: {wikidata: Q985842}
+statements:
+  name: Fener
+  alias: [Phanar, Fanar, Phanari, Phanarion, Φανάρι, Φανάριον, Фанар]
+  shape: area
+  location: {lat: 41.02889, lon: 28.95194}
+  placed_in: Turkey > Istanbul > Fatih
+  access: {value: open, source: "https://istanbul-tourist-information.com/balat-fener-istanbul-guide/", note: "streets, free to walk; steep, of stone, and very crowded at weekends, calmest on a weekday morning. Tram T5 and the Golden Horn ferry stop here, by https://en.wikipedia.org/wiki/Fener"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fener"
+  picture: "A street in Phanar - P1030378.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fener"
+  - "https://tr.wikipedia.org/wiki/Fener,_Fatih"
+  - "https://de.wikipedia.org/wiki/Fener"
+  - "https://ru.wikipedia.org/wiki/Фанар"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://istanbulclues.com/best-neighborhoods-istanbul/"
+  - "https://istanbul-tourist-information.com/balat-fener-istanbul-guide/"
+unmodelled:
+  - fact: "Every 6 January, at Epiphany, the Patriarch throws a cross into the Golden Horn, and swimmers race to bring it back"
+    class: no-kind
+    missing: "a yearly rite of a quarter that has no file of its own: the quarter's season would say that the quarter is there only on that day"
+notes: |
+  The old Greek quarter on the southern shore of the Golden Horn, between Cibali and Balat, with which a visit is usually
+  joined in three or four hours. Steep streets of two- and three-storey terraced houses with bay windows climb from the
+  water; many are cafés and guest houses now. The Ecumenical Patriarchate has been here since about 1600, so that "the
+  Phanar" means it as "the Vatican" means the Holy See, and the red-brick college stands on the hill above.
+  After 1453 many of the city's Greeks lived here. The rich families, the Phanariotes, served the sultans as interpreters
+  and governed Wallachia and Moldavia between 1711 and 1821. The fronts of the mansions by the shore were damaged by the
+  widening of the street from the 1930s, and in the 20th century the Greeks left. A programme with European Union money
+  repaired houses in Fener and Balat from the late 1990s.
+  The name is the Greek for lantern, after a column with a light that stood here in the Byzantine period.

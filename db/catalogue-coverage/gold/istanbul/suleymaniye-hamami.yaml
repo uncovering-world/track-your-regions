@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: suleymaniye-hamami
+ids: {wikidata: Q749094}
+statements:
+  name: Süleymaniye Hamamı
+  alias: [Süleymaniye Hamam]
+  shape: point
+  location: {lat: 41.0159, lon: 28.9658}
+  placed_in: Turkey > Istanbul > Fatih
+  part_of: {value: suleymaniye-mosque, role: component, source: "https://www.suleymaniyehamami.com.tr/history-of-suleymaniye-hamam", note: "designed as a part of the mosque's complex"}
+  construction: {until: "1557", source: "https://www.suleymaniyehamami.com.tr/history-of-suleymaniye-hamam"}
+  maker: {value: Mimar Sinan, role: architect, source: "https://www.suleymaniyehamami.com.tr/history-of-suleymaniye-hamam"}
+  use:
+    - {value: bathhouse, from: "1557", until: "1924", source: "https://www.suleymaniyehamami.com.tr/history-of-suleymaniye-hamam"}
+    - {value: bathhouse, from: "2004", source: "https://www.suleymaniyehamami.com.tr/history-of-suleymaniye-hamam", note: "restored for tourists in 2001, by the articles"}
+  closure: {from: "1924", until: "2004", source: "https://www.suleymaniyehamami.com.tr/history-of-suleymaniye-hamam"}
+  access: {value: open, source: "https://www.suleymaniyehamami.com.tr/price", note: "for couples and families only, who bathe together and are washed by men. 90 euros a person for 105 minutes, booked online, by the bath's own page read in December 2026; children under 16 are not admitted, by istanbulclues. Daily 10:00-21:30, by https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula in February 2025"}
+  visible: something
+  address: "Mimar Sinan Caddesi No. 20"
+  website: "https://www.suleymaniyehamami.com.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Süleymaniye_Hamam"
+  stood: {from: "1557", source: "https://www.suleymaniyehamami.com.tr/history-of-suleymaniye-hamam"}
+  picture: "Süleymaniye Hammam from outside, 2024.jpg"
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.suleymaniyehamami.com.tr/history-of-suleymaniye-hamam"
+  - "https://www.suleymaniyehamami.com.tr/price"
+  - "https://www.suleymaniyehamami.com.tr/info"
+  - "https://en.wikipedia.org/wiki/Süleymaniye_Hamam"
+  - "https://tr.wikipedia.org/wiki/Süleymaniye_Hamamı"
+  - "https://it.wikipedia.org/wiki/Süleymaniye_Hamam"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://istanbulclues.com/best-turkish-bath-in-istanbul/"
+notes: |
+  The bath of Süleyman the Magnificent's mosque, on the hill above the Golden Horn. A traveller alone is generally not accepted, by istanbulclues, which
+  sets it, with Ağa Hamamı, apart from the historic baths that keep men and women separate.
+  It was called the metalworkers' bath after the men of the foundries nearby. A cubicle said to have been Sinan's own is kept.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bulgarian-st-stephen-church
+ids: {wikidata: Q2094950}
+statements:
+  name: Bulgarian St Stephen Church
+  alias: [Bulgarian Iron Church, Sveti Stefan Kilisesi, Demir Kilise, Свети Стефан, Желязната църква, St. Stephen of the Bulgars]
+  shape: point
+  location: {lat: 41.03181, lon: 28.94969}
+  outline: {osm: way/175519383}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: balat, source: "https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church", note: "in Balat by the article; the German one puts it in Fener, the Turkish one between the two"}
+  dedicated_to: {value: Q161775, source: "https://bg.wikipedia.org/wiki/Свети_Стефан_(Цариград)", note: "the first martyr Stephen, in honour of the donor Stefan Bogoridi; the feast is on 27 December"}
+  construction: {from: "1892-04-27", until: "1898", source: "https://de.wikipedia.org/wiki/St._Stefan_(Istanbul)", note: "from the foundation stone; the iron parts were cast in Vienna and shipped from 1893 to 1896. The Bulgarian article has the assembly done on 14 July 1896"}
+  maker:
+    - {value: Hovsep Aznavur, role: architect, source: "https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church"}
+    - {value: "R. Ph. Waagner", role: builder, source: "https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church", note: "the Vienna company that made the iron parts; the German article names Gustav Ritter von Leon, today Waagner-Biro"}
+  use: {value: church, from: "1898-09-08", source: "https://de.wikipedia.org/wiki/St._Stefan_(Istanbul)", note: "consecrated on that day by the Exarch Joseph"}
+  closure: {from: "2008", until: "2018-01-07", source: "https://de.wikipedia.org/wiki/St._Stefan_(Istanbul)", note: "shut for rust and cracks in the iron plates, restored from 2011; the English article has the reopening on 8 January"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "daily 09:00-17:00, free, as the guide had it in February 2025. Turkey Travel Planner knows no formal visiting hours and names Sunday morning, when services are held, as the best time"}
+  visible: something
+  address: "Mürselpaşa Caddesi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church"
+  stood: {from: "1898", source: "https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church"}
+  picture: "Istanbul asv2021-11 img13 StStephen Church.jpg"
+kinds:
+  places-of-worship: {type: church}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church"
+  - "https://tr.wikipedia.org/wiki/Sveti_Stefan_Kilisesi"
+  - "https://de.wikipedia.org/wiki/St._Stefan_(Istanbul)"
+  - "https://bg.wikipedia.org/wiki/Свети_Стефан_(Цариград)"
+  - "https://turkeytravelplanner.com/go/Istanbul/Sights/GoldenHorn/BulgarChurch.html"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+notes: |
+  A church bolted together from cast-iron parts, about 500 tons of them, made in Vienna. The ground by the water was too weak for a
+  heavier building. The altar faces the Golden Horn; the belfry is 40 m high, its six bells cast in Yaroslavl.
+  The Bulgarians of the Empire prayed under the Greek Patriarchate until the sultan's decree of 28 February 1870 gave them an
+  Exarchate of their own. It was first read in the wooden church, in a house given by the statesman Stefan Bogoridi.
+  Pages place that church differently: the German article has the new one built beside it, the English and Bulgarian ones in its place.
+  By the German article it was pulled down soon after the consecration of 1898; it had suffered a fire before, by the German and the English one.
+  Three dates are told for a first stone: 25 October 1859, a symbolic one, June 1891 and 27 April 1892, all by the Bulgarian article.
+  Turkey Travel Planner has the church bolted together in 1871, which no other page supports.

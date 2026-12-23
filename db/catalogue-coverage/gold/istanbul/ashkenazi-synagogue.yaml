@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ashkenazi-synagogue
+ids: {wikidata: Q2079847}
+statements:
+  name: Ashkenazi Synagogue
+  alias: [Ashkenazi Synagogue of Istanbul, Aşkenazi Sinagogu, İstanbul Aşkenaz Sinagogu, Yüksekkaldırım Aşkenaz Sinagogu]
+  shape: point
+  location: {value: {lat: 41.0245, lon: 28.97508}, source: "https://www.openstreetmap.org/way/165517351"}
+  outline: {osm: way/165517351}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: karakoy, source: "https://en.wikipedia.org/wiki/Ashkenazi_Synagogue_of_Istanbul", note: "in the neighbourhood, by the article"}
+  construction: {from: "1900~", until: "1900", source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=yuksekkaldirim-askenaz-sinagogu", note: "begun after a decree of the sultan in 1900 and opened on 17 September of that year"}
+  use: {value: synagogue, from: "1900-09-17", source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=yuksekkaldirim-askenaz-sinagogu"}
+  access: {value: open, source: "https://turkyahudileri.com/content-page.php?lang=tr&page=sinagog-ziyaretleri&category=", note: "for prayers on Monday, Thursday and Saturday mornings and on Friday evening, to those who send their passport by e-mail beforehand; nobody enters without an identity card, by the community's page. The English article adds visits on weekday mornings"}
+  visible: something
+  address: "Yüksek Kaldırım Caddesi"
+  website: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=yuksekkaldirim-askenaz-sinagogu"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ashkenazi_Synagogue_of_Istanbul"
+  stood: {from: "1900", source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=yuksekkaldirim-askenaz-sinagogu"}
+  picture: "Istanbul Ashkenazi Sinagogue Interior.JPG"
+kinds:
+  places-of-worship: {type: synagogue}
+sources:
+  - "https://en.wikipedia.org/wiki/Ashkenazi_Synagogue_of_Istanbul"
+  - "https://tr.wikipedia.org/wiki/İstanbul_Aşkenaz_Sinagogu"
+  - "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=yuksekkaldirim-askenaz-sinagogu"
+  - "https://turkyahudileri.com/content-page.php?lang=tr&page=sinagog-ziyaretleri&category="
+  - "https://istanbul-tourist-information.com/ashkenazi-synagogue/"
+  - "https://www.openstreetmap.org/way/165517351"
+unmodelled:
+  - fact: "The architect of the Ashkenazi Synagogue of Istanbul is G. J. Cornaro of Venice by the Jewish community's page, and Gabriel Tedeschi by the guide istanbul-tourist-information.com"
+    class: attributed-maker
+    missing: "two rival makers, apart from one known for certain"
+notes: |
+  The last of three synagogues the Ashkenazi Jews of the city built, and the only one still in use, near the Galata Tower.
+  Its ark of carved ebony and its reading desk were made in 1904 by the craftsman Fogelstein, a widower's gift in memory of his wife.
+  Pages disagree on what stood before. By the community's page a house in Büyük Hendek Caddesi served as a synagogue from 1831 and burnt in
+  1866; Jews from Austria then built a wooden one on the present ground, the "Austrian Temple", and by 1900 two wooden buildings
+  stood there. The English article has the Austrian Temple itself built in 1831 and burnt in 1866, on this ground.

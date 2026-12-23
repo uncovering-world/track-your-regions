@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: neve-shalom-synagogue
+ids: {wikidata: Q747244}
+statements:
+  name: Neve Shalom Synagogue
+  alias: [Neve Şalom Sinagogu]
+  shape: point
+  location: {lat: 41.02669, lon: 28.97242}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: karakoy, source: "https://en.wikipedia.org/wiki/Neve_Shalom_Synagogue", note: "in the quarter, by the article"}
+  construction: {from: "1949", until: "1951", source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=neve-salom-sinagogu"}
+  maker:
+    - {value: Elio Ventura, role: architect, source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=neve-salom-sinagogu", note: "newly graduated then"}
+    - {value: Bernard Motola, role: architect, source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=neve-salom-sinagogu", note: "newly graduated then"}
+  use: {value: synagogue, from: "1951-03-25", source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=neve-salom-sinagogu"}
+  access: {value: open, source: "https://turkyahudileri.com/content-page.php?lang=tr&page=sinagog-ziyaretleri&category=", note: "with the Quincentennial Foundation Museum of Turkish Jews in the same complex: Sunday to Thursday 10:00-17:00, Friday 10:00-13:00, last entry 45 minutes before closing; shut on Saturday and on national and religious holidays. Bring an identity card or passport; there is a security check. The museum's page, https://www.muze500.com/tr/ziyaret.html, asks 500 TL of foreigners and 250 TL of Turkish citizens"}
+  visible: something
+  address: "Büyük Hendek Caddesi No. 39"
+  website: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=neve-salom-sinagogu"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Neve_Shalom_Synagogue"
+  stood: {from: "1951", source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=neve-salom-sinagogu"}
+  picture: "Neve Şalom, Istanbul.jpg"
+kinds:
+  places-of-worship: {type: synagogue}
+sources:
+  - "https://en.wikipedia.org/wiki/Neve_Shalom_Synagogue"
+  - "https://tr.wikipedia.org/wiki/Neve_Şalom_Sinagogu"
+  - "https://de.wikipedia.org/wiki/Neve-Schalom-Synagoge_(Istanbul)"
+  - "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinagoglar&category=sinagoglar&blog=neve-salom-sinagogu"
+  - "https://turkyahudileri.com/content-page.php?lang=tr&page=sinagog-ziyaretleri&category="
+  - "https://www.muze500.com/tr/ziyaret.html"
+notes: |
+  The largest synagogue of Istanbul and one in full use: weddings, funerals and feasts are held in it, and on winter Saturdays morning prayers, to
+  which a guest is let in after sending a passport by e-mail.
+  It was attacked three times: on 6 September 1986, on 1 March 1992 and on 15 November 2003, when a car bomb went off outside; the
+  English article dates the last to 16 November. No page read says how long it was shut after.
+  A hall of the Jewish primary school on the ground served for prayers from 1938. Until a building in front was pulled down in 1960
+  the synagogue had no front on the street and was entered by a narrow passage.
+  The museum beside it is a sight of its own, with the entrance both share.

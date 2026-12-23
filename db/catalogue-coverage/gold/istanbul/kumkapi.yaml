@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kumkapi
+ids: {wikidata: Q2152551}
+statements:
+  name: Kumkapı
+  alias: [Κοντοσκάλιον, Kontoskalion, Кумкапы, Գում Գաբու]
+  shape: area
+  location: {lat: 41.00424, lon: 28.96471}
+  placed_in: Turkey > Istanbul > Fatih
+  access: {value: open, source: "https://turkeytravelplanner.com/go/Istanbul/RestsCafesBars/kumkapi/index.html", note: "streets; ten minutes on foot down Tiyatro Caddesi from the tram stop by the Grand Bazaar. The restaurants are open all year, with tables outside usually from April to October. The tram along the coast from Sirkeci stops here, since February 2024 by https://en.wikipedia.org/wiki/Kumkapı"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kumkapı"
+  picture: "Kumkapı-night.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kumkapı"
+  - "https://tr.wikipedia.org/wiki/Kumkapı"
+  - "https://it.wikipedia.org/wiki/Kumkapı"
+  - "https://ru.wikipedia.org/wiki/Кумкапы"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://turkeytravelplanner.com/go/Istanbul/RestsCafesBars/kumkapi/index.html"
+  - "https://istanbulclues.com/best-meyhane-restaurants-in-istanbul/"
+unmodelled:
+  - fact: "The journalist Hrant Dink went to the Bezciyan Armenian School in Kumkapı"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The old fishermen's quarter on the Sea of Marmara, downhill from the Grand Bazaar, where one goes to eat fish in a
+  meyhane. Taverns line the streets round a small plaza where six streets meet, and waiters, pedlars and entertainers make a
+  loud evening of it; Kor Agop goes back to 1938. Turkey Travel Planner warns of a long-standing habit of cheating on the
+  bill: ask the price of the fish first and read what is charged. Across the shore road, simpler restaurants stand behind
+  the fish market, with a view of the harbour.
+  Greeks and Armenians lived here until recent times. The Armenian Patriarchate has its seat here, and several Armenian
+  churches and a school remain; Ara Güler photographed the quarter's Armenian fishermen in 1952.
+  The name, the sand gate, is that of a lost gate in the sea walls. Kontoskalion is the Byzantine name, which the city's
+  Greeks still use, by the Italian article.

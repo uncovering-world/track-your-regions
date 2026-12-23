@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sahaflar-carsisi
+ids: {wikidata: Q61073240}
+statements:
+  name: Sahaflar Çarşısı (book bazaar)
+  alias: [Beyazıt Sahaflar Çarşısı, İstanbul Sahaflar Çarşısı, Book Bazaar]
+  shape: point
+  location: {lat: 41.01023, lon: 28.96614}
+  outline: {osm: way/329227859}
+  placed_in: Turkey > Istanbul > Fatih
+  construction: {from: "1950", until: "1952~", source: "https://tr.wikipedia.org/wiki/Sahaflar_Çarşısı", note: "rebuilt by the city in concrete after the fire of 1950; no page read gives the year it was finished"}
+  use: {value: market, from: "1894~", source: "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul", note: "of books: the booksellers moved over from the Grand Bazaar after the earthquake of 1894, a move that went on into the 1910s, changing places with the fez sellers, and since 1952 the city has asked that books alone be sold"}
+  access: {value: open, source: "https://istanbul-tourist-information.com/book-bazaar-sahaflar-carsisi/", note: "09:00-19:30, by the guide, which names no day it is shut"}
+  visible: something
+  address: "Sahaflar Bedesteni Sokak No. 4"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Sahaflar_Çarşısı"
+  stood:
+    - {until: "1950", reason: destroyed, source: "https://tr.wikipedia.org/wiki/Sahaflar_Çarşısı", note: "the earlier shops, burnt; no page read gives their beginning"}
+    - {from: "1952~", source: "https://tr.wikipedia.org/wiki/Sahaflar_Çarşısı", note: "the shops as rebuilt"}
+  picture: "Sahaflar Çarşısı8 20250507.jpg"
+kinds:
+  markets: {}
+  shops: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Sahaflar_Çarşısı"
+  - "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul"
+  - "https://istanbul-tourist-information.com/book-bazaar-sahaflar-carsisi/"
+notes: |
+  The city's booksellers traded inside the Grand Bazaar, in about 50 shops, before they came here.
+  A small yard of bookshops with two gates, one at the foot of the Beyazıt Mosque and one on the way to the Grand Bazaar. School and exam
+  books outnumber the old ones today, by the Turkish article.
+  The English article on the Grand Bazaar puts the move after the earthquake of 1894; the Turkish one has it go on into the 1910s.
+  A bust of İbrahim Müteferrika, the first Turkish printer, was set up in 1981.

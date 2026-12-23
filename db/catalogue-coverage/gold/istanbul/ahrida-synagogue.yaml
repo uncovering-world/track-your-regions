@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ahrida-synagogue
+ids: {wikidata: Q3393562}
+statements:
+  name: Ahrida Synagogue
+  alias: [Ahrida Sinagogu, Ohrid Synagogue]
+  shape: point
+  location: {lat: 41.0329, lon: 28.94551}
+  outline: {osm: way/175520628}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: balat, source: "https://en.wikipedia.org/wiki/Ahrida_Synagogue", note: "in Balat, the once thriving Jewish quarter"}
+  founded: {from: "143X", source: "https://en.wikipedia.org/wiki/Ahrida_Synagogue", note: "by Greek-speaking Jews from Ohrid; the community's page has it, by a decree of 1693, older than the conquest of 1453"}
+  construction:
+    - {from: "143X", until: "143X", source: "https://en.wikipedia.org/wiki/Ahrida_Synagogue", note: "the first building"}
+    - {from: "1694", until: "", source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinangoglar&category=sinangoglar&blog=ahrida-sinagogu-balat", note: "renewed by a decree of 10 May 1694 after the great fire of 24 July 1660 had ruined it; no page read gives the year it was finished"}
+  use:
+    - {value: synagogue, from: "143X", source: "https://en.wikipedia.org/wiki/Ahrida_Synagogue"}
+    - {value: barracks, from: "194X", until: "194X", source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinangoglar&category=sinangoglar&blog=ahrida-sinagogu-balat", note: "it housed a cavalry detachment in the mobilisation years of the Second World War"}
+  access: {value: open, source: "https://turkyahudileri.com/content-page.php?lang=tr&page=sinagog-ziyaretleri&category=", note: "on weekdays 10:00-14:00, by a booking made ahead; not on Friday after 12:00, on Shabbat or on feast days. Bring an identity card or passport; there is a security check. By the community's page, read in December 2026"}
+  visible: something
+  address: "Kürkçü Çeşmesi Sokak 7"
+  website: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinangoglar&category=sinangoglar&blog=ahrida-sinagogu-balat"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ahrida_Synagogue"
+  stood:
+    - {from: "143X", until: "1660-07-24", reason: destroyed, source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinangoglar&category=sinangoglar&blog=ahrida-sinagogu-balat", note: "ruined in the great fire; the English article has the beginning"}
+    - {from: "1694~", source: "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinangoglar&category=sinangoglar&blog=ahrida-sinagogu-balat", note: "as renewed by the decree of 10 May 1694"}
+  picture: "Ahrida Sinagogu 2026-02-16 12.07.01 1790963496.jpg"
+kinds:
+  places-of-worship: {type: synagogue}
+sources:
+  - "https://en.wikipedia.org/wiki/Ahrida_Synagogue"
+  - "https://tr.wikipedia.org/wiki/Ahrida_Sinagogu"
+  - "https://de.wikipedia.org/wiki/Ahrida-Synagoge_(Istanbul)"
+  - "https://turkyahudileri.com/blog-page.php?lang=tr&page=sinangoglar&category=sinangoglar&blog=ahrida-sinagogu-balat"
+  - "https://turkyahudileri.com/content-page.php?lang=tr&page=sinagog-ziyaretleri&category="
+notes: |
+  The oldest synagogue of the city by the English article, and the largest and grandest of Balat's by the community's page. Its
+  reading platform is shaped like the prow of a ship: Noah's Ark, or the Ottoman ships that brought the Jews of Spain in 1492.
+  The building of today is said to be two neighbouring synagogues joined by taking down the wall between them. It was repaired many
+  times and restored in 1992 by the Quincentennial Foundation, by the architect Hüsrev Tayla.
+  Sabbatai Zevi, who declared himself the Messiah in the 17th century, is said to have preached in it. On 18 May 1877 prayers were
+  said in it for the victory of the Ottoman army over Russia, before the grand vizier.
+  The decade of the cavalry's stay is read from "the mobilisation years of the Second World War"; no page gives the years.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aya-yorgi-buyukada
+ids: {wikidata: Q6903317}
+statements:
+  name: Aya Yorgi Church and Monastery (Büyükada)
+  alias: [Monastery of St George Koudounas, Aya Yorgi Manastırı, Church of Saint George, Hagios Giorgios, Μονή Αγίου Γεωργίου Κουδουνά]
+  shape: area
+  location: {lat: 40.84861, lon: 29.11889}
+  outline: {osm: way/746217504}
+  placed_in: Turkey > Istanbul > Adalar
+  within: {value: buyukada, source: "https://it.wikipedia.org/wiki/Monastero_di_San_Giorgio_Koudouna", note: "on the island of Büyükada, at its highest point"}
+  dedicated_to: {value: Q48438, source: "https://it.wikipedia.org/wiki/Monastero_di_San_Giorgio_Koudouna", note: "Saint George, as Koudounas, after the little bells his icon was hung with"}
+  founded: {from: "0963", source: "https://it.wikipedia.org/wiki/Monastero_di_San_Giorgio_Koudouna", note: "the monastery, under Nikephoros Phokas"}
+  construction:
+    - {from: "1751", until: "1752", source: "https://it.wikipedia.org/wiki/Monastero_di_San_Giorgio_Koudouna", note: "rebuilt by the monk Isaiah; the small old church, by the Turkish article"}
+    - {from: "1806", until: "1806", source: "https://it.wikipedia.org/wiki/Monastero_di_San_Giorgio_Koudouna", note: "the cells, burnt in 1986"}
+    - {from: "1884", until: "1884", source: "https://it.wikipedia.org/wiki/Monastero_di_San_Giorgio_Koudouna", note: "a stone building of two floors"}
+    - {from: "1905", until: "1909", source: "https://tr.wikipedia.org/wiki/Büyükada_Aya_Yorgi_Manastırı", note: "the new church of cut stone behind the bell tower, built in 1905 and opened in 1909; the Greek article has it built in 1908"}
+  use:
+    - {value: monastery, from: "1752~", source: "https://it.wikipedia.org/wiki/Monastero_di_San_Giorgio_Koudouna", note: "first from 963 until it was burnt in 1302"}
+    - {value: school boarding house, from: "1918", until: "", source: "https://tr.wikipedia.org/wiki/Heybeliada_Ruhban_Okulu", note: "for the pupils of the Halki school, when the navy took their building"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands", note: "a steep walk of 30 minutes from Birlik Meydanı, too steep for a bicycle. On 23 April a long queue forms and people are let in a dozen at a time. The other pilgrimage day is 24 September by Sözcü and the Hürriyet Daily News, 23 September, the feast of Saint Thecla, by the Italian article, which has the church open to the public with services on both. On other days 10:00-16:00, by the same guide in June 2026"}
+  visible: something
+  wikipedia_url: "https://it.wikipedia.org/wiki/Monastero_di_San_Giorgio_Koudouna"
+  stood: {from: "1752", source: "https://it.wikipedia.org/wiki/Monastero_di_San_Giorgio_Koudouna", note: "the old church; the large one is of 1905-09"}
+  picture: "Aya Yorgi Manastırı 2023-07-16 15.29.46 1793009938.JPG"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://it.wikipedia.org/wiki/Monastero_di_San_Giorgio_Koudouna"
+  - "https://tr.wikipedia.org/wiki/Büyükada_Aya_Yorgi_Manastırı"
+  - "https://el.wikipedia.org/wiki/Μονή_Αγίου_Γεωργίου_Κουδουνά"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands"
+  - "https://www.hurriyetdailynews.com/visitors-flock-to-aya-yorgi-to-make-a-wish-192821"
+  - "https://www.sozcu.com.tr/kisitlamada-aya-yorgi-kilisesine-tirmanis-wp6392260"
+  - "https://bianet.org/haber/aya-yorgi-yollarinda-dilekci-manzaralari-137950"
+  - "https://tr.wikipedia.org/wiki/Heybeliada_Ruhban_Okulu"
+notes: |
+  A small Greek monastery on the peak of the largest of the Princes' Islands, at 203 m, with a wide view of the sea and the other islands.
+  On 23 April people of every faith, few of them Christian, climb the slope in silence without looking back, unwind a thread or tie a
+  ribbon to a tree on the way, and light a candle and make a wish at the top. Bianet counted the visitors of the day at 60 to 70 thousand in 2012.
+  Extra ferries run from first light, by the same page. The days between the two feasts are its season, by the Hürriyet Daily News.
+  Crusaders ruined the first monastery in 1204 and pirates burnt it in 1302. By legend the monks buried the icon of Saint George before they
+  fled, and a shepherd to whom the saint appeared in a dream found it centuries later by the sound of bells.
+  A fire of 1986 destroyed the old cells of 1806. Another church of Saint George, on the island of Burgazada, was closed in 2026.

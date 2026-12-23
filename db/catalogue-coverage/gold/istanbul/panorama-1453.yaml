@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: panorama-1453
+ids: {wikidata: Q6090202}
+statements:
+  name: Panorama 1453 History Museum
+  alias: [Panorama 1453 Historical Museum, Panorama 1453 Tarih Müzesi, Musée Panorama 1453]
+  shape: point
+  location: {lat: 41.01818, lon: 28.92053}
+  outline: {osm: way/1153649968}
+  placed_in: Turkey > Istanbul > Zeytinburnu
+  construction: {from: "2005", until: "2008", source: "https://www.panoramikmuze.com/hakkimizda", note: "the building and the painting together, by the Metropolitan Municipality"}
+  maker: {value: Haşim Vatandaş, role: artist, source: "https://www.panoramikmuze.com/hakkimizda", note: "of the panorama: his was the idea, and he led the eight artists; no page read names the architect of the building"}
+  use: {value: museum, from: "2009-01-31", source: "https://en.wikipedia.org/wiki/Panorama_1453_History_Museum"}
+  access: {value: open, source: "https://www.panoramikmuze.com/ziyaret-bilgileri", note: "daily except Monday 08:30-16:30, by its own page read in December 2026. 900 lira for foreigners, 330 for residents, children of 6 and under free; the entrance takes only bank cards and İstanbulkart"}
+  visible: something
+  address: "Merkez Efendi Mahallesi, Topkapı Kültür Park İçi Yolu, 34015 Zeytinburnu"
+  website: "https://www.panoramikmuze.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Panorama_1453_History_Museum"
+  stood: {from: "2008", source: "https://www.panoramikmuze.com/hakkimizda"}
+  picture: "Panorama 1453 History Museum.JPG"
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.panoramikmuze.com/hakkimizda"
+  - "https://www.panoramikmuze.com/ziyaret-bilgileri"
+  - "https://en.wikipedia.org/wiki/Panorama_1453_History_Museum"
+  - "https://tr.wikipedia.org/wiki/Panorama_1453_Tarih_Müzesi"
+  - "https://fr.wikipedia.org/wiki/Musée_Panorama_1453"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+unmodelled: []
+notes: |
+  One picture all round: from a platform the visitor sees the morning of 29 May 1453, when the army of Mehmed II broke
+  through the walls of Constantinople. It covers the inside of a half-sphere 38 m across, 2,350 square metres with about
+  10,000 figures, and runs into 650 square metres of real ground with copies of guns, carts and powder barrels. Shouts,
+  gunfire and a military band sound round it. An exhibition on the city and its conquest leads up to it.
+  It stands in the park of Topkapı, on the ground of a former bus station, across from the land walls that the picture
+  shows; the tram stop is Topkapı too. The palace of that name is elsewhere, at the other end of the old city.
+  The museum calls itself the first full panorama in the world. Wikivoyage finds it over-priced and unhistorical; its
+  hours and price of February 2025 are out of date.
+  Seven others worked on the picture beside Haşim Vatandaş: Ramazan Erkut, Yaşar Zeynalov, Oksana Legka, Ahmet Kaya,
+  Hasan H. Dinçer, Atilla Tunca and Murat Efe.

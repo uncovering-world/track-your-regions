@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cagaloglu-hamami
+ids: {wikidata: Q5055609}
+statements:
+  name: Cağaloğlu Hamamı
+  alias: [Cağaloğlu Hamam, Cağaloğlu Bath]
+  shape: point
+  location: {lat: 41.0106, lon: 28.9756}
+  outline: {osm: way/311662190}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://en.wikipedia.org/wiki/Cağaloğlu_Hamam", note: "in Sultanahmet, by the article"}
+  construction: {until: "1741", source: "https://cagalogluhamami.com.tr/tr/tarihce"}
+  maker:
+    - {value: Süleyman Ağa, role: architect, source: "https://cagalogluhamami.com.tr/tr/tarihce", note: "began it"}
+    - {value: Abdullah Ağa, role: architect, source: "https://cagalogluhamami.com.tr/tr/tarihce", note: "finished it"}
+  use: {value: bathhouse, from: "1741", source: "https://cagalogluhamami.com.tr/tr/tarihce"}
+  access: {value: open, source: "https://cagalogluhamami.com.tr/tr/servisler", note: "Monday to Thursday 09:00-22:00, Friday to Sunday 09:00-23:00. Men and women in two separate sections, washed by attendants of their own sex; couples are not served together. From 4,200 TL, by the bath's own page read in December 2026; a form takes bookings, which istanbulclues strongly advises"}
+  visible: something
+  address: "Prof. Kazım İsmail Gürkan Caddesi No. 34"
+  website: "https://cagalogluhamami.com.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cağaloğlu_Hamam"
+  stood: {from: "1741", source: "https://cagalogluhamami.com.tr/tr/tarihce"}
+  picture: "Cağaloğlu Hamam.jpg"
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://cagalogluhamami.com.tr/tr/tarihce"
+  - "https://cagalogluhamami.com.tr/tr/servisler"
+  - "https://en.wikipedia.org/wiki/Cağaloğlu_Hamam"
+  - "https://tr.wikipedia.org/wiki/Cağaloğlu_Hamamı"
+  - "https://it.wikipedia.org/wiki/Hamam_di_Cağaloğlu"
+  - "https://istanbulclues.com/best-turkish-bath-in-istanbul/"
+unmodelled:
+  - fact: "The folk poet Bitlisli Ali worked in Cağaloğlu Hamamı, as stoker and then as bath attendant"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A double bath built under Mahmud I to pay for his library inside Hagia Sophia, and the last large one built in the city: Mustafa III
+  forbade more in 1768, for the water and wood they took. Its details are Ottoman Baroque.
+  Men go in from the main street, down ten steps, as the street has risen; women from Hamam Sokağı.
+  Among the guests told of are Florence Nightingale, Kaiser Wilhelm II, Franz Liszt and Atatürk.

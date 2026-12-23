@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hurrem-sultan-hamami
+ids: {wikidata: Q2712287}
+statements:
+  name: Ayasofya Hürrem Sultan Hamamı
+  alias: [Haseki Hürrem Sultan Hamamı, Haseki Hamamı, Hagia Sophia Hürrem Sultan Bathhouse, Hürrem Sultan Hammam]
+  shape: point
+  location: {lat: 41.00715, lon: 28.97909}
+  outline: {osm: way/151790453}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://www.hurremsultanhamami.com/en/about-us", note: "in the Sultanahmet district, between the Blue Mosque and Hagia Sophia"}
+  construction:
+    - {from: "1556", until: "1557", source: "https://www.hurremsultanhamami.com/en/about-us"}
+  maker: {value: Mimar Sinan, role: architect, source: "https://www.hurremsultanhamami.com/en/about-us"}
+  use:
+    - {value: bathhouse, from: "1557", until: "1910", source: "https://www.hurremsultanhamami.com/en/about-us"}
+    - {value: prison, until: "", source: "https://www.hurremsultanhamami.com/en/about-us", note: "after 1910, for convicts when the prison of Sultanahmet was full"}
+    - {value: warehouse, until: "1957~", source: "https://tr.wikipedia.org/wiki/Haseki_Hamamı", note: "after 1910, of paper and of petrol"}
+    - {value: carpet showroom, from: "1958~", until: "2007", source: "https://www.hurremsultanhamami.com/en/about-us", note: "run by the state"}
+    - {value: bathhouse, from: "2011-05", source: "https://en.wikipedia.org/wiki/Hagia_Sophia_Hurrem_Sultan_Bathhouse"}
+  closure: {from: "2008", until: "2011-05", source: "https://en.wikipedia.org/wiki/Hagia_Sophia_Hurrem_Sultan_Bathhouse", note: "restored as a bath, to a project of Kocaeli University"}
+  access: {value: open, source: "https://www.hurremsultanhamami.com/", note: "daily 08:00-22:00; from 110 euros for 45 minutes to 300 euros for 110 minutes, by the bath's own page read in December 2026. Men and women have sections of their own; istanbulclues strongly advises booking ahead"}
+  visible: something
+  address: "Ayasofya Meydanı No. 2"
+  website: "https://www.hurremsultanhamami.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hagia_Sophia_Hurrem_Sultan_Bathhouse"
+  stood: {from: "1557", source: "https://www.hurremsultanhamami.com/en/about-us"}
+  picture: "Bath of Roxelane Istanbul 2007.jpg"
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.hurremsultanhamami.com/"
+  - "https://www.hurremsultanhamami.com/en/about-us"
+  - "https://en.wikipedia.org/wiki/Hagia_Sophia_Hurrem_Sultan_Bathhouse"
+  - "https://tr.wikipedia.org/wiki/Haseki_Hamamı"
+  - "https://de.wikipedia.org/wiki/Badehaus_der_Haseki_Hürrem_Sultan"
+  - "https://istanbulclues.com/best-turkish-bath-in-istanbul/"
+notes: |
+  Built for Hürrem Sultan, whom Europe calls Roxelana, the wife of Süleyman the Magnificent, on the ground of the ancient Baths of
+  Zeuxippus. It is 75 m long. The men's and the women's rooms lie on one line and mirror each other, which was new in Turkish baths.
+  The English article counts a break of 105 years before it was given back to bathing; the bath's own page has it at work until 1910.

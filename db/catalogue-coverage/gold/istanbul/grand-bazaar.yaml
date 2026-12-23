@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-bazaar
+ids: {wikidata: Q505954}
+statements:
+  name: Grand Bazaar
+  alias: [Kapalıçarşı, Kapalı Çarşı, Büyük Çarşı, Covered Market, Großer Basar]
+  shape: area
+  location: {lat: 41.01058, lon: 28.96793}
+  outline: {osm: way/303807317}
+  placed_in: Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1455~", until: "1461~", source: "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul", note: "its core, the inner or Cevahir Bedesten, from the winter of 1455-56 to that of 1460-61; some hold it for a Byzantine building"}
+    - {from: "1545?", until: "1545?", source: "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul", note: "the Sandal Bedesten, under Süleyman I; by other accounts Mehmed II built it, some years after the first"}
+    - {from: "1701~", until: "1731", source: "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul", note: "the streets, of wood until then, rebuilt in stone and brick and vaulted after the fires, the worst of them in 1701"}
+    - {from: "1785", until: "1785", source: "https://www.turkiyegazetesi.com.tr/gundem/kapalicarsinin-restorasyonu-buyuk-olcude-tamamlandi-546430", note: "the roof, renewed whole in the works of 2016 to 2018"}
+    - {from: "1954", until: "1959-07-28", source: "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul", note: "the part burnt in the fires of 1943 and 1954"}
+  use:
+    - {value: market, from: "1461~", source: "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul"}
+    - {value: auction house, from: "1915", until: "", source: "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul", note: "the Sandal Bedesten alone, bought by the city in 1914; mainly for carpets"}
+  access: {value: open, source: "https://istanbul-tourist-information.com/grand-bazaar/", note: "Monday to Saturday 08:30-19:00, closed on Sunday; free (page of May 2026). It also shuts for 3 days at the feast that ends Ramadan and 4 days at the Feast of Sacrifice, by istanbulclues"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul"
+  stood: {from: "1461~", source: "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul", note: "the inner bedesten; most of what stands round it is of the 18th century and later"}
+  picture: "Ворота Beyazıt .jpg"
+kinds:
+  markets: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul"
+  - "https://tr.wikipedia.org/wiki/Kapalıçarşı"
+  - "https://de.wikipedia.org/wiki/Kapalı_Çarşı"
+  - "https://istanbul-tourist-information.com/grand-bazaar/"
+  - "https://istanbulclues.com/istanbul-grand-bazaar-shopping-tips/"
+  - "https://www.cnnturk.com/ekonomi/yuzyillarin-ticaret-merkezi-kapalicarsi-turistlerin-gozdesi-olmayi-surduruyor-3431421"
+  - "https://www.turkiyegazetesi.com.tr/gundem/kapalicarsinin-restorasyonu-buyuk-olcude-tamamlandi-546430"
+unmodelled:
+  - fact: "The roof of the Grand Bazaar is shown apart from its streets: about 300 people a day are taken up in groups of 10 with a guide"
+    class: part-state
+    missing: "one part of a place open on terms of its own"
+notes: |
+  A covered quarter of 61 streets between the mosques of Beyazıt and Nuruosmaniye. Its heart is two vaulted halls, the inner or Cevahir
+  Bedesten and the Sandal Bedesten to the north of it, which the English article dates some years later or to 1545. In May 2026 the head of
+  the bazaar counted about 2,550 shops, 4,300 with the hans around, and 23 gates of which 21 are in use. Bargaining is usual; the
+  streets still keep to their trades in part, jewellers above all. Many of the handbags and watches are copies, by istanbulclues.
+  Fires are told in 1515, 1548, 1588, 1618, 1645, 1652, 1658, 1660, 1687, 1688, 1695, 1701, 1750 and 1791, and an earthquake in 1766.
+  An earthquake damaged the bazaar in 1894: repairs went on until 1898, it was made smaller, and all but nine of its hans were left outside.
+  The roof was being renewed in February 2018, after about a year and a half of work that was to end that April. By May 2026 the restoration was done. No page read
+  says that the bazaar shut for it.

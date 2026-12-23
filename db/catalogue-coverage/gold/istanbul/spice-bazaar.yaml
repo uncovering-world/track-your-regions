@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spice-bazaar
+ids: {wikidata: Q668641}
+statements:
+  name: Spice Bazaar
+  alias: [Mısır Çarşısı, Egyptian Bazaar, Egyptian Market, Yeni Çarşı, Valide Çarşısı]
+  shape: point
+  location: {lat: 41.01639, lon: 28.97056}
+  outline: {osm: way/24234971}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: eminonu, source: "https://en.wikipedia.org/wiki/Spice_Bazaar", note: "in the Eminönü quarter"}
+  part_of: {value: new-mosque, role: component, source: "https://en.wikipedia.org/wiki/Spice_Bazaar", note: "of the mosque's complex; its rents kept the mosque"}
+  construction: {from: "1660", until: "1664", source: "https://istanbul-tourist-information.com/the-spice-bazaar/", note: "begun in the last months of 1660, by the English article"}
+  maker:
+    - {value: Koca Kasım Ağa, role: architect, source: "https://en.wikipedia.org/wiki/Spice_Bazaar", note: "the design; the Turkish article names the architect Kâzım Ağa"}
+    - {value: Mustafa Ağa, role: architect, source: "https://en.wikipedia.org/wiki/Spice_Bazaar", note: "led the building work"}
+  use:
+    - {value: market, from: "1664", source: "https://istanbul-tourist-information.com/the-spice-bazaar/"}
+    - {value: courthouse, until: "", source: "https://tr.wikipedia.org/wiki/Mısır_Çarşısı", note: "for the traders' quarrels, in the room over a gate"}
+  closure: {from: "1940", until: "1943", source: "https://www.cnnturk.com/ekonomi/400-yillik-misir-carsisi-her-gun-60-bine-yakin-ziyaretciyi-agirliyor-3432029", note: "out of use after the great fire until it was restored"}
+  access: {value: open, source: "https://istanbul-tourist-information.com/the-spice-bazaar/", note: "every day, Sunday included, 09:00-19:30; free (page of May 2026). istanbulclues has it until 19:00, and shut for 3 days at the feast that ends Ramadan and 4 days at the Feast of Sacrifice"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Spice_Bazaar"
+  stood: {from: "1664", source: "https://istanbul-tourist-information.com/the-spice-bazaar/"}
+  picture: "Spice Bazaar Istanbul Feb 2020, img 2.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Spice_Bazaar"
+  - "https://tr.wikipedia.org/wiki/Mısır_Çarşısı"
+  - "https://de.wikipedia.org/wiki/Mısır_Çarşısı"
+  - "https://istanbul-tourist-information.com/the-spice-bazaar/"
+  - "https://istanbulclues.com/istanbul-spice-bazaar/"
+  - "https://www.cnnturk.com/ekonomi/400-yillik-misir-carsisi-her-gun-60-bine-yakin-ziyaretciyi-agirliyor-3432029"
+  - "https://www.trthaber.com/haber/kultur-sanat/tarihi-misir-carsisinin-gizli-kalmis-detaylari-gun-yuzune-cikariliyor-362752.html"
+notes: |
+  A vaulted hall in the shape of an L behind the New Mosque, with six gates, built for the queen mother Turhan Sultan. It is named for the taxes of
+  Egypt that paid for it, and mısır also means maize. Spices, dried fruit, nuts and Turkish delight fill it; about 120 shops by the head
+  of its traders' society in June 2026, 85 by the English article.
+  Other dates are told: the traders' society has it opened in the 1640s. By tradition a Byzantine market, Makro Envalos, stood on the ground.
+  Fires struck in 1691 and 1940, and an explosion in 1998 killed seven people. A restoration ran from 2013 to 2018 while the shops traded on.

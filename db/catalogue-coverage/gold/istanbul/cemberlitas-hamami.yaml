@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cemberlitas-hamami
+ids: {wikidata: Q8077658}
+statements:
+  name: Çemberlitaş Hamamı
+  alias: [Çemberlitaş Hamam, Çemberlitaş Bath]
+  shape: point
+  location: {lat: 41.0086, lon: 28.97165}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://www.cemberlitashamami.com/en/", note: "in Sultanahmet, by its own page; the English article has the neighbourhood of Çemberlitaş"}
+  construction: {until: "1584", source: "https://www.cemberlitashamami.com/en/history/", note: "finished in 992 AH by its inscription"}
+  use:
+    - {value: bathhouse, from: "1584", source: "https://en.wikipedia.org/wiki/Çemberlitaş_Hamam"}
+    - {value: restaurant, until: "2003-12", source: "https://en.wikipedia.org/wiki/Çemberlitaş_Hamam", note: "the women's cooling room alone; no page read gives the year it began"}
+  access: {value: open, source: "https://www.cemberlitashamami.com/llms.txt", note: "daily 06:00-24:00, men and women in separate sections, each washed by attendants of their own sex. Entry alone 3,200 TL (57 euros), with scrub and foam wash 4,050 TL (72 euros), other packages to 8,600 TL (152 euros), by the bath's own page read in December 2026. Booking ahead is advised"}
+  visible: something
+  address: "Vezirhan Caddesi No. 8"
+  website: "https://www.cemberlitashamami.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Çemberlitaş_Hamam"
+  stood: {from: "1584", source: "https://www.cemberlitashamami.com/en/history/"}
+  picture: "Cemberlitas Hamami.jpg"
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.cemberlitashamami.com/en/history/"
+  - "https://www.cemberlitashamami.com/llms.txt"
+  - "https://en.wikipedia.org/wiki/Çemberlitaş_Hamam"
+  - "https://tr.wikipedia.org/wiki/Çemberlitaş_Hamamı"
+  - "https://www.cemberlitashamami.com/en/"
+unmodelled:
+  - fact: "Çemberlitaş Hamamı is attributed to Mimar Sinan: one list of his works names it, written after his death, and it was likely built by the architects who worked under him"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  A double bath beside the Column of Constantine, given by Nurbanu Sultan, mother of Murad III, so that its takings would keep the
+  Valide-i Atik complex in Üsküdar. Almost everyone who bathes in it now is a visitor from abroad.
+  The fire of July 1660 left it devastated. When the road beside it was widened after the fire of 1865 a part of the
+  building was cut off with its dome, and the women's section closed; the page gives no year for its reopening.

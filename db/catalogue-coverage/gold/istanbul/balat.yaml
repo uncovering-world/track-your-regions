@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balat
+ids: {wikidata: Q48796}
+statements:
+  name: Balat
+  alias: [Μπαλάτ, Балат]
+  shape: area
+  location: {lat: 41.032, lon: 28.94829}
+  placed_in: Turkey > Istanbul > Fatih
+  access: {value: open, source: "https://istanbul-tourist-information.com/balat-fener-istanbul-guide/", note: "streets, free to walk; steep, of stone, and very crowded at weekends, calmest on a weekday morning. The synagogues are seen only by permission of the Chief Rabbinate, asked at least a week ahead. Tram T5 and the Golden Horn ferry stop here, by https://en.wikipedia.org/wiki/Balat,_Fatih"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Balat,_Fatih"
+  picture: "Balat houses.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Balat,_Fatih"
+  - "https://tr.wikipedia.org/wiki/Balat,_Fatih"
+  - "https://de.wikipedia.org/wiki/Balat_(Istanbul)"
+  - "https://visit.istanbul/balat"
+  - "https://istanbulclues.com/best-neighborhoods-istanbul/"
+  - "https://istanbul-tourist-information.com/balat-fener-istanbul-guide/"
+unmodelled:
+  - fact: "Dimitrie Cantemir, historian and prince of Moldavia, had his house in Balat"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The old Jewish quarter on the Golden Horn, between Fener and Ayvansaray, about 4 km west of Sultanahmet. Its narrow
+  terraced houses with bay windows, repainted in bright colours, have made it one of the most photographed parts of the
+  city: Kiremit Caddesi for the houses, the staircase street Merdivenli Yokuş, Vodina Caddesi for cafés. The city's guide
+  tells of glass and ceramic workshops, vintage shops and auctions for collectors. People live here, and are to be asked
+  before they are photographed.
+  Jews who fled Spain settled here from the late 15th century, under Bayezid II. Of 18 synagogues three are in use, by the
+  English article. Greeks and Armenians lived beside them. Most Jews went to Israel after 1948, by the German article, or
+  left after the riots of 6 and 7 September, by the Turkish one. Fires burned the quarter many times.
+  The name comes from the Greek for palace, after the palace of Blachernae nearby.
+  The English article says that Balat was inscribed in 1985 as one of the Historic Areas of Istanbul; the four grounds of
+  that site do not include it, so no `within` is stated.

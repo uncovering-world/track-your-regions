@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-mary-of-the-mongols
+ids: {wikidata: Q1950180}
+statements:
+  name: Church of St Mary of the Mongols
+  alias: [Kanlı Kilise, Theotokos Panagiotissa, Panagia Mouchliotissa, Theotokos Mouchliotissa, Παναγία Μουχλιώτισσα]
+  shape: point
+  location: {value: {lat: 41.02965, lon: 28.94909}, source: "https://www.openstreetmap.org/way/261825033"}
+  outline: {osm: way/261825033}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: fener, source: "https://en.wikipedia.org/wiki/Church_of_Saint_Mary_of_the_Mongols", note: "in the neighbourhood of Fener"}
+  dedicated_to: {value: Q345, source: "https://en.wikipedia.org/wiki/Church_of_Saint_Mary_of_the_Mongols", note: "the Theotokos, the Mother of God"}
+  construction:
+    - {from: "10XX", until: "10XX", source: "https://www.thebyzantinelegacy.com/mouchliotissa", note: "the church with four conches round a dome; the English article has a simple church of 1261, enlarged in 1266"}
+    - {from: "1282~", until: "12XX", source: "https://www.thebyzantinelegacy.com/mouchliotissa", note: "a narthex added when Maria Palaiologina founded her convent anew; the German article has the church itself built between 1281 and 1285"}
+    - {from: "17XX?", until: "17XX?", source: "https://www.thebyzantinelegacy.com/mouchliotissa", note: "the south side pulled down and enlarged, probably in the 18th century"}
+    - {from: "1892", until: "1892", source: "https://en.wikipedia.org/wiki/Church_of_Saint_Mary_of_the_Mongols", note: "a small bell tower"}
+  use:
+    - {value: monastery church, until: "1453~", source: "https://en.wikipedia.org/wiki/Church_of_Saint_Mary_of_the_Mongols", note: "of a nunnery, abandoned at the end of the Byzantine Empire"}
+    - {value: church, from: "1453~", source: "https://en.wikipedia.org/wiki/Church_of_Saint_Mary_of_the_Mongols", note: "a parish of the Greeks, never made a mosque"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Church_of_Saint_Mary_of_the_Mongols", note: "behind a high wall with its doors shut; a visitor rings the bell by the entrance. The same article also says it is usually not open to the public, and no page read gives hours"}
+  visible: something
+  address: "Tevkii Cafer Mektebi Sokak"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_Saint_Mary_of_the_Mongols"
+  stood: {from: "10XX", source: "https://www.thebyzantinelegacy.com/mouchliotissa", note: "in part; much altered since"}
+  picture: "DM02 - Grcka Crkva.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_Saint_Mary_of_the_Mongols"
+  - "https://tr.wikipedia.org/wiki/Kanlı_Kilise"
+  - "https://de.wikipedia.org/wiki/Theotokos_Mouchliotissa"
+  - "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_dei_Mongoli"
+  - "https://www.thebyzantinelegacy.com/mouchliotissa"
+  - "https://www.openstreetmap.org/way/261825033"
+unmodelled:
+  - fact: "Maria Palaiologina, daughter of Michael VIII and widow of a Mongol khan, lived in her convent of St Mary of the Mongols from about 1282 until her death"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The only Byzantine church of the city that has never stopped serving the Greek Orthodox. It is named for Maria Palaiologina, a
+  daughter of Michael VIII who was sent to marry a Mongol khan and came home a widow; she refounded the convent and retired to it.
+  A copy of the decree of Mehmed II that confirms its standing hangs inside. By tradition he gave it to the mother of the architect of his mosque.
+  The Turkish name means "church of blood", for the fighting around it on the day the city fell.
+  The nunnery is told back to the beginning of the 7th century, on ground that had been a cemetery. A mosaic icon of the Mother of
+  God is dated to the 11th century. Fires damaged the church in 1633, 1640 and 1729, and a mob in 1955; it was restored after.
