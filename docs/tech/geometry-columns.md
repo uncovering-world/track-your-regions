@@ -620,8 +620,10 @@ searches and the distance checks measure the pin, through its GiST index `idx_ex
 
 **A write that moves a place places it at its commit** (`db/init/19-derived-at-commit.sql`, #3351,
 [ADR-0283](../decisions/0283-the-target-models-ideas-are-taken-where-one-thing-has-several-writers-and-its-storage-is-not.md) decision 2.3).
-A new place, a changed coordinate, outline, line or pin, and a place folded into another each mark the
-place in `place_ground_marks`. The first deferred trigger of the commit runs `settle_place_ground()`:
+A new place, a changed coordinate, outline, line, pin or shape, and a place folded into another each mark
+the place in `place_ground_marks`. A place without a pin is marked by its kind records too, since it
+stands where they report it: by a record added, deleted or moved to another place, a changed point, and
+a kind that refuses the record or takes it back. The first deferred trigger of the commit runs `settle_place_ground()`:
 where the ground of every place marked lies, in every world view with geometry, and from there the
 regions each is listed in. However often a transaction moves a place before that, it is placed once.
 

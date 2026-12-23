@@ -228,3 +228,103 @@ describe('a write places what it moved at its commit (#3351)', () => {
     expect(await regionsOf(PLACE)).toEqual([EAST[0], EAST[1]]);
   });
 });
+
+/**
+ * A record of shape none holds no pin and stands in the regions of the points
+ * its kind records report (`place_record_regions()`), as Wudang's site does in
+ * Hubei. A curator pinned the shape here, so no record gives it a coordinate.
+ */
+describe('a place without a pin follows the points its kind records report (#3351)', () => {
+  const RECORD = '98731';
+  const none = (id: number) => pool.query(
+    `UPDATE experiences SET shape = 'none', shape_pinned_at = now() WHERE id = $1`, [id]);
+  const report = (id: number, lon: number) => pool.query(
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_location)
+     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), ${point(lon)} FROM experience_sources s WHERE s.id = 1`, [id, RECORD]);
+  const change = (set: string) => pool.query(`UPDATE source_records SET ${set} WHERE external_id = $1 AND source_id = 1`, [RECORD]);
+  /** How many places the write marks, in a transaction taken back. */
+  const settledBy = async (sql: string): Promise<number> => {
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query(sql);
+      return (await client.query<{ n: number }>('SELECT settle_place_ground() AS n')).rows[0].n;
+    } finally {
+      await client.query('ROLLBACK');
+      client.release();
+    }
+  };
+
+  it('stands where a record it gains reports it, and nowhere once the record is gone', async () => {
+    await none(PLACE);
+    expect(await regionsOf(PLACE)).toEqual([]);
+    await report(PLACE, 10.0);
+    expect(await regionsOf(PLACE)).toEqual([WEST[0], WEST[1]]);
+
+    await pool.query('DELETE FROM source_records WHERE external_id = $1 AND source_id = 1', [RECORD]);
+    expect(await regionsOf(PLACE)).toEqual([]);
+  });
+
+  it('follows the point its record reports, and leaves it when the kind refuses the record', async () => {
+    await none(PLACE);
+    await report(PLACE, 10.0);
+    await change(`reported_location = ${point(11.0)}`);
+    expect(await regionsOf(PLACE)).toEqual([EAST[0], EAST[1]]);
+
+    await change(`admission = 'refused'`);
+    expect(await regionsOf(PLACE)).toEqual([]);
+    await change(`admission = 'admitted'`);
+    expect(await regionsOf(PLACE)).toEqual([EAST[0], EAST[1]]);
+    await change('reported_location = NULL');
+    expect(await regionsOf(PLACE)).toEqual([]);
+  });
+
+  it('gives the regions up to the place its record goes to, and with the kind it leaves', async () => {
+    await none(PLACE);
+    await none(OTHER);
+    await report(PLACE, 11.0);
+    await change(`experience_id = ${OTHER}`);
+    expect(await regionsOf(PLACE)).toEqual([]);
+    expect(await regionsOf(OTHER)).toEqual([EAST[0], EAST[1]]);
+
+    await change(`kind_id = NULL, whole_id = ${PLACE}`);
+    expect(await regionsOf(OTHER)).toEqual([]);
+  });
+
+  it('marks nothing for a place with a pin, nor for a write that moves no point', async () => {
+    await report(PLACE, 10.0);
+    const moved = `UPDATE source_records SET reported_location = ${point(11.0)} WHERE external_id = '${RECORD}' AND source_id = 1`;
+    expect(await settledBy(moved)).toBe(0);
+    await none(PLACE);
+    expect(await settledBy(moved)).toBe(1);
+    expect(await settledBy(
+      `UPDATE source_records SET reported_name = 'Read again', reported_location = reported_location, last_seen_at = now()
+        WHERE external_id = '${RECORD}' AND source_id = 1`,
+    )).toBe(0);
+    expect(await settledBy(`DELETE FROM experiences WHERE id = ${PLACE}`)).toBe(0);
+  });
+});
+
+/** Only a point is asked which side of a border it is on (`place_border_leaves_expected()`, #2999). */
+it('reads the leaves near a place again when it becomes a point where it stood (#3351)', async () => {
+  // The oldest base-layer view is the one asked, so this fixture's stands in for it in the transaction.
+  const client = await pool.connect();
+  const near = async () => (await client.query<{ region_id: number }>(
+    'SELECT region_id FROM experience_border_leaves WHERE experience_id = $1 ORDER BY 1', [PLACE])).rows.map(r => r.region_id);
+  try {
+    await client.query('BEGIN');
+    await client.query(`UPDATE world_views SET source_type = 'manual' WHERE source_type IN ('base_layer', 'base_layer_done')`);
+    await client.query(`UPDATE world_views SET source_type = 'base_layer' WHERE id = $1`, [VIEWS[0]]);
+    await client.query(
+      `UPDATE experiences SET location = ${point(10.4995)}, shape = 'area', shape_pinned_at = now() WHERE id = $1`, [PLACE]);
+    await client.query('SELECT settle_place_ground()');
+    expect(await near()).toEqual([]);
+
+    await client.query(`UPDATE experiences SET shape = 'point' WHERE id = $1`, [PLACE]);
+    await client.query('SELECT settle_place_ground()');
+    expect(await near()).toEqual([WEST[0], EAST[0]]);
+  } finally {
+    await client.query('ROLLBACK');
+    client.release();
+  }
+});
