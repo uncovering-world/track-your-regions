@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: espacio-escultorico-unam
+ids: {wikidata: Q25409801}
+statements:
+  name: Espacio Escultórico
+  alias: [UNAM Sculpture Space, Espacio Escultórico de la UNAM]
+  shape: area
+  location: {lat: 19.31876, lon: -99.18205}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: ciudad-universitaria-unam, source: "https://es.wikipedia.org/wiki/Espacio_Escultórico", note: "in the lava reserve in the south, outside the listed ground"}
+  construction: {until: "1979-04-23", source: "https://es.wikipedia.org/wiki/Espacio_Escultórico", note: "announced on 4 November 1977; no page read gives the first day of work"}
+  maker:
+    - {value: Federico Silva, role: artist, source: "https://es.wikipedia.org/wiki/Espacio_Escultórico"}
+    - {value: Helen Escobedo, role: artist, source: "https://es.wikipedia.org/wiki/Espacio_Escultórico"}
+    - {value: Hersúa, role: artist, source: "https://es.wikipedia.org/wiki/Espacio_Escultórico"}
+    - {value: Manuel Felguérez, role: artist, source: "https://es.wikipedia.org/wiki/Espacio_Escultórico"}
+    - {value: Mathias Goeritz, role: artist, source: "https://es.wikipedia.org/wiki/Espacio_Escultórico"}
+    - {value: Sebastián, role: artist, source: "https://es.wikipedia.org/wiki/Espacio_Escultórico"}
+    - {value: Raúl Kobeh Hedere, role: architect, source: "https://es.wikipedia.org/wiki/Espacio_Escultórico", note: "led the planning and the building with Montellanos"}
+    - {value: Francisco J. Montellanos, role: builder, source: "https://es.wikipedia.org/wiki/Espacio_Escultórico", note: "the engineer; led the planning and the building with Kobeh"}
+  stood: {from: "1979-04-23", source: "https://es.wikipedia.org/wiki/Espacio_Escultórico"}
+  access: {value: open, source: "https://foodandpleasure.com/espacio-escultorico-de-la-unam/", note: "the ring Monday to Friday 7:00-16:00, free (January 2026); Wikivoyage has it from 8:00"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Espacio_Escultórico"
+  picture: "Espacio escultórico de la UNAM desde un dron 03.jpg"
+kinds:
+  public-art: {type: installation}
+sources:
+  - "https://es.wikipedia.org/wiki/Espacio_Escultórico"
+  - "https://mexicocity.cdmx.gob.mx/venues/unam-sculpture-space/?lang=en"
+  - "https://foodandpleasure.com/espacio-escultorico-de-la-unam/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled: []
+notes: |
+  A ring of concrete prisms 120 metres across, round a sea of bare lava from the volcano Xitle. Six sculptors made it
+  together and left the inside as they found it. The Spanish article counts 64 prisms, the city's page and food and
+  pleasure 73.
+  Each of the six has a sculpture of his or her own on the Paseo de las Esculturas to the south, which may be walked
+  freely; Helen Escobedo's Cóatl is the one most photographed, and pictures of it are often shown for the ring. The
+  stop is Espacio Escultórico on route 3 of the Pumabús; from metro Universidad it is some 25 minutes on foot.

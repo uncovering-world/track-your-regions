@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coyoacan
+ids: {wikidata: Q137321859}
+statements:
+  name: Coyoacán
+  alias: [Villa Coyoacán, Historic center of Coyoacán]
+  shape: area
+  location: {lat: 19.35, lon: -99.16222}
+  placed_in: Mexico > Mexico City > Coyoacán
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan", note: "streets and squares; at least twenty minutes on foot from the nearest metro stations, on line 3 and, from General Anaya, on line 2"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coyoacán"
+  picture: "Delegación Coyoacán HJ2A9435 (34459756603).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coyoacán"
+  - "https://es.wikipedia.org/wiki/Coyoacán"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled:
+  - fact: "Octavio Paz died in the Casa Alvarado in Coyoacán in 1998"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Hernán Cortés lived in Coyoacán in 1521 and 1522 by the English article, to 1523 by the Spanish one"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The old village at the heart of the borough of the same name, 10 km south of the Zócalo: 29 blocks of narrow cobbled
+  streets and small plazas round two large squares, the Jardín Centenario and the Plaza Hidalgo, with the parish
+  church of San Juan Bautista beside them. The English article dates the first settlement to about the 10th to 12th
+  centuries. The Spaniards made it their headquarters against Tenochtitlan, and it was the first capital of New Spain
+  from 1521 to 1523. The city named it a Barrio Mágico in 2011. By the borough some 70,000 people come each weekend.
+  Travellers use the name for the colonias beside it too. The Casa Azul, the Museo Casa Kahlo, the market and
+  Trotsky's house stand in Del Carmen, and the Plaza de la Conchita in La Concepción, so those files state no
+  `within`.
+  The item is the old village's. The articles are of the whole borough, Q661315, which reaches to the University City.

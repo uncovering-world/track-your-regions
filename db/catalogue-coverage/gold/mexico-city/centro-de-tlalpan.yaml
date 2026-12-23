@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-de-tlalpan
+ids: {wikidata: Q5762141}
+statements:
+  name: Centro de Tlalpan
+  alias: [Centro histórico de Tlalpan, Historic Tlalpan Center, Tlalpan Centro, San Agustín de las Cuevas]
+  shape: area
+  location: {lat: 19.2887, lon: -99.1664}
+  placed_in: Mexico > Mexico City > Tlalpan
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Tlalpan", note: "streets and squares"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Centro_histórico_de_Tlalpan"
+  picture: "Palacio Municipal (Tlalpan) 2012-09-09 14-26-43.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Historic_Tlalpan_Center"
+  - "https://es.wikipedia.org/wiki/Centro_histórico_de_Tlalpan"
+  - "https://mexicocity.cdmx.gob.mx/venues/centro-de-tlalpan/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Tlalpan"
+unmodelled: []
+notes: |
+  An old town of cobbled streets and big houses in the south of the city, round the Plaza de la Constitución with the
+  church of San Agustín, the borough's palace and the brick market of La Paz of 1900. It was made a villa, San Agustín
+  de las Cuevas, in 1645, after the caves in the lava near by. In the early 19th century it was the capital of the
+  State of Mexico, from 1828 to 1830 by the Spanish article, 1837 to 1855 in a line of the English one. The city
+  reached it only in the mid-20th century; it has been a Barrio Mágico since 2011. Its bounds are Avenida San Fernando
+  in the north, Calzada de Tlalpan in the east and Avenida Insurgentes Sur in the south and west. The Casa Frissac is
+  a cultural centre, La Casona the museum of the town's history. In the convent of the Capuchinas, where nuns still
+  live, is the chapel Luis Barragán built, which has a file of its own, capilla-de-las-capuchinas. The English article
+  says the present church is of the 18th century, the Spanish one of 1637 to 1647. The point is that of the church on
+  Wikivoyage.

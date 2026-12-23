@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: desierto-de-los-leones
+ids: {wikidata: Q850454}
+statements:
+  name: Parque Nacional Desierto de los Leones
+  alias: [Desierto de los Leones, Desierto de los Leones National Park]
+  shape: area
+  location: {lat: 19.31636, lon: -99.30605}
+  placed_in:
+    - Mexico > Mexico City > Cuajimalpa
+    - "Mexico > Mexico City > Álvaro Obregón"
+  founded: {from: "1917-11-27", source: "https://en.wikipedia.org/wiki/Desierto_de_los_Leones_National_Park", note: "named a national park; the text of the Spanish article and another passage of the English one have 15 November, and a third date there is that of the Official Gazette, 17 November 1917"}
+  access: {value: open, source: "https://matadornetwork.com/read/2026-national-parks-desierto-de-los-leones-mexico", note: "the woods and the former convent (December 2025); entry 20 pesos by a page of December 2024; some 19% of the park is open to the public by https://mexicocity.cdmx.gob.mx/venues/desierto-de-los-leones-national-park/?lang=en"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Desierto_de_los_Leones_National_Park"
+  picture: "Desierto de los leones.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Desierto_de_los_Leones_National_Park"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones"
+  - "https://matadornetwork.com/read/2026-national-parks-desierto-de-los-leones-mexico"
+  - "https://mexicocity.cdmx.gob.mx/venues/desierto-de-los-leones-national-park/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/desierto-de-los-leones-monastery/?lang=en"
+  - "https://www.mexicodesconocido.com.mx/exconvento-del-desierto-de-los-leones-un-santuario-abandonado-en-medio-del-bosque.html"
+  - "https://www.infobae.com/mexico/2026/12/18/cuajimalpa-prepara-un-domingo-de-inflables-y-musica-navidena-con-actividades-gratuitas-para-toda-la-familia/"
+unmodelled: []
+notes: |
+  A mountain forest of 1,867 hectares above the city, the first national park of Mexico; the decree gave it 1,529. It
+  has been a forest reserve since 1876, for the springs that fed the capital. The city has run it since 2000. Trails
+  go up towards the Cerro San Miguel. Bus 116 stops at the entrance. A fire in 1998 burnt more than 500 hectares. In
+  its middle stands the former convent of the Discalced Carmelites, which has a file of its own,
+  ex-convento-del-desierto-de-los-leones.

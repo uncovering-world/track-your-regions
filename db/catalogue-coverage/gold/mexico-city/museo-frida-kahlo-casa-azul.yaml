@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-frida-kahlo-casa-azul
+ids: {wikidata: Q2663377}
+statements:
+  name: Frida Kahlo Museum
+  alias: [Museo Frida Kahlo, La Casa Azul, The Blue House]
+  shape: point
+  location: {lat: 19.35514, lon: -99.16252}
+  placed_in: Mexico > Mexico City > Coyoacán
+  construction:
+    - {from: "1904", until: "1904", source: "https://en.wikipedia.org/wiki/Frida_Kahlo_Museum"}
+    - {from: "1937", until: "1938", source: "https://es.wikipedia.org/wiki/Museo_Frida_Kahlo", note: "a watchtower and a police booth for Trotsky's safety; the front plastered and stripped of its frieze"}
+    - {from: "1941", until: "1941", source: "https://es.wikipedia.org/wiki/Museo_Frida_Kahlo", note: "the stepped pyramid in the garden, for Rivera's ancient figures"}
+    - {from: "1945", until: "1946", source: "https://es.wikipedia.org/wiki/Museo_Frida_Kahlo", note: "the wing of basalt with the studio, on the side of Calle Allende; decided on in 1945 and built in 1946"}
+  maker:
+    - {value: Juan O'Gorman, role: architect, source: "https://es.wikipedia.org/wiki/Museo_Frida_Kahlo", note: "the wing of 1946"}
+    - {value: Mardonio Magaña, role: artist, source: "https://en.wikipedia.org/wiki/Frida_Kahlo_Museum", note: "the stone mosaic of the entrance hall"}
+  stood: {from: "1904", source: "https://en.wikipedia.org/wiki/Frida_Kahlo_Museum"}
+  use:
+    - {value: residence, from: "1904", until: "1954-07-13", source: "https://es.wikipedia.org/wiki/Museo_Frida_Kahlo", note: "of the Kahlo family, then of Frida Kahlo and Diego Rivera"}
+    - {value: museum, from: "1958-07", source: "https://www.museofridakahlo.org.mx/museo/"}
+  closure: {from: "199X", until: "1993", source: "https://en.wikipedia.org/wiki/Frida_Kahlo_Museum", note: "shut for a time in the early 1990s; reopened in 1993 with a shop and a café"}
+  access: {value: open, source: "https://www.museofridakahlo.org.mx/", note: "Tuesday to Sunday 10:00-18:00, on Wednesday from 11:00, shut on Mondays (page of December 2026). The temporary rooms are to be shut from 19 January 2027 while a new exhibition is set up"}
+  visible: something
+  address: "Londres 247, Del Carmen, 04100"
+  website: "https://www.museofridakahlo.org.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Frida_Kahlo_Museum"
+  picture: "Museo Frida Kahlo.JPG"
+kinds:
+  famous-peoples-places: {type: residence}
+  art-museums: {}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Frida_Kahlo_Museum"
+  - "https://es.wikipedia.org/wiki/Museo_Frida_Kahlo"
+  - "https://www.museofridakahlo.org.mx/"
+  - "https://www.museofridakahlo.org.mx/museo/"
+  - "https://mexicocity.cdmx.gob.mx/venues/frida-kahlo-museum-casa-azul/?lang=en"
+unmodelled:
+  - fact: "Frida Kahlo was born in the Casa Azul in 1907 by the English article; it was her family's home all her life, she lived there for good from 1941, and she died in it on 13 July 1954"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Diego Rivera lived in the Casa Azul with Frida Kahlo from 1941, by turns with his house in San Ángel"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Leon Trotsky and Natalia Sedova lived in the Casa Azul from January 1937 to April 1939; to May 1939 by the Spanish article"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The photographer Guillermo Kahlo lived in the Casa Azul from 1904"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The blue house on the corner of Londres and Allende that Guillermo Kahlo built in 1904, one storey round a
+  courtyard. Rivera gave it to the nation as a museum; the poet Carlos Pellicer laid out the rooms. Kitchen, bedroom
+  and studio are kept as they were, with folk art, votive pictures, ancient figures and works by both painters, among
+  them Kahlo's Viva la Vida of 1954. The urn with her ashes is in the house. Rivera bought the empty plot next door
+  while Trotsky lived there, in 1937, or 1938 in another line of the Spanish article, for his safety. In 1953 ramps
+  were laid for Kahlo after her leg was amputated.
+  Rivera had ordered that the bathrooms stay locked; what lay in them was shown only a hundred years after Kahlo's
+  birth. The house was restored in 2009 and 2010. The city's page strongly recommends tickets bought in advance.
+  Two other houses bear her name: the Museo Casa Kahlo, her parents' and her sister Cristina's, a few streets away,
+  and the Museo Casa Estudio in San Ángel.

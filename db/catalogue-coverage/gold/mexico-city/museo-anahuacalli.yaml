@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-anahuacalli
+ids: {wikidata: Q675877}
+statements:
+  name: Museo Anahuacalli
+  alias: [Anahuacalli Museum, Museo Diego Rivera Anahuacalli]
+  shape: area
+  location: {lat: 19.3227, lon: -99.14451}
+  placed_in: Mexico > Mexico City > Coyoacán
+  construction:
+    - {from: "1942", until: "1963", source: "https://en.wikipedia.org/wiki/Anahuacalli_Museum", note: "a little over half was up when Rivera died in 1957, by the museum's page; 1946 to 1964 by the Spanish infobox, from about 1941 by the museum's page"}
+    - {until: "2021-09", source: "https://es.wikipedia.org/wiki/Museo_Anahuacalli", note: "new buildings on stilts over the lava; the museum's own page has them opened in 2016"}
+  maker:
+    - {value: Diego Rivera, role: architect, source: "https://en.wikipedia.org/wiki/Anahuacalli_Museum"}
+    - {value: Juan O'Gorman, role: architect, source: "https://en.wikipedia.org/wiki/Anahuacalli_Museum", note: "with Rivera from the start, by the museum's page; finished it after his death"}
+    - {value: Ruth Rivera, role: architect, source: "https://en.wikipedia.org/wiki/Anahuacalli_Museum", note: "Rivera's daughter; finished it after his death"}
+    - {value: Heriberto Pagelson, role: architect, source: "https://en.wikipedia.org/wiki/Anahuacalli_Museum", note: "finished it after Rivera's death"}
+    - {value: Mauricio Rocha Iturbide, role: architect, source: "https://es.wikipedia.org/wiki/Museo_Anahuacalli", note: "the new buildings"}
+    - {value: Santiago Sánchez Aedo, role: builder, source: "https://es.wikipedia.org/wiki/Museo_Anahuacalli", note: "the new buildings, with his firm Arquitech"}
+  stood: {from: "1963", source: "https://en.wikipedia.org/wiki/Anahuacalli_Museum"}
+  use: {value: museum, from: "1964-09-18", source: "https://en.wikipedia.org/wiki/Anahuacalli_Museum"}
+  access: {value: open, source: "https://museoanahuacalli.org.mx/acerca/planea-tu-visita/", note: "Tuesday to Sunday 11:00-17:30, shut on Mondays (page read in December 2026)"}
+  visible: something
+  address: "Museo 150, San Pablo Tepetlapa, 04620"
+  website: "https://museoanahuacalli.org.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Anahuacalli_Museum"
+  picture: "Anahuacalli3.JPG"
+kinds:
+  archaeology: {type: museum}
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Anahuacalli_Museum"
+  - "https://es.wikipedia.org/wiki/Museo_Anahuacalli"
+  - "https://museoanahuacalli.org.mx/"
+  - "https://museoanahuacalli.org.mx/acerca/historia/"
+  - "https://museoanahuacalli.org.mx/acerca/planea-tu-visita/"
+unmodelled:
+  - fact: "The 28,000 square metres of wild lava ground at the Museo Anahuacalli are seen only on guided walks on Saturday and Sunday"
+    class: part-state
+    missing: "the access of one part of a place that has no file of its own"
+notes: |
+  The temple of dark lava stone Diego Rivera designed for his collection of ancient Mexican figures, after Toltec and
+  Maya buildings, with mosaics of his on the ceilings. He did not live to see it: he died in November 1957 and it
+  opened in 1964, paid for with the help of Dolores Olmedo. Some 2,000 pieces are on view; Olmedo counted 59,400 in
+  the collection. A studio holds full-size drawings for his murals, among them the one for the Rockefeller Center that
+  was destroyed. The museum's page has the first sketches made at the start of the 1940s. The grounds are 60,000
+  square metres of the lava field the Xitle left, with its plants.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bazar-del-sabado-san-angel
+ids: {}
+statements:
+  name: Bazar Sábado
+  alias: [Bazaar Sábado, Bazar del Sábado, El Bazaar Sábado]
+  shape: point
+  location: {lat: 19.34508, lon: -99.19274}
+  placed_in: "Mexico > Mexico City > Álvaro Obregón"
+  within: {value: san-angel, source: "https://foodandpleasure.com/ofrendas-dia-muertos-san-angel-2026/"}
+  founded: {from: "1960", source: "https://mexicocity.cdmx.gob.mx/venues/bazar-sabado/?lang=en", note: "on Calle Doctor Gálvez"}
+  stood: true
+  use: {value: market, from: "1965~", source: "https://mexicocity.cdmx.gob.mx/venues/bazar-sabado/?lang=en", note: "moved to the house on the Plaza San Jacinto five years after 1960"}
+  season_rule: {value: "Saturdays 10:00-19:00", source: "https://mexicocity.cdmx.gob.mx/venues/bazar-sabado/?lang=en"}
+  access: {value: open, source: "https://foodandpleasure.com/tiendas-artesanias-cdmx/", note: "on Saturdays only (page of December 2026)"}
+  visible: something
+  address: "Plaza San Jacinto 11, San Ángel"
+  picture: "Bazar del Sábado San Ángel Ciudad de México.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://mexicocity.cdmx.gob.mx/venues/bazar-sabado/?lang=en"
+  - "https://es.wikipedia.org/wiki/San_Ángel_(Ciudad_de_México)"
+  - "https://foodandpleasure.com/ofrendas-dia-muertos-san-angel-2026/"
+  - "https://foodandpleasure.com/tiendas-artesanias-cdmx/"
+  - "https://foodandpleasure.com/plaza-san-jacinto/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/San_Angel"
+unmodelled: []
+notes: |
+  A market of Mexican crafts and design in a colonial house, of the 17th century by food and pleasure, with walls of
+  volcanic stone and a covered court where a marimba plays. Artisans sell their own silver, pottery, weaving, wood and
+  jewellery. The painters and stalls on the open square outside, on the same day, are the art market of the Plaza San
+  Jacinto; guides often run the two together.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {}
+statements:
+  name: Capilla de las Capuchinas
+  alias: [Capilla de las Capuchinas Sacramentarias, Capuchin Convent Chapel, Tlalpan Chapel, Capilla del convento de las Capuchinas Sacramentarias del Purísimo Corazón de María]
+  shape: point
+  location: {value: {lat: 19.28826, lon: -99.16436}, source: "https://mexicocity.cdmx.gob.mx/venues/capuchin-convent-chapel-tlalpan/?lang=en"}
+  placed_in: Mexico > Mexico City > Tlalpan
+  within: {value: centro-de-tlalpan, source: "https://es.wikipedia.org/wiki/Centro_histórico_de_Tlalpan"}
+  construction: {from: "1954", until: "1960", source: "https://es.wikipedia.org/wiki/Centro_histórico_de_Tlalpan", note: "the chapel made new and enlarged in an older convent; begun in 1953 by México Desconocido"}
+  maker:
+    - {value: Luis Barragán, role: architect, source: "https://es.wikipedia.org/wiki/Centro_histórico_de_Tlalpan", note: "he paid for it too, as a gift to the nuns"}
+    - {value: Mathias Goeritz, role: artist, source: "https://es.wikipedia.org/wiki/Centro_histórico_de_Tlalpan", note: "the golden altarpiece in three parts; the stained glass by the city's page"}
+  stood: {from: "1960", source: "https://mexicocity.cdmx.gob.mx/venues/capuchin-convent-chapel-tlalpan/?lang=en", note: "the year the chapel was opened again as Barragán made it"}
+  use: {value: church, source: "https://mexicocity.cdmx.gob.mx/venues/capuchin-convent-chapel-tlalpan/?lang=en", note: "of a convent of Capuchin nuns who live enclosed"}
+  dedicated_to: {value: Q748124, source: "https://mexicocity.cdmx.gob.mx/venues/capuchin-convent-chapel-tlalpan/?lang=en", note: "the Immaculate Heart of Mary: Purísimo Corazón de María, the dedication of the convent"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/capuchin-convent-chapel-tlalpan/?lang=en", note: "Monday to Thursday 10:00-12:00 and 16:00-18:00, 200 pesos, and only as the convent sees fit (page read in December 2026)"}
+  season_rule: {value: "Monday to Thursday", source: "https://mexicocity.cdmx.gob.mx/venues/capuchin-convent-chapel-tlalpan/?lang=en"}
+  visible: something
+  address: "Miguel Hidalgo 43, Tlalpan Centro I, 14000"
+  picture: {rule: "The chapel or its courtyard, with the lattice or the pool", note: "the categories of Commons for Luis Barragán's buildings held none of it in December 2026"}
+kinds:
+  places-of-worship: {type: chapel}
+  architecture: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Centro_histórico_de_Tlalpan"
+  - "https://en.wikipedia.org/wiki/Luis_Barragán"
+  - "https://es.wikipedia.org/wiki/Mathias_Goeritz"
+  - "https://mexicocity.cdmx.gob.mx/venues/capuchin-convent-chapel-tlalpan/?lang=en"
+  - "https://www.mexicodesconocido.com.mx/capilla-de-las-capuchinas-luis-barragan.html"
+unmodelled: []
+notes: |
+  One of Luis Barragán's masterpieces, known for its light: it falls from the side and through a lattice of masonry on
+  a golden altarpiece, best in the morning. In the courtyard lies a still pool with gardenias. The nuns let visitors
+  in for a few hours, and no pictures may be taken inside.
+  The English article on Barragán dates the work 1954 to 1960 in its list and 1955 in its text; the Spanish article on
+  Goeritz has the altar made in 1963. The survey has no line for the chapel. Neither Wikipedia nor Wikidata was found
+  to hold a page of its own for it.

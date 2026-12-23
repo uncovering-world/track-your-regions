@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-angel
+ids: {wikidata: Q2067789}
+statements:
+  name: San Ángel
+  alias: [Tenanitla]
+  shape: area
+  location: {lat: 19.347, lon: -99.187}
+  placed_in: "Mexico > Mexico City > Álvaro Obregón"
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/San_Angel", note: "streets and squares; 10 to 15 minutes on foot from the metro to the Plaza del Carmen"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/San_Ángel"
+  picture: "Cerrada de Amargura.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/San_Ángel"
+  - "https://es.wikipedia.org/wiki/San_Ángel_(Ciudad_de_México)"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/San_Angel"
+unmodelled:
+  - fact: "Álvaro Obregón, president-elect of Mexico, was murdered in the restaurant La Bombilla in San Ángel on 17 July 1928"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  An old village of cobbled lanes and walled mansions that the city grew round in the 20th century. It was called
+  Tenanitla; the name San Ángel came from the college of the Carmelites. Rich families built country houses here from
+  the later 18th century on. The Plaza del Carmen and the Plaza San Jacinto are its two centres; on Saturdays painters
+  show their work in the squares and the Bazar Sábado is open.
+  The Feria de las Flores, held since 1856, falls in July. San Ángel was declared a Pueblo Típico in 1934, a zone of
+  historic monuments in 1987 and a Barrio Mágico in 2011.

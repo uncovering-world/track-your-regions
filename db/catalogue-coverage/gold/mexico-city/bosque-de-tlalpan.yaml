@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bosque-de-tlalpan
+ids: {wikidata: Q8251049}
+statements:
+  name: Bosque de Tlalpan
+  alias: [Tlalpan Forest, Parque Nacional Bosque de Tlalpan]
+  shape: area
+  location: {lat: 19.29333, lon: -99.19611}
+  placed_in: Mexico > Mexico City > Tlalpan
+  stood: {from: "1970", source: "https://es.wikipedia.org/wiki/Bosque_de_Tlalpan", note: "opened to the public; the city had bought the wood in 1968, the year México Desconocido gives for the opening"}
+  use:
+    - {value: zoological park, from: "1970", until: "1988", source: "https://es.wikipedia.org/wiki/Bosque_de_Tlalpan"}
+    - {value: park, from: "1988", source: "https://es.wikipedia.org/wiki/Bosque_de_Tlalpan", note: "for sport and family outings"}
+  access: {value: open, source: "https://www.mexicodesconocido.com.mx/bosque-de-tlalpan.html", note: "daily 5:30-17:00, free (page changed in June 2025)"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Bosque_de_Tlalpan"
+  picture: "Bosque de Tlalpan.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://es.wikipedia.org/wiki/Bosque_de_Tlalpan"
+  - "https://mexicocity.cdmx.gob.mx/venues/bosque-tlalpan/?lang=en"
+  - "https://www.mexicodesconocido.com.mx/bosque-de-tlalpan.html"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Tlalpan"
+unmodelled: []
+notes: |
+  A hilly wood of 253 hectares inside the city: oaks and scrub that grew by themselves, and pines, cedars and
+  eucalyptus the paper maker Alberto Lenz planted in the 20th century. People run there; since 1981 a race on Father's
+  Day, a half marathon, brings some 13,000. The Casa de la Cultura has the front of a pumping station that once stood
+  in the Condesa. The mound of Tenantongo is a remnant of Cuicuilco.
+  It is a city park and a protected area, by a decree of 1997, and no national park, though México Desconocido calls
+  it one and gives it 304 hectares.

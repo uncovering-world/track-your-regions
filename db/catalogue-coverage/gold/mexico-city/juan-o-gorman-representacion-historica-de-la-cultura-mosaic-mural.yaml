@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: juan-o-gorman-representacion-historica-de-la-cultura-mosaic-mural
+ids: {wikidata: Q125612902}
+statements:
+  name: Representación histórica de la cultura
+  alias: [Historical Representation of Culture]
+  held_at: {value: biblioteca-central-unam, source: "https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)", note: "on the four outer walls of its upper block"}
+  maker: {value: Juan O'Gorman, role: artist, source: "https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)"}
+  iconic: true
+  work_type: mosaic
+  depicts: {value: Q212763, source: "https://mexicocity.cdmx.gob.mx/venues/biblioteca-central/?lang=en", note: "a period of the history of Mexico on each of three sides, the university on the fourth"}
+  picture: "Imágenes aéreas de la Biblioteca Central de la UNAM 3.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)"
+  - "https://mexicocity.cdmx.gob.mx/venues/biblioteca-central/?lang=en"
+  - "https://unamglobal.unam.mx/global_tv/biblioteca-central-la-historia-de-mexico-plasmada-en-muros/"
+  - "https://unamglobal.unam.mx/global_tv/devela-el-rector-lomeli-placa-conmemorativa-por-el-70-aniversario-de-la-biblioteca-central/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+  - "https://en.wikipedia.org/wiki/Central_Library_(UNAM)"
+unmodelled:
+  - fact: "Juan O'Gorman made the mosaic Representación histórica de la cultura on the Central Library of the UNAM between 1951 and 1953"
+    class: work-date
+    missing: "when a work was made, and how sure it is"
+notes: |
+  A mosaic of 4,000 square metres of coloured stones: Mexico before the Spaniards on the north wall, the colony on the
+  south, the modern age on the east and the university on the west. O'Gorman gathered 150 kinds of stone from all over
+  the country and used 10 or 12; no stone was blue enough, so the blue is glass. Carlos Lazo, who ran the building of
+  the campus, suggested murals for the four walls by the Spanish article; by the English one O'Gorman proposed them to
+  Lazo. It is seen from outside. Since November 2026 an application shown at the library's door explains it in
+  augmented reality. Wikivoyage has it as the largest mural in the world; the Spanish article as one of the largest
+  mosaics.

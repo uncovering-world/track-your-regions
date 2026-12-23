@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-hidalgo-coyoacan
+ids: {}
+statements:
+  name: Plaza Hidalgo
+  alias: [Jardín Hidalgo, "Plaza Hidalgo, Coyoacán"]
+  shape: area
+  location: {lat: 19.34974, lon: -99.16241}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: coyoacan, source: "https://en.wikipedia.org/wiki/Coyoacán"}
+  construction:
+    - {until: "1910", source: "https://en.wikipedia.org/wiki/Coyoacán", note: "the kiosk; 1900 by the city's page"}
+    - {until: "1980", source: "https://es.wikipedia.org/wiki/Coyoacán", note: "laid out anew with the Jardín Centenario: streets shut to traffic, the kiosk's ground levelled, fountains and sculptures set up"}
+  maker: {value: Luis Arias, role: artist, source: "https://mexicocity.cdmx.gob.mx/venues/hidalgo-square-and-garden/?lang=en", note: "the statue of Miguel Hidalgo, placed in 1980"}
+  stood: true
+  closure: {from: "2008-03", until: "2009", source: "https://en.wikipedia.org/wiki/Coyoacán", note: "for the renovation of both squares"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan", note: "a public square"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coyoacán"
+  picture: "KioskPlazaHidalgoCoyoacan.JPG"
+kinds:
+  squares-and-streets: {type: square}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Coyoacán"
+  - "https://es.wikipedia.org/wiki/Coyoacán"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_Bautista_(Coyoacán)"
+  - "https://mexicocity.cdmx.gob.mx/venues/hidalgo-square-and-garden/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled:
+  - fact: "The sculpture La Familia on the Plaza Hidalgo in Coyoacán is by Josué Morales by the Spanish article, by Antonio Álvarez Portugal and Josué by the city's page"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  The main square of Coyoacán, with the parish church on its south and the Casa Municipal on its north, an
+  18th-century building called the Casa de Cortés though Cortés never lived in it. The kiosk with a stained-glass
+  cupola and a bronze eagle was a gift of Porfirio Díaz for the centenary of Independence in 1910; the city's page
+  dates the gift to 1900. The article of the church says the square came of the cutting back of the churchyard in
+  1918, to let the tram and cars through.
+  The city's page names the Day of the Dead, a tamale fair and the Grito on 15 September as held in the square. A
+  sculpture of three figures cut from a tree trunk, La Familia, stands behind the statue: Josué Morales made it by the
+  Spanish article, Antonio Álvarez Portugal and Josué by the city's page.

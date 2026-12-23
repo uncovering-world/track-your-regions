@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-de-la-conchita
+ids: {wikidata: Q16620327}
+statements:
+  name: Plaza de la Conchita
+  alias: [La Conchita, Plaza de la Concepción, Plaza e Iglesia de la Concepción]
+  shape: area
+  location: {lat: 19.34706, lon: -99.15883}
+  placed_in: Mexico > Mexico City > Coyoacán
+  construction:
+    - {until: "1525", source: "https://es.wikipedia.org/wiki/Plaza_e_Iglesia_de_la_Concepción_(Coyoacán)", note: "the chapel, ordered by Hernán Cortés and dedicated in 1525; Wikivoyage has it built in 1521"}
+    - {from: "16XX", until: "16XX", source: "https://es.wikipedia.org/wiki/Plaza_e_Iglesia_de_la_Concepción_(Coyoacán)", note: "the church rebuilt at the end of the 17th century, with new vaults and a lantern on the dome; the wall of the churchyard was taken down"}
+  stood: {from: "1525", source: "https://es.wikipedia.org/wiki/Plaza_e_Iglesia_de_la_Concepción_(Coyoacán)", note: "the chapel; its yard became the square later"}
+  dedicated_to: {value: Q185606, source: "https://es.wikipedia.org/wiki/Plaza_e_Iglesia_de_la_Concepción_(Coyoacán)", note: "the church"}
+  access: {value: open, source: "https://www.cronica.com.mx/metropoli/2026/08/29/preservan-identidad-cultural-de-plaza-la-conchita-tras-rehabilitacion/", note: "a public square; the borough was renewing its greenery in August 2026. The chapel opens only now and then, by https://mexicocity.cdmx.gob.mx/venues/la-conchita/?lang=en"}
+  visible: something
+  address: "Fernández Leal 58, La Concepción"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Plaza_e_Iglesia_de_la_Concepción_(Coyoacán)"
+  picture: "Iglesia, Coyoacan.JPG"
+kinds:
+  squares-and-streets: {type: square}
+  places-of-worship: {type: chapel}
+sources:
+  - "https://es.wikipedia.org/wiki/Plaza_e_Iglesia_de_la_Concepción_(Coyoacán)"
+  - "https://en.wikipedia.org/wiki/Coyoacán"
+  - "https://mexicocity.cdmx.gob.mx/venues/la-conchita/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/plaza-de-la-conchita/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+  - "https://www.cronica.com.mx/metropoli/2026/08/29/preservan-identidad-cultural-de-plaza-la-conchita-tras-rehabilitacion/"
+unmodelled:
+  - fact: "The chapel on the Plaza de la Conchita in Coyoacán opens only now and then, while the square is always open"
+    class: part-state
+    missing: "the access of one part of a place that has no file of its own"
+notes: |
+  A small square of trees round the chapel of the Immaculate Conception, southeast of the old centre of Coyoacán, in
+  the barrio of La Concepción. The city's page holds the chapel to be almost certainly the first church the Spaniards
+  built in Mexico. Its present look is baroque, of tezontle and volcanic stone, with two bell towers. In the works of
+  2013 archaeologists found a Toltec altar under the nave and some 150 burials older than the Spaniards, and by the
+  city's page 167 of the colonial age.
+  The church was shut and plundered in the years of the Reform laws and again in the Cristero war, by the Spanish
+  article. The red Casa Colorada on the square is said to have been the house of La Malinche; the city's page calls
+  that an error.
+  The chapel was shut in 2011 for repairs, after plaster fell from its vault, and was to reopen on 8 December 2013.

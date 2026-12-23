@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-casa-de-leon-trotsky
+ids: {wikidata: Q4165221}
+statements:
+  name: Leon Trotsky House Museum
+  alias: [Museo Casa de León Trotsky, Leon Trotsky Museum, Instituto del Derecho de Asilo - Museo Casa de León Trotsky]
+  shape: point
+  location: {lat: 19.3577, lon: -99.15959}
+  placed_in: Mexico > Mexico City > Coyoacán
+  construction:
+    - {from: "19XX~", until: "19XX~", source: "https://en.wikipedia.org/wiki/Leon_Trotsky_House_Museum", note: "a house of a kind common for the early 20th century; the Spanish article's infobox says the 19th"}
+    - {from: "1940-05~", until: "1940", source: "https://en.wikipedia.org/wiki/Leon_Trotsky_House_Museum", note: "the walls round the plot and the guard towers, after the attack of 24 May 1940"}
+  stood: true
+  use:
+    - {value: residence, from: "1939-04", until: "1940-08", source: "https://en.wikipedia.org/wiki/Leon_Trotsky_House_Museum", note: "of Leon Trotsky and Natalia Sedova"}
+    - {value: museum, from: "1990-08-20", source: "https://en.wikipedia.org/wiki/Leon_Trotsky_House_Museum", note: "21 August in one line of the Spanish article"}
+  access: {value: open, source: "https://foodandpleasure.com/museos-en-coyoacan/", note: "Tuesday to Sunday 10:00-17:00 (February 2026)"}
+  visible: something
+  address: "Av. Río Churubusco 410, Del Carmen, 04100"
+  website: "http://museocasadeleontrotsky.blogspot.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Leon_Trotsky_House_Museum"
+  picture: "MUSEO CASA DE LEON TROTSKY 1.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  history-museums: {}
+  historical-sites: {}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Leon_Trotsky_House_Museum"
+  - "https://es.wikipedia.org/wiki/Museo_Casa_de_León_Trotsky"
+  - "https://foodandpleasure.com/museos-en-coyoacan/"
+  - "https://mexicocity.cdmx.gob.mx/venues/leon-trotsky-house-museum/?lang=en"
+unmodelled:
+  - fact: "Leon Trotsky lived in the house on Calle Viena in Coyoacán from April 1939 and was struck down in its study on 20 August 1940; he died in hospital the next day"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Esteban Volkov, Trotsky's grandson, lived in the house on Calle Viena from August 1939"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The house in which Ramón Mercader attacked Trotsky with an ice axe on 20 August 1940, kept as it was. On 24 May of
+  that year men led by the painter David Alfaro Siqueiros had shot at the rooms; the high walls and towers date from
+  after that. Trotsky's ashes lie in the garden under a stone stele Juan O'Gorman designed, with those of Natalia
+  Sedova and of their grandson Esteban Volkov. The garden still has the hutches of his rabbits and chickens. The
+  entrance is on Río Churubusco, at the back of the plot; the house faced Calle Viena. The museum lives on tickets and
+  gifts by the English article; the Spanish one says the city's culture office gives it a subsidy. He had lived before
+  in the Casa
+  Azul. Wikivoyage gives the address as Viena 45.

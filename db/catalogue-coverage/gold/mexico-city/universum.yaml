@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: universum
+ids: {wikidata: Q4005964}
+statements:
+  name: Universum
+  alias: [Universum Museo de las Ciencias, UNAM Museum of the Sciences]
+  shape: point
+  location: {lat: 19.31139, lon: -99.18056}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: ciudad-universitaria-unam, source: "https://en.wikipedia.org/wiki/Universum_(UNAM)", note: "in the south, outside the listed ground"}
+  stood: {from: "1992", source: "https://es.wikipedia.org/wiki/Universum"}
+  use: {value: museum, from: "1992-12-12", source: "https://es.wikipedia.org/wiki/Universum"}
+  access: {value: open, source: "https://www.universum.unam.mx/", note: "Wednesday to Sunday 10:00-17:00; from 13 December 2026 to 3 January 2027 one goes in from Avenida del Imán"}
+  visible: something
+  address: "Circuito Cultural s/n, Ciudad Universitaria"
+  website: "https://www.universum.unam.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Universum_(UNAM)"
+  picture: "UniversumUNAM76.JPG"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Universum_(UNAM)"
+  - "https://es.wikipedia.org/wiki/Universum"
+  - "https://www.universum.unam.mx/"
+  - "https://mexicocity.cdmx.gob.mx/venues/universum-science-museum/?lang=en"
+unmodelled: []
+notes: |
+  The university's hands-on museum of science, among the first of its type in Latin America: thirteen permanent halls
+  on fossils and minerals, water, mathematics, physics, chemistry, the brain, evolution, health and the universe, in
+  several buildings on 10 hectares. The planetarium José de la Herrán belongs to it. No page read names an architect.

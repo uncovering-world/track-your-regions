@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-nacional-de-las-intervenciones
+ids: {wikidata: Q6940505}
+statements:
+  name: Museo Nacional de las Intervenciones
+  alias: [National Museum of the Interventions, Churubusco Monastery, Ex Convento de Churubusco]
+  shape: point
+  location: {lat: 19.35464, lon: -99.14879}
+  placed_in: Mexico > Mexico City > Coyoacán
+  construction:
+    - {from: "1528~", until: "1548~", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_las_Intervenciones", note: "a small church and house of the Franciscans, probably between these years"}
+    - {until: "1678", source: "https://en.wikipedia.org/wiki/Museo_Nacional_de_las_Intervenciones", note: "the present church and friary, in place of the smaller ones; 1679 by the city's page"}
+    - {from: "1733", until: "1733", source: "https://mexicocity.cdmx.gob.mx/venues/national-museum-interventions/?lang=en", note: "enlarged"}
+    - {from: "1797", until: "1797", source: "https://mexicocity.cdmx.gob.mx/venues/national-museum-interventions/?lang=en", note: "enlarged"}
+  maker: {value: Cristóbal de Medina Vargas, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/national-museum-interventions/?lang=en", note: "the building of 1678; the city's page names him for the cloister"}
+  stood: {from: "1548~", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_las_Intervenciones", note: "rebuilt on its ground by 1678"}
+  use:
+    - {value: friary, from: "1548~", until: "1847", source: "https://intervenciones.inah.gob.mx/index.php?c=presentacion&a=el_museo", note: "of the Franciscans, then from the end of the 16th century of the Dieguinos"}
+    - {value: fortress and barracks, from: "1847-06", until: "", source: "https://intervenciones.inah.gob.mx/index.php?c=presentacion&a=el_museo", note: "declared a prison, barracks and fortress in June 1847"}
+    - {value: military hospital, from: "1876", until: "1914", source: "https://en.wikipedia.org/wiki/Museo_Nacional_de_las_Intervenciones", note: "for contagious diseases; the museum's own page says 1877 to 1904, and again in 1908"}
+    - {value: museum, from: "1919-08-20", source: "https://intervenciones.inah.gob.mx/index.php?c=presentacion&a=el_museo", note: "as the Museo de Churubusco, from 1935 the Museo Histórico de Churubusco, and from 13 September 1981 the Museo Nacional de las Intervenciones"}
+    - {value: art school, from: "1924", until: "192X", source: "https://intervenciones.inah.gob.mx/index.php?c=presentacion&a=el_museo", note: "the open-air school of painting; during the 1920s by the Spanish article"}
+    - {value: school of restoration, from: "1965", until: "198X", source: "https://intervenciones.inah.gob.mx/index.php?c=presentacion&a=el_museo"}
+  closure: {from: "1976~", until: "1981-09-13", source: "https://intervenciones.inah.gob.mx/index.php?c=presentacion&a=el_museo", note: "the museum was shut for almost five years"}
+  dedicated_to: {value: Q3949145, source: "https://en.wikipedia.org/wiki/Museo_Nacional_de_las_Intervenciones", note: "Our Lady of the Angels"}
+  not_in_worship: {from: "1847", source: "https://intervenciones.inah.gob.mx/index.php?c=presentacion&a=el_museo", note: "the friary; the church beside it keeps its first use, by the English article"}
+  access: {value: open, source: "https://intervenciones.inah.gob.mx/", note: "Tuesday to Sunday 9:00-18:00 (page read in December 2026)"}
+  visible: something
+  address: "20 de Agosto s/n, San Diego Churubusco, 04120"
+  website: "https://intervenciones.inah.gob.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Nacional_de_las_Intervenciones"
+  picture: "EntranceChurubuscoDF.JPG"
+kinds:
+  history-museums: {}
+  historical-sites: {}
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_Nacional_de_las_Intervenciones"
+  - "https://es.wikipedia.org/wiki/Museo_Nacional_de_las_Intervenciones"
+  - "https://intervenciones.inah.gob.mx/"
+  - "https://intervenciones.inah.gob.mx/index.php?c=presentacion&a=el_museo"
+  - "https://mexicocity.cdmx.gob.mx/venues/national-museum-interventions/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/monumento-churubusco/?lang=en"
+unmodelled:
+  - fact: "The first friary of Churubusco is attributed to Juan de Zumárraga by the Spanish article"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The excavated foundations of the friary of Churubusco and of the shrine under it are not open to the public"
+    class: part-state
+    missing: "the access of one part of a place that has no file of its own"
+notes: |
+  A museum of the wars foreign powers fought in Mexico, in a friary that was itself a battlefield: on 20 August 1847
+  General Pedro María Anaya held it against the troops of the United States until the ammunition ran out. The rooms go
+  from Independence through the French and American wars to 1916. The kitchen, dining room and baths of the friars are
+  shown too, with religious art of the 17th to 19th centuries. The friary stands on a shrine of Huitzilopochtli, the
+  god from whom Churubusco has its name. The friars trained priests there for missions in Asia.
+  Benito Juárez declared the place a national monument in 1869. On its grounds stand a monument to the defenders, of
+  1856, and one to General Anaya. The English article has the house used as a depot from 1920 to 1960; the museum's
+  own page has it open as a museum in those years, with old carriages and cars shown from 1950.

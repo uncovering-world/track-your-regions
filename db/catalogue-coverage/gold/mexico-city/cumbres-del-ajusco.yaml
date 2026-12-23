@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cumbres-del-ajusco
+ids: {wikidata: Q1765154}
+statements:
+  name: Parque Nacional Cumbres del Ajusco
+  alias: [Cumbres del Ajusco National Park, El Ajusco, Ajusco]
+  shape: area
+  location: {lat: 19.21512, lon: -99.25639}
+  placed_in:
+    - Mexico > Mexico City > Tlalpan
+    - Mexico > Mexico City > La Magdalena Contreras
+  founded: {from: "1936-09-23", source: "https://es.wikipedia.org/wiki/Parque_nacional_Cumbres_del_Ajusco", note: "the decree; the infobox of the English article has 23 May 1936"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/cumbres-del-ajusco-national-park/?lang=en", note: "bus from metro Universidad to San Miguel Ajusco, then a taxi"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cumbres_del_Ajusco_National_Park"
+  picture: "Pico del Águila, en el Ajusco.jpg"
+kinds:
+  national-parks-and-reserves: {}
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cumbres_del_Ajusco_National_Park"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Cumbres_del_Ajusco"
+  - "https://mexicocity.cdmx.gob.mx/venues/cumbres-del-ajusco-national-park/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Tlalpan"
+  - "https://www.adn40.mx/ciudad/2026-03-31/cierran-pico-del-aguila-la-cruz-del-marques-ajusco-por-nevada/"
+  - "https://www.unotv.com/estados/ciudad-de-mexico/planeabas-subir-al-ajusco-cierran-accesos-al-pico-del-aguila-y-la-cruz-del-marques/"
+unmodelled:
+  - fact: "The ways to the summits Pico del Águila and Cruz del Marqués of the Ajusco were shut for a winter storm on 28 November 2026, for a time not said"
+    class: part-state
+    missing: "the closure of one part of a place that has no file of its own"
+notes: |
+  The mountain that closes the view to the south of the city: pine and oak woods and high meadows round its summits.
+  The highest is the Cruz del Marqués, 3,937 metres by the Spanish article; the Pico del Águila looks higher from the
+  city and is not. People come to walk, ride and cycle, and to eat at the stalls along the Picacho-Ajusco road. Snow
+  falls in some winters, and the city's environment office then shuts the ways up; no page read says when they were
+  opened again after November 2026. The park has 920 hectares by the English article, which says it was enlarged on 19
+  May 1947; the Spanish one says a decree of 19 May 1937 made it smaller.
+  The ways up were shut for snow on 31 March 2026 too. The Spanish article adds parts of the State of Mexico and of
+  Morelos.

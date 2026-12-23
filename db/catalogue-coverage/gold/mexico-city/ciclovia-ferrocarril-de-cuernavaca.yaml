@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ciclovia-ferrocarril-de-cuernavaca
+ids: {wikidata: Q131399456}
+statements:
+  name: Ciclovía Ferrocarril de Cuernavaca
+  alias: [Ciclovía de la Ciudad de México, Ciclopista Ferrocarril de Cuernavaca, Cuernavaca Railroad Bikeway]
+  shape: line
+  placed_in:
+    - Mexico > Mexico City > Miguel Hidalgo
+    - "Mexico > Mexico City > Álvaro Obregón"
+    - Mexico > Mexico City > La Magdalena Contreras
+    - Mexico > Mexico City > Tlalpan
+  founded: {from: "2004-07-17", source: "https://es.wikipedia.org/wiki/Ciclovía_de_la_Ciudad_de_México", note: "opened; food and pleasure has 2006"}
+  length_km: 60
+  access: {value: open, source: "https://foodandpleasure.com/como-ir-de-polanco-a-tepoztlan-en-bicicleta/", note: "page of July 2025"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Ciclovía_de_la_Ciudad_de_México"
+  picture: "Ferrocaril de cuernavaca Mexico.jpg"
+kinds:
+  cycling-routes: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Ciclovía_de_la_Ciudad_de_México"
+  - "https://foodandpleasure.com/como-ir-de-polanco-a-tepoztlan-en-bicicleta/"
+  - "https://mexicocity.cdmx.gob.mx/venues/parque-lineal-ferrocarril-de-cuernavaca/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/zapata-monument-cuernavaca-bikeway/?lang=en"
+unmodelled: []
+notes: |
+  A cycle way of some 60 kilometres on the bed of the railway to Cuernavaca, which was opened on 11 December 1897
+  (1901 by food and pleasure) and shut in 1997. It starts in Polanco, before the Museo Soumaya, crosses the west and
+  south of the city and climbs from Avenida Altavista on into the woods of the Ajusco, to the border of the state of
+  Morelos at Fierro del Toro. The first 4.5 kilometres are a linear park, made in 2017.
+  In the city it is uneven: a lane of its own in some stretches, shared with cars in others, and cut by a street
+  market at weekends, where riders get off. In the country it is two metres wide. The villages keep service stations
+  on it, seven by the Spanish article and eight by food and pleasure, with repairs, food and a watch on the way. From
+  the Zapata monument at San Miguel Ajusco it is 29.5 kilometres more, some 90 minutes, to the border.

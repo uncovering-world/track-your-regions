@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-casa-estudio-diego-rivera-y-frida-kahlo
+ids: {wikidata: Q6033206}
+statements:
+  name: Museo Casa Estudio Diego Rivera y Frida Kahlo
+  alias: [Diego Rivera and Frida Kahlo House-Studio Museum]
+  shape: point
+  location: {lat: 19.34956, lon: -99.19733}
+  placed_in: "Mexico > Mexico City > Álvaro Obregón"
+  within: {value: san-angel, source: "https://mexicocity.cdmx.gob.mx/venues/museo-casa-estudio-diego-rivera-y-frida-kahlo/?lang=en", note: "in the colonia San Ángel Inn"}
+  construction:
+    - {from: "1929", until: "1931", source: "https://es.wikipedia.org/wiki/Museo_Casa_Estudio_Diego_Rivera_y_Frida_Kahlo", note: "the house O'Gorman built for himself on the plot beside"}
+    - {from: "1931", until: "1932", source: "https://es.wikipedia.org/wiki/Museo_Casa_Estudio_Diego_Rivera_y_Frida_Kahlo", note: "the two houses, of Rivera and of Kahlo"}
+  maker: {value: Juan O'Gorman, role: architect, source: "https://es.wikipedia.org/wiki/Museo_Casa_Estudio_Diego_Rivera_y_Frida_Kahlo"}
+  stood: {from: "1932", source: "https://es.wikipedia.org/wiki/Museo_Casa_Estudio_Diego_Rivera_y_Frida_Kahlo"}
+  use:
+    - {value: residence and studio, from: "1934", until: "1957-11-24", source: "https://es.wikipedia.org/wiki/Museo_Casa_Estudio_Diego_Rivera_y_Frida_Kahlo", note: "of Diego Rivera, and for some years of Frida Kahlo"}
+    - {value: museum, from: "1986-12-16", source: "https://es.wikipedia.org/wiki/Museo_Casa_Estudio_Diego_Rivera_y_Frida_Kahlo"}
+  access: {value: open, source: "https://www.cronica.com.mx/cultura/2026/05/08/recrean-como-vivia-frida-kahlo-en-su-residencia-de-san-angel/", note: "an exhibition ran from May to November 2026; Tuesday to Sunday 10:00-17:30 by https://mexicocity.cdmx.gob.mx/venues/museo-casa-estudio-diego-rivera-y-frida-kahlo/?lang=en"}
+  visible: something
+  address: "Diego Rivera s/n, San Ángel Inn, 01060"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_Casa_Estudio_Diego_Rivera_y_Frida_Kahlo"
+  picture: "San-Angel-Casa-Rivera-Kahlo.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  architecture: {}
+  historic-houses: {}
+  art-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_Casa_Estudio_Diego_Rivera_y_Frida_Kahlo"
+  - "https://mexicocity.cdmx.gob.mx/venues/museo-casa-estudio-diego-rivera-y-frida-kahlo/?lang=en"
+  - "https://www.cronica.com.mx/cultura/2026/05/08/recrean-como-vivia-frida-kahlo-en-su-residencia-de-san-angel/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/San_Angel"
+unmodelled:
+  - fact: "Diego Rivera lived and worked in the studio house in San Ángel Inn from 1934, or from 22 December 1933 by the curator of an exhibition of 2026, and died in it on 24 November 1957"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Frida Kahlo lived in the studio house in San Ángel Inn from the end of 1933 to 1934 and from January 1936 to December 1939, by the curator of an exhibition of 2026"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Two houses, one red and white and one blue, joined by a bridge at the top: a studio each for Rivera and for Kahlo,
+  among the first Functionalist buildings of Latin America, behind a fence of cactus. Rivera painted most of his easel
+  pictures there; his studio holds papier-mâché figures and other folk art. O'Gorman's own house of 1929 to 1931
+  stands beside them and is part of the museum; it was restored in 2012 and 2013.
+  Kahlo's house was restored in 1995 and Rivera's in 1996, and the museum was opened anew on 28 February 1997.
+  Wikivoyage has it open until 18:00.

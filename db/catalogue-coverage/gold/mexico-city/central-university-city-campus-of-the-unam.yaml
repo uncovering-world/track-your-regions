@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {whc: "1250"}
+statements:
+  name: Central University City Campus of the Universidad Nacional Autónoma de México (UNAM)
+  alias: [Campus central de la Ciudad Universitaria de la UNAM]
+  shape: area
+  location: {lat: 19.33222, lon: -99.18806}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: ciudad-universitaria-unam, source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the first university circuit"}
+  construction: {from: "1950-06-05", until: "1954", source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)"}
+  maker:
+    - {value: Mario Pani, role: architect, source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the master plan"}
+    - {value: Enrique del Moral, role: architect, source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the master plan"}
+    - {value: Mauricio Campos, role: architect, source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the master plan, with Pani and del Moral"}
+  stood: {from: "1952-11-20", source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)"}
+  use: {value: university, from: "1954-03", source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)"}
+  closure:
+    - {from: "1968-09-18", until: "1968-10-01", source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "held by the army"}
+    - {from: "1999-04-20", until: "2000-02-06", source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the students' strike"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan", note: "the grounds"}
+  visible: something
+  picture: "Vista aérea de Las Islas y Rectoría.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2007-06-28", source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)"}
+    criterion: [i, ii, iv]
+    area_ha: {value: 176.5, source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the core zone"}
+sources:
+  - "https://en.wikipedia.org/wiki/Ciudad_Universitaria,_Mexico_City"
+  - "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled: []
+notes: |
+  The World Heritage property 1250: the first circuit of the campus, with more than 50 buildings of 1950 to 1954 by
+  some of the best architects and painters of Mexico. Its bounds, by the Spanish article, are the Olympic Stadium in
+  the west, Los Frontones and the sports ground in the south, the faculty of medicine in the east, and in the north
+  the faculties of philosophy, law, economics and dentistry. The MUAC, Universum, the Espacio Escultórico and the
+  botanical garden lie outside them; Wikivoyage and the city's page of the MUAC call the whole campus World Heritage.
+  The criteria are those of the English infobox; the Spanish one has ii, iv and vi. No page read gives a buffer zone.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: torre-de-rectoria-unam
+ids: {wikidata: Q107369202}
+statements:
+  name: Torre de Rectoría
+  alias: [UNAM Rectory, Rectoría de la UNAM, Rectory building of UNAM]
+  shape: point
+  location: {lat: 19.33195, lon: -99.18823}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: central-university-city-campus-of-the-unam, source: "https://es.wikipedia.org/wiki/Torre_de_Rectoría", note: "World Heritage since 2007"}
+  construction: {from: "1950", until: "1952", source: "https://es.wikipedia.org/wiki/Torre_de_Rectoría"}
+  maker:
+    - {value: Mario Pani, role: architect, source: "https://es.wikipedia.org/wiki/Torre_de_Rectoría"}
+    - {value: Enrique del Moral, role: architect, source: "https://es.wikipedia.org/wiki/Torre_de_Rectoría"}
+    - {value: Salvador Ortega Flores, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/unam-rectory/?lang=en"}
+    - {value: David Alfaro Siqueiros, role: artist, source: "https://es.wikipedia.org/wiki/Torre_de_Rectoría", note: "the three murals"}
+  stood: {from: "1952", source: "https://es.wikipedia.org/wiki/Torre_de_Rectoría"}
+  use: {value: university administration, from: "1952~", source: "https://es.wikipedia.org/wiki/Torre_de_Rectoría"}
+  access: {value: open, source: "https://unamglobal.unam.mx/global_tv/el-mural-nuevo-simbolo-universitario-vuelve-a-lucir-como-nuevo/", note: "from outside, where the murals are; no page read says that visitors may go into the offices"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Torre_de_Rectoría"
+  picture: "MX MM CIUDAD UNIVERSITARIA - 50869245857 08.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Torre_de_Rectoría"
+  - "https://mexicocity.cdmx.gob.mx/venues/unam-rectory/?lang=en"
+  - "https://unamglobal.unam.mx/global_tv/el-mural-nuevo-simbolo-universitario-vuelve-a-lucir-como-nuevo/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled:
+  - fact: "David Alfaro Siqueiros made the three murals of the rectorate of the UNAM from 1952 to 1954 by the university, to 1956 by Wikivoyage"
+    class: work-date
+    missing: "when a work was made, and how sure it is"
+notes: |
+  The office tower of the university, 59 metres and 16 floors of glass, beside the lawns of Las Islas. Its blank walls
+  carry three works of David Alfaro Siqueiros, made from 1952 to 1954 by the university and to 1956 by Wikivoyage: El
+  pueblo a la universidad, la universidad al pueblo on the south side, a mosaic in three dimensions by Wikivoyage; El
+  derecho a la cultura, or Las fechas en la historia de México, on the north; and Nuevo símbolo universitario on the
+  east, whose restoration was to end in December 2025. Students protest before it. The rector Javier Barros Sierra
+  mourned for the university there on 1 August 1968, before some 150,000 people. In the strike of 1999 students wrote
+  that year as the last date on the north wall; it was restored after February 2000.

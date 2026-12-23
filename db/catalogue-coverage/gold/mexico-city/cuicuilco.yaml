@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cuicuilco
+ids: {wikidata: Q1143307}
+statements:
+  name: Cuicuilco
+  alias: [Zona Arqueológica de Cuicuilco, Cuicuilco Archaeological Zone, Pirámide de Cuicuilco]
+  shape: area
+  location: {lat: 19.30167, lon: -99.18167}
+  placed_in: Mexico > Mexico City > Tlalpan
+  construction:
+    - {from: "-0800~", until: "-0600~", source: "https://es.wikipedia.org/wiki/Cuicuilco", note: "the infobox; 600 to 400 BC in the text of the same article, about 1000 BC in the English infobox"}
+    - {until: "1970", source: "https://en.wikipedia.org/wiki/Cuicuilco", note: "the site museum"}
+  maker: {value: Luis Macgregor Krieger, role: architect, source: "https://en.wikipedia.org/wiki/Cuicuilco", note: "the site museum"}
+  stood: {from: "-0800~", source: "https://es.wikipedia.org/wiki/Cuicuilco"}
+  ruined: {from: "0245~", source: "https://en.wikipedia.org/wiki/Cuicuilco", note: "the town, buried by the lava of the Xitle between AD 245 and 315; the pyramid has been dug out. The infobox of the same article has the place abandoned in the 2nd or 3rd century"}
+  access: {value: open, source: "https://www.inah.gob.mx/zonas/zona-arqueologica-cuicuilco", note: "Tuesday to Sunday 9:00-17:00, free; only the ground of the great round platform (page read in December 2026)"}
+  visible: something
+  website: "https://www.inah.gob.mx/zonas/zona-arqueologica-cuicuilco"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cuicuilco"
+  picture: "Pirámide de Cuicuilco al Sur del Distrito Federal.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Cuicuilco"
+  - "https://es.wikipedia.org/wiki/Cuicuilco"
+  - "https://es.wikipedia.org/wiki/Jardines_del_Pedregal"
+  - "https://www.inah.gob.mx/zonas/zona-arqueologica-cuicuilco"
+  - "https://www.inah.gob.mx/images/boletines/2026/203/Boletin_203.pdf"
+  - "https://foodandpleasure.com/piramides-en-mexico-a-las-que-se-puede-subir/"
+  - "https://foodandpleasure.com/zona-arqueologica-de-cuicuilco/"
+unmodelled: []
+notes: |
+  A round stepped pyramid older than Teotihuacan, about 20 metres high, in a town that had some 20,000 people at its
+  height. It stands in a hollow dug out of the lava with which the Xitle buried the place. Visitors may climb it, by a
+  ramp of the original stone, and see the altars on top (food and pleasure, March 2026). A carved andesite stela of
+  3.96 metres stands south of it.
+  In spring 2026 INAH was changing the roof over the altars and renewing the site museum, by its bulletin of May; no
+  page read says the works have ended. Byron Cummings, invited by Manuel Gamio, dug the pyramid
+  from 1922 to 1925. Much of the town lies under up to 10 metres of lava, and some of it was destroyed for the offices
+  and shops round it. The mound in the Bosque de Tlalpan belonged to it. INAH dates the place from 2100 BC to AD 1.
