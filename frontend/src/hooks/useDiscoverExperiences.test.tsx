@@ -61,6 +61,7 @@ vi.mock('./useAuth', () => ({ useAuth: () => authState }));
 import { NavigationProvider } from './useNavigation';
 import { useDiscoverExperiences } from './useDiscoverExperiences';
 import { ApiError } from '../api/fetchUtils';
+import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 
 const WV5 = { id: 5, name: 'Administrative', isDefault: false, isPublic: true };
 const WV2 = { id: 2, name: 'Wikivoyage Regions', isDefault: false, isPublic: true };
@@ -228,12 +229,36 @@ describe('useDiscoverExperiences — the place is in the address', () => {
   it('finds the kind of a card the address names without one', async () => {
     // What the header writes on the way from the map: the card, no kind.
     // The kind is the object's own, so it is read off the object.
+    mockFetchOne.mockResolvedValue(STONEHENGE);
     const { result } = renderAt('/discover/wv/5/r/7100/e/1234');
 
     await waitFor(() => expect(result.current.at).toBe('/discover/wv/5/r/7100-malta/e/1234-stonehenge?kind=1'));
     expect(result.current.type).toBe('REPLACE');
     expect(result.current.discover.activeView?.kindId).toBe(1);
     expect(result.current.discover.selectedExperienceId).toBe(1234);
+    // Never out of a list of every kind, which is cut before Stonehenge in Europe (#3410).
+    expect(mockFetchByRegion.mock.calls.every(([, options]) => options.kindId === 1)).toBe(true);
+  });
+
+  it('asks the server for the open kind alone, and again for another kind of the region', async () => {
+    const { result } = renderAt('/discover/wv/5/r/7100?kind=1');
+    await waitFor(() => expect(result.current.discover.experiences).toEqual([STONEHENGE]));
+    expect(mockFetchByRegion).toHaveBeenCalledWith(7100, { includeChildren: true, limit: WHOLE_REGION_LIMIT, kindId: 1 });
+    expect(mockFetchByRegion).toHaveBeenCalledTimes(1);
+
+    act(() => { result.current.discover.openExperienceView(7100, 'Malta', 2, 'Art Museums'); });
+
+    await waitFor(() => expect(mockFetchByRegion).toHaveBeenLastCalledWith(
+      7100, { includeChildren: true, limit: WHOLE_REGION_LIMIT, kindId: 2 }));
+    await waitFor(() => expect(result.current.discover.experiences).toEqual([]));
+  });
+
+  it("answers how many places the list has, more than it holds where the read was cut", async () => {
+    mockFetchByRegion.mockResolvedValue({ experiences: [STONEHENGE], total: 5200, noLonger: [] });
+    const { result } = renderAt('/discover/wv/5/r/7100?kind=1');
+
+    await waitFor(() => expect(result.current.discover.experiences).toHaveLength(1));
+    expect(result.current.discover.listTotal).toBe(5200);
   });
 
   it('brings the card\'s slug up to date in place once the list names it', async () => {
@@ -252,12 +277,14 @@ describe('useDiscoverExperiences — the place is in the address', () => {
     expect(result.current.at).toBe('/discover/wv/5/r/7100-malta/e/1234-stonehenge?kind=1');
   });
 
-  it('keeps a card whose kind is unknown when the list fails', async () => {
+  it('keeps a card whose kind is unknown when its own read fails', async () => {
     // The other effect: without a kind it reads the object to find one, and
-    // a failure there must not take the card out of the address either.
-    mockFetchByRegion.mockRejectedValue(new Error('HTTP 500'));
+    // a failure there must not take the card out of the address either. Past
+    // the one retry the read makes.
+    mockFetchOne.mockRejectedValue(new Error('HTTP 500'));
     const { result } = renderAt('/discover/wv/5/r/7100-malta/e/1234-stonehenge');
 
+    await waitFor(() => expect(mockFetchOne).toHaveBeenCalledTimes(2), { timeout: 3000 });
     await new Promise(resolve => setTimeout(resolve, 60));
     expect(result.current.at).toBe('/discover/wv/5/r/7100-malta/e/1234-stonehenge');
   });
@@ -281,7 +308,7 @@ describe('useDiscoverExperiences — the place is in the address', () => {
   });
 
   it('moves a folded card the address names without a kind, then finds the survivor\'s kind', async () => {
-    mockFetchOne.mockResolvedValue({ id: 1234, name: 'Stonehenge' });
+    mockFetchOne.mockResolvedValue(STONEHENGE);
     const { result } = renderAt('/discover/wv/5/r/7100/e/4321');
 
     await waitFor(() => expect(result.current.at).toBe('/discover/wv/5/r/7100-malta/e/1234-stonehenge?kind=1'));
@@ -290,9 +317,9 @@ describe('useDiscoverExperiences — the place is in the address', () => {
 
   it("moves the address of a part to its site's card, opened at the part's pin, in its list", async () => {
     // ADR-0100: a part is in no list; its by-id read names the site it belongs to.
-    mockFetchOne.mockResolvedValue({
+    mockFetchOne.mockImplementation(async (id: number) => (id === 1234 ? STONEHENGE : {
       id: 4400, name: 'Temple of Karnak', kinds: [], part_of: { id: 1234, name: 'Stonehenge', places: 3, kind_id: 1, regions: [] },
-    });
+    }));
     const { result } = renderAt('/discover/wv/5/r/7100/e/4400');
 
     await waitFor(() => expect(result.current.at)
@@ -423,8 +450,9 @@ describe("useDiscoverExperiences — the kind's section (ADR-0217 decision 7, #2
   });
 
   it('opens a card Map mode hands over without a kind in the kind whose section holds it', async () => {
-    // A kind's section holds what that kind may no longer offer.
+    // A kind's section holds what that kind may no longer offer: the place's own read then names no kind but its row's.
     mockFetchByRegion.mockResolvedValue({ experiences: [SPIRE, TRINITY], total: 2, noLonger: [{ ...PILLAR, kinds: [] }] });
+    mockFetchOne.mockResolvedValue({ ...PILLAR, kinds: [], part_of: null });
     const { result } = renderAt('/discover/wv/5/r/7100/e/9102');
 
     await waitFor(() => expect(result.current.at).toMatch(/\/e\/9102[^?]*\?kind=3$/));
@@ -455,29 +483,32 @@ describe("useDiscoverExperiences — a crowded city's tail (#2224)", () => {
   });
 
   it('opens a card Map mode hands over without a kind in the kind whose tail holds it (#2236)', async () => {
-    // What the header writes on the way from the map: the card, no kind. The
-    // region's list lacks it; every kind's tail is asked, and its kind is the place's.
+    // What the header writes on the way from the map: the card, no kind. Its
+    // kind is the place's own; that kind's list lacks it, and its tail is asked.
     mockFetchByRegion.mockResolvedValue({
       experiences: [STONEHENGE], total: 1, noLonger: [], crowdedOut: [{ kindId: 1, type: 'cultural', count: 1 }],
     });
     mockFetchTail.mockResolvedValue({ experiences: [HYPOGEUM] });
+    mockFetchOne.mockResolvedValue(HYPOGEUM);
     const { result } = renderAt('/discover/wv/5/r/7100/e/1300');
 
     await waitFor(() => expect(result.current.at).toContain('?kind=1'));
-    expect(mockFetchTail).toHaveBeenCalledWith(7100, null, true);
-    expect(result.current.at).toContain('/e/1300');
     expect(result.current.type).toBe('REPLACE');
+    await waitFor(() => expect(result.current.discover.tail.open.has(1)).toBe(true));
+    expect(mockFetchTail).toHaveBeenCalledWith(7100, 1, true);
+    expect(result.current.at).toContain('/e/1300');
   });
 
-  it('drops a card without a kind that neither the list nor any tail holds', async () => {
+  it("drops a card without a kind that neither its kind's list nor its tail holds, and keeps that list open", async () => {
     mockFetchByRegion.mockResolvedValue({
       experiences: [STONEHENGE], total: 1, noLonger: [], crowdedOut: [{ kindId: 1, type: 'cultural', count: 1 }],
     });
     mockFetchTail.mockResolvedValue({ experiences: [] });
+    mockFetchOne.mockResolvedValue(HYPOGEUM);
     const { result } = renderAt('/discover/wv/5/r/7100/e/1300');
 
-    await waitFor(() => expect(result.current.at).not.toContain('/e/1300'));
-    expect(mockFetchTail).toHaveBeenCalledWith(7100, null, true);
+    await waitFor(() => expect(result.current.at).toBe('/discover/wv/5/r/7100-malta?kind=1'));
+    expect(mockFetchTail).toHaveBeenCalledWith(7100, 1, true);
   });
 
   it('counts only the open kind\'s places, and lists them best known first', async () => {

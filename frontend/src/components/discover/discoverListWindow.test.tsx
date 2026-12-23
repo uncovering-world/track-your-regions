@@ -105,6 +105,7 @@ function renderList(
       <DiscoverExperienceList
         activeView={{ regionId: 1, regionName: 'Europe', kindId: 1, kindName: 'UNESCO World Heritage Sites' }}
         experiences={experiences}
+        listTotal={count}
         filteredExperiences={experiences.slice(0, typed.kept ?? count)}
         tail={tailed.tail ?? null}
         onTailToggle={tailed.onTailToggle ?? noop}

@@ -161,6 +161,8 @@ export async function fetchExperiencesByRegion(
     includeChildren?: boolean;
     limit?: number;
     offset?: number;
+    /** One kind's places, their count and its section; every kind's where absent. */
+    kindId?: number;
   }
 ): Promise<ExperiencesByRegionResponse> {
   // Each is sent only when it moves off the route's default.
@@ -168,6 +170,7 @@ export async function fetchExperiencesByRegion(
     includeChildren: options?.includeChildren === false ? 'false' : undefined,
     limit: options?.limit || undefined,
     offset: options?.offset || undefined,
+    kindId: options?.kindId,
   });
   return {
     ...list, experiences: list.experiences.map(withFilePage), noLonger: list.noLonger.map(withFilePage),
@@ -182,7 +185,7 @@ export async function fetchExperiencesByRegion(
  * not listed yet.
  */
 export async function fetchPastRegionList(
-  regionId: number, options: { includeChildren: boolean; limit: number }, year: number,
+  regionId: number, options: { includeChildren: boolean; limit: number; kindId?: number }, year: number,
 ): Promise<PastRegionListResponse> {
   const list = await postUsersMePastListsRegionsByRegionId(regionId, { year, ...options });
   // A place that moved since is drawn where it stood then (#2893), in the list and in its sections.

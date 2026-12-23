@@ -14,6 +14,7 @@ import ExploreIcon from '@mui/icons-material/Explore';
 import { useNavigation } from '../hooks/useNavigation';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { ExperienceList } from './ExperienceList';
+import { CutListLine } from './shared/CutListLine';
 import { PastYearControl } from './shared/PastYearControl';
 import { useAuth } from '../hooks/useAuth';
 
@@ -23,7 +24,7 @@ interface RegionDescriptionSectionProps {
 
 export function RegionDescriptionSection({ onClose }: RegionDescriptionSectionProps) {
   const { selectedRegion } = useNavigation();
-  const { totalExperiences, selectedExperienceId } = useExperienceContext();
+  const { experiences, totalExperiences, selectedExperienceId } = useExperienceContext();
   const { isAuthenticated } = useAuth();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -65,6 +66,8 @@ export function RegionDescriptionSection({ onClose }: RegionDescriptionSectionPr
           </Tooltip>
         </Box>
       </Box>
+
+      <CutListLine shown={experiences.length} total={totalExperiences} />
 
       {isAuthenticated && <PastYearControl />}
 
