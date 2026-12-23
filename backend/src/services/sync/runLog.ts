@@ -239,7 +239,7 @@ export function visitQuestionsSentence(tally: VisitQuestionTally | undefined, dr
   return `; places with nothing to see: ${tally.asked} ${dryRun ? 'would be asked' : 'asked'} of a curator`
     + (tally.gone ? `, ${tally.gone} of them about when they went` : '')
     + `, of ${tally.short} that fewer than two witnesses vouch for among ${tally.read} read`
-    + (tally.unread ? `, ${tally.unread} left for the next run as OpenStreetMap or Wikipedia did not answer` : '')
+    + (tally.unread ? `, ${tally.unread} left for later runs as their map, photographs or article was not read` : '')
     + (tally.limited ? `, ${tally.limited.notRead} left for the next run as ${limit}` : '')
     + (tally.stopped ? ', stopped by Cancel' : '');
 }

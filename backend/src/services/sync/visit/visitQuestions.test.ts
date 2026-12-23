@@ -9,6 +9,7 @@ import {
   type VisitQuestionDoors,
 } from './visitQuestions.js';
 import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
+import { countingLiveRequests, LiveRequestsSpent, spendLiveRequest } from '../../liveRequests.js';
 
 /**
  * Which offered places a run asks a curator about (#1770), on places the
@@ -90,6 +91,44 @@ describe('the places a run asks a curator about (#1770)', () => {
     // Cloud Gate has one witness and a category: its photographs decide. Eboracum has none to decide.
     expect(open.photos).toHaveBeenCalledTimes(1);
     expect(String(open.photos.mock.calls[0][0])).toContain('Cloud Gate');
+  });
+
+  it('leaves a place unread whose photographs decide and were not asked for, and asks about the others', async () => {
+    const open = doors({ Q958954: { reading: 'not-a-place', confidence: 0.9 }, Q1093044: { reading: 'nothing', confidence: 0.98 } });
+    open.photos.mockRejectedValue(new Error('not read', { cause: new LiveRequestsSpent(50) }));
+
+    const { short, unread, questions } = await visitQuestionsOf([EBORACUM, CLOUD_GATE], open);
+
+    expect([short, unread]).toEqual([1, 1]);
+    expect(questions.map((question) => question.place.name)).toEqual(['Eboracum']);
+    expect(open.read).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['four counted, and one request for their leads', 0, 4],
+    ['two counted, as the forty-one short already need three requests', 41, 2],
+  ])('leaves the leads the requests they take, so that what is counted is asked about: %s', async (_which, already, counted) => {
+    const named = (n: number, of: string) => place(`Q${n}`, `${of} ${n}`, {
+      asked: { ...EBORACUM.asked, article: `https://en.wikipedia.org/wiki/${of}_${n}` },
+    });
+    const deciding = Array.from({ length: 30 }, (_, i) => named(9100 + i, 'Chapel'));
+    const short = Array.from({ length: already }, (_, i) => named(9200 + i, 'Ruin'));
+    const open = doors(Object.fromEntries([...deciding, ...short].map(({ qid }) => [qid, { reading: 'nothing', confidence: 0.98 }])));
+    open.guide.mockResolvedValue(new Set(deciding.map(({ qid }) => qid)));
+    open.sparql.mockResolvedValue(deciding.map(({ qid, name }) => ({ e: entity(qid), category: { value: name } })));
+    open.photos.mockImplementation(async () => {
+      spendLiveRequest('https://commons.wikimedia.org/w/api.php');
+      return [{ near: { value: '0' }, files: { value: '6' } }];
+    });
+    const leads = vi.fn(async (urls: readonly (string | null)[]) => {
+      for (let n = 0; n < urls.length; n += 20) spendLiveRequest('https://en.wikipedia.org/w/api.php');
+      return new Map(urls.map(url => [url, 'A lead.']));
+    });
+
+    const { unread, questions } = await countingLiveRequests(() => visitQuestionsOf([...deciding, ...short], { ...open, leads }), 5);
+
+    expect(questions).toHaveLength(counted + already);
+    expect(unread).toBe(30 - counted);
   });
 
   it('leaves a place the map did not answer for unread: neither read by Jev nor asked', async () => {
