@@ -173,9 +173,9 @@ export interface LifeMarkersTally {
   silent: number;
   /** Markers without an inscription a photo beside them speaks for (ADR-0294). */
   fromPhotos: number;
-  /** Held markers without an inscription left as they are, since Commons did not answer about their photos. */
+  /** Held markers without an inscription left as they are, since their photos were not read. */
   photosStanding: number;
-  /** New ones left for the next run for the same reason. */
+  /** New ones left out for the same reason. */
   photosWaiting: number;
   /** Markers left out because the person only studied there (ADR-0294). */
   studied: number;

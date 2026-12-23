@@ -174,10 +174,7 @@ and is switched off in June 2027, and its hostname does not move over.
     `sync/commonsCredits.ts`, about the pictures it has no answer for and at most 250 answers older than
     90 days, [ADR-0303](../decisions/0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md)), `sync/visit/commonsPhotos.ts`,
     `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `worldViewImport/geoshapeCache.ts`
-    (a Commons `.map` file), `services/pictureFetch.ts` and `sync/lifeMarkers/photos.ts` (the files within
-    60 m of a marker without words and their categories, through `askWikipediaOnce`: one marker an ask,
-    5 s between two, about 640 on a first run, each answer kept 90 days; no dump holds the categories,
-    ADR-0294 decision 5).
+    (a Commons `.map` file) and `services/pictureFetch.ts`.
   - Wikivoyage: `wikivoyageExtract/fetcher.ts` (the AI *suggest children* review),
     `worldViewImport/pointMatcher.ts` `fetchWikitextForPage`, `wvImportMapshapeController.ts`,
     `wvImportMatchMarkers.ts` and the coverage `lookup`. The bulk extraction reads the dump (#2089).

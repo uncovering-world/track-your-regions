@@ -6534,9 +6534,9 @@ people is unread is left as it is (`FetchResult.unread`), and a new one waits fo
 closing line says why and how many. Without the lists, without a layer, or with a layer that names
 nobody listed, the run fails by that name and removes nothing.
 
-**A marker without words** (`photos.ts`, `photoLives.ts`, [ADR-0294](../decisions/0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md)). The board at Haberlandstraße 8 in Berlin,
+**A marker without words** (`photoStore.ts`, `photoLives.ts`, [ADR-0294](../decisions/0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md)). The board at Haberlandstraße 8 in Berlin,
 where Albert Einstein lived, has no inscription on the map, as 641 of the 1,763 markers had none on
-2026-12-22. For each, Commons is asked for the files taken within 60 m and the categories they show. A photo
+2026-12-22. The photos Commons holds within 60 m of it, with the categories they show, may say it. A photo
 speaks of a listed person where it names them in full and a category says what they did there:
 
 | What the category says | Example | Whose act it is |
@@ -6552,13 +6552,10 @@ speaks of a listed person where it names them in full and a category says what t
   that names the most of the people. `metadata.markerObject.photo` keeps the file that said it,
   `picturedBy` says the picture is that photo too, and `metadata.inscription` stays absent. Jev is asked nothing of such a marker.
 
-An answer is a row of `workbench.life_marker_photos` (`photoStore.ts`) with every photo and category in it, so a
-change of the rule or of the lists asks nothing again. It stands for 90 days, or until the marker moves. One marker is one
-request, and there are five seconds between two, so the first run spends about an hour on them; a run that was
-cancelled goes on where it stopped. A marker Commons did not answer about is unread, never "no photo": a held place stands, a new
-one waits, and after three failures in a row nothing more is asked. Neither is it "no" where the kept copies hold no
-name of the person. The Action API refuses under HTTP 200 with an `error` in the body, which `readActionApiAnswer`
-(`services/actionApiAnswer.ts`) turns into a wait or a failure for every reader of Commons and Wikipedia.
+No run asks Commons for these photos ([ADR-0300](../decisions/0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md) decision 6). It reads those kept in
+`workbench.life_marker_photos`, one row per marker with every photo and category in it, as long as the marker stands
+where it stood. A marker with no such row is unread, never "no photo": a held place stands, and a new one is left out.
+Neither is it "no" where the kept copies hold no name of the person.
 
 **One place per person within 150 m** (`choice.ts`). Of one person's markers standing together the
 run keeps the one the source already offers, so a place keeps its visits. Next comes one a curator

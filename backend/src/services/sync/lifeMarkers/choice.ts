@@ -63,7 +63,7 @@ export interface Choice {
   standing: LifeMarker[];
   /** New markers whose words could not be read: they wait for the next run. */
   waiting: number;
-  /** New markers with no words whose photos could not be read: they wait too. */
+  /** New markers with no words whose photos were not read: they are left out. */
   photosWaiting: number;
   /** Markers with no words of which no photo says anything. */
   silent: number;

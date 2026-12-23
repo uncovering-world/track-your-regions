@@ -109,7 +109,7 @@ async function clearPlaces(): Promise<void> {
   await pool.query("DELETE FROM wikidata_sitelinks WHERE id = 'Q905' AND site = 'cswiki'");
 }
 
-/** What Commons answered of the photos beside KAFKA_SILENT, and the name a copy holds of Kafka, without which nothing found is no answer. */
+/** The photos kept beside KAFKA_SILENT, and the name a copy holds of Kafka, without which nothing found is no answer. */
 async function photosBesideSilent(...photos: { file: string; distanceM: number; categories: string[] }[]): Promise<void> {
   await pool.query(
     `INSERT INTO workbench.life_marker_photos (marker, lon, lat, photos) VALUES ($1, 14.5, 50.1, $2)
@@ -523,7 +523,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     expect(await held()).toEqual({ [refOf(KAFKA_HOME)]: 'admitted', [refOf(SUTTNER_HOME)]: 'refused' });
   });
 
-  it('admits a marker without words by the photo beside it, and leaves it standing where Commons does not answer (ADR-0294)', async () => {
+  it('admits a marker without words by the photo beside it, and leaves it standing where its photos were not read, asking Commons for none (ADR-0294, ADR-0300)', async () => {
     await photosBesideSilent({ file: 'Franz Kafka plaque.jpg', distanceM: 3, categories: ['Here-lived plaques in Prague'] });
     expect((await run()).line).toContain('on OpenStreetMap: 1 told by a photo on Commons, 0 by nothing');
     const place = async () => (await pool.query(
@@ -538,17 +538,19 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     expect(await place()).toEqual(lived);
     expect((await run()).line).toMatch(/0 created, 0 updated, 3 unchanged/);
 
-    await pool.query("UPDATE workbench.life_marker_photos SET asked_at = now() - interval '91 days'");
-    const door = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('{"error":{"code":"badvalue","info":"no"}}', { status: 200 }));
+    // The photos kept were read where the marker no longer stands.
+    await pool.query('UPDATE workbench.life_marker_photos SET lon = 14.6');
+    const door = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('a run asks nothing outside here'));
     try {
-      expect((await run()).line).toContain('Commons did not answer about 1 left as they are and 0 the next run asks about');
+      expect((await run()).line).toContain('and 1 whose photos a run does not ask Commons for: 1 on places left as they are, 0 left out');
+      expect(door).not.toHaveBeenCalled();
     } finally {
       door.mockRestore();
     }
     expect(await place()).toEqual(lived);
-    // An answer that no photo speaks of him takes it off.
+    // Photos read beside it that do not speak of him take it off.
     await photosBesideSilent();
-    await pool.query('UPDATE workbench.life_marker_photos SET asked_at = now()');
+    await pool.query('UPDATE workbench.life_marker_photos SET lon = 14.5');
     await run();
     expect(await place()).toEqual([]);
   }, 30_000);

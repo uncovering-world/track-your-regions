@@ -62,9 +62,9 @@ CREATE INDEX IF NOT EXISTS life_marker_readings_person ON workbench.life_marker_
 -- The photos of Wikimedia Commons taken within 60 m of a listed person's marker whose words the map
 -- does not hold, each with every category it shows (ADR-0294): beside node/671785382 in Berlin stands
 -- 'Gedenktafel Haberlandstr 8 (Schöb) Albert Einstein.JPG', filed under 'Here-lived plaques in Berlin'.
--- One row per marker, the newest answer, asked again after 90 days or once the marker stands elsewhere.
--- An ask that brought no answer writes nothing. Writer and reader: services/sync/lifeMarkers/photoStore.ts,
--- for the run of source 14.
+-- One row per marker, which counts only while the marker stands where it stood. A marker with no row is
+-- unread, never without a photo. Writer: nothing, since no run asks Commons for them (ADR-0300 decision 6).
+-- Reader: services/sync/lifeMarkers/photoStore.ts, for the run of source 14.
 CREATE TABLE IF NOT EXISTS workbench.life_marker_photos (
     -- the marker's OpenStreetMap object: 'node/671785382'
     marker   varchar(40) NOT NULL CONSTRAINT life_marker_photos_pkey PRIMARY KEY
