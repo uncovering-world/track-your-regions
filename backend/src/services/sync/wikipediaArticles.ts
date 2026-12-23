@@ -43,7 +43,7 @@ const PAGEPROPS_QUERY: Record<string, string> = {
 };
 
 /** `lang:Title` split, or nothing for a tag that names no wiki. */
-function articleOf(tag: string): { lang: string; title: string } | null {
+export function articleOf(tag: string): { lang: string; title: string } | null {
   const colon = tag.indexOf(':');
   if (colon === -1) return null;
   const lang = tag.slice(0, colon).trim();
@@ -146,6 +146,21 @@ async function wikipediaEditions(options: CategoryOptions, budget: WaitBudget): 
   }
   if (editions.size === 0) throw new Error(`${LOG_PREFIX} the site matrix named no Wikipedia at all`);
   return editions;
+}
+
+/**
+ * The items of one edition's articles, by the title asked, for a caller that
+ * read the edition's name off Wikidata: no site matrix is asked whether the
+ * edition exists. A title of no item is absent; an edition that cannot be
+ * read throws.
+ */
+export async function editionArticleItems(lang: string, titles: readonly string[], options: CategoryOptions): Promise<Map<string, string>> {
+  const budget = options.budget ?? new WaitBudget(CATEGORY_WAIT_BUDGET_MS);
+  const out = new Map<string, string>();
+  for (let start = 0; start < titles.length; start += TITLE_BATCH) {
+    await resolveBatch(lang, new Map(titles.slice(start, start + TITLE_BATCH).map((title) => [title, [title]])), options, budget, out);
+  }
+  return out;
 }
 
 /**

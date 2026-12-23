@@ -20,6 +20,7 @@ import { readOsmDigs, readOsmObjects, type OsmDoor, type OsmReaderName } from '.
 import { localDigsReader, localOsmReader } from '../osm/localOsm.js';
 import type { OsmReader, SiteEntrance } from './sites.js';
 import { fetchWikipediaCategories } from '../wikipediaCategories.js';
+import { subsetArticleItems } from '../subset/articleItems.js';
 import { resolveWikipediaArticles } from '../wikipediaArticles.js';
 import { fetchCategoryMembers } from '../wikipediaCategoryMembers.js';
 import { structureCategories, structureCategoryReads } from '../wikipediaStructure.js';
@@ -278,7 +279,8 @@ export function doorsForAPass(
       // for what it cannot vouch for (ADR-0134 decision 4).
       osm: reader === 'local' ? localOsmReader(door) : osmReader(door),
       osmDigs: reader === 'local' ? localDigsReader(door, OSM_DIG_TAGS) : osmDigsReader(door),
-      resolveArticles: articlesDoor(progress, budget),
+      // The subset's own articles: the entrance reads only items the subset keeps, so there is nothing left to ask a wiki (#3439).
+      resolveArticles: subset ? subsetArticleItems : articlesDoor(progress, budget),
     },
     osm: { ...door, name: reader },
     forgetOsm: forget,

@@ -110,8 +110,9 @@ import { articleUrl } from '../subset/values.js';
 import { latestStructure } from '../../dumps/wikipedia/structureTables.js';
 import { structureArticleItems, structureCategories } from '../wikipediaStructure.js';
 import { enwikiTitleOf, fetchWikipediaCategories, type CategoryOptions } from '../wikipediaCategories.js';
-import { resolveWikipediaArticles } from '../wikipediaArticles.js';
-import { fetchLeads, narrowWarReadings, type Lead, type Span } from './warNarrowing.js';
+import { articleItemsOfRun } from './articleItems.js';
+import { openingsOfRun } from './articleOpenings.js';
+import { narrowWarReadings, type Lead, type Span } from './warNarrowing.js';
 import { namedInPlace } from './placeNames.js';
 import { readLeadDedications, type LeadDedicationReader } from './leadDedication.js';
 import { fetchOwnLanguageArticles } from './ownLanguage.js';
@@ -788,45 +789,34 @@ function withoutDedicated(reading: PlaceReading): void {
 
 /**
  * English Wikipedia's categories read from the copy of its structure
- * (ADR-0121), and the leads, which the copy does not hold, asked live.
+ * (ADR-0121), and the leads, which the copy does not hold, from what was read
+ * before (`articleOpenings.ts`).
  */
 export function structureWiki(options: CategoryOptions): CommemorationWiki {
+  const onEdition = editionItems(options);
   return {
     categories: structureCategories,
     // The copy holds English Wikipedia alone: another edition's titles are asked of that edition.
     articleItems: async (titles, host) => (host && host !== 'en'
-      ? liveArticleItems(titles, host, options)
+      ? onEdition(titles, host)
       : new Map((await structureArticleItems(titles)).map((a) => [a.title, { item: a.item, redirected: a.redirected }]))),
-    leads: (titles, forModel, host) => fetchLeads(titles, leadOptions(options, forModel, host)),
+    leads: openingsOfRun(options),
   };
 }
 
-/**
- * The run's options for a lead: flagged as a model's input where it goes to
- * one, and sent to another edition's API where a host names one, on the same
- * transport, User-Agent, pace and wait budget as English Wikipedia's.
- */
-function leadOptions(options: CategoryOptions, forModel?: boolean, host?: string): CategoryOptions {
-  return {
-    ...options,
-    ...(forModel ? { modelInput: true } : {}),
-    ...(host && host !== 'en' ? { endpoint: `https://${host}.wikipedia.org/w/api.php` } : {}),
-  };
-}
-
-/** Each title's item, asked of the edition `host` names (`pageprops`), which follows a redirect without saying so. */
-async function liveArticleItems(titles: string[], host: string, options: CategoryOptions): Promise<Map<string, ResolvedArticle>> {
-  const resolved = await resolveWikipediaArticles(titles.map((title) => `${host}:${title}`), options);
-  // The live API follows a redirect without saying so: every answer is taken as the title's own.
-  return new Map([...resolved].map(([tag, item]) => [tag.slice(host.length + 1), { item, redirected: false }]));
+/** Each title's item on the edition `host` names (`articleItems.ts`). A redirect's target is answered as the title's own. */
+function editionItems(options: CategoryOptions): (titles: string[], host: string) => Promise<Map<string, ResolvedArticle>> {
+  const itemsOn = articleItemsOfRun(options);
+  return async (titles, host) => new Map([...await itemsOn(titles, host)].map(([title, item]) => [title, { item, redirected: false }]));
 }
 
 /** English Wikipedia asked of the live API. */
 function liveWiki(options: CategoryOptions): CommemorationWiki {
+  const onEdition = editionItems(options);
   return {
     categories: (titles) => fetchWikipediaCategories(titles, options),
-    articleItems: (titles, host) => liveArticleItems(titles, host ?? 'en', options),
-    leads: (titles, forModel, host) => fetchLeads(titles, leadOptions(options, forModel, host)),
+    articleItems: (titles, host) => onEdition(titles, host ?? 'en'),
+    leads: openingsOfRun(options),
   };
 }
 
