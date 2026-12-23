@@ -36,8 +36,8 @@
  * The war stays where none does: the Cenotaph in Whitehall and the Menin Gate
  * are raised to a war's dead.
  *
- * The lead is read live, one article at a time (`rvsection=0` answers for one
- * page), and only for the places whose reading names a war. A lead that
+ * The lead is read only for the places whose reading names a war, from what
+ * was read before (`articleOpenings.ts`) or fifty an ask. A lead that
  * cannot be read, or a place with no English article, narrows nothing by
  * steps 2 and 3 or by the lead's half of step 4, and drops no event: the
  * reading it would refine is already true, so the run goes on with the war
@@ -48,9 +48,9 @@
 import { z } from 'zod/v4';
 import type { CommemoratedSubject, Commemorates, CommemorationVia, WarNarrowing } from '@tyr/shared/commemorates';
 import { WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD, WARS_NARROWED_TO_PERSON } from '@tyr/shared/commemorates';
-import { askWikipediaOnce, enwikiTitleOf, LOG_PREFIX, pagesOf, type CategoryOptions } from '../wikipediaCategories.js';
+import { askedTitles, askWikipediaOnce, enwikiTitleOf, LOG_PREFIX, pagesOf, type CategoryOptions } from '../wikipediaCategories.js';
 import { WaitBudget } from '../wikidataUtils.js';
-import { pagesAnswerSchema } from '../../actionApiAnswer.js';
+import { pagesAnswerSchema, type PageOf } from '../../actionApiAnswer.js';
 import { mayAskLive } from '../../liveRequests.js';
 import { RobotsRefusal } from '../../robots/robotsSignals.js';
 import { articleUrl } from '../subset/values.js';
@@ -456,6 +456,8 @@ async function biographiesNamed(
 
 /** One page's lead as `prop=revisions` answers it under `formatversion=2`. */
 const leadAnswerSchema = pagesAnswerSchema({
+  /** A title no page can have, `[` in it. */
+  invalid: z.unknown().optional(),
   revisions: z.array(z.object({
     revid: z.number().optional(),
     slots: z.object({ main: z.object({ content: z.string().optional() }).optional() }).optional(),
@@ -471,56 +473,81 @@ export interface Lead {
 /**
  * The leads read, by the title asked, and the titles whose read failed: a
  * lead step tells a lead it could not read this pass from one there is none
- * of (#2491). A host's refusal (robots, `ai-input=no`) is no failure: that
- * lead is not there to read, and asking again changes nothing.
+ * of (#2491). `absent` names the titles the edition answered it has no article
+ * for. A host's refusal (robots, `ai-input=no`) is neither: that lead is not
+ * there to read, and asking again changes nothing.
  */
 export class LeadsRead extends Map<string, Lead> {
   readonly failed = new Set<string>();
+  readonly absent = new Set<string>();
 }
 
-/** A lead that could not be read, logged, and named among the failed unless a host refused it. */
-function unread(out: LeadsRead, title: string, error: unknown): void {
-  if (!(error instanceof RobotsRefusal)) out.failed.add(title);
-  console.warn(`${LOG_PREFIX} the lead of ${title} was not read, its war stays: ${error instanceof Error ? error.message : String(error)}`);
+/** How many articles' leads one ask reads: what the API answers with their text for a caller that is not signed in. */
+export const LEADS_PER_ASK = 50;
+
+/** The leads of one ask, as a message names them. */
+const leadsNamed = (titles: readonly string[]) => (titles.length === 1
+  ? `the lead of ${titles[0]}` : `the leads of ${titles.length} articles, ${titles[0]} first,`);
+
+/**
+ * One page's lead, or null where the edition has no such article; undefined
+ * where the answer does not say, a page with neither a revision nor `missing`
+ * having been cut off by the answer's size.
+ */
+function leadOf(page: PageOf<z.output<typeof leadAnswerSchema>>): Lead | null | undefined {
+  const revision = page.revisions?.[0];
+  if (!revision) return page.missing || page.invalid ? null : undefined;
+  const wikitext = revision.slots?.main?.content;
+  return wikitext && revision.revid ? { wikitext, revid: revision.revid } : null;
 }
 
-/** One article's lead, or null where the API has no page for the title; a read that failed throws. */
-async function leadOf(title: string, options: CategoryOptions, budget: WaitBudget): Promise<Lead | null> {
+/** One ask's leads put under the titles asked for; a title the answer says nothing of is unread, not absent. */
+async function readBatch(titles: string[], options: CategoryOptions, budget: WaitBudget, out: LeadsRead): Promise<void> {
   const answer = await askWikipediaOnce({
     action: 'query', prop: 'revisions', rvprop: 'content|ids', rvslots: 'main', rvsection: '0',
-    redirects: '1', format: 'json', formatversion: '2', titles: title,
-  }, options, budget, `the lead of ${title}`, leadAnswerSchema);
-  const revision = pagesOf(answer)[0]?.revisions?.[0];
-  const content = revision?.slots?.main?.content;
-  return content && revision?.revid ? { wikitext: content, revid: revision.revid } : null;
+    redirects: '1', format: 'json', formatversion: '2', titles: titles.join('|'),
+  }, options, budget, leadsNamed(titles), leadAnswerSchema);
+  const asked = askedTitles(titles, answer);
+  for (const page of pagesOf(answer)) {
+    const lead = leadOf(page);
+    for (const title of asked.get(page.title ?? '') ?? []) {
+      if (lead) out.set(title, lead);
+      else if (lead === null) out.absent.add(title);
+    }
+  }
+  for (const title of titles) if (!out.has(title) && !out.absent.has(title)) out.failed.add(title);
+}
+
+/** Leads that could not be read, logged, and named among the failed unless a host refused them. */
+function unread(out: LeadsRead, titles: readonly string[], error: unknown): void {
+  if (!(error instanceof RobotsRefusal)) titles.forEach((title) => out.failed.add(title));
+  console.warn(`${LOG_PREFIX} ${leadsNamed(titles)} not read, so their places keep their lines: ${error instanceof Error ? error.message : String(error)}`);
 }
 
 /**
  * The wikitext of each article's lead (section 0) and the revision it was
- * read from, by the title asked; an article the API has no page for has no
- * entry. One ask per article, since a
- * section is answered for one page at a time. A lead that cannot be read, its
- * retries spent or the host refusing it, has no entry either and is logged:
- * its war stays as the reading named it, and a read whose retries were spent
- * is named among the failed (`LeadsRead`). A cancelled run stops here, and so
- * does one that has spent its share of requests (`liveRequests.ts`): every
- * title it did not reach is among the failed.
+ * read from, by the title asked, `LEADS_PER_ASK` articles an ask. Leads that
+ * cannot be read, their retries spent or the host refusing them, have no entry
+ * and are logged: a war stays as the reading named it, and leads whose retries
+ * were spent are named among the failed (`LeadsRead`). A cancelled run stops
+ * here, and so does one that has spent its share of requests
+ * (`liveRequests.ts`): every title it did not reach is among the failed.
  */
 export async function fetchLeads(titles: readonly string[], options: CategoryOptions): Promise<LeadsRead> {
   const out = new LeadsRead();
   const budget = options.budget ?? new WaitBudget(0);
-  for (const [at, title] of titles.entries()) {
+  for (let at = 0; at < titles.length; at += LEADS_PER_ASK) {
     if (options.isCancelled?.()) break;
     if (!mayAskLive()) {
       titles.slice(at).forEach((left) => out.failed.add(left));
       break;
     }
+    const batch = titles.slice(at, at + LEADS_PER_ASK);
     try {
-      const lead = await leadOf(title, options, budget);
-      if (lead) out.set(title, lead);
+      await readBatch(batch, options, budget, out);
     } catch (error) {
       if (options.isCancelled?.()) throw error;
-      unread(out, title, error);
+      unread(out, batch, error);
     }
     await options.pause?.();
   }
