@@ -28,10 +28,10 @@
 import type { PoolClient } from 'pg';
 import { comparePlaceDates, latestDayOnEarth, periodsFault, PLACE_STOOD, type PlaceDate } from '@tyr/shared/lifetime';
 import { CURATOR_SOURCE_ID, KINDS, MEMBERSHIPS } from '../../db/membership.js';
+import { statedByCurator, type StatedBy } from '../../db/statedBy.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { OPEN_UNDATED, refuseMembershipStart, writePlacePeriods, type HeldPeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { placeStandingsOf } from '../../services/sync/lifetimeWrites.js';
-import { decidedByCurator } from '../../services/sync/standingByRole.js';
 import { ROLE_BEFORE_THE_PLACE } from './heldPeriods.js';
 import type { DatedFactMove, DatedFactRefusal } from './datedFacts.js';
 
@@ -101,10 +101,10 @@ export async function heldStartOf(
 export const loggedDate = (date: PlaceDate | null) =>
   (date ? { year: date.year, month: date.month, day: date.day, span: date.span, circa: date.circa } : null);
 
-/** Whose word a held list is: "Curators" for a curator's, else its source's name; null where none is held. */
-export async function whoseWord(client: Pick<PoolClient, 'query'>, held: HeldPeriods | undefined): Promise<string | null> {
-  if (!held) return null;
-  return decidedByCurator(held) ? 'Curators' : sourceNameOf(client, held.sourceId);
+/** Whose word a held list, or a period stated apart, is: "Curators" for a curator's, else its source's name; null where none is held. */
+export async function whoseWord(client: Pick<PoolClient, 'query'>, stated: StatedBy | undefined): Promise<string | null> {
+  if (!stated) return null;
+  return statedByCurator(stated) ? 'Curators' : sourceNameOf(client, stated.sourceId);
 }
 
 /** The source whose view a held list is, by name: Curators, or the source a run read it from, a view a curator confirmed included. */

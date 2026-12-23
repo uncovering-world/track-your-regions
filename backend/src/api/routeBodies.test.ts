@@ -74,7 +74,6 @@ describe('route bodies', () => {
  * unless a decision says otherwise.
  */
 const DATED_APART: Readonly<Record<string, string>> = {
-  'PUT /:id/heritage': 'Owed by #3353: the stays on the Danger List, beside criteria and an area, which are no dates',
   'PUT /:id/parts/listing': "Owed by #3353: a part's listing",
   'POST /:id/state': 'A review verdict that moves the admission (ADR-0217); the day it ends a listing on is owed by #3353',
   'POST /:id/held-periods': "A review card's answer to what a run held back (ADR-0217)",

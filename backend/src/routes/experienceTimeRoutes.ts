@@ -96,7 +96,7 @@ export const experienceTimeRoutes = [
   }),
   defineRoute({
     method: 'post', path: '/:id/dated-facts', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: 'Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses, its founding, its start in a kind, its standing',
+    summary: 'Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses, its founding, its start in a kind, its stays on the Danger List, its standing',
     params: idParamSchema,
     body: datedFactChangeBodySchema,
     response: ClosuresChanged,

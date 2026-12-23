@@ -38,6 +38,9 @@ export const Period = z.strictObject({
   classLabel: z.string().optional().describe(
     "On a source's span not in worship (#3254): the label of the class or the use it was read from (`secularized church`).",
   ),
+  source: z.string().nullable().optional().describe(
+    "On a stay on the Danger List (#2648), which each state apart: whose word this one is, Curators or UNESCO's source, whoever corrected another.",
+  ),
 });
 export type Period = z.infer<typeof Period>;
 
@@ -64,10 +67,10 @@ const FactKind = z.strictObject({
 
 /** The periods of one dated fact, with whose word they are and what may be added to them. */
 export const HeldDatedFact = z.strictObject({
-  fact: z.enum(Object.keys(DATED_FACTS) as [DatedFact, ...DatedFact[]]).describe('Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), its founding (`founded`), its start in a kind (`began`) or its standing (`stood`).'),
-  of: FactKind.optional().describe('With a start in a kind, and a standing in one: the kind it is in.'),
+  fact: z.enum(Object.keys(DATED_FACTS) as [DatedFact, ...DatedFact[]]).describe('Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), its founding (`founded`), its start in a kind (`began`), its stays on the List of World Heritage in Danger (`endangered`) or its standing (`stood`).'),
+  of: FactKind.optional().describe('With a start in a kind, a stay on the Danger List and a standing in a kind: the kind it is in.'),
   periods: z.array(Period).describe('In time order, the one whose start is not known first; a standing none is held of is one open period, its start not known. A change or a removal names one by sending it back as `seen`.'),
-  source: z.string().nullable().describe('Whose word the list is: Curators, or the source a run read it from; null where none is held.'),
+  source: z.string().nullable().describe('Whose word the list is: Curators, or the source a run read it from; null where none is held. Of stays on the Danger List, Curators once one corrected them, and each stay names its own.'),
   readFrom: z.strictObject({
     source: z.string(),
     item: z.string().nullable().describe("The Wikidata item that source knows the place by, where its ids are Wikidata's."),
@@ -81,8 +84,8 @@ export const HeldDatedFact = z.strictObject({
 export type HeldDatedFact = z.infer<typeof HeldDatedFact>;
 
 export const PlaceDatedFacts = z.strictObject({
-  facts: z.array(HeldDatedFact).describe('One entry a fact; a start in a kind once for each kind the place is in that reads one, none held where it was that since it was built; a standing once for the place and once for each kind that holds one of its own.'),
-}).describe("The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830, the Valentin pens a memorial since 2015, Nelson's Pillar standing until 1966.");
+  facts: z.array(HeldDatedFact).describe('One entry a fact; a start in a kind once for each kind the place is in that reads one, none held where it was that since it was built; its stays on the Danger List only on a World Heritage Site; a standing once for the place and once for each kind that holds one of its own.'),
+}).describe("The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830, the Valentin pens a memorial since 2015, Cologne Cathedral on the Danger List 2004 until 2006, Nelson's Pillar standing until 1966.");
 export type PlaceDatedFacts = z.infer<typeof PlaceDatedFacts>;
 
 /** Where a closure or a season was read before a curator confirmed it (ADR-0059 decision 2). */

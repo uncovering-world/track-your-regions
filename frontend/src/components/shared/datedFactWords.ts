@@ -6,11 +6,12 @@
  * (`@tyr/shared/datedFacts`).
  */
 
-import type { DATED_FACTS, DatedFact } from '@tyr/shared/datedFacts';
+import type { DATED_FACTS, DatedFact, DatedFactReason } from '@tyr/shared/datedFacts';
 import type { PlaceEnding } from '@tyr/shared/lifetime';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { HeldDatedFact } from '../../api/datedFacts';
 import { roleWords } from '../../utils/experienceTypes';
+import { HERITAGE_REASON_WORDS } from '../../utils/heritageWords';
 import { dayWords, type PickedDay } from './DayChoice';
 import { KIND_ENDING_CHOICES, PLACE_ENDING_CHOICES } from './EndingChoice';
 import { onTheDatesLine, wordsOfUse } from './noLongerWords';
@@ -33,6 +34,8 @@ interface FormWords {
   changeTitle: string;
   /** What its first day is, or the one day it has. */
   since: string;
+  /** Its reasons where the fact words one its own way. */
+  reasons?: Partial<Record<DatedFactReason, string>>;
 }
 
 /** The words of a fact held from one day until another (`days: 'span'`). */
@@ -41,6 +44,8 @@ export interface SpanWords extends FormWords {
   row: (what?: string) => string;
   /** The link that opens the form to add one. */
   link: string;
+  /** What a row of its own says where none is held; without it, no row. */
+  nothing?: string;
   /** The form's one sentence of what it means for a reader. */
   meaning: (period: TypedPeriod, changing: boolean) => string;
   until: string;
@@ -124,6 +129,16 @@ export const DATED_FACT_WORDS: { readonly [F in DatedFact]: WordsFor<F> } = {
       records: (day) => `${role} since ${day ? dayWords(day) : 'it was built'}`,
     };
   },
+  // An empty list proves nothing: UNESCO's data says nothing of Cologne Cathedral's 2004 to 2006.
+  endangered: () => ({
+    row: () => 'On the Danger List', nothing: 'None recorded',
+    link: 'Add a stay on the Danger List…', addTitle: 'Add a stay on the Danger List', changeTitle: 'Change the stay on the Danger List',
+    meaning: ({ ended }) => (ended
+      ? 'Its card shows only a stay the site is still on, so readers do not see this one.'
+      : 'Readers see "In Danger" on its card, and since when.'),
+    since: 'On the list since', until: 'On the list until', still: 'Still on the list', addsStill: false,
+    removeHeading: 'Why? A later run that reads it asks you first', reasons: HERITAGE_REASON_WORDS,
+  }),
   stood: (of) => ({
     addTitle: of ? `It no longer stands in ${of.kindName}` : 'It no longer stands', changeTitle: 'Change the end', since: 'Ended on',
     endings: of ? KIND_ENDING_CHOICES : PLACE_ENDING_CHOICES,

@@ -143,7 +143,7 @@ function stands(a: HeritagePeriod, b: HeritagePeriod): HeritagePeriod {
 }
 
 /** Periods in time order, by the first day each may begin. */
-export const byStart = (a: HeritagePeriod, b: HeritagePeriod): number => spanOf(a).first - spanOf(b).first;
+const byStart = (a: HeritagePeriod, b: HeritagePeriod): number => spanOf(a).first - spanOf(b).first;
 
 /**
  * The stays the run proposes for a site (the header's three places): a stay
@@ -195,7 +195,7 @@ const calendarOf = (date: SourcedDate | null) => (date && { year: date.year, mon
  * Wikidata replaced with one giving the same dates changes nothing a curator is
  * asked about; the change record still files the dates with their statement.
  */
-export const samePeriods = (a: readonly HeritagePeriod[], b: readonly HeritagePeriod[]): boolean => {
+const samePeriods = (a: readonly HeritagePeriod[], b: readonly HeritagePeriod[]): boolean => {
   const said = (periods: readonly HeritagePeriod[]) => JSON.stringify((filedPeriods(periods) ?? []).map(
     (period) => ({ ...period, from: calendarOf(period.from), until: calendarOf(period.until) }),
   ));

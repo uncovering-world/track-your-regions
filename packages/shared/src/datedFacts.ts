@@ -92,6 +92,23 @@ export const DATED_FACTS = {
     },
   },
   /**
+   * When a World Heritage Site stood on the List of World Heritage in Danger
+   * (#2648): Cologne Cathedral from July 2004 until July 2006, Aleppo since
+   * 2013. A stay may have ended on a day nobody states. Taken off where the
+   * List's own page says the site was not on it.
+   */
+  endangered: {
+    days: 'span',
+    ofKind: true,
+    named: false,
+    endsUnknown: true,
+    reasons: {
+      add: ['source-page', 'source-text', 'other'],
+      change: ['source-page', 'source-text', 'other'],
+      remove: ['source-page', 'source-text', 'other'],
+    },
+  },
+  /**
    * Whether it stands, and until when it stood (#2649, ADR-0217 decision 5):
    * Nelson's Pillar until 8 March 1966, destroyed. The place's, or a kind's:
    * the Rodin Gallery closed as a museum in 2016, and its building stands

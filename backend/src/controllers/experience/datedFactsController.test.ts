@@ -1,8 +1,9 @@
 /**
  * The one path of a curator's correction of a dated fact (#3353, ADR-0302),
  * over its facts: a ruin (#3135), a span not in worship (#3254), a use
- * (#3133), a founding (#3174), a start in a kind (#3133) and a standing (#2649). A period added by hand joins the others, one dated or ended
- * replaces itself and nothing else, one taken off leaves the rest, and one no
+ * (#3133), a founding (#3174), a start in a kind (#3133), a stay on the
+ * Danger List (#2648) and a standing (#2649). A period added by hand joins the
+ * others, one dated or ended replaces itself and nothing else, one taken off leaves the rest, and one no
  * longer there is said so. The period an act is on is found by what the form
  * opened on. A span not in worship is added only on a place in Places of
  * worship.
@@ -214,6 +215,7 @@ describe('an act on a standing (#2649)', () => {
 describe('the body of an act', () => {
   const seen = seenAs(URAKAMI);
   const memorial = { act: 'add', fact: 'began', of: { kindId: 6 }, period: said(1966, null), reasonCode: 'place-history' };
+  const stay = { act: 'add', fact: 'endangered', of: { kindId: 1 }, period: said(2004, 2006), reasonCode: 'source-page' };
   const mosque = { ...seen, what: 'mosque' };
   const stands = { ended: false, until: null };
   const standing = { from: seen.from, ...stands };
@@ -244,6 +246,12 @@ describe('the body of an act', () => {
     [false, "a start set by a taken-off start's reason", { ...memorial, reasonCode: 'source-page' }],
     [false, 'a start that names no kind', { ...memorial, of: undefined }],
     [false, 'a start still ahead', { ...memorial, period: said(3000, null) }],
+    [true, 'a stay on the Danger List', stay],
+    [true, 'a stay that ended on a day nobody states', { ...stay, period: { ...said(2013, null), ended: true } }],
+    [false, 'a stay that names no kind', { ...stay, of: undefined }],
+    [false, 'a stay still open with a day it ended', { ...stay, period: { ...said(2004, 2006), ended: false } }],
+    [false, 'a stay still ahead', { ...stay, period: said(3000, null) }],
+    [false, 'a stay for a reason of a ruin', { ...stay, reasonCode: 'place-history' }],
     [false, 'a ruin that does not say when it began', { act: 'add', fact: 'ruined', period: { ended: true, until: day(1959) }, reasonCode: 'other' }],
     [false, 'a ruin told how it ended', { act: 'add', fact: 'ruined', period: { ...said(1945, 1959), ending: 'destroyed' }, reasonCode: 'other' }],
     [true, 'a place no longer there', gone],

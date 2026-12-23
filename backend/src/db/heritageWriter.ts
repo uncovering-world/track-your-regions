@@ -14,7 +14,8 @@
  * and requires its `LockedExperience`, so a run writing a site and a curator
  * answering it never interleave. Whether to write (the gate, a curator's claim)
  * is the caller's: `services/sync/heritageWrites.ts` for a run and the
- * publish of a held change, `heritageCorrectionController.ts` for a curator.
+ * publish of a held change, `heritageCorrectionController.ts` for a curator's
+ * criteria and area, `dangerStays.ts` for their stays.
  *
  * A list is written whole and in time order: the writer numbers it, takes off
  * the rows past its length and rewrites only a row that differs, so a run that

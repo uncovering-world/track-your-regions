@@ -1,7 +1,8 @@
 /**
- * What the List says of a World Heritage Site, read and corrected from the
- * place's card (#2648): the criteria, the inscribed area and the stays on the
- * List of World Heritage in Danger, and which of them a curator corrected.
+ * What the List says of a World Heritage Site, read from the place's card
+ * (#2648): the criteria, the inscribed area and the stays on the List of World
+ * Heritage in Danger, and which of them a curator corrected; and the correction
+ * of its criteria and area. A stay is corrected as a dated fact (`datedFacts.ts`).
  */
 
 import type { HeritageCorrected, HeritageCorrectionBody, PlaceHeritage } from './client.generated';
@@ -15,7 +16,7 @@ export async function fetchPlaceHeritage(experienceId: number): Promise<PlaceHer
   return getExperiencesByIdHeritage(experienceId);
 }
 
-/** Correct a site's criteria, area or Danger List stays; each fact changed is claimed. */
+/** Correct a site's criteria or area; each fact changed is claimed. */
 export async function correctPlaceHeritage(experienceId: number, body: HeritageCorrectionBody): Promise<HeritageCorrected> {
   return putExperiencesByIdHeritage(experienceId, body);
 }

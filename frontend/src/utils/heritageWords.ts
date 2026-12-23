@@ -7,8 +7,15 @@
  * and the place's history read these, so one fact reads one way on each.
  */
 
+import type { HERITAGE_CORRECTION_REASON_CODES } from '@tyr/shared/curationLog';
 import { formatApproximateDate } from './dateFormat';
 import { criterionLabel } from './unescoCriteria';
+
+/** Why a World Heritage fact is corrected, where these words say it closer than the shared ones: the codes a query groups by stay the shared ones. */
+export const HERITAGE_REASON_WORDS: Partial<Record<(typeof HERITAGE_CORRECTION_REASON_CODES)[number], string>> = {
+  'source-page': 'UNESCO’s own page says otherwise',
+  'source-text': 'UNESCO’s data can’t be used as written',
+};
 
 /** One end of a period as a read sends it: a year, maybe its month and day. */
 export interface HeritageDay { year: number; month: number | null; day: number | null }
