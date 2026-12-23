@@ -20,6 +20,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Jardines_del_Pedregal"
   picture: "Iglesia, Jardines del Pedregal - panoramio.jpg"
+  outline: {osm: relation/19398221}
 kinds:
   neighbourhoods: {}
   architecture: {}

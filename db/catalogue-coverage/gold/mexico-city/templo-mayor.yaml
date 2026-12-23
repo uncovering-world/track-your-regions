@@ -28,6 +28,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Templo_Mayor"
   stood: {from: "1325~", source: "https://en.wikipedia.org/wiki/Templo_Mayor"}
   picture: "Templo Mayor 2015 019.jpg"
+  outline: {osm: way/1040120541}
 kinds:
   archaeology: {type: site}
 sources:

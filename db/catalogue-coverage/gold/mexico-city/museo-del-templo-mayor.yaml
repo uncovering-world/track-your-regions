@@ -21,6 +21,7 @@ statements:
   wikipedia_url: "https://es.wikipedia.org/wiki/Museo_del_Templo_Mayor"
   stood: {from: "1987", source: "https://es.wikipedia.org/wiki/Museo_del_Templo_Mayor"}
   picture: "Templo Mayor 2015 229.jpg"
+  outline: {osm: way/1421957023}
 kinds:
   archaeology: {type: museum}
 sources:

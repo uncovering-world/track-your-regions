@@ -21,6 +21,7 @@ statements:
   visible: something
   stood: {from: "1760", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "1768 in another passage of the article"}
   picture: "El Sagrario Metropolitano.JPG"
+  outline: {osm: way/862420735}
 kinds:
   places-of-worship: {type: church}
 sources:

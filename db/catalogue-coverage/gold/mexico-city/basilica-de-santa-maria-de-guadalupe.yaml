@@ -6,7 +6,7 @@ statements:
   name: Basílica de Santa María de Guadalupe
   alias: [Basilica of Our Lady of Guadalupe, Basílica de Guadalupe, Insigne y Nacional Basílica de Santa María de Guadalupe, New Basilica of Guadalupe]
   shape: point
-  location: {lat: 19.48444, lon: -99.11722}
+  location: {value: {lat: 19.48485, lon: -99.11785}, source: "https://www.openstreetmap.org/way/120733641", note: "inside OpenStreetMap's outline of the basilica; the point the pages give lies 30 m outside it"}
   placed_in: Mexico > Mexico City > Gustavo A. Madero
   founded: {from: "1531?", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the shrine at Tepeyac, by tradition"}
   construction: {from: "1974", until: "1976", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the first stone laid on 12 December 1974 by the Spanish article"}
@@ -28,6 +28,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"
   stood: {from: "1976", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "the present church; its forerunner still stands and has a file of its own"}
   picture: "Mexico city Insigne y Nacional Basílica de Santa María de Guadalupe 7.JPG"
+  outline: {osm: way/120733641}
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -37,6 +38,7 @@ sources:
   - "https://mexicocity.cdmx.gob.mx/venues/new-basilica-santa-maria-de-guadalupe/?lang=en"
   - "https://www.infobae.com/mexico/2026/12/08/calendario-de-peregrinaciones-a-la-basilica-de-guadalupe-por-el-dia-de-la-virgen/"
   - "https://en.wikivoyage.org/wiki/Mexico_City/La_Villa_de_Guadalupe"
+  - "https://www.openstreetmap.org/way/120733641"
 unmodelled: []
 notes: |
   The great shrine of Mexico, at the foot of the hill of Tepeyac: a round hall under one sweeping roof, built so that

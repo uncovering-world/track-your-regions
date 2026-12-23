@@ -21,6 +21,7 @@ statements:
   visible: something
   wikipedia_url: "https://es.wikipedia.org/wiki/Torre_de_Rectoría"
   picture: "MX MM CIUDAD UNIVERSITARIA - 50869245857 08.jpg"
+  outline: {osm: way/260241576}
 kinds:
   architecture: {}
 sources:

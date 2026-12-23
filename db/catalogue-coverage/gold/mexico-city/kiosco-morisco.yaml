@@ -22,6 +22,7 @@ statements:
   wikipedia_url: "https://es.wikipedia.org/wiki/Kiosco_morisco"
   stood: {from: "1910", source: "https://mexicocity.cdmx.gob.mx/venues/kiosco-morisco/?lang=en", note: "in its present place"}
   picture: "Kiosco morisco 1827.jpg"
+  outline: {osm: way/491159204}
 kinds:
   architecture: {}
 sources:

@@ -33,6 +33,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Torre_Latinoamericana"
   stood: {from: "1956", source: "https://en.wikipedia.org/wiki/Torre_Latinoamericana"}
   picture: "Mexico df - Torre Latinoamerica.jpg"
+  outline: {osm: way/1095452896}
 kinds:
   skyscrapers: {type: observation-deck}
   viewpoints: {}

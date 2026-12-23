@@ -15,6 +15,7 @@ statements:
   season_rule: {value: "every day but Monday", source: "https://www.chapultepec.org.mx/sobre-el-bosque/lago-de-chapultepec/"}
   visible: something
   picture: "Lago de Chapultepec - panoramio.jpg"
+  outline: {osm: relation/14453733}
 kinds:
   parks-and-gardens: {type: park}
   outdoor-activities: {}

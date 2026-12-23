@@ -23,6 +23,7 @@ statements:
   address: "Avenida de los Insurgentes Sur 701, Nápoles"
   wikipedia_url: "https://en.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros"
   picture: "PolyforumSiqueiros06.jpg"
+  outline: {osm: way/227708275}
 kinds:
   art-museums: {}
 sources:

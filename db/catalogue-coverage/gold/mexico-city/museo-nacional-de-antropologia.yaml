@@ -27,6 +27,7 @@ statements:
   website: {value: "https://www.mna.inah.gob.mx/", source: "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)", note: "it refuses programs and was not opened"}
   wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)"
   picture: "Musee National Anthropologie-Entree.jpg"
+  outline: {osm: way/433756023}
 kinds:
   archaeology: {type: museum}
   architecture: {}

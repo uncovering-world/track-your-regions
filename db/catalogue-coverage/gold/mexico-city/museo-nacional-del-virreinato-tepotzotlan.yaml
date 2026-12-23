@@ -23,6 +23,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Nacional_del_Virreinato"
   stood: true
   picture: "Templo de San Francisco Javier y Museo Nacional del Virreinato desde un dron 01.png"
+  outline: {osm: relation/5476586}
 kinds:
   history-museums: {}
   art-museums: {}

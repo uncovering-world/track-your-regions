@@ -14,6 +14,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Colonia_Santa_María_la_Ribera"
   picture: "Vista aérea de la colonia Santa María la Ribera.jpg"
+  outline: {osm: relation/16820423}
 kinds:
   neighbourhoods: {}
 sources:

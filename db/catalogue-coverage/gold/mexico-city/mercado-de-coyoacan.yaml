@@ -18,6 +18,7 @@ statements:
   visible: something
   address: "Ignacio Allende s/n, Del Carmen"
   picture: "CheeseCounterCoyoacan.JPG"
+  outline: {osm: way/96972452}
 kinds:
   markets: {}
 sources:

@@ -24,6 +24,7 @@ statements:
   address: "Londres 6, Juárez"
   website: "https://museodecera.com.mx/"
   picture: "WaxMuseumMexicoCity.JPG"
+  outline: {osm: way/1229209862}
 kinds:
   specialty-museums: {}
 sources:

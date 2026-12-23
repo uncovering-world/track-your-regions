@@ -22,6 +22,7 @@ statements:
   website: "https://www.museosoumaya.org/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Soumaya"
   picture: "Museo Soumaya, Ciudad de México, México, 2015-07-18, DD 12.JPG"
+  outline: {osm: way/158035385}
 kinds:
   art-museums: {}
   architecture: {}

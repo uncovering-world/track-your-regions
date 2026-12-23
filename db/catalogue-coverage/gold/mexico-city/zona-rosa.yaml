@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Zona_Rosa,_Mexico_City"
   picture: "Copenhague Zona Rosa May2015.JPG"
+  outline: {osm: relation/16844473}
 kinds:
   neighbourhoods: {}
 sources:

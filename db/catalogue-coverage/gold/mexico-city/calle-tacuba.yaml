@@ -15,6 +15,7 @@ statements:
   wikipedia_url: "https://es.wikipedia.org/wiki/Calzada_México-Tacuba"
   stood: true
   picture: "EnteringTacubaSt2010.JPG"
+  line: [{osm: way/24849974}, {osm: way/616927361}]
 kinds:
   squares-and-streets: {type: street}
 sources:

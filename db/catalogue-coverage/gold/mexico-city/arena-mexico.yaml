@@ -8,6 +8,7 @@ statements:
   shape: point
   location: {lat: 19.42472, lon: -99.15194}
   placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: judgement, note: "it stands inside OpenStreetMap's outline of the protected zone, relation/16865356"}
   construction: {from: "1954", until: "1956", source: "https://es.wikipedia.org/wiki/Arena_México"}
   maker: {value: José Francisco Bullman, role: architect, source: "https://es.wikipedia.org/wiki/Arena_México"}
   use:
@@ -20,6 +21,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Arena_México"
   stood: {from: "1956-04-27", source: "https://es.wikipedia.org/wiki/Arena_México", note: "opening of the present building"}
   picture: "Lucha libre Arena México.jpg"
+  outline: {osm: way/262616503}
 kinds:
   sports-venues: {}
 sources:

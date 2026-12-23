@@ -16,6 +16,7 @@ statements:
   visible: something
   address: "Paseo de la Reforma 126"
   picture: "Pasillo del Jardín Botánico de Chapultepec.jpg"
+  outline: {osm: way/481701857}
 kinds:
   parks-and-gardens: {type: botanical-garden}
 sources:

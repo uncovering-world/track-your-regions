@@ -18,6 +18,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Quetzalpapálotl"
   stood: {from: "0500~", source: "https://en.wikipedia.org/wiki/Quetzalpapálotl"}
   picture: "Wiki Loves Pyramids, Wikimania15, ArmAg (16).JPG"
+  outline: {osm: way/157389005}
 kinds:
   archaeology: {type: site}
 sources:

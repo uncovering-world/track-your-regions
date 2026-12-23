@@ -19,6 +19,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Viveros_de_Coyoacán"
   picture: "CirclePathViverosCoyoacanDF.JPG"
+  outline: {osm: way/26966883}
 kinds:
   parks-and-gardens: {type: park}
   national-parks-and-reserves: {}

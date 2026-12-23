@@ -21,6 +21,7 @@ statements:
   use: {value: city, from: "-0100~", until: "0750~", source: "https://en.wikipedia.org/wiki/Teotihuacan"}
   stood: {from: "-0100~", source: "https://en.wikipedia.org/wiki/Teotihuacan"}
   picture: "ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg"
+  outline: {osm: way/558067645}
 kinds:
   world-heritage:
     type: cultural

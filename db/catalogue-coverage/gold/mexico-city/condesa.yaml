@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Condesa"
   picture: "Fountain at Plaza Popcatépetl, col. Hipódromo, Condesa, Mexico City.JPG"
+  outline: {osm: relation/20060848}
 kinds:
   neighbourhoods: {}
 sources:

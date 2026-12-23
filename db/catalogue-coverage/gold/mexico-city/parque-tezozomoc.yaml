@@ -24,6 +24,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Parque_Tezozómoc"
   stood: {from: "1982-03-21", source: "https://es.wikipedia.org/wiki/Parque_Tezozómoc"}
   picture: "Lago Tezozómoc.jpg"
+  outline: {osm: way/34408111}
 kinds:
   parks-and-gardens: {type: park}
 sources:

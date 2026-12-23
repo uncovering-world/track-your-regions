@@ -30,6 +30,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Franz_Mayer_Museum"
   stood: {from: "1582", source: "https://es.wikipedia.org/wiki/Museo_Franz_Mayer", note: "the hospital; rebuilt from 1620 and again over the 18th century"}
   picture: "Museo Franz Mayer.jpg"
+  outline: {osm: relation/8546501}
 kinds:
   art-museums: {}
 sources:

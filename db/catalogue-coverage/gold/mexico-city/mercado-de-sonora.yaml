@@ -8,6 +8,7 @@ statements:
   shape: point
   location: {lat: 19.42221, lon: -99.12468}
   placed_in: Mexico > Mexico City > Venustiano Carranza
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Mercado_de_Sonora", note: "by its infobox; it stands inside OpenStreetMap's outline of the zone, relation/16865356"}
   founded: {from: "1957-09-23", source: "https://en.wikipedia.org/wiki/Mercado_de_Sonora", note: "by the city, the day it was opened"}
   construction:
     - {until: "1957-09-23", source: "https://mercadosonora.com.mx/historia/"}
@@ -20,6 +21,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Mercado_de_Sonora"
   stood: {from: "1957", source: "https://en.wikipedia.org/wiki/Mercado_de_Sonora"}
   picture: "MercadoSonoraMexicoCity.JPG"
+  outline: {osm: way/1163990587}
 kinds:
   markets: {}
 sources:
@@ -39,5 +41,6 @@ notes: |
   there since 1 January 2026.
   On the night of 21 April 2026 fire took some 50 street stalls in front of the market, spread to the buildings beside
   them, and 200 people were led out; the firemen needed more than eight hours. The reports speak of the stalls outside
-  and not of the halls. A fire inside is told of November 2021. The Spanish infobox puts it in the Centro Histórico;
-  it stands in Merced Balbuena, in the borough of Venustiano Carranza, so no `within` is stated.
+  and not of the halls. A fire inside is told of November 2021. It stands in
+  Merced Balbuena, in the borough of Venustiano Carranza, and by the Spanish infobox and OpenStreetMap's outline of
+  the zone in the Centro Histórico.

@@ -19,6 +19,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Coyoacán"
   picture: "KioskPlazaHidalgoCoyoacan.JPG"
+  outline: {osm: relation/2961212}
 kinds:
   squares-and-streets: {type: square}
   parks-and-gardens: {type: park}

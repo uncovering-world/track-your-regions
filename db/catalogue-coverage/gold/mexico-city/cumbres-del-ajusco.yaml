@@ -15,6 +15,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Cumbres_del_Ajusco_National_Park"
   picture: "Pico del Águila, en el Ajusco.jpg"
+  outline: {osm: relation/17528776}
 kinds:
   national-parks-and-reserves: {}
   natural-landmarks: {}

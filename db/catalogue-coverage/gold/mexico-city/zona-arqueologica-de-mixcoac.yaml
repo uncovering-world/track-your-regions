@@ -17,6 +17,7 @@ statements:
   address: "Calle Pirámide 7, San Pedro de los Pinos"
   wikipedia_url: "https://es.wikipedia.org/wiki/Zona_arqueológica_de_Mixcoac"
   picture: "Main pyramid - Archeological Zone of Mixcoac - Mexico 2024 (5).jpg"
+  outline: {osm: way/372484654}
 kinds:
   archaeology: {type: site}
 sources:

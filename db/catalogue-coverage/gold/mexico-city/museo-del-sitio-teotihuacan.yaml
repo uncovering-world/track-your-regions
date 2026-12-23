@@ -16,6 +16,7 @@ statements:
   website: "https://www.inah.gob.mx/museos/241-museo-de-la-cultura-teotihuacana"
   stood: true
   picture: "Teotihuacán, Wiki Loves Pyramids 2015 050.jpg"
+  outline: {osm: way/148460341}
 kinds:
   archaeology: {type: museum}
 sources:

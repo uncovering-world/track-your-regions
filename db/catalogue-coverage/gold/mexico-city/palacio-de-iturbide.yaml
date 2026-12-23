@@ -32,6 +32,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Palace_of_Iturbide"
   stood: {from: "1785", source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide"}
   picture: "Facade - Palacio de Iturbide - Mexico 2024.jpg"
+  outline: {osm: way/158032454}
 kinds:
   palaces-and-residences: {}
   famous-peoples-places: {type: residence}

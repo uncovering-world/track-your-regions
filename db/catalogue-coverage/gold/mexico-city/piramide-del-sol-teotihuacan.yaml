@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_the_Sun"
   stood: {from: "0200~", source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Sun"}
   picture: "2020-02-11 Teotihuacan la Avenida de los Muertos y la Pirámide del Sol.jpg"
+  outline: {osm: relation/3373254}
 kinds:
   archaeology: {type: site}
 sources:

@@ -18,6 +18,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/San_Juan_Market,_Mexico_City"
   stood: {from: "1955", source: "https://en.wikipedia.org/wiki/San_Juan_Market,_Mexico_City"}
   picture: "Mercado de san Juan Pugibet.jpg"
+  outline: {osm: way/1422386687}
 kinds:
   markets: {}
 sources:

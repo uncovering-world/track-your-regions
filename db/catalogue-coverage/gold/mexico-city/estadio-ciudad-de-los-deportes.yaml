@@ -21,6 +21,7 @@ statements:
   address: "Calle Indiana 255, Ciudad de los Deportes"
   wikipedia_url: "https://en.wikipedia.org/wiki/Estadio_Ciudad_de_los_Deportes"
   picture: "Vista aérea del Estadio de la Ciudad de los Deportes 02.jpg"
+  outline: {osm: way/25337335}
 kinds:
   sports-venues: {}
 sources:

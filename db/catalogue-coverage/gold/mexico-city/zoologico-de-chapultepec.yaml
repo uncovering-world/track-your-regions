@@ -20,6 +20,7 @@ statements:
   address: "Calzada Chivatito s/n, Primera Sección del Bosque de Chapultepec"
   wikipedia_url: "https://en.wikipedia.org/wiki/Chapultepec_Zoo"
   picture: "Dgzentradachapultepec.JPG"
+  outline: {osm: way/189976015}
 kinds:
   zoos-and-aquariums: {}
 sources:

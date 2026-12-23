@@ -6,7 +6,7 @@ statements:
   name: Museo Dolores Olmedo
   alias: [Museo Dolores Olmedo Patiño, Dolores Olmedo Museum]
   shape: point
-  location: {lat: 19.266, lon: -99.12602}
+  location: {value: {lat: 19.26573, lon: -99.12604}, source: "https://www.openstreetmap.org/way/318032271", note: "inside OpenStreetMap's outline of the museum; the point the pages give lies 1 m outside it"}
   placed_in: Mexico > Mexico City > Xochimilco
   founded: {from: "1994-09-17", source: "https://museodoloresolmedo.org.mx/el-museo/"}
   construction:
@@ -26,6 +26,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Dolores_Olmedo"
   stood: {from: "15XX", source: "https://es.wikipedia.org/wiki/Museo_Dolores_Olmedo"}
   picture: "Museo Dolores Olmedo, Xochimilco, Ciudad de México - Entrada.jpg"
+  outline: {osm: way/318032271}
 kinds:
   art-museums: {}
   famous-peoples-places: {type: residence}
@@ -38,6 +39,7 @@ sources:
   - "https://mexicocity.cdmx.gob.mx/venues/dolores-olmedo-museum/?lang=en"
   - "https://grupoanimal.mx/estilo-de-vida/museo-dolores-olmedo-reapertura"
   - "https://foodandpleasure.com/reapertura-museo-dolores-olmedo/"
+  - "https://www.openstreetmap.org/way/318032271"
 unmodelled:
   - fact: "Dolores Olmedo, businesswoman and collector, lived in the Museo Dolores Olmedo's estate of La Noria from 1962 until 1994"
     class: person-tie

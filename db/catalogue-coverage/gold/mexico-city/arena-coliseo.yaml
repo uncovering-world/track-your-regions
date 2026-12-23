@@ -21,6 +21,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Arena_Coliseo"
   stood: {from: "1943-04-02", source: "https://cmll.com/historia", note: "day of the opening"}
   picture: "Vista de noche de la Arena Coliseo en Ciudad de México.jpg"
+  outline: {osm: way/1422338572}
 kinds:
   sports-venues: {}
 sources:

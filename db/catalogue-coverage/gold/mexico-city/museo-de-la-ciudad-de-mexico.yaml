@@ -27,6 +27,7 @@ statements:
   wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México"
   stood: {from: "1779", source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México"}
   picture: "Museo de la Ciudad de México. Fotografía Viviana Martínez 2017.jpg"
+  outline: {osm: way/217324707}
 kinds:
   history-museums: {}
   architecture: {}

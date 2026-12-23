@@ -21,6 +21,7 @@ statements:
   website: "http://museocasadeleontrotsky.blogspot.mx/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Leon_Trotsky_House_Museum"
   picture: "MUSEO CASA DE LEON TROTSKY 1.jpg"
+  outline: {osm: way/619169949}
 kinds:
   famous-peoples-places: {type: residence}
   history-museums: {}

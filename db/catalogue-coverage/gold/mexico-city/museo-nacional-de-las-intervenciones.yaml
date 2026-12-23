@@ -6,7 +6,7 @@ statements:
   name: Museo Nacional de las Intervenciones
   alias: [National Museum of the Interventions, Churubusco Monastery, Ex Convento de Churubusco]
   shape: point
-  location: {lat: 19.35464, lon: -99.14879}
+  location: {value: {lat: 19.3552, lon: -99.14871}, source: "https://www.openstreetmap.org/relation/18823186", note: "inside OpenStreetMap's outline of the convent; the point the pages give lies 4 m outside it"}
   placed_in: Mexico > Mexico City > Coyoacán
   construction:
     - {from: "1528~", until: "1548~", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_las_Intervenciones", note: "a small church and house of the Franciscans, probably between these years"}
@@ -31,6 +31,7 @@ statements:
   website: "https://intervenciones.inah.gob.mx/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Nacional_de_las_Intervenciones"
   picture: "EntranceChurubuscoDF.JPG"
+  outline: {osm: relation/18823186}
 kinds:
   history-museums: {}
   historical-sites: {}
@@ -42,6 +43,7 @@ sources:
   - "https://intervenciones.inah.gob.mx/index.php?c=presentacion&a=el_museo"
   - "https://mexicocity.cdmx.gob.mx/venues/national-museum-interventions/?lang=en"
   - "https://mexicocity.cdmx.gob.mx/venues/monumento-churubusco/?lang=en"
+  - "https://www.openstreetmap.org/relation/18823186"
 unmodelled:
   - fact: "The first friary of Churubusco is attributed to Juan de Zumárraga by the Spanish article"
     class: attributed-maker

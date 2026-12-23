@@ -6,7 +6,7 @@ statements:
   name: Bazar Sábado
   alias: [Bazaar Sábado, Bazar del Sábado, El Bazaar Sábado]
   shape: point
-  location: {lat: 19.34508, lon: -99.19274}
+  location: {value: {lat: 19.345, lon: -99.19282}, source: "https://www.openstreetmap.org/relation/1754696", note: "inside OpenStreetMap's outline of the house; the point the pages give lies 5 m outside it"}
   placed_in: "Mexico > Mexico City > Álvaro Obregón"
   within: {value: san-angel, source: "https://foodandpleasure.com/ofrendas-dia-muertos-san-angel-2026/"}
   founded: {from: "1960", source: "https://mexicocity.cdmx.gob.mx/venues/bazar-sabado/?lang=en", note: "on Calle Doctor Gálvez"}
@@ -17,6 +17,7 @@ statements:
   visible: something
   address: "Plaza San Jacinto 11, San Ángel"
   picture: "Bazar del Sábado San Ángel Ciudad de México.jpg"
+  outline: {osm: relation/1754696}
 kinds:
   markets: {}
 sources:
@@ -26,6 +27,7 @@ sources:
   - "https://foodandpleasure.com/tiendas-artesanias-cdmx/"
   - "https://foodandpleasure.com/plaza-san-jacinto/"
   - "https://en.wikivoyage.org/wiki/Mexico_City/San_Angel"
+  - "https://www.openstreetmap.org/relation/1754696"
 unmodelled: []
 notes: |
   A market of Mexican crafts and design in a colonial house, of the 17th century by food and pleasure, with walls of

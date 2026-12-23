@@ -6,7 +6,7 @@ statements:
   name: Museo Jumex
   alias: [Museo Júmex, Jumex Museum, Colección Jumex]
   shape: point
-  location: {lat: 19.4406, lon: -99.2033}
+  location: {value: {lat: 19.44046, lon: -99.20363}, source: "https://www.openstreetmap.org/way/251841831", note: "inside OpenStreetMap's outline of the museum; the point the pages give lies 17 m outside it"}
   placed_in: Mexico > Mexico City > Miguel Hidalgo
   within: {value: plaza-carso, source: "https://en.wikipedia.org/wiki/Plaza_Carso"}
   construction: {from: "2009", until: "2013", source: "https://es.wikipedia.org/wiki/Museo_Jumex"}
@@ -20,6 +20,7 @@ statements:
   website: "https://www.fundacionjumex.org/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Colección_Jumex"
   picture: "Museo Júmex front.jpg"
+  outline: {osm: way/251841831}
 kinds:
   art-museums: {}
   architecture: {}
@@ -29,6 +30,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Plaza_Carso"
   - "https://www.fundacionjumex.org/es/fundacion/museojumex/arquitectura"
   - "https://www.fundacionjumex.org/es/visita"
+  - "https://www.openstreetmap.org/way/251841831"
 unmodelled: []
 notes: |
   Art of today in changing shows, from the collection that Eugenio López Alonso, of the Jumex juice company, began in

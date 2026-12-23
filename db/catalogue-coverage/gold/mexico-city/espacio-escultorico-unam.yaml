@@ -24,6 +24,7 @@ statements:
   visible: something
   wikipedia_url: "https://es.wikipedia.org/wiki/Espacio_Escultórico"
   picture: "Espacio escultórico de la UNAM desde un dron 03.jpg"
+  outline: {osm: relation/5480184}
 kinds:
   public-art: {type: installation}
 sources:
@@ -39,3 +40,4 @@ notes: |
   Each of the six has a sculpture of his or her own on the Paseo de las Esculturas to the south, which may be walked
   freely; Helen Escobedo's Cóatl is the one most photographed, and pictures of it are often shown for the ring. The
   stop is Espacio Escultórico on route 3 of the Pumabús; from metro Universidad it is some 25 minutes on foot.
+  The outline is the ring of blocks, and the point lies on the bare lava in its middle.

@@ -13,6 +13,7 @@ statements:
   address: "Av. Nuevo León s/n, Santa Crucita, 16070"
   stood: {from: "1957", source: "https://commons.wikimedia.org/wiki/File:Placa_inaugural_del_Mercado_de_Xochimilco.jpg"}
   picture: "Mercado de xochimilco.jpg"
+  outline: {osm: way/1152290224}
 kinds:
   markets: {}
 sources:

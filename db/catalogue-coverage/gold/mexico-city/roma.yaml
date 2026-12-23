@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Colonia_Roma"
   picture: "Edificio Balmori, Colonia Roma.jpg"
+  outline: {osm: relation/20060849}
 kinds:
   neighbourhoods: {}
 sources:

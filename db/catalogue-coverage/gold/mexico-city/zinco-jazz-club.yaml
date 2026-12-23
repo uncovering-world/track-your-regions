@@ -6,6 +6,7 @@ statements:
   name: Zinco Jazz Club
   alias: [Zinco]
   shape: point
+  location: {value: {lat: 19.43388, lon: -99.13714}, source: "https://www.openstreetmap.org/node/8236190017", note: "OpenStreetMap's node of the club; no page read gives its coordinates"}
   placed_in: Mexico > Mexico City > Cuauhtémoc
   within: {value: centro-historico, source: "https://mexicocity.cdmx.gob.mx/venues/zinco-jazz-club/"}
   founded: {from: "2005~", source: "https://zincojazz.com/", note: "an article of April 2023 on its page is headed \"18 years later\""}
@@ -25,10 +26,11 @@ sources:
   - "https://zincojazz.com/"
   - "https://www.local.mx/musica/zinco-jazz-club/"
   - "https://mexiconewsdaily.com/culture/is-jazz-music-making-a-comeback-in-mexico-city-the-4-bars-you-need-to-visit/"
+  - "https://www.openstreetmap.org/node/8236190017"
 unmodelled: []
 notes: |
   A jazz club in the vault of a former bank in the Centro. One goes down a stair and through the steel doors into a
   dark room with small round tables and red curtains. Mexican bands and guests from abroad play jazz, funk and soul,
   and there is a cover charge and a kitchen. Dress is smart casual, and people listen while the band plays.
   In the last week of 2026 it had a Latin night, a Christmas party and the big band of Joe D'Etienne.
-  No Wikidata item was found, and no page read gives the point.
+  No Wikidata item was found, and no page read gives the point: it is OpenStreetMap's.

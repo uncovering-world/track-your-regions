@@ -26,6 +26,7 @@ statements:
   wikipedia_url: "https://es.wikipedia.org/wiki/Capilla_del_Cerrito"
   stood: {from: "174X", source: "https://es.wikipedia.org/wiki/Capilla_del_Cerrito", note: "begun about 1740"}
   picture: "Capilla del Cerrito.JPG"
+  outline: {osm: way/865169806}
 kinds:
   places-of-worship: {type: chapel}
   viewpoints: {}

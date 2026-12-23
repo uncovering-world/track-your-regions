@@ -29,6 +29,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Monumento_a_la_Revolución"
   stood: {from: "1938", source: "https://www.mrm.mx/historia-del-monumento", note: "as a monument; its steel frame stood bare on the spot from 1912"}
   picture: "Monumento a la revolucion2020.jpg"
+  outline: {osm: way/158032450}
 kinds:
   monuments-and-memorials:
     type: arch

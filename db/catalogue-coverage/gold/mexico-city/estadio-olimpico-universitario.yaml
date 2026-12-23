@@ -24,6 +24,7 @@ statements:
   address: "Av. de los Insurgentes Sur s/n, Ciudad Universitaria, 04510"
   wikipedia_url: "https://en.wikipedia.org/wiki/Estadio_Olímpico_Universitario"
   picture: "Estadio Olímpico Universitario - 2026 - 04.jpg"
+  outline: {osm: relation/14549034}
 kinds:
   sports-venues: {}
   architecture: {}

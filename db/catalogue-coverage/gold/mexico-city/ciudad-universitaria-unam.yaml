@@ -24,6 +24,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Ciudad_Universitaria,_Mexico_City"
   picture: "Biblioteca and Torre des Humanidades I from Las Islas, Ciudad Universitaria, Mexico City.jpg"
+  outline: {osm: way/26531801}
 kinds:
   universities-and-libraries: {}
   architecture: {}

@@ -12,6 +12,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/San_Ángel"
   picture: "Cerrada de Amargura.jpg"
+  outline: {osm: relation/20071363}
 kinds:
   neighbourhoods: {}
 sources:

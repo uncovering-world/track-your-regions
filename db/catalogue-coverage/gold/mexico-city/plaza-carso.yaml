@@ -5,7 +5,7 @@ ids: {wikidata: Q17085667}
 statements:
   name: Plaza Carso
   shape: area
-  location: {lat: 19.4427, lon: -99.20208}
+  location: {value: {lat: 19.44127, lon: -99.20398}, source: "https://www.openstreetmap.org/way/697923500", note: "inside OpenStreetMap's outline of the quarter; the point the pages give lies 83 m outside it"}
   placed_in: Mexico > Mexico City > Miguel Hidalgo
   construction: {until: "2010~", source: "https://en.wikipedia.org/wiki/Plaza_Carso"}
   maker: {value: Fernando Romero, role: architect, source: "https://es.wikipedia.org/wiki/Plaza_Carso", note: "the plan of the whole"}
@@ -15,11 +15,13 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_Carso"
   picture: "Plaza Carso Mexico.jpg"
+  outline: {osm: way/697923500}
 kinds:
   markets: {}
 sources:
   - "https://en.wikipedia.org/wiki/Plaza_Carso"
   - "https://es.wikipedia.org/wiki/Plaza_Carso"
+  - "https://www.openstreetmap.org/way/697923500"
 unmodelled:
   - fact: "The department store Saks Fifth Avenue ran in Plaza Carso from 2010 to 2020"
     class: part-state

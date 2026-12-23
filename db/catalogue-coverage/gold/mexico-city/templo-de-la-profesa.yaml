@@ -6,7 +6,7 @@ statements:
   name: Templo de la Profesa
   alias: [La Profesa, Oratorio de San Felipe Neri, Templo de San Felipe Neri, Church of San Felipe Neri, Templo de San José el Real]
   shape: point
-  location: {lat: 19.4337, lon: -99.1366}
+  location: {value: {lat: 19.43386, lon: -99.13657}, source: "https://www.openstreetmap.org/way/158032448", note: "inside OpenStreetMap's outline of the church; the point the pages give lies 1 m outside it"}
   placed_in: Mexico > Mexico City > Cuauhtémoc
   within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/La_Profesa"}
   part_of: {value: centro-historico-walk-zocalo-calle-madero-bellas-artes-alameda, role: member, ordinal: 4, source: "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"}
@@ -35,6 +35,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_San_Felipe_Neri_%22La_Profesa%22"
   stood: {from: "1610", source: "https://en.wikipedia.org/wiki/Church_of_San_Felipe_Neri_%22La_Profesa%22", note: "the first church on this ground; the present one from 1720"}
   picture: "TemploSanFelipeNeriDF.JPG"
+  outline: {osm: way/158032448}
 kinds:
   places-of-worship: {type: church}
   historical-sites: {}
@@ -45,6 +46,7 @@ sources:
   - "https://www.cronica.com.mx/cultura/muestran-riqueza-artistica-mistica-iglesia-profesa.html"
   - "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"
   - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+  - "https://www.openstreetmap.org/way/158032448"
 unmodelled:
   - fact: "The Pinacoteca of La Profesa in Mexico City, the picture gallery beside the church, was damaged by the earthquake of September 2017 and is still closed by the city's page of March 2026"
     class: part-state

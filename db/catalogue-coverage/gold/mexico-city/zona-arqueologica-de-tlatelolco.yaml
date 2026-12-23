@@ -18,6 +18,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Tlatelolco_(archaeological_site)"
   stood: {from: "1337~", source: "https://www.inah.gob.mx/zonas/zona-arqueologica-tlatelolco"}
   picture: "Zona Arqueológica de Tlatelolco, TlatelolcoTV 6.jpg"
+  outline: {osm: way/146024228}
 kinds:
   archaeology: {type: site}
 sources:

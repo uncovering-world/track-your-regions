@@ -19,6 +19,7 @@ statements:
   address: "Avenida de los Compositores, Segunda Sección"
   wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_Historia_Natural_(México)"
   picture: "Museo de Historia Natural y Cultura Ambiental 05.jpg"
+  outline: {osm: way/153527884}
 kinds:
   science-and-nature-museums: {}
 sources:

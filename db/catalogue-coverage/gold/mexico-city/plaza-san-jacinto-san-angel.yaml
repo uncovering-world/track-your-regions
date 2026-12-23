@@ -6,13 +6,14 @@ statements:
   name: Plaza San Jacinto
   alias: [Plaza de San Jacinto]
   shape: area
-  location: {lat: 19.34492, lon: -99.19233}
+  location: {value: {lat: 19.34443, lon: -99.19224}, source: "https://www.openstreetmap.org/way/28920450", note: "inside OpenStreetMap's outline of the square; the point the pages give lies 15 m outside it"}
   placed_in: "Mexico > Mexico City > Álvaro Obregón"
   within: {value: san-angel, source: "https://en.wikipedia.org/wiki/San_Ángel"}
   stood: true
   access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/San_Angel", note: "a public square, two blocks from the Plaza del Carmen (entry edited in June 2026)"}
   visible: something
   picture: "SanAngelArtMktSnJacinto.JPG"
+  outline: {osm: way/28920450}
 kinds:
   squares-and-streets: {type: square}
 sources:
@@ -21,6 +22,7 @@ sources:
   - "https://mexicocity.cdmx.gob.mx/venues/plaza-san-jacinto/?lang=en"
   - "https://en.wikivoyage.org/wiki/Mexico_City/San_Angel"
   - "https://foodandpleasure.com/plaza-san-jacinto/"
+  - "https://www.openstreetmap.org/way/28920450"
 unmodelled: []
 notes: |
   The square of San Ángel with trees and an art market on Saturdays; the Bazar Sábado is in a house beside it. The

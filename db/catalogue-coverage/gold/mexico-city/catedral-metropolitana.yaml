@@ -57,6 +57,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral"
   stood: {from: "1532", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the first church on this ground; the present building was begun in 1573 round it"}
   picture: "Catedral Metropolitana de la Ciudad de México 1.jpg"
+  outline: {osm: way/862873648}
 kinds:
   places-of-worship: {type: cathedral}
 sources:

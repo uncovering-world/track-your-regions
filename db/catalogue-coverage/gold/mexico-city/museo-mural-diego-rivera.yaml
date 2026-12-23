@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Mural_Diego_Rivera"
   stood: {from: "1988", source: "https://en.wikipedia.org/wiki/Museo_Mural_Diego_Rivera", note: "the inauguration; the building was begun in 1986"}
   picture: "Museo Mural Diego Rivera.jpg"
+  outline: {osm: way/217480502}
 kinds:
   art-museums: {}
 sources:

@@ -23,6 +23,7 @@ statements:
   website: "https://www.sixflags.com/mexico"
   wikipedia_url: "https://en.wikipedia.org/wiki/Six_Flags_México"
   picture: "Batman The Ride and Superman el Último Escape.jpg"
+  outline: {osm: way/25103113}
 kinds:
   theme-parks: {}
 sources:

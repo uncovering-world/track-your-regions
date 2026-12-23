@@ -20,6 +20,7 @@ statements:
   commemorates: {value: Q367972, source: "https://en.wikipedia.org/wiki/Monumento_a_los_Niños_Héroes"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Monumento_a_los_Niños_Héroes"
   picture: "A tribute to the children heroes.jpg"
+  outline: {osm: way/55212777}
 kinds:
   monuments-and-memorials: {type: memorial}
   tombs-and-mausoleums: {}

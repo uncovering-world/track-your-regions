@@ -5,7 +5,7 @@ ids: {wikidata: Q1092492}
 statements:
   name: Cineteca Nacional
   alias: [Cineteca Nacional de México, Cineteca Nacional del Siglo XXI]
-  shape: point
+  shape: area
   location: {lat: 19.36113, lon: -99.1646}
   placed_in: Mexico > Mexico City > Benito Juárez
   founded: {from: "1974-01-17", source: "https://es.wikipedia.org/wiki/Cineteca_Nacional", note: "opened in its first house, on Calzada de Tlalpan and Río Churubusco"}
@@ -25,6 +25,7 @@ statements:
   website: "https://www.cinetecanacional.net/"
   wikipedia_url: "https://es.wikipedia.org/wiki/Cineteca_Nacional"
   picture: "Cineteca Nacional 01.jpg"
+  outline: {osm: way/406874351}
 kinds:
   entertainment-venues: {}
   architecture: {}

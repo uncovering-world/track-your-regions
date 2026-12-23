@@ -27,6 +27,7 @@ statements:
   website: "https://estadiobanorte.com.mx/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Estadio_Azteca"
   picture: "Vista aérea del Estadio Azteca - 2026 - 02.jpg"
+  outline: {osm: way/4758704}
 kinds:
   sports-venues: {}
 sources:

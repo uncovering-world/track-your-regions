@@ -6,7 +6,7 @@ statements:
   name: Museo del Tequila y el Mezcal
   alias: [MUTEM, Museum of Tequila and Mezcal, Tequila and Mezcal Museum]
   shape: point
-  location: {lat: 19.44057, lon: -99.13946}
+  location: {value: {lat: 19.44068, lon: -99.13955}, source: "https://www.openstreetmap.org/way/217322480", note: "inside OpenStreetMap's outline of the museum; the point the pages give lies 2 m outside it"}
   placed_in: Mexico > Mexico City > Cuauhtémoc
   within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Museo_del_Tequila_y_el_Mezcal"}
   construction: {until: "2010", source: "https://es.wikipedia.org/wiki/Museo_del_Tequila_y_el_Mezcal", note: "built when the square was made over"}
@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://es.wikipedia.org/wiki/Museo_del_Tequila_y_el_Mezcal"
   stood: {from: "2010-12-15", source: "https://es.wikipedia.org/wiki/Museo_del_Tequila_y_el_Mezcal"}
   picture: "MuseumTequilaMezcalGaribaldi crop.JPG"
+  outline: {osm: way/217322480}
 kinds:
   specialty-museums: {}
 sources:
@@ -28,6 +29,7 @@ sources:
   - "https://mexicocity.cdmx.gob.mx/venues/tequila-and-mezcal-museum/?lang=en"
   - "https://www.infobae.com/mexico/2026/11/24/diez-planes-para-disfrutar-la-ultima-noche-de-museos-de-2026-en-cdmx/"
   - "https://www.cronica.com.mx/metropoli/2026/10/27/noche-de-museos-octubre-cdmx-actividades-rumbo-al-dia-de-muertos/"
+  - "https://www.openstreetmap.org/way/217322480"
 unmodelled: []
 notes: |
   A small glass-walled museum on Plaza Garibaldi: how agave becomes tequila and mezcal, and the story of the mariachi

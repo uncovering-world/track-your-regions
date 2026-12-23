@@ -28,6 +28,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Zócalo"
   stood: {from: "1524", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)"}
   picture: "Panorámicas CDMX IMG 4013 (25660958945).jpg"
+  outline: {osm: relation/19430125}
 kinds:
   squares-and-streets: {type: square}
 sources:

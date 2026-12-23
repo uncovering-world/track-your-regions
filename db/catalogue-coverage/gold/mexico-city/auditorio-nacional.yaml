@@ -37,6 +37,7 @@ statements:
   website: "https://www.auditorio.com.mx/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Auditorio_Nacional_(Mexico)"
   picture: "Ciudad de Mexico - 1194 - Auditorio Nacional.jpg"
+  outline: {osm: way/30373468}
 kinds:
   entertainment-venues: {}
   architecture: {}

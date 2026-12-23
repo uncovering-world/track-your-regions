@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Island_of_the_Dolls"
   picture: "Xochimilco Dolls' Island.jpg"
+  outline: {osm: way/361191169}
 kinds:
   specialty-museums: {}
 sources:

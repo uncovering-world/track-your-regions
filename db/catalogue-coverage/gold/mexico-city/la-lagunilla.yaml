@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 19.44304, lon: -99.13622}
   placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: judgement, note: "it stands inside OpenStreetMap's outline of the zone, relation/16865356"}
   construction:
     - {from: "1912", until: "1913", source: "https://en.wikipedia.org/wiki/La_Lagunilla_Market", note: "the first market, wooden stalls under roofs"}
     - {from: "195X", until: "195X", source: "https://mexicocity.cdmx.gob.mx/venues/mercado-lagunilla-ropa-y-telas/?lang=en", note: "the domed halls of today, in place of the stalls"}

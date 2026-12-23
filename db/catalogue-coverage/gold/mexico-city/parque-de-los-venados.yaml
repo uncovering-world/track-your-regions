@@ -18,6 +18,7 @@ statements:
   commemorates: {value: Q192278, source: "https://es.wikipedia.org/wiki/Parque_de_los_Venados", note: "Francisco Villa, by its official name"}
   wikipedia_url: "https://es.wikipedia.org/wiki/Parque_de_los_Venados"
   picture: "Parque de los Venados 02.jpg"
+  outline: {osm: way/26967313}
 kinds:
   parks-and-gardens: {type: park}
 sources:

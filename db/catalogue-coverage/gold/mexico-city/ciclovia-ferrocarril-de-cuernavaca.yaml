@@ -17,6 +17,7 @@ statements:
   visible: something
   wikipedia_url: "https://es.wikipedia.org/wiki/Ciclovía_de_la_Ciudad_de_México"
   picture: "Ferrocaril de cuernavaca Mexico.jpg"
+  line: [{osm: relation/18703896}, {osm: way/838036813}, {osm: way/1219254335}, {osm: way/1219254337}, {osm: way/1267747330}, {osm: way/1267747331}, {osm: way/1267747332}, {osm: way/1267747333}, {osm: way/1267747334}, {osm: way/1267747335}, {osm: way/1267747336}, {osm: way/1267747337}, {osm: way/1267747338}, {osm: way/1267747339}, {osm: way/1267747340}, {osm: way/1267747341}, {osm: way/1267747342}, {osm: way/1267747344}]
 kinds:
   cycling-routes: {}
 sources:
@@ -34,3 +35,5 @@ notes: |
   market at weekends, where riders get off. In the country it is two metres wide. The villages keep service stations
   on it, seven by the Spanish article and eight by food and pleasure, with repairs, food and a watch on the way. From
   the Zapata monument at San Miguel Ajusco it is 29.5 kilometres more, some 90 minutes, to the border.
+  The line drawn is the way through the villages and the woods, from La Magdalena Contreras to the border: in the city
+  OpenStreetMap has no way of its name but the linear park.

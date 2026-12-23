@@ -17,6 +17,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Café_El_Jarocho"
   stood: {from: "1953", source: "https://en.wikipedia.org/wiki/Café_El_Jarocho"}
   picture: "Café El Jarocho (4018465974).jpg"
+  outline: {osm: way/1524228015}
 kinds:
   historic-hotels-and-restaurants: {}
   shops: {}

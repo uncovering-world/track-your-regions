@@ -20,6 +20,7 @@ statements:
   website: "https://www.casaluisbarragan.org/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Luis_Barragán_House_and_Studio"
   picture: "Luis Barragan House exterior 02.jpg"
+  outline: {osm: way/199693850}
 kinds:
   world-heritage: {type: cultural, criterion: [i, ii], area_ha: {value: 0.1161, source: "https://www.wikidata.org/wiki/Q1046414"}, listed: {from: "2004", source: "https://en.wikipedia.org/wiki/Luis_Barragán_House_and_Studio"}}
   architecture: {}

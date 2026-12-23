@@ -26,6 +26,7 @@ statements:
   website: "https://granhoteldelaciudaddemexico.com.mx/es/"
   stood: {from: "1899", source: "https://mexicocity.cdmx.gob.mx/venues/gran-hotel/?lang=en", note: "the store that is the hotel of today"}
   picture: "16 de Septiembre facade - Gran Hotel Ciudad de México - Mexico 2024 (3).jpg"
+  outline: {osm: way/1517255980}
 kinds:
   historic-hotels-and-restaurants: {}
   architecture: {}
