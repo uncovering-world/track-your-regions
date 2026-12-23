@@ -14,11 +14,14 @@ vi.mock('../../db/index.js', async (importOriginal) => ({
   pool: { connect: vi.fn(async () => client), query: vi.fn() },
 }));
 const keeper = vi.hoisted(() => ({ latest: vi.fn() }));
-vi.mock('./keepers.js', () => ({ keeperOf: () => keeper }));
+const keepers = vi.hoisted(() => ({ of: vi.fn() }));
+vi.mock('./keepers.js', () => ({ keeperOf: keepers.of }));
+const entities = vi.hoisted(() => ({ held: vi.fn() }));
+vi.mock('./wikidata/subsetTables.js', () => ({ entitiesAreHeld: entities.held }));
 const recorded = vi.hoisted(() => ({ newest: vi.fn() }));
 vi.mock('./recordedChecksums.js', () => ({ newestRecordedCopies: recorded.newest }));
 
-const { openRunLog } = await import('./runInputs.js');
+const { copiesMissing, openRunLog } = await import('./runInputs.js');
 const { HostBusy } = await import('./heavyJobs.js');
 
 /** The statements the client was sent, by their first word. */
@@ -28,6 +31,8 @@ beforeEach(() => {
   client.query.mockReset().mockResolvedValue({ rows: [] });
   client.release.mockReset();
   keeper.latest.mockReset().mockResolvedValue({ dumpDate: '2026-11-01' });
+  keepers.of.mockReset().mockReturnValue(keeper);
+  entities.held.mockReset().mockResolvedValue(true);
   recorded.newest.mockReset().mockResolvedValue({});
 });
 
@@ -94,5 +99,33 @@ describe("a run's row and the copies it reads (#2415)", () => {
     await openRunLog(async () => 859);
     expect(copiesWritten()).not.toHaveProperty('gadm');
     expect(copiesWritten()).not.toHaveProperty('unesco-whc001');
+  });
+});
+
+describe('the copies a run would miss (#3459)', () => {
+  const kept = { dumpDate: '2026-11-01' };
+  const holding = (latest: Record<string, unknown>) => keepers.of.mockImplementation((key: string) => ({
+    title: key, readByRuns: key !== 'wikivoyage-pages', latest: async () => (key in latest ? latest[key] : kept),
+  }));
+
+  it('names none where every copy stands', async () => {
+    holding({});
+    expect(await copiesMissing()).toEqual([]);
+  });
+
+  it('names a subset whose record outlived its emptied tables', async () => {
+    holding({});
+    entities.held.mockResolvedValue(false);
+    expect(await copiesMissing()).toEqual(['wikidata-entities']);
+  });
+
+  it('names a copy that is gone and a year with a month missing', async () => {
+    holding({ 'wikivoyage-usage': null, 'pageviews-user': { ...kept, readable: false } });
+    expect((await copiesMissing()).sort()).toEqual(['pageviews-user', 'wikivoyage-usage']);
+  });
+
+  it('leaves out what no run reads, and the articles whose reader refuses by itself', async () => {
+    holding({ 'wikivoyage-pages': null, 'wikipedia-articles': null });
+    expect(await copiesMissing()).toEqual([]);
   });
 });

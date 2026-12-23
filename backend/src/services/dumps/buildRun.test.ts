@@ -59,6 +59,8 @@ const host = vi.hoisted(() => {
   const hold = { letGo: vi.fn(async () => undefined), retake: vi.fn(async () => undefined), release: vi.fn(async () => undefined) };
   return { hold, start: vi.fn(async (_job: unknown, _options: { signal: AbortSignal; floor: number; onWait: (wait: unknown) => void }) => hold) };
 });
+const copies = vi.hoisted(() => ({ refuseWhileCopiesStand: vi.fn(async () => undefined) }));
+vi.mock('./databaseCopies.js', () => copies);
 vi.mock('./heavyJobs.js', async (original) => ({ ...await original<typeof import('./heavyJobs.js')>(), startWhenHostIsFree: host.start }));
 
 const { runBuild, waitForRuns } = await import('./buildRun.js');
@@ -604,6 +606,32 @@ describe('a build waits for the host (#3285)', () => {
     keepers.build.mockResolvedValueOnce({ bytes: 1, lines: 3, checksumActual: null });
     await runBuild(keep, new AbortController().signal);
     expect(host.start).toHaveBeenLastCalledWith({ kind: 'build', id: 9 }, expect.objectContaining({ floor: 12 * 1024 ** 3 }));
+  });
+
+  it('is refused while a copy of the database stands, before it waits for anything; a verify, which swaps nothing in, is not (#3459)', async () => {
+    host.start.mockClear();
+    copies.refuseWhileCopiesStand.mockRejectedValue(new Error('track_regions_base would keep the blocks'));
+    await runBuild(readership, new AbortController().signal);
+    await runBuild({ id: 9, dump: 'osm-planet', request: { kind: 'rederive' } }, new AbortController().signal);
+    expect(host.start).not.toHaveBeenCalled();
+    expect(ledger.closeBuild).toHaveBeenCalledTimes(2);
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'failed', error: expect.stringContaining('track_regions_base') }));
+
+    copies.refuseWhileCopiesStand.mockClear();
+    await runBuild(claimed, new AbortController().signal);
+    expect(copies.refuseWhileCopiesStand).not.toHaveBeenCalled();
+    copies.refuseWhileCopiesStand.mockResolvedValue(undefined);
+  });
+
+  it('stops where a copy was made while it waited for the host, before it reads anything (#3459)', async () => {
+    host.start.mockClear();
+    ledger.closeBuild.mockClear();
+    keepers.rederive.mockClear();
+    copies.refuseWhileCopiesStand.mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('track_regions_copy_3365 stands'));
+    await runBuild({ id: 9, dump: 'osm-planet', request: { kind: 'rederive' } }, new AbortController().signal);
+    expect(host.start).toHaveBeenCalledTimes(1);
+    expect(keepers.rederive).not.toHaveBeenCalled();
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'failed', error: expect.stringContaining('track_regions_copy_3365') }));
   });
 
   it("reads the layer's outlines again once the host is free, at a computation's floor, closing with what the read said (#3293)", async () => {

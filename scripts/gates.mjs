@@ -34,7 +34,7 @@ import { READ_EXTENSIONS } from './lint-line-pointers.mjs';
  * for the `runners` pattern.
  */
 const TOOL_SCRIPTS = [
-  'adr-issues.sh', 'affected-specs.mjs', 'audit-npm.mjs', 'audit-python.sh', 'board.sh', 'catalogue-coverage.sh', 'check-commit-message.mjs', 'check-screen-allowance.mjs', 'check-shrunk-files.mjs', 'ci-graph-measure.mjs', 'db-cli.sh', 'db-migrate.sh',
+  'adr-issues.sh', 'affected-specs.mjs', 'audit-npm.mjs', 'audit-python.sh', 'board.sh', 'catalogue-coverage.sh', 'rule-copy.sh', 'check-commit-message.mjs', 'check-screen-allowance.mjs', 'check-shrunk-files.mjs', 'ci-graph-measure.mjs', 'db-cli.sh', 'db-migrate.sh',
   'db-types.sh', 'deps-age.mjs', 'gate-cache.mjs', 'gates.mjs', 'gates-base.mjs', 'gates-run.mjs', 'queue-passed.mjs', 'help.txt', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs', 'lock-python.sh', 'kind-issues.mjs',
   'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'pr-description.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
   'require-python-312.sh', 'retired-model.json', 'review-surface.mjs', 'scan-image.sh', 'scan-secrets.sh', 'setup.sh',

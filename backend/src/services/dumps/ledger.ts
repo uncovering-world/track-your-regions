@@ -133,15 +133,16 @@ export interface ClaimedBuild {
   request: BuildRequestRecord;
 }
 
-/** Take the oldest queued build for `runner`, or none; two workers never take the same one. */
-export async function claimNextBuild(runner: string): Promise<ClaimedBuild | null> {
+/** Take the oldest queued build for `runner`, or none; two workers never take the same one. `leaveScheduled` leaves the ones a schedule queued where they are. */
+export async function claimNextBuild(runner: string, leaveScheduled = false): Promise<ClaimedBuild | null> {
   const result = await pool.query<ClaimedBuild>(
     `UPDATE dump_builds SET status = 'running', runner = $1, heartbeat_at = NOW(), started_at = NOW()
       WHERE id = (SELECT id FROM dump_builds
                    WHERE status = 'queued' AND (request->>'notBefore' IS NULL OR (request->>'notBefore')::timestamptz <= NOW())
+                     AND NOT ($2 AND COALESCE(request->>'scheduled', '') = 'true')
                    ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED)
       RETURNING id, dump, request`,
-    [runner],
+    [runner, leaveScheduled],
   );
   return result.rows[0] ?? null;
 }
