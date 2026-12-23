@@ -6641,6 +6641,47 @@ No run asks Commons for these photos ([ADR-0300](../decisions/0300-an-article-ab
 where it stood. A marker with no such row is unread, never "no photo": a held place stands, and a new one is left out.
 Neither is it "no" where the kept copies hold no name of the person.
 
+**The address of a marker** (`address.ts`, `addressStore.ts`, [ADR-0309](../decisions/0309-a-markers-address-is-read-by-the-layers-build-from-the-house-it-hangs-on.md)).
+Every build of the OpenStreetMap layer reads where each marker of a listed person hangs into
+`workbench.life_marker_addresses` (`docs/tech/dumps.md` § The OpenStreetMap layer). No run and no screen reads
+the table yet. A wrong number sends a visitor to another door and the street alone never does, so a number is kept
+only where the map leaves no doubt:
+
+- **The marker's own address** comes first, where its tags hold a street and a number. Henry Irving's plaque in
+  London is tagged 15a Grafton Street, and the building it hangs on 166 New Bond Street.
+- **The house** is the building the marker lies in, or else the one with the nearest wall, within 7 m. On a wall two
+  buildings share, or off the walls and less than half a metre nearer to one than to the other, the marker is at
+  both, and only a number both have is kept. Rosa Luxemburg's plaque in Berlin is mapped on the pavement between
+  58, where she lived, and 59.
+- **The number** is the one everything at the house agrees on: the building's own number, and those of the address
+  points in it, on its wall, and up to 3 m in front of it and at least half a metre nearer to it than to any other.
+  One number may hold the other: 26-29 Dean Street holds the restaurant at 26-27, and 1672/76 holds 76. Two numbers
+  at odds give none. The nearer one is no answer: Sully Prudhomme's plaque in Paris hangs 2 m from number 32, and he
+  was born at 34.
+- **A corner house** has numbers on two streets. The points of the street plainly farther from the marker are left
+  out, unless the point nearest to the marker is one of them. The building's own number is never left out, so where
+  it is on another street than the points beside the marker, there is no number: 373 Oxford Street is one building
+  with 34 South Molton Street, where Ernest Bevin lived.
+- **The street** is the one the number's object names. A street the map does not draw nearby counts as another
+  spelling, *High St* for *High Street*. In France an address point holds the number alone. Its street is then the
+  nearest named one within 45 m of the point, or of the marker where the building holds the number, and only where
+  the next street is at least a metre farther. A service road or a cycle lane counts only where no other street is
+  near.
+- **The point** a number is read from stands within 25 m of the marker.
+- **Without a number**, the address is the house's name with the street, or the street, or nothing. The street is the
+  nearest of those the house is addressed on, or else the nearest of all.
+
+`street_en` and `house_name_en` hold the map's English names where it has them, and `read_from` the object the
+address was read from, for its credit (ADR-0059). On the planet of 2026-12-22, of the 612 markers in the
+catalogue:
+
+| Address | Markers |
+|---|---:|
+| Street and house number | 428 |
+| The house's name, with its street where one is near | 50 |
+| The street alone | 125 |
+| Nothing | 9 |
+
 **One place per person within 150 m** (`choice.ts`). Of one person's markers standing together the
 run keeps the one the source already offers, so a place keeps its visits. Next comes one a curator
 refused, so a refusal is not answered with its neighbour; then one whose own words say what happened,
