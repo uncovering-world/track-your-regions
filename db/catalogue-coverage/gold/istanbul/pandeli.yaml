@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pandeli
+statements:
+  name: Pandeli
+  shape: point
+  location: {value: {lat: 41.01714, lon: 28.97118}, source: "https://www.openstreetmap.org/node/3079823142"}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: spice-bazaar, source: "https://www.hurriyetdailynews.com/amp/opinion/aylin-oney-tan/blue-tiles-and-boiled-beans-pandeli-is-back-139946", note: "on its upper floor, over the entrance"}
+  founded: {from: "1901", source: "https://www.pandeli.com.tr/", note: "by Pandeli Çobanoğlu; the place over the bazaar came later"}
+  use:
+    - {value: restaurant, from: "1955~", until: "2016-07~", source: "https://www.hurriyetdailynews.com/opinion/gila-benmayor/will-istanbuls-historic-restaurant-rise-from-its-ashes-again--105590", note: "it came here after its place was wrecked on 6-7 September 1955; no page read gives the year of the move"}
+    - {value: restaurant, from: "2018-12~", source: "https://www.hurriyetdailynews.com/amp/opinion/aylin-oney-tan/blue-tiles-and-boiled-beans-pandeli-is-back-139946", note: "back by December 2018"}
+  closure: {from: "2016-07~", until: "2018-12~", source: "https://www.hurriyetdailynews.com/opinion/gila-benmayor/will-istanbuls-historic-restaurant-rise-from-its-ashes-again--105590", note: "over the works on the bazaar and the lack of tourists; the end by https://www.hurriyetdailynews.com/amp/opinion/aylin-oney-tan/blue-tiles-and-boiled-beans-pandeli-is-back-139946"}
+  access: {value: open, source: "https://www.pandeli.com.tr/", note: "tables can be booked for 12:00-18:00; a notice says that it will be open on Sunday 27 December (page of December 2026)"}
+  visible: something
+  address: "Rüstempaşa Mah. Balık Pazarı Kapısı Sokağı, Mısır Çarşısı İçi 1, D:2, Fatih"
+  website: "https://www.pandeli.com.tr/"
+  stood: true
+  picture: {rule: "The turquoise-tiled dining room of Pandeli over the gate of the Spice Bazaar", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.pandeli.com.tr/"
+  - "https://www.hurriyetdailynews.com/opinion/gila-benmayor/will-istanbuls-historic-restaurant-rise-from-its-ashes-again--105590"
+  - "https://www.hurriyetdailynews.com/amp/opinion/aylin-oney-tan/blue-tiles-and-boiled-beans-pandeli-is-back-139946"
+  - "https://www.inyourpocket.com/turkey/istanbul/venues/pandeli"
+  - "https://istanbultourstudio.com/things-to-do/pandeli-restaurant"
+  - "https://www.openstreetmap.org/node/3079823142"
+unmodelled:
+  - fact: "Mustafa Kemal was a regular of Pandeli as a young soldier, when it was a meatball shop in Çukurhan, and came back to it as president; he held peace talks with Eleftherios Venizelos, the prime minister of Greece, at Pandeli"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Audrey Hepburn, Queen Elizabeth II, the American ambassador George McGhee, Mikhail Gorbachev, Robert De Niro, John Malkovich, Peter Ustinov, Sarah Jessica Parker and Sean Connery were guests of Pandeli"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A lunch restaurant up steep stairs over the entrance of the Spice Bazaar, in vaulted rooms lined with turquoise tiles, known for its aubergine pie with döner.
+  Pandeli Çobanoğlu came of a Greek family from Niğde and began with beans sold from a street cart. The firm and the guides give 1901 for the restaurant. It changed its
+  place more than once: Hürriyet Daily News names Çukurhan in one column and Unkapanı in another. After the riots of September 1955 Adnan Menderes offered him the
+  rooms over the bazaar, by the first.
+  A second guide has it open 11:00-18:30. The house is the bazaar's, which has a file with its building dates.
+  No Wikidata item.

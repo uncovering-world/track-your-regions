@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rams-park
+ids: {wikidata: Q81492}
+statements:
+  name: Rams Park
+  alias: [Ali Sami Yen Spor Kompleksi, Ali Sami Yen Sports Complex, Türk Telekom Arena, Türk Telekom Stadyumu, Nef Stadyumu, Aslantepe]
+  shape: area
+  location: {lat: 41.10333, lon: 28.99111}
+  outline: {osm: way/342828509}
+  placed_in: Turkey > Istanbul > Sarıyer
+  construction: {from: "2007-12-13", until: "2011", source: "https://tr.wikipedia.org/wiki/Ali_Sami_Yen_Spor_Kompleksi", note: "the works stopped in 2009 and went on with other builders that autumn"}
+  stood: {from: "2011", source: "https://tr.wikipedia.org/wiki/Ali_Sami_Yen_Spor_Kompleksi"}
+  maker:
+    - {value: Mete Arat, role: architect, source: "https://tr.wikipedia.org/wiki/Ali_Sami_Yen_Spor_Kompleksi", note: "of the office ASP in Stuttgart"}
+    - {value: Cem Arat, role: architect, source: "https://tr.wikipedia.org/wiki/Ali_Sami_Yen_Spor_Kompleksi"}
+    - {value: Varyap-Uzunlar, role: builder, source: "https://en.wikipedia.org/wiki/Rams_Park", note: "from September 2009"}
+    - {value: Eren Talu-Alke, role: builder, source: "https://en.wikipedia.org/wiki/Rams_Park", note: "until the contract was cancelled in July 2009"}
+  use:
+    - {value: stadium, from: "2011-01-15", source: "https://tr.wikipedia.org/wiki/Ali_Sami_Yen_Spor_Kompleksi", note: "the home of Galatasaray, opened with a friendly match against Ajax"}
+    - {value: museum, from: "2018-02-28", source: "https://de.wikipedia.org/wiki/Rams_Park", note: "the stadium museum"}
+  access: {value: restricted, source: "https://en.wikipedia.org/wiki/Rams_Park", note: "with a ticket for a match or a concert; no page read tells of a tour or gives the hours of its museum"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rams_Park"
+  picture: "Galatasaray Arena North-West Corner.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rams_Park"
+  - "https://tr.wikipedia.org/wiki/Ali_Sami_Yen_Spor_Kompleksi"
+  - "https://de.wikipedia.org/wiki/Rams_Park"
+unmodelled: []
+notes: |
+  The stadium of Galatasaray, with 53,387 seats by the English article and 53,978 by the Turkish one. Rams is the sponsor since the summer of 2023; before it the name was Nef Stadyumu, from
+  October 2021, and at first Türk Telekom Arena. Under all of them it is the Ali Sami Yen complex, after the club's founder.
+  It was planned with a roof that opens and shuts, which was not built; 10,404 solar panels lie on the roof there is.
+  Seyrantepe station of the metro line M2 is at its side. The final of the Supercopa de España is to be played in it on 6 February 2027, and it is one of the grounds
+  proposed for the European championship of 2032.
+  The old Ali Sami Yen Stadium stood in Mecidiyeköy, another place.

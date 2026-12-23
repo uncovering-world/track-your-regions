@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pierre-loti-hill
+ids: {wikidata: Q6581129}
+statements:
+  name: Pierre Loti Hill
+  alias: [Pierre Loti Tepesi, Piyer Loti]
+  shape: area
+  location: {lat: 41.05416, lon: 28.93378}
+  placed_in: Turkey > Istanbul > Eyüpsultan
+  within: {value: eyup, source: "https://turkeytravelplanner.com/go/Istanbul/Sights/WesternDistricts/loti_cafe.html", note: "the hilltop over it, a walk of 15 minutes up through the cemetery"}
+  use:
+    - {value: café, source: "https://turkeytravelplanner.com/go/Istanbul/Sights/WesternDistricts/loti_cafe.html", note: "a simple one with a few stools in Loti's time; no page read gives its first year"}
+    - {value: restaurant, source: "https://turkeytravelplanner.com/go/Istanbul/Sights/WesternDistricts/loti_cafe.html"}
+    - {value: hotel, source: "https://turkeytravelplanner.com/go/Istanbul/Sights/WesternDistricts/loti_cafe.html"}
+  access: {value: open, source: "https://visit.istanbul/pierre-loti-hill", note: "on foot from the foot of the hill, or by the cable car that starts beside the Eyüp Sultan Mosque (page of March 2026); no page read gives the hours of the café"}
+  visible: something
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Pierre_Loti_Tepesi"
+  picture: {value: "PIER LOTI GECE .2 - panoramio.jpg", note: "the view from the hill in the evening, taken in September 2012"}
+kinds:
+  viewpoints: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Pierre_Loti_Tepesi"
+  - "https://visit.istanbul/pierre-loti-hill"
+  - "https://turkeytravelplanner.com/go/Istanbul/Sights/WesternDistricts/loti_cafe.html"
+  - "https://istanbulclues.com/best-turkish-coffee-istanbul/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Golden_Horn"
+unmodelled:
+  - fact: "Pierre Loti, the French novelist and naval officer Julien Viaud, who came to Istanbul in 1876 and settled there, often sat in the coffee house on Pierre Loti Hill"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A hill above the Golden Horn in Eyüp, about 55 m high by the city's page, with open-air tea houses for up to 1400 people at the top, by Istanbul Clues. The Golden Horn lies
+  below, and the city's page names Topkapı Palace, the Süleymaniye and the Bosphorus Bridge in the view.
+  The name is that of Pierre Loti, the pen name of Julien Viaud. A motion to call it Eyüpsultan Tepesi was turned down by the municipal council, by the
+  Turkish article. Wikivoyage calls his visits to the café a rumour; the Turkish article and Turkey Travel Planner tell them as a fact.
+  The guides advise the cable car up and the walk down through the old cemetery, which has a file of its own. The cable car is the line TF2.
+  The point is the café's, by Wikivoyage; the survey's lies some 170 m east of it.

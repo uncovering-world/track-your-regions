@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-bursa
+statements:
+  name: Day trip to Bursa
+  alias: [Bursa day trip from Istanbul]
+  shape: line
+  placed_in: {value: Turkey > Bursa, source: "https://turkeytravelplanner.com/go/ThraceMarmara/bursa/trans/ist_iznik_bursa.html", note: "a long day, over the Sea of Marmara by ferry"}
+  access: {value: open, source: "https://turkeytravelplanner.com/trans/Ship/ist_bursa_fy.html", note: "BUDO sails at least seven times a day from Eminönü and Sirkeci to Mudanya, İDO from Yenikapı to Güzelyalı, both in about 2 hours, and a bus and the metro go on to the city (page of November 2024)"}
+  picture: "Ulucami,Bursa - panoramio.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://turkeytravelplanner.com/go/ThraceMarmara/bursa/trans/ist_iznik_bursa.html"
+  - "https://turkeytravelplanner.com/trans/Ship/ist_bursa_fy.html"
+  - "https://www.guidedistanbultours.com/en/blog/bursa-day-trip-from-istanbul-ferry-or-cable-car-today"
+  - "https://en.wikivoyage.org/wiki/Bursa"
+notes: |
+  The day out to the green city under Uludağ. By Wikivoyage it is 3 hours each way in all, and Turkey Travel Planner has a plan by the hour, from the
+  hotel at 07:00 to the ferry dock again at 21:30.
+  The usual round is the Grand Mosque of 1399, the silk market Koza Han with tea in its court, the Green Mosque and the Green Tomb of Mehmed I, İskender kebab for lunch, and
+  the cable car up Uludağ if there is time.
+  Bursa and the village of Cumalıkızık, 10 km to the east, have been on the World Heritage List since 2014. The village with its half-timbered houses asks for a car or half a day more; the plans read
+  leave it out.
+  None of the stops is in the survey of Istanbul and none has a file, so none states a membership. The line is not drawn. No Wikidata item.

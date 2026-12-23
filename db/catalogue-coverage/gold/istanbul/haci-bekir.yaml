@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haci-bekir
+ids: {wikidata: Q1567297}
+statements:
+  name: Ali Muhiddin Hacı Bekir
+  alias: [Hacı Bekir, Şekerci Hacı Bekir]
+  shape: point
+  location: {value: {lat: 41.01579, lon: 28.97352}, source: "https://www.openstreetmap.org/node/7303906185"}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: eminonu, source: "https://www.hacibekir.com/dukkanlar%C4%B1m%C4%B1z"}
+  founded: {from: "1777", source: "https://www.hacibekir.com/tarihcemiz-1", note: "a small shop in Bahçekapı, by the confectioner Bekir Efendi from Araç near Kastamonu"}
+  use: {value: confectioner's shop, from: "1777", source: "https://www.hacibekir.com/yasayan-muze", note: "one room of 33 m² with its stove behind, later joined with the shop next door to the 88 m² of today; five generations of the family"}
+  access: {value: open, source: "https://www.hacibekir.com/dukkanlar%C4%B1m%C4%B1z", note: "one of eight shops on the firm's page of 2026, which gives no hours"}
+  visible: something
+  address: "Hamidiye Cad. No:33, Eminönü"
+  website: "https://www.hacibekir.com/"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Ali_Muhiddin_Hacı_Bekir_(şirket)"
+  stood: true
+  picture: "Ali Muhiddin Hacı Bekir.jpg"
+kinds:
+  shops: {}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Hacı_Bekir"
+  - "https://www.hacibekir.com/tarihcemiz-1"
+  - "https://www.hacibekir.com/yasayan-muze"
+  - "https://www.hacibekir.com/dukkanlar%C4%B1m%C4%B1z"
+  - "https://istanbul-tourist-information.com/the-spice-bazaar/"
+  - "https://www.openstreetmap.org/node/7303906185"
+  - "https://tr.wikipedia.org/wiki/Ali_Muhiddin_Hacı_Bekir_(şirket)"
+unmodelled: []
+notes: |
+  The oldest maker of Turkish delight, behind the New Mosque, in the shop where it began. Boiled sweets, akide, and lokum are what it is known for.
+  Bekir Efendi came from Araç to Istanbul: in 1776 by the German article, which has him open the shop then, while the firm and a city guide give 1777. He made the
+  pilgrimage between 1817 and 1820 and was Hacı Bekir from then on. The German article says that he was the first to use sugar and starch in place of honey and flour,
+  and that he was made head confectioner of the court. A watercolour of the shop by Amadeo Preziosi is in the Louvre, by the firm.
+  The preservation board has the shop on its register as an old confectioner's. The house is of masonry with two floors above, and the engineer Doğan Şahin restored
+  it in 1989; no page read dates it. The making moved to Pendik in the same year.
+  Other shops stand on İstiklal Avenue and in Kadıköy.

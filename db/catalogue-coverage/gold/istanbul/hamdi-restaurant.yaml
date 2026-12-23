@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hamdi-restaurant
+statements:
+  name: Hamdi Restaurant
+  alias: [Hamdi, Hamdi Restoran]
+  shape: point
+  location: {value: {lat: 41.01716, lon: 28.9699}, source: "https://www.openstreetmap.org/node/262402714"}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: eminonu, source: "https://www.inyourpocket.com/turkey/istanbul/venues/hamdi", note: "right behind the Spice Bazaar"}
+  founded: {from: "196X", source: "https://istanbultourstudio.com/things-to-do/hamdi-kebap", note: "as Hamdi Arpacı's small counter in a corner of a parking lot by the New Mosque; at the end of the 1960s by https://istanbulclues.com/best-kebab-restaurants-in-istanbul/"}
+  use: {value: restaurant, source: "https://www.inyourpocket.com/turkey/istanbul/venues/hamdi", note: "no page read dates its coming to this building; he opened a restaurant seven years after his start as a street vendor, by https://istanbulclues.com/best-restaurants-sultanahmet-old-city/, and moved here later"}
+  access: {value: open, source: "https://istanbultourstudio.com/things-to-do/hamdi-kebap", note: "every day from noon to midnight, about 20-50 USD (page read in December 2026)"}
+  visible: something
+  address: "Rüstem Paşa, Tahmis Cd., Kalçin Sk. No:11, Eminönü"
+  website: "https://hamdi.com.tr/"
+  stood: true
+  picture: {value: "Galata Köprüsü -İstanbul (Hamdi restaurant balkonundan ) - panoramio.jpg", note: "the view from its balcony, taken in April 2010; no picture of the restaurant itself was found"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://hamdi.com.tr/"
+  - "https://www.inyourpocket.com/turkey/istanbul/venues/hamdi"
+  - "https://istanbultourstudio.com/things-to-do/hamdi-kebap"
+  - "https://istanbulclues.com/best-kebab-restaurants-in-istanbul/"
+  - "https://istanbulclues.com/best-restaurants-sultanahmet-old-city/"
+  - "https://www.openstreetmap.org/node/262402714"
+unmodelled: []
+notes: |
+  A kebab house of several floors by the Spice Bazaar, with a terrace on top that looks over the Golden Horn. Its grill is that of the south-east: Urfa and Adana kebab,
+  pistachio kebab, lahmacun and künefe.
+  Hamdi Arpacı came from Şanlıurfa in the 1960s and started with a street stall in Eminönü. One guide gives the building three floors and another page of the same guide
+  five. The firm has a second restaurant in Şişli.
+  No Wikidata item.

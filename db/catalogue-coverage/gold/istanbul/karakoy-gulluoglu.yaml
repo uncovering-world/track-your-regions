@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karakoy-gulluoglu
+ids: {wikidata: Q135428944}
+statements:
+  name: Karaköy Güllüoğlu
+  shape: point
+  location: {lat: 41.02487, lon: 28.98092}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: karakoy, source: "https://www.inyourpocket.com/turkey/istanbul/venues/karakoy-gulluoglu"}
+  founded: {from: "1949", source: "https://www.inyourpocket.com/turkey/istanbul/venues/karakoy-gulluoglu", note: "Mustafa Güllü's shop in Karaköy; his family had made baklava in Gaziantep since the 19th century"}
+  use: {value: baklava shop, from: "197X", source: "https://www.inyourpocket.com/turkey/istanbul/venues/karakoy-gulluoglu", note: "under the multi-storey car park; the first shop of 1949 was elsewhere in Karaköy"}
+  access: {value: open, source: "https://www.inyourpocket.com/turkey/istanbul/venues/karakoy-gulluoglu", note: "read in December 2026; it serves until 01:00 by https://yummyistanbul.com/borek-istanbul/ (page of June 2026). In October 2022 it was about to move to a converted han nearby, because the city means to pull the car park down, by https://www.ekonomist.com.tr/haberler/karakoy-gulluoglu-yilbasinda-yeni-yerine-tasinacak-25979, and no page read says that it moved"}
+  visible: something
+  address: "Kemankeş Karamustafa Paşa, Kemankeş Cd. No:67, Karaköy, Beyoğlu/İstanbul"
+  website: "http://karakoygulluoglu.com"
+  stood: true
+  picture: {rule: "The counter of Karaköy Güllüoğlu with its trays of baklava, or its front on Kemankeş Caddesi", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+  shops: {}
+sources:
+  - "https://www.inyourpocket.com/turkey/istanbul/venues/karakoy-gulluoglu"
+  - "https://www.ekonomist.com.tr/haberler/karakoy-gulluoglu-yilbasinda-yeni-yerine-tasinacak-25979"
+  - "https://yummyistanbul.com/borek-istanbul/"
+unmodelled: []
+notes: |
+  The baklava shop of Karaköy, busy and without frills. By In Your Pocket the founder of the family's trade learned it in Aleppo and Damascus and brought it home
+  to Gaziantep; his grandson Mustafa Güllü opened in Karaköy in 1949, the first baklava shop in Istanbul. Ekonomist calls it one of the first.
+  Nadir Güllü runs it, and other shops use the name Güllüoğlu too. It is busiest at weekends and on holidays.
+  The plan of 2022 was a restored han as its next house. The shop's own site was not read: it answers programs with a refusal.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: istanbul-jazz-festival
+ids: {wikidata: Q4810420}
+statements:
+  name: Istanbul Jazz Festival
+  alias: [İstanbul Caz Festivali]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://en.wikipedia.org/wiki/Istanbul_Jazz_Festival"}
+  held_at:
+    - {value: yogurtcu-park, from: "2026", until: "2026", source: "https://caz.iksv.org/en/venues", note: "one of eleven places on the page of the 33rd"}
+    - {value: hagia-irene, source: "https://caz.iksv.org/en/about-the-festival/history", note: "in some years"}
+    - {value: istanbul-archaeology-museums, source: "https://caz.iksv.org/en/about-the-festival/history", note: "in some years"}
+  season: {value: "held:06/07", source: "https://tr.euronews.com/2026/02/23/istanbul-caz-festivali-33-yilinda-sehrin-dogaclama-ruhunu-kutluyor", note: "every July by its own page, https://caz.iksv.org/en/about-the-festival/history; that of 2026 began on the last day of June"}
+  occurrence: {from: "2026-06-30", until: "2026-07-13", source: "https://tr.euronews.com/2026/02/23/istanbul-caz-festivali-33-yilinda-sehrin-dogaclama-ruhunu-kutluyor", note: "the 33rd; the next one had no dates in December 2026"}
+  access: {value: open, source: "https://caz.iksv.org/en", note: "with a ticket"}
+  website: "https://caz.iksv.org/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Jazz_Festival"
+  picture: "Jungle by Night at Istanbul Jazz Festival 20250712 52.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Jazz_Festival"
+  - "https://tr.euronews.com/2026/02/23/istanbul-caz-festivali-33-yilinda-sehrin-dogaclama-ruhunu-kutluyor"
+  - "https://caz.iksv.org/en"
+  - "https://caz.iksv.org/en/about-the-festival/history"
+  - "https://caz.iksv.org/en/venues"
+unmodelled:
+  - fact: "The Istanbul Jazz Festival was first held in 1994"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Istanbul Jazz Festival plays all over the city, among other places in the Harbiye Cemil Topuzlu Open-Air Theatre, the Atatürk Cultural Centre, the garden of the Italian consulate and the Esma Sultan Mansion in Ortaköy"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+notes: |
+  Two weeks of summer evenings with jazz, and with rock, pop, blues and Latin music beside it, indoors and under the open sky. The festival has played on trams and
+  ferries and at historical sites too. The 33rd had about 30 concerts with some 200 artists; Marcus Miller opened it.
+  It grew from a concert of Chick Corea and Steve Kujala within the Istanbul Festival on 8 July 1984. İKSV holds it.
+  The places change from year to year; of those on the page of 2026 only the park in Kadıköy has a file.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aviation-museum
+ids: {wikidata: Q3394116}
+statements:
+  name: Istanbul Aviation Museum
+  alias: [Turkish Air Force Museum, Hava Kuvvetleri Müzesi, İstanbul Hava Kuvvetleri Müzesi, Havacılık Müzesi]
+  shape: area
+  location: {lat: 40.96386, lon: 28.82577}
+  outline: {osm: way/1508373585}
+  placed_in: Turkey > Istanbul > Bakırköy
+  construction: {from: "1977", until: "1983", source: "https://en.wikipedia.org/wiki/Istanbul_Aviation_Museum"}
+  stood: {from: "1983", source: "https://en.wikipedia.org/wiki/Istanbul_Aviation_Museum"}
+  founded: {from: "1971-05-15", source: "https://tr.wikipedia.org/wiki/İstanbul_Hava_Kuvvetleri_Müzesi", note: "at the airfield of Cumaovası near İzmir, where it stayed until 1978"}
+  use: {value: museum, from: "1985-10-16", source: "https://en.wikipedia.org/wiki/Istanbul_Aviation_Museum"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Western_Suburbs", note: "except Monday 9:00-17:00, 200 lira, less for visitors from Turkey, in an entry of July 2023; no page read shows its state in 2026"}
+  visible: something
+  website: "https://istanbulhavamuze.hvkk.tsk.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Aviation_Museum"
+  picture: "İstanbul 5372.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Aviation_Museum"
+  - "https://tr.wikipedia.org/wiki/İstanbul_Hava_Kuvvetleri_Müzesi"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Western_Suburbs"
+unmodelled: []
+notes: |
+  The air force's museum beside the old military airfield of Yeşilköy, where the country's first air unit had its base. Warplanes and helicopters stand in the open and in a
+  hangar; engines, weapons, uniforms and airmen's keepsakes fill the halls. The grounds have 65,000 m².
+  Aircraft were first gathered for such a museum at the end of the First World War, and many of them were damaged on the way to Maltepe in the War of
+  Independence.
+  The museum's own site opens as an empty page. A visitor should ask about the days before setting out.

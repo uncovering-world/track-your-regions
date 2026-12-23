@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ciya-sofrasi
+ids: {wikidata: Q28940564}
+statements:
+  name: Çiya Sofrası
+  alias: [Çiya]
+  shape: point
+  location: {value: {lat: 40.98935, lon: 29.02443}, source: "https://www.openstreetmap.org/node/9869626517"}
+  placed_in: Turkey > Istanbul > Kadıköy
+  within: {value: kadikoy-market, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "in the Fish Bazaar"}
+  use: {value: restaurant, from: "1998", source: "https://www.inyourpocket.com/turkey/istanbul/venues/ciya-sofrasi", note: "Katie Parla wrote in 2009 that it followed a year after the kebab shop of 1987, https://katieparla.com/ciya-sofrasi/"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "daily 11:30-22:00, in an entry of March 2026"}
+  visible: something
+  address: "Caferağa, Güneşlibahçe Sk. No:43, Kadıköy"
+  website: "https://www.ciya.com.tr/"
+  stood: true
+  picture: {rule: "The trays and pots of the day on the counter of Çiya Sofrası", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.inyourpocket.com/turkey/istanbul/venues/ciya-sofrasi"
+  - "https://katieparla.com/ciya-sofrasi/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://www.openstreetmap.org/node/9869626517"
+unmodelled: []
+notes: |
+  A plain eating house in Kadıköy's market where Musa Dağdeviren, born in Nizip near Gaziantep, cooks village dishes of Anatolia that were disappearing from home
+  kitchens and menus: stews with sour plums, wild herbs, kebabs with fruit, candied olives. The menu changes almost daily, and guests point at what they want.
+  He opened his first kebab shop on the street in 1987 and this one with his wife Zeynep. Three Çiya restaurants stand on the same short street, two of them for
+  kebab and lahmacun; this is the one with the stews. Lunchtime has the widest choice.
+  No page read gives its point: Wikidata's item has none, and the restaurant's own site answered with an error.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: istanbul-music-festival
+ids: {wikidata: Q3744181}
+statements:
+  name: Istanbul Music Festival
+  alias: [İstanbul Müzik Festivali, Istanbul Festival, Istanbul International Music Festival]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://muzik.iksv.org/en/about-the-festival/history-3"}
+  held_at:
+    - {value: sureyya-opera-house, from: "2026-06", until: "2026-06", source: "https://muzik.iksv.org/en/news/the-54th-istanbul-music-festival-to-present-a-rich-programme-in-june"}
+    - {value: arter, from: "2026-06", until: "2026-06", source: "https://muzik.iksv.org/en/news/the-54th-istanbul-music-festival-to-present-a-rich-programme-in-june"}
+    - {value: grand-bazaar, from: "2026-06", until: "2026-06", source: "https://muzik.iksv.org/en/news/the-54th-istanbul-music-festival-to-present-a-rich-programme-in-june"}
+    - {value: crimean-memorial-church, from: "2026-06", until: "2026-06", source: "https://muzik.iksv.org/en/news/the-54th-istanbul-music-festival-to-present-a-rich-programme-in-june"}
+    - {value: yildiz-park, from: "2026-06", until: "2026-06", source: "https://muzik.iksv.org/en/news/the-54th-istanbul-music-festival-to-present-a-rich-programme-in-june"}
+    - {value: yogurtcu-park, from: "2026-06", until: "2026-06", source: "https://muzik.iksv.org/en/news/the-54th-istanbul-music-festival-to-present-a-rich-programme-in-june"}
+    - {value: hagia-irene, source: "https://en.wikipedia.org/wiki/Istanbul_International_Music_Festival", note: "in some years"}
+    - {value: istanbul-archaeology-museums, source: "https://en.wikipedia.org/wiki/Istanbul_International_Music_Festival", note: "in some years"}
+    - {value: galata-mevlevi-lodge, source: "https://en.wikipedia.org/wiki/Istanbul_International_Music_Festival", note: "in some years"}
+    - {value: istanbul-modern, source: "https://en.wikipedia.org/wiki/Istanbul_International_Music_Festival", note: "in some years"}
+    - {value: santralistanbul, source: "https://en.wikipedia.org/wiki/Istanbul_International_Music_Festival", note: "in some years"}
+  season: {value: "held:06/06", source: "https://muzik.iksv.org/en"}
+  occurrence: {from: "2027-06-09", until: "2027-06-26", source: "https://muzik.iksv.org/en", note: "the 55th; the 54th was held on 11-25 June 2026, by https://muzik.iksv.org/en/news/the-54th-istanbul-music-festival-to-present-a-rich-programme-in-june"}
+  access: {value: open, source: "https://muzik.iksv.org/en", note: "with a ticket; some events are free"}
+  website: "https://muzik.iksv.org/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_International_Music_Festival"
+  picture: "Istanbul music festival at a church, June 1 2017.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://muzik.iksv.org/en"
+  - "https://muzik.iksv.org/en/about-the-festival/history-3"
+  - "https://muzik.iksv.org/en/news/the-54th-istanbul-music-festival-to-present-a-rich-programme-in-june"
+  - "https://en.wikipedia.org/wiki/Istanbul_International_Music_Festival"
+unmodelled:
+  - fact: "The Istanbul Music Festival was first held from 15 June to 15 July 1973, as the Istanbul Festival"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Istanbul Music Festival of 2026 played in 14 places, among them the Atatürk Cultural Centre, the garden of the Italian consulate, İş Towers Hall and two Armenian churches beside those with files"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+notes: |
+  Classical music for two to three weeks in June, in concert halls and in places that are sights themselves: an opera house, a bazaar, churches, a park. The edition of
+  2026 had 22 concerts.
+  It is the oldest of the festivals of the Istanbul Foundation for Culture and Arts, İKSV, and those of film and jazz grew out of it. It has had its present
+  name since 1994.
+  The places change from year to year; those written here with a date are of the 54th edition. Those of 2027 were not on its page in December 2026.

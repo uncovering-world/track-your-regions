@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bosphorus-swim
+ids: {wikidata: Q24896016}
+statements:
+  name: Bosphorus Cross-Continental Swim
+  alias: [Boğaziçi Kıtalararası Yüzme Yarışı, Bosphorus Cross Continental Swimming Race]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://en.wikipedia.org/wiki/Bosphorus_Cross_Continental_Swim"}
+  held_at:
+    - {value: bosphorus, source: "https://en.wikipedia.org/wiki/Bosphorus_Cross_Continental_Swim"}
+    - {value: kanlica, source: "https://bogazici-api.olimpiyat.org.tr/adminPage/uploads/pdf/yuzucu-el-kitabi-v2.pdf", note: "the start, at the ferry pier"}
+  season: {value: "held:08/08", source: "https://bogazici-api.olimpiyat.org.tr/adminPage/uploads/pdf/yuzucu-el-kitabi-v2.pdf", note: "by the day of 2026; the first was in July"}
+  occurrence: {from: "2026-08-23", until: "2026-08-23", source: "https://bogazici-api.olimpiyat.org.tr/adminPage/uploads/pdf/yuzucu-el-kitabi-v2.pdf", note: "the 38th"}
+  length_km: {value: 6.5, source: "https://en.wikipedia.org/wiki/Bosphorus_Cross_Continental_Swim"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Bosphorus_Cross_Continental_Swim", note: "for swimmers from 14 years who win a place: by 2019 no more than 1200 from abroad and 350 from one country, and the places were gone within an hour in January"}
+  website: "https://bogazici.olimpiyat.org.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bosphorus_Cross_Continental_Swim"
+  picture: {value: "BosphorusIntercontinentalSwim.jpg", note: "a map of the course, not a picture of the race"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bosphorus_Cross_Continental_Swim"
+  - "https://bogazici-api.olimpiyat.org.tr/adminPage/uploads/pdf/yuzucu-el-kitabi-v2.pdf"
+unmodelled:
+  - fact: "The Bosphorus Cross-Continental Swim was first held on 23 July 1989, with 64 men and 4 women"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  A race from Asia to Europe with the current of the Bosphorus: from the pier of Kanlıca down to the Cemil Topuzlu Park in Kuruçeşme, where the finish can be watched. In 2026
+  the ships with the swimmers left the park at 08:40 and the race began at 10:00.
+  The Turkish Olympic Committee holds it. More than 2000 people swim it, from over 50 countries. The first race began in Çubuklu, and the start moved to Kanlıca the year after.
+  In August 2025 the Russian swimmer Nikolai Svechnikov did not reach the finish; his body was found in January 2026.

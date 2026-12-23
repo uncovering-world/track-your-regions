@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: istanbul-marathon
+ids: {wikidata: Q1674834}
+statements:
+  name: Istanbul Marathon
+  alias: [İstanbul Maratonu, Istanbul Eurasia Marathon, İstanbul Avrasya Maratonu, Türkiye İş Bankası Istanbul Marathon]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://en.wikipedia.org/wiki/Istanbul_Marathon"}
+  held_at:
+    - {value: bosphorus-bridge, source: "https://beinsports.com.tr/haber/istanbul-maratonu-48-kez-gerceklestirildi", note: "the start, on the Asian side"}
+    - {value: galata-bridge, source: "https://beinsports.com.tr/haber/istanbul-maratonu-48-kez-gerceklestirildi", note: "on the way"}
+    - {value: gulhane-park, source: "https://beinsports.com.tr/haber/istanbul-maratonu-48-kez-gerceklestirildi", note: "on the way back"}
+    - {value: hippodrome, source: "https://beinsports.com.tr/haber/istanbul-maratonu-48-kez-gerceklestirildi", note: "the finish, on Sultanahmet Square"}
+  season: {value: "held:11/11", source: "https://en.wikipedia.org/wiki/Istanbul_Marathon", note: "since 2012; in October before"}
+  occurrence: {from: "2026-11-01", until: "2026-11-01", source: "https://beinsports.com.tr/haber/istanbul-maratonu-48-kez-gerceklestirildi", note: "the 48th"}
+  length_km: {value: 42, source: "https://beinsports.com.tr/haber/istanbul-maratonu-48-kez-gerceklestirildi", note: "beside a race of 15.5 km and the public run"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Istanbul_Marathon", note: "runners of 18 years and over must register"}
+  website: "https://www.maraton.istanbul/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Marathon"
+  picture: {value: "32ndIntercontinentalIstanbulEurasiaMarathon-startingpoint.jpg", note: "the start in 2010"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Marathon"
+  - "https://tr.wikipedia.org/wiki/İstanbul_Maratonu"
+  - "https://beinsports.com.tr/haber/istanbul-maratonu-48-kez-gerceklestirildi"
+  - "https://www.sozcu.com.tr/istanbul-da-47-maraton-heyecani-p254876"
+unmodelled:
+  - fact: "The Istanbul Marathon was first run in 1979"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The one marathon that is run from one continent to another. It begins by the Bosphorus Bridge in Asia, crosses it, follows the shore through Beşiktaş, goes over the Galata Bridge and along
+  the sea to Bakırköy, and turns back to Gülhane Park and the old Hippodrome. In 2026 it began at 09:00 with 45,679 people registered for all its races.
+  For most visitors it is the public run that counts: over the bridge on foot, down to Dolmabahçe. In 1998 it had 150,000 people.
+  The newspaper Tercüman proposed such a race in 1973, and a group of German tourists brought it about; Hasan Saylan won the first. The course has changed
+  several times: the English article still ends it in the İnönü Stadium.

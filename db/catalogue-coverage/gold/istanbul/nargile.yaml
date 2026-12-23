@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nargile
+ids: {wikidata: Q105397}
+statements:
+  name: A nargile, the water pipe
+  alias: [Nargile, Hookah, Shisha, Water pipe]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Hookah", note: "part of the culture from the 17th century"}
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Hookah", note: "fashionable in the 18th century"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Hookah", note: "common at every level of society under the Safavids"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Hookah", note: "smoked in many villages by custom"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Hookah", note: "in the countryside for generations"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Hookah", note: "a traditional instrument of smoking"}
+    - {value: Nepal, source: "https://en.wikipedia.org/wiki/Hookah", note: "a mark of elite families in its history"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Hookah", note: "an important cultural feature"}
+  held_at: {value: corlulu-ali-pasa-medresesi, source: "https://tr.wikipedia.org/wiki/Çorlulu_Ali_Paşa_Medresesi"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "at Anadolu Nargile in the court of the Çorlulu Ali Paşa Medresesi daily 07:00-02:00, in an entry of February 2025"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hookah"
+  picture: {value: "Rembetiko nargile cafe - panoramio.jpg", note: "the front of a nargile café in Kadıköy"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hookah"
+  - "https://tr.wikipedia.org/wiki/Nargile"
+  - "https://tr.wikipedia.org/wiki/Çorlulu_Ali_Paşa_Medresesi"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://listelist.com/best-hookah-lounges-istanbul/"
+unmodelled:
+  - fact: "The water pipe is smoked from India to the Balkans, and a traveller in Istanbul expects to try it there"
+    class: belongs-elsewhere
+    missing: "a custom of many countries that a city's travellers expect: its countries are placed, and nothing says that Istanbul's visitor looks for it"
+  - fact: "Beside the court with a file, Istanbul's nargile cafés stand thickest in Tophane, by the water between Karaköy and Beşiktaş"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of houses, most of which have no file that held_at could name"
+notes: |
+  A pipe whose smoke is drawn through water, shared over tea or coffee for an hour or an evening. The old way was tömbeki, a plain cut tobacco; the flavoured kinds came later.
+  By the articles a Persian physician, Abu'l-Fath Gilani, invented it in Fatehpur Sikri in India, or it arose in Safavid Persia; from Persia it came to the Ottomans. Some
+  sultans forbade the tobacco.
+  It carries the risks of tobacco: water does not filter out the poisons.
+  The countries are those where the English article tells of the custom. For Greece, Bulgaria, Serbia, Bosnia and Herzegovina, North Macedonia and
+  Cyprus it gives only the word nargile. A class object: a tick on it is "I tried one".

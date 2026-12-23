@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: istanbul-film-festival
+ids: {wikidata: Q1666659}
+statements:
+  name: Istanbul Film Festival
+  alias: [İstanbul Film Festivali, International Istanbul Film Festival]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://en.wikipedia.org/wiki/International_Istanbul_Film_Festival"}
+  held_at: {value: pera-museum, source: "https://film.iksv.org/en/venues", note: "its auditorium, one of the festival's screens"}
+  season: {value: "held:04/04", source: "https://film.iksv.org/en/about-the-festival/history-2", note: "since 1984"}
+  occurrence: {from: "2027-04-08", until: "2027-04-18", source: "https://film.iksv.org/en", note: "the 46th"}
+  access: {value: open, source: "https://film.iksv.org/en/ticket-info", note: "with a ticket; most films only for those over 18 (the page of the last edition)"}
+  website: "https://film.iksv.org/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/International_Istanbul_Film_Festival"
+  picture: {rule: "The front of a cinema of the Istanbul Film Festival, such as the Atlas, on a festival evening", note: "no picture of the festival was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://film.iksv.org/en"
+  - "https://film.iksv.org/en/about-the-festival/history-2"
+  - "https://film.iksv.org/en/venues"
+  - "https://film.iksv.org/en/ticket-info"
+  - "https://en.wikipedia.org/wiki/International_Istanbul_Film_Festival"
+unmodelled:
+  - fact: "The Istanbul Film Festival began as a film week in the summer of 1982"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Istanbul Film Festival shows its films in several cinemas and halls beside the Pera Museum, among them the Atlas 1948, Beyoğlu Sineması and Kadıköy Sineması"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+notes: |
+  Eleven days in April when the cinemas on both shores show films from all over the world. The English article calls it the first and oldest international film festival in Turkey.
+  The Istanbul Foundation for Culture and Arts, İKSV, holds it, and the Golden Tulip is its prize, given since 1985.
+  It grew out of a film week within the Istanbul Festival, moved to April in 1984 and took its present name in 1989. The edition of 2021 ran from April to the end of June,
+  partly online.
+  The point that the English article gives lies in Ankara and is an error.

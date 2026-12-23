@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vialand
+ids: {wikidata: Q15078111}
+statements:
+  name: Vialand
+  alias: [İsfanbul]
+  shape: area
+  location: {lat: 41.07032, lon: 28.9221}
+  outline: {osm: way/315886959}
+  placed_in: Turkey > Istanbul > Eyüpsultan
+  construction: {from: "2010-04", until: "2013", source: "https://tr.wikipedia.org/wiki/Vialand"}
+  stood: {from: "2013", source: "https://tr.wikipedia.org/wiki/Vialand"}
+  maker:
+    - {value: Dome Partners, role: architect, source: "https://tr.wikipedia.org/wiki/Vialand"}
+    - {value: Bayraktar İnşaat, role: builder, source: "https://tr.wikipedia.org/wiki/Vialand", note: "with the owners Via and Gürsoy as main contractors"}
+  use:
+    - {value: theme park, from: "2013-05-26", source: "https://tr.wikipedia.org/wiki/Vialand", note: "the first in Turkey, by the article"}
+    - {value: shopping mall, source: "https://tr.wikipedia.org/wiki/Vialand", note: "beside the park"}
+    - {value: hotel, source: "https://www.paradergi.com.tr/sektorler/2026/04/01/vieland-tema-park-vieland-tema-park-yeni-nesil-eglence-alanlari-planliyor", note: "Vialand Palace Hotel, beside the park"}
+  access: {value: open, source: "https://www.paradergi.com.tr/sektorler/2026/04/01/vieland-tema-park-vieland-tema-park-yeni-nesil-eglence-alanlari-planliyor", note: "at the start of the season of 2026; daily 11:00-20:00, and to 21:00 in summer, for about 55 US dollars in July 2023, by https://en.wikivoyage.org/wiki/Istanbul/Golden_Horn. No page read gives the hours of the winter"}
+  visible: something
+  address: "Şehit Metin Kaya Sk, Yeşilpınar"
+  website: "https://www.vialand.com/"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Vialand"
+  picture: "Vialand Theme Park, İstanbul p3.jpg"
+kinds:
+  theme-parks: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Vialand"
+  - "https://www.paradergi.com.tr/sektorler/2026/04/01/vieland-tema-park-vieland-tema-park-yeni-nesil-eglence-alanlari-planliyor"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Golden_Horn"
+unmodelled: []
+notes: |
+  The theme park on the hills behind the Golden Horn, with a mall, a hotel and an open-air stage for concerts, on 600,000 m². It lies where the districts of Eyüpsultan
+  and Gaziosmanpaşa meet.
+  It opened as Vialand. Its owner Gürsoy, which bought out its partner in 2016, called it İsfanbul, and since April 2022 it has been Vialand again; older guides still
+  write İsfanbul. The park had 700,000 visitors in 2025, by its manager in Para.
+  Its own site bars programs and was not read.

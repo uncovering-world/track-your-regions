@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: corlulu-ali-pasa-medresesi
+ids: {wikidata: Q131741384}
+statements:
+  name: Çorlulu Ali Paşa Medresesi
+  alias: [Çorlulu Ali Paşa Madrasa]
+  shape: point
+  location: {lat: 41.00904, lon: 28.96835}
+  placed_in: Turkey > Istanbul > Fatih
+  construction: {from: "1707", until: "1709", source: "https://tr.wikipedia.org/wiki/Çorlulu_Ali_Paşa_Medresesi", note: "the whole complex; the inscription over the medrese's gate has 1120 (1708)"}
+  stood: {from: "1708~", source: "https://tr.wikipedia.org/wiki/Çorlulu_Ali_Paşa_Medresesi", note: "by the inscription over the gate"}
+  use:
+    - {value: medrese, from: "1709~", until: "", source: "https://tr.wikipedia.org/wiki/Çorlulu_Ali_Paşa_Medresesi", note: "a school of hadith; the dervish lodge beside it is thought to have been joined to it in the 19th century"}
+    - {value: cultural association, until: "", source: "https://tr.wikipedia.org/wiki/Çorlulu_Ali_Paşa_Medresesi", note: "for a while the Arapkir Kültür Derneği, after the repair of 1960-1961"}
+    - {value: coffee houses, source: "https://tr.wikipedia.org/wiki/Çorlulu_Ali_Paşa_Medresesi", note: "in the court, with water pipes and Turkish coffee"}
+    - {value: souvenir shops, source: "https://tr.wikipedia.org/wiki/Çorlulu_Ali_Paşa_Medresesi", note: "in the cells of the medrese and the lodge"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "the café Anadolu Nargile in the court, daily 07:00-02:00, in an entry of February 2025"}
+  visible: something
+  address: "Yeniçeriler Cd 32"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Çorlulu_Ali_Paşa_Medresesi"
+  picture: {value: "Çorlulu Ali Paşa Medresesi içi.jpg", note: "taken in November 2025"}
+kinds:
+  historic-hotels-and-restaurants: {}
+  historic-colleges: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Çorlulu_Ali_Paşa_Medresesi"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://istanbulclues.com/best-turkish-coffee-istanbul/"
+unmodelled: []
+notes: |
+  The court of an old Ottoman college on the tram street between Çemberlitaş and Beyazıt, where locals and tourists smoke the water pipe and drink coffee cooked over coals.
+  The grand vizier Çorlulu Ali Paşa, son-in-law of Mustafa II, founded it with a mosque, a dervish lodge and a library, where the Simkeşhane had stood.
+  Eight cells for the pupils, a domed eight-sided classroom and the library stand round the court; the poet Dürrî wrote the lines over the gate.
+  The Directorate of Foundations had the buildings repaired in 1960-1961 and the fountains in 1963. The mosque is used as a mosque, and the library is the lodging of its imam.

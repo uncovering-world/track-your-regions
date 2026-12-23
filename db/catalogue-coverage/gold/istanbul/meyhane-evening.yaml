@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: meyhane-evening
+ids: {wikidata: Q4822177}
+statements:
+  name: An evening at a meyhane
+  alias: [Meyhane]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Meyhane"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Meyhane"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Meyhane"}
+  held_at:
+    - {value: nevizade-sokak, source: "https://istanbulclues.com/best-meyhane-restaurants-in-istanbul/", note: "the guide names one house on it"}
+    - {value: kumkapi, source: "https://istanbulclues.com/best-meyhane-restaurants-in-istanbul/", note: "Kör Agop, a house that goes back to 1938"}
+    - {value: cicek-pasaji, source: "https://www.tarihicicekpasaji.com/"}
+  access: {value: open, source: "https://istanbulclues.com/best-meyhane-restaurants-in-istanbul/", note: "in a guide of April 2025"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Meyhane"
+  picture: {value: "Istanbul photos by J.Lubbock 2014 148.jpg", note: "a meyhane in Asmalımescit, taken in November 2014"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Meyhane"
+  - "https://tr.wikipedia.org/wiki/Meyhane"
+  - "https://istanbulclues.com/best-meyhane-restaurants-in-istanbul/"
+  - "https://www.tarihicicekpasaji.com/"
+unmodelled:
+  - fact: "The meyhane is known in Turkey, the Balkans, Azerbaijan and Iran, and a traveller in Istanbul expects to spend an evening in one"
+    class: belongs-elsewhere
+    missing: "a custom of many countries that a city's travellers expect: its countries are placed, and nothing says that Istanbul's visitor looks for it"
+  - fact: "Beside the lanes with files, Istanbul has meyhanes in many quarters, among them Safa in Yedikule and Barba Vasilis in Balat"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of houses, most of which have no file that held_at could name"
+notes: |
+  A long evening at a table of small dishes, cold ones first and then warm, with rakı, talk and in some houses live music. The word is Persian and means wine house.
+  Constantinople had taverns under the Byzantines, and there were meyhanes after the conquest, though the Turkish article finds no proof that the one grew out of the
+  other. They stood thickest in Galata and round Tahtakale. The sultans shut them now and then, as in 1568. About 500 were counted in Istanbul in the early 1800s.
+  The countries are those that the English article names; it says "the Balkans" without naming any. A class object: a tick on it is "I went to one".

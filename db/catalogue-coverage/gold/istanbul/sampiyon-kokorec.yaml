@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sampiyon-kokorec
+statements:
+  name: Şampiyon Kokoreç
+  shape: point
+  location: {lat: 41.03403, lon: 28.97771}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: balik-pazari-beyoglu, source: "https://istanbulclues.com/places-to-eat-kokorec-in-istanbul/"}
+  founded: {from: "1962", source: "https://www.hurriyetdailynews.com/amp/goodbye-to-zumkuful-as-it-leaves-beyoglu-157753", note: "here; as a small shop of two brothers by https://istanbulclues.com/places-to-eat-kokorec-in-istanbul/"}
+  use: {value: kokoreç shop, from: "1962", until: "2020-08~", source: "https://www.hurriyetdailynews.com/amp/goodbye-to-zumkuful-as-it-leaves-beyoglu-157753", note: "it left this corner because of the rent; the page is of 28 August 2020"}
+  access: {value: none, source: "https://yummyistanbul.com/best-mussels-in-istanbul/", note: "this corner closed in 2020; the shop has a new spot in Beyoğlu, whose address no page read gives, and branches across Istanbul (page of July 2026)"}
+  visible: something
+  address: "Hüseyinağa, Sahne Sk 21, Beyoğlu"
+  website: "https://www.sampiyonkokorec.com.tr/"
+  stood: true
+  picture: {rule: "Kokoreç being chopped on the griddle of Şampiyon Kokoreç", note: "the one picture found on Commons, of 1999, already shows the Fish Market in that place's file"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.hurriyetdailynews.com/amp/goodbye-to-zumkuful-as-it-leaves-beyoglu-157753"
+  - "https://istanbulclues.com/places-to-eat-kokorec-in-istanbul/"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://www.sampiyonkokorec.com.tr/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://yummyistanbul.com/best-mussels-in-istanbul/"
+unmodelled: []
+notes: |
+  The best known name for kokoreç, lamb's intestines grilled, chopped fine with spices and put in bread, a snack of the late evening; it has stuffed mussels too, and a hot dog called zümküfül.
+  The shop in the Fish Market of Beyoğlu was the first. The corner closed in 2020. By Yummy Istanbul
+  the shop stayed in Beyoğlu at a new spot; Hürriyet Daily News had it leave the district. A guide of February 2026 still names it at the Fish Market.
+  The brand has branches in Istanbul, Ankara and other cities.
+  The point and the address are Wikivoyage's of 2015. No Wikidata item.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tulip-festival
+ids: {wikidata: Q20473736}
+statements:
+  name: Istanbul Tulip Festival
+  alias: [İstanbul Lale Festivali]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://tr.wikipedia.org/wiki/İstanbul_Lale_Festivali"}
+  held_at:
+    - {value: emirgan-park, source: "https://www.gazetebirlik.com/yasam/istanbul-lale-festivali-2026-ne-zaman-emirgan-korusunda-laleler-acti-mi/973790", note: "the main ground"}
+    - {value: gulhane-park, source: "https://www.gazetebirlik.com/yasam/istanbul-lale-festivali-2026-ne-zaman-emirgan-korusunda-laleler-acti-mi/973790"}
+    - {value: hippodrome, source: "https://www.gazetebirlik.com/yasam/istanbul-lale-festivali-2026-ne-zaman-emirgan-korusunda-laleler-acti-mi/973790", note: "the carpet of tulips on Sultanahmet Square"}
+    - {value: khedive-palace, source: "https://en.wikipedia.org/wiki/Khedive's_Palace", note: "in its grounds"}
+  season: {value: "held:04-01/04-30", source: "https://tr.wikipedia.org/wiki/İstanbul_Lale_Festivali", note: "the tulips were expected at their best on 10-20 April in 2026, by https://www.gazetebirlik.com/yasam/istanbul-lale-festivali-2026-ne-zaman-emirgan-korusunda-laleler-acti-mi/973790"}
+  occurrence: {from: "2026-04-01", until: "2026-04-30", source: "https://www.gazetebirlik.com/yasam/istanbul-lale-festivali-2026-ne-zaman-emirgan-korusunda-laleler-acti-mi/973790"}
+  access: {value: open, source: "https://www.gazetebirlik.com/yasam/istanbul-lale-festivali-2026-ne-zaman-emirgan-korusunda-laleler-acti-mi/973790", note: "free in the parks; a car pays for parking at Emirgan"}
+  wikipedia_url: "https://tr.wikipedia.org/wiki/İstanbul_Lale_Festivali"
+  picture: "Istanbul Tulip Festival in Gülhane Park (01).jpg"
+kinds:
+  festivals-and-events: {}
+  seasonal-phenomena: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/İstanbul_Lale_Festivali"
+  - "https://www.gazetebirlik.com/yasam/istanbul-lale-festivali-2026-ne-zaman-emirgan-korusunda-laleler-acti-mi/973790"
+  - "https://lepetitjournal.com/istanbul/tulipes-istanbul-parcs-floraison"
+  - "https://en.wikipedia.org/wiki/Emirgan_Park"
+  - "https://en.wikipedia.org/wiki/Khedive's_Palace"
+unmodelled:
+  - fact: "Istanbul's tulips are planted in many more parks and groves than the four with files, among them the Göztepe 60. Yıl Parkı on the Asian side"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+  - fact: "The Istanbul Tulip Festival has been held in Emirgan Park every April since 2005"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  A month in which the city's parks and groves fill with tulips, planted by the million: some 30 million in all in 2018. Emirgan is the place to see them, with beds down the
+  slopes and along a stream; Gülhane lies under Topkapı Palace, and the park of Göztepe is quieter.
+  A carpet of tulips is laid on Sultanahmet Square; that of 2015 had 545,000 flowers. Concerts, workshops and open-air exhibitions of photographs go with the flowers.

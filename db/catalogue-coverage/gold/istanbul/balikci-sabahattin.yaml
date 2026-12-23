@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balikci-sabahattin
+statements:
+  name: Balıkçı Sabahattin
+  shape: point
+  location: {value: {lat: 41.0047, lon: 28.98057}, source: "https://www.openstreetmap.org/node/4159236194"}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://www.balikcisabahattin.com/", note: "in its back streets"}
+  construction: {until: "1927", source: "https://www.balikcisabahattin.com/", note: "a wooden mansion"}
+  stood: {from: "1927", source: "https://www.balikcisabahattin.com/"}
+  use: {value: fish restaurant, source: "https://www.balikcisabahattin.com/", note: "here by 2000, when The New York Times wrote about it; for years before it was a small place some streets away, which passed from father to son"}
+  access: {value: open, source: "https://www.balikcisabahattin.com/blank-2", note: "every day 12:00-24:00 by the data of the firm's site; a fish lunch 12:00-16:00 at 35 euros a person (page of December 2026)"}
+  visible: something
+  address: "Cankurtaran Mah. Seyit Hasan Kuyu Sk. No:1, 34122"
+  website: "https://www.balikcisabahattin.com/"
+  picture: {rule: "The wooden mansion of Balıkçı Sabahattin with its tables in the street", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.balikcisabahattin.com/"
+  - "https://www.balikcisabahattin.com/blank-2"
+  - "https://istanbulclues.com/best-fish-restaurants-in-istanbul/"
+  - "https://www.openstreetmap.org/node/4159236194"
+unmodelled: []
+notes: |
+  A family's fish restaurant five minutes' walk from the Blue Mosque, in a wooden mansion of 1927, with tables in the street in summer and a stove in winter. Its mezes and the fish of the day
+  are what people come for; a guide names the mussel pilaf.
+  Sabahattin was the son of a fisherman from Tirilye, and his sons run the house. The Armada Hotel renovated it before the restaurant moved in, by Istanbul Clues.
+  No page read gives the year of the move. No Wikidata item.

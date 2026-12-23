@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hafiz-mustafa
+ids: {wikidata: Q110128242}
+statements:
+  name: Hafız Mustafa 1864
+  alias: [Hafız Mustafa]
+  shape: point
+  location: {value: {lat: 41.01461, lon: 28.97565}, source: "https://www.openstreetmap.org/node/3104180391"}
+  placed_in: Turkey > Istanbul > Fatih
+  founded: {from: "1864", source: "https://en.wikipedia.org/wiki/Hafiz_Mustafa_1864", note: "by Hacı İsmail Hakkı Bey, at number 86 of today's Hamidiye Caddesi"}
+  use: {value: sweet shop, from: "1864", source: "https://www.inyourpocket.com/turkey/istanbul/venues/hafiz-mustafa-1864", note: "\"the original location\" at number 84, while the English article has the first shop at number 86; seats upstairs"}
+  access: {value: open, source: "https://www.inyourpocket.com/turkey/istanbul/venues/hafiz-mustafa-1864", note: "read in December 2026; no page read gives its hours"}
+  visible: something
+  address: "Hobyar, Hamidiye Cd. No:84, Sirkeci, Fatih/İstanbul"
+  website: "https://www.hafizmustafa.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hafiz_Mustafa_1864"
+  stood: true
+  picture: {value: "Hafız Mustafa 1864, Baklava (14099465040).jpg", note: "its baklava, taken in 2014; no picture of the shop on Hamidiye Caddesi was found"}
+kinds:
+  historic-hotels-and-restaurants: {}
+  shops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hafiz_Mustafa_1864"
+  - "https://www.inyourpocket.com/turkey/istanbul/venues/hafiz-mustafa-1864"
+  - "https://www.openstreetmap.org/node/3104180391"
+unmodelled: []
+notes: |
+  The sweet shop of Sirkeci, all glass cases and mirrors, with Turkish delight in dozens of flavours, baklava and milk puddings. It began with rock candy under Sultan
+  Abdülaziz, and won 12 gold medals in Europe between 1926 and 1938, by the English article.
+  The family Ongurlar has owned it since 2007. It is a chain now, with over a dozen branches in Turkey, two in Dubai and one in London. The file is of the house on
+  Hamidiye Caddesi in Sirkeci, and visitors meet the name in other streets as well.
+  Both pages take 1864 from the firm's own name, and none names an older source. No page read dates the house.
