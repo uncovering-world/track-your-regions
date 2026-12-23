@@ -41,6 +41,9 @@ pass: the Wikidata Query Service's, and the Action API's in the children review 
 A run meets such an answer as it meets an outage. The step that asked fails and names the service,
 or the value is read as *not read this time*. It is never read as "there is none": no place is
 marked missing, no stored credit is dropped, and no map file or marker is remembered as absent.
+Where the step cannot go on without the answer, the run of that one kind ends, and a pass goes on
+to the next kind (`runSyncPass`). On the local copies that is Archaeology alone: the map, and the
+articles its objects link.
 
 Three readers stay outside it. A dump is streamed to disk (`services/dumps/`), the website check
 reads no body, and the language models are asked through their own SDKs. The lint refuses a body

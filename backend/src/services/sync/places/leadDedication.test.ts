@@ -528,9 +528,10 @@ describe('reading the lead in the language of the place\'s country (#2491)', () 
     model('gpt-5-mini', { 'Monument to Peter the Great': 'Пётр I', 'Democracy Monument': THAI_REVOLUTION_TITLE }),
   ];
 
-  async function readOwn(reader: LeadDedicationReader, own: Record<string, OwnArticle>, english: Record<string, string> = {}) {
+  async function readOwn(
+    reader: LeadDedicationReader, own: Record<string, OwnArticle>, english: Record<string, string> = {}, door = wiki(OWN_LEADS),
+  ) {
     const readings = new Map<string, PlaceReading>();
-    const door = wiki(OWN_LEADS);
     const data = wikidata(own, english);
     const unread = await readLeadDedications([peter, democracy], readings, { kinds: new Map(), articles: new Map() }, door, data, reader);
     return { readings, door, data, unread };
@@ -553,6 +554,31 @@ describe('reading the lead in the language of the place\'s country (#2491)', () 
     }
     expect(reader.store.keep).toHaveBeenCalledWith('ruwiki', PETER_OWN.title, 'gpt-5-mini today', { revid: 21, link: 'Пётр I' });
     expect(reader.store.kept).toHaveBeenCalledWith('ruwiki', [PETER_OWN.title]);
+  });
+
+  it('leaves the places of one edition unread where it does not say what the agreed articles are about, and reads the next edition', async () => {
+    const door = wiki(OWN_LEADS);
+    const items = door.articleItems;
+    door.articleItems = vi.fn(async (titles: string[], host?: string) => {
+      if (host === 'ru') throw new Error('ru.wikipedia.org answered with more than 10 MB');
+      return items(titles, host);
+    });
+    const own = { [PETER_MONUMENT]: PETER_OWN, [DEMOCRACY_MONUMENT]: DEMOCRACY_OWN };
+    const { readings, unread } = await readOwn({ models: agreeing(), store: memoryStore() }, own, {}, door);
+    expect([...unread]).toEqual([PETER_MONUMENT]);
+    expect(readings.has(PETER_MONUMENT)).toBe(false);
+    expect(readings.get(DEMOCRACY_MONUMENT)?.commemorates?.subjects[0].item).toBe(SIAMESE_REVOLUTION);
+  });
+
+  it('stops where the run is cancelled while an edition is asked what the agreed articles are about', async () => {
+    const door = wiki(OWN_LEADS);
+    let cancelled = false;
+    door.articleItems = vi.fn(async () => {
+      cancelled = true;
+      throw new Error('cancelled');
+    });
+    const reader = { models: agreeing(), store: memoryStore(), isCancelled: () => cancelled };
+    await expect(readOwn(reader, { [PETER_MONUMENT]: PETER_OWN }, {}, door)).rejects.toThrow('cancelled');
   });
 
   it('reads the Thai lead where the English lead names no dedication', async () => {

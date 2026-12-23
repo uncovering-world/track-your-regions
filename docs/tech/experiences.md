@@ -8959,6 +8959,8 @@ other model names the same link (`lastAnswer`, `agreedOf`). The Soviet War Memor
 Tiergarten is the case: its lead was edited for a typo on 2026-11-18, gpt-5-mini read the new
 revision as the Battle of Berlin, and Claude, whose calls were refused with a 401, had read the
 old one the same way. Where the two differ, or a model has no answer at all, the lead is unread.
+So is a place whose lead another edition holds, where that edition does not say what the agreed
+article is about (`itemsOnEdition`): the run goes on without it.
 So is a war whose lead could not be fetched (`narrowWarReadings`), and every place no step names
 on a deployment without both keys (ADR-0201 decision 7). The pass names those places
 (`CommemorationReadings.unread`), the run sends their *Commemorates* as unread
