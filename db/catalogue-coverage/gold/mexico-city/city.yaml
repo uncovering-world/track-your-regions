@@ -56,10 +56,11 @@ notes: |
   historic centre with Xochimilco and of the university's central campus, the Camino Real de Tierra Adentro, the old
   basilica of Guadalupe, the Arena Coliseo, the convent in the Desierto de los Leones, Barragán's chapel at Tlalpan,
   and Rivera's murals at the education ministry. The Fuente de Cibeles is a copy, so its original in Madrid has a file
-  in the folder world. The outlines and lines are read from OpenStreetMap's planet data of December 2026. The Bosque
-  de Chapultepec, the Autódromo, the campus property, the UNAM's botanical garden, the Anahuacalli, La Lagunilla, the
-  volcano Teuhtli, the old towns of Coyoacán and Tlalpan, and Tepotzotlán and Mixquic have none, since the map draws
-  no ground of theirs. The outline of the Centro Histórico is the protected zone of 1980, wider than the quarter
+  in the folder world. The outlines and lines are read from OpenStreetMap's planet data of December 2026. The map draws
+  no ground of the Bosque de Chapultepec, the old towns of Coyoacán and Tlalpan, Tepotzotlán and Mixquic, so theirs are
+  of the city's and the statistics institute's own maps, looked for on 23 December 2026 and named in their files. The
+  Autódromo, the campus property, the UNAM's botanical garden, the Anahuacalli, La Lagunilla and the volcano Teuhtli
+  have none, since no open map was found that fits. The outline of the Centro Histórico is the protected zone of 1980, wider than the quarter
   guides walk. The six day trips state no line: each guide has a way of its own. Dishes, drinks, customs and festivals
   are at no point.
   What was shut late in 2026, by the pages read in December: the ways up the Ajusco since the storm of 28 November,

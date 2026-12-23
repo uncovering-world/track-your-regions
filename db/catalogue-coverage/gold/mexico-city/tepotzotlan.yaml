@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Tepotzotlán"
   picture: "Plaza de la cruz en Tepotzotlán 01.jpg"
+  outline: {value: {dataset: "https://gaia.inegi.org.mx/wscatgeo/v2/geo/localidades/pol/15/095", feature: "Tepotzotlán (150950001)", licence: "INEGI, Términos de Libre Uso"}, note: "the whole built town, wider than its old centre"}
 kinds:
   towns-and-villages: {}
 sources:

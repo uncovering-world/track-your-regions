@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/San_Andrés_Mixquic"
   picture: "Plaza Juárez calle 20 de Noviembre Mixquic, Ciudad de México (33042373035).jpg"
+  outline: {value: {dataset: "https://gaia.inegi.org.mx/wscatgeo/v2/geo/localidades/pol/09/011", feature: "San Andrés Mixquic (090110011)", licence: "INEGI, Términos de Libre Uso"}, note: "the built village, without its chinampas"}
 kinds:
   towns-and-villages: {}
 sources:

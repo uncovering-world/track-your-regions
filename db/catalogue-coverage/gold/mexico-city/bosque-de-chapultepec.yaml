@@ -22,6 +22,7 @@ statements:
   website: "https://www.chapultepec.org.mx/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Chapultepec"
   picture: "Sobrevuelos CDMX HJ2A5116 (26515134738).jpg"
+  outline: {value: {dataset: "https://idegeo.centrogeo.org.mx/datasets/geonode:bosques_urbanos_2025/metadata_detail", feature: "Bosque de Chapultepec, its four polygons (fid 22, 29, 30, 31)", licence: "Public Domain"}, note: "the four sections, as the city's environment ministry protects them; Los Pinos lies 146 m outside"}
 kinds:
   parks-and-gardens: {type: park}
   historical-sites: {}

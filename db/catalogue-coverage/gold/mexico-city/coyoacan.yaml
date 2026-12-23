@@ -12,6 +12,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Coyoacán"
   picture: "Delegación Coyoacán HJ2A9435 (34459756603).jpg"
+  outline: {value: {dataset: "https://idegeo.centrogeo.org.mx/datasets/geonode:ids_colonias_2020/metadata_detail", feature: "Villa Coyoacán (03-114)", licence: "Public Domain"}, note: "the colonia of the old village; Del Carmen and La Concepción are colonias of their own"}
 kinds:
   neighbourhoods: {}
 sources:
