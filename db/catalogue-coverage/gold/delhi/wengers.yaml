@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wengers
+statements:
+  name: Wenger's
+  alias: [Wengers]
+  shape: point
+  location: {value: {lat: 28.633462, lon: 77.21808}, source: "https://www.district.in/dining/ncr/wengers-connaught-place-new-delhi"}
+  placed_in: India > Delhi
+  within: {value: connaught-place, source: "https://thepatriot.in/culture/wengers-at-100-celebrating-a-century-of-sweetness-80359", note: "in A Block, since the early 1930s"}
+  founded: {from: "1926", source: "https://thepatriot.in/culture/wengers-at-100-celebrating-a-century-of-sweetness-80359", note: "the tea room and confectionery; the caterers of the same name began in 1924"}
+  use:
+    - {value: shop, from: "193X~", source: "https://thepatriot.in/culture/wengers-at-100-celebrating-a-century-of-sweetness-80359", note: "a bakery and confectioner's; here from the early 1930s"}
+    - {value: restaurant, from: "193X~", until: "1979", source: "https://thepatriot.in/culture/wengers-at-100-celebrating-a-century-of-sweetness-80359", note: "with a tea room and a ballroom upstairs"}
+  access: {value: open, source: "https://www.district.in/dining/ncr/wengers-connaught-place-new-delhi", note: "11:00 to 19:00 every day (page of December 2026); 11:00 to 19:30 by Patriot in August 2026"}
+  visible: something
+  address: "A-16, Connaught Place, New Delhi"
+  website: "https://wengers.in/"
+  stood: true
+  picture: {rule: "The shop front or the cake counter of Wenger's in A Block", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+  shops: {}
+sources:
+  - "https://thepatriot.in/culture/wengers-at-100-celebrating-a-century-of-sweetness-80359"
+  - "https://wengers.in/"
+  - "https://www.district.in/dining/ncr/wengers-connaught-place-new-delhi"
+  - "https://thepatriot.in/buzz/5-historic-eateries-in-delhi-that-predate-independence-88492"
+  - "https://oteats.outlooktraveller.com/whats-new/wengers-100-years-of-delhis-original-sweet-spot"
+unmodelled:
+  - fact: "Jawaharlal Nehru and M.F. Husain were customers of Wenger's"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A cake shop, for taking away: pineapple pastry, shami kebab, chicken and mutton patties, chocolates, plum cake at Christmas.
+  The Swiss couple H.C. Wenger and Jeanne Sterchi Wenger fed British troops from 1924. Their tea room opened in 1926 in the
+  Exchange Stores, in Civil Lines by Patriot and at Kashmere Gate by the firm's own site.
+  They sold the business to their manager Brij Mohan Tandon in 1945, or in 1944; his family has it still.
+  A second shop, Wenger's Deli, opened in 2011. This file is of the old one.
+  No Wikidata item.

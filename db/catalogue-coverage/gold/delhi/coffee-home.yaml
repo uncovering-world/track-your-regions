@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coffee-home
+statements:
+  name: Coffee Home
+  shape: point
+  location: {value: {lat: 28.630663, lon: 77.215098}, source: "https://www.district.in/dining/ncr/coffee-home-connaught-place-new-delhi"}
+  placed_in: India > Delhi
+  within: {value: connaught-place, source: "https://dailypioneer.com/delhi/tourism-department-to-get-rs-150-cr-new-head-office-in-cp", note: "on Baba Kharak Singh Marg, opposite the Hanuman Temple"}
+  founded: {from: "1989", source: "https://dailypioneer.com/delhi/tourism-department-to-get-rs-150-cr-new-head-office-in-cp"}
+  use:
+    - {value: cafe, from: "1989", source: "https://dailypioneer.com/delhi/tourism-department-to-get-rs-150-cr-new-head-office-in-cp"}
+  access: {value: open, source: "https://www.district.in/dining/ncr/coffee-home-connaught-place-new-delhi", note: "11:00 to 20:00 every day (page of December 2026)"}
+  visible: something
+  address: "Baba Kharak Singh Marg, Connaught Place, New Delhi"
+  website: "https://delhitourism.gov.in/dt/food_tour/coffee_home.html"
+  stood: true
+  picture: "Coffee Home - DTTDC - Baba Kharak Singh Marg - New Delhi 2014-05-14 3539.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://dailypioneer.com/delhi/tourism-department-to-get-rs-150-cr-new-head-office-in-cp"
+  - "https://www.district.in/dining/ncr/coffee-home-connaught-place-new-delhi"
+  - "https://delhitourism.gov.in/dt/food_tour/coffee_home.html"
+  - "https://delhitourism.gov.in/eating_out/coffee_home_DTTDC.html"
+  - "https://thepatriot.in/culture/history/the-coffee-house-delhi-refuses-to-forget-80882"
+unmodelled: []
+notes: |
+  A self-service cafe with a hall and shaded tables outside, run by Delhi Tourism (DTTDC): filter coffee, masala dosa, sambhar
+  vada. Patriot tells that the government set it up after the Tent Coffee House of Connaught Place was pulled down in 1976.
+  A new head office of Delhi Tourism is to be built on the open ground beside it; an official said in November 2026 that
+  Coffee Home will go on where it is.
+  It is another house than the Indian Coffee House on Mohan Singh Place, on the same street.
+  No Wikidata item.

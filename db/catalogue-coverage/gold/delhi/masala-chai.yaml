@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: masala-chai
+ids: {wikidata: Q877661}
+statements:
+  name: Masala chai
+  alias: [Chai, Spiced tea, मसाला चाय]
+  shape: none
+  placed_in:
+    - {value: India, source: "https://en.wikipedia.org/wiki/Masala_chai", note: "from which it comes"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Masala_chai", note: "with cardamom, cinnamon or cloves"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Masala_chai", note: "by the infobox alone"}
+  held_at:
+    - {value: old-delhi, source: "https://www.outlookindia.com/national/uncovering-old-delhis-history-through-its-food", note: "tea brewed by itself, with milk and sugar added after (page of December 2024)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Masala_chai"
+  picture: "A Fresh N Hot Road Side Tea Chai (243710783).jpeg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Masala_chai"
+  - "https://www.outlookindia.com/national/uncovering-old-delhis-history-through-its-food"
+  - "https://blog.delhifoodwalks.com/tag/delhi-6/"
+unmodelled:
+  - fact: "Masala chai is drunk all over India, and a traveller in Delhi expects it at every corner"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: no page gives Delhi a chai of its own, so it is not placed there and only held_at ties it to the city"
+  - fact: "Tea is sold by small stalls on the roads and lanes of all Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Black tea with milk and sugar became common in India with the campaign of the Indian Tea Association in the early 20th century"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Black tea boiled with milk, sugar and spices, most often cardamom, ginger and cinnamon, at times served in a clay cup.
+  Tea sellers stand on every road and alley of the Indian subcontinent and are often the only ones open through the night.
+  In Old Delhi, a chef told Outlook, tea is not asked for but given.
+  A stall that writers name is Yahya's in Ballimaran, begun in 1969; the page on it is of 2014.
+  East Africa, the Caribbean and the Gulf drink it too, by the article, which names no country there.

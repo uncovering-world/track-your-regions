@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: golden-triangle
+ids: {wikidata: Q5579907}
+statements:
+  name: Golden Triangle
+  alias: [Delhi–Agra–Jaipur circuit]
+  shape: line
+  placed_in:
+    - {value: India > Delhi, source: "https://en.wikipedia.org/wiki/Golden_Triangle_(India)"}
+    - {value: India > Uttar Pradesh > Agra, source: "https://en.wikipedia.org/wiki/Golden_Triangle_(India)"}
+    - {value: India > Haryana, source: "https://en.wikivoyage.org/wiki/Golden_Triangle_(India)", note: "crossed by the road"}
+    - {value: India > Rajasthan > Jaipur, source: "https://en.wikipedia.org/wiki/Golden_Triangle_(India)"}
+  length_km: {value: 720, source: "https://en.wikipedia.org/wiki/Golden_Triangle_(India)", note: "by road, each leg 4 to 6 hours"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Golden_Triangle_(India)", note: "most hire a car with a driver in Delhi; trains join the three cities too"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Golden_Triangle_(India)"
+  picture: "East facade of the Hawa Mahal, Jaipur.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Golden_Triangle_(India)"
+  - "https://en.wikivoyage.org/wiki/Golden_Triangle_(India)"
+  - "https://www.roughguides.com/article/guide-to-the-golden-triangle-india/"
+  - "https://www.roughguides.com/india/itineraries/"
+  - "https://delhiagratourpackages.com/blog/taj-mahal-timings-ticket-prices"
+unmodelled: []
+notes: |
+  The best-trodden round of India, named for the almost equal-sided triangle of its three cities: Delhi, Agra in Uttar Pradesh
+  and Jaipur in Rajasthan. Not a day trip: Wikivoyage gives it a week, Rough Guides has a plan of seven days, and many group
+  tours do it in less. Delhi has the Red Fort, the Jama Masjid and the Qutb Minar; Agra the Taj Mahal, shut on Fridays, and
+  the Agra Fort; Jaipur the Hawa Mahal, the City Palace and the fort of Amber. Between Agra and Jaipur one stops at Fatehpur
+  Sikri.
+  Delhi to Agra takes about 4 hours by road and about 2 by the Gatimaan Express; Agra to Jaipur 5 to 6 hours by road; Jaipur
+  to Delhi 5 to 6 hours by road or 4.5 by train (Rough Guides, September 2025).
+  The road also crosses the state of Haryana, by Wikivoyage.
+  The stops outside Delhi have no file, and those in Delhi are named by the city and not by a sight, so none states a
+  membership. The line is not drawn.

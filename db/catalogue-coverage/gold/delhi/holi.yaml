@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: holi
+ids: {wikidata: Q10259}
+statements:
+  name: Holi in Delhi
+  alias: [Holi, Rangwali Holi, होली]
+  shape: none
+  placed_in: India > Delhi
+  season: {value: "held:03/03~", source: "https://delhitourism.gov.in/dt/festivals/holi.html"}
+  season_rule: {value: "The bonfire on the evening of the full moon of the month of Phalguna in the Hindu calendar, and the play with colours on the day after; in March", source: "https://delhitourism.gov.in/dt/festivals/holi.html"}
+  occurrence: {from: "2026-03-04", until: "2026-03-04", source: "https://www.tribuneindia.com/news/india/india-celebrates-holi-with-splash-sweets-and-smile/", note: "the day of colours, a Wednesday"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/festivals/holi.html", note: "played in the streets of every quarter, and at paid parties with music; the metro does not run on the morning of the day"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Holi"
+  picture: "Shop selling colours for Holi, Old Delhi.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://delhitourism.gov.in/dt/festivals/holi.html"
+  - "https://en.wikipedia.org/wiki/Holi"
+  - "https://www.tribuneindia.com/news/india/india-celebrates-holi-with-splash-sweets-and-smile/"
+  - "https://www.indiatvnews.com/delhi/delhi-metro-services-to-begin-in-afternoon-on-holi-check-revised-timings-announced-by-dmrc-2026-03-03-1032445"
+  - "https://dailypioneer.com/news/delhi-police-chief-reviews-security-meets-staff-on-holi"
+  - "https://www.gconnect.in/top-stories/central-government-holiday-list-2027.html"
+unmodelled:
+  - fact: "Holi is played in the neighbourhoods all over Delhi, and no page read sends a visitor to one place for it"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file that a visitor is sent to"
+notes: |
+  On the first evening bonfires, Holika Dahan, burn in the quarters. On the next day people throw coloured powder and water at
+  each other, strangers included, then wash and eat gujiya, a sweet pastry, and dahi bhalla.
+  In 2026 the metro started at 14:30 on the day. The police set up pickets against drunken driving and nuisance, and posted
+  women officers for the safety of women in the crowds.
+  The Mughal court played Holi at the Red Fort, by the article.
+  Next edition: Holika Dahan on 22 March 2027 and Holi on Tuesday 23 March, by the government's holiday list.
+  The item and the article are of the feast everywhere, not of Delhi's. The picture is of 2010.

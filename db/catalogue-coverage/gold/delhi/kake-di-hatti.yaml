@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kake-di-hatti
+statements:
+  name: Kake di Hatti
+  shape: point
+  location: {value: {lat: 28.658046, lon: 77.223152}, source: "https://www.district.in/dining/ncr/kake-di-hatti-chandni-chowk-new-delhi"}
+  placed_in: India > Delhi
+  within: {value: old-delhi, source: "https://blog.delhifoodwalks.com/kake-di-hatti/", note: "beside the Fatehpuri Masjid"}
+  founded: {from: "1942", source: "https://blog.delhifoodwalks.com/kake-di-hatti/"}
+  use:
+    - {value: restaurant, from: "1942", source: "https://blog.delhifoodwalks.com/kake-di-hatti/"}
+  access: {value: open, source: "https://www.district.in/dining/ncr/kake-di-hatti-chandni-chowk-new-delhi", note: "12:00 to 1:00 at night (page of December 2026); Delhi Tourism has it from 8:00"}
+  visible: something
+  address: "654-666, Church Mission Road, Fatehpuri, Delhi"
+  stood: true
+  picture: {rule: "The front counter of Kake di Hatti in Fatehpuri with its large naans", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://blog.delhifoodwalks.com/kake-di-hatti/"
+  - "https://www.district.in/dining/ncr/kake-di-hatti-chandni-chowk-new-delhi"
+  - "https://delhitourism.gov.in/dt/food_tour/kake_di_hatti.html"
+unmodelled: []
+notes: |
+  A vegetarian eating house known for its naan, a leavened bread from the tandoor stuffed with potato, onion or paneer and
+  large enough for two, with dal makhani and paneer curries.
+  This file is of the first house. It had three more branches in the city in 2016, and Delhi Tourism tells of outlets abroad.
+  Its own site was not to be reached in December 2026.
+  It is another house than Kake da Hotel in Connaught Place, which serves meat.
+  No Wikidata item.

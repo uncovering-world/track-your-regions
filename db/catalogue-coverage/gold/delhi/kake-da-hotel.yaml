@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kake-da-hotel
+statements:
+  name: Kake da Hotel
+  shape: point
+  location: {value: {lat: 28.634903, lon: 77.222043}, source: "https://www.district.in/dining/ncr/kake-da-hotel-connaught-place-new-delhi"}
+  placed_in: India > Delhi
+  within: {value: connaught-place, source: "https://delhitourism.gov.in/dt/food_tour/kake-da-hotel.html", note: "in the Municipal Market on Connaught Circus"}
+  founded: {from: "1931", source: "https://curlytales.com/kake-da-hotel-in-delhi-serves-the-best-rogan-josh-chicken-seekh-kebabs", note: "in Lahore; in Delhi from 1948"}
+  use:
+    - {value: restaurant, from: "1954", source: "https://curlytales.com/kake-da-hotel-in-delhi-serves-the-best-rogan-josh-chicken-seekh-kebabs", note: "the year it moved to Connaught Place"}
+  access: {value: open, source: "https://www.district.in/dining/ncr/kake-da-hotel-connaught-place-new-delhi", note: "12:00 to 23:59 (page of December 2026)"}
+  visible: something
+  address: "67, Municipal Market, Connaught Circus, New Delhi"
+  stood: true
+  picture: {rule: "The front of Kake da Hotel in the Municipal Market, with its name board", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://curlytales.com/kake-da-hotel-in-delhi-serves-the-best-rogan-josh-chicken-seekh-kebabs"
+  - "https://www.district.in/dining/ncr/kake-da-hotel-connaught-place-new-delhi"
+  - "https://delhitourism.gov.in/dt/food_tour/kake-da-hotel.html"
+  - "https://thedelhiwalla.blog/2010/07/15/city-landmark-kaka-da-hotel-is-history/"
+  - "https://so.city/delhi/article/10-seriously-iconic-delhi-restaurants-over-50-years-old-and-still-standing-strong"
+unmodelled: []
+notes: |
+  A plain Punjabi eating house, no hotel in spite of the name: chicken curry, seekh kebab, butter chicken, rogan josh and dal,
+  with a queue at the door. A meal for two is about 400 rupees by District in December 2026.
+  It shut on 12 July 2010; The Delhi Walla wrote its obituary and quoted a neighbour on a family dispute. The pages of 2020,
+  2022 and 2026 have it open at the same address; no page read gives the day it opened again.
+  It is another house than Kake di Hatti in Old Delhi, which is vegetarian.
+  No Wikidata item.

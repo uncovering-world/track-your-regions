@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lotan-chole-wala
+statements:
+  name: Lotan Chole Kulche Wala
+  alias: [Lotan ke Chole Kulche, Lotan Chole Wala]
+  shape: point
+  location: {value: {lat: 28.65154, lon: 77.232227}, source: "https://www.district.in/dining/ncr/lotan-ke-chole-kulche-chawri-bazar-new-delhi"}
+  placed_in: India > Delhi
+  within: {value: old-delhi, source: "https://curlytales.com/lotan-chole-kulche-old-delhi", note: "in a lane off Chawri Bazar"}
+  founded: {from: "1920", source: "https://curlytales.com/lotan-chole-kulche-old-delhi", note: "1918 by the claim Outlook quotes; the historian Sohail Hashmi says that the dish came to Delhi only in 1947"}
+  use:
+    - {value: restaurant, from: "1920", source: "https://curlytales.com/lotan-chole-kulche-old-delhi", note: "a street stall"}
+  access: {value: open, source: "https://www.district.in/dining/ncr/lotan-ke-chole-kulche-chawri-bazar-new-delhi", note: "7:30 to 10:30 every day (page of December 2026); Delhi Tourism gives 7:30 to 10:00"}
+  visible: something
+  address: "2363, Chatta Shahji, Chawri Bazar, Delhi"
+  stood: true
+  picture: {rule: "Lotan's stall in Chatta Shahji with its pot of chickpeas", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://curlytales.com/lotan-chole-kulche-old-delhi"
+  - "https://www.district.in/dining/ncr/lotan-ke-chole-kulche-chawri-bazar-new-delhi"
+  - "https://delhitourism.gov.in/dt/food_tour/lotan_chole_wala.html"
+  - "https://www.outlookindia.com/national/uncovering-old-delhis-history-through-its-food"
+unmodelled: []
+notes: |
+  A morning stall that sells one dish: chickpeas with chilli, potato, butter and a dried mango chutney, with soft kulcha and a
+  cup of the buttery broth. The hot one is very hot.
+  In 2019 Lotan's grandson Mahaveer ran it; Delhi Tourism speaks of the fifth generation.
+  One goes from gate 3 of Chawri Bazar metro station and asks in the lane opposite Shyam Sweets.
+  No Wikidata item.

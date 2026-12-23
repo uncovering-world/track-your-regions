@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tandoori-chicken
+ids: {wikidata: Q1057649}
+statements:
+  name: Tandoori chicken
+  alias: [Tandoori murgh, Chicken tandoori, तंदूरी चिकन]
+  shape: none
+  placed_in:
+    - {value: India > Delhi, source: "https://en.wikipedia.org/wiki/Tandoori_chicken", note: "popularised in the late 1940s at Moti Mahal in Daryaganj"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Tandoori_chicken", note: "of the cooking of Punjab"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Tandoori_chicken", note: "in the infobox; the founders of Moti Mahal came from Peshawar"}
+  held_at:
+    - {value: moti-mahal, source: "https://en.wikipedia.org/wiki/Tandoori_chicken", note: "served there to Jawaharlal Nehru"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tandoori_chicken"
+  picture: "Chickentandoori.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tandoori_chicken"
+  - "https://motimahal.in/our-story/"
+  - "https://homegrown.co.in/amp/story/homegrown-explore/binge-on-the-best-butter-chicken-at-these-12-delhi-restaurants"
+unmodelled:
+  - fact: "Moti Mahal's own site credits Kundan Lal Gujral with creating tandoori chicken, while the encyclopedia's article has it from the Punjab before 1947 and made popular in Delhi by him and his two partners"
+    class: attributed-maker
+    missing: "a maker by the claim of his own house; a dish has no maker field"
+  - fact: "Tandoori chicken reached Delhi in the late 1940s, and chicken roasted in ovens like the tandoor is known from the Harappan civilisation, about 3000 BC"
+    class: first-date
+    missing: "when a dish was first made and when it came to a city"
+  - fact: "Tandoori chicken is served in restaurants all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Chicken kept in curd and spices, coloured red by chilli or turmeric and food colour, and roasted on skewers in a clay oven.
+  It is eaten as a starter or as a main dish, often with naan, and what is left goes into butter chicken.
+  Moti Mahal's partners Kundan Lal Jaggi, Kundan Lal Gujral and Thakur Das Magu came from Peshawar, where they had worked in
+  an eating house of the same name. After Nehru ate it at Moti Mahal, by the article, it became a standard dish of official
+  banquets. The picture was taken in New Delhi, by the article's caption.

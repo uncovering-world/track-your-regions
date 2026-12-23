@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: state-bhavan-canteens
+statements:
+  name: Eating at the state bhavan canteens
+  alias: [State canteens of Delhi, Andhra Bhavan canteen]
+  shape: none
+  placed_in: India > Delhi
+  access: {value: open, source: "https://www.outlooktraveller.com/experiences/food-and-drink/budget-eats-best-state-canteens-in-delhi-and-what-you-must-order", note: "canteens for the public, by that page of March 2025, each with its own hours; no page read says at which of them a guard asks for a pass in 2026"}
+  picture: {rule: "A thali on its steel plate in the canteen of Andhra Bhavan or of another state's house", note: "no picture of any of them was found on Commons in December 2026"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://www.outlooktraveller.com/experiences/food-and-drink/budget-eats-best-state-canteens-in-delhi-and-what-you-must-order"
+  - "https://oteats.outlooktraveller.com/features/these-state-canteens-in-delhi-are-serving-up-serious-flavour-on-a-budget"
+  - "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die"
+  - "https://delhitourism.gov.in/eating_out/food_indian_states.html"
+unmodelled:
+  - fact: "The state canteens are in the houses of the single states, among them Andhra Bhavan at 1 Ashoka Road, Banga Bhavan at 3 Hailey Road, Gujarat Bhawan at 11 Kautilya Marg, Maharashtra Sadan off Kasturba Gandhi Marg and Tamil Nadu House in Chanakyapuri"
+    class: one-of-many-places
+    missing: "an activity done in an open set of places, of which held_at names only those with a file, and none of these has one"
+notes: |
+  Each state of India keeps a house in Delhi for its officials and guests, and many of them have a canteen that cooks the food
+  of the state for a small price. One eats a thali of Andhra on a steel plate, fish and mutton of Bengal, or snacks of
+  Gujarat. Hours by Outlook Traveller in March and May 2025: Andhra Bhavan 8:00-10:30, 12:00-16:00 and 19:00-21:00; the Bijoli
+  Grill at Banga Bhavan 13:00-16:00 and 18:00-22:00; Gujarat Bhawan 8:00-10:00, 12:30-14:30 and 19:30-22:00; Maharashtra Sadan
+  7:00-15:00 and 19:00-22:00; Tamil Nadu House 7:00-11:00, 12:30-15:30 and 19:00-22:00.
+  Prices for two then: 450 rupees at Andhra Bhavan, 1200 at the Bijoli Grill. On Sundays Andhra Bhavan serves biryani, with a
+  queue. No page of 2026 on the canteens was found, so whether a visitor needs a pass is not known. No Wikidata item.

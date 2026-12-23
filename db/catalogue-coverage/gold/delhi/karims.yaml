@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karims
+ids: {wikidata: Q17064086}
+statements:
+  name: Karim's
+  alias: [Karim Hotel, Kareem's, करीम होटल]
+  shape: point
+  location: {value: {lat: 28.649496, lon: 77.233802}, source: "https://www.district.in/dining/ncr/karims-jama-masjid-new-delhi"}
+  placed_in: India > Delhi
+  within: {value: old-delhi, source: "https://en.wikipedia.org/wiki/Karim's", note: "in Gali Kababian, a lane by the Jama Masjid"}
+  founded: {from: "1913", source: "https://en.wikipedia.org/wiki/Karim's", note: "by Haji Karimuddin; Open magazine gives a couple of years after the Durbar of 1911, and not yet on this spot"}
+  use:
+    - {value: restaurant, from: "191X~", source: "https://openthemagazine.com/art-culture/100-years-of-karims", note: "in this lane; the first eating house of 1913 was close by"}
+  access: {value: open, source: "https://www.district.in/dining/ncr/karims-jama-masjid-new-delhi", note: "9:00 to 1:00 at night (page of December 2026)"}
+  visible: something
+  address: "16, Gali Kababian, Jama Masjid, Delhi 110006"
+  website: "https://karimhotels.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Karim's"
+  stood: true
+  picture: "Karim's Hotel, Delhi(4).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Karim's"
+  - "https://karimhotels.com/"
+  - "https://openthemagazine.com/art-culture/100-years-of-karims"
+  - "https://www.district.in/dining/ncr/karims-jama-masjid-new-delhi"
+  - "https://thepatriot.in/buzz/5-historic-eateries-in-delhi-that-predate-independence-88492"
+  - "https://oteats.outlooktraveller.com/features/guides/best-places-to-visit-in-delhi-for-authentic-nihari"
+unmodelled: []
+notes: |
+  A house of Mughlai cooking in a lane by the Jama Masjid: seekh and burra kebab, korma, and nihari, a stew eaten in
+  the morning. The founder's father cooked at the court of Bahadur Shah Zafar, the last Mughal emperor, and left Delhi after
+  his exile. Karimuddin came back for the Durbar of 1911 and sold mutton with potatoes and lentils from a stall near Gate 1 of
+  the mosque. By the magazine his first eating house stood elsewhere, and the family came to the lane within a few years.
+  The fourth generation runs it in 2026. The item and the article are of the chain, which has more than 50 outlets by the
+  article; this file is of the first house. The branches, among them one in Nizamuddin, have no file.

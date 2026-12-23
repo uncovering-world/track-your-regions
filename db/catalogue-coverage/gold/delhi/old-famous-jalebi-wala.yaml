@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-famous-jalebi-wala
+statements:
+  name: Old Famous Jalebi Wala
+  alias: [Old and Famous Jalebi Wala, Jalebiwala]
+  shape: point
+  location: {value: {lat: 28.65601, lon: 77.23349}, source: "https://www.openstreetmap.org/node/4455506391", note: "OpenStreetMap's node Jalebi Wala at the corner of Dariba Kalan; no page read gives its coordinates"}
+  placed_in: India > Delhi
+  within: {value: old-delhi, source: "https://www.outlookindia.com/national/uncovering-old-delhis-history-through-its-food", note: "on Chandni Chowk at the corner of Dariba Kalan"}
+  founded: {from: "1884", source: "https://thedelhiwalla.blog/2015/07/08/city-food-jalebi-porn-old-and-famous-jalebi-walan-chandni-chowk/", note: "by Nemchand Jain, by the house's own account, which the historian Sohail Hashmi doubts"}
+  use:
+    - {value: shop, from: "1884", source: "https://thedelhiwalla.blog/2015/07/08/city-food-jalebi-porn-old-and-famous-jalebi-walan-chandni-chowk/", note: "a sweet shop"}
+  access: {value: open, source: "https://thepatriot.in/buzz/5-historic-eateries-in-delhi-that-predate-independence-88492", note: "8:00 to 21:00 (page of August 2026); Delhi Tourism gives 8:00 to 22:00, every day"}
+  visible: something
+  address: "1795, Dariba Corner, Dariba Kalan, Chandni Chowk, Delhi 110006"
+  stood: true
+  picture: "Jalebi making process at Old and famous Jalebiwala shop at Chandni Chowk, DelhiIMG 20150401 135545.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  shops: {}
+sources:
+  - "https://thedelhiwalla.blog/2015/07/08/city-food-jalebi-porn-old-and-famous-jalebi-walan-chandni-chowk/"
+  - "https://thepatriot.in/buzz/5-historic-eateries-in-delhi-that-predate-independence-88492"
+  - "https://delhitourism.gov.in/dt/food_tour/old_famous_jalebi_wala.html"
+  - "https://oteats.outlooktraveller.com/features/guides/5-legendary-restaurants-in-delhi-that-are-over-100-years-old"
+  - "https://www.outlookindia.com/national/uncovering-old-delhis-history-through-its-food"
+  - "https://www.openstreetmap.org/node/4455506391"
+unmodelled: []
+notes: |
+  A roadside counter that sells thick jalebis from the pan, fried in ghee, with rabri, and samosas.
+  The founder came from Agra. The shop passed from Nemchand Jain to Gyan Chand, to Kailash and then to Abhishek.
+  Sohail Hashmi told Outlook in 2024 that a book on Delhi written in 1920 names no sweet shop at this corner.
+  No page read gives its coordinates, so no location is written.
+  No Wikidata item.

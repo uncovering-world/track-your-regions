@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lassi
+ids: {wikidata: Q827654}
+statements:
+  name: Lassi
+  alias: [लस्सी]
+  shape: none
+  placed_in:
+    - {value: India > Punjab, source: "https://en.wikipedia.org/wiki/Lassi", note: "the drink began in the Punjab"}
+    - {value: Pakistan > Punjab, source: "https://en.wikipedia.org/wiki/Lassi", note: "the drink began in the Punjab"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Lassi"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Lassi"}
+  held_at:
+    - {value: chandni-chowk, source: "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to", note: "Meghraj and Sons at Fatehpuri Chowk (page of February 2025)"}
+    - {value: paranthe-wali-gali, source: "https://oteats.outlooktraveller.com/features/guides/5-legendary-restaurants-in-delhi-that-are-over-100-years-old", note: "beside the parathas"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lassi"
+  picture: "KulladLassi-StreetFood-DelhiNCR11.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lassi"
+  - "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to"
+  - "https://oteats.outlooktraveller.com/features/guides/5-legendary-restaurants-in-delhi-that-are-over-100-years-old"
+unmodelled:
+  - fact: "Lassi is a drink of the Punjab drunk all over north India, and a traveller in Delhi expects it in Chandni Chowk"
+    class: belongs-elsewhere
+    missing: "a drink at home in another state: placed in the Punjab it is not listed in Delhi, and only held_at ties it to the city"
+  - fact: "Lassi is sold by dairies, sweet shops and eating houses all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The word lassi is attested from 1882"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Curd blended with water, sweet with cardamom, rose water and saffron, or salted with pepper and cumin. By custom it is
+  served in a clay cup, a kulhar. Fruit such as mango or strawberry goes into some.
+  Bhang lassi holds cannabis; the article says that it is sold mainly at Holi and is legal in many parts of India.

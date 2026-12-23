@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guru-nanak-jayanti
+ids: {wikidata: Q12174361}
+statements:
+  name: Guru Nanak Jayanti in Delhi
+  alias: [Guru Nanak Jayanti, Gurpurab, Prakash Parv, गुरु नानक जयंती]
+  shape: none
+  placed_in: India > Delhi
+  held_at:
+    - {value: gurdwara-sis-ganj-sahib, source: "https://newsonair.gov.in/delhi-traffic-police-issues-traffic-advisory-for-nagar-keertan-procession-organised-by-delhi-sikh-gurdwara-management-committee/", note: "where the procession of the day before sets out at 10:00"}
+    - {value: gurudwara-bangla-sahib, source: "https://www.tribuneindia.com/news/delhi/prayers-community-service-mark-gurpurb", note: "prayers and an exhibition in 2025"}
+  season: {value: "held:11/11~", source: "https://delhitourism.gov.in/dt/festivals/guru_nanak_jayanti.html"}
+  season_rule: {value: "The full moon day of the month of Kartik in the Hindu calendar, in November", source: "https://delhitourism.gov.in/dt/festivals/guru_nanak_jayanti.html"}
+  occurrence: {from: "2026-11-24", until: "2026-11-24", source: "https://www.oneindia.com/spotlight/sarbat-da-bhala-delhi-cm-rekha-guptas-message-on-guru-nanak-jayanti-and-dev-deepawali-8269031.html", note: "a Tuesday; the procession was announced for 23 November"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/festivals/guru_nanak_jayanti.html", note: "the prayers from 4:00 in the morning and the free common meal, the langar, of the gurdwaras"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Guru_Nanak_Gurpurab"
+  picture: "Devotees at Bangla Sahib Gurudwara on the occasion of Guru Nanak Jayanti 2026, on November 24, 2026.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://newsonair.gov.in/delhi-traffic-police-issues-traffic-advisory-for-nagar-keertan-procession-organised-by-delhi-sikh-gurdwara-management-committee/"
+  - "https://www.tribuneindia.com/news/delhi/prayers-community-service-mark-gurpurb"
+  - "https://delhitourism.gov.in/dt/festivals/guru_nanak_jayanti.html"
+  - "https://www.oneindia.com/spotlight/sarbat-da-bhala-delhi-cm-rekha-guptas-message-on-guru-nanak-jayanti-and-dev-deepawali-8269031.html"
+  - "https://newsonair.gov.in/guru-nanak-jayanti-dev-deepawali-on-kartik-purnima-draw-devotees-to-temples-gurudwaras-across-country/"
+  - "https://en.wikipedia.org/wiki/Guru_Nanak_Gurpurab"
+  - "https://www.gconnect.in/top-stories/central-government-holiday-list-2027.html"
+unmodelled:
+  - fact: "Guru Nanak Jayanti is kept in the gurdwaras all over Delhi, among them Nanak Piao Sahib on GT Karnal Road"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file that a visitor is sent to"
+notes: |
+  The birthday of Guru Nanak, founder of the Sikh faith, born in 1469. For days before, small processions sing through the
+  quarters at dawn, and the holy book is read through without a pause. The gurdwaras are lit and hung with flowers.
+  On the day before, a great procession, the Nagar Kirtan, goes from Gurdwara Sis Ganj Sahib in Chandni Chowk to Gurdwara
+  Nanak Piao Sahib. The police expected 25 to 30 thousand people in it in 2026 and closed roads along the way.
+  On the day itself there are hymns from before dawn till late at night.
+  Next edition: Sunday 14 November 2027, by the government's holiday list.
+  The item and the article are of the feast everywhere, not of Delhi's.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: al-jawahar
+statements:
+  name: Al-Jawahar
+  alias: [Al Jawahar]
+  shape: point
+  location: {value: {lat: 28.649563, lon: 77.233511}, source: "https://www.district.in/dining/ncr/al-jawahar-jama-masjid-new-delhi"}
+  placed_in: India > Delhi
+  within: {value: old-delhi, source: "https://thedelhiwalla.blog/2025/08/30/city-hangout-matia-mahal-old-delhi/", note: "in the bazaar of Matia Mahal, before Gate 1 of the Jama Masjid"}
+  founded: {from: "1947", source: "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die"}
+  use:
+    - {value: restaurant, from: "1947", source: "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die"}
+  access: {value: open, source: "https://www.district.in/dining/ncr/al-jawahar-jama-masjid-new-delhi", note: "10:00 to 24:00 every day (page of December 2026); Delhi Tourism gives 7:00 to 24:00"}
+  visible: something
+  address: "8, Matia Mahal Road, opposite Gate 1 of the Jama Masjid, Delhi"
+  stood: true
+  picture: "Seekh Kebabs on Fire.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die"
+  - "https://www.district.in/dining/ncr/al-jawahar-jama-masjid-new-delhi"
+  - "https://delhitourism.gov.in/dt/food_tour/al-jawahar.html"
+  - "https://thedelhiwalla.blog/2025/08/30/city-hangout-matia-mahal-old-delhi/"
+  - "https://lbb.in/delhi/dine-like-the-mughals-at-al-jawahar-old-delhi"
+  - "https://oteats.outlooktraveller.com/features/guides/best-places-to-visit-in-delhi-for-authentic-nihari"
+unmodelled: []
+notes: |
+  A Mughlai restaurant next to Karim's, with more room: korma, seekh kebab, chicken jahangiri, biryani and nihari, a stew cooked
+  overnight. A guide advises the breakfast hours for the nihari and the paya.
+  District, where tables are booked, shows other outlets of the name; this file is of the house by the mosque.
+  The picture is of its grill in October 2014.
+  No Wikidata item.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chole-bhature
+ids: {wikidata: Q2451463}
+statements:
+  name: Chole bhature
+  alias: [Channa bhatura, छोले भटूरे]
+  shape: none
+  placed_in:
+    - {value: India > Delhi, source: "https://en.wikipedia.org/wiki/Chole_bhature", note: "a street food of the city since the 1940s"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Chole_bhature", note: "of Punjab or of eastern Uttar Pradesh by its origin, and by the 2010s a fast food of the whole country"}
+  held_at:
+    - {value: connaught-place, source: "https://en.wikipedia.org/wiki/Chole_bhature", note: "Kwality, one of the two houses told to have brought it to Delhi; Bhogal sells it from 11:00 to 15:00, not on Sundays (https://delhitourism.gov.in/dt/food_tour/bhogal_chole_bhature.html)"}
+    - {value: paharganj, source: "https://en.wikipedia.org/wiki/Chole_bhature", note: "Sita Ram Diwan Chand, the other of the two, with paneer in its bread"}
+    - {value: kamla-nagar-market, source: "https://en.wikipedia.org/wiki/Chole_bhature", note: "Chache di Hatti in Kamla Nagar, with long queues and short hours"}
+    - {value: chandni-chowk, source: "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to", note: "among others Giani di Hatti and Haldiram's (page of February 2025)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chole_bhature"
+  picture: "Chole bhature delhi.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chole_bhature"
+  - "https://delhitourism.gov.in/dt/food_tour/bhogal_chole_bhature.html"
+  - "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to"
+  - "https://so.city/delhi/article/10-seriously-iconic-delhi-restaurants-over-50-years-old-and-still-standing-strong"
+unmodelled:
+  - fact: "Chole bhature is sold at many houses of Delhi, and its people debate which is the best"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Chole bhature came to Delhi in the 1940s, with the people who moved from Lahore"
+    class: first-date
+    missing: "when a dish came to a city; a dish has no field for it"
+  - fact: "Peshori Lal Lamba of Kwality and Sita Ram of Paharganj are each told to have been the first to sell chole bhature in Delhi"
+    class: attributed-maker
+    missing: "a maker by contested claim; a dish has no maker field"
+notes: |
+  A spiced chickpea curry with puffed bread of fermented white flour, fried in deep oil. It is a breakfast first of all, eaten
+  at any hour, with onion, pickle and lassi.
+  Its origin is debated: a BBC writer gives Punjab, the scholar Charis Galanakis eastern Uttar Pradesh.
+  Peshori Lal Lamba and Sita Ram both came from Lahore; Sita Ram and his son Diwan Chand began with a cart. So Delhi's page of
+  2020 dates their house to 1950 and has it open from 8:00 to 17:30.
+  An International Chole Bhature Day was set up from Delhi in 2012 and falls on 2 October.

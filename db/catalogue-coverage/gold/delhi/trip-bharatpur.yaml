@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trip-bharatpur
+statements:
+  name: Trip to Bharatpur
+  alias: [Keoladeo National Park trip from Delhi, Bharatpur Bird Sanctuary]
+  shape: line
+  placed_in: {value: India > Rajasthan > Bharatpur, source: "https://en.wikivoyage.org/wiki/Bharatpur", note: "in another state, 184 km from Delhi (https://www.outlooktraveller.com/experiences/nature/guide-to-keoladeo-national-park-rajasthan)"}
+  access: {value: open, source: "https://www.outlooktraveller.com/experiences/nature/guide-to-keoladeo-national-park-rajasthan", note: "the park is open all year, from 6:30 to 17:30 in winter and from 6:00 to 18:00 in summer; the migrant birds are there from October to February (page of June 2025)"}
+  picture: "Painted stork colony at Keoladeo national park (Dec,24).jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.outlooktraveller.com/experiences/nature/guide-to-keoladeo-national-park-rajasthan"
+  - "https://en.wikivoyage.org/wiki/Bharatpur"
+  - "https://en.wikivoyage.org/wiki/Keoladeo_National_Park"
+  - "https://en.wikipedia.org/wiki/Keoladeo_National_Park"
+  - "https://www.incredibleindia.gov.in/en/rajasthan/bharatpur"
+unmodelled: []
+notes: |
+  The old duck-shooting marsh of the Maharajas of Bharatpur in Rajasthan, now the Keoladeo National Park, on the World
+  Heritage List since 1985. Over 29 square kilometres of marsh, wood and grass hold some 370 kinds of birds: ducks and geese
+  in winter, and a great colony of nesting storks, herons and cormorants.
+  One goes round by hired bicycle or by cycle rickshaw, whose drivers know the birds; early morning and evening are best.
+  Wikivoyage gives about ₹570 for a foreigner's ticket and ₹90 for an Indian's, without a year.
+  All depends on the water, which is let in by dykes and sluices and dries up in summer; no page read tells of its level in
+  2026. Siberian cranes, for which the park was famous, once wintered in it; Incredible India tells of them as gone, other
+  guides still list them. In the town is the moated Lohagarh Fort.
+  Trains from Delhi take 3 to 5 hours, and Agra is some 60 km away, so many join the two. As a day out it is long.
+  None of the stops is in the survey of Delhi and none has a file, so none states a membership. The line is not drawn. No
+  Wikidata item.

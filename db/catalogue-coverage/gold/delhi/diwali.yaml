@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diwali
+ids: {wikidata: Q10244}
+statements:
+  name: Diwali in Delhi
+  alias: [Diwali, Deepavali, दिवाली]
+  shape: none
+  placed_in: India > Delhi
+  held_at:
+    - {value: laxminarayan-temple, source: "https://en.wikivoyage.org/wiki/New_Delhi/North", note: "thousands of worshippers come"}
+    - {value: dilli-haat, source: "https://delhitourism.gov.in/dt/festivals/diwali.html", note: "the Diwali bazaar, with music and games, before the feast"}
+    - {value: old-delhi, source: "https://thepatriot.in/delhi-ncr/seven-old-delhi-bazaars-that-dress-up-the-festive-season-92214", note: "the shopping for it, from Kinari Bazar to Khari Baoli"}
+  season: {value: "held:10/11", source: "https://delhitourism.gov.in/dt/festivals/diwali.html"}
+  season_rule: {value: "The new moon day of the month of Kartik in the Hindu calendar, about twenty days after Dussehra, between the middle of October and the middle of November", source: "https://delhitourism.gov.in/dt/festivals/diwali.html"}
+  occurrence: {from: "2026-11-08", until: "2026-11-08", source: "https://www.downtoearth.org.in/air/the-morning-after-diwali-delhi-ncrs-air-worsened-in-eight-of-the-past-nine-years-and-2026-tells-a-familiar-story", note: "the main day, a Sunday; the feast lasts five or six days (https://en.wikipedia.org/wiki/Diwali)"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/festivals/diwali.html", note: "the lit streets and the bazaars; the worship of Lakshmi is kept at home"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Diwali"
+  picture: "Diwali lights at City Select Mall (6369847629).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://delhitourism.gov.in/dt/festivals/diwali.html"
+  - "https://en.wikipedia.org/wiki/Diwali"
+  - "https://www.downtoearth.org.in/air/the-morning-after-diwali-delhi-ncrs-air-worsened-in-eight-of-the-past-nine-years-and-2026-tells-a-familiar-story"
+  - "https://thepatriot.in/delhi-ncr/seven-old-delhi-bazaars-that-dress-up-the-festive-season-92214"
+  - "https://www.gconnect.in/top-stories/central-government-holiday-list-2027.html"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/North"
+unmodelled:
+  - fact: "Diwali is kept with lamps and fireworks in homes, markets and streets all over Delhi"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file that a visitor is sent to"
+notes: |
+  The feast of lights: homes, shops and offices are cleaned and lit with oil lamps, candles and strings of bulbs, Lakshmi is
+  worshipped at home in the evening, and fireworks go on into the night. It honours the return of Rama after fourteen years of
+  exile. Fireworks in 2026: on 29 October the Supreme Court allowed certified green crackers in Delhi and round it on 7 and 8
+  November only, from 6:00 to 7:00 and from 20:00 to 22:00.
+  The air is at its worst then. At 22:00 on the night of Diwali 2026, 20 of the city's 59 stations stood above 400, severe;
+  the average of the day was 376. Down To Earth counts eight years of nine in which the air was worse on the day after.
+  Next edition: Friday 29 October 2027, by the government's holiday list.
+  The item and the article are of the feast everywhere, not of Delhi's. The picture is of a shopping mall in New Delhi in
+  2011.

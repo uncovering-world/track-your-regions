@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-agra
+statements:
+  name: Day trip to Agra
+  alias: [Taj Mahal day trip from Delhi]
+  shape: line
+  placed_in: {value: India > Uttar Pradesh > Agra, source: "https://en.wikipedia.org/wiki/Agra", note: "in another state, about 200 km southeast of Delhi (https://en.wikivoyage.org/wiki/Agra)"}
+  access: {value: open, source: "https://delhiagratourpackages.com/blog/taj-mahal-timings-ticket-prices", note: "never on a Friday, when the Taj Mahal is shut to visitors; it opens half an hour before sunrise and closes half an hour before sunset, ₹1,100 for foreigners and ₹50 for Indians, ₹200 more for the tomb (page of August 2026)"}
+  picture: "Taj Mahal, Agra, India.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://delhiagratourpackages.com/blog/taj-mahal-timings-ticket-prices"
+  - "https://delhiagratourpackages.com/blog/taj-mahal-night-viewing"
+  - "https://en.wikipedia.org/wiki/Agra"
+  - "https://en.wikivoyage.org/wiki/Agra"
+  - "https://etrain.info/train/Gatimaan-Exp-12050/schedule"
+  - "https://www.mapsofindia.com/railways/gatimaan-express-route-map.html"
+  - "https://www.thedailyjagran.com/lifestyle/news/best-places-to-visit-near-delhi-in-december-for-a-oneday-road-trip-10338126"
+  - "https://www.indiatvnews.com/uttar-pradesh/yamuna-expressway-speed-limit-reduced-from-100-to-75-kmph-amid-winter-fog-2026-11-24-1060291"
+unmodelled: []
+notes: |
+  A long day in the state of Uttar Pradesh, for the Taj Mahal and the Agra Fort; the guides read add the tomb called the Baby
+  Taj, the garden Mehtab Bagh over the river, and Fatehpur Sikri, about 40 km farther, for which the day is short.
+  By train: the Gatimaan Express leaves Hazrat Nizamuddin at 8:10 and is at Agra Cantt at 9:50, every day but Friday (December
+  2026). It goes back at 17:50 and is in Delhi at 19:30, by a page of March 2026. In the high season tickets go days or weeks
+  ahead. By car: 210 to 223 km, 3 to 3.5 hours, by the toll road Yamuna Expressway. For the fog its limit is cut from 100 to
+  75 km/h from 25 November 2026 to 15 February 2027. In late December and early January the trains run late too.
+  The Taj Mahal can also be seen by night, on five nights round the full moon but not on Fridays or in Ramadan, from 20:30 to
+  0:30 in half-hour groups. Tickets are bought a day ahead: ₹750 for foreigners, ₹510 for Indians (page of November 2026).
+  That needs a night in Agra. The prices are a tour agency's; the government's own page could not be opened.
+  None of the stops is in the survey of Delhi and none has a file, so none states a membership. The line is not drawn. No
+  Wikidata item.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chole-kulche
+statements:
+  name: Chole kulche
+  alias: [Chhole kulche, Choley kulche]
+  shape: none
+  placed_in: {value: India > Delhi, source: "https://www.outlooktraveller.com/experiences/food-and-drink/five-of-the-best-choley-kulche-outlets-in-delhi-ncr", note: "as closely tied to Delhi, by the page, as vada pav to Mumbai"}
+  held_at:
+    - {value: lotan-chole-wala, source: "https://curlytales.com/lotan-chole-kulche-old-delhi"}
+    - {value: karol-bagh, source: "https://www.outlooktraveller.com/experiences/food-and-drink/five-of-the-best-choley-kulche-outlets-in-delhi-ncr", note: "Ganesh on Arya Samaj Road (page of December 2022)"}
+    - {value: connaught-place, source: "https://delhitourism.gov.in/dt/food_tour/bhogal_chole_bhature.html", note: "matar kulcha at Bhogal, not on Sundays"}
+  picture: "Delhi Style Kulche Chole.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.outlooktraveller.com/experiences/food-and-drink/five-of-the-best-choley-kulche-outlets-in-delhi-ncr"
+  - "https://curlytales.com/lotan-chole-kulche-old-delhi"
+  - "https://delhitourism.gov.in/dt/food_tour/bhogal_chole_bhature.html"
+  - "https://delhitourism.gov.in/dt/food_tour/lotan_chole_wala.html"
+  - "https://www.outlookindia.com/national/uncovering-old-delhis-history-through-its-food"
+  - "https://en.wikipedia.org/wiki/Kulcha"
+unmodelled:
+  - fact: "Chole kulche is sold from stalls and carts all over Delhi, among them in Mayapuri, Karol Bagh and Pitampura"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Chickpeas in this form and the white kulcha came to Delhi in 1947, by the historian Sohail Hashmi, while Lotan's stall claims to have sold them from 1918 or 1920"
+    class: first-date
+    missing: "when a dish came to a city, by whose account"
+notes: |
+  Boiled chickpeas or dried peas, spiced and sharp, with chopped onion, tomato, lime and green coriander, eaten with kulcha, a
+  soft bread of fermented white flour. It is a cheap breakfast or lunch: Outlook Traveller gave plates from 20 to 60 rupees in
+  2022. It is another dish than chole bhature, whose bread is fried.
+  Sohail Hashmi told Outlook in December 2024 that before 1947 Delhi ate matra, dried peas, and ate it without bread.
+  Amritsar in Punjab has a kulcha of its own, stuffed, which is sold in the capital's region as Amritsari kulcha.
+  No Wikidata item.

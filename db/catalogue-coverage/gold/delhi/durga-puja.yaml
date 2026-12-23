@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: durga-puja
+ids: {wikidata: Q1145922}
+statements:
+  name: Durga Puja in Delhi
+  alias: [Durga Puja, CR Park Durga Puja, दुर्गा पूजा]
+  shape: none
+  placed_in: India > Delhi
+  season: {value: "held:09/10", source: "https://delhitourism.gov.in/dt/festivals/durga_puja.html"}
+  season_rule: {value: "Five days, from the sixth to the tenth of the bright half of the month of Ashvin in the Hindu calendar, in September or October", source: "https://delhitourism.gov.in/dt/festivals/durga_puja.html"}
+  occurrence: {from: "2026-10-16", until: "2026-10-21", source: "https://www.chittaranjanpark.com/guide/durga-puja/", note: "in Chittaranjan Park, sixth to tenth day, the seventh of which took two dates; on the evening of the 21st a news page told of the immersion there (https://www.devdiscourse.com/article/headlines/3995872-shameless-govt-aaps-saurabh-bharadwaj-alleges-no-water-provided-for-visarjan-at-cr-park)"}
+  access: {value: open, source: "https://www.chittaranjanpark.com/events/durga-puja-2026/", note: "the pandals are free; roads round them are closed to cars, and one comes by metro to Nehru Enclave"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Durga_Puja"
+  picture: "Delhi Chittaranjan Park Cooperative Pandal Durga Puja in 2019.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.devdiscourse.com/article/headlines/3995872-shameless-govt-aaps-saurabh-bharadwaj-alleges-no-water-provided-for-visarjan-at-cr-park"
+  - "https://en.wikipedia.org/wiki/Durga_Puja"
+  - "https://delhitourism.gov.in/dt/festivals/durga_puja.html"
+  - "https://www.chittaranjanpark.com/guide/durga-puja/"
+  - "https://www.chittaranjanpark.com/events/durga-puja-2026/"
+  - "https://www.indiatvnews.com/lifestyle/news/cr-park-durga-puja-2026-from-vande-mataram-to-sahaj-path-here-s-what-pandals-have-in-store-2026-10-12-1056764"
+  - "https://www.tribuneindia.com/news/delhi/durga-puja-celebrations-hues-of-crimson-paint-delhi-in-festivity/amp"
+  - "https://www.gconnect.in/top-stories/central-government-holiday-list-2027.html"
+unmodelled:
+  - fact: "Durga Puja is kept in hundreds of pandals over Delhi, over 800 in 2011, the largest of them in Chittaranjan Park"
+    class: one-of-many-places
+    missing: "a feast kept in many places, none of which has a file"
+  - fact: "The first public Durga Puja of Delhi was held near Kashmere Gate in 1910"
+    class: first-date
+    missing: "the year a feast was first held; occurrence holds one edition"
+notes: |
+  The feast of the Bengalis for the goddess Durga and her victory over the buffalo demon. Clay figures of her stand in
+  pandals, halls of bamboo and cloth built each year on a new theme, among drums, dance and stalls of Bengali food; on the
+  last day they are immersed. In Chittaranjan Park, a quarter given to families from East Bengal, more than ten pandals lie
+  within a walk: Mela Ground, Cooperative Ground, B Block with its lights, Navapalli, and the Kali Bari temple. Evenings from
+  18:00 to 22:00 are the liveliest. The quarter has no file, so no place is stated. The main days of 2026 were 19 and 20 October.
+  That year the police had the pandals close at 22:00 for the rules on noise; an opposition leader said they had stayed open
+  until midnight the year before.
+  Next edition: the eighth and ninth days on 7 and 8 October 2027, by the government's holiday list.
+  The item and the article are of the feast everywhere, not of Delhi's.

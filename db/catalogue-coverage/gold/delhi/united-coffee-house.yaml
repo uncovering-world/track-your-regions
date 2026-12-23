@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: united-coffee-house
+statements:
+  name: United Coffee House
+  alias: [UCH]
+  shape: point
+  location: {value: {lat: 28.632176, lon: 77.221553}, source: "https://www.district.in/dining/ncr/united-coffee-house-connaught-place-new-delhi"}
+  placed_in: India > Delhi
+  within: {value: connaught-place, source: "https://www.millenniumpost.in/sundaypost/beacon/sundaypostbeacon-240499", note: "on the inner circle"}
+  founded: {from: "1942", source: "https://unitedcoffeehouse.in/", note: "by Lala Hansraj Kalra"}
+  use:
+    - {value: restaurant, from: "1942", source: "https://unitedcoffeehouse.in/", note: "first of all a coffee house"}
+  access: {value: open, source: "https://www.district.in/dining/ncr/united-coffee-house-connaught-place-new-delhi", note: "10:00 to 23:45 every day (page of December 2026)"}
+  visible: something
+  address: "E-15, Connaught Place, New Delhi"
+  website: "https://unitedcoffeehouse.in/"
+  stood: true
+  picture: {rule: "The high dining room of the United Coffee House with its chandeliers", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://unitedcoffeehouse.in/"
+  - "https://www.district.in/dining/ncr/united-coffee-house-connaught-place-new-delhi"
+  - "https://www.millenniumpost.in/sundaypost/beacon/sundaypostbeacon-240499"
+  - "https://indianfoodfreak.com/2014/06/27/united-coffee-house-connaught-place-delhi"
+  - "https://thepatriot.in/buzz/5-historic-eateries-in-delhi-that-predate-independence-88492"
+unmodelled: []
+notes: |
+  A room of two storeys with flowers painted on the walls and large Venetian chandeliers. The chandeliers are of a later
+  change by Akash Kalra; the ones before were smaller, a guest told Millennium Post in 2017. It was redone about the end of
+  2013. It opened in the year of the Quit India Movement as a coffee house for all kinds of people, and serves Indian and
+  Western dishes. The dearest of the old houses: District gives 4500 rupees for two in December 2026.
+  No Wikidata item.

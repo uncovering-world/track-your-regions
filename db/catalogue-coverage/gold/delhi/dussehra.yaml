@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dussehra
+ids: {wikidata: Q10274}
+statements:
+  name: Dussehra in Delhi
+  alias: [Dussehra, Dasehra, Vijayadashami, Ravan Dahan, दशहरा]
+  shape: none
+  placed_in: India > Delhi
+  held_at: {value: red-fort, source: "https://www.thedailyjagran.com/india/news/from-30-foot-cockroach-effigy-to-221-foot-ravana-how-delhi-ncr-is-celebrating-dussehra-watch-10333402", note: "the grounds before the fort, with effigies of 110, 100 and 90 feet in 2026"}
+  season: {value: "held:09/10", source: "https://delhitourism.gov.in/dt/festivals/dussehra.html"}
+  season_rule: {value: "The tenth day of the bright half of the month of Ashvin in the Hindu calendar, at the end of Navaratri, in September or October", source: "https://en.wikipedia.org/wiki/Vijayadashami"}
+  occurrence: {from: "2026-10-20", until: "2026-10-20", source: "https://www.oneindia.com/india/dussehra-2026-president-droupadi-murmu-amit-shah-witness-ravana-dahan-in-dwarka-8240807.html", note: "a Tuesday; the effigies were burnt in Dwarka before the President"}
+  access: {value: open, source: "https://www.outlooktraveller.com/amp/story/experiences/heritage/dussehra-2025-6-famous-ramlilas-in-delhi-you-must-watch-this-year", note: "the grounds are free, and the page of 2025 advises to come by 18:00"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vijayadashami"
+  picture: "The Ravana, Kumbhakarna and Meghanada effigies, at the Dussehra celebrations, at Subhash Maidan on the auspicious occasion of Vijay Dashmi, in Delhi on September 28, 2009.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.thedailyjagran.com/india/news/from-30-foot-cockroach-effigy-to-221-foot-ravana-how-delhi-ncr-is-celebrating-dussehra-watch-10333402"
+  - "https://en.wikipedia.org/wiki/Vijayadashami"
+  - "https://www.oneindia.com/india/dussehra-2026-president-droupadi-murmu-amit-shah-witness-ravana-dahan-in-dwarka-8240807.html"
+  - "https://www.oneindia.com/india/dussehra-2026-pm-modi-attends-ravana-dahan-in-delhi-emphasises-victory-of-good-over-evil-8240829.html"
+  - "https://www.outlooktraveller.com/amp/story/experiences/heritage/dussehra-2025-6-famous-ramlilas-in-delhi-you-must-watch-this-year"
+  - "https://delhitourism.gov.in/dt/festivals/dussehra.html"
+  - "https://www.tribuneindia.com/news/delhi/rain-fails-to-dampen-dasehras-festive-spirit-in-delhi"
+  - "https://www.gconnect.in/top-stories/central-government-holiday-list-2027.html"
+unmodelled:
+  - fact: "Effigies of Ravana are burnt on Dussehra on grounds all over Delhi, among them Ramlila Maidan, Dwarka Sector 10 and IP Extension"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file that a visitor is sent to"
+notes: |
+  On the last night of the Ramlila, the play of Rama's life, tall effigies of the demon king Ravana, of Kumbhakarna and of
+  Meghnad are burnt with fireworks; an actor or a guest of honour looses the arrow.
+  The best-known ground is that before the Red Fort, where several committees play. In 2026 Dwarka's Ravana was the tallest,
+  221 feet. That year the President came to Dwarka and the prime minister to IP Extension.
+  Rain stopped some of the burnings in 2025.
+  Next edition: Saturday 9 October 2027, by the government's holiday list.
+  The item and the article are of the feast everywhere, not of Delhi's. The picture is of 2009.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chaat
+ids: {wikidata: Q153584}
+statements:
+  name: Chaat
+  alias: [चाट]
+  shape: none
+  placed_in:
+    - {value: India > Delhi, source: "https://oteats.outlooktraveller.com/features/guides/on-a-chaat-trail-through-delhi-with-chef-sadaf-hussain", note: "a chef calls the city and chaat inseparable, and gives pickle in the potato chaat as its vendors' own touch"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Chaat", note: "the infobox names Uttar Pradesh, Delhi, Gujarat, Rajasthan, Odisha, West Bengal, Bihar and Madhya Pradesh"}
+    - {value: India > Uttar Pradesh, source: "https://en.wikipedia.org/wiki/Chaat", note: "where it began, by the article"}
+  held_at:
+    - {value: chandni-chowk, source: "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to", note: "Shree Balaji Chaat Bhandar at no. 1462 and Natraj at no. 1396 (page of February 2025)"}
+    - {value: padam-chaat-corner, source: "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html"}
+    - {value: old-delhi, source: "https://thepatriot.in/reports/exploring-old-delhis-culinary-treasures-on-world-food-day-41489", note: "Ashok Chaat Corner at Chawri Bazar, from 1948 by its owner"}
+    - {value: connaught-place, source: "https://delhitourism.gov.in/dt/food_tour/pappu_chaat_waala.html", note: "Pappu Chaat Bhandar on K.G. Marg, potatoes fried in oil and mixed with spice"}
+    - {value: kamla-nagar-market, source: "https://delhitourism.gov.in/dt/delhi_delicacies/kamla_nagar.html"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chaat"
+  picture: "Welcome to a typical chaat stall in Delhi-6.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chaat"
+  - "https://oteats.outlooktraveller.com/features/guides/on-a-chaat-trail-through-delhi-with-chef-sadaf-hussain"
+  - "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to"
+  - "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html"
+  - "https://thepatriot.in/reports/exploring-old-delhis-culinary-treasures-on-world-food-day-41489"
+  - "https://delhitourism.gov.in/dt/food_tour/pappu_chaat_waala.html"
+  - "https://delhitourism.gov.in/dt/delhi_delicacies/kamla_nagar.html"
+  - "https://enrouteindianhistory.com/legends-in-every-bite-chaats-mythical-origins"
+unmodelled:
+  - fact: "Chaat is sold by carts and shops all over Delhi, from Chandni Chowk to Janakpuri"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Most kinds of chaat are told to have begun in Uttar Pradesh in the later 20th century"
+    class: first-date
+    missing: "when a family of dishes was first made; a dish has no field for it"
+notes: |
+  A family of fried snacks: potato, crisp fried bread, dahi bhalla and chickpeas under curd, sweet ginger and tamarind sauce,
+  green coriander and a sour spice mix. Golgappa, aloo tikki, papri chaat, dahi bhalla, samosa and kachori have files of their
+  own. The article gives its home as Uttar Pradesh. The story told in Delhi puts it in the time of Shah Jahan: the water of
+  the Yamuna was bad, and the royal doctors told the people to eat spiced and fried food with curd. Enroute Indian History,
+  which leads walks, tells it as a legend about the physician Hakim Ali; the article gives it as the view of the
+  anthropologist Kurush Dalal. At Chawri Bazar the kulle ki chaat is sold: a hollowed fruit or vegetable filled with potato,
+  peas and pomegranate seed.

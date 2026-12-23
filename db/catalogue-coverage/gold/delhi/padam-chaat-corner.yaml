@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: padam-chaat-corner
+statements:
+  name: Padam Chaat Corner
+  shape: point
+  location: {value: {lat: 28.655582, lon: 77.23086}, source: "https://lbb.in/delhi/chandni-chowk-food-padam-chaat-corner"}
+  placed_in: India > Delhi
+  within: {value: old-delhi, source: "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html", note: "in Gali Barf Wali, off Kinari Bazaar"}
+  founded: {from: "1947", source: "https://blog.delhifoodwalks.com/tag/delhi-6/"}
+  use:
+    - {value: restaurant, from: "1947", source: "https://blog.delhifoodwalks.com/tag/delhi-6/", note: "a chaat stall"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html", note: "14:00 to 21:00; the page has no date, and a chef recommended the stall in June 2025"}
+  visible: something
+  address: "2011/1, Gali Barf Wali, Kinari Bazaar, Delhi 110006"
+  stood: true
+  picture: {rule: "Padam's platform in Gali Barf Wali with its tins and baskets", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://blog.delhifoodwalks.com/tag/delhi-6/"
+  - "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html"
+  - "https://lbb.in/delhi/chandni-chowk-food-padam-chaat-corner"
+  - "https://oteats.outlooktraveller.com/features/guides/on-a-chaat-trail-through-delhi-with-chef-sadaf-hussain"
+unmodelled: []
+notes: |
+  A platform about two metres long where one man mixes chaat from metal pots and cane baskets: dahi bhalla, papri chaat, kachori,
+  and golgappa with four or more waters and fillings, handed out one after another.
+  In 2018 the third generation of the family ran it.
+  No Wikidata item.
