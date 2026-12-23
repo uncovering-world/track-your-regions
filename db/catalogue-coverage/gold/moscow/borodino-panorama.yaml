@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: borodino-panorama
+ids: {wikidata: Q2049737}
+statements:
+  name: Borodino Panorama
+  alias: [Museum-Panorama Battle of Borodino, Музей-панорама «Бородинская битва», Бородинская панорама]
+  shape: point
+  location: {lat: 55.73861, lon: 37.52306}
+  placed_in: Russia > Moscow
+  stood: {from: "1962-10-18", source: "https://ru.wikipedia.org/wiki/Бородинская_панорама"}
+  construction:
+    - {from: "1961", until: "1962", source: "https://ru.wikipedia.org/wiki/Бородинская_панорама", note: "a round hall 23 metres high, made for the one painting"}
+  maker:
+    - {value: Alexander Korabelnikov, role: architect, source: "https://ru.wikipedia.org/wiki/Бородинская_панорама"}
+    - {value: Alexander Kuzmin, role: architect, source: "https://ru.wikipedia.org/wiki/Бородинская_панорама"}
+    - {value: Sergei Kuchanov, role: architect, source: "https://ru.wikipedia.org/wiki/Бородинская_панорама"}
+    - {value: Yuly Avrutin, role: designer, source: "https://ru.wikipedia.org/wiki/Бородинская_панорама", note: "the engineer"}
+    - {value: Boris Talberg, role: artist, source: "https://ru.wikipedia.org/wiki/Бородинская_панорама", note: "the mosaics of the front"}
+    - {value: Franz Roubaud, role: artist, source: "https://ru.wikipedia.org/wiki/Бородинская_панорама", note: "the painting, of 1912"}
+  use: {value: history museum, from: "1962-10-18", source: "https://ru.wikipedia.org/wiki/Бородинская_панорама"}
+  closure:
+    - {from: "2017", until: "2019-12", source: "https://ru.wikipedia.org/wiki/Бородинская_панорама", note: "for a capital repair begun in the autumn"}
+  access: {value: open, source: "https://www.1812panorama.ru/", note: "10:00-18:00, on Thursday to 21:00, the last way in half an hour before; 500 roubles, 250 reduced (http://www.1812panorama.ru/content/bilety)"}
+  season_rule: {value: "every day but Friday", source: "https://www.1812panorama.ru/"}
+  visible: something
+  address: "Kutuzovsky prospekt 38"
+  website: "https://www.1812panorama.ru/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Бородинская_панорама"
+  picture: "Borodinskaya panorama museum building (2026-11-01) - 0 1.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Бородинская_панорама"
+  - "https://ru.wikipedia.org/wiki/Кутузовская_изба"
+  - "https://www.1812panorama.ru/"
+  - "http://www.1812panorama.ru/content/bilety"
+unmodelled:
+  - fact: "Franz Roubaud painted the panorama in 1911 and 1912"
+    class: work-date
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+notes: |
+  One painting, 115 metres long and 15 high, that runs all round the visitor: a moment of the battle of Borodino in 1812, between Napoleon's
+  army and Kutuzov's. Roubaud made it for the centenary, and it was opened before the emperor on 11 September 1912,
+  29 August by the old calendar, and to the public two days later, in a wooden house on Chistye Prudy.
+  What is seen now is only in part his: the canvas rotted in store, and on 27 June 1967 Chinese students, followers of the Cultural
+  Revolution, set it on fire and about six tenths were lost. Painters of the Grekov Studio made those parts anew.
+  The battle was fought far from here, to the west of the city. The Kutuzov Hut beside the museum, where the council of
+  war gave up Moscow, was built again in the 1880s after a fire; it is a department of the museum on a ticket of its own (200 roubles, 100 reduced).
+  The monument to Kutuzov before the door dates from 1973.

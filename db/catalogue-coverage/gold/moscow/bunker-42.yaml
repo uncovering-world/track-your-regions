@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bunker-42
+ids: {wikidata: Q1009559}
+statements:
+  name: Bunker-42
+  alias: [Cold War Museum, Tagansky Protected Command Point, Бункер-42, Музей холодной войны, "Object 02", ЗКП-42]
+  shape: point
+  location: {lat: 55.7417, lon: 37.6493}
+  placed_in: Russia > Moscow
+  stood: {from: "1956", source: "https://ru.wikipedia.org/wiki/Музей_холодной_войны_(Москва)", note: "the year in which the state took it over as finished"}
+  construction:
+    - {from: "1950", until: "1956", source: "https://ru.wikipedia.org/wiki/Музей_холодной_войны_(Москва)", note: "dug as the Metro is, and begun in 1951 by the English article; the main structure was ready in 1952, the air and water in 1953. By one witness whom the article names, prisoners built it"}
+  maker:
+    - {value: Metrogiprotrans, role: designer, source: "https://ru.wikipedia.org/wiki/Музей_холодной_войны_(Москва)", note: "the institute that drew the project in 1947"}
+  use:
+    - {value: history museum, from: "2006", source: "https://ru.wikipedia.org/wiki/Музей_холодной_войны_(Москва)", note: "of the Cold War, private, with halls for events"}
+    - {value: military command post, from: "1956", until: "198X", source: "https://ru.wikipedia.org/wiki/Музей_холодной_войны_(Москва)", note: "of the staff of the long-range bombers, by the English article of the air defence of Moscow; emptied by the middle of the 1980s"}
+  access: {value: restricted, source: "https://bunker42.com/contacts/", note: "by guided tour only, in Russian, 10:00-21:00; the page's English text says 10:00-19:00. Children under eight are not let in, and the way down and up is by stairs. The shortest tours cost 1,200 roubles on weekdays and 1,700 at weekends for citizens of Russia and the CIS and 2,300 for other foreigners, who pay 4,500 for the longer ones; more on holidays (https://travelbelka.ru/ekskursii/mesta/bunker-42/)"}
+  season_rule: {value: "every day", source: "https://bunker42.com/contacts/"}
+  visible: something
+  address: "5th Kotelnichesky pereulok 11"
+  website: "https://bunker42.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tagansky_Protected_Command_Point"
+  picture: "Cold War Museum, Moscow, tunnel.JPG"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tagansky_Protected_Command_Point"
+  - "https://ru.wikipedia.org/wiki/Музей_холодной_войны_(Москва)"
+  - "https://bunker42.com/"
+  - "https://bunker42.com/contacts/"
+  - "https://travelbelka.ru/ekskursii/mesta/bunker-42/"
+unmodelled: []
+notes: |
+  A Soviet command post against atomic war, 65 metres under a small yellow house near the Taganskaya metro station: steel tunnels of more than
+  7,000 square metres, planned at first as a shelter for Stalin and
+  his government. Up to 2,500 people were on duty in it during the Cuban crisis of 1962; the English article says that some 600 could live there for 30 days.
+  Little of the old fittings was left when a company bought the place in 2006; the things on show were gathered from army stores. One hears the trains of the Metro go by.
+  The article calls it both a museum of military history and a place of entertainment. An audio guide in other languages costs 500 roubles.

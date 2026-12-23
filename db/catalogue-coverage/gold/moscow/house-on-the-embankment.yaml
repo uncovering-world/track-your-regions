@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: house-on-the-embankment
+ids: {wikidata: Q1504212}
+statements:
+  name: House on the Embankment
+  alias: [Government House, Дом на набережной, Дом правительства, First House of the Soviets, Первый Дом Советов]
+  shape: point
+  location: {lat: 55.74432, lon: 37.61263}
+  placed_in: Russia > Moscow
+  stood: {from: "1931", source: "https://ru.wikipedia.org/wiki/Дом_на_набережной"}
+  construction:
+    - {from: "1928", until: "1931", source: "https://ru.wikipedia.org/wiki/Дом_на_набережной", note: "for the people of the government, 505 flats with a club, a cinema, shops and a laundry"}
+    - {from: "197X", until: "198X", source: "https://ru.wikipedia.org/wiki/Дом_на_набережной", note: "a capital repair in which many of the large flats were cut up"}
+  maker:
+    - {value: Boris Iofan, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_на_набережной"}
+    - {value: Dmitry Iofan, role: architect, source: "https://ru.wikipedia.org/wiki/Ударник_(кинотеатр)", note: "his brother"}
+  use:
+    - {value: dwelling, from: "1931", source: "https://ru.wikipedia.org/wiki/Дом_на_набережной"}
+    - {value: theatre, from: "1961", source: "https://ru.wikipedia.org/wiki/Дом_на_набережной", note: "the Estrada Theatre, in the former club; shut for works from 2020 to October 2023 (https://ru.wikipedia.org/wiki/Московский_театр_эстрады)"}
+    - {value: club, from: "1931", until: "196X", source: "https://ru.wikipedia.org/wiki/Дом_на_набережной", note: "named after Alexei Rykov"}
+    - {value: museum, from: "1989", source: "https://ru.wikipedia.org/wiki/Дом_на_набережной", note: "a small one of the house, in the guard's flat of the first entrance; of the Gulag History Museum since 2016. No page read says whether it is open in December 2026"}
+    - {value: cinema, from: "1931-11-07", until: "2010", source: "https://ru.wikipedia.org/wiki/Ударник_(кинотеатр)", note: "the Udarnik; under restoration, it is to open again as a cinema in 2027"}
+  access: {value: restricted, source: "https://msk1.ru/text/gorod/2026/08/08/76574084/", note: "people live in it: a traveller sees the outside, in scaffolding since the capital repair that began in June 2026, and the theatre with a ticket for a show"}
+  visible: something
+  address: "ulitsa Serafimovicha 2"
+  wikipedia_url: "https://en.wikipedia.org/wiki/House_on_the_Embankment"
+  picture: "Moscow HouseOnEmbankment 6495.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/House_on_the_Embankment"
+  - "https://ru.wikipedia.org/wiki/Дом_на_набережной"
+  - "https://ru.wikipedia.org/wiki/Московский_театр_эстрады"
+  - "https://ru.wikipedia.org/wiki/Ударник_(кинотеатр)"
+  - "https://msk1.ru/text/gorod/2026/08/08/76574084/"
+unmodelled:
+  - fact: "Boris Iofan lived in the house that he had built from 1931 to 1976"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The writer Yuri Trifonov grew up in this house in the 1930s"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A grey block as big as a quarter across the river from the Kremlin, built for ministers, marshals and Party people, and the tallest house of flats in Moscow until 1952.
+  The arrests of its people began in 1933 with one here and one there, and in 1937 and 1938 were made in great numbers. By the Russian article
+  more than 700 of its people were repressed. Plaques on the walls name some of those who lived there.
+  Yuri Trifonov, who grew up in the house, gave it the name by which it is known with a novel of 1976.
+  It stands on an island between the river and its canal, by the Great and the Little Stone Bridges.

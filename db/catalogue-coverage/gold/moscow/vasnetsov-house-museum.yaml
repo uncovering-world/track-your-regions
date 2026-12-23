@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vasnetsov-house-museum
+ids: {wikidata: Q4016509}
+statements:
+  name: Vasnetsov House-Museum
+  alias: [House-Museum of Viktor Vasnetsov, Дом-музей В. М. Васнецова]
+  shape: point
+  location: {lat: 55.77669, lon: 37.62608}
+  placed_in: Russia > Moscow
+  stood: {from: "1894", source: "https://ru.wikipedia.org/wiki/Дом-музей_В._М._Васнецова"}
+  construction:
+    - {from: "1891~", until: "1894", source: "https://ru.wikipedia.org/wiki/Дом-музей_В._М._Васнецова", note: "the ground was bought in 1891; peasants from the province of Vladimir built the house"}
+  maker:
+    - {value: Viktor Vasnetsov, role: designer, source: "https://ru.wikipedia.org/wiki/Дом-музей_В._М._Васнецова", note: "the painter, for himself"}
+    - {value: Mikhail Priyomyshev, role: architect, source: "https://ru.wikipedia.org/wiki/Дом-музей_В._М._Васнецова"}
+  use:
+    - {value: memorial museum, from: "1953", source: "https://ru.wikipedia.org/wiki/Дом-музей_В._М._Васнецова", note: "of the Tretyakov Gallery since 1986; the family had shown his works in the house from 1927"}
+    - {value: dwelling, from: "1894", until: "1950~", source: "https://ru.wikipedia.org/wiki/Дом-музей_В._М._Васнецова", note: "of the painter to his death in 1926, then of his family, who gave the house to the state for a museum"}
+  access: {value: open, source: "https://www.tretyakovgallery.ru/for-visitors/museums/dom-muzey-v-vasnetsova/", note: "10:00-17:00, the last way in at 16:00; shut on the last Thursday of the month for cleaning. 400 roubles in August 2026, and some of the rooms may be shut (https://travelbelka.ru/ekskursii/mesta/dom-muzey-vasnecova/)"}
+  season_rule: {value: "Wednesday to Sunday", source: "https://www.tretyakovgallery.ru/for-visitors/museums/dom-muzey-v-vasnetsova/"}
+  visible: something
+  address: "pereulok Vasnetsova 13"
+  website: "https://www.tretyakovgallery.ru/for-visitors/museums/dom-muzey-v-vasnetsova/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Дом-музей_В._М._Васнецова"
+  picture: "Moscowm, Vasnetsov House 01.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Дом-музей_В._М._Васнецова"
+  - "https://www.tretyakovgallery.ru/for-visitors/museums/dom-muzey-v-vasnetsova/"
+  - "https://travelbelka.ru/ekskursii/mesta/dom-muzey-vasnecova/"
+unmodelled:
+  - fact: "Viktor Vasnetsov lived and painted in this house from 1894 to his death in 1926"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The painter of the Russian fairy tale built himself a house out of one: plastered log walls, tiles and a barrel-shaped roof, a sitting
+  room like a boyar's and a dining room like a peasant's.
+  He finished the Bogatyrs in the great studio upstairs, and painted his Ivan the Terrible there; both hang in the Tretyakov Gallery. Baba Yaga is on the wall here.
+  The furniture and the painter's tools are his own. The whole house was restored from 1978 to 1980.

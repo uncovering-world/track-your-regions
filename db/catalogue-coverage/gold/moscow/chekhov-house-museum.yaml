@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chekhov-house-museum
+ids: {wikidata: Q54996579}
+statements:
+  name: Chekhov House-Museum
+  alias: [House-Museum of A. P. Chekhov, Дом-музей А. П. Чехова, Дом-комод, Chest of Drawers House]
+  shape: point
+  location: {lat: 55.76026, lon: 37.58574}
+  placed_in: Russia > Moscow
+  stood: {from: "1874", source: "https://goslitmuz.ru/museums/dom-muzey-a-p-chekhova/"}
+  construction:
+    - {from: "1873", until: "1874", source: "https://ru.wikipedia.org/wiki/Дом-музей_А._П._Чехова_(Москва)", note: "the house for Lieutenant Colonel Vladimir Rostovtsev, and the left wing rebuilt out of a neighbour's in 1873. The museum has the wing of the Chekhovs built in 1874 (https://goslitmuz.ru/museums/dom-muzey-a-p-chekhova/)"}
+    - {from: "1891", until: "1891", source: "https://ru.wikipedia.org/wiki/Дом-музей_А._П._Чехова_(Москва)", note: "the right wing, a twin of the left"}
+  maker:
+    - {value: Vasily Afanasyev, role: architect, source: "https://ru.wikipedia.org/wiki/Дом-музей_А._П._Чехова_(Москва)"}
+  use:
+    - {value: memorial museum, from: "1954-07-14", source: "https://ru.wikipedia.org/wiki/Дом-музей_А._П._Чехова_(Москва)", note: "of the State Literary Museum"}
+    - {value: dwelling, from: "1875", until: "", source: "https://ru.wikipedia.org/wiki/Дом-музей_А._П._Чехова_(Москва)", note: "of Doctor Yakov Korneyev, who let the wings; the Chekhovs paid 650 roubles a year"}
+  access: {value: open, source: "https://goslitmuz.ru/museums/dom-muzey-a-p-chekhova/", note: "11:00-18:00, on Wednesday and Thursday 11:00-21:00, the ticket office half an hour less. 450 roubles, 350 reduced, and the last Friday of the month is free (https://goslitmuz.ru/visitors/ticket_price/)"}
+  season_rule: {value: "every day but Monday; shut on 31 December 2026 and on 1, 2 and 7 January 2027", source: "https://goslitmuz.ru/museums/dom-muzey-a-p-chekhova/"}
+  visible: something
+  address: "Sadovaya-Kudrinskaya ulitsa 6"
+  website: "https://goslitmuz.ru/museums/dom-muzey-a-p-chekhova/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Дом-музей_А._П._Чехова_(Москва)"
+  picture: "Chekhov museum Moscow vid s Sadovoi.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Дом-музей_А._П._Чехова_(Москва)"
+  - "https://goslitmuz.ru/museums/dom-muzey-a-p-chekhova/"
+  - "https://goslitmuz.ru/visitors/ticket_price/"
+unmodelled:
+  - fact: "Anton Chekhov lived in the wing of this house from 27 August 1886 to April 1890"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A small red house on the Garden Ring with bay windows, which Chekhov called a chest of drawers. He lived here with his mother, sister and
+  younger brother, saw patients from noon to three, and wrote Ivanov, The Steppe and A Dreary Story.
+  On 21 April 1890 he left from here for Sakhalin; the family gave up the flat days later.
+  The first Chekhov museum of Moscow was a room at the library of the Rumyantsev Museum, opened in 1912 in the Pashkov House.
+  The rooms were put back from the drawings and memories of his brother and sister. His writing desk is the real one.

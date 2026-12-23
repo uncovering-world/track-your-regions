@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garage-museum-of-contemporary-art
+ids: {wikidata: Q4504054}
+statements:
+  name: Garage Museum of Contemporary Art
+  alias: [Garage, Музей современного искусства «Гараж», Garage Center for Contemporary Culture]
+  founded: {from: "2008", source: "https://en.wikipedia.org/wiki/Garage_Museum_of_Contemporary_Art", note: "by Dasha Zhukova and Roman Abramovich, in Melnikov's Bakhmetyevsky bus garage, whose name it kept"}
+  shape: point
+  location: {lat: 55.7278, lon: 37.6016}
+  placed_in: Russia > Moscow
+  within: {value: gorky-park, source: "https://en.wikipedia.org/wiki/Garage_Museum_of_Contemporary_Art"}
+  stood: {from: "1968", source: "https://en.wikipedia.org/wiki/Garage_Museum_of_Contemporary_Art", note: "as the restaurant Vremena Goda"}
+  construction:
+    - {until: "1968", source: "https://en.wikipedia.org/wiki/Garage_Museum_of_Contemporary_Art", note: "the restaurant"}
+    - {until: "2015-06-12", source: "https://ru.wikipedia.org/wiki/Гараж_(музей)", note: "the rebuilding for the museum, with a new front of see-through polycarbonate"}
+  maker:
+    - {value: Rem Koolhaas, role: architect, source: "https://en.wikipedia.org/wiki/Garage_Museum_of_Contemporary_Art", note: "with his office OMA, the museum"}
+    - {value: Igor Vinogradsky, role: architect, source: "https://ru.wikipedia.org/wiki/Гараж_(музей)", note: "the restaurant"}
+    - {value: Igor Pyatkin, role: architect, source: "https://ru.wikipedia.org/wiki/Гараж_(музей)", note: "the restaurant"}
+  use:
+    - {value: art museum, from: "2015-06-12", source: "https://en.wikipedia.org/wiki/Garage_Museum_of_Contemporary_Art"}
+    - {value: restaurant, from: "1968", until: "", source: "https://ru.wikipedia.org/wiki/Гараж_(музей)", note: "the house then stood abandoned for twenty years"}
+  access: {value: open, source: "https://garagemca.org/visit", note: "11:00-22:00, the ticket office half an hour less; 600 roubles"}
+  season_rule: {value: "every day", source: "https://garagemca.org/visit"}
+  visible: something
+  address: "ulitsa Krymsky Val 9, building 32"
+  website: "https://garagemca.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Garage_Museum_of_Contemporary_Art"
+  picture: "Здание Музея современного искусства «Гараж».jpg"
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Garage_Museum_of_Contemporary_Art"
+  - "https://ru.wikipedia.org/wiki/Гараж_(музей)"
+  - "https://garagemca.org/"
+  - "https://garagemca.org/visit"
+  - "https://travelbelka.ru/ekskursii/mesta/garazh/"
+unmodelled: []
+notes: |
+  A museum of contemporary art in Gorky Park, in a Soviet restaurant that Rem Koolhaas put behind panels of see-through polycarbonate and left as it was inside where he could:
+  the brick, some of the tiles and a mosaic of a red-haired girl among leaves are the restaurant's own.
+  In February 2022 the museum stopped making shows for a time; since June 2024 it collects Russian art of the 1980s to the 2020s.
+  In December 2026 it has shows, and its own collection by turns as open storage.
+  The Garage began in a bus garage by Konstantin Melnikov, which is the Jewish Museum now, moved to the park at the turn of 2011 and 2012, and showed in a pavilion
+  of paper tubes by Shigeru Ban until this house opened. It took the name of museum on 1 May 2014.
+  The Narkomfin Building, by a guide of 2026 its second address, has tours of its own.

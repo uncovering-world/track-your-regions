@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tolstoy-estate-museum-in-khamovniki
+ids: {wikidata: Q3329371}
+statements:
+  name: Tolstoy Estate-Museum in Khamovniki
+  alias: [Leo Tolstoy House in Khamovniki, Музей-усадьба Л. Н. Толстого «Хамовники», Музей-усадьба Льва Толстого в Хамовниках, Tolstoy House in Moscow]
+  shape: point
+  location: {lat: 55.73401, lon: 37.58659}
+  placed_in: Russia > Moscow
+  stood: {from: "1805", source: "https://ru.wikipedia.org/wiki/Музей-усадьба_Льва_Толстого_в_Хамовниках", note: "the main house, which came through the fires of 1812 while many outbuildings burnt"}
+  construction:
+    - {from: "1800", until: "1805", source: "https://ru.wikipedia.org/wiki/Музей-усадьба_Льва_Толстого_в_Хамовниках", note: "for Prince Ivan Meshchersky"}
+    - {from: "1882", until: "1883~", source: "https://ru.wikipedia.org/wiki/Музей-усадьба_Льва_Толстого_в_Хамовниках", note: "for Tolstoy: upper floors added, sixteen rooms in all; the family lived in the wing for about a year meanwhile"}
+  use:
+    - {value: memorial museum, from: "1921", source: "https://ru.wikipedia.org/wiki/Музей-усадьба_Льва_Толстого_в_Хамовниках", note: "by an order of Lenin; of the State Museum of Leo Tolstoy since 1939"}
+    - {value: dwelling, from: "1805", until: "1911", source: "https://ru.wikipedia.org/wiki/Музей-усадьба_Льва_Толстого_в_Хамовниках", note: "of the Meshcherskys, the Olsufyevs, from 1874 of one Arnautov, and of the Tolstoys from 1882; his widow sold it to the city in 1911"}
+    - {value: publishing house, from: "1885~", until: "", source: "https://ru.wikipedia.org/wiki/Музей-усадьба_Льва_Толстого_в_Хамовниках", note: "of Tolstoy's works, run by his wife Sofia, in the wing; in 1885 the family of the man who packed the books moved in"}
+  closure:
+    - {from: "2022-09-26", until: "2025-01-03", source: "https://ru.wikipedia.org/wiki/Музей-усадьба_Льва_Толстого_в_Хамовниках", note: "for a restoration, whose works began in May 2023"}
+  access: {value: open, source: "https://tolstoymuseum.ru/about/museum-and-branches/khamovniki/", note: "Tuesday and Thursday 12:00-20:00, the other days 10:00-18:00, the ticket office half an hour less; shut on the last Friday of the month for cleaning. 500 roubles, 250 reduced; the garden alone 100 and 50 (https://travelbelka.ru/ekskursii/mesta/muzey-tolstogo/)"}
+  season_rule: {value: "every day but Monday; shut from 31 December 2026 to 2 January 2027 and on 7 January", source: "https://tolstoymuseum.ru/news/2026/12/22/90291/"}
+  visible: something
+  address: "ulitsa Lva Tolstogo 21"
+  website: "https://tolstoymuseum.ru/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Музей-усадьба_Льва_Толстого_в_Хамовниках"
+  picture: "Усадьба Толстого в Хамовниках 05.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Музей-усадьба_Льва_Толстого_в_Хамовниках"
+  - "https://tolstoymuseum.ru/about/museum-and-branches/khamovniki/"
+  - "https://tolstoymuseum.ru/cost-of-services/"
+  - "https://tolstoymuseum.ru/news/2026/12/22/90291/"
+  - "https://travelbelka.ru/ekskursii/mesta/muzey-tolstogo/"
+unmodelled:
+  - fact: "Leo Tolstoy lived in this house with his family from 1882 to 1901"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A wooden house in a garden where the Tolstoys spent their winters: the dining table laid, the children's toys, the
+  low study where he wrote Resurrection and The Death of Ivan Ilyich. The things are the family's own, put back by the list that his widow made in 1911.
+  In 1812 French troops had their winter quarters here, and the house was not set on fire when they left, as others near by were.
+  Upstairs the high rooms were for guests and the low ones for the servants, the daughter Maria and his own desk.
+  The museum's main house, on ulitsa Prechistenka, is another place with another ticket.

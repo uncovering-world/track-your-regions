@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: burganov-house
+ids: {wikidata: Q24799751}
+statements:
+  name: Burganov House
+  alias: [Bourganov's House, Дом Бурганова, Burganov House Museum]
+  shape: point
+  location: {lat: 55.7465, lon: 37.5972}
+  placed_in: Russia > Moscow
+  stood: true
+  maker:
+    - {value: Alexander Burganov, role: designer, source: "https://burganov.ru/2026/11/01/istorija-sozdanija-muzeja-dom-burganova/", note: "the sculptor, who laid out the halls and the yards of the museum himself"}
+  use:
+    - {value: art museum, from: "2001-01-30", source: "https://burganov.ru/2026/11/01/istorija-sozdanija-muzeja-dom-burganova/", note: "of the city, by a decree of that day; the display was made from 2001 to 2005"}
+    - {value: "sculptor's studio", from: "1984", source: "https://en.wikipedia.org/wiki/Bourganov's_House", note: "it goes on beside the display (https://burganov.ru/2026/11/01/istorija-sozdanija-muzeja-dom-burganova/)"}
+  closure:
+    - {source: "https://burganov.ru/kontakty/", note: "for capital repairs; the museum's page names neither the first day nor the last"}
+  access: {value: none, source: "https://burganov.ru/kontakty/", note: "read in December 2026: the museum is closed for capital repairs"}
+  visible: something
+  address: "Bolshoy Afanasyevsky pereulok 15, building 9"
+  website: "https://burganov.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bourganov's_House"
+  picture: "Дом Бурганова.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bourganov's_House"
+  - "https://ru.wikipedia.org/wiki/Дом_Бурганова"
+  - "https://burganov.ru/kontakty/"
+  - "https://burganov.ru/2026/11/01/istorija-sozdanija-muzeja-dom-burganova/"
+unmodelled:
+  - fact: "Alexander Burganov had his studio in this house from 1984"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A sculptor's studio off the Arbat that he gave to the city with the works in it: sculptures in a hall called Pegasus and
+  in three grounds under the sky, two yards and a garden.
+  No page read says when the house was built. The display was laid out from 2001 to 2005, in the hall Pegasus and in three yards under the sky.
+  The ground was the Urusov estate, of which the stables and a few houses of two storeys were left; the house next door, no. 17/1, was given to the museum
+  as a ruin.
+  The museum is shut for repairs, and in the meantime puts its shows on line.

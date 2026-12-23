@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tretyakov-gallery
+ids: {wikidata: Q183334}
+statements:
+  name: Tretyakov Gallery
+  alias: [State Tretyakov Gallery, Государственная Третьяковская галерея, Третьяковка, Moscow City Gallery of Pavel and Sergei Tretyakov]
+  founded: {from: "1856", source: "https://ru.wikipedia.org/wiki/Третьяковская_галерея", note: "the year of Pavel Tretyakov's first two documented purchases of Russian paintings"}
+  shape: point
+  location: {lat: 55.74139, lon: 37.62086}
+  placed_in: Russia > Moscow
+  within: {value: zamoskvorechye, source: "https://travelbelka.ru/ekskursii/mesta/tretyakovskaya-galereya/"}
+  stood: {from: "1874", source: "https://ru.wikipedia.org/wiki/Третьяковская_галерея", note: "the first house built for the pictures, against the mansion that the family had bought in 1851, a year the English article gives"}
+  construction:
+    - {from: "186X", until: "1874", source: "https://ru.wikipedia.org/wiki/Третьяковская_галерея", note: "a house of two floors for the pictures, with a door of its own for visitors; the question of building it arose in 1860"}
+    - {from: "1882", until: "1882", source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "new rooms; the articles count additions in 1873, 1882, 1885 and 1892"}
+    - {from: "1885", until: "1885", source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "new rooms"}
+    - {from: "1892", until: "1892", source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "new rooms"}
+    - {from: "1902", until: "1904", source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "the one front in the manner of an old Russian terem"}
+    - {from: "1927", until: "1936", source: "https://ru.wikipedia.org/wiki/Третьяковская_галерея", note: "the wing on the north side. The Russian article gives 1927-1935, the English one has the new house of two floors in 1936"}
+    - {until: "1956", source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "the Alexander Ivanov Hall; the Russian article has his great canvas in a hall of its own from 1932"}
+    - {from: "1983", until: "1985", source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "the depository, with the restorers' workshops"}
+    - {from: "1985", until: "1994", source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "the administrative building"}
+    - {from: "1986", until: "1995", source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "the rebuilding of the main house"}
+    - {until: "1989", source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "the Engineering Building on the south side, with a conference hall and halls for shows"}
+  maker:
+    - {value: Alexander Kaminsky, role: architect, source: "https://ru.wikipedia.org/wiki/Третьяковская_галерея", note: "the house of 1874"}
+    - {value: Viktor Vasnetsov, role: designer, source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "the painter whose drawings the front follows"}
+    - {value: Vasily Bashkirov, role: architect, source: "https://ru.wikipedia.org/wiki/Третьяковская_галерея", note: "the front of 1902-1904"}
+    - {value: Alexey Shchusev, role: architect, source: "https://ru.wikipedia.org/wiki/Третьяковская_галерея", note: "the halls of 1927-1936; he was the director from 1926"}
+    - {value: A. L. Bernstein, role: architect, source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "the administrative building"}
+    - {value: Igor Vinogradsky, role: architect, source: "https://ru.wikipedia.org/wiki/Третьяковская_галерея", note: "the rebuilding of 1986-1995"}
+    - {value: G. V. Astafyev, role: architect, source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "the rebuilding of 1986-1995"}
+    - {value: B. A. Klimov, role: architect, source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "the rebuilding of 1986-1995"}
+  use: {value: art museum, from: "1867", source: "https://ru.wikipedia.org/wiki/Третьяковская_галерея", note: "opened to visitors in the family's rooms; the city's since 1892, the state's since 3 June 1918"}
+  closure:
+    - {from: "1941", until: "1945-05-17", source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "the pictures were sent away from the war, and bombs damaged the house"}
+    - {from: "1986", until: "1995", source: "https://en.wikipedia.org/wiki/Tretyakov_Gallery", note: "for the rebuilding"}
+  access: {value: open, source: "https://www.tretyakovgallery.ru/for-visitors/museums/istoricheskoe-zdanie/", note: "10:00-21:00, the last way in at 20:00. 700 roubles for the main display in August 2026, 350 or 400 reduced, and shows at a price of their own; a ticket is for one day and one session (https://travelbelka.ru/ekskursii/mesta/tretyakovskaya-galereya/)"}
+  season_rule: {value: "every day but Monday", source: "https://www.tretyakovgallery.ru/for-visitors/museums/istoricheskoe-zdanie/"}
+  visible: something
+  address: "Lavrushinsky pereulok 10"
+  website: "https://www.tretyakovgallery.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tretyakov_Gallery"
+  picture: "Moscow 05-2012 TretyakovGallery.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tretyakov_Gallery"
+  - "https://ru.wikipedia.org/wiki/Третьяковская_галерея"
+  - "https://www.tretyakovgallery.ru/for-visitors/museums/istoricheskoe-zdanie/"
+  - "https://travelbelka.ru/ekskursii/mesta/tretyakovskaya-galereya/"
+unmodelled:
+  - fact: "Pavel Tretyakov, who made the collection, lived in the mansion on Lavrushinsky pereulok among his pictures"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Hall 39, of Nesterov's paintings, was shut in August 2026 while the rest of the gallery was open"
+    class: part-state
+    missing: "works in one part of a place while the rest is open"
+notes: |
+  Russian art from the icons of the 11th century to the first years of the 20th, in 62 halls that run in order of time.
+  Among the works a visitor comes for are Vasnetsov's Bogatyrs, Surikov's Boyarynya Morozova, Ivanov's Appearance of Christ and Serov's
+  Girl with Peaches. The icons hang at the end of the round.
+  Icons that have left: Rublev's Trinity was handed to the Russian Orthodox Church by a decision of President Putin of 15 May 2023, over
+  the protests of art historians and restorers, and has been in the Trinity Cathedral of the Lavra at Sergiyev Posad since 23 June 2024. In April 2026 the Vladimir
+  and the Don icons of the Mother of God were lent to the Church for 49 years: the first to the Cathedral of Christ the Saviour, the
+  second to the Donskoy Monastery.
+  A new building on Kadashevskaya Embankment, joined to this one by a glazed footbridge 57 metres long, was declared finished in March 2024.
+  The house on Krymsky Val is a place of its own. The gallery also keeps the museum houses of Viktor Vasnetsov and of the Tretyakov family.

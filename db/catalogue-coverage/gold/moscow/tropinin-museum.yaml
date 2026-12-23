@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tropinin-museum
+ids: {wikidata: Q12130531}
+statements:
+  name: Tropinin Museum
+  alias: [Museum of V. A. Tropinin and Moscow Artists of His Time, Музей В. А. Тропинина и московских художников его времени, Музей Тропинина]
+  founded: {from: "1969", source: "https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени"}
+  shape: point
+  location: {lat: 55.73383, lon: 37.62279}
+  placed_in: Russia > Moscow
+  within: {value: zamoskvorechye, source: "https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени"}
+  stood: {from: "18XX", source: "https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени", note: "a merchant's house, made over in the Empire style after the fire of 1812; the article gives no year, and https://tonkosti.ru/Музей_Тропинина_и_московских_художников_его_времени has the 1830s"}
+  construction:
+    - {from: "1812", source: "https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени", note: "after the fire: a front of stone with a portico, a mezzanine of wood"}
+    - {from: "1845", until: "1870", source: "https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени", note: "a two-storey wing in the yard, to let, under the Borodin family"}
+    - {from: "1883", until: "1883", source: "https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени", note: "the wing in the yard"}
+  use:
+    - {value: art museum, from: "1971", source: "https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени", note: "a branch of the Ostankino Palace until 1991"}
+    - {value: dwelling, from: "1845", until: "1965", source: "https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени", note: "of the Borodin family to 1870 and of the Petukhovs from 1885, who were let keep it after 1917"}
+  closure:
+    - {from: "2002", until: "2011", source: "https://tonkosti.ru/Музей_Тропинина_и_московских_художников_его_времени", note: "for the repair, after hot water had flooded the house in 2001 (https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени)"}
+  access: {value: open, source: "https://tonkosti.ru/Музей_Тропинина_и_московских_художников_его_времени", note: "10:00-18:00, on Thursday 13:00-21:00; 200 roubles, 100 reduced, the third Sunday of the month free. The page has no date, and the museum's own site did not answer in December 2026; the city wrote of its shows in February 2026 (https://www.mos.ru/news/item/165913073/)"}
+  season_rule: {value: "every day but Monday", source: "https://tonkosti.ru/Музей_Тропинина_и_московских_художников_его_времени"}
+  visible: something
+  address: "Shchetininsky pereulok 10, building 1"
+  website: {value: "https://museum-tropinina.ru/", source: "https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени", note: "not opened: the site refused the reading"}
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени"
+  picture: "Музей Тропинина.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Музей_В._А._Тропинина_и_московских_художников_его_времени"
+  - "https://tonkosti.ru/Музей_Тропинина_и_московских_художников_его_времени"
+  - "https://www.mos.ru/news/item/157990073/"
+  - "https://www.mos.ru/news/item/165913073/"
+unmodelled:
+  - fact: "Felix Vishnevsky, the collector who gave the pictures, was the chief keeper of the museum and lived in the mezzanine of the house to the end of his life"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A small house with a garden that shows the painting of Moscow at the end of the 18th century and in the 19th, the years of the portrait painter Vasily Tropinin. It is a museum
+  of art and not a memorial house of his, and it keeps no display that stays: the shows change, and only Tropinin's self-portrait with
+  the view of the Kremlin is always on the wall.
+  The pictures are the collection of Felix Vishnevsky, to whom Nikolai Petukhov left the house in 1965, and who gave both to the state.

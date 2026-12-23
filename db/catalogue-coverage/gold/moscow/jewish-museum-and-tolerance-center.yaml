@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jewish-museum-and-tolerance-center
+ids: {wikidata: Q4173165}
+statements:
+  name: Jewish Museum and Tolerance Center
+  alias: [Еврейский музей и центр толерантности, Russian Jewish Museum of Tolerance, Bakhmetyevsky Bus Garage, Бахметьевский гараж]
+  shape: point
+  location: {lat: 55.78917, lon: 37.60805}
+  placed_in: Russia > Moscow
+  stood: {from: "1927-11-01", source: "https://ru.wikipedia.org/wiki/Бахметьевский_гараж", note: "the bus garage, when the first sixty buses moved in; it was finished in April 1928"}
+  construction:
+    - {from: "1926", until: "1928-04", source: "https://ru.wikipedia.org/wiki/Бахметьевский_гараж", note: "the garage"}
+    - {from: "2002", until: "2008", source: "https://ru.wikipedia.org/wiki/Бахметьевский_гараж", note: "the restoration. In 2001 the new owners began to take down the roof trusses and were stopped by public protest; the lost ones were made anew"}
+  maker:
+    - {value: Konstantin Melnikov, role: architect, source: "https://ru.wikipedia.org/wiki/Бахметьевский_гараж"}
+    - {value: Vladimir Shukhov, role: designer, source: "https://ru.wikipedia.org/wiki/Бахметьевский_гараж", note: "the engineer of the steel trusses of the roof"}
+    - {value: A. Vorontsov, role: architect, source: "https://ru.wikipedia.org/wiki/Бахметьевский_гараж", note: "the restoration"}
+    - {value: G. Mudrov, role: architect, source: "https://ru.wikipedia.org/wiki/Бахметьевский_гараж", note: "the restoration"}
+    - {value: Yuri Grigoryan, role: architect, source: "https://ru.wikipedia.org/wiki/Бахметьевский_гараж", note: "with his office Meganom, the inside of 2008"}
+    - {value: Jamie Fobert, role: architect, source: "https://ru.wikipedia.org/wiki/Бахметьевский_гараж", note: "the inside of 2008 as a hall for shows"}
+  use:
+    - {value: history museum, from: "2012-11-08", source: "https://ru.wikipedia.org/wiki/Еврейский_музей_и_центр_толерантности"}
+    - {value: art centre, from: "2008-06-12", until: "2011", source: "https://ru.wikipedia.org/wiki/Бахметьевский_гараж", note: "the Garage, now a museum in Gorky Park; the end is by the article on the museum (https://ru.wikipedia.org/wiki/Еврейский_музей_и_центр_толерантности), and this one says 2012"}
+    - {value: bus garage, from: "1927-11-01", until: "1999", source: "https://ru.wikipedia.org/wiki/Бахметьевский_гараж"}
+  access: {value: open, source: "https://www.jewish-museum.ru/visitors/", note: "Sunday to Thursday 12:00-22:00, tickets to 21:00; Saturday 18:00-23:00, tickets to 21:30; shut on Jewish holidays. 500 roubles for the main display"}
+  season_rule: {value: "every day but Friday; shut from 16:00 on 29 December 2026 to 2 January 2027", source: "https://www.jewish-museum.ru/news/grafik-raboty-muzeya-v-zimnie-prazdniki/"}
+  visible: something
+  address: "ulitsa Obraztsova 11, building 1A"
+  website: "https://www.jewish-museum.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jewish_Museum_and_Tolerance_Center"
+  picture: "Jewish Museum and Tolerance Center Moscow Main Entrance.jpg"
+kinds:
+  history-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jewish_Museum_and_Tolerance_Center"
+  - "https://ru.wikipedia.org/wiki/Еврейский_музей_и_центр_толерантности"
+  - "https://ru.wikipedia.org/wiki/Бахметьевский_гараж"
+  - "https://www.jewish-museum.ru/"
+  - "https://www.jewish-museum.ru/visitors/"
+  - "https://www.jewish-museum.ru/news/grafik-raboty-muzeya-v-zimnie-prazdniki/"
+unmodelled: []
+notes: |
+  The story of the Jews of Russia from the end of the 19th century on, told by films, talking screens and rebuilt streets more than by old things: a small
+  town of the Pale, a café in Odessa, the war with a T-34 tank and a U-2 aeroplane, the Soviet years. Art shows run beside it, on tickets of their own.
+  The hall itself is a work of the Russian avant-garde: a slanting parallelogram that Konstantin Melnikov drew so that buses never had to turn round or reverse,
+  under Vladimir Shukhov's thin steel roof.

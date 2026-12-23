@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: state-pushkin-museum
+ids: {wikidata: Q4146877}
+statements:
+  name: State Pushkin Museum
+  alias: [Pushkin House Museum on Prechistenka, Государственный музей А. С. Пушкина, ГМП, Khrushchev-Seleznyov Estate, Усадьба Хрущёвых — Селезнёвых]
+  founded: {from: "1957", source: "https://ru.wikipedia.org/wiki/Государственный_музей_А._С._Пушкина", note: "at first a part of the State Literary Museum, for a few months"}
+  shape: point
+  location: {lat: 55.74376, lon: 37.59715}
+  placed_in: Russia > Moscow
+  stood: {from: "1817", source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых"}
+  construction:
+    - {from: "1814", until: "1817", source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "for Alexander Khrushchev, of wood on the stone base of a mansion burnt in 1812"}
+    - {from: "1881", until: "1881", source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "a winter garden"}
+    - {from: "1996", until: "1999", source: "https://ru.wikipedia.org/wiki/Государственный_музей_А._С._Пушкина", note: "rooms under the ground, and a glass roof over the yard that joins the buildings"}
+  maker:
+    - {value: Nikolai Artemovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "the winter garden"}
+    - {value: Gavriil Zamaraev, role: artist, source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "the relief on the front to Prechistenka"}
+    - {value: Yevgeny Rosenblum, role: designer, source: "https://ru.wikipedia.org/wiki/Государственный_музей_А._С._Пушкина", note: "the display of the museum"}
+  use:
+    - {value: literary museum, from: "1961", source: "https://ru.wikipedia.org/wiki/Государственный_музей_А._С._Пушкина", note: "a show for the 150th anniversary of Pushkin's birth was here in 1949"}
+    - {value: ministry, from: "1945", until: "", source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "of foreign affairs, for a few years, after which the State Literary Museum had the house again"}
+    - {value: literary museum, from: "1940", until: "1945", source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "of the State Literary Museum, with a show about Mayakovsky"}
+    - {value: toy museum, from: "1924", until: "1931", source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "with a library and a school of toy making"}
+    - {value: military museum, from: "1922", until: "1924", source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил", note: "of the Red Army and Fleet, now the Central Armed Forces Museum; the English article on it sends it to Vozdvizhenka in 1922"}
+    - {value: dwelling, from: "1917~", until: "", source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "shared flats, in the outbuildings"}
+    - {value: orphanage, from: "1906", until: "1917~", source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "a boarding school of the Moscow nobility, named after Dmitry and Anna Seleznyov"}
+    - {value: dwelling, from: "1817", until: "1906", source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "of the Khrushchevs, from the 1840s of the tea merchants Rudakov, from 1860 of the Seleznyovs"}
+  access: {value: open, source: "https://www.pushkinmuseum.ru/posetitelyam/rezhim-raboty-i-kontakty/", note: "10:00-18:00, on Thursday 13:00-21:00, the ticket office half an hour less; free on the Wednesday of the third week of the month. 600 roubles for all the shows of the house, 300 reduced (https://www.pushkinmuseum.ru/posetitelyam/stoimost-biletov/)"}
+  season_rule: {value: "every day but Monday", source: "https://www.pushkinmuseum.ru/posetitelyam/rezhim-raboty-i-kontakty/"}
+  visible: something
+  address: "ulitsa Prechistenka 12/2"
+  website: "https://www.pushkinmuseum.ru/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Государственный_музей_А._С._Пушкина"
+  picture: "Prechistenka pushkin museum corner.jpg"
+kinds:
+  history-museums: {}
+  historic-houses: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Государственный_музей_А._С._Пушкина"
+  - "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых"
+  - "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил"
+  - "https://www.pushkinmuseum.ru/"
+  - "https://www.pushkinmuseum.ru/posetitelyam/rezhim-raboty-i-kontakty/"
+  - "https://www.pushkinmuseum.ru/posetitelyam/stoimost-biletov/"
+unmodelled:
+  - fact: "One article gives the house to the architects Domenico Gilardi and Afanasy Grigoriev, the other calls that a supposition"
+    class: attributed-maker
+    missing: "a maker who is only supposed"
+notes: |
+  A museum about the poet Alexander Pushkin and his time: portraits, first editions, rooms of a nobleman's house. It is a museum about him and
+  no home of his; the flat he hired on the Arbat is a branch of this museum and a place of its own.
+  The house is a wooden Empire mansion of the years after the fire of 1812, with a front to each of its two streets.
+  Not to be taken for the Pushkin Museum of Fine Arts on Volkhonka.

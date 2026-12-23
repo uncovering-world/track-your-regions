@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pushkin-museum-of-fine-arts
+ids: {wikidata: Q4872}
+statements:
+  name: Pushkin Museum of Fine Arts
+  alias: [Pushkin State Museum of Fine Arts, Государственный музей изобразительных искусств имени А. С. Пушкина, ГМИИ имени А. С. Пушкина, Alexander III Museum of Fine Arts]
+  shape: point
+  location: {lat: 55.74729, lon: 37.60509}
+  placed_in: Russia > Moscow
+  founded: {from: "1912-05-31", source: "https://pushkinmuseum.art/museum/buildings/main/index.php?lang=ru", note: "opened"}
+  stood: {from: "1912-05-31", source: "https://pushkinmuseum.art/museum/buildings/main/index.php?lang=ru"}
+  construction:
+    - {from: "1898-08-17", until: "1912-05-31", source: "https://pushkinmuseum.art/museum/buildings/main/index.php?lang=ru", note: "from the laying of the first stone to the opening; a fire in 1904 destroyed most of what stood by then, and more than 175 cases of casts (https://ru.wikipedia.org/wiki/Государственный_музей_изобразительных_искусств_имени_А._С._Пушкина)"}
+  maker:
+    - {value: Roman Klein, role: architect, source: "https://ru.wikipedia.org/wiki/Государственный_музей_изобразительных_искусств_имени_А._С._Пушкина"}
+    - {value: Vladimir Shukhov, role: designer, source: "https://ru.wikipedia.org/wiki/Государственный_музей_изобразительных_искусств_имени_А._С._Пушкина", note: "the engineer of the glass roof"}
+    - {value: Ivan Rerberg, role: builder, source: "https://ru.wikipedia.org/wiki/Государственный_музей_изобразительных_искусств_имени_А._С._Пушкина", note: "the engineer who worked with Klein"}
+  closure:
+    - {from: "1941~", until: "1946-10-03", source: "https://ru.wikipedia.org/wiki/Государственный_музей_изобразительных_искусств_имени_А._С._Пушкина", note: "the things were sent to Siberia and the Urals, and bombs damaged the house; the article gives no day of closing"}
+  use:
+    - {value: art museum, from: "1912-05-31", source: "https://pushkinmuseum.art/museum/buildings/main/index.php?lang=ru", note: "at first of Moscow University"}
+    - {value: exhibition hall, from: "1949", until: "1953", source: "https://ru.wikipedia.org/wiki/Государственный_музей_изобразительных_искусств_имени_А._С._Пушкина", note: "of the gifts sent to Stalin for his seventieth birthday, while the museum's own things were put away"}
+  access: {value: open, source: "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru", note: "Tuesday and Wednesday 11:00-20:00, Thursday and Friday 11:00-21:00, Saturday 10:00-21:00, Sunday 10:00-20:00; the last way in an hour before. 700 roubles, 500 reduced, the great shows at a price of their own (https://pushkinmuseum.art/visitors/tickets/index.php?lang=ru)"}
+  season_rule: {value: "every day but Monday; shut on 1 January, and open every day from 2 to 10 January 2027", source: "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru"}
+  visible: something
+  address: "ulitsa Volkhonka 12"
+  website: "https://pushkinmuseum.art/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pushkin_Museum"
+  picture: "Gmii.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pushkin_Museum"
+  - "https://ru.wikipedia.org/wiki/Государственный_музей_изобразительных_искусств_имени_А._С._Пушкина"
+  - "https://pushkinmuseum.art/museum/buildings/main/index.php?lang=ru"
+  - "https://pushkinmuseum.art/museum/quarter/index.php?lang=ru"
+  - "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru"
+  - "https://pushkinmuseum.art/visitors/tickets/index.php?lang=ru"
+  - "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru"
+  - "https://travelbelka.ru/ekskursii/mesta/pushkinskiy-muzey/"
+unmodelled: []
+notes: |
+  Moscow's museum of the art of other lands: Egypt, Greece and Rome, the painters of Europe to the beginning of the 19th century, the finds of Heinrich Schliemann from Troy, and halls of plaster casts from the
+  first plan of its founder, Ivan Tsvetaev. It has nothing to do with the poet but the name, given in 1937.
+  The Impressionists, Van Gogh and Picasso are not in this house: they hang in the Gallery next door at Volkhonka 14, on a ticket of its own; one ticket
+  for both houses costs 1,800 roubles, 2,200 at weekends.
+  On 31 December 2026 it is open 10:00-17:00. The main house is to shut for a rebuilding as a later stage of the museum quarter; no page names the day.
+  The museum also keeps the flat of the pianist Sviatoslav Richter and a teaching museum of casts.

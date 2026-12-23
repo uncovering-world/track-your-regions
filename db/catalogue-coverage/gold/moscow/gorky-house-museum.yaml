@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gorky-house-museum
+ids: {wikidata: Q16678355}
+statements:
+  name: Gorky House-Museum
+  alias: [Gorky Museum, Ryabushinsky House, Музей-квартира А. М. Горького, Особняк Рябушинского]
+  shape: point
+  location: {lat: 55.75815, lon: 37.59636}
+  placed_in: Russia > Moscow
+  stood: {from: "1903", source: "https://ru.wikipedia.org/wiki/Особняк_С._П._Рябушинского"}
+  construction:
+    - {from: "1900", until: "1903", source: "https://ru.wikipedia.org/wiki/Особняк_С._П._Рябушинского", note: "for the businessman Stepan Ryabushinsky; the museum's Russian article says 1902"}
+  maker:
+    - {value: Fyodor Schechtel, role: architect, source: "https://ru.wikipedia.org/wiki/Особняк_С._П._Рябушинского"}
+  use:
+    - {value: memorial museum, from: "1965-05-28", source: "https://ru.wikipedia.org/wiki/Особняк_С._П._Рябушинского", note: "of the Gorky Institute of World Literature"}
+    - {value: dwelling, from: "1931", until: "1965", source: "https://ru.wikipedia.org/wiki/Особняк_С._П._Рябушинского", note: "of Maxim Gorky and his family; after his death of Nadezhda Peshkova, the widow of his son, who worked for the museum"}
+    - {value: offices of a cultural society, until: "", source: "https://ru.wikipedia.org/wiki/Особняк_С._П._Рябушинского", note: "for cultural ties with other countries, after the nursery and before Gorky"}
+    - {value: nursery, from: "1921", until: "1925", source: "https://ru.wikipedia.org/wiki/Особняк_С._П._Рябушинского", note: "the children's home and laboratory International Solidarity, of the Russian Psychoanalytic Society"}
+    - {value: publishing house, from: "1919", until: "1921", source: "https://ru.wikipedia.org/wiki/Особняк_С._П._Рябушинского", note: "the State Publishing House"}
+    - {value: government office, from: "1917", until: "1919", source: "https://ru.wikipedia.org/wiki/Особняк_С._П._Рябушинского", note: "visas and passports, of the People's Commissariat for Foreign Affairs"}
+    - {value: dwelling, from: "1903", until: "1917", source: "https://ru.wikipedia.org/wiki/Особняк_С._П._Рябушинского", note: "of the Ryabushinsky family, who left Russia"}
+  access: {value: open, source: "https://museum.imli.ru/расписание", note: "10:00-18:00, the last way in at 17:30, to the chapel upstairs until 17:40; shut on the last Thursday of the month. The Russian article on the museum has 450 roubles (https://ru.wikipedia.org/wiki/Музей-квартира_А._М._Горького_(Москва)), the English one free entry; the museum's own list of prices is a picture that could not be read"}
+  season_rule: {value: "Wednesday to Sunday; shut from 30 December 2026 to 7 January 2027", source: "https://museum.imli.ru/"}
+  visible: something
+  address: "Malaya Nikitskaya ulitsa 6/2, building 5"
+  website: "https://museum.imli.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gorky_Museum"
+  picture: "Ryabushinsky House 02 by shakko.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  architecture: {}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gorky_Museum"
+  - "https://ru.wikipedia.org/wiki/Особняк_С._П._Рябушинского"
+  - "https://ru.wikipedia.org/wiki/Музей-квартира_А._М._Горького_(Москва)"
+  - "https://museum.imli.ru/"
+  - "https://museum.imli.ru/расписание"
+unmodelled:
+  - fact: "Maxim Gorky lived in this house from 1931 to his death in 1936"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Alexei Tolstoy lived in an outbuilding of the house from 1942 to 1945"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The house is as much the sight as the writer: Fyodor Schechtel's Art Nouveau stairs are shaped like a wave, with a lamp like a jellyfish on
+  the crest, and the floors go from the sea below to the hills above.
+  Under the roof is a secret chapel of the Old Believers, whose worship was not allowed when the house was built.
+  Gorky did not choose the house and called it absurd; he lived on the ground floor, with his son's family above. In the 1970s a bulky
+  listening device was found in a wall.
+  The way in is from ulitsa Spiridonovka.
