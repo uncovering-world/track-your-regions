@@ -379,6 +379,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0305](0305-an-item-held-by-number-is-refused-only-on-two-sure-readings.md) | An item held by number is refused only on two sure readings | Accepted | 2026-12-23 |
 | [0306](0306-a-work-holds-the-range-of-dates-its-source-gives.md) | A work holds the range of dates its source gives | Accepted | 2026-12-23 |
 | [0307](0307-the-kinds-the-catalogue-lacks-stand-in-one-order-the-survey-lists-give.md) | The kinds the catalogue lacks stand in one order, which the survey lists give | Accepted | 2026-12-23 |
+| [0309](0309-a-markers-address-is-read-by-the-layers-build-from-the-house-it-hangs-on.md) | A marker's address is read by the layer's build from the house it hangs on | Accepted | 2026-12-23 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
