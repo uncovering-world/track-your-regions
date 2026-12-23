@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: newlands
+ids: {wikidata: Q3045283}
+statements:
+  name: Newlands Cricket Ground
+  alias: [Newlands, Nuweland-krieketveld, YesPlay Newlands]
+  shape: area
+  location: {lat: -33.97361, lon: 18.46889}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "1888", until: "", source: "https://en.wikipedia.org/wiki/Newlands_Cricket_Ground", note: "the first pavilion, for which the club's members paid"}
+    - {from: "1991", until: "1997", source: "https://af.wikipedia.org/wiki/Nuweland-krieketveld", note: "pavilions took the place of a part of the grass banks"}
+  stood: {from: "1888-01-02", source: "https://en.wikipedia.org/wiki/Newlands_Cricket_Ground", note: "the day it was opened with a match"}
+  use: {value: cricket ground, from: "1888-01-02", source: "https://en.wikipedia.org/wiki/Newlands_Cricket_Ground"}
+  access: {value: open, source: "https://wpcricket.co.za/", note: "by ticket, for matches; the next ones are South Africa against England from 3 January 2027 and MI Cape Town from 20 January. Guided tours are offered by the ground's page (December 2026)"}
+  visible: something
+  website: "https://wpcricket.co.za/newlands-cricket-ground/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Newlands_Cricket_Ground"
+  picture: "Newlands Cricket Ground.jpg"
+  outline: {osm: relation/6949707}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3045283"
+  - "https://en.wikipedia.org/wiki/Newlands_Cricket_Ground"
+  - "https://af.wikipedia.org/wiki/Nuweland-krieketveld"
+  - "https://de.wikipedia.org/wiki/Newlands_Cricket_Ground"
+  - "https://wpcricket.co.za/"
+  - "https://wpcricket.co.za/newlands-cricket-ground/"
+  - "https://wpcricket.co.za/visiting-tours/"
+notes: |
+  A cricket ground with Table Mountain and Devil's Peak above it, one of the oldest sports grounds of the country, home of Western Province and MI
+  Cape Town. It seats 25,000; one can still sit on a grass bank, under the oaks.
+  Its first Test match was in March 1889, England against South Africa. In 2019 a complex of offices beside the field was agreed on; the field and
+  its stands were left out of it. The floodlights were renewed for the World Cup of 2027.
+  The survey's line joins two grounds that lie side by side. This file is the cricket ground, where one can still see a match; the rugby stadium,
+  empty since 2021, is the file newlands-rugby-stadium.

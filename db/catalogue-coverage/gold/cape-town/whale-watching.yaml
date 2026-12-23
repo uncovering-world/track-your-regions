@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: whale-watching
+statements:
+  name: Whale watching
+  shape: none
+  placed_in:
+    - {value: South Africa > Western Cape > Overberg > Overstrand, source: "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/"}
+    - {value: South Africa > Western Cape > Cape Town, source: "https://www.boatcompany.co.za/whale-dolphin-watching/"}
+  held_at:
+    - {value: hermanus, source: "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/", note: "from the cliff path, and by boat from the New Harbour"}
+    - {value: false-bay, source: "https://www.boatcompany.co.za/whale-dolphin-watching/", note: "by boat from Simon's Town"}
+  season: {value: "held:06/11", source: "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/", note: "most whales from August to October, by https://novanews.co.za/?p=346102; other pages have the last ones leave early in December"}
+  access: {value: open, source: "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/", note: "from the shore free and at any hour; by boat for a ticket, when the weather allows"}
+  visible: something
+  website: "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/"
+  picture: "Hermanus whale watchers old harbour.jpg"
+kinds:
+  wildlife-encounters: {}
+sources:
+  - "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/"
+  - "https://www.boatcompany.co.za/whale-dolphin-watching/"
+  - "https://novanews.co.za/?p=346102"
+  - "https://www.whalewatchsa.com/"
+  - "https://www.euronews.com/2026/10/07/southern-right-whales-return-to-south-africa-drawing-crowds-to-the-coast"
+  - "https://en.wikipedia.org/wiki/Hermanus"
+  - "https://af.wikipedia.org/wiki/Hermanus"
+unmodelled:
+  - fact: "Whales are watched from any headland of South Africa's southern coast, De Kelders and Gansbaai among them"
+    class: one-of-many-places
+    missing: "an open set of places where a thing is done, most of them without a file"
+notes: |
+  Watching whales from the shore or from a boat. The southern right whales come close to the land to mate and to give birth, so that at Hermanus one sees them from the
+  cliff path, sometimes only a few metres off.
+  Humpback whales pass in the same months, and Bryde's whales are here all year.
+  Boats leave from the New Harbour at Hermanus, from Kleinbaai at Gansbaai and from Simon's Town, where one company holds the licence. Only
+  boats with a permit may come near the whales.
+  In 2026 the first right whales were seen at the beginning of May, weeks before the usual time.

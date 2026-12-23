@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q1368280}
+statements:
+  name: Newlands Stadium
+  alias:
+    - Nuwelandstadion
+    - Newlands Rugby Stadium
+    - {value: Norwich Park Newlands, from: "1996", until: "2000", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "a sponsor's name"}
+    - {value: Fedsure Park Newlands, from: "2000", until: "2002", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "a sponsor's name"}
+    - {value: DHL Newlands, from: "2011", until: "", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "a sponsor's name"}
+  shape: area
+  location: {lat: -33.97056, lon: 18.46833}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "1919", until: "1919", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "the first permanent stands of concrete"}
+    - {from: "1927", until: "1927", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "a new grandstand, and the field turned to run from north to south"}
+    - {from: "1931", until: "1931", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "the South stand enlarged"}
+    - {from: "195X", until: "195X", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "parts of a new grandstand and of the South stand"}
+    - {from: "197X", until: "197X", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "several stands built or renovated"}
+    - {from: "198X", until: "198X", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "the Danie Craven stand in place of the old South stand"}
+    - {from: "1990", until: "1995", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "made ready for the Rugby World Cup in three phases"}
+  stood: {from: "1890-05-31", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "the day of the first official match; built in 1888, by https://en.wikipedia.org/wiki/Stormers"}
+  use: {value: rugby ground, from: "1890-05-31", until: "2021", source: "https://en.wikipedia.org/wiki/Stormers", note: "the Stormers and Western Province moved to Cape Town Stadium"}
+  access: {value: none, source: "https://en.wikipedia.org/wiki/Stormers", note: "no matches since the move of 2021"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Newlands_Stadium"
+  picture: "Stormers rugby.jpg"
+  outline: {osm: relation/6951017}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1368280"
+  - "https://en.wikipedia.org/wiki/Newlands_Stadium"
+  - "https://af.wikipedia.org/wiki/Nuwelandstadion"
+  - "https://en.wikipedia.org/wiki/Stormers"
+notes: |
+  The rugby stadium beside the cricket ground, where Western Province played for 131 years. The Rugby World Cup of 1995 opened here. It has 51,900
+  places, some of them to stand.
+  Football clubs played here at times too, Ajax Cape Town and Santos among them.
+  In 2020 it was to be sold and pulled down for flats and shops; former players asked for it to be protected as heritage, which was not decided in March 2023.
+  In October 2025 it was still unsold. No page read says that it has been demolished, so its period is open and only its use has ended.
+  It is not a line of the survey by itself: the line newlands names the two grounds together, and a rugby match was held here until 2021.

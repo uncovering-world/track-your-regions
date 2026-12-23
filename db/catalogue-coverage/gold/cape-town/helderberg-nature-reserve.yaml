@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: helderberg-nature-reserve
+ids: {wikidata: Q1601757}
+statements:
+  name: Helderberg Nature Reserve
+  alias:
+    - {value: Land-en-Zeezicht Nature Reserve, from: "1960", until: "", source: "https://helderbergnaturereserve.co.za/about/", note: "the name it was proclaimed under"}
+  shape: area
+  location: {lat: -34.03306, lon: 18.87444}
+  address: {value: "Verster Avenue, Somerset West", source: "https://helderbergnaturereserve.co.za/blog/visitor-centre-closure/"}
+  placed_in: South Africa > Western Cape > Cape Town
+  founded: {from: "1960-09-23", source: "https://helderbergnaturereserve.co.za/about/", note: "the day it was proclaimed; the German article has 1964"}
+  access: {value: open, source: "https://helderbergnaturereserve.co.za/the-reserve/day-visitors/", note: "every day from 07:30, for R30, children from 3, students and people of 60 and over R20, a car R20: to 20:00 from December to February, to 19:00 in March and November, to 17:30 from April to October (page of July 2022)"}
+  visible: something
+  website: "https://helderbergnaturereserve.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Helderberg_Nature_Reserve"
+  picture: "Helderberg Nature Reserve - Cape Town SA 1.jpg"
+  outline: {osm: way/89472146}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1601757"
+  - "https://en.wikipedia.org/wiki/Helderberg_Nature_Reserve"
+  - "https://de.wikipedia.org/wiki/Helderberg_Nature_Reserve"
+  - "https://helderbergnaturereserve.co.za/about/"
+  - "https://helderbergnaturereserve.co.za/the-reserve/day-visitors/"
+  - "https://helderbergnaturereserve.co.za/the-reserve/walking-trails/"
+  - "https://helderbergnaturereserve.co.za/blog/visitor-centre-closure/"
+notes: |
+  398 hectares of fynbos on the slopes of the Helderberg above Somerset West, with proteas, over 170 kinds of birds, a picnic ground and a view over False Bay. About 600 kinds of plants grow here.
+  Eight trails start from it, from a short round to a day's climb. Those to the West Peak and the Dome leave the reserve and are for
+  experienced hikers. No fires are allowed on the trails.
+  The city owns it and runs it with the Friends of the Helderberg Nature Reserve. The German article calls it private.
+  The visitor centre was shut for repairs from 2 November 2026, for three weeks at the least; no page read says that it is open again.

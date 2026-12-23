@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: constantia-wine-route
+ids: {wikidata: Q1127739}
+statements:
+  name: Constantia wine valley
+  alias: [Constantia Wine Route, Constantia Valley, Constantia]
+  shape: area
+  location: {value: {lat: -34.03139, lon: 18.41833}, source: "https://www.wikidata.org/wiki/Q1127739", note: "the point of the suburb of Constantia, which the valley is"}
+  placed_in: South Africa > Western Cape > Cape Town
+  access: {value: open, source: "https://constantiawineroute.com/our-winefarms/", note: "each farm has its own gate, hours and tasting fee; there is no ticket for the route"}
+  visible: something
+  website: "https://constantiawineroute.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Constantia,_Cape_Town"
+  picture: "Constantia vineyards.jpg"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1127739"
+  - "https://en.wikipedia.org/wiki/Constantia,_Cape_Town"
+  - "https://af.wikipedia.org/wiki/Constantia"
+  - "https://nl.wikipedia.org/wiki/Constantia_(wijnstreek)"
+  - "https://constantiawineroute.com/"
+  - "https://constantiawineroute.com/our-winefarms/"
+  - "https://www.wosa.co.za/The-Industry/Winegrowing-Areas/Winelands-of-South-Africa/"
+unmodelled:
+  - fact: "Constantia in Cape Town is a ward of the Wine of Origin scheme, in the district of Cape Town"
+    class: product-label
+    missing: "a protected designation of a wine's origin, and when it was granted"
+notes: |
+  The valley at the foot of the Constantiaberg, some 20 kilometres south of the centre, where wine has been made since the 17th century. About 220 slaves worked its land over 150 years.
+  Seven farms belong to the wine route: Groot Constantia, Klein Constantia, Buitenverwachting, Steenberg, Eagles' Nest, Constantia Glen
+  and Beau Constantia. The first four have files of their own and say from their side that they stand in the valley. It is a wine
+  district with ground of its own, and no group of places: so it is an area, and a farm is `within` it.
+  The slopes look east to False Bay and are cooled by its wind; the wine they are known for today is Sauvignon Blanc, and in the 18th
+  and 19th centuries it was the sweet Constantia, on which there is the file vin-de-constance. Under apartheid the coloured and black people who lived here
+  as farmers and farm workers were forced out in the late 1960s.
+  The Wikidata item and the article are those of the suburb of Constantia; no item of the wine valley was found.

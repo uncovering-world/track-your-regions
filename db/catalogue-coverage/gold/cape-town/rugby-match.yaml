@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rugby-match
+statements:
+  name: A rugby match in Cape Town
+  alias: [Stormers match, Rugby at Cape Town Stadium]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Stormers"}
+  held_at:
+    - {value: cape-town-stadium, from: "2021", source: "https://en.wikipedia.org/wiki/Stormers", note: "home of the Stormers and Western Province since they left Newlands"}
+    - {value: newlands-rugby-stadium, from: "1890-05-31", until: "2021", source: "https://en.wikipedia.org/wiki/Newlands_Stadium", note: "from the first official match there; the move of 2021 is told in the article on the Stormers"}
+  season: {value: "held:09/06", source: "https://en.wikipedia.org/wiki/2026–27_United_Rugby_Championship", note: "the months of this league alone, whose season of 2026/27 runs from 19 September to 19 June"}
+  season_rule: {value: "On days when the Stormers play at home; the league breaks for the matches of the national teams", source: "https://en.wikipedia.org/wiki/2026–27_United_Rugby_Championship"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium", note: "by ticket"}
+  visible: something
+  picture: {rule: "A crowd and a match of the Stormers or of South Africa in Cape Town Stadium", note: "no picture of a match there was found on Commons in December 2026"}
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Stormers"
+  - "https://af.wikipedia.org/wiki/Stormers"
+  - "https://en.wikipedia.org/wiki/United_Rugby_Championship"
+  - "https://en.wikipedia.org/wiki/2026–27_United_Rugby_Championship"
+  - "https://en.wikipedia.org/wiki/Newlands_Stadium"
+  - "https://en.wikipedia.org/wiki/Cape_Town_Stadium"
+notes: |
+  Rugby union as Cape Town lives it: a home match of the Stormers, the team of the Western Province, who play clubs from Ireland, Scotland, Wales, Italy and
+  South Africa in the United Rugby Championship and won it in 2021-22, their first season in it. The final of 2023, which they lost to Munster, was played
+  in Cape Town before 55,000 people. The same club plays in the Currie Cup, the old contest of the country's provinces.
+  Until 2021 the place for it was the old stadium in Newlands. The Stormers' own site bars programs and was not used.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baxter-theatre
+ids: {wikidata: Q557245}
+statements:
+  name: Baxter Theatre Centre
+  alias: [The Baxter, Baxter Theatre, Baxter-teatersentrum]
+  shape: point
+  location: {value: {lat: -33.9572, lon: 18.4706}, source: "https://www.wikidata.org/wiki/Q557245"}
+  address: "Main Road, Rondebosch"
+  placed_in: South Africa > Western Cape > Cape Town
+  construction: {until: "1977", source: "https://en.wikipedia.org/wiki/Baxter_Theatre_Centre", note: "no page read dates its start; its own page also says that it was built in 1976"}
+  maker:
+    - {value: Jack Barnett, role: architect, source: "https://baxter.uct.ac.za/history-2"}
+    - {value: Leslie Broer, role: architect, source: "https://en.wikipedia.org/wiki/Baxter_Theatre_Centre", note: "with Barnett, by the article; the theatre's own page names Barnett alone"}
+  stood: {from: "1977-08-01", source: "https://baxter.uct.ac.za/history-2", note: "the day it opened"}
+  use: {value: theatre, from: "1977-08-01", source: "https://baxter.uct.ac.za/history-2"}
+  access: {value: open, source: "https://baxter.uct.ac.za/", note: "by ticket, for the shows of its programme"}
+  visible: something
+  website: "https://baxter.uct.ac.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Baxter_Theatre_Centre"
+  picture: "Baxter Theatre.JPG"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q557245"
+  - "https://en.wikipedia.org/wiki/Baxter_Theatre_Centre"
+  - "https://af.wikipedia.org/wiki/Baxter-teatersentrum"
+  - "https://baxter.uct.ac.za/"
+  - "https://baxter.uct.ac.za/history-2"
+  - "https://baxter.uct.ac.za/pam-golding-theatre"
+notes: |
+  The theatre of the University of Cape Town, open to everybody, with plays, music and dance in several halls. The largest, the Pam Golding Theatre, seats 674.
+  It was built with money left to the university by William Duncan Baxter, a former mayor, and is named after him.
+  Under apartheid it kept its doors open to all races, as a university's theatre could: in 1985 its Miss Julie showed the first kiss
+  between a black and a white actor on a South African stage. The Zabalaza festival is for young theatre makers.
+  Barnett had the award of merit of the country's architects for the building in 1977; its roof seems to float above the foyer.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: observatory
+ids: {wikidata: Q3025268}
+statements:
+  name: Observatory
+  alias:
+    - Obs
+    - {value: Obz, source: "https://en.wikivoyage.org/wiki/Cape_Town"}
+  shape: area
+  location: {lat: -33.93778, lon: 18.47083}
+  placed_in: South Africa > Western Cape > Cape Town
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Observatory,_Cape_Town", note: "public streets"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Observatory,_Cape_Town"
+  picture: "Lower Main Road, Observatory, Cape Town.jpg"
+  outline: {osm: relation/2034283}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3025268"
+  - "https://en.wikipedia.org/wiki/Observatory,_Cape_Town"
+  - "https://af.wikipedia.org/wiki/Observatory"
+  - "https://de.wikipedia.org/wiki/Observatory_(Kapstadt)"
+  - "https://en.wikipedia.org/wiki/Royal_Observatory,_Cape_of_Good_Hope"
+  - "https://www.saao.ac.za/visit/"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+notes: |
+  A student quarter below Devil's Peak, with restaurants, bars and small shops along Lower Main Road. Under apartheid it was one of the few suburbs where people of all races lived together.
+  It is named after the Royal Observatory of 1820, now the seat of the South African Astronomical Observatory. The public is let in on the second and
+  fourth Saturday of the month at 20:00, by booking, for a talk, the museum and a look at the sky; the dome of the McClean telescope of 1897 was shut for repairs in
+  December 2026.
+  In Groote Schuur Hospital on the slope above, Christiaan Barnard made the first transplant of a human heart on 3 December 1967; the Heart of
+  Cape Town Museum in the hospital tells of it; no page of 2026 was read on whether it is open. The church of St Michael and All Angels is by Herbert Baker.
+  On 30 December 1993 gunmen killed four people in the Heidelberg Tavern on Station Road. The Cape Town Science Centre is on Main Road and has a file of its own.
+  The land was farmed from 1657 as the Koornhoop colony; no page read dates the suburb itself, so no founding is written.

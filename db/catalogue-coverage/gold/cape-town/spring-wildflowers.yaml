@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spring-wildflowers
+statements:
+  name: Spring wildflowers of the West Coast
+  alias: [West Coast flower season, Wildflower season]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > West Coast, source: "https://www.westcoastway.co.za/cape-west-coast-wildflowers/"}
+  held_at: {value: west-coast-national-park, source: "https://www.enca.com/lifestyle/watch-spring-sees-west-coast-flower-season", note: "most of them in its Postberg section"}
+  season: {value: "held:08/09", source: "https://www.westcoastway.co.za/cape-west-coast-wildflowers/", note: "the prime months; the first flowers come in late July and the last go in early October"}
+  season_rule: {value: "After the winter rains, and better after a wet winter than a dry one; the flowers open in the sun, from about 10:30 to 15:30, and stay shut on a cloudy day", source: "https://www.westcoastway.co.za/cape-west-coast-wildflowers/"}
+  access: {value: open, source: "https://www.westcoastway.co.za/cape-west-coast-wildflowers/", note: "from public roads and in the reserves; Postberg is open to visitors only in August and September"}
+  visible: something
+  website: "https://www.westcoastway.co.za/cape-west-coast-wildflowers/"
+  picture: "2 Postberg Flower snowfall West Coast National Park.jpg"
+kinds:
+  seasonal-phenomena: {}
+sources:
+  - "https://www.westcoastway.co.za/cape-west-coast-wildflowers/"
+  - "https://www.enca.com/lifestyle/watch-spring-sees-west-coast-flower-season"
+  - "https://en.wikipedia.org/wiki/West_Coast_National_Park"
+  - "https://novanews.co.za/weslander/?p=50581"
+unmodelled:
+  - fact: "The spring flowers of South Africa's West Coast are also seen in the Tienie Versfeld and Groenekloof reserves near Darling and along the roads of the region"
+    class: one-of-many-places
+    missing: "an open set of places where a thing is seen, most of them without a file"
+notes: |
+  For a few weeks after the winter rains the dry land north of Cape Town is covered with daisies and other flowers, orange, yellow, white and pink.
+  Among them are the white rain daisy, the gousblom and the bokbaaivygie.
+  It changes from year to year and week to week. In 2026 it began at the end of July, and after a dry winter there were fewer flowers than
+  in the years before.
+  An early start on a weekday avoids the queues at Postberg. The Tienie Versfeld reserve near Darling is reached over a stile from the road R315.

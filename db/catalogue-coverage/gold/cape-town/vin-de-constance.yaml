@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vin-de-constance
+ids: {wikidata: Q1127722}
+statements:
+  name: Vin de Constance
+  alias: [Constantia, Constantia wine]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Constantia_(wine)"}
+  held_at: {value: klein-constantia, from: "1986", source: "https://en.wikipedia.org/wiki/Klein_Constantia", note: "the one estate that makes the wine of this name and pours it at its tastings; 1986 is the first vintage"}
+  access: {value: open, source: "https://www.kleinconstantia.com/wine-tastings/", note: "tasted at Klein Constantia every day; one of the tastings is of three vintages of it, another is a tour of the cellar that ends with three vintages, for R1250 (page of November 2026)"}
+  website: "https://www.kleinconstantia.com/vin-de-constance/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Constantia_(wine)"
+  picture: "Vin de Constance.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1127722"
+  - "https://en.wikipedia.org/wiki/Constantia_(wine)"
+  - "https://de.wikipedia.org/wiki/Constantia_(Wein)"
+  - "https://en.wikipedia.org/wiki/Klein_Constantia"
+  - "https://www.kleinconstantia.com/vin-de-constance/"
+  - "https://www.kleinconstantia.com/wine-tastings/"
+  - "https://www.wosa.co.za/The-Industry/Winegrowing-Areas/Winelands-of-South-Africa/"
+unmodelled:
+  - fact: "The sweet wine of Constantia was made from the end of the 17th century, died out late in the 19th, and came back as Vin de Constance with the vintage of 1986"
+    class: first-date
+    missing: "the years a drink was first made, was given up and was made again"
+  - fact: "Vin de Constance comes from Constantia, a ward of the Wine of Origin scheme in the district of Cape Town"
+    class: product-label
+    missing: "a protected designation of a wine's origin, and when it was granted"
+notes: |
+  A sweet golden wine of Muscat de Frontignan grapes left on the vine until they begin to dry; no spirit is added to it. It revives the Constantia wine
+  that the courts of Europe drank in the 18th and 19th centuries, that Napoleon had shipped to him on St Helena, and that Jane Austen, Dickens and
+  Baudelaire wrote of. The end of a British tariff in 1861 and then phylloxera, an insect that kills vines, finished the old wine.
+  Klein Constantia owns the old name. Two neighbours make a sweet wine after the same model: Groot Constantia the Grand Constance, since
+  2003, and Buitenverwachting the 1769.
+  The Wikidata item and the articles are of Constantia, the historic wine and its heirs together; no item of Vin de Constance alone was found.

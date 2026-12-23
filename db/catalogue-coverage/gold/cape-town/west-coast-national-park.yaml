@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: west-coast-national-park
+ids: {wikidata: Q1760813}
+statements:
+  name: West Coast National Park
+  alias:
+    - Weskus Nasionale Park
+    - {value: Langebaan National Park, from: "1985", until: "1987", source: "https://en.wikipedia.org/wiki/West_Coast_National_Park"}
+  shape: area
+  location: {lat: -33.12083, lon: 18.06667}
+  placed_in: {value: South Africa > Western Cape > West Coast > Saldanha Bay, source: "https://de.wikipedia.org/wiki/West-Coast-Nationalpark"}
+  founded: {from: "1985", source: "https://en.wikipedia.org/wiki/West_Coast_National_Park", note: "the year it was proclaimed"}
+  access: {value: open, source: "https://de.wikipedia.org/wiki/West-Coast-Nationalpark", note: "by two gates, one at Langebaan and one off the road R27"}
+  visible: something
+  website: {value: "https://www.sanparks.org/parks/west-coast", source: "https://en.wikipedia.org/wiki/West_Coast_National_Park", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/West_Coast_National_Park"
+  picture: "Langebaan lagoon, West Coast National Park.jpg"
+  outline: {osm: relation/2515179}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1760813"
+  - "https://en.wikipedia.org/wiki/West_Coast_National_Park"
+  - "https://af.wikipedia.org/wiki/Weskus-_Nasionale_Park"
+  - "https://de.wikipedia.org/wiki/West-Coast-Nationalpark"
+  - "https://www.westcoastway.co.za/cape-west-coast-wildflowers/"
+  - "https://www.enca.com/lifestyle/watch-spring-sees-west-coast-flower-season"
+  - "https://novanews.co.za/weslander/?p=50581"
+unmodelled:
+  - fact: "Postberg, the flower reserve in the West Coast National Park, is open only in August and September"
+    class: part-state
+    missing: "the season of one part of a park that is open all year"
+notes: |
+  A national park of 362.59 square kilometres, 275 by the German article, round the Langebaan Lagoon, north of Cape Town, 88 km by the English article and 120 km by the others, between the sea and the road R27. In southern summer great
+  numbers of wading birds from the northern hemisphere feed on the lagoon, and there are hides to watch them from, one of them near Geelbek.
+  In spring the ground is covered with flowers, most of all in Postberg, where eland, bontebok and mountain zebra graze among them.
+  The lagoon has been a marine reserve since 1973 and is protected under the Ramsar convention on wetlands; the park has grown since it was
+  proclaimed, and it is in the Cape West Coast Biosphere Reserve of UNESCO. It is not one of the parts of the World Heritage site of the Cape's flora on any page read.
+  Cars may go no faster than 50 km an hour. The price of a day is only on the park authority's site.

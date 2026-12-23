@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-colombe
+statements:
+  name: La Colombe
+  shape: point
+  location: {value: {lat: -34.01517, lon: 18.40331}, source: "https://www.lacolombe.restaurant/la-colombe", note: "the point its own page carries"}
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://www.lacolombe.restaurant/la-colombe"}
+  address: {value: "Silvermist Estate, Constantia Nek", source: "https://www.lacolombe.restaurant/la-colombe"}
+  founded: {from: "1996", source: "https://www.dailymaverick.co.za/article/2024-05-31-the-restaurant-that-became-an-empire-by-the-man-who-created-it/", note: "on the farm Constantia Uitsig, by the chef Franck Dangereux"}
+  stood: true
+  use: {value: restaurant, source: "https://www.dailymaverick.co.za/article/2024-05-31-the-restaurant-that-became-an-empire-by-the-man-who-created-it/", note: "moved to Silvermist when Constantia Uitsig was sold; no page read that may be used gives the year"}
+  access: {value: open, source: "https://www.lacolombe.restaurant/la-colombe", note: "by booking, with a set menu at R2595 a head; children from the age of 8 (page of December 2026)"}
+  visible: something
+  website: "https://www.lacolombe.restaurant/la-colombe"
+  picture: {rule: "The dining room of La Colombe at Silvermist, or one of its dishes", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.lacolombe.restaurant/la-colombe"
+  - "https://www.dailymaverick.co.za/article/2024-05-31-the-restaurant-that-became-an-empire-by-the-man-who-created-it/"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+notes: |
+  A restaurant for one long meal of many small courses, on the estate Silvermist at Constantia Nek, the pass between Constantia and Hout Bay.
+  Its own page calls it the best restaurant in Africa of 2026 and the 35th in the world. James Gaag is the executive chef.
+  Franck Dangereux cooked the first meal at Constantia Uitsig in 1996 and ran it for ten years; he has the Foodbarn in Noordhoek today.
+  A guide that still sends diners to Constantia Uitsig is out of date. No Wikidata item and no article of it were found.
+  The name also stands on other houses of the group, among them La Petite Colombe.
