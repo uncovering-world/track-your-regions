@@ -8,6 +8,7 @@ statements:
   location: {lat: 48.861, lon: 2.336}
   placed_in: France > Île-de-France > Paris
   access: open
+  outline: {value: {dataset: "https://www.data.gouv.fr/datasets/bd-topo-r", feature: "Musée du Louvre (SURFACTI0000000000142364)", licence: "Licence Ouverte 2.0"}, note: "the building, without its courtyards; BD TOPO of IGN, the feature last changed on 3 June 2024"}
 kinds:
   art-museums: {}
 sources:

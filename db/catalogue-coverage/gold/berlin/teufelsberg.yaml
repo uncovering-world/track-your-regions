@@ -23,6 +23,7 @@ statements:
   website: https://www.teufelsberg-berlin.de/
   wikipedia_url: https://en.wikipedia.org/wiki/Teufelsberg
   picture: "Teufelsberg ehem Radaranlage.jpg"
+  outline: {value: {dataset: "https://gdi.berlin.de/services/wfs/denkmale", feature: "Teufelsberg, Gesamtanlage (09097869)", licence: "Datenlizenz Deutschland Zero 2.0"}, note: "the listed whole: the hill and the listening station"}
 kinds:
   viewpoints: {}
   public-art: {type: street-art}
