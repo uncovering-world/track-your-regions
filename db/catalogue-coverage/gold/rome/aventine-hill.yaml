@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Aventine_Hill
   picture: "Santa Sabina (Rome) - Esterno.jpg"
+  outline: {value: {dataset: "https://geoportale.regione.lazio.it/geoserver/ows", feature: "geonode:ptpr_tavola_b_ex_1497_cd_468ef73f428b4e868f9cac53359eee08cc922, Colle Aventino (cd058_017)", licence: "CC BY 4.0"}, note: "the hill as the state protects its landscape since 1955, without San Saba"}
 kinds:
   neighbourhoods: {}
 sources:

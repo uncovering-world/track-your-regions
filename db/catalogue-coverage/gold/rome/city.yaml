@@ -55,3 +55,6 @@ notes: |
   Every line of the survey has a file, written cluster by cluster (#3183): the Vatican and St Peter's, the Forum and
   the Imperial Fora, the churches, the museums, the squares and streets, the parks and neighbourhoods, the ancient
   sites and catacombs, the places outside Rome, and the dishes, festivals, customs and routes.
+  The outlines are read from OpenStreetMap, and on 23 December 2026 the places without one were looked for in other
+  open data: eleven outlines are the region of Lazio's or the city of Rome's, each named in its file. The city's portal
+  states no licence, so the shapes of its quarters are not kept here.

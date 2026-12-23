@@ -15,6 +15,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/EUR,_Rome
   picture: "EUR Piazza Guglielmo Marconi.jpg"
+  outline: {dataset: "https://geoportale.comune.roma.it/geoserver/ows", feature: "DIPAU:nuova_geografia_urbana_localita, Eur (QU.IX.01)", licence: "not stated"}
 kinds:
   neighbourhoods: {}
 sources:

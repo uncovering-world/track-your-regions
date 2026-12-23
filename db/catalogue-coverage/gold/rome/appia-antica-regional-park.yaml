@@ -12,6 +12,7 @@ statements:
     - {value: Italy > Lazio > Rome > Marino, source: https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica}
   access: open
   website: https://www.parcoappiaantica.it/
+  outline: {dataset: "https://geoportale.regione.lazio.it/geoserver/ows", feature: "geonode:aree_naturali_protette1, Appia Antica, Parco Naturale Regionale (id 154)", licence: "CC BY 4.0"}
 kinds:
   national-parks-and-reserves: {}
 sources:

@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/San_Lorenzo_(Rome)
+  outline: {dataset: "https://geoportale.comune.roma.it/geoserver/ows", feature: "DIPAU:nuova_geografia_urbana_localita, San Lorenzo (QU.II.01)", licence: "not stated"}
 kinds:
   neighbourhoods: {}
 sources:

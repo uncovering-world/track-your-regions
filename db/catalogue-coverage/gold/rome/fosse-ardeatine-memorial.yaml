@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.85683, lon: 12.5107}
   placed_in: Italy > Lazio > Rome
+  within: {value: appia-antica-regional-park, source: "https://geoportale.regione.lazio.it/geoserver/ows", note: "inside the park's perimeter as the region holds it since September 2026"}
   construction: {from: "1947-11-22", until: "1949-03-24", source: https://it.wikipedia.org/wiki/Mausoleo_delle_Fosse_Ardeatine, note: "the building site opened on 22 November 1947; the whole complex was inaugurated on 24 March 1949, the fifth anniversary of the massacre"}
   maker:
     - {value: Nello Aprile, role: architect, source: https://en.wikipedia.org/wiki/Fosse_Ardeatine}
@@ -29,6 +30,7 @@ sources:
   - https://it.wikipedia.org/wiki/Mausoleo_delle_Fosse_Ardeatine
   - https://en.wikipedia.org/wiki/Fosse_Ardeatine
   - https://en.wikipedia.org/wiki/Ardeatine_massacre
+  - https://geoportale.regione.lazio.it/geoserver/ows
 notes: |
   The civil and military cemetery and memorial at Via Ardeatina 174, in the Tor Marancia area, built on the
   quarries where German occupation troops killed 335 civilians and political prisoners on 24 March 1944, in
@@ -40,5 +42,5 @@ notes: |
   which also hold the guided visits; a memorial cemetery and national monument open daily. The survey line's own
   id is the massacre's item (Q638761), which the file names as what the memorial commemorates; its id is the
   monument's item, which the line gives as the same subject.
-  OpenStreetMap's relation of the Appia Antica regional park, drawn from Rome's open data, does not hold the
-  memorial's point, though it holds San Callisto 200 m to the north, so no within the park is written.
+  OpenStreetMap's relation of the Appia Antica regional park, drawn from Rome's open data, leaves the memorial out,
+  though it holds San Callisto 200 m to the north; the region's current perimeter takes it in.

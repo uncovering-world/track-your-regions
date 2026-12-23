@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Garbatella
   picture: "Garbatella piazza.jpg"
+  outline: {value: {dataset: "https://geoportale.comune.roma.it/geoserver/ows", feature: "DIPAU:nuova_geografia_urbana_localita, Garbatella (QU.VIII.02)", licence: "not stated"}, note: "the garden suburb of 1920 is a part of it"}
 kinds:
   neighbourhoods: {}
 sources:
