@@ -1,0 +1,222 @@
+# What the catalogue gets wrong over all the reference cities, by cause (docs/tech/gold-standard.md § The review over
+# all cities). A difference of the comparison goes to the first cause that takes it. The counts are not written here:
+# `npm run gold:review -- --write` keeps them in findings.generated.json.
+
+# Places and works the catalogue does not hold
+
+- cause: missing-famous-peoples-places
+  finding: Homes, graves and birthplaces of famous people are missing, since the kind holds what a marker on a wall led to
+  verdict: asked
+  issues: [3349, 3460]
+  match:
+    - {field: found, outcome: [missing], live: true, kinds: [famous-peoples-places]}
+
+- cause: missing-works
+  finding: >-
+    The works a church, a site or a museum is visited for are missing: they are little written about on their own, have
+    no Wikidata item, or are a fossil or a ship, which no kind of work takes
+  verdict: asked
+  issues: [3478]
+  match:
+    - {field: found, outcome: [missing], sort: work}
+
+- cause: missing-art-museums
+  finding: Art museums that hold no famous work are missing, or held only through their whole, as the Bode Museum through Museum Island
+  verdict: asked
+  issues: [628]
+  match:
+    - {field: found, outcome: [missing, other shape], live: true, kinds: [art-museums]}
+
+- cause: missing-places-of-worship
+  finding: Churches, mosques and temples below the world line are missing
+  verdict: asked
+  issues: [862]
+  match:
+    - {field: found, outcome: [missing], live: true, kinds: [places-of-worship]}
+
+- cause: missing-archaeology
+  finding: Archaeological sites and museums below the world line, or typed by their form alone, are missing
+  verdict: asked
+  issues: [881, 1160]
+  match:
+    - {field: found, outcome: [missing], live: true, kinds: [archaeology]}
+
+- cause: missing-squares-and-streets
+  finding: Squares and streets below the world line are missing
+  verdict: asked
+  issues: [1868]
+  match:
+    - {field: found, outcome: [missing], live: true, kinds: [squares-and-streets]}
+
+- cause: missing-monuments-and-public-art
+  finding: Monuments, memorials and public art below the world line are missing
+  verdict: asked
+  issues: [861]
+  match:
+    - {field: found, outcome: [missing], live: true, kinds: [monuments-and-memorials, public-art]}
+
+- cause: missing-bridges
+  finding: Bridges and engineering works below the world line are missing
+  verdict: asked
+  issues: [1861]
+  match:
+    - {field: found, outcome: [missing], live: true, kinds: [bridges-and-engineering]}
+
+- cause: missing-towers
+  finding: Towers and skyscrapers below the world line are missing
+  verdict: asked
+  issues: [1855]
+  match:
+    - {field: found, outcome: [missing], live: true, kinds: [towers, skyscrapers]}
+
+- cause: missing-kinds
+  finding: Places whose every kind is only proposed are missing, or held only through a whole or its parts
+  verdict: kinds
+  match:
+    - {field: found, outcome: [missing, other shape], live: false}
+
+- cause: held-through-the-whole
+  finding: A tomb of a necropolis, a hall of a palace or a building of an excavation is held only through its whole, or a whole through its parts
+  verdict: accepted
+  reason: The catalogue holds the place a traveller goes to and ticks. The gold writes its sights to describe that place.
+  match:
+    - {field: found, outcome: [other shape]}
+
+# What a place shows
+
+- cause: name-is-the-wikidata-label
+  finding: >-
+    A place shows the English label of its Wikidata item, which is often not the name it goes by: Three-year Slope for
+    Sannenzaka, Big Vishnu for Garuda Wisnu Kencana, Ginkaku-ji Temple
+  verdict: asked
+  issues: [3476]
+  match:
+    - {field: name, outcome: [differ]}
+
+- cause: facts-only-the-article-states
+  finding: >-
+    When a place was built, who made it, what it was before, when it was a ruin or shut, and whom it honours are missing
+    or thinner than in its Wikipedia article: the Wikidata item says nothing of them, or gives the year the works began
+  verdict: asked
+  issues: [3477, 3209]
+  match:
+    - {field: stood, outcome: [differ, only in the gold, only in the catalogue]}
+    - {field: maker, outcome: [differ, only in the gold]}
+    - {field: use, outcome: [differ, only in the gold]}
+    - {field: founded, outcome: [only in the gold]}
+    - {field: ruined, outcome: [differ, only in the gold]}
+    - {field: not_in_worship, outcome: [differ, only in the gold]}
+    - {field: closure, outcome: [differ, only in the gold]}
+    - {field: commemorates, outcome: [only in the gold]}
+    - {field: depicts, outcome: [only in the gold]}
+
+- cause: ground-held-as-a-point
+  finding: A temple precinct, an excavation, a district or a street is held as a point, so what stands inside it does not know that it does
+  verdict: asked
+  issues: [1969]
+  match:
+    - {field: shape, outcome: [differ]}
+    - {field: outline, outcome: [only in the gold]}
+    - {field: line, outcome: [only in the gold]}
+    - {field: within, outcome: [differ, only in the gold]}
+
+- cause: parts-not-tied-to-their-whole
+  finding: A place is not tied to the whole it is a part of, such as the Altes Museum to Museum Island, the whole is a route or a day trip the catalogue does not hold, or a scattered whole such as the Catacombs of Rome stands at one pin
+  verdict: asked
+  issues: [1944, 3082]
+  match:
+    - {field: part_of, outcome: [differ, only in the gold]}
+    - {field: location, outcome: [only in the catalogue]}
+
+- cause: pin-in-the-wrong-spot
+  finding: A pin stands hundreds of metres from the place, and the Begumpur Mosque's in Delhi nearly 10 km from it
+  verdict: asked
+  issues: [2519]
+  match:
+    - {field: location, outcome: [differ]}
+
+- cause: no-picture
+  finding: A place shows no picture, and Wikimedia Commons holds one
+  verdict: asked
+  issues: [3463]
+  match:
+    - {field: picture, outcome: [only in the gold]}
+
+- cause: kinds-of-a-place
+  finding: A place stands in one of its two kinds only, or in a kind that is not its own
+  verdict: asked
+  issues: [1445]
+  match:
+    - {field: kinds, outcome: [differ, only in the catalogue, only in the gold]}
+
+- cause: type-within-the-kind
+  finding: A memorial is typed a monument, a church a temple, a mosque a monastery
+  verdict: asked
+  issues: [2218]
+  match:
+    - {field: type, outcome: [differ, only in the gold]}
+
+- cause: iconic-works
+  finding: Works a traveller would call iconic carry no badge
+  verdict: asked
+  issues: [603]
+  match:
+    - {field: iconic, outcome: [only in the gold]}
+
+# Differences nothing is done about
+
+- cause: pin-of-a-ground
+  finding: The gold writes a point for an area or a line, and the catalogue none
+  verdict: accepted
+  reason: The catalogue derives the pin of an area or a line from its shape (ADR-0218), so it stores no point for one.
+  match:
+    - {field: location, outcome: [only in the gold]}
+
+- cause: maker-by-tradition
+  finding: The catalogue names a maker the gold leaves out, such as Leochares for the Apollo Belvedere
+  verdict: asked
+  issues: [3377]
+  match:
+    - {field: maker, outcome: [only in the catalogue]}
+
+- cause: another-acceptable-value
+  finding: The catalogue shows another picture, article, site, outline or line than the ones the gold names, or one where the gold names none
+  verdict: accepted
+  reason: The gold names the values its author met, not every value that is right. Those shown were read and are no error.
+  match:
+    - {field: picture, outcome: [review]}
+    - {field: wikipedia_url, outcome: [review]}
+    - {field: website, outcome: [review]}
+    - {field: outline, outcome: [review]}
+    - {field: line, outcome: [review]}
+    - {field: founded, outcome: [review]}
+
+- cause: no-page-of-its-own
+  finding: The gold names a page about the place, or an article that speaks of it, where the catalogue links none
+  verdict: accepted
+  reason: Most are a city's or a ministry's page, or an article on something wider. The catalogue links a place's own site and article.
+  match:
+    - {field: website, outcome: [only in the gold]}
+    - {field: wikipedia_url, outcome: [only in the gold]}
+
+- cause: past-venues-of-a-work
+  finding: The gold writes every house a work hung in, and the catalogue the one it hangs in
+  verdict: accepted
+  reason: A traveller goes where the work is today.
+  match:
+    - {field: held_at, outcome: [differ]}
+
+- cause: finer-type-of-a-work
+  finding: The catalogue calls a work by a finer or a coarser word than the gold, such as statue for sculpture
+  verdict: accepted
+  reason: Both words are right.
+  match:
+    - {field: work_type, outcome: [differ]}
+
+- cause: monument-inside-a-listed-zone
+  finding: The catalogue ties a place to the site around it, as its part or as lying within it, and the gold in the other way or not at all
+  verdict: accepted
+  reason: Each leads a traveller from the place to the site.
+  match:
+    - {field: part_of, outcome: [only in the catalogue]}
+    - {field: within, outcome: [only in the catalogue]}

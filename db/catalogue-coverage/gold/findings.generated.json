@@ -1,0 +1,471 @@
+{
+  "read": "2026-12-23",
+  "cities": [
+    "addis-ababa",
+    "bali",
+    "berlin",
+    "bobo-dioulasso",
+    "cairo",
+    "cape-town",
+    "cusco-region",
+    "delhi",
+    "istanbul",
+    "kyoto",
+    "mexico-city",
+    "moscow",
+    "rome",
+    "samarkand",
+    "sydney"
+  ],
+  "causes": {
+    "missing-famous-peoples-places": {
+      "facts": 36,
+      "subjects": 36,
+      "cities": {
+        "addis-ababa": 1,
+        "bali": 2,
+        "cape-town": 1,
+        "delhi": 4,
+        "istanbul": 5,
+        "kyoto": 1,
+        "mexico-city": 8,
+        "moscow": 11,
+        "rome": 1,
+        "samarkand": 1,
+        "sydney": 1
+      }
+    },
+    "missing-works": {
+      "facts": 71,
+      "subjects": 71,
+      "cities": {
+        "addis-ababa": 1,
+        "bali": 2,
+        "berlin": 3,
+        "cairo": 7,
+        "cape-town": 1,
+        "cusco-region": 3,
+        "delhi": 1,
+        "istanbul": 7,
+        "kyoto": 18,
+        "mexico-city": 15,
+        "moscow": 1,
+        "rome": 7,
+        "samarkand": 2,
+        "sydney": 3
+      }
+    },
+    "missing-art-museums": {
+      "facts": 111,
+      "subjects": 111,
+      "cities": {
+        "addis-ababa": 2,
+        "bali": 9,
+        "berlin": 14,
+        "cairo": 8,
+        "cape-town": 5,
+        "cusco-region": 4,
+        "delhi": 4,
+        "istanbul": 8,
+        "kyoto": 7,
+        "mexico-city": 18,
+        "moscow": 10,
+        "rome": 12,
+        "samarkand": 1,
+        "sydney": 9
+      }
+    },
+    "missing-places-of-worship": {
+      "facts": 73,
+      "subjects": 73,
+      "cities": {
+        "addis-ababa": 7,
+        "bali": 16,
+        "bobo-dioulasso": 3,
+        "cairo": 4,
+        "cape-town": 3,
+        "cusco-region": 5,
+        "delhi": 6,
+        "istanbul": 3,
+        "kyoto": 5,
+        "mexico-city": 10,
+        "moscow": 2,
+        "rome": 1,
+        "samarkand": 8
+      }
+    },
+    "missing-archaeology": {
+      "facts": 41,
+      "subjects": 41,
+      "cities": {
+        "cairo": 4,
+        "cusco-region": 12,
+        "delhi": 8,
+        "istanbul": 4,
+        "mexico-city": 1,
+        "rome": 4,
+        "samarkand": 3,
+        "sydney": 5
+      }
+    },
+    "missing-squares-and-streets": {
+      "facts": 44,
+      "subjects": 44,
+      "cities": {
+        "addis-ababa": 3,
+        "bali": 2,
+        "bobo-dioulasso": 2,
+        "cape-town": 7,
+        "delhi": 5,
+        "istanbul": 2,
+        "kyoto": 2,
+        "mexico-city": 6,
+        "moscow": 3,
+        "rome": 2,
+        "samarkand": 1,
+        "sydney": 9
+      }
+    },
+    "missing-monuments-and-public-art": {
+      "facts": 39,
+      "subjects": 39,
+      "cities": {
+        "addis-ababa": 3,
+        "bali": 3,
+        "berlin": 3,
+        "cairo": 1,
+        "cape-town": 2,
+        "cusco-region": 2,
+        "delhi": 8,
+        "istanbul": 1,
+        "mexico-city": 5,
+        "moscow": 2,
+        "rome": 5,
+        "sydney": 4
+      }
+    },
+    "missing-bridges": {
+      "facts": 7,
+      "subjects": 7,
+      "cities": {
+        "addis-ababa": 1,
+        "bali": 1,
+        "moscow": 1,
+        "sydney": 4
+      }
+    },
+    "missing-towers": {
+      "facts": 6,
+      "subjects": 6,
+      "cities": {
+        "cape-town": 1,
+        "delhi": 1,
+        "istanbul": 1,
+        "moscow": 2,
+        "sydney": 1
+      }
+    },
+    "missing-kinds": {
+      "facts": 2219,
+      "subjects": 2219,
+      "cities": {
+        "addis-ababa": 88,
+        "bali": 236,
+        "berlin": 147,
+        "bobo-dioulasso": 37,
+        "cairo": 109,
+        "cape-town": 157,
+        "cusco-region": 63,
+        "delhi": 146,
+        "istanbul": 175,
+        "kyoto": 135,
+        "mexico-city": 153,
+        "moscow": 122,
+        "rome": 158,
+        "samarkand": 58,
+        "sydney": 435
+      }
+    },
+    "held-through-the-whole": {
+      "facts": 65,
+      "subjects": 65,
+      "cities": {
+        "addis-ababa": 1,
+        "cairo": 15,
+        "cusco-region": 12,
+        "delhi": 4,
+        "istanbul": 1,
+        "kyoto": 6,
+        "mexico-city": 6,
+        "moscow": 3,
+        "rome": 11,
+        "samarkand": 6
+      }
+    },
+    "name-is-the-wikidata-label": {
+      "facts": 135,
+      "subjects": 135,
+      "cities": {
+        "addis-ababa": 2,
+        "bali": 3,
+        "berlin": 9,
+        "bobo-dioulasso": 1,
+        "cairo": 13,
+        "cape-town": 1,
+        "cusco-region": 4,
+        "delhi": 12,
+        "istanbul": 14,
+        "kyoto": 52,
+        "mexico-city": 4,
+        "moscow": 8,
+        "rome": 8,
+        "samarkand": 3,
+        "sydney": 1
+      }
+    },
+    "facts-only-the-article-states": {
+      "facts": 1237,
+      "subjects": 566,
+      "cities": {
+        "addis-ababa": 19,
+        "bali": 21,
+        "berlin": 168,
+        "bobo-dioulasso": 3,
+        "cairo": 90,
+        "cape-town": 18,
+        "cusco-region": 47,
+        "delhi": 76,
+        "istanbul": 171,
+        "kyoto": 98,
+        "mexico-city": 81,
+        "moscow": 141,
+        "rome": 237,
+        "samarkand": 34,
+        "sydney": 33
+      }
+    },
+    "ground-held-as-a-point": {
+      "facts": 773,
+      "subjects": 485,
+      "cities": {
+        "addis-ababa": 7,
+        "bali": 29,
+        "berlin": 79,
+        "bobo-dioulasso": 2,
+        "cairo": 75,
+        "cape-town": 7,
+        "cusco-region": 20,
+        "delhi": 50,
+        "istanbul": 89,
+        "kyoto": 129,
+        "mexico-city": 36,
+        "moscow": 40,
+        "rome": 182,
+        "samarkand": 10,
+        "sydney": 18
+      }
+    },
+    "parts-not-tied-to-their-whole": {
+      "facts": 128,
+      "subjects": 128,
+      "cities": {
+        "addis-ababa": 2,
+        "bali": 1,
+        "berlin": 7,
+        "cairo": 24,
+        "cape-town": 1,
+        "cusco-region": 6,
+        "delhi": 5,
+        "istanbul": 4,
+        "kyoto": 14,
+        "mexico-city": 7,
+        "moscow": 12,
+        "rome": 41,
+        "samarkand": 3,
+        "sydney": 1
+      }
+    },
+    "pin-in-the-wrong-spot": {
+      "facts": 10,
+      "subjects": 10,
+      "cities": {
+        "bali": 1,
+        "berlin": 2,
+        "cairo": 2,
+        "cusco-region": 1,
+        "delhi": 3,
+        "mexico-city": 1
+      }
+    },
+    "no-picture": {
+      "facts": 12,
+      "subjects": 12,
+      "cities": {
+        "bali": 3,
+        "cairo": 1,
+        "cape-town": 2,
+        "delhi": 3,
+        "mexico-city": 1,
+        "moscow": 1,
+        "samarkand": 1
+      }
+    },
+    "kinds-of-a-place": {
+      "facts": 69,
+      "subjects": 69,
+      "cities": {
+        "addis-ababa": 1,
+        "bali": 1,
+        "berlin": 5,
+        "cairo": 3,
+        "cape-town": 1,
+        "cusco-region": 1,
+        "delhi": 8,
+        "istanbul": 8,
+        "kyoto": 4,
+        "mexico-city": 6,
+        "moscow": 5,
+        "rome": 19,
+        "samarkand": 3,
+        "sydney": 4
+      }
+    },
+    "type-within-the-kind": {
+      "facts": 38,
+      "subjects": 38,
+      "cities": {
+        "addis-ababa": 2,
+        "berlin": 5,
+        "cairo": 1,
+        "cape-town": 2,
+        "cusco-region": 3,
+        "istanbul": 3,
+        "kyoto": 5,
+        "mexico-city": 2,
+        "moscow": 6,
+        "rome": 6,
+        "samarkand": 1,
+        "sydney": 2
+      }
+    },
+    "iconic-works": {
+      "facts": 8,
+      "subjects": 8,
+      "cities": {
+        "cairo": 1,
+        "mexico-city": 1,
+        "rome": 6
+      }
+    },
+    "pin-of-a-ground": {
+      "facts": 141,
+      "subjects": 141,
+      "cities": {
+        "addis-ababa": 1,
+        "bali": 2,
+        "berlin": 17,
+        "cairo": 11,
+        "cape-town": 2,
+        "cusco-region": 10,
+        "delhi": 6,
+        "istanbul": 7,
+        "kyoto": 21,
+        "mexico-city": 10,
+        "moscow": 6,
+        "rome": 38,
+        "samarkand": 6,
+        "sydney": 4
+      }
+    },
+    "maker-by-tradition": {
+      "facts": 26,
+      "subjects": 26,
+      "cities": {
+        "berlin": 1,
+        "cairo": 2,
+        "istanbul": 3,
+        "kyoto": 4,
+        "mexico-city": 1,
+        "rome": 15
+      }
+    },
+    "another-acceptable-value": {
+      "facts": 306,
+      "subjects": 255,
+      "cities": {
+        "addis-ababa": 3,
+        "bali": 8,
+        "berlin": 41,
+        "bobo-dioulasso": 1,
+        "cairo": 26,
+        "cape-town": 4,
+        "cusco-region": 16,
+        "delhi": 25,
+        "istanbul": 37,
+        "kyoto": 9,
+        "mexico-city": 16,
+        "moscow": 24,
+        "rome": 77,
+        "samarkand": 7,
+        "sydney": 12
+      }
+    },
+    "no-page-of-its-own": {
+      "facts": 95,
+      "subjects": 94,
+      "cities": {
+        "addis-ababa": 1,
+        "bali": 7,
+        "berlin": 21,
+        "cairo": 18,
+        "cape-town": 3,
+        "cusco-region": 6,
+        "delhi": 8,
+        "istanbul": 4,
+        "kyoto": 2,
+        "mexico-city": 3,
+        "moscow": 5,
+        "rome": 7,
+        "samarkand": 5,
+        "sydney": 5
+      }
+    },
+    "past-venues-of-a-work": {
+      "facts": 18,
+      "subjects": 18,
+      "cities": {
+        "berlin": 4,
+        "cairo": 1,
+        "kyoto": 1,
+        "mexico-city": 1,
+        "moscow": 1,
+        "rome": 10
+      }
+    },
+    "finer-type-of-a-work": {
+      "facts": 14,
+      "subjects": 14,
+      "cities": {
+        "berlin": 2,
+        "cairo": 1,
+        "kyoto": 1,
+        "mexico-city": 2,
+        "rome": 8
+      }
+    },
+    "monument-inside-a-listed-zone": {
+      "facts": 20,
+      "subjects": 20,
+      "cities": {
+        "cairo": 7,
+        "cusco-region": 1,
+        "istanbul": 6,
+        "kyoto": 1,
+        "mexico-city": 2,
+        "rome": 1,
+        "samarkand": 2
+      }
+    }
+  },
+  "without_cause": 21
+}
