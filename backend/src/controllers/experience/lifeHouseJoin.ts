@@ -16,8 +16,8 @@
  *   Archaeology): the marker's place is folded into that one, as any two rows of
  *   one place are (`mergePlaces`), and the record goes to the house.
  * - **The house has its place:** the marker's visits are written on it too, and
- *   the marker is offered no more. A place holds one record of a kind, so the
- *   two are not folded.
+ *   the marker is offered no more, which its history says. A place holds one
+ *   record of a kind, so the two are not folded.
  *
  * Two places a curator set apart stay two, whichever of these would join them
  * (`apartFrom`, ADR-0299 decision 5).
@@ -26,6 +26,7 @@
 import type { PoolClient } from 'pg';
 import { LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID } from '@tyr/shared/commemorates';
 import { pool, rollbackQuietly } from '../../db/index.js';
+import { logCurationAct } from '../../db/curationLogWriter.js';
 import { holdPairingShared, lockTwoExperiences } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
@@ -77,12 +78,19 @@ async function inTransaction(write: (client: PoolClient) => Promise<void>): Prom
 const recordOf = (marker: LifePlace) => ({ sourceId: LIFE_MARKERS_SOURCE_ID, externalId: marker.externalId });
 const recordOfHouse = (house: House) => ({ sourceId: LIFE_HOMES_SOURCE_ID, externalId: house.externalId });
 
-/** The marker's visits on the house's place too, and the marker offered no more. */
-const standBehind = (marker: LifePlace, houseId: number): Promise<void> => inTransaction(async (client) => {
+/** The marker's visits on the house's place too, and the marker offered no more, logged as the run's act. */
+const standBehind = (marker: LifePlace, houseId: number, syncLogId: number | null): Promise<void> => inTransaction(async (client) => {
   const locked = await lockTwoExperiences(client, marker.placeId, houseId);
   if (!locked) return;
+  const membership = await standDownRecord(client, locked.get(marker.placeId)!.lock, recordOf(marker));
+  // Taken off, or answered by a curator, since the run read it.
+  if (!membership) return;
   await foldVisits(client, marker.placeId, houseId);
-  await standDownRecord(client, locked.get(marker.placeId)!.lock, recordOf(marker));
+  const { rows: [house] } = await client.query<{ name: string }>('SELECT name FROM experiences WHERE id = $1', [houseId]);
+  await logCurationAct(client, {
+    action: 'admission_changed', curatorId: null, syncLogId, experienceId: marker.placeId, membership,
+    details: { systemNote: `It stands at ${house.name}, which is in the list instead` },
+  });
 });
 
 const becomeHouse = (marker: LifePlace, house: House): Promise<void> => inTransaction(async (client) => {
@@ -90,14 +98,17 @@ const becomeHouse = (marker: LifePlace, house: House): Promise<void> => inTransa
   if (locked) await giveRecordToSource(client, locked.get(marker.placeId)!.lock, recordOf(marker), recordOfHouse(house));
 });
 
-/** What came of one marker and one house: `waiting` where the house has no place yet that the marker could join. */
-type Joining = 'joined' | 'waiting' | 'apart';
+/**
+ * What came of one marker and one house: `became` where the marker's place is
+ * the house now, `waiting` where the house has no place yet that the marker could join.
+ */
+type Joining = 'became' | 'joined' | 'waiting' | 'apart';
 
-async function joinOne(house: House, marker: LifePlace): Promise<Joining> {
+async function joinOne(house: House, marker: LifePlace, syncLogId: number | null): Promise<Joining> {
   const place = await placeOfHouse(pool, house.externalId);
   if (place === null) {
     await becomeHouse(marker, house);
-    return 'joined';
+    return 'became';
   }
   if (marker.apartFrom.includes(place.id)) return 'apart';
   if (!place.inKind) {
@@ -110,18 +121,24 @@ async function joinOne(house: House, marker: LifePlace): Promise<Joining> {
     return refusal ? 'waiting' : 'joined';
   }
   // A curator's own word on the marker stands beside the house.
-  if (marker.admitted && !marker.pinned) await standBehind(marker, place.id);
+  if (marker.admitted && !marker.pinned) await standBehind(marker, place.id, syncLogId);
   return 'joined';
 }
 
-/** Every marker that is one of the houses, joined with it: with one house, though the person has two within reach. */
-export const joinMarkers: JoinMarkers = async (houses, markers) => {
+/**
+ * Every marker that is one of the houses, joined with it: with one house, though
+ * the person has two within reach. A place that has just become the house bears
+ * the marker's name until the house is written, so the next marker waits for that.
+ */
+export const joinMarkers: JoinMarkers = async (houses, markers, syncLogId) => {
   const joined = new Set<LifePlace>();
   const waiting = new Set<LifePlace>();
   for (const house of houses) {
+    let unwritten = false;
     for (const marker of markersOfHouse(house, markers.filter(one => !joined.has(one)))) {
-      const came = await joinOne(house, marker);
-      if (came === 'joined') joined.add(marker);
+      const came: Joining = unwritten ? 'waiting' : await joinOne(house, marker, syncLogId);
+      unwritten ||= came === 'became';
+      if (came === 'joined' || came === 'became') joined.add(marker);
       if (came === 'waiting') waiting.add(marker);
     }
   }

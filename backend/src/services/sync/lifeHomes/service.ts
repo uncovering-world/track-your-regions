@@ -278,8 +278,8 @@ export function subjectsOfHome(
 }
 
 /** Joins the house with the markers that are it, which no later house then takes. Answers whether one waits for the house to be written. */
-async function joinWith(state: RunState, house: House): Promise<boolean> {
-  const { left, waiting } = await state.joinMarkers([house], state.markers);
+async function joinWith(state: RunState, house: House, syncLogId: number | null): Promise<boolean> {
+  const { left, waiting } = await state.joinMarkers([house], state.markers, syncLogId);
   state.markers = left;
   return waiting.length > 0;
 }
@@ -288,7 +288,7 @@ async function writeHome(state: RunState, home: WrittenHome, context: SyncRunCon
   const { facts, place: { item } } = home;
   const commemorates: Commemorates = { via: LIFE_HOUSE, subjects: subjectsOfHome(home, state) };
   const house = { externalId: item, lon: facts.lon, lat: facts.lat, people: home.lives.map(({ person }) => person) };
-  const waits = !context.dryRun && await joinWith(state, house);
+  const waits = !context.dryRun && await joinWith(state, house, context.syncLogId);
   const held = await heldLifePlace(pool, { sourceId: LIFE_HOMES_SOURCE_ID, ref: item });
   const { type, types } = madeOf(held, livesAfter(held, commemorates))!;
   const { imageUrl } = facts;
@@ -317,7 +317,7 @@ async function writeHome(state: RunState, home: WrittenHome, context: SyncRunCon
     },
     subjects: { commemorates, depicts: null },
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
-  if (waits) await joinWith(state, house);
+  if (waits) await joinWith(state, house, context.syncLogId);
   if (!context.dryRun && groundMoved) context.onLocationsChanged(experienceId);
   return { outcome: changeSet.changeType, experienceId: experienceId || null, nameSnapshot, changeSet, returnedFromMissing };
 }

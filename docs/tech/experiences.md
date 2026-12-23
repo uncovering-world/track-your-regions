@@ -6739,7 +6739,8 @@ house gives the place its record and its name:
 - another kind holds the house: the marker's place is folded into that one (`mergePlaces`), and the history
   shows it;
 - the house has its place: the marker's visits are written on it too, and the marker is offered no more
-  (`standDownRecord`).
+  (`standDownRecord`). Its history says so, as the run's act that names the house. The visits stay on the house
+  where a curator puts the marker back.
 
 Two places a curator set apart stay two on every one of these ways (`apartFrom`, ADR-0299 decision 5): the pair answered *two
 places*, one separated from the other, or a merge of the two undone. The markers' run then chooses the marker

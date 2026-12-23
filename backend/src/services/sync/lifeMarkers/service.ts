@@ -182,7 +182,7 @@ async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers
   const houses = await placesOfSource(LIFE_HOMES_SOURCE_ID);
   const places = await placesOfSource(LIFE_MARKERS_SOURCE_ID);
   // A preview joins nothing, and shows the marker of a house as leaving.
-  if (!progress.dryRun) await joinMarkers(houses.filter(({ admitted }) => admitted), places);
+  if (!progress.dryRun) await joinMarkers(houses.filter(({ admitted }) => admitted), places, progress.logId);
   const apart = new Map(places.map(({ externalId, apartFrom }) => [externalId, apartFrom]));
   const { chosen, standing, waiting, photosWaiting, silent, studied, why } = await chooseFrom(markers, await heldMarkers(), {
     store: databaseReadings,
