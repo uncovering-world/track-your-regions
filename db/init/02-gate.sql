@@ -29,8 +29,9 @@ ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS sync_log_id integer
 -- Wikidata answers "part of" (ADR-0150), or the World Heritage list (ADR-0272) or a reading Jev is
 -- sure of (ADR-0291) answers "two places", a run's refusal of a membership it had admitted, which
 -- asks the curator again (admission_changed, ADR-0067), a run's publication of an arrival whose place no longer stands
--- and whose end its source dates (published, ADR-0228), and a group of places the World Heritage
--- list answers (series_question_answered, ADR-0260).
+-- and whose end its source dates (published, ADR-0228), a group of places the World Heritage
+-- list answers (series_question_answered, ADR-0260), and a kind's record taken off a part it
+-- joined by an item that is another place (separated, ADR-0301).
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS actor varchar(10) NOT NULL DEFAULT 'curator';
 
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_actor_check;
@@ -40,7 +41,7 @@ ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curatio
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_curator_check
     CHECK ((actor = 'curator' OR curator_id IS NULL)
        AND (actor = 'curator' OR action IN ('merged', 'component_items_answered', 'merge_proposal_answered', 'admission_changed',
-                                         'published', 'series_question_answered')));
+                                         'published', 'series_question_answered', 'separated')));
 -- Class (a): a curator's act names them when it is written. Only the deletion of their account
 -- takes the name off (ON DELETE SET NULL), an update, so the check above cannot ask it.
 CREATE OR REPLACE FUNCTION curation_log_names_curator() RETURNS trigger
