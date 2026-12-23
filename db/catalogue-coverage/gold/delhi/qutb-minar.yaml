@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qutb-minar
+ids: {wikidata: Q187635}
+statements:
+  name: Qutb Minar
+  alias: [Qutub Minar, Qutab Minar, क़ुतुब मीनार, قطب مینار]
+  shape: point
+  location: {lat: 28.52436, lon: 77.18525}
+  placed_in: India > Delhi
+  part_of: {value: qutb-minar-and-its-monuments, role: feature, source: "https://en.wikipedia.org/wiki/Qutb_Minar"}
+  construction:
+    - {from: "1199~", until: "1220~", source: "https://en.wikipedia.org/wiki/Qutb_Minar", note: "the first storey by Qutb ud-Din Aibak, three more by Iltutmish. The Hindi article has the start in 1193; the German one calls the exact years unknown"}
+    - {from: "1369", until: "", source: "https://en.wikipedia.org/wiki/Qutb_Minar", note: "Firuz Shah Tughlaq, after lightning had struck the top storey: he put two in its place, the fourth and fifth of today, and a cupola. The same article also has the year 1368"}
+    - {from: "154X", until: "154X", source: "https://en.wikipedia.org/wiki/Qutb_Minar", note: "Sher Shah Suri added an entrance while Humayun was in exile; the decade is read from that, the page gives no year"}
+  use: {value: minaret and tower of victory, from: "1199~", until: "", source: "https://en.wikipedia.org/wiki/Qutb_Minar", note: "a tower of victory by this article; to call to prayer by Delhi Tourism"}
+  access: {value: open, source: "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings", note: "seen from the ground, on the way in of the Qutb complex, the India Biennale pass until 21 March 2027; nobody climbs it"}
+  visible: something
+  website: "https://delhitourism.gov.in/tourist_place/qutab_minar.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Qutb_Minar"
+  stood: {from: "1220~", source: "https://en.wikipedia.org/wiki/Qutb_Minar", note: "the year the tower was first finished; begun about 1199"}
+  picture: "Qutb Minar 2022.jpg"
+kinds:
+  towers: {type: minaret}
+sources:
+  - "https://en.wikipedia.org/wiki/Qutb_Minar"
+  - "https://hi.wikipedia.org/wiki/क़ुतुब_मीनार"
+  - "https://de.wikipedia.org/wiki/Qutb_Minar"
+  - "https://en.wikipedia.org/wiki/Qutb_Minar_complex"
+  - "https://delhitourism.gov.in/tourist_place/qutab_minar.html"
+  - "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+unmodelled:
+  - fact: "The inside of the Qutb Minar and its stair have been shut to visitors since the crush of 4 December 1981"
+    class: part-state
+    missing: "an inside that is shut while the tower is seen from outside"
+notes: |
+  A tower of five storeys in red and grey sandstone, 72.5 m high, 14.3 m wide at the foot and 2.7 m at the top, each storey
+  with a balcony round it. It carries verses of the Quran and inscriptions in Arabic and Nagari letters that tell who
+  built and who mended it. The stair inside has 379 steps; the first lines of the English article say 399. The tower leans
+  a little over 65 cm.
+  On 4 December 1981 the light on the stair failed and 300 to 400 visitors pushed for the way out: 45 died, most of them
+  schoolchildren. Nobody has been let in since; both articles also say that the way to the top was closed after 2000 because
+  of suicides.
+  Lightning and earthquakes have struck it again and again, and the pages give the years differently. Sikandar Lodi mended
+  it after lightning in 1503 by the article on the complex, after an earthquake of 1505 by the one on the tower. An
+  earthquake threw down the cupola in 1802 or 1803. Major Robert Smith repaired the tower, in 1823 by the
+  article on the complex and in 1829 by Delhi Tourism, and gave it a new cupola; in 1848 the governor general, Lord
+  Hardinge, had it taken off, and it stands on the lawn as Smith's Folly.
+  It stands beside the mosque Quwwat-ul-Islam. The English and Hindi articles call it the tallest minaret in the world built of bricks.

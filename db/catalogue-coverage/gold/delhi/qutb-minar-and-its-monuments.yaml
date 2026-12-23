@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qutb-minar-and-its-monuments
+ids: {wikidata: Q1074330, whc: "233"}
+statements:
+  name: Qutb Minar and its Monuments
+  alias: [Qutb Minar complex, Qutub Minar complex, Qutb complex, कुतुब परिसर]
+  shape: area
+  location: {lat: 28.52438, lon: 77.18543}
+  placed_in: India > Delhi
+  within: {value: lal-kot-and-qila-rai-pithora, source: "https://en.wikipedia.org/wiki/Qila_Rai_Pithora"}
+  construction:
+    - {from: "1316~", until: "1316~", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "the tomb of Alauddin Khalji with his madrasa, south-west of the mosque; what has a file of its own is dated there"}
+    - {from: "15XX", until: "15XX", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "the tomb of the cleric Imam Zamin, built by himself in the reign of the Mughal emperor Humayun"}
+  stood: {from: "1193", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "the year the mosque, the first building of the ground, was begun; 1192 in the Hindi article, 1198 at Delhi Tourism"}
+  access: {value: open, source: "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings", note: "daily from sunrise to sunset. From 4 December 2026 to 21 March 2027 only an India Biennale pass lets one in, from 100 rupees for a day, for Indians and foreigners alike (page of 7 December 2026)"}
+  visible: something
+  website: "https://delhitourism.gov.in/tourist_place/qutab_minar.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Qutb_Minar_complex"
+  picture: "Qutb minar ruins.jpg"
+  outline: {osm: way/818709474}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1993", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "the infobox; the committee's 17th session by the article on the tower"}
+    criterion:
+      - {value: iv, source: "https://en.wikipedia.org/wiki/Qutb_Minar", note: "the infoboxes of the tower, the gate and the pillar; the one of the complex has v"}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Qutb_Minar_complex"
+  - "https://hi.wikipedia.org/wiki/कुतुब_परिसर"
+  - "https://en.wikipedia.org/wiki/Qutb_Minar"
+  - "https://delhitourism.gov.in/tourist_place/qutab_minar.html"
+  - "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings"
+  - "https://indiabiennale.culture.gov.in/"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+  - "https://en.wikipedia.org/wiki/Qila_Rai_Pithora"
+unmodelled:
+  - fact: "The first floor of the corridor of Hindu remains in the Qutb Minar complex was out of bounds to visitors in September 2026"
+    class: part-state
+    missing: "the closure of one part of a site that is open"
+notes: |
+  The World Heritage property 233, Delhi's Qutb complex at Mehrauli. The tower, the ruined mosque with the iron pillar in
+  its courtyard, the gate Alai Darwaza, the stump of the Alai Minar and the tomb of Iltutmish have files of their own and
+  name this one as their whole. Without a file: the tomb of Alauddin Khalji, which has lost its dome, and his madrasa, by
+  the English article the first in India to stand beside a tomb; the tomb of Imam Zamin; and Smith's Folly, the cupola a
+  British major set on the tower and a governor general had taken down in 1848, which stands on the outer lawns.
+  Mehrauli Archaeological Park, next to it, is a ground of its own with its own gate and ticket.
+  The ordinary ticket, due back on 22 March 2027, is 35 rupees online for Indians and 550 for other foreigners, about 40 and 600 at the
+  counter, and free under 15.
+  During the India Biennale the hours are 7:00 AM to 9:00 PM by its own page. Delhi Tourism's undated page has the ground
+  open from sunrise to 8 pm. A works list of the Archaeological Survey, in The Pioneer of 14 September 2026, names
+  works for easier access as under way.
+  The Qutub Festival of music and dance was held here over three days in November or December, by the English article.
+  No page read gives the area of the property or of a buffer zone.

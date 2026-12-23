@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shahpur-jat
+ids: {wikidata: Q7461861}
+statements:
+  name: Shahpur Jat
+  alias: [शाहपुर जाट]
+  shape: area
+  location: {lat: 28.55, lon: 77.2167}
+  placed_in: India > Delhi
+  within: {value: siri-fort, source: "https://delhitourism.gov.in/dt/shop_in_delhi/shahpur_jat.html", note: "inside the old city, of which stretches of wall are left"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/shop_in_delhi/shahpur_jat.html", note: "public lanes; the shops 11:00 to 19:00, shut on Sundays, by the undated page"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/shop_in_delhi/shahpur_jat.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shahpur_Jat"
+  picture: "Mohammad Wali Masjid, Shahpur Jat.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shahpur_Jat"
+  - "https://hi.wikipedia.org/wiki/शाहपुर_जाट"
+  - "https://en.wikipedia.org/wiki/Siri_Fort"
+  - "https://de.wikipedia.org/wiki/Siri_(Delhi)"
+  - "https://delhitourism.gov.in/dt/shop_in_delhi/shahpur_jat.html"
+  - "https://delhitourism.gov.in/dt/delhi_delicacies/shahpur_jat.html"
+  - "https://lbb.in/delhi/shahpur-jat-guide-delhi-map"
+notes: |
+  A village swallowed by the city, on the ground of the old capital Siri. Jats settled there after the fort was abandoned.
+  Its tight lanes now hold the boutiques of fashion designers, wedding tailors, studios and cafes, among old houses and
+  newer flats and offices. It is a place to shop and eat rather than to see sights.
+  Of the old city there are thick pieces of wall, the ruined mosque Tohfewala Gumbad and the better kept mosque of Muhammad Wali.

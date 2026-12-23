@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: begumpur-mosque
+ids: {wikidata: Q126453974}
+statements:
+  name: Begumpur Mosque
+  alias: [Begumpur Masjid, Begumpuri Masjid, Begampur Masjid, Jami Masjid of Jahanpanah]
+  shape: area
+  location: {value: {lat: 28.53921, lon: 77.20695}, source: "https://en.wikivoyage.org/wiki/Delhi/South", note: "the German article agrees within 60 m; the point of the item and of the English article lies in the north of New Delhi, some 10 km off"}
+  placed_in: India > Delhi
+  within: {value: jahanpanah, source: "https://en.wikipedia.org/wiki/Begumpur_Mosque"}
+  construction: {from: "1343~", until: "", source: "https://en.wikipedia.org/wiki/Begumpur_Mosque", note: "under Muhammad bin Tughluq by its first theory; by the other a vizier of Firuz Shah built it, about 1351, or about 1375 to 1380 (the German article)"}
+  use:
+    - {value: Friday mosque, from: "1343~", until: "", source: "https://en.wikipedia.org/wiki/Begumpur_Mosque"}
+    - {value: "madrasa, treasury and seat of administration", until: "", source: "https://en.wikipedia.org/wiki/Jahanpanah"}
+    - {value: village within the walls, until: "1921", source: "https://en.wikipedia.org/wiki/Jahanpanah", note: "until the Archaeological Survey moved the people out; a guide of 1902 already found the village in it. By a blog of 2015 they had taken shelter there from Nadir Shah in 1739, and refugees of the Partition lived in it again from 1947"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Begumpur_Mosque", note: "in part: many domes have fallen and roofs are broken; the great arch, the gates and the court stand. No page says since when"}
+  not_in_worship: {source: "https://en.wikipedia.org/wiki/Begumpur_Mosque", note: "a protected monument without religious use; no page says when prayer ended"}
+  access: {value: open, source: "https://audiala.com/en/india/faridabad/begumpur-mosque", note: "10:00 to 18:00 every day, free, by a guide of August 2024. No dated page of 2026 on its hours was found"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Begumpur_Mosque"
+  stood: {from: "1343~", source: "https://en.wikipedia.org/wiki/Begumpur_Mosque"}
+  picture: "Begampur Masjid.jpg"
+  outline: {osm: way/102803931}
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Begumpur_Mosque"
+  - "https://de.wikipedia.org/wiki/Begumpur-Moschee_(Delhi)"
+  - "https://en.wikipedia.org/wiki/Jahanpanah"
+  - "https://en.wikivoyage.org/wiki/Delhi/South"
+  - "https://audiala.com/en/india/faridabad/begumpur-mosque"
+  - "https://pixels-memories.blogspot.com/2015/05/begumpur-masjid-delhi.html"
+  - "https://thepatriot.in/heritage/red-fort-humayuns-tomb-among-20-delhi-monuments-set-for-major-asi-restoration-drive-87173/amp"
+unmodelled:
+  - fact: "The Iranian architect Zahir al-Din al-Jayush is named as the designer of the Begumpur Mosque only in one of two theories of who built it"
+    class: attributed-maker
+    missing: "a maker held by attribution"
+notes: |
+  The great mosque of the city of Jahanpanah, 94 by 90 m, round a wide paved court, with a tall arch between two tapering
+  towers in front of the prayer hall. By the German article it was the largest mosque of Delhi until Shah Jahan's Jama Masjid was finished.
+  Its 64 domes carry lotus medallions, and blue tiles are left here and there on the walls. A small square room at its north side, with
+  windows of pierced stone, was for the ruler's household to pray in.
+  In 1857 some English refugees were hidden in it for long, by a guide of 1902. In June 2026 The Patriot named it among 20
+  monuments of Delhi chosen for major restoration.

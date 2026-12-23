@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hauz-khas-village
+ids: {wikidata: Q11158601}
+statements:
+  name: Hauz Khas Village
+  alias: [HKV]
+  shape: area
+  location: {value: {lat: 28.55313, lon: 77.19378}, source: "https://commons.wikimedia.org/wiki/File:Hauz_Khas_Complex_Junction_of_madrasa_and_village_(3546817011).jpg", note: "where the village meets the old college, by a photograph's own point; the item's point is that of the whole neighbourhood, 1.2 km to the south-east"}
+  placed_in: India > Delhi
+  access: {value: open, source: "https://www.thedelhitours.com/blog/hauz-khas-village-delhi/", note: "the lanes are public and free; each shop, bar and gallery has its own hours (page of 18 December 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hauz_Khas"
+  picture: "Delhi India Hauz Khas.jpg"
+  outline: {osm: way/400623271}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hauz_Khas"
+  - "https://hi.wikipedia.org/wiki/हौज_खास,_दिल्ली"
+  - "https://en.wikipedia.org/wiki/Hauz_Khas_Complex"
+  - "https://commons.wikimedia.org/wiki/File:Hauz_Khas_Complex_Junction_of_madrasa_and_village_(3546817011).jpg"
+  - "https://www.thedelhitours.com/blog/hauz-khas-village-delhi/"
+  - "https://delhi2go.in/blog/hauz-khas-village-guide"
+  - "https://www.outlookindia.com/national/municipal-corporation-of-delhi-begins-sealing-unauthorised-establishments-in-hauz-khas-village"
+notes: |
+  A few narrow lanes of boutiques, galleries, cafes and bars beside the ruined college and the lake of Hauz Khas, on the site of an old village.
+  Fashion designers moved in from the 1980s; restaurants and bars followed. It is quiet by day and full on Friday and Saturday evenings.
+  The city has shut businesses here more than once: 21 restaurants in September 2017, by delhi2go, and shops, cafes and restaurants without
+  permits in a drive that began in June 2026. The market stayed open, so a traveller should check that the place meant is
+  trading.
+  Hauz Khas is also the name of the much larger neighbourhood to the east, which the Wikidata item and the article describe.

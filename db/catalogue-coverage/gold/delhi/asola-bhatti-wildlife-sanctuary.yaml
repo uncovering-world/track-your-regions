@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: asola-bhatti-wildlife-sanctuary
+ids: {wikidata: Q4807575}
+statements:
+  name: Asola Bhatti Wildlife Sanctuary
+  alias: [Asola Bhati Wildlife Sanctuary, असोला भट्टी वन्य अभयारण्य]
+  shape: area
+  location: {lat: 28.4762, lon: 77.23}
+  placed_in: {value: India > Delhi, source: "https://en.wikipedia.org/wiki/Asola_Bhatti_Wildlife_Sanctuary", note: "the villages whose land was made the sanctuary are Delhi's; the article also has it reach into Haryana, along whose border it lies"}
+  founded: {from: "1986", source: "https://en.wikipedia.org/wiki/Asola_Bhatti_Wildlife_Sanctuary", note: "enlarged with the land of Bhati in 1991"}
+  access: {value: open, source: "https://abwls.eforest.delhi.gov.in/booking.aspx", note: "Tuesday to Sunday 7:00 to 15:00. Visitors book a day on this page, for the Tughlakabad side or for Asola and the lake Neeli Jheel; 20 permissions a day were offered for the last week of December 2026. Entry costs 10 rupees, for Indians and foreigners alike, and nothing under 5 (https://abwls.eforest.delhi.gov.in/free-structure.aspx). Private vehicles have been barred since February 2024 (Curly Tales)"}
+  visible: something
+  website: "https://abwls.eforest.delhi.gov.in/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Asola_Bhatti_Wildlife_Sanctuary"
+  picture: "The bank protruding into the Death Valley lake (19705915599).jpg"
+  outline: {osm: relation/1943211}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Asola_Bhatti_Wildlife_Sanctuary"
+  - "https://hi.wikipedia.org/wiki/असोला_भट्टी_वन्य_अभयारण्य"
+  - "https://abwls.eforest.delhi.gov.in/"
+  - "https://abwls.eforest.delhi.gov.in/eco-tourism.aspx"
+  - "https://abwls.eforest.delhi.gov.in/booking.aspx"
+  - "https://curlytales.com/india/trending/delhi-to-introduce-electric-golf-carts-at-asola-bhatti-sanctuary-to-reduce-vehicle-pollution/"
+  - "https://abwls.eforest.delhi.gov.in/free-structure.aspx"
+notes: |
+  The only wildlife sanctuary of Delhi, 32.7 square km of dry forest and old mine pits on the hills at the southern edge of the city.
+  Leopards, jackals, nilgai antelope and many birds live in it; a visitor sees birds and butterflies more often than a leopard.
+  Near the Tughlakabad gate, on Shooting Range Road, are a butterfly park, a small forest garden and marked walks of 2 to 5 km.
+  The blue lake Neeli Jheel lies 14 to 16 km inside. In December 2026 the forest department was looking for 12 electric carts to
+  carry visitors there. The sanctuary's own page, of 2022, still tells of driving to it by car on a permit from the gate.
+  The lakes are pits of sand and stone mines, now filled with water.

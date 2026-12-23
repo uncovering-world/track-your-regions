@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jamali-kamali-mosque-and-tomb
+ids: {wikidata: Q4292384}
+statements:
+  name: Jamali Kamali Mosque and Tomb
+  alias: [Jamali Kamali, जमाली कमाली मस्जिद और मकबरा]
+  shape: point
+  location: {lat: 28.51958, lon: 77.18712}
+  placed_in: India > Delhi
+  part_of: {value: mehrauli-archaeological-park, role: feature, source: "https://en.wikipedia.org/wiki/Mehrauli_Archaeological_Park"}
+  construction:
+    - {from: "1528", until: "1529", source: "https://en.wikipedia.org/wiki/Jamali_Kamali_Mosque_and_Tomb", note: "the mosque"}
+    - {from: "1536~", until: "1536~", source: "https://de.wikipedia.org/wiki/Jamali-Kamali-Moschee", note: "the tomb; the English article's infobox has it finished in 1536, its text dates both buildings about 1529"}
+  use: {value: mosque, from: "1529", until: "", source: "https://en.wikipedia.org/wiki/Jamali_Kamali_Mosque_and_Tomb"}
+  not_in_worship: {source: "https://en.wikipedia.org/wiki/Jamali_Kamali_Mosque_and_Tomb", note: "Friday prayers are barred: the Archaeological Survey counts it among the non-living monuments. The infobox of the same article calls the mosque active; no page says since when prayer ended"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/unexplored_delhi/jamali_kamali_mosque.html", note: "the mosque and its court, sunrise to sunset every day; the page is undated. It lies in the park, whose fee is told in the park's file"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/unexplored_delhi/jamali_kamali_mosque.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jamali_Kamali_Mosque_and_Tomb"
+  stood: {from: "1529", source: "https://en.wikipedia.org/wiki/Jamali_Kamali_Mosque_and_Tomb"}
+  commemorates: [Q6127674]
+  picture: "Jamali Kamali mosque1.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jamali_Kamali_Mosque_and_Tomb"
+  - "https://hi.wikipedia.org/wiki/जमाली_कमाली_मकबरा"
+  - "https://de.wikipedia.org/wiki/Jamali-Kamali-Moschee"
+  - "https://en.wikipedia.org/wiki/Mehrauli_Archaeological_Park"
+  - "https://delhitourism.gov.in/dt/unexplored_delhi/jamali_kamali_mosque.html"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+unmodelled:
+  - fact: "The tomb chamber of Jamali and Kamali was kept out of bounds to visitors in September 2026, while the mosque beside it is open"
+    class: part-state
+    missing: "the closure of one of two buildings that make one place"
+notes: |
+  A mosque and, on its north side, a small tomb with a flat roof. Jamali was the pen name of Shaikh Jamali Kamboh, a Sufi and
+  court poet under the Lodi sultans and the first two Mughals, who died in 1535. Who Kamali was is not known: pages have him
+  as a pupil, a relative, a friend, a wife or a lover.
+  The mosque of red sandstone and marble has five arches on its court and one dome, over the middle. The tomb is painted red
+  and blue within, with coloured tiles and lines of Jamali's verse; it holds two marble graves.

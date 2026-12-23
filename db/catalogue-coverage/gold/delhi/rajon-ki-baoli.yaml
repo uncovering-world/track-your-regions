@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rajon-ki-baoli
+ids: {wikidata: Q7286369}
+statements:
+  name: Rajon ki Baoli
+  alias: [Rajon ki Bain, राजों की बावली]
+  shape: point
+  location: {lat: 28.52026, lon: 77.18341}
+  placed_in: India > Delhi
+  part_of: {value: mehrauli-archaeological-park, role: feature, source: "https://en.wikipedia.org/wiki/Rajon_Ki_Baoli"}
+  construction: {from: "1506", until: "1506", source: "https://en.wikipedia.org/wiki/Rajon_Ki_Baoli", note: "for Daulat Khan Lodi; 1516 at Wikivoyage"}
+  use: {value: stepwell, from: "1506", until: "", source: "https://delhitourism.gov.in/dt/unexplored_delhi/rajon_ki_baoli.html", note: "for storing water and as a cool retreat"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/unexplored_delhi/rajon_ki_baoli.html", note: "sunrise to sunset every day; the page is undated. It lies in the park, whose fee is told in the park's file"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/unexplored_delhi/rajon_ki_baoli.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rajon_Ki_Baoli"
+  stood: {from: "1506", source: "https://en.wikipedia.org/wiki/Rajon_Ki_Baoli"}
+  picture: "Rajon Ki Baoli - Delhi - 01.jpg"
+kinds:
+  historic-waterworks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rajon_Ki_Baoli"
+  - "https://hi.wikipedia.org/wiki/राजों_की_बावली"
+  - "https://delhitourism.gov.in/dt/unexplored_delhi/rajon_ki_baoli.html"
+  - "https://www.thedelhitours.com/blog/mehrauli-archaeological-park-delhi/"
+  - "https://en.wikivoyage.org/wiki/Delhi/South"
+notes: |
+  A stepwell in four levels that narrow towards the water, with rows of arches along the sides; a mosque and a tomb share its
+  enclosure. Steps go down from the north. It is 13.4 m deep.
+  The name, the stepwell of the masons, is from the early 20th century, when masons settled in the area, by the English article.
+  The Archaeological Survey, World Monuments Fund India and the TCS Foundation finished its conservation in May 2025: it was cleared
+  of silt, mended and drained, and fish were put in to keep the water clean.

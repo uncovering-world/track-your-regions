@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanjay-van
+ids: {wikidata: Q7418489}
+statements:
+  name: Sanjay Van
+  shape: area
+  location: {value: {lat: 28.53333, lon: 77.17778}, source: "https://en.wikipedia.org/wiki/Sanjay_Van", note: "inside the forest, as the points of photographs taken in it are; the item's point is 1.9 km to the south-west"}
+  placed_in: India > Delhi
+  access: {value: open, source: "https://indiago.app/en/delhi/sanjay-van/", note: "free, from dawn to dusk; three entrances, on Aruna Asaf Ali Marg, in the Qutub Institutional Area and on Aurobindo Marg"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sanjay_Van"
+  stood: {from: "197X", source: "https://indiago.app/en/delhi/sanjay-van/", note: "set aside as a green belt by the city's development authority in the 1970s; a reserved forest since 1994"}
+  picture: "Sanjay Van December 2025 01.jpg"
+  outline: {osm: way/697104029}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Sanjay_Van"
+  - "https://indiago.app/en/delhi/sanjay-van/"
+  - "https://en.wikivoyage.org/wiki/Delhi/South"
+  - "https://www.millenniumpost.in/delhi/dda-conservation-completed-on-14-structures-at-mehrauli-heritage-park-687187"
+notes: |
+  A forest inside the city, on the rocky ridge between Mehrauli and Vasant Kunj, with peacocks, more than ninety kinds of birds, jackals and
+  nilgai antelope. The article gives it 443 acres in the text and 783 in its table; the guide India GO has 784.
+  Ruined walls of Lal Kot, the first city of Delhi, run through it, and one may climb them. Tejendra Point, a wooden tower
+  put up in 2011, looks to the Qutub Minar. On the Mehrauli side is the shrine of the Sufi Ashique Allah.
+  In December 2026 two old fortifications and a well had been repaired and a cafe opened. Away from the gates there is little
+  company and few signs, so guides advise the morning, not going alone, long trousers and water.
+  Much of the thicket is a Mexican thorn tree that crowds out the trees of these hills; volunteers and the authority replant native ones.

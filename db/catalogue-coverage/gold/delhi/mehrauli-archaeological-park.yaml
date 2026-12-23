@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mehrauli-archaeological-park
+ids: {wikidata: Q6809814}
+statements:
+  name: Mehrauli Archaeological Park
+  alias: [महरौली पुरातत्व पार्क]
+  shape: area
+  location: {lat: 28.52083, lon: 77.18667}
+  placed_in: India > Delhi
+  access: {value: open, source: "https://www.thedelhitours.com/blog/mehrauli-archaeological-park-delhi/", note: "daily 5:00 to 18:00 (page of 16 December 2026). By an order of the Delhi Development Authority entry has cost 50 rupees since 1 March 2025, 25 from the age of 60 and 200 for foreigners, children up to 13 free; until 10:00 morning walkers pay nothing. Guides of 2026 that call the park free are out of date"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/explore_the_city/Mehrauli-Archaeological-Park.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mehrauli_Archaeological_Park"
+  stood: {from: "1997", source: "https://en.wikipedia.org/wiki/Mehrauli_Archaeological_Park", note: "as a park; what stands in it is older, and the files of its monuments date it"}
+  picture: "Tomb in Mehrauli Archaeological Park.jpg"
+  outline: {osm: way/89583607}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Mehrauli_Archaeological_Park"
+  - "https://hi.wikipedia.org/wiki/महरौली_पुरातत्व_पार्क"
+  - "https://delhitourism.gov.in/dt/explore_the_city/Mehrauli-Archaeological-Park.html"
+  - "https://www.thedelhitours.com/blog/mehrauli-archaeological-park-delhi/"
+  - "https://www.tribuneindia.com/news/delhi/l-g-taranjit-singh-sandhu-orders-free-entry-for-morning-walkers-at-dda-parks/"
+  - "https://www.millenniumpost.in/delhi/dda-conservation-completed-on-14-structures-at-mehrauli-heritage-park-687187"
+notes: |
+  Some 200 acres of ruins beside the Qutb complex, which is a separate ground with a ticket of its own. By the
+  articles it holds more than 100 monuments; the Millennium Post of December 2026 counts about 55 and says that work on 14 of them is done.
+  In it lie, by the English article, the tomb of Balban, the mosque and tomb of Jamali and Kamali, the tomb of Quli
+  Khan (Dilkusha), the stepwells Rajon ki Baoli and Gandhak ki Baoli, the Madhi Masjid and ruins of Lal Kot. The first four and Lal Kot have files. The tomb of Adham
+  Khan, the Jahaz Mahal, the Zafar Mahal and the tank Hauz-i-Shamsi are near it, not in it.
+  Of Thomas Metcalfe's country retreat of the 1840s the boathouse, an older tomb by a small lake, the round dining room, now a
+  cafe, and the guest house, now the Mehrauli Interpretation Centre, have been restored lately.
+  Paths are uneven. The nearest metro station is Qutub Minar on the Yellow Line.

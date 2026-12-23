@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tughlaqabad-fort
+ids: {wikidata: Q2511605}
+statements:
+  name: Tughlaqabad Fort
+  alias: [Tughlakabad Fort, Tughluqabad Fort, Tughlaqabad, तुग़लक़ाबाद]
+  shape: area
+  location: {lat: 28.51461, lon: 77.25997}
+  placed_in: India > Delhi
+  founded: {from: "1321", source: "https://en.wikipedia.org/wiki/Tughlaqabad_Fort", note: "as a fortified capital, the third city of Delhi by this page"}
+  construction: {from: "1321", until: "1325~", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "for Ghiyath al-Din Tughluq, in four years by this article; The Delhi Tours has it lived in by 1323 or 1324, before it was finished"}
+  use: {value: capital of the Delhi Sultanate, from: "1321", until: "1327", source: "https://en.wikipedia.org/wiki/Tughlaqabad_Fort", note: "abandoned in 1327; empty by 1334 at the latest by The Delhi Tours"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Tughlaqabad_Fort", note: "the houses, halls and palaces are ruins; long stretches of wall 10 to 15 m high and 13 gates stand. No page says since when"}
+  access: {value: open, source: "https://www.thedelhitours.com/blog/tughlakabad-fort-delhi/", note: "on the usual ticket of the Archaeological Survey again since 9 December 2026: about 20 rupees online or 25 at the counter for Indians, 250 or 300 for foreigners, free under 15; the India Biennale pass is not taken. Pages disagree on the hours, and 9:30 to 17:00 falls inside all of them (page of 14 December 2026)"}
+  visible: something
+  website: "https://delhitourism.gov.in/aboutus/tughlakabad.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tughlaqabad_Fort"
+  stood: {from: "1325~", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi"}
+  picture: "Tuglagbad Fort Panorama.jpg"
+  outline: {osm: way/102684251}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Tughlaqabad_Fort"
+  - "https://hi.wikipedia.org/wiki/तुग़लक़ाबाद"
+  - "https://de.wikipedia.org/wiki/Tughlaqabad"
+  - "https://delhitourism.gov.in/aboutus/tughlakabad.html"
+  - "https://www.thedelhitours.com/blog/tughlakabad-fort-delhi/"
+  - "https://www.tribuneindia.com/news/delhi/cursed-by-saint-tughlaqabad-fort-gets-few-visitors"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+  - "https://en.wikipedia.org/wiki/Gates_of_Delhi"
+unmodelled:
+  - fact: "Most of the ground inside the walls of Tughlaqabad cannot be walked: thorn scrub covers it, and a village has been built over parts of it"
+    class: part-state
+    missing: "a part of a site that cannot be entered while the rest is open"
+notes: |
+  A ruined walled city of the 1320s on a rocky rise, with a wall of about 6 km round it. A visitor walks in the citadel, with the
+  tower mound Bijay Mandal, its highest point, a tank and underground rooms, and in the palace area beside it.
+  The workers of Delhi were made to build it. The legend tells that the Sufi Nizamuddin Auliya, whose stepwell lacked hands
+  because of it, cursed the fort to stay empty or be left to the Gujjar herdsmen. The sultan died soon after, crushed when a
+  pavilion put up for his return from Bengal fell.
+  In 2025 a guard told The Tribune of 20 to 30 visitors a day; the Archaeological Survey had served 1,248 notices for building
+  within the fort and pulled houses down in 2023. In September 2026 its visitors' facilities were being renewed.
+  The tomb of its founder, across the road, and the smaller fort Adilabad to the south-east have files of their own. The Bijay Mandal of this fort is
+  another than the palace mound of that name in Jahanpanah.

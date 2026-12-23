@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-iltutmish
+ids: {wikidata: Q141471864}
+statements:
+  name: Tomb of Iltutmish
+  alias: [Tomb of Shams al-Din Iltutmish, इतुतमिश का मकबरा]
+  shape: point
+  location: {value: {lat: 28.52513, lon: 77.18461}, source: "https://commons.wikimedia.org/wiki/File:Le_complexe_du_Qutb_Minar_(Delhi)_(8479467715).jpg", note: "where this photograph of the tomb was taken; a second one, Qutub Minar26.jpg, has a point three metres from it. The item holds none"}
+  placed_in: India > Delhi
+  part_of: {value: qutb-minar-and-its-monuments, role: feature, source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex"}
+  construction: {from: "1235", until: "1235", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "by the sultan himself, who ruled from 1211 to 1236"}
+  access: {value: open, source: "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings", note: "on the way in of the Qutb complex, the India Biennale pass until 21 March 2027"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Qutb_Minar_complex"
+  stood: {from: "1235", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex"}
+  commemorates: [Q336312]
+  picture: "Full view of Tomb of Iltutmish.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Qutb_Minar_complex"
+  - "https://hi.wikipedia.org/wiki/क़ुतुब_मीनार"
+  - "https://delhitourism.gov.in/tourist_place/qutab_minar.html"
+  - "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings"
+  - "https://commons.wikimedia.org/wiki/File:Le_complexe_du_Qutb_Minar_(Delhi)_(8479467715).jpg"
+notes: |
+  The tomb of the second sultan of Delhi, west of the mosque he enlarged. A square room of red sandstone, plain outside
+  and carved over the doors and all its inner walls with writing and patterns, among them the bell and chain, the tassel and
+  the lotus of Hindu building. It is open to the sky: the arches across the corners suggest that a dome stood on it and fell.
+  The white marble block in the middle is a cenotaph. The grave lies in a vault below, found by Gordon Sanderson of the Archaeological
+  Survey in 1914; 20 steps lead down to it from the north side.
