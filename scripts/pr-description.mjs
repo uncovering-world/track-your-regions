@@ -5,25 +5,32 @@
  * repository can read, and the folded part answers the template's questions.
  *
  *   node scripts/pr-description.mjs <file> --title "<title>"   # the findings; exit 1 where there are any
+ *                                       [--base <ref>]        # what the branch is compared with; origin/main
  *   node scripts/pr-description.mjs <file> --person            # the part for a person alone, for a fresh reader
  *
  * The sections and the questions are read from `.github/PULL_REQUEST_TEMPLATE.md`; the one list
- * kept here is of the two sections a description may leave out (`OPTIONAL`). The sentence rules are
+ * kept here is of the sections a description may leave out (`OPTIONAL`), one of which the branch's own
+ * files can ask for (`owedByBranch`). The sentence rules are
  * the screen text's (`packages/shared/lint/screenText.mjs`). `/pr-create` runs it; no check on
  * GitHub does, so a contribution by hand is not held up by it.
  */
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { breaches } from '../packages/shared/lint/screenText.mjs';
+import { RANKING_FILE, kindMoves, movesInWords, rankedKinds } from '../packages/shared/src/missingKinds.ts';
 
 const TEMPLATE = new URL('../.github/PULL_REQUEST_TEMPLATE.md', import.meta.url);
 
 /** About a minute of reading. */
 export const MOST_WORDS = 200;
 
-/** The sections a description may leave out: where no screen changes, and where nothing follows the merge. */
-const OPTIONAL = new Set(['Screenshots', 'After the merge']);
+/** What a change of the survey lists, or of what is built from them, did (ADR-0307). */
+export const LISTS = 'What it did to the lists';
+
+/** The sections a description may leave out: where no screen changes, no list moved, and nothing follows the merge. */
+const OPTIONAL = new Set(['Screenshots', LISTS, 'After the merge']);
 
 /** A block of code whole: a `#` inside it is a shell's comment, never a heading. */
 const FENCED = /^ *(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ *\1[^\n]*$/gm;
@@ -93,7 +100,8 @@ const questionsOf = text => new Map([...text.matchAll(QUESTION)].map(([, questio
 /** The sections and the questions the template asks for. */
 export function formOf(template) {
   const { person, folded } = partsOf(drawn(template));
-  return { person: headings(person), folded: headings(folded), questions: [...questionsOf(folded).keys()] };
+  const questions = sectionsOf(folded).flatMap(({ name, body }) => [...questionsOf(body).keys()].map(question => ({ section: name, question })));
+  return { person: headings(person), folded: headings(folded), questions };
 }
 
 /** Each is taken out once found, so that a file inside a path is one finding. */
@@ -134,22 +142,29 @@ function personFindings(person, wanted) {
   return findings;
 }
 
-function foldedFindings(folded, form) {
+function foldedFindings(folded, form, owed) {
   if (folded === null) return ['no folded section for the technical details'];
   const inside = insideFold(folded);
   const findings = sectionFindings(sectionsOf(inside), form.folded, 'folded');
   if (/^<details\b[^>]*\bopen\b/i.test(folded)) findings.push('folded: the section stands open');
   if (!/<\/summary>\s*\n\s*\n/i.test(folded)) findings.push('folded: no blank line after the summary, so its Markdown is not drawn');
+  const written = headings(inside);
+  for (const { section, because } of owed) if (!written.includes(section)) findings.push(`folded: no section "${section}", which is owed: ${because}`);
   const answers = questionsOf(inside);
-  for (const question of form.questions) {
+  // A section left out leaves its questions out.
+  const asked = form.questions.filter(({ section }) => !OPTIONAL.has(section) || written.includes(section));
+  for (const { question } of asked) {
     if (!answers.has(question)) findings.push(`folded: "${question}" is not asked`);
     else if (!answers.get(question) || NO_ANSWER.test(answers.get(question))) findings.push(`folded: "${question}" has no answer`);
   }
   return findings;
 }
 
-/** Everything the description and its title have to change. */
-export function findingsOf(text, title, template) {
+/**
+ * Everything the description and its title have to change. `owed`: the sections the template lets
+ * a description leave out and this branch does not, each with its reason.
+ */
+export function findingsOf(text, title, template, owed = []) {
   const form = formOf(template);
   const source = withoutBlocks(text);
   const { person, folded } = partsOf(drawn(source));
@@ -157,16 +172,42 @@ export function findingsOf(text, title, template) {
     ...(title === undefined ? ['no title given (--title)'] : [...namesIn(title, 'title'), ...breaches(title).map(([, what]) => `title: ${what}`)]),
     ...(source.includes('<!--') ? ['a comment of the template is still there'] : []),
     ...personFindings(person, form.person),
-    ...foldedFindings(folded, form),
+    ...foldedFindings(folded, form, owed),
   ];
 }
 
+/** What the order of the missing kinds asks of the description: nothing where no kind moved. */
+export function owedByRanking(before, after) {
+  const moves = movesInWords(kindMoves(rankedKinds(before), rankedKinds(after)));
+  if (moves.length === 0) return [];
+  const more = moves.length === 1 ? '' : `, and ${moves.length - 1} more`;
+  return [{ section: LISTS, because: `the order of the missing kinds moved (${moves[0]}${more})` }];
+}
+
+const git = (...args) => execFileSync('git', args, { cwd: new URL('..', import.meta.url), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+
+/** Where the branch left `base`; a checkout that does not know it is told what to give, not shown a stack. */
+function leftAt(base) {
+  try {
+    return git('merge-base', base, 'HEAD').trim();
+  } catch {
+    console.error(`${base} is not a commit this checkout knows: fetch it, or name the branch this one is compared with (--base <ref>)`);
+    process.exit(2);
+  }
+}
+
+function owedByBranch(base) {
+  const from = leftAt(base);
+  const at = ref => (git('ls-tree', '--name-only', ref, '--', RANKING_FILE).trim() === '' ? '' : git('show', `${ref}:${RANKING_FILE}`));
+  return owedByRanking(at(from), at('HEAD'));
+}
+
 function main(args) {
-  const at = args.indexOf('--title');
-  const title = at < 0 ? undefined : args[at + 1];
-  const [file] = args.filter((arg, i) => !arg.startsWith('--') && (at < 0 || i !== at + 1));
+  const valueOf = option => (args.includes(option) ? args[args.indexOf(option) + 1] : undefined);
+  const title = valueOf('--title');
+  const [file] = args.filter((arg, i) => !arg.startsWith('--') && !['--title', '--base'].includes(args[i - 1]));
   if (!file) {
-    console.error('usage: pr-description.mjs <file> --title "<title>" | <file> --person');
+    console.error('usage: pr-description.mjs <file> --title "<title>" [--base <ref>] | <file> --person');
     return 2;
   }
   const text = readFileSync(file, 'utf8');
@@ -174,7 +215,7 @@ function main(args) {
     console.log(partsOf(drawn(text)).person.trim());
     return 0;
   }
-  const findings = findingsOf(text, title, readFileSync(TEMPLATE, 'utf8'));
+  const findings = findingsOf(text, title, readFileSync(TEMPLATE, 'utf8'), owedByBranch(valueOf('--base') ?? 'origin/main'));
   for (const finding of findings) console.error(finding);
   return findings.length === 0 ? 0 : 1;
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { MOST_WORDS, findingsOf, formOf, partsOf } from './pr-description.mjs';
+import { LISTS, MOST_WORDS, findingsOf, formOf, owedByRanking, partsOf } from './pr-description.mjs';
 
 /** A template of the real one's shape. The real one is read by the script alone, so a question dropped there breaks no spec. */
 const TEMPLATE = `<!-- Who the part above the fold is for. -->
@@ -33,6 +33,11 @@ Fixes #
 ### How it works
 
 <!-- The reasons. -->
+
+### What it did to the lists
+
+- **Kinds that moved:** <!-- each -->
+- **Their issues:** <!-- what was done -->
 
 ### After the merge
 
@@ -98,8 +103,11 @@ describe('the form of a pull request\'s description', () => {
   it('is read from the template', () => {
     expect(formOf(TEMPLATE)).toEqual({
       person: ['What changes', 'Screenshots', 'Who will notice', 'What is left to do'],
-      folded: ['Where to start', 'How it works', 'After the merge', 'Answers'],
-      questions: ['Looked at in the running app', 'Not checked', 'Different from the issue', 'Decided without asking', 'If it is wrong'],
+      folded: ['Where to start', 'How it works', 'What it did to the lists', 'After the merge', 'Answers'],
+      questions: [
+        ...['Kinds that moved', 'Their issues'].map(question => ({ section: LISTS, question })),
+        ...['Looked at in the running app', 'Not checked', 'Different from the issue', 'Decided without asking', 'If it is wrong'].map(question => ({ section: 'Answers', question })),
+      ],
     });
   });
 
@@ -193,6 +201,24 @@ describe('the folded part', () => {
 
   it('asks every question of the template', () => {
     expect(inFold('- **Not checked:** a whole run.\n', '')).toEqual(['folded: "Not checked" is not asked']);
+  });
+});
+
+describe('what a change of the survey lists owes (ADR-0307)', () => {
+  const ranking = (...kinds) => kinds.map((slug, at) => `| ${at + 1} | Kind \`${slug}\` | 9 |`).join('\n');
+  const owed = owedByRanking(ranking('food', 'parks', 'markets'), ranking('markets', 'food', 'parks'));
+  const written = `### ${LISTS}\n\n- **Kinds that moved:** markets, from place 3 to 1.\n- **Their issues:** the counts of its issue are corrected.\n\n### Answers`;
+
+  it('is the section, where a kind changed its place, and nothing where only counts did', () => {
+    expect(findingsOf(description(), TITLE, TEMPLATE, owed)).toEqual([
+      `folded: no section "${LISTS}", which is owed: the order of the missing kinds moved (markets went from place 3 to 1)`,
+    ]);
+    expect(findingsOf(description({ folded: FOLDED.replace('### Answers', written) }), TITLE, TEMPLATE, owed)).toEqual([]);
+    expect(owedByRanking(ranking('food', 'parks'), ranking('food', 'parks').replaceAll('9', '12'))).toEqual([]);
+  });
+
+  it('is not written without a word on the issues', () => {
+    expect(inFold('### Answers', written.replace(' the counts of its issue are corrected.', ''))).toEqual(['folded: "Their issues" has no answer']);
   });
 });
 
