@@ -27,6 +27,19 @@ import { hintAskedSql } from './pointHintSuggestions.js';
 import { CANDIDATE_HINTS } from './reviewQueueApproximatePoints.js';
 
 /**
+ * The confidence from which Jev's word is the catalogue's answer: its *same*, or
+ * its *another place* standing apart, of a component candidate (ADR-0264,
+ * ADR-0271), and its *two places* of a near pair (`sureNearPairs.ts`, ADR-0291).
+ */
+export const SURE_READING = 0.9;
+
+/**
+ * The models the refusal was measured on (ADR-0271): jev-1.16.0, whose every
+ * reading of another place was read by hand on #3139. jev-1.14.0's were not.
+ */
+export const MEASURED_REFUSAL_MODELS: readonly string[] = ['jev-1.16.0'];
+
+/**
  * The component-items card's reading of the proposal `p` as it stands; with
  * `withModel`, also the model that gave it, which the catalogue's rule on a
  * sure reading checks (`sureReadings.ts`).

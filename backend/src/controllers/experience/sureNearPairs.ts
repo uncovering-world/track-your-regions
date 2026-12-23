@@ -38,11 +38,12 @@ import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
 import { hasPinSql } from '../../db/readerPredicates.js';
 import { jevConfigured } from '../../services/jev/jevClient.js';
 import { shareAnItemSql } from '../../services/sync/componentPairs.js';
+import { SURE_READING } from './candidateReading.js';
 import type { Queryable } from './exactCandidates.js';
 import { ON_JEVS_READING, answerMergeProposal, curatorHadPairSql } from './mergeProposalAnswers.js';
 import { PAIR_QUESTION_VERSION, pairReadingSql } from './mergeProposalSuggestions.js';
 import { mergeProposalOpenSql } from './reviewQueuePredicates.js';
-import { SURE_OTHER_DISTANCE_M, SURE_READING } from './sureReadings.js';
+import { SURE_OTHER_DISTANCE_M } from './sureReadings.js';
 
 /**
  * How far from a square's or a street's drawing the other place's ground must

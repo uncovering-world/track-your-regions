@@ -9,9 +9,13 @@ vi.mock('../../services/dumps/wikidata/subsetTables.js', async (importOriginal) 
   ...(await importOriginal<typeof import('../../services/dumps/wikidata/subsetTables.js')>()),
   heldSubset: vi.fn(async () => ({ dumpDate: '2026-12-14' })),
 }));
+vi.mock('../../services/sync/componentItemQueries.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../services/sync/componentItemQueries.js')>()), labelsOf: vi.fn(),
+}));
 import { pool } from '../../db/index.js';
 import { askJevChoices, jevConfigured } from '../../services/jev/jevClient.js';
 import { writeComponentContents } from '../../services/sync/componentContentWriter.js';
+import { labelsOf } from '../../services/sync/componentItemQueries.js';
 import { writeLineItems } from '../../services/sync/componentLineWriter.js';
 import { newComponentReport, resolveSiteComponents } from '../../services/sync/unescoComponents.js';
 import { indexWorldHeritageFacts } from '../../services/sync/unescoWikidata.js';
@@ -143,12 +147,24 @@ async function archaeology(name: string, item: string, kind = 'Archaeology'): Pr
   return rows[0].id;
 }
 
-/** Jev answers *other* for the items named, as sure as said, and *same*, sure, for the rest. */
-function answering(others: Record<string, number>): void {
+/** The Swedish fort as Archaeology's place of its own, which the first run after ADR-0301 made of it. */
+async function fortOfItsOwn(): Promise<void> {
+  const record = await archaeology('Trelleborg', SWEDISH);
+  const { rows } = await pool.query<{ id: number }>(
+    `INSERT INTO experiences (name, location) VALUES ('Trelleborg', ST_SetSRID(ST_MakePoint(13.1475, 55.3764), 4326)) RETURNING id`,
+  );
+  await pool.query('UPDATE source_records SET experience_id = $2 WHERE id = $1', [record, rows[0].id]);
+}
+
+/** An alias of each item, which only the second question tells. */
+const ALIAS = 'Trelleborgen in Skåne';
+/** Jev answers *other* for the items named, as sure as said, and *same*, sure, for the rest; told every name, by `again`. */
+function answering(first: Record<string, number>, again = first): void {
   vi.mocked(askJevChoices).mockImplementation(async (_state, questions) => ({
     model: 'jev-1.16.0', inputTokens: 100,
-    answers: Object.fromEntries(Object.keys(questions).map((key) => {
+    answers: Object.fromEntries(Object.entries(questions).map(([key, question]) => {
       const item = ITEMS.find(one => key.includes(one))!;
+      const others = JSON.stringify(question).includes(ALIAS) ? again : first;
       return [key, { choice: item in others ? 'other' : 'same', confidence: others[item] ?? 1, probabilities: {} }];
     })),
   }));
@@ -217,6 +233,7 @@ async function setUp(): Promise<void> {
   vi.mocked(jevConfigured).mockReturnValue(true);
   vi.mocked(askJevChoices).mockReset();
   answering(SURE);
+  vi.mocked(labelsOf).mockReset().mockImplementation(async items => new Map(items.map(item => [item, { all: [], everyName: [ALIAS], english: null }])));
   curatorId = (await pool.query<{ id: number }>(
     "INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id", [CURATOR],
   )).rows[0].id;
@@ -244,6 +261,8 @@ describe('an item a part holds by its number and is another place', () => {
   it('is refused by the catalogue and taken off with what it gave: 460 m away, 119 km away, and with no coordinate', async () => {
     const settled = await settle();
 
+    // The three to be refused are asked about twice, and are four items read all the same.
+    expect(vi.mocked(askJevChoices).mock.calls.flatMap(([, questions]) => Object.keys(questions))).toHaveLength(7);
     expect(settled).toMatchObject({ read: 4, left: 0, kept: 0, refused: 3, separated: 0 });
     expect(settled.released.sort()).toEqual([parts.Trelleborg, parts['St. Wiperti'], parts['Fort Werk IV']].sort());
     for (const name of ['Trelleborg', 'St. Wiperti', 'Fort Werk IV']) {
@@ -284,6 +303,63 @@ describe('an item a part holds by its number and is another place', () => {
     expect(await itemsOf('Trelleborg')).toEqual([SWEDISH]);
     await pool.query("UPDATE experience_component_item_suggestions SET confidence = 0.99, model = 'jev-9' WHERE record_id = $1", [records.Trelleborg]);
     expect(await settle({ siteId: VIKING })).toMatchObject({ read: 0, kept: 1, refused: 0 });
+  });
+
+  it('stays where Jev, told every name of it, is no longer sure: its alias is the name of the part (ADR-0305)', async () => {
+    answering(SURE, { [SERVATIUS]: 0.89, [WERK]: 0.97 });
+    expect(await settle()).toMatchObject({ read: 4, refused: 1, released: [parts['Fort Werk IV']] });
+    expect(await itemsOf('Trelleborg')).toEqual([SWEDISH]);
+    expect(await itemsOf('St. Wiperti')).toEqual([SERVATIUS]);
+    expect(await proposal('Trelleborg')).toEqual([]);
+    // The history says how sure it was the second time.
+    const { rows } = await pool.query(`SELECT details -> 'refused' -> 0 -> 'confidence' AS sure FROM experience_curation_log
+                                        WHERE experience_id = $1 AND action = 'component_items_answered'`, [WATER]);
+    expect(rows).toEqual([{ sure: 0.97 }]);
+
+    vi.mocked(labelsOf).mockClear();
+    expect(await settle()).toMatchObject({ read: 0, refused: 0 });
+    expect(labelsOf).not.toHaveBeenCalled();
+  });
+
+  it('is asked about the second time only where it would be refused, and anew once the first question changed', async () => {
+    answering(SURE, {});
+    await settle({ siteId: VIKING });
+    expect(vi.mocked(labelsOf).mock.calls.map(([items]) => items)).toEqual([[SWEDISH]]);
+    await pool.query("UPDATE source_records SET reported_name = 'Fyrkat, Hobro' WHERE id = $1", [records.Fyrkat]);
+    answering(SURE);
+    expect(await settle({ siteId: VIKING })).toMatchObject({ read: 1, refused: 1 });
+    expect(vi.mocked(labelsOf)).toHaveBeenCalledTimes(2);
+  });
+
+  it('is refused by no pass that could not read its names, and by the next that can', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.mocked(labelsOf).mockRejectedValueOnce(new Error('Wikidata did not answer'));
+    expect(await settle()).toMatchObject({ read: 4, left: 3, refused: 0, released: [] });
+    expect(await itemsOf('Trelleborg')).toEqual([SWEDISH]);
+    // The Swedish fort's own place claims the item too: the two are not joined on the one reading.
+    await fortOfItsOwn();
+    expect((await joinPlacesClaimingOneItem([SWEDISH])).merged).toEqual([]);
+    expect(await settle()).toMatchObject({ read: 3, left: 0, refused: 3 });
+    vi.mocked(console.error).mockRestore();
+  });
+
+  it.each([
+    ['another model', "model = 'jev-9'"], ['another question', `asked = jsonb_set(asked, '{heldQuestion}', '99')`],
+  ])('joins its place all the same where the sure answer is of %s, which refuses nothing', async (_what, change) => {
+    answering({ [SWEDISH]: 0.89 });
+    await settle({ siteId: VIKING });
+    await pool.query(`UPDATE experience_component_item_suggestions SET confidence = 0.99, ${change} WHERE record_id = $1`, [records.Trelleborg]);
+    await fortOfItsOwn();
+    expect((await joinPlacesClaimingOneItem([SWEDISH])).merged).toHaveLength(1);
+  });
+
+  it('is asked about by the names the copy holds where Wikidata has none now, and joins its place once the second answer spares it', async () => {
+    answering(SURE, {});
+    vi.mocked(labelsOf).mockResolvedValue(new Map([[SWEDISH, { all: [], everyName: [ALIAS], english: null }]]));
+    // Jev is told no alias of the two others, so its second answer about them is the first again.
+    expect(await settle()).toMatchObject({ refused: 2 });
+    await fortOfItsOwn();
+    expect((await joinPlacesClaimingOneItem([SWEDISH])).merged).toHaveLength(1);
   });
 
   it("is left alone where a curator chose it, said it is the part, or took the catalogue's refusal back", async () => {
@@ -651,9 +727,9 @@ describe("a curator's word that the part is the item", () => {
       holder.release();
     }
   }
-  /** Jev's sure answer, kept by an earlier step. */
+  /** Jev's two sure answers, kept by an earlier step. */
   const answeredBefore = async () => {
-    answering({ [SWEDISH]: 0.89 });
+    answering(SURE, { [SWEDISH]: 0.89 });
     await settle({ siteId: VIKING });
     await pool.query('UPDATE experience_component_item_suggestions SET confidence = 0.99 WHERE record_id = $1', [records.Trelleborg]);
   };

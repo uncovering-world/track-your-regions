@@ -6,7 +6,9 @@
 
 import { describe, expect, it } from 'vitest';
 import type { HeldItem } from '../../services/sync/heldItems.js';
-import { HELD_ITEM_QUESTION_VERSION, heldItemAsked, heldItemQuestion, heldItemSite } from './heldItemQuestion.js';
+import {
+  HELD_ITEM_QUESTION_VERSION, confirmingAsked, firstAsked, heldItemAsked, heldItemQuestion, heldItemSite,
+} from './heldItemQuestion.js';
 
 const TRELLEBORG: HeldItem = {
   recordId: 773, siteId: 724, ref: '1660-004', name: 'Trelleborg', item: 'Q2451282', label: 'Trelleborg',
@@ -54,6 +56,32 @@ describe('the question about an item held by its number', () => {
       name: 'Trelleborg', other_names: ['Trelleborg', 'Trelleborgen'], distance_from_component: 'the item states no coordinate',
       other_components_nearest_to_the_item: undefined,
     });
+  });
+
+  const item = (held: HeldItem, everyName?: string[]) => (heldItemQuestion(held, everyName).instructions as { item: Record<string, unknown> }).item;
+
+  it('tells every name the second time, the rest as the first: the museum in the office that line 1246bis-001b names', () => {
+    const museum = { ...TRELLEBORG, name: 'Daikansho Site', label: 'Iwami Silver Mine Museum', names: ['Iwami Silver Mine Museum'] };
+    const names = ['Iwami Ginzan Shiryōkan', 'Iwami Silver Mine Museum', '大森代官所跡'];
+    expect(item(museum).other_names).toBeUndefined();
+    expect(item(museum, names)).toEqual({ ...item(museum), other_names: ['Iwami Ginzan Shiryōkan', '大森代官所跡'] });
+    expect(item(museum, Array.from({ length: 60 }, (_, i) => `name ${i}`)).other_names).toHaveLength(40);
+  });
+
+  it('says an item called only by an inventory code has no name: a segment of the Inca road', () => {
+    const road = { ...TRELLEBORG, name: 'Segment Pulcas - Troya A', label: 'EC-PTA-02/CS-2011', names: ['EC-PTA-02/CS-2011'] };
+    expect(item(road, ['EC-PTA-02/CS-2011'])).toMatchObject({ name: 'none: Wikidata gives it only an inventory code', inventory_code: 'EC-PTA-02/CS-2011' });
+    expect(item(road, ['EC-PTA-02/CS-2011', 'Pulcas'])).toMatchObject({ name: 'EC-PTA-02/CS-2011', other_names: ['Pulcas'] });
+    // A name in a script without capitals is a name, and so is one in capitals.
+    expect(item({ ...road, label: null }, ['金鶏山'])).toMatchObject({ name: '金鶏山' });
+    expect(item({ ...road, label: 'ALMA' }, ['ALMA'])).toMatchObject({ name: 'ALMA' });
+  });
+
+  it('keeps the second answer by the first question, so it falls with it', () => {
+    expect(confirmingAsked(TRELLEBORG, ['Trelleborgen'])).toEqual({
+      confirms: firstAsked(TRELLEBORG), item: { name: 'Trelleborg', other_names: ['Trelleborgen'] },
+    });
+    expect(firstAsked({ ...TRELLEBORG, metres: 400 })).not.toBe(firstAsked(TRELLEBORG));
   });
 
   it('keeps an answer under everything it was told: a neighbour, a country, a name or the site changed is another question', () => {

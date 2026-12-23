@@ -61,18 +61,11 @@ import { candidateHoldsSql } from '../../db/placeWholes.js';
 import { COMPONENT_ITEM_QUESTION_VERSION } from './componentItemSuggestions.js';
 import { jevConfigured } from '../../services/jev/jevClient.js';
 import { candidateOtherSitesSql, referenceCarriersSql } from '../../db/componentItemSites.js';
-import { itemReadingSql } from './candidateReading.js';
+import { MEASURED_REFUSAL_MODELS, SURE_READING, itemReadingSql } from './candidateReading.js';
 import type { CandidateAnswer } from './componentItemController.js';
 import type { ProposalAnswer } from './componentItemAnswers.js';
 import { answerBySite, type AcceptanceRun, type ExactAcceptance, type Queryable } from './exactCandidates.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
-
-/**
- * The confidence from which Jev's word is the catalogue's answer: its *same*, or
- * its *another place* standing apart, of a component candidate (ADR-0264,
- * ADR-0271), and its *two places* of a near pair (`sureNearPairs.ts`, ADR-0291).
- */
-export const SURE_READING = 0.9;
 
 /**
  * How far from its component a candidate Jev is sure is another place must
@@ -89,12 +82,6 @@ export const SURE_OTHER_DISTANCE_M = 150;
  * answers.
  */
 export const MEASURED_MODELS: readonly string[] = ['jev-1.14.0', 'jev-1.16.0'];
-
-/**
- * The models the refusal was measured on (ADR-0271): jev-1.16.0, whose every
- * reading of another place was read by hand on #3139. jev-1.14.0's were not.
- */
-export const MEASURED_REFUSAL_MODELS: readonly string[] = ['jev-1.16.0'];
 
 /**
  * The component-items question version both lines were measured on (`COMPONENT_ITEM_QUESTION_VERSION`):
