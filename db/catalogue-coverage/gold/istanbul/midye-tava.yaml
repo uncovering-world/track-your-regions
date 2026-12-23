@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: midye-tava
+ids: {wikidata: Q17250646}
+statements:
+  name: Midye tava
+  alias: [Fried mussels]
+  shape: none
+  placed_in: {value: Turkey, source: "https://tr.wikipedia.org/wiki/Midye_tava", note: "a meze with beer, and a street food"}
+  held_at:
+    - {value: balik-pazari-beyoglu, source: "https://en.wikivoyage.org/wiki/Istanbul/Galata", note: "small eateries side by side"}
+    - {value: ortakoy, source: "https://yummyistanbul.com/street-food-istanbul/"}
+    - {value: kadikoy, source: "https://yummyistanbul.com/street-food-istanbul/"}
+    - {value: kumkapi, source: "https://yummyistanbul.com/street-food-istanbul/"}
+    - {value: besiktas, source: "https://yummyistanbul.com/street-food-istanbul/"}
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Midye_tava"
+  picture: "Golden Kokorecci Midye Sahne sokak beyoglu Istanbul 0658.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Midye_tava"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+unmodelled:
+  - fact: "Midye tava is a dish of Turkey that a traveller in Istanbul expects by the water"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Midye tava is sold at street stands and restaurants across Istanbul"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Shelled mussels in batter, threaded on a stick and fried in a wide metal pan, sold on the stick or in bread. The sauce
+  makes it: tarator, of breadcrumbs, walnuts, garlic, lemon and yoghurt. A beer goes with it.
+  Its recipe stands in the Melceü't-Tabbâhîn, the first printed Turkish cookbook. The stuffed mussels, midye dolma, are
+  another dish, and the French and Belgian moules-frites are boiled.

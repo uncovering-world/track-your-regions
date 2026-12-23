@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nohutlu-pilav
+statements:
+  name: Nohutlu pilav
+  alias: [Rice with chickpeas]
+  shape: none
+  placed_in: {value: Turkey, source: "https://yummyistanbul.com/street-food-istanbul/", note: "street carts, where the rest of its rice is mostly eaten at home"}
+  held_at:
+    - {value: kadikoy, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "with chicken, from handcarts on the seafront"}
+    - {value: kadikoy-market, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "Pilavcıoğlu, near it"}
+  picture: {rule: "A street cart's or a shop's plate of rice with chickpeas, with or without chicken", note: "no picture of it was found on Commons in December 2026; those of tavuklu pilav show no chickpeas"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://tr.wikipedia.org/wiki/Pilav"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+unmodelled:
+  - fact: "Rice with chickpeas is a street food of Turkey that a traveller in Istanbul expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Pilav is sold in Istanbul by carts and small shops everywhere, the best known at Tahtakale and Unkapanı"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Rice cooked in butter with chickpeas, sold from carts and counters through the day and late into the night, with boiled chicken for
+  those who want it, black pepper and small hot pickled peppers. A cup of ayran goes with it. In February 2026 it cost
+  100 to 150 lira, and 200 to 250 with chicken.
+  An old relative stands among the Ottoman dishes of the Turkish article on pilav: dâne-i kâbuniyye, with meat,
+  chickpeas and spices.
+  No Wikidata item and no article of the dish was found.

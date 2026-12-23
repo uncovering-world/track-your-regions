@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tursu
+statements:
+  name: Turşu
+  alias: [Turkish pickles, Turşu suyu, Pickle juice]
+  shape: none
+  placed_in: {value: Turkey, source: "https://en.wikipedia.org/wiki/Turkish_cuisine", note: "made with brine and usually garlic; its juice is drunk as well"}
+  held_at:
+    - {value: eminonu, source: "https://yummyistanbul.com/street-food-istanbul/", note: "its juice, from stands near the fish sandwiches"}
+    - {value: kadikoy-market, source: "https://yummyistanbul.com/taste-of-two-continents-tour/", note: "pickle shops"}
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Turşu"
+  picture: "Pickles and Pickle Juice Street Vendor in İstanbul 24.02.2025.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Turşu"
+  - "https://tr.wikipedia.org/wiki/Turşu_suyu"
+  - "https://en.wikipedia.org/wiki/Turkish_cuisine"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+  - "https://yummyistanbul.com/taste-of-two-continents-tour/"
+unmodelled:
+  - fact: "Turşu is made all over Turkey, and a traveller in Istanbul expects a glass of its juice with a fish sandwich"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Turşu is sold by pickle shops and stands in several quarters of Istanbul"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The turşu of Çubuk near Ankara has been a registered geographical indication since 26 August 2008"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+notes: |
+  Cucumbers, cabbage, peppers, green tomatoes and much else kept in brine with garlic. The juice, sour and salty, is drunk by the glass in the street.
+  Turks put it up for the winter in the country. Çubuk holds a festival for it. The name is from the Persian for sour.
+  Q110611147 is the liquid of pickles anywhere, a wider thing than this line, and no item of the Turkish pickle was found;
+  none is written.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: roast-chestnuts
+statements:
+  name: Roast chestnuts
+  alias: [Kestane kebap, Kestane, Roasted chestnuts]
+  shape: none
+  placed_in: {value: Turkey, source: "https://yummyistanbul.com/street-food-istanbul/", note: "called kestane kebap, though there is no meat in it"}
+  held_at:
+    - {value: taksim-square, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "small carts with charcoal braziers (page of February 2026)"}
+    - {value: eminonu, source: "https://istanbulclues.com/best-street-food-istanbul/"}
+    - {value: sultanahmet, source: "https://istanbulclues.com/best-street-food-istanbul/"}
+    - {value: istiklal-avenue, source: "https://yummyistanbul.com/istanbul-in-winter/"}
+  season: {value: "held:09/02", source: "https://en.wikipedia.org/wiki/Roasted_chestnut", note: "autumn and winter; a guide's calendar has the carts from December to February, and some stand in every season"}
+  season_rule: {value: "Easiest to find in autumn and winter, when the nuts are in season", source: "https://yummyistanbul.com/street-food-istanbul/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Roasted_chestnut"
+  picture: "Seyyar Közde Kestane İstanbul 24-02-2025 01.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Roasted_chestnut"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://yummyistanbul.com/istanbul-food-calendar/"
+  - "https://yummyistanbul.com/istanbul-in-winter/"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+unmodelled:
+  - fact: "Chestnuts are roasted in the streets of many countries, and a traveller in Istanbul expects the carts of its winter"
+    class: belongs-elsewhere
+    missing: "one country's form of a food many countries sell: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Chestnut carts stand on corners all over Istanbul"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Chestnuts roasted in their skins over charcoal and sold by weight in a paper cone, warm in the hand on a cold day. A
+  small cone cost 100 to 150 lira in February 2026.
+  The English article tells of the same street food in China, Korea, Austria, France and Italy. The line is Turkey's, by
+  the name Turks give it, so no other country is written; and Q3650544, the roast chestnut of the whole world, is a
+  wider thing than this line and is not written.

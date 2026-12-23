@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: serbet
+ids: {wikidata: Q7206969}
+statements:
+  name: Şerbet
+  alias: [Ottoman sherbet, Sherbet, Sharbat]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Sharbat_(drink)", note: "among others of tamarind, demirhindi; hot, as lohusa şerbeti, after a birth"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Sharbat_(drink)", note: "where it is believed to have begun"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Sharbat_(drink)"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Sharbat_(drink)"}
+    - {value: Afghanistan, source: "https://en.wikipedia.org/wiki/Sharbat_(drink)"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Sharbat_(drink)"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Sharbat_(drink)"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Sharbat_(drink)", note: "of wood apple, sandalwood or lime"}
+    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Sharbat_(drink)", note: "of orange blossom water and cinnamon, drunk at weddings"}
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Sharbat_(drink)", note: "as serbat, with cantaloupe, in Ramadan"}
+  held_at:
+    - {value: vefa-bozacisi, source: "https://www.vefa.com.tr/index.php?dil=tr&sayfa=tarihce", note: "Osmanlı şerbeti is on the firm's list of drinks"}
+    - {value: hurrem-sultan-hamami, source: "https://www.hurremsultanhamami.com/en/hammam-rituals", note: "its own, served after the bath"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sharbat_(drink)"
+  picture: {value: "Traditional Turkish sherbets.jpg", note: "taken in Turkey, at a place its page does not name"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sharbat_(drink)"
+  - "https://tr.wikipedia.org/wiki/Şerbet"
+  - "https://www.vefa.com.tr/index.php?dil=tr&sayfa=tarihce"
+  - "https://www.hurremsultanhamami.com/en/hammam-rituals"
+  - "https://istanbulclues.com/best-local-restaurants-in-istanbul/"
+unmodelled:
+  - fact: "Şerbet is a drink of many countries that a traveller in Istanbul expects as the Ottomans' own"
+    class: belongs-elsewhere
+    missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Istanbul's visitor looks for it"
+  - fact: "Şerbet is served by local restaurants of Istanbul besides the houses that have a file"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Sharbat had become popular in Persia by about 400 BC"
+    class: first-date
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+notes: |
+  A sweet cold drink of fruit, flowers or spices, thinned with water: rose, sour cherry, pomegranate, tamarind. In the
+  17th century about 500 people worked at it in 300 shops of Istanbul.
+  It belonged to births and betrothals. The palace gave it to those who came to see a newborn prince, and in some
+  regions a match is still sealed with it. The street seller with his ewer is kept up as a sight for tourists.
+  The syrup poured over baklava has the same name and is not a drink.
+  The Arab world is named without its countries, which are not placed.

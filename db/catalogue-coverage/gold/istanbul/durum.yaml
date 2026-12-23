@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: durum
+ids: {wikidata: Q16834113}
+statements:
+  name: Dürüm
+  alias: [Dürme, Turkish wrap]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Dürüm", note: "rolled in lavaş or yufka"}
+    - {value: Germany, source: "https://en.wikipedia.org/wiki/Dürüm", note: "rolled in the leavened dough of the döner bun"}
+  held_at:
+    - {value: sultanahmet, source: "https://yummyistanbul.com/best-doner-kebab-in-istanbul/", note: "Sedef Büfe on Divanyolu, döner as a wrap"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dürüm"
+  picture: {value: "Dürüm and pickled vegetables.jpg", note: "taken in Ankara"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dürüm"
+  - "https://en.wikipedia.org/wiki/Doner_kebab"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+  - "https://yummyistanbul.com/best-doner-kebab-in-istanbul/"
+unmodelled:
+  - fact: "Dürüm is a street food of all Turkey that a traveller in Istanbul expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Dürüm is sold by kebab shops all over Istanbul, among them Zümrüt Büfe near the Spice Bazaar"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A thin flatbread rolled round grilled meat with tomato, onion, lettuce and parsley. In Istanbul two rule: Adana dürüm,
+  which is hot, and Urfa dürüm, the same without the fire, both of minced lamb or beef grilled on a skewer. It is filled
+  with döner, chicken or meatless çiğ köfte as well, and ayran goes with it. The word means a roll.
+  Istanbul's own way with döner is the kaşarlı dürüm, with grated cheese melted inside.
+  Other European countries where it is common are not named by the article. The Turkish page of the same name is of wraps in general.

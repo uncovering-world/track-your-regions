@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: turkish-tea
+ids: {wikidata: Q2979840}
+statements:
+  name: Turkish tea
+  alias: [Çay, Türk çayı]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Tea_in_Turkey", note: "most of it grown in Rize, on the eastern Black Sea"}
+    - {value: Cyprus, source: "https://en.wikipedia.org/wiki/Tea_in_Turkey", note: "its north, where the same tea culture is at home"}
+  held_at:
+    - {value: sultanahmet, source: "https://en.wikipedia.org/wiki/Tea_in_Turkey", note: "in its tea gardens"}
+    - {value: taksim-square, source: "https://en.wikipedia.org/wiki/Tea_in_Turkey", note: "in tea gardens; the page says Taksim"}
+    - {value: istiklal-avenue, source: "https://yummyistanbul.com/istanbul-in-winter/", note: "from the street in winter"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tea_in_Turkey"
+  picture: "Turkish tea with classical glass.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tea_in_Turkey"
+  - "https://tr.wikipedia.org/wiki/Türk_çayı"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://yummyistanbul.com/turkish-drinks/"
+  - "https://yummyistanbul.com/how-to-make-turkish-tea/"
+  - "https://yummyistanbul.com/istanbul-in-winter/"
+unmodelled:
+  - fact: "Tea is drunk all over Turkey, and a traveller in Istanbul expects it in every tea house and garden"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Tea is served in tea houses, gardens and restaurants all over Istanbul"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Black tea made in two pots, one above the other: the strong brew stands in the upper, the water boils in the lower,
+  and each glass is mixed from both. It comes in a small glass with a waist, with sugar and never milk, from breakfast to
+  bedtime. Red as rabbit's blood is the praise for it. Travellers are offered apple tea; most locals have never tried it.
+  It is younger than it looks. Growing it was tried in Rize from 1912, and it became the country's drink only in the
+  middle of the 20th century, when coffee had grown dear. Turks drink more tea a head than any other people.
+  In 2022 the culture of tea was put on UNESCO's list of living heritage for Turkey and Azerbaijan, by the Turkish
+  article. No page read tells of the Turkish way of making it in Azerbaijan, and the Balkan countries that share the tea
+  culture are not named, so they are not placed.
+  The file `tea-garden` is of the places where it is drunk.

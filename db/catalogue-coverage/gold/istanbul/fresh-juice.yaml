@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fresh-juice
+statements:
+  name: Fresh-squeezed pomegranate and orange juice
+  alias: [Nar suyu, Portakal suyu]
+  shape: none
+  placed_in: {value: Turkey, source: "https://yummyistanbul.com/turkish-drinks/", note: "pomegranate juice, pressed at street stands all year"}
+  held_at:
+    - {value: taksim-square, source: "https://en.wikivoyage.org/wiki/Istanbul/Galata", note: "at the snack stalls on the corner of İstiklal Avenue, open 24 hours"}
+    - {value: hurrem-sultan-hamami, source: "https://www.hurremsultanhamami.com/en/hammam-rituals", note: "from its restaurant"}
+  picture: "Makingpomegranatejuice.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pomegranate_juice"
+  - "https://tr.wikipedia.org/wiki/Nar_suyu"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://yummyistanbul.com/turkish-drinks/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://www.hurremsultanhamami.com/en/hammam-rituals"
+unmodelled:
+  - fact: "Juice pressed at a street stand is met in many countries, and a traveller in Istanbul expects it"
+    class: belongs-elsewhere
+    missing: "a drink of many countries that a city's travellers expect: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Juice stands are found all over Istanbul besides those of Taksim Square"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Oranges and pomegranates freshly squeezed at stands and small shops all around the city. Orange is
+  the plain choice, pomegranate the tart one, and kiwi a rarer one; the price goes by the quarter and the fruit. It is
+  most welcome in the warm months.
+  Q3567034 is pomegranate juice alone, and in the whole world; it leaves out the orange of this line, and is not written.
+  The two articles are of that juice, so no page is given either. The picture was taken at a market of Istanbul in 2006.

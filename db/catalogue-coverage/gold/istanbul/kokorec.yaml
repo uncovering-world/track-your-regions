@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kokorec
+ids: {wikidata: Q933433}
+statements:
+  name: Kokoreç
+  alias: [Kokoretsi, κοκορέτσι]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://tr.wikipedia.org/wiki/Kokoreç", note: "street food, in bread, grilled over charcoal"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Kokoretsi", note: "traditional at Orthodox Easter, and served all year"}
+  held_at:
+    - {value: balik-pazari-beyoglu, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "Mercan Kokoreç among others (page of February 2026)"}
+    - {value: ortakoy, source: "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus", note: "numerous sellers"}
+    - {value: kadikoy-market, source: "https://yummyistanbul.com/istanbul-street-food-tour/", note: "a stop of a food tour through the market streets"}
+    - {value: uskudar, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "Güneş Kokoreç"}
+    - {value: cengelkoy, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "Çengelköy Kokoreççisi"}
+    - {value: eminonu, source: "https://istanbulclues.com/places-to-eat-kokorec-in-istanbul/", note: "Kral Kokoreç, on the street from Sirkeci's post office to the Spice Bazaar"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kokoretsi"
+  picture: "Kokoreç (6377122133).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kokoretsi"
+  - "https://tr.wikipedia.org/wiki/Kokoreç"
+  - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://istanbulclues.com/places-to-eat-kokorec-in-istanbul/"
+  - "https://yummyistanbul.com/best-mussels-in-istanbul/"
+  - "https://yummyistanbul.com/istanbul-street-food-tour/"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+unmodelled:
+  - fact: "Kokoreç is a dish of Turkey and Greece that a traveller in Istanbul expects as its late-night food"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Kokoreç is sold by specialist shops across Istanbul, in Beyoğlu, Sirkeci, Kadıköy, Üsküdar, Çengelköy and Ortaköy"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The Turkish word kokoreç is first found in a short story of 1920 by Ömer Seyfettin"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Balıkesir's lamb kokoreç has been a registered geographical indication since 10 July 2023"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+notes: |
+  Lamb's intestines wound round offal on a long spit, roasted over charcoal, then chopped fine with oregano and red
+  pepper and piled into bread. It is eaten late, after a match, a concert or an evening with rakı. A guide tells Istanbul's
+  chunkier way from İzmir's finer one. In February 2026 it cost 300 to 500 lira.
+  The same dish is known from the Byzantine kitchen. In the story of 1920 an Athenian working in an Istanbul restaurant
+  offers it as a speciality, and it is described as a Greek dish. Bulgaria's Plovdiv comes into the
+  English article with its word for it only; the Aromanians make it too, but are a people and not a country. Neither is placed.
+  Şampiyon Kokoreç, the best known name, gave up its corner of the Fish Market in 2020 over the rent. It has a new spot in
+  Beyoğlu, whose address no page read gives, and branches elsewhere, so its file is not named as a place to eat it today,
+  though guides of April 2025 and February 2026 still put it in the Fish Market.

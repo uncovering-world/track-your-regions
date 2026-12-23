@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: salgam
+ids: {wikidata: Q388152}
+statements:
+  name: Şalgam
+  alias: [Şalgam suyu, Turnip juice]
+  shape: none
+  placed_in:
+    - {value: Turkey > Adana, source: "https://tr.wikipedia.org/wiki/Şalgam_suyu", note: "held to be its homeland"}
+    - {value: Turkey > Mersin, source: "https://tr.wikipedia.org/wiki/Şalgam_suyu", note: "sold in the streets in all four seasons, as in Adana"}
+    - {value: Turkey > Osmaniye, source: "https://tr.wikipedia.org/wiki/Şalgam_suyu"}
+    - {value: Turkey > Hatay, source: "https://en.wikipedia.org/wiki/Şalgam"}
+    - {value: Turkey > Kahramanmaraş, source: "https://en.wikipedia.org/wiki/Şalgam"}
+    - {value: Turkey > İzmir, source: "https://en.wikipedia.org/wiki/Şalgam"}
+  held_at:
+    - {value: eminonu, source: "https://yummyistanbul.com/street-food-istanbul/", note: "from stands near the fish sandwiches"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Şalgam"
+  picture: {value: "Shalgam suyu.jpg", note: "a bottle of one maker, Kemal Kükrer; its page does not say where it was taken"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Şalgam"
+  - "https://tr.wikipedia.org/wiki/Şalgam_suyu"
+  - "https://istanbulclues.com/best-kebab-restaurants-in-istanbul/"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+  - "https://yummyistanbul.com/turkish-drinks/"
+unmodelled:
+  - fact: "Şalgam is a drink of Turkey's south that a traveller in Istanbul meets with a kebab"
+    class: belongs-elsewhere
+    missing: "a drink of one region at home in a city elsewhere: placed in its region it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Şalgam is served by kebab restaurants of Istanbul and by street stands"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Adana's şalgam is a registered geographical indication, and no page read gives the year"
+    class: product-label
+    missing: "a protected name of a drink and when it was granted"
+notes: |
+  The sour, salty and cloudy red juice of purple carrots and turnip, fermented with bulgur. It is ordered hot or mild,
+  with a strip of the carrot in the glass. It goes with kebabs, stands in a second glass beside rakı, and washes down the fish
+  sandwich at Eminönü. Those with high blood pressure should mind the salt.
+  A kebab house near Taksim has its own brought from Adana in barrels.
+  Pierre Belon described how it is made in the 16th century.

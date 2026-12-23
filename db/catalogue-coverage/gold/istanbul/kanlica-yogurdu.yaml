@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kanlica-yogurdu
+ids: {wikidata: Q21526325}
+statements:
+  name: Kanlıca yoghurt
+  alias: [Kanlıca yoğurdu]
+  shape: none
+  placed_in: {value: Turkey > Istanbul > Beykoz, source: "https://tr.wikipedia.org/wiki/Kanlıca_yoğurdu", note: "the historic yoghurt of the quarter of Kanlıca"}
+  held_at:
+    - {value: kanlica, source: "https://en.wikipedia.org/wiki/Kanlıca", note: "in its cafés"}
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Kanlıca_yoğurdu"
+  picture: "KanlıcaYogurt.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Kanlıca_yoğurdu"
+  - "https://tr.wikipedia.org/wiki/Kanlıca"
+  - "https://en.wikipedia.org/wiki/Kanlıca"
+unmodelled: []
+notes: |
+  Yoghurt eaten by the water at Kanlıca, on the Asian shore of the Bosphorus, under a layer of powdered sugar. Milk
+  powder goes into it, by the Turkish article on the quarter, and several firms make it.
+  Beykoz's municipality backed a festival for it on 3 May 2015; no page read tells of a later one.
+  The picture shows a cup with honey on it, taken at Kanlıca in July 2016.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sutlac
+statements:
+  name: Sütlaç
+  alias: [Turkish rice pudding]
+  shape: none
+  placed_in: {value: Turkey, source: "https://tr.wikipedia.org/wiki/Sütlaç", note: "one of the best known of its milk puddings"}
+  held_at:
+    - {value: hafiz-mustafa, source: "https://yummyistanbul.com/best-sutlac-rice-pudding-istanbul/"}
+    - {value: istiklal-avenue, source: "https://yummyistanbul.com/best-sutlac-rice-pudding-istanbul/", note: "Saray Muhallebicisi, in place since 1949"}
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Sütlaç"
+  picture: "Sütlaç in İstanbul.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Sütlaç"
+  - "https://en.wikipedia.org/wiki/Rice_pudding"
+  - "https://yummyistanbul.com/best-sutlac-rice-pudding-istanbul/"
+unmodelled:
+  - fact: "Sütlaç is Turkey's form of the rice pudding the whole world makes, and a traveller in Istanbul expects it"
+    class: belongs-elsewhere
+    missing: "one country's form of a dish the whole world makes: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Sütlaç is served by milk-pudding shops all over Istanbul"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Rice cooked soft in milk and sugar, and in its baked form, fırın sütlaç, browned on top; it is eaten cold. The shops that
+  make it are the muhallebici, the houses of milk puddings. Hamsiköy and Rize on the Black Sea have sütlaç of their own name.
+  The name comes from sütlü aş, a dish with milk, and under that name the recipe stands in the Melceü't-Tabbâhîn, the
+  first printed Turkish cookbook.
+  Q19029 is the rice pudding of the whole world, a wider thing than this line, and is not written. The Turkish article, which is linked to it, opens with the
+  Turkish sweet and is given as the page.

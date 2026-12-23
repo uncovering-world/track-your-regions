@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sultanahmet-koftesi
+statements:
+  name: Sultanahmet köftesi
+  alias: [Sultanahmet meatballs]
+  shape: none
+  placed_in: {value: Turkey > Istanbul > Fatih, source: "https://tr.wikipedia.org/wiki/Tarihi_Sultanahmet_Köftecisi", note: "the dish of the house opened in the quarter in 1920"}
+  held_at:
+    - {value: sultanahmet-koftecisi, source: "https://sultanahmetkoftesi.com/"}
+  picture: "Sultanahmet Köftesi.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://sultanahmetkoftesi.com/"
+  - "https://tr.wikipedia.org/wiki/Tarihi_Sultanahmet_Köftecisi"
+  - "https://yummyistanbul.com/best-kofte-istanbul/"
+unmodelled:
+  - fact: "Sultanahmet köftesi was first made in 1920, by the house's own page"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Small grilled meatballs of beef, bread, onion and salt, with no spice at all. They come with piyaz, a salad of white
+  beans, and semolina halva ends the meal; hot sauce is there for those who ask.
+  The recipe is the house's own page's. The house, the queue and its history are the file `sultanahmet-koftecisi`; the
+  name was first put on the shop by the third generation, who began to work there in 1976.
+  The firm has let its name out to branches in the rest of the country and in Baku. By the Turkish article no other brand in Turkey is copied as much.
+  No Wikidata item and no article of the dish was found; the article is of the restaurant.

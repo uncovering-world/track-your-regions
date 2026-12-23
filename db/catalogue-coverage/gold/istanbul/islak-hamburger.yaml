@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: islak-hamburger
+ids: {wikidata: Q116376913}
+statements:
+  name: Islak hamburger
+  alias: [Wet burger, Wet hamburger, Taksim hamburger, Taksim hamburgeri]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://tr.wikipedia.org/wiki/Islak_hamburger", note: "of the city's street kitchen; most popular round Taksim Square, by the English article"}
+  held_at:
+    - {value: taksim-square, source: "https://en.wikivoyage.org/wiki/Istanbul/Galata", note: "a strip of eateries at the corner of İstiklal Avenue, Kızılkayalar the oldest of them"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wet_hamburger"
+  picture: "Wet burger.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wet_hamburger"
+  - "https://tr.wikipedia.org/wiki/Islak_hamburger"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+unmodelled:
+  - fact: "Kristal Büfe, a restaurant chain, claims that its founder Ahmet Yazıcı invented the ıslak hamburger by accident"
+    class: attributed-maker
+    missing: "a maker by one firm's own claim; maker holds one known for certain"
+notes: |
+  A small beef burger soaked in a garlicky tomato sauce and kept in a steaming glass case until it is bought. It is
+  spicier and smaller than an American one, and people eat two or three. It belongs to the late night: the shops round
+  Taksim Square and on Sıraselviler Street sell it into the small hours.
+  The Turkish article finds it in Istanbul's street kitchen and calls it a kind of ıslama köfte, the meatball on soaked
+  bread. No page read gives the year it began.

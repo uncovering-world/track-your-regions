@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: borek
+ids: {wikidata: Q8196212}
+statements:
+  name: Börek
+  alias: [Burek, Byrek, Bourek]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Börek", note: "a whole class of dishes, by shape, filling and region"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Börek", note: "as byorek, often a triangle"}
+    - {value: Israel, source: "https://en.wikipedia.org/wiki/Börek", note: "as burekas, brought by Sephardic Jews"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Börek", note: "as boureki"}
+    - {value: Cyprus, source: "https://en.wikipedia.org/wiki/Börek", note: "as poureki"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Börek", note: "as byrek"}
+    - {value: Kosovo, source: "https://en.wikipedia.org/wiki/Börek", note: "also called pite"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Börek", note: "a spiral filled with meat"}
+    - {value: Serbia, source: "https://en.wikipedia.org/wiki/Börek", note: "round; Niš holds a burek festival"}
+    - {value: Montenegro, source: "https://en.wikipedia.org/wiki/Börek", note: "in layers"}
+    - {value: North Macedonia, source: "https://en.wikipedia.org/wiki/Börek", note: "in layers"}
+    - {value: Croatia, source: "https://en.wikipedia.org/wiki/Börek", note: "in layers"}
+    - {value: Slovenia, source: "https://en.wikipedia.org/wiki/Börek", note: "in layers; a fast food of students"}
+    - {value: Hungary, source: "https://en.wikipedia.org/wiki/Börek", note: "in layers"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Börek", note: "as byurek, with cheese and eggs"}
+    - {value: Romania, source: "https://en.wikipedia.org/wiki/Börek", note: "rolled into a spiral"}
+    - {value: Moldova, source: "https://en.wikipedia.org/wiki/Börek", note: "rolled into a spiral"}
+    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Börek", note: "as bourek, a roll served on Ramadan evenings"}
+    - {value: Tunisia, source: "https://en.wikipedia.org/wiki/Börek", note: "as brik, fried with a whole egg inside"}
+    - {value: Libya, source: "https://en.wikipedia.org/wiki/Börek", note: "as brik"}
+    - {value: Saudi Arabia, source: "https://en.wikipedia.org/wiki/Börek", note: "in the Hejaz, during Ramadan"}
+  held_at:
+    - {value: karakoy-gulluoglu, source: "https://yummyistanbul.com/borek-istanbul/", note: "until 1 in the morning"}
+    - {value: karakoy, source: "https://yummyistanbul.com/street-food-istanbul/"}
+    - {value: sariyer, source: "https://yummyistanbul.com/street-food-istanbul/", note: "with a speciality of its own"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Börek"
+  picture: "Borek 4.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Börek"
+  - "https://tr.wikipedia.org/wiki/Börek"
+  - "https://tr.wikipedia.org/wiki/Sarıyer_böreği"
+  - "https://yummyistanbul.com/borek-istanbul/"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+unmodelled:
+  - fact: "Börek is a dish of Turkey, the Balkans and North Africa that a traveller in Istanbul expects at breakfast"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Börek is baked by shops all over Istanbul besides those of Karaköy and Sarıyer"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The word börek is first found in the Danishmendnâme, a Turkish epic of the 12th century"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Thin sheets of dough layered, rolled or folded round white cheese, spinach, potato or minced meat, and baked or fried.
+  It is a morning food, with a glass of tea; the shops are at their best until noon.
+  Sarıyer böreği, from the quarter up the Bosphorus, is a smaller and fatter cousin of the rolled kol böreği, said to have
+  been first made at the end of the 19th century. Tarihi Sarıyer Börekçisi has baked since 1895. It is one place's kind
+  with an item of its own, Q109391506, so its name is no alias of this file.
+  Where börek began is disputed between the Byzantines and the Turks of Central Asia.
+  The Crimean Tatars' çiberek is told of a people and not of a country, and is not placed.

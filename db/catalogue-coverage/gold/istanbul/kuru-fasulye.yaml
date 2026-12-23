@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kuru-fasulye
+ids: {wikidata: Q16906849}
+statements:
+  name: Kuru fasulye
+  alias: [White bean stew, Turkish bean stew]
+  shape: none
+  placed_in: {value: Turkey, source: "https://en.wikipedia.org/wiki/Kuru_fasulye", note: "often called the national dish"}
+  held_at:
+    - {value: suleymaniye-mosque, source: "https://istanbulclues.com/istanbul-suleymaniye-mosque/", note: "in the bean restaurants of the street beside it, known as Kuru Fasulyeciler"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kuru_fasulye"
+  picture: {value: "Kuru fasulye ve pilav.jpg", note: "taken in Ankara"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kuru_fasulye"
+  - "https://tr.wikipedia.org/wiki/Kuru_fasulye"
+  - "https://istanbulclues.com/istanbul-suleymaniye-mosque/"
+  - "https://istanbulclues.com/best-local-restaurants-in-istanbul/"
+  - "https://yummyistanbul.com/white-bean-stew-istanbul/"
+unmodelled:
+  - fact: "Kuru fasulye is a dish of all Turkey that a traveller in Istanbul looks for beside the Süleymaniye Mosque"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Kuru fasulye is served by plain restaurants on both sides of Istanbul besides those of Süleymaniye"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The kuru fasulye of Çayeli in Rize has been a registered geographical indication since 2 January 2018"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+notes: |
+  White beans stewed soft with onion and tomato paste, sometimes with meat or pastırma, and set down with buttery rice,
+  pickles and ayran. It began as a peasants' dish.
+  Its best-known address in Istanbul is the row of bean restaurants beside the Süleymaniye Mosque, Erzincanlı Ali Baba
+  among them, where people take lunch after the mosque.
+  The English article gives Azerbaijan another name for it and no more, so that country is not placed.
