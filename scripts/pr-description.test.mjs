@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { LISTS, MOST_WORDS, findingsOf, formOf, owedByRanking, partsOf } from './pr-description.mjs';
+import { LISTS, MOST_WORDS, findingsOf, formOf, owedByRanking, owedByRule, partsOf } from './pr-description.mjs';
 
 /** A template of the real one's shape. The real one is read by the script alone, so a question dropped there breaks no spec. */
 const TEMPLATE = `<!-- Who the part above the fold is for. -->
@@ -36,6 +36,10 @@ Fixes #
 
 ### What it did to the lists
 
+- **Compared:** <!-- the command -->
+- **Lost:** <!-- each -->
+- **Gained:** <!-- each -->
+- **Outside the lists:** <!-- how many -->
 - **Kinds that moved:** <!-- each -->
 - **Their issues:** <!-- what was done -->
 
@@ -105,7 +109,7 @@ describe('the form of a pull request\'s description', () => {
       person: ['What changes', 'Screenshots', 'Who will notice', 'What is left to do'],
       folded: ['Where to start', 'How it works', 'What it did to the lists', 'After the merge', 'Answers'],
       questions: [
-        ...['Kinds that moved', 'Their issues'].map(question => ({ section: LISTS, question })),
+        ...['Compared', 'Lost', 'Gained', 'Outside the lists', 'Kinds that moved', 'Their issues'].map(question => ({ section: LISTS, question })),
         ...['Looked at in the running app', 'Not checked', 'Different from the issue', 'Decided without asking', 'If it is wrong'].map(question => ({ section: 'Answers', question })),
       ],
     });
@@ -219,6 +223,42 @@ describe('what a change of the survey lists owes (ADR-0307)', () => {
 
   it('is not written without a word on the issues', () => {
     expect(inFold('### Answers', written.replace(' the counts of its issue are corrected.', ''))).toEqual(['folded: "Their issues" has no answer']);
+  });
+});
+
+describe('what a change of a rule of the catalogue owes (ADR-0308)', () => {
+  const owedBy = (...paths) => owedByRule(paths).map(({ because }) => because);
+
+  const owed = owedByRule(['db/migrations/999-names.sql']);
+  const answered = lines => findingsOf(description({ folded: FOLDED.replace('### Answers', `### ${LISTS}\n\n${lines}\n\n### Answers`) }), TITLE, TEMPLATE, owed);
+
+  it('is one line where no row moves, and every question of the comparison where one does', () => {
+    expect(answered('- **Compared:** no row moves. The specs of `placeTypes` hold every answer as it was.')).toEqual([]);
+    expect(answered('- **Compared:** Nothing moved, by `diff` over two states.')).toEqual([]);
+    expect(answered('- **Compared:** `diff` over two states.\n- **Lost:** nothing.')).toEqual([
+      'folded: "Gained" is not asked', 'folded: "Outside the lists" is not asked',
+    ]);
+  });
+
+  it('is not answered by the order of the missing kinds, nor by a section that answers neither', () => {
+    const comparison = ['Compared', 'Lost', 'Gained', 'Outside the lists'].map(question => `folded: "${question}" is not asked`);
+    expect(answered('- **Kinds that moved:** markets, from place 3 to 1.\n- **Their issues:** corrected.')).toEqual(comparison);
+    expect(answered('The lists were compared.')).toEqual(comparison);
+  });
+
+  it('is the section, for a module a run or a reader\'s list goes through and a migration, naming the first', () => {
+    expect(owedByRule(['backend/src/services/sync/crowding.ts', 'db/migrations/999-names.sql'])).toEqual([
+      { section: LISTS, opens: 'Compared', because: expect.stringMatching(/goes through backend\/src\/services\/sync\/crowding\.ts and 1 more: compare the lists/) },
+    ]);
+    expect(owedBy('db/migrations/999-names.sql')).toHaveLength(1);
+    expect(owedBy('packages/shared/src/placeTypes.ts')).toHaveLength(1);
+  });
+
+  it('is nothing for a screen, a spec, a dump\'s build, a document or a survey list', () => {
+    expect(owedBy(
+      'frontend/src/App.tsx', 'backend/src/services/sync/crowding.test.ts', 'backend/src/services/dumps/buildRun.ts',
+      'docs/tech/experiences.md', 'db/catalogue-coverage/expectations/paris.jsonl', 'db/init/16-accounts.sql',
+    )).toEqual([]);
   });
 });
 

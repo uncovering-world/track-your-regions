@@ -400,6 +400,37 @@ const PERF_LOCAL = [
   },
 ];
 
+/**
+ * What a rule of the catalogue did to the survey lists, the calibration lists
+ * and the gold standard (ADR-0308): owed by a change to what a run writes a
+ * row by, to what a reader is offered, or to the rows themselves. The modules
+ * are the ones a run and the offered list load, short of the machinery beside
+ * them: the dump builds, whose copies a run only reads, the model clients and
+ * the database's own.
+ */
+export const LISTS_LOCAL = {
+  reads: [],
+  reaches: [{
+    from: ['backend/src/controllers/admin/sourceRun.ts', 'backend/src/controllers/admin/catalogueCoverage/offeredQueries.ts'],
+    beyond: [
+      'backend/src/services/dumps/', 'backend/src/services/ai/', 'backend/src/services/robots/',
+      // The client alone: the questions beside it hold lines a reading is taken by (`HOME_ADMITS_AT`).
+      'backend/src/services/jev/jevClient.ts', 'backend/src/services/jev/jevPass.ts', 'backend/src/services/jev/jevSpend.ts',
+      'backend/src/config/', 'backend/src/middleware/', 'backend/src/types/', 'backend/src/api/',
+      'backend/src/db/index.ts', 'backend/src/db/schema.generated.ts',
+    ],
+  }],
+  // The domain files that decide what a place shows and where it stands, and the migrations that rewrite rows.
+  files: [
+    'db/migrations/',
+    'db/init/03-admission.sql', 'db/init/04-subjects.sql', 'db/init/05-time.sql', 'db/init/06-works.sql', 'db/init/08-ground.sql',
+    'db/init/09-placement.sql', 'db/init/10-world-heritage.sql', 'db/init/11-hand-placement.sql', 'db/init/13-countries.sql',
+    'db/init/17-shown-values.sql', 'db/init/19-derived-at-commit.sql',
+  ],
+  command: './scripts/rule-copy.sh',
+  why: 'what the change did to the lists of what a traveller expects, on a copy of the development database (/lists-compare): a change to what a run writes or a reader is offered',
+};
+
 export const GATES = [
   { id: 'lint:backend', tier: 'check', inputs: ['backend', 'shared'], command: ['npm', '--prefix', 'backend', 'run', 'lint'], job: 'check', setup: 'node' },
   { id: 'lint:frontend', tier: 'check', inputs: ['web', 'shared'], command: ['npm', '--prefix', 'frontend', 'run', 'lint'], job: 'check', setup: 'node' },
@@ -504,7 +535,7 @@ export const GATES = [
   // Postgres, by the criterion in docs/tech/development-guide.md § Tests that
   // need a database. They run inside the same isolated stack the smoke lane
   // stands up, so they hang off that job and share its inputs.
-  { id: 'test:db', tier: 'stack', inputs: ['backend', 'shared', 'database', 'runners', 'compose'], command: ['npm', 'run', 'test:db'], job: 'smoke', setup: 'docker' },
+  { id: 'test:db', tier: 'stack', inputs: ['backend', 'shared', 'database', 'runners', 'compose'], command: ['npm', 'run', 'test:db'], job: 'smoke', setup: 'docker', local: [LISTS_LOCAL] },
   // The API contract lane (#1091): Schemathesis against a test stack's
   // backend, as each of the fixture's accounts, reads only. A job of its own
   // (#2219), standing up a stack of its own beside the smoke job rather than

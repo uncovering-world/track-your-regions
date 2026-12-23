@@ -19,6 +19,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { breaches } from '../packages/shared/lint/screenText.mjs';
+import { LISTS_LOCAL } from './gates.mjs';
+import { pathsOwing } from './gates-run.mjs';
 import { RANKING_FILE, kindMoves, movesInWords, rankedKinds } from '../packages/shared/src/missingKinds.ts';
 
 const TEMPLATE = new URL('../.github/PULL_REQUEST_TEMPLATE.md', import.meta.url);
@@ -26,11 +28,19 @@ const TEMPLATE = new URL('../.github/PULL_REQUEST_TEMPLATE.md', import.meta.url)
 /** About a minute of reading. */
 export const MOST_WORDS = 200;
 
-/** What a change of the survey lists, or of what is built from them, did (ADR-0307). */
+/** What a change of a rule did to what the catalogue holds of the lists (ADR-0308), and a change of the lists to the order built from them (ADR-0307). */
 export const LISTS = 'What it did to the lists';
 
 /** The sections a description may leave out: where no screen changes, no list moved, and nothing follows the merge. */
 const OPTIONAL = new Set(['Screenshots', LISTS, 'After the merge']);
+
+/**
+ * The two occasions the section on the lists is written for, each by the question it opens with and the
+ * ones that follow: a changed rule, and a moved order. A branch answers the occasion it has.
+ */
+const OCCASIONS = { Compared: ['Lost', 'Gained', 'Outside the lists'], 'Kinds that moved': ['Their issues'] };
+/** An answer to the opening question that leaves nothing for the ones after it. */
+const NOTHING_MOVED = /^(?:no row moves|nothing moved)\b/i;
 
 /** A block of code whole: a `#` inside it is a shell's comment, never a heading. */
 const FENCED = /^ *(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ *\1[^\n]*$/gm;
@@ -142,6 +152,15 @@ function personFindings(person, wanted) {
   return findings;
 }
 
+/** The questions the section on the lists has to answer: of each occasion that is owed or written about, or of either where none is. */
+function askedOfLists(answers, owed) {
+  const openings = Object.keys(OCCASIONS);
+  const due = openings.filter(opening => answers.has(opening) || owed.some(({ opens }) => opens === opening));
+  const asked = (due.length === 0 ? openings : due).flatMap(opening =>
+    (NOTHING_MOVED.test(answers.get(opening) ?? '') ? [opening] : [opening, ...OCCASIONS[opening]]));
+  return new Set([...asked, ...answers.keys()]);
+}
+
 function foldedFindings(folded, form, owed) {
   if (folded === null) return ['no folded section for the technical details'];
   const inside = insideFold(folded);
@@ -151,8 +170,10 @@ function foldedFindings(folded, form, owed) {
   const written = headings(inside);
   for (const { section, because } of owed) if (!written.includes(section)) findings.push(`folded: no section "${section}", which is owed: ${because}`);
   const answers = questionsOf(inside);
+  const ofLists = askedOfLists(answers, owed);
   // A section left out leaves its questions out.
-  const asked = form.questions.filter(({ section }) => !OPTIONAL.has(section) || written.includes(section));
+  const asked = form.questions.filter(({ section, question }) =>
+    (!OPTIONAL.has(section) || written.includes(section)) && (section !== LISTS || ofLists.has(question)));
   for (const { question } of asked) {
     if (!answers.has(question)) findings.push(`folded: "${question}" is not asked`);
     else if (!answers.get(question) || NO_ANSWER.test(answers.get(question))) findings.push(`folded: "${question}" has no answer`);
@@ -162,7 +183,7 @@ function foldedFindings(folded, form, owed) {
 
 /**
  * Everything the description and its title have to change. `owed`: the sections the template lets
- * a description leave out and this branch does not, each with its reason.
+ * a description leave out and this branch does not, each with its reason and the question it opens with.
  */
 export function findingsOf(text, title, template, owed = []) {
   const form = formOf(template);
@@ -181,7 +202,15 @@ export function owedByRanking(before, after) {
   const moves = movesInWords(kindMoves(rankedKinds(before), rankedKinds(after)));
   if (moves.length === 0) return [];
   const more = moves.length === 1 ? '' : `, and ${moves.length - 1} more`;
-  return [{ section: LISTS, because: `the order of the missing kinds moved (${moves[0]}${more})` }];
+  return [{ section: LISTS, opens: 'Kinds that moved', because: `the order of the missing kinds moved (${moves[0]}${more})` }];
+}
+
+/** What the files it changed ask of a branch (`LISTS_LOCAL`, ADR-0308): a branch that moves no row says so in the section. */
+export function owedByRule(changed, read) {
+  const [first, ...rest] = pathsOwing(LISTS_LOCAL, changed, read);
+  if (first === undefined) return [];
+  const more = rest.length === 0 ? '' : ` and ${rest.length} more`;
+  return [{ section: LISTS, opens: 'Compared', because: `a run or a reader's list goes through ${first}${more}: compare the lists (/lists-compare), or say what shows that no row moves` }];
 }
 
 const git = (...args) => execFileSync('git', args, { cwd: new URL('..', import.meta.url), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -199,7 +228,8 @@ function leftAt(base) {
 function owedByBranch(base) {
   const from = leftAt(base);
   const at = ref => (git('ls-tree', '--name-only', ref, '--', RANKING_FILE).trim() === '' ? '' : git('show', `${ref}:${RANKING_FILE}`));
-  return owedByRanking(at(from), at('HEAD'));
+  const changed = git('diff', '--name-only', from, 'HEAD').split('\n').filter(Boolean);
+  return [...owedByRule(changed), ...owedByRanking(at(from), at('HEAD'))];
 }
 
 function main(args) {
