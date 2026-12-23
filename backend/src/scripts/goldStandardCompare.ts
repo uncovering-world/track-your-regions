@@ -14,6 +14,7 @@ import { pathToFileURL } from 'node:url';
 import { config } from 'dotenv';
 import { defaultCoverageDir, readCoverageFiles } from '../services/catalogueCoverage/files.js';
 import { align, goldPoint, type Alignment } from '../services/goldStandard/compare/align.js';
+import { readCommonGround } from '../services/goldStandard/compare/commonGround.js';
 import { placeNames, readCatalogue, type CatalogueScope } from '../services/goldStandard/compare/catalogue.js';
 import { compareCity, renderCityReport, type LiveKinds } from '../services/goldStandard/compare/report.js';
 import type { CatalogueSubject } from '../services/goldStandard/compare/types.js';
@@ -116,17 +117,19 @@ export async function readCity(city: string): Promise<CityRead> {
   const client = await pool.connect();
   let catalogue: CatalogueSubject[];
   let names: Map<number, string>;
+  let alignment: Alignment;
   try {
     await client.query('BEGIN READ ONLY');
     catalogue = await readCatalogue(client, scopeOf(own, namedElsewhere(own, gold.subjects)), kindSlugs);
     names = await placeNames(client, relationTargets(catalogue));
+    alignment = align(city, gold.subjects, catalogue);
+    await readCommonGround(client, alignment.found);
   } finally {
     await client.query('ROLLBACK');
     client.release();
     await pool.end();
   }
   for (const held of catalogue.filter((subject) => subject.sort === 'place')) names.set(held.id, held.name);
-  const alignment = align(city, gold.subjects, catalogue);
   return { city, subjects: gold.subjects, declared, registry, alignment, liveKinds, kindSlugs, names };
 }
 

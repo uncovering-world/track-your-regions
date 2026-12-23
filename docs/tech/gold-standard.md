@@ -168,7 +168,11 @@ The value a field takes depends on its datatype:
   - `world/hadrians-wall` names a whole that no one city holds.
 - **Item:** a Wikidata item.
 - **Point:** `{lat, lon}`.
-- **Outline or line:** `{osm: way/…}` or a list of such objects, never a hand-drawn shape.
+- **Outline or line:** `{osm: way/…}` or a list of such objects; or, where OpenStreetMap draws no such ground, a
+  feature of another open dataset, `{dataset: <its page>, feature: <its name or number there>, licence: <its licence>}`.
+  Never a hand-drawn shape. Where the licence lets the shape be published here, it is kept as
+  `<city>/shapes/<slug>.geojson`, a GeoJSON Feature of a polygon or a line, in one piece or
+  several, with no properties: the statement alone says whose it is (§ Annotation guidelines has when another source is looked for).
 - **Field with no value** (`stood`, `occurrence`, `construction`, `iconic`): written `true`, or as an
   object with its period.
 
@@ -226,6 +230,8 @@ database. `backend/src/services/goldStandard/validate.ts` reports every problem 
 - a survey line named twice or missing from its city, or a file whose Wikidata item is not its survey
   line's (the line is corrected, with its source, where the line holds the wrong item);
 - a file that is no `<slug>.yaml`, or a skipped slug that is no survey line;
+- a ground of another dataset with no page, feature or licence; a dataset under an open licence whose shape is
+  not kept; and a kept shape that is no polygon or line, or that no file names a dataset for;
 - a field of one value stated twice;
 - in a city whose `city.yaml` says `complete: true`, a survey line with no file and no reason to skip it;
 - a relation sourced by Wikidata alone;
@@ -254,7 +260,10 @@ steps:
    them come the works a gold item names or such a place holds. Each field the table marks `live` is
    brought into statements: a period's ends become dates of the gold's EDTF subset, a relation's value names
    the catalogue subject, a picture's URL becomes its Commons file, and an outline or a line is the one a
-   reader is shown (`shown_view`).
+   reader is shown (`shown_view`). An outline the gold keeps as another source's shape shares no OpenStreetMap object
+   with the catalogue's, so the two are held together on the ground (`commonGround.ts`): they agree from half of the
+   ground of both together (`ONE_GROUND`), and go to review below it or where the gold keeps no shape. A
+   line of another dataset always goes to review: two lines have no ground to share.
 2. **Alignment** (`align.ts`). A gold subject is found by an identifier its place holds or claims (a
    Wikidata item, a World Heritage reference, an OpenStreetMap object), then by a name or alias beside its
    point, within 250 m, in a kind both hold. A café named for the church beside it is not the church. A
@@ -494,6 +503,18 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - **`none` is a place met only at its parts**: a group of places, and a World Heritage site of listed
     components such as the Etruscan Necropolises of Cerveteri and Tarquinia (ADR-0255 decision 1). It holds no
     `location`, and no `outline` either: each part holds its own (ADR-0242).
+- **An outline comes from OpenStreetMap where it draws the place, and from another open source where it does not**
+  (#3430). The gold is not tied to what the catalogue reads.
+  - What counts: open data of a city, region or state, a statistics office's bounds of a town or a quarter, a register
+    of protected areas or heritage zones, a site's own published layer.
+  - What does not: a shape drawn by hand or traced from a picture, a box or a circle round a point, a dataset made from
+    OpenStreetMap, and one whose terms forbid passing it on, as Protected Planet's do. A dataset whose pages state no
+    licence is named with `licence: not stated`, and one open to non-commercial use only with
+    `licence: non-commercial`; the shape of neither is kept. The open licences are a closed list
+    (`OPEN_LICENCES` in `fileSchema.ts`): one it lacks is added once its terms are read, and never spelled freely.
+  - The feature is the place a traveller means. A district ten times the size of the quarter that gave it its name is
+    another ground. A mountain with no published bounds keeps its `location` alone.
+  - A place no source draws has no outline, and the city's notes say so.
 - **Where a survey line is wider than one place, the file is the place its sights send a traveller to**, and its
   notes say what else the name covers. Where the line's Wikidata item is another thing's, the file takes its own:
   Bali's Jatiluwih is the rice terraces, not the village beside them. Of a district and a village of one name, the

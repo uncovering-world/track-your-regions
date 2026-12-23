@@ -87,7 +87,7 @@ Run `npm run gold:check` after each block and fix what it names before the next.
 When every survey line has a file or a reason:
 1. compare the city's field fill with Rome's (the share of places holding each field): a strict field far below Rome's is a field the blocks underwrote, as Kyoto's precincts were written without construction, and a field filled can still be half written, as they then named three halls of ten: compare the dated lines of each page's list of buildings with the years the file holds, and the architects and designers its `construction` notes name with its `maker`; then run the field passes Rome ran after its blocks, each across every file of the city:
    - Wikipedia articles and pictures (a dish's picture is one taken in the country, or its note says where: Samarkand's lagman was a bowl in Tokyo);
-   - outlines and lines from OpenStreetMap;
+   - outlines and lines from OpenStreetMap, and from another open source where it draws no such ground (`docs/tech/gold-standard.md` § Annotation guidelines);
    - what works are, show and honour;
    - what places say about visiting and their past;
    - the strict fields still empty;

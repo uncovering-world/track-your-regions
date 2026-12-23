@@ -17,7 +17,7 @@ import { goldRegistry } from '../registry.js';
 import { validateGold, type GoldRead, type GoldSubject } from '../validate.js';
 import { align, foldName, goldPoint, nameSimilarity } from './align.js';
 import { commonsFile, edtfEnd, periodOf } from './catalogue.js';
-import { compareField } from './fields.js';
+import { compareField, goldStatements } from './fields.js';
 import { compareCity, expectedWithin, renderCityReport, table, type Case, type FieldReport } from './report.js';
 import type { CatalogueSubject } from './types.js';
 
@@ -326,6 +326,17 @@ describe('compareField', () => {
     expect(compareField(picture, [{ value: 'A.jpg' }], [{ value: 'C.jpg' }])?.outcome).toBe('review');
     expect(compareField(picture, [{ rule: 'any photograph of the facade' }], [{ value: 'C.jpg' }])?.outcome).toBe('review');
     expect(compareField(picture, [], [{ value: 'C.jpg' }])?.outcome).toBe('review');
+  });
+
+  it('holds an outline to one of its OpenStreetMap objects, and one of another source to the ground the two share', () => {
+    const outline = registry.fields.outline!;
+    const dataset = { dataset: 'https://daten.berlin.de/datensaetze/ortsteile', feature: 'Museumsinsel', licence: 'CC BY 4.0' };
+    expect(compareField(outline, [{ value: { osm: ['way/1', 'way/2'] } }], [{ value: { osm: ['way/2'] } }])?.outcome).toBe('agree');
+    expect(compareField(outline, [{ value: { osm: 'way/1' } }], [{ value: { osm: ['way/2'], common_ground: 0.9 } }])?.outcome).toBe('review');
+    expect(compareField(outline, [{ value: dataset }], [{ value: { osm: ['way/2'], common_ground: 0.5 } }])?.outcome).toBe('agree');
+    expect(compareField(outline, [{ value: dataset }], [{ value: { osm: ['way/2'], common_ground: 0.49 } }])?.outcome).toBe('review');
+    expect(compareField(outline, [{ value: dataset }], [{ value: { osm: ['way/2'] } }])?.outcome).toBe('review');
+    expect(compareField(outline, goldStatements(dataset, outline, gold.subjects.get('berlin/museum-island')!), [])?.gold).toEqual([{ value: dataset }]);
   });
 
   it('compares only the end of a use whose value the gold does not know', () => {

@@ -70,6 +70,8 @@ htmlcov/
 # Large data files
 *.gpkg
 *.geojson
+# but a shape the gold standard keeps of another source (docs/tech/gold-standard.md)
+!db/catalogue-coverage/gold/*/shapes/*.geojson
 *.dump
 *.har
 

@@ -37,6 +37,26 @@ const osmSchema = z.strictObject({
   ),
 });
 
+/** The licences a dataset's shape is kept under: each lets it be published here with its source named. One more is added once its terms are read. */
+const OPEN_LICENCES = [
+  'CC0', 'Public Domain', 'CC BY', 'CC BY 3.0 AU', 'CC BY 3.0 IGO', 'CC BY 4.0', 'Datenlizenz Deutschland Zero 2.0',
+  'INEGI, Términos de Libre Uso', 'Licence Ouverte 2.0',
+] as const;
+/** What a dataset's licence says where its shape may not be published here: its address stands, and no shape is kept. */
+const CLOSED_LICENCES = ['not stated', 'non-commercial'] as const;
+
+/**
+ * A ground OpenStreetMap does not draw, as another open source publishes it (#3430): the dataset's page, the feature
+ * of it that is the place, and the licence it is under. Its shape is kept beside the file where the licence lets it
+ * be (`shapes.ts`).
+ */
+const datasetSchema = z.strictObject({
+  dataset: z.url({ protocol: /^https?$/ }),
+  feature: z.string().min(1),
+  licence: z.enum([...OPEN_LICENCES, ...CLOSED_LICENCES]),
+});
+const groundSchema = z.union([osmSchema, datasetSchema]);
+
 /**
  * A pattern of the registry, compiled once. Every pattern comes from the field table, a module of this
  * backend; none comes from a gold file or a request.
@@ -88,7 +108,7 @@ function valueSchema(field: GoldField): z.ZodType | null {
     case 'country':
       return z.string().regex(COUNTRY, 'a country key: two capital letters, or x-…');
     case 'geometry':
-      return domain.geometry?.includes('POINT') ? pointSchema : osmSchema;
+      return domain.geometry?.includes('POINT') ? pointSchema : groundSchema;
     case 'none':
       return null;
   }
@@ -291,10 +311,25 @@ export const gapClassesFileSchema = z.array(z.discriminatedUnion('verdict', [
 ]));
 export type GapClass = z.infer<typeof gapClassesFileSchema>[number];
 
-/** A statement's value as written, short or whole: a point or an OpenStreetMap reference is a value itself. */
+/** Whether a statement is written whole, as an object with its qualifiers: a point or a named ground is a value itself. */
+export function isWhole(statement: unknown): statement is Statement {
+  return statement !== null && typeof statement === 'object' && !Array.isArray(statement)
+    && !('lat' in statement) && !('osm' in statement) && !('dataset' in statement);
+}
+
+/** A statement's value as written, short or whole. */
 export function statementValue(statement: unknown): unknown {
-  const whole = statement !== null && typeof statement === 'object' && !Array.isArray(statement) && !('lat' in statement) && !('osm' in statement);
-  return whole ? (statement as { value?: unknown }).value : statement;
+  return isWhole(statement) ? statement.value : statement;
+}
+
+/** Whether a ground is one another open source publishes, no OpenStreetMap object. */
+export function isDataset(value: unknown): value is z.infer<typeof datasetSchema> {
+  return value !== null && typeof value === 'object' && 'dataset' in value;
+}
+
+/** Whether a dataset's licence lets its shape be kept. */
+export function isOpen(named: z.infer<typeof datasetSchema>): boolean {
+  return (OPEN_LICENCES as readonly string[]).includes(named.licence);
 }
 
 /** A field's statements as a list, whichever way it was written. */
