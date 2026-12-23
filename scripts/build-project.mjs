@@ -43,7 +43,7 @@ const HOLDS = new Set(['dumps', 'readers', 'syncs', 'after-run']);
 const USAGE = `Usage: npm run build:project -- [--stages a,b,...] [--from STAGE] [--status] [--down] [--destroy]
 
 Stages, in order: ${STAGES.map((stage) => stage.name).join(', ')}.
-The stack is read from BUILD_PROJECT (tyr-build), BUILD_DB_PORT (55532), BUILD_BACKEND_PORT (5401),
+The stack is read from BUILD_PROJECT (tyr-build), BUILD_DB_PORT (15532), BUILD_BACKEND_PORT (5401),
 BUILD_DATA_DIR (.build/<project>/data), BUILD_DB_NAME, BUILD_DB_PASSWORD, BUILD_GATE (off | keep),
 BUILD_DUMPS_FROM (newest | local: the copies on disk, downloading nothing),
 BUILD_GADM_CONTINENT (a sample of one continent) and BUILD_STAGES (the stages to run).`;

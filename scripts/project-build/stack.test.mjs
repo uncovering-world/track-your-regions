@@ -25,14 +25,14 @@ describe('buildTarget', () => {
   it('defaults to a project, ports and a data directory of its own', () => {
     const target = buildTarget({}, ROOT);
     expect(target).toMatchObject({
-      project: 'tyr-build', database: 'track_regions', dbPort: 55532, backendPort: 5401,
+      project: 'tyr-build', database: 'track_regions', dbPort: 15532, backendPort: 5401,
       stateDir: '/checkout/.build/tyr-build', dataDir: '/checkout/.build/tyr-build/data', gate: 'off', dumpsFrom: 'newest', continent: null,
     });
   });
 
   it("reads none of the development stack's own variables, so a shell that sourced its .env still builds apart", () => {
     const target = buildTarget({ DB_PORT: '5432', STACK_NAME: 'tyr-ng', COMPOSE_PROJECT_NAME: 'track-your-regions', DATA_DIR: './data' }, ROOT);
-    expect(target).toMatchObject({ project: 'tyr-build', dbPort: 55532, dataDir: '/checkout/.build/tyr-build/data' });
+    expect(target).toMatchObject({ project: 'tyr-build', dbPort: 15532, dataDir: '/checkout/.build/tyr-build/data' });
   });
 
   it.each([
@@ -120,7 +120,7 @@ describe('the stack environment', () => {
   it('names the project for Compose and for the container names, and the dumps directory inside the data mount', () => {
     const variables = stackVariables(buildTarget({ BUILD_PROJECT: 'tyr-build-2' }, ROOT));
     expect(variables).toMatchObject({
-      COMPOSE_PROJECT_NAME: 'tyr-build-2', STACK_NAME: 'tyr-build-2', DB_HOST: 'localhost', DB_PORT: '55532',
+      COMPOSE_PROJECT_NAME: 'tyr-build-2', STACK_NAME: 'tyr-build-2', DB_HOST: 'localhost', DB_PORT: '15532',
       DATA_DIR: '/checkout/.build/tyr-build-2/data', DUMPS_DIR: '/app/data/dumps',
     });
   });

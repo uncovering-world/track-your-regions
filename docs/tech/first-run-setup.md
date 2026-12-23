@@ -163,7 +163,7 @@ exported.
 | Variable | Default | What it sets |
 |---|---|---|
 | `BUILD_PROJECT` | `tyr-build` | The Compose project, and the containers' names |
-| `BUILD_DB_PORT`, `BUILD_BACKEND_PORT` | 55532, 5401 | The ports on 127.0.0.1 |
+| `BUILD_DB_PORT`, `BUILD_BACKEND_PORT` | 15532, 5401 | The ports on 127.0.0.1 |
 | `BUILD_DATA_DIR` | `.build/<project>/data` | The data directory; the dumps are kept in its `dumps/` |
 | `BUILD_DB_NAME`, `BUILD_DB_PASSWORD` | `track_regions`, `postgres` | The database |
 | `BUILD_GATE` | `off` | `off` for a build with no curator, `keep` for a deployment (below) |
