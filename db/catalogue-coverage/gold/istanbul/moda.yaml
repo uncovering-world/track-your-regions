@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moda
+ids: {wikidata: Q2700998}
+statements:
+  name: Moda
+  shape: area
+  location: {lat: 40.98117, lon: 29.02547}
+  placed_in: Turkey > Istanbul > Kadıköy
+  within: {value: kadikoy, source: "https://tr.wikipedia.org/wiki/Kadıköy", note: "named there as a part of the old core of Kadıköy"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "streets and a shore, open at any time; the tea garden by the sea daily 07:00-00:00. The old tram T3 from Kadıköy is replaced by a small electric bus with the same number while its rails are repaired, since October 2026, by https://tr.wikipedia.org/wiki/Moda,_Kadıköy"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moda,_Kadıköy"
+  picture: "Moda Pier in April 2026 01.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moda,_Kadıköy"
+  - "https://tr.wikipedia.org/wiki/Moda,_Kadıköy"
+  - "https://tr.wikipedia.org/wiki/Kadıköy"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+unmodelled:
+  - fact: "The rock musician Barış Manço lived in Moda, in the Whittall mansion that is his museum now, from 1984 until his death in 1999"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The concert pianist Ayşegül Sarıca lived in the Arif Sarıca Mansion in Moda"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A residential quarter on the headland south of the centre of Kadıköy, liked for its tea gardens over the sea, its ice-cream sellers, cafés and calm. One
+  looks across to the old city. After the 1870s wealthy non-Muslim families built mansions here, some of which stand, among them the one that is Barış Manço's
+  museum. Armenian, Greek and Anglican churches and the French school of Saint Joseph, of 1870, recall them.
+  The pier of 1917 by Vedat Tek reopened on 19 August 2022 with boats, a café and a library. The bathing beaches of Moda and Lozan
+  were lost when the shore was filled in.
+  It is said to be named after the English church; but a map by Kâtip Çelebi has the name already, and the church is of 1878.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: uskudar
+ids: {wikidata: Q326339}
+statements:
+  name: Üsküdar
+  alias: [Scutari, Chrysopolis, Χρυσόπολις, Skoutarion, Σκουτάριον]
+  shape: area
+  location: {lat: 41.02389, lon: 29.01639}
+  placed_in: Turkey > Istanbul > Üsküdar
+  founded: {from: "-06XX", source: "https://en.wikipedia.org/wiki/Üsküdar", note: "as Chrysopolis, by Greeks from Megara"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus", note: "streets and a shore, open at any time; ferries from Eminönü and Beşiktaş, and the Marmaray train under the strait (guide of November 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Üsküdar"
+  picture: "Uskudar Square.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Üsküdar"
+  - "https://tr.wikipedia.org/wiki/Üsküdar"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+unmodelled:
+  - fact: "Florence Nightingale, the poet Mehmet Akif Ersoy, the novelist Halide Edib Adıvar, the painter Şeker Ahmed Pasha, the record producers Ahmet and Nesuhi Ertegun, the singer Barış Manço and the poet Zabel Sibil Asadour are named among the residents of Üsküdar"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The old town on the Asian shore opposite Eminönü, a place of mosques, markets and ferries. Stepping off the boat one
+  sees two mosques by Sinan, the large one of Mihrimah Sultan and the small one of Şemsi Pasha, with the large Yeni Valide Mosque opposite. Behind the docks are busy shopping streets, Kanaat Lokantası, known for Ottoman cooking, and Uncular Street with
+  its young crowd. A long promenade runs south by Salacak, opposite the Maiden's Tower. Uphill lies Karacaahmet, one of the largest cemeteries of the
+  city.
+  Settlers from Megara founded it as Chrysopolis, the golden city, in the 7th century BC, a few decades before Byzantium. In 324
+  Constantine beat Licinius here. The Ottomans held it more than a century before they took Constantinople; since 1338
+  by the English article, 1352 by the Turkish one.
+  The district runs up the Bosphorus past Kuzguncuk and Beylerbeyi and has over 180 mosques. Wikidata's item is the
+  whole district; this file is of the old centre by the docks, which its point marks.

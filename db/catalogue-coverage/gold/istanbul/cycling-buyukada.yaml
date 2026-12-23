@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cycling-buyukada
+statements:
+  name: Cycling on Büyükada
+  alias: [Büyük Tur, Grand Tour of Büyükada]
+  shape: none
+  is_class: true
+  placed_in: Turkey > Istanbul > Adalar
+  held_at: {value: buyukada, source: "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands", note: "bicycles are hired near the ferry pier (guide of June 2026), by the hour, by https://istanbul-tourist-information.com/princes-islands-guide/"}
+  picture: {rule: "people on hired bicycles on a road of Büyükada", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands"
+  - "https://istanbul-tourist-information.com/princes-islands-guide/"
+  - "https://www.gzt.com/seyahat/buyukadada-ne-yapilir-7-keyifli-ada-aktivitesi-4250863"
+  - "https://tr.wikipedia.org/wiki/Büyükada"
+unmodelled: []
+notes: |
+  A ride round the largest of the Princes' Islands, where no private cars run. The Grand Tour, 15 km by the shore, is paved and has
+  few climbs, by Wikivoyage; another guide warns of many hills. The small tour turns back through the middle of the island.
+  The path up to the monastery of Saint George is too steep for a bicycle, and one walks it from the square of Birlik Meydanı.
+  Electric buses and service vehicles use the same roads.

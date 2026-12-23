@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: princes-islands
+ids: {wikidata: Q1020668}
+statements:
+  name: Princes' Islands
+  alias: [Prens Adaları, Adalar, Kızıl Adalar, Πριγκηπονήσια, Demonesi, Papadonisia, Prinzeninseln]
+  shape: area
+  location: {lat: 40.8753, lon: 29.0944}
+  outline: {osm: relation/963209}
+  placed_in: Turkey > Istanbul > Adalar
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands", note: "by ferry, about 90 minutes from the European piers to Büyükada and 45 from the Asian side; only four islands have an ordinary ferry. No private cars on any of them (guide of June 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Princes'_Islands"
+  picture: "Princes’ Islands, Istanbul.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Princes'_Islands"
+  - "https://tr.wikipedia.org/wiki/Adalar"
+  - "https://de.wikipedia.org/wiki/Prinzeninseln_(Istanbul)"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands"
+  - "https://istanbul-tourist-information.com/princes-islands-guide/"
+unmodelled:
+  - fact: "Adnan Menderes, the prime minister overthrown in 1960, was tried on Yassıada, one of the Princes' Islands"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The patriarch Ignatios was held for ten years from 857 on Sedef, one of the Princes' Islands"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The ambassador Henry Bulwer bought Yassıada, one of the Princes' Islands, in 1857 and built himself a mansion there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Nine islands in the Sea of Marmara off the Asian shore, a district of the city and its nearest escape: pine woods, wooden summer
+  houses, bathing, and streets without cars. Büyükada, Heybeliada, Burgazada and Kınalıada are the ones people live on and visit, and each
+  has a file of its own. Sedef has beaches and private houses; Kaşık, Sivriada and Tavşan are empty. Yassıada, where the
+  government overthrown in 1960 was tried, has been made into a museum island under the name of Democracy and Freedom.
+  Byzantine emperors sent rivals and deposed princes here, which gave the islands their name. The first ferry came in 1846, and in
+  the 19th century they became the resort of wealthy Greeks, Armenians and Jews of the city.
+  April, May, September and October are the best months; in summer and on Sundays the boats are packed, and from November to March it is
+  cold and deserted. For a single day the guides advise one island.
+  Horse-drawn carriages, long the only way round, were ended by the city council on 16 January 2020, and electric vehicles have run since
+  30 July of that year.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kadikoy
+ids: {wikidata: Q932886}
+statements:
+  name: Kadıköy
+  alias: [Chalcedon, Χαλκηδών, Kalkedon]
+  shape: area
+  location: {value: {lat: 40.9909, lon: 29.0187}, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "the ferry pier, where the quarter begins; the points of the articles and of Wikidata are those of the district and lie over a kilometre inland"}
+  placed_in: Turkey > Istanbul > Kadıköy
+  founded: {from: "-0685", source: "https://en.wikipedia.org/wiki/Kadıköy", note: "as Chalcedon, by Greeks from Megara; 675 BC by the Turkish article"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "streets, open at any time; ferries from Eminönü, Karaköy and Beşiktaş, metro M4 and, at Söğütlüçeşme, the Marmaray train (guide of 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kadıköy"
+  picture: "Kadıköy p1.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kadıköy"
+  - "https://tr.wikipedia.org/wiki/Kadıköy"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+unmodelled: []
+notes: |
+  The lively centre of the Asian side, by the ferry pier: a food market, bookshops, street art, cafés and bars, visited for the
+  crossing as much as for itself. The bronze bull marks the top of the market. From there Bahariye Caddesi, a pedestrian street with an old
+  tram, runs past the opera house towards Moda; Kadife Sokak is the street of bars, and Yeldeğirmeni, behind the pier, a quarter of old
+  apartment houses. Armenian and Greek churches are open mostly for services, and the synagogue Hemdat Israel was closed to
+  visitors in 2026.
+  This is Chalcedon, founded by Greeks from Megara in 685 BC, before Byzantium, and mocked as the city of the blind, who had
+  not seen the better site across the water. The Turkish article has 675 BC. The fourth council of the Church met here in 451. The Turkish name means village
+  of the judge.
+  Wikidata's item is the whole district, which reaches Bostancı; the quarter that gave it its name is made up of the
+  neighbourhoods Rasimpaşa, Osmanağa and Caferağa, and this file is of that quarter.
+  The Turkish article was found defaced in December 2026, with an invented military surrender of 2026 in it; nothing of that is
+  taken.

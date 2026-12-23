@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: belgrad-forest
+ids: {wikidata: Q2734907}
+statements:
+  name: Belgrad Forest
+  alias: [Belgrad Ormanı, Belgrade Forest]
+  shape: area
+  location: {lat: 41.1947, lon: 28.9514}
+  outline: {osm: relation/8845862}
+  placed_in:
+    - {value: Turkey > Istanbul > Sarıyer, source: "https://en.wikipedia.org/wiki/Belgrad_Forest"}
+    - {value: Turkey > Istanbul > Eyüpsultan, source: "https://en.wikipedia.org/wiki/Belgrad_Forest", note: "Eyüp in the article"}
+  use:
+    - {value: water catchment, source: "https://tr.wikipedia.org/wiki/Belgrad_Ormanı", note: "of the city since Byzantine times; it gives little of the city's water today"}
+    - {value: royal hunting ground, until: "", source: "https://www.nomadotravel.app/tr/attractions/belgrad-forest", note: "of the Ottoman court"}
+    - {value: public recreation, from: "1956", source: "https://tr.wikipedia.org/wiki/Belgrad_Ormanı", note: "laid out and opened for outings and picnics"}
+  access: {value: open, source: "https://www.nomadotravel.app/tr/attractions/belgrad-forest", note: "free on foot; cars pay at some gates (page of July 2026). Metro M2 to Hacıosman, then a bus or taxi. The picnic grounds are crowded at noon on summer weekends"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Belgrad_Forest"
+  picture: "Belgradormani2.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Belgrad_Forest"
+  - "https://tr.wikipedia.org/wiki/Belgrad_Ormanı"
+  - "https://visit.istanbul/belgrad-forest"
+  - "https://www.nomadotravel.app/tr/attractions/belgrad-forest"
+  - "https://www.haber7.com/guncel/haber/3492730-belgrad-ormaninda-arac-trafigi-boyle-cozuldu"
+  - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"
+unmodelled: []
+notes: |
+  The great oak wood north of the city, where Istanbul walks, runs, cycles and grills at weekends. A running track of 6.5 km starts at the
+  spring of Neşet Suyu, and there are nine nature parks with picnic grounds. One enters by Bahçeköy, near the Atatürk Arboretum, or by
+  Kemerburgaz, which has the best of the aqueducts.
+  Constantinople drank from these streams. Ottoman dams, built between 1620 and 1839, still stand among the trees, and the water ran by aqueducts, some of
+  them Sinan's, to the city and to Taksim.
+  The name is that of a village where Süleyman settled people he had brought from Belgrade in 1521. They were later moved out to keep the water clean.
+  Its size is 5,524 hectares by the English article, 5,442 by the Turkish one and about 5,300 by the city's guide. A new motorway to the third
+  bridge runs through its northern part.
+  At the end of 2024 the parks passed from the city to the ministry, and the tolls for cars have been taken electronically since.

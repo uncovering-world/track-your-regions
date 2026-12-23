@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nakkastepe
+ids: {wikidata: Q118946378}
+statements:
+  name: Nakkaştepe
+  alias: [Nakkaştepe Millet Bahçesi, Nakkaştepe National Garden, Nakkaştepe Mesire Alanı]
+  shape: area
+  location: {value: {lat: 41.03654, lon: 29.03796}, source: "https://www.openstreetmap.org/way/153690115"}
+  outline: {osm: way/153690115}
+  placed_in: Turkey > Istanbul > Üsküdar
+  within: {value: kuzguncuk, source: "https://www.openstreetmap.org/relation/9463313", note: "by its point, inside OpenStreetMap's outline"}
+  use: {value: public park, from: "2018-12-08", source: "https://bianet.org/haber/erdogan-ingiltere-de-central-park-var-falan-kardesim-bizde-de-nakkastepe-var-203347", note: "opened by the president, by the headline of that day; the same day by the Turkish article"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus", note: "daily 06:00-18:00 (guide of November 2026). A zip line of 250 m is in it, by https://www.zippline.com.tr/nakkastepe/"}
+  visible: something
+  address: "Gümüşyolu Çıkmazı Sokak 4, Kuzguncuk"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Nakkaştepe_Millet_Bahçesi"
+  stood: {from: "2018-12-08", source: "https://bianet.org/haber/erdogan-ingiltere-de-central-park-var-falan-kardesim-bizde-de-nakkastepe-var-203347", note: "as a garden anyone may enter"}
+  picture: "Millet bahçesi.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+  viewpoints: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Nakkaştepe_Millet_Bahçesi"
+  - "https://tr.wikipedia.org/wiki/Nakkaştepe"
+  - "https://visit.istanbul/nakkastepe"
+  - "https://bianet.org/haber/erdogan-ingiltere-de-central-park-var-falan-kardesim-bizde-de-nakkastepe-var-203347"
+  - "https://www.trthaber.com/foto-galeri/istanbul-millet-bahceleriyle-nefes-aliyor/57386.html"
+  - "https://www.zippline.com.tr/nakkastepe/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+  - "https://www.openstreetmap.org/way/153690115"
+  - "https://www.openstreetmap.org/relation/9463313"
+  - "https://kultur.istanbul/arsiv/www.kultur.istanbul/tr/cemil-mericin-hatirasi-fethipasa-korusunda-14-yil-kaldigi-bu-evde-yasiyor-haber-845.html"
+unmodelled:
+  - fact: "The miniature painter Nakkaş Osman lived and worked at Nakkaştepe, by the city's guide"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A public garden on a hill beside the Asian end of the first Bosphorus bridge, the 15 July Martyrs Bridge. People come
+  for its terraces above the strait. It has a pond with a waterfall, a walking path, picnic ground, tennis court,
+  playgrounds, an adventure course and a car park. It measures 48,676 square metres by the state
+  broadcaster; the Turkish article gives 90,000, of which 50,000 are the picnic ground.
+  Nakkaştepe is first of all the quarter round it, on the slopes above Beylerbeyi and Kuzguncuk, with two
+  cemeteries, one of them Jewish. The survey's item, Q6072499, is that of the
+  quarter; the garden's own is Q118946378, and it is the one written here.
+  The city's guide takes the name from Nakkaş Osman, a painter of miniatures who lived and worked here.
+  The city's cultural company, on a page of 2014, takes it from a Sheikh Nakkaş Baba, who had a lodge here.

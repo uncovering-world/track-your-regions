@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mihrabat-korusu
+ids: {wikidata: Q24884410}
+statements:
+  name: Mihrabat Korusu
+  alias: [Mihrabat Tabiat Parkı, Mihrabat Nature Park, Mihrabat Grove, Mihribat Grove]
+  shape: area
+  location: {lat: 41.095, lon: 29.07}
+  outline: {osm: way/883967369}
+  placed_in: Turkey > Istanbul > Beykoz
+  within: {value: kanlica, source: "https://www.openstreetmap.org/relation/9578450", note: "by its point, inside OpenStreetMap's outline"}
+  use: {value: nature park, from: "2011", source: "https://en.wikipedia.org/wiki/Mihrabat_Nature_Park", note: "protected as such since then; no page read says since when the public has walked in it"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Mihrabat_Nature_Park", note: "a charge for each visitor and each car; no page read gives the sum or the hours. The city's page of 2026, https://visit.istanbul/mihribat-grove, invites people to its decks"}
+  visible: something
+  address: "Mihrabat Caddesi 50, Kanlıca"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mihrabat_Nature_Park"
+  stood: true
+  picture: "Mihrabat Park.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Mihrabat_Nature_Park"
+  - "https://tr.wikipedia.org/wiki/Mihrabat_Tabiat_Parkı"
+  - "https://visit.istanbul/mihribat-grove"
+  - "https://www.openstreetmap.org/relation/9578450"
+unmodelled:
+  - fact: "Mihribat Sultan lived at Mihrabat Korusu in Ottoman times, by the city's guide"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A wooded hill above Kanlıca on the Asian shore, with wide views of the Bosphorus from its decks. It has an open-air restaurant, a
+  snack bar, basketball courts and a football field; people walk, cycle and picnic, and weddings and concerts are held.
+  Hornbeam, chestnut, plane, lime and Judas trees grow in it, and hares, squirrels and tortoises live there.
+  It measures 20.12 hectares, which is 49.7 acres; the Turkish article turns the acres into dönüm, and the city's guide says 25 acres.
+  By that guide it is named after Mihribat Sultan, who lived here.
+  The survey names no item; this one was found by the name.

@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haydarpasa-station
+ids: {wikidata: Q800973}
+statements:
+  name: Haydarpaşa Station
+  alias: [Haydarpaşa Garı, Haydarpaşa railway station, Haydarpaşa Terminal]
+  shape: point
+  location: {lat: 40.99614, lon: 29.0186}
+  outline: {osm: way/473151877}
+  placed_in: Turkey > Istanbul > Kadıköy
+  construction:
+    - {until: "1872-09-22", source: "https://tr.wikipedia.org/wiki/Haydarpaşa_Garı", note: "the first station, enlarged later"}
+    - {from: "1894", until: "1896", source: "https://de.wikipedia.org/wiki/Bahnhof_Istanbul_Haydarpaşa", note: "built again on the same plan after the earthquake of 10 July 1894"}
+    - {from: "1906-05-30", until: "1908-08-19", source: "https://tr.wikipedia.org/wiki/Haydarpaşa_Garı", note: "the station that stands; the English article has the work ended on 19 August 1909, and both have the formal opening on 4 November 1909"}
+    - {from: "1917", until: "1917", source: "https://en.wikipedia.org/wiki/Haydarpaşa_railway_station", note: "the ferry terminal in front of it, with tiles of Kütahya; the panel of tiles on it bears the year 1334, 1915-16, and whether that is its date is disputed, by the Turkish article on the terminal"}
+    - {until: "1933", source: "https://de.wikipedia.org/wiki/Bahnhof_Istanbul_Haydarpaşa", note: "brought back to its first state for ten years of the Republic; the explosion of 1917 had left only the shell"}
+    - {from: "2016", source: "https://de.wikipedia.org/wiki/Bahnhof_Istanbul_Haydarpaşa", note: "the restoration: the roof and the towers built again after the fire of 2010, by the English article; the three fronts to the sea were done by June 2026, and work under the ground goes on, by https://www.hurriyetdailynews.com/haydarpasa-restoration-reaches-key-milestone-223360"}
+  maker:
+    - {value: Hellmuth Cuno, role: architect, source: "https://tr.wikipedia.org/wiki/Haydarpaşa_Garı", note: "of the station that stands; the English article writes Helmut Conu"}
+    - {value: Vedat Tek, role: architect, source: "https://en.wikipedia.org/wiki/Haydarpaşa_railway_station", note: "of the ferry terminal"}
+    - {value: Otto Linnemann, role: artist, source: "https://de.wikipedia.org/wiki/Bahnhof_Istanbul_Haydarpaşa", note: "the windows of the hall"}
+  use:
+    - {value: railway station, from: "1872-09-22", until: "2013-06-19", source: "https://tr.wikipedia.org/wiki/Haydarpaşa_Garı", note: "trains to other cities ended on 2 February 2012, by the English article; a first test train came in on or just before 13 December 2026"}
+    - {value: offices, source: "https://en.wikipedia.org/wiki/Haydarpaşa_railway_station", note: "the headquarters of District 1 of the State Railways; no page read says since when"}
+  closure: {from: "2014-07-24", source: "https://tr.wikipedia.org/wiki/Haydarpaşa_Garı", note: "called temporary; no train had come since 19 June 2013"}
+  access: {value: none, source: "https://www.hurriyetdailynews.com/historic-haydarpasa-station-welcomes-first-test-train-in-13-years-230489", note: "still shut in December 2026, when a train came for a test; trains are to run again when the works end, and no day is given. A first part is to be finished in 2027, by https://www.hurriyetdailynews.com/haydarpasa-restoration-first-phase-targeted-for-2027-227254. The fronts to the sea have had no scaffolding since June 2026 and can be seen from outside"}
+  visible: something
+  address: "Haydarpaşa Gar Sokak, Rasimpaşa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Haydarpaşa_railway_station"
+  stood:
+    - {from: "1872-09-22", until: "1894-07-10", reason: destroyed, source: "https://de.wikipedia.org/wiki/Bahnhof_Istanbul_Haydarpaşa", note: "the first station, lost to the earthquake; damaged by it, says the Turkish article, which has the first day"}
+    - {from: "1896", source: "https://de.wikipedia.org/wiki/Bahnhof_Istanbul_Haydarpaşa", note: "the station built in its place, and since 1908 the building of today"}
+  picture: "Haydarpasa train station.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Haydarpaşa_railway_station"
+  - "https://tr.wikipedia.org/wiki/Haydarpaşa_Garı"
+  - "https://de.wikipedia.org/wiki/Bahnhof_Istanbul_Haydarpaşa"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://www.hurriyetdailynews.com/historic-haydarpasa-station-welcomes-first-test-train-in-13-years-230489"
+  - "https://www.hurriyetdailynews.com/haydarpasa-restoration-first-phase-targeted-for-2027-227254"
+  - "https://www.hurriyetdailynews.com/haydarpasa-restoration-reaches-key-milestone-223360"
+  - "https://de.wikipedia.org/wiki/Otto_von_Kühlmann"
+  - "https://tr.wikipedia.org/wiki/Haydarpaşa_İskelesi"
+unmodelled:
+  - fact: "Haydarpaşa Station is given to Hellmuth Cuno together with Otto von Kühlmann by the German and Turkish articles; the English one's Otto Ritter is most likely the same man, Otto Ritter von Kühlmann, who by his own German article was a lawyer and the general director of the Anatolian Railway"
+    class: attributed-maker
+    missing: "a maker told as one of several, apart from one known for certain"
+notes: |
+  The great German-built terminal on the water of the Asian side, where the trains for Anatolia and Baghdad began, and the
+  counterpart of Sirkeci across the strait. It stands on ground won from the sea. Some 1,000 wooden piles were driven
+  under it, by the minister of culture, 1,100 by the articles; a survey of 2026 found about 200 of them still there.
+  An explosion in 1917 left only its shell, a burning tanker damaged it in 1979, and on 28 November 2010 a fire took the roof
+  and the fourth floor. On 25 April 1915 the Armenian men of letters arrested the night before were sent away from it.
+  Under an agreement of 15 August 2024 between the ministry of culture and the railways it is to hold a library, halls for exhibitions and
+  the stage, a museum of archaeology and an open park of the remains of a Byzantine town found by its platforms, as well as
+  trains. The openings of 26 September and 29 October 2026 that the Turkish article announces did not take place: the
+  timetable was put back.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ferry-between-continents
+statements:
+  name: Ferry between Europe and Asia
+  alias: [vapur, Eminönü–Kadıköy ferry, Eminönü–Üsküdar ferry, Bosphorus commuter ferry]
+  shape: none
+  is_class: true
+  placed_in: Turkey > Istanbul
+  held_at:
+    - {value: bosphorus, source: "https://en.wikipedia.org/wiki/Ferries_in_Istanbul"}
+    - {value: eminonu, source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus", note: "the main pier of the European side"}
+    - {value: uskudar, source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"}
+    - {value: kadikoy, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"}
+    - {value: karakoy, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"}
+    - {value: besiktas, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"}
+  access: {value: open, source: "https://www.gzt.com/ekonomi/istanbul-toplu-tasima-zammi-2026-son-dakika-marmaray-metro-otobus-ve-metrobus-ucreti-ne-kadar-oldu-iett-yeni-ucret-tarifesi-istanbul-ulasim-zammi-ne-zaman-uygulanacak-4242283", note: "with the city's travel card, from 20 July 2026: 58.52 TL from Üsküdar to Eminönü and 65.21 from Kadıköy to Eminönü or Beşiktaş"}
+  picture: "Istanbul Kadikoy (8424187527).jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ferries_in_Istanbul"
+  - "https://tr.wikipedia.org/wiki/Şehir_Hatları"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://www.gzt.com/ekonomi/istanbul-toplu-tasima-zammi-2026-son-dakika-marmaray-metro-otobus-ve-metrobus-ucreti-ne-kadar-oldu-iett-yeni-ucret-tarifesi-istanbul-ulasim-zammi-ne-zaman-uygulanacak-4242283"
+unmodelled:
+  - fact: "ferries between the two shores of Istanbul leave from many piers, Kabataş and Bostancı among them, and several firms run them"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+  - fact: "the company that runs the city ferries of Istanbul was founded in 1851 as Şirket-i Hayriye"
+    class: first-date
+    missing: "the date a line began; a line that is no building states no stood"
+notes: |
+  The ordinary boat that people of Istanbul take to work, and one of the best short trips in the city: some twenty minutes
+  from one continent to the other, with wide views of the Bosphorus.
+  Private steamers began in 1837. Until the first bridge opened in 1973 a boat was the only way across. The last steam ferry was
+  taken out of service in 2003. The city line, Şehir Hatları, carried 40 million passengers in 2023; Turyol and Dentur sail too.
+  The sightseeing cruise up the strait has a file of its own.

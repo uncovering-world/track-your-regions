@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: florence-nightingale-museum
+ids: {wikidata: Q28599952}
+statements:
+  name: Florence Nightingale Museum (Selimiye Barracks)
+  alias: [Florence Nightingale Müzesi, First Army Florence Nightingale Museum]
+  shape: point
+  location: {value: {lat: 41.00806, lon: 29.01583}, source: "https://en.wikipedia.org/wiki/Selimiye_Barracks", note: "the middle of the barracks; the museum is in a tower at a corner of them. Wikidata's point of the museum lies some 300 m to the south, outside the barracks"}
+  placed_in: Turkey > Istanbul > Üsküdar
+  construction:
+    - {from: "1800", until: "1800", source: "https://en.wikipedia.org/wiki/Selimiye_Barracks", note: "the first barracks, of wood, for Selim III's new army"}
+    - {from: "1825", until: "1828-02-06", source: "https://en.wikipedia.org/wiki/Selimiye_Barracks", note: "built again in stone, for Mahmud II"}
+    - {from: "1849", until: "1850", source: "https://en.wikipedia.org/wiki/Selimiye_Barracks", note: "or in 1842-43: a tower of seven storeys at each corner; the museum is in one of them"}
+  maker: {value: Krikor Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Selimiye_Barracks", note: "of the first barracks, of wood"}
+  use:
+    - {value: barracks, from: "1800", source: "https://en.wikipedia.org/wiki/Selimiye_Barracks", note: "today the headquarters of the First Army"}
+    - {value: military hospital, from: "1854", until: "1856~", source: "https://en.wikipedia.org/wiki/Selimiye_Barracks", note: "of the British army in the Crimean War"}
+    - {value: school, from: "1959", until: "1963", source: "https://tr.wikipedia.org/wiki/Selimiye_Kışlası", note: "a military middle school"}
+    - {value: museum, source: "https://tr.wikipedia.org/wiki/Florence_Nightingale_Müzesi", note: "in the north-western tower; no page read says since when"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus", note: "no public access nowadays, by the guide in November 2026: it is inside the headquarters of an army. Before, one had to ask the First Army for leave by fax and be chosen, by https://himetop.unicampus.it/list-of-countries/turkey/istanbul-and-its-province/selimiye-barracks/first-army-florence-nightingale-museum/ of October 2024"}
+  visible: something
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Florence_Nightingale_Müzesi"
+  stood:
+    - {from: "1800", until: "1806", reason: destroyed, source: "https://en.wikipedia.org/wiki/Selimiye_Barracks", note: "burnt by rebel Janissaries"}
+    - {from: "1828-02-06", source: "https://en.wikipedia.org/wiki/Selimiye_Barracks", note: "the towers came later"}
+  picture: "Selimiye 20190727.jpg"
+kinds:
+  history-museums: {}
+  famous-peoples-places: {type: workplace}
+sources:
+  - "https://tr.wikipedia.org/wiki/Florence_Nightingale_Müzesi"
+  - "https://en.wikipedia.org/wiki/Selimiye_Barracks"
+  - "https://tr.wikipedia.org/wiki/Selimiye_Kışlası"
+  - "https://en.wikipedia.org/wiki/Haydarpaşa_railway_station"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+  - "https://himetop.unicampus.it/list-of-countries/turkey/istanbul-and-its-province/selimiye-barracks/first-army-florence-nightingale-museum/"
+unmodelled:
+  - fact: "Florence Nightingale nursed the wounded of the Crimean War in the Selimiye Barracks at Üsküdar from 4 November 1854 until 1857, with 37 volunteer nurses"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Two floors of a corner tower of the huge barracks above Harem, kept as the rooms where Florence Nightingale worked and
+  slept: her desk, letters, and instruments of the time. The museum is
+  the army's, and no visitor should plan to enter it.
+  About 6,000 soldiers died in the hospital, most of them of cholera, and lie in the British cemetery at Haydarpaşa. The
+  deaths fell when the sewers were mended and the wards aired.
+  The museum's tower is the northernmost by the English article, the north-western by the Turkish ones. Another tower holds
+  the museum of the military school. The fire of 1806 is told of 1807 by the medical historians' page.
+  The survey's item Q1627463 is that of the barracks, the museum has its own.

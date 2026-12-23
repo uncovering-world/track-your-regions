@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kinaliada
+ids: {wikidata: Q579117}
+statements:
+  name: Kınalıada
+  alias: [Proti, Prote, Πρώτη, Գնալը կղզի]
+  shape: area
+  location: {lat: 40.91306, lon: 29.05}
+  outline: {osm: way/83480654}
+  placed_in: Turkey > Istanbul > Adalar
+  part_of: {value: princes-islands, role: component, source: "https://en.wikipedia.org/wiki/Princes'_Islands", note: "the smallest of the four that people live on, and the nearest to the city"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands", note: "ferries of the city line from Eminönü, Kabataş, Kadıköy and Bostancı, by the article; no private cars, but small electric buses (guide of June 2026). It is the first stop of most boats"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kınalıada"
+  picture: "Istanbul (TR), Kınalıada -- 2024 -- 0499.jpg"
+kinds:
+  natural-landmarks: {}
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kınalıada"
+  - "https://tr.wikipedia.org/wiki/Kınalıada"
+  - "https://en.wikipedia.org/wiki/Princes'_Islands"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Princes'_Islands"
+  - "https://istanbul-tourist-information.com/princes-islands-guide/"
+  - "https://tr.wikipedia.org/wiki/Adalar"
+unmodelled:
+  - fact: "The emperor Romanos IV Diogenes was blinded and exiled to the monastery of the Transfiguration on Kınalıada after the battle of Manzikert in 1071, and died there on 4 August 1072"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The empress Irene, the emperors Michael I and Romanos I, the poets Zabel Sibil Asadour and Zahrad, the composer Komitas and the journalist Hrant Dink are named among the residents of Kınalıada"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The first of the Princes' Islands the boat reaches, as its Greek name says; the Turkish one, henna island, is for its red earth. It has the
+  fewest trees and the most houses. One can get into the sea almost anywhere, from pebble beaches, and in summer the island fills.
+  It has the only Armenian church of the islands, Surp Krikor Lusavoriç, completed in 1857, and by the pier a mosque of 1964 by Başar Acarlı and
+  Turhan Ayuroğlu, shaped like a yacht. The monastery on the hill opens for its liturgy on Fridays at 09:00.
+  Byzantium sent more of its exiles here than to any other of the islands.
+  Television masts crowded the skyline from 1991; 21 of the 22 have been taken down.

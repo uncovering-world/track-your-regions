@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: agva
+ids: {wikidata: Q2816015}
+statements:
+  name: Ağva
+  alias: [Ağva Merkez, Yeşilçay]
+  shape: area
+  location: {lat: 41.13333, lon: 29.85}
+  outline: {osm: relation/8894398}
+  placed_in: {value: Turkey > Istanbul > Şile, source: "https://en.wikipedia.org/wiki/Ağva", note: "a municipality of its own until 2008"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Sile", note: "a small beach town (guide of April 2026); bus 139A goes there from Üsküdar by way of Şile, by https://tr.wikipedia.org/wiki/Ağva_Merkez. No page read gives the price of its beach"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ağva"
+  picture: "Ağva Yeşilçay İstanbul Province.jpg"
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ağva"
+  - "https://tr.wikipedia.org/wiki/Ağva_Merkez"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Sile"
+unmodelled: []
+notes: |
+  A quiet resort on the Black Sea between two rivers, the Göksu and the Yeşilçay, 97 km from the centre of Istanbul. People take boats on the
+  Göksu, stay in the guest houses, and bathe on a beach of 2.5 km. Television series have been shot here.
+  Beyond the town are the bay of Kilimli and the rock called Gelin Kayası, the bride's rock.
+  Some 2,150 people live here and about 15,000 in summer. Until the 1950s the woods round it gave Istanbul most of its charcoal.
+  It lies 38 km from Şile by the English article and 28 by Wikivoyage.

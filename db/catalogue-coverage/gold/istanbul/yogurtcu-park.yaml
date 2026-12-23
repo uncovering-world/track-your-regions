@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yogurtcu-park
+ids: {wikidata: Q65219450}
+statements:
+  name: Yoğurtçu Park
+  alias: [Yoğurtçu Parkı]
+  shape: area
+  location: {lat: 40.98538, lon: 29.0337}
+  outline: {osm: way/66320567}
+  placed_in: Turkey > Istanbul > Kadıköy
+  construction:
+    - {from: "1923", until: "1925", source: "https://tr.wikipedia.org/wiki/Yoğurtçu_Parkı", note: "a marsh filled, a quay of 400 m along the stream and trees; the idea and the first money were Süreyya İlmen's"}
+  use: {value: public park, from: "1925", source: "https://tr.wikipedia.org/wiki/Yoğurtçu_Parkı", note: "a meadow for outings already in the 18th century"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "for strolling and walking a dog, just south of the stadium; no page read gives hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yoğurtçu_Park"
+  stood: {from: "1925", source: "https://tr.wikipedia.org/wiki/Yoğurtçu_Parkı"}
+  picture: "Yoğurtçu Parkı Çeşmesi.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Yoğurtçu_Park"
+  - "https://tr.wikipedia.org/wiki/Yoğurtçu_Parkı"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+unmodelled: []
+notes: |
+  A park along the stream of Kurbağalıdere, near Fenerbahçe's stadium. On the days of home matches the supporters gather
+  in it and walk over to the ground together. There are a tea garden, a walking path, a basketball and a tennis court and
+  a playground.
+  The fountain that names it, said to have been put up by yoghurt sellers in the early 1800s, stood elsewhere and was
+  restored and brought into the park in 1994. A statue of the poet Yunus Emre and one of a mermaid stand in it. Those of the club's players were moved
+  to the front of the stadium in 2024, by the Turkish article; the English one still lists them here.
+  In 1987 the women's march against beatings, the first mass march allowed after the coup of 1980, ended here. In 2013,
+  after the Gezi protests, an open forum met in it.
+  It was renewed in 2022.

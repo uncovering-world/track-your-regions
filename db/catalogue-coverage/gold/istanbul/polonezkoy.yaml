@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: polonezkoy
+ids: {wikidata: Q225632}
+statements:
+  name: Polonezköy
+  alias: [Adampol, Adamköy]
+  shape: area
+  location: {lat: 41.11389, lon: 29.21222}
+  placed_in: {value: Turkey > Istanbul > Beykoz, source: "https://en.wikipedia.org/wiki/Polonezköy"}
+  founded: {from: "1842", source: "https://en.wikipedia.org/wiki/Polonezköy", note: "by Polish émigrés, on the idea of Prince Adam Czartoryski"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus", note: "a village with restaurants and small hotels (guide of November 2026); no page read gives the hours of the church or of the memorial house"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Polonezköy"
+  picture: "Polonezkoy.JPG"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Polonezköy"
+  - "https://tr.wikipedia.org/wiki/Polonezköy"
+  - "https://en.wikipedia.org/wiki/Polonezköy_Nature_Park"
+  - "https://visit.istanbul/polonezkoy-natural-park"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+unmodelled:
+  - fact: "The soprano Leyla Gencer was born in Polonezköy"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A Polish village in the woods of the Asian side, 30 km from the centre by the English article and 40 by Wikivoyage. City people come for a walk in the
+  forest, a long meal and a night in a guest house, above all in June, when it holds a cherry festival.
+  Polish exiles settled it in 1842 after the failed November Uprising, on forest that Michał Czajkowski had bought for Prince
+  Czartoryski from the Lazarist fathers. Twelve people began it and there were never more than 220 Poles. Those who stayed after 1918 became
+  Turkish citizens in 1938, and some families still speak Polish. The church of Our Lady of Częstochowa, the Polish cemetery and the memorial house of Zofia Ryży tell
+  their story. Franz Liszt, Gustave Flaubert and Atatürk came to see it.
+  The survey gives the Polonezköy Nature Park as another name. That is the protected forest round the village, 3,004 hectares since 1994, with a walking course of 5 km,
+  and an article of its own, so the name is left out here.

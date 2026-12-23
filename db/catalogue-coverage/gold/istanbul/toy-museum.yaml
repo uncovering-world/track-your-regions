@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: toy-museum
+ids: {wikidata: Q2743371}
+statements:
+  name: Istanbul Toy Museum
+  alias: [İstanbul Oyuncak Müzesi]
+  shape: point
+  location: {lat: 40.97593, lon: 29.07073}
+  outline: {osm: way/573564519}
+  placed_in: Turkey > Istanbul > Kadıköy
+  founded: {from: "2005-04-23", source: "https://istanbuloyuncakmuzesi.com/pages/hikayemiz"}
+  maker: {value: Ayhan Doğan, role: designer, source: "https://istanbuloyuncakmuzesi.com/pages/hikayemiz", note: "a stage designer: of the rooms of the museum, not of the house"}
+  use:
+    - {value: residence, until: "", source: "https://tr.wikipedia.org/wiki/İstanbul_Oyuncak_Müzesi", note: "an old mansion that came to Sunay Akın from his family"}
+    - {value: museum, from: "2005-04-23", source: "https://istanbuloyuncakmuzesi.com/pages/hikayemiz"}
+  access: {value: open, source: "https://istanbuloyuncakmuzesi.com/pages/iletisim", note: "Tuesday to Friday 10:00-18:00, Saturday and Sunday 10:00-18:30, shut on Mondays; 350 TL, children and students 200 TL, and for visitors from abroad 420 and 360 TL (page read in December 2026). A visit takes about an hour, and groups must book"}
+  visible: something
+  address: "Göztepe, Ömerpaşa Caddesi, Dr. Zeki Zeren Sokağı No: 15"
+  website: "https://istanbuloyuncakmuzesi.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Toy_Museum"
+  stood: true
+  picture: "MuzeumhracekIstanbul budova.JPG"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Toy_Museum"
+  - "https://tr.wikipedia.org/wiki/İstanbul_Oyuncak_Müzesi"
+  - "https://istanbuloyuncakmuzesi.com/pages/hikayemiz"
+  - "https://istanbuloyuncakmuzesi.com/pages/iletisim"
+  - "https://istanbuloyuncakmuzesi.com/pages/sss"
+  - "https://visit.istanbul/istanbul-toy-museum"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://istanbuloyuncakmuzesi.com/"
+unmodelled: []
+notes: |
+  Toys from the 1700s to our day, which the poet Sunay Akın bought in 20 or 30 years from more than 40 countries, shown like
+  scenes of a play in an old wooden mansion: space toys tell of the way to the moon, trains of the industrial revolution.
+  He founded it with Belgin Akın on Children's Day, 23 April 2005. Old Turkish toys of Eyüp have a part of their own.
+  Three giraffes of concrete stand in the garden and light the street at night, after one that stood at a pasha's mansion
+  in the same street.
+  The number of toys differs: about 6,000 by the museum's own page, 4,000 by the articles and the city's guide, 2,000 by Wikivoyage. The articles and
+  Wikivoyage give the house as No. 17.

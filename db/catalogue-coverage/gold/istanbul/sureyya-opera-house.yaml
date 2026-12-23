@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sureyya-opera-house
+ids: {wikidata: Q551616}
+statements:
+  name: Süreyya Opera House
+  alias: [Süreyya Operası, Süreyya Cultural Center, Süreyya Opereti, Süreyya Sineması]
+  shape: point
+  location: {value: {lat: 40.98801, lon: 29.02899}, source: "https://www.openstreetmap.org/way/491935728"}
+  outline: {osm: way/491935728}
+  placed_in: Turkey > Istanbul > Kadıköy
+  within: {value: kadikoy, source: "https://tr.wikipedia.org/wiki/Süreyya_Operası", note: "on Bahariye Caddesi"}
+  construction:
+    - {from: "1924", until: "1927-03-06", source: "https://sureyyaoperasi.kadikoy.bel.tr/tr/hakkimizda", note: "three years of work; the Turkish article has it built in 1923-1926"}
+    - {from: "2006", until: "2007-10-27", source: "https://en.wikipedia.org/wiki/Süreyya_Opera_House", note: "the restoration: an orchestra pit was added and dressing rooms were built; the last day is that of the opening by the house's own page and the Turkish article, and the English one has 14 December 2007"}
+  maker:
+    - {value: Kegham Kavafyan, role: architect, source: "https://en.wikipedia.org/wiki/Süreyya_Opera_House"}
+    - {value: Cafer Bozkurt, role: architect, source: "https://tr.wikipedia.org/wiki/Süreyya_Operası", note: "of the restoration"}
+    - {value: Naci Kalmukoğlu, role: artist, source: "https://tr.wikipedia.org/wiki/Süreyya_Operası", note: "the frescoes of the ceiling"}
+    - {value: İhsan Özsoy, role: artist, source: "https://tr.wikipedia.org/wiki/Süreyya_Operası", note: "the sculptures of the front and the hall"}
+  use:
+    - {value: theatre, from: "1927-03-06", until: "1930", source: "https://en.wikipedia.org/wiki/Süreyya_Opera_House", note: "plays on some days of the week; no opera could be given, as the stage was not finished"}
+    - {value: cinema, from: "1927", until: "2005-11", source: "https://sureyyaoperasi.kadikoy.bel.tr/tr/hakkimizda", note: "the first sound film was shown in 1930, by the articles; a summer cinema was added in 1936, by the Turkish one"}
+    - {value: wedding hall, until: "", source: "https://en.wikipedia.org/wiki/Süreyya_Opera_House", note: "the ballroom on the second floor, for many years"}
+    - {value: theatre, from: "1959", until: "1964", source: "https://en.wikipedia.org/wiki/Süreyya_Opera_House", note: "the company Kadıköy Sahnesi, in the ballroom, for five years"}
+    - {value: clothing workshop, until: "", source: "https://en.wikipedia.org/wiki/Süreyya_Opera_House", note: "in the ballroom, later"}
+    - {value: opera house, from: "2007-10-27", source: "https://sureyyaoperasi.kadikoy.bel.tr/tr/hakkimizda", note: "used by the State Opera and Ballet"}
+  closure: {from: "2005-11", until: "2007-10-27", source: "https://sureyyaoperasi.kadikoy.bel.tr/tr/hakkimizda", note: "the cinema ended and the house was restored"}
+  access: {value: restricted, source: "https://sureyyaoperasi.kadikoy.bel.tr/tr/programlar", note: "with a ticket for an opera, a ballet or a concert; the programme of December 2026 has something almost every evening, The Nutcracker among it. No page read tells of a visit without a performance"}
+  visible: something
+  address: "Caferağa Mah. Gen. Asım Gündüz Cad. No:29"
+  website: "https://sureyyaoperasi.kadikoy.bel.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Süreyya_Opera_House"
+  stood: {from: "1927", source: "https://en.wikipedia.org/wiki/Süreyya_Opera_House"}
+  picture: "Istanbul asv2021-11 img50 Süreyya Opera.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Süreyya_Opera_House"
+  - "https://tr.wikipedia.org/wiki/Süreyya_Operası"
+  - "https://sureyyaoperasi.kadikoy.bel.tr/tr/hakkimizda"
+  - "https://sureyyaoperasi.kadikoy.bel.tr/tr/programlar"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://www.openstreetmap.org/way/491935728"
+unmodelled:
+  - fact: "Hikmet Nâzım, father of the poet Nâzım Hikmet, was the first manager of the cinema in the Süreyya Opera House"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The opera house of the Asian side, on Kadıköy's walking street Bahariye, with 570 seats. Süreyya İlmen Pasha, a
+  deputy for Istanbul, had it built as a theatre for music; its foyer follows that of the Champs-Élysées theatre in
+  Paris and its hall those of German theatres. The stage was never finished, so the house was a cinema for most of its
+  life, and opera came to it eighty years late.
+  He gave the building to the Darüşşafaka, a society for the schooling of orphans, in 1950. Kadıköy's municipality rents
+  it from them: for 49 years by the Turkish article, for 40 by the English one. While the Atatürk Cultural Centre
+  was closed it was the city's only opera house, by the Turkish article.

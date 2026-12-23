@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sile
+ids: {wikidata: Q241631}
+statements:
+  name: Şile
+  alias: [Chele, Χηλή]
+  shape: area
+  location: {lat: 41.17639, lon: 29.61278}
+  placed_in: {value: Turkey > Istanbul > Şile, source: "https://en.wikipedia.org/wiki/Şile"}
+  access: {value: open, source: "https://www.sozcu.com.tr/istanbul-da-plajlar-sezona-hazir-giris-ucreti-2-bin-lira-olan-var-p325456", note: "in the summer of 2026 free on the public beaches of Ayazma, Ağlayankaya and Kurfallı, while private ones took 750 TL on weekdays and 1,000 at weekends, one of them from 1 May. Undercurrents are strong and people drown every year, by the article. Bus 139 from Üsküdar takes two hours, by https://en.wikivoyage.org/wiki/Istanbul/Sile"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Şile"
+  picture: "Sile panorama.jpg"
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Şile"
+  - "https://tr.wikipedia.org/wiki/Şile"
+  - "https://tr.wikipedia.org/wiki/Şile_Feneri"
+  - "https://tr.wikipedia.org/wiki/Şile_Kalesi"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Sile"
+  - "https://www.sozcu.com.tr/istanbul-da-plajlar-sezona-hazir-giris-ucreti-2-bin-lira-olan-var-p325456"
+unmodelled: []
+notes: |
+  A resort on the Black Sea, 75 km north-east of the city, with long sandy beaches, a harbour, and an old street closed to cars in the
+  evening. It is full on fine summer weekends and has a shorter season than the southern coasts.
+  On an islet by the harbour stands a small castle, Byzantine or Genoese, Ottoman since 1396. Its restoration of 2015 was mocked for making it look like the
+  cartoon figure SpongeBob; there is no way onto the islet. The lighthouse of 1859 still works, and one could visit it daily 09:00-22:30 in
+  April 2026. Şile cloth, a thin crimped cotton, is woven on this coast and has a fair of its own every summer.
+  Of the beaches, Ayazma is the nearest to the town and the most crowded, Uzunkum, to the east, took 900 TL in 2026, and Kumbaba, to the west, is quieter.
+  Wikidata's item is the whole district, 800 square kilometres; its point is in the town, which this file is of. Ağva, in the same district, has its own file.

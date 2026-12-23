@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haydarpasa-cemetery
+ids: {wikidata: Q5686262}
+statements:
+  name: Haydarpaşa Cemetery
+  alias: [Haidar Pasha Cemetery, Haydarpaşa İngiliz Mezarlığı, İngiliz Mezarlığı, British Cemetery]
+  shape: area
+  location: {lat: 40.99993, lon: 29.01957}
+  outline: {osm: way/53602038}
+  placed_in: Turkey > Istanbul > Üsküdar
+  construction:
+    - {from: "1857", until: "1857", source: "https://en.wikipedia.org/wiki/Haydarpaşa_Cemetery", note: "the obelisk to the dead of the Crimean War, put up by Queen Victoria"}
+  use: {value: cemetery, from: "1855", source: "https://en.wikipedia.org/wiki/Haydarpaşa_Cemetery", note: "consecrated on 16 May 1855; civilians too since 1867"}
+  access: {value: restricted, source: "https://tr.wikipedia.org/wiki/Haydarpaşa_İngiliz_Mezarlığı", note: "open with permission, by its infobox, and the short way from the station is kept shut. Wikivoyage tells of no permission and sends people round from the east: Tıbbiye Cd, the entrance of the University Hospital and Burhan Felek Cd, by https://en.wikivoyage.org/wiki/Istanbul/Kadıköy. No page read gives the hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Haydarpaşa_Cemetery"
+  stood: {from: "1855", source: "https://en.wikipedia.org/wiki/Haydarpaşa_Cemetery"}
+  picture: "İstanbul 6079.jpg"
+kinds:
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Haydarpaşa_Cemetery"
+  - "https://tr.wikipedia.org/wiki/Haydarpaşa_İngiliz_Mezarlığı"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+unmodelled: []
+notes: |
+  The British burial ground above the port of Haydarpaşa, begun for the soldiers of the Crimean War who died, most of them
+  of cholera, in the hospital of the Selimiye Barracks: about 6,000 men, and few of their graves are marked. The
+  land was given to Britain in 1855; a second grant in 1867 joined its two plots. The Commonwealth War Graves Commission has kept it since 1925.
+  The Crimean obelisk, some 28 m high by the Turkish article, has carried a plaque to Florence Nightingale since 1954. Just
+  over 400 graves are of the First World War and 38 of the Second. More than 700 civilians lie in a part of their own.
+  Among the dead are Edward Barton, ambassador of Elizabeth I, brought from the island of Heybeliada long after his death in
+  1598; the Polish leader Marian Langiewicz; the engineer James Maurice Frost; and the admiral Hobart Pasha. A chapel recalls
+  the ambassador Nicholas O'Conor. A memorial from the Crimean cemetery at Tarabya was moved here with 18 graves.
+  This is not the Turkish cemetery of Karacaahmet, also in Üsküdar.
