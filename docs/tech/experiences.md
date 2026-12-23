@@ -3940,7 +3940,9 @@ path needs.
   place carries the same item too. A reference no item
   carries resolves to none; so does one that more than one item carries — 39 on 2026-10-08,
   such as `1187-023` on two sibling items — since choosing would be guessing
-  which place is meant. A reference that resolves to none says the run does not know the item, not
+  which place is meant. A number the site's own list contradicts resolves to none too, and the run
+  takes back what it gave (*A part's number is not always believed*, below). Any other reference
+  that resolves to none says the run does not know the item, not
   that the component has none: the run writes nothing for it (`resolvedComponents`), and its record
   keeps the item it holds (#2708). Weiße Stadt is `1239bis-005` on the list and its item Q251873
   carries `1239-005`, so the run resolves it to none, and a curator's confirmation is what records
@@ -3952,8 +3954,41 @@ path needs.
   Alps 108 of 111, Frontiers of the Roman Empire – Dacia 0 of 277. The run records the outcome on
   its own log (`experience_sync_logs.component_items`, written by `recordComponentItemsReport`
   from the `afterItems` hook of the sync contract): how many components resolved, counted
-  per line, the ambiguous references, the sites whose components could not be recorded this run,
+  per line, the ambiguous references, the numbers that were not believed, the sites whose components could not be recorded this run,
   and the fifty sites with most left without an item, which the run's details in the admin panel show (`ComponentItemsSummary`).
+- **A part's number is not always believed** (#1944,
+  [ADR-0298](../decisions/0298-a-parts-number-is-not-believed-where-the-sites-own-list-contradicts-it.md),
+  `componentNumbers.ts`). Wikidata numbers some sites after another list: the item that states
+  1215-004, Trewavas' number, is the Wendron Mining District, the site's next line. So each line
+  whose number one item states is judged against the site's other lines, by the item's English label
+  and its points (P625, every rank but deprecated, read in the run's one question):
+  - a number is *contradicted* where one other line both answers clearly better to the item's name
+    and stands nearer to its point;
+  - in a site with a contradicted number, an item is believed only where no other line stands nearer
+    to it and none answers better to its name. An item that states no point or no label is not
+    judged by it, and one that states neither is kept.
+
+  Each line is answered for itself, since the List gives some numbers to two lines: 1448rev-002 is
+  Mongol Daguur and the Daursky reserve, and the item is the second's. Such lines are told apart by
+  their position in the list, `listing_ordinal` on their records (`lineOfRecordSql`).
+  A number that is not believed gives no item, and `releaseNumberItems` (`componentItemRelease.ts`)
+  takes back what it gave, in one transaction under the site's lock: the record's item, where it is
+  exactly the one that states the number, the picture with its credit, the subtitle, the article,
+  and what the record reports and accepts of them (ADR-0287). The part then shows its site's
+  picture, and its outline is read again, since one may have come by the item. What stays:
+  - everything, where the item is claimed: a curator's choice, or the catalogue's own answer;
+  - a field a curator claimed on the part;
+  - what a kind brought to a part that holds one, and the kind's record. Roccia dell'Elefante took
+    Su Crucifissu Mannu's item, and Archaeology's record of that necropolis joined it by the item.
+    The run takes the item off the part's record and leaves Archaeology's, whose picture the part shows;
+  - what the part shows, where its record in another site still holds an item;
+  - everything, on a part a reader sees under a source that holds its changes, until a curator
+    publishes the held change.
+
+  A second run finds nothing to take back and writes nothing. The run's log names each such number
+  with its line and its item (`notBelieved`), run after run, until Wikidata corrects it, and then
+  the run gives the part its item. Lines read from Wikidata itself (§ A site the List gives no
+  component list) are not judged: each was read off its item.
 - **A component carries its own picture, credit and subtitle, on its part** (#1270,
   `componentContentWriter.ts`, ADR-0156 decision 3). The item a component resolves to gives its part
   a picture (P18, the first by its Commons URL, ADR-0085's rule) and its English description
@@ -4051,7 +4086,12 @@ path needs.
     name trigram-similar at 0.3 or more, or at the same spot — within 25 m — whatever its name
     (`PART_SAME_SPOT_M`: Voislova's component is named after its railway halt and its item is
     the fort of Pons Augusti at 0 m, while the 1901 exhibition grounds of Mathildenhöhe are not
-    their Wedding Tower 78 m off);
+    their Wedding Tower 78 m off). Never the one item that states the component's own number
+    (`aloneStatesTheNumber`): the run gives a component that item, and one left without it does not
+    believe the number (ADR-0298), so neither the exact rule nor Jev's reading can bring it back.
+    No other rule offers it either: *near* leaves out every item with a World Heritage reference,
+    and *numbered* every item that states this very number.
+    Where several items state the number the run chooses none, and each stays a candidate;
   - **near, of the site's kind** (`near`) — an item within 500 m with a similar name, of a class
     (P31) the site's resolved components are of, or for a site with none resolved, of a class the
     resolved components of at least five sites across the catalogue are of — counted by site, so
