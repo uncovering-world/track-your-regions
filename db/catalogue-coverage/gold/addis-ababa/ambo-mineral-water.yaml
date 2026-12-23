@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ambo-mineral-water
+ids: {wikidata: Q4741650}
+statements:
+  name: Ambo Mineral Water
+  alias: [Ambo, Ambo Wuha]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Ambo_Mineral_Water", note: "sold in the whole country"}
+    - {value: Ethiopia > Oromia > West Shewa, source: "https://en.wikipedia.org/wiki/Ambo,_Ethiopia", note: "the springs of Ambo Senkele, near the town of Ambo"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ambo_Mineral_Water"
+  picture: {rule: "A bottle of Ambo mineral water with its label", note: "none was found on Commons in December 2026, by its Ethiopian and English names"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ambo_Mineral_Water"
+  - "https://en.wikipedia.org/wiki/Ambo,_Ethiopia"
+  - "https://en.wikipedia.org/wiki/Ethiopian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Ethiopia"
+  - "https://capitalethiopia.com/2026/12/06/coca-cola-hbc-completes-2-6b-acquisition-of-ccba-bringing-ethiopias-largest-bottler-under-new-ownership/"
+unmodelled:
+  - fact: "Ambo Mineral Water is a drink of the whole country, which a traveller in Addis Ababa expects to find there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in Ethiopia it is not listed in Addis Ababa"
+  - fact: "Ambo Mineral Water has been bottled since 1930"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a brand has no field for its beginning"
+notes: |
+  Sparkling water with its own gas, from a warm spring in volcanic rock at Ambo Senkele, some 130 km from Addis Ababa. Local people hold it to be holy and good for the stomach; that is their belief.
+  It was on sale in 2026: Capital, a newspaper of the city, calls it "a household brand with a 90-year history". The company was sold to SABMiller in 2009 and has belonged to Coca-Cola Beverages Africa since 2017, by the English article; since 27 November 2026 three quarters of the latter belong to Coca-Cola HBC of Switzerland.
+  Tours of the bottling plant are offered by the English article, which gives no date for it. The town of Ambo has a file.

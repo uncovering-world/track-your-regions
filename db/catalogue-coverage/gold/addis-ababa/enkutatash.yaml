@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: enkutatash
+ids: {wikidata: Q3054544}
+statements:
+  name: Enkutatash
+  alias: [Ethiopian New Year, Enqoutatash, እንቁጣጣሽ, ዕንቁጣጣሽ, ቅዱስ ዮሐንስ]
+  shape: none
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://en.wikipedia.org/wiki/Enkutatash", note: "a feast of the whole country, with a large celebration at the church of Raguel on Mount Entoto"}
+  held_at:
+    - {value: entoto-raguel-church, source: "https://en.wikipedia.org/wiki/Enkutatash"}
+  season: {value: "held:09-11/09-12", source: "https://en.wikipedia.org/wiki/Enkutatash"}
+  season_rule: {value: "1 Meskerem of the Ethiopian calendar: 11 September, or 12 September in the year before a leap year", source: "https://en.wikipedia.org/wiki/Ethiopian_calendar", note: "the French article on the feast has the same rule; the English and the German one say only \"leap year\""}
+  occurrence: {from: "2026-09-11", until: "2026-09-11", source: "https://www.fanamc.com/english/ethiopia-rings-in-2019-as-enkutatash-heralds-a-new-year-of-hope-and-renewal/", note: "the first day of the Ethiopian year 2019"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Enkutatash", note: "the singing in the streets and the church services; the meal is at home, among family and friends. No page read says who may come into the services. A public holiday: a hotel's guide has the National Museum shut on the major ones"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Enkutatash"
+  picture: {value: "Ethiopian New Year.jpg", note: "the yellow flowers of the season, adey abeba, in 2018"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Enkutatash"
+  - "https://fr.wikipedia.org/wiki/Enqoutatash"
+  - "https://de.wikipedia.org/wiki/Enkutatasch"
+  - "https://it.wikipedia.org/wiki/Enkutatash"
+  - "https://am.wikipedia.org/wiki/ዕንቁጣጣሽ"
+  - "https://en.wikipedia.org/wiki/Public_holidays_in_Ethiopia"
+  - "https://en.wikipedia.org/wiki/Ethiopian_calendar"
+  - "https://www.ramadaaddis.com/blogs/national-museum-of-ethiopia.html"
+  - "https://www.fanamc.com/english/ethiopia-rings-in-2019-as-enkutatash-heralds-a-new-year-of-hope-and-renewal/"
+  - "https://www.ena.et/web/eng/w/eng_9542931"
+unmodelled:
+  - fact: "Enkutatash is kept in the homes, streets and churches of all Addis Ababa"
+    class: one-of-many-places
+    missing: "a feast kept at an open set of places, of which held_at names only the one that a page ties to it"
+notes: |
+  New Year's Day by the Ethiopian calendar, which has twelve months of 30 days and a short thirteenth and runs some seven to eight years behind ours. It comes as the long rains end and the yellow adey abeba flowers open round the city.
+  Girls in new clothes go from door to door, drum and sing "Abebayehosh" and give bunches of the flowers; families go to church in the morning and eat doro wat and injera together. On the eve there are concerts, and in the countryside above all young people sing by torchlight. In the days before, the markets are full of chickens, sheep, flowers and cut grass, and prices rise.
+  The name is taken to mean "gift of jewels". By tradition it tells of the jewels given to the Queen of Sheba when she came home from King Solomon.
+  It is kept across faiths, and in Eritrea too. By the rule the next, in the autumn before a leap year, is on 12 September 2027.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: buna
+statements:
+  name: Buna
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Ethiopian_cuisine", note: "called a key national beverage"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Eritrean_cuisine", note: "coffee has been drunk there for centuries, with the same ceremony"}
+  held_at:
+    - {value: tomoca, source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/cafes/tomoca-122405", note: "roasted on the spot and drunk at standing tables"}
+  picture: {value: "Coffee ceremony of Ethiopia and Eritrea 1.jpg", note: "a cup with leaves of rue, in Addis Ababa in November 2022"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ethiopian_cuisine"
+  - "https://en.wikipedia.org/wiki/Eritrean_cuisine"
+  - "https://en.wikipedia.org/wiki/Coffee_ceremony_of_Ethiopia_and_Eritrea"
+  - "https://en.wikipedia.org/wiki/Coffee_production_in_Ethiopia"
+  - "https://en.wikipedia.org/wiki/Tomoca_Coffee"
+  - "https://en.wikivoyage.org/wiki/Ethiopia"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/cafes/tomoca-122405"
+  - "https://roadsandkingdoms.com/2016/sugar-ok-milk-pollutant-coffee-debate"
+  - "https://sprudge.com/the-sprudge-guide-to-coffee-in-addis-ababa-269581.html"
+unmodelled:
+  - fact: "Buna, black coffee from a clay pot, is a drink of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to taste there"
+    class: belongs-elsewhere
+    missing: "a drink of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+  - fact: "Buna is brewed in clay pots by neighbourhood coffee sellers all over Addis Ababa"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Buna is the Amharic word for coffee. The old way is to roast the beans fresh, pound them in a mortar and boil them in a jebena, a round clay pot with a long neck, and to drink the coffee black and very strong from small cups without a handle. Sugar goes in, or in many parts of the country salt, in some spiced butter; Addis Ababa's small coffee places put in a sprig of rue. The rite round it is the coffee ceremony, which has a file.
+  In the capital the neighbourhood coffee sellers brew it so, while the cafes pour espresso and macchiato from machines.
+  The plant comes from Kaffa in the south-west of Ethiopia. That a goatherd called Kaldi found it in the ninth century is a legend, first written down in 1671; where people first drank it is not known, and the English article has it as a drink in Yemen early on. It says too that Ethiopian Christians kept away from coffee until the 19th century, as a drink of Muslims.
+  No Wikidata item of the drink in this form was found; Q8486 is coffee of every kind.

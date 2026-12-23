@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beyaynetu
+ids: {wikidata: Q50650341}
+statements:
+  name: Beyaynetu
+  alias: [Bäyaynätu, በያይነቱ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Beyaynetu"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Beyaynetu", note: "the page calls the dish Ethiopian and Eritrean"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beyaynetu"
+  held_at:
+    - {value: yod-abyssinia, source: "https://commons.wikimedia.org/wiki/File:Non-fasting_Beyaynetu_in_Yod_Abyssinia_1.jpg", note: "photographed there, one with meat, in October 2014"}
+  picture: {value: "Beyaynetu.JPG", note: "in Ethiopia in August 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beyaynetu"
+  - "https://en.wikipedia.org/wiki/Ethiopian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://commons.wikimedia.org/wiki/File:Non-fasting_Beyaynetu_in_Yod_Abyssinia_1.jpg"
+unmodelled:
+  - fact: "Beyaynetu is a dish of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+  - fact: "Beyaynetu is served by restaurants of Addis Ababa such as Dashen Terara"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, of which held_at names only the one with a file"
+notes: |
+  One injera with small heaps of many things on it; the name is translated as "various" or "assorted". It is no stew of its own but the easy way to taste several kinds of wat at once.
+  The fasting one, yetsom beyaynetu, has pulses and vegetables only and no meat, milk or butter. Orthodox Christians eat so on Wednesdays, Fridays and through Lent, and a vegan is well served by it. With meat it is yefsek beyaynetu.

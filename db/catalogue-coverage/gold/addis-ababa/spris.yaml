@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spris
+statements:
+  name: Spris
+  alias: [Sprice juice]
+  shape: none
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "the one page read that tells of it is the city's guide; no page says whose drink it was first"}
+  picture: {rule: "A glass of fruit pulp in layers of several colours, with a spoon, at a cafe or juice bar of Ethiopia", note: "none was found on Commons in December 2026, by its Ethiopian and English names"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://sprudge.com/the-sprudge-guide-to-coffee-in-addis-ababa-269581.html"
+unmodelled:
+  - fact: "Spris is served at most cafes of Addis Ababa"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which the city's guide names the Hilton alone, for its old price"
+notes: |
+  Thick fruit pulp poured into a glass in layers, usually three of avocado, mango, papaya, banana and guava, bright to look at and eaten with a spoon. The Hilton served it at a higher price than the cafes, by Wikivoyage's guide, whose prices are old.
+  The word is heard at coffee houses too: a guide of March 2025 has a spris ordered beside a macchiato at Aster Bunna, and does not say what was in the cup.
+  No Wikidata item was found.

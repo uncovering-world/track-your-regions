@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berbere
+ids: {wikidata: Q818763}
+statements:
+  name: Berbere
+  alias: [Berberé, በርበሬ, በርበረ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Berbere"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Berbere", note: "a key ingredient of its cooking too"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Berbere"
+  picture: {value: "Berberespice.jpg", note: "at Kent, Ohio, in February 2008"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Berbere"
+  - "https://fr.wikipedia.org/wiki/Berberé"
+  - "https://it.wikipedia.org/wiki/Berberé"
+  - "https://de.wikipedia.org/wiki/Berbere"
+  - "https://en.wikipedia.org/wiki/Wat_(food)"
+unmodelled:
+  - fact: "Berbere is the spice mixture of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to taste and to buy there"
+    class: belongs-elsewhere
+    missing: "a food of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+notes: |
+  The hot mixture that gives doro wat, siga wat and shiro their fire: dried chilli with garlic, ginger, coriander, rue, ajwain, fenugreek and korarima, a spice that also grows wild in Ethiopia. There is no one recipe; the French article says that each family makes its own.
+  The word also means the chilli itself. Mitmita, the powder that goes with raw beef, and awaze, a paste, are other things.
+  No page read names a stall or a market of the city for it.

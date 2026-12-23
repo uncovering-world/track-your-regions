@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: genna
+ids: {wikidata: Q114658295}
+statements:
+  name: Genna
+  alias: [Gena, Ethiopian Christmas, ገና, ልደት]
+  shape: none
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://www.africanews.com/2026/01/07/ethiopians-gather-for-orthodox-christmas-eve-candlelight-ceremony/", note: "a feast of the whole country; Eritrea's Orthodox keep the day too"}
+  held_at:
+    - {value: meskel-square, from: "2026-01-06", until: "2026-01-06", source: "https://www.africanews.com/2026/01/07/ethiopians-gather-for-orthodox-christmas-eve-candlelight-ceremony/", note: "a service by candlelight on the eve"}
+  season: {value: "held:01-06/01-07", source: "https://en.wikipedia.org/wiki/Ethiopian_Christmas", note: "the night service and the day"}
+  season_rule: {value: "29 Tahsas of the Ethiopian calendar, 7 January", source: "https://en.wikipedia.org/wiki/Ethiopian_Christmas"}
+  occurrence: {from: "2026-01-06", until: "2026-01-07", source: "https://www.africanews.com/2026/01/07/ethiopias-orthodox-christians-celebrate-christmas-eve-in-addis-ababa/"}
+  access: {value: open, source: "https://www.africanews.com/2026/01/07/ethiopias-orthodox-christians-celebrate-christmas-eve-in-addis-ababa/", note: "in the square; people come in white. No page read says whether visitors of another faith may stand in a church that night, so ask first. The 7th is a public holiday: a hotel's guide has the National Museum shut on the major ones"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ethiopian_Christmas"
+  picture: {value: "Abelgashaw visual-14-01-2025-0001.jpg", note: "worshippers in white with candles on Christmas Eve, 6 January 2025; its page on Commons says only \"in Ethiopia\""}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ethiopian_Christmas"
+  - "https://en.wikipedia.org/wiki/Public_holidays_in_Ethiopia"
+  - "https://www.ramadaaddis.com/blogs/national-museum-of-ethiopia.html"
+  - "https://www.africanews.com/2026/01/07/ethiopians-gather-for-orthodox-christmas-eve-candlelight-ceremony/"
+  - "https://www.africanews.com/2026/01/07/ethiopias-orthodox-christians-celebrate-christmas-eve-in-addis-ababa/"
+  - "https://www.ena.et/web/eng/w/eng_8073270"
+  - "https://www.ena.et/web/eng/w/eng_8076214"
+  - "https://www.thereporterethiopia.com/43196/"
+unmodelled:
+  - fact: "Genna is kept in every Orthodox church of Addis Ababa, and in Protestant and Catholic ones"
+    class: one-of-many-places
+    missing: "a feast kept at an open set of places, of which held_at names only the one that a page ties to it"
+notes: |
+  Christmas. On the evening of 6 January the churches fill with people in white, who stand through the night with candles while the priests chant to drum and sistrum; the service runs from about six in the evening to three in the morning, and people walk in a long procession round the church. Many wear the netela, a thin white cotton shawl. In 2026 thousands gathered on Meskel Square for a service by candlelight before it.
+  The day is for the family, with doro wat and injera. It ends a fast of 43 days, begun on 25 November, without meat, milk, butter or eggs.
+  Genna is also a game like hockey, played on the afternoon of the day with sticks and a wooden ball; the story goes that shepherds played it for joy at the news of the birth. In the 1960s and 1970s teams of the army met for it at Jan Meda. No page read names a match for visitors in the city today.

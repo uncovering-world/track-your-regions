@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat
+ids: {wikidata: Q1301968}
+statements:
+  name: Wat
+  alias: [Wot, Wet, Ittoo, Tsebhi, ወጥ, ጸብሒ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Wat_(food)"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Wat_(food)", note: "as tsebhi, its name in Tigrinya"}
+  held_at:
+    - {value: 2000-habesha, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "many kinds of it on its buffet"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_(food)"
+  picture: {value: "Alicha 1.jpg", note: "mild stews, alicha, of lamb and of chicken; by its page on Commons typical of Eritrea"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_(food)"
+  - "https://fr.wikipedia.org/wiki/Wat_(plat)"
+  - "https://it.wikipedia.org/wiki/Wat_(cucina)"
+  - "https://de.wikipedia.org/wiki/Wot_(Gericht)"
+  - "https://am.wikipedia.org/wiki/ወጥ"
+  - "https://en.wikipedia.org/wiki/Ethiopian_cuisine"
+  - "https://en.wikipedia.org/wiki/Injera"
+  - "https://en.wikipedia.org/wiki/Fit-fit"
+  - "https://en.wikipedia.org/wiki/Beyaynetu"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+unmodelled:
+  - fact: "Wat is the stew of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+  - fact: "Wat is first told of with injera in the account of W. C. Harris, who was in Shewa from 1841 to 1843"
+    class: first-date
+    missing: "when a dish was first recorded; construction is a building's period, and a dish has no field for it"
+notes: |
+  Not one stew but the name of all of them. Chopped onions are cooked slowly in a dry pot, then spiced butter goes in, or oil on a fasting day, and then the meat or the pulses. It is served on injera and eaten with it.
+  With berbere it is hot, key wat; with turmeric in its place it is mild, alicha. In a restaurant one may be asked which.
+  Its kinds are named after what is in them: doro wat is of chicken, siga wat of beef, misir wat of red lentils, shiro of ground pulses. Doro wat and shiro have files of their own. Tibs is fried, and kitfo, gored gored and tere siga are raw beef: they are not wat. Beyaynetu is one injera with several wats and vegetables on it; firfir is torn injera in a sauce, often what is left of a wat.

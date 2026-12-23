@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: doro-wat
+ids: {wikidata: Q55725140}
+statements:
+  name: Doro wat
+  alias: [Doro wot, Doro wet, Tsebhi derho, ዶሮ ወጥ, ጸብሒ ደርሆ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Wat_(food)"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Wat_(food)", note: "as tsebhi derho, its name in Tigrinya"}
+  wikipedia_url: "https://am.wikipedia.org/wiki/ዶሮ_ወጥ"
+  picture: {value: "Ethiopian wat.jpg", note: "with its egg, among other stews on injera; from 2008, and its page on Commons does not say where"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_(food)"
+  - "https://de.wikipedia.org/wiki/Wot_(Gericht)"
+  - "https://am.wikipedia.org/wiki/ዶሮ_ወጥ"
+  - "https://de.wikipedia.org/wiki/Enkutatasch"
+  - "https://en.wikipedia.org/wiki/Fasika"
+  - "https://en.wikipedia.org/wiki/Ethiopian_cuisine"
+  - "https://addisinsight.net/2022/06/03/iconic-ethiopian-foods-you-have-to-try-before-you-die/"
+  - "https://www.ena.et/web/eng/w/eng_8073270"
+unmodelled:
+  - fact: "Doro wat is a dish of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+notes: |
+  The chicken stew: red and hot with berbere, cooked slowly for hours with onions and spiced butter, often with whole hard-boiled eggs in it. It is one kind of wat, the name of all the stews, and is served on injera.
+  It is the food of feasts, New Year, Christmas and Easter among them, and the English article on wat has some ten hours of work in it. That article and Addis Insight, a news site of the city, both call it the national dish. Addis Insight cuts the bird into 12 pieces, which "may represent the biblical 12 tribes".
+  It has meat and butter in it, so those who keep the Orthodox fasts leave it out on Wednesdays and Fridays and in Lent.

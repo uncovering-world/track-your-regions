@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: adwa-victory-day
+ids: {wikidata: Q113499494}
+statements:
+  name: Adwa Victory Day
+  alias: [Victory of Adwa, የዐድዋ ድል ቀን]
+  shape: none
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://en.wikipedia.org/wiki/Adwa_Victory_Day", note: "a national holiday, kept in other cities too"}
+  held_at:
+    - {value: adwa-victory-memorial, source: "https://www.ena.et/web/eng/w/eng_4104431", from: "2024", note: "the state ceremony; there in 2025 (Fana) and 2026 (APA) too"}
+    - {value: st-georges-cathedral, source: "https://capitalethiopia.com/2023/09/25/adwa-victory-day-to-be-marked-on-new-grounds/", note: "on the square before it, by the statue of Menelik II, for as long as people remember, by this page; wreaths were laid at the statue in 2025 and 2026"}
+  season: {value: "held:03-02/03-02", source: "https://en.wikipedia.org/wiki/Public_holidays_in_Ethiopia"}
+  season_rule: {value: "2 March every year", source: "https://en.wikipedia.org/wiki/Public_holidays_in_Ethiopia"}
+  occurrence: {from: "2026-03-02", until: "2026-03-02", source: "https://apanews.net/adwa-at-130-ethiopia-celebrates-seminal-victory-over-italians/", note: "the 130th anniversary"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Adwa_Victory_Day", note: "the crowd on the square; no page read says who is let in to the ceremony at the memorial. Schools, banks, post offices and government offices are shut, and shops close early"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Adwa_Victory_Day"
+  picture: {rule: "People in the dress of the warriors of 1896 on Menelik II Square on 2 March", note: "none of the capital was found on Commons in December 2026; Adua Celebration in Hosanna, Ethiopia - March 2025 (Fukera and Qererto).png shows the day in another town"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Adwa_Victory_Day"
+  - "https://en.wikipedia.org/wiki/Public_holidays_in_Ethiopia"
+  - "https://www.ena.et/web/eng/w/en_33881"
+  - "https://www.thereporterethiopia.com/31711/"
+  - "https://www.thereporterethiopia.com/31730/"
+  - "https://addisinsight.net/2023/03/02/adwa-victory-day-celebration-in-ethiopia-citizens-banned-from-menelik-square-a-violation-of-rights-and-culture/"
+  - "https://capitalethiopia.com/2023/09/25/adwa-victory-day-to-be-marked-on-new-grounds/"
+  - "https://www.ena.et/web/eng/w/eng_4104431"
+  - "https://www.fanamc.com/english/129th-anniversary-of-adwa-victory-celebrations-underway-across-ethiopia/"
+  - "https://apanews.net/adwa-at-130-ethiopia-celebrates-seminal-victory-over-italians/"
+  - "https://www.africanews.com/2026/03/02/ethiopia-marks-battle-of-adwa-anniversary-amid-rising-tensions-with-eritrea/"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security"
+  - "https://www.ena.et/web/eng/w/eng_8408320"
+unmodelled:
+  - fact: "Adwa Victory Day was first celebrated in 1903"
+    class: first-date
+    missing: "when a feast was first held; construction is a building's period, and a feast has no field for it"
+notes: |
+  The day of the victory over the Italian army at Adwa on 1 March 1896, won under the emperor Menelik II and the empress Taytu. People come in the dress of that time, with shields and swords, or in shirts with the two on them, and sing the old war songs, shilela and kererto.
+  The people's place for it is the square with Menelik's statue, before St George's Cathedral. In 2023 the government wanted the gathering on Meskel Square; since 2024 the state's ceremony is at the new Adwa Victory Memorial, close by, with a military parade in 2024, and wreaths were laid at the statue in 2025 and 2026. The British government's advice names the day among those of large crowds.
+  On 2 March 2023 police told the crowd on Menelik's square to leave for Meskel Square and then beat people and fired tear gas; people fled into St George's, where a service was being held. The Ethiopian Human Rights Commission found that security forces "overreacted and needlessly beat people, used tear gas, plastic and lethal bullets", "causing at least one death, several bodily injuries, and distress". The government blamed unnamed people who, it said, had planned to disturb the day. No page read tells of trouble in 2024, 2025 or 2026.
+  Whose victory it was is argued over: some Oromo and people of the south hold Menelik's later conquests against him, and some say that Tigray's part is told too little.

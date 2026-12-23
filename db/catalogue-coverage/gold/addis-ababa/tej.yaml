@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tej
+ids: {wikidata: Q583731}
+statements:
+  name: Tej
+  alias: [Mes, Mies, Daadhi, ጠጅ, ሜስ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Tej", note: "called its national drink"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Tej", note: "as mes"}
+  held_at:
+    - {value: tej-bet, source: "https://en.wikipedia.org/wiki/Tej", note: "the plain bars that sell it"}
+    - {value: yod-abyssinia, source: "https://roadsandkingdoms.com/2016/everymans-drink-descended-ancient-royal-libations/", note: "a visitor's first glass, in an article of April 2016"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tej"
+  picture: {value: "Addis-Abeba-Tej.jpg", note: "at a restaurant of the city in January 2014"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tej"
+  - "https://de.wikipedia.org/wiki/Tej"
+  - "https://it.wikipedia.org/wiki/Tej"
+  - "https://fr.wikipedia.org/wiki/T'edj"
+  - "https://am.wikipedia.org/wiki/ጠጅ"
+  - "https://en.wikipedia.org/wiki/Ethiopian_cuisine"
+  - "https://en.wikipedia.org/wiki/Eritrean_cuisine"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://roadsandkingdoms.com/2016/everymans-drink-descended-ancient-royal-libations/"
+unmodelled:
+  - fact: "Tej is a drink of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to taste there"
+    class: belongs-elsewhere
+    missing: "a drink of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+notes: |
+  A wine of honey and water, fermented with the twigs or leaves of gesho, a buckthorn that makes it bitter as hops do beer. It is yellow and often cloudy, and comes in a berele, a round glass flask with a narrow neck. Cheaper tej has sugar in place of some of the honey.
+  It tastes sweet, which hides its strength, as the Italian and the French articles warn. The English article gives 7 to 11% of alcohol as a rule and tests from 2.7 to 21.7%, the German one 6 to 11%. Berz is the mild one, hardly fermented or not at all.
+  It was once the drink of the ruling houses, and the German article has it reach the common people only from the early 20th century. That the Queen of Sheba took it to King Solomon is a legend.

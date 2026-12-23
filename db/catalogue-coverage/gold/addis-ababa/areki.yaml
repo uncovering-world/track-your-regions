@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: areki
+statements:
+  name: Areki
+  alias: [Areqe, Katikala]
+  shape: none
+  placed_in: {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Ethiopian_cuisine"}
+  picture: {rule: "A glass or a bottle of Ethiopia's clear home-distilled spirit", note: "none was found on Commons in December 2026, by its Ethiopian and English names; Ethiopian Still.jpg shows a still at work, not the drink"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ethiopian_cuisine"
+  - "https://en.wikipedia.org/wiki/Eritrean_cuisine"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC7803167/"
+  - "https://addisfortune.news/brewing-trouble-as-tella-bars-go-dry"
+unmodelled:
+  - fact: "Areki is a spirit of all Ethiopia, which a traveller in Addis Ababa expects to find there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in Ethiopia it is not listed in Addis Ababa"
+notes: |
+  A clear spirit distilled at home, begun much like tella, from grain with gesho leaves and malt, only thicker. It may be filtered through charcoal, smoked, or flavoured with garlic. The English article calls it "probably the strongest alcoholic drink of Ethiopia".
+  How strong is told by a review of a biologist of Bule Hora University: about 37% for the ordinary kind, terra areki, with samples from 30.2 to 39.9%, and 38 to 48% for dagim, which is distilled twice. The review adds that the state has no control over the making of it.
+  In July 2025 the city was shutting houses that sold it, together with the tella houses (Addis Fortune).
+  The English article on Eritrea's cooking gives the name areki to a sambuca in the Eritrean way, another drink, so Eritrea is not placed. No Wikidata item was found: Q330880 is the arak of the Middle East.

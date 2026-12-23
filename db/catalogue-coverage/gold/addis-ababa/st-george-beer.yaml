@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-george-beer
+statements:
+  name: St. George Beer
+  alias: [Giorgis, ቅዱስ ጊዮርጊስ ቢራ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia > Addis Ababa, source: "https://www.breweryhistory.com/journal/archive/185/Ethiopia.pdf", note: "brewed first there, near Mexico Square"}
+    - {value: Ethiopia, source: "https://en.wikivoyage.org/wiki/Ethiopia", note: "sold in the whole country"}
+  picture: {value: "Bières d'Ethiopie.jpg", note: "the bottle on the left, beside one of Castel, in January 2014"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.breweryhistory.com/journal/archive/185/Ethiopia.pdf"
+  - "https://en.wikipedia.org/wiki/Beer_in_Ethiopia"
+  - "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC"
+  - "https://en.wikivoyage.org/wiki/Ethiopia"
+  - "https://addisfortune.news/strategic-relocation-brews-upheaval-as-bgi-faces-workers-ire/"
+  - "https://addisfortune.news/news-alert/bgi-ethiopia-appoints-a-new-ceo"
+  - "https://www.thereporterethiopia.com/35384/"
+  - "https://www.thereporterethiopia.com/39142/"
+unmodelled:
+  - fact: "St. George Beer has been brewed since 1922, first by the St. George Brewery near Mexico Square in Addis Ababa"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a brand has no field for its beginning"
+notes: |
+  A light lager, Giorgis at the bar, named after the saint whom Ethiopia has for its patron; a local legend gives him a part in the victory of Adwa.
+  Its brewery was the first in Ethiopia. Mussie Dawit Hale, "either Belgian or a German national with Ethiopian descent", founded it in 1922 and filled 200 to 300 bottles a day in the first year. Hale ran it until the Italian invasion of 1935-36. In 1941 it passed to the emperor Haile Selassie and other shareholders; Hale won it back at law and sold it to the government in 1952. The socialist state of the Derg took it over in 1974 and gave it other names; the old one came back after 1991. In 1998 it was sold to BGI Ethiopia, of the French Castel group (all by Brewery History, 2020), which still bottled the beer in May 2025.
+  In 2023 BGI was moving the brewing from Mexico Square to its Meta Abo brewery at Sebeta, outside the city, as large factories may not stay in the centre. The sale of the site came before a court in March 2024. Since 1998 it has been brewed at Kombolcha too, and since 2011 at Hawassa. No page read, after a second search in December 2026, tells whether beer is still made at Mexico Square, and none tells of tours for visitors.
+  No Wikidata item of the beer was found.
