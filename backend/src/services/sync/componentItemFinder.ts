@@ -478,7 +478,9 @@ function claimsAnotherSite(candidate: CandidateItem, point: PointRow): boolean {
 }
 
 /**
- * Replaces the open proposals of the components this pass answered for with what it found.
+ * Replaces the open proposals of the components this pass answered for with what it found:
+ * one it no longer finds goes, and one found again takes the pass's measures and keeps the
+ * date it was first asked, by which the review queue sorts (ADR-0174).
  * An answered proposal is kept: a refusal is what keeps a candidate from coming
  * back, and an acceptance has already recorded its item on the component's record. A candidate
  * a curator took back (#1336) is open and marked, and stays until a curator
@@ -496,13 +498,15 @@ async function writeProposals(
     await client.query('BEGIN');
     await client.query(
       `DELETE FROM experience_component_item_proposals p
-        WHERE p.answer IS NULL AND p.taken_back_at IS NULL AND p.record_id = ANY($1::int[])`,
-      [recordIds],
+        WHERE p.answer IS NULL AND p.taken_back_at IS NULL AND p.record_id = ANY($1::int[])
+          AND NOT EXISTS (SELECT 1 FROM unnest($2::int[], $3::text[]) AS m(record_id, item)
+                           WHERE m.record_id = p.record_id AND m.item = p.wikidata_item)`,
+      [recordIds, matches.map(m => m.recordId), matches.map(m => m.item)],
     );
     // With the item's coordinate nearest the point, so the card can show the
     // candidate beside the component; none where the item states no coordinate.
-    // The only rows left to conflict with are answered ones, kept as they are,
-    // and marked open ones, rewritten with the mark kept.
+    // An answered row it conflicts with is kept as it is; an open one is
+    // rewritten, its date and a curator's mark kept.
     await client.query(
       `INSERT INTO experience_component_item_proposals AS p
               (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, item_location,
@@ -519,7 +523,7 @@ async function writeProposals(
               name_similarity = EXCLUDED.name_similarity, exact = EXCLUDED.exact, basis = EXCLUDED.basis,
               item_location = EXCLUDED.item_location, register_code = EXCLUDED.register_code,
               register_disagrees = EXCLUDED.register_disagrees, evidence = EXCLUDED.evidence,
-              reference_carriers = EXCLUDED.reference_carriers, proposed_at = NOW()
+              reference_carriers = EXCLUDED.reference_carriers
         WHERE p.answer IS NULL`,
       [
         matches.map(m => m.recordId), matches.map(m => m.item), matches.map(m => m.label),

@@ -197,6 +197,28 @@ describe('the pass over near places with similar names', () => {
     ]);
   });
 
+  it('keeps the date an open pair was first asked, unless another rule finds it now', async () => {
+    await drainPairing();
+    const asked = async () => (await pool.query<{ found_by: string; distance_m: number; first: boolean }>(
+      `SELECT found_by, distance_m, proposed_at = '2026-10-01' AS first FROM experience_merge_proposals WHERE place_a = $1 AND place_b = $2`,
+      [P.belfry, P.belfryTwin],
+    )).rows[0];
+    await pool.query(
+      `UPDATE experience_merge_proposals SET proposed_at = '2026-10-01', distance_m = 1 WHERE place_a = $1 AND place_b = $2`,
+      [P.belfry, P.belfryTwin],
+    );
+    const again = async () => {
+      await pool.query('INSERT INTO experience_pairing_due (experience_id) VALUES ($1) ON CONFLICT DO NOTHING', [P.belfry]);
+      await drainPairing();
+    };
+    await again();
+    expect(await asked()).toEqual({ found_by: 'similar', distance_m: 20, first: true });
+
+    await pool.query(`UPDATE experience_merge_proposals SET found_by = 'words' WHERE place_a = $1 AND place_b = $2`, [P.belfry, P.belfryTwin]);
+    await again();
+    expect(await asked()).toEqual({ found_by: 'similar', distance_m: 20, first: false });
+  });
+
   it('marks nothing for a write that changes none of what the rule reads', async () => {
     await drainPairing();
     await pool.query(`UPDATE experiences SET description = 'A fixture' WHERE id = $1`, [P.oldTown]);

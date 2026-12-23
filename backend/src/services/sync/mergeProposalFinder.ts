@@ -412,6 +412,9 @@ function sharedItemPairsSql(among: string): string {
  * caller's transaction: forget the open proposals the rule no longer finds,
  * propose the new ones and refresh the measures of the open ones; an answered
  * pair is left as it is, which is what keeps a refused pair from coming back.
+ * An open pair keeps the date it was first asked, by which the review queue
+ * sorts (ADR-0174), unless another rule, item or statement finds it now: its
+ * card then asks something else.
  * Every pair holding none of those places stands as it was. Leaves what it
  * found in the temporary table `found`, until the commit.
  */
@@ -472,7 +475,10 @@ async function writeProposals(client: PoolClient, among: readonly number[]): Pro
         SET distance_m = EXCLUDED.distance_m, name_similarity = EXCLUDED.name_similarity,
             exact = EXCLUDED.exact, reach_m = EXCLUDED.reach_m, found_by = EXCLUDED.found_by,
             matched_words = EXCLUDED.matched_words, shared_item = EXCLUDED.shared_item,
-            found_statement = EXCLUDED.found_statement, proposed_at = NOW()
+            found_statement = EXCLUDED.found_statement,
+            proposed_at = CASE WHEN (p.found_by, p.shared_item, p.found_statement)
+                                      IS DISTINCT FROM (EXCLUDED.found_by, EXCLUDED.shared_item, EXCLUDED.found_statement)
+                               THEN NOW() ELSE p.proposed_at END
       WHERE p.answer IS NULL`,
   );
 }
