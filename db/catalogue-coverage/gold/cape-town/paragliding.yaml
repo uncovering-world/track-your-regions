@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paragliding
+statements:
+  name: Tandem paragliding from Signal Hill or Lion's Head
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://www.wesgro.co.za/travel/blog/tandem-paragliding-from-signal-hill"}
+  held_at:
+    - {value: signal-hill, source: "https://www.wesgro.co.za/travel/blog/tandem-paragliding-from-signal-hill", note: "the usual start"}
+    - {value: lions-head, source: "https://iol.co.za/capeargus/news/2025-11-26-safety-concerns-rise-after-second-fatal-paragliding-crash-in-cape-town/", note: "a start of pilots who fly alone; no page read tells of tandem flights from it"}
+    - {value: sea-point-promenade, source: "https://www.wesgro.co.za/travel/blog/tandem-paragliding-from-signal-hill", note: "the landing, on the grass"}
+  access: {value: open, source: "https://www.capetownmagazine.com/paraglide", note: "by booking, when the wind is right; about R1,900 for ten minutes in the air, from the age of 14 and up to about 105 kg"}
+  visible: something
+  website: "https://www.parapax.co.za/"
+  picture: {value: "Paragliding, Cape Town (P1050339).jpg", note: "a paraglider over Lion's Head and Signal Hill"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.wesgro.co.za/travel/blog/tandem-paragliding-from-signal-hill"
+  - "https://www.parapax.co.za/"
+  - "https://www.capetownmagazine.com/paraglide"
+  - "https://iol.co.za/capeargus/news/2025-11-26-safety-concerns-rise-after-second-fatal-paragliding-crash-in-cape-town/"
+  - "https://www.capetownetc.com/news/paraglider-airlifted-and-hiker-rescued-two-separate-incidents/"
+  - "https://www.capetownetc.com/news/wsar-rescue-team-hoists-injured-paraglider-from-signal-hill/"
+unmodelled: []
+notes: |
+  One runs a few steps down the slope strapped to a pilot, sails over Sea Point and lands on the grass by the sea. No experience is needed. Several companies fly.
+  With enough lift a flight can last longer; the writer of the province's page was up for twenty minutes.
+  Accidents happen on this mountain. A licensed pilot flying alone on a small fast wing was killed on Lion's Head on 25 November 2025, and others were hurt there on
+  8 December 2025 and 2 January 2026. The rescue service counted 43 incidents in 25 years, about eight of them in the twelve months before that crash.
+  A tandem flight crashed too: just after the start from Signal Hill on 31 October 2024, when the pilot hurt his leg and the passenger was unhurt.

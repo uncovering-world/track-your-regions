@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marcos-african-place
+statements:
+  name: Marco's African Place
+  shape: point
+  location: {lat: -33.918953, lon: 18.418125}
+  address: "15 Rose Lane"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: bo-kaap, source: "https://www.marcosafricanplace.com/about/"}
+  stood: true
+  use: {value: "restaurant and bar with live African music", from: "1997", source: "https://www.marcosafricanplace.com/about/"}
+  access: {value: open, source: "https://www.marcosafricanplace.com/", note: "Monday 15:00-23:00, Tuesday to Saturday 12:00-23:00, Sunday 14:00-23:00, public holidays 15:00-23:00, closed on Christmas Day; https://www.capetownmagazine.com/african-live-music-cape-town has it closed on Mondays. The page bears no date, and none of 2026 was found"}
+  visible: something
+  website: "https://www.marcosafricanplace.com/"
+  picture: {rule: "the orange and black house in Rose Lane, or its band on the stage", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+  live-music-venues: {}
+sources:
+  - "https://www.marcosafricanplace.com/"
+  - "https://www.marcosafricanplace.com/about/"
+  - "https://www.capetownmagazine.com/african/all-things-bright-and-local-at-marcos-african-place-in-cape-town/92_22_17715"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://www.capetownmagazine.com/african-live-music-cape-town"
+unmodelled: []
+notes: |
+  A big restaurant for an evening with African food and a marimba or afro-jazz band on the stage; a cover charge is added for the music. The kitchen makes a
+  platter of springbok, kudu and ostrich, Xhosa dishes and its own beer.
+  Marco Radebe, born in Soweto, opened his first restaurant in 1989, when apartheid still meant him to own no more than a shebeen; his own page calls him the first black restaurateur in Cape Town, Cape Town Magazine the first in South Africa.
+  Telephone to be sure it is open: +27 21 423 5412.

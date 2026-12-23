@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-malay-cuisine
+statements:
+  name: Cape Malay cuisine
+  alias: [Cape Malay cooking, Cape Muslim cuisine]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Cape_Malays"}
+  held_at:
+    - {value: bo-kaap, source: "https://www.southafrica.net/gl/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul", note: "in its restaurants, home kitchens and from tables on the pavement"}
+    - {value: biesmiellah, source: "https://www.southafrica.net/gl/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul", note: "named for its bredies"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cape_Malays"
+  picture: "Cape Malay snacks.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cape_Malays"
+  - "https://en.wikipedia.org/wiki/South_African_cuisine"
+  - "https://www.southafrica.net/gl/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul"
+  - "https://www.dailymaverick.co.za/article/2020-07-30-the-complex-history-of-cape-muslim-cuisine/"
+unmodelled: []
+notes: |
+  The home cooking of Cape Town's Muslims, whose forebears the Dutch brought from Indonesia, India, Ceylon, Madagascar and elsewhere as slaves and exiles. It is spiced rather than hot:
+  cinnamon, cardamom, cloves, ginger, turmeric.
+  Many of the women who made it were slaves in Dutch houses and cooked for their owners as well as for their own families, and good cooks were sought after.
+  What to look for on a menu: bredie, a long-cooked stew of lamb and one vegetable, tomato or green beans for example; denningvleis, braised lamb with cloves, nutmeg and vinegar or
+  tamarind; a mild curry with roti or rice; sosaties, skewers of marinated meat; pickled fish; bobotie; and koesisters, spiced dough balls in syrup and coconut.
+  The kitchens keep the Muslim rules, so no pork and no alcohol. In Bo-Kaap women also teach the cooking in their own kitchens.
+  Some in the community reject the word Malay, which apartheid made an official group. Cape Malay curry is one dish of this cooking and no second name of it.
+  The link leads to the article on the people, which has a short section on food.

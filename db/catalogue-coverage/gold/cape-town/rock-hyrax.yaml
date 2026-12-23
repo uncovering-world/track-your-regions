@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rock-hyrax
+ids: {wikidata: Q323847}
+statements:
+  name: Rock hyrax
+  alias: [Dassie, Procavia capensis, Cape hyrax, Rock rabbit, Klipdassie, Klipdas]
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Table_Mountain"}
+  held_at:
+    - {value: table-mountain, source: "https://citysightseeing.co.za/en/cape-town/table-mountain-aerial-cableway", note: "at the summit"}
+    - {value: devils-peak, source: "https://en.wikipedia.org/wiki/Devil's_Peak_(Cape_Town)"}
+    - {value: cape-of-good-hope, source: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope"}
+    - {value: boulders-beach, source: "https://en.wikivoyage.org/wiki/Cape_Town", note: "in the bushes beside the path to the penguins"}
+  access: {value: open, source: "https://citysightseeing.co.za/en/cape-town/table-mountain-aerial-cableway", note: "seen on the summit, reached by the cableway or on foot"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rock_hyrax"
+  picture: "Dassies (rock hyrax) Procavia Capensis, Table Mountain National Park, Cape Town, South Africa.jpg"
+kinds:
+  wildlife: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q323847"
+  - "https://en.wikipedia.org/wiki/Rock_hyrax"
+  - "https://af.wikipedia.org/wiki/Klipdassie"
+  - "https://en.wikipedia.org/wiki/Table_Mountain"
+  - "https://en.wikipedia.org/wiki/Devil's_Peak_(Cape_Town)"
+  - "https://en.wikipedia.org/wiki/Cape_of_Good_Hope"
+  - "https://citysightseeing.co.za/en/cape-town/table-mountain-aerial-cableway"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+unmodelled:
+  - fact: "The rock hyrax lives across much of Africa south of the Sahara and in the Middle East"
+    class: one-of-many-places
+    missing: "the open set of places where a species is met, most of them without a file"
+notes: |
+  A stout brown animal of about 4 kg with short ears, like a marmot to look at and a distant relative of the elephant. South Africans call it the dassie.
+  It lives in groups among rocks, where it lies in the sun and sets sentries that call when danger comes.
+  Dassies once gathered round the restaurant at the upper cable station, where visitors dropped or gave them food, which the English article advises against.
+  Their numbers on Table Mountain fell suddenly between about 2000 and 2004, and nobody knows why.

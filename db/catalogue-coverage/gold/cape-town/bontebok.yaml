@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bontebok
+ids: {wikidata: Q1009881}
+statements:
+  name: Bontebok
+  alias: [Damaliscus pygargus]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope", note: "in the Cape of Good Hope section of the national park"}
+    - {value: South Africa > Western Cape > West Coast > Saldanha Bay, source: "https://en.wikipedia.org/wiki/West_Coast_National_Park", note: "in the West Coast National Park"}
+  held_at:
+    - {value: cape-of-good-hope, source: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope", note: "easily seen"}
+    - {value: cape-point, source: "https://capepoint.co.za/cape-of-horns-bontebok-of-cape-point/", note: "at Buffelsvlei and on the Circular Drive"}
+    - {value: west-coast-national-park, source: "https://en.wikipedia.org/wiki/West_Coast_National_Park", note: "in the Postberg section"}
+    - {value: vergelegen, from: "2005", source: "https://vergelegen.co.za/nature/", note: "a breeding herd on the estate"}
+    - {value: robben-island, source: "https://www.sa-venues.com/attractionswc/waterfront.htm"}
+  access: {value: open, source: "https://capepoint.co.za/cape-of-horns-bontebok-of-cape-point/", note: "seen from the roads of the Cape Point reserve, with its ticket"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bontebok"
+  picture: "Bontebok (Damaliscus pygargus) male ... (52676348493).jpg"
+kinds:
+  wildlife: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1009881"
+  - "https://en.wikipedia.org/wiki/Bontebok"
+  - "https://af.wikipedia.org/wiki/Bontebok"
+  - "https://en.wikipedia.org/wiki/Cape_of_Good_Hope"
+  - "https://en.wikipedia.org/wiki/West_Coast_National_Park"
+  - "https://af.wikipedia.org/wiki/Kaappunt"
+  - "https://capepoint.co.za/cape-of-horns-bontebok-of-cape-point/"
+  - "https://vergelegen.co.za/nature/"
+  - "https://www.sa-venues.com/attractionswc/waterfront.htm"
+unmodelled:
+  - fact: "The bontebok is also kept in the Bontebok National Park by Swellendam, in De Hoop Nature Reserve and on private reserves of the Western Cape"
+    class: one-of-many-places
+    missing: "the open set of reserves where a species is met, most of them without a file"
+notes: |
+  A chocolate-brown antelope with a white blaze, belly and rump and ringed horns in the shape of a lyre; males and females both have them. It is the Western Cape's
+  provincial animal.
+  It was killed as a pest until fewer than 70 were left, or fewer than 20 by the Cape Point page. In 1931 a herd of 17 was taken into a national park made for it, and by the English article all of the 2,500 to 3,000
+  alive today come from those. Four were brought to the Cape Point reserve after the Second World War, and its page counts some 200. The
+  Afrikaans article on Cape Point says that settling them there failed, which the reserve's own page disproves.
+  Its lambs are born from September to November.
+  The item and the English article cover the blesbok of the Highveld too, the other subspecies.

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-fur-seal
+ids: {wikidata: Q466597}
+statements:
+  name: Cape fur seal
+  alias: [Arctocephalus pusillus, Brown fur seal, Afro-Australian fur seal, Kaapse pelsrob]
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Duiker_Island"}
+  held_at:
+    - {value: duiker-island-boat-trip, source: "https://en.wikipedia.org/wiki/Duiker_Island", note: "the colony the boats sail to"}
+    - {value: hout-bay, source: "https://www.capetown.gov.za/media-and-news/city-asking-residents-to-assist-in-ending-illegal-seal-feeding-in-hout-bay/", note: "in the harbour"}
+    - {value: victoria-and-alfred-waterfront, source: "https://www.sa-venues.com/attractionswc/waterfront.htm", note: "on the seal landing by the Clock Tower and on old tyres along the quays"}
+    - {value: kalk-bay, source: "https://en.wikipedia.org/wiki/Kalk_Bay", note: "in the harbour"}
+    - {value: false-bay, source: "https://en.wikipedia.org/wiki/False_Bay", note: "on Seal Island, one of its main breeding sites"}
+  access: {value: open, source: "https://www.sa-venues.com/attractionswc/waterfront.htm", note: "seen from the quays of the Waterfront; the colonies are seen from a boat"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arctocephalus_pusillus"
+  picture: "CT - Cape fur seal at the V&A Waterfront, Cape Town, South Africa, 2017.jpg"
+kinds:
+  wildlife: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q466597"
+  - "https://en.wikipedia.org/wiki/Arctocephalus_pusillus"
+  - "https://af.wikipedia.org/wiki/Kaapse_pelsrob"
+  - "https://en.wikipedia.org/wiki/Duiker_Island"
+  - "https://en.wikipedia.org/wiki/Kalk_Bay"
+  - "https://en.wikipedia.org/wiki/False_Bay"
+  - "https://www.sa-venues.com/attractionswc/waterfront.htm"
+  - "https://www.capetown.gov.za/media-and-news/city-asking-residents-to-assist-in-ending-illegal-seal-feeding-in-hout-bay/"
+  - "https://iol.co.za/capeargus/news/2026-02-26-caution-urged-as-rabies-fears-rise-after-seal-attack-in-hout-bay/"
+  - "https://www.ewn.co.za/rabies-in-cape-fur-seals-is-spreading-here-s-what-beachgoers-need-to-know/"
+unmodelled:
+  - fact: "The Cape fur seal lives along the west and south coasts of South Africa and off Namibia, and a second subspecies off Australia"
+    class: one-of-many-places
+    missing: "the open set of coasts where a species is met, most of them without a file"
+notes: |
+  The seal of this coast, brown, with small outer ears; the pups are black. Males weigh 200 to 300 kg, females about 120 by the English article and 60 by the Afrikaans one.
+  They breed from the middle of October, but never leave the colonies altogether, so they can be seen all year.
+  Keep away from them, ashore and in the water. Rabies has been spreading among them since 2024: at least 176 people were reported
+  bitten up to the end of 2025, and in February 2026 the sea rescue service warned of a flare-up on Duiker Island. Anyone bitten or
+  scratched should wash the wound with soap at once and see a doctor.
+  In Hout Bay's harbour seals are fed and trained to get money out of tourists. To pay for a feeding or a trick, or to pose with a seal, can bring a fine of up to R3,000.
+  The item and the articles are of the whole species, whose other subspecies lives in Australia.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: african-penguin
+ids: {wikidata: Q244813}
+statements:
+  name: African penguin
+  alias: [Spheniscus demersus, Cape penguin, South African penguin, Black-footed penguin, Jackass penguin, Brilpikkewyn]
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/African_penguin", note: "at Boulders Beach by Simon's Town and on Robben Island"}
+  held_at:
+    - {value: boulders-beach, source: "https://en.wikipedia.org/wiki/Boulders_Beach", note: "a wild colony since 1982"}
+    - {value: robben-island, source: "https://en.wikipedia.org/wiki/Robben_Island", note: "a wild colony since 1983"}
+    - {value: false-bay, source: "https://www.boatcompany.co.za/whale-dolphin-watching/", note: "a small population on Seal Island, seen from a boat"}
+    - {value: two-oceans-aquarium, source: "https://www.aquarium.co.za/foundation/news/how-we-built-the-new-penguin-exhibit-at-the-two-oceans-aquarium", note: "kept birds, since 30 November 2026 in the new Penguin Exhibit and before that in an older one"}
+  access: {value: open, source: "https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/", note: "by ticket at Boulders, R282 for a foreign adult and R138 for a child from 1 November 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/African_penguin"
+  picture: "Pingüino de El Cabo (Spheniscus demersus), Playa de Boulders, Simon's Town, Sudáfrica, 2018-07-23, DD 11.jpg"
+kinds:
+  wildlife: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q244813"
+  - "https://en.wikipedia.org/wiki/African_penguin"
+  - "https://af.wikipedia.org/wiki/Brilpikkewyn"
+  - "https://en.wikipedia.org/wiki/Boulders_Beach"
+  - "https://en.wikipedia.org/wiki/Robben_Island"
+  - "https://www.boatcompany.co.za/whale-dolphin-watching/"
+  - "https://www.aquarium.co.za/foundation/news/how-we-built-the-new-penguin-exhibit-at-the-two-oceans-aquarium"
+  - "https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/"
+  - "https://www.capetownmagazine.com/things-to-do/sanparks/the-boulders-penguin-colony/190_52_53915"
+  - "https://www.capetown.gov.za/media-and-news/city-marks-international-african-penguin-awareness-day-with-growing-concern/"
+  - "https://www.capetown.gov.za/media-and-news/city-honours-world-penguin-day-as-it-fights-for-the-survival-of-african-penguins/"
+unmodelled:
+  - fact: "The African penguin breeds on islands and a few mainland beaches from Namibia to Algoa Bay, such as Dassen Island and Stony Point at Betty's Bay"
+    class: one-of-many-places
+    missing: "the open set of coasts where a species is met, most of them without a file"
+notes: |
+  The only penguin that breeds in Africa: 60 to 70 cm tall, black and white, with pink skin above the eyes and a bray like a donkey's.
+  It is at Boulders all year. Cape Town Magazine has the main breeding season start in February; by the English article nesting peaks from March
+  to May. From October to December the birds moult and stand on the beach without feeding, and from December to February one sees them pair. The same magazine advises early morning or late afternoon for photographs, when the birds go to sea or come back.
+  It is Critically Endangered since 2024. Fewer than 10,000 breeding pairs are left, and scientists warn that it could be gone from the wild by 2035:
+  there are too few sardines and anchovies, and the weather disturbs its breeding and moulting.
+  One does not handle a penguin, not even a hurt one: the City asks people to send its penguin rangers a photograph and the place by WhatsApp.

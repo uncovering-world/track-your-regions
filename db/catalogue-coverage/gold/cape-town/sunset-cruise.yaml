@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sunset-cruise
+statements:
+  name: Sunset cruise from the Waterfront
+  alias: [Sunset champagne cruise]
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://citysightseeing.co.za/en/cape-town/waterfront-charters-sunset-champagne-cruise"}
+  held_at: {value: victoria-and-alfred-waterfront, source: "https://citysightseeing.co.za/en/cape-town/waterfront-charters-sunset-champagne-cruise", note: "from Quay 5"}
+  season_rule: {value: "Every evening if wind and sea allow; the hour changes with the season", source: "https://citysightseeing.co.za/en/cape-town/waterfront-charters-sunset-champagne-cruise"}
+  access: {value: open, source: "https://citysightseeing.co.za/en/cape-town/waterfront-charters-sunset-champagne-cruise", note: "by ticket, R750 for an adult and R375 for a child; check in 30 minutes before (page of December 2026)"}
+  visible: something
+  website: "https://citysightseeing.co.za/en/cape-town/waterfront-charters-sunset-champagne-cruise"
+  picture: {rule: "a boat with passengers off Cape Town at sunset, with Table Mountain behind", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://citysightseeing.co.za/en/cape-town/waterfront-charters-sunset-champagne-cruise"
+  - "https://www.yacoobyachts.co.za/jolly-roger-pirate-boat"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+unmodelled: []
+notes: |
+  About 90 minutes on a boat with a glass of local sparkling wine, to see the sun go down over the Atlantic and Table Mountain from the water. Dolphins are seen with luck.
+  Several companies sail from the same quays; the one described here is Waterfront Charters. The way goes across Table Bay or along the Atlantic shore, and when the sea is rough
+  the boat may keep to the sheltered harbour. The Jolly Roger, which has a file of its own, sails at sunset too, at 19:00 in high summer and 17:00 in midwinter.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: city-sightseeing-bus
+ids: {wikidata: Q55637221}
+statements:
+  name: City Sightseeing hop-on hop-off bus
+  alias: [Red Bus, City Sightseeing Cape Town]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://citysightseeing.co.za/en/cape-town/"}
+  held_at:
+    - {value: two-oceans-aquarium, source: "https://citysightseeing.co.za/en/cape-town/cape-town-city-tour-to-table-mountain", note: "stop 1"}
+    - {value: clock-tower, source: "https://citysightseeing.co.za/en/cape-town/the-clock-tower", note: "stop 2"}
+    - {value: table-mountain-aerial-cableway, source: "https://citysightseeing.co.za/en/cape-town/cape-town-city-tour-to-table-mountain", note: "stop 7, the lower station"}
+    - {value: long-street, source: "https://citysightseeing.co.za/en/cape-town/cape-town-city-tour-to-table-mountain", note: "stop 5, number 81"}
+    - {value: camps-bay-beach, source: "https://citysightseeing.co.za/en/cape-town/cape-town-city-tour-to-table-mountain", note: "stop 8"}
+    - {value: sea-point-promenade, source: "https://citysightseeing.co.za/en/cape-town/cape-town-city-tour-to-table-mountain", note: "stops 10 and 11"}
+    - {value: green-point-park, source: "https://citysightseeing.co.za/en/cape-town/cape-town-city-tour-to-table-mountain", note: "stop 12"}
+    - {value: mount-nelson-hotel, source: "https://citysightseeing.co.za/en/cape-town/cape-town-mini-peninsula-tour", note: "stop 15"}
+    - {value: kirstenbosch, source: "https://citysightseeing.co.za/en/cape-town/cape-town-mini-peninsula-tour", note: "stop 20"}
+    - {value: world-of-birds, source: "https://citysightseeing.co.za/en/cape-town/cape-town-mini-peninsula-tour", note: "stop 22"}
+    - {value: mariners-wharf, source: "https://citysightseeing.co.za/en/cape-town/cape-town-mini-peninsula-tour", note: "stop 24, by the harbour of Hout Bay"}
+    - {value: groot-constantia, source: "https://citysightseeing.co.za/en/cape-town/constantia-wine-valley-bus", note: "stop 26"}
+  access: {value: open, source: "https://citysightseeing.co.za/en/cape-town/", note: "by ticket; one day on all routes R375 online and R225 for a child (page of December 2026)"}
+  visible: something
+  website: "https://citysightseeing.co.za/en/cape-town/"
+  picture: {value: "City Sightseeing bus in Sea Point June 2026.jpg", note: "on Queens Road in Sea Point"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q55637221"
+  - "https://citysightseeing.co.za/en/cape-town/"
+  - "https://citysightseeing.co.za/en/cape-town/about-city-sightseeing"
+  - "https://citysightseeing.co.za/en/cape-town/cape-town-city-tour-to-table-mountain"
+  - "https://citysightseeing.co.za/en/cape-town/cape-town-mini-peninsula-tour"
+  - "https://citysightseeing.co.za/en/cape-town/constantia-wine-valley-bus"
+  - "https://citysightseeing.co.za/en/cape-town/the-clock-tower"
+unmodelled:
+  - fact: "The City Sightseeing bus of Cape Town began in 2002"
+    class: first-date
+    missing: "the year a tour was first run"
+notes: |
+  Red open-top double-deckers with a recorded commentary in 15 languages, which one leaves and boards again at more than 25 stops. One ticket covers three routes: the red
+  one round the city centre, to the cableway and along the coast by Camps Bay and Sea Point; the blue one round the back of the mountain by Kirstenbosch and Hout Bay; and the
+  purple one through the wine valley of Constantia, to which one changes at Constantia Nek. A bus tracker on the site shows where they are.
+  The same company runs an evening bus up Signal Hill for the sunset, with a ticket of its own, and boats at the Waterfront.
+  Only stops with a file of their own are written above.

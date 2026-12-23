@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: skydiving
+statements:
+  name: Tandem skydive
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://skydivecapetown.co.za/directions/"}
+  access: {value: open, source: "https://skydivecapetown.co.za/prices", note: "by booking, every day if the weather allows; R3,950 from 10,000 feet and R5,000 from 12,000 (page of December 2026). Up to 100 kg for men and 90 kg for women"}
+  visible: something
+  website: "https://skydivecapetown.co.za/"
+  picture: {rule: "a tandem jump over the coast north of Cape Town, with Table Mountain far off", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://skydivecapetown.co.za/"
+  - "https://skydivecapetown.co.za/directions/"
+  - "https://skydivecapetown.co.za/operating-times"
+  - "https://skydivecapetown.co.za/prices"
+  - "https://skydivecapetown.co.za/tandem-skydives/"
+  - "https://mothercityskydiving.co.za/cape-town-tandem-skydive"
+unmodelled:
+  - fact: "Tandem skydives by Cape Town start from the hangar of Skydive Cape Town off the R27, 8.4 km north of the traffic lights of Melkbosstrand, at 33°38'48.0\"S 18°28'13.8\"E, and from Diepkloof Airfield"
+    class: one-of-many-places
+    missing: "a place where an activity is offered that has no file of its own"
+notes: |
+  A jump strapped to an instructor: 15 minutes of briefing, the flight up, 35 to 45 seconds of free fall and some five minutes under the parachute, with Table Mountain,
+  Robben Island and the West Coast in view.
+  The drop zone is 50 minutes by car from the city centre, up the West Coast road, and one comes by car or with a private driver; Mother City Skydiving fetches guests from the centre for R1100, or R400 each for four or more. The wind rises later in the day, so an early
+  booking is safer, and one calls for the weather before setting out. Under 18 a parent must agree, and at Mother City the youngest are 12.

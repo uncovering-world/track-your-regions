@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-town-minstrel-carnival
+ids: {wikidata: Q6343452}
+statements:
+  name: Cape Town Minstrel Carnival
+  alias: [Kaapse Klopse, Tweede Nuwe Jaar, Second New Year, Cape Town Street Parade]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Kaapse_Klopse"}
+  held_at:
+    - {value: cape-town-stadium, from: "2026-01-05", until: "2026-01-05", source: "https://www.capetown.gov.za/Media-and-news/Tweede%20Nuwe%20Jaar%20Tens%20of%20thousands%20celebrate%20in%20Cape%20Town", note: "the end of the parade and the first day of the contests"}
+    - {value: bo-kaap, source: "https://en.wikipedia.org/wiki/Kaapse_Klopse", note: "where people wait for the new year with Malay choirs and drums"}
+  season: {value: "held:01-02/01-05", source: "https://en.wikipedia.org/wiki/Kaapse_Klopse", note: "the parade, which was moved to 5 January in 2026; the contests go on for weeks"}
+  occurrence: {from: "2026-01-05", until: "2026-01-05", source: "https://www.capetown.gov.za/Media-and-news/Tweede%20Nuwe%20Jaar%20Tens%20of%20thousands%20celebrate%20in%20Cape%20Town", note: "the parade"}
+  access: {value: open, source: "https://www.capetown.gov.za/Media-and-news/Tweede%20Nuwe%20Jaar%20parade%20set%20for%20historic%20new%20heights", note: "the street parade is free to watch; the contests at Athlone Stadium are by ticket"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kaapse_Klopse"
+  picture: {value: "Kaapse Klopse marching through Cape Town (2017).jpg", note: "a troupe's band in 2017"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6343452"
+  - "https://en.wikipedia.org/wiki/Kaapse_Klopse"
+  - "https://af.wikipedia.org/wiki/Tweede_Nuwejaar"
+  - "https://www.capetown.gov.za/Media-and-news/Tweede%20Nuwe%20Jaar%20Tens%20of%20thousands%20celebrate%20in%20Cape%20Town"
+  - "https://www.capetown.gov.za/Media-and-news/Tweede%20Nuwe%20Jaar%20parade%20set%20for%20historic%20new%20heights"
+  - "https://www.capetown.gov.za/media-and-news/minstrel-parade-to-get-a-new-route-in-2026/"
+  - "https://www.riotimesonline.com/cape-town-minstrel-carnival-tweede-nuwe-jaar-2027"
+unmodelled:
+  - fact: "The first troupe of the Cape Town Minstrel Carnival is thought to have been formed in 1887, and the first formal carnival was held in 1907"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Troupes in bright satin suits, with painted faces and umbrellas, march to brass, banjos and the ghoema drum, and then compete for weeks. About 20,000
+  performers were expected in 2026. In the days of slavery at the Cape 2 January was the slaves' own holiday, and the day is still called the Second New Year.
+  In 2026 the parade took a new way for the first time: from Chiappini Street along 1.2 km of Somerset Road in Green Point and into the
+  stadium, from 11:00 until after 17:00. The next is announced for Saturday 2 January 2027 on Somerset Road; no hour had been given in December 2026.
+  The contests of 2026/27 are on four days: 16 December at Athlone Stadium, 2 January in the stadium after the parade, and 9 and 16 January at Athlone, which has no file. The parade is the work of the Kaapse Klopse Karnival Association; another body, the Cape Town
+  Minstrel Carnival Association, holds events of its own.
+  Under apartheid the carnival was banned from the Green Point stadium in 1967, and in 1968 no troupe marched in the city centre. Its name of those years, Coon Carnival,
+  is held to be a slur, and the painting of faces black is still disputed. It goes back to the minstrel shows of the United States, which came to the Cape from 1862 on.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bobotie
+ids: {wikidata: Q888832}
+statements:
+  name: Bobotie
+  alias: [Bobotjie]
+  shape: none
+  placed_in:
+    - {value: South Africa, source: "https://en.wikipedia.org/wiki/Bobotie", note: "its country by the infobox; known at the Cape since the 17th century"}
+    - {value: Botswana, source: "https://en.wikipedia.org/wiki/Bobotie", note: "recipes of settler communities there"}
+    - {value: Kenya, source: "https://en.wikipedia.org/wiki/Bobotie", note: "recipes of settler communities there"}
+    - {value: Zambia, source: "https://en.wikipedia.org/wiki/Bobotie", note: "recipes of settler communities there"}
+    - {value: Zimbabwe, source: "https://en.wikipedia.org/wiki/Bobotie", note: "recipes of settler communities there"}
+    - {value: Argentina, source: "https://en.wikipedia.org/wiki/Bobotie", note: "baked inside a pumpkin by the Boer settlers of the Chubut valley"}
+  held_at: {value: bo-kaap, source: "https://en.wikivoyage.org/wiki/Cape_Town", note: "in the restaurants with Cape Malay food"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bobotie"
+  picture: "Bobotie, South African dish.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q888832"
+  - "https://en.wikipedia.org/wiki/Bobotie"
+  - "https://af.wikipedia.org/wiki/Bobotie"
+  - "https://en.wikipedia.org/wiki/South_African_cuisine"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://www.dailymaverick.co.za/article/2020-07-30-the-complex-history-of-cape-muslim-cuisine/"
+unmodelled:
+  - fact: "Bobotie is eaten all over South Africa, and a traveller in Cape Town expects it as the signature dish of the Cape Malay community"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Africa it is not listed in Cape Town"
+  - fact: "The first recipe for bobotie appeared in a Dutch cookbook in 1609"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Minced beef or lamb with curry spices and raisins or apricots, baked under a topping of egg and milk, and served with yellow rice and chutney. It is not hot.
+  Where it comes from is disputed. An Indonesian dish, bobotok, may have given the name, yet its ingredients are quite different; the Afrikaans article thinks it likelier that
+  the Dutch brought the recipe with them in 1652. The Cape Malays made it theirs, and the Afrikaners have a less spicy one. The date of 1609 is the English article's, which itself asks for a check of it.
+  In 1951 it stood for South Africa in an international recipe book of the United Nations.

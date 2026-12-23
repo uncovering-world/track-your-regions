@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-town-cycle-tour
+ids: {wikidata: Q5034575}
+statements:
+  name: Cape Town Cycle Tour
+  alias: [Cape Argus Cycle Tour, The Argus]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Cape_Town_Cycle_Tour"}
+  held_at:
+    - {value: grand-parade, source: "https://en.wikipedia.org/wiki/Cape_Town_Cycle_Tour", note: "the start"}
+    - {value: simons-town, source: "https://en.wikipedia.org/wiki/Cape_Town_Cycle_Tour", note: "on the way"}
+    - {value: chapmans-peak-drive, source: "https://en.wikipedia.org/wiki/Cape_Town_Cycle_Tour", note: "on the way"}
+    - {value: hout-bay, source: "https://en.wikipedia.org/wiki/Cape_Town_Cycle_Tour", note: "on the way"}
+    - {value: camps-bay-beach, source: "https://www.capetown.gov.za/media-and-news/your-ultimate-guide-to-the-47th-cape-town-cycle-tour/", note: "on the way, along the main road"}
+    - {value: sea-point-promenade, source: "https://www.capetown.gov.za/media-and-news/your-ultimate-guide-to-the-47th-cape-town-cycle-tour/", note: "on the way"}
+    - {value: kalk-bay, source: "https://www.capetowncycletour.com/", note: "on the way"}
+    - {value: cape-town-stadium, source: "https://capetowncycletour.com/blog/posts/25", note: "the finish, beside it"}
+  season: {value: "held:03/03", source: "https://en.wikipedia.org/wiki/Cape_Town_Cycle_Tour"}
+  season_rule: {value: "Traditionally on the second Sunday of March", source: "https://en.wikipedia.org/wiki/Cape_Town_Cycle_Tour"}
+  occurrence: {from: "2026-03-08", until: "2026-03-08", source: "https://capetowncycletour.com/blog/posts/25", note: "the 48th"}
+  length_km: {value: 109, source: "https://capetowncycletour.com/blog/posts/25", note: "beside a short route of 42 km"}
+  access: {value: open, source: "https://www.capetowncycletour.com/", note: "riders must enter"}
+  website: "https://www.capetowncycletour.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cape_Town_Cycle_Tour"
+  picture: {value: "2024 Cape Town Cycle Tour (1).jpg", note: "in Sun Valley"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5034575"
+  - "https://en.wikipedia.org/wiki/Cape_Town_Cycle_Tour"
+  - "https://capetowncycletour.com/blog/posts/25"
+  - "https://www.capetowncycletour.com/"
+  - "https://www.capetown.gov.za/media-and-news/your-ultimate-guide-to-the-47th-cape-town-cycle-tour/"
+unmodelled:
+  - fact: "The Cape Town Cycle Tour was first ridden in 1978"
+    class: first-date
+    missing: "the year a recurring race was first held; occurrence holds the days of one edition"
+notes: |
+  A ride round the whole Cape Peninsula in one day, with 29,000 cyclists in 2026. It runs down the False Bay side through Muizenberg and Simon's Town to Smitswinkel Bay, crosses
+  to the Atlantic and comes back by Scarborough, Kommetjie, Noordhoek, Chapman's Peak, Hout Bay and Camps Bay. By the article it is the world's largest individually timed cycle race.
+  It began as the Big Ride-In of Bill Mylrea and John Stegmann, held to ask for cycle paths, and bore the name of the newspaper Cape Argus for many years.
+  The City names places to stand and cheer: Jubilee Square in Simon's Town, Noordhoek Farm Village, the centre of Hout Bay, Camps Bay and the Sea Point Promenade.
+  Roads round the peninsula are closed on the day; in 2025 Chapman's Peak was shut from 18:00 on Saturday to 18:00 on Sunday.
+  Fire and wind can stop it: in 2015 it was cut to 47 km after a fire, and in 2017 it was called off on the day for the wind. The next is on 14 March 2027.

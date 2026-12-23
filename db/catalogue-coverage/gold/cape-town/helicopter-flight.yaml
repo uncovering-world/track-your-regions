@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: helicopter-flight
+statements:
+  name: Helicopter flight over the peninsula
+  alias: [Scenic helicopter flight]
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://www.helicopterscapetown.co.za/"}
+  held_at: {value: victoria-and-alfred-waterfront, source: "https://www.helicopterscapetown.co.za/", note: "the take-off"}
+  access: {value: open, source: "https://sporthelicopterscapetown.co.za/", note: "by booking; 12 minutes over the city centre from R2,900 a person, to Cape Point and back from R10,070 (page of December 2026)"}
+  visible: something
+  website: "https://www.helicopterscapetown.co.za/"
+  picture: {rule: "a helicopter of these flights at the Waterfront or over the Cape Peninsula", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.helicopterscapetown.co.za/"
+  - "https://sporthelicopterscapetown.co.za/"
+  - "https://citysightseeing.co.za/en/cape-town/cape-town-bus-helicopter"
+unmodelled: []
+notes: |
+  Flights for sightseers from the Waterfront, by several companies. The short ones follow the Atlantic shore past the stadium, Clifton and Camps Bay to the Twelve Apostles;
+  longer ones go to Hout Bay, over Robben Island, or down the whole peninsula to the Cape of Good Hope and home along False Bay.
+  The two companies whose pages were read both ask R2,900 for the shortest flight. None lands at Cape Point on these routes by their pages.

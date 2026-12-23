@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: deep-sea-fishing
+statements:
+  name: Deep-sea fishing charter
+  alias: [Tuna fishing charter]
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Hout_Bay"}
+  held_at:
+    - {value: hout-bay, source: "https://en.wikipedia.org/wiki/Hout_Bay", note: "from the harbour"}
+    - {value: simons-town, source: "https://outrageousfishing.co.za/"}
+  season_rule: {value: "Tuna from the middle of October to June, best at the beginning and the end; yellowtail best in winter by one line of the page, though another has only snoek then, from May to September", source: "https://www.hookedonafrica.co.za/fishing-options/"}
+  access: {value: open, source: "https://www.hookedonafrica.co.za/fishing-options/", note: "by hiring a boat with its crew, when the weather allows (page of December 2026)"}
+  visible: something
+  website: "https://www.hookedonafrica.co.za/"
+  picture: {rule: "anglers on a charter boat off the Cape Peninsula", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hout_Bay"
+  - "https://www.hookedonafrica.co.za/"
+  - "https://www.hookedonafrica.co.za/fishing-options/"
+  - "https://outrageousfishing.co.za/"
+unmodelled: []
+notes: |
+  A full day far out at sea after yellowfin and longfin tuna, in waters that count among the best for tuna in the world: yellowfin here can weigh 80 kg and more.
+  Half-day trips go after yellowtail round Cape Point, or after snoek. The crew brings the rods, and people who have never fished are welcome.
+  Companies take individuals as well as groups. The season above is that of one of the oldest companies in Hout Bay, at work for more than 30 years. No page read gives a price.

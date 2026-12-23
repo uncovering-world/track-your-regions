@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: king-protea
+ids: {wikidata: Q1930962}
+statements:
+  name: King protea
+  alias: [Protea cynaroides, Giant protea, King sugar bush, Honeypot, Koningsprotea, isiQwane sobukumkani]
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope"}
+  held_at:
+    - {value: kirstenbosch, source: "https://www.sanbi.org/gardens/kirstenboch/garden-information/natural-vegetation/", note: "wild only near the top of Nursery Ravine, a climb"}
+    - {value: table-mountain, source: "https://en.wikipedia.org/wiki/Protea_cynaroides", note: "wild, by the photograph of the article's infobox"}
+    - {value: cape-of-good-hope, source: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope", note: "wild"}
+  season_rule: {value: "In flower at almost any time of the year, mainly from June to November", source: "https://www.sanbi.org/gardens/kirstenboch/garden-information/natural-vegetation/"}
+  access: {value: open, source: "https://www.sanbi.org/gardens/kirstenboch/garden-information/natural-vegetation/", note: "at Kirstenbosch, with the garden's ticket"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Protea_cynaroides"
+  picture: "Peninsula Sandstone Fynbos - KingProtea - Table Mountain.JPG"
+kinds:
+  wildlife: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1930962"
+  - "https://en.wikipedia.org/wiki/Protea_cynaroides"
+  - "https://af.wikipedia.org/wiki/Koningsprotea"
+  - "https://en.wikipedia.org/wiki/Cape_of_Good_Hope"
+  - "https://en.wikipedia.org/wiki/Cape_Floristic_Region"
+  - "https://www.sanbi.org/gardens/kirstenboch/garden-information/natural-vegetation/"
+unmodelled:
+  - fact: "The king protea grows wild in the fynbos from the Cederberg to Gqeberha"
+    class: one-of-many-places
+    missing: "the open set of mountains where a plant is met, most of them without a file"
+notes: |
+  South Africa's national flower, on its coat of arms and in the name of its cricket team, the Proteas. It has the largest flower head of its genus, 12 to 30 cm
+  across, with bracts from creamy white to deep crimson; the shrub is mostly about a metre high.
+  It belongs to the fynbos, the heathland of the Cape on poor sandstone soil, which must burn now and then: this protea shoots again from a thick stem under the ground.
+  Sunbirds and the Cape sugarbird come to its flowers.
+  The fynbos itself is a kind of vegetation, not another name of this plant.
