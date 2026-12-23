@@ -157,7 +157,8 @@ and is switched off in June 2027, and its hostname does not move over.
   - wait at least 5 s after a 429 that names no `Retry-After`.
 - *Code:*
   - Wikidata: `sync/componentItemQueries.ts` (`wbgetentities`, 50 ids, through `askWikipediaOnce`;
-    one id on a part's card, a curator's typing, `controllers/experience/partItemController.ts`),
+    every name of the items a World Heritage run is about to refuse, about forty at first and a few
+    later, ADR-0305; one id on a part's card, a curator's typing, `controllers/experience/partItemController.ts`),
     `worldViewImport/pointMatcher.ts` `fetchWikidataP625Batch`, `geocodeController.ts`
     (`wbsearchentities`, a curator's click), `controllers/experience/commemorationSearch.ts`
     (`wbsearchentities` + `wbgetentities`, a curator's typing) and
@@ -482,10 +483,11 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   component (ADR-0271). Every such reading was read by hand on #3139 (2026-12-19) before that use,
   and those of question version 6 are among them (#3179). The same pass asks a question of its own
   about the item a component holds by its World Heritage number, where it stands 150 m or more off or
-  states no coordinate, and refuses one read as another place at 0.9 or more (ADR-0301). It was
+  states no coordinate, and refuses one read as another place at 0.9 or more, twice, the second time
+  told every name the item has (ADR-0301, ADR-0305). It was
   evaluated on 1,600 parts on 2026-12-23 before that use, every refusal and a random hundred of the
-  suspicious kept ones read by hand. About 1,400 parts are asked about once, at most 1,000 a pass and
-  twelve a call, and later only those whose facts changed. And after a run the catalogue answers *two
+  suspicious kept ones read by hand. About 1,400 parts are asked about, at most 1,000 a pass and
+  twelve a call, about forty of them a second time beside that cap, and later only those whose facts changed. And after a run the catalogue answers *two
   places* to a near pair jev-1.16.0 reads so at 0.9 or more, the two standing apart on the ground
   (ADR-0291). All 110 readings over that line were read by hand on #3370 (2026-12-22) before that use. Each
   acceptance, refusal and answer also passes the card's deterministic guards, and the history shows it

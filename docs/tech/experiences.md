@@ -4065,7 +4065,12 @@ path needs.
      coordinate (`readHeldItems`, `services/sync/heldItems.ts`), and asks Jev about each whether it is
      the component (`heldItemQuestion.ts`), at most twelve of one site in a call, the sites with the
      fewest first. The switch, the cap of a pass and its stops are the candidates' (§ Component items). An
-     answer is kept under everything the question told, so an unchanged part is not asked again;
+     answer is kept under everything the question told, so an unchanged part is not asked again. Of an
+     item it is sure is another place it asks a second time, with every label and alias Wikidata has
+     for it, up to forty (`readAgain`, `labelsOf`: one live request for fifty items, since the subset
+     keeps no aliases; [ADR-0305](../decisions/0305-an-item-held-by-number-is-refused-only-on-two-sure-readings.md)). *Read
+     as another place* below means both times: a second answer less sure leaves the item on its part. Until the second question is
+     answered the item joins its part with no other place (`itemDoubtedSql`, `equalItemMerges.ts`);
   2. gives one place of their own to the kinds' records that joined the part by an item read so,
      refused before, or not believed in this run (`separateMembership` as the catalogue). An item read
      so now is refused in the same transaction. A visit stays on the part, its traveller is asked

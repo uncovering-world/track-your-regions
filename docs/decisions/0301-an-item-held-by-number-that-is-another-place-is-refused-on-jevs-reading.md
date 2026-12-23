@@ -1,7 +1,7 @@
 # ADR-0301: An item held by number that is another place is refused on Jev's reading
 
 **Date:** 2026-12-23
-**Status:** Accepted
+**Status:** Accepted — decisions 2 (the names told) and 3 (one reading) narrowed by [ADR-0305](0305-an-item-held-by-number-is-refused-only-on-two-sure-readings.md)
 
 ---
 
