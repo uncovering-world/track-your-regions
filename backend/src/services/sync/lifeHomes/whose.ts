@@ -10,7 +10,7 @@ import type { ListedPerson } from '../../famousPeople/people.js';
 import type { ReadArticle } from '../../jev/homeQuestion.js';
 import type { UnreadWhy } from '../../jev/askPairs.js';
 import type { ArticleReader } from './articles.js';
-import { articleOf, type HomeArticle, type HomeEdition, type LinkedPerson } from './articleStore.js';
+import { editionsOf, type HomeArticle, type LinkedPerson } from './articleStore.js';
 import { KNOWN_HOUSE_WIKIS, namedAfter } from './candidates.js';
 import { wikisOf, type ArticleLives, type HomePlace } from './choice.js';
 import { homeKey, type HomePair } from './homeText.js';
@@ -41,16 +41,6 @@ export const languageOfWiki = (wiki: string): string => {
   const code = wiki.replace(/wiki$/, '').replaceAll('_', '-');
   return ({ simple: 'en', 'be-x-old': 'be-tarask', 'zh-classical': 'lzh', 'zh-min-nan': 'nan', 'zh-yue': 'yue', no: 'nb' } as Record<string, string>)[code] ?? code;
 };
-
-/** The article each place is read by, of those that have one and are no tomb. */
-export function editionsOf(places: readonly HomePlace[]): Map<string, HomeEdition> {
-  const editions = new Map<string, HomeEdition>();
-  for (const { item, titles, tomb } of places) {
-    const edition = tomb ? null : articleOf(titles);
-    if (edition) editions.set(item, edition);
-  }
-  return editions;
-}
 
 /** One text of one place, and everybody it is asked about. */
 interface Asked { place: HomePlace; article: ReadArticle; people: Array<{ wikidata: string; name: string }> }

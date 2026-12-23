@@ -9,6 +9,8 @@
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
 import { pool } from '../../../db/index.js';
 import type { LifeHomeArticlesRow, LifeHomeLinksRow } from '../../../db/schema.generated.js';
+import { HOUSE_EDITIONS } from '../../dumps/houseArticles/editions.js';
+import type { HomePlace } from './choice.js';
 
 /** The edition an article is read in, and its title there. */
 export interface HomeEdition {
@@ -45,16 +47,20 @@ export interface ArticleStore {
   keepLinks(wiki: string, links: ReadonlyMap<string, LinkedPerson>): Promise<void>;
 }
 
-/**
- * The editions an article is read in, in order (ADR-0293 decision 3 was measured
- * on these); a place in none of them is read in the first it has.
- */
-const EDITIONS = ['enwiki', 'ruwiki', 'eswiki', 'frwiki', 'dewiki', 'ptwiki', 'plwiki', 'trwiki'];
-
-/** Which of its articles a place is read by, or null where it has none. */
+/** Which of its articles a place is read by, or null where none of the editions read has one (ADR-0300 decision 2). */
 export function articleOf(titles: Readonly<Record<string, string>>): HomeEdition | null {
-  const wiki = EDITIONS.find(edition => titles[edition]) ?? Object.keys(titles).sort()[0];
+  const wiki = HOUSE_EDITIONS.find(edition => titles[edition]);
   return wiki === undefined ? null : { wiki, title: titles[wiki] };
+}
+
+/** The article each place is read by, of those that have one and are no tomb. */
+export function editionsOf(places: readonly HomePlace[]): Map<string, HomeEdition> {
+  const editions = new Map<string, HomeEdition>();
+  for (const { item, titles, tomb } of places) {
+    const edition = tomb ? null : articleOf(titles);
+    if (edition) editions.set(item, edition);
+  }
+  return editions;
 }
 
 export const databaseArticles: ArticleStore = {

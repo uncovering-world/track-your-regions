@@ -25,7 +25,6 @@
  * (ADR-0293 decision 8).
  */
 
-import { sourcePlacesSql } from '../../../db/membership.js';
 import { pool } from '../../../db/index.js';
 import { readFamousPeople, type ListedPerson } from '../../famousPeople/people.js';
 import type { ActsReading } from '../../jev/actsQuestion.js';
@@ -52,15 +51,14 @@ import { placesOfSource, type House, type JoinMarkers, type LifePlace } from '..
 import { heldLifePlace, livesAfter, madeOf } from '../lifeMarkers/lifePlace.js';
 import { studiedOnly } from '../lifeMarkers/studies.js';
 import { ArticleReader } from './articles.js';
-import { articleOf, databaseArticles, type ArticleStore } from './articleStore.js';
-import { homePool } from './candidates.js';
+import { articleOf, databaseArticles, editionsOf, type ArticleStore } from './articleStore.js';
 import { chooseHomes, isTheirMuseum, type ChosenHome, type HomeChoice, type HomeLife, type HomePlace } from './choice.js';
 import { homeKey, type HomePair } from './homeText.js';
-import { homePlaces } from './places.js';
+import { candidateHomes, heldHomes } from './pool.js';
 import { readHomeActs } from './reading.js';
 import { databaseHomeReadings, type HomeReadingStore } from './readingStore.js';
-import { buildingsOfLives, namesOfPeople } from './statements.js';
-import { editionsOf, languageOfWiki, whoseHomes, type WhoseHomes } from './whose.js';
+import { namesOfPeople } from './statements.js';
+import { languageOfWiki, whoseHomes, type WhoseHomes } from './whose.js';
 
 const LOG_PREFIX = '[Famous People\'s Houses Sync]';
 
@@ -82,25 +80,6 @@ export interface HomeRun {
   isCancelled: () => boolean;
   onPhase: (message: string) => void;
   onWait?: (wait: Parameters<typeof waitMessage>[1], budget: WaitBudget) => void;
-}
-
-/** The items the source knows places by. */
-async function heldHomes(): Promise<Set<string>> {
-  const { rows } = await pool.query<{ external_id: string }>(
-    `SELECT m.external_id FROM ${sourcePlacesSql('e', 'm')} WHERE m.source_id = $1 AND m.external_id ~ '^Q[1-9][0-9]*$'`,
-    [LIFE_HOMES_SOURCE_ID],
-  );
-  return new Set(rows.map(row => row.external_id));
-}
-
-/** Every place that may be a home: by the people's statements, by the pool, and those already held. */
-export async function candidateHomes(
-  listed: ReadonlyMap<string, ListedPerson>, held: ReadonlySet<string>, run: Pick<HomeRun, 'wikidata' | 'onPhase'>,
-): Promise<HomePlace[]> {
-  const statements = await buildingsOfLives(run.wikidata, [...listed.keys()]);
-  run.onPhase('Reading which museums and houses may be somebody\'s home...');
-  const homes = await homePool(listed.values());
-  return homePlaces([...homes, ...statements.keys(), ...held], statements);
 }
 
 /** What the articles say, and which places the run chooses by them and by the people's statements. */
