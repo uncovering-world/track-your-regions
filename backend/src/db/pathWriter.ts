@@ -132,13 +132,12 @@ export async function linedItems(sourceId: number): Promise<string[]> {
  * whose place another kind admits is left as it stands, its line the one last
  * read (ADR-0236). With `places`, only those places' records are read and
  * written (#3293): what a run's after-step reads for the places it created
- * or moved, which it then places itself. A line read live for an item the
+ * or moved. A line read live for an item the
  * layer was not cut for stands until a build cuts it (`liveViewStandsSql`). Every line
  * the source holds is stamped with the layer it was read from, and the places
  * whose line changed (a new one, another, or none any more) are answered. The
- * statement commits on its own; the build then places every place
- * `placedByLines` names, so a build stopped in between leaves nothing the
- * next one does not place.
+ * statement commits on its own, and its commit places every place whose line
+ * changed (`settle_place_ground()`, #3351).
  */
 export function writeLines(sourceId: number, layerInstant: Date, places?: readonly number[]): Promise<ViewsWritten> {
   return writeRecordViews(pool, {
@@ -170,26 +169,4 @@ export function writeLiveLines(sourceId: number, live: LiveRead, readAt: Date): 
     door: 'qlever',
     readAt,
   });
-}
-
-/**
- * The places whose regions a line decides, which each build places again
- * (ADR-0212): every place that holds a line, and every place a line may have
- * placed before: an `experience_shape_regions` row of basis `line`, or of
- * basis `nearest`, which a line's end on no leaf and a line no leaf holds
- * write (ADR-0252). The second set holds a place whose line is gone and whose
- * regions still carry it; a coordinate's `nearest` row named with it is placed
- * where it stands. A build
- * stopped between writing the lines and placing them leaves both sets as
- * they were, so the next build places what the stopped one did not, though
- * no line changes then.
- */
-export async function placedByLines(): Promise<number[]> {
-  const result = await pool.query<{ id: number }>(
-    `SELECT e.id FROM experiences e WHERE e.path IS NOT NULL
-     UNION
-     SELECT esr.experience_id FROM experience_shape_regions esr WHERE esr.basis IN ('line', 'nearest')
-     ORDER BY 1`,
-  );
-  return result.rows.map(row => row.id);
 }

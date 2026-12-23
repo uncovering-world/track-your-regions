@@ -587,8 +587,8 @@ async function runBeside(ctx, source, job) {
 export async function afterRun(ctx) {
   // A cut already under way read the catalogue before the runs wrote it, so this one is the build's own.
   const layer = await keepDump(ctx, 'osm-planet', 'layer', { adopt: false });
-  // A placement the cut could not finish is left by the worker to its next build and said in the outcome (layerBuild.ts).
-  if (layer.outcome && /not placed again|were not read from this layer/.test(layer.outcome)) {
+  // Lines or outlines the cut could not read and place are left by the worker to its next build and said in the outcome (layerBuild.ts).
+  if (layer.outcome && /were not read from this layer/.test(layer.outcome)) {
     ctx.note(`the layer's build ${layer.buildId} left part of its work to the next one: ${layer.outcome}`);
   }
   const sources = await ctx.api.call('sources');

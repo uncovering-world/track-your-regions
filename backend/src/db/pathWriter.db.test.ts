@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
-import { linedItems, placedByLines, writeLines } from './pathWriter.js';
+import { linedItems, writeLines } from './pathWriter.js';
 import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 
 /**
@@ -151,31 +151,15 @@ describe("a bridge's line from the OpenStreetMap layer (ADR-0212)", () => {
     expect(await regions()).toEqual([ROOT, LEAF_A, LEAF_B]);
   });
 
-  it('names for placement every place a line decides, and one whose line is gone until it is placed again', async () => {
+  it('places a bridge by its line as the line is written, and by its point as the line goes (#3351)', async () => {
     await layer(BRIDGE);
     await written();
-    expect(await placedByLines()).toContain(BRIDGE);
-    await assignRegionsForExperiences([BRIDGE], WORLD_VIEW);
     expect(await regions()).toEqual([ROOT, LEAF_A, LEAF_B]);
 
-    // The objects go: the line goes, and its regions stay until the place is placed again.
+    // The objects go, and the regions the line gave go with it, in one commit.
     await pool.query('DELETE FROM osm_objects WHERE osm_id BETWEEN 98340001 AND 98349999');
     await written();
-    expect(await placedByLines()).toContain(BRIDGE);
-    await assignRegionsForExperiences([BRIDGE], WORLD_VIEW);
     expect(await regions()).toEqual([ROOT, LEAF_A]);
-    expect(await placedByLines()).not.toContain(BRIDGE);
-  });
-
-  it('names a place a line put only in its nearest leaf, once the line is gone, until it is placed again', async () => {
-    // As the Hong Kong–Zhuhai–Macau Bridge, in Hong Kong only by an end's nearest leaf.
-    await pool.query(
-      `INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'nearest')`, [BRIDGE, LEAF_B],
-    );
-    expect(await placedByLines()).toContain(BRIDGE);
-    await assignRegionsForExperiences([BRIDGE], WORLD_VIEW);
-    expect(await regions()).toEqual([ROOT, LEAF_A]);
-    expect(await placedByLines()).not.toContain(BRIDGE);
   });
 
   it('answers a line only when it changed, and stamps the layer it was read from', async () => {

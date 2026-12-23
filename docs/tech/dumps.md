@@ -1639,16 +1639,14 @@ command line.
    unless the place shows it under a curator's claim, which keeps it marked
    missing (ADR-0146 decision 4). A refused record whose place another kind
    admits is left out of the statement and keeps the line last read
-   (`refusedKeepsGroundSql`, ADR-0236). Then every
-   place a line decides is placed again in every world view with geometry
-   (`placedByLines`: each place holding a line, and each a line placed
-   before; `assignRegionsForExperiences`, `experiences.md` § Region
-   assignment), whether or not its line changed: the lines commit first, so a
-   build stopped before placing them leaves the next build to place them.
-   That costs about a second a build. The summary says how many hold a line,
-   how many lines changed and how many places were placed, or that they were
-   not; a failure to read the lines or to place them is a note too, and the
-   layer stays. Measured on build 74's objects on 2026-11-15: 194 of the 233
+   (`refusedKeepsGroundSql`, ADR-0236). The commit
+   that writes the lines places every place whose line changed in every world
+   view with geometry (`settle_place_ground()`, `geometry-columns.md` § A
+   place's ground), so a line and the regions it gives are written together or
+   not at all, and a build that stopped leaves nothing to place. The summary
+   says how many hold a line and how many lines changed; a failure to read the
+   lines or to place them is a note, the lines of the last build stay, and so
+   does the layer. Measured on build 74's objects on 2026-11-15: 194 of the 233
    offered places take a line, from 687 objects of about 30 thousand points,
    0.5 MB of geometry over a 12 GB layer. With the arrivals waiting for a
    curator (ADR-0235), on build 82's objects on 2026-12-03, the kind's items
@@ -1671,7 +1669,7 @@ command line.
    is left out, merged into one `MultiLineString`. A refused street another
    kind admits keeps the line last read (ADR-0236). The summary says how many
    streets and promenades hold a line and how many changed, and they are
-   placed with the bridges (`placedByLines`). On build 84 (2026-12-03) the
+   placed as the bridges are. On build 84 (2026-12-03) the
    statement takes 0.6 s and lines 733 of the 883 streets and promenades
    outside #2770's districts from the objects that layer kept whole; the
    relations, the pedestrian-area relations and the tagged ways past the
@@ -1720,17 +1718,13 @@ command line.
    tier 4 outlines an estimated 562 parts rather than 272: 285 parts gain an
    outline, 127 of them of a hectare or more, and 5 take their item's area
    where tier 3 gave them a polygon of the site now over twice that area or
-   under a quarter of it (Ħaġar Qim). Then
-   every place showing an outline, whichever source's, every place an
-   outline placed before and every part that followed is placed again
-   (`placedByOutlines`), so a place
-   whose shown outline passed to another source's is among them: the
-   outlines commit first and the world views are placed one after another,
-   so a build stopped anywhere in between leaves the next build to place
-   them. The summary says how
-   many sites and squares hold an outline, how many parts of serial sites do,
-   how many of each changed and how many places were placed; a failure is a
-   note, and the layer stays.
+   under a quarter of it (Ħaġar Qim). The
+   commit that writes the outlines places every place whose shown outline
+   changed, one whose outline passed to another source's among them. The parts
+   whose points follow their outlines come after it, each site's in a commit of
+   its own, which places them. The summary says how
+   many sites and squares hold an outline, how many parts of serial sites do
+   and how many of each changed; a failure is a note, and the layer stays.
 
    **Between builds** (#3293), a run reads the same statements from the
    layer in place for the places it created or moved, the set its own

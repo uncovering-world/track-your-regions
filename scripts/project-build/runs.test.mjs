@@ -544,9 +544,9 @@ describe('afterRun', () => {
     expect(ctx.notes[0]).toMatch(/a component-items search of UNESCO World Heritage Sites was already running, for every site or for one.*started its own/);
   });
 
-  it("lets a cut already under way finish rather than take it, since it read the catalogue before the runs, and names a placement its own cut left", async () => {
+  it("lets a cut already under way finish rather than take it, since it read the catalogue before the runs, and names the lines its own cut left", async () => {
     let underWay = true;
-    const outcome = 'Kept the layer. The places their lines decide were not placed again';
+    const outcome = "Kept the layer. the lines of the bridges, tunnels and dams were not read from this layer, and their places keep the last build's";
     const answers = sequence(
       () => ({ dumps: [{ key: 'osm-planet', progress: { buildId: 29, kind: 'keep', status: 'reading', message: 'Cutting' }, builds: [] }] }),
       () => ({ dumps: [{ key: 'osm-planet', progress: null, builds: [{ id: 29, status: 'success', dumpDate: '2026-12-12' }] }] }),
@@ -567,7 +567,7 @@ describe('afterRun', () => {
     const ctx = ctxOf(api);
     expect(await afterRun(ctx)).toMatch(/cut again \(build 30, 2026-12-13\)/);
     expect(ctx.notes[0]).toMatch(/a keep build of osm-planet \(29\) was under way; the build let it finish/);
-    expect(ctx.notes[1]).toMatch(/the layer's build 30 left part of its work to the next one: .*not placed again/);
+    expect(ctx.notes[1]).toMatch(/the layer's build 30 left part of its work to the next one: .*were not read from this layer/);
   });
 
   it('waits for a picture repair a stopped build left running rather than fail on its 409', async () => {

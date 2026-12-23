@@ -185,9 +185,8 @@ export interface StreetCut {
  * stands, its line the one last read (ADR-0236). With `places`, only those
  * places' streets are read and written (#3293): what a run's after-step reads
  * for the places it created or moved. A line read live for an item the layer
- * was not cut for stands until a build cuts it (`liveViewStandsSql`). Answers the places whose line changed;
- * placing them is `placedByLines`'s after a build, as for the bridges, and
- * the after-step's for the places it read.
+ * was not cut for stands until a build cuts it (`liveViewStandsSql`). Answers the places whose line changed,
+ * which the statement's commit places (`settle_place_ground()`, #3351).
  */
 export function writeStreetLines(layerInstant: Date, cut: StreetCut, places?: readonly number[]): Promise<ViewsWritten> {
   return writeRecordViews(pool, {

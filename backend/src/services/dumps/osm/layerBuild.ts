@@ -61,13 +61,12 @@ import {
 } from './layerSelection.js';
 import { currentLayerRules, LAYER_STYLE } from './layerRules.js';
 import { refillRegionShapes } from './layerShapes.js';
-import { placedByLines, writeLines } from '../../../db/pathWriter.js';
+import { writeLines } from '../../../db/pathWriter.js';
 import { BRIDGES_SOURCE_ID } from '../../sync/bridges/source.js';
 import { readPartOutlines } from '../../sync/osm/partOutlines.js';
 import { layerHeld } from '../../sync/osm/placesOutlines.js';
-import { placedByOutlines, writeSiteOutlines } from '../../sync/osm/siteOutlines.js';
+import { writeSiteOutlines } from '../../sync/osm/siteOutlines.js';
 import { writeStreetLines } from '../../sync/osm/streetLines.js';
-import { assignRegionsForExperiences, worldViewsWithGeometry } from '../../sync/regionAssignmentService.js';
 import { STREET_HIGHWAYS, STREET_REACH_M, STREET_WAYS_CUT, streetArea, streetItems, streetsFile } from './layerStreets.js';
 import { heldSiteRelations, SITE_MEMBERS_FILE, SITE_RELATIONS_FILTER, siteMembersFile, siteMembersOf } from './layerSites.js';
 import { dropImportProperties, dropNextTable, indexNextTable, MIDDLE_PREFIX, nextStreetLines, nextTableCount, NEXT_TABLE, swapIn } from './layerTables.js';
@@ -345,14 +344,12 @@ async function regionShapesFrom(items: DrawnItems, options: LayerBuildOptions): 
 /**
  * Read the lines of the places Bridges & engineering marvels admits, and of
  * the streets and promenades Squares & streets admits, from the layer just
- * swapped in, current to `currentTo`, then place every place a
- * line decides (`placedByLines`, ADR-0212), and say what happened. Every such
- * place is placed on every build, not only the ones whose line changed: the
- * lines commit before placement, so a build stopped in between would
- * otherwise leave a new line that never placed its place. As for the region
+ * swapped in, current to `currentTo`, and say what happened. A line that
+ * changed places its place in the same commit (`settle_place_ground()`,
+ * #3351), so a line whose placement fails is not written. As for the region
  * shapes, the layer stands whether or not either step succeeds, and a
  * failure is a note on the build: lines left as they were are read again by
- * the next build, and places not placed are placed by it.
+ * the next build.
  */
 async function linesFrom(currentTo: string, options: LayerBuildOptions): Promise<string> {
   options.onPhase('Reading the lines of the bridges, tunnels and dams the layer keeps whole...');
@@ -372,26 +369,15 @@ async function linesFrom(currentTo: string, options: LayerBuildOptions): Promise
   } catch (error) {
     options.onNote?.(`the lines of the streets and promenades were not read from this layer, and their places keep the last build's: ${error instanceof Error ? error.message : String(error)}`);
   }
-  options.onPhase('Placing the places their lines decide...');
-  try {
-    const places = await placedByLines();
-    if (places.length > 0) {
-      for (const worldView of await worldViewsWithGeometry()) await assignRegionsForExperiences(places, worldView);
-    }
-    return `${read}. ${places.length.toLocaleString('en')} places were placed by their lines`;
-  } catch (error) {
-    options.onNote?.(`the places their lines decide were not placed again, and the next build places them: ${error instanceof Error ? error.message : String(error)}`);
-    return `${read}. The places their lines decide were not placed again`;
-  }
+  return read;
 }
 
 /**
  * Read the outlines of the World Heritage sites and the squares, and of each
  * part of a serial site (ADR-0242), from the layer just swapped in, current to
  * `currentTo`, letting a part whose point an outline decides follow it
- * (`readPartOutlines`); then place every place an outline decides
- * (`placedByOutlines`) and every part that followed, and say what
- * happened. As for the lines, the layer stands whether or not either step
+ * (`readPartOutlines`), and say what happened. As for the lines, what
+ * changed is placed in the commit that writes it, the layer stands whether or not either step
  * succeeds, and a failure is a note on the build: outlines left as they were
  * are read again by the next build.
  */
@@ -410,27 +396,15 @@ async function outlinesFrom(
     options.onNote?.(`the outlines of the World Heritage sites and the squares were not read from this layer, and their places keep the last build's: ${error instanceof Error ? error.message : String(error)}`);
   }
   options.onPhase('Reading the outlines of the parts of serial World Heritage sites...');
-  let parts: number[] = [];
   try {
     const written = await readPartOutlines(new Date(currentTo));
-    parts = written.followed;
     stepsRead += 1;
     read += `. ${written.held.toLocaleString('en')} parts of serial sites hold an outline, `
       + `and ${written.changed.length.toLocaleString('en')} of them changed`;
   } catch (error) {
     options.onNote?.(`the outlines of the parts of serial World Heritage sites were not read from this layer, and their places keep the last build's: ${error instanceof Error ? error.message : String(error)}`);
   }
-  options.onPhase('Placing the places their outlines decide...');
-  try {
-    const places = [...new Set([...await placedByOutlines(), ...parts])].sort((a, b) => a - b);
-    if (places.length > 0) {
-      for (const worldView of await worldViewsWithGeometry()) await assignRegionsForExperiences(places, worldView);
-    }
-    return { said: `${read}. ${places.length.toLocaleString('en')} places were placed by their outlines`, stepsRead };
-  } catch (error) {
-    options.onNote?.(`the places their outlines decide were not placed again: ${error instanceof Error ? error.message : String(error)}`);
-    return { said: `${read}. The places their outlines decide were not placed again`, stepsRead };
-  }
+  return { said: read, stepsRead };
 }
 
 /**
