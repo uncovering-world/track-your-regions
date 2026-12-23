@@ -6832,7 +6832,8 @@ house gives the place its record and its name:
 
 Two places a curator set apart stay two on every one of these ways (`apartFrom`, read by the rule of
 `db/keptApart.ts`, ADR-0299 decision 5): the pair answered *two
-places*, one separated from the other, or a merge of the two undone. The markers' run then chooses the marker
+places*, one separated from the other, or a merge of the two undone. Each join asks it again under the
+locks it takes (`curatorKeepsApart`), since a curator may answer while a run is going. The markers' run then chooses the marker
 as if that house were not there. An answer the catalogue gave alone does not hold them apart.
 
 Both runs join them, the houses' before it writes a house and the markers' before it chooses, and the

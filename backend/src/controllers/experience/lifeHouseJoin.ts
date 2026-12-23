@@ -20,13 +20,15 @@
  *   record of a kind, so the two are not folded.
  *
  * Two places a curator set apart stay two, whichever of these would join them
- * (`apartFrom`, ADR-0299 decision 5).
+ * (ADR-0299 decision 5): as the run read it (`apartFrom`), and asked again under
+ * the locks of each join, since a curator may answer while a run is going.
  */
 
 import type { PoolClient } from 'pg';
 import { LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID } from '@tyr/shared/commemorates';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
+import { curatorKeepsApart } from '../../db/keptApart.js';
 import { holdPairingShared, lockTwoExperiences } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
@@ -57,7 +59,7 @@ async function placeOfHouse(client: Pick<PoolClient, 'query'>, item: string): Pr
   return rows[0] ?? null;
 }
 
-async function inTransaction(write: (client: PoolClient) => Promise<void>): Promise<void> {
+async function inTransaction<T>(write: (client: PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();
   let unusable: Error | undefined;
   try {
@@ -65,8 +67,9 @@ async function inTransaction(write: (client: PoolClient) => Promise<void>): Prom
     // The views' trees and the pairing key before any place, as a merge takes them (`db/locks.ts`).
     await shareViewTrees(client);
     await holdPairingShared(client);
-    await write(client);
+    const answer = await write(client);
     await client.query('COMMIT');
+    return answer;
   } catch (error) {
     unusable = await rollbackQuietly(client);
     throw error;
@@ -75,34 +78,40 @@ async function inTransaction(write: (client: PoolClient) => Promise<void>): Prom
   }
 }
 
+/**
+ * What came of one marker and one house: `became` where the marker's place is
+ * the house now, `waiting` where the house has no place yet that the marker could join.
+ */
+type Joining = 'became' | 'joined' | 'waiting' | 'apart';
+
 const recordOf = (marker: LifePlace) => ({ sourceId: LIFE_MARKERS_SOURCE_ID, externalId: marker.externalId });
 const recordOfHouse = (house: House) => ({ sourceId: LIFE_HOMES_SOURCE_ID, externalId: house.externalId });
 
-/** The marker's visits on the house's place too, and the marker offered no more, logged as the run's act. */
-const standBehind = (marker: LifePlace, houseId: number, syncLogId: number | null): Promise<void> => inTransaction(async (client) => {
+/**
+ * The marker's visits on the house's place too, and the marker offered no more,
+ * logged as the run's act. Neither where a curator has set the two apart since
+ * the run read its markers: no later run takes the visits off the house again.
+ */
+const standBehind = (marker: LifePlace, houseId: number, syncLogId: number | null): Promise<Joining> => inTransaction(async (client) => {
   const locked = await lockTwoExperiences(client, marker.placeId, houseId);
-  if (!locked) return;
+  if (!locked) return 'joined';
+  if (await curatorKeepsApart(client, marker.placeId, houseId)) return 'apart';
   const membership = await standDownRecord(client, locked.get(marker.placeId)!.lock, recordOf(marker));
   // Taken off, or answered by a curator, since the run read it.
-  if (!membership) return;
+  if (!membership) return 'joined';
   await foldVisits(client, marker.placeId, houseId);
   const { rows: [house] } = await client.query<{ name: string }>('SELECT name FROM experiences WHERE id = $1', [houseId]);
   await logCurationAct(client, {
     action: 'admission_changed', curatorId: null, syncLogId, experienceId: marker.placeId, membership,
     details: { systemNote: `It stands at ${house.name}, which is in the list instead` },
   });
+  return 'joined';
 });
 
 const becomeHouse = (marker: LifePlace, house: House): Promise<void> => inTransaction(async (client) => {
   const locked = await lockTwoExperiences(client, marker.placeId, marker.placeId);
   if (locked) await giveRecordToSource(client, locked.get(marker.placeId)!.lock, recordOf(marker), recordOfHouse(house));
 });
-
-/**
- * What came of one marker and one house: `became` where the marker's place is
- * the house now, `waiting` where the house has no place yet that the marker could join.
- */
-type Joining = 'became' | 'joined' | 'waiting' | 'apart';
 
 async function joinOne(house: House, marker: LifePlace, syncLogId: number | null): Promise<Joining> {
   const place = await placeOfHouse(pool, house.externalId);
@@ -121,8 +130,7 @@ async function joinOne(house: House, marker: LifePlace, syncLogId: number | null
     return refusal ? 'waiting' : 'joined';
   }
   // A curator's own word on the marker stands beside the house.
-  if (marker.admitted && !marker.pinned) await standBehind(marker, place.id, syncLogId);
-  return 'joined';
+  return marker.admitted && !marker.pinned ? standBehind(marker, place.id, syncLogId) : 'joined';
 }
 
 /**
