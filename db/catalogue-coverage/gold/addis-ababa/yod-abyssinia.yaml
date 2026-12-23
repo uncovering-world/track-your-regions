@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yod-abyssinia
+statements:
+  name: Yod Abyssinia
+  alias: [YOD Abyssinia Cultural Restaurant, Yod Abyssinia Traditional Restaurant]
+  shape: point
+  location: {value: {lat: 8.99125, lon: 38.7935}, source: "https://www.openstreetmap.org/node/756029107", note: "the Bole house, some 120 m from the Brass hospital; the map has a second mark of the name 230 m to the north"}
+  placed_in: Ethiopia > Addis Ababa
+  founded: {from: "2003", source: "https://addisfortune.news/in-addis-abeba-tourist-numbers-rise-but-tables-stay-empty", note: "The Reporter of 22 February 2020 too"}
+  stood: {source: "https://addisfortune.news/in-addis-abeba-tourist-numbers-rise-but-tables-stay-empty", note: "no page read dates the house itself"}
+  use: {value: restaurant with a show, source: "https://shebamiles.ethiopianairlines.com/partners/dining/yod-abyssinia-traditional-restaurant"}
+  access: {value: open, source: "https://addisfortune.news/in-addis-abeba-tourist-numbers-rise-but-tables-stay-empty", note: "trading on 24 May 2025, with fewer guests than before. Every day until late (Ethiopian Airlines), the show from 7:30 pm (ArrivalGuides), by pages with no date; no dated page of 2026 and no price was found"}
+  visible: something
+  address: {value: "Cameroon Street, Bole", source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/dining/yod-abyssinia-122404"}
+  picture: {value: "Ethiopia IMG 4720 Addis Abeba (27693921079).jpg", note: "in December 2017"}
+kinds:
+  live-music-venues: {}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.openstreetmap.org/node/756029107"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://shebamiles.ethiopianairlines.com/partners/dining/yod-abyssinia-traditional-restaurant"
+  - "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/dining/yod-abyssinia-122404"
+  - "https://roadsandkingdoms.com/2016/everymans-drink-descended-ancient-royal-libations/"
+  - "https://addisfortune.news/in-addis-abeba-tourist-numbers-rise-but-tables-stay-empty"
+  - "https://www.thereporterethiopia.com/9338/"
+unmodelled: []
+notes: |
+  A cultural restaurant with live music and the dances of Ethiopia's peoples, over 40 dishes, fasting ones among them, and a coffee ceremony. By Wikivoyage it is where embassies and residents take their guests. A writer of Roads & Kingdoms had
+  a first tej there, in 2016.
+  The house meant is the one in Bole, near the airport, to which Ethiopian Airlines' page and ArrivalGuides send a visitor and where Justin Trudeau was a guest (The Reporter). Wikivoyage names another in
+  Seychelles Street, in the Old Airport quarter, at 8.99666, 38.73191. Its own web address was for sale in December 2026 and is not given.

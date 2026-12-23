@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-entoto
+ids: {wikidata: [Q2671162, Q5380644]}
+statements:
+  name: Mount Entoto
+  alias: [Entoto, Entoto Hills, Entoto Mountains, Monte Entoto, እንጦጦ]
+  shape: area
+  location: {lat: 9.11556, lon: 38.77222}
+  placed_in: Ethiopia > Addis Ababa
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "on foot or by road; no page read names a ticket for the mountain, but the park on its slope has one. The British government's advice, read in December 2026, names Entoto among the areas of the city where crime has increased, robberies at knifepoint among it, and says not to go alone if possible"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mount_Entoto"
+  picture: {value: "Mount Entoto.jpg", note: "in November 2005"}
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mount_Entoto"
+  - "https://en.wikipedia.org/wiki/Entoto_Mountains"
+  - "https://fr.wikipedia.org/wiki/Entoto"
+  - "https://it.wikipedia.org/wiki/Monte_Entoto"
+  - "https://am.wikipedia.org/wiki/እንጦጦ"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security"
+unmodelled: []
+notes: |
+  The mountain at the city's northern edge, 3,200 metres high, which looks down on all of Addis Ababa. One goes for the view, for the two churches and the palace on the ridge, and to walk; Entoto Park is on its slope.
+  Menelik II lived on it and built his palace there before he founded the city below. The churches of St Mary and St Raguel stand on the ridge, and the mountain is held to be sacred.
+  Its eucalyptus trees came from Australia in Menelik's reign and were mostly planted in Haile Selassie's; the forest is called the lung of the city, and gives it firewood; in 2011 thousands of women carried it down on their backs. The ridge parts the waters of the
+  Blue Nile from those of the Awash. The Ethiopian Space Science Society has an observatory on top.
+  The articles' points lie some 5 km apart.

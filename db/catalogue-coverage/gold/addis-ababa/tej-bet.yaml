@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tej-bet
+statements:
+  name: Drinking tej in a tej bet
+  alias: [Tej bet, Tejbet, Tejbeit, Tej house]
+  shape: none
+  is_class: true
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://www.thereporterethiopia.com/23258/"}
+  access: {value: open, source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/barsandnightlife/tobia-teje-house-122501", note: "to all; the guide names the Tobia Teje House in Haile Gebreselassie Road, daily 10 am to 9:30 pm, with a garden and an English menu, without a date"}
+  picture: {value: "Bar Life, Addis, Ethiopia (8219586230).jpg", note: "in November 2012"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tej"
+  - "https://en.wikipedia.org/wiki/Azmari"
+  - "https://www.thereporterethiopia.com/23258/"
+  - "https://roadsandkingdoms.com/2016/everymans-drink-descended-ancient-royal-libations/"
+  - "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/barsandnightlife/tobia-teje-house-122501"
+unmodelled:
+  - fact: "Tej houses are found all over Addis Ababa, the Tobia Teje House among them"
+    class: one-of-many-places
+    missing: "a subject met at an open set of places, none of which has a file"
+notes: |
+  A plain bar that sells tej, the honey wine, cloudy and yellow, from a round glass flask, the berele. One asks for it mild, medium or strong. The English article gives it 7 to 11% as a rule, Roads & Kingdoms
+  up to 16%, and the city lies high.
+  Before the 1900s only the king and those in his presence drank it. Later nearly every neighbourhood had a house for tej or for tella, the home-made beer; bars with bottled beer have taken most of their guests (The Reporter, 23 April 2022).
+  In some of them an azmari sings.

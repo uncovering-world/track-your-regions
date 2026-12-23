@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: addis-ababa-stadium
+ids: {wikidata: Q352962}
+statements:
+  name: Addis Ababa Stadium
+  alias: [Addis Abeba Stadium, Haile Selassie Stadium, Ydnekachew Tessema Stadium, Stadio Littorio, "አዲስ አበባ ስታዲየም"]
+  shape: area
+  location: {lat: 9.01331, lon: 38.75642}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "1940", source: "https://en.wikipedia.org/wiki/Addis_Ababa_Stadium"}
+  construction: {until: "1940", source: "https://en.wikipedia.org/wiki/Addis_Ababa_Stadium"}
+  use: {value: stadium, from: "1940", source: "https://en.wikipedia.org/wiki/Addis_Ababa_Stadium", note: "football and athletics"}
+  access: {value: open, source: "https://www.thereporterethiopia.com/50485/", note: "for matches: over 20,000 people saw one of the league of 2025/26 there. No page read gives a ticket's price or a tour"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Addis_Ababa_Stadium"
+  picture: {value: "Addis Ababa Stadium.jpg", note: "in 2010, before the works"}
+  outline: {osm: way/8110602}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Addis_Ababa_Stadium"
+  - "https://fr.wikipedia.org/wiki/Stade_d'Addis-Abeba"
+  - "https://de.wikipedia.org/wiki/Addis-Abeba-Stadion"
+  - "https://it.wikipedia.org/wiki/Stadio_Addis_Abeba"
+  - "https://am.wikipedia.org/wiki/አዲስ_አበባ_ስታዲየም"
+  - "https://addisfortune.news/stadium-upgrade"
+  - "https://addisfortune.news/infrastructure-woes-derail-hosting-football-dream"
+  - "https://www.thereporterethiopia.com/35315/"
+  - "https://www.thereporterethiopia.com/50485/"
+unmodelled: []
+notes: |
+  The city's football ground, between the old railway station and Meskel Square. The Italian occupiers built it as the Stadio Littorio; it bore Haile Selassie's name until 1974, and is also called
+  after Ydnekachew Tessema.
+  Ethiopia won the Africa Cup of Nations on it in 1962, against the United Arab Republic, and the cups of 1968 and 1976 were decided on it too. Abebe Bikila and Haile Gebrselassie ran there, and it had the African Athletics
+  Championships of 2008. It holds 20,000 by the English and the French article, 35,000 by the German, the Italian and the Amharic one; in July 2023 22,000
+  new seats were in and more were to follow (The Reporter).
+  Works to bring it up to the African confederation's standards began in 2020, and for four years the city's clubs had to play in the regions (Addis Fortune, 27 October 2024). In spring 2026 it was in use again:
+  Ethiopian Coffee beat Saint George 3–1 before a full house (The Reporter, 2 May 2026).
+  A larger stadium of 62,000 seats is still being built elsewhere in the city, and is due in 2027 (the English article).

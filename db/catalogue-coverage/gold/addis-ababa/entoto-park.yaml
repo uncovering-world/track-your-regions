@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: entoto-park
+ids: {wikidata: Q122999822}
+statements:
+  name: Entoto Park
+  alias: [Entoto Natural Park, "እንጦጦ ፓርክ"]
+  shape: area
+  location: {value: {lat: 9.08664, lon: 38.76242}, source: "https://en.wikipedia.org/wiki/Entoto_Natural_Park"}
+  placed_in: Ethiopia > Addis Ababa
+  within: {value: mount-entoto, source: "https://en.wikipedia.org/wiki/Entoto_Natural_Park", note: "on its south-eastern slopes"}
+  stood: {from: "2020-10-10", source: "https://en.wikipedia.org/wiki/Entoto_Natural_Park", note: "the opening of the park as it is now"}
+  construction: {until: "2020-10-10", source: "https://en.wikipedia.org/wiki/Entoto_Natural_Park", note: "within a year"}
+  access: {value: open, source: "https://airial.travel/attractions/ethiopia/addis-ababa/entoto-park-addis-ababa-tJujHPQQ", note: "a foreign adult pays 1,000 birr, a foreign child 500, a resident 200, by visitors quoted on a page of 2026; no official page with the price or the hours was found"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Entoto_Natural_Park"
+  picture: {value: "Entoto Park, September 2022.jpg", note: "in September 2022"}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Entoto_Natural_Park"
+  - "https://en.wikipedia.org/wiki/Mount_Entoto"
+  - "https://www.fanabc.com/english/?p=53315"
+  - "https://airial.travel/attractions/ethiopia/addis-ababa/entoto-park-addis-ababa-tJujHPQQ"
+  - "https://ethiopianrun.org/our-races/entoto-park-cbe-run/"
+  - "https://addisfortune.news/as-summer-winds-down-entoto-park-revs-up"
+unmodelled: []
+notes: |
+  Eucalyptus forest above the city with paved paths to walk, run and ride, and with cafes, a horse yard, a go-kart track, a small lake and a library in it. People come for the air and the view.
+  It has four gates: Sululta, Qechene, Addis Gebeya and Shero Meda (Addis Fortune, September 2020).
+  It was a natural park of 1,300 hectares, between 2,600 and 3,100 metres high, with little in it, until the prime minister's project of 2020 built it up. In 2023 its management counted at least 1,000 visitors a day, of whom 500 to 600 were foreigners.
+  A run of 5 km is held in it on the first Saturday of every month at 8 in the morning.
+  The churches of Entoto and Menelik's palace on the ridge cannot be reached from inside the park, by a visitor's word on the guide's page; the same visitor found that ride-hailing cars do not come to its gates.

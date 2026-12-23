@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hilton-addis-ababa
+ids: {wikidata: Q72812966}
+statements:
+  name: Hilton Addis Ababa
+  alias: [Addis Ababa Hilton, Hilton Addis, "ሂልተን አዲስ አበባ"]
+  shape: area
+  location: {lat: 9.01851, lon: 38.76498}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "1969", source: "https://en.wikipedia.org/wiki/Hilton_Addis"}
+  construction:
+    - {until: "1969", source: "https://en.wikipedia.org/wiki/Hilton_Addis"}
+    - {until: "1987", source: "https://en.wikipedia.org/wiki/Hilton_Addis", note: "the garden wing"}
+  use: {value: hotel, from: "1969", source: "https://en.wikipedia.org/wiki/Hilton_Addis"}
+  access: {value: open, source: "https://capitalethiopia.com/2026/10/01/eih-unveils-55-million-hilton-garden-inn-development/", note: "for guests of the hotel, its restaurants and its pool; no page read gives a price for the day"}
+  visible: something
+  website: "https://www.hilton.com/en/hotels/addhitw-hilton-addis-ababa/"
+  address: Menelik II Avenue
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hilton_Addis"
+  picture: {value: "Ethiopia IMG 4879 Addis Abeba (38637730065).jpg", note: "in December 2017"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hilton_Addis"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://capitalethiopia.com/2026/10/01/eih-unveils-55-million-hilton-garden-inn-development/"
+  - "https://www.thereporterethiopia.com/7134/"
+  - "https://www.thereporterethiopia.com/39903/"
+  - "https://addisfortune.news/historic-africa-halls-57-million-renovation-eyes-tourists"
+unmodelled: []
+notes: |
+  The grand hotel of the empire's last years, 12 storeys on 60,000 square metres of garden on Menelik II Avenue. Its design takes after the churches cut from the rock at Lalibela, and its pool is fed by a natural spring.
+  Until the Sheraton opened in 1998 it was the landmark among the city's hotels (its article). A reader mourned in The Reporter of 29 December 2018 that the lobby
+  had lost its Lalibela cross, its chandelier and its Ethiopian furniture. The article counts over 400 rooms; Capital, on 1 October 2026, 372.
+  The state owns it, through a company of the Ethiopian Investment Holdings, and Hilton runs it. In 2024 the holding said that it was close to selling a share. In October 2026 it announced a second hotel of 150 rooms and
+  a wellness house in the same grounds, for some 55 million dollars, to be ready in October 2027.
+  It was trading in December 2026, when an insurer held its shareholders' meeting there on the 17th. No page read names the architect.

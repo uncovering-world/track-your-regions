@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: great-ethiopian-run
+ids: {wikidata: Q574766}
+statements:
+  name: Great Ethiopian Run
+  alias: ["ታላቁ ሩጫ በኢትዮጵያ"]
+  shape: none
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://en.wikipedia.org/wiki/Great_Ethiopian_Run"}
+  held_at: {value: meskel-square, source: "https://ethiopianrun.org/our-races/great-ethiopian-run-10km/", note: "one of the starts and the finish; another start is opposite the Ghion Hotel"}
+  season: {value: "held:11/11", source: "https://en.wikipedia.org/wiki/Great_Ethiopian_Run", note: "late in the month; the race of 2027 is announced for 24 October"}
+  occurrence: {from: "2026-11-22", until: "2026-11-22", source: "https://ethiopianrun.org/2026/11/23/ethiopia-celebrates-one-of-highest-number-of-finishers-in-a-10km-road-race-in-2026/", note: "a Sunday"}
+  length_km: {value: 10, source: "https://en.wikipedia.org/wiki/Great_Ethiopian_Run"}
+  access: {value: open, source: "https://ethiopianrun.org/our-races/great-ethiopian-run-10km/", note: "runners must register: 80 pounds for who does not live in Ethiopia, from 1,200 birr for residents, by the page for 2027. Under 15 only with an adult"}
+  website: "https://ethiopianrun.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Great_Ethiopian_Run"
+  picture: {rule: "the crowd of runners in the year's shirt, on Meskel Square or in the streets", note: "no picture of it was found on Commons in December 2026, only its emblem"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Great_Ethiopian_Run"
+  - "https://de.wikipedia.org/wiki/Great_Ethiopian_Run"
+  - "https://fr.wikipedia.org/wiki/Great_Ethiopian_Run"
+  - "https://ethiopianrun.org/our-races/great-ethiopian-run-10km/"
+  - "https://ethiopianrun.org/2026/11/23/ethiopia-celebrates-one-of-highest-number-of-finishers-in-a-10km-road-race-in-2026/"
+unmodelled:
+  - fact: "The Great Ethiopian Run was first held in 2001"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Ten kilometres through the city with tens of thousands of people in the race's shirt: a few run to win, the others run, jog or walk. About 50,400 finished in 2026, a record; Yismaw Dillu won in 28:33 and Yenawa Nibret in 32:49.
+  Haile Gebrselassie thought of it in October 2000 with two neighbours, Peter Middlebrook and Abi Masefield, after the Olympic Games of 2000, and won the first one himself.
+  The course goes by Mexico Square, crosses Churchill Avenue, climbs past the National Palace and comes back through Kazanchis. The city lies at over 2,300 metres, and that is felt.
+  Places for residents sell out within days; who comes from abroad can register for longer, at the higher fee.

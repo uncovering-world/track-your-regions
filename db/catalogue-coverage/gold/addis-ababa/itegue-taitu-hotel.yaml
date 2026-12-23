@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: itegue-taitu-hotel
+ids: {wikidata: Q20504936}
+statements:
+  name: Itegue Taitu Hotel
+  alias: [Taitu Hotel, Taytu Hotel, Hotel Itegue, Hotel Imperial, "እቴጌ ጣይቱ ሆቴል"]
+  shape: area
+  location: {lat: 9.03067, lon: 38.75429}
+  placed_in: Ethiopia > Addis Ababa
+  within: {value: piazza, source: "https://en.wikipedia.org/wiki/Taitu_Hotel"}
+  stood: {from: "1905", source: "https://addisfortune.news/?p=28286", note: "the English article too. 1907 in the Italian article, about 1906 in Wikivoyage; the hotel's own site has 1898 of the Ethiopian calendar, which is not converted here"}
+  construction: {until: "1905", source: "https://addisfortune.news/?p=28286"}
+  maker: {value: Minas Kherbekian, role: architect, source: "https://it.wikipedia.org/wiki/Taitu_Hotel"}
+  use: {value: hotel, from: "1905", source: "https://addisfortune.news/?p=28286", note: "the first of Ethiopia"}
+  access: {value: open, source: "https://addisfortune.news/?p=28286", note: "for guests of the hotel and of its restaurant: on 15 April 2023 close to 100 people came a day and a plate of the buffet was 300 birr. The hotel's own site and a guide's page of 2026 (Airial) speak of it as trading, with no date of a visit; no dated page of 2025 or 2026 was found"}
+  visible: something
+  website: "https://taituhotel.com/"
+  address: between Cunningham Street and Dejazmach Jote Street, Piazza
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taitu_Hotel"
+  picture: {value: "Taitu Hotel.jpg", note: "in 2009, before the fire"}
+  outline: {osm: way/50833552}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taitu_Hotel"
+  - "https://it.wikipedia.org/wiki/Taitu_Hotel"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://taituhotel.com/"
+  - "https://addisfortune.news/the-old-meets-the-new-in-addis-city-planning"
+  - "https://addisfortune.news/?p=28286"
+  - "https://www.airial.travel/attractions/ethiopia/addis-ababa/taitu-hotel-addis-ababa-6iEKqwGL"
+unmodelled:
+  - fact: "Evelyn Waugh was a guest of the Itegue Taitu Hotel as a reporter and made of it the Hotel Liberty of his novel Scoop"
+    class: person-tie
+    missing: "a person who stayed in a place that is in the gold for another reason"
+notes: |
+  The oldest hotel in Ethiopia, built for Empress Taitu, Menelik II's wife, so that foreign guests had a place to sleep and eat. It is a house of stone and much wood, with long verandas along both floors, and people
+  come for them, for the vegan buffet and for the piano at the end of the dining room; the cheapest rooms are basic, and some guests found the house tired (Airial).
+  During the war with Italy it was the Imperial, full of foreign reporters. The Jazzamba Lounge beside it was a house of the city's jazz in the 1960s and 1970s; the fire of 11 January 2015, whose cause was
+  not found, destroyed it and badly damaged the hotel. The main building is of before the fire: Wikivoyage calls it the oldest of stone in the city. Addis Fortune wrote in April 2023 that the hotel served again after a
+  year, and that its managers waited for the city's leave to repair the damaged parts; no page read says that they did.
+  The English article's claim that the hotel lay inside the palace grounds is in no other page read.

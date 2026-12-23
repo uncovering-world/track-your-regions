@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: meskel-square
+ids: {wikidata: Q2915799}
+statements:
+  name: Meskel Square
+  alias: [Meskel adebabay, Mesqel, Piazza Meskel, Estifanos Square, Revolution Square, Abiyot Adebabay, "መስቀል አደባባይ"]
+  shape: area
+  location: {lat: 9.01028, lon: 38.7611}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {source: "https://it.wikipedia.org/wiki/Piazza_Meskel", note: "no page gives the year it was laid out: this article has the feast on the open ground three years after 1958, the English one has the square renamed in the early 1950s"}
+  construction:
+    - {until: "1975-09-12", source: "https://it.wikipedia.org/wiki/Piazza_Meskel", note: "enlarged, with the half amphitheatre on its south side"}
+    - {from: "2020", until: "2021-06", source: "https://en.wikipedia.org/wiki/Meskel_Square", note: "rebuilt, with 1,400 parking spaces under it and 24 shops"}
+  maker: {value: Charles K. Polonyi, role: architect, source: "https://it.wikipedia.org/wiki/Piazza_Meskel", note: "of the enlargement of 1975"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Meskel_Square", note: "people run on its steps in the morning; it fills for feasts, rallies and concerts. The British government's advice, read in December 2026, names it among the areas of Addis Ababa where crime has increased, and says not to go alone if possible"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Meskel_Square"
+  picture: {value: "Meskel Square, Addis Ababa.jpg", note: "in July 2023, after the rebuilding: the roadway and the pavement at its side"}
+  outline: [{osm: way/151431279}, {osm: way/151431280}]
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Meskel_Square"
+  - "https://it.wikipedia.org/wiki/Piazza_Meskel"
+  - "https://fr.wikipedia.org/wiki/Mesqel_adebabay"
+  - "https://am.wikipedia.org/wiki/መስቀል_አደባባይ"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security"
+  - "https://www.africanews.com/2026/09/27/ethiopians-celebrate-meskel-and-call-for-peace-amid-renewed-fighting/"
+  - "https://ethiopianrun.org/our-races/great-ethiopian-run-10km/"
+unmodelled: []
+notes: |
+  The great square of the city, a half ellipse of 47,790 square metres with rows of steps on its south side that rise to 6.7 metres (the Italian article). Six large screens
+  came with the last rebuilding. One comes in the morning for the runners on the steps, and in September for the great bonfire of Meskel; the Red Terror museum is at its edge.
+  The land was Ras Biru's about 1900. By the Italian article Haile Selassie had the church of St Stephen built at the crossing in 1958, and three years later the bonfire of
+  Meskel, the feast of the finding of the True Cross, was first lit on the open ground. It was Estifanos, that is Stephen, Square, then Meskel Square: since the early 1950s in the English
+  article, since 1963 in the Italian one.
+  After 1974 the Derg called it Revolution Square and had it enlarged for its parades, under three giant portraits: Marx, Engels and Lenin by the English article, Marx, Mengistu and Lenin by the
+  Italian one. The Italian article has Mengistu announce the campaign of the Red Terror from it on 17 April 1977. In 1988 the government sent the feast away; both came back, the name and the
+  feast, after Mengistu fled in May 1991.
+  The bonfire, the Demera, is lit on the eve of the feast: in 2026 on Saturday 26 September, with thousands of people. Who may hold a gathering on the square has been disputed between
+  Orthodox Christians, Muslims and Protestants, in 2021 and in January 2022. The Great Ethiopian Run finishes on it.

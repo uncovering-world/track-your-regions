@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: handwoven-cotton-clothes
+statements:
+  name: Handwoven cotton clothes
+  alias: [Shemma, Shamma, Habesha kemis, Netela, Gabi]
+  shape: none
+  is_class: true
+  placed_in: {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Clothing_in_Ethiopia"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Clothing_in_Ethiopia"
+  picture: {value: "Three girls in netela.jpg", note: "in the Amhara Region in 2009"}
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Clothing_in_Ethiopia"
+  - "https://en.wikipedia.org/wiki/Habesha_kemis"
+  - "https://en.wikipedia.org/wiki/Dorze_people"
+  - "https://www.thereporterethiopia.com/?p=47319"
+  - "https://addisfortune.news/threadbare-traditions-weaving-unravels-fast"
+unmodelled:
+  - fact: "Handwoven cotton clothes are the dress of Ethiopia's highlands, which a traveller in Addis Ababa expects to buy there"
+    class: belongs-elsewhere
+    missing: "a craft of a whole country that a city's travellers expect: placed in Ethiopia it is not listed in Addis Ababa"
+notes: |
+  Shemma, cotton cloth woven by hand on a pit loom, and what is made of it. The habesha kemis is a woman's long white dress with an embroidered border, the tilet or tibeb. The netela is a thin shawl of one layer, the kuta a man's
+  of two, the gabi a thick one of four, which is also a blanket, and the buluko thicker still.
+  The weaving belongs to the Amhara lands of Gondar, Wollo, Gojjam and Shewa. Many of the weavers of Addis Ababa are Dorze from the south, whose forebears Menelik II's court settled at Shiro Meda; that is where one goes to buy.
+  A dress is worn to church, to weddings and on feast days; weavers remember the weeks before Timkat as their best.
+  Machine-made copies from China are sold beside the handwoven at a fraction of the price (The Reporter, 11 October 2025).

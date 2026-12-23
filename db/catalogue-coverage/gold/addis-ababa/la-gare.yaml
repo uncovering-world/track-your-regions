@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-gare
+ids: {wikidata: Q3968826}
+statements:
+  name: La Gare
+  alias: [Legehar, Leghar, Legehar train station, Addis Ababa railway station, "Gare d'Addis-Abeba", Ethiopian Railway Museum]
+  shape: point
+  location: {lat: 9.00947, lon: 38.75322}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "1929-12-03", source: "https://fr.wikipedia.org/wiki/Gare_d'Addis-Abeba", note: "its inauguration; the English article has 1917, the year of the first trains and of a small wooden station"}
+  construction: {from: "1928-02-13", until: "1929-12-03", source: "https://fr.wikipedia.org/wiki/Gare_d'Addis-Abeba"}
+  maker:
+    - {value: Paul Barrias, role: architect, source: "https://fr.wikipedia.org/wiki/Gare_d'Addis-Abeba"}
+    - {value: "Société technique et industrielle d'entreprises", role: builder, source: "https://fr.wikipedia.org/wiki/Gare_d'Addis-Abeba", note: "of Paris"}
+  use:
+    - {value: railway station, from: "1929", until: "2008", source: "https://fr.wikipedia.org/wiki/Gare_d'Addis-Abeba"}
+    - {value: railway museum, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "since when, no page read says"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "carriages and locomotives outside, a restaurant and a cafe; it has no office of its own and no hours are given (entry of October 2024). No page of 2025 or 2026 on a visit was found"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Legehar_train_station"
+  picture: "ET Addis asv2018-01 img03 former station.jpg"
+kinds:
+  architecture: {}
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Legehar_train_station"
+  - "https://fr.wikipedia.org/wiki/Gare_d'Addis-Abeba"
+  - "https://it.wikipedia.org/wiki/Stazione_di_Addis_Abeba"
+  - "https://en.wikipedia.org/wiki/Addis_Ababa–Djibouti_Railway"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://addisfortune.news/?p=7866"
+  - "https://addisfortune.news/bulldozed-buffet-de-la-gare-alas-it-is-no-more"
+  - "https://capitalethiopia.com/2019/06/17/demolishing-history/"
+unmodelled: []
+notes: |
+  The end of the French railway from Djibouti, at the foot of Churchill Avenue behind the Lion of Judah: one comes for the old station house and, outside it, carriages and locomotives of the 1930s. Legehar is the French "la gare" as the city says it. Rails reached Addis Ababa on 20 May 1915 and trains
+  ran from 7 June 1917, to a small station of wood. The regent, Ras Tafari, who was to be Haile Selassie, was at the laying of the first stone of this one.
+  The Italian city plan of 1938 had it pulled down, and the war saved it (the Italian article). No train has left from it since 2008. Those of the new line go from Furi-Lebu, on the southern edge of the city.
+  The ground round it was given to the developer Eagle Hills for flats and shops. The Buffet de la Gare, the bar beside it where the city's jazz singers made their names in the 1960s and 1970s, was pulled down on Saturday 15 June 2019,
+  87 years old, while its listing as heritage was under way (Capital). Addis Fortune, in a page without a date, called the railway's yard a graveyard of locomotives. In 2024 the area was a building site for a high-rise quarter
+  (Wikivoyage); no page read tells which towers were finished by 2026.
