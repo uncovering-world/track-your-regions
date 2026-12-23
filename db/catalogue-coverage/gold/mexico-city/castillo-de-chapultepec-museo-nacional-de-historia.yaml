@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castillo-de-chapultepec-museo-nacional-de-historia
+ids: {wikidata: Q1072510}
+statements:
+  name: Chapultepec Castle
+  alias: [Castillo de Chapultepec, Museo Nacional de Historia, National Museum of History, Castillo de Miravalle]
+  shape: area
+  location: {lat: 19.42056, lon: -99.18167}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: bosque-de-chapultepec, source: "https://www.chapultepec.org.mx/espacio/museo-nacional-de-historia-castillo-de-chapultepec/", note: "on the hill of the first section"}
+  founded: {from: "1939-02", source: "https://en.wikipedia.org/wiki/Chapultepec_Castle", note: "the National Museum of History, by Lázaro Cárdenas; it opened in 1944"}
+  construction:
+    - {from: "1785-08-16", until: "1785", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "the viceroy's house, left unfinished; the infobox of the same article gives 1778-1788 for the first building, and another line has it begun at the end of 1783"}
+    - {from: "1841", until: "1843", source: "https://www.chapultepec.org.mx/visita-y-guia-practica/castillo-de-chapultepec-precio-y-horarios/", note: "rebuilt for the military college, begun in 1841; the Spanish article has the college inaugurated in 1843, and the tower Caballero Alto of these years"}
+    - {from: "1859", until: "1860", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "new rooms on the second floor of the Alcázar and the south balustrade, under Miguel Miramón"}
+    - {from: "1864", until: "1867", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "made over for Maximilian: arcades and balconies on the south front, a central portico, a stair tower, loggias and the ramp up the hill"}
+    - {until: "1878", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "a dome of metal and glass on the tower Caballero Alto, for the observatory, and the staircase of the lions"}
+    - {from: "1880", until: "1884", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "under Manuel González: the dining room and the inner staircase"}
+    - {from: "1884", until: "1910", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "under Porfirio Díaz: two lifts, the stained-glass gallery and a bowling room"}
+    - {until: "1924", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "under Álvaro Obregón: the pergolas, the water mirror and the fountain of the grasshopper"}
+    - {from: "1941", until: "1944", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "fitted for the museum"}
+    - {from: "1972", until: "1974", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "stores for the collections and a library"}
+  maker:
+    - {value: Francisco Bambitelli, role: architect, source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "an engineer; the house of 1785"}
+    - {value: Manuel Agustín Mascaró, role: architect, source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "an engineer; the house of 1785"}
+    - {value: Eleuterio Méndez, role: architect, source: "https://en.wikipedia.org/wiki/Chapultepec_Castle", note: "for Maximilian"}
+    - {value: Ramón Rodríguez Arangoiti, role: architect, source: "https://en.wikipedia.org/wiki/Chapultepec_Castle", note: "for Maximilian"}
+    - {value: Julius Hofmann, role: architect, source: "https://en.wikipedia.org/wiki/Chapultepec_Castle", note: "for Maximilian"}
+    - {value: Carl Gangolf Kayser, role: architect, source: "https://en.wikipedia.org/wiki/Chapultepec_Castle", note: "for Maximilian"}
+    - {value: Carlos Schaffer, role: architect, source: "https://en.wikipedia.org/wiki/Chapultepec_Castle", note: "for Maximilian"}
+    - {value: Pedro Téllez Toledo, role: artist, source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "the dining room"}
+    - {value: Epitacio Calvo, role: artist, source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "the dining room and the hall of ambassadors"}
+    - {value: Claudio Pellandini, role: artist, source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "the stained glass"}
+    - {value: Luis Albarrán, role: artist, source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "the fountain of the grasshopper, 1924"}
+    - {value: Ignacio Asúnsolo, role: artist, source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "the monument to the homeland, 1924"}
+    - {value: Luis MacGregor, role: architect, source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "the terrace"}
+    - {value: Antonio Rivas Mercado, role: architect, source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "he had a part in the museum's design"}
+  stood: {from: "1785", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec"}
+  use:
+    - {value: gunpowder store, until: "", source: "https://en.wikipedia.org/wiki/Chapultepec_Castle", note: "before the military academy"}
+    - {value: military college, from: "1843", until: "1847", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "assigned to it in 1833; the English article has the academy in it from 1841"}
+    - {value: military college, from: "1849", until: "1858", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec"}
+    - {value: presidential residence, from: "1859", until: "1860", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "of Miguel Miramón"}
+    - {value: military college, from: "1861", until: "1863", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec"}
+    - {value: imperial residence, from: "1864", until: "1867", source: "https://en.wikipedia.org/wiki/Chapultepec_Castle", note: "of Maximilian and Carlota"}
+    - {value: presidential residence, from: "1872", until: "1934", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "from Lerdo de Tejada until Cárdenas chose Los Pinos; the official residence from 1882 by the English article"}
+    - {value: astronomical observatory, from: "1878-05-05", until: "1883", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec", note: "five years, before it moved to Tacubaya"}
+    - {value: military college, from: "1883-06-08", until: "1914", source: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec"}
+    - {value: guest house, until: "", source: "https://en.wikipedia.org/wiki/Chapultepec_Castle", note: "for foreign dignitaries, for a time after the presidents had left"}
+    - {value: museum, from: "1944-09-27", source: "https://en.wikipedia.org/wiki/Chapultepec_Castle"}
+  access: {value: open, source: "https://www.chapultepec.org.mx/visita-y-guia-practica/castillo-de-chapultepec-precio-y-horarios/", note: "Tuesday to Sunday 09:00-17:00, 210 pesos, 105 for Mexicans and residents, who enter free on Sundays (November 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.chapultepec.org.mx/visita-y-guia-practica/castillo-de-chapultepec-precio-y-horarios/"}
+  visible: something
+  address: "Bosque de Chapultepec, Primera Sección"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chapultepec_Castle"
+  picture: "Vista aérea del Castillo de Chapultepec 7.jpg"
+kinds:
+  palaces-and-residences: {}
+  history-museums: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chapultepec_Castle"
+  - "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec"
+  - "https://www.chapultepec.org.mx/visita-y-guia-practica/castillo-de-chapultepec-precio-y-horarios/"
+  - "https://www.chapultepec.org.mx/espacio/museo-nacional-de-historia-castillo-de-chapultepec/"
+unmodelled:
+  - fact: "Maximilian and Carlota lived in Chapultepec Castle from 1864 to 1867"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Porfirio Díaz used Chapultepec Castle as a summer house, and from 14 April 1896 as his main residence"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The house on top of the hill, begun for the viceroy Bernardo de Gálvez, bought by the city in 1806 and empty until
+  1833. The Alcázar shows the rooms of Maximilian and Carlota and of Porfirio Díaz; the halls of the museum tell
+  Mexico's history, with murals by Juan O'Gorman and Jorge González Camarena among others. On 13 September 1847 troops
+  of the United States took it in the Battle of Chapultepec, in which the cadets called the Niños Héroes died.
+  The college's building to the south-west was pulled down in 1916 so that the Alcázar could be seen better. The
+  Alcázar was remodelled between 1998 and 2000. The peace accords of El Salvador were signed in it in 1992.
+  The Museo del Caracol, of November 1960, on the ramp, is a museum of its own.
+  The English infobox names it in the World Heritage property of the historic centre of Mexico City and Xochimilco;
+  the property's own components do not hold Chapultepec. No water or food may be taken in.

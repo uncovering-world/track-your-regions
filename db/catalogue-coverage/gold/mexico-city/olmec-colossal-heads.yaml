@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: olmec-colossal-heads
+statements:
+  name: Olmec colossal heads
+  alias: [Cabezas colosales olmecas, Olmec heads]
+  held_at: {value: museo-nacional-de-antropologia, source: "https://en.wikipedia.org/wiki/Olmec_colossal_heads", note: "San Lorenzo heads 2 and 6, the two on permanent display in the museum"}
+  found_at_item: {value: Q772613, source: "https://en.wikipedia.org/wiki/Olmec_colossal_heads", note: "both at San Lorenzo Tenochtitlán in Veracruz: head 2 in 1945, head 6 dug up in 1965"}
+  work_type: sculptures
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Olmec_colossal_heads"
+  picture: "MXCD 151122 San Lorenzo Colossal Head 6.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Olmec_colossal_heads"
+  - "https://www.mexicodesconocido.com.mx/cabezas-olmecas.html"
+unmodelled:
+  - fact: "The two Olmec heads of the Museo Nacional de Antropología were made before 900 BC, when the heads of San Lorenzo were buried; the years of their making are unknown"
+    class: work-date
+    missing: "the date a work was made"
+notes: |
+  A single file for the pair in Mexico City, as the survey asks: portraits of rulers, by most accounts, cut from
+  basalt of the Sierra de los Tuxtlas by sculptors nobody can name. Head 2 (San Lorenzo Monument 2) is 2.69 m high and
+  weighs 20 tonnes; it was recut from a throne, and three birds' heads adorn its headdress. Head 6 (Monument 17) is
+  one of the smaller ones, 1.67 m high; it was lent to the Metropolitan Museum in New York in 1970. The picture is of
+  head 6.
+  Seventeen heads are confirmed, ten of them from San Lorenzo; the others are in Veracruz and Tabasco, most of San
+  Lorenzo's in the museum of Xalapa.

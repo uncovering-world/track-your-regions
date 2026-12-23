@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monumento-a-los-ninos-heroes-altar-a-la-patria
+ids: {wikidata: Q19381838}
+statements:
+  name: Altar a la Patria
+  alias: [Monumento a los Niños Héroes, Monument to the Boy Heroes]
+  shape: point
+  location: {lat: 19.42152, lon: -99.17926}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  part_of: {value: bosque-de-chapultepec, role: feature, source: "https://www.chapultepec.org.mx/espacio/altar-a-la-patria/", note: "in the first section, and open when it is"}
+  construction: {from: "1947", until: "1952", source: "https://es.wikipedia.org/wiki/Altar_a_la_Patria"}
+  maker:
+    - {value: Enrique Aragón Echegaray, role: architect, source: "https://www.chapultepec.org.mx/espacio/altar-a-la-patria/"}
+    - {value: Ernesto Tamariz, role: artist, source: "https://www.chapultepec.org.mx/espacio/altar-a-la-patria/", note: "the sculptor"}
+  stood: {from: "1952", source: "https://es.wikipedia.org/wiki/Altar_a_la_Patria", note: "inaugurated on 27 September 1952"}
+  access: {value: open, source: "https://www.chapultepec.org.mx/espacio/altar-a-la-patria/", note: "in the hours of the first section"}
+  season_rule: {value: "every day but Monday, when the first section is shut", source: "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/"}
+  visible: something
+  commemorates: {value: Q367972, source: "https://en.wikipedia.org/wiki/Monumento_a_los_Niños_Héroes"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monumento_a_los_Niños_Héroes"
+  picture: "A tribute to the children heroes.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Monumento_a_los_Niños_Héroes"
+  - "https://es.wikipedia.org/wiki/Altar_a_la_Patria"
+  - "https://www.chapultepec.org.mx/espacio/altar-a-la-patria/"
+  - "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/"
+  - "https://www.chapultepec.org.mx/espacio/obelisco-a-los-ninos-heroes/"
+unmodelled:
+  - fact: "The Altar a la Patria holds the remains of Felipe Santiago Xicoténcatl and of six bodies the army identified in 1947 as those of the Niños Héroes"
+    class: person-tie
+    missing: "whose remains a monument holds"
+notes: |
+  Six columns of Carrara marble in a half circle, each with an eagle and a torch of bronze, and in the middle a woman,
+  the homeland, who holds a dead cadet while another stands beside her. It honours the six cadets of the military
+  college, the Niños Héroes, who died in the Battle of Chapultepec on 13 September 1847, and all who fought in that
+  war. It stands behind the Puerta de los Leones, below the Castle.
+  An older monument to the cadets, an obelisk, is also in the first section; the trust's page dates it 1881.

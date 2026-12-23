@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: acuario-inbursa
+ids: {wikidata: Q17126827}
+statements:
+  name: Acuario Inbursa
+  alias: [Inbursa Aquarium]
+  shape: point
+  location: {lat: 19.44006, lon: -99.2049}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  construction: {until: "2014", source: "https://es.wikipedia.org/wiki/Acuario_Inbursa"}
+  maker:
+    - {value: Alejandro Nasta, role: architect, source: "https://es.wikipedia.org/wiki/Acuario_Inbursa", note: "the article marks the line as wanting a source"}
+    - {value: Édgar Delgado, role: architect, source: "https://es.wikipedia.org/wiki/Acuario_Inbursa", note: "the article marks the line as wanting a source"}
+    - {value: Víctor H. Sánchez, role: designer, source: "https://es.wikipedia.org/wiki/Acuario_Inbursa", note: "the article marks the line as wanting a source"}
+  stood: {from: "2014", source: "https://es.wikipedia.org/wiki/Acuario_Inbursa"}
+  use: {value: aquarium, from: "2014-06-11", source: "https://es.wikipedia.org/wiki/Acuario_Inbursa"}
+  access: {value: open, source: "https://www.acuarioinbursa.com.mx/preguntas-frecuentes/", note: "every day 10:00-18:00 (page read in December 2026)"}
+  visible: something
+  address: "Bulevar Miguel de Cervantes Saavedra 386, Granada"
+  website: "https://www.acuarioinbursa.com.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Acuario_Inbursa"
+  picture: "Acuario Inbursa entrance.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Acuario_Inbursa"
+  - "https://es.wikipedia.org/wiki/Acuario_Inbursa"
+  - "https://www.acuarioinbursa.com.mx/"
+  - "https://www.acuarioinbursa.com.mx/preguntas-frecuentes/"
+unmodelled: []
+notes: |
+  An aquarium under the ground, across the street from the Museo Soumaya: one goes down through three basements (four
+  by both articles), past sharks, rays, penguins, jellyfish and axolotls. By its own site it has 14,000 animals of 350
+  species. Its ticket also lets one into the Acuario Interactivo, on the first floor of Plaza Carso.
+  The Spanish article's text puts it in Plaza Carso, its infobox opposite; the aquarium's own page says a few metres
+  away.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-soumaya
+ids: {wikidata: Q2097646}
+statements:
+  name: Museo Soumaya
+  alias: [Museo Soumaya Plaza Carso, Soumaya Museum]
+  shape: point
+  location: {lat: 19.44066, lon: -99.20462}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: plaza-carso, source: "https://en.wikipedia.org/wiki/Plaza_Carso"}
+  founded: {from: "1994-12-08", source: "https://es.wikipedia.org/wiki/Museo_Soumaya", note: "in Plaza Loreto, which is another place"}
+  construction: {until: "2011", source: "https://en.wikipedia.org/wiki/Museo_Soumaya"}
+  maker:
+    - {value: Fernando Romero, role: architect, source: "https://en.wikipedia.org/wiki/Museo_Soumaya"}
+    - {value: Ove Arup, role: designer, source: "https://en.wikipedia.org/wiki/Museo_Soumaya", note: "the engineering; Frank Gehry is named beside him"}
+  stood: {from: "2011", source: "https://en.wikipedia.org/wiki/Museo_Soumaya"}
+  use: {value: museum, from: "2011-03-28", source: "https://en.wikipedia.org/wiki/Museo_Soumaya", note: "inaugurated on 28 February; the Spanish article has 29 March"}
+  access: {value: open, source: "https://www.museosoumaya.org/inicio/colecciones/", note: "free, every day 10:30-18:30 (page read in December 2026)"}
+  visible: something
+  address: "Bulevar Miguel de Cervantes Saavedra y Presa Falcón, Ampliación Granada, 11529"
+  website: "https://www.museosoumaya.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Soumaya"
+  picture: "Museo Soumaya, Ciudad de México, México, 2015-07-18, DD 12.JPG"
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_Soumaya"
+  - "https://es.wikipedia.org/wiki/Museo_Soumaya"
+  - "https://en.wikipedia.org/wiki/Plaza_Carso"
+  - "https://www.museosoumaya.org/"
+  - "https://www.museosoumaya.org/inicio/colecciones/"
+unmodelled: []
+notes: |
+  Carlos Slim's collection in a windowless body 46 m high, sheathed in 16,000 hexagons of aluminium: some 66,000
+  works, from the Old Masters and the painters of New Spain to coins, Dalí and, on the top floor, Rodin. The lobby
+  holds The Thinker and Rivera's last mural, Río Juchitán. Two other houses belong to the same museum and are not this
+  place: the first one, of 1994, in the old paper mill of Plaza Loreto in San Ángel, and the Casa Museo Guillermo
+  Tovar de Teresa in Roma.
+  Slim named it after his wife, Soumaya Domit.

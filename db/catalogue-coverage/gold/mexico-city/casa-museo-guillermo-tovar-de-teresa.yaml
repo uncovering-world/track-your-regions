@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-museo-guillermo-tovar-de-teresa
+ids: {wikidata: Q134971300}
+statements:
+  name: Casa Museo Guillermo Tovar de Teresa
+  alias: [Museo Soumaya-Casa Guillermo Tovar de Teresa, Guillermo Tovar de Teresa House Museum]
+  shape: point
+  location: {lat: 19.42006, lon: -99.16817}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: roma, source: "https://www.museosoumaya.org/inicio/exposiciones/casa-guillermo-tovar-de-teresa/", note: "in Roma Norte"}
+  construction:
+    - {until: "1910", source: "https://www.museosoumaya.org/inicio/exposiciones/casa-guillermo-tovar-de-teresa/", note: "the year of its front"}
+    - {from: "1995", until: "", source: "https://www.museosoumaya.org/inicio/exposiciones/casa-guillermo-tovar-de-teresa/", note: "a library and study built on by Tovar de Teresa, a skylight, and a roof over the passage; made before he moved in"}
+  stood: {from: "1910", source: "https://www.museosoumaya.org/inicio/exposiciones/casa-guillermo-tovar-de-teresa/"}
+  use:
+    - {value: residence, from: "1910", until: "2013", source: "https://www.museosoumaya.org/inicio/exposiciones/casa-guillermo-tovar-de-teresa/", note: "of Guillermo Tovar de Teresa from 1995"}
+    - {value: museum, from: "2018-12-20", source: "https://www.museosoumaya.org/inicio/colecciones/", note: "the museum's page on the house and the city's page say December 2019"}
+  access: {value: open, source: "https://www.museosoumaya.org/inicio/exposiciones/casa-guillermo-tovar-de-teresa/", note: "free, every day 10:30-18:30 (page read in December 2026); until 17:00 by the city's page"}
+  visible: something
+  address: "Valladolid 52, Roma Norte, 06700"
+  website: "https://www.museosoumaya.org/inicio/exposiciones/casa-guillermo-tovar-de-teresa/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Guillermo_Tovar_de_Teresa"
+  picture: "Casa Museo Guillermo Tovar de Teresa.jpg"
+kinds:
+  historic-houses: {}
+  famous-peoples-places: {type: residence}
+  art-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Guillermo_Tovar_de_Teresa"
+  - "https://www.museosoumaya.org/inicio/exposiciones/casa-guillermo-tovar-de-teresa/"
+  - "https://www.museosoumaya.org/inicio/colecciones/"
+  - "https://mexicocity.cdmx.gob.mx/venues/museo-soumaya-casa-guillermo-tovar-de-teresa/?lang=en"
+unmodelled:
+  - fact: "Guillermo Tovar de Teresa, the city's chronicler, lived in the house at Valladolid 52 from 1995 until he died in 2013"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A town house of the last years of Porfirio Díaz with the rooms of a collector kept as he left them: paintings, old
+  books and objects of New Spain and the nineteenth century. Tovar de Teresa (1956-2013) wrote on the art of the
+  viceroyalty and was made chronicler of the city. Carlos Slim's foundation bought the collection after his death, and
+  the Museo Soumaya runs the house.
+  The Wikipedia address is the article on the man; the house has none of its own. Wikidata has a second item for the
+  same museum, Q135431651.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-arte-moderno
+ids: {wikidata: Q3032842}
+statements:
+  name: Museo de Arte Moderno
+  alias: [Museum of Modern Art, MAM]
+  shape: point
+  location: {lat: 19.42274, lon: -99.17954}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: bosque-de-chapultepec, source: "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/", note: "in the first section"}
+  construction: {from: "1963", until: "1964", source: "https://www.chapultepec.org.mx/espacio/museo-de-arte-moderno/"}
+  maker:
+    - {value: Pedro Ramírez Vázquez, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/museum-modern-art/?lang=en"}
+    - {value: Carlos A. Cázares Salcido, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/museum-modern-art/?lang=en"}
+    - {value: Rafael Mijares Alcérreca, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/museum-modern-art/?lang=en", note: "worked with the two"}
+    - {value: Juan Siles, role: designer, source: "https://en.wikipedia.org/wiki/Museo_de_Arte_Moderno", note: "the gardens and walkways, under the direction of the artist Helen Escobedo"}
+  stood: {from: "1964", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Moderno_(México)"}
+  use: {value: museum, from: "1964-09-20", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Moderno_(México)"}
+  access: {value: open, source: "https://www.chapultepec.org.mx/espacio/museo-de-arte-moderno/", note: "Tuesday to Sunday 10:15-17:30, 95 pesos (page of July 2025)"}
+  season_rule: {value: "every day but Monday", source: "https://www.chapultepec.org.mx/espacio/museo-de-arte-moderno/"}
+  visible: something
+  address: "Paseo de la Reforma y Gandhi s/n"
+  website: {value: "https://mam.inba.gob.mx/", source: "https://en.wikipedia.org/wiki/Museo_de_Arte_Moderno", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_de_Arte_Moderno"
+  picture: "Museo de Arte Moderno DSC0023 (35557149325).jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_de_Arte_Moderno"
+  - "https://es.wikipedia.org/wiki/Museo_de_Arte_Moderno_(México)"
+  - "https://www.chapultepec.org.mx/espacio/museo-de-arte-moderno/"
+  - "https://www.chapultepec.org.mx/visita-y-guia-practica/que-hacer-en-chapultepec/"
+  - "https://mexicocity.cdmx.gob.mx/venues/museum-modern-art/?lang=en"
+unmodelled: []
+notes: |
+  Mexican art from the 1930s on, in two round buildings with a sculpture garden between them: Rivera, Siqueiros,
+  Orozco, Tamayo, Remedios Varo, Leonora Carrington, and Frida Kahlo's The Two Fridas. It opened three days after the
+  Museo Nacional de Antropología across the avenue, with a show of Rufino Tamayo. A forerunner, the Museo Nacional de
+  Artes Plásticas, was set up in 1947.
+  The museum's own site refuses programs, so its hours are those of the trust that looks after the wood.

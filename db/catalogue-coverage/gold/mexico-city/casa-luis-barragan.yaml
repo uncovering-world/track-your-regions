@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-luis-barragan
+ids: {wikidata: Q1046414, whc: "1136"}
+statements:
+  name: Luis Barragán House and Studio
+  alias: [Casa Luis Barragán, Casa Estudio Luis Barragán]
+  shape: point
+  location: {lat: 19.41111, lon: -99.1925}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  construction: {from: "1947", until: "1948", source: "https://en.wikipedia.org/wiki/Luis_Barragán_House_and_Studio", note: "designed and built in 1947 for Luz Escandón de R. Valenzuela; 1948 by the article's opening lines and the Spanish article"}
+  maker: {value: Luis Barragán, role: architect, source: "https://www.casaluisbarragan.org/lacasa.html"}
+  stood: {from: "1948", source: "https://en.wikipedia.org/wiki/Luis_Barragán_House_and_Studio"}
+  use:
+    - {value: residence, from: "1948", until: "1988-11-22", source: "https://en.wikipedia.org/wiki/Luis_Barragán_House_and_Studio", note: "of Luis Barragán, with his studio at number 12"}
+    - {value: museum, from: "1994", source: "https://en.wikipedia.org/wiki/Luis_Barragán_House_and_Studio"}
+  access: {value: open, source: "https://www.casaluisbarragan.org/visitas.html", note: "only with a ticket bought beforehand on its site, and from the age of 12 (page read in December 2026)"}
+  visible: something
+  address: "General Francisco Ramírez 12-14, Ampliación Daniel Garza, 11840"
+  website: "https://www.casaluisbarragan.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Luis_Barragán_House_and_Studio"
+  picture: "Luis Barragan House exterior 02.jpg"
+kinds:
+  world-heritage: {type: cultural, criterion: [i, ii], area_ha: {value: 0.1161, source: "https://www.wikidata.org/wiki/Q1046414"}, listed: {from: "2004", source: "https://en.wikipedia.org/wiki/Luis_Barragán_House_and_Studio"}}
+  architecture: {}
+  historic-houses: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/Luis_Barragán_House_and_Studio"
+  - "https://es.wikipedia.org/wiki/Casa_Luis_Barragán"
+  - "https://www.casaluisbarragan.org/lacasa.html"
+  - "https://www.casaluisbarragan.org/visitas.html"
+  - "https://www.wikidata.org/wiki/Q1046414"
+unmodelled:
+  - fact: "Luis Barragán lived in the Casa Luis Barragán from 1948 until he died in it on 22 November 1988"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The house Barragán built in a working-class street of old Tacubaya and moved into himself: a rough grey front that
+  gives nothing away, and behind it walls of colour, light let in with care, a private garden and a roof terrace. He
+  kept changing it for forty years. The state of Jalisco and the foundation that runs it bought it in 1993, and it was
+  restored in 1995. Tickets are few; the bookshop is open without one, Monday to Friday 11:00-17:00 and on Saturdays.
+  He had lived before in the house next door. The Spanish article gives the house and its garden 1,162 square metres;
+  no page read gives the areas of the World Heritage property.

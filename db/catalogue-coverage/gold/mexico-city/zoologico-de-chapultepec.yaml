@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zoologico-de-chapultepec
+ids: {wikidata: Q3375717}
+statements:
+  name: Zoológico de Chapultepec
+  alias: [Chapultepec Zoo, Zoológico Alfonso L. Herrera]
+  shape: area
+  location: {lat: 19.42392, lon: -99.18922}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  within: {value: bosque-de-chapultepec, source: "https://www.chapultepec.org.mx/visita-y-guia-practica/zoologico-de-chapultepec/", note: "in the first section"}
+  construction:
+    - {until: "1923", source: "https://www.chapultepec.org.mx/visita-y-guia-practica/zoologico-de-chapultepec/"}
+    - {from: "1992-06-24", until: "1994-08-01", source: "https://en.wikipedia.org/wiki/Chapultepec_Zoo", note: "remade throughout, the cages replaced by enclosures by climate"}
+  stood: {from: "1923", source: "https://www.chapultepec.org.mx/visita-y-guia-practica/zoologico-de-chapultepec/"}
+  use: {value: zoo, from: "1923-07-06", source: "https://www.chapultepec.org.mx/visita-y-guia-practica/zoologico-de-chapultepec/", note: "inaugurated that day; the English article has it founded then and opened in 1924"}
+  access: {value: open, source: "https://www.chapultepec.org.mx/visita-y-guia-practica/zoologico-de-chapultepec/", note: "free, Tuesday to Sunday 09:00-16:30 (November 2026)"}
+  season_rule: {value: "every day but Monday; shut on 25 December and 1 January", source: "https://www.chapultepec.org.mx/visita-y-guia-practica/zoologico-de-chapultepec/"}
+  visible: something
+  address: "Calzada Chivatito s/n, Primera Sección del Bosque de Chapultepec"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chapultepec_Zoo"
+  picture: "Dgzentradachapultepec.JPG"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chapultepec_Zoo"
+  - "https://es.wikipedia.org/wiki/Zoológico_de_Chapultepec"
+  - "https://es.wikipedia.org/wiki/Chapultepec"
+  - "https://www.chapultepec.org.mx/visita-y-guia-practica/zoologico-de-chapultepec/"
+unmodelled:
+  - fact: "The biologist Alfonso Luis Herrera directed the Zoológico de Chapultepec from 1924 to 1929"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The city's zoo, 17 ha by the Spanish article, about 1,200 animals of more than 200 species, laid out by climate from
+  desert to tundra. The Mexican wolf, the axolotl and the volcano rabbit are bred here, and Xin Xin, a giant panda
+  born in it on 1 July 1990, turned 36 in July 2026; being old, she is not always to be seen. The axolotl museum
+  Anfibium opened in the old elephant house in 2023 and is entered through the zoo.
+  The Spanish article on the wood tells the beginning otherwise: first stone on 6 July 1923, inauguration that
+  November, open to the public in 1924. Two entrances: from Paseo de la Reforma, across from the Museo Nacional de
+  Antropología, and from Calzada Chivatito, near metro Auditorio.
+  Herrera, whose name it bears, founded it.

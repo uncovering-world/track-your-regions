@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: monolito-de-tlaloc
+ids: {wikidata: Q3321157}
+statements:
+  name: Monolith of Tlaloc
+  alias: [Monolito de Tláloc, Monolito de Coatlinchan, Piedra de los tecomates]
+  held_at: {value: museo-nacional-de-antropologia, from: "1964-07-17", source: "https://es.wikipedia.org/wiki/Monolito_de_Tláloc", note: "outside the museum, on Paseo de la Reforma, where it is seen without a ticket"}
+  found_at_item: {value: Q20146893, source: "https://es.wikipedia.org/wiki/Monolito_de_Tláloc", note: "the Barranca de Santa Clara at San Miguel Coatlinchán"}
+  work_type: statue
+  iconic: true
+  depicts: {value: Q232870, source: "https://es.wikipedia.org/wiki/Monolito_de_Tláloc", note: "by Leopoldo Batres in 1903; Alfredo Chavero took it for Chalchiuhtlicue, and Matos Moctezuma holds that its state allows no sure answer"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Monolito_de_Tláloc"
+  picture: "Monolito de Tláloc, Museo Nacional de Antropología.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Monolito_de_Tláloc"
+unmodelled:
+  - fact: "The Monolito de Tláloc lay in a ravine at San Miguel Coatlinchán until 16 July 1964, when it was taken to Mexico City against the will of the town"
+    class: field-scope
+    missing: "a work's earlier home that is a place without a file: held_at holds places with one"
+notes: |
+  An Acolhua figure of stone, 7 m high and thought to weigh 168 tonnes; the page read names neither its maker nor its
+  date. Signs that it was known go back to about 1880, and José María Velasco painted it in 1889. The people of
+  Coatlinchán, who held that the rainwater it gathered in the twelve hollows of its tongue healed, sabotaged the first
+  attempt to take it, and the army and police stayed in the town for a month. It left at three in the morning of 16
+  July 1964 on a vehicle of 64 wheels and reached the city in the small hours of 17 July, by way of the Zócalo, in a
+  storm that flooded the streets.

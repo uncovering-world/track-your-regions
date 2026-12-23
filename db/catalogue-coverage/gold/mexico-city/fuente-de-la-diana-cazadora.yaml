@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fuente-de-la-diana-cazadora
+ids: {wikidata: Q2323702}
+statements:
+  name: Diana the Huntress Fountain
+  alias: [Fuente de la Diana Cazadora, La Diana Cazadora, La Flechadora de las Estrellas del Norte]
+  shape: point
+  location: {lat: 19.425, lon: -99.17167}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: paseo-de-la-reforma, source: "https://es.wikipedia.org/wiki/Fuente_de_la_Diana_Cazadora_(Ciudad_de_México)", note: "on the roundabout with Sevilla and Río Misisipi"}
+  founded: {from: "1942-10-10", source: "https://es.wikipedia.org/wiki/Fuente_de_la_Diana_Cazadora_(Ciudad_de_México)", note: "unveiled on its first site"}
+  construction: {until: "1992-08-05", source: "https://es.wikipedia.org/wiki/Fuente_de_la_Diana_Cazadora_(Ciudad_de_México)", note: "set up here; the bronze is a new cast that took the place of the one of 1942"}
+  maker:
+    - {value: Juan Fernando Olaguíbel, role: artist, source: "https://es.wikipedia.org/wiki/Fuente_de_la_Diana_Cazadora_(Ciudad_de_México)", note: "the sculptor. The English article's text gives Enrique Alciati, who made the figures of the Ángel; the city's page and the Spanish article give Olaguíbel"}
+    - {value: Vicente Mendiola Quezada, role: architect, source: "https://es.wikipedia.org/wiki/Fuente_de_la_Diana_Cazadora_(Ciudad_de_México)", note: "the fountain"}
+  stood: {from: "1992-08-05", source: "https://es.wikipedia.org/wiki/Fuente_de_la_Diana_Cazadora_(Ciudad_de_México)"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/fountain-diana-huntress-cazadora/?lang=en"}
+  visible: something
+  depicts: {value: Q132543, source: "https://en.wikipedia.org/wiki/Diana_the_Huntress_Fountain"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Diana_the_Huntress_Fountain"
+  picture: "Fuente de la Diana Cazadora, México D.F., México, 2014-10-13, DD 17.JPG"
+kinds:
+  public-art: {type: fountain}
+sources:
+  - "https://en.wikipedia.org/wiki/Diana_the_Huntress_Fountain"
+  - "https://es.wikipedia.org/wiki/Fuente_de_la_Diana_Cazadora_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/fountain-diana-huntress-cazadora/?lang=en"
+unmodelled:
+  - fact: "The first bronze of the Fuente de la Diana Cazadora, of 1942, has stood in Ixmiquilpan since 1970; the one in Mexico City is a second cast"
+    class: lost-original
+    missing: "that what stands is a copy, and where the original is"
+notes: |
+  A bronze archer, naked, aiming at the stars of the north, over a basin on Paseo de la Reforma. She stood first at
+  the gate of Chapultepec, where works for the Circuito Interior turned her out in 1974, then from September 1976 in
+  the Jardín Ródano, and on the present roundabout since 1992. A league of decency had a bronze loincloth put on her;
+  the sculptor fixed it at three points only, and it came off in 1967. That harmed the figure, and a new one was cast
+  from the mould. The model, Helvia Martínez Verdayes, was sixteen, and her name was not known until 1992.

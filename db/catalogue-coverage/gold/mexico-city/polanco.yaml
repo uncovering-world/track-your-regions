@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: polanco
+ids: {wikidata: Q785318}
+statements:
+  name: Polanco
+  alias: [Colonia Polanco]
+  shape: area
+  location: {lat: 19.43333, lon: -99.2}
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  founded: {from: "192X", source: "https://es.wikipedia.org/wiki/Polanco_(Ciudad_de_México)", note: "the land of the Hacienda de los Morales was first divided into plots at the end of the 1920s; the English article has the quarter developed in 1937"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Polanco"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Polanco"
+  picture: "Polanco Skyline Mexico City DF.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Polanco"
+  - "https://es.wikipedia.org/wiki/Polanco_(Ciudad_de_México)"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Polanco"
+unmodelled:
+  - fact: "The actress María Félix, the composer Agustín Lara and the painter David Alfaro Siqueiros lived in Polanco"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The well-to-do quarter north of Chapultepec: embassies, hotels, dear shops along Avenida Presidente Masaryk, and
+  restaurants, among them Pujol and Quintonil, with two Michelin stars each in 2024. The streets bear the names of
+  thinkers. Around the Parque Lincoln and in the Pasaje Polanco of 1938 stand houses in the style called Colonial
+  Californiano. Offices and shops took the place of many of the big houses after the earthquake of 1985.
+  What people call Nuevo Polanco, with Plaza Carso, the Museo Soumaya, the Museo Jumex and Antara, is by its official
+  name the colonias of Granada and Ampliación Granada, and no part of Polanco. The Hotel Camino Real is in Anzures.

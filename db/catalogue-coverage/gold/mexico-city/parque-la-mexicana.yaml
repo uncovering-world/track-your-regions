@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-la-mexicana
+ids: {wikidata: Q85876106}
+statements:
+  name: Parque La Mexicana
+  alias: [La Mexicana]
+  shape: area
+  location: {lat: 19.35755, lon: -99.27044}
+  placed_in: Mexico > Mexico City > Cuajimalpa
+  within: {value: santa-fe, source: "https://mexicocity.cdmx.gob.mx/venues/parque-la-mexicana/?lang=en"}
+  construction: {until: "2017", source: "https://es.wikipedia.org/wiki/Parque_La_Mexicana"}
+  maker:
+    - {value: Mario Schjetnan, role: designer, source: "https://es.wikipedia.org/wiki/Parque_La_Mexicana"}
+    - {value: Víctor Márquez, role: designer, source: "https://es.wikipedia.org/wiki/Parque_La_Mexicana"}
+  stood: {from: "2017", source: "https://es.wikipedia.org/wiki/Parque_La_Mexicana"}
+  use: {value: public park, from: "2017-11-24", source: "https://es.wikipedia.org/wiki/Parque_La_Mexicana"}
+  access: {value: open, source: "https://parquelamexicana.mx/", note: "every day 05:00-21:00 (page read in December 2026)"}
+  visible: something
+  address: "Avenida Luis Barragán 505, Lomas de Santa Fe, 01219"
+  website: "https://parquelamexicana.mx/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Parque_La_Mexicana"
+  picture: "Alejandravgl5.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://es.wikipedia.org/wiki/Parque_La_Mexicana"
+  - "https://mexicocity.cdmx.gob.mx/venues/parque-la-mexicana/?lang=en"
+  - "https://parquelamexicana.mx/"
+unmodelled: []
+notes: |
+  A park of 28 hectares among the towers of Santa Fe, with lakes fed by rain, a running track, cycle lanes, a skate
+  park, restaurants and shops. Its name is that of the plant that crushed stone here until 2012. The model was the
+  Parc Martin Luther King in Paris.

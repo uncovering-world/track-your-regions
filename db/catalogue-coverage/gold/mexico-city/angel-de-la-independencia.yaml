@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: angel-de-la-independencia
+ids: {wikidata: Q928541}
+statements:
+  name: Angel of Independence
+  alias: [El Ángel, Ángel de la Independencia, Monumento a la Independencia, Columna de la Independencia]
+  shape: point
+  location: {lat: 19.427, lon: -99.16771}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: paseo-de-la-reforma, source: "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma", note: "on one of its roundabouts"}
+  construction:
+    - {from: "1902-01-02", until: "1910-09-16", source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "begun again in 1907, after the first shaft leaned in May 1906 and was taken down"}
+    - {from: "1923", until: "1925", source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "a mausoleum made in the base"}
+    - {from: "1929-04-06", until: "1929-05-12", source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "a niche for a votive flame"}
+    - {from: "1957", until: "1958-09-16", source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "the Victory made anew and the shaft strengthened after the earthquake of 28 July 1957"}
+    - {from: "1985", until: "1986", source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "the east and west steps down to the road added, in the repairs after the earthquake of 1985"}
+  maker:
+    - {value: Antonio Rivas Mercado, role: architect, source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia"}
+    - {value: Enrique Alciati, role: artist, source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "the sculptures and reliefs"}
+    - {value: Roberto Gayol, role: builder, source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "the civil works, from 1900"}
+    - {value: Federico Mariscal, role: designer, source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "the niche of 1929"}
+    - {value: José Fernández Urbina, role: artist, source: "https://en.wikipedia.org/wiki/Angel_of_Independence", note: "in charge of the restoration of 1957-1958"}
+    - {value: Ernesto Sodi Pallares, role: builder, source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "he led the works of 1957-1958"}
+    - {value: Ramón Bonfil, role: builder, source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "he directed the works of 1985-1986"}
+  stood: {from: "1910", source: "https://en.wikipedia.org/wiki/Angel_of_Independence"}
+  use: {value: mausoleum, from: "1925", source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia"}
+  closure:
+    - {from: "1957-07-28", until: "1958-09-16", source: "https://en.wikipedia.org/wiki/Angel_of_Independence", note: "after the earthquake"}
+    - {from: "2006", until: "", source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia", note: "for almost a year, for upkeep"}
+    - {from: "2019-08-16", until: "2021-10", source: "https://en.wikipedia.org/wiki/Angel_of_Independence", note: "restored after a protest of women against violence, which left graffiti on it"}
+  access: {value: open, source: "https://escapadas.mexicodesconocido.com.mx/como-subir-al-angel-de-la-independencia/", note: "from the outside; the way up is another matter"}
+  visible: something
+  commemorates: {value: Q68750, source: "https://en.wikipedia.org/wiki/Angel_of_Independence"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Angel_of_Independence"
+  picture: "Angel de la independencia170409.jpg"
+kinds:
+  monuments-and-memorials: {type: column}
+  tombs-and-mausoleums: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Angel_of_Independence"
+  - "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia"
+  - "https://en.wikipedia.org/wiki/Paseo_de_la_Reforma"
+  - "https://escapadas.mexicodesconocido.com.mx/como-subir-al-angel-de-la-independencia/"
+  - "https://mexicocity.cdmx.gob.mx/venues/el-angel-independencia/?lang=en"
+unmodelled:
+  - fact: "The lookout at the top of the Ángel de la Independencia is climbed only by those on a waiting list of the borough of Cuauhtémoc"
+    class: part-state
+    missing: "the access of one part of a monument that has no file of its own"
+  - fact: "The remains of Miguel Hidalgo and other heroes of the independence have lain in the Ángel de la Independencia since 1925"
+    class: person-tie
+    missing: "whose remains a monument holds, and since when"
+  - fact: "The Victory on top of the Ángel de la Independencia is one of 1958; the head of the first, which fell in the earthquake of 1957, is kept in the city's historical archive"
+    class: lost-original
+    missing: "that what stands is a new cast or carving of a lost first one"
+notes: |
+  The column of the centenary of the independence, some 45 m high with the gilded Victory at its top, which people
+  call the angel; the city gathers round it to cheer and to protest. Nine steps led up to it in 1910, and more had to
+  be added as the city sank. An eternal flame was put in the base in 1929. The remains were out from 30 May 2010 until
+  August 2011, for study and to be shown. To go up: 200 narrow steps, free, 15 minutes, Tuesday to Sunday 10:00-16:30,
+  by a guide of September 2025; the city's page, which bears no date, says it is not often open, and only on some
+  weekends from 10:00 to 13:00. No page of 2026 on the inside was found, so a traveller should count on the outside
+  alone.
+  Gonzalo Garita sat on the commission of engineers that condemned the first foundations in 1906. The works begun
+  again in 1907 were directed by the engineers Guillermo Beltrán y Puga and Manuel Marroquín y Rivera and the
+  architect Manuel Gorozpe, with Rivas Mercado in charge of the art. The English infobox names Garita and Gorozpe as
+  architects.

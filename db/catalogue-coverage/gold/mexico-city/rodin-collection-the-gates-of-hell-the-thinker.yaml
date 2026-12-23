@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: rodin-collection-the-gates-of-hell-the-thinker
+statements:
+  name: Rodin collection of the Museo Soumaya
+  alias: [The Gates of Hell, The Thinker, La Puerta del Infierno, El Pensador, La era de Rodin]
+  held_at: {value: museo-soumaya, from: "2011", source: "https://en.wikipedia.org/wiki/Museo_Soumaya", note: "on the sixth floor of the house in Plaza Carso, with The Thinker and The Gates of Hell in the lobby; the first works were shown in the house in Plaza Loreto, which has no file"}
+  maker: {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/Museo_Soumaya"}
+  work_type: sculptures
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Gates_of_Hell"
+  picture: "La puerta del Infierno de Rodin del museo Soumaya (con fondo negro).jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_Soumaya"
+  - "https://es.wikipedia.org/wiki/Museo_Soumaya"
+  - "https://en.wikipedia.org/wiki/The_Gates_of_Hell"
+  - "https://www.museosoumaya.org/inicio/colecciones/"
+unmodelled:
+  - fact: "The Gates of Hell and The Thinker belong to the Rodin collection of the Museo Soumaya, which one file holds as a whole"
+    class: field-scope
+    missing: "a work's whole and its parts: part_of is a place's field, and a work has none"
+  - fact: "Rodin worked on The Gates of Hell from 1880 until he died in 1917; the bronze in the Museo Soumaya is the eighth cast of eight"
+    class: work-date
+    missing: "the date a work was made, and the date of its cast"
+notes: |
+  A single file for the whole set, as the survey asks. The collection was begun with the Mask of the Man with the
+  Broken Nose, in 1992 by the museum and in 1995 by the Spanish article, and counts 380 casts and works by the English
+  one, the largest outside France by the museum's own words. The room La era de Rodin sets them among works of Camille
+  Claudel, Bourdelle and others. The Gates have been on show in the lobby since June 2016. These are bronzes cast from
+  his models, and other casts of the same works stand elsewhere in the world.
