@@ -471,15 +471,15 @@ export async function moveLinks(
 
 /**
  * A work link another membership places too, given to the place a curator's
- * separation made (ADR-0144): a link there, which the separated membership
- * places instead of the original's. Answers each original link's id with the
+ * separation made (ADR-0144): a link there, which the separated memberships
+ * place instead of the original's. Answers each original link's id with the
  * new one's.
  */
 export async function copyLinksFor(
   client: PoolClient,
   from: LockedExperience,
   to: LockedExperience,
-  membershipId: number,
+  membershipIds: readonly number[],
   ids: number[],
 ): Promise<Array<{ from: number; to: number }>> {
   const copies: Array<{ from: number; to: number }> = [];
@@ -495,8 +495,8 @@ export async function copyLinksFor(
     const copy = copied.rows[0]?.id;
     if (copy === undefined) continue;
     await client.query(
-      'UPDATE experience_treasure_placements SET link_id = $1 WHERE link_id = $2 AND membership_id = $3',
-      [copy, id, membershipId],
+      'UPDATE experience_treasure_placements SET link_id = $1 WHERE link_id = $2 AND membership_id = ANY($3::int[])',
+      [copy, id, membershipIds],
     );
     copies.push({ from: id, to: copy });
   }
