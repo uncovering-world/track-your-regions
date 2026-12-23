@@ -137,6 +137,7 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   membership_fame: 'serving',
   osm_layer_builds: 'workbench',
   osm_objects: 'workbench',
+  place_ground_marks: 'serving',
   place_identifiers: 'serving',
   place_identifier_verdicts: 'serving',
   place_periods: 'serving',

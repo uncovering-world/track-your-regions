@@ -168,11 +168,12 @@ export async function lockPlacesOfRecords(
 /**
  * The near-places pairing's key, shared, for the transaction on `client`: the
  * first lock of a writer that could close a cycle with a drain's batch, after
- * only the view trees where the writer shares them, before its object locks,
+ * only the view trees, which it shares first, before its object locks,
  * region keys and any mark (`PAIRING_LOCK`, `db/locks.ts`). Writers hold it together; a batch waits for them and they
  * wait for a batch.
  */
 export async function holdPairingShared(client: PoolClient): Promise<void> {
+  await client.query('SELECT share_view_trees()');
   await client.query('SELECT pg_advisory_xact_lock_shared($1, 0)', [PAIRING_LOCK]);
 }
 

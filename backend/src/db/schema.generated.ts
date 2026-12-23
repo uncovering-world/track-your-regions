@@ -1311,6 +1311,13 @@ export interface OsmObjectsRow {
   site_relations: string[] | null;
 }
 
+/** The table `place_ground_marks`. */
+export interface PlaceGroundMarksRow {
+  id: string;
+  marked_in: string;
+  place_id: number;
+}
+
 /** The table `place_identifier_verdicts`. */
 export interface PlaceIdentifierVerdictsRow {
   experience_id: number;
@@ -2269,6 +2276,7 @@ export const RELATION_SCHEMAS = {
   membership_fame: "public",
   osm_layer_builds: "workbench",
   osm_objects: "workbench",
+  place_ground_marks: "public",
   place_identifier_verdicts: "public",
   place_identifiers: "public",
   place_periods: "public",

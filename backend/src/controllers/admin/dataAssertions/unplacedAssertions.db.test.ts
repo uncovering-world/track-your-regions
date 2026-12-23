@@ -4,11 +4,11 @@ import { unplacedAssertions } from './unplacedAssertions.js';
 
 /**
  * An object no region holds names the region a curator would put it in (#469),
- * against PostgreSQL. The fixture is Gorée's case drawn small: two leaf regions
- * side by side, "Coast Fixture" between 44.70° and 44.82° east and "Inland
- * Fixture" east of it, a neighbouring place placed in the coast so the world
- * view counts as placed, and an island about 850 m off the coast that no region
- * holds.
+ * against PostgreSQL. The fixture is two leaf regions across a strait, "Coast
+ * Fixture" from 44.70° east and "Cape Fixture" west of it, a neighbouring place
+ * on the coast, so the world view counts as placed, and an island between them,
+ * about 850 m off the one and 950 m off the other. A place that near to both is
+ * placed in neither (ADR-0207), so a curator is asked.
  */
 
 const assertion = unplacedAssertions.find(a => a.id === 'held-by-no-region')!;
@@ -46,12 +46,12 @@ beforeEach(async () => {
     `INSERT INTO regions (world_view_id, name, geom) VALUES ($1, 'Coast Fixture', ${square(44.70, 44.82)}) RETURNING id`,
     [worldView],
   )).rows[0].id;
+  // Across a strait from the coast: a place between them is near both, so its commit places it in neither.
   await pool.query(
-    `INSERT INTO regions (world_view_id, name, geom) VALUES ($1, 'Inland Fixture', ${square(44.82, 44.95)})`,
+    `INSERT INTO regions (world_view_id, name, geom) VALUES ($1, 'Cape Fixture', ${square(44.67, 44.6788)})`,
     [worldView],
   );
   await offer(NEIGHBOUR, 'Unplaced fixture harbour', 44.75);
-  await pool.query(`INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'auto')`, [NEIGHBOUR, coast]);
 });
 
 afterAll(async () => {
@@ -70,15 +70,15 @@ async function island(): Promise<{ row: Record<string, unknown>; ours?: Suggesti
 
 describe('an object no region holds, and the region it is near (#469)', () => {
   it('names the nearest leaf and the next, nearest first', async () => {
-    // 44.69 is about 850 m west of the coast at 40.15° N, and 11 km from the inland region.
+    // 44.69 is about 850 m west of the coast at 40.15° N, and 950 m east of the cape.
     await offer(ISLAND, 'Unplaced fixture island', 44.69);
     const found = await island();
-    expect(found?.ours).toMatchObject({ region: 'Coast Fixture', next: 'Inland Fixture' });
+    expect(found?.ours).toMatchObject({ region: 'Coast Fixture', next: 'Cape Fixture' });
     expect(found!.ours!.metres).toBeGreaterThan(800);
     expect(found!.ours!.metres).toBeLessThan(900);
-    expect(found!.ours!.next_metres).toBeGreaterThan(10_000);
-    expect(found!.ours!.next_metres).toBeLessThan(12_000);
-    expect(assertion.describe(found!.row)).toContain(`nearest Coast Fixture (${VIEW}) at ${found!.ours!.metres} m, next Inland Fixture at`);
+    expect(found!.ours!.next_metres).toBeGreaterThan(900);
+    expect(found!.ours!.next_metres).toBeLessThan(1_000);
+    expect(assertion.describe(found!.row)).toContain(`nearest Coast Fixture (${VIEW}) at ${found!.ours!.metres} m, next Cape Fixture at`);
   });
 
   it('ranks the leaves by their distance on the sphere, not by degrees', async () => {
@@ -97,7 +97,7 @@ describe('an object no region holds, and the region it is near (#469)', () => {
   });
 
   it('suggests nothing past the reach, and nothing in a world view no run has placed into', async () => {
-    // 44.30 is about 34 km west of the coast.
+    // 44.30 is about 31 km west of the cape.
     await offer(ISLAND, 'Unplaced fixture island', 44.30);
     expect((await island())?.ours).toBeUndefined();
 

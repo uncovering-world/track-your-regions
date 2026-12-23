@@ -31,6 +31,7 @@
 
 import type { PoolClient } from 'pg';
 import { claimedSql } from './claims.js';
+import { OBJECT_LOCK } from './locks.js';
 
 /** What a view is of: a place's own outline, or its line. A buffer zone no source gives yet. */
 export type ViewRole = 'outline' | 'line';
@@ -99,7 +100,7 @@ export async function writeRecordViews(
        -- the lock is granted, the row is the version a curator's claim committed
        -- during the wait wrote, which the statement's snapshot is not (db/locks.ts).
        SELECT e.id, CASE WHEN ${claimedSql('e', CLAIM[write.role])} THEN e.${SHOWN[write.role]} END AS kept_view
-         FROM experiences e WHERE e.id IN (SELECT place FROM owned) ORDER BY e.id FOR UPDATE OF e),
+         FROM experiences e WHERE e.id IN (SELECT place FROM owned) ORDER BY e.id ${OBJECT_LOCK} OF e),
      kept AS MATERIALIZED (
        -- A view the place shows under a curator's claim, whose geometry no run rewrites or removes.
        SELECT g.id FROM record_geometries g

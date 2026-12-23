@@ -72,7 +72,7 @@ describe('assignRegionsForExperiences', () => {
     expect(calls).toHaveLength(5);
     expect([calls[0].sql, calls[4].sql]).toEqual(['BEGIN', 'COMMIT']);
     // Every view's tree before the places' keys, as a region edit orders them (#2833).
-    expect(calls[1].sql).toMatch(/^SELECT count\(pg_advisory_xact_lock_shared\(2833, /);
+    expect(calls[1].sql).toMatch(/^SELECT share_view_trees\(\)$/);
     expect(calls[2].sql).toBe(`SELECT refresh_place_shape_regions(${madeOfSql('$2::int[]')}, $1)`);
     expect(calls[3].sql).toContain(`SELECT refresh_place_regions(${madeOfSql('$2::int[]')}, $1)`);
     expect(calls[2].params).toEqual([1, [42]]);
@@ -124,7 +124,7 @@ describe('assignExperiencesToRegions', () => {
     // ADR-0232 decision 5, ADR-0219 decision 7), every view's tree shared first (#2833).
     expect(statements.map(s => s.trim().split(/\s+/).slice(0, 3).join(' '))).toEqual([
       'BEGIN',
-      'SELECT count(pg_advisory_xact_lock_shared(2833, v.id))',
+      'SELECT share_view_trees()',
       'SELECT refresh_place_shape_regions(NULL, $1)',
       'SELECT refresh_place_named_regions(NULL) AS',
       'SELECT refresh_place_regions(NULL, $1)',
@@ -206,7 +206,7 @@ describe('assignExperiencesToRegions', () => {
       status: 'cancelled', statusMessage: 'Cancelled; the assignments from before stand.',
     });
     expect(statements.map(head)).toEqual([
-      'BEGIN', 'SELECT count(pg_advisory_xact_lock_shared(2833,', 'SELECT refresh_place_shape_regions(NULL,',
+      'BEGIN', 'SELECT share_view_trees()', 'SELECT refresh_place_shape_regions(NULL,',
       'SELECT refresh_place_named_regions(NULL)', 'ROLLBACK',
     ]);
     // The panel says the press was taken while the step in flight ends (#1356).

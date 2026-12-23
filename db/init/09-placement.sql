@@ -375,6 +375,26 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION place_regions_reach(integer[]) IS 'These places and every whole above them; NULL names every place (ADR-0197, ADR-0211): what refresh_place_regions() rewrites and lock_place_regions() locks.';
 
+-- Class (b): shares every world view's tree for the transaction, in id order (VIEW_TREE_LOCK,
+-- backend/src/db/locks.ts), before the first region key is taken. A place's rows name regions of
+-- every view, and a region edit holds its view's tree before it asks for a place's keys, so a writer
+-- that held a key first and then came to the trees would wait for the edit while the edit waited for
+-- it. lock_place_regions() calls it, so no writer has to remember the order. A transaction that
+-- holds a tree of its own is such an edit and shares none: two edits of two views would otherwise
+-- each hold one tree and wait for the other's. Shared keys never wait for each other.
+CREATE OR REPLACE FUNCTION share_view_trees() RETURNS void
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_locks l
+              WHERE l.locktype = 'advisory' AND l.classid = 2833 AND l.objsubid = 2
+                AND l.pid = pg_backend_pid() AND l.mode = 'ExclusiveLock' AND l.granted) THEN
+    RETURN;
+  END IF;
+  PERFORM pg_advisory_xact_lock_shared(2833, v.id) FROM (SELECT id FROM world_views ORDER BY id) v;
+END;
+$$;
+COMMENT ON FUNCTION share_view_trees() IS 'Shares every world view''s tree for the transaction before its first region key (#2833, #3351); a region edit, which holds a tree alone, shares none.';
+
 -- Class (b): locks, for the transaction, the places a refresh of `places` would rewrite, before
 -- anything is computed or written for them: one key per place among 1,024 under 1197, taken in key
 -- order, as the identity registry takes its keys (ADR-0143). A key already held is held again at no
@@ -395,6 +415,7 @@ DECLARE
   wanted integer[];
   place_key integer;
 BEGIN
+  PERFORM share_view_trees();
   LOOP
     affected := place_regions_reach(places);
     wanted := ARRAY(SELECT DISTINCT p % 1024 FROM unnest(affected) AS p

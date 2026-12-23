@@ -4837,7 +4837,8 @@ CREATE TRIGGER trg_whole_identifiers_part_delete
 -- Returns how many rows it wrote or removed.
 --
 -- It first takes the keys of what it rewrites, the ones lock_place_regions()
--- takes (ADR-0197): one key per place among 1,024 under 1197, in key order,
+-- takes (ADR-0197), after every view's tree (share_view_trees()): one key per
+-- place among 1,024 under 1197, in key order,
 -- and the reach read again once they are held, until it holds still. Two
 -- transactions changing two parts of one whole then compute its rows one
 -- after the other, and a place being made a part while a point of it is
@@ -4865,6 +4866,7 @@ DECLARE
   place_key INTEGER;
   written INTEGER;
 BEGIN
+  PERFORM share_view_trees();
   LOOP
     IF places IS NULL THEN
       affected := ARRAY(SELECT prt.whole_id FROM experience_parts prt
@@ -6386,9 +6388,16 @@ RESET check_function_bodies;
 -- membership twice. Under the lock every statement after it sees what the
 -- previous recount committed. The key's class is #2201, as a place
 -- identifier's is #1143 (lock_place_identifier_keys).
+--
+-- It comes after every region key: a write of a part or a record takes its
+-- region keys in its statement and recounts at its commit, so a commit that
+-- recounted first and placed what it moved after would wait for such a writer
+-- while the writer waited for it. The transaction's moved places are placed
+-- here, before the key (settle_place_ground(), db/init/19-derived-at-commit.sql).
 CREATE OR REPLACE FUNCTION recount_crowding(near geometry DEFAULT NULL) RETURNS void
 LANGUAGE plpgsql AS $$
 BEGIN
+  PERFORM settle_place_ground();
   PERFORM pg_advisory_xact_lock(2201, 0);
 
   DELETE FROM membership_crowding mc

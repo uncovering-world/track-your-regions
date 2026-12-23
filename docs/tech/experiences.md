@@ -7650,7 +7650,7 @@ same item in another town (a Národní 290 km from Prague's) is no part of it. T
 into one `MultiLineString`, and the view names the objects for the "© OpenStreetMap contributors"
 credit. A street is a line (`default_shape()`), so where its line passes within 5 km of its point
 the place gives up its coordinate, is pinned on the line nearest its middle, is drawn as the line
-from the zoom its frame reads at, and is placed by it (`placedByLines`). A street the layer cannot
+from the zoom its frame reads at, and is placed by it. A street the layer cannot
 draw stays a pin: Nanjing Road and Bond Street, whose ways OpenStreetMap names otherwise and does
 not tag. The layer keeps the objects carrying these items whole (`streetLined`,
 `layerSelection.ts`), so a relation and a tagged way beyond the street cut are drawn from the first
@@ -9752,14 +9752,13 @@ same statement, and the Archaeology site door names a site whose outline it re-t
 moved. A bridge's line is written after each build of the
 OpenStreetMap layer onto the bridge's record (`writeLines`, `db/pathWriter.ts`, `dumps.md` § The
 OpenStreetMap layer), and a street's onto its Squares & streets record (`writeStreetLines`,
-**A street's and a promenade's line**, under Archaeology above), and the build then places every
-place a line decides, whose line changed or not (`placedByLines`). A run reads the lines of the places it
+**A street's and a promenade's line**, under Archaeology above), and the commit that writes a line
+places its place (`settle_place_ground()`). A run reads the lines of the places it
 created or moved the same way at its end, by the same rules, and places those whose line changed
 (`readPlacesOutlines`, #3293, `dumps.md` § The OpenStreetMap layer, step 9); an arrival the layer was
 not cut for has its line read live (ADR-0278). A World Heritage site's and a square's own outline are read after it the
 same way (**A World Heritage site's and a square's outline**, under Archaeology above), and the
-build places every place showing an outline, whichever source's, changed or not, and every place
-an outline placed before (`placedByOutlines`). Only the objects that are the structure make it: a
+commit that writes an outline places its place. Only the objects that are the structure make it: a
 bridge relation names the river under the bridge, and a dam's reservoir carries the dam's item. A
 line is only as long as the objects carrying the item: the King Fahd Causeway's item is on two ways
 at its Bahraini end, so it stays in Bahrain. The checks `held-by-no-region` (what the nearest
@@ -9779,7 +9778,11 @@ gained a curator's row. The test hierarchy's borders decide an outline's share: 
 Mexican bank of the Usumacinta, is also in Petén, and Petra also in Aqaba: a share of 1 % places,
 whatever country a source names (ADR-0252).
 
-**Two ways in, for two different questions.** A sync places what moved, by itself, at the end
+**Every write places what it moved, at its commit** (`settle_place_ground()`, #3351,
+`docs/tech/geometry-columns.md` § A place's ground), an OpenStreetMap layer build's outlines and
+lines among them, so nothing is left to place when a build stops.
+
+**Two calls remain beside it.** A sync also places what moved, by itself, at the end
 of the run — `placeMovedExperiences` in `placement.ts` calls
 `assignRegionsForExperiences(ids, worldViewId)` for every world view that has geometry, over
 the places whose coordinate, outline or line the run wrote, with their parts (the refresh adds the
@@ -13344,14 +13347,14 @@ rule reads about it changes, and a change of the rule pairs the whole catalogue:
   their pairs, Wikidata's answers, the parts those name, then what lies within what and the marks
   cleared, each step in batches of up to `PAIRING_BATCH` places, each its own transaction. A mark
   is cleared only as the round found it, so one a writer set again since stays. Each batch takes the
-  pairing key (`PAIRING_LOCK`, `db/locks.ts`, #2842) as its first statement, and every writer
-  that could close a cycle with one takes it shared as the first of its own
+  pairing key (`PAIRING_LOCK`, `db/locks.ts`, #2842) as its first lock after every view's tree, which
+  it shares (`share_view_trees()`, `VIEW_TREE_LOCK`), and every writer
+  that could close a cycle with one takes it shared in the same place
   (`holdPairingShared`): a curator's answer to a pair, its take-back and a no to lying within, and
   the writers that take region keys before they write a record in a whole (a word on a part, a
   list line moved, a merge and its undo, a separation, the World Heritage line writer, the cast
   writer), and a run's upsert, one item at a time, so a run never loses an item to a deadlock
-  with a batch; a merge shares every view's tree before it (`VIEW_TREE_LOCK`, #2833), which stays the
-  outermost lock on every path. A take-back takes the pair's own key (`merge_proposal:<id>`) before
+  with a batch. The view trees stay the outermost lock on every path (#2833, #3351). A take-back takes the pair's own key (`merge_proposal:<id>`) before
   the shared one, since an answer holds that key across two transactions and the drain only tries it
   (`pg_try_advisory_xact_lock`), never waiting on it. A curator's edit and a publish do not take the
   key: their region keys come only from the triggers of the statement that marks, and where one

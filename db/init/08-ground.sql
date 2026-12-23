@@ -899,11 +899,12 @@ $$;
 -- those five columns. A place that no longer exists writes nothing. The place's row is locked
 -- before its views are read, so the views are read from the row as committed: a writer that waits
 -- on a curator's claim on the outline or line reads the claim once it commits, and never writes
--- the view the claim keeps out.
+-- the view the claim keeps out. The lock is OBJECT_LOCK's (backend/src/db/locks.ts): it leaves the key
+-- share a region edit's new row asks for free, while this write waits for the edit's tree.
 CREATE OR REPLACE FUNCTION place_ground_views(place integer) RETURNS void
 LANGUAGE plpgsql AS $$
 BEGIN
-  PERFORM 1 FROM experiences e WHERE e.id = place FOR UPDATE;
+  PERFORM 1 FROM experiences e WHERE e.id = place FOR NO KEY UPDATE;
   WITH chosen AS MATERIALIZED (
     SELECT shown_view(place, 'outline') AS outline, shown_view(place, 'line') AS line
   ),
