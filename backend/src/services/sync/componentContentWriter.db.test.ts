@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { writeComponentContents } from './componentContentWriter.js';
+import { creditOnFilePage } from './imageCredit.js';
 
 /**
  * A component's own picture, credit, subtitle (#1270) and article (#1963),
@@ -164,6 +165,16 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
     // Commons nothing about a file a place already holds a credit for.
     await writeComponentContents(PILES, [{ ref: '9987-002', imageUrl: SEE, imageCredit: null, subtitle: null, articleUrl: null }], run);
     expect((await stored())[0]).toEqual({ external_ref: '9987-002', image_url: SEE, credit: CREDIT, subtitle: null });
+  });
+
+  it('credits a picture nobody has read the credit of by its file page, until it is read (ADR-0303)', async () => {
+    const run = { syncLogId: null, sourceId };
+    const offer = (credit: typeof CREDIT | null) => [{ ref: '9987-002', imageUrl: RIESI, imageCredit: credit, subtitle: null, articleUrl: null }];
+    await writeComponentContents(PILES, offer(null), run);
+    expect((await stored())[0].credit).toEqual(creditOnFilePage(RIESI));
+    const [read] = await writeComponentContents(PILES, offer(CREDIT), run);
+    expect(read.fields.some((field) => field.held)).toBe(false);
+    expect((await stored())[0].credit).toEqual(CREDIT);
   });
 
   it("writes a part's own article as its picture and subtitle are written, and asks nothing where it changes nothing (#1963)", async () => {

@@ -154,23 +154,40 @@ export function passesAsUnseen(field: string): boolean {
   return field !== `${METADATA_CLAIM_PREFIX}wikidataQid` && placeFieldUnseen(field);
 }
 
+interface StoredCreditTerms { author?: unknown; license?: unknown; detailsUrl?: unknown }
+
+/** Whether a credit names nobody and no licence, only the file's page where both are stated (ADR-0303). */
+function onlyFilePage(credit: StoredCreditTerms | null): boolean {
+  return !!credit && typeof credit === 'object' && !credit.author && !credit.license && !!credit.detailsUrl;
+}
+
+/** Whether a credit of the picture the place keeps may replace what is written of it. */
+function creditPassesTheGate(old: unknown, next: unknown): boolean {
+  const [a, b] = [old as StoredCreditTerms | null, next as StoredCreditTerms | null];
+  if (!b || typeof b !== 'object') return false;
+  // The file's credit, or its page where the author is not read yet
+  // (`creditOnFilePage`), where the place holds none (#1966): the picture
+  // stays, and a reader only gains a line under it.
+  if (isEmptyValue(old) && onlyFilePage(b)) return true;
+  if (typeof b.license !== 'string' || b.license === '') return false;
+  // The credit read for a file so far credited by its page is its first.
+  // Otherwise a licence on both sides, and the same one: a credit that names
+  // none cannot be read as the same terms.
+  if (isEmptyValue(old) || onlyFilePage(a)) return true;
+  return !!a && typeof a === 'object' && a.license === b.license;
+}
+
 /**
  * Whether a metadata key's rewrite passes the gate, and as which class, or
  * null. `sameImage` is whether the place keeps its picture: a credit passes
- * only beside the same file, and only one that names a licence. A
+ * only beside the same file, and only one that names a licence or, as the
+ * file's first, its page. A
  * value that disappears, or one that appears other than as the file's first
  * credit, the place's first Wikidata item or its first article, is no re-reading.
  */
 export function metadataPassesTheGate(key: string, old: unknown, next: unknown, sameImage: boolean): GatePass | null {
   if (key === 'imageCredit') {
-    const [a, b] = [old as { license?: unknown } | null, next as { license?: unknown } | null];
-    if (!sameImage || !b || typeof b !== 'object' || typeof b.license !== 'string' || b.license === '') return null;
-    // The file's credit where the place holds none (#1966): the picture stays,
-    // and a reader only gains the author's name. Otherwise a licence on both
-    // sides, and the same one: a credit that names none cannot be read as the
-    // same terms.
-    if (isEmptyValue(old)) return 'same-file-credit';
-    return a && typeof a === 'object' && a.license === b.license ? 'same-file-credit' : null;
+    return sameImage && creditPassesTheGate(old, next) ? 'same-file-credit' : null;
   }
   // Every Wikidata kind writes as the item the id its membership knows the place
   // by, so an item arriving where the place holds none is that id written down:

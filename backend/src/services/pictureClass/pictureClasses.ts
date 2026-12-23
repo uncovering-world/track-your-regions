@@ -18,7 +18,7 @@ import { extmetadataSchema, readActionApiAnswer, type PageOf } from '../actionAp
 import { ANSWER_MEGABYTES } from '../outsideAnswer.js';
 import { userAgent } from '../../config/userAgent.js';
 import { assertRobotsAllow } from '../robots/robotsSignals.js';
-import { batchTitles, commonsFileName } from '../sync/imageCredit.js';
+import { batchTitles, canonicalFileName, commonsFileName } from '../sync/imageCredit.js';
 import {
   categoriesOf, classifyPicture, type CommonsFileFacts, type PictureClassification, type PictureSubject,
 } from './classifyPicture.js';
@@ -61,16 +61,6 @@ export interface ClassifierDeps {
 }
 
 type Cached = { facts: CommonsFileFacts | null; checkedAt: string; expires: number };
-
-/**
- * A file name as Commons titles it, which is the key the cache and the answer
- * meet on: the first letter upper-case (a title's first character is never
- * lower-case on Commons, whatever a stored address spells), underscores
- * already spaces (`commonsFileName`).
- */
-function canonicalFileName(name: string): string {
-  return name.charAt(0).toUpperCase() + name.slice(1);
-}
 
 async function askCommons(names: string[], deps: Required<Pick<ClassifierDeps, 'fetch' | 'robots'>>): Promise<CommonsPage[]> {
   const params = new URLSearchParams({

@@ -13,7 +13,8 @@ import { Operation } from '../operationProgress.js';
 import { sourcePlacesSql } from '../../db/membership.js';
 import { ReaderFacingError, sentenceFor } from '../../api/readerFacingError.js';
 import { heldSubset } from '../dumps/wikidata/subsetTables.js';
-import { fetchCommonsCredits, type ImageCredit } from './imageCredit.js';
+import { creditOnFilePage, type ImageCredit } from './imageCredit.js';
+import { creditsForRun } from './commonsCredits.js';
 import { writeFoundPicture } from './pictureRepair.js';
 import { fetchEntityDetails, isQid } from './museum/queries.js';
 import type { SparqlFn } from './wikidataQueries.js';
@@ -26,7 +27,6 @@ import {
   SPARQL_DELAY_MS,
   SPARQL_WAIT_BUDGET_MS,
   sayWait,
-  WIKIDATA_USER_AGENT,
   wikidataDoor,
 } from './wikidataUtils.js';
 import { isTerminalSyncStatus, runningSyncs, type SyncProgress } from './types.js';
@@ -135,7 +135,7 @@ async function writeFixedImages(
     }
     // A file Wikidata calls an image and is not one counts as none found: the
     // writer refuses it, and this row is asked about again next time.
-    const wrote = await writeFoundPicture(row, imageUrl, credits.get(imageUrl));
+    const wrote = await writeFoundPicture(row, imageUrl, credits.get(imageUrl) ?? creditOnFilePage(imageUrl));
     if (wrote === 'written') fixed++;
     else if (wrote === 'kept' || wrote === 'declined') kept++;
     else failed++;
@@ -158,18 +158,9 @@ async function creditsForFixedImages(
 ): Promise<Map<string, ImageCredit>> {
   progress.statusMessage = 'Asking Commons who took the pictures...';
   progress.operation?.step(STEP.credits, `Asking Commons who took ${imageUrls.length} pictures`);
-  const budget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
-  return fetchCommonsCredits(imageUrls, {
-    userAgent: WIKIDATA_USER_AGENT,
-    budget,
-    isCancelled: () => progress.cancel,
-    // Nothing else writes the status between the SPARQL pass and the write
-    // loop, so without this a bad day at Commons is a sentence frozen on the
-    // panel for as long as the budget lasts — the hung-looking run this whole
-    // change set exists to stop showing.
-    onWait: (wait) => { sayWait(progress, 'Commons', wait, budget); },
-    pause: () => delay(SPARQL_DELAY_MS),
-  });
+  // Nothing else writes the status between the SPARQL pass and the write loop,
+  // so a bad day at Commons is said as it happens.
+  return creditsForRun(imageUrls, progress, { onWait: (wait, budget) => { sayWait(progress, 'Commons', wait, budget); } });
 }
 
 /**

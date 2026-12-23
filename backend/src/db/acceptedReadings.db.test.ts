@@ -7,6 +7,7 @@ import { insertChange } from '../testSupport/changes.js';
 import { writeComponentLines, type ComponentLine } from '../services/sync/componentLineWriter.js';
 import { writeComponentContents } from '../services/sync/componentContentWriter.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../services/sync/experienceUpsert.js';
+import { creditOnFilePage } from '../services/sync/imageCredit.js';
 import { clearUnshowablePicture, writeFoundPicture } from '../services/sync/pictureRepair.js';
 import { acceptSourceUnderLock } from '../controllers/experience/acceptSourceController.js';
 import { answerAdmissionUnderLock } from '../controllers/experience/lifecycleController.js';
@@ -450,23 +451,31 @@ describe("a source's reading is accepted (ADR-0287)", () => {
     expect(await accepted(WORSHIP, ITEM[COLOGNE])).toEqual(NOTHING);
 
     await pool.query(`UPDATE experiences SET curated_fields = '{image_url}' WHERE id = $1`, [COLOGNE]);
-    expect(await writeFoundPicture({ id: COLOGNE, external_id: ITEM[COLOGNE] }, file('repair'), undefined)).toBe('kept');
+    expect(await writeFoundPicture({ id: COLOGNE, external_id: ITEM[COLOGNE] }, file('repair'), creditOnFilePage(file('repair')))).toBe('kept');
     expect(await accepted(WORSHIP, ITEM[COLOGNE])).toEqual(NOTHING);
   });
 
   it('by a picture repair, but never the photo a curator declined; another from its item is written (#3428)', async () => {
     await place(COLOGNE, [[HERITAGE, COLOGNE_SITE, 'auto'], [WORSHIP, ITEM[COLOGNE], 'auto']]);
-    await pool.query('UPDATE experiences SET image_url = NULL WHERE id = $1', [COLOGNE]);
+    await pool.query(
+      `UPDATE experiences SET image_url = NULL, metadata = '{"imageCredit": {"author": "Thomas Wolf", "license": "CC BY-SA 3.0 de"}}' WHERE id = $1`, [COLOGNE],
+    );
     await pool.query(
       `INSERT INTO experience_held_decisions (experience_id, field, answer, value) VALUES ($1, 'imageUrl', 'refused', to_jsonb($2::text))`,
       [COLOGNE, file('repair')],
     );
-    const shown = async () => (await pool.query('SELECT image_url FROM experiences WHERE id = $1', [COLOGNE])).rows[0].image_url;
+    const shown = async () => (await pool.query(
+      `SELECT image_url AS image, metadata -> 'imageCredit' AS credit FROM experiences WHERE id = $1`, [COLOGNE],
+    )).rows[0];
     const dom = { id: COLOGNE, external_id: ITEM[COLOGNE] };
-    expect(await writeFoundPicture(dom, file('repair'), undefined)).toBe('declined');
-    expect(await shown()).toBeNull();
-    expect(await writeFoundPicture(dom, file('another'), undefined)).toBe('written');
-    expect(await shown()).toBe(file('another'));
+    expect(await writeFoundPicture(dom, file('repair'), creditOnFilePage(file('repair')))).toBe('declined');
+    expect(await shown()).toMatchObject({ image: null });
+    expect(await writeFoundPicture(dom, file('another'), creditOnFilePage(file('another')))).toBe('written');
+    // The stored credit goes whole: Thomas Wolf took another photo.
+    expect(await shown()).toEqual({ image: file('another'), credit: creditOnFilePage(file('another')) });
+    // So it does where no record of the item is there to say the picture's credit.
+    expect(await writeFoundPicture({ id: COLOGNE, external_id: 'Q999999' }, file('third'), creditOnFilePage(file('third')))).toBe('written');
+    expect(await shown()).toEqual({ image: file('third'), credit: creditOnFilePage(file('third')) });
   });
 
   describe('for a component of a serial site, by its own hold', () => {

@@ -29,7 +29,8 @@ import { pool } from '../../../db/index.js';
 import { readFamousPeople, type ListedPerson } from '../../famousPeople/people.js';
 import type { ActsReading } from '../../jev/actsQuestion.js';
 import { withPlaceArticles } from '../articleChoice.js';
-import { creditToWrite, fetchCommonsCredits, readStoredCredits, type ImageCredit, type StoredCredit } from '../imageCredit.js';
+import { creditsForRun } from '../commonsCredits.js';
+import { creditToWrite, readStoredCredits, type ImageCredit, type StoredCredit } from '../imageCredit.js';
 import { upsertExperienceRecord } from '../experienceUpsert.js';
 import { liveSparql } from '../landmarkSyncService.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
@@ -41,7 +42,7 @@ import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig 
 import { orchestrateSync } from '../syncOrchestrator.js';
 import type { SyncProgress, SyncRunOptions } from '../types.js';
 import { chunk, type QueryRunner } from '../wikidataQueries.js';
-import { delay, isQid, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage, WIKIDATA_USER_AGENT } from '../wikidataUtils.js';
+import { delay, isQid, SPARQL_DELAY_MS } from '../wikidataUtils.js';
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import {
   LIFE_ACTS, LIFE_HOMES_SOURCE_ID, LIFE_HOUSE, LIFE_MARKERS_SOURCE_ID, lifeOf, type CommemoratedSubject, type Commemorates,
@@ -105,18 +106,6 @@ interface RunState {
   /** The markers of the kind no house has taken yet, and what joins them with the houses near them. */
   markers: LifePlace[];
   joinMarkers: JoinMarkers;
-}
-
-async function creditsOf(homes: readonly WrittenHome[], progress: SyncProgress): Promise<Map<string, ImageCredit>> {
-  progress.statusMessage = 'Asking Commons who took the pictures...';
-  const budget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
-  return fetchCommonsCredits(homes.map(({ facts }) => facts.imageUrl), {
-    userAgent: WIKIDATA_USER_AGENT,
-    budget,
-    isCancelled: () => progress.cancel,
-    onWait: (wait) => { progress.statusMessage = waitMessage('Commons', wait, budget); },
-    pause: () => delay(SPARQL_DELAY_MS),
-  });
 }
 
 /**
@@ -200,7 +189,7 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   state.who = await whoTheyWere(items.flatMap(({ lives }) => lives.map(({ person }) => person)));
   state.markers = await placesOfSource(LIFE_MARKERS_SOURCE_ID);
   state.stored = await readStoredCredits(LIFE_HOMES_SOURCE_ID);
-  state.credits = await creditsOf(items, progress);
+  state.credits = await creditsForRun(items.map(({ facts }) => facts.imageUrl), progress);
   progress.lifeHomes = {
     articles, standing: standing.length, waiting, noArticle, unknown: unknown.size, why: unreadWhy, actsUnread: acts.unread, actsWhy: acts.why,
     studied: homes.length - items.length,

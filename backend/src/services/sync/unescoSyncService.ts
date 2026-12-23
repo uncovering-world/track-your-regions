@@ -10,7 +10,7 @@ import { writeComponentLines, type ComponentLine, type LineArrival } from './com
 import { componentText } from './componentNames.js';
 import { recordComponentItemsReport, upsertExperienceRecord } from './syncUtils.js';
 import {
-  componentPicturesToCredit, finishComponentReport, newComponentReport, recordWikidataComponents, resolveSiteComponents,
+  componentPictures, finishComponentReport, newComponentReport, recordWikidataComponents, resolveSiteComponents,
 } from './unescoComponents.js';
 import { readSiteComponentLines, type WikidataLine } from './unescoWikidataComponents.js';
 import { withOtherArticles } from './unescoArticles.js';
@@ -22,14 +22,12 @@ import { readFixtureRecords } from './fixtureSource.js';
 import { readUnescoRecords, recordAsText } from './unescoApi.js';
 import {
   creditToWrite,
-  fetchCommonsCredits,
   readStoredCredits,
   type ImageCredit,
   type StoredCredit,
 } from './imageCredit.js';
-import {
-  delay, waitMessage, wikidataDoor, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WIKIDATA_USER_AGENT,
-} from './wikidataUtils.js';
+import { creditsForRun } from './commonsCredits.js';
+import { wikidataDoor, SPARQL_WAIT_BUDGET_MS } from './wikidataUtils.js';
 import {
   factsForSite, fetchWorldHeritageFacts, indexWorldHeritageFacts, siteItems,
   type SiteFacts, type WorldHeritageIndex,
@@ -176,57 +174,36 @@ function parseFormerComponentsList(componentsList: string): ParsedLocation[] {
 }
 
 /**
- * Who took the pictures this run is about to put on cards, for the pictures
- * that are new to it.
- *
- * Every picture here is a Commons file, so the credit comes from Commons — and
- * asking about all 1220 of them on every run would be twenty-five batches of
- * somebody else's server answering a question this database already holds. The
- * files that have to be asked about are the ones new to a row: a first run
- * after ADR-0043, a site whose Wikidata picture changed, one that had none.
- * `creditToWrite` reuses a stored credit while the row still shows the same
- * file, which is what makes the narrowing safe.
+ * Who took the pictures this run is about to put on cards, each a Commons
+ * file: the sites' own, a delisted site's like a listed one's, and those of the
+ * components (#1270). What is written for one absent from the answer is
+ * decided by `writeComponentContents` for a component and by `creditToWrite`
+ * for a site.
  *
  * A picture a curator owns is not asked about at all — the run may not describe
  * it, and `creditToWrite` would discard the answer.
  */
-async function creditsForNewPictures(
+async function creditsOfPictures(
   records: UnescoApiRecord[],
   facts: WorldHeritageIndex,
   progress: SyncProgress,
   budget: WaitBudget,
   delisted: readonly UnescoItem[] = [],
 ): Promise<Map<string, ImageCredit>> {
-  // The components' own pictures too (#1270), the ones no point holds a credit
-  // for: one batch of questions to Commons for the run. A delisted site's
-  // picture is asked with them, so it is credited like a listed site's.
-  const wanted = new Set<string>(await componentPicturesToCredit(facts, records.map(record => ({
+  const components = componentPictures(facts, records.map(record => ({
     site: record.id_no,
     refs: parseComponentsList(record.components_list).flatMap(line => (line.externalRef ? [line.externalRef] : [])),
-  }))));
+  })));
   const sites = [
     ...records.map((record) => ({ site: String(record.id_no), name: record.name_en })),
     // A held former site keeps the picture it has: only its history is written.
     ...delisted.flatMap((item) => ('delisted' in item && !item.delisted.held ? [{ site: item.delisted.site, name: item.delisted.name }] : [])),
   ];
-  for (const { site, name } of sites) {
+  const sitePictures = sites.flatMap(({ site, name }) => {
     const picture = factsForSite(facts, site, name).picture;
-    if (!picture) continue;
-    const stored = storedCredits.get(site);
-    if (stored?.imageClaimed) continue;
-    if (stored?.credit && stored.imageUrl === picture.url) continue;
-    wanted.add(picture.url);
-  }
-  if (wanted.size === 0) return new Map();
-
-  progress.statusMessage = `Asking Commons who took ${wanted.size} pictures...`;
-  return fetchCommonsCredits([...wanted], {
-    userAgent: WIKIDATA_USER_AGENT,
-    budget,
-    isCancelled: () => progress.cancel,
-    onWait: (wait) => { progress.statusMessage = waitMessage('Commons', wait, budget); },
-    pause: () => delay(SPARQL_DELAY_MS),
+    return picture && !storedCredits.get(site)?.imageClaimed ? [picture.url] : [];
   });
+  return creditsForRun([...components, ...sitePictures], progress, { budget });
 }
 
 /**
@@ -856,7 +833,7 @@ export function syncUnescoSites(
         facts = await withOtherArticles(answered, items.map((item) => ({
           site: itemId(item).trim(), name: 'listed' in item ? item.listed.name_en : item.delisted.name,
         })));
-        credits = await creditsForNewPictures(records, facts, progress, budget, items);
+        credits = await creditsOfPictures(records, facts, progress, budget, items);
         readings = new Map();
         // The site's items come from the index, so only an answered one asks about its components.
         await readSilentSites(records, progress, budget);

@@ -68,9 +68,7 @@ let adminId = 0;
 vi.mock('../../services/jev/jevClient.js', async importOriginal => ({
   ...await importOriginal<typeof import('../../services/jev/jevClient.js')>(), jevConfigured: vi.fn(), askJevChoice: vi.fn(), askJevChoices: vi.fn(),
 }));
-vi.mock('../../services/sync/imageCredit.js', async importOriginal => ({
-  ...await importOriginal<typeof import('../../services/sync/imageCredit.js')>(), fetchCommonsCredits: vi.fn(async () => new Map()),
-}));
+vi.mock('../../services/sync/commonsCredits.js', () => ({ creditsForRun: vi.fn(async () => new Map()) }));
 vi.mock('../../services/sync/lifeHomes/statements.js', () => ({
   buildingsOfLives: vi.fn(), namesOfPeople: vi.fn(async () => new Map()),
 }));

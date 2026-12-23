@@ -75,17 +75,13 @@ import { readPreviousPlacements } from './museumSyncService.js';
 import { measureWorksCoverage, worksCoverageSkipReason } from './museum/worksCoverage.js';
 import {
   delay,
-  WaitBudget,
   SPARQL_DELAY_MS,
-  SPARQL_WAIT_BUDGET_MS,
-  waitMessage,
-  WIKIDATA_USER_AGENT,
 } from './wikidataUtils.js';
 import {
-  fetchCommonsCredits,
   readStoredCredits,
   readStoredTreasureCredits,
 } from './imageCredit.js';
+import { creditsForRun } from './commonsCredits.js';
 import { makeWikidataPictureRepair } from './wikidataPictureRepair.js';
 import { readHandOvers } from './handOvers.js';
 import { articleHoldingsReader } from './museum/articleHoldings.js';
@@ -265,23 +261,12 @@ async function fetchArchaeologyItems(
   // the pools ever named. The finds are asked about in the same breath, so that
   // the Rosetta Stone and the British Museum cannot end up crediting the same
   // file differently.
-  progress.statusMessage = 'Asking Commons who took the pictures...';
-  const creditBudget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
-  const imageCredits = await fetchCommonsCredits([
+  const imageCredits = await creditsForRun([
     // Both doors' pictures: a site's photograph is shown on its card and was
     // taken by somebody, exactly as a museum's was. Only a museum holds finds.
     ...items.map((item) => item.imageUrl),
     ...museums.flatMap((m) => m.treasures.map((t) => t.imageUrl)),
-  ], {
-    userAgent: WIKIDATA_USER_AGENT,
-    // Its own patience: the collection's is spent by the time this runs.
-    budget: creditBudget,
-    isCancelled: () => progress.cancel,
-    onWait: (wait) => {
-      progress.statusMessage = waitMessage('Commons', wait, creditBudget);
-    },
-    pause: () => delay(SPARQL_DELAY_MS),
-  });
+  ], progress);
 
   // What the writers are told about this pass, once, before the first row is
   // written (`archaeology/writer.ts`).
@@ -318,6 +303,10 @@ export function archaeologySource(
   return {
     sourceId: ARCHAEOLOGY_SOURCE_ID,
     logPrefix: LOG_PREFIX,
+    // The items of the articles the map names are asked in 49 Wikipedias, a batch of titles in each,
+    // and the sites cannot be read without them (`resolveWikipediaArticles`).
+    // It goes back to every run's fifty when they are read from the copy (#3439).
+    liveRequestsPerRun: 150,
     // A fame line over two pools, so absence from a run says a row fell below
     // it or stopped passing the rule — nothing about whether the museum still
     // opens its doors.

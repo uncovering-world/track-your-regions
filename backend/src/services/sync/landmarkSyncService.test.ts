@@ -151,8 +151,8 @@ vi.mock('./wikidataUtils.js', () => ({
   // Read at load by the subset's readers, which the pass's gather of works imports (#1821).
   LABEL_LANGS: 'en',
 }));
+vi.mock('./commonsCredits.js', () => ({ creditsForRun: vi.fn().mockResolvedValue(new Map()) }));
 vi.mock('./imageCredit.js', () => ({
-  fetchCommonsCredits: vi.fn().mockResolvedValue(new Map()),
   readStoredCredits: vi.fn().mockResolvedValue(new Map()),
   creditToWrite: vi.fn().mockReturnValue({}),
 }));
@@ -520,7 +520,7 @@ describe('public art in the place pass', () => {
     placeContents.read.mockResolvedValue({ withdrawalSkippedReason: 'placed 0 of the 7 works', imageUrls: [vrubel] });
     const works = { added: [], withdrawn: [], returned: [], changed: [] };
     placeContents.write.mockResolvedValue(works);
-    const { fetchCommonsCredits } = await import('./imageCredit.js');
+    const { creditsForRun } = await import('./commonsCredits.js');
     const context: SyncRunContext = {
       dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null,
     };
@@ -528,7 +528,7 @@ describe('public art in the place pass', () => {
     const config = await configOf();
     const fetched = await config.fetchItems(progress(), []);
     expect(placeContents.read).toHaveBeenCalledWith(fetched.items, expect.any(Function), expect.anything());
-    expect(vi.mocked(fetchCommonsCredits).mock.calls[0][0]).toContain(vrubel);
+    expect(vi.mocked(creditsForRun).mock.calls[0][0]).toContain(vrubel);
     expect(fetched.withdrawalSkippedReason).toBe('placed 0 of the 7 works');
     const result = await config.processItem(landmark(), progress(), context);
     expect(placeContents.write).toHaveBeenCalledWith(7, 'Q337179', context, expect.any(Map));

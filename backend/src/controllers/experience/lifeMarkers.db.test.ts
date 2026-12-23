@@ -45,9 +45,8 @@ vi.mock('../../services/jev/jevClient.js', async importOriginal => ({
   askJevChoice: vi.fn(),
   askJevChoices: vi.fn(),
 }));
-vi.mock('../../services/sync/imageCredit.js', async importOriginal => ({
-  ...await importOriginal<typeof import('../../services/sync/imageCredit.js')>(),
-  fetchCommonsCredits: vi.fn(async (urls: (string | null)[]) => new Map(urls.filter(Boolean).map(url => [url, {
+vi.mock('../../services/sync/commonsCredits.js', () => ({
+  creditsForRun: vi.fn(async (urls: (string | null)[]) => new Map(urls.filter(Boolean).map(url => [url, {
     author: 'A photographer', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Kafka.jpg',
   }]))),
 }));

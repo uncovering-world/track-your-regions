@@ -9,6 +9,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { resolveMainPoint, isInDanger, transformRecord } from './unescoSyncService.js';
+import { creditOnFilePage } from './imageCredit.js';
 import type { UnescoApiRecord, ParsedLocation } from './types.js';
 
 function record(overrides: Partial<UnescoApiRecord> = {}): UnescoApiRecord {
@@ -231,17 +232,17 @@ describe('the picture a site is shown with', () => {
     });
   });
 
-  it('leaves the credit for the next run when Commons could not answer', () => {
+  it('credits the picture by its file page until Commons answers who took it (ADR-0303)', () => {
     // Commons could not be reached for this file. The picture still stands —
-    // the licence is what it is either way — and the credit is absent rather
-    // than invented, which is what `creditToWrite` leaves for the next run.
+    // the licence is what it is either way — and its credit is the page that
+    // states it, which `creditToWrite` leaves until a run reads the author.
     const site = transformRecord(
       sited(),
       { article: null, picture: { url: COMMONS, via: 'component', ref: '208-001', itemPictures: [COMMONS] } },
     );
 
     expect(site.imageUrl).toBe(COMMONS);
-    expect(site.metadata.imageCredit).toBeUndefined();
+    expect(site.metadata.imageCredit).toEqual(creditOnFilePage(COMMONS));
   });
 });
 

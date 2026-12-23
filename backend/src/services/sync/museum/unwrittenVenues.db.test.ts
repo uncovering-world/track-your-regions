@@ -17,10 +17,7 @@ vi.mock('./treasureWriter.js', async (importOriginal) => {
   const actual = await importOriginal<typeof import('./treasureWriter.js')>();
   return { ...actual, upsertVenueTreasures: vi.fn(actual.upsertVenueTreasures) };
 });
-vi.mock('../imageCredit.js', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../imageCredit.js')>()),
-  fetchCommonsCredits: vi.fn(async () => new Map()),
-}));
+vi.mock('../commonsCredits.js', () => ({ creditsForRun: vi.fn().mockResolvedValue(new Map()) }));
 
 import { pool } from '../../../db/index.js';
 import { collectTier1Museums, type PipelineResult } from './pipeline.js';

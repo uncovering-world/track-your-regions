@@ -58,32 +58,17 @@ export function finishComponentReport(report: ComponentItemsReport): ComponentIt
 }
 
 /**
- * The component pictures this run is about to write that no place holds a
- * credit for yet (#1270): the run asks Commons about those only, beside the
- * sites' own pictures, and a part receiving one of the others takes the
- * credit a place already holds for that file (`writeComponentContents`). Each
- * site's components are read under every number its references carry
- * (`componentCandidates`), as the run resolves them.
+ * The component pictures this run is about to write (#1270), to be credited
+ * beside the sites' own. Each site's components are read under every number its
+ * references carry (`componentCandidates`), as the run resolves them.
  */
-export async function componentPicturesToCredit(
+export function componentPictures(
   facts: WorldHeritageIndex,
   sites: ReadonlyArray<{ site: string | number; refs: readonly string[] }>,
-): Promise<string[]> {
-  const offered = new Set<string>();
-  for (const { site, refs } of sites) {
-    for (const candidate of componentCandidates(facts, String(site), refs)) {
-      if (candidate.image && !candidate.deprecated && isCommonsPictureUrl(candidate.image)) offered.add(candidate.image);
-    }
-  }
-  if (offered.size === 0) return [];
-  // A part's picture and its credit are its own row's (ADR-0156 decision 3).
-  const credited = await pool.query<{ image_url: string }>(
-    `SELECT DISTINCT image_url FROM experiences
-      WHERE image_url = ANY($1::text[]) AND metadata ? 'imageCredit'`,
-    [[...offered]],
-  );
-  for (const row of credited.rows) offered.delete(row.image_url);
-  return [...offered];
+): string[] {
+  const offered = sites.flatMap(({ site, refs }) => componentCandidates(facts, String(site), refs)
+    .flatMap(({ image, deprecated }) => (image && !deprecated && isCommonsPictureUrl(image) ? [image] : [])));
+  return [...new Set(offered)];
 }
 
 /**

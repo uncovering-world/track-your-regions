@@ -32,6 +32,14 @@ describe('a metadata rewrite a visitor would not notice', () => {
     const kuhn = credit('Stefan Kühn', 'CC BY-SA 3.0');
     expect(metadataPassesTheGate('imageCredit', null, kuhn, true)).toBe('same-file-credit');
     expect(metadataPassesTheGate('imageCredit', undefined, kuhn, true)).toBe('same-file-credit');
+    const page = { author: null, license: null, licenseUrl: null, detailsUrl: 'https://commons.wikimedia.org/wiki/File:Stonehenge.jpg', attributionRequired: true };
+    expect(metadataPassesTheGate('imageCredit', page, kuhn, true)).toBe('same-file-credit');
+    expect(metadataPassesTheGate('imageCredit', { ...page, author: 'Somebody' }, kuhn, true)).toBeNull();
+    // Before the author is read, its page (ADR-0303): never in place of a credit, nor beside another picture.
+    expect(metadataPassesTheGate('imageCredit', null, page, true)).toBe('same-file-credit');
+    expect(metadataPassesTheGate('imageCredit', undefined, page, true)).toBe('same-file-credit');
+    expect(metadataPassesTheGate('imageCredit', kuhn, page, true)).toBeNull();
+    expect(metadataPassesTheGate('imageCredit', null, page, false)).toBeNull();
     expect(keptKeys({ unescoUrl: 'https://whc.unesco.org/en/list/373' }, { unescoUrl: 'https://whc.unesco.org/en/list/373', imageCredit: kuhn }))
       .toEqual([]);
   });

@@ -40,8 +40,6 @@ import {
   WaitBudget,
   SPARQL_DELAY_MS,
   SPARQL_WAIT_BUDGET_MS,
-  waitMessage,
-  WIKIDATA_USER_AGENT,
   wikidataDoor,
   type SparqlBinding,
 } from './wikidataUtils.js';
@@ -52,13 +50,13 @@ import { MUSEUM_CLASS_ROOTS } from './museum/venueTest.js';
 import { fetchWikipediaEditions, type SparqlFn } from './wikidataQueries.js';
 import { measureWorksCoverage, unwrittenFloorReason, worksCoverageSkipReason } from './museum/worksCoverage.js';
 import {
-  fetchCommonsCredits,
   readStoredCredits,
   readStoredTreasureCredits,
   creditToWrite,
   type ImageCredit,
   type StoredCredit,
 } from './imageCredit.js';
+import { creditsForRun } from './commonsCredits.js';
 import { makeWikidataPictureRepair } from './wikidataPictureRepair.js';
 import { readHandOvers } from './handOvers.js';
 import { articleHoldingsReader } from './museum/articleHoldings.js';
@@ -419,21 +417,10 @@ async function fetchMuseumItems(
   // domain", where Commons names the painter rather than a photographer. A
   // minority are CC BY or CC BY-SA, which of a screen showing a picture ask the
   // photographer's name, and the run cannot know which is which without asking.
-  progress.statusMessage = 'Asking Commons who took the pictures...';
-  const creditBudget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
-  imageCredits = await fetchCommonsCredits([
+  imageCredits = await creditsForRun([
     ...items.map((m) => m.details?.imageUrl),
     ...[...items, ...unwrittenVenues].flatMap((m) => m.artworks.map((a) => a.imageUrl)),
-  ], {
-    userAgent: WIKIDATA_USER_AGENT,
-    // Its own patience: the collection's is spent by the time this runs.
-    budget: creditBudget,
-    isCancelled: () => progress.cancel,
-    onWait: (wait) => {
-      progress.statusMessage = waitMessage('Commons', wait, creditBudget);
-    },
-    pause: () => delay(SPARQL_DELAY_MS),
-  });
+  ], progress);
 
   return {
     items, fetchedCount: fetched, filtered, refusedContents, withdrawalSkippedReason, unread,

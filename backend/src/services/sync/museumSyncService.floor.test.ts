@@ -61,8 +61,8 @@ vi.mock('./museum/treasureWriter.js', () => ({
     added: [], withdrawn: [], returned: [], changed: [],
   }),
 }));
+vi.mock('./commonsCredits.js', () => ({ creditsForRun: vi.fn().mockResolvedValue(new Map()) }));
 vi.mock('./imageCredit.js', () => ({
-  fetchCommonsCredits: vi.fn().mockResolvedValue(new Map()),
   readStoredCredits: vi.fn().mockResolvedValue(new Map()),
   readStoredTreasureCredits: vi.fn().mockResolvedValue(new Map()),
   creditToWrite: vi.fn().mockReturnValue({}),
