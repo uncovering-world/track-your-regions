@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: muriwai-beach
+ids: {wikidata: Q495500}
+statements:
+  name: Muriwai Beach
+  alias: [Muriwai, One Rangatira]
+  shape: area
+  location: {value: {lat: -36.82632, lon: 174.42555}, source: "https://www.openstreetmap.org/way/158849715", note: "on the beach at its southern end; the item's point stands inland"}
+  placed_in: New Zealand > Auckland
+  use:
+    - {value: regional park, from: "1969", source: "https://en.wikipedia.org/wiki/Muriwai_Regional_Park", note: "the dunes and the headland"}
+    - {value: public domain at Motutara, from: "1906", until: "1969", source: "https://en.wikipedia.org/wiki/Muriwai_Regional_Park", note: "at the gannet colony, enlarged step by step"}
+    - {value: camp of the United States Marine Corps, from: "194X", until: "194X", source: "https://en.wikipedia.org/wiki/Muriwai", note: "during the Second World War"}
+    - {value: motor racing on the sand, from: "192X", until: "194X", source: "https://en.wikipedia.org/wiki/Muriwai"}
+    - {value: flax mill, until: "1893", source: "https://en.wikipedia.org/wiki/Muriwai"}
+    - {value: "Māori villages and forts (pā)", until: "", source: "https://en.wikipedia.org/wiki/Muriwai", note: "forts at Ōtakamiro, where the gannets are, and at Te Korekore; Ngāti Te Kahupara lived here until the 20th century"}
+  closure: {from: "2023-02", until: "", source: "https://insidegovernment.co.nz/piha-cordon-to-be-lifted/", note: "to all but residents and emergency crews, after Cyclone Gabrielle; still so in May 2023, and no page read says when it ended"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/muriwai", note: "by car, about 45 minutes from the centre. Large waves and strong rip currents; lifeguards watch it at times from late spring to early autumn, and nobody should enter the water when the red and yellow flags are not up (page of 23 December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/muriwai-beach"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Muriwai"
+  picture: "Muriwai Beach 02.jpg"
+  outline: {osm: way/158849715}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.openstreetmap.org/way/158849715"
+  - "https://www.wikidata.org/wiki/Q495500"
+  - "https://en.wikipedia.org/wiki/Muriwai"
+  - "https://de.wikipedia.org/wiki/Muriwai_Beach"
+  - "https://en.wikipedia.org/wiki/Muriwai_Regional_Park"
+  - "https://www.aucklandnz.com/explore/muriwai-beach"
+  - "https://safeswim.org.nz/locations/muriwai"
+  - "https://insidegovernment.co.nz/council-slams-brakes-on-muriwai-beach-vehicles/"
+  - "https://insidegovernment.co.nz/muriwai-beach-barricade-breach-leaves-wildlife-exposed/"
+  - "https://insidegovernment.co.nz/piha-cordon-to-be-lifted/"
+unmodelled: []
+notes: |
+  Black sand that runs north without a break for 50 km to the mouth of the Kaipara Harbour; the city's tourism site says 60. People surf, fish, ride and fly kites here, and gannets nest on the headland at the southern end.
+  Cars may drive on the sand from Coast Road, but in October 2023 the council decided to close the beach to them around Guy Fawkes and at the height of the summer holidays, for three years, because of the danger to people, dunes and wildlife. The last of the dates it named ran from 31 December 2025 to 12 January 2026; no page read says what holds for this summer. By a page of January 2024 a driver needs a permit from the council and a registered car with its safety check.
+  The old name One Rangatira, the chiefly beach, recalls the visit of the priest Rakatāura. Muriwai means the end of the water.
+  The village was badly damaged by Cyclone Gabrielle in February 2023; two volunteer firefighters were killed by a landslip.
+  The korowai gecko lives in the dunes here and almost nowhere else.

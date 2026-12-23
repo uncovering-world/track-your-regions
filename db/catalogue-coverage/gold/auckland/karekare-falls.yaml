@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karekare-falls
+ids: {wikidata: Q104759952}
+statements:
+  name: Karekare Falls
+  alias: [Te Ahoaho, Te Rere, Karekare Waterfall]
+  shape: point
+  location: {lat: -36.9858, lon: 174.48248}
+  placed_in: New Zealand > Auckland
+  within: {value: karekare, source: "https://en.wikipedia.org/wiki/Karekare_Falls"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/karekare-falls", note: "some five minutes on foot from the road, with stairs at the start, so not for wheelchairs or prams (page of December 2026). One may swim in the pool; there are no lifeguards and the rocks are slippery, by https://safeswim.org.nz/locations/karekare-waterfall"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/karekare-falls"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Karekare_Falls"
+  picture: "Karekare Falls in 2008 02.jpg"
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q104759952"
+  - "https://en.wikipedia.org/wiki/Karekare_Falls"
+  - "https://de.wikipedia.org/wiki/Karekare_Falls"
+  - "https://en.wikipedia.org/wiki/Karekare,_New_Zealand"
+  - "https://www.aucklandnz.com/explore/karekare-falls"
+  - "https://safeswim.org.nz/locations/karekare-waterfall"
+  - "https://www.tripideas.nz/place/karekare-falls"
+unmodelled:
+  - fact: "The track to the top of Karekare Falls is closed against kauri dieback, while the path to the pool at the foot is open"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  A white veil of water 30 metres high above a large pool, a few minutes from the beach of Karekare. The German article gives it 25 metres.
+  Nīkau palms and pōhutukawa stand around it. It is busy on fine weekends and at its best after a rainstorm.
+  Te Kawerau ā Maki know it as Te Ahoaho, a name that likens the water to the white fibres of flax; it is often called Te Rere too.
+  It was a filming place of The Piano and of the television series Hercules and Xena.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kumeu-river-wines
+statements:
+  name: Kumeu River Wines
+  alias:
+    - Kumeu River
+    - {value: San Marino, until: "", source: "https://en.wikipedia.org/wiki/Kumeū", note: "its earlier name"}
+  shape: area
+  location: {value: {lat: -36.77803, lon: 174.56389}, source: "https://www.openstreetmap.org/way/339070621", note: "the winery's building"}
+  address: "550 State Highway 16, Kumeū 0892"
+  placed_in: New Zealand > Auckland
+  within: {value: kumeu-wine-country, source: "https://en.wikipedia.org/wiki/Auckland_wine_region"}
+  founded: {from: "1944", source: "https://www.nzwine.com/en/winery/kumeu-river"}
+  stood: {from: "1944", source: "https://www.nzwine.com/en/winery/kumeu-river", note: "the winery; no page read dates its buildings"}
+  use: {value: vineyard and winery, from: "1944", source: "https://www.nzwine.com/en/winery/kumeu-river"}
+  access: {value: open, source: "https://www.nzwine.com/en/winery/kumeu-river", note: "the cellar door Monday to Friday 11:00-16:00, Saturday 11:00-16:30, shut on Sundays and on Labour Day (page read in December 2026, without a date)"}
+  visible: something
+  website: "https://www.nzwine.com/en/winery/kumeu-river"
+  picture: {rule: "the cellar door or the vines of the winery on State Highway 16", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.openstreetmap.org/way/339070621"
+  - "https://www.nzwine.com/en/winery/kumeu-river"
+  - "https://en.wikipedia.org/wiki/Auckland_wine_region"
+  - "https://en.wikipedia.org/wiki/Kumeū"
+  - "https://de.wikipedia.org/wiki/Kumeu"
+  - "https://www.aucklandnz.com/inspire/spotlight-on-aucklands-northwest"
+  - "https://bushandbeach.co.nz/tour/auckland-wine-country/"
+unmodelled: []
+notes: |
+  The Brajkovich family's winery, known abroad for its Chardonnay, which critics set beside the great white Burgundies. The grapes are picked by hand.
+  Michael Brajkovich was the first Master of Wine of New Zealand.
+  The family set it up in the 1940s; Mick and Katé Brajkovich were among the Croatians who began winemaking at Kumeū. It is still theirs.
+  The winery's own site could not be read; the hours are from the page of the growers' association.

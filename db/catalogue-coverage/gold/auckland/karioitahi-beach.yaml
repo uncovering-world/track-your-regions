@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karioitahi-beach
+ids: {wikidata: Q6371060}
+statements:
+  name: Karioitahi Beach
+  alias: [Kariotahi Beach, Kariaotahi]
+  shape: area
+  location: {lat: -37.28269, lon: 174.65433}
+  placed_in: New Zealand > Auckland
+  within: {value: awhitu-peninsula, source: "https://www.aucklandnz.com/explore/awhitu-peninsula", note: "on its western side"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/karioitahi-beach", note: "large waves and strong rip currents; lifeguards watch it at times from late spring to early autumn, and nobody should enter the water when the red and yellow flags are not up. Cars and horses use the sand, and paragliders land on it (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/awhitu-peninsula"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Karioitahi_Beach"
+  picture: "Kario.jpg"
+  outline: {osm: way/352184417}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6371060"
+  - "https://en.wikipedia.org/wiki/Karioitahi_Beach"
+  - "https://safeswim.org.nz/locations/karioitahi-beach"
+  - "https://www.aucklandnz.com/explore/awhitu-peninsula"
+  - "https://www.waiukutown.co.nz/waiukutown/attractions"
+unmodelled: []
+notes: |
+  A long windy beach of black sand under cliffs, eight kilometres from Waiuku, and a place to watch the sun go down. People surf, fish, ride horses and drive on the sand, and above all fly paragliders; schools train beginners at the southern end.
+  The sand is rich in iron and came from Mount Taranaki and, down the Waikato River, from the volcanoes in the middle of the island.
+  On the cliffs above is the Castaways resort, with a restaurant.
+  The official spelling dates from 1950; an older one, Kariotahi, is still met, and the lifeguards' club writes Kariaotahi.

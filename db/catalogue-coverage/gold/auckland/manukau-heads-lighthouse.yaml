@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manukau-heads-lighthouse
+ids: {wikidata: Q107209959}
+statements:
+  name: Manukau Heads Lighthouse
+  alias: [Āwhitu Lighthouse]
+  shape: point
+  location: {lat: -37.05062, lon: 174.54577}
+  address: "759 Manukau Heads Road, Āwhitu Peninsula"
+  placed_in: New Zealand > Auckland
+  within: {value: awhitu-peninsula, source: "https://en.wikipedia.org/wiki/Manukau_Heads_Lighthouse"}
+  construction: {until: "2006", source: "https://www.aucklandnz.com/explore/manukau-heads-lighthouse", note: "the copy that stands today, opened in that year"}
+  maker: {value: John Blackett, role: designer, source: "https://www.aucklandnz.com/explore/manukau-heads-lighthouse", note: "of the lighthouse of 1874, which it copies"}
+  stood: {from: "2006", source: "https://www.aucklandnz.com/explore/manukau-heads-lighthouse"}
+  use: {value: lighthouse kept as a sight, from: "2006", source: "https://www.aucklandnz.com/explore/manukau-heads-lighthouse"}
+  closure: {from: "2023", until: "2025-08", source: "https://woods.co.nz/projects/manukau-heads-landslip", note: "a landslip of early 2023 cut the only road; a new piece of road was opened in August 2025"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/manukau-heads-lighthouse", note: "daily 9:00-17:00, though the page has 21:00 on Saturday; one can climb to the top, and a donation is welcome, by https://www.waiukutown.co.nz/waiukutown/attractions (pages read in December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/manukau-heads-lighthouse"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manukau_Heads_Lighthouse"
+  picture: "Manukau Heads Lighthouse.jpg"
+kinds:
+  lighthouses: {}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q107209959"
+  - "https://en.wikipedia.org/wiki/Manukau_Heads_Lighthouse"
+  - "https://en.wikipedia.org/wiki/Āwhitu_Peninsula"
+  - "https://www.aucklandnz.com/explore/manukau-heads-lighthouse"
+  - "https://at.govt.nz/about-us/news-events/media-centre/2025-media-releases/road-access-restored-to-manukau-heads-lighthouse"
+  - "https://woods.co.nz/projects/manukau-heads-landslip"
+  - "https://insidegovernment.co.nz/slip-repairs-begin-on-road-to-manukau-lighthouse/"
+  - "https://www.waiukutown.co.nz/waiukutown/attractions"
+unmodelled:
+  - fact: "The first Manukau Heads Lighthouse was built in 1874"
+    class: lost-original
+    missing: "the work that stood here before a copy took its place, and its years"
+notes: |
+  A wooden lighthouse high above the entrance to the Manukau Harbour, with a view over the sandbar where HMS Orpheus was lost in 1863. One may go up to the top, which few lighthouses of the country allow.
+  The first one was built in 1874 and was the first in New Zealand to burn kerosene. A trust of local people put up today's copy, opened in 2006; the article speaks instead of a refurbishing to the original design, early in the 21st century. No page read says when the first one was taken down, or whether the copy stands on its spot. Inside is the lens of 1929.
+  Early in 2023 some 90,000 cubic metres of earth slid down and took the road with it. For two and a half years nobody could drive here, and guides from that time call the lighthouse closed.
+  It is at the far end of the peninsula, well over an hour from Auckland; fill up in Waiuku.

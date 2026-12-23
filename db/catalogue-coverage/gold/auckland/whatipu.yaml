@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: whatipu
+ids: {wikidata: Q2566561}
+statements:
+  name: Whatipū
+  alias: [Whatipu, Whatipu Beach, Whatipū Beach]
+  shape: area
+  location: {lat: -37.03, lon: 174.48}
+  placed_in: New Zealand > Auckland
+  within: {value: waitakere-ranges, source: "https://en.wikipedia.org/wiki/Whatipu", note: "at their southern end"}
+  construction: {until: "1867", source: "https://en.wikipedia.org/wiki/Whatipu", note: "the timber mill; a tramline to a second mill three kilometres north followed in 1870"}
+  maker: {value: Nicholas Gibbons, role: builder, source: "https://en.wikipedia.org/wiki/Whatipu", note: "the sawmiller who set up the milling here"}
+  use:
+    - {value: scientific reserve, from: "2002", source: "https://en.wikipedia.org/wiki/Whatipu"}
+    - {value: dance hall in the largest cave, until: "", source: "https://en.wikipedia.org/wiki/Whatipu", note: "early in the 20th century"}
+    - {value: sawmill for kauri, from: "1867", until: "1886", source: "https://en.wikipedia.org/wiki/Whatipu"}
+    - {value: refuge in the caves in times of war, from: "15XX", until: "17XX", source: "https://en.wikipedia.org/wiki/Whatipu"}
+  access: {value: open, source: "https://www.tripideas.nz/place/whatipu", note: "at the end of a narrow gravel road; the beach is ten minutes on foot from the car park, through dunes and a shallow stream. No lifeguards, and swimming is not safe (page of October 2026). No dogs, by https://freewalks.nz/whatipu-caves-coast-walk/"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/whatipu-beach"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Whatipu"
+  picture: "Whatipu Beach.jpg"
+  outline: {osm: relation/5256073}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2566561"
+  - "https://en.wikipedia.org/wiki/Whatipu"
+  - "https://de.wikipedia.org/wiki/Whatipu"
+  - "https://www.aucklandnz.com/explore/whatipu-beach"
+  - "https://www.tripideas.nz/place/whatipu"
+  - "https://freewalks.nz/whatipu-caves-coast-walk/"
+unmodelled: []
+notes: |
+  The most remote of the beaches of the ranges, at the northern head of the Manukau Harbour: a plain of black sand, dunes and swamp under high cliffs. Sand has added more than six square kilometres to it since the 1940s; the German article has four.
+  Some 20 minutes on foot from the car park are the sea caves, which now stand far from the water. People sheltered in them in times of war between the 16th and the 18th centuries. Mill workers met in them, and later there were dances; five metres of sand lie over the dance floor today.
+  In 1863 the warship HMS Orpheus ran aground at the harbour's mouth, and 189 people died, the biggest shipping disaster in the country's history.
+  The voyager Kupe is said to have come here: the rock Te Toka-Tapu-a-Kupe, the Ninepin, is named after his visit. Walkers go on along the coast to the Pararaha Valley; the Ōmanawanui Track starts from the road in.
+  The house of the Gibbons family, who milled the kauri here, is now Whatipu Lodge, with a camp site.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: helensville
+ids: {wikidata: Q574688}
+statements:
+  name: Helensville
+  alias: [Te Awaroa]
+  shape: area
+  location: {lat: -36.67972, lon: 174.44944}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1862", source: "https://en.wikipedia.org/wiki/Helensville", note: "with a mill for kauri timber"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/helensville", note: "about 40 minutes by car from the centre (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/helensville"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Helensville"
+  picture: "Helensville - Commercial Road.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q574688"
+  - "https://en.wikipedia.org/wiki/Helensville"
+  - "https://de.wikipedia.org/wiki/Helensville"
+  - "https://www.helensville.co.nz/"
+  - "https://www.helensville.co.nz/general/history.htm"
+  - "https://www.helensville.co.nz/general/todo.htm"
+  - "https://www.aucklandnz.com/explore/helensville"
+unmodelled: []
+notes: |
+  A small country town on the Kaipara River, with old houses of kauri wood, a walk along the river and a wooden railway station of 1881 that holds a café. Passenger trains no longer stop there.
+  John McLeod from Nova Scotia set up a sawmill here in 1862 and called his house Helen's Villa after his wife. When the kauri was gone by 1920, milk took its place: a dairy company of 1911 was the largest employer, and its factory shut in the late 1980s.
+  The Māori name of the place is Te Awaroa. The English article gives its meaning as the wide river, the German one as the long path or valley. Ngāti Whātua are the people of the land.
+  The Helensville Show, a farm show held since 1900, is on the last Saturday of February; in 2027 that is the 27th.
+  There are two museums: Te Awaroa on Mill Road, on the town's past, and a railway museum with a working model beside the old station, open Saturday and Sunday 11:00-15:00. A steam engine of 1880 stands by the station too.
+  Most visitors go on to the hot pools at Parakai, on which there is a file.

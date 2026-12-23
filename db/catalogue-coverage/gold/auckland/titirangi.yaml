@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: titirangi
+ids: {wikidata: Q6517338}
+statements:
+  name: Titirangi
+  alias: [Tītīrangi]
+  shape: area
+  location: {lat: -36.938, lon: 174.657}
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://www.aucklandnz.com/explore/titirangi", note: "20 to 40 minutes by car from the centre, or by bus (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/titirangi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Titirangi"
+  picture: "Titirangi 20221101 102719.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6517338"
+  - "https://en.wikipedia.org/wiki/Titirangi"
+  - "https://en.wikipedia.org/wiki/Lopdell_House"
+  - "https://www.aucklandnz.com/explore/titirangi"
+  - "https://www.aucklandnz.com/explore/lopdell-precinct"
+unmodelled:
+  - fact: "The singer Tim Finn, the author Maurice Shadbolt, the photographer Brian Brake, the potter Len Castle, the glass artist Ann Robinson and the artist Alexis Hunter live or have lived in Titirangi"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A suburb in the forest, 13 km from the centre, where the Waitākere Ranges begin and houses hide among the trees. Scenic Drive starts in its village.
+  The painter Colin McCahon lived here in the 1950s and painted the landscape. His cottage is a museum, and next to Lopdell House stands the green gallery Te Uru; both have files of their own.
+  Lopdell House opened on 20 November 1930 as the Hotel Titirangi, in Spanish Mission style, by the office of the architect William Bloomfield. It never got a licence to sell alcohol and was called the pub with no beer. In 1942 it became a school for the deaf, and in 1986 an arts centre.
+  On the last Sunday of every month there is a market of crafts and food in the village. Paths lead down through the bush to small beaches on the Manukau Harbour.
+  The name means hill reaching up to the sky and was given by Rakataura, priest of the Tainui canoe, after a hill in his Pacific homeland. The village grew in the 1910s as lodgings for the men who built the road.

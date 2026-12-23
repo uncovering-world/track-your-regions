@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karekare
+ids: {wikidata: Q834334}
+statements:
+  name: Karekare
+  alias: [Karekare Beach]
+  shape: area
+  location: {value: {lat: -36.98696, lon: 174.47526}, source: "https://www.openstreetmap.org/way/688128698", note: "on the beach; the item's point stands inland"}
+  placed_in: New Zealand > Auckland
+  within: {value: waitakere-ranges, source: "https://www.tripideas.nz/place/karekare", note: "on their western shore"}
+  construction: {from: "17XX", source: "https://en.wikipedia.org/wiki/Karekare,_New_Zealand", note: "the fortified village (pā) Te Kaka Whakaara on the Watchman; its builder settled here in the middle of the century"}
+  maker: {value: Kowhatu-ki-te-uru, role: builder, source: "https://en.wikipedia.org/wiki/Karekare,_New_Zealand", note: "chief of Te Kawerau ā Maki, of the fortified village"}
+  use:
+    - {value: sawmill for kauri, from: "1906", until: "", source: "https://en.wikipedia.org/wiki/Karekare,_New_Zealand", note: "a smaller second mill"}
+    - {value: sawmill for kauri, from: "1881", until: "1886", source: "https://en.wikipedia.org/wiki/Karekare,_New_Zealand"}
+    - {value: "Māori settlement with the fortified village Te Kaka Whakaara", until: "1826", source: "https://en.wikipedia.org/wiki/Karekare,_New_Zealand", note: "not lived in again after the attack of that year"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/karekare-beach", note: "large waves and strong rip currents; lifeguards watch it at times from late spring to early autumn, and nobody should enter the water when the red and yellow flags are not up (page of 23 December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/karekare-beach"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Karekare,_New_Zealand"
+  picture: "Karekare.jpg"
+  outline: {osm: way/688128698}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.openstreetmap.org/way/688128698"
+  - "https://www.wikidata.org/wiki/Q834334"
+  - "https://en.wikipedia.org/wiki/Karekare,_New_Zealand"
+  - "https://de.wikipedia.org/wiki/Karekare_(Neuseeland)"
+  - "https://www.aucklandnz.com/explore/karekare-beach"
+  - "https://safeswim.org.nz/locations/karekare-beach"
+  - "https://www.tripideas.nz/place/karekare"
+unmodelled:
+  - fact: "The artists Peter Siddell and Joyce Campbell lived at Karekare and took their inspiration from its landscape"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A wide beach of black sand under cliffs south of Piha, less visited than its neighbour. Jane Campion's film The Piano of 1993 made it known. From the car park one walks some 500 metres through a grove of pōhutukawa, or beside the stream and lagoon.
+  The rock over the lagoon is the Watchman, Te Matua, a piece of the crater of an old volcano. In the legend she is a mother, and the island Paratahi is the child who strayed too far and was frozen in stone.
+  Karekare was a major settlement of Te Kawerau ā Maki. In 1826 two war parties of Ngāpuhi with muskets attacked it, and many died, above all in a cave on the beach where women, children and old people had taken shelter. The place became tapu and was not lived in again when the tribe came back.
+  Cyclone Gabrielle in February 2023 damaged or destroyed many of its historic homes. By a travel site changed in October 2026 the two roads down, Karekare Road and Lone Kauri Road, still have storm damage and may be shut at times.

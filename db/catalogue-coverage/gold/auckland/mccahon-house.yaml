@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mccahon-house
+ids: {wikidata: Q79302486}
+statements:
+  name: McCahon House
+  alias: [McCahon Cottage]
+  shape: point
+  location: {lat: -36.94732, lon: 174.66392}
+  address: "67 Otitori Bay Road, Titirangi, Auckland 0604"
+  placed_in: New Zealand > Auckland
+  within: {value: titirangi, source: "https://mccahonhouse.org.nz/visit/plan-your-visit"}
+  construction:
+    - {from: "1953", until: "1960", source: "https://mccahonhouse.org.nz/visit/conservation", note: "alterations by McCahon's own hand, most of them kept"}
+    - {until: "1939~", source: "https://mccahonhouse.org.nz/visit/conservation", note: "the small weekend cottage (bach), probably put up soon after Herbert Harpour bought the land"}
+  maker: {value: Colin McCahon, role: builder, source: "https://mccahonhouse.org.nz/visit/conservation", note: "of the alterations"}
+  stood: {from: "1939~", source: "https://mccahonhouse.org.nz/visit/conservation"}
+  use:
+    - {value: museum of the painter's life, source: "https://mccahonhouse.org.nz/visit/plan-your-visit", note: "the city council bought the house in 1999 and gave it to the trust in 2003, by https://mccahonhouse.org.nz/visit/conservation; the article on Titirangi has it kept as a museum since 1998. No page read says when it opened"}
+    - {value: home of Jacqueline and Tairongo Amoamo, from: "1960", until: "1999", source: "https://mccahonhouse.org.nz/visit/conservation"}
+    - {value: home of Colin McCahon and his family, from: "1953", until: "1960", source: "https://mccahonhouse.org.nz/visit/conservation"}
+    - {value: weekend cottage, from: "1939~", until: "1953", source: "https://mccahonhouse.org.nz/visit/conservation"}
+  access: {value: open, source: "https://mccahonhouse.org.nz/visit/plan-your-visit", note: "Saturday and Sunday 13:00-16:00, Wednesday to Friday at the same hours if arranged by email; shut on public holidays, on 26 and 27 December and on 2 and 3 January. A gift of 5 New Zealand dollars is suggested (page read in December 2026)"}
+  visible: something
+  website: "https://mccahonhouse.org.nz/"
+  picture: "McCahon House 20230618 145535.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q79302486"
+  - "https://en.wikipedia.org/wiki/Titirangi"
+  - "https://mccahonhouse.org.nz/"
+  - "https://mccahonhouse.org.nz/visit/plan-your-visit"
+  - "https://mccahonhouse.org.nz/visit/conservation"
+  - "https://mccahonhouse.org.nz/about/biography"
+unmodelled:
+  - fact: "The painter Colin McCahon lived with his family in McCahon House from 1953 to 1960 and painted the Northland Panels there"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A small wooden cottage among kauri trees, a short walk above French Bay, where Colin McCahon, a leading painter of New Zealand in the 20th century, lived with his family for seven years. He painted in the house, on the deck and in the garage, among other things the Northland Panels.
+  The cottage began as a simple place for weekends. He altered it himself: open rooms under the deck, a steep stair down to the bathroom, painted boards.
+  Next to it is a house where artists live and work as guests.
+  The way in is steep with many steps, so it is not for wheelchairs.

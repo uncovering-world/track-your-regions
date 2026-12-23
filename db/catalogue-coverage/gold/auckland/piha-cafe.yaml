@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piha-cafe
+statements:
+  name: Aryeh
+  alias:
+    - {value: The Piha Cafe, until: "", source: "https://en.wikivoyage.org/wiki/Piha", note: "the café that was here before"}
+    - {value: Piha Cafe, until: "", source: "https://en.wikivoyage.org/wiki/Piha"}
+  shape: point
+  location: {value: {lat: -36.9534, lon: 174.4728}, source: "https://en.wikivoyage.org/wiki/Piha"}
+  address: "20 Seaview Road, Piha"
+  placed_in: New Zealand > Auckland
+  within: {value: piha, source: "https://en.wikivoyage.org/wiki/Piha"}
+  stood: true
+  use:
+    - {value: restaurant Aryeh, source: "https://www.aucklandnz.com/explore/aryeh", note: "at the same address; the page does not say since when, but its text is of the season that ended on 30 April 2024"}
+    - {value: café, until: "", source: "https://www.piha.co.nz/piha-cafe-granted-extended-hours/", note: "open in 2011 and 2014 by the village's site; no page read tells when it shut"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/aryeh", note: "as the restaurant Aryeh: Friday 17:30-21:00, Saturday 12:00-14:30 and 17:30-21:00, Sunday 12:00-15:30 (page read in December 2026). It shuts for the winter: the text, not renewed since 2024, had it open until 30 April and again in December. The café itself is no more"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/aryeh"
+  picture: {rule: "the house at 20 Seaview Road with its deck", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Piha"
+  - "https://www.piha.co.nz/troubled-piha-cafe-passes-into-new-hands/"
+  - "https://www.piha.co.nz/piha-cafe-granted-extended-hours/"
+  - "https://www.aucklandnz.com/explore/aryeh"
+unmodelled: []
+notes: |
+  The café of the beach village is gone, and a restaurant has its place. Aryeh, the old Aramaic word for lion, is named after Lion Rock; the chef Lucas Parkinson owns it, and there are 89 seats, most of them on the balcony and the deck.
+  The village's site tells of the café twice: in June 2011 it was sold to new owners, and in May 2014 it was allowed to stay open until 22:00.
+  Wikivoyage still names the café. No page read gives the year of the building.

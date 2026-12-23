@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hobsonville-point
+ids: {wikidata: Q12858484}
+statements:
+  name: Hobsonville Point
+  shape: area
+  location: {value: {lat: -36.79145, lon: 174.66245}, source: "https://en.wikipedia.org/wiki/Hobsonville", note: "the article's point for the whole suburb of Hobsonville"}
+  placed_in: New Zealand > Auckland
+  founded: {from: "2002", source: "https://en.wikipedia.org/wiki/Hobsonville", note: "the year the airfield was sold for housing"}
+  use:
+    - {value: housing, from: "2002", source: "https://en.wikipedia.org/wiki/Hobsonville"}
+    - {value: air force base, from: "1929", until: "2001", source: "https://en.wikipedia.org/wiki/Hobsonville"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/hobsonville", note: "20 to 25 minutes by car from the centre, or 35 minutes by ferry to Catalina Bay (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/hobsonville"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hobsonville"
+  picture: "Catalina Bay 20241116 100056.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q12858484"
+  - "https://en.wikipedia.org/wiki/Hobsonville"
+  - "https://www.aucklandnz.com/explore/hobsonville"
+  - "https://www.aucklandnz.com/explore/hobsonville-point-coastal-walkway"
+  - "https://www.aucklandnz.com/explore/catalina-bay-farmers-market"
+  - "https://www.catalinabay.co.nz/farmers-market"
+  - "https://freewalks.nz/hobsonville-point-path/"
+unmodelled: []
+notes: |
+  A new quarter on an old base for flying boats, on a point in the upper Waitematā Harbour. At Catalina Bay, named after the seaplanes, one hangar is now a brewery with a pub, and a farmers' market is held at weekends from 8:30 to 14:00.
+  An almost level path of five kilometres goes round the point past mangroves, boardwalks and the empty ammunition bunkers of Bomb Point. High tide is the better time.
+  The air force was here from 1929 to 2001. The land was sold in 2002, at first for 3,000 homes, by 2019 for 4,500.
+  William Hobson, the first governor, landed in June 1840 and thought of making it the capital, but was advised against it.
+  The Wikidata item and the article are about the whole suburb of Hobsonville; no item of the point alone was found.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mountain-biking-and-tree-adventures-in-woodhill-forest
+statements:
+  name: Mountain biking and tree-top courses in Woodhill Forest
+  alias: [Woodhill Mountain Bike Park, Tree Adventures]
+  shape: none
+  is_class: true
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://www.aucklandnz.com/explore/tree-adventures", note: "the tree-top courses Saturday and Sunday 9:00-18:00, always booked ahead, by https://treeadventures.co.nz/. The bike park, which hires out bikes, is open Monday to Friday 8:00-17:30, Wednesday until 21:00, Saturday and Sunday 7:00-17:30, by https://www.aucklandnz.com/explore/woodhill-mountain-bike-park; some of its trails may be shut after bad weather. No page read gives the prices (December 2026)"}
+  website: "https://www.bikeparks.co.nz/"
+  picture: {rule: "a rider on a trail among the pines of Woodhill, or a rope course there", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.bikeparks.co.nz/"
+  - "https://www.bikeparks.co.nz/history"
+  - "https://treeadventures.co.nz/"
+  - "https://www.aucklandnz.com/explore/tree-adventures"
+  - "https://www.aucklandnz.com/explore/woodhill-mountain-bike-park"
+  - "https://www.aucklandnz.com/explore/woodhill-forest"
+  - "https://en.wikipedia.org/wiki/Woodhill_Forest"
+unmodelled:
+  - fact: "Riding the trails and climbing the rope courses is done in Woodhill Forest north of Muriwai"
+    class: one-of-many-places
+    missing: "a place where an activity is offered that has no file of its own"
+notes: |
+  Two companies in one pine forest on the sand north of Muriwai, about 40 minutes by car from the city. One keeps a network of narrow trails for mountain bikes, with a shop, a café and more than a hundred bikes to hire, and a course for disc golf.
+  The other has ten rope courses in the trees, from 3 to 14 metres above the ground, each ending in a zipline; it takes up to three hours.
+  The bike company was formed in September 2000.
+  The forest is a commercial one of about 12,500 hectares, first planted in the 1930s to hold back the moving dunes. It is run by Ngāti Whātua o Kaipara, who had their claim settled in 2014. Activities need a permit, and there are no walking tracks.

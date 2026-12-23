@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: muriwai-gannet-colony
+statements:
+  name: Muriwai Gannet Colony
+  alias: [Takapu Refuge]
+  shape: area
+  location: {value: {lat: -36.831512, lon: 174.4245704}, source: "https://en.wikipedia.org/wiki/Muriwai_Regional_Park", note: "the article's point for the park, on the headland with the colony"}
+  placed_in: New Zealand > Auckland
+  within: {value: muriwai-beach, source: "https://www.tripideas.nz/place/muriwai-gannet-colony-2", note: "on Ōtakamiro Point, between the beach and Maukatia Bay"}
+  closure: {from: "2023", until: "2024-12", source: "https://insidegovernment.co.nz/gannet-track-reopens-at-muriwai-regional-park/", note: "after the storms of early 2023; the opening was announced for 20 December 2024"}
+  season: {value: "held:08/03", source: "https://www.doc.govt.nz/news/media-releases/2026-media-releases/muriwai-gannets-reveal-flight-paths-for-the-first-time/", note: "the months the birds are here"}
+  season_rule: {value: "The birds are here from August to March", source: "https://www.doc.govt.nz/news/media-releases/2026-media-releases/muriwai-gannets-reveal-flight-paths-for-the-first-time/"}
+  access: {value: open, source: "https://www.doc.govt.nz/news/media-releases/2026-media-releases/muriwai-gannets-reveal-flight-paths-for-the-first-time/", note: "by the Maukatia Gannet Track to platforms a few metres from the nests (page of 23 February 2026). No dogs on the track, by https://insidegovernment.co.nz/gannet-track-reopens-at-muriwai-regional-park/"}
+  visible: something
+  website: "https://www.tripideas.nz/place/muriwai-gannet-colony-2"
+  picture: "Muriwai Beach gannet colony.jpg"
+kinds:
+  wildlife-encounters: {}
+sources:
+  - "https://www.doc.govt.nz/news/media-releases/2026-media-releases/muriwai-gannets-reveal-flight-paths-for-the-first-time/"
+  - "https://insidegovernment.co.nz/gannet-track-reopens-at-muriwai-regional-park/"
+  - "https://en.wikipedia.org/wiki/Muriwai_Regional_Park"
+  - "https://en.wikipedia.org/wiki/Muriwai"
+  - "https://www.tripideas.nz/place/muriwai-gannet-colony-2"
+  - "https://www.aucklandnz.com/explore/muriwai-beach"
+unmodelled: []
+notes: |
+  More than a thousand pairs of Australasian gannets, tākapu, nest on a cliff above the surf, and one looks down on them from a few metres away. At the end of the season the young birds leap off the cliff and fly to Australia; after a few years those that live come back to breed.
+  The park's ranger calls it one of only three nesting places of this bird in New Zealand and by far the most accessible.
+  In the season of 2025 and 2026 the Department of Conservation put small transmitters on 15 of the birds: they fly 40 to 60 km out to sea for food, and along the coast as far as New Plymouth.
+  The city's tourism page on the beach still says in December 2026 that the colony cannot be reached because of cyclone damage. The department's page of February 2026 invites visitors, and two walking and travel sites of October 2026 describe the walk.
+  When the track was opened again in December 2024 the park's ranger said that it was likely to be shut for a time after the birds had left in 2025, for more repairs.

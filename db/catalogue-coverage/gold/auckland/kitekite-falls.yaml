@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kitekite-falls
+ids: {wikidata: Q1743866}
+statements:
+  name: Kitekite Falls
+  alias: [Kitakita Falls, Ketekete]
+  shape: point
+  location: {lat: -36.96082, lon: 174.48972}
+  placed_in: New Zealand > Auckland
+  within: {value: waitakere-ranges, source: "https://www.tripideas.nz/place/kitekite-falls", note: "inland from Piha"}
+  construction: {until: "1911", source: "https://en.wikipedia.org/wiki/Kitekite_Falls", note: "the Glen Esk Dam at the top of the falls, for driving logs down"}
+  maker: {value: Ebenezer Gibbons, role: builder, source: "https://en.wikipedia.org/wiki/Kitekite_Falls", note: "of the dam"}
+  use: {value: "felling of kauri, with a dam above the falls to drive the logs down", from: "1910", until: "1921", source: "https://de.wikipedia.org/wiki/Kitakita_Falls"}
+  closure:
+    - {from: "2023", until: "", source: "https://insidegovernment.co.nz/piha-cordon-to-be-lifted/", note: "the track to it, damaged by the storms of that year and still closed in May 2023; no page read says when it was opened again"}
+    - {until: "2018-12-26", source: "https://en.wikipedia.org/wiki/Kitekite_Falls", note: "the walk to it, against kauri dieback; the article does not say since when"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/kitekite-falls", note: "a walk of about 45 minutes there and back on a made track; the top is a further 20 minutes up. Stay on the track, and do not cross the stream after heavy rain. Swimming at the foot and at the top, without lifeguards (page of 23 December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/kitekite-falls-path"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kitekite_Falls"
+  picture: "Kitekite from track.jpg"
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://insidegovernment.co.nz/piha-cordon-to-be-lifted/"
+  - "https://www.wikidata.org/wiki/Q1743866"
+  - "https://en.wikipedia.org/wiki/Kitekite_Falls"
+  - "https://de.wikipedia.org/wiki/Kitakita_Falls"
+  - "https://safeswim.org.nz/locations/kitekite-falls"
+  - "https://www.aucklandnz.com/explore/kitekite-falls-path"
+  - "https://www.aucklandnz.com/inspire/8-easy-self-drive-day-trips-around-auckland"
+  - "https://www.tripideas.nz/place/kitekite-falls"
+unmodelled:
+  - fact: "In October 2026 a second loop of the walk to Kitekite Falls is gone after extensive storm damage, while the way to the falls is open"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  A waterfall in three steps, 40 metres in all, at the end of a walk through nīkau palms and young kauri behind Piha. With the cascades above it the drop comes to nearly 80 metres. There is a pool to bathe in at the foot, with eels, and another right on the edge at the top.
+  Loggers built a dam above the falls to send kauri trunks down to the mill at Piha, but the drop broke them.
+  Three names are in use. The German article calls Kitakita the official one, after the chirping of cicadas. An elder of Te Kawerau ā Maki, Rewi Spraggon, believes that the old name was Ketekete, for a clicking sound made before an ambush.
+  A licensed company leads canyoning trips down the falls; climbing on them otherwise is forbidden, because of a rare moss.

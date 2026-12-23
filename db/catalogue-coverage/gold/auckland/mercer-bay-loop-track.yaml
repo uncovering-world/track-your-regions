@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercer-bay-loop-track
+statements:
+  name: Mercer Bay Loop Track
+  alias: [Mercer Bay Loop]
+  shape: line
+  placed_in: New Zealand > Auckland
+  within: {value: waitakere-ranges, source: "https://www.tripideas.nz/place/mercer-bay-loop"}
+  length_km: {value: 2.2, source: "https://www.aucklandnz.com/inspire/the-best-coastal-walks-in-auckland", note: "the whole loop; https://freewalks.nz/mercer-bay-loop/ has 2.5"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/mercer-bay-loop-track", note: "6:00-21:00, from the car park at the end of Log Race Road above Piha, best walked clockwise; clean shoes at the stations and stay on the track (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/mercer-bay-loop-track"
+  picture: "Piha 0772, New Zealand - panoramio (23).jpg"
+  line: [{osm: way/39793963}, {osm: way/47104829}, {osm: way/136794786}, {osm: way/485628573}, {osm: way/485628574}, {osm: way/844489706}, {osm: way/844489707}, {osm: way/844489821}, {osm: way/844489822}, {osm: way/844490116}, {osm: way/844490117}, {osm: way/1464074875}, {osm: way/1464074876}, {osm: way/1464074877}, {osm: way/1464074878}, {osm: way/1464074879}, {osm: way/1464074880}]
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.aucklandnz.com/explore/mercer-bay-loop-track"
+  - "https://www.aucklandnz.com/inspire/the-best-coastal-walks-in-auckland"
+  - "https://www.aucklandnz.com/inspire/8-easy-self-drive-day-trips-around-auckland"
+  - "https://www.tripideas.nz/place/mercer-bay-loop"
+  - "https://freewalks.nz/mercer-bay-loop/"
+  - "https://en.wikipedia.org/wiki/Te_Unuhanga-a-Rangitoto_/_Mercer_Bay"
+unmodelled: []
+notes: |
+  A short round along the edge of high cliffs south of Piha, with the coast in sight as far as Whatipū. The article calls them the highest cliffs of the region and gives them 60 metres; a travel site speaks of 180.
+  At Te Ahua Point, once a fortified village, a large carving stands for Te Kawerau ā Maki. In the story it was at this point that Hinerangi fell to her death. A small platform there looks north and south.
+  The walk starts beside the remains of a radar station of the Second World War. The restored Comans Track branches off down to Karekare, a steep climb back.
+  Many more people came here after the kauri disease had closed other tracks of the ranges.
+  The bay below, Te Unuhanga-a-Rangitoto, is where the ancestor Tiriwa is said to have lifted Rangitoto Island out and carried it to the other coast.

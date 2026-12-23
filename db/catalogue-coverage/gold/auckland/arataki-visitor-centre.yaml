@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arataki-visitor-centre
+ids: {wikidata: Q112664494}
+statements:
+  name: Arataki Visitor Centre
+  shape: point
+  location: {lat: -36.94699, lon: 174.60653}
+  address: "300 Scenic Drive, Oratia, Auckland 0604"
+  placed_in: New Zealand > Auckland
+  within: {value: waitakere-ranges, source: "https://en.wikipedia.org/wiki/Arataki_Visitor_Centre", note: "called the gateway to them"}
+  construction: {until: "1994", source: "https://en.wikipedia.org/wiki/Arataki_Visitor_Centre"}
+  maker: {value: Harry Turbott, role: designer, source: "https://en.wikipedia.org/wiki/Arataki_Visitor_Centre"}
+  stood: {from: "1994", source: "https://en.wikipedia.org/wiki/Arataki_Visitor_Centre"}
+  use: {value: "visitor centre of the regional park, with an exhibition", from: "1994", source: "https://en.wikipedia.org/wiki/Arataki_Visitor_Centre"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/arataki-visitor-centre", note: "daily 9:00-17:00, admission and parking free; step-free, and the exhibition and main viewing areas can be reached by wheelchair (page of December 2026). In April 2026 one could drive to it only from the Titirangi end of Scenic Drive, by https://www.aucklandnz.com/inspire/the-best-outdoor-adventures-in-auckland"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/arataki-visitor-centre"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arataki_Visitor_Centre"
+  picture: "Arataki Visitor Centre.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q112664494"
+  - "https://en.wikipedia.org/wiki/Arataki_Visitor_Centre"
+  - "https://www.aucklandnz.com/explore/arataki-visitor-centre"
+  - "https://www.aucklandnz.com/inspire/the-best-outdoor-adventures-in-auckland"
+  - "https://www.tripideas.nz/place/arataki"
+unmodelled: []
+notes: |
+  The park's house on Scenic Drive, some 7 km west of Titirangi: advice on which tracks are open, displays on the forest and its people, a shop, and a platform that looks over the ranges to the Manukau Harbour.
+  At the door stands a carved post of kauri, 11 metres high, with the ancestors of Te Kawerau ā Maki, carved by members of the tribe. The first one was taken away in 2009 because its wood was damaged; this one was made from a fallen kauri of the ranges.
+  A tunnel under the road leads to the Arataki Nature Trail, first opened in 1974, a loop among named plants and grown kauri trees. The name means an instructional path.
+  The Hillary Trail used to start here. The register has no kind for a park's visitor centre.

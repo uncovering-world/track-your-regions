@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: avondale-market
+statements:
+  name: Avondale Sunday Market
+  alias: [Avondale Market, Avondale Sunday Markets]
+  shape: area
+  location: {value: {lat: -36.89549, lon: 174.68988}, source: "https://www.openstreetmap.org/node/9951706417", note: "where OpenStreetMap has the market"}
+  address: "Avondale Racecourse, Avondale"
+  placed_in: New Zealand > Auckland
+  season_rule: {value: "Every Sunday", source: "https://www.aucklandnz.com/explore/avondale-sunday-market"}
+  stood: true
+  use: {value: market, from: "197X", source: "https://en.wikipedia.org/wiki/Avondale_Racecourse"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/avondale-sunday-market", note: "Sunday 6:00-12:00, rain or shine (the page's table has 5:00); no entry fee, parking on the ground 3 New Zealand dollars, the railway station is close (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/avondale-sunday-market"
+  picture: "Kumara (sweet potatoes) 20220529 074305.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.openstreetmap.org/node/9951706417"
+  - "https://www.aucklandnz.com/explore/avondale-sunday-market"
+  - "https://www.avondalesundaymarkets.co.nz/"
+  - "https://en.wikipedia.org/wiki/Avondale_Racecourse"
+  - "https://en.wikipedia.org/wiki/Avondale,_Auckland"
+unmodelled: []
+notes: |
+  A big, cheap outdoor market with much from the Pacific and Asia: vegetables, fruit, fish and live crabs, what one needs for Vietnamese, Thai or Indian cooking, clothes, plants and things sold out of car boots. There are food trucks too. Up to 20,000 people come in a day.
+  It began in the 1970s, as people from many countries moved to Auckland. The market calls itself the biggest one-day market of New Zealand and the oldest still running.
+  It is over by noon; come early.
+  The racing club's licence for races ends in 2026, by the article on the racecourse. No page read says what that means for the market.

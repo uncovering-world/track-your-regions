@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manukau-harbour
+ids: {wikidata: Q1891869}
+statements:
+  name: Manukau Harbour
+  alias: [Nga-tai-o-Rakataura]
+  shape: area
+  location: {lat: -37.02806, lon: 174.69549}
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Manukau_Harbour", note: "from its beaches; boats have few ramps that work at every tide"}
+  visible: something
+  website: "https://www.doc.govt.nz/news/media-releases/2026-media-releases/international-recognition-for-manukau-harbour/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manukau_Harbour"
+  picture: "2022-06-12 Manukau Harbour aerial view (cropped).jpg"
+  outline: {osm: relation/8534169}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1891869"
+  - "https://en.wikipedia.org/wiki/Manukau_Harbour"
+  - "https://de.wikipedia.org/wiki/Manukau_Harbour"
+  - "https://www.doc.govt.nz/news/media-releases/2026-media-releases/international-recognition-for-manukau-harbour/"
+unmodelled: []
+notes: |
+  The harbour on the other side of the isthmus, the second largest natural harbour of the country: 394 square kilometres by the English article, 365 by the German. It is shallow, with tidal flats. The airport is on its eastern shore.
+  The mouth between the Waitākere Ranges and the Āwhitu Peninsula is narrow, the tide runs fast through it and there is a sandbar outside. In 1863 the warship HMS Orpheus ran aground there in clear weather and 189 people died. The city's main port therefore lies on the other harbour.
+  Bar-tailed godwits and red knots come each spring from the north to feed on the flats. In December 2026 the harbour was admitted to the network of sites along the East Asian-Australasian Flyway.
+  Stories differ about the name. In one the crew of the Tainui canoe took the cries of birds for voices, manu being a bird; in another it tells of their captain's fear at the entrance.
+  Māori hauled their canoes over land from here to the east coast and to the Waikato River.

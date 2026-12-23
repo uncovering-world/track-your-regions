@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: te-uru-waitakere-contemporary-gallery
+ids: {wikidata: Q28180758}
+statements:
+  name: Te Uru Waitākere Contemporary Gallery
+  alias:
+    - Te Uru
+    - {value: Lopdell House Gallery, from: "1994", until: "2014", source: "https://en.wikipedia.org/wiki/Lopdell_House", note: "its official name from 1994"}
+  shape: point
+  location: {lat: -36.93836, lon: 174.65518}
+  address: "420 Titirangi Road, Titirangi"
+  placed_in: New Zealand > Auckland
+  within: {value: titirangi, source: "https://en.wikipedia.org/wiki/Te_Uru_Waitākere_Contemporary_Gallery"}
+  founded: {from: "1986", source: "https://en.wikipedia.org/wiki/Te_Uru_Waitākere_Contemporary_Gallery", note: "inside Lopdell House next door"}
+  construction: {from: "2012", until: "2014", source: "https://en.wikipedia.org/wiki/Te_Uru_Waitākere_Contemporary_Gallery"}
+  maker:
+    - {value: Julie Stout, role: architect, source: "https://en.wikipedia.org/wiki/Te_Uru_Waitākere_Contemporary_Gallery"}
+    - {value: Mitchell & Stout Architects, role: architect, source: "https://en.wikipedia.org/wiki/Te_Uru_Waitākere_Contemporary_Gallery"}
+  stood: {from: "2014", source: "https://en.wikipedia.org/wiki/Te_Uru_Waitākere_Contemporary_Gallery"}
+  use: {value: art gallery, from: "2014-11-01", source: "https://en.wikipedia.org/wiki/Te_Uru_Waitākere_Contemporary_Gallery"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/te-uru-contemporary-gallery", note: "daily 10:00-16:30 (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/te-uru-contemporary-gallery"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Te_Uru_Waitākere_Contemporary_Gallery"
+  picture: "Lopdell Precinct 04.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q28180758"
+  - "https://en.wikipedia.org/wiki/Te_Uru_Waitākere_Contemporary_Gallery"
+  - "https://en.wikipedia.org/wiki/Lopdell_House"
+  - "https://www.aucklandnz.com/explore/te-uru-contemporary-gallery"
+  - "https://www.aucklandnz.com/explore/lopdell-precinct"
+  - "https://www.aucklandnz.com/explore/titirangi"
+unmodelled: []
+notes: |
+  The gallery of West Auckland for the art of today, in a green building of six floors beside the old hotel in the village of Titirangi. The exhibitions change; no page read speaks of a collection always on view.
+  Each year it holds the Portage Ceramic Awards, the country's main prize for pottery.
+  It began in 1986 in Lopdell House, shut in 2012 for the building work and moved in next door on 1 November 2014. The building won the award for public architecture in 2015.
+  The name comes from Te Hau a Uru, the wind from the west, and was chosen with Te Kawerau ā Maki.
