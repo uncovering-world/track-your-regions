@@ -101,7 +101,7 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/components/admin/JevUsageCard.tsx': { breaches: 1, slice: '#2445' },
   'src/components/admin/MapImagePickerDialog.tsx': { breaches: 1, slice: '#2445' },
   'src/components/admin/OverlapResolutionDialog.tsx': { breaches: 2, slice: '#2445' },
-  'src/components/admin/SourceLastRunNote.tsx': { breaches: 6, slice: '#2445' },
+  'src/components/admin/SourceLastRunNote.tsx': { breaches: 4, slice: '#2445' },
   'src/components/admin/SourceLineControls.tsx': { breaches: 2, slice: '#2445' },
   'src/components/admin/SourceRunActions.tsx': { breaches: 5, slice: '#2445' },
   'src/components/admin/SourceRunView.tsx': { breaches: 1, slice: '#2445' },

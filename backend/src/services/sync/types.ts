@@ -130,8 +130,7 @@ export interface SyncProgress {
    */
   continues?: boolean;
   /**
-   * The places the run created or moved, and those earlier runs left
-   * unplaced, as its placement read them: set once the run has placed them,
+   * The places the run created or moved: set once the run has placed them,
    * for the steps after the run, which read their outlines from the
    * OpenStreetMap layer (#3293). Absent on a preview, which moves nothing.
    */

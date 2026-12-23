@@ -612,6 +612,14 @@
         "noLongerOnDaySql"
       ],
       "issue": 3352
+    },
+    {
+      "id": "places-waiting-for-placement",
+      "what": "the places a run had moved and not placed, kept on its log row for the source's next run; a write places what it moves at its commit (settle_place_ground)",
+      "names": [
+        "unplaced_experience_ids"
+      ],
+      "issue": 3351
     }
   ],
   "allow": [
@@ -651,6 +659,11 @@
       "path": "db/init/12-visits.sql",
       "text": "DROP FUNCTION IF EXISTS work_seen_within(integer, integer, integer, integer, boolean);",
       "why": "the file is applied again to a database that holds the function, and drops it there"
+    },
+    {
+      "entry": "places-waiting-for-placement",
+      "path": "backend/src/db/unplacedListFill.db.test.ts",
+      "why": "the spec of migration 357: it gives a log row the column back, runs the migration and holds that the places are placed and the column is gone"
     }
   ]
 }

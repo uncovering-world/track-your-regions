@@ -65,7 +65,7 @@ function killed(overrides: Partial<SyncLastRun> = {}): SyncStatus {
       logId: 140, status: 'failed', dryRun: false,
       startedAt: '2026-09-29T20:40:00Z', completedAt: '2026-09-29T21:00:00Z',
       phase: 'processing', progress: 412, total: 1083, created: 37, updated: 12, held: 0, errors: 0,
-      stoppedByRestart: true, unplaced: null, placementStoppedByRestart: false,
+      stoppedByRestart: true,
       ...overrides,
     },
   };
@@ -100,7 +100,7 @@ describe('a run the server was restarted under', () => {
     expect(await screen.findByText(
       'The last sync stopped when the server was restarted under it — 412 of 1,083 done: '
       + '37 created, 12 updated. What it wrote stands; starting it again goes over everything, '
-      + 'with the answers the source already gave kept. Objects it wrote may need Region Assignment.',
+      + 'with the answers the source already gave kept.',
     )).toBeInTheDocument();
   });
 
@@ -112,7 +112,6 @@ describe('a run the server was restarted under', () => {
     expect(await screen.findByText(
       /stopped when the server was restarted under it, while it was still collecting from the source\./,
     )).toBeInTheDocument();
-    expect(screen.queryByText(/Region Assignment/)).toBeNull();
   });
 
   it('calls a stopped preview a preview, and does not say it wrote anything', async () => {

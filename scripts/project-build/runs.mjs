@@ -463,7 +463,7 @@ export async function syncs(ctx) {
       for (const id of members) {
         const run = outcome[id];
         lines.push(`${byId[id].name} ${run.ended} (log ${run.log}: ${run.created ?? 0} created, ${run.updated ?? 0} updated, ${run.held ?? 0} held, ${run.errors ?? 0} errors)`);
-        if (run.ended === 'partial') ctx.note(`${byId[id].name}'s run ${run.log} closed partial: placing what it moved did not finish, and its next run places it`);
+        if (run.ended === 'partial') ctx.note(`${byId[id].name}'s run ${run.log} closed partial: its row in the admin panel's Sync History says why`);
       }
       const failed = members.filter((id) => ['failed', 'cancelled', 'unknown'].includes(outcome[id].ended));
       if (failed.length) {

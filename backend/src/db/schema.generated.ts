@@ -834,7 +834,6 @@ export interface ExperienceSyncLogsRow {
   progress_done: number | null;
   progress_total: number | null;
   progress_at: Date | null;
-  unplaced_experience_ids: number[] | null;
   pass_log_id: number | null;
   code_version: string | null;
   quota_remaining: number | null;
@@ -3007,7 +3006,7 @@ export const CHECK_VALUES = {
   },
   experience_sync_logs: {
     mode: ["live", "preview"],
-    phase: ["fetching", "processing", "assigning"],
+    phase: ["fetching", "processing"],
     status: ["running", "success", "partial", "failed", "cancelled"],
   },
   experience_sync_pools: {
