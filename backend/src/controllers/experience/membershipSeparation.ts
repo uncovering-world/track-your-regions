@@ -73,7 +73,6 @@ import { bringKindContentBack, takeKindContentOff } from './kindContent.js';
 import { moveMemberships, moveSiteLineRecord } from './membershipWriter.js';
 import { takeBackIdentifierVerdict, writeIdentifierVerdict } from './placeIdentifierVerdictWriter.js';
 import { mergePlaces } from './placeMerge.js';
-import { placeAfterRelease } from './publishContents.js';
 import { copyLinksFor, moveLinks } from './workWriter.js';
 import { askSeparatedVisits, dropSeparatedVisitQuestions } from '../../db/visitWriter.js';
 
@@ -357,9 +356,6 @@ export async function separateMembership(
   } finally {
     client.release(unusable);
   }
-  // Both places' records changed, and the new place stands somewhere: each is placed again.
-  await placeAfterRelease(placeId, 'Separating a membership moved a record off experience %d');
-  await placeAfterRelease(separatedId, 'Separating a membership placed experience %d');
   return { result: { separationId, originalId: placeId, separatedId } };
 }
 

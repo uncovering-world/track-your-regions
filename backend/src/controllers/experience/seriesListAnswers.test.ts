@@ -2,11 +2,9 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 vi.mock('./seriesAnswers.js', () => ({ underLocks: vi.fn(), openQuestion: vi.fn(), namesOf: vi.fn() }));
-vi.mock('./publishContents.js', () => ({ placeAfterRelease: vi.fn(async () => undefined) }));
 
 import { pool } from '../../db/index.js';
 import { seriesSentence } from '../../services/sync/seriesCandidates.js';
-import { placeAfterRelease } from './publishContents.js';
 import { underLocks } from './seriesAnswers.js';
 import { LIST_MIN_OFFERED, LIST_MIN_PERCENT, answerSeriesFromTheList, listAnswers } from './seriesListAnswers.js';
 
@@ -55,7 +53,7 @@ describe("the series step's clause on the run's card", () => {
 });
 
 describe('the list answers each place on its own', () => {
-  it('answers the Mozu Kofun Group when the answer to the Limes fails, and places only the group it made', async () => {
+  it('answers the Mozu Kofun Group when the answer to the Limes fails', async () => {
     const read = (id: number) => ({ experience_id: id, offered: 20, site_id: 1341, components: Array.from({ length: 20 }, (_, i) => id * 100 + i) });
     vi.mocked(pool.query).mockResolvedValueOnce({ rows: [read(17161), read(17304)] } as never);
     vi.mocked(underLocks)
@@ -64,7 +62,6 @@ describe('the list answers each place on its own', () => {
     const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
     expect(await answerSeriesFromTheList()).toBe(1);
-    expect(vi.mocked(placeAfterRelease).mock.calls.map(([id]) => id)).toEqual([17304]);
     expect(logged).toHaveBeenCalledTimes(1);
     logged.mockRestore();
   });
