@@ -24,13 +24,13 @@ import { readRegionCounts, readRegionList } from './experienceQueryController.js
  * POST /api/users/me/past-lists/regions/:regionId
  */
 export async function getPastRegionList(
-  { params: { regionId }, body: { year, includeChildren, limit, offset }, caller }: {
+  { params: { regionId }, body: { year, includeChildren, limit, offset, kindId }, caller }: {
     params: z.output<typeof regionIdParamSchema>;
     body: z.output<typeof pastRegionListBodySchema>;
     caller: Express.User;
   },
 ): Promise<PastRegionListResponse> {
-  const { list, notYet } = await readRegionList({ regionId, includeChildren, limit, offset, caller, year });
+  const { list, notYet } = await readRegionList({ regionId, includeChildren, limit, offset, caller, year, kindId });
   return { ...list, notYet };
 }
 

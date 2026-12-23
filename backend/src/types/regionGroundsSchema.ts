@@ -11,7 +11,7 @@
 
 import { z } from 'zod/v4';
 import { parseBbox } from '../db/bboxEnvelopes.js';
-import { booleanStringSchema } from './index.js';
+import { booleanStringSchema } from './booleanString.js';
 import { BBOX_PATTERN } from './queryPatterns.js';
 
 export const regionGroundsQuerySchema = z.object({

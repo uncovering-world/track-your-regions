@@ -2437,6 +2437,12 @@ export interface PastRegionListBody {
   year: number;
   includeChildren?: boolean;
   /**
+     * One kind's places, their count and its sections; every kind's where absent.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  kindId?: number;
+  /**
      * @minimum 1
      * @maximum 5000
      */
@@ -3922,7 +3928,7 @@ export interface ExperiencesByRegionResponse {
   region: ExperiencesByRegionResponseRegion;
   experiences: Experience[];
   /**
-     * How many places the list holds: what stands and is listed today, never a section's.
+     * How many places the list holds, of the kind asked for where one is: what stands and is listed today, never a section's.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -15316,6 +15322,12 @@ export type GetExperiencesRegionCountsParams = {
 
 export type GetExperiencesByRegionByRegionIdParams = {
   includeChildren?: GetExperiencesByRegionByRegionIdIncludeChildren;
+  /**
+   * One kind's places, their count and its section; every kind's where absent.
+   * @maximum 2147483647
+   * @exclusiveMinimum 0
+   */
+  kindId?: number;
   /**
    * @minimum 1
    * @maximum 5000

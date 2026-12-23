@@ -211,6 +211,41 @@ describe("a region's list as of a past year", () => {
     });
   });
 
+  it('reads one kind as the whole list shows it, its count and its sections with it, in every year read (#3410)', async () => {
+    const whole = (year?: number, kindId?: number, limit = WHOLE_REGION_LIMIT) => readRegionList({
+      regionId: region.id, includeChildren: true, limit, offset: 0, caller: undefined, year, kindId,
+    });
+    for (const year of [1960, 1980, 2015, 2022, undefined]) {
+      const every = await whole(year);
+      const kinds = new Set([
+        ...every.list.experiences.flatMap(row => row.kinds.map(kind => kind.kind_id)),
+        ...[...every.list.noLonger, ...every.notYet].map(row => row.kind_id),
+      ]);
+      expect(kinds.size).toBeGreaterThan(1);
+      for (const kindId of kinds) {
+        const one = await whole(year, kindId);
+        const shown = every.list.experiences.filter(row => row.kinds.some(kind => kind.kind_id === kindId));
+        expect(one.list.experiences).toEqual(shown);
+        expect(one.list.total).toBe(shown.length);
+        expect(one.list.noLonger).toEqual(every.list.noLonger.filter(row => row.kind_id === kindId));
+        expect(one.notYet).toEqual(every.notYet.filter(row => row.kind_id === kindId));
+      }
+    }
+  });
+
+  it("cuts one kind's list by that kind's own places, and counts them all", async () => {
+    // Listed in 2015: Liverpool, Machu Picchu and Sydney are World Heritage; the Arch and others sort among them.
+    const { kindId } = await sourceOf('UNESCO World Heritage Sites');
+    const read2015 = async (limit: number) => (await readRegionList({
+      regionId: region.id, includeChildren: false, limit, offset: 0, caller: undefined, year: 2015, kindId,
+    })).list;
+    const every = await read2015(WHOLE_REGION_LIMIT);
+    const cut = await read2015(2);
+    expect(every.total).toBeGreaterThanOrEqual(3);
+    expect(cut.experiences).toEqual(every.experiences.slice(0, 2));
+    expect(cut.total).toBe(every.total);
+  });
+
   it("counts on the tree what the region's list holds, kind by kind, in every year read", async () => {
     for (const year of [1960, 1980, 2015, 2022, undefined]) {
       const { list } = await readRegionList({
