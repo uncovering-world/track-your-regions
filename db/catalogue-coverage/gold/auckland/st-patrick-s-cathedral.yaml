@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-patrick-s-cathedral
+ids: {wikidata: Q73260}
+statements:
+  name: "St Patrick's Cathedral"
+  alias: [Cathedral of St Patrick and St Joseph, Cathedral of Saint Patrick and Saint Joseph]
+  shape: point
+  location: {lat: -36.8465, lon: 174.7635}
+  address: "Corner of Federal Street and Wyndham Street"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {from: "2005", until: "2007", source: "https://www.heritage.org.nz/list-details/97/St-Patricks-Cathedral", note: "a chapel and a sacristy added"}
+    - {from: "1906", until: "1907", source: "https://www.heritage.org.nz/list-details/97/St-Patricks-Cathedral", note: "the transepts, the sanctuary and the side chapels, in place of the stone church of 1848"}
+    - {until: "1905", source: "https://www.heritage.org.nz/list-details/97/St-Patricks-Cathedral", note: "the porches at the tower"}
+    - {from: "1884", until: "1885", source: "https://www.heritage.org.nz/list-details/97/St-Patricks-Cathedral", note: "the nave and the tower"}
+  maker:
+    - {value: Edward Mahoney, role: architect, source: "https://www.heritage.org.nz/list-details/97/St-Patricks-Cathedral", note: "the nave and the tower"}
+    - {value: Thomas Mahoney, role: architect, source: "https://en.wikipedia.org/wiki/St_Patrick's_Cathedral,_Auckland", note: "his son, for the part of 1907"}
+    - {value: Morris Brothers, role: builder, source: "https://www.heritage.org.nz/list-details/97/St-Patricks-Cathedral", note: "the nave and the tower"}
+  use:
+    - {value: Catholic cathedral of Auckland, from: "1848", source: "https://en.wikipedia.org/wiki/St_Patrick's_Cathedral,_Auckland", note: "on this ground; first in the older stone church"}
+    - {value: Catholic church, from: "1843", until: "1848", source: "https://en.wikipedia.org/wiki/St_Patrick's_Cathedral,_Auckland", note: "the wooden chapel"}
+  stood: {from: "1843-01-29", source: "https://en.wikipedia.org/wiki/St_Patrick's_Cathedral,_Auckland", note: "the wooden chapel of St Patrick on this ground, then the stone church of 1848; of the present church the oldest part was opened on 15 March 1885 and the whole on 23 February 1908"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Auckland/Central", note: "Mass every day, four on Sunday, and often open for a look in the middle of the week; no page that could be read gives visiting hours"}
+  visible: something
+  website: {value: "https://www.stpatricks.org.nz/", source: "https://en.wikivoyage.org/wiki/Auckland/Central", note: "the terms could not be read, so its pages were not used"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/St_Patrick's_Cathedral,_Auckland"
+  dedicated_to: [Q165479, Q128267]
+  picture: "Cathedral of Saint Patrick and Saint Joseph-2.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://www.heritage.org.nz/list-details/97/St-Patricks-Cathedral"
+  - "https://en.wikipedia.org/wiki/St_Patrick's_Cathedral,_Auckland"
+  - "https://de.wikipedia.org/wiki/Cathedral_of_St._Patrick_and_St._Joseph"
+  - "https://en.wikivoyage.org/wiki/Auckland/Central"
+  - "https://www.wikidata.org/wiki/Q73260"
+unmodelled:
+  - fact: "Two bishops of Auckland, George Lenihan (died 1910) and John Mackey (died 2014), are buried in St Patrick's Cathedral, and the prime minister Michael Joseph Savage lay there from 1940 until his mausoleum was finished in 1943"
+    class: person-tie
+    missing: "who lived or lies in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The Catholic cathedral, a Gothic church with a spire in the middle of the city. The ground was given in 1841 to Pompallier, the first Catholic bishop in the country.
+  A wooden chapel came first, blessed on 29 January 1843, and a church of volcanic stone in 1848. The present church was built on to that one, and most of it was then pulled down.
+  The vine outside is believed to have come from one that Bishop Pompallier brought.
+  The end of Vincent Ward's film The Navigator, of 1988, is played at the spire. No page read says how to dress.

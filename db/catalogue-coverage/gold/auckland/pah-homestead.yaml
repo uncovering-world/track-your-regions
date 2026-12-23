@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pah-homestead
+ids: {wikidata: Q16896320}
+statements:
+  name: Pah Homestead
+  alias:
+    - The Pah
+    - {value: TSB Bank Wallace Arts Centre, until: "", source: "https://en.wikipedia.org/wiki/Pah_Homestead"}
+    - {value: Wallace Arts Centre, until: "", source: "https://en.wikipedia.org/wiki/Pah_Homestead"}
+    - {value: Monte Cecilia, until: "", source: "https://en.wikipedia.org/wiki/Pah_Homestead", note: "its name under the Sisters of Mercy, from 1925"}
+  shape: point
+  location: {lat: -36.9145, lon: 174.763}
+  address: "72 Hillsborough Road, Hillsborough"
+  placed_in: New Zealand > Auckland
+  within: {value: monte-cecilia-park, source: "https://www.artshousetrust.co.nz/pah-homestead-history"}
+  construction:
+    - {until: "2010", source: "https://www.heritage.org.nz/list-details/89/Pah-Homestead", note: "a store for the art, at the north wall of the yard"}
+    - {from: "1877-11", until: "1879-04", source: "https://en.wikipedia.org/wiki/Pah_Homestead", note: "from the foundation stone; the brick stables are of about the same time"}
+  maker:
+    - {value: Edward Mahoney, role: architect, source: "https://www.artshousetrust.co.nz/pah-homestead-history"}
+    - {value: Thomas Mahoney, role: architect, source: "https://www.artshousetrust.co.nz/pah-homestead-history", note: "the Heritage List names Edward alone"}
+    - {value: Keane and Jenkinson, role: builder, source: "https://www.heritage.org.nz/list-details/89/Pah-Homestead"}
+  use:
+    - {value: art gallery, from: "2010-08", source: "https://en.wikipedia.org/wiki/Pah_Homestead"}
+    - {value: "training house of the Catholic diocese, and shelter for people without a home", from: "1976", until: "2002", source: "https://en.wikipedia.org/wiki/Pah_Homestead", note: "the shelter from 1982; the city bought the house between 2000 and 2002"}
+    - {value: "convent house of the Sisters of Mercy: orphanage, house for novices, boarding school", from: "1913", until: "1976", source: "https://en.wikipedia.org/wiki/Pah_Homestead", note: "the diocese bought it in 1976"}
+    - {value: "boys' boarding school (St John's Collegiate School)", from: "1902", until: "1912", source: "https://www.heritage.org.nz/list-details/89/Pah-Homestead"}
+    - {value: residence of James Williamson, from: "1879", until: "", source: "https://www.artshousetrust.co.nz/pah-homestead-history"}
+  stood: {from: "1879", source: "https://www.artshousetrust.co.nz/pah-homestead-history"}
+  access: {value: open, source: "https://www.artshousetrust.co.nz/hours-location", note: "free, a gift is welcome; Tuesday to Friday 9:00-15:00, Saturday and Sunday 8:00-16:00, closed on Monday and on most public holidays (page of December 2026)"}
+  season_rule: {value: "Closed from 21 December 2026, open again on 5 January 2027", source: "https://www.artshousetrust.co.nz/hours-location", note: "the summer holiday"}
+  visible: something
+  website: "https://www.artshousetrust.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pah_Homestead"
+  picture: "Pah Homestead, Monte Cecilia Park, Hillsborough, Auckland 01.jpg"
+kinds:
+  art-museums: {}
+  historic-houses: {}
+sources:
+  - "https://www.artshousetrust.co.nz/"
+  - "https://www.artshousetrust.co.nz/about"
+  - "https://www.artshousetrust.co.nz/hours-location"
+  - "https://www.artshousetrust.co.nz/pah-homestead-history"
+  - "https://www.heritage.org.nz/list-details/89/Pah-Homestead"
+  - "https://en.wikipedia.org/wiki/Pah_Homestead"
+  - "https://de.wikipedia.org/wiki/Pah_Homestead"
+  - "https://www.wikidata.org/wiki/Q16896320"
+unmodelled: []
+notes: |
+  An Italianate mansion with a tower, the largest house in the province when it was finished, after Queen Victoria's Osborne House on the Isle of Wight. The ceilings, parquet and marble fireplaces of the first owner are still there.
+  Contemporary art of New Zealand is shown in its rooms and sculpture in the garden. The Arts House Trust, set up in 2023, looks after the collection of nearly 9,000 works that James Wallace's trust brought here in 2010.
+  The café in the house keeps its own hours.

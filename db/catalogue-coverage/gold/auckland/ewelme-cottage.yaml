@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ewelme-cottage
+ids: {wikidata: Q79301226}
+statements:
+  name: Ewelme Cottage
+  shape: point
+  location: {lat: -36.86272, lon: 174.78375}
+  address: "14 Ayr Street, Parnell"
+  placed_in: New Zealand > Auckland
+  within: {value: parnell, source: "https://www.visitheritage.co.nz/visit/auckland/ewelme-cottage"}
+  construction:
+    - {from: "1882", until: "1883", source: "https://www.heritage.org.nz/list-details/15/Ewelme-Cottage", note: "a new kitchen and the dining room"}
+    - {until: "1871", source: "https://www.heritage.org.nz/list-details/15/Ewelme-Cottage", note: "a kitchen at the back and an attic room"}
+    - {until: "1865", source: "https://www.heritage.org.nz/list-details/15/Ewelme-Cottage", note: "parts of the verandah closed in"}
+    - {from: "1863", until: "1864", source: "https://www.heritage.org.nz/list-details/15/Ewelme-Cottage"}
+  maker: {value: Vicesimus Lush, role: designer, source: "https://www.heritage.org.nz/list-details/15/Ewelme-Cottage", note: "the plan of the rooms"}
+  use:
+    - {value: historic house museum, source: "https://www.visitheritage.co.nz/visit/auckland/ewelme-cottage", note: "after the family sold it to the city in 1969; no page read gives the opening"}
+    - {value: home of the Lush family, from: "1864", until: "1969", source: "https://en.wikipedia.org/wiki/Ewelme_Cottage", note: "they followed the vicar to Thames in 1871 and came back later"}
+  stood: {from: "1864", source: "https://www.heritage.org.nz/list-details/15/Ewelme-Cottage"}
+  access: {value: open, source: "https://www.visitheritage.co.nz/visit/auckland/ewelme-cottage", note: "Sunday 10:30-16:30, last entry 15:45; 10 dollars for an adult, free up to 17 years; the garden is free (page of December 2026)"}
+  season_rule: {value: "Closed from 25 December 2026, open again on 10 January 2027", source: "https://www.visitheritage.co.nz/visit/auckland/ewelme-cottage", note: "the summer holiday"}
+  visible: something
+  website: "https://www.visitheritage.co.nz/visit/auckland/ewelme-cottage"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ewelme_Cottage"
+  picture: "Ewelme Cottage 20240117 120605 03.jpg"
+kinds:
+  historic-houses: {}
+sources:
+  - "https://www.visitheritage.co.nz/visit/auckland/ewelme-cottage"
+  - "https://www.heritage.org.nz/list-details/15/Ewelme-Cottage"
+  - "https://en.wikipedia.org/wiki/Ewelme_Cottage"
+  - "https://www.wikidata.org/wiki/Q79301226"
+unmodelled:
+  - fact: "Vicesimus Lush, a clergyman whose diaries tell of the early colony, had Ewelme Cottage as the home of his family from 1864 to 1871"
+    class: person-tie
+    missing: "who lived or lies in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+  - fact: "Vicesimus Lush may have drawn the plan of Ewelme Cottage together with an architect before he left England in 1850"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones, apart from a maker known for certain"
+notes: |
+  A clergyman's wooden cottage, hardly changed since the 1880s: one family kept it for more than a century, with its furniture and 2,000 books.
+  Vicesimus Lush, vicar of Howick, had it built so that his sons could go to the church school in Parnell while he travelled. He named it after the church of Ewelme in England.
+  Scenes of the film The Piano were shot here.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maori-cultural-performance-at-the-auckland-museum
+statements:
+  name: Māori Cultural Experience
+  shape: none
+  is_class: true
+  placed_in: {value: New Zealand > Auckland, source: "https://www.aucklandmuseum.com/visit/whats-on/maori/maori-cultural-experience"}
+  held_at: {value: auckland-war-memorial-museum, source: "https://www.aucklandmuseum.com/visit/whats-on/maori/maori-cultural-experience", note: "in the Auditorium on level 2"}
+  access: {value: open, source: "https://www.aucklandmuseum.com/visit/culture", note: "every day at 11:00 and 13:30; 35 dollars for an adult, 17.50 for a child, 94 for a family, and the museum's own admission on top (page of December 2026)"}
+  season_rule: {value: "Every day at 11:00 and 13:30", source: "https://www.aucklandmuseum.com/visit/culture"}
+  website: "https://www.aucklandmuseum.com/visit/whats-on/maori/maori-cultural-experience"
+  picture: {rule: "Māori performers on the stage of the Auckland Museum", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shows-and-performances: {}
+  intangible-heritage: {}
+sources:
+  - "https://www.aucklandmuseum.com/visit/whats-on/maori/maori-cultural-experience"
+  - "https://www.aucklandmuseum.com/visit/culture"
+  - "https://www.aucklandnz.com/explore/maori-cultural-experience"
+unmodelled: []
+notes: |
+  Songs, the swinging poi and the haka, performed by a Māori group for the museum's visitors, with a word on where the haka comes from and what kinds there are. The city's tourism site adds
+  that the traditional weapons are explained.
+  The performances go on while the Māori Court downstairs is closed.

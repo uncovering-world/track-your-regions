@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-zoo
+ids: {wikidata: Q2665285}
+statements:
+  name: Auckland Zoo
+  alias: [Te Whare Kararehe o Tāmaki Makaurau]
+  shape: area
+  location: {lat: -36.8628, lon: 174.7208}
+  address: "99 Motions Road, Western Springs"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "2011-09-11", source: "https://de.wikipedia.org/wiki/Auckland_Zoo", note: "Te Wao Nui, the part for the animals and plants of New Zealand"}
+    - {until: "2001-09", source: "https://en.wikipedia.org/wiki/Auckland_Zoo", note: "the pools of the sea lions and penguins"}
+    - {until: "1997", source: "https://en.wikipedia.org/wiki/Auckland_Zoo", note: "Pridelands, the African savannah"}
+    - {until: "1987-01", source: "https://en.wikipedia.org/wiki/Auckland_Zoo", note: "the orangutans' enclosure"}
+    - {from: "1973", until: "", source: "https://en.wikipedia.org/wiki/Auckland_Zoo", note: "the zoo enlarged into the park of Western Springs"}
+    - {until: "1971-05", source: "https://en.wikipedia.org/wiki/Auckland_Zoo", note: "the house for kiwis, which are awake at night"}
+    - {until: "1922", source: "https://en.wikipedia.org/wiki/Auckland_Zoo", note: "the first zoo"}
+  use:
+    - {value: zoo, from: "1922-12-16", source: "https://en.wikipedia.org/wiki/Auckland_Zoo"}
+  stood: {from: "1922-12-16", source: "https://en.wikipedia.org/wiki/Auckland_Zoo"}
+  founded: {from: "1922-12-16", source: "https://en.wikipedia.org/wiki/Auckland_Zoo"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/auckland-zoo", note: "all the year round, with a ticket (page of December 2026); no page that could be read gives the price or the hours"}
+  visible: something
+  website: {value: "https://www.aucklandzoo.co.nz/", source: "https://en.wikipedia.org/wiki/Auckland_Zoo", note: "its terms refuse programs, so its pages were not used"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_Zoo"
+  picture: "Auckland Zoo Entrance.JPG"
+  outline: {osm: way/37789882}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.aucklandnz.com/explore/auckland-zoo"
+  - "https://en.wikipedia.org/wiki/Auckland_Zoo"
+  - "https://de.wikipedia.org/wiki/Auckland_Zoo"
+  - "https://www.wikidata.org/wiki/Q2665285"
+unmodelled: []
+notes: |
+  The largest collection of animals in the country, 135 species and 1,400 animals on 17 hectares. An African savannah has giraffes, zebras and rhinos, and there are Sumatran tigers.
+  For a visitor from abroad the part to see is Te Wao Nui, six habitats of New Zealand with over 100 native plants and 60 native animals, some of them among the rarest in the country.
+  There are no elephants any more: the last, Burma, left in November 2024.
+  The zoo began with animals bought from a private one in Onehunga that the council there had closed.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stardome-observatory
+ids: {wikidata: Q3886747}
+statements:
+  name: Te Whatu Stardome
+  alias: [Stardome Observatory and Planetarium, Stardome Observatory, Stardome, Auckland Observatory]
+  shape: point
+  location: {lat: -36.90598, lon: 174.77674}
+  address: "670 Manukau Road, One Tree Hill Domain, Epsom"
+  placed_in: New Zealand > Auckland
+  within: {value: maungakiekie-one-tree-hill, source: "https://www.stardome.org.nz/about-us"}
+  construction:
+    - {until: "1999", source: "https://en.wikipedia.org/wiki/Stardome_Observatory", note: "a second dome, for research"}
+    - {until: "1997", source: "https://www.stardome.org.nz/about-us", note: "the planetarium, opened in February"}
+    - {until: "1967", source: "https://www.stardome.org.nz/about-us", note: "the observatory"}
+  use:
+    - {value: planetarium, from: "1997-02", source: "https://www.stardome.org.nz/about-us"}
+    - {value: public observatory, from: "1967-03", source: "https://www.stardome.org.nz/about-us"}
+  closure: {from: "2023", until: "2023", source: "https://de.wikipedia.org/wiki/Stardome-Observatorium", note: "for six months, after the floods and for new galleries"}
+  stood: {from: "1967", source: "https://www.stardome.org.nz/about-us", note: "opened in March"}
+  access: {value: open, source: "https://www.stardome.org.nz/visit", note: "Monday 9:30-17:00, Tuesday to Sunday 9:30-17:00 and 18:00-22:30; the space gallery 5 dollars, a planetarium show 16.50 by day and 18.50 in the evening for an adult, 13.50 and 15.50 for a child (page of December 2026)"}
+  season_rule: {value: "Closed from 17:00 on 24 December 2026, open again on 5 January 2027", source: "https://www.stardome.org.nz/visit", note: "the summer holiday"}
+  visible: something
+  website: "https://www.stardome.org.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Stardome_Observatory"
+  picture: "Stardome Observatory Cornwall Park.jpg"
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - "https://www.stardome.org.nz/"
+  - "https://www.stardome.org.nz/about-us"
+  - "https://www.stardome.org.nz/visit"
+  - "https://www.stardome.org.nz/zeiss-telescope"
+  - "https://www.stardome.org.nz/zeiss-upgrade-december-2026"
+  - "https://www.stardome.org.nz/faqs-about-te-whatu-stardome"
+  - "https://en.wikipedia.org/wiki/Stardome_Observatory"
+  - "https://de.wikipedia.org/wiki/Stardome-Observatorium"
+  - "https://www.wikidata.org/wiki/Q3886747"
+unmodelled:
+  - fact: "The Zeiss telescope of the Stardome is out of use in December 2026 while its mirror is coated anew, and is to be back early in January 2027; the planetarium stays open"
+    class: part-state
+    missing: "the closing of one part of an observatory while the rest stays open"
+notes: |
+  A planetarium and a public observatory at the foot of One Tree Hill, where the night sky is shown together with what Māori know and tell of it. The name Te Whatu, "the eye", was added in August 2025.
+  On clear nights from Friday to Sunday ten people at a time may look through the big Zeiss telescope, from the age of 14, for 25 dollars.
+  In the school term the planetarium has no shows for the public in the daytime on weekdays.
+  The hill's gate on Manukau Road is locked at 21:00, and opens by itself for cars that leave.

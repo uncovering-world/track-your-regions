@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-volcanic-field
+ids: {wikidata: Q758661}
+statements:
+  name: Auckland volcanic field
+  alias: [Auckland's volcanic cones, Tūpuna Maunga]
+  shape: none
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://maunga.nz/the-ancestral-mountains-of-auckland", note: "each volcano by itself; the page of each of the fourteen hills gives its gates and paths"}
+  visible: something
+  website: "https://maunga.nz/the-ancestral-mountains-of-auckland"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_volcanic_field"
+  picture: "Auckland Mount Eden.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://maunga.nz/the-ancestral-mountains-of-auckland"
+  - "https://www.aucklandmuseum.com/visit/galleries/level-one/volcanoes"
+  - "https://en.wikipedia.org/wiki/Auckland_volcanic_field"
+  - "https://de.wikipedia.org/wiki/Auckland_Volcanic_Field"
+  - "https://www.wikidata.org/wiki/Q758661"
+unmodelled: []
+notes: |
+  Auckland is built on about 53 volcanoes: green cones, round lakes and bays that were craters, and one young island, Rangitoto, on the skyline. Most erupted once and never again. The first was Pupuke, about 193,200 years ago by the English article and 250,000 by the German one, and the last Rangitoto, about 600 years ago, when Māori already lived here.
+  The field is not extinct, and an eruption may come at any time, by the article.
+  Fourteen of the hills are the Tūpuna Maunga, the ancestral mountains of the city's thirteen tribes, who built terraced strongholds on them. They were given back to the tribes in 2014.
+  The Auckland Museum has a gallery on the volcanoes, with an eruption in the city played through.

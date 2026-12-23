@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maungakiekie-one-tree-hill
+ids: {wikidata: Q1723186}
+statements:
+  name: Maungakiekie / One Tree Hill
+  alias: [One Tree Hill, Maungakiekie, One Tree Hill Domain, Te Tōtara I Ahua]
+  shape: area
+  location: {lat: -36.9, lon: 174.78306}
+  placed_in: New Zealand > Auckland
+  part_of: {value: auckland-volcanic-field, role: member, source: "https://maunga.nz/maunga/maungakiekie"}
+  use:
+    - {value: public reserve, from: "1847", source: "https://en.wikipedia.org/wiki/Maungakiekie_/_One_Tree_Hill", note: "as a reserve of the Crown; the timeline of Cornwall Park has the summit declared a public reserve in 1871, while it was still quarried"}
+    - {value: water reservoirs, from: "1900", source: "https://en.wikipedia.org/wiki/Maungakiekie_/_One_Tree_Hill", note: "five of the six lie underground"}
+    - {value: quarry, from: "1847", until: "1957", source: "https://de.wikipedia.org/wiki/Maungakiekie_/_One_Tree_Hill", note: "the start by the timeline of Cornwall Park"}
+    - {value: signal station, from: "1847~", until: "", source: "https://www.heritage.org.nz/list-details/4601/Listing"}
+    - {value: "Māori fortified settlement (pā)", from: "16XX", until: "1795?", source: "https://en.wikipedia.org/wiki/Maungakiekie_/_One_Tree_Hill", note: "from the 17th century to around 1795, by the English article; by the German one begun probably in the 15th, and given up after an attack in 1825"}
+  access: {value: open, source: "https://maunga.nz/maunga/maungakiekie", note: "the summit is reached on foot: its road is closed to private cars, except with a code for people who cannot walk up; the gates open 7:00-20:30 in summer and 7:00-19:00 in winter; do not walk on the terraces and pits (page of December 2026)"}
+  visible: something
+  website: "https://maunga.nz/maunga/maungakiekie"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maungakiekie_/_One_Tree_Hill"
+  picture: "One Tree Hill, Auckland.jpg"
+  outline: {osm: relation/9640390}
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+  archaeology: {type: site}
+sources:
+  - "https://maunga.nz/maunga/maungakiekie"
+  - "https://maunga.nz/the-ancestral-mountains-of-auckland"
+  - "https://cornwallpark.co.nz/history/cornwall-park-timeline"
+  - "https://www.heritage.org.nz/list-details/4601/Listing"
+  - "https://en.wikipedia.org/wiki/Maungakiekie_/_One_Tree_Hill"
+  - "https://de.wikipedia.org/wiki/Maungakiekie_/_One_Tree_Hill"
+  - "https://www.wikidata.org/wiki/Q1723186"
+unmodelled:
+  - fact: "Kiwi Tāmaki, the paramount chief of Waiohua in the 18th century, had the seat of his power on Maungakiekie"
+    class: person-tie
+    missing: "who lived or lies in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A volcano of 184 metres in the middle of the city, and the greatest of Auckland's old Māori strongholds. Thousands of people lived here; the steps in the grass are the terraces of their houses and the hollows are the pits where they
+  kept sweet potato. From the top one sees both harbours.
+  The hill has no one tree today. The sacred tōtara that gave it the name was cut down by a settler in 1852. A pine planted in the 19th century stood in its place until 2000, when it was taken away after two attacks with a saw. In June 2016 three tōtara and six
+  pōhutukawa were planted on the spot, of which one is meant to remain. An obelisk stands beside them.
+  The Tūpuna Maunga Authority looks after the hill for the 13 tribes to which it was returned in 2014. The summit road was closed to cars in May 2018 by the Authority's page, in March 2019 by the article.

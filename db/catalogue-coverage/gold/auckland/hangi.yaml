@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hangi
+statements:
+  name: Hāngī
+  alias: [hangi, hāngi]
+  shape: none
+  placed_in: {value: New Zealand, source: "https://en.wikipedia.org/wiki/Hāngī", note: "a Māori way of cooking, known all over the country"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hāngī"
+  picture: "Rotorua Maori Experience - Hangi - ceremonial revealing of the food.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hāngī"
+  - "https://de.wikipedia.org/wiki/Hāngi"
+  - "https://www.aucklandnz.com/explore/hangi-master"
+  - "https://maunga.nz/maunga/maungawhau"
+unmodelled:
+  - fact: "The hāngī is a meal of the whole country that a visitor to Auckland expects to taste there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in New Zealand it is not listed in Auckland, and placing it in Auckland would claim it as Auckland's"
+  - fact: "Hāngī is sold in Auckland at events and from a food truck that moves about, such as the Hāngi Master's"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A Māori feast cooked in the ground. Stones are heated in a fire, baskets of meat and vegetables are set on them, and wet cloths and earth cover the pit for some two to four hours. What goes in is
+  lamb, pork, chicken, kūmara (sweet potato), pumpkin and cabbage.
+  The word means both the oven and the meal. It is often part of the welcome of guests at a Māori ceremony.
+  In Auckland Rewi Spraggon, the Hāngi Master, brings it to events around the city; his family has used some of his stones for generations. The hāngī that the Tūpuna Maunga Authority gives on Māngere Mountain cannot be booked in December 2026, while it is worked out anew.

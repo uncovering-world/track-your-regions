@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monte-cecilia-park
+ids: {wikidata: Q115179808}
+statements:
+  name: Monte Cecilia Park
+  shape: area
+  location: {lat: -36.9137, lon: 174.7644}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {from: "1866", until: "", source: "https://www.heritage.org.nz/list-details/89/Pah-Homestead", note: "the grounds planted and laid out over two decades, for Thomas Russell and then for James Williamson"}
+  maker:
+    - {value: John Blackmoore, role: designer, source: "https://en.wikipedia.org/wiki/Monte_Cecilia_Park", note: "head gardener of James Williamson"}
+    - {value: David McIndoe, role: designer, source: "https://en.wikipedia.org/wiki/Pah_Homestead", note: "the landscaping for Thomas Russell"}
+  use:
+    - {value: public park, from: "2004-09", source: "https://www.heritage.org.nz/list-details/89/Pah-Homestead", note: "the year it was formally opened"}
+    - {value: "farm, then also the grounds of a country house", from: "1844", until: "", source: "https://en.wikipedia.org/wiki/Monte_Cecilia_Park"}
+    - {value: "Māori fortified settlement (Whataroa Pā)", until: "", source: "https://en.wikipedia.org/wiki/Monte_Cecilia_Park"}
+  stood: {from: "2004-09", source: "https://en.wikipedia.org/wiki/Pah_Homestead", note: "opened as a park"}
+  access: {value: open, source: "https://www.artshousetrust.co.nz/hours-location", note: "on foot by walkways from the streets around, or from the car park in Delargey Avenue; no page read gives hours for the park itself (page of the gallery in it, December 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monte_Cecilia_Park"
+  picture: "20221112 170534 Monte Cecilia Park.jpg"
+  outline: {osm: relation/13218743}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Monte_Cecilia_Park"
+  - "https://www.heritage.org.nz/list-details/89/Pah-Homestead"
+  - "https://www.artshousetrust.co.nz/hours-location"
+  - "https://en.wikipedia.org/wiki/Pah_Homestead"
+  - "https://www.artshousetrust.co.nz/pah-homestead-history"
+  - "https://www.wikidata.org/wiki/Q115179808"
+unmodelled:
+  - fact: "The chief Pōtatau Te Wherowhero, later the first Māori King, is believed to have lived on the ground of Monte Cecilia Park, or gardened it, between 1838 and 1844"
+    class: person-tie
+    missing: "who lived in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The grounds of the Pah Homestead, laid out for James Williamson after the great English landscape parks, with a view to One Tree Hill.
+  The trees are the reason to walk here: Chilean wine palms, bunya pines, Moreton Bay figs, camphor laurels and holm oaks, many of them among the oldest of their kind in the country, by the article.
+  The remains of a Māori settlement, Whataroa Pā, were found when the house was built. Chinese gardeners once grew vegetables here for the house and the markets of Auckland.

@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: motat
+ids: {wikidata: Q1954764}
+statements:
+  name: Museum of Transport and Technology
+  alias: [MOTAT]
+  shape: area
+  location: {lat: -36.86742, lon: 174.72719}
+  address: "805 Great North Road, Western Springs"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "2024-05", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology", note: "Te Puawānanga, the centre of science for children"}
+    - {from: "2006", until: "2007-04-27", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology", note: "the tramway carried on to the Aviation Hall"}
+    - {until: "1981-12-05", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology", note: "the tramway carried on to the zoo"}
+    - {until: "1980-12-19", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology", note: "the tramway carried on along Great North Road"}
+    - {until: "1979", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology", note: "the Hall of Electricity"}
+    - {until: "1977", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology", note: "the Pioneers of Aviation building, with the library"}
+    - {until: "1972", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology", note: "the Transport Pavilion, the first new building made to last, and the shopping street of the 1920s"}
+    - {until: "1967-12-16", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology", note: "the tramway inside the museum"}
+    - {from: "1875", until: "1877", source: "https://www.heritage.org.nz/list-details/114/Listing", note: "the brick pumphouse, opened on 10 July 1877, long before the museum"}
+  maker:
+    - {value: William Errington, role: designer, source: "https://www.heritage.org.nz/list-details/114/Listing", note: "engineer of the pumphouse and its beam engine"}
+    - {value: T. and S. Morrin, role: builder, source: "https://www.heritage.org.nz/list-details/114/Listing", note: "the pumphouse"}
+  use:
+    - {value: museum, from: "1964-10", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology"}
+    - {value: pumping station for the town's water, from: "1877", until: "1910", source: "https://www.motat.nz/about/our-history/", note: "the pumphouse; the Heritage List has the pumping end in 1902, the German article in 1928 and the English one in 1936"}
+  stood: {from: "1964", source: "https://www.motat.nz/about/our-history/", note: "the museum on this ground, opened in October by the article"}
+  founded: {from: "1960-07-06", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology"}
+  access: {value: open, source: "https://www.motat.nz/visit/prices/", note: "every day 10:00-16:00, closed on Christmas Day; 19 dollars for an adult, 10 for a child of 5 to 15, 45 for a family, 10 for a visitor from abroad of 65 or more; the ticket covers the Aviation Hall, and the trams are free for everybody (page of December 2026)"}
+  visible: something
+  website: "https://www.motat.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology"
+  picture: "Museum of Transport and Technology 20251025 092228.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://www.motat.nz/"
+  - "https://www.motat.nz/about/our-history/"
+  - "https://www.motat.nz/visit/opening-hours/"
+  - "https://www.motat.nz/visit/prices/"
+  - "https://www.motat.nz/visit/tram-information/"
+  - "https://www.motat.nz/exhibitions/pumphouse/"
+  - "https://www.heritage.org.nz/list-details/114/Listing"
+  - "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology"
+  - "https://de.wikipedia.org/wiki/Museum_of_Transport_and_Technology"
+  - "https://www.wikidata.org/wiki/Q1954764"
+unmodelled: []
+notes: |
+  Trams, trains, cars, engines and a village of old houses beside the lake of Western Springs. The museum lies on two sites: this one on Great North Road, and the Aviation Hall in Motions Road.
+  Old trams run between the two, past the zoo, and are free for everybody.
+  The oldest thing here never moved: the brick pumphouse of 1877 still holds the beam engine that sent the water of the springs up to the town. The engine runs on chosen days only. The boiler beside it is fired five days a week,
+  from Wednesday to Sunday by one line of the museum's page and from Thursday to Monday by another.

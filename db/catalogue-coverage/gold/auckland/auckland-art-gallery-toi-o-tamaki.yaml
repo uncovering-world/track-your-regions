@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-art-gallery-toi-o-tamaki
+ids: {wikidata: Q4819492}
+statements:
+  name: Auckland Art Gallery Toi o Tāmaki
+  alias: [Auckland Art Gallery, Toi o Tāmaki, Auckland City Art Gallery]
+  shape: point
+  location: {lat: -36.85135, lon: 174.76624}
+  address: "Corner of Kitchener and Wellesley Streets"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {from: "2005", until: "2011", source: "https://www.aucklandartgallery.com/connect/history-and-collections", note: "the new wing, and the old building renewed"}
+    - {from: "1969", until: "1971", source: "https://www.heritage.org.nz/list-details/92/Auckland-Art-Gallery", note: "the old building remodelled and the Edmiston Wing added"}
+    - {until: "1955", source: "https://www.aucklandartgallery.com/connect/history-and-collections", note: "the research library"}
+    - {until: "1916", source: "https://en.wikipedia.org/wiki/Auckland_Art_Gallery", note: "the top-lit Mackelvie Gallery; the gallery's own page has it added in 1893"}
+    - {from: "1885", until: "1887", source: "https://www.heritage.org.nz/list-details/92/Auckland-Art-Gallery", note: "the building with the clock tower; the table of the List has it finished in 1888"}
+  maker:
+    - {value: "Grainger and D'Ebro", role: architect, source: "https://www.heritage.org.nz/list-details/92/Auckland-Art-Gallery", note: "the first building, after a competition of 1884"}
+    - {value: FJMT, role: architect, source: "https://www.aucklandartgallery.com/connect/history-and-collections", note: "the building of 2011"}
+    - {value: Archimedia, role: architect, source: "https://www.aucklandartgallery.com/connect/history-and-collections", note: "the building of 2011"}
+  use:
+    - {value: art gallery, from: "1888-02-17", source: "https://www.aucklandartgallery.com/connect/history-and-collections"}
+    - {value: public library, until: "1971", source: "https://www.heritage.org.nz/list-details/92/Auckland-Art-Gallery", note: "opened with the building"}
+    - {value: offices of the city council, until: "1911", source: "https://en.wikipedia.org/wiki/Auckland_Art_Gallery", note: "until the Town Hall was finished"}
+  closure: {from: "2007", until: "2011-09-03", source: "https://en.wikipedia.org/wiki/Auckland_Art_Gallery", note: "for the rebuilding, from late in 2007; shows were held in a building across the street"}
+  stood: {from: "1887", source: "https://www.heritage.org.nz/list-details/92/Auckland-Art-Gallery"}
+  founded: {from: "1888", source: "https://www.aucklandartgallery.com/connect/history-and-collections", note: "opened on 17 February"}
+  access: {value: open, source: "https://www.aucklandartgallery.com/visit/plan-your-visit", note: "every day 10:00-17:00, closed on Christmas Day; free for everybody, with a charge for some exhibitions (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandartgallery.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_Art_Gallery"
+  picture: "Auckland Art Gallery Toi o Tāmaki - Joy of Museums - External 2.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.aucklandartgallery.com/"
+  - "https://www.aucklandartgallery.com/connect/history-and-collections"
+  - "https://www.aucklandartgallery.com/visit"
+  - "https://www.aucklandartgallery.com/visit/plan-your-visit"
+  - "https://www.aucklandartgallery.com/explore/stories-and-voices/your-guide-to-auckland-art-gallery-in-30-minutes-or-1-hour"
+  - "https://www.heritage.org.nz/list-details/92/Auckland-Art-Gallery"
+  - "https://en.wikipedia.org/wiki/Auckland_Art_Gallery"
+  - "https://de.wikipedia.org/wiki/Auckland_Art_Gallery"
+  - "https://www.wikidata.org/wiki/Q4819492"
+unmodelled: []
+notes: |
+  The country's art from the first Māori portraits to today, and European painting, in a building of 1887 in the style of the French Renaissance and a new wing beside it, entered under a canopy of kauri wood.
+  The old building was restored to full view in 2026. The Māori portraits hang in the Te Kawau Gallery on level 1 and the older European art in the Mackelvie Gallery on the mezzanine.
+  Works by Māori artists are built into the new wing, among them pieces by Fred Graham, Lonnie Hutchinson, Arnold Manaaki Wilson and Anthony Wilson. The wing was named World Building of the Year in 2013.

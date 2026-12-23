@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-war-memorial-museum
+ids: {wikidata: Q758657}
+statements:
+  name: Auckland War Memorial Museum
+  alias: [Auckland Museum, Tāmaki Paenga Hira, Tāmaki Paenga Hira Auckland War Memorial Museum]
+  shape: point
+  location: {lat: -36.8606, lon: 174.7778}
+  placed_in: New Zealand > Auckland
+  within: {value: auckland-domain, source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "on the rim of the old crater"}
+  construction:
+    - {until: "2020", source: "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum", note: "the south entrance made anew as Te Ao Mārama"}
+    - {from: "2003", until: "2006-12", source: "https://www.aucklandmuseum.com/your-museum/about/history-of-auckland-museum", note: "the inner courtyard filled and roofed with a dome; the article has this stage finished in 2007"}
+    - {from: "1969", until: "", source: "https://www.heritage.org.nz/list-details/94/Auckland-War-Memorial-Museum", note: "the auditorium and a supper room"}
+    - {from: "1956", until: "1960", source: "https://www.heritage.org.nz/list-details/94/Auckland-War-Memorial-Museum", note: "the half-round extension at the back, with the Hall of Memories of the Second World War"}
+    - {from: "1924", until: "1929", source: "https://www.heritage.org.nz/list-details/94/Auckland-War-Memorial-Museum", note: "the article has the building begun in August 1925"}
+  maker:
+    - {value: "Grierson, Aimer and Draffin", role: architect, source: "https://www.aucklandmuseum.com/your-museum/about/history-of-auckland-museum", note: "the building of 1929, after a competition with over 70 entries"}
+    - {value: M. K. Draffin, role: architect, source: "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum", note: "the extension opened in 1960, with his son"}
+    - {value: R. F. Draffin, role: architect, source: "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum", note: "the extension opened in 1960, with his father"}
+    - {value: Noel Lane, role: architect, source: "https://www.aucklandmuseum.com/your-museum/about/history-of-auckland-museum", note: "the dome and the hall beneath it"}
+    - {value: Jasmax, role: architect, source: "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum", note: "Te Ao Mārama, 2020"}
+    - {value: Francis-Jones Morehen Thorp, role: architect, source: "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum", note: "Te Ao Mārama, 2020"}
+    - {value: designTRIBE, role: architect, source: "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum", note: "Te Ao Mārama, 2020"}
+    - {value: Richard Gross, role: artist, source: "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum", note: "the reliefs on the outside walls"}
+  use:
+    - {value: museum and war memorial, from: "1929-11-28", source: "https://www.aucklandmuseum.com/war-memorial/auckland-cenotaph"}
+  stood: {from: "1929", source: "https://www.aucklandmuseum.com/your-museum/about/history-of-auckland-museum", note: "opened and consecrated on 28 November"}
+  founded: {from: "1852-10", source: "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum", note: "the museum as an institution, in a cottage in Grafton; on the 24th by the text of the article, on the 25th by its table"}
+  commemorates: [Q361, Q362]
+  access: {value: open, source: "https://www.aucklandmuseum.com/visit/culture", note: "every day 9:00-17:00, on Tuesday to 20:30, closed on Christmas Day; free for Aucklanders, by donation for other New Zealanders, 32 dollars for an adult from abroad, 16 for a child of 5 to 15 and 86 for a family (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandmuseum.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum"
+  picture: "Auckland War Memorial Museum in 2021 (cropped square).jpg"
+kinds:
+  history-museums: {}
+  science-and-nature-museums: {}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://www.aucklandmuseum.com/"
+  - "https://www.aucklandmuseum.com/your-museum/about/history-of-auckland-museum"
+  - "https://www.aucklandmuseum.com/war-memorial/auckland-cenotaph"
+  - "https://www.aucklandmuseum.com/visit/culture"
+  - "https://www.aucklandmuseum.com/visit/visit-plan-your-visit"
+  - "https://www.aucklandmuseum.com/media/media-releases/2025/auckland-museum-reopens-northern-entrance-and-gall"
+  - "https://www.heritage.org.nz/list-details/94/Auckland-War-Memorial-Museum"
+  - "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum"
+  - "https://de.wikipedia.org/wiki/Auckland_War_Memorial_Museum"
+  - "https://en.wikipedia.org/wiki/Auckland_Domain"
+  - "https://www.wikidata.org/wiki/Q758657"
+unmodelled:
+  - fact: "In December 2026 the Māori Court (Te Marae Ātea), Pacific Masterpieces and Pacific Lifeways of the Auckland Museum are closed until further notice, while the rest of the museum is open"
+    class: part-state
+    missing: "the closing of some galleries of a museum while the rest stays open"
+notes: |
+  The museum of Auckland and its people, on the crater rim of the Domain, and the city's memorial to its dead of the world wars. The front is of Portland stone, with a row of columns said to be almost a copy of the Parthenon's; the bronze doors carry poppies.
+  Its best-known rooms are shut. Asbestos was found in the old part in May 2025, and the museum closed. The south end opened again in June 2025, and the Grand Foyer with
+  seven galleries on 16 October 2025. The Māori Court, with the meeting house Hotunui and the war canoe Te Toki a Tāpiri, and the two Pacific galleries have stayed closed since; the museum's page gives no day for them.
+  A Māori performance is given in the auditorium every day.
+  Before it came here the museum moved from the cottage to the Provincial Council Building in 1867, then to the old Post Office in Princes Street, and in 1876 into the first house built for it, in the same street.

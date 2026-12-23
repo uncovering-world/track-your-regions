@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parnell-rose-gardens
+ids: {wikidata: Q7139321}
+statements:
+  name: Parnell Rose Garden
+  alias:
+    - Parnell Rose Gardens
+    - Dove-Myer Robinson Park
+  shape: area
+  location: {lat: -36.8507, lon: 174.786}
+  address: "85-87 Gladstone Road, Parnell"
+  placed_in: New Zealand > Auckland
+  within: {value: parnell, source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens"}
+  construction:
+    - {until: "1984", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "the Nancy Steen Garden of old roses, opened on 13 November"}
+    - {until: "1981", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "the Dove-Myer Robinson Lookout Shelter"}
+    - {until: "1971", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "the sculpture Signals"}
+    - {until: "1963", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "the Netherlands War Memorial"}
+    - {until: "1925", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "the stone entrance"}
+    - {until: "1905~", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "Kohanga, the house that is now the café"}
+  use:
+    - {value: public park, from: "1915", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "the year a court settled the price the city paid; no page read gives the opening of the park, and the article on Parnell has it made in 1913"}
+    - {value: tea house and café, from: "1925", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "in the house"}
+    - {value: home of Emily Gillies, from: "1905~", until: "", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "the house"}
+  stood: {from: "1915", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/parnell-rose-garden", note: "at any hour (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/parnell-rose-garden"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens"
+  picture: "Parnell Rose Festival.jpg"
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://www.aucklandnz.com/explore/parnell-rose-garden"
+  - "https://www.parnell.net.nz/discover/parks-and-walks/"
+  - "https://www.parnell.net.nz/discover/must-see-do/"
+  - "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens"
+  - "https://en.wikipedia.org/wiki/Parnell,_New_Zealand"
+  - "https://www.wikidata.org/wiki/Q7139321"
+unmodelled:
+  - fact: "The house in the Parnell Rose Garden, now a café, was built around 1905 and is likely to be by Charles Le Neve Arnold, by the English article"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones, apart from a maker known for certain"
+notes: |
+  More than 5,000 roses above the harbour, at their best between October and April, among them a garden of old kinds and a white garden where couples marry. Every November the Parnell Festival of Roses fills it with stalls and music.
+  The café, Luxerose, is in the wooden house of Emily Gillies, whose land this was, a tea house since 1925. In 1914 the ratepayers voted for a loan to buy the ground.
+  The official name honours Dove-Myer Robinson, mayor of Auckland for 18 years, and was given in 1981. A path leads down to Judges Bay and the Parnell Baths.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: hotunui-carved-meeting-house
+statements:
+  name: Hotunui
+  held_at: {value: auckland-war-memorial-museum, from: "1929", source: "https://camd.org.au/?p=20733", note: "in the Māori Court, on long loan from Ngāti Maru; the museum took it over in 1925 and put it up for its opening"}
+  iconic: true
+  maker:
+    - {value: Wēpiha Apanui, role: creator, source: "https://mi.wikipedia.org/wiki/Hotunui_(whare)", note: "the carving"}
+    - {value: Apanui Te Hāmaiwaho, role: creator, source: "https://mi.wikipedia.org/wiki/Hotunui_(whare)", note: "the carving, with his son Wēpiha"}
+  wikipedia_url: "https://mi.wikipedia.org/wiki/Hotunui_(whare)"
+  work_type: meeting house
+  picture: "HotunuiWhare.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://camd.org.au/?p=20733"
+  - "https://mi.wikipedia.org/wiki/Hotunui_(whare)"
+  - "https://www.aucklandmuseum.com/visit/galleries/ground-floor/te-marae-atea-maori-court"
+  - "https://www.aucklandmuseum.com/visit/visit-plan-your-visit"
+  - "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum"
+unmodelled:
+  - fact: "Hotunui was finished in 1878 at Pārāwai, now Thames, after three years of building"
+    class: work-date
+    missing: "a work's time and place of making: construction is a place's field, and a work has none"
+notes: |
+  A carved Māori meeting house, whole, inside the museum. Ngāti Awa of the eastern Bay of Plenty gave it to Ngāti Maru of Thames as a wedding gift, when Mereana, Wēpiha Apanui's sister, married Wīrope Hōterene Taipari.
+  Seventy people of Ngāti Awa came to build it, by the Māori article. It is named after the founding ancestor of the Marutūāhu tribes.
+  It cannot be seen in December 2026: the Māori Court is closed until further notice.
+  The carvings are orange and black. The museum had covered them with red paint and given the house a thatched roof; the conservators of the 1980s brought back a roof of
+  corrugated iron, as the house first had. Carvings by Thomas Chappe Hall, made for the museum, stand at the foot of the panels.
+  The house still belongs to Ngāti Maru, who hold rites and meetings in it.

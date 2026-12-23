@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: one-tree-hill-obelisk
+ids: {wikidata: Q79312475}
+statements:
+  name: One Tree Hill Obelisk
+  alias: [Maungakiekie obelisk]
+  shape: point
+  location: {lat: -36.90009, lon: 174.78319}
+  placed_in: New Zealand > Auckland
+  part_of: {value: maungakiekie-one-tree-hill, role: feature, source: "https://www.heritage.org.nz/list-details/4601/Listing", note: "on the summit"}
+  commemorates: Q6122670
+  construction:
+    - {from: "1939", until: "1940-08", source: "https://www.heritage.org.nz/list-details/4601/Listing", note: "the bronze figure was taken away for the war and set up again in 1946"}
+  maker:
+    - {value: Richard Atkinson Abbott, role: architect, source: "https://www.heritage.org.nz/list-details/4601/Listing"}
+    - {value: Richard Gross, role: artist, source: "https://www.heritage.org.nz/list-details/4601/Listing", note: "the bronze figure of a Māori warrior"}
+  stood: {from: "1940", source: "https://www.heritage.org.nz/list-details/4601/Listing", note: "unveiled only on 24 April 1948"}
+  access: {value: open, source: "https://maunga.nz/maunga/maungakiekie", note: "on foot, up the closed summit road, while the gates of the hill are open: 7:00-20:30 in summer, 7:00-19:00 in winter (page of December 2026)"}
+  visible: something
+  picture: "One Tree Hill 0507 (9797832906) (4).jpg"
+kinds:
+  monuments-and-memorials: {type: obelisk}
+sources:
+  - "https://www.heritage.org.nz/list-details/4601/Listing"
+  - "https://maunga.nz/maunga/maungakiekie"
+  - "https://cornwallpark.co.nz/history/cornwall-park-timeline"
+  - "https://en.wikipedia.org/wiki/Maungakiekie_/_One_Tree_Hill"
+  - "https://www.wikidata.org/wiki/Q79312475"
+unmodelled:
+  - fact: "John Logan Campbell, who died in 1912, is buried in front of the One Tree Hill Obelisk"
+    class: person-tie
+    missing: "who lived or lies in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The needle on top of One Tree Hill, seen from most of Auckland. John Logan Campbell left money in his will for a memorial of his admiration for the Māori people. He died in 1912 and lies in front of it, under a plain slab of granite.
+  It was ready in 1940, a hundred years after the Treaty of Waitangi. By Māori custom a memorial is not unveiled in a time of bloodshed, so the ceremony waited until after the war, when King Korokī led it.
+  Four bronze plaques tell the story in English and Māori. The Heritage List gives a height of roughly 30 metres, the Authority that keeps the hill 21.

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: short-solent-flying-boat
+statements:
+  name: Short Solent Mark IV ZK-AMO Aranui
+  alias: [Aranui, ZK-AMO]
+  held_at: {value: aviation-display-hall, from: "1966-05", source: "https://www.motat.nz/explore/stories/last-and-loveliest-the-solent-flying-boat/", note: "first in the open on the same ground, since the 7th and 8th of the month"}
+  iconic: true
+  maker: {value: Short Brothers and Harland, role: builder, source: "https://www.motat.nz/explore/stories/last-and-loveliest-the-solent-flying-boat/"}
+  work_type: aircraft
+  picture: "Short Solent Mk. IV ZK-AMO, MOTAT, Auckland, New Zealand, 6 April 2010 (4495896115).jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://www.motat.nz/exhibitions/aviation-hall/"
+  - "https://www.motat.nz/explore/stories/last-and-loveliest-the-solent-flying-boat/"
+unmodelled:
+  - fact: "The museum dates the Aranui to 1945 on one page, and on another has the Solent produced in 1946 and the airline's first ones arrive from 29 September 1949"
+    class: work-date
+    missing: "a work's time and place of making: construction is a place's field, and a work has none"
+notes: |
+  A flying boat with four engines that carried 45 passengers from Auckland to the islands of the South Pacific, on the Coral Route to Fiji, Samoa, the Cook Islands and Tahiti. It is the last of its model anywhere.
+  At the lagoons where it stopped for fuel the passengers went ashore for a swim, and were told to pack swimsuits in their hand luggage.
+  This aircraft flew the airline's last flying-boat service, on 14 September 1960, and was given to the museum. It came back inside the hall in March 2019 after a time in the open, painted as it was between 1954 and 1960.

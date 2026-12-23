@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-cenotaph
+ids: {wikidata: Q77336618}
+statements:
+  name: Auckland Cenotaph
+  shape: point
+  location: {lat: -36.85988, lon: 174.77796}
+  placed_in: New Zealand > Auckland
+  within: {value: auckland-domain, source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "in front of the museum"}
+  commemorates: [Q361, Q362]
+  construction:
+    - {until: "1929", source: "https://www.aucklandmuseum.com/war-memorial/auckland-cenotaph", note: "with the museum"}
+  maker: {value: "Grierson, Aimer and Draffin", role: architect, source: "https://www.aucklandmuseum.com/war-memorial/auckland-cenotaph", note: "after Edwin Lutyens's Cenotaph in London"}
+  stood: {from: "1929", source: "https://www.aucklandmuseum.com/war-memorial/auckland-cenotaph", note: "opened with the museum on 28 November"}
+  access: {value: open, source: "https://www.aucklandmuseum.com/war-memorial/auckland-cenotaph", note: "in the open; the museum asks that nobody walk on the Court of Honour around it, consecrated ground kept for commemorations"}
+  visible: something
+  website: "https://www.aucklandmuseum.com/war-memorial/auckland-cenotaph"
+  picture: "CenotaphAucklandWarMemorialMuseum.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://www.aucklandmuseum.com/war-memorial/auckland-cenotaph"
+  - "https://en.wikipedia.org/wiki/Auckland_Domain"
+  - "https://www.wikidata.org/wiki/Q77336618"
+unmodelled: []
+notes: |
+  The war memorial in front of the museum, a copy of the Cenotaph in Whitehall. Copies of the London plans cost too much, so the architects drew it from cinema newsreels.
+  A cenotaph is an empty tomb: most of the dead it stands for lie overseas. The Anzac Day services of 25 April have been held here since 1930.
+  The museum asks visitors to treat the ground like a cemetery; the inscription says "tread not upon it except in reverence".

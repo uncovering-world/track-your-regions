@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cornwall-park
+ids: {wikidata: Q23039223}
+statements:
+  name: Cornwall Park
+  shape: area
+  location: {value: {lat: -36.89841, lon: 174.78482}, source: "https://en.wikipedia.org/wiki/Cornwall_Park,_Auckland"}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {from: "1986", until: "1988", source: "https://cornwallpark.co.nz/history/cornwall-park-timeline", note: "the Band Rotunda, when the ground of the hospital was made park again"}
+    - {until: "1956", source: "https://cornwallpark.co.nz/history/cornwall-park-timeline", note: "the Memorial Steps to John Logan Campbell"}
+    - {until: "1908", source: "https://cornwallpark.co.nz/history/cornwall-park-timeline", note: "the kiosk, now the bistro"}
+    - {from: "1901", until: "1903", source: "https://cornwallpark.co.nz/visit-us", note: "Huia Lodge, the keeper's house"}
+    - {from: "1901", until: "1903-08-26", source: "https://cornwallpark.co.nz/history/cornwall-park-timeline", note: "the park laid out, with its drives lined with trees"}
+  maker:
+    - {value: Austin Strong, role: designer, source: "https://cornwallpark.co.nz/history/cornwall-park-timeline", note: "the plan of the park"}
+    - {value: Gummer and Ford, role: architect, source: "https://cornwallpark.co.nz/history/cornwall-park-timeline", note: "the Memorial Steps"}
+  use:
+    - {value: public park, from: "1903-08-26", source: "https://cornwallpark.co.nz/history/cornwall-park-timeline", note: "the ground was given in 1901"}
+    - {value: hospital, from: "1942", until: "1974", source: "https://cornwallpark.co.nz/history/cornwall-park-timeline", note: "the eastern part: first the 39th General Hospital of the United States Army, then a women's and an old people's hospital of the city"}
+    - {value: farm, from: "1844", source: "https://cornwallpark.co.nz/history/cornwall-park-timeline", note: "sheep and cattle still graze here"}
+  stood: {from: "1903-08-26", source: "https://cornwallpark.co.nz/history/cornwall-park-timeline", note: "opened as a park"}
+  access: {value: open, source: "https://cornwallpark.co.nz/visit-us", note: "free; the gates are open every day 7:00-21:00; parking is paid for in some places; dogs on a lead, and from 17 July to 10 September not among the lambs and calves (page of December 2026)"}
+  visible: something
+  website: "https://cornwallpark.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cornwall_Park,_Auckland"
+  picture: "NZ AK Cornwall Park.jpg"
+  outline: {osm: relation/9640389}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://cornwallpark.co.nz/"
+  - "https://cornwallpark.co.nz/overview"
+  - "https://cornwallpark.co.nz/visit-us"
+  - "https://cornwallpark.co.nz/faq"
+  - "https://cornwallpark.co.nz/history/cornwall-park-timeline"
+  - "https://en.wikipedia.org/wiki/Cornwall_Park,_Auckland"
+  - "https://www.wikidata.org/wiki/Q23039223"
+unmodelled: []
+notes: |
+  Avenues of old trees and a working farm, 172 hectares, wrapped around One Tree Hill. Sheep and cattle graze a short walk from the bistro. Visitors take the hill and the park for one, but the hill belongs to the Māori tribes of Auckland and the park to a private trust.
+  John Logan Campbell, a merchant who came in 1840, gave his farm to the people of New Zealand in 1901, when the later King George V visited as Duke of Cornwall, and wished it to be free for ever.
+  Acacia Cottage of 1841, the oldest wooden cottage left in Auckland, was moved here from the city in 1921 and can be looked at from 10:00 to 16:00. Huia Lodge opposite it is the visitor centre, closed on 25 and 26 December and on 1 and 2 January.

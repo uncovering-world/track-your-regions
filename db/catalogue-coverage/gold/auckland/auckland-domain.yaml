@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-domain
+ids: {wikidata: Q4819519}
+statements:
+  name: Auckland Domain
+  alias: [Pukekawa / Auckland Domain, Pukekawa, The Domain]
+  shape: area
+  location: {lat: -36.85916, lon: 174.77581}
+  placed_in: New Zealand > Auckland
+  part_of: {value: auckland-volcanic-field, role: member, source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "the crater and the tuff ring of the volcano Pukekawa"}
+  construction:
+    - {until: "1970", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "the pergola"}
+    - {until: "1952", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "a covered water reservoir south of the museum; the German article has 1953"}
+    - {until: "1935", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "the Elliot Memorial Gates in Park Road"}
+    - {until: "1913", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "the Tea Kiosk, for the Auckland Exhibition"}
+    - {until: "1912", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "the Band Rotunda"}
+    - {until: "1898", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "the wooden cricket pavilion, after a fire had taken the one before"}
+  maker:
+    - {value: William Anderson, role: architect, source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "the cricket pavilion; the German article names Gorrie as its builder"}
+    - {value: Bamford & Pierce, role: architect, source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "the Tea Kiosk of the exhibition of 1913"}
+    - {value: Gummer and Ford, role: architect, source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "the entrance gates"}
+    - {value: Richard Gross, role: artist, source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "the bronze athlete on the gates"}
+  use:
+    - {value: public park, from: "1844", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "set aside for the new town in 1840 and made a park reserve by Governor FitzRoy in 1844; another line of the article has Governor Grey reserve it in 1845"}
+    - {value: camp of the United States troops, from: "1942", until: "1944", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "a part of the park"}
+    - {value: ground of the Auckland Exhibition, from: "1913-12-01", until: "1914-04-18", source: "https://en.wikipedia.org/wiki/Auckland_Domain"}
+    - {value: market gardens, from: "1879", until: "1920", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "a part of the ground, worked by Chinese New Zealanders"}
+    - {value: "gardens of the Auckland Acclimatisation Society, later a botanic garden", from: "1862", until: "", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "a part of the park; some glasshouses of the 1870s are left"}
+    - {value: ground of the Auckland cricket team, until: "1913", source: "https://en.wikipedia.org/wiki/Auckland_Domain"}
+    - {value: water supply of the town, from: "1866", until: "1877", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "its springs, until the pumps of Western Springs took over"}
+    - {value: "Māori fortified settlement (pā) and gardens", until: "", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "on Pukekaroa, the small cone in the middle"}
+  stood: {from: "1844", source: "https://en.wikipedia.org/wiki/Auckland_Domain", note: "made a park reserve; the table of the article has 1843"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/auckland-domain", note: "at any hour (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/auckland-domain"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_Domain"
+  picture: "Domain Volcano 2018.jpg"
+  outline: {osm: way/6029919}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.aucklandnz.com/explore/auckland-domain"
+  - "https://en.wikipedia.org/wiki/Auckland_Domain"
+  - "https://de.wikipedia.org/wiki/Auckland_Domain"
+  - "https://www.parnell.net.nz/discover/parks-and-walks/"
+  - "https://www.wikidata.org/wiki/Q4819519"
+unmodelled:
+  - fact: "Pōtatau Te Wherowhero, later the first Māori King, lived for parts of the year in a cottage that Governor FitzRoy built for him in the Auckland Domain in 1845; his brother Kati died in it in 1850"
+    class: person-tie
+    missing: "who lived in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The oldest park of the city, 75 hectares, in the crater of a volcano: the playing fields lie on the crater floor and the Auckland Museum stands on the rim. Duck ponds, old
+  trees, a path through native forest and the glasshouses of the Wintergardens are the rest of it.
+  On Pukekaroa, the cone in the middle, stands a tōtara that Princess Te Puea Hērangi planted in 1940. In 1828 the northern and the Waikato tribes made peace here, by the article.
+  Pukekawa has been the hill's official name since a Treaty settlement of 2014. The article gives several meanings: sour hill, for sweet potato would not grow there, or the hill of bitter memories, after the battles fought over it.
+  Sculptures stand along its paths, among them the bird Kaitiaki by Fred Graham, of 2004. In the floods of early 2023 a lake came back for a while on the low ground.
+  The open-air concert Christmas in the Park is held here.

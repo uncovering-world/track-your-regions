@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pacific-island-food
+statements:
+  name: Pacific Island food
+  alias: [Polynesian food]
+  shape: none
+  placed_in:
+    - {value: Cook Islands, source: "https://www.aucklandnz.com/explore/rukau-hut", note: "rukau, taro leaves in coconut cream"}
+    - {value: Samoa, source: "https://en.wikipedia.org/wiki/Lūʻau_(food)", note: "palusami"}
+    - {value: Tonga, source: "https://en.wikipedia.org/wiki/Lūʻau_(food)", note: "lū, taro leaves round meat"}
+    - {value: Fiji, source: "https://en.wikipedia.org/wiki/Lūʻau_(food)", note: "rourou"}
+  picture: "Pig on the Samoan Umu.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.aucklandnz.com/explore/rukau-hut"
+  - "https://www.aucklandnz.com/iconic-auckland-eats-2020/rukau-pie"
+  - "https://www.aucklandnz.com/explore/blue-rose-cafe"
+  - "https://en.wikipedia.org/wiki/Lūʻau_(food)"
+  - "https://en.wikipedia.org/wiki/Oceanian_cuisine"
+unmodelled:
+  - fact: "The food of Samoa, Tonga, the Cook Islands and Fiji is what a visitor to Auckland expects to eat there, though its home is the islands"
+    class: belongs-elsewhere
+    missing: "a dish of other countries that a city's travellers expect: placed in the islands it is not listed in Auckland, and placing it in Auckland would claim it as Auckland's"
+  - fact: "Pacific Island food is sold in Auckland at weekend and night markets and from stalls that move about, such as Rukau Hut's"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The cooking of Samoa, Tonga, the Cook Islands, Fiji and their neighbours: taro, coconut cream, pork and fish, often done in an oven of hot stones under leaves. The best-known dish is taro leaves baked in coconut cream, called palusami in Samoa and rukau in the Cook Islands.
+  In Auckland one looks for it at the city's markets. Ina Simpson of Rukau Hut puts rukau into pies and steak rolls.
+  The picture shows a pig, taro and breadfruit on hot stones in Samoa, in 2007.
