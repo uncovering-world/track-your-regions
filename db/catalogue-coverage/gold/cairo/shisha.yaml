@@ -6,20 +6,16 @@ statements:
   name: Shisha
   alias: [Sheesha, Water pipe, Hookah, Nargileh, شيشة]
   shape: none
+  is_class: true
   placed_in:
-    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: Sudan, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: Kuwait, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: Bahrain, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: Qatar, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: Oman, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: United Arab Emirates, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: Yemen, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: Saudi Arabia, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: Tunisia, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: Morocco, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
-    - {value: Somalia, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Egypt, source: "https://egyptianstreets.com/2022/05/22/el-ahwa-exploring-the-everyday-egyptian-mans-favourite-leisurely-haunt/", note: "smoked in the coffee houses"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Hookah", note: "part of the culture from the 17th century"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Hookah", note: "common at every level of society under the Safavids"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Hookah", note: "smoked in many villages by custom"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Hookah", note: "in the countryside for generations"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Hookah", note: "a traditional instrument of smoking"}
+    - {value: Nepal, source: "https://en.wikipedia.org/wiki/Hookah", note: "a mark of elite families in its history"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Hookah", note: "an important cultural feature"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Hookah"
   picture: "Shisha in a Cairo market (2715600240).jpg"
 kinds:
@@ -43,5 +39,5 @@ notes: |
   For many it is the main attraction of a coffee house, and by Wikivoyage no longer only for men. The World Health
   Organization finds the smoke toxic, and its smoking addictive (the Arabic page).
   The pipe is known from India to the Balkans under other names, argileh, narghile, qalyan and huqqa; the countries
-  here are the Arab ones the English page gives the name shisha to, and it also has the word in Kenya, where the pipe
-  is banned, in Germany, Austria and Switzerland. The picture shows pipes for sale in a Cairo market.
+  here are those where the English page tells of the custom. For Sudan, the Gulf, Yemen, Saudi Arabia, Algeria, Tunisia,
+  Morocco and Somalia it gives only the word shisha. The picture shows pipes for sale in a Cairo market.
