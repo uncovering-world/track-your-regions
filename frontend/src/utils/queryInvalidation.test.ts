@@ -51,6 +51,17 @@ describe('invalidateExperiences', () => {
     client.clear();
   });
 
+  it('re-reads what may be dated of the place, which its kinds decide (#3353)', () => {
+    const client = new QueryClient();
+    const facts = queryKeys.curation.datedFacts(42);
+    client.setQueryData(facts, { facts: [] });
+
+    invalidateExperiences(client, { experienceId: 42 });
+
+    expect(client.getQueryState(facts)?.isInvalidated).toBe(true);
+    client.clear();
+  });
+
   it('reaches the location batch for the region', () => {
     const { client, keys } = makeClient();
 

@@ -105,13 +105,16 @@ export const CROWDING_LAYOUT = {
 
 /**
  * What an Apply leaves stale: the places, the queue and the crowded cities
- * (`invalidateExperiences`), and the histories of the places it answered,
- * which a place taken out offers its take-back in. The answers name many
- * places, so every history is marked stale; only an open one is read again.
+ * (`invalidateExperiences`), and of the places it answered their histories,
+ * which a place taken out offers its take-back in, their kinds, and the dates
+ * those kinds let a curator add. The answers name many places, so all of them
+ * are marked stale; only an open one is read again.
  */
 function rereadAfterApply(client: QueryClient): void {
   invalidateExperiences(client);
-  client.invalidateQueries({ queryKey: queryKeys.experience.curationLogAll });
+  for (const queryKey of [queryKeys.experience.curationLogAll, queryKeys.curation.placeKindsAll, queryKeys.curation.datedFactsAll]) {
+    client.invalidateQueries({ queryKey });
+  }
 }
 
 /** The answers a request carried, by membership, each with its reason. */

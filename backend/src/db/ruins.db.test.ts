@@ -15,7 +15,7 @@ import {
  * until it was consecrated again on 30 October 2005, and a trip of 1980 to its
  * ruin is a trip to it. The Kaiser-Wilhelm-Gedächtniskirche in Berlin has
  * stood in ruins since 22 November 1943. The curator's screens that write
- * them are `controllers/experience/ruins.db.test.ts`'s.
+ * them are `controllers/experience/conditions.db.test.ts`'s.
  */
 
 const PLACE = 9895;

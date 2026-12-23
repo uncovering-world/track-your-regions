@@ -61,6 +61,8 @@ export function invalidateExperiences(
     // the queue opens the same place's next question first, and its head must not say
     // "waiting for a curator" of the arrival just let in.
     queryClient.invalidateQueries({ queryKey: queryKeys.curation.placeKinds(opts.experienceId) });
+    // Its kinds decide what a dated fact of it may be: a span not in worship is a place of worship's.
+    queryClient.invalidateQueries({ queryKey: queryKeys.curation.datedFacts(opts.experienceId) });
     // The object's own points and works, which are the two things a publication
     // actually releases (ADR-0025) and the two caches this helper did not reach.
     // `experience-contents` holds them for five minutes (`staleTime: 300000`), so

@@ -382,22 +382,21 @@ export async function pastPositionsOf(client: Pick<PoolClient, 'query'>, placeId
   return rows.map((row) => ({ id: row.id, period: periodOfRow(row), sourceId: row.source_id }));
 }
 
-/** One period of one of the place's conditions as its Dates section lists it, by the row that holds it. */
+/** One period of one of the place's conditions, with whose word it is. */
 export interface HeldCondition {
-  id: number;
   period: SourcedPeriod;
   /** Whose word it is: Curators (11), or the source a run read it from. */
   sourceId: number;
 }
 
-/** The periods of one of the place's conditions in time order, each with its row's id, which a curator names one by. */
+/** The periods of one of the place's conditions in time order. */
 export async function conditionsOf(client: Pick<PoolClient, 'query'>, placeId: number, says: PlaceCondition): Promise<HeldCondition[]> {
-  const { rows } = await client.query<PeriodRow & { id: number }>(
-    `SELECT id, ${PERIOD_SELECT}, source_id, decided_by
+  const { rows } = await client.query<PeriodRow>(
+    `SELECT ${PERIOD_SELECT}, source_id, decided_by
        FROM place_periods WHERE experience_id = $1 AND kind_id IS NULL AND says = $2 ORDER BY ordinal`,
     [placeId, says],
   );
-  return rows.map((row) => ({ id: row.id, period: periodOfRow(row), sourceId: row.source_id }));
+  return rows.map((row) => ({ period: periodOfRow(row), sourceId: row.source_id }));
 }
 
 /**
@@ -415,9 +414,7 @@ export async function conditionsOf(client: Pick<PoolClient, 'query'>, placeId: n
  * writes nothing and comes back as what is wrong. A curator's word claims the
  * place's ruins (`ruined`), so a list they emptied stays empty against a run
  * that reads a ruins tag again (`lifetimeWrites.ts`), and their own list
- * settles every source's view of them held for a curator. The rows are replaced rather than
- * rewritten by ordinal, so an id is never handed to another period: a word
- * sent for a list since changed names a row that is gone (`conditionsOf`).
+ * settles every source's view of them held for a curator.
  * A span not in worship is written the same way, and closes no gap: that a
  * church was not in worship says nothing of whether it stood.
  */
@@ -433,7 +430,6 @@ export async function writeConditions(
   const bridged = standing.length !== stood.length;
   // Closing a gap only widens the standing, so an earlier site within it stays within.
   if (bridged) await writeList(client, lock, PLACE_STOOD, standing, { sourceId: CURATOR_SOURCE_ID, decidedBy }, null);
-  await client.query('DELETE FROM place_periods WHERE experience_id = $1 AND kind_id IS NULL AND says = $2', [lock.id, says]);
   await writeList(client, lock, says, held, by, null);
   if (decidedBy !== null) {
     await updateExperienceColumns(client, lock, [`curated_fields = ${withClaimSql('experiences', says)}`], []);

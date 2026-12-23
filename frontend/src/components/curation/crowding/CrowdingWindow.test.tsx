@@ -40,6 +40,7 @@ vi.mock('./CrowdingMap', () => ({
 }));
 
 import { answerCrowding, CrowdingPartlyApplied, fetchCrowdingGroup, fetchCrowdingPlace } from '../../../api/crowdingAnswers';
+import { queryKeys } from '../../../api/queryKeys';
 import { CROWDING_LAYOUT, CrowdingWindow } from './CrowdingWindow';
 import type { Staging } from './crowdingStaging';
 import {
@@ -72,9 +73,9 @@ function Framed({ onApplied }: { onApplied: (lines: string[]) => void }) {
   );
 }
 
-function renderWindow(onApplied = vi.fn()) {
+function renderWindow(onApplied = vi.fn(), client = new QueryClient({ defaultOptions: { queries: { retry: false } } })) {
   render(
-    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+    <QueryClientProvider client={client}>
       <Framed onApplied={onApplied} />
     </QueryClientProvider>,
   );
@@ -615,6 +616,24 @@ describe('answers applied together', () => {
       { membershipId: LEIPZIGER_PLATZ, answer: 'refuse', reasonCode: 'not-worth-a-visit' },
     ]));
     expect(await screen.findByText('1 place taken out of the kind: Leipziger Platz.')).toBeInTheDocument();
+  });
+
+  it('re-reads the kinds and the dates of a place an Apply took out, which decide what a curator may add', async () => {
+    mockedAnswer.mockResolvedValue({
+      answered: [{ membershipId: LEIPZIGER_PLATZ, experienceId: 1011, name: 'Leipziger Platz', answer: 'refuse', pin: null, published: false, refused: true }],
+      refused: [], outOfScope: 0, placementFailed: [],
+    });
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const stale = [queryKeys.curation.placeKinds(1011), queryKeys.curation.datedFacts(1011)];
+    for (const key of stale) client.setQueryData(key, {});
+    renderWindow(vi.fn(), client);
+    await inRegion();
+
+    fireEvent.click(rowOf('Leipziger Platz').getByRole('button', { name: 'Take out' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Nothing to see' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Apply 1 answer' }));
+
+    await waitFor(() => expect(stale.map(key => client.getQueryState(key)?.isInvalidated)).toEqual([true, true]));
   });
 
   it('returns to the region’s list once the open place is not taken', async () => {

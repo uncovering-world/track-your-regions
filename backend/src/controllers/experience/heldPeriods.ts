@@ -71,7 +71,7 @@ import {
   PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES, PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES,
 } from '@tyr/shared/curationLog';
 import {
-  comparePlaceDates, latestDayOnEarth, longGapsOf, isCondition, periodsFault, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, PLACE_USED, namesUse, sameUse,
+  comparePlaceDates, latestDayOnEarth, longGapsOf, isCondition, periodsFault, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, PLACE_USED, namesUse, samePeriod,
   startOrder, keyOfUse, type PeriodSays, type PlaceCondition,
 } from '@tyr/shared/lifetime';
 import { addableUses } from '@tyr/shared/placeTypes';
@@ -371,7 +371,7 @@ async function writeUses(
   if (addedOfAnotherKind([...current, ...proposed], uses.added)) return { fault: USES_OTHER_KIND };
   const kept = current.filter((_, index) => uses.current[index].keep);
   // A source's use the place already holds is answered on the place's row, never as the source's.
-  const sourceOwn = proposed.flatMap((use, index) => (current.some((held) => sameUse(held, use)) ? [] : [{ use, index }]));
+  const sourceOwn = proposed.flatMap((use, index) => (current.some((held) => samePeriod(held, use)) ? [] : [{ use, index }]));
   const confirmed = sourceOwn.filter(({ index }) => uses.confirmed.includes(index)).map(({ use }) => use);
   const added: SourcedPeriod[] = uses.added.map((use) => ({
     from: sourcedDay(use.from), ended: use.until !== null, until: sourcedDay(use.until), ending: null, what: use.what,
@@ -426,7 +426,7 @@ export async function settleOtherUses(
   for (const { record_id: recordId } of rows) {
     const other: RecordList = { recordId, ofMembership: false, says: PLACE_USED };
     const proposed = await recordListOf(client, other);
-    const settled = proposed.length > 0 && proposed.every((use) => periods.some((held) => sameUse(held, use)));
+    const settled = proposed.length > 0 && proposed.every((use) => periods.some((held) => samePeriod(held, use)));
     if (settled) await refuseRecordPeriods(client, lock, other, userId);
   }
 }

@@ -20,7 +20,8 @@
  * has its row: when the place became what the kind offers it as, which a
  * curator sets, changes or takes off (`KindStarts`, #3133); its dates are not
  * listed again under it where they are no more than that start. The place's
- * uses follow (`UseRows`, #3133).
+ * uses follow (`UseRows`, #3133); its ruins and its spans not in worship have
+ * rows of one kind (`DatedFactRows`, #3353).
  */
 
 import { useState } from 'react';
@@ -29,7 +30,7 @@ import {
 } from '@mui/material';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { GONE_REASON_CODES, PERIOD_CORRECTION_REASON_CODES, STANDS_REASON_CODES } from '@tyr/shared/curationLog';
-import { MEMBERSHIP_ENDING, PLACE_ENDINGS, PLACES_OF_WORSHIP_KIND_ID, ENDING_WORDS, type PlaceEnding } from '@tyr/shared/lifetime';
+import { MEMBERSHIP_ENDING, PLACE_ENDINGS, ENDING_WORDS, type PlaceEnding } from '@tyr/shared/lifetime';
 import { fetchExperienceStanding, setExperienceStanding, type PlaceStanding } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { safeHref } from '../../utils/safeHref';
@@ -40,7 +41,7 @@ import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type PickedDay } fro
 import { placeDateRows, standingRows } from './periodWords';
 import { FoundingEdit } from './FoundingEdit';
 import { PastPositionsRows } from './PastPositionsRows';
-import { ConditionRows } from './ConditionRows';
+import { DatedFactRows } from './DatedFactRows';
 import { KindStarts } from './KindStarts';
 import { UseRows } from './UseRows';
 
@@ -250,11 +251,8 @@ export function PlaceDatesSection({ experienceId, name, kindIds, kindNames, regi
       {/* The sites it stood at before (#2893), which lists of past years draw it at. */}
       <PastPositionsRows experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
       {/* When it stood in ruins (#3135), and when a place of worship was not in worship (#3254): conditions, never an end, which the card says. */}
-      <ConditionRows condition="ruined" experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
-      <ConditionRows
-        condition="secular" experienceId={experienceId} name={name} addable={kindIds.includes(PLACES_OF_WORSHIP_KIND_ID)}
-        regionId={regionId} onAnswered={onAnswered}
-      />
+      <DatedFactRows fact="ruined" experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
+      <DatedFactRows fact="secular" experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
       {answer.isError && !editing && (
         <Alert severity="error" sx={{ mt: 1 }}>Could not change it: {(answer.error as Error).message}</Alert>
       )}
