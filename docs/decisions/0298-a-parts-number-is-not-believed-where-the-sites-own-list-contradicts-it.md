@@ -1,7 +1,7 @@
 # ADR-0298: A part's number is not believed where the site's own list contradicts it
 
 **Date:** 2026-12-23
-**Status:** Accepted
+**Status:** Accepted — decisions 4 (the kind's record) and 5 narrowed by [ADR-0301](0301-an-item-held-by-number-that-is-another-place-is-refused-on-jevs-reading.md)
 
 ---
 
