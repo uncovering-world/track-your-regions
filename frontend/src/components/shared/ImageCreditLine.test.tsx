@@ -66,6 +66,13 @@ describe('whether a credit is owed', () => {
     expect(needsCredit({ author: null, license: null, licenseUrl: null, detailsUrl: null })).toBe(false);
     expect(needsCredit(undefined)).toBe(false);
   });
+
+  it('is owed where the run has not read the author yet and points at the file page (ADR-0303)', () => {
+    const unread = { author: null, license: null, licenseUrl: null, detailsUrl: BAMIYAN.detailsUrl, attributionRequired: true };
+    expect(needsCredit(unread)).toBe(true);
+    render(<ImageCreditLine credit={unread} surface="line" />);
+    expect(screen.getByRole('link', { name: 'Author on the file page' })).toHaveAttribute('href', BAMIYAN.detailsUrl);
+  });
 });
 
 describe('a public-domain or CC0 picture', () => {

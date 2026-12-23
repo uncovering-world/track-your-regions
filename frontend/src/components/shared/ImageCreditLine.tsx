@@ -53,11 +53,13 @@ const NO_ATTRIBUTION_REQUIRED = /^(public domain|pdm|pd-|cc0)/i;
  *
  * Commons says so per file (`AttributionRequired`, read by the run): false for
  * public domain and CC0. Where the stored credit predates that reading, the
- * licence's name decides. A credit naming nobody and no licence says nothing,
- * and an empty line under a picture would read as "nobody took this".
+ * licence's name decides. A credit naming nobody and no licence is owed only
+ * where the run says so: it has not read the author yet, and the line points at
+ * the file page (ADR-0303). Otherwise it says nothing, and an empty line under a
+ * picture would read as "nobody took this".
  */
 export function needsCredit(credit: ImageCredit | null | undefined): credit is ImageCredit {
-  if (!credit || (!credit.author && !credit.license)) return false;
+  if (!credit || (!credit.author && !credit.license)) return credit?.attributionRequired === true;
   if (typeof credit.attributionRequired === 'boolean') return credit.attributionRequired;
   return !credit.license || !NO_ATTRIBUTION_REQUIRED.test(credit.license.trim());
 }
