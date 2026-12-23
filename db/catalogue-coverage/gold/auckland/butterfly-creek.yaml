@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: butterfly-creek
+ids: {wikidata: Q122639402}
+statements:
+  name: Butterfly Creek
+  shape: area
+  location: {lat: -36.9994, lon: 174.7947}
+  address: "10 Tom Pearce Drive, Auckland Airport"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "2009-04", source: "https://www.butterflycreek.co.nz/explore-crocodiles", note: "the enclosure of the crocodiles, who came to it in that month"}
+    - {until: "2003-11", source: "https://en.wikipedia.org/wiki/Butterfly_Creek_(zoo)", note: "the butterfly house, the first stage"}
+  stood: {from: "2003-11", source: "https://en.wikipedia.org/wiki/Butterfly_Creek_(zoo)", note: "opened; late in 2003 by its own page"}
+  founded: {from: "2003-11", source: "https://en.wikipedia.org/wiki/Butterfly_Creek_(zoo)"}
+  use: {value: butterfly house and zoo, from: "2003-11", source: "https://en.wikipedia.org/wiki/Butterfly_Creek_(zoo)"}
+  season_rule: {value: "In term time closed on Monday and Tuesday; closed on Christmas Day and Boxing Day", source: "https://www.butterflycreek.co.nz/info-pricing-map-hours"}
+  access: {value: open, source: "https://www.butterflycreek.co.nz/info-pricing-map-hours", note: "33 New Zealand dollars for an adult, 16.50 from 3 to 15, free for smaller children, 26 for students and the old, 89 for a family of four; the train is 4 more. Wednesday to Friday 9:30-16:00, Saturday and Sunday to 17:00, and every day 9:30-17:00 in the school holidays, those of the summer from 14 December 2026; last entry an hour before closing (page of December 2026)"}
+  visible: something
+  website: "https://www.butterflycreek.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Butterfly_Creek_(zoo)"
+  picture: "Butterfly Creek - Butterfly house tropical indoor garden.jpg"
+  outline: {osm: way/314041400}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Butterfly_Creek_(zoo)"
+  - "https://www.butterflycreek.co.nz/info-pricing-map-hours"
+  - "https://www.butterflycreek.co.nz/"
+  - "https://www.butterflycreek.co.nz/info-about"
+  - "https://www.butterflycreek.co.nz/explore-crocodiles"
+  - "https://www.butterflycreek.co.nz/info-getting-here"
+  - "https://www.aucklandnz.com/explore/butterfly-creek"
+  - "https://www.wikidata.org/wiki/Q122639402"
+unmodelled: []
+notes: |
+  A small zoo ten minutes on foot from the terminals of the airport, good for the hours before a flight. Butterflies fly loose in a warm glasshouse full of plants. There are kiwi, otters, meerkats, tamarins, alligators and a farm with animals for children to meet, and models of dinosaurs that move.
+  Scar and Goldie are the only saltwater crocodiles kept in New Zealand, each nearly five metres long and some 600 kg. They came from Australia in April 2009, as problem crocodiles caught there; a keeper feeds one of them each day at 13:00.

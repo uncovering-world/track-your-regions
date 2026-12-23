@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-zealand-craft-beer
+statements:
+  name: New Zealand craft beer
+  alias: [Craft beer]
+  shape: none
+  placed_in: {value: New Zealand, source: "https://en.wikipedia.org/wiki/Beer_in_New_Zealand"}
+  held_at:
+    - {value: kingsland, source: "https://www.aucklandnz.com/explore/urbanaut-brewery-and-taproom", note: "the taproom of Urbanaut, 597 New North Road; The Beer Spot is at 596"}
+    - {value: hobsonville-point, source: "https://www.aucklandnz.com/explore/hobsonville", note: "Little Creatures, a brewery with a pub in an old hangar at Catalina Bay"}
+    - {value: tantalus-estate, source: "https://tantalus.co.nz/about-us/", note: "beer brewed on the estate"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beer_in_New_Zealand"
+  picture: "Shakespeare Hotel, Auckland (1).jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beer_in_New_Zealand"
+  - "https://www.aucklandnz.com/explore/urbanaut-brewery-and-taproom"
+  - "https://www.aucklandnz.com/explore/shakespeare-restaurant-brewery"
+  - "https://www.aucklandnz.com/explore/the-beer-spot"
+  - "https://www.aucklandnz.com/explore/hallertau-brewery"
+  - "https://www.aucklandnz.com/explore/hallertau-clevedon"
+  - "https://en.wikivoyage.org/wiki/Auckland/Central"
+  - "https://www.aucklandnz.com/explore/hobsonville"
+  - "https://tantalus.co.nz/about-us/"
+unmodelled:
+  - fact: "New Zealand craft beer is a drink of a whole country that a traveller to Auckland expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in New Zealand it is not listed in Auckland, and placing it in Auckland would claim it as Auckland's"
+  - fact: "Auckland's houses for it include the Shakespeare at 61 Albert Street and Hallertau at Riverhead and Clevedon"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+  - fact: "The Shakespeare Brewery in Auckland, opened in 1986, was the first of the country's craft breweries"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Ales and lagers of small breweries, many of them made with hops bred in New Zealand. There were about two hundred such breweries in January 2025, after several had closed during 2024; two large companies control almost 90 per cent of the sales of all beer.
+  In Auckland it began at the Shakespeare, the red corner house of the picture, whose page calls it the oldest microbrewery pub of the country. The breweries of Kingsland and Morningside are often called the Beer Mile.
+  Captain Cook brewed the first beer in the country on 27 March 1773, in Dusky Sound, from young branches of the rimu tree, against scurvy.
+  The Wikipedia article is of all the country's beer. The picture is of 2026.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hunua-falls
+ids: {wikidata: Q24998536}
+statements:
+  name: Hūnua Falls
+  alias: [Hunua Falls]
+  shape: point
+  location: {lat: -37.06861, lon: 175.08972}
+  placed_in: New Zealand > Auckland
+  within: {value: hunua-ranges, source: "https://www.aucklandnz.com/explore/hunua-falls-path", note: "in the regional park; a guide puts them on the edge of the ranges"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/hunua-falls-path", note: "open 24 hours, no charge is named; a path of about 15 minutes, while a guide of October 2026 has the car park a minute from the falls. Swimming is not recommended (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/hunua-falls-path"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hūnua_Falls"
+  picture: "Hunua Falls.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.aucklandnz.com/explore/hunua-falls-path"
+  - "https://en.wikipedia.org/wiki/Hūnua_Falls"
+  - "https://de.wikipedia.org/wiki/Hunua_Falls"
+  - "https://www.tripideas.nz/place/hunua-falls"
+  - "https://www.aucklandnz.com/inspire/a-guide-to-aucklands-regional-parks"
+  - "https://www.wikidata.org/wiki/Q24998536"
+unmodelled: []
+notes: |
+  The Wairoa River drops 30 metres in one fall over a plug of old basalt. Volcanic tuff and lava bombs can be seen in the wall on the east side. It is strongest after heavy rain.
+  A bridge leads to the walk to the lower and upper lookouts, open by the tourist office's page of December 2026 and by a guide changed in October 2026. The English article gives 30 minutes for each of the two lookout walks, the German one 15 and 30. The Cossey Massey Loop, three hours or more, starts here too.
+  People do swim in the pool, but the guide calls it unsafe: the water is cold, suddenly deep, and pulled by strong currents. The cliffs are used for abseiling.
+  The land around was bought for Auckland's water supply between 1940 and 1960.

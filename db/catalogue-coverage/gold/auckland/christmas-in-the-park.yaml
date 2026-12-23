@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: christmas-in-the-park
+statements:
+  name: Christmas in the Park
+  alias: [Coca-Cola Christmas in the Park]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at: {value: auckland-domain, source: "https://www.aucklandnz.com/events/all-events/coca-cola-christmas-in-the-park"}
+  season: {value: "held:12/12", source: "https://www.aucklandnz.com/events/all-events/coca-cola-christmas-in-the-park"}
+  season_rule: {value: "One evening in December", source: "https://www.aucklandnz.com/events/all-events/coca-cola-christmas-in-the-park"}
+  occurrence: {from: "2026-12-12", until: "2026-12-12", source: "https://www.aucklandnz.com/events/all-events/coca-cola-christmas-in-the-park", note: "announced, as the 32nd year; the page was last changed on 21 December 2026 and still speaks of it as to come, and no page that tells of it afterwards was read"}
+  access: {value: open, source: "https://www.aucklandnz.com/events/all-events/coca-cola-christmas-in-the-park", note: "free (page of December 2026)"}
+  website: "https://www.aucklandnz.com/events/all-events/coca-cola-christmas-in-the-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Christmas_in_the_Park_(New_Zealand)"
+  picture: {rule: "the crowd before the stage on the Auckland Domain at Christmas in the Park", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.aucklandnz.com/events/all-events/coca-cola-christmas-in-the-park"
+  - "https://en.wikipedia.org/wiki/Christmas_in_the_Park_(New_Zealand)"
+  - "https://www.1news.co.nz/2020/05/18/christmas-in-the-park-cancelled-for-first-time-in-its-26-year-history/"
+  - "https://www.1news.co.nz/2021/10/12/aucklands-christmas-in-the-park-cancelled-again/"
+  - "https://thespinoff.co.nz/pop-culture/10-12-2022/our-messiest-teenage-memories-from-christmas-in-the-park"
+unmodelled:
+  - fact: "The first Christmas in the Park was held on 10 December 1994"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  A free concert on the Auckland Domain, with singers of the country, carols and fireworks at the end. People bring a picnic; the evening is alcohol-free. Coca-Cola pays for it, and a sister concert is held in Christchurch. The English article gives up to 250,000 spectators.
+  Auckland's was called off in 2020 and 2021, for Covid, and came back on 10 December 2022.
+  Smaller concerts of the same name are held in other parks of the country.

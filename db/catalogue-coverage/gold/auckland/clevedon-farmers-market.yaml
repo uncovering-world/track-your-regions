@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: clevedon-farmers-market
+statements:
+  name: Clevedon Village Farmers' Market
+  alias: [Clevedon Farmers' Market]
+  shape: area
+  location: {value: {lat: -37.0053, lon: 175.04171}, source: "https://www.openstreetmap.org/node/10728396905", note: "where OpenStreetMap has the market"}
+  address: "Clevedon Showgrounds, Monument Road, Clevedon"
+  placed_in: New Zealand > Auckland
+  season_rule: {value: "Every Sunday morning", source: "https://www.aucklandnz.com/explore/clevedon-village-farmers-market"}
+  founded: {from: "2005", source: "https://www.aucklandnz.com/explore/clevedon-village-farmers-market"}
+  stood: true
+  use: {value: farmers' market, from: "2005", source: "https://www.aucklandnz.com/explore/clevedon-village-farmers-market"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/clevedon-village-farmers-market", note: "Sunday 8:00-13:00 by the page's text, 9:00-14:00 by the table on the same page; no charge is named; in at Gate 6, the Munro Entrance, with parking beside it (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/clevedon-village-farmers-market"
+  picture: {rule: "the stalls of the market on the showgrounds of Clevedon, on a Sunday", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.openstreetmap.org/node/10728396905"
+  - "https://www.aucklandnz.com/explore/clevedon-village-farmers-market"
+  - "https://www.aucklandnz.com/explore/te-wairoa-clevedon"
+  - "https://www.aucklandnz.com/events/all-events/christmas-markets-at-clevedon-village-farmers-mark"
+unmodelled: []
+notes: |
+  Farmers and makers of the country south-east of Auckland sell here themselves, from more than sixty stalls in the open and under cover on the showgrounds: vegetables, meat, fish, oysters, buffalo mozzarella, bread, pickles and flowers. Children can ride a pony on fine days, and dogs may come.
+  Come early, for the best things can be gone by the middle of the morning. The drive from the centre is 35 to 45 minutes.
+  For the Sundays before Christmas 2026, from 29 November to 20 December, craft stalls were announced beside the usual ones.
+  A second market in the village, the Clevedon Village Market, with gifts and jewellery, is also held on Sundays and is another thing.
+  The market's own site could not be read in December 2026.

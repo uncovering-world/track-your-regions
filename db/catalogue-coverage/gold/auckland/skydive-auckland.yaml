@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: skydive-auckland
+statements:
+  name: Skydive Auckland
+  shape: none
+  placed_in: {value: New Zealand > Auckland, source: "https://skydiveauckland.com/contact-us/"}
+  access: {value: open, source: "https://skydiveauckland.com/price-deals/", note: "by booking; 999 New Zealand dollars from 18,000 feet, 829 from 16,000 and 729 from 13,000, each with a film and photographs of the jump (page of September 2026). Every day 8:00-18:00, by the tourist office in December 2026; the weather decides"}
+  website: "https://skydiveauckland.com/"
+  picture: {rule: "a tandem jump over the Kaipara Harbour or the coast north-west of Auckland", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://skydiveauckland.com/contact-us/"
+  - "https://skydiveauckland.com/price-deals/"
+  - "https://skydiveauckland.com/about-us/"
+  - "https://www.aucklandnz.com/explore/skydive-auckland"
+  - "https://en.wikipedia.org/wiki/West_Auckland_Airport"
+unmodelled:
+  - fact: "Skydive Auckland's jumps start from its base at 73 Green Road, Parakai"
+    class: one-of-many-places
+    missing: "a place where an activity is offered that has no file of its own"
+notes: |
+  A jump strapped to an instructor, from up to 18,000 feet, which the firm calls the highest in New Zealand; its page of prices also has one from 20,000 feet, for those of 15 years and over. The free fall lasts up to 75 seconds, and one sees both coasts, Waiheke and Great Barrier Island.
+  The base is at Parakai, 45 minutes by car from the city. A free van goes from the foot of the Sky Tower and from some hotels, if there is room.
+  The firm was founded in December 2011 as the sister of Skydive Taupo, and says that it is the only one that jumps from Auckland. People have jumped at this airfield in numbers since 1986.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: howick-historical-village
+ids: {wikidata: Q5921931}
+statements:
+  name: Howick Historical Village
+  alias:
+    - {value: Howick Colonial Village, from: "1980", until: "1990", source: "https://en.wikipedia.org/wiki/Howick_Historical_Village"}
+  shape: area
+  location: {lat: -36.9074, lon: 174.9027}
+  address: "75 Bells Road, Lloyd Elsmore Park, Pakuranga"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "1997-03", source: "https://en.wikipedia.org/wiki/Howick_Historical_Village", note: "White's Homestead, a new house for the office"}
+    - {from: "1977", until: "1980", source: "https://en.wikipedia.org/wiki/Howick_Historical_Village", note: "thirteen old buildings moved here, beside Bell House, which has stood in Bells Road since 1895"}
+  stood: {from: "1980-03-08", source: "https://en.wikipedia.org/wiki/Howick_Historical_Village", note: "opened as a village; most of the houses are older and were brought from elsewhere"}
+  founded: {from: "1980-03-08", source: "https://en.wikipedia.org/wiki/Howick_Historical_Village"}
+  use:
+    - {value: open-air museum, from: "1980-03-08", source: "https://en.wikipedia.org/wiki/Howick_Historical_Village", note: "made over into a living museum in the 1990s"}
+    - {value: restaurant, from: "1976", until: "", source: "https://en.wikipedia.org/wiki/Howick_Historical_Village", note: "in Bell House"}
+  season_rule: {value: "Closed on Monday, Good Friday, Christmas Eve, Christmas Day, Boxing Day and New Year's Day, and on ANZAC Day until 13:00", source: "https://www.historicalvillage.org.nz/visit-us"}
+  access: {value: open, source: "https://www.historicalvillage.org.nz/visit-us", note: "16 New Zealand dollars for an adult, 8 from 5 to 15, 44 for a family; Tuesday to Sunday 10:00-16:00, last entry 15:00. On Live Days, the second Sunday of the month, 10:00-15:00 and 18 dollars (page of December 2026)"}
+  visible: something
+  website: "https://www.historicalvillage.org.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Howick_Historical_Village"
+  picture: "Howick Historical Village.jpg"
+  outline: {osm: way/954569750}
+kinds:
+  history-museums: {}
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Howick_Historical_Village"
+  - "https://www.historicalvillage.org.nz/visit-us"
+  - "https://www.historicalvillage.org.nz/"
+  - "https://en.wikipedia.org/wiki/Howick,_New_Zealand"
+  - "https://www.aucklandnz.com/explore/howick-historical-village"
+  - "https://www.wikidata.org/wiki/Q5921931"
+unmodelled: []
+notes: |
+  A village of the years 1840 to 1880, put together from more than thirty old buildings: soldiers' cottages, a parsonage, a court house, a school, a shop, with gardens of the 1860s round them. Three of the buildings are on the national list of historic places. On a Live Day, once a month, people in costume cook, work and talk as they did then; that is the day to come.
+  Its subject is the Fencibles, retired British soldiers who came with their families and founded Howick in 1847 as an outpost for the defence of Auckland, and the Māori and European past of Howick and Pakuranga.
+  The local historical society began to collect threatened houses in 1964, with a Fencible cottage from Panmure. The historian Alan la Roche was its driving force and led the village until 2007; in the 1990s he made it a living museum. In 1990 the word Colonial was dropped from its name, because by the article it had come to be linked with British colonialism.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maraetai-beach
+ids: {wikidata: Q32269149}
+statements:
+  name: Maraetai Beach
+  shape: area
+  location: {lat: -36.88016, lon: 175.04347}
+  address: "188 Maraetai Drive, Maraetai"
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://www.aucklandnz.com/explore/maraetai-beach", note: "open 24 hours, no charge is named (page of December 2026); no lifeguards, by https://safeswim.org.nz/locations/maraetai-beach on 24 December 2026"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/maraetai-beach"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maraetai"
+  picture: "Maraetai Beach 20100306 018.jpg"
+  outline: {osm: way/757753665}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.aucklandnz.com/explore/maraetai-beach"
+  - "https://en.wikipedia.org/wiki/Maraetai"
+  - "https://safeswim.org.nz/locations/maraetai-beach"
+  - "https://www.aucklandnz.com/explore/beachlands-maraetai-walkway"
+  - "https://www.aucklandnz.com/explore/pohutukawa-coast"
+  - "https://www.wikidata.org/wiki/Q32269149"
+unmodelled: []
+notes: |
+  A sheltered beach on the Pōhutukawa Coast, 24 km east of the city by the English article and 40 to 50 minutes by car, with a wharf, a café and trees for shade. People swim, paddle and windsurf, and there are teachers of windsurfing at the sailing club. On 24 December 2026 the water was called suitable for swimming; the page Safeswim has the day's state. Do not jump from the wharf: the water is much shallower than it looks, and people have been badly hurt. The same page warns of rip currents, of strong winds off the land and of a sudden drop in the depth.
+  It is often crowded in the summer months. A walkway leads along the shore to Beachlands, about an hour and a half.
+  The name means a courtyard enclosed by the tides, for the calm water of the strait. A mission stood at Maraetai from 1837, and in the 1920s the farmland was cut up into plots.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: laneway-festival
+statements:
+  name: Laneway Festival
+  alias: [St Jerome's Laneway Festival, Laneway]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: western-springs, source: "https://www.aucklandnz.com/events/all-events/laneway-festival-2026"}
+    - {value: silo-park, until: "", source: "https://en.wikipedia.org/wiki/St_Jerome's_Laneway_Festival", note: "the festival site in 2014"}
+  season: {value: "held:01/02", source: "https://en.wikipedia.org/wiki/St_Jerome's_Laneway_Festival", note: "on 27 January in 2014, on 21 February in 2027"}
+  season_rule: {value: "One day in summer: by custom on a long weekend, in 2025 and 2026 on that of Waitangi Day, in 2027 on a Sunday after it", source: "https://www.1news.co.nz/2026/08/25/laneway-shifts-nz-date-off-long-weekend-for-western-springs-finale/"}
+  occurrence: {from: "2027-02-21", until: "2027-02-21", source: "https://www.aucklandnz.com/events/all-events/laneway-festival-2026", note: "announced; the festival's own page has the same day. The last was held early in February 2026: a review of the 6th does not name the day"}
+  access: {value: open, source: "https://www.aucklandnz.com/events/all-events/laneway-festival-2026", note: "by ticket, 239.90 to 389.00 New Zealand dollars for 2027; from the age of 18 (page of December 2026)"}
+  website: "https://www.lanewayfestival.com/auckland/home"
+  wikipedia_url: "https://en.wikipedia.org/wiki/St_Jerome's_Laneway_Festival"
+  picture: {rule: "a stage and its crowd at the Auckland day of the festival", note: "no picture of the Auckland day was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.aucklandnz.com/events/all-events/laneway-festival-2026"
+  - "https://en.wikipedia.org/wiki/St_Jerome's_Laneway_Festival"
+  - "https://www.1news.co.nz/2026/08/25/laneway-shifts-nz-date-off-long-weekend-for-western-springs-finale/"
+  - "https://thespinoff.co.nz/culture/06-02-2026/laneway-review-chappell-roan-wolf-alice-and-many-other-glorious-acts"
+  - "https://www.wikidata.org/wiki/Q7593517"
+unmodelled:
+  - fact: "The festival has been held in Auckland since 2010; it began in a lane of Melbourne on 27 February 2005"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  A day of new and established bands on several stages, the New Zealand stop of a festival that goes round the cities of Australia. Chappell Roan was the main name of 2026.
+  Auckland's day of 2023 was called off for the floods of the Anniversary weekend. In 2025 those under eighteen were shut out late, after thousands of tickets had been sold to people of sixteen and seventeen.
+  The festival won the prize for the music event of the year at the New Zealand Event Awards on 5 August 2026.
+  The Wikipedia article and the item are of the whole festival with all its cities, not of the day in Auckland.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ambury-regional-park
+ids: {wikidata: Q25660322}
+statements:
+  name: Ambury Regional Park
+  alias: [Ambury Farm, Ambury Park, Te Ara i Tautahi]
+  shape: area
+  location: {lat: -36.948, lon: 174.7662}
+  address: "43 Ambury Road, Māngere Bridge"
+  placed_in: New Zealand > Auckland
+  founded: {from: "1987-09-26", source: "https://en.wikipedia.org/wiki/Ambury_Regional_Park", note: "officially opened"}
+  use:
+    - {value: regional park with a working farm, from: "1987-09-26", source: "https://en.wikipedia.org/wiki/Ambury_Regional_Park", note: "officially opened"}
+    - {value: educational farm, from: "1977", source: "https://en.wikipedia.org/wiki/Ambury_Regional_Park", note: "the regional authority had bought the land in the 1960s as a buffer for the sewage works"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/ambury-regional-park", note: "open 24 hours on foot; by the English article the gates for cars are open 6:00-21:00 in summer time and 6:00-19:00 in the rest of the year; no charge is named; dogs are kept out of most of it (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/ambury-regional-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ambury_Regional_Park"
+  picture: "Ambury Regional Park 20200712 163628.jpg"
+  outline: {osm: relation/10703496}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ambury_Regional_Park"
+  - "https://www.aucklandnz.com/explore/ambury-regional-park"
+  - "https://mi.wikipedia.org/wiki/Ambury_Park"
+  - "https://www.tripideas.nz/place/ambury-regional-park"
+  - "https://www.aucklandnz.com/inspire/a-guide-to-aucklands-regional-parks"
+  - "https://www.wikidata.org/wiki/Q25660322"
+  - "https://www.aucklandnz.com/explore/mangere"
+unmodelled: []
+notes: |
+  A real farm 15 km south of the centre, on the shore of the Manukau Harbour: sheep, cows, goats, pigs, chickens and peacocks to see up close. From July to November visitors may feed lambs, usually from the middle of August, or milk cows. The Farm Walk between the animals takes 45 minutes, and so does the Foreshore Walk.
+  Birdwatchers have counted 86 kinds of birds here. In summer godwits and red knots feed on the mudflats, in winter oystercatchers and wrybills. There are hides to watch them from.
+  The ground is lava from Māngere Mountain, and some of the flows can still be seen; most others in Auckland are built over. The Lost Gardens Walk passes stone mounds that Māori gardeners heaped up. The article counts 95 archaeological sites around the park.
+  From 1882 the land was the dairy farm of Ambury English & Co, whose name it keeps.
+  Ambury Farm Day, held each year since 1988, drew 35,000 people by 2009. The campground takes up to 60 people.

@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rainbow-s-end
+ids: {wikidata: Q7284550}
+statements:
+  name: Rainbow's End
+  shape: area
+  location: {lat: -36.994, lon: 174.884}
+  address: "2 Clist Crescent, Manukau"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "2025-10", source: "https://en.wikipedia.org/wiki/Rainbow's_End_(theme_park)", note: "Pacifica, a new pirate ship"}
+    - {until: "2021-12", source: "https://en.wikipedia.org/wiki/Rainbow's_End_(theme_park)", note: "City Strike, a hall for laser tag"}
+    - {until: "2020-07", source: "https://en.wikipedia.org/wiki/Rainbow's_End_(theme_park)", note: "Spectra, a theatre with special effects"}
+    - {until: "2019-07", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "Rainbow Playlab, a hall of games and virtual reality"}
+    - {until: "2015", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "the present entrance"}
+    - {until: "2014-04", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "Stratosfear, a swing that turns its riders over"}
+    - {until: "2013-04-27", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "the second stage of Kidz Kingdom, indoors"}
+    - {until: "2012-12-26", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "the first stage of Kidz Kingdom, for children under eight"}
+    - {until: "2010-12", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "the stage"}
+    - {until: "2009-12", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "Invader"}
+    - {until: "2004-12-18", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "Power Surge and Jumpin' Star"}
+    - {from: "2001-06", until: "2001-10-26", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "Fear Fall, a tower of 54 metres from which one drops"}
+    - {until: "1997-12", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "Castle Land, for small children"}
+    - {until: "1995-12", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "Gold Rush, a mine train made by the park's own people"}
+    - {until: "1993", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "the karts for families"}
+    - {until: "1986", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "the Corkscrew roller coaster"}
+    - {until: "1984", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "the Log Flume, made anew after a fire in 1998, and the dodgems"}
+    - {until: "1982-12", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "the park, on the site of a skate park"}
+  maker:
+    - {value: Huss Rides, role: builder, source: "https://en.wikipedia.org/wiki/Rainbow's_End_(theme_park)", note: "Pacifica"}
+    - {value: Zamperla, role: builder, source: "https://en.wikipedia.org/wiki/Rainbow's_End_(theme_park)", note: "Invader and Stratosfear"}
+    - {value: Intamin, role: builder, source: "https://en.wikipedia.org/wiki/Rainbow's_End_(theme_park)", note: "Fear Fall"}
+    - {value: Arrow Dynamics, role: builder, source: "https://en.wikipedia.org/wiki/Rainbow's_End_(theme_park)", note: "the Corkscrew"}
+  stood: {from: "1982-12", source: "https://rainbowsend.co.nz/info/rainbows-end-history", note: "opened"}
+  founded: {from: "1982-12", source: "https://rainbowsend.co.nz/info/rainbows-end-history"}
+  use: {value: theme park, from: "1982-12", source: "https://rainbowsend.co.nz/info/rainbows-end-history"}
+  season_rule: {value: "Closed on Christmas Day and New Year's Day", source: "https://rainbowsend.co.nz/tickets/buy-tickets-online/park-hours"}
+  access: {value: open, source: "https://rainbowsend.co.nz/tickets/buy-tickets-online/ticket-prices", note: "a day on all rides 79.90 New Zealand dollars from the age of 14, 71.90 from 2 to 13, 47 for Kidz Kingdom alone, up to the age of 8; 20 to watch only. Every day from 30 November 2026, 10:00-16:00 and to 17:00 at the weekend, by the park's page of hours; many weekends sell out, so book (pages of December 2026)"}
+  visible: something
+  website: "https://rainbowsend.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rainbow's_End_(theme_park)"
+  picture: "Rainbow's End Downhill - Invader.jpg"
+  outline: {osm: way/29418232}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rainbow's_End_(theme_park)"
+  - "https://rainbowsend.co.nz/info/rainbows-end-history"
+  - "https://rainbowsend.co.nz/tickets/buy-tickets-online/park-hours"
+  - "https://rainbowsend.co.nz/tickets/buy-tickets-online/ticket-prices"
+  - "https://www.aucklandnz.com/explore/rainbows-end-theme-park"
+  - "https://www.wikidata.org/wiki/Q7284550"
+unmodelled: []
+notes: |
+  New Zealand's largest theme park, at Manukau in the south of the city, with more than twenty rides. The Corkscrew is over 27 metres high and has a loop and a double corkscrew; the article calls it the only one of its kind in the country. Fear Fall drops one from a tower of 54 metres, and Stratosfear turns its riders upside down. Kidz Kingdom is a covered part for children under eight.
+  In November it is closed on some weekdays. On some nights the rides run from 18:00 to 23:00 at a lower price: from 17 to 21 December 2026, on two Fridays of January and on the Saturdays of January and February 2027.
+  Two of the first attractions are gone: Cinema 180, of 1983, was pulled down in 2015, and the first pirate ship, also of 1983, was closed in August 2017.
+  The park's page has Stratosfear open on 16 April 2014, the article on the 17th.
+  On 21 June 1998 a fire that was set on purpose burned most of the Log Flume. A visitor died at a bungy jump here on 10 February 1990, and a worker at a ferris wheel on 2 February 2008.

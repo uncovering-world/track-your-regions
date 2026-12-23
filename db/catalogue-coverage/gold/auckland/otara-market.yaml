@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: otara-market
+ids: {wikidata: Q123398305}
+statements:
+  name: Ōtara Markets
+  alias: [Ōtara Market, Otara Market, Otara Markets, Ōtara Flea Market, {value: Otara Flea Market, until: "2019", source: "https://www.otaramarkets.co.nz/about-us/"}]
+  shape: area
+  location: {lat: -36.9608, lon: 174.8721}
+  address: "car park behind Ōtara Town Centre, Watford and Newbury Streets, Ōtara"
+  placed_in: New Zealand > Auckland
+  season_rule: {value: "Every Saturday morning", source: "https://www.otaramarkets.co.nz/faq/"}
+  founded: {from: "1976", source: "https://www.otaramarkets.co.nz/about-us/", note: "the English article says the late 1970s"}
+  stood: true
+  use: {value: market, from: "1976", source: "https://www.otaramarkets.co.nz/about-us/", note: "the English article says the late 1970s"}
+  access: {value: open, source: "https://www.otaramarkets.co.nz/faq/", note: "Saturday 6:00-13:00, and to 14:00 on the two Saturdays before Christmas and the two after; the tourist office says that it ends at noon. No charge is named for visitors (pages of December 2026)"}
+  visible: something
+  website: "https://www.otaramarkets.co.nz/"
+  picture: "Ōtara Markets 20231111 101819 01.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.otaramarkets.co.nz/about-us/"
+  - "https://www.otaramarkets.co.nz/faq/"
+  - "https://www.otaramarkets.co.nz/"
+  - "https://www.aucklandnz.com/explore/otara-flea-market"
+  - "https://en.wikipedia.org/wiki/Ōtara"
+  - "https://en.wikivoyage.org/wiki/Auckland/South_Auckland"
+  - "https://www.wikidata.org/wiki/Q123398305"
+unmodelled: []
+notes: |
+  The Saturday morning of South Auckland, in the car park behind the shops of Ōtara: vegetables and taro, fish, clothes new and old, Cook Island doughnuts, hāngī and chop suey, tapa cloth and woven baskets, with music and street performers. It is the place to meet the Pacific side of the city.
+  The English article calls it the largest street market in New Zealand.
+  It began in 1976 as the Otara Flea Market, asked in 2008 for another 106 parking places to spread over, and took its present name in 2019; many still say flea market.

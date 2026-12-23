@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: international-buskers-festival
+statements:
+  name: Auckland International Buskers Festival
+  alias: [International Buskers Festival, Auckland Buskers Festival]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: viaduct-harbour, source: "https://www.aucklandbuskersfestival.co.nz/festival-map/", note: "Eastern Viaduct"}
+    - {value: wynyard-quarter, source: "https://www.aucklandbuskersfestival.co.nz/festival-map/", note: "Karanga Plaza"}
+    - {value: queen-street, source: "https://www.aucklandbuskersfestival.co.nz/festival-map/", note: "Te Komititanga, the square at its foot"}
+    - {value: ponsonby, source: "https://www.aucklandbuskersfestival.co.nz/festival-map/", note: "the Friday Night Show, at Te Rimutahi, 254 Ponsonby Road"}
+  season: {value: "held:01/02", source: "https://www.aucklandnz.com/events/all-events/auckland-international-buskers-festival"}
+  season_rule: {value: "The four days of the Auckland Anniversary weekend, at the end of January", source: "https://www.aucklandnz.com/events/all-events/auckland-international-buskers-festival"}
+  occurrence: {from: "2027-01-29", until: "2027-02-01", source: "https://www.aucklandbuskersfestival.co.nz/", note: "announced. The last was held in 2026, by the festival's gallery of that year; no page read gives its days"}
+  access: {value: open, source: "https://www.aucklandnz.com/events/all-events/auckland-international-buskers-festival", note: "free, from 12:00 every day (page of December 2026)"}
+  website: "https://www.aucklandbuskersfestival.co.nz/"
+  picture: "The Great Dave (4321052113).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.aucklandbuskersfestival.co.nz/festival-map/"
+  - "https://www.aucklandnz.com/events/all-events/auckland-international-buskers-festival"
+  - "https://www.aucklandbuskersfestival.co.nz/2026-gallery/"
+  - "https://www.aucklandbuskersfestival.co.nz/"
+  - "https://concreteplayground.com/auckland/event/auckland-international-buskers-festival-4-2/amp"
+unmodelled:
+  - fact: "The festival has been held since 2001"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Street performers from many countries, jugglers, acrobats, magicians, mimes and players with fire, go from one pitch to another along the waterfront and at Te Komititanga, the square at the foot of Queen Street. On the Friday evening all of them show a piece of their act in Ponsonby.
+  There was no festival in 2022, because of Covid.
+  The picture is of 2010.

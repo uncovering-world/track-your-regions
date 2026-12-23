@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-lantern-festival
+statements:
+  name: Auckland Lantern Festival
+  alias: [BNZ Auckland Lantern Festival, Lantern Festival]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: auckland-domain, until: "", source: "https://www.aucklandnz.com/lantern/history"}
+    - {value: albert-park, from: "2000", until: "", source: "https://www.aucklandnz.com/lantern/history", note: "where it began, as one day"}
+  season: {value: "held:02/03", source: "https://www.aucklandnz.com/lantern"}
+  season_rule: {value: "Four days at the end of the fortnight of Chinese New Year, by the Chinese lunar calendar", source: "https://www.aucklandnz.com/lantern/history"}
+  occurrence: {from: "2027-02-18", until: "2027-02-21", source: "https://www.aucklandnz.com/lantern", note: "announced, the Year of the Goat. The last, of the Year of the Horse, was from 26 February to 1 March 2026; the theatres' page lists it as past"}
+  access: {value: open, source: "https://www.aucklandlive.co.nz/show/auckland-lantern-festival", note: "free, but a ticket was asked for in 2026; the ticket also paid for buses and trains to the ground. No alcohol (page of December 2026)"}
+  website: "https://www.aucklandnz.com/lantern"
+  picture: "Auckland Lantern Festival - Year of the Ox.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.aucklandnz.com/lantern/history"
+  - "https://www.aucklandnz.com/lantern"
+  - "https://www.aucklandlive.co.nz/show/auckland-lantern-festival"
+  - "https://aucklandunlimited.com/news/top-tips-for-the-bnz-auckland-lantern-festival-2026"
+unmodelled:
+  - fact: "The first Lantern Festival was held in 2000, by the Asia New Zealand Foundation with Auckland City Council"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The festival is held at the Manukau Sports Bowl"
+    class: one-of-many-places
+    missing: "the place of a festival, for which the gold has no file that held_at could name"
+notes: |
+  More than five hundred handmade lanterns light the evenings of the last days of Chinese New Year, with music and dance on a stage, stalls of food and, on the Friday, Saturday and Sunday at 21:50, fireworks.
+  It is held at the Manukau Sports Bowl, in the south of the city, where it moved from the Auckland Domain, and it had come there from Albert Park. No page read gives the years of the two moves.
+  Go by train to Manukau and on by the free shuttle bus or on foot: roads round the ground are closed. Some stalls take cash only.
+  The picture is of 2009, in Albert Park.

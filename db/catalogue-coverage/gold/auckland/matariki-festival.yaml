@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matariki-festival
+statements:
+  name: Matariki Festival
+  alias: [Matariki]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: silo-park, source: "https://www.aucklandnz.com/events/all-events/vector-lights-for-matariki-2026", note: "in 2026: Matariki Taimoana, the evening of 4 July"}
+    - {value: auckland-harbour-bridge, source: "https://www.aucklandnz.com/events/all-events/vector-lights-for-matariki-2026", note: "in 2026: a show of lights every night from 4 to 19 July"}
+    - {value: auckland-art-gallery-toi-o-tamaki, source: "https://www.aucklandnz.com/events/all-events/matariki-ahunga-nui-2026", note: "in 2026: Matariki Ahunga Nui, a free day for families"}
+  season: {value: "held:06/07", source: "https://www.matarikifestival.org.nz/"}
+  season_rule: {value: "Midwinter, when the stars of Matariki rise again before dawn, by the Māori lunar calendar", source: "https://en.wikipedia.org/wiki/Matariki"}
+  occurrence: {from: "2027-06-19", until: "2027-07-04", source: "https://www.matarikifestival.org.nz/", note: "announced. The last was from 4 to 19 July 2026; the theatres' page lists its closing concert of 18 July as past"}
+  access: {value: open, source: "https://aucklandunlimited.com/news/ngati-tamaoho-and-auckland-council-events-reveal-matariki-festival-2026-line-up", note: "more than a hundred events, free or cheap"}
+  website: "https://www.matarikifestival.org.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Matariki"
+  picture: "Matariki celebration at Mountain Roskill 2015.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.matarikifestival.org.nz/"
+  - "https://en.wikipedia.org/wiki/Matariki"
+  - "https://www.aucklandnz.com/events/all-events/matariki-festival"
+  - "https://aucklandunlimited.com/news/ngati-tamaoho-and-auckland-council-events-reveal-matariki-festival-2026-line-up"
+  - "https://www.aucklandlive.co.nz/event/matariki-ki-te-manawa"
+  - "https://www.matarikifestival.org.nz/past-events/"
+  - "https://www.wikidata.org/wiki/Q455596"
+  - "https://www.aucklandnz.com/events/all-events/vector-lights-for-matariki-2026"
+  - "https://www.aucklandnz.com/events/all-events/matariki-ahunga-nui-2026"
+unmodelled:
+  - fact: "In 2026 there were more than a hundred events all over the region, among them Nathan Homestead, Ngā Hau e Whā Marae at Pukekohe and Shed 10 on Queens Wharf"
+    class: one-of-many-places
+    missing: "the other places of a festival, for which the gold has no file that held_at could name"
+notes: |
+  Matariki is the Māori name of the Pleiades, and their return to the morning sky begins the Māori year. It is a time to mourn the dead of the past year, to celebrate the present and to prepare for the year to come. The custom declined during the twentieth century and came back from the early 1990s; since 24 June 2022 Matariki has been a public holiday in the whole country.
+  Auckland keeps it for two weeks, with one of the peoples of the region as host: Ngāti Tamaoho ended its three years in 2026. The programme of that year had a prayer at dawn on 4 July to open it and a day of kites at Pukekohe on 11 July.
+  No page read says in which year the city's festival was first held.
+  The Wikipedia article and the item are of the Māori New Year itself, not of the festival.
+  The picture shows the kites on Mount Roskill in 2015.

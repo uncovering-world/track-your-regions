@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-easter-show
+ids: {wikidata: Q16822040}
+statements:
+  name: The Easter Show
+  alias: [Royal Easter Show, Auckland Easter Show, Auckland Royal Easter Show]
+  shape: none
+  address: "Auckland Showgrounds, 217 Green Lane West, Epsom"
+  placed_in: New Zealand > Auckland
+  season: {value: "held:03/04", source: "https://en.wikipedia.org/wiki/Auckland_Easter_Show"}
+  season_rule: {value: "Over the Easter weekend", source: "https://en.wikipedia.org/wiki/Auckland_Easter_Show"}
+  occurrence: {from: "2027-03-25", until: "2027-03-29", source: "https://www.eastershow.co.nz/home", note: "announced. The last was from 3 to 6 April 2026; the English article counts it as held"}
+  access: {value: open, source: "https://www.aucklandnz.com/events/all-events/the-easter-show", note: "parking is scarce; no page read gives the price"}
+  website: "https://www.eastershow.co.nz/home"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_Easter_Show"
+  picture: "Royal Easter Show.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Auckland_Easter_Show"
+  - "https://www.aucklandnz.com/events/all-events/the-easter-show"
+  - "https://www.eastershow.co.nz/home"
+  - "https://www.eastershow.co.nz/whats-on"
+  - "https://en.wikipedia.org/wiki/Auckland_Showgrounds"
+  - "https://www.wikidata.org/wiki/Q16822040"
+unmodelled:
+  - fact: "The first Easter show was held in 1953; the farm shows it grew from began in 1843"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  A fair of farm animals, rides, sideshows and stalls over Easter. The programme of 2026 had a hall of farm animals to meet, sheep dogs at work with a flock from Cornwall Park, an art show and a large funfair.
+  The Agricultural and Pastoral Association held its first show of livestock in 1843. In 1953 it joined with the manufacturers for the first show at Easter, which Prime Minister Sidney Holland opened; the table of the English article has 1952, its text 1953. It has been called Royal since 1983; its own site now says only The Easter Show.
+  It was not held in 2020, 2021 and 2022, because of Covid. In 2023 it had 75,000 visitors from Good Friday to the Sunday.
+  The picture is of 2006.

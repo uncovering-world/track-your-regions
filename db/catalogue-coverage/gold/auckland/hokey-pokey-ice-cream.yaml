@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hokey-pokey-ice-cream
+ids: {wikidata: Q5878001}
+statements:
+  name: Hokey pokey ice cream
+  alias: [Hokey pokey]
+  shape: none
+  placed_in:
+    - {value: New Zealand, source: "https://en.wikipedia.org/wiki/Hokey_pokey_(ice_cream)"}
+    - {value: Australia, source: "https://en.wikipedia.org/wiki/Hokey_pokey_(ice_cream)"}
+  held_at: {value: giapo, source: "https://www.giapo.com/hokey-pokey-ice-cream-auckland/", note: "made there with its own honeycomb; the flavours change, so ask on the day"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hokey_pokey_(ice_cream)"
+  picture: "Hokey pokey ice cream.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hokey_pokey_(ice_cream)"
+  - "https://fr.wikipedia.org/wiki/Glace_Hokey_Pokey"
+  - "https://www.wikidata.org/wiki/Q5878001"
+  - "https://www.giapo.com/hokey-pokey-ice-cream-auckland/"
+unmodelled:
+  - fact: "Hokey pokey is a dish of a whole country that a traveller to Auckland expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in New Zealand it is not listed in Auckland, and placing it in Auckland would claim it as Auckland's"
+  - fact: "The ice cream was first made in the middle of the twentieth century by the English article, at the end of the nineteenth by the French one"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Vanilla ice cream with small lumps of honeycomb toffee, which New Zealanders call hokey pokey. Only plain vanilla is eaten more in New Zealand.
+  Until about 1980 the lumps were of solid toffee; then the maker Tip Top changed to small balls of honeycomb.
+  In New York and parts of Britain hokey pokey was once a street word for any ice cream. Nobody knows for certain how the toffee came by the name.
+  Shops and dairies all over the country sell it. The table of the English article names Dunedin as the place it comes from.
+  The page of the picture, of 2021, does not say where it was taken.
