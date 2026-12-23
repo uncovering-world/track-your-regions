@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rhodes-cottage-museum
+ids: {wikidata: Q20617285}
+statements:
+  name: Rhodes Cottage Museum
+  alias:
+    - Rhodes' Cottage
+    - {value: Barkly Cottage, source: "https://sahistory.org.za/place/rhodes-cottage-main-road-muizenberg", note: "its name before Rhodes"}
+  shape: point
+  location: {value: {lat: -34.1142, lon: 18.46393}, source: "https://www.wikidata.org/wiki/Q20617285"}
+  address: "246 Main Road, Muizenberg"
+  placed_in: South Africa > Western Cape > Cape Town
+  construction: {until: "188X", source: "https://af.wikipedia.org/wiki/Rhodes'_Cottage"}
+  stood: {from: "188X", source: "https://af.wikipedia.org/wiki/Rhodes'_Cottage"}
+  use:
+    - {value: museum, from: "1953-07-04", source: "https://rhodescottage.co.za/2024/03/17/history-of-rhodes-cottage/", note: "opened by the mayor; the city has owned the house since 1937"}
+    - {value: holiday house of Cecil Rhodes, from: "1899-02-27", until: "1902-03-26", source: "https://sahistory.org.za/place/rhodes-cottage-main-road-muizenberg", note: "from his buying it to his death in it; he lived here for less than a month"}
+  access: {value: open, source: "https://rhodescottage.co.za/2024/03/17/history-of-rhodes-cottage/", note: "daily 10:00-13:00, free, with a donation welcome; volunteers keep it, so telephone first: 021 788 1816 (page of 2024)"}
+  visible: something
+  website: "https://rhodescottage.co.za/"
+  wikipedia_url: "https://af.wikipedia.org/wiki/Rhodes'_Cottage"
+  picture: "Rhodes Cottage Muizenberg 02.jpg"
+kinds:
+  famous-peoples-places: {type: place-of-death}
+  historic-houses: {}
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q20617285"
+  - "https://af.wikipedia.org/wiki/Rhodes'_Cottage"
+  - "https://en.wikipedia.org/wiki/Muizenberg"
+  - "https://en.wikivoyage.org/wiki/Muizenberg"
+  - "https://sahistory.org.za/place/rhodes-cottage-main-road-muizenberg"
+  - "https://www.sa-venues.com/things-to-do/westerncape/rhodes-cottage-museum/"
+  - "https://www.wesgro.co.za/travel/blog/little-museums-of-cape-town"
+  - "https://rhodescottage.co.za/"
+  - "https://rhodescottage.co.za/2024/03/17/history-of-rhodes-cottage/"
+unmodelled:
+  - fact: "Cecil Rhodes, prime minister of the Cape Colony and mining magnate, bought Rhodes Cottage in 1899 and died in it on 26 March 1902"
+    class: person-tie
+    missing: "the person a place is tied to, with the tie (owner, died here) and its dates"
+notes: |
+  A small thatched cottage on the main road between Muizenberg and St James, with a steep garden behind it and the sea in front.
+  Rhodes, ill with his heart, came here in 1902 for the cooler air; a hole was broken through the wall by his bed to let it in. The room is shown
+  with its iron bed, among photographs, caricatures and a model of the Big Hole of Kimberley.
+  He was a mining magnate, prime minister of the Cape Colony and the founder of Rhodesia. By the Afrikaans article the museum
+  shows his part in Africa in a certain light.
+  The house passed to the government of Northern Rhodesia in 1932 and to the City of Cape Town in 1937. It had a roof of iron at first.

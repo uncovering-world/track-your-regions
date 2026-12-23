@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-peninsula-round-trip
+statements:
+  name: Day trip round the Cape Peninsula
+  alias: [Cape Peninsula drive]
+  shape: line
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"}
+  access: {value: open, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/", note: "by hired car, on a guided day tour or by the Cape Point Explorer bus; the Cape of Good Hope and Boulders Beach need a ticket"}
+  picture: "Cape of Good Hope Iss059e078303 lrg.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+  - "https://www.chapmanspeakdrive.co.za/"
+notes: |
+  A full day by road from Cape Town to Cape Point and back, down one side of the peninsula and up the other. Its stops state their place in the order from their
+  own side: Muizenberg, the tidal pool of St James, Kalk Bay, Boulders Beach, Simon's Town, the Cape of Good Hope, Cape Point, Chapman's Peak Drive, Hout Bay
+  and Camps Bay.
+  This is the order of the guide read, Where Goes Rose: the False Bay side first, so as to be on the Atlantic side at sunset. It can as well be driven the other
+  way round, and Boulders Beach lies just beyond Simon's Town.
+  Chapman's Peak Drive takes a toll and is closed at times.
+  The picture is of the whole peninsula from space. The line of the route is not drawn.

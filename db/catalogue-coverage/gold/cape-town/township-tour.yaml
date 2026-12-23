@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: township-tour
+statements:
+  name: Township tour with a local guide
+  shape: none
+  is_class: true
+  placed_in: South Africa > Western Cape > Cape Town
+  held_at:
+    - {value: langa, source: "https://sahistory.org.za/place/township-tours-cape-town"}
+    - {value: khayelitsha, source: "https://sahistory.org.za/place/township-tours-cape-town"}
+  access: {value: open, source: "https://citysightseeing.co.za/en/cape-town/", note: "to be booked; a small-group tour of Langa and Gugulethu with the ride from the city costs R725, for a child R345 (page of December 2026)"}
+  website: "https://sahistory.org.za/place/township-tours-cape-town"
+  picture: "Anele-Nono-at-Our-Workshop-Langa-2019.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://sahistory.org.za/place/township-tours-cape-town"
+  - "https://citysightseeing.co.za/en/cape-town/"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+unmodelled:
+  - fact: "Tours of the townships also go to Gugulethu, which has no file in this gold"
+    class: one-of-many-places
+    missing: "that an activity goes on in many places, of which the named ones are only some"
+notes: |
+  A walk or ride through a township with a guide who lives there or knows it well: to workshops and markets, to
+  the places of the struggle against apartheid, and to people who tell of their lives. The tour is a visit to neighbours, not a show; South African History Online asks for
+  respect and calls it more than a curiosity expedition.
+  On foot one meets the most people. A walk through Langa takes about an hour and a half. Khayelitsha is also toured by bicycle and taxi, and some guests
+  stay the night at a family's guest house.
+  Both the guide and the history site advise against going alone. The picture shows an artisan in his workshop in Langa.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kalk-bay
+ids: {wikidata: Q600605}
+statements:
+  name: Kalk Bay
+  alias: [Kalkbaai]
+  shape: area
+  location: {value: {lat: -34.12778, lon: 18.44833}, source: "https://af.wikipedia.org/wiki/Kalkbaai"}
+  placed_in: South Africa > Western Cape > Cape Town
+  part_of: {value: cape-peninsula-round-trip, role: member, ordinal: 3, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"}
+  construction:
+    - {from: "1941", until: "1945", source: "https://en.wikipedia.org/wiki/Kalk_Bay", note: "the Fishermen's Flats"}
+    - {from: "1937", until: "1939", source: "https://en.wikipedia.org/wiki/Kalk_Bay", note: "a second mole of the harbour"}
+    - {from: "1913-03-06", until: "1918", source: "https://en.wikipedia.org/wiki/Kalk_Bay", note: "the harbour, with its breakwater, quay and slipway; C. Le S. Furlong was the engineer in charge"}
+  use:
+    - {value: fishing harbour, from: "1918", source: "https://swimhistory.co.za/index.php/articlescat/locations/ocean-pools/kalk-bay", note: "still at work in 2026, with catches of snoek and yellowtail"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Kalk_Bay", note: "a village with a railway station in its middle, beside the harbour"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kalk_Bay"
+  picture: "1. The harbour at Kalk Bay 01.jpg"
+  outline: {osm: relation/3029937}
+kinds:
+  harbours-and-marinas: {}
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q600605"
+  - "https://en.wikipedia.org/wiki/Kalk_Bay"
+  - "https://af.wikipedia.org/wiki/Kalkbaai"
+  - "https://en.wikivoyage.org/wiki/Kalk_Bay"
+  - "https://swimhistory.co.za/index.php/articlescat/locations/ocean-pools/kalk-bay"
+  - "https://www.africanews.com/2026/12/08/cape-town-coastal-village-named-among-worlds-coolest-neighbourhoods/"
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+notes: |
+  A fishing village between the mountain and False Bay, now a suburb of Cape Town. People come for the harbour, where boats bring in their catch and
+  seals gather, for the main road of antique and book shops and cafés, and for the tidal pools by the station.
+  The name is Dutch for lime, once burnt here from mussel shells. The first fishermen were enslaved people from Bengal, Indonesia and Ceylon, who
+  later gained their freedom, and Filipino sailors joined them in the 19th century.
+  Under the Slums Act of 1934 houses of Coloured fishing families were pulled down, and after a fight they got the Fishermen's Flats in the same place. In 1967 the
+  government proclaimed Kalk Bay a White Area under the Group Areas Act. The families in the flats could stay, to be near their boats, with a deadline of 15
+  years that was never enforced, but about a quarter of the families were evicted. The Afrikaans article says that the village escaped the law.
+  Time Out put it on its list of the world's coolest neighbourhoods for 2026, and residents fear that prices will drive them out.

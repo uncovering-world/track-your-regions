@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: flying-dutchman-funicular
+ids: {wikidata: Q4928582}
+statements:
+  name: Flying Dutchman Funicular
+  alias: [Cape Point Funicular]
+  shape: line
+  location: {value: {lat: -34.351692, lon: 18.487051}, source: "https://www.wikidata.org/wiki/Q4928582", note: "between the car park and the peak; the German article gives a point about 200 m nearer to the lighthouse"}
+  length_km: {value: 0.585, source: "https://en.wikipedia.org/wiki/Flying_Dutchman_Funicular"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: cape-point, source: "https://capepoint.co.za/facilities/"}
+  construction: {from: "1995", until: "1996-12", source: "https://en.wikipedia.org/wiki/Flying_Dutchman_Funicular", note: "from the call for proposals early in 1995 to the last run of the bus it replaced"}
+  maker: {value: Concor, role: builder, source: "https://en.wikipedia.org/wiki/Flying_Dutchman_Funicular"}
+  stood: {from: "1996", source: "https://de.wikipedia.org/wiki/Flying_Dutchman_(Standseilbahn)"}
+  use: {value: funicular railway, from: "1996", source: "https://de.wikipedia.org/wiki/Flying_Dutchman_(Standseilbahn)", note: "the bus it replaced ran for the last time in December 1996, by the English article"}
+  closure: {from: "2026-10-26", until: "2026-10-26", source: "https://capepoint.co.za/about/", note: "one day of maintenance, with a shuttle instead"}
+  access: {value: open, source: "https://capepoint.co.za/visitus/", note: "9:00-17:30 from October to March and 9:00-17:00 from April to September. Up and down R125 for an adult and R65 for a child of 6 to 16, one way R110 and R55, from 1 November 2026 to 31 October 2027, beside the ticket of the Cape Point gate. It takes wheelchairs (https://capepoint.co.za/about/)"}
+  visible: something
+  website: "https://capepoint.co.za/facilities/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Flying_Dutchman_Funicular"
+  picture: "Cape Point 2014 29.jpg"
+  line: [{osm: way/37360927}, {osm: way/37361268}, {osm: way/37361269}, {osm: way/37361270}]
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4928582"
+  - "https://en.wikipedia.org/wiki/Flying_Dutchman_Funicular"
+  - "https://de.wikipedia.org/wiki/Flying_Dutchman_(Standseilbahn)"
+  - "https://capepoint.co.za/facilities/"
+  - "https://capepoint.co.za/visitus/"
+  - "https://capepoint.co.za/about/"
+  - "https://capepoint.co.za/fun-facts-about-the-flying-dutchman-funicular/"
+notes: |
+  Two cars on a rope that climb from the car park of Cape Point, 127 m above the sea, to 214 m, just below the old lighthouse. The
+  ride takes about three minutes. The way can also be walked, for nothing.
+  It is named after the ghost ship that is said to sail round the cape since 1641; the cars are Nolloth and Thomas T. Tucker,
+  after ships wrecked near by. The operator's pages say 40 people a car in one place and 25 in another, and 450 an hour.
+  The operator calls it the only commercial funicular of its type in Africa, the English article the first.
+  Pensioners from South Africa pay less, at the ticket office only.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-point
+ids: {wikidata: Q378109}
+statements:
+  name: Cape Point
+  alias: [Kaappunt]
+  shape: area
+  location: {value: {lat: -34.35722, lon: 18.4975}, source: "https://en.wikipedia.org/wiki/Cape_Point", note: "at the tip of the rock; the car park, the funicular and the old lighthouse are some 700 m and more to the north-west"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://capepoint.co.za/about/"}
+  part_of:
+    - {value: hoerikwaggo-trail, role: member, ordinal: 1, source: "https://capepoint.co.za/?p=5710", note: "the walk's southern end"}
+    - {value: cape-peninsula-round-trip, role: member, ordinal: 7, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"}
+  access: {value: open, source: "https://capepoint.co.za/visitus/", note: "one gate and one ticket with the Cape of Good Hope, from 1 November 2026 to 31 October 2027: a foreign adult pays R595 by this page and R592 by https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/, a child of 2 to 12 R288, a South African adult with proof of it R115. The gate is open 6:00-18:00 from October to March and 7:00-17:00 from April to September. The funicular is paid apart"}
+  visible: something
+  website: "https://capepoint.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cape_Point"
+  picture: "Cape Point point.JPG"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q378109"
+  - "https://en.wikipedia.org/wiki/Cape_Point"
+  - "https://af.wikipedia.org/wiki/Kaappunt"
+  - "https://en.wikivoyage.org/wiki/Table_Mountain_National_Park"
+  - "https://capepoint.co.za/about/"
+  - "https://capepoint.co.za/visitus/"
+  - "https://capepoint.co.za/facilities/"
+  - "https://capepoint.co.za/best-short-walks-and-hikes-around-cape-point/"
+  - "https://capepoint.co.za/?p=5710"
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+  - "https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/"
+notes: |
+  The high, narrow headland at the end of the Cape Peninsula, with cliffs over False Bay. From the car park people go up by the
+  funicular or on foot to the platform round the old lighthouse; a second path leads on towards the new one, which stands lower.
+  The Cape of Good Hope is another headland, some 2.3 km to the west. Neither is the southernmost point of Africa, and the two oceans
+  do not meet here along a line one can see: the place where the currents mix moves between Cape Point and Cape Agulhas.
+  A restaurant, a food shop and three shops stand at the car park, run by a private company; the gate is the national park's.
+  Whales pass from about June to October. Baboons take food from visitors and are not to be fed.
+  The operator counts 26 recorded shipwrecks around the point, and two walks from Olifantsbos lead past some of them.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: silvermine
+ids: {wikidata: Q1252711}
+statements:
+  name: Silvermine Nature Reserve
+  alias: [Silvermine, Silwermyn-natuurreservaat]
+  shape: area
+  location: {value: {lat: -34.074, lon: 18.395}, source: "https://en.wikipedia.org/wiki/Silvermine_Nature_Reserve", note: "in the northern part, with the dam; Wikidata's point, -34.10746, 18.4355, is on the mountains above Kalk Bay"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://en.wikipedia.org/wiki/Silvermine_Nature_Reserve"}
+  part_of: {value: hoerikwaggo-trail, role: member, ordinal: 2, source: "https://capepoint.co.za/?p=5710", note: "one of the four camps the walk was laid out with"}
+  founded: {from: "1965", source: "https://en.wikipedia.org/wiki/Silvermine_Nature_Reserve", note: "the reserve, by the table of the article"}
+  construction: {until: "1898", source: "https://en.wikipedia.org/wiki/Silvermine_Nature_Reserve", note: "the dam"}
+  closure:
+    - {from: "2025-04", until: "2025-07-01", source: "https://www.sanews.gov.za/node/76918", note: "after a fire; Gate 2 was opened again on 1 July and Gate 1, with the dam, on 1 September"}
+    - {from: "2015-03", until: "2015-12", source: "https://en.wikipedia.org/wiki/Silvermine_Nature_Reserve", note: "after a fire, for the rest of the year"}
+  access: {value: open, source: "https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/", note: "with a ticket: R230 for a foreign adult and R115 for a child of 2 to 11, from 1 November 2026 to 31 October 2027. Gate 1 leads to the dam, Elephant's Eye and the Riverwalk (https://www.sanews.gov.za/node/76918)"}
+  visible: something
+  website: {value: "https://www.sanparks.org/parks/table-mountain", source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "the page of the whole park; it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Silvermine_Nature_Reserve"
+  picture: "SilvermineNatureReserve.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1252711"
+  - "https://en.wikipedia.org/wiki/Silvermine_Nature_Reserve"
+  - "https://af.wikipedia.org/wiki/Silwermyn-natuurreservaat"
+  - "https://en.wikipedia.org/wiki/Table_Mountain_National_Park"
+  - "https://www.sanews.gov.za/node/76918"
+  - "https://capepoint.co.za/?p=5710"
+  - "https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/"
+unmodelled:
+  - fact: "The Donkey Trail from Silvermine to Upper Tokai and the uThango braai area were still closed in September 2025, when the rest of the reserve opened again after the fire; the braai area was to open in December 2025"
+    class: part-state
+    missing: "the state of a part of a reserve that is shut while the rest is open"
+notes: |
+  The middle of the national park, on both sides of the mountain road Ou Kaapse Weg. On the northern side is a dam of 1898, built for the
+  city's water. People come to walk, picnic and ride mountain bikes, for the way to Elephant's Eye, for the caves in the sandstone and
+  to climb the rocks of Muizenberg Peak.
+  The fire of April 2025 burnt some 2800 hectares here and around. The last pine plantations were felled after the fire of 2000, and fynbos took their place.
+  No page read of 2026 says whether the Donkey Trail is open again.

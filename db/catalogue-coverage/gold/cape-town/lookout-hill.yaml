@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lookout-hill
+statements:
+  name: Lookout Hill
+  alias: [Look Out Hill]
+  shape: point
+  location: {value: {lat: -34.046441, lon: 18.656783}, source: "https://commons.wikimedia.org/wiki/File:Khayelitsha_Lookout-Hill_Ilitha-Park.jpg", note: "where a photograph from the hill was taken"}
+  address: "Corner of Mew Way and Spine Road, Ilitha Park, Khayelitsha"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: khayelitsha, source: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/cultural-venues/lookout-hill-tourism-centre/"}
+  access: {value: open, source: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/cultural-venues/lookout-hill-tourism-centre/", note: "free; the city asks visitors to check the hours with the centre first (page of 2026). In June 2026 members of Parliament spoke of overgrown walkways and of claims that people were kept out"}
+  visible: something
+  website: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/cultural-venues/lookout-hill-tourism-centre/"
+  picture: "Khayelitsha Lookout-Hill Ilitha-Park.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/cultural-venues/lookout-hill-tourism-centre/"
+  - "https://commons.wikimedia.org/wiki/File:Khayelitsha_Lookout-Hill_Ilitha-Park.jpg"
+  - "https://en.wikivoyage.org/wiki/Khayelitsha"
+  - "https://www.parliament.gov.za/press-releases/media-statement-committee-tourism-engages-stakeholders-revitalisation-lookout-hill"
+  - "https://pmg.org.za/committee-meeting/43261/"
+  - "https://www.capetownmagazine.com/conquer-look-out-hill-and-overlook-khayelitsha-and-beyond/0_100_841"
+unmodelled:
+  - fact: "In January 2026 the restaurant and the craft stalls of the centre at Lookout Hill stood empty, while the boardwalk to the top was there to climb"
+    class: part-state
+    missing: "the state of a part of a place that is shut while the rest is open"
+notes: |
+  A dune in the middle of Khayelitsha with a wooden stair of 164 steps to the top. From there one sees the houses of the Cape Flats, False Bay and
+  Table Mountain. Most visitors come with a local guide on a tour of the township.
+  The centre at its foot was built for a restaurant, craft stalls and shows. Members of Parliament who came in January 2026 found one tour operator there, no
+  craftspeople and the restaurant closed. In June the city was repairing it, and local operators said they had been put out of the building.
+  No page read says how the stair was at the end of 2026: ask before going.

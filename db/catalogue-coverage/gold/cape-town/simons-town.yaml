@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: simons-town
+ids: {wikidata: Q1013370}
+statements:
+  name: Simon's Town
+  alias: [Simonstad, Simonstown]
+  shape: area
+  location: {value: {lat: -34.193194, lon: 18.435917}, source: "https://www.wikidata.org/wiki/Q1013370", note: "in the main street by the harbour; the English article's point is some 200 m to the west"}
+  placed_in: South Africa > Western Cape > Cape Town
+  part_of: {value: cape-peninsula-round-trip, role: member, ordinal: 5, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"}
+  construction:
+    - {from: "1975", source: "https://sahistory.org.za/place/simons-town-cape-peninsula", note: "the dockyard made larger on land won from the sea, with a new tidal basin"}
+    - {from: "1900", until: "1910", source: "https://sahistory.org.za/place/simons-town-cape-peninsula", note: "the new dockyard with its dry dock and breakwater, by Sir John Jackson and Co"}
+    - {from: "1743", source: "https://www.sahistory.org.za/place/simons-town-museum", note: "the Dutch East India Company's storehouses, in what is now the West Dockyard"}
+  use:
+    - {value: base of the South African Navy, from: "1957", source: "https://sahistory.org.za/place/simons-town-cape-peninsula"}
+    - {value: base of the British Royal Navy, from: "1813", until: "1957", source: "https://en.wikipedia.org/wiki/Simon's_Town_Museum", note: "the permanent base; it had taken over the Dutch dockyard in the 1790s, by https://sahistory.org.za/place/simons-town-cape-peninsula"}
+    - {value: winter anchorage and dockyard of the Dutch East India Company, from: "1743", until: "179X", source: "https://www.sahistory.org.za/place/simons-town-museum", note: "until the British took the dockyard over"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Simon's_Town", note: "a town, small enough to walk through; part of its shore is the naval base"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Simon's_Town"
+  picture: "Simons Town South Afrika Südafrika (34436719644).jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1013370"
+  - "https://en.wikipedia.org/wiki/Simon's_Town"
+  - "https://af.wikipedia.org/wiki/Simonstad"
+  - "https://en.wikipedia.org/wiki/Simon's_Town_Museum"
+  - "https://en.wikivoyage.org/wiki/Simon's_Town"
+  - "https://sahistory.org.za/place/simons-town-cape-peninsula"
+  - "https://www.sahistory.org.za/place/simons-town-museum"
+  - "https://www.assegaai-submarine.co.za/"
+  - "https://novanews.co.za/peoplespost/sa-navy-festival-2026-returns-to-simons-town-this-april/"
+  - "https://ewn.co.za/2025/12/11/metrorail-extends-rail-services-for-cape-town-festive-season"
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+notes: |
+  A naval town on False Bay with a main street of old houses, a yacht harbour and the main base of the South African Navy.
+  People come for the street and its museums, for the statue of the dog Just Nuisance and for the penguins of Boulders, which have files of
+  their own. The submarine SAS Assegaai is a museum too: tours of an hour from Tuesday to Sunday, for a ticket.
+  Simon van der Stel named the bay in 1687. The Dutch company made it a winter anchorage in 1743.
+  The table of the English article has the town begin in 1680, before the bay had its name.
+  In 1965 the apartheid government moved some 1500 African people from Luyolo, on the edge of the town, to Gugulethu. On 1 September 1967 it declared the town a
+  White Group Area, and most of those it called Coloured were moved to Ocean View in the years after. The
+  Simon's Town Museum and the Heritage Museum in Amlay House tell their story.
+  It is the end of the Southern Line from Cape Town. On Sundays the trains ran again from 15 December 2025 to 11 January
+  2026; no page read says whether they do this summer. The Navy Festival was held on 17-19 April 2026.

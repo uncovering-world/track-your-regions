@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tokai-forest
+ids: {wikidata: Q108661175}
+statements:
+  name: Tokai Park
+  alias: [Tokai Forest]
+  shape: area
+  location: {value: {lat: -34.054675, lon: 18.431933}, source: "https://en.wikipedia.org/wiki/Tokai_Park", note: "in Lower Tokai; the arboretum, in the upper part, is at -34.05967, 18.41676"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://en.wikipedia.org/wiki/Tokai_Park"}
+  construction: {until: "1885", source: "https://sahistory.org.za/node/65884", note: "the arboretum; 1886 by https://en.wikipedia.org/wiki/Tokai_Park"}
+  stood: {from: "1884", source: "https://sahistory.org.za/node/65884", note: "from the first pines"}
+  maker: {value: Joseph Storr Lister, role: creator, source: "https://sahistory.org.za/node/65884", note: "he planted the first pines and laid out the arboretum"}
+  closure: {from: "2025-04", until: "2025-07-01", source: "https://www.sanews.gov.za/node/76918", note: "after a fire; areas of Tokai were open again from 1 July, Upper Tokai from 1 September"}
+  access: {value: open, source: "https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/", note: "R230 for a foreign adult and R115 for a child of 2 to 11, from 1 November 2026 to 31 October 2027; taken for Upper Tokai, by https://en.wikipedia.org/wiki/Tokai_Park"}
+  visible: something
+  website: {value: "https://www.sanparks.org/parks/table-mountain", source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "the page of the whole park; it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tokai_Park"
+  picture: "Tokai Forest from Dennendal, Cape Town.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.wikidata.org/wiki/Q108661175"
+  - "https://en.wikipedia.org/wiki/Tokai_Park"
+  - "https://en.wikipedia.org/wiki/Tokai_Arboretum"
+  - "https://en.wikipedia.org/wiki/Table_Mountain_National_Park"
+  - "https://sahistory.org.za/node/65884"
+  - "https://www.sanews.gov.za/node/76918"
+  - "https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/"
+unmodelled: []
+notes: |
+  About 600 hectares under Constantiaberg, in two parts; the table of the same English article says 483 acres, a third of that.
+  Lower Tokai is flat, for walks, horses and picnics; Upper Tokai goes up the slope, with paths for
+  walkers and mountain bikes, the arboretum with its very tall gum trees and redwoods, and the way to the cave Elephant's Eye.
+  Under apartheid the plantation was opened for recreation to white people only.
+  South African forestry is thought to have begun here, with pines planted in 1884. The plantations have been cut so that the
+  fynbos can return; some of the city's people want to keep them for the shade, and scientists do not.

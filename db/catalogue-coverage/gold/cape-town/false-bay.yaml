@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: false-bay
+ids: {wikidata: Q1394912}
+statements:
+  name: False Bay
+  alias:
+    - Valsbaai
+    - {value: Golfo Dentro das Sierras, source: "https://af.wikipedia.org/wiki/Valsbaai", note: "the early Portuguese sailors' name, Bay between the Mountains"}
+  shape: area
+  location: {value: {lat: -34.21667, lon: 18.63333}, source: "https://af.wikipedia.org/wiki/Valsbaai", note: "in the open water; the English article's point is some 2 km further out"}
+  placed_in:
+    - {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/False_Bay", note: "its western and northern shores"}
+    - {value: South Africa > Western Cape > Overberg, source: "https://en.wikipedia.org/wiki/False_Bay", note: "the eastern shore, with Rooiels and Pringle Bay"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/False_Bay"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/False_Bay"
+  picture: "False Bay (33514448568).jpg"
+  outline: {osm: relation/15602539}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1394912"
+  - "https://en.wikipedia.org/wiki/False_Bay"
+  - "https://af.wikipedia.org/wiki/Valsbaai"
+  - "https://en.wikivoyage.org/wiki/False_Bay"
+notes: |
+  The wide square bay east of the Cape Peninsula, about 30 km from shore to shore, between Cape Point and Cape Hangklip and open to the south.
+  Its water is 5 to 8 degrees warmer than that of the Atlantic side, so this is where Cape Town swims: Muizenberg, St James, Fish Hoek and
+  Boulders have files of their own. Sailors coming from the east took Cape Hangklip for Cape Point and turned in too early: hence the name.
+  Southern right whales come from about June to November and are seen from the shore between Muizenberg and Simon's Town.
+  The bay was known for great white sharks that leap after the seals of Seal Island. They have become rare, which many put down to orcas, and
+  the boat trips to see them have declined with them.

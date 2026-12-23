@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-to-cuba
+statements:
+  name: Cape to Cuba
+  shape: point
+  location: {value: {lat: -34.12721, lon: 18.44873}, source: "https://www.openstreetmap.org/node/458701496", note: "OpenStreetMap's node of the restaurant; no page read gives its coordinates"}
+  address: "165 Main Road, Kalk Bay"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: kalk-bay, source: "https://capetocuba.com/"}
+  stood: true
+  use:
+    - {value: restaurant and bar, from: "2000-12", source: "https://mg.co.za/article/2001-06-01-from-cape-to-cuba", note: "a newspaper of June 2001 says that the shed was offered for sale last year and the restaurant opened in December; its own site gives 1999 (https://capetocuba.com/about-cape-to-cuba/)"}
+    - {value: goods shed of Kalk Bay station, until: "", source: "https://mg.co.za/article/2001-06-01-from-cape-to-cuba"}
+  access: {value: open, source: "https://capetocuba.com/", note: "at meal times; the page names no hours"}
+  visible: something
+  website: "https://capetocuba.com/"
+  picture: {rule: "its bar and rooms in the Cuban style, by the railway line and the harbour", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://capetocuba.com/"
+  - "https://capetocuba.com/about-cape-to-cuba/"
+  - "https://mg.co.za/article/2001-06-01-from-cape-to-cuba"
+  - "https://www.sa-venues.com/things-to-do/westerncape/cape-to-cuba"
+  - "https://en.wikivoyage.org/wiki/Kalk_Bay"
+  - "https://www.openstreetmap.org/node/458701496"
+notes: |
+  A restaurant and cocktail bar full of Cuban furniture, posters and icons, in the old goods shed of the station between Main Road and the harbour,
+  with sand for a floor. Bart and Deona van Vuuren opened it with a container of things they had bought in Cuba.
+  Wikidata has no item for it, and no page read gives its point.

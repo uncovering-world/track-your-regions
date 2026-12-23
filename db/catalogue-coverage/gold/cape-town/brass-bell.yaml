@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: brass-bell
+statements:
+  name: Brass Bell
+  shape: point
+  location: {value: {lat: -34.12609, lon: 18.45063}, source: "https://www.openstreetmap.org/node/458701495", note: "OpenStreetMap's node of the restaurant; no page read gives its coordinates"}
+  address: "Main Road, by Kalk Bay station"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: kalk-bay, source: "https://www.brassbell.co.za/"}
+  construction: {until: "1939-11-09", source: "https://swimhistory.co.za/index.php/articlescat/locations/ocean-pools/kalk-bay", note: "a bathing pavilion, the third on the spot; the day is that of its opening"}
+  stood: {from: "1939", source: "https://swimhistory.co.za/index.php/articlescat/locations/ocean-pools/kalk-bay"}
+  use:
+    - {value: restaurant and pub, from: "197X", source: "https://swimhistory.co.za/index.php/articlescat/locations/ocean-pools/kalk-bay", note: "since the early 1970s, when pavilion and station milk bar were rebuilt; its own site counts its years from 1939"}
+    - {value: bathing pavilion with a tea room, from: "1939-11-09", until: "197X", source: "https://swimhistory.co.za/index.php/articlescat/locations/ocean-pools/kalk-bay"}
+  access: {value: open, source: "https://www.brassbell.co.za/", note: "at meal times; the page names no hours"}
+  visible: something
+  website: "https://www.brassbell.co.za/"
+  picture: {rule: "the restaurant on the rocks beside Kalk Bay station, with the tidal pools under it", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.brassbell.co.za/"
+  - "https://swimhistory.co.za/index.php/articlescat/locations/ocean-pools/kalk-bay"
+  - "https://www.capetownmagazine.com/brass-bell"
+  - "https://www.capetownetc.com/things-to-do-cape-town/the-brass-bell-restaurant-was-once-a-pavilion-and-pool/"
+  - "https://en.wikivoyage.org/wiki/Kalk_Bay"
+  - "https://www.openstreetmap.org/node/458701495"
+notes: |
+  Several dining rooms, bars and terraces between the railway and the sea at Kalk Bay station, with windows along the sea and
+  one terrace built into the sea wall. The house was a bathing pavilion, and the tidal pools stay beside it: in 2022 residents
+  protested against a deck that the restaurant wanted to build over the last of the sand, and its owner put the plan aside.
+  Two pavilions stood here before it, of 1913 and the year after.
+  Wikidata has no item for it, and no page read gives its point.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rondevlei-nature-reserve
+ids: {wikidata: Q116398}
+statements:
+  name: Rondevlei Nature Reserve
+  alias: [Rondevlei]
+  shape: area
+  location: {value: {lat: -34.0625, lon: 18.5}, source: "https://en.wikipedia.org/wiki/Rondevlei_Nature_Reserve"}
+  address: "Corner of Perth Road and Fisherman's Walk, Grassy Park"
+  placed_in: South Africa > Western Cape > Cape Town
+  founded: {from: "1952", source: "https://en.wikipedia.org/wiki/Rondevlei_Nature_Reserve"}
+  access: {value: open, source: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/nature-reserves/false-bay-nature-reserve/", note: "daily 7:30-17:00, at weekends from December to February until 19:00, but not on Christmas Day (page of 2026)"}
+  visible: something
+  website: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/nature-reserves/false-bay-nature-reserve/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rondevlei_Nature_Reserve"
+  picture: "Rondevlei4c.jpg"
+  outline: {osm: relation/2051331}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q116398"
+  - "https://en.wikipedia.org/wiki/Rondevlei_Nature_Reserve"
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/nature-reserves/false-bay-nature-reserve/"
+  - "https://www.capetown.gov.za/media-and-news/brutus-rondevlei-s-first-and-famous-hippo-passed-away/"
+  - "https://www.capetown.gov.za/media-and-news/false-bay-nature-reserve-boasts-a-legendary-hippo-population-one-of-which-is-to-be-relocated/"
+notes: |
+  A shallow lake among the suburbs of the Cape Flats with about 230 kinds of birds. A path of a kilometre along the shore links six hides and two
+  watch-towers, and there is a small museum. It is now one of six parts of the city's False Bay Nature Reserve.
+  Hippos live here again, for the first time in Cape Town in some 300 years: two bulls came in November 1981 to eat a foreign
+  grass that was choking the water. Brutus, one of them, died in November 2025 and left a pod of five.
+  They lie in the water by day and graze at night, so they are hard to see.
+  The reserve was made larger in 1963 and 1987. The picture shows the sign at its gate.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: surfing-at-muizenberg
+statements:
+  name: Surfing lesson at Muizenberg
+  shape: none
+  is_class: true
+  placed_in: South Africa > Western Cape > Cape Town
+  held_at: {value: muizenberg-beach, source: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/muizenberg-beach/"}
+  access: {value: open, source: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/surfers-corner-beach/", note: "schools and shops along Beach Road give lessons and hire out boards"}
+  website: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/surfers-corner-beach/"
+  picture: "Surfers at Muizenberg Beach (1).jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/surfers-corner-beach/"
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/muizenberg-beach/"
+  - "https://en.wikipedia.org/wiki/Muizenberg"
+  - "https://en.wikivoyage.org/wiki/Muizenberg"
+  - "https://www.capetownmagazine.com/features/muizenberg-celebrates-100-years-of-surfing/122_22_21452"
+  - "https://sahistory.org.za/ve/place/muizenberg"
+  - "https://iol.co.za/weekend-argus/news/2026-05-14-backline-babes-how-women-are-redefining-surf-culture-in-south-africa/"
+  - "https://sharkspotters.org.za/page/history/"
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+unmodelled:
+  - fact: "Heather Price stood up on a borrowed board at Muizenberg in 1919 by South African History Online, in 1920 by the Weekend Argus, the first surfer reported there; the city's page tells a legend of an Australian who showed how it was done around 1910"
+    class: first-date
+    missing: "when a sport began at a place; construction is a building's period"
+notes: |
+  The waves at Surfer's Corner are gentle and roll in over sand, which is why beginners of every age start here. Several schools
+  work on the beachfront. The water is cold enough for a wetsuit.
+  Boards came with American marines and with soldiers home from the First World War. The photograph of Heather Price with one of them is the
+  sport's founding picture here. Agatha Christie surfed at Muizenberg too, on days off from nursing.
+  After shark bites in 2004 people were set on the mountain to watch the water: flags and a siren warn the surfers.
+  The beach has a file of its own.

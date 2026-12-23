@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-point-lighthouse
+ids: {wikidata: Q10966939}
+statements:
+  name: Old Cape Point Lighthouse
+  alias: [Cape Point Lighthouse, Old Lighthouse, Kaappuntvuurtoring]
+  shape: point
+  location: {value: {lat: -34.35361, lon: 18.49011}, source: "https://www.wikidata.org/wiki/Q10966939", note: "the English article on Cape Point gives a point about 30 m away"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: cape-point, source: "https://capepoint.co.za/about/"}
+  construction: {from: "1850", until: "1859", source: "https://capepoint.co.za/cape-of-lights-2/", note: "the beginning by this page, the end by https://capepoint.co.za/about/; the Afrikaans article on Cape Point says 1857"}
+  maker:
+    - {value: Alexander Gordon, role: designer, source: "https://capepoint.co.za/cape-of-lights-2/", note: "he also came from England to direct the building"}
+    - {value: Victoria Foundry, role: builder, source: "https://capepoint.co.za/cape-of-lights-2/", note: "the London works that made the iron sections"}
+    - {value: Deville and Co., role: builder, source: "https://capepoint.co.za/cape-of-lights-2/", note: "the lantern and the lights"}
+  stood: {from: "1859", source: "https://capepoint.co.za/about/"}
+  use:
+    - {value: monitoring point for all the lighthouses of South Africa, source: "https://capepoint.co.za/about/"}
+    - {value: lighthouse, from: "1860-05-01", until: "1919", source: "https://chanceht.org/lighthouse/cape-point-old-light/", note: "the end by this page; the day it was first lit by https://capepoint.co.za/cape-of-lights-2/"}
+  access: {value: open, source: "https://capepoint.co.za/visitus/", note: "the platform round its foot, on foot or by the funicular and a flight of steps, with the ticket of the Cape Point gate. The tower itself is shut to visitors by https://chanceht.org/lighthouse/cape-point-old-light/"}
+  visible: something
+  website: "https://capepoint.co.za/about/"
+  wikipedia_url: "https://af.wikipedia.org/wiki/Kaappunt-vuurtoring_(Kaap_Maclear)"
+  picture: "Cape Town 2012 05 16 0032 (7179923643).jpg"
+kinds:
+  lighthouses: {}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q10966939"
+  - "https://en.wikipedia.org/wiki/Cape_Point"
+  - "https://af.wikipedia.org/wiki/Kaappunt"
+  - "https://af.wikipedia.org/wiki/Kaappunt-vuurtoring_(Kaap_Maclear)"
+  - "https://de.wikipedia.org/wiki/Cape_Point_Lighthouse"
+  - "https://capepoint.co.za/about/"
+  - "https://capepoint.co.za/cape-of-lights-2/"
+  - "https://capepoint.co.za/visitus/"
+  - "https://chanceht.org/lighthouse/cape-point-old-light/"
+notes: |
+  A small round tower of cast iron, 8 m high, white above and black below, with a white lantern and a red dome. It stands 238 m above
+  the sea on the highest peak of Cape Point, called Da Gama Peak by the operator and Cape Maclear by the Afrikaans article and the list of lighthouses.
+  The place was its undoing: cloud hid the light for up to 900 hours a year. After the liner Lusitania was wrecked on Bellows Rock on
+  18 April 1911 a new lighthouse was built 87 m above the sea on the tip below, and in 1919 it took over.
+  That one, with an item of its own (Q10966914), is another place, seen from a path that starts behind the funicular's upper station.
+  The parts came by ship to Simon's Town, by boat to Buffels Bay, and up the slope on a sled drawn by oxen.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: imhoff-farm
+statements:
+  name: Imhoff Farm
+  alias: [Imhoff's Gift]
+  shape: area
+  location: {value: {lat: -34.14259, lon: 18.35084}, source: "https://www.openstreetmap.org/node/3685814275", note: "OpenStreetMap's node with the farm's name; no page read gives its coordinates"}
+  address: "Kommetjie Road, Kommetjie"
+  placed_in: South Africa > Western Cape > Cape Town
+  founded: {from: "1743", source: "https://imhofffarm.co.za/history-of-imhoff-farm/"}
+  construction: {from: "1958", source: "https://imhofffarm.co.za/history-of-imhoff-farm/", note: "the homestead was rebuilt after a veld fire of that year; the page does not say when it was done"}
+  use:
+    - {value: "restaurants, shops, workshops and a children's farmyard", from: "1993", source: "https://imhofffarm.co.za/history-of-imhoff-farm/", note: "from the tea garden of that summer on"}
+    - {value: farm, from: "1743", until: "196X", source: "https://imhofffarm.co.za/history-of-imhoff-farm/"}
+  access: {value: open, source: "https://imhofffarm.co.za/", note: "seven days a week, with parking; each business has its own hours (page of 2026)"}
+  visible: something
+  website: "https://imhofffarm.co.za/"
+  picture: {rule: "the farmyard with its white buildings, shops and café", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://imhofffarm.co.za/"
+  - "https://imhofffarm.co.za/about/"
+  - "https://imhofffarm.co.za/history-of-imhoff-farm/"
+  - "https://blog.sa-venues.com/provinces/western-cape/the-imhoff-farm/"
+  - "https://www.openstreetmap.org/node/3685814275"
+notes: |
+  An old farm on the road to Cape Point where the homestead, stables, silo, smithy and the quarters of the enslaved now hold restaurants, shops, craftsmen's rooms and a farmyard with
+  animals for children. Horse rides start here too.
+  Baron van Imhoff of the Dutch East India Company gave the land in 1743 to the widow Christina Rousseau, who had supplied its ships with fresh food.
+  The Van der Horst family has owned it since 1912. In 1967 the apartheid government took a part of it for Ocean View, a township
+  for the people it drove out of Simon's Town, Glencairn and Noordhoek as Coloured.
+  The camel rides once known here are not among the activities that the farm's site names in 2026.
+  Wikidata has no item for it, and no page read gives its point.

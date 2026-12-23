@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: langa
+ids: {wikidata: Q127067}
+statements:
+  name: Langa
+  alias: [KwaLanga]
+  shape: area
+  location: {value: {lat: -33.94527778, lon: 18.53}, source: "https://en.wikipedia.org/wiki/Langa,_South_Africa"}
+  placed_in: South Africa > Western Cape > Cape Town
+  founded: {from: "1927", source: "https://sahistory.org.za/place/langa-township-cape-town", note: "the official opening; the city kept the centenary in 2023, a hundred years after the law behind it"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cape_Town", note: "a part of the city where people live; the guide advises to go with somebody who lives there or knows it well"}
+  visible: something
+  website: "https://www.capetown.gov.za/local-and-communities/creative-community/public-and-community-art/the-langa-cultural-precinct"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Langa,_South_Africa"
+  picture: "2009-November-30-Langa Township.jpg"
+  outline: {osm: relation/2043562}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q127067"
+  - "https://en.wikipedia.org/wiki/Langa,_South_Africa"
+  - "https://af.wikipedia.org/wiki/Langa"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://sahistory.org.za/place/langa-township-cape-town"
+  - "https://sahistory.org.za/place/township-tours-cape-town"
+  - "https://www.capetown.gov.za/local-and-communities/creative-community/public-and-community-art/the-langa-cultural-precinct"
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/cultural-venues/guga-s-thebe-cultural-centre/"
+  - "https://www.capetown.gov.za/media-and-news/langa-centenary-celebrated-with-art-music-and-an-exhibition"
+notes: |
+  The oldest township of Cape Town, some 11 km from the centre. It was built under the Urban Areas Act of 1923, which forced Africans to live in
+  locations, and in the late 1920s Black people were moved here from Ndabeni, near Maitland. The workers' barracks stood behind a high fence with one way in. The name means sun in Xhosa, and it honours Langalibalele, a chief who was held on Robben Island
+  for rising against the Natal government.
+  Visitors walk it with a local guide. In King Langalibalele Avenue, once Washington Street, is Guga S'thebe, an arts centre of 1999 with potters and mosaic makers at
+  work, a shop and a theatre built in 2015 of old shipping containers; entrance is free. Next to it are the old pass office, where people were tried for
+  being in the city without papers, and the old post office; together they are the Langa museum.
+  Police killed several people here on 21 March 1960, the day of Sharpeville; a monument of 2010 remembers them. Nine days later 30,000 to 50,000
+  people marched from Langa to the city, led by Philip Kgosana.

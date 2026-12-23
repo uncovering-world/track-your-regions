@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: muizenberg-beach
+ids: {wikidata: Q131611188}
+statements:
+  name: Muizenberg Beach
+  shape: area
+  location: {value: {lat: -34.108333, lon: 18.470556}, source: "https://www.wikidata.org/wiki/Q131611188", note: "the beach's own item; the suburb's point is -34.10556, 18.46806"}
+  address: "Beach Road, Muizenberg"
+  placed_in: South Africa > Western Cape > Cape Town
+  part_of: {value: cape-peninsula-round-trip, role: member, ordinal: 1, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"}
+  construction:
+    - {from: "2025-02", source: "https://www.capetown.gov.za/media-and-news/muizenberg-beachfront-project-entering-final-stage/", note: "the beachfront: new seawall in steps, promenade, showers and toilets; nearly 90 percent done in November 2026, with the last work due in 2027"}
+  access: {value: open, source: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/muizenberg-beach/", note: "with lifeguards and a car park (page of 2026). The beachfront is being rebuilt, but from 16 December 2026 the new promenade was to be open along its whole length (https://www.capetown.gov.za/media-and-news/muizenberg-beachfront-project-entering-final-stage/)"}
+  visible: something
+  website: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/muizenberg-beach/"
+  picture: "Muizenberg beach (8713795008).jpg"
+  outline: {osm: relation/3065315}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q131611188"
+  - "https://www.wikidata.org/wiki/Q116448"
+  - "https://en.wikipedia.org/wiki/Muizenberg"
+  - "https://af.wikipedia.org/wiki/Muizenberg"
+  - "https://en.wikivoyage.org/wiki/Muizenberg"
+  - "https://en.wikivoyage.org/wiki/False_Bay"
+  - "https://sharkspotters.org.za/page/history/"
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/muizenberg-beach/"
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/surfers-corner-beach/"
+  - "https://www.capetown.gov.za/media-and-news/muizenberg-beachfront-project-entering-final-stage/"
+  - "https://www.capetown.gov.za/media-and-news/muizenberg-beachfront-upgrade-moving-into-6th-gear/"
+  - "https://www.capetown.gov.za/media-and-news/muizenberg-beach-huts-restoration-complete/"
+  - "https://www.bizcommunity.com/article/8-cape-town-beaches-secure-blue-flag-status-for-202627-292607a"
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+unmodelled:
+  - fact: "Muizenberg Beach has the Blue Flag for the season 2026/27"
+    class: designation
+    missing: "an award given for a season, with its years"
+  - fact: "Muizenberg Beach is open while parts of its beachfront are still being built in December 2026, among them the toilets, the playground and the pergolas"
+    class: part-state
+    missing: "the state of a part of a beach under work while the rest is open"
+notes: |
+  A long, flat beach of white sand at the top of False Bay, with gentle waves and water warmer than on the Atlantic side. At its western end,
+  Surfer's Corner, the city learns to surf; that has a file of its own.
+  The rows of bathing huts in bright colours are the picture of the place. They were repaired in 2023. In 2026 the eight at Surfer's Corner were to be replaced by new ones of the same
+  look, and no page read says that this is done.
+  Shark Spotters watch the water from the mountain and raise a flag; the service began here in 2004.
+  The pavilion is the third here, after those of 1911 and 1929.

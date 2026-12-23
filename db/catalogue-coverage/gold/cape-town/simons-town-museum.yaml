@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: simons-town-museum
+ids: {wikidata: Q15277835}
+statements:
+  name: Simon's Town Museum
+  alias: [Simonstown Museum, The Residency]
+  shape: point
+  location: {value: {lat: -34.191382, lon: 18.427568}, source: "https://www.wikidata.org/wiki/Q15277835"}
+  address: "Court Road, Simon's Town"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: simons-town, source: "https://en.wikipedia.org/wiki/Simon's_Town_Museum"}
+  founded: {from: "1977", source: "https://en.wikipedia.org/wiki/Simon's_Town_Museum", note: "the museum; it began in another building"}
+  construction: {until: "1777", source: "https://www.sahistory.org.za/place/simons-town-museum"}
+  stood: {from: "1777", source: "https://www.sahistory.org.za/place/simons-town-museum"}
+  use:
+    - {value: museum, from: "1982", source: "https://www.sahistory.org.za/place/simons-town-museum"}
+    - {value: winter residence of the governor of the Dutch East India Company, from: "1777", source: "https://www.sahistory.org.za/place/simons-town-museum", until: ""}
+    - {value: "hospital, post office, school, customs house and police station, one after another", until: "", source: "https://www.sahistory.org.za/place/simons-town-museum", note: "the page gives no years"}
+    - {value: "gaol and magistrate's court", until: "", source: "https://www.sahistory.org.za/place/simons-town-museum", note: "the page gives no years"}
+  access: {value: open, source: "https://www.capetownmagazine.com/things-to-do-cape-town/get-to-know-south-africas-rich-naval-history-at-simons-town-museum/15_52_1504/amp", note: "Monday to Friday 9:00-16:00, Saturday 10:00-13:00, Sunday and public holidays 11:00-15:00, by a page without a date"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Simon's_Town_Museum"
+  picture: "Simonstown Museum 2.JPG"
+kinds:
+  history-museums: {}
+  historic-houses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q15277835"
+  - "https://en.wikipedia.org/wiki/Simon's_Town_Museum"
+  - "https://en.wikipedia.org/wiki/Simon's_Town"
+  - "https://www.sahistory.org.za/place/simons-town-museum"
+  - "https://www.capetownmagazine.com/things-to-do-cape-town/get-to-know-south-africas-rich-naval-history-at-simons-town-museum/15_52_1504/amp"
+notes: |
+  The town's museum of its own people, in the Residency, the house put up in 1777 by Governor Joachim van Plettenberg for the
+  governor's winters at Simon's Bay. It has had many uses since, a gaol and a court among them.
+  The museum's first home was the old municipal building by one page, the old headmaster's house by the English article.
+  Its work since 1996 has been to record those who were moved out after the town was declared a White Group Area on 1 September 1967, and the Africans moved before them. Another room is about the
+  dog Just Nuisance.

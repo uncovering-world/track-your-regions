@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-james-tidal-pool
+statements:
+  name: St James tidal pool and bathing boxes
+  alias: [St James Tidal Pool, St James Beach]
+  shape: area
+  location: {value: {lat: -34.11876, lon: 18.4595}, source: "https://www.openstreetmap.org/way/776452998", note: "inside OpenStreetMap's outline of the pool; no page read gives its coordinates"}
+  address: "Main Road, St James"
+  placed_in: South Africa > Western Cape > Cape Town
+  part_of: {value: cape-peninsula-round-trip, role: member, ordinal: 2, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"}
+  construction: {from: "2022", source: "https://www.capetown.gov.za/media-and-news/new-bathing-boxes-improved-walkway-and-picnic-area-for-st-james-beach/", note: "nine new bathing boxes for the derelict ones, and a wider walkway; the page announces the work and no page read says when it ended"}
+  access: {value: open, source: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/tidal-pools/st-james-tidal-pool/", note: "at all hours (page of 2026); one comes by a subway under the railway"}
+  visible: something
+  website: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/tidal-pools/st-james-tidal-pool/"
+  picture: "St James beach houses 2004.jpg"
+  outline: {osm: way/776452998}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3495331"
+  - "https://en.wikipedia.org/wiki/St_James,_Cape_Town"
+  - "https://af.wikipedia.org/wiki/St_James"
+  - "https://sahistory.org.za/place/st-james-cape-town"
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/tidal-pools/st-james-tidal-pool/"
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/st-james-beach/"
+  - "https://www.capetown.gov.za/media-and-news/new-bathing-boxes-improved-walkway-and-picnic-area-for-st-james-beach/"
+  - "https://www.capetown.gov.za/media-and-news/muizenberg-beachfront-project-reaches-milestone-with-opening-of-st-james-walkway-western-parking-area/"
+  - "https://www.capetown.gov.za/media-and-news/city-to-extend-st-james-coastal-walkway-thanks-to-donor-funding/"
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+  - "https://www.openstreetmap.org/way/776452998"
+notes: |
+  A small beach below the railway with a row of wooden bathing boxes in bright colours and a large walled pool that the tide fills. The
+  pool is calm and good for children, and the beach lies out of the south-east wind. It is packed in the summer holidays.
+  A walkway along the sea leads to Surfer's Corner at Muizenberg; its access there was opened again in October 2026, and the city plans to carry
+  the path on towards Clovelly.
+  No page read says when the pool was walled.
+  The suburb is called after the Catholic church built for the Filipino fishermen of Kalk Bay.

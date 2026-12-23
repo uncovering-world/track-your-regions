@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: buffels-bay
+ids: {wikidata: Q14213714}
+statements:
+  name: Buffels Bay
+  alias: [Buffelsbaai, Buffalo Bay, Buffels Bay Beach]
+  shape: area
+  location: {value: {lat: -34.320283, lon: 18.462167}, source: "https://www.wikidata.org/wiki/Q14213714"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://capepoint.co.za/about/", note: "the bay is in the Cape Point reserve by https://capepoint.co.za/visitus/, and the reserve in the park by this page"}
+  access: {value: open, source: "https://capepoint.co.za/visitus/", note: "with the ticket of the Cape Point gate, while the gate is open"}
+  visible: something
+  website: "https://capepoint.co.za/visitus/"
+  picture: "Buffels Bay slipway 2a.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q14213714"
+  - "https://capepoint.co.za/visitus/"
+  - "https://capepoint.co.za/about/"
+  - "https://capepoint.co.za/best-short-walks-and-hikes-around-cape-point/"
+  - "https://capepoint.co.za/cape-of-lights-2/"
+notes: |
+  A bay with a beach, tidal pools, places for a braai and a slipway, on the False Bay side of the Cape Point reserve.
+  The Antoniesgat Trail starts at the traffic circle south of the beach: 3.5 km, two to three hours there and back, past caves.
+  The name is said to come from a ship wrecked in the 1700s whose buffalo swam ashore; the operator tells it as a legend.
+  Some wreckage of the trawler Tania, lost here in 1970, may still be seen. The iron parts of the old lighthouse were landed here.

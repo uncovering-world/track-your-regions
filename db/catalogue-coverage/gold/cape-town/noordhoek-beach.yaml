@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: noordhoek-beach
+ids: {wikidata: Q31971672}
+statements:
+  name: Noordhoek Beach
+  alias: [Long Beach, Noordhoekstrand]
+  shape: area
+  location: {value: {lat: -34.11357, lon: 18.35164}, source: "https://www.openstreetmap.org/relation/3004697", note: "inside OpenStreetMap's outline of the beach; the point given before it lay 110 m off"}
+  length_km: {value: 6, source: "https://en.wikipedia.org/wiki/Noordhoek,_Cape_Town"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://www.openstreetmap.org/relation/338191", note: "by its point, inside OpenStreetMap's outline"}
+  access: {value: open, source: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/long-beach-kommetjie/", note: "its southern end at Kommetjie has a car park and toilets, and dogs may run free there (page of 2026)"}
+  visible: something
+  website: "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/long-beach-kommetjie/"
+  picture: "Noordhoek Beach, South Africa.jpg"
+  outline: {osm: relation/3004697}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q31971672"
+  - "https://www.wikidata.org/wiki/Q378376"
+  - "https://en.wikipedia.org/wiki/Noordhoek,_Cape_Town"
+  - "https://af.wikipedia.org/wiki/Noordhoek"
+  - "https://commons.wikimedia.org/wiki/File:Noordhoek_Beach,_South_Africa.jpg"
+  - "https://www.capetown.gov.za/see-all-city-facilities/our-recreational-facilities/beaches/long-beach-kommetjie/"
+  - "https://www.openstreetmap.org/relation/3004697"
+  - "https://www.openstreetmap.org/relation/338191"
+notes: |
+  A very wide beach of white sand on the Atlantic side, from the foot of Chapman's Peak to Kommetjie. It is for walking and riding, and the surfers
+  keep to its southern end; the sea is cold and wild and the wind often strong.
+  The wreck of the steamer Kakapo lies on the sand towards Kommetjie. She ran ashore in 1900, when her captain took Chapman's Peak
+  for the Cape of Good Hope.
+  The picture shows the whole beach as one sees it from Chapman's Peak Drive.
