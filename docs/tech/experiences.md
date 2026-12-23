@@ -3327,6 +3327,16 @@ a condition the new standing would leave outside it, a list another source or a 
 the reading contradicts, and a membership that would begin later than what it stands as. In
 `subjectWrites.ts` it is a line the run could not read, whose open proposal is filed again. A new field is gated by calling the function.
 
+**A run's writer that does not ask the gate does not merge.** `services/sync/runWriters.test.ts` reads from
+the code every function by which a run writes a catalogue fact, the steps after a run
+(`afterRun.ts`) among them, and fails on one it does not know. A writer is named there either with
+the function that asks the gate for it, to which a call must lead from it, or with the reason the
+gate does not decide: a new record that replaces nothing, a curator's answer, a record's own view of
+an outline, a mark that says how a record stands with its source. A reason cites its ADR or the
+issue that settles it. Named as owed are the upsert's (`writeUnderLock`), the
+component lines' (`writePlan`) and the works' (`upsertVenueTreasures`): each repeats the gate's rule in its
+statement and asks the gate only for what the run reports.
+
 **And a field of a part readers can already see is held the same way**
 ([ADR-0037](../decisions/0037-a-part-field-readers-see-is-held-like-the-objects.md)). A run rewrote a
 visible work's attribution or a visible place's name on the spot — 73 such changes on the dev database,
