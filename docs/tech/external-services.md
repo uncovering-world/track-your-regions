@@ -42,8 +42,7 @@ A run meets such an answer as it meets an outage. The step that asked fails and 
 or the value is read as *not read this time*. It is never read as "there is none": no place is
 marked missing, no stored credit is dropped, and no map file or marker is remembered as absent.
 Where the step cannot go on without the answer, the run of that one kind ends, and a pass goes on
-to the next kind (`runSyncPass`). On the local copies that is Archaeology alone: the map, and the
-articles its objects link.
+to the next kind (`runSyncPass`). On the local copies that is Archaeology alone: the map.
 
 Three readers stay outside it. A dump is streamed to disk (`services/dumps/`), the website check
 reads no body, and the language models are asked through their own SDKs. The lint refuses a body
@@ -210,11 +209,13 @@ and is switched off in June 2027, and its hostname does not move over.
   is per process: the coverage `lookup` runs as a process of its own and keeps its own.
 - *What reaches a model:* English Wikipedia leads read from the `extracts` API (`articleLeads`,
   1,500 characters) are sent to Jev for a visit reading (#1996) and for a kind reading (#2342), and
-  the wikitext of a monument's lead (`fetchLeads`, section 0, one page an ask) to Claude and an
+  the wikitext of a monument's lead (`fetchLeads`, section 0, 50 pages an ask, kept in `workbench.article_openings` and asked of Wikipedia
+  once, then renewed a few at a time after 90 days, `sync/places/articleOpenings.ts`) to Claude and an
   OpenAI model for its dedication (#2472, ADR-0201): its English lead, and, where that names none
   or there is none, its lead on the edition of its country's language, read from that
   `<lang>.wikipedia.org` with the item of the link both models agree on resolved there
-  (`pageprops`, `resolveWikipediaArticles`; #2491, ADR-0208). Both go through the same transport,
+  (`pageprops`, `editionArticleItems`, where neither the local copies nor `workbench.article_items`
+  say it; #2491, ADR-0208, ADR-0303). Both go through the same transport,
   turn, User-Agent (`userAgent({ bot: true })`) and pause as the English read, at most one more
   lead a place. The text is CC BY-SA. Each read is flagged `modelInput`, so a site's
   `ai-input=no` signal would stop it, and enwiki states none; the robots check is asked of each
