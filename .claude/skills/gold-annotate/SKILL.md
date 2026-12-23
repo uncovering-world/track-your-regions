@@ -76,6 +76,8 @@ Read a helper's files before taking them: whole, with every relation it wrote; t
 
 While writing, check each survey alias before copying it: an alias may name a part of the place (Nanzen-ji's Suirokaku aqueduct) or a member of a group (suguki for kyō-tsukemono), and neither is the place's name. Quote every YAML value that holds a comma, as a URL often does.
 
+Three traps met in Istanbul: an article can be defaced, so a startling claim no other page has is left out; an opening announced for a day still ahead is stated only from a page written after that day; and a business's own list of branches that lacks the house a guide names says that the house may have shut. A coordinate read off a photograph stands only until the map gives the building.
+
 Every noun and adjective of a note is a claim, as its dates are: search each on the saved page, and drop the colour no page has. A gap's fact names its place and never says "here", since the register is read without the file. Before a block goes to its reader, run a script that looks for each number of a file on the visible text of that file's own saved pages, as whole numbers: it finds what re-reading misses, and a search in raw HTML finds every short number somewhere. "No picture on Commons" is written only after a search that answered: a busy search returns an error that a script reads as an empty list, while the listing of a category still answers.
 
 Run `npm run gold:check` after each block and fix what it names before the next.
