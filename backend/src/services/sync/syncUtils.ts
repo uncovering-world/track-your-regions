@@ -13,7 +13,7 @@ import type { ClosedSyncStatus } from '@tyr/shared/runStatuses';
 import { pool } from '../../db/index.js';
 import type { CheckValue, ExperienceSyncLogsRow } from '../../db/schema.generated.js';
 import {
-  ORPHANED_RUN_MARKER, PLACEMENT_FAILED_MARKER, PLACEMENT_STOPPED_MARKER, placementStoppedByRestartSql,
+  ORPHANED_RUN_MARKER,
   stoppedByRestartSql,
 } from './syncLogMarkers.js';
 import { openRunLog } from '../dumps/runInputs.js';
@@ -72,11 +72,6 @@ export interface SyncLogProgress {
   held: number;
   filtered: number;
   errors: number;
-  /**
-   * The objects whose points the run has moved, and those it took over from
-   * earlier runs, none of them placed yet (#1152); empty on a preview.
-   */
-  unplaced: number[];
 }
 
 /**
@@ -103,56 +98,13 @@ export async function writeSyncLogProgress(logId: number, snapshot: SyncLogProgr
       total_held = $12,
       total_filtered = $13,
       total_errors = $14,
-      unplaced_experience_ids = $15::int[],
       progress_at = NOW()
      WHERE id = $1 AND status = 'running'`,
     [logId, snapshot.phase, snapshot.statusMessage, snapshot.currentItem, snapshot.done,
      snapshot.total, snapshot.created, snapshot.updated, snapshot.unchanged, snapshot.missing,
-     snapshot.curatedConflicts, snapshot.held, snapshot.filtered, snapshot.errors, snapshot.unplaced],
+     snapshot.curatedConflicts, snapshot.held, snapshot.filtered, snapshot.errors],
   );
   return (result.rowCount ?? 0) > 0;
-}
-
-/** What earlier runs of a source moved and never placed, and the rows that name it. */
-export interface UnplacedExperiences {
-  logIds: number[];
-  experienceIds: number[];
-}
-
-/**
- * The objects the source's earlier closed real runs moved and did not place
- * (#1152): a run the restart killed before its placement, or during it, and
- * one whose placement failed. Read by the source's next real run, which
- * places them with its own. A running row is not read: its run, in another
- * process, will place what it names.
- */
-export async function readUnplacedExperiences(
-  sourceId: number,
-  beforeLogId: number,
-): Promise<UnplacedExperiences> {
-  const { rows } = await pool.query<Pick<ExperienceSyncLogsRow, 'id' | 'unplaced_experience_ids'>>(
-    `SELECT id, unplaced_experience_ids
-       FROM experience_sync_logs
-      WHERE source_id = $1 AND id < $2 AND status <> 'running' AND mode = 'live'
-        AND cardinality(unplaced_experience_ids) > 0
-      ORDER BY id`,
-    [sourceId, beforeLogId],
-  );
-  const experienceIds = new Set<number>();
-  for (const row of rows) {
-    for (const id of row.unplaced_experience_ids ?? []) experienceIds.add(id);
-  }
-  return { logIds: rows.map(row => row.id), experienceIds: [...experienceIds] };
-}
-
-/** Say on these runs' rows that what they named is placed now. Answers how many rows changed. */
-export async function clearUnplacedExperiences(logIds: number[]): Promise<number> {
-  const result = await pool.query(
-    `UPDATE experience_sync_logs SET unplaced_experience_ids = '{}'
-      WHERE id = ANY($1::int[]) AND cardinality(unplaced_experience_ids) > 0`,
-    [logIds],
-  );
-  return result.rowCount ?? 0;
 }
 
 export interface SyncLogStats {
@@ -219,20 +171,12 @@ export type LatestSyncLogRow = Pick<ExperienceSyncLogsRow,
   | 'total_created' | 'total_updated' | 'total_unchanged' | 'total_missing'
   | 'total_curated_conflicts' | 'total_held' | 'total_filtered' | 'total_errors'> & {
   stopped_by_restart: boolean;
-  /**
-   * How many objects the source's runs moved and have not placed, across its
-   * closed real runs — what its next real run takes over; null when the newest
-   * run is a real one from before the list (#1152).
-   */
-  unplaced: number | null;
-  placement_stopped_by_restart: boolean;
 };
 
 /**
  * The newest run of a source, previews included, or null for a source never
  * run: a run going on in another process, or the last one, whose row says how
- * far it got when a restart stopped it (#1131), and how many of the objects the
- * source's runs moved are not placed yet (#1152).
+ * far it got when a restart stopped it (#1131).
  */
 export async function readLatestSyncLog(sourceId: number): Promise<LatestSyncLogRow | null> {
   const { rows } = await pool.query<LatestSyncLogRow>(
@@ -240,16 +184,7 @@ export async function readLatestSyncLog(sourceId: number): Promise<LatestSyncLog
             l.current_item, l.progress_done, l.progress_total, l.progress_at, l.total_fetched,
             l.total_created, l.total_updated, l.total_unchanged, l.total_missing,
             l.total_curated_conflicts, l.total_held, l.total_filtered, l.total_errors,
-            ${stoppedByRestartSql('l')} AS stopped_by_restart,
-            -- The source's waiting objects, not this row's: what the next real
-            -- run takes over is every closed real row's list, so a preview run
-            -- since (its own list is empty) does not hide them.
-            CASE WHEN l.unplaced_experience_ids IS NULL AND l.mode = 'live' THEN NULL
-                 ELSE (SELECT count(DISTINCT waiting.id)::int
-                         FROM experience_sync_logs w, unnest(w.unplaced_experience_ids) AS waiting(id)
-                        WHERE w.source_id = l.source_id AND w.mode = 'live' AND w.status <> 'running')
-            END AS unplaced,
-            ${placementStoppedByRestartSql('l')} AS placement_stopped_by_restart
+            ${stoppedByRestartSql('l')} AS stopped_by_restart
        FROM experience_sync_logs l
       WHERE l.source_id = $1
       ORDER BY l.id DESC
@@ -294,43 +229,6 @@ export async function closeOrphanedSyncLogs(): Promise<{ closed: number }> {
     [JSON.stringify(ORPHANED_RUN_MARKER)],
   );
   return { closed: result.rowCount ?? 0 };
-}
-
-/**
- * Mark the closed runs a restart stopped while they placed what they moved,
- * at startup, after `closeOrphanedSyncLogs` (#1152).
- *
- * Placement runs after a run's row has closed, so a restart there leaves a
- * closed row — usually `success` — that still names objects it moved and
- * never placed. Each such run gets the placement-stopped marker, and a
- * successful one becomes `partial`, the verdict a failed placement gives it;
- * a run that closed `failed` or `cancelled` keeps that fact. The list stays on
- * the row: the source's next live run takes it over and places it.
- *
- * Left alone: a preview, which names nothing; a run the orphan sweep closed,
- * whose marker already says the restart stopped it; and a run already
- * carrying a placement marker, whether its placement failed or this sweep has
- * been by, which also makes the sweep safe to run again.
- *
- * What it reads is "a list outlived its run". A restart is by far the likeliest
- * cause; a placement that succeeded but whose clearing write failed, or one
- * that failed and whose own marker could not be written, leaves the same trace
- * and is marked the same way. Either way the next run places what the list
- * names.
- */
-export async function closeStoppedPlacements(): Promise<{ marked: number }> {
-  const result = await pool.query(
-    `UPDATE experience_sync_logs l SET
-       status = CASE WHEN l.status = 'success' THEN 'partial' ELSE l.status END,
-       error_details = COALESCE(l.error_details, '[]'::jsonb) || jsonb_build_array($1::jsonb)
-     WHERE l.status <> 'running'
-       AND l.mode = 'live'
-       AND cardinality(l.unplaced_experience_ids) > 0
-       AND NOT COALESCE(l.error_details @> jsonb_build_array($2::jsonb), FALSE)
-       AND NOT ${stoppedByRestartSql('l')}`,
-    [JSON.stringify(PLACEMENT_STOPPED_MARKER), JSON.stringify(PLACEMENT_FAILED_MARKER)],
-  );
-  return { marked: result.rowCount ?? 0 };
 }
 
 /**

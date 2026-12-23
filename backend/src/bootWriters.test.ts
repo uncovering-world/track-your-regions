@@ -11,7 +11,6 @@ import type { Pool } from 'pg';
 
 const writers = vi.hoisted(() => ({
   closeOrphanedSyncLogs: vi.fn(async () => ({ closed: 0 })),
-  closeStoppedPlacements: vi.fn(async () => ({ marked: 0 })),
   closeOrphanedBuilds: vi.fn(async () => 0),
   closeOrphanedComputations: vi.fn(async () => 0),
   drainPairing: vi.fn(async () => ({ places: 0, wholeCatalogue: false })),
@@ -25,7 +24,7 @@ const writers = vi.hoisted(() => ({
 }));
 
 vi.mock('./services/sync/syncUtils.js', () => ({
-  closeOrphanedSyncLogs: writers.closeOrphanedSyncLogs, closeStoppedPlacements: writers.closeStoppedPlacements,
+  closeOrphanedSyncLogs: writers.closeOrphanedSyncLogs,
 }));
 vi.mock('./services/dumps/ledger.js', () => ({ closeOrphanedBuilds: writers.closeOrphanedBuilds }));
 vi.mock('./controllers/worldView/computationLedger.js', () => ({ closeOrphanedComputations: writers.closeOrphanedComputations }));
@@ -68,7 +67,6 @@ describe('the boot writers', () => {
   it('start every closer, the import runs statement, the drain and the sweeps on an ordinary boot', async () => {
     await startBootWriters(pool, { ADMIN_EMAIL: 'admin@example.test' });
     expect(writers.closeOrphanedSyncLogs).toHaveBeenCalled();
-    expect(writers.closeStoppedPlacements).toHaveBeenCalled();
     expect(writers.closeOrphanedBuilds).toHaveBeenCalled();
     expect(writers.closeOrphanedComputations).toHaveBeenCalled();
     expect(writers.markKeptKeysStale).toHaveBeenCalled();
