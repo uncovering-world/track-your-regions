@@ -2582,8 +2582,8 @@ one year late.
 (`WikidataReaderControls`, `PUT /api/admin/sync/sources/:sourceId/wikidata-reader`).
 The subset is offered only for a source every question of which has a twin
 (`SUBSET_READY_SOURCES`, among them Public Art, Art Museums, Places of worship,
-Archaeology and Famous people's houses, which asks live only of people, whom the subset does not
-keep; UNESCO's own Wikidata questions in `unescoWikidata.ts` have no
+Archaeology and Famous people's houses, which asks live only of the listed people, not all of whom
+the subset keeps; UNESCO's own Wikidata questions in `unescoWikidata.ts` have no
 twins), since a run that
 read some answers from the subset and the rest live would mix two dates of
 Wikidata. Such a run is handed `subsetOnlyDoor()` by `wikidataRunDoor`
@@ -6679,8 +6679,8 @@ panel, reads places from the local Wikidata subset, and is outside the place pas
 **The places read** (`homePlaces` in `places.ts`) are those with a point on earth that any of four ways leads to:
 
 - a listed person's own statement names the building as where they were born, died, lived or worked
-  (`P19`, `P20`, `P551`, `P937`, `statements.ts`). The subset keeps places and no people, so this is asked of
-  the live query service, 400 people a question. A place of study is not asked: a university is no home;
+  (`P19`, `P20`, `P551`, `P937`, `statements.ts`). The subset keeps some of these people and not all, so this
+  is asked of the live query service, 400 people a question. A place of study is not asked: a university is no home;
 - English Wikipedia files the article under biographical, literary or historic house museums, or under
   somebody's birthplaces or homes (`candidates.ts`);
 - the item is of a house museum's class, or is a museum described in words for a home, and three or more
@@ -6692,16 +6692,17 @@ A place the source holds is read again whatever leads to it now. On 2026-12-22 t
 places, 507 of them by a person's statement; 11,776 have an article, in 62 editions, 8,441 of them the
 English one.
 
-**The articles** (`articles.ts`, `wikipedia.ts`). Each place is read by one article: the English one, else the
-first of the editions `articleOf` lists. A run asks for twenty openings a request, one request at a time.
-What it reads is kept in `workbench.life_home_articles` with the article's revision, so a later run asks only
-which articles were edited, fifty a request, and reads those again. Of a place three or more Wikipedias
-write about it also asks what the article links, and which of the linked titles its text names are people
-(`workbench.life_home_links`). An edition whose `robots.txt` refuses model input is not read. An edition
-that does not answer is left out of the run after its retries, and after five failures the run asks no more.
-What an answer leaves out, or refuses inside an HTTP 200, stays unread and is never kept as empty. English
-titles are looked up in the local dumps first; those keep no redirect to a person, so a title they know
-nothing of (*Hayyim Nahman Bialik*) is asked live.
+**The articles** (`articleStore.ts`,
+[ADR-0300](../decisions/0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md)). Each
+place is read by one article: the English one, else the first of `HOUSE_EDITIONS` that has one
+(`articleOf`). The run reads them from the copy a build cuts from Wikimedia's weekly search indexes
+([dumps.md](dumps.md#the-articles-about-houses)) and asks Wikipedia nothing. Without a whole copy it does not start,
+and says what to build. A place whose article the copy does not hold is unread: a
+held house stands, and a new one waits for a build of the copy that has it. One with an article in none of
+those editions is decided by its people's statements alone. Of a place three or more Wikipedias write about, the people it links and names are asked
+about too. Whoever is on a list is a person, and of anybody else the local Wikidata copy says so, by
+`P31` human. An item neither holds is not asked about, and the run's closing line counts them; a house already
+held for such a person stands.
 
 **Whose home it was** (`whose.ts`, `reading.ts`). Jev is asked of each article once, in one call that holds the
 text and a yes/no question for each person it names (`services/jev/homeQuestion.ts`): were they born here, or did

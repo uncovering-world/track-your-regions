@@ -80,7 +80,7 @@ vi.mock('../catalog.js', async importOriginal => ({
   }),
 }));
 vi.mock('../../sync/lifeHomes/pool.js', () => ({
-  heldHomes: async () => new Set(),
+  heldHomes: async () => new Map(),
   candidateHomes: async () => Object.entries(places).map(([item, wiki]) => ({ item, titles: { [wiki]: item }, tomb: false, museum: false, statements: [] })),
 }));
 

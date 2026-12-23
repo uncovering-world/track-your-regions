@@ -1,8 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import { askJevChoices, JEV_MODEL, jevConfigured } from '../../jev/jevClient.js';
-import type { ArticleReader } from './articles.js';
-import type { HomeArticle, LinkedPerson } from './articleStore.js';
+import type { ArticleStore, HomeArticle } from './articleStore.js';
 import type { HomePlace } from './choice.js';
 import { languageOfWiki, whoseHomes } from './whose.js';
 
@@ -14,14 +13,15 @@ vi.mock('../../../db/index.js', () => ({ pool: {} }));
 /** What the fixture's articles say, their links and whom each link is about. */
 const ARTICLES: Record<string, { opening: string; further: string; links: string[] }> = {
   // The Casa Azul: the opening says whose home it was.
-  Q1: { opening: 'The house where Frida Kahlo lived. Built by Guillermo Kahlo.', further: 'unasked', links: ['Frida Kahlo', 'Guillermo Kahlo', 'Mexico'] },
+  Q1: { opening: 'The house where Frida Kahlo lived. Built by Guillermo Kahlo.', further: 'Unasked.', links: ['Frida Kahlo', 'Guillermo Kahlo', 'Mexico'] },
   // Palazzo Viti: read further, a director filmed there, and nobody it is named after.
   Q2: { opening: 'A palace.', further: 'Luchino Visconti lived here while filming. Benedetto Viti lived here.', links: ['Luchino Visconti', 'Benedetto Viti'] },
   // A house two Wikipedias write about, whose links nobody asks.
   Q3: { opening: 'Museum.', further: 'Yuri Gagarin lived here with Anna Gagarina.', links: ['Anna Gagarina'] },
 };
-const PEOPLE: Record<string, LinkedPerson> = {
-  'Frida Kahlo': { wikidata: 'Q5588', name: 'Frida Kahlo' }, 'Guillermo Kahlo': { wikidata: 'Q61', name: 'Guillermo Kahlo' }, Mexico: null,
+/** Mexico is no person, and is absent. */
+const PEOPLE: Record<string, { wikidata: string; name: string }> = {
+  'Frida Kahlo': { wikidata: 'Q5588', name: 'Frida Kahlo' }, 'Guillermo Kahlo': { wikidata: 'Q61', name: 'Guillermo Kahlo' },
   'Luchino Visconti': { wikidata: 'Q62', name: 'Luchino Visconti' }, 'Benedetto Viti': { wikidata: 'Q63', name: 'Benedetto Viti' },
 };
 const LISTED = new Map<string, ListedPerson>([['Q7327', { wikidata: 'Q7327', name: 'Yuri Gagarin', list: 'world' }]]);
@@ -42,37 +42,34 @@ const answering = (answer: (person: string, text: string) => { choice: string; c
 const asked: string[] = [];
 const kept: Array<{ person: string; reading: string | null; inputTokens: number }> = [];
 const phases: string[] = [];
-let links = true;
-/** The reader over the fixture; what it was asked for further text is told by `further`. */
-function reader(further = vi.fn()): ArticleReader {
-  const standIn = {
-    articles: async (editions: Map<string, unknown>) => new Map([...editions.keys()].map((item): [string, HomeArticle] => [item, {
-      item, wiki: 'enwiki', title: `Title ${item}`, revision: 1, opening: ARTICLES[item].opening, further: null, links: null, checkedAt: new Date(),
-    }])),
-    links: async (items: string[], articles: Map<string, HomeArticle>) => {
-      if (links) for (const item of items) articles.set(item, { ...articles.get(item)!, links: ARTICLES[item].links });
-    },
-    further: async (items: string[], articles: Map<string, HomeArticle>) => {
-      further(items);
-      for (const item of items) articles.set(item, { ...articles.get(item)!, further: ARTICLES[item].further });
-    },
-    people: async (titles: Map<string, Set<string>>) => new Map([...titles].map(([wiki, of]) => [wiki, new Map([...of].map(title => [title, PEOPLE[title]]))])),
-  };
-  return standIn as unknown as ArticleReader;
-}
+/** What the copy lacks: a place's article, a linked item in the Wikidata copy. */
+let lacks: string[] = [];
+/** The edition the copy's articles were kept in. */
+let inEdition = 'enwiki';
+const store: ArticleStore = {
+  articles: async items => new Map(items.filter(item => !lacks.includes(item)).map((item): [string, HomeArticle] =>
+    [item, { item, wiki: inEdition, title: `Title ${item}`, ...ARTICLES[item] }])),
+  linked: async (_wiki, titles) => new Map(titles.flatMap(title =>
+    (PEOPLE[title] ? [[title, { ...PEOPLE[title], human: lacks.includes(title) ? null : true }] as const] : []))),
+};
 
-const run = (from = reader()) => whoseHomes(PLACES, {
-  reader: from, listed: LISTED, names: new Map(), onPhase: message => { phases.push(message); },
+/** Gagarin is Гагарин in a Russian article, and nothing else. */
+const namesIn = vi.fn();
+const run = (places = PLACES, listed = LISTED) => whoseHomes(places, {
+  store, listed, namesIn, onPhase: message => { phases.push(message); },
   jev: { store: { kept: async () => [], keep: async (row) => { kept.push(row); }, keptActs: async () => [], keepActs: async () => undefined } },
 });
 const people = (read: Awaited<ReturnType<typeof run>>['read']) =>
-  Object.fromEntries([...read].map(([item, lives]) => [item, lives === 'unread' ? lives : lives.map(({ person }) => person)]));
+  Object.fromEntries([...read].map(([item, lives]) => [item, typeof lives === 'string' ? lives : lives.map(({ person }) => person)]));
 
 beforeEach(() => {
   asked.length = 0;
   kept.length = 0;
   phases.length = 0;
-  links = true;
+  lacks = [];
+  inEdition = 'enwiki';
+  namesIn.mockImplementation(async (languages: readonly string[]) =>
+    new Map(languages.filter(language => language === 'ru').map(language => [language, new Map([['Q7327', 'Юрий Гагарин']])])));
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   vi.mocked(jevConfigured).mockReturnValue(true);
   vi.mocked(askJevChoices).mockImplementation(answering((person, text) => ({ choice: text.includes(`${person} lived`) ? 'yes' : 'no', confidence: 0.9 })));
@@ -81,10 +78,10 @@ afterEach(() => { vi.resetAllMocks(); vi.restoreAllMocks(); });
 
 describe('whose home an article says a place was (ADR-0293 decision 3)', () => {
   it('reads the opening first, and further only where it admits nobody', async () => {
-    const further = vi.fn();
-    const { read, why } = await run(reader(further));
+    const { read, why, articles } = await run();
     expect(people(read)).toEqual({ Q1: ['Q5588'], Q2: ['Q63'], Q3: ['Q7327'] });
-    expect(further).toHaveBeenCalledWith(['Q2', 'Q3']);
+    expect(articles).toBe(3);
+    expect(asked.some(text => text.includes('Unasked'))).toBe(false);
     expect(why).toBeNull();
   });
 
@@ -108,10 +105,38 @@ describe('whose home an article says a place was (ADR-0293 decision 3)', () => {
     expect(kept.filter(({ person }) => ['Q5588', 'Q61'].includes(person)).map(({ reading }) => reading)).toEqual(['life', null]);
   });
 
-  it('leaves unread a place whose links could not be read, and one with an unanswered person', async () => {
-    links = false;
-    expect(people((await run()).read)).toEqual({ Q1: 'unread', Q2: 'unread', Q3: ['Q7327'] });
-    links = true;
+  it('asks nobody about a linked item the Wikidata copy does not hold, and counts it', async () => {
+    lacks = ['Benedetto Viti'];
+    const { read, unknown } = await run();
+    expect(people(read)).toEqual({ Q1: ['Q5588'], Q2: [], Q3: ['Q7327'] });
+    expect([...unknown]).toEqual(['Q63']);
+  });
+
+  it('asks about a listed person the text calls by another name, whether or not the Wikidata copy holds them', async () => {
+    lacks = ['Benedetto Viti'];
+    const listed = new Map(LISTED).set('Q63', { wikidata: 'Q63', name: 'Il Volterrano', list: 'local' });
+    const { read, unknown } = await run(PLACES, listed);
+    expect(asked).toContain('Il Volterrano | Luchino Visc');
+    expect(people(read)).toHaveProperty('Q2');
+    expect(unknown.size).toBe(0);
+  });
+
+  it('asks for the names in the languages of the articles kept, whatever edition a place would be read in now', async () => {
+    inEdition = 'ruwiki';
+    ARTICLES.Q6 = { opening: 'Дом, где жил Юрий Гагарин.', further: '', links: [] };
+    await run([place('Q6', 1, 'House of Gagarin')]);
+    delete ARTICLES.Q6;
+    expect(namesIn).toHaveBeenCalledWith(['ru']);
+    expect(asked).toEqual([expect.stringContaining('Yuri Gagarin | Дом, где')]);
+  });
+
+  it('leaves unread a place whose article the copy lacks, not one with an article in no edition read, and one with an unanswered person', async () => {
+    lacks = ['Q2'];
+    const without = await run();
+    expect(people(without.read)).toEqual({ Q1: ['Q5588'], Q2: 'no-article', Q3: ['Q7327'] });
+    const elsewhere = { ...place('Q4', 0, ''), titles: { bewiki: 'Дом' } };
+    expect(people((await run([elsewhere, place('Q5', 0, '')])).read)).toEqual({});
+    lacks = [];
     vi.mocked(askJevChoices).mockImplementation(answering((person) => {
       if (person === 'Guillermo Kahlo') throw new Error('Jev answered 500');
       return { choice: 'yes', confidence: 0.9 };

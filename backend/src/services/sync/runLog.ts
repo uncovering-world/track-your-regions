@@ -288,16 +288,17 @@ export function lifeMarkersSentence(tally: LifeMarkersTally | undefined): string
 export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   if (!tally) return '';
   const read = `. Articles read of places that may be a home: ${tally.articles}`;
-  const causes = [
-    ...(tally.articlesFailed ? ['Wikipedia did not answer for some'] : []),
-    ...(tally.why === null ? [] : [UNREAD_AS[tally.why]]),
-  ];
-  const because = causes.length ? `, as ${causes.join(' and ')}` : '';
-  const unread = tally.standing + tally.waiting === 0 ? '' : `. Places left unread${because}: `
-    + `${tally.standing} houses left as they are, ${tally.waiting} new places the next run reads`;
+  const standing = tally.standing === 0 ? '' : `. Houses left as they are, as this run could not tell whose they were: ${tally.standing}`;
+  const why = tally.why === null ? '' : `, as ${UNREAD_AS[tally.why]}`;
+  // The reason stands with the new places it left unread, and by itself where there are none.
+  const alone = why === '' || tally.waiting > 0 ? '' : `. Articles left unread${why}`;
+  const waiting = tally.waiting === 0 ? '' : `. New places left unread${why}: ${tally.waiting}, which the next run reads`;
+  const noArticle = tally.noArticle === 0 ? '' : `. New places whose article the copy does not hold: ${tally.noArticle}. `
+    + 'They wait for a newer copy';
   const acts = tally.actsWhy === null ? '' : `. What the people did at the houses left unread, as ${UNREAD_AS[tally.actsWhy]}: `
     + `${tally.actsUnread}, which the next run reads`;
-  return `${read}${studiedSentence(tally.studied)}${unread}${acts}`;
+  const unknown = tally.unknown === 0 ? '' : `. Linked articles not asked about, as the Wikidata copy does not hold them: ${tally.unknown}`;
+  return `${read}${unknown}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}`;
 }
 
 export async function recordSyncFailure(

@@ -1363,7 +1363,9 @@ leaves what was kept (`refuseThinEdition`). The copy counts as whole once every 
 (`latestArticles`), and its date is its oldest edition's. After a build that was stopped the card says that
 part of the copy is missing (`partMissing`).
 
-No schedule starts this build, and it takes none: an admin starts it from the panel. Nothing reads the copy yet.
+No schedule starts this build, and it takes none: an admin starts it from the panel. A run of
+Famous people's houses reads the copy and does not start without a whole one (`latestArticles`,
+[experiences.md](experiences.md#famous-peoples-houses-lifehomests)).
 
 ## The OpenStreetMap layer
 

@@ -12,25 +12,27 @@ import { sourcePlacesSql } from '../../../db/membership.js';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import type { QueryRunner } from '../wikidataQueries.js';
 import { homePool } from './candidates.js';
-import type { HomePlace } from './choice.js';
+import type { HeldHomes, HomePlace } from './choice.js';
 import { homePlaces } from './places.js';
 import { buildingsOfLives } from './statements.js';
 
-/** The items the source knows places by. */
-export async function heldHomes(): Promise<Set<string>> {
-  const { rows } = await pool.query<{ external_id: string }>(
-    `SELECT m.external_id FROM ${sourcePlacesSql('e', 'm')} WHERE m.source_id = $1 AND m.external_id ~ '^Q[1-9][0-9]*$'`,
+/** The items the source knows places by, each with the people it is held for. */
+export async function heldHomes(): Promise<Map<string, string[]>> {
+  const { rows } = await pool.query<{ external_id: string; people: string[] }>(
+    `SELECT m.external_id,
+            ARRAY(SELECT s.item FROM experience_subjects s WHERE s.experience_id = e.id AND s.line = 'commemorates') AS people
+       FROM ${sourcePlacesSql('e', 'm')} WHERE m.source_id = $1 AND m.external_id ~ '^Q[1-9][0-9]*$'`,
     [LIFE_HOMES_SOURCE_ID],
   );
-  return new Set(rows.map(row => row.external_id));
+  return new Map(rows.map(row => [row.external_id, row.people]));
 }
 
 /** Every place that may be a home: by the people's statements, by the pool, and those already held. */
 export async function candidateHomes(
-  listed: ReadonlyMap<string, ListedPerson>, held: ReadonlySet<string>, run: { wikidata: QueryRunner; onPhase: (message: string) => void },
+  listed: ReadonlyMap<string, ListedPerson>, held: HeldHomes, run: { wikidata: QueryRunner; onPhase: (message: string) => void },
 ): Promise<HomePlace[]> {
   const statements = await buildingsOfLives(run.wikidata, [...listed.keys()]);
   run.onPhase('Reading which museums and houses may be somebody\'s home...');
   const homes = await homePool(listed.values());
-  return homePlaces([...homes, ...statements.keys(), ...held], statements);
+  return homePlaces([...homes, ...statements.keys(), ...held.keys()], statements);
 }

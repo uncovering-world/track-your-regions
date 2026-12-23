@@ -4,7 +4,7 @@ name: Wikipedia's articles of houses that were part of a famous person's life
 publisher: Wikipedia's editors (the articles); Wikidata's editors (the items); the Wikimedia Foundation (hosting)
 urls:
   home: https://www.wikipedia.org/
-  dataset: none
+  dataset: https://dumps.wikimedia.org/other/cirrus_search_index/
   api: https://en.wikipedia.org/w/api.php
   terms: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
 family: global
@@ -22,16 +22,16 @@ terms:
   database_right: none
   attribution: "none owed: no text of an article is shown, and the card links the article"
   agent: unknown
-  agent_rests_on: "site-access.md has the wikis' pages; the run reads the Action API"
+  agent_rests_on: "site-access.md has the wikis' pages; the articles come from the published dumps"
   program: allowed
-  program_rests_on: "the Action API at its published limits (external-services.md § Wikimedia Action API)"
-  model: "up to 4,000 characters of an article are sent to Jev; an edition whose robots.txt refuses model input is not read"
+  program_rests_on: "dumps.wikimedia.org is published for download, three connections a client (external-services.md)"
+  model: "up to 4,000 characters of an article are sent to Jev"
 access:
-  mode: api
-  format: "JSON from action=query (extracts, links, pageprops)"
-  cadence: "at a run; an article is read again when its revision changes"
-  volume: "11,776 articles in 62 editions, about ten thousand requests on the first run (2026-12-22, scaled from 83 random places)"
-  rate: "one request at a time, a quarter of a second apart"
+  mode: dump
+  format: "Wikimedia's weekly search indexes, `<wiki>_content`: JSON lines in bzip2 files"
+  cadence: "weekly at the host; read when an admin starts the build"
+  volume: "about 170 GB in thirty editions, which hold the article of 12,047 of 12,119 houses (2026-12-23)"
+  rate: "none stated; three connections a client"
 scorecard:
   date: 2026-12-22
   completeness: 1
@@ -65,13 +65,13 @@ what the reading was measured on.
 **Scorecard notes.**
 - **Completeness: 1.** About half of the places guides name are found. A house with no article is not, nor
   one whose article does not say that the person lived there, as Jan Matejko's manor in Kraków.
-- **Access: 1.** The first run makes some ten thousand requests one at a time and takes hours; a later one
-  reads what was edited.
+- **Access: 1.** The articles come in about 170 GB of files, so the copy cut from them is renewed rarely
+  ([ADR-0300](../../decisions/0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md)).
 
 ## What the reading settles
 
-- An article is read in English where there is one, else in the first of Russian, Spanish, French, German,
-  Portuguese, Polish and Turkish (`EDITIONS` in `articleStore.ts`), else in any edition.
+- An article is read in English where there is one, else in the first of the thirty editions of
+  `HOUSE_EDITIONS` (`services/dumps/houseArticles/editions.ts`) that has one. 72 houses have one in none of them.
 - A category says less than the article. *Historic house museums* holds town houses, manors and a cave
   dwelling besides: about half of those read were nobody's home.
 - An item's own statements name whom a museum is about (`P547`, `P138`) and not that they lived there, so

@@ -1200,28 +1200,6 @@ export interface LifeHomeActReadingsRow {
   asked_at: Date;
 }
 
-/** The table `life_home_articles`. */
-export interface LifeHomeArticlesRow {
-  item: string;
-  wiki: string;
-  title: string;
-  revision: string | null;
-  opening: string;
-  further: string | null;
-  links: string[] | null;
-  read_at: Date;
-  checked_at: Date;
-}
-
-/** The table `life_home_links`. */
-export interface LifeHomeLinksRow {
-  wiki: string;
-  title: string;
-  person: string | null;
-  name: string | null;
-  resolved_at: Date;
-}
-
 /** The table `life_home_readings`. */
 export interface LifeHomeReadingsRow {
   id: number;
@@ -2257,8 +2235,6 @@ export const RELATION_SCHEMAS = {
   lead_dedication_readings: "workbench",
   life_act_readings: "workbench",
   life_home_act_readings: "workbench",
-  life_home_articles: "workbench",
-  life_home_links: "workbench",
   life_home_readings: "workbench",
   life_marker_photos: "workbench",
   life_marker_readings: "workbench",
@@ -2664,14 +2640,6 @@ export const COLUMN_WIDTHS = {
     text_sha256: 64,
     model: 40,
     acts: 8,
-  },
-  life_home_articles: {
-    item: 16,
-    wiki: 40,
-  },
-  life_home_links: {
-    wiki: 40,
-    person: 16,
   },
   life_home_readings: {
     person: 16,
