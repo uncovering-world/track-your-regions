@@ -565,6 +565,12 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   gives the other: Moscow's monument to Minin and Pozharsky is `1818-03-04`, 20 February by the Julian calendar, and St
   Basil's Cathedral is `1561-06-29`. A page that prints one day and names no calendar is followed as it is, and
   the notes of `city.yaml` say that such days can be of either calendar.
+- **A year of another calendar is told in the note, not converted.** Ethiopia counts seven or eight years behind, so the
+  Amharic article on Debre Libanos has the church's foundation stone laid in 1952 and the English one has it begun about
+  1961. The date is the page's that gives a Gregorian one, and where none does it is left out.
+  - Two pages a few years apart can be one year in two calendars, copied without its name: the note gives both.
+  - A feast fixed in such a calendar can move by a day before a leap year. Its `season` is wide enough for both days, and
+    `season_rule` says when it moves: Enkutatash is on 11 September, and on the 12th in 2027.
 - **A place built in phases states each phase as a construction period of its own.** The Quirinal Palace
   has eight, from Mascherino's wing of 1583–1585 to Fuga's end of the Manica Lunga in 1730–1732. A phase
   whose end no source gives ends `''`. A restoration that rebuilt nothing is no phase, and neither is a
@@ -691,6 +697,12 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     the pass of the India Biennale until 21 March 2027.
   - A place of worship says in `access` who may enter, when and how dressed. Where no page read says whether people of
     other faiths may, the notes say so.
+  - Where a government advises against travel to a place or along the road to it, `access` says whose advice it is, the
+    day it was read and what it covers. It is read zone by zone and road by road: the British advice on West Shewa covers
+    only the land north of the A4, and the Menagesha forest lies south of it. Where no page places a site against such a
+    line, the note says so. `access` stays what holds at the gate: advice does not shut a place.
+  - A tour firm's price is given with what it buys and its year. It is read together with its heading, since the figure
+    can be of an extra night or of another hotel.
   - A use is one a page tells of, not one the name suggests. An Inca royal estate is a use, as historians give
     it to Machu Picchu; the purpose in a modern name is not: the Temple of the Condor states no use.
   - A church shown by ticket is a church. It has the use `museum` only where a page says it is one.
