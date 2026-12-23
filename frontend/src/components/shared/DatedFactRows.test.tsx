@@ -20,7 +20,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { DatedFact } from '@tyr/shared/datedFacts';
 import type { HeldDatedFact, Period } from '../../api/datedFacts';
 
 import { ApiError } from '../../api/fetchUtils';
@@ -29,6 +28,7 @@ vi.mock('../../api/datedFacts', () => ({ fetchDatedFacts: vi.fn(), changeDatedFa
 
 import { changeDatedFact, fetchDatedFacts } from '../../api/datedFacts';
 import { DatedFactRows } from './DatedFactRows';
+import type { SpanFact } from './datedFactWords';
 
 const mockedFetch = vi.mocked(fetchDatedFacts);
 const mockedChange = vi.mocked(changeDatedFact);
@@ -43,7 +43,7 @@ const DRESDEN = period(1945, null);
 const KRAKOW = period(1958, null);
 
 /** The rows of one fact of a place, over what the read gives of it. */
-function draw(held: HeldDatedFact, name: string, regionId?: number) {
+function draw(held: HeldDatedFact & { fact: SpanFact }, name: string, regionId?: number) {
   mockedFetch.mockResolvedValue({ facts: [held] });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
@@ -53,7 +53,7 @@ function draw(held: HeldDatedFact, name: string, regionId?: number) {
   );
 }
 
-async function show(periods: Period[], fact: DatedFact = 'ruined', addable = true) {
+async function show(periods: Period[], fact: SpanFact = 'ruined', addable = true) {
   draw({ fact, periods, source: fact === 'ruined' ? 'Curators' : 'Places of worship', addable, choices: [] }, 'A church', 7);
   if (addable) await screen.findByRole('button', { name: fact === 'ruined' ? 'It stood in ruins…' : 'It was not in worship…' });
   if (periods.length > 0) expect(await screen.findAllByRole('button', { name: 'Change…' })).toHaveLength(periods.length);

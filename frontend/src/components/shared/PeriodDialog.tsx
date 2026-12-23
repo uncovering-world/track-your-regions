@@ -1,21 +1,23 @@
 /**
  * The one form a curator dates a period in (#3353, ADR-0302), whatever the
- * fact: a ruin, a span not in worship, a use. It says the place and what the
- * fact means for a reader, asks what it was where a period has a name, since
- * when, until when or that it still holds, and how the curator knows, and has
- * one button that says what it records: "Save: in ruins from 1945 until 2005",
- * "Save: a mosque from 786 until 1236". On a change it opens on the period as
- * it is held. Rendered while it is open, so each opening starts anew.
+ * fact: a ruin, a span not in worship, a use, a founding. It says the place
+ * and what the fact means for a reader, asks what it was where a period has a
+ * name, since when, until when or that it still holds, and how the curator
+ * knows, and has one button that says what it records: "Save: in ruins from
+ * 1945 until 2005", "Save: a mosque from 786 until 1236". A fact that is one
+ * day alone, a founding, asks for that day, and its list of days offers none,
+ * which takes the held one off: "Save: no founding". On a change it opens on
+ * the period as it is held. Rendered while it is open, so each opening starts
+ * anew.
  */
 
 import { useState } from 'react';
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { DATED_FACTS, datedFactReasons, type DatedFactReason } from '@tyr/shared/datedFacts';
 import type { DatedFactChangeBody, HeldDatedFact, Period } from '../../api/datedFacts';
-import { DATED_FACT_WORDS, type TypedPeriod } from './datedFactWords';
+import { DATED_FACT_WORDS, recordsWords, type SpanWords, type StartWords, type TypedPeriod } from './datedFactWords';
 import { chosenDay, DayChoice, typedOf, type DayPick } from './DayChoice';
 import { ReasonPick, saveLabel, type PickedReason } from './ReasonPick';
-import { periodDays } from './stayWords';
 
 /** How a period's end is given: a day, none since it still holds, or ended on a day not known. */
 type UntilPick = 'other' | 'still' | 'ended';
@@ -32,7 +34,8 @@ interface Props {
   busy: boolean;
   /** Why the last save was refused, where it was. */
   error: Error | null;
-  onSave: (period: SaidPeriod, why: PickedReason<DatedFactReason>) => void;
+  /** Record the period, or none, which takes the one the form changes off. */
+  onSave: (period: SaidPeriod | null, why: PickedReason<DatedFactReason>) => void;
   onClose: () => void;
 }
 
@@ -42,17 +45,25 @@ function namesOffered(choices: HeldDatedFact['choices'], own: string | undefined
   return [...choices, { value: own, label: own.charAt(0).toUpperCase() + own.slice(1) }];
 }
 
+/** How the end of a period reads as the form opens on it, or on a new one, which `addsStill` or not. */
+function untilOpened(editing: Period | null, addsStill: boolean, endsUnknown: boolean): UntilPick {
+  if (!editing) return addsStill ? 'still' : 'other';
+  if (editing.until) return 'other';
+  return editing.ended && endsUnknown ? 'ended' : 'still';
+}
+
+/** What the list of days offers on a fact of one day: none, only where one is held to take off. */
+const daysOffered = (start: StartWords | null, changing: boolean) =>
+  (start ? { unknownLabel: changing ? start.none : null } : {});
+
 export function PeriodDialog({ held: { fact, choices }, name, editing, busy, error, onSave, onClose }: Props) {
-  const words = DATED_FACT_WORDS[fact];
+  const words: SpanWords | StartWords = DATED_FACT_WORDS[fact];
+  const [span, start] = 'none' in words ? [null, words] : [words, null];
   const { named, endsUnknown } = DATED_FACTS[fact];
   const [what, setWhat] = useState(editing?.what ?? '');
   const [fromPick, setFromPick] = useState<DayPick>(editing && !editing.from ? 'unknown' : 'other');
   const [fromTyped, setFromTyped] = useState(typedOf(editing?.from ?? null));
-  const [untilPick, setUntilPick] = useState<UntilPick>(() => {
-    if (!editing) return words.addsStill ? 'still' : 'other';
-    if (editing.until) return 'other';
-    return editing.ended && endsUnknown ? 'ended' : 'still';
-  });
+  const [untilPick, setUntilPick] = useState(untilOpened(editing, !span || span.addsStill, endsUnknown));
   const [untilTyped, setUntilTyped] = useState(typedOf(editing?.until ?? null));
   const [why, setWhy] = useState<PickedReason<DatedFactReason> | null>(null);
 
@@ -65,44 +76,57 @@ export function PeriodDialog({ held: { fact, choices }, name, editing, busy, err
   const { from, ended, until } = period;
   const said: SaidPeriod | null = from === undefined || until === undefined || (named && !what)
     ? null : { from, ended, until, ...(named ? { what } : {}) };
-  const row = words.row(what);
+  // A fact of one day has no day not known: none takes it off.
+  const takenOff = start !== null && from === null;
+  const changes = takenOff ? 'remove' : 'change';
+  const pickFrom = (pick: DayPick) => {
+    setFromPick(pick);
+    // Taking a day off asks other reasons than dating it.
+    if (start) setWhy(null);
+  };
 
   return (
     <Dialog open onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle>{editing ? words.changeTitle : words.addTitle}</DialogTitle>
       <DialogContent>
         <Typography variant="body2" sx={{ mb: 1 }}>{name}</Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>{words.meaning(period, editing !== null)}</Typography>
-        <Stack spacing={2}>
+        {span && <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>{span.meaning(period, editing !== null)}</Typography>}
+        <Stack spacing={2} sx={{ mt: start ? 1 : 0 }}>
           {named && (
             <TextField select size="small" label="What it was" value={what} sx={{ maxWidth: 320 }} onChange={(e) => setWhat(e.target.value)}>
               {namesOffered(choices, editing?.what).map((choice) => <MenuItem key={choice.value} value={choice.value}>{choice.label}</MenuItem>)}
             </TextField>
           )}
-          <DayChoice label={words.since} offer={null} pick={fromPick} onPick={setFromPick} typed={fromTyped} onType={setFromTyped} withEra />
-          <Stack spacing={1}>
-            <TextField
-              select size="small" label={words.until} value={untilPick} sx={{ maxWidth: 320 }}
-              onChange={(e) => setUntilPick(e.target.value as UntilPick)}
-            >
-              <MenuItem value="other">Another date…</MenuItem>
-              <MenuItem value="still">{words.still}</MenuItem>
-              {endsUnknown && <MenuItem value="ended">Ended, date not known</MenuItem>}
-            </TextField>
-            {untilPick === 'other' && (
-              <DayChoice label={words.until} offer={null} pick="other" onPick={() => {}} typed={untilTyped} onType={setUntilTyped} withEra listed={false} />
-            )}
-          </Stack>
-          <ReasonPick
-            label="How do you know?" reasons={datedFactReasons(fact, editing ? 'change' : 'add')} value={why} onChange={setWhy} disabled={busy}
+          <DayChoice
+            label={words.since} offer={null} pick={fromPick} onPick={pickFrom} typed={fromTyped} onType={setFromTyped} withEra
+            {...daysOffered(start, editing !== null)}
           />
+          {span && (
+            <Stack spacing={1}>
+              <TextField
+                select size="small" label={span.until} value={untilPick} sx={{ maxWidth: 320 }}
+                onChange={(e) => setUntilPick(e.target.value as UntilPick)}
+              >
+                <MenuItem value="other">Another date…</MenuItem>
+                <MenuItem value="still">{span.still}</MenuItem>
+                {endsUnknown && <MenuItem value="ended">Ended, date not known</MenuItem>}
+              </TextField>
+              {untilPick === 'other' && (
+                <DayChoice label={span.until} offer={null} pick="other" onPick={() => {}} typed={untilTyped} onType={setUntilTyped} withEra listed={false} />
+              )}
+            </Stack>
+          )}
+          <ReasonPick
+            label="How do you know?" reasons={datedFactReasons(fact, editing ? changes : 'add')} value={why} onChange={setWhy} disabled={busy}
+          />
+          {start && <Typography variant="caption" color="text.secondary">Later runs keep what you set here.</Typography>}
           {error && <Alert severity="error">Could not save it: {error.message}</Alert>}
         </Stack>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>Cancel</Button>
-        <Button variant="contained" disabled={busy || !said || !why} onClick={() => said && why && onSave(said, why)}>
-          {saveLabel(said && `${row.charAt(0).toLowerCase()}${row.slice(1)} ${periodDays(said.from, said.ended, said.until)}`)}
+        <Button variant="contained" disabled={busy || !said || !why} onClick={() => said && why && onSave(takenOff ? null : said, why)}>
+          {saveLabel(said && recordsWords(words, said))}
         </Button>
       </DialogActions>
     </Dialog>

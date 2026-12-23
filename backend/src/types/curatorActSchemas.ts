@@ -308,20 +308,13 @@ export const shownDateSchema = z.object({
  * worship, its standing in Archaeology unmoved; a museum's ends closed (the
  * Rodin Gallery in 2016), an ending only a kind takes.
  *
- * `founded` sets, changes or takes off the founding of the institution the
- * place is (#3174), the place's and never a kind's, against the founding the
- * curator saw (`expected.founded`), with a correction's reasons: the
- * Gemäldegalerie was founded in 1830.
- *
  * `began` sets, changes or takes off when the place became what a kind offers
  * it as (#3133, ADR-0273), on a kind that reads one (`KINDS_READING_A_START`),
  * against the start the curator saw (`expected.began`): the Genbaku Dome a
  * memorial since 1966, or the Valentin pens one since they were built.
  */
 export const placeStandingBodySchema = z.object({
-  answer: z.enum(['gone', 'stands', 'founded', 'began']),
-  founded: heldDaySchema.nullable().optional()
-    .describe('With founded: the day the institution was founded, a year before the common era negative; null takes the founding off.'),
+  answer: z.enum(['gone', 'stands', 'began']),
   began: heldDaySchema.nullable().optional()
     .describe("With began: the day the place became what the kind offers it as; null for since it was built, which takes the kind's own start off."),
   until: placeEndDaySchema.nullable().optional()
@@ -340,7 +333,6 @@ export const placeStandingBodySchema = z.object({
   /** Whether the place, or its membership in the kind named, was gone as the curator saw it, compared under the write lock. */
   expected: z.object({
     gone: z.boolean(),
-    founded: shownDateSchema.optional().describe('With founded: the founding as the curator saw it, null for none.'),
     began: shownDateSchema.optional().describe("With began: the kind's own start as the curator saw it, null for since it was built."),
   }),
 }).refine(b => b.answer === 'gone' || (b.until == null && b.ending == null), {
@@ -349,21 +341,14 @@ export const placeStandingBodySchema = z.object({
 }).refine(b => b.ending !== MEMBERSHIP_ENDING || b.kindId != null, {
   message: 'Only a kind closes: the Rodin Gallery closed as a museum, and its building stands',
   path: ['ending'],
-}).refine(b => (b.answer === 'founded') === (b.founded !== undefined) && (b.answer !== 'founded' || b.expected.founded !== undefined), {
-  message: 'Only a founded answer gives a founding, and it says the founding it saw',
-  path: ['founded'],
-}).refine(b => b.answer !== 'founded' || b.kindId == null, {
-  message: "A founding is the place's, never a kind's",
-  path: ['kindId'],
 }).refine(b => (b.answer === 'began') === (b.began !== undefined)
   && (b.answer !== 'began' || (b.expected.began !== undefined && b.kindId != null)), {
   message: 'Only a began answer gives a start, and it names its kind and the start it saw',
   path: ['began'],
 });
 
-/** The reasons a standing answer offers, by the answer and whether the place was gone; a founding's are a correction's. */
-export function standingReasons(answer: 'gone' | 'stands' | 'founded', wasGone: boolean): readonly CurationReasonCode[] {
-  if (answer === 'founded') return PERIOD_CORRECTION_REASON_CODES;
+/** The reasons a standing answer offers, by the answer and whether the place was gone. */
+export function standingReasons(answer: 'gone' | 'stands', wasGone: boolean): readonly CurationReasonCode[] {
   if (answer === 'stands') return STANDS_REASON_CODES;
   return wasGone ? PERIOD_CORRECTION_REASON_CODES : GONE_REASON_CODES;
 }

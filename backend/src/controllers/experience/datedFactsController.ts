@@ -14,7 +14,7 @@
  */
 
 import { samePeriod } from '@tyr/shared/lifetime';
-import type { DatedFact } from '@tyr/shared/datedFacts';
+import { DATED_FACTS, type DatedFact } from '@tyr/shared/datedFacts';
 import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { ClosuresChanged, PlaceDatedFacts } from '../../api/responses/periods.js';
@@ -51,19 +51,24 @@ export async function getDatedFacts(
   await placeScope(experienceId, caller);
   const held = await heldPeriodsOf(pool, experienceId);
   const kindIds = await kindsOf(pool, experienceId);
+  const { rows: [place] } = await pool.query<{ claims: string[] }>('SELECT curated_fields AS claims FROM experiences WHERE id = $1', [experienceId]);
   return {
     facts: await Promise.all((Object.keys(DATED_FACT_RULES) as DatedFact[]).map(async (fact) => {
       const rule = DATED_FACT_RULES[fact];
+      const periods = held[fact]?.periods ?? [];
       return {
         fact,
-        periods: (held[fact]?.periods ?? []).map(({ from, ended, until, ending, what }) => ({ from, ended, until, ending, ...(what ? { what } : {}) })),
+        periods: periods.map(({ from, ended, until, ending, what }) => ({ from, ended, until, ending, ...(what ? { what } : {}) })),
         source: await rule.whose(pool, held[fact]),
-        addable: rule.addable(kindIds),
+        addable: rule.addable(kindIds, place?.claims ?? []) && !holdsItsOne(fact, periods),
         choices: [...rule.choices(kindIds)],
       };
     })),
   };
 }
+
+/** Whether the list takes no other period: a fact of one day, a founding, holds one. */
+const holdsItsOne = (fact: DatedFact, periods: readonly unknown[]): boolean => DATED_FACTS[fact].days === 'start' && periods.length > 0;
 
 /**
  * The end the curator sent, or the one held where they left it as it was: the
@@ -129,13 +134,14 @@ export async function changeDatedFact(
     const move = moveOf(periods, body);
     if (!move) return refuse({ status: 409, error: `That ${rule.one} is no longer there. Reload to see it` });
     const { was, now } = move;
+    if (!was && holdsItsOne(body.fact, periods)) return refuse({ status: 409, error: `A ${rule.one} is already there. Reload to see it` });
     // A run's dates saved as they are become the curator's; a curator's own would only repeat themselves in the log.
     if (held && was && now && samePeriod(was, now) && statedByCurator(held)) {
       return refuse({ status: 409, error: 'Already answered: nothing here differs from what is recorded' });
     }
     const barred = now && rule.barred(move, await kindsOf(client, experienceId));
     if (barred) return refuse(barred);
-    const written = await rule.write(client, locked.lock, listAfter(periods, move), caller.id);
+    const written = await rule.write(client, locked.lock, { periods: listAfter(periods, move), move, curatorId: caller.id });
     if ('refusal' in written) return refuse(written.refusal);
     await logCurationAct(client, {
       experienceId, curatorId: caller.id, regionId, action: rule.action, reasonCode: body.reasonCode,

@@ -21,7 +21,8 @@
  * curator sets, changes or takes off (`KindStarts`, #3133); its dates are not
  * listed again under it where they are no more than that start. The place's
  * uses, its ruins and its spans not in worship have rows of one kind
- * (`DatedFactRows`, #3353).
+ * (`DatedFactRows`), and they and its founding are corrected in one form
+ * (#3353).
  */
 
 import { useState } from 'react';
@@ -38,11 +39,12 @@ import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { HelpHint } from '../curation/HelpHint';
 import { ReasonedButton, ReasonPick, type PickedReason } from './ReasonPick';
 import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type PickedDay } from './DayChoice';
-import { placeDateRows, standingRows } from './periodWords';
+import { placeDateRows, standingRows, type PeriodDate } from './periodWords';
 import { FoundingEdit } from './FoundingEdit';
 import { PastPositionsRows } from './PastPositionsRows';
 import { DatedFactRows } from './DatedFactRows';
 import { KindStarts } from './KindStarts';
+import { useDatedFacts } from './useDatedFact';
 
 /** How a place's standing may end, in the order the list offers them; a kind's closing is not among them. */
 export type PlaceEndingChoice = Exclude<PlaceEnding, 'closed'>;
@@ -71,9 +73,7 @@ export function EndingChoice<E extends PlaceEnding = PlaceEndingChoice>({ value,
 interface Props {
   experienceId: number;
   name: string;
-  /** The kinds the place is offered in: an art museum's founding can be added (`FoundingEdit`). */
-  kindIds: readonly number[];
-  /** Their names, which a kind's start lists the place's lists by (`KindStarts`). */
+  /** The names of the kinds the place is offered in, which a kind's start lists the place's lists by (`KindStarts`). */
   kindNames?: ReadonlyMap<number, string>;
   /** The region the curator has open, which the log names (#863). */
   regionId?: number | null;
@@ -87,7 +87,7 @@ interface Props {
  * 1830", #3174), and no "Built 1830" where its standing starts on it.
  */
 function DateRows({ periods, of = 'place', founded = null }: {
-  periods: PlaceStanding['periods']; of?: 'place' | 'kind'; founded?: PlaceStanding['founded'];
+  periods: PlaceStanding['periods']; of?: 'place' | 'kind'; founded?: PeriodDate | null;
 }) {
   const rows = of === 'place' ? placeDateRows(periods, founded) : standingRows(periods, of);
   return (
@@ -166,12 +166,13 @@ function endFormOf(data: PlaceStanding, endOf: KindRow | null, offer: PickedDay 
   };
 }
 
-export function PlaceDatesSection({ experienceId, name, kindIds, kindNames, regionId, onAnswered }: Props) {
+export function PlaceDatesSection({ experienceId, name, kindNames, regionId, onAnswered }: Props) {
   const queryClient = useQueryClient();
   const standing = useQuery({
     queryKey: queryKeys.curation.placeStanding(experienceId),
     queryFn: () => fetchExperienceStanding(experienceId),
   });
+  const { read: facts, unread } = useDatedFacts(experienceId);
   const [editing, setEditing] = useState(false);
   // The kind whose end the form records; none for the place's own.
   const [endOf, setEndOf] = useState<KindRow | null>(null);
@@ -190,7 +191,9 @@ export function PlaceDatesSection({ experienceId, name, kindIds, kindNames, regi
   });
 
   const data = standing.data;
-  if (!data) return null;
+  // A founding words the standing beside it, so the dates wait for both: never "Built 1830" and then "Founded 1830".
+  if (!data || !facts.isFetched) return null;
+  const founded = facts.data?.facts.find((one) => one.fact === 'founded')?.periods.at(0)?.from ?? null;
   const last = data.periods.at(-1);
   const offer: PickedDay | null = data.gone && last?.until && last.until.span === null
     ? { year: last.until.year, month: last.until.month, day: last.until.day }
@@ -224,9 +227,9 @@ export function PlaceDatesSection({ experienceId, name, kindIds, kindNames, regi
         <Typography variant="subtitle2">Dates</Typography>
         <HelpHint label="what happens to these dates" text="A later run that reads other dates asks you on the review page." />
       </Stack>
-      {data.periods.length === 0 && !data.founded
+      {data.periods.length === 0 && !founded && !unread
         ? <Typography variant="body2" color="text.secondary">No dates recorded.</Typography>
-        : <DateRows periods={data.periods} founded={data.founded} />}
+        : <DateRows periods={data.periods} founded={founded} />}
       {data.source && (
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
           {sourceHref ? <Link href={sourceHref} target="_blank" rel="noopener noreferrer">From {data.source}: {name}</Link> : `From ${data.source}`}
@@ -235,6 +238,11 @@ export function PlaceDatesSection({ experienceId, name, kindIds, kindNames, regi
       )}
       {!data.source && data.byCurator && (
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>Set by a curator</Typography>
+      )}
+      {unread && (
+        <Alert severity="error" sx={{ mt: 1 }} action={<Button size="small" onClick={() => facts.refetch()}>Try again</Button>}>
+          Could not read all of its dates.
+        </Alert>
       )}
       <KindStarts
         experienceId={experienceId} name={name} standing={data} kindNames={kindNames} regionId={regionId} onAnswered={onAnswered}
@@ -268,9 +276,7 @@ export function PlaceDatesSection({ experienceId, name, kindIds, kindNames, regi
         ) : (
           <Button size="small" variant="outlined" onClick={openEnd}>It no longer stands…</Button>
         )}
-        <FoundingEdit
-          experienceId={experienceId} name={name} standing={data} kindIds={kindIds} regionId={regionId} onAnswered={onAnswered}
-        />
+        <FoundingEdit experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
       </Stack>
 
       <Dialog open={editing} onClose={() => setEditing(false)} maxWidth="xs" fullWidth>

@@ -13661,10 +13661,6 @@ export interface PlaceStanding {
   item: string | null;
   /** Whether a curator set them, or decided the source's view. */
   byCurator: boolean;
-  /** When the institution the place is was founded (#3174); null where it holds no founding. */
-  founded: PeriodDate | null;
-  /** Whether a curator set the founding or took it off, so no run fills it (#3174). */
-  foundingByCurator: boolean;
   /** Each kind the place is in that reads a start of its own (`KINDS_READING_A_START`), with that start. */
   starts: KindStart[];
 }
@@ -13675,22 +13671,8 @@ export type PlaceStandingBodyAnswer = typeof PlaceStandingBodyAnswer[keyof typeo
 export const PlaceStandingBodyAnswer = {
   gone: 'gone',
   stands: 'stands',
-  founded: 'founded',
   began: 'began',
 } as const;
-
-/**
- * With founded: the day the institution was founded, a year before the common era negative; null takes the founding off.
- */
-export type PlaceStandingBodyFounded = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
 
 /**
  * With began: the day the place became what the kind offers it as; null for since it was built, which takes the kind's own start off.
@@ -13749,30 +13731,6 @@ export const PlaceStandingBodyReasonCode = {
   'own-website': 'own-website',
 } as const;
 
-export type PlaceStandingBodyExpectedFoundedSpan = typeof PlaceStandingBodyExpectedFoundedSpan[keyof typeof PlaceStandingBodyExpectedFoundedSpan] | null;
-
-
-export const PlaceStandingBodyExpectedFoundedSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
- * With founded: the founding as the curator saw it, null for none.
- */
-export type PlaceStandingBodyExpectedFounded = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  span: PlaceStandingBodyExpectedFoundedSpan;
-  circa: boolean;
-} | null;
-
 export type PlaceStandingBodyExpectedBeganSpan = typeof PlaceStandingBodyExpectedBeganSpan[keyof typeof PlaceStandingBodyExpectedBeganSpan] | null;
 
 
@@ -13799,16 +13757,12 @@ export type PlaceStandingBodyExpectedBegan = {
 
 export type PlaceStandingBodyExpected = {
   gone: boolean;
-  /** With founded: the founding as the curator saw it, null for none. */
-  founded?: PlaceStandingBodyExpectedFounded;
   /** With began: the kind's own start as the curator saw it, null for since it was built. */
   began?: PlaceStandingBodyExpectedBegan;
 };
 
 export interface PlaceStandingBody {
   answer: PlaceStandingBodyAnswer;
-  /** With founded: the day the institution was founded, a year before the common era negative; null takes the founding off. */
-  founded?: PlaceStandingBodyFounded;
   /** With began: the day the place became what the kind offers it as; null for since it was built, which takes the kind's own start off. */
   began?: PlaceStandingBodyBegan;
   /** With gone: the day it ended, a year before the common era negative; null or absent where it is not known. */
@@ -14512,7 +14466,7 @@ export type PastPositionChangeBody = {
 };
 
 /**
- * Its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`).
+ * Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`) or its founding (`founded`).
  */
 export type HeldDatedFactFact = typeof HeldDatedFactFact[keyof typeof HeldDatedFactFact];
 
@@ -14521,6 +14475,7 @@ export const HeldDatedFactFact = {
   ruined: 'ruined',
   secular: 'secular',
   used: 'used',
+  founded: 'founded',
 } as const;
 
 export type HeldDatedFactChoicesItem = {
@@ -14529,7 +14484,7 @@ export type HeldDatedFactChoicesItem = {
 };
 
 export interface HeldDatedFact {
-  /** Its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`). */
+  /** Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`) or its founding (`founded`). */
   fact: HeldDatedFactFact;
   /** In time order, the one whose start is not known first. A change or a removal names one by sending it back as `seen`. */
   periods: Period[];
@@ -14538,14 +14493,14 @@ export interface HeldDatedFact {
      * @nullable
      */
   source: string | null;
-  /** Whether one may be added on this place: a span not in worship only on a place in Places of worship, a use only where a kind of the place names one. */
+  /** Whether one may be added on this place: a span not in worship only on a place in Places of worship, a use only where a kind of the place names one, a founding on an art museum or where a curator took one off, and no second founding. */
   addable: boolean;
   /** What a use may be named: the types of the kinds the place is in, World Heritage's criteria left out. Empty for a fact whose periods have no name. */
   choices: HeldDatedFactChoicesItem[];
 }
 
 /**
- * The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236.
+ * The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830.
  */
 export interface PlaceDatedFacts {
   facts: HeldDatedFact[];
@@ -14553,11 +14508,11 @@ export interface PlaceDatedFacts {
 
 export type DatedFactChangeBody = {
   act: 'add';
-  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`). */
-  fact: 'ruined' | 'secular' | 'used';
+  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`) or the founding of the institution it is (`founded`). */
+  fact: 'ruined' | 'secular' | 'used' | 'founded';
   /** The period as the curator says it. */
   period: {
-  /** The first day of it, or null where that is not known. */
+  /** The first day of it, or null where that is not known, which a founding may not be. */
   from: {
   /**
      * @minimum -9007199254740991
@@ -14567,7 +14522,7 @@ export type DatedFactChangeBody = {
   month: number | null;
   day: number | null;
 } | null;
-  /** Whether it has ended: false while it still holds. */
+  /** Whether it has ended: false while it still holds, and always on a founding. */
   ended: boolean;
   /** The last day of it; null while it still holds, or where it ended on a day not known, which only a use may. */
   until: {
@@ -14587,7 +14542,7 @@ export type DatedFactChangeBody = {
   what?: string;
 };
   /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
-  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held';
+  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held' | 'source-page';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -14598,8 +14553,8 @@ export type DatedFactChangeBody = {
   regionId?: number;
 } | {
   act: 'change';
-  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`). */
-  fact: 'ruined' | 'secular' | 'used';
+  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`) or the founding of the institution it is (`founded`). */
+  fact: 'ruined' | 'secular' | 'used' | 'founded';
   /** The period the act is on, as the read gave it when the form opened: its days to their precision, whether it had ended, and a use's name. The period held is found by it, and a list that no longer holds it answers 409. */
   seen: {
   from: {
@@ -14633,7 +14588,7 @@ export type DatedFactChangeBody = {
 };
   /** The period as the curator says it. */
   period: {
-  /** The first day of it, or null where that is not known. */
+  /** The first day of it, or null where that is not known, which a founding may not be. */
   from: {
   /**
      * @minimum -9007199254740991
@@ -14643,7 +14598,7 @@ export type DatedFactChangeBody = {
   month: number | null;
   day: number | null;
 } | null;
-  /** Whether it has ended: false while it still holds. */
+  /** Whether it has ended: false while it still holds, and always on a founding. */
   ended: boolean;
   /** The last day of it; null while it still holds, or where it ended on a day not known, which only a use may. */
   until: {
@@ -14663,7 +14618,7 @@ export type DatedFactChangeBody = {
   what?: string;
 };
   /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
-  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held';
+  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held' | 'source-page';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -14674,8 +14629,8 @@ export type DatedFactChangeBody = {
   regionId?: number;
 } | {
   act: 'remove';
-  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`). */
-  fact: 'ruined' | 'secular' | 'used';
+  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`) or the founding of the institution it is (`founded`). */
+  fact: 'ruined' | 'secular' | 'used' | 'founded';
   /** The period the act is on, as the read gave it when the form opened: its days to their precision, whether it had ended, and a use's name. The period held is found by it, and a list that no longer holds it answers 409. */
   seen: {
   from: {
@@ -14708,7 +14663,7 @@ export type DatedFactChangeBody = {
   what?: string;
 };
   /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
-  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held';
+  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held' | 'source-page';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -22852,7 +22807,7 @@ export const getPostExperiencesByIdDatedFactsUrl = (id: number,) => {
 
 /**
  * Requires a curator or an admin.
- * @summary Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses
+ * @summary Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses, its founding
  */
 export const postExperiencesByIdDatedFacts = async (id: number,
     datedFactChangeBody: DatedFactChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {

@@ -19826,7 +19826,7 @@
       },
       "post": {
         "operationId": "postExperiencesByIdDatedFacts",
-        "summary": "Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses",
+        "summary": "Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses, its founding",
         "tags": [
           "experiences"
         ],
@@ -28945,9 +28945,10 @@
                 "enum": [
                   "ruined",
                   "secular",
-                  "used"
+                  "used",
+                  "founded"
                 ],
-                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`)."
+                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`) or the founding of the institution it is (`founded`)."
               },
               "period": {
                 "type": "object",
@@ -28997,11 +28998,11 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The first day of it, or null where that is not known."
+                    "description": "The first day of it, or null where that is not known, which a founding may not be."
                   },
                   "ended": {
                     "type": "boolean",
-                    "description": "Whether it has ended: false while it still holds."
+                    "description": "Whether it has ended: false while it still holds, and always on a founding."
                   },
                   "until": {
                     "anyOf": [
@@ -29073,7 +29074,8 @@
                   "rebuilt",
                   "never-ruined",
                   "own-website",
-                  "services-held"
+                  "services-held",
+                  "source-page"
                 ],
                 "description": "Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`)."
               },
@@ -29107,9 +29109,10 @@
                 "enum": [
                   "ruined",
                   "secular",
-                  "used"
+                  "used",
+                  "founded"
                 ],
-                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`)."
+                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`) or the founding of the institution it is (`founded`)."
               },
               "seen": {
                 "type": "object",
@@ -29310,11 +29313,11 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The first day of it, or null where that is not known."
+                    "description": "The first day of it, or null where that is not known, which a founding may not be."
                   },
                   "ended": {
                     "type": "boolean",
-                    "description": "Whether it has ended: false while it still holds."
+                    "description": "Whether it has ended: false while it still holds, and always on a founding."
                   },
                   "until": {
                     "anyOf": [
@@ -29386,7 +29389,8 @@
                   "rebuilt",
                   "never-ruined",
                   "own-website",
-                  "services-held"
+                  "services-held",
+                  "source-page"
                 ],
                 "description": "Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`)."
               },
@@ -29421,9 +29425,10 @@
                 "enum": [
                   "ruined",
                   "secular",
-                  "used"
+                  "used",
+                  "founded"
                 ],
-                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`)."
+                "description": "Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`) or the founding of the institution it is (`founded`)."
               },
               "seen": {
                 "type": "object",
@@ -29585,7 +29590,8 @@
                   "rebuilt",
                   "never-ruined",
                   "own-website",
-                  "services-held"
+                  "services-held",
+                  "source-page"
                 ],
                 "description": "Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`)."
               },
@@ -35822,9 +35828,10 @@
             "enum": [
               "ruined",
               "secular",
-              "used"
+              "used",
+              "founded"
             ],
-            "description": "Its ruins (`ruined`), its spans not in worship (`secular`) or its uses (`used`)."
+            "description": "Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`) or its founding (`founded`)."
           },
           "periods": {
             "type": "array",
@@ -35842,7 +35849,7 @@
           },
           "addable": {
             "type": "boolean",
-            "description": "Whether one may be added on this place: a span not in worship only on a place in Places of worship, a use only where a kind of the place names one."
+            "description": "Whether one may be added on this place: a span not in worship only on a place in Places of worship, a use only where a kind of the place names one, a founding on an art museum or where a curator took one off, and no second founding."
           },
           "choices": {
             "type": "array",
@@ -45267,7 +45274,7 @@
           "facts"
         ],
         "additionalProperties": false,
-        "description": "The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236."
+        "description": "The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830."
       },
       "PlaceFocus": {
         "type": "object",
@@ -46398,21 +46405,6 @@
             "type": "boolean",
             "description": "Whether a curator set them, or decided the source's view."
           },
-          "founded": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/PeriodDate"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "When the institution the place is was founded (#3174); null where it holds no founding."
-          },
-          "foundingByCurator": {
-            "type": "boolean",
-            "description": "Whether a curator set the founding or took it off, so no run fills it (#3174)."
-          },
           "starts": {
             "type": "array",
             "items": {
@@ -46428,8 +46420,6 @@
           "source",
           "item",
           "byCurator",
-          "founded",
-          "foundingByCurator",
           "starts"
         ],
         "additionalProperties": false,
@@ -46443,55 +46433,7 @@
             "enum": [
               "gone",
               "stands",
-              "founded",
               "began"
-            ]
-          },
-          "founded": {
-            "description": "With founded: the day the institution was founded, a year before the common era negative; null takes the founding off.",
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "year": {
-                    "type": "integer",
-                    "minimum": -9007199254740991,
-                    "maximum": 9007199254740991
-                  },
-                  "month": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 12
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "day": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 31
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  }
-                },
-                "required": [
-                  "year",
-                  "month",
-                  "day"
-                ]
-              },
-              {
-                "type": "null"
-              }
             ]
           },
           "began": {
@@ -46648,73 +46590,6 @@
             "properties": {
               "gone": {
                 "type": "boolean"
-              },
-              "founded": {
-                "description": "With founded: the founding as the curator saw it, null for none.",
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "year": {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      "month": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "day": {
-                        "anyOf": [
-                          {
-                            "type": "integer",
-                            "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "span": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "enum": [
-                              "decade",
-                              "century",
-                              "millennium"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "circa": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "year",
-                      "month",
-                      "day",
-                      "span",
-                      "circa"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
               },
               "began": {
                 "description": "With began: the kind's own start as the curator saw it, null for since it was built.",

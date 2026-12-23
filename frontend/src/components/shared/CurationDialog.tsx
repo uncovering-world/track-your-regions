@@ -634,7 +634,6 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
           key={`dates-${experience.id}`}
           experienceId={experience.id}
           name={experience.name}
-          kindIds={experience.kinds?.map((kind) => kind.kind_id) ?? [experience.kind_id]}
           kindNames={experience.kinds && new Map(experience.kinds.map((kind) => [kind.kind_id, kind.kind_name]))}
           regionId={regionId}
           onAnswered={invalidateCaches}

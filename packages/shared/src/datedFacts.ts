@@ -1,10 +1,11 @@
 /**
  * The dated facts of a place a curator corrects through one endpoint and one
- * form (#3353, ADR-0302), each with what its period holds besides its days
- * and the reasons each act offers. The endpoint refuses a body by this table
- * and the form is drawn from it, so neither offers what the other refuses. A
- * fact is named as the periods it is held in (`PERIOD_SAYS`, `lifetime.ts`),
- * and every reason is one of `CURATION_REASON_CODES` (`curationLog.ts`).
+ * form (#3353, ADR-0302), each with which days its period takes, what it holds
+ * besides them and the reasons each act offers. The endpoint refuses a body by
+ * this table and the form is drawn from it, so neither offers what the other
+ * refuses. A fact of the place is named as the periods it is held in
+ * (`PERIOD_SAYS`, `lifetime.ts`), and every reason is one of
+ * `CURATION_REASON_CODES` (`curationLog.ts`).
  */
 
 /** What a curator does to a fact's list of periods. */
@@ -17,6 +18,7 @@ export const DATED_FACTS = {
    * until it was rebuilt by 2005. Taken off where the place was never one.
    */
   ruined: {
+    days: 'span',
     named: false,
     endsUnknown: false,
     reasons: {
@@ -31,6 +33,7 @@ export const DATED_FACTS = {
    * off where services are held there.
    */
   secular: {
+    days: 'span',
     named: false,
     endsUnknown: false,
     reasons: {
@@ -45,6 +48,7 @@ export const DATED_FACTS = {
    * the place is in, and may have ended on a day nobody knows.
    */
   used: {
+    days: 'span',
     named: true,
     endsUnknown: true,
     reasons: {
@@ -53,7 +57,23 @@ export const DATED_FACTS = {
       remove: ['place-history', 'own-website', 'official-notice', 'other'],
     },
   },
+  /**
+   * When the institution it is was founded (#3174): the Gemäldegalerie in 1830.
+   * Taken off a place read as an institution that is not one.
+   */
+  founded: {
+    days: 'start',
+    named: false,
+    endsUnknown: false,
+    reasons: {
+      add: ['source-page', 'place-history', 'official-notice', 'other'],
+      change: ['source-page', 'place-history', 'official-notice', 'other'],
+      remove: ['source-page', 'place-history', 'official-notice', 'other'],
+    },
+  },
 } as const satisfies Record<string, {
+  /** Which days its period takes: from one until another, or its start alone, and then the list holds one at most. */
+  days: 'span' | 'start';
   /** Whether a period names what it was (`what`). */
   named: boolean;
   /** Whether a period may have ended on a day not known. */

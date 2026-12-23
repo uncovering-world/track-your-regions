@@ -79,8 +79,8 @@ export function laterStart(own: readonly SourcedPeriod[] | undefined, place: rea
   return comparePlaceDates(last.from, began) > 0 ? last.from : null;
 }
 
-/** A start as the log keeps it: its date to its precision, or null for since it was built. */
-const loggedDate = (date: PlaceDate | null) =>
+/** A start or a founding as the log keeps it: its date to its precision, or null for none. */
+export const loggedDate = (date: PlaceDate | null) =>
   (date ? { year: date.year, month: date.month, day: date.day, span: date.span, circa: date.circa } : null);
 
 /** Whose word a held list is: "Curators" for a curator's, else its source's name; null where none is held. */
