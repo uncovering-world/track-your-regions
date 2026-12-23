@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-kevin-s-arcade
+ids: {wikidata: Q116814980}
+statements:
+  name: "St Kevin's Arcade"
+  alias: [St Kevins Arcade]
+  shape: point
+  location: {lat: -36.857563, lon: 174.76015}
+  address: "183 Karangahape Road, Auckland 1010"
+  placed_in: New Zealand > Auckland
+  within: {value: karangahape-road, source: "https://www.aucklandnz.com/explore/st-kevins-arcade"}
+  construction:
+    - {until: "1926", source: "https://www.stkevinsarcade.co.nz/history", note: "made larger"}
+    - {until: "1924", source: "https://www.stkevinsarcade.co.nz/history"}
+  maker: {value: Walter Arthur Cumming, role: architect, source: "https://en.wikipedia.org/wiki/Karangahape_Road"}
+  use: {value: shopping arcade, from: "1924", source: "https://www.stkevinsarcade.co.nz/history"}
+  stood: {from: "1924", source: "https://www.stkevinsarcade.co.nz/history"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/st-kevins-arcade", note: "every day 7:00-3:00 (page of December 2026); the shops keep hours of their own"}
+  visible: something
+  website: "https://www.stkevinsarcade.co.nz/"
+  picture: "20230218 134824 St Kevins Arcade.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.aucklandnz.com/explore/st-kevins-arcade"
+  - "https://www.stkevinsarcade.co.nz/history"
+  - "https://en.wikipedia.org/wiki/Karangahape_Road"
+  - "https://www.stkevinsarcade.co.nz/"
+  - "https://en.wikipedia.org/wiki/Myers_Park,_Auckland"
+  - "https://www.wikidata.org/wiki/Q116814980"
+unmodelled: []
+notes: |
+  An arcade of the 1920s on K Road, with vintage clothes, second-hand books, cafés, wine and music bars. It is also the way from the street into Myers Park.
+  The big house of the Nathan family, St Keven's, stood here until 1920; they had left it in 1918. The family had given a strip of land for a way from the street to the park, and the arcade was built on it.

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: britomart-precinct
+statements:
+  name: Britomart
+  alias: [Britomart precinct]
+  shape: area
+  location: {value: {lat: -36.84443, lon: 174.76868}, source: "https://www.aucklandnz.com/explore/britomart"}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "2026", source: "https://britomart.org/art", note: "the artwork Waitī Waitā on the station's plaza"}
+    - {until: "2020", source: "https://britomart.org/art", note: "the mural Maunga, and Aroha ki te Ora, panels of aluminium on Galway Street"}
+    - {until: "2011", source: "https://britomart.org/architecture", note: "the Westpac and EY Building on Takutai Square; the seven posts Pou Tū Te Rangi are of the same year, by https://britomart.org/art"}
+    - {from: "2001-10", until: "2003-07", source: "https://en.wikipedia.org/wiki/Waitematā_railway_station", note: "the station behind the old Chief Post Office"}
+    - {until: "2003", source: "https://britomart.org/art", note: "the fountain Te Rou Kai"}
+    - {until: "1912-11-20", source: "https://britomart.org/architecture", note: "the Chief Post Office, the day it was opened"}
+    - {until: "1904", source: "https://britomart.org/architecture", note: "Australis House"}
+    - {until: "1903", source: "https://britomart.org/architecture", note: "the warehouse of A. H. Nathan"}
+    - {until: "1899-05", source: "https://britomart.org/architecture", note: "the Northern Steamship Building"}
+  maker:
+    - {value: John Campbell, role: architect, source: "https://britomart.org/architecture", note: "the Chief Post Office, with John Paton"}
+    - {value: John Paton, role: architect, source: "https://britomart.org/architecture", note: "the Chief Post Office"}
+    - {value: Mario Madayag, role: architect, source: "https://britomart.org/architecture", note: "the station, with Jasmax"}
+    - {value: Jasmax, role: architect, source: "https://britomart.org/architecture", note: "the station"}
+    - {value: Wilson and Moodie, role: architect, source: "https://britomart.org/architecture", note: "the A. H. Nathan warehouse"}
+    - {value: Mitchell & Watt, role: architect, source: "https://britomart.org/architecture", note: "Australis House"}
+    - {value: Johnson Pilton Walker, role: architect, source: "https://britomart.org/architecture", note: "the Westpac and EY Building, with Peddle Thorp; the page prints Johnston"}
+    - {value: Peddle Thorp, role: architect, source: "https://britomart.org/architecture", note: "the same building, and the joining of Australis House and the Nathan warehouse"}
+    - {value: Chris Bailey, role: artist, source: "https://britomart.org/art", note: "Pou Tū Te Rangi, 2011"}
+    - {value: Lonnie Hutchinson, role: artist, source: "https://britomart.org/art", note: "Aroha ki te Ora, 2020"}
+    - {value: Graham Tipene, role: artist, source: "https://britomart.org/art", note: "Waitī Waitā, 2026"}
+    - {value: Cheshire Architects, role: architect, source: "https://britomart.org/architecture", note: "the buildings along Te Ara Tahuhu, the planted lane from the station to Takutai Square"}
+    - {value: Chaz Doherty, role: artist, source: "https://britomart.org/architecture", note: "Te Rou Kai, the fountain on Takutai Square, 2003"}
+    - {value: Renata Blair, role: artist, source: "https://britomart.org/architecture", note: "the same fountain"}
+    - {value: Bernard Makoare, role: artist, source: "https://britomart.org/architecture", note: "the same fountain"}
+    - {value: Shane Cotton, role: artist, source: "https://britomart.org/architecture", note: "the mural Maunga on Excelsior House, 2020"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/britomart", note: "a quarter of the centre, above Waitematā Station; a market on Takutai Square on Saturday 8:00-14:00, by https://www.aucklandnz.com/explore/britomart-saturday-market"}
+  visible: something
+  website: "https://britomart.org/"
+  picture: "Galway Street, Auckland PA01.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.aucklandnz.com/explore/britomart"
+  - "https://britomart.org/architecture"
+  - "https://britomart.org/"
+  - "https://britomart.org/about"
+  - "https://britomart.org/art"
+  - "https://www.aucklandnz.com/explore/britomart-saturday-market"
+  - "https://www.aucklandnz.com/explore/shopping-in-britomart"
+  - "https://en.wikipedia.org/wiki/Waitematā_railway_station"
+unmodelled: []
+notes: |
+  Nine blocks of restored warehouses and new buildings between the harbour and the station, with shops, restaurants, lanes of plants and a lawn on Takutai Square.
+  In 2002, when the trains had come back to the centre, it was a gravel car park with a ring of mostly derelict old buildings round it. The council asked for bids that year and gave the work in 2004 to a group of firms; one of them bought the others out and has been called Cooper and Company since 2008.
+  The old Chief Post Office of 1912, by John Campbell and John Paton, is the entrance to the station, which was called Britomart: it was given the name Waitematā in March 2023 and has been shown under it since 21 September 2025.
+  Point Britomart, which gave the name, was dug away in the 1870s and 1880s to fill in the bay for the railway.
+  No Wikidata item of the quarter was found: one is of the station and one of the street Britomart Place.

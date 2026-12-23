@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: waitemata-harbour
+ids: {wikidata: Q1759376}
+statements:
+  name: Waitematā Harbour
+  alias: [Waitemata Harbour, Auckland Harbour, {value: Te Whanga-nui o Toi, until: "", source: "https://en.wikipedia.org/wiki/Waitematā_Harbour", note: "the oldest Māori name, the big bay of Toi"}]
+  shape: area
+  location: {lat: -36.83, lon: 174.73}
+  within: {value: hauraki-gulf, source: "https://en.wikipedia.org/wiki/Waitematā_Harbour", note: "an arm of the gulf"}
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Waitematā_Harbour", note: "from its shores, its beaches and the ferries; after heavy rain, on about 52 days a year, the old sewers of the western suburbs overflow into it and health warnings are put up at the beaches"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Waitematā_Harbour"
+  picture: "AucklandHarbourBridge.jpg"
+  outline: {osm: relation/8536013}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Waitematā_Harbour"
+  - "https://de.wikipedia.org/wiki/Waitematā_Harbour"
+  - "https://www.wikidata.org/wiki/Q1759376"
+unmodelled: []
+notes: |
+  The arm of the sea that Auckland lies on, about 180 square kilometres of water that run 18 kilometres inland from the Hauraki Gulf. The city is on its southern shore, the North Shore opposite, and the Harbour Bridge crosses it at the narrowest point.
+  It is a valley the sea has drowned. In the west and the north it ends in mudflats with mangroves. A flow of lava, the Meola Reef, reaches almost across it.
+  The name is mostly given as the sparkling or the obsidian waters. The English article holds that wrong by the grammar, and tells of a sacred stone, Te Mata, laid on a rock in the harbour by the chief Kahumatamomoe.
+  A large new sewer, the Central Interceptor, is to cut the overflows by some 80 percent; the article expects it around 2026, and no page read says that it works.

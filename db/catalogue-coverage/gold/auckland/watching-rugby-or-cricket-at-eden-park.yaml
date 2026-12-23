@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: watching-rugby-or-cricket-at-eden-park
+statements:
+  name: Watching rugby or cricket at Eden Park
+  shape: none
+  is_class: true
+  placed_in: {value: New Zealand > Auckland, source: judgement, note: "the stadium's"}
+  held_at: {value: eden-park, source: "https://edenpark.co.nz/events"}
+  season_rule: {value: "Cricket in summer, from December; rugby union mostly in winter, with the Blues from February 2027", source: "https://en.wikipedia.org/wiki/Eden_Park", note: "the days are those of the stadium's list of events"}
+  access: {value: open, source: "https://edenpark.co.nz/events", note: "by ticket; the stadium takes cards only, by its own page"}
+  picture: "Blues vs Hurricanes 2020 Super Rugby Aoteraoa.jpg"
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://edenpark.co.nz/events"
+  - "https://en.wikipedia.org/wiki/Eden_Park"
+  - "https://edenpark.co.nz/events/auckland-v-northern-districts-sunday-27-december-2026"
+  - "https://edenpark.co.nz/events/blues-v-crusaders-sunday-28-february-2027"
+  - "https://www.aucklandnz.com/explore/eden-park"
+  - "https://www.aucklandnz.com/events/all-events/2026-dhl-super-rugby-pacific-blues-v-crusaders"
+unmodelled: []
+notes: |
+  Eden Park is where the All Blacks, the national rugby team, have not lost a test since 1994, by the article on the stadium. Their last test here was a win over Ireland, 40 to 21, on 18 July 2026.
+  On other days one sees the Blues, the city's team in Super Rugby: against the Hurricanes on 13 February and the Crusaders on 28 February 2027. In summer Auckland plays cricket here in the Super Smash, on 27 December 2026 against Northern Districts.
+  The All Blacks play South Africa here on 10 July 2027 and Australia on 7 August, and rugby league has a State of Origin match on 16 June.
+  Kingsland station is next to the gates, and there are plenty of pubs in Kingsland for before and after.

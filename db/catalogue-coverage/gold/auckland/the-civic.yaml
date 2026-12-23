@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-civic
+ids: {wikidata: Q4391509}
+statements:
+  name: The Civic
+  alias: [Civic Theatre, Auckland Civic Theatre]
+  shape: point
+  location: {lat: -36.851072, lon: 174.76392}
+  address: "269-287 Queen Street, Auckland"
+  placed_in: New Zealand > Auckland
+  within: {value: queen-street, source: "https://www.aucklandlive.co.nz/venue/the-civic", note: "at the corner of Wellesley Street"}
+  construction:
+    - {from: "1997", until: "1999", source: "https://www.heritage.org.nz/list-details/100/Listing", note: "a tower for the stage machinery added at the back, with the restoration; the English article has 1998-1999"}
+    - {until: "1975", source: "https://www.heritage.org.nz/list-details/100/Listing", note: "a second cinema built in the basement tearoom, since taken out"}
+    - {until: "1952", source: "https://www.heritage.org.nz/list-details/100/Listing", note: "changes for the wide screen"}
+    - {until: "1929", source: "https://www.heritage.org.nz/list-details/100/Listing", note: "within nine months, by https://www.aucklandlive.co.nz/news/10-facts-you-may-or-may-not-know-about-the-civic, or eight, by the English article"}
+  maker:
+    - {value: Charles Bohringer, role: architect, source: "https://www.heritage.org.nz/list-details/100/Listing"}
+    - {value: William Leighton, role: architect, source: "https://www.heritage.org.nz/list-details/100/Listing"}
+    - {value: Fletcher Construction, role: builder, source: "https://en.wikipedia.org/wiki/Civic_Theatre_(Auckland)"}
+  use:
+    - {value: "theatre for musicals, concerts and films", from: "1999-12-20", source: "https://en.wikipedia.org/wiki/Civic_Theatre_(Auckland)", note: "reopened after a restoration"}
+    - {value: cinema, from: "1929-12-20", until: "1998~", source: "https://en.wikipedia.org/wiki/Civic_Theatre_(Auckland)", note: "until the restoration of 1998-1999"}
+  stood: {from: "1929-12-20", source: "https://en.wikipedia.org/wiki/Civic_Theatre_(Auckland)", note: "the day it was opened"}
+  access: {value: open, source: "https://www.aucklandlive.co.nz/venue/the-civic", note: "to a show with its ticket, the box office from 90 minutes before; guided tours of one hour, by https://www.aucklandnz.com/explore/the-civic-tours"}
+  visible: something
+  website: "https://www.aucklandlive.co.nz/venue/the-civic"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Civic_Theatre_(Auckland)"
+  picture: "Civic Theatre Auckland.jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://www.aucklandlive.co.nz/venue/the-civic"
+  - "https://www.heritage.org.nz/list-details/100/Listing"
+  - "https://en.wikipedia.org/wiki/Civic_Theatre_(Auckland)"
+  - "https://www.aucklandlive.co.nz/news/10-facts-you-may-or-may-not-know-about-the-civic"
+  - "https://www.aucklandnz.com/explore/the-civic-tours"
+  - "https://en.wikipedia.org/wiki/Queen_Street,_Auckland"
+  - "https://www.wikidata.org/wiki/Q4391509"
+unmodelled:
+  - fact: "Freda Stark danced at The Civic for the American troops in the Second World War"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A picture palace of 1929 with an open-air garden for an auditorium: Moorish turrets and tiled roofs round the walls, and a ceiling of twinkling stars. By the theatre it is the sky over Auckland as it was at ten in the evening on 20 April 1929. The foyer is Indian, with seated Buddhas, twisted columns and hundreds of plaster elephants.
+  Heritage New Zealand calls it the largest cinema of this kind left in Australasia. Thomas O'Brien had it built; the depression and his choice of British films ruined him, by the English article.
+  In the Second World War the dancer Freda Stark, painted in gold, drew the American troops.
+  It has 2,378 seats today. For its opening Heritage New Zealand gives 2,750 and the theatre itself 3,500.

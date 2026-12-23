@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: northwestern-cycleway
+ids: {wikidata: Q7060301}
+statements:
+  name: Northwestern Cycleway
+  alias: [Northwestern Cycle Route]
+  shape: line
+  length_km: {value: 20, source: "https://www.aucklandnz.com/explore/northwestern-cycleway", note: "from the centre out towards Westgate; the English article has 12 km"}
+  location: {lat: -36.8721883, lon: 174.7072291}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {from: "2012-11", until: "2014", source: "https://en.wikipedia.org/wiki/Northwestern_Cycleway", note: "the Grafton Gully Cycleway, its continuation in the centre"}
+    - {from: "2009", until: "2010-04", source: "https://en.wikipedia.org/wiki/Northwestern_Cycleway", note: "the missing piece in Kingsland"}
+    - {until: "2004", source: "https://en.wikipedia.org/wiki/Northwestern_Cycleway", note: "the piece from Waterview towards the city, with a bridge over Great North Road"}
+  stood: {from: "2004", source: "https://en.wikipedia.org/wiki/Northwestern_Cycleway", note: "the year in the article's table; the first stretch, from Te Atatū to Waterview, is older, and no page read dates it"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/northwestern-cycleway", note: "to cyclists and walkers, nearly all of it away from the traffic; about 45 minutes by bicycle from Te Atatū to the centre"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/northwestern-cycleway"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Northwestern_Cycleway"
+  picture: "Cycle Bridge Going Over Great North Road.jpg"
+  line: {osm: relation/1642651}
+kinds:
+  cycling-routes: {}
+sources:
+  - "https://www.aucklandnz.com/explore/northwestern-cycleway"
+  - "https://en.wikipedia.org/wiki/Northwestern_Cycleway"
+  - "https://www.aucklandnz.com/collections/guide-to-amazing-cycle-paths-and-bike-trails-in-au"
+  - "https://www.wikidata.org/wiki/Q7060301"
+unmodelled: []
+notes: |
+  One of the busiest ways into the city by bicycle, beside the Northwestern Motorway. It runs on a low causeway past the marine reserve of Motu Manawa, follows the Rainbow Path for nearly 500 metres beside the Unitec campus in Mount Albert, passes Kingsland, and ends at Upper Queen Street, where the pink Lightpath goes on into the centre.
+  There is a short stretch on the road at Point Chevalier.

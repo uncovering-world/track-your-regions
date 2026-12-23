@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dominion-road
+ids: {wikidata: Q5291070}
+statements:
+  name: Dominion Road
+  alias:
+    - {value: Mt Roskill Road, until: "1907", source: "https://en.wikipedia.org/wiki/Dominion_Road"}
+  shape: line
+  length_km: {value: 7.3, source: "https://en.wikipedia.org/wiki/Dominion_Road"}
+  location: {lat: -36.8968, lon: 174.7443}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {from: "196X", source: "https://en.wikipedia.org/wiki/Dominion_Road", note: "the flyover at New North Road, in the early 1960s, for a motorway that was never built"}
+    - {from: "192X", source: "https://en.wikipedia.org/wiki/Dominion_Road", note: "made longer to the south, past Landscape Road"}
+    - {from: "186X", source: "https://en.wikipedia.org/wiki/Dominion_Road", note: "made into a road"}
+  maker: {value: John Walters, role: builder, source: "https://en.wikipedia.org/wiki/Dominion_Road", note: "the settler who made the first path"}
+  stood: {from: "184X", source: "https://en.wikipedia.org/wiki/Dominion_Road", note: "a path made in the late 1840s by the settler John Walters from his farm to Eden Terrace"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/dominion-road", note: "a street with buses, open at any time"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/dominion-road"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dominion_Road"
+  picture: "Dominion Road, Auckland, L3 lockdown. April 29 Wed.jpg"
+  line: [{osm: way/24617249}, {osm: way/26154981}, {osm: way/26154982}, {osm: way/35681466}, {osm: way/35681467}, {osm: way/52974758}, {osm: way/117594119}, {osm: way/117992406}, {osm: way/117992408}, {osm: way/117992409}, {osm: way/117992410}, {osm: way/128138027}, {osm: way/149846264}, {osm: way/150285889}, {osm: way/162165970}, {osm: way/162165971}, {osm: way/162165972}, {osm: way/162165974}, {osm: way/162165978}, {osm: way/162165980}, {osm: way/163692269}, {osm: way/163692275}, {osm: way/198708627}, {osm: way/198708628}, {osm: way/198708629}, {osm: way/198708630}, {osm: way/306783564}, {osm: way/306783565}, {osm: way/306783566}, {osm: way/334450434}, {osm: way/470872742}, {osm: way/612343409}, {osm: way/612343411}, {osm: way/612343412}, {osm: way/612343413}, {osm: way/612343414}, {osm: way/612343416}, {osm: way/612343417}, {osm: way/612343420}, {osm: way/612359259}, {osm: way/613095406}, {osm: way/613095411}, {osm: way/613095418}, {osm: way/613095430}, {osm: way/613095444}, {osm: way/613095447}, {osm: way/613095450}, {osm: way/613095454}, {osm: way/613095457}, {osm: way/613095463}, {osm: way/613095471}, {osm: way/613095477}, {osm: way/613095483}, {osm: way/613095487}, {osm: way/613095491}, {osm: way/613095494}, {osm: way/613095497}, {osm: way/613531924}, {osm: way/613531929}, {osm: way/613531939}, {osm: way/613531949}, {osm: way/613531951}, {osm: way/613531953}, {osm: way/613543713}, {osm: way/613543714}, {osm: way/613543715}, {osm: way/613543716}, {osm: way/613543717}, {osm: way/613543718}, {osm: way/613543719}, {osm: way/613543720}, {osm: way/615986930}, {osm: way/615986937}, {osm: way/615986938}, {osm: way/615986949}, {osm: way/618347570}, {osm: way/621517958}, {osm: way/621517959}, {osm: way/621522960}, {osm: way/621522961}, {osm: way/626290492}, {osm: way/626290493}, {osm: way/663192899}, {osm: way/663192900}, {osm: way/663442604}, {osm: way/663442605}, {osm: way/663445652}, {osm: way/663445654}, {osm: way/666037751}, {osm: way/666037752}, {osm: way/666037753}, {osm: way/670452228}, {osm: way/670452230}, {osm: way/670452231}, {osm: way/670452232}, {osm: way/670452233}, {osm: way/670452234}, {osm: way/670462047}, {osm: way/670462048}, {osm: way/670472120}, {osm: way/672264026}, {osm: way/672278480}, {osm: way/810835931}, {osm: way/814273500}, {osm: way/1025037021}, {osm: way/1025039090}, {osm: way/1025048329}, {osm: way/1025048330}, {osm: way/1025050921}, {osm: way/1025050923}, {osm: way/1025050924}, {osm: way/1112063987}, {osm: way/1112063988}, {osm: way/1112250237}, {osm: way/1112250239}, {osm: way/1112250240}, {osm: way/1121531833}, {osm: way/1121531835}, {osm: way/1123244029}, {osm: way/1123246025}, {osm: way/1125508737}, {osm: way/1125508743}, {osm: way/1127959237}, {osm: way/1193075514}, {osm: way/1206102661}, {osm: way/1206102662}, {osm: way/1329260142}, {osm: way/1329260143}, {osm: way/1460626953}, {osm: way/1460633658}, {osm: way/1460633659}, {osm: way/1561351473}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Dominion_Road"
+  - "https://www.aucklandnz.com/explore/dominion-road"
+  - "https://www.wikidata.org/wiki/Q5291070"
+unmodelled: []
+notes: |
+  The street known for its Asian restaurants, Chinese ones above all. It runs straight through the suburbs from Eden Terrace to the south, and just south of the crossing with Balmoral Road the restaurants stand close: Sichuan dishes, hot pot, dumplings, Japanese and Shanghai kitchens.
+  Shops grew up round the stops of the electric tram in the early 1900s. The street was given its name in 1907, when New Zealand became a Dominion.
+  The Mutton Birds sang about it in 1992, and a brass plate in the footpath has marked its halfway point since 2013. The Capitol, a cinema with one screen, was opened in 1922 and still shows films.

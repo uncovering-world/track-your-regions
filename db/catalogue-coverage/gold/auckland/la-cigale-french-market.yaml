@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-cigale-french-market
+statements:
+  name: La Cigale French Market
+  alias: [La Cigale]
+  shape: point
+  address: "69 St Georges Bay Road, Parnell, Auckland"
+  placed_in: New Zealand > Auckland
+  within: {value: parnell, source: "https://www.1news.co.nz/2021/11/20/iconic-auckland-food-market-to-close-after-24-years/"}
+  founded: {from: "1997~", source: "https://www.1news.co.nz/2021/11/20/iconic-auckland-food-market-to-close-after-24-years/", note: "24 years before November 2021"}
+  use: {value: "French market, delicatessen and café", until: "2022~", source: "https://www.1news.co.nz/2021/11/20/iconic-auckland-food-market-to-close-after-24-years/"}
+  stood: true
+  closure: {from: "2022~", source: "https://www.1news.co.nz/2021/11/20/iconic-auckland-food-market-to-close-after-24-years/", note: "for good; announced in November 2021 for early 2022, when the lease ended"}
+  access: {value: none, source: "https://concreteplayground.com/auckland/restaurants/la-cigale-french-bistro", note: "marked as closed"}
+  visible: unknown
+  picture: {rule: "the market's stalls in the warehouse at 69 St Georges Bay Road, before it shut", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.1news.co.nz/2021/11/20/iconic-auckland-food-market-to-close-after-24-years/"
+  - "https://concreteplayground.com/auckland/restaurants/la-cigale-french-bistro"
+unmodelled: []
+notes: |
+  Gone since 2022. It was a piece of France in a Parnell warehouse: a market at the weekend, a bakery, a delicatessen and a café, and on some evenings a bistro with platters to share.
+  Mike and Elizabeth Lind ran it. They gave it up after 24 years, when the lease came to its end.
+  The house was a warehouse before; no page read says when it was built or what is in it now. No Wikidata item was found.

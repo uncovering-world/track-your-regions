@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-night-markets
+ids: {wikidata: Q116789183}
+statements:
+  name: Auckland Night Markets
+  alias: [Auckland Night Market]
+  shape: none
+  placed_in: New Zealand > Auckland
+  season_rule: {value: "every evening of the week, each time in another suburb", source: "https://www.aucklandnightmarkets.co.nz/locations"}
+  access: {value: open, source: "https://www.aucklandnightmarkets.co.nz/locations", note: "from 17:00 till late: Monday Kelston Mall, Tuesday North Harbour Stadium in Albany, Wednesday Botany Town Centre and Highbury, Thursday Henderson, Friday Papatoetoe, Saturday Pakuranga, Sunday Silverdale (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnightmarkets.co.nz/"
+  picture: "20230216 182130 Auckland Night Market.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.aucklandnightmarkets.co.nz/locations"
+  - "https://www.aucklandnightmarkets.co.nz/"
+  - "https://www.aucklandnightmarkets.co.nz/about-us"
+  - "https://www.aucklandnz.com/explore/auckland-night-markets"
+  - "https://www.wikidata.org/wiki/Q116789183"
+unmodelled:
+  - fact: "Auckland Night Markets are held on another evening in each of eight places of the city, mostly car parks under shopping centres"
+    class: one-of-many-places
+    missing: "one market that is held at several places in turn: the model gives a place one location"
+  - fact: "Auckland Night Markets began in Pakuranga in 2010"
+    class: first-date
+    missing: "the year a market began that has no house or ground of its own"
+notes: |
+  A market of street food that moves from suburb to suburb, mostly in the car park under a shopping centre: dumplings, satay and dishes from Asia, Europe and the Pacific, with stalls of crafts and music.
+  It began in Pakuranga in 2010. The firm's own page speaks of seven places in Auckland, but its list names eight, and two more are in Hamilton.
+  The city's tourist page has an older list, with Mount Wellington on it: go by the firm's.

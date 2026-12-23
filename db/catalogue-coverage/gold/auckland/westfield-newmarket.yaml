@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: westfield-newmarket
+ids: {wikidata: Q7988639}
+statements:
+  name: Westfield Newmarket
+  alias:
+    - {value: Two Double Seven, until: "", source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand", note: "the name before Westfield bought it"}
+  shape: area
+  location: {lat: -36.8709, lon: 174.7763}
+  address: "277 Broadway, Newmarket, Auckland"
+  placed_in: New Zealand > Auckland
+  within: {value: newmarket, source: "https://www.aucklandnz.com/explore/westfield-newmarket"}
+  construction:
+    - {from: "2018-02", until: "2019", source: "https://en.wikipedia.org/wiki/Westfield_Newmarket", note: "rebuilt, with a second building at 309 Broadway; opened in stages from August 2019, and the bridge between the two in October"}
+    - {until: "198X", source: "https://en.wikipedia.org/wiki/Westfield_Newmarket", note: "the first centre"}
+  use: {value: shopping centre, from: "198X", source: "https://en.wikipedia.org/wiki/Westfield_Newmarket", note: "shut from early 2018 to August 2019 for the rebuilding"}
+  stood: {from: "198X", source: "https://en.wikipedia.org/wiki/Westfield_Newmarket", note: "the first centre; most of what one sees is of 2019"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/westfield-newmarket", note: "Monday to Wednesday and Saturday 9:00-19:00, Thursday and Friday 9:00-21:00, Sunday 10:00-19:00 (page of December 2026)"}
+  visible: something
+  website: {value: "https://www.westfield.co.nz/newmarket", source: "https://en.wikipedia.org/wiki/Westfield_Newmarket", note: "its pages were not read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Westfield_Newmarket"
+  picture: "Westfield Newmarket 20220125 162919.jpg"
+  outline: {osm: relation/11520833}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand"
+  - "https://www.aucklandnz.com/explore/westfield-newmarket"
+  - "https://en.wikipedia.org/wiki/Westfield_Newmarket"
+  - "https://www.wikidata.org/wiki/Q7988639"
+unmodelled: []
+notes: |
+  The big mall of Newmarket, in two buildings joined by a bridge over Mortimer Pass: more than 220 shops, from chains to luxury brands, a cinema, bowling and arcade games, and a roof with restaurants and a view of the city.
+  The department store David Jones, its last in New Zealand, was to close after the holiday season of 2026, by an announcement of November the English article tells of.

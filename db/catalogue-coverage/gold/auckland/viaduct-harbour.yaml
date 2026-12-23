@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: viaduct-harbour
+ids: {wikidata: Q16902640}
+statements:
+  name: Viaduct Harbour
+  alias:
+    - The Viaduct
+    - Viaduct Basin
+  shape: area
+  location: {lat: -36.843534, lon: 174.760015}
+  placed_in: New Zealand > Auckland
+  founded: {from: "199X", source: "https://en.wikipedia.org/wiki/Viaduct_Harbour", note: "when the old harbour was made into a quarter to live and go out in"}
+  construction:
+    - {from: "1995~", until: "2000~", source: "https://en.wikipedia.org/wiki/Viaduct_Harbour", note: "the harbour made over for the America's Cup of 2000, which New Zealand was to hold after its win of 1995"}
+    - {until: "190X~", source: "https://en.wikipedia.org/wiki/Viaduct_Harbour", note: "the basin for lighters, left partly done"}
+  use:
+    - {value: marina, from: "199X", source: "https://en.wikipedia.org/wiki/Viaduct_Harbour", note: "made over for the America's Cup of 2000"}
+    - {value: fishing harbour, from: "19XX", until: "199X", source: "https://en.wikipedia.org/wiki/Viaduct_Harbour", note: "for most of the 20th century"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/viaduct-waterfront", note: "a public waterfront in the centre"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/viaduct-waterfront"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Viaduct_Harbour"
+  picture: "1-NZ-Auckland-Sky-Waterfront.jpg"
+kinds:
+  neighbourhoods: {}
+  harbours-and-marinas: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Viaduct_Harbour"
+  - "https://www.aucklandnz.com/explore/viaduct-waterfront"
+  - "https://de.wikipedia.org/wiki/Viaduct_Harbour"
+  - "https://www.wikidata.org/wiki/Q16902640"
+unmodelled: []
+notes: |
+  The basin on the city's waterfront where large yachts lie in front of a ring of bars and restaurants. The maritime museum is beside it and the boats for the harbour sail from here; a footbridge leads west to Wynyard Quarter.
+  The harbour board began it in the first years of the 20th century for lighters, small barges that were to bring the cargo of big ships ashore. The shipping companies would not have it, and the unfinished basin went to the fishing boats.
+  New Zealand won the America's Cup in San Diego in 1995. The run-down harbour was rebuilt for the teams that came for the race of 2000.

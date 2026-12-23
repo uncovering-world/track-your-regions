@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karangahape-road
+ids: {wikidata: Q3192946}
+statements:
+  name: Karangahape Road
+  alias: [K Road, "K' Road"]
+  shape: line
+  length_km: {value: 1, source: "https://en.wikipedia.org/wiki/Karangahape_Road"}
+  location: {lat: -36.857793, lon: 174.759704}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "2011", source: "https://en.wikipedia.org/wiki/Karangahape_Road", note: "the bridge over the motorway made over, with three lit pylons, by Opus Architecture and the artist Filipe Tohi"}
+    - {until: "2006", source: "https://en.wikipedia.org/wiki/Karangahape_Road", note: "new footpaths and street furniture"}
+  maker:
+    - {value: Opus Architecture, role: architect, source: "https://en.wikipedia.org/wiki/Karangahape_Road", note: "the bridge over the motorway as made over in 2011"}
+    - {value: Filipe Tohi, role: artist, source: "https://en.wikipedia.org/wiki/Karangahape_Road", note: "the three lit pylons on that bridge, 2011"}
+    - {value: Tanja McMillan (Misery), role: artist, source: "https://en.wikipedia.org/wiki/Karangahape_Road", note: "the bronze figures Thief and Twist, with John Oz"}
+    - {value: John Oz, role: artist, source: "https://en.wikipedia.org/wiki/Karangahape_Road", note: "the same figures"}
+  stood: true
+  access: {value: open, source: "https://www.aucklandnz.com/explore/karangahape-road", note: "a street, open at any time; Karanga-a-Hape station has its doors on Beresford Square and Mercury Lane"}
+  visible: something
+  website: "https://www.karangahaperoad.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Karangahape_Road"
+  picture: "Karangahape Road 20231207 201312 02 (cropped).jpg"
+  line: [{osm: way/4279676}, {osm: way/8371382}, {osm: way/52729390}, {osm: way/52729424}, {osm: way/106989262}, {osm: way/114133935}, {osm: way/149494098}, {osm: way/159934865}, {osm: way/276984114}, {osm: way/276984115}, {osm: way/620736502}, {osm: way/620736503}, {osm: way/620736504}, {osm: way/620736505}, {osm: way/620736506}, {osm: way/620736507}, {osm: way/620918970}, {osm: way/620918971}, {osm: way/620918972}, {osm: way/620918973}, {osm: way/627900118}, {osm: way/822845477}, {osm: way/1192247194}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Karangahape_Road"
+  - "https://www.aucklandnz.com/explore/karangahape-road"
+  - "https://www.karangahaperoad.com/"
+  - "https://www.karangahaperoad.com/heritage"
+  - "https://www.aucklandnz.com/explore/karanga-a-hape-station"
+  - "https://www.aucklandnz.com/inspire/a-locals-guide-to-k-road"
+  - "https://www.wikidata.org/wiki/Q3192946"
+unmodelled: []
+notes: |
+  K Road, on a ridge above the centre: vintage shops, street art, galleries, restaurants, bars and clubs. It is the heart of the city's LGBTQIA+ community, and a rainbow crossing was laid in 2021.
+  No year can be given for the street: it is a part of the walking route by which Māori went to the Manukau Harbour, and so older than Queen Street. By the tradition the street's own page tells, Hape was left behind in Hawaiki for his club foot, came here on a stingray, and called out from this ridge to those who landed after him.
+  From about 1900 to the early 1960s it was the busiest shopping street of Auckland. The building of the motorways after 1965 drove more than 50,000 people from the houses around, and in the 1970s it had the name of a red-light district.
+  A farmers' market is held on Beresford Square on Saturdays 8:00-13:00, by the street's own page.
+  St Kevin's Arcade has a file of its own.

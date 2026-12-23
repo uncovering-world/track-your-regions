@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: giapo
+statements:
+  name: Giapo
+  shape: point
+  location: {value: {lat: -36.84572, lon: 174.76883}, source: "https://www.aucklandnz.com/explore/giapo"}
+  address: "12 Gore Street, Auckland Central"
+  placed_in: New Zealand > Auckland
+  use: {value: "ice cream parlour, now with a gluten-free bakery and kitchen", source: "https://www.giapo.com"}
+  stood: true
+  access: {value: open, source: "https://www.aucklandnz.com/explore/giapo", note: "every day from 9:00, Sunday to Wednesday to 22:00 and Thursday to Saturday to 22:30 (page of December 2026)"}
+  visible: something
+  website: "https://www.giapo.com/"
+  picture: {rule: "one of its decorated ice cream cones, or the shop at 12 Gore Street", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.aucklandnz.com/explore/giapo"
+  - "https://www.giapo.com"
+  - "https://www.giapo.com/"
+  - "https://concreteplayground.com/auckland/restaurants/giapo"
+  - "https://concreteplayground.com/auckland/?p=783859"
+  - "https://www.aucklandnz.com/explore/giapo-behind-the-scene-experience"
+unmodelled: []
+notes: |
+  Ice cream as a work of art, by Gianpaolo and Annarosa Grazioli: a cone made for selfies, and one called the Colossal Squid. The gelato is churned each day, and cones and chocolate are made in the house.
+  It is now a bakery and kitchen as well, and all of it is without gluten: bread, pizza and lasagne beside the gelato, by its own page of December 2026.
+  One can book a tasting table or an hour with the makers. Its Tasting Club, on Wednesdays, is on summer holiday until the second week of February.
+  It had an earlier shop at 279 Queen Street, near the Civic theatre. By September 2020 it was on Gore Street. No page read says when it was opened or when it moved, and no Wikidata item of it was found.

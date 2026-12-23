@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tamaki-drive
+ids: {wikidata: Q16927207}
+statements:
+  name: Tāmaki Drive
+  alias: [Tamaki Drive, Waterfront Road, Tāmaki Drive Coastal Path]
+  shape: line
+  location: {lat: -36.849423, lon: 174.818484}
+  length_km: {value: 8, source: "https://en.wikipedia.org/wiki/Tamaki_Drive", note: "around 8 km; the article's table has 8.2"}
+  placed_in: New Zealand > Auckland
+  within:
+    - {value: mission-bay, source: "https://en.wikipedia.org/wiki/Tamaki_Drive", note: "it runs through it"}
+    - {value: st-heliers, source: "https://en.wikipedia.org/wiki/Tamaki_Drive", note: "where it ends"}
+  construction: {until: "1932", source: "https://en.wikipedia.org/wiki/Tamaki_Drive", note: "it took in a part of the old Kohimarama Road"}
+  stood: {from: "1932", source: "https://en.wikipedia.org/wiki/Tamaki_Drive"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/tamaki-drive-coastal-path", note: "a public road with a path for walkers and cyclists, flat and open to all"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/tamaki-drive-coastal-path"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tamaki_Drive"
+  picture: "Tamaki Drive Cycleway On A Sunny Day.jpg"
+  line: [{osm: way/15089884}, {osm: way/15089903}, {osm: way/15089904}, {osm: way/27421645}, {osm: way/52974609}, {osm: way/83804810}, {osm: way/119880449}, {osm: way/128183145}, {osm: way/128183146}, {osm: way/149330449}, {osm: way/150995359}, {osm: way/294269923}, {osm: way/294269924}, {osm: way/294269925}, {osm: way/606860312}, {osm: way/606865269}, {osm: way/612375784}, {osm: way/612380836}, {osm: way/612380837}, {osm: way/612401487}, {osm: way/612401488}, {osm: way/612401490}, {osm: way/612401493}, {osm: way/612700208}, {osm: way/612700209}, {osm: way/612706063}, {osm: way/612706068}, {osm: way/612728091}, {osm: way/620498422}, {osm: way/620500422}, {osm: way/620500941}, {osm: way/620500942}, {osm: way/620649932}, {osm: way/620649933}, {osm: way/623950252}, {osm: way/623950253}, {osm: way/623950254}, {osm: way/623950255}, {osm: way/623950256}, {osm: way/626942041}, {osm: way/626942044}, {osm: way/627423842}, {osm: way/665250378}, {osm: way/670404828}, {osm: way/670448579}, {osm: way/671995704}, {osm: way/681805064}, {osm: way/838397399}, {osm: way/838397400}, {osm: way/838397401}, {osm: way/843712720}, {osm: way/843712721}, {osm: way/882587899}, {osm: way/959925300}, {osm: way/959926305}, {osm: way/1050935293}, {osm: way/1062760474}, {osm: way/1062760475}, {osm: way/1153932351}, {osm: way/1230951805}, {osm: way/1230951806}, {osm: way/1230951807}, {osm: way/1230951808}, {osm: way/1230951809}, {osm: way/1230951810}, {osm: way/1230951811}, {osm: way/1230951812}, {osm: way/1246214209}, {osm: way/1318587641}, {osm: way/1363259691}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Tamaki_Drive"
+  - "https://www.aucklandnz.com/explore/tamaki-drive-coastal-path"
+  - "https://en.wikipedia.org/wiki/Bastion_Point"
+  - "https://en.wikipedia.org/wiki/Ōkahu_Bay"
+  - "https://www.aucklandnz.com/collections/explore-tamaki-drive-from-sea-life-kelly-tarltons"
+  - "https://www.wikidata.org/wiki/Q16927207"
+unmodelled: []
+notes: |
+  The road along the harbour's southern shore, from the edge of the city past Ōkahu Bay, Mission Bay and Kohimarama to St Heliers. People walk, run and cycle beside the water under pōhutukawa trees, with Rangitoto in view.
+  Ōkahu Bay was the home village of Ngāti Whātua Ōrākei. The Auckland City Council evicted its people in 1952, by the article on the road, before a visit of Queen Elizabeth II; the article on Bastion Point has 1951. Their homes and their meeting ground were burnt, and only the church and the cemetery were left.
+  On the headland above, Takaparawhau or Bastion Point, members of Ngāti Whātua occupied the land from 1977 to demand its return. On 25 May 1978, after 506 days (507 by the article on the road), 800 police and soldiers removed them and arrested 222 people. The government gave the land back in 1988.
+  The memorial to the prime minister Michael Joseph Savage, by Tibor Donner and Anthony Bartlett with a sculpture by R. O. Gross, has stood there since March 1943.
+  Kelly Tarlton's Sea Life Aquarium is on the road.
