@@ -87,7 +87,7 @@ export async function assertRoomToWrite(
 }
 
 /** The first disk that cannot hold what is written to it and the headroom, as its free space reads now; null when every one can. */
-async function shortDisk(needs: Need[]): Promise<{ dir: string; need: number; free: number } | null> {
+async function shortDisk(needs: readonly Need[]): Promise<{ dir: string; need: number; free: number } | null> {
   const disks: Array<{ disk: Disk; dir: string; need: number }> = [];
   for (const need of needs) {
     const disk = await diskOf(need.dir);
@@ -108,15 +108,19 @@ async function shortDisk(needs: Need[]): Promise<{ dir: string; need: number; fr
 /**
  * Throws where the database's disk cannot hold `bytes` more and the headroom:
  * what a re-derive writes (#1526), a copy of each derived table beside the
- * live one, which it measures on the live tables rather than estimates.
+ * live one, which it measures on the live tables rather than estimates, or what
+ * a build of the articles about houses does. `what` names it in the refusal.
+ * What it writes outside the database (`files`) is held to that directory's own
+ * disk, and added up where the two are one.
  */
-export async function assertRoomForCopies(bytes: number, dbDir = process.env.DB_DISK_DIR?.trim() || undefined): Promise<string[]> {
-  if (!dbDir) return ['the database\'s disk was not checked: DB_DISK_DIR names no path on it'];
-  const { free } = await diskOf(dbDir);
-  if (free < bytes + HEADROOM) {
+export async function assertRoomFor(
+  what: string, bytes: number, dbDir = process.env.DB_DISK_DIR?.trim() || undefined, files: readonly Need[] = [],
+): Promise<string[]> {
+  const short = await shortDisk([...files, ...(dbDir ? [{ dir: dbDir, bytes }] : [])]);
+  if (short) {
     throw new Error(
-      `Deriving the tables again would write about ${gb(bytes)} to the disk of ${dbDir} and keep ${gb(HEADROOM)} free, but it has ${gb(free)}: free some space and try again`,
+      `${what} would write about ${gb(short.need)} to the disk of ${short.dir} and keep ${gb(HEADROOM)} free, but it has ${gb(short.free)}: free some space and try again`,
     );
   }
-  return [];
+  return dbDir ? [] : ['the database\'s disk was not checked: DB_DISK_DIR names no path on it'];
 }

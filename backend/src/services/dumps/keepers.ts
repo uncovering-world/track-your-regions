@@ -76,6 +76,11 @@ export interface Keeper {
     buildId: number; onPhase: (message: string) => void; trial?: boolean;
     /** How far a step that reads a file of its own has got (#1519). */
     onMeasure?: (read: number, total: number) => void;
+    /**
+     * How much of `file` is read, from a build that reads others beside it and
+     * measures the step over all of them: what its row records where it fails.
+     */
+    onOwnFile?: (read: number, lines: number) => void;
     /** The month the year built ends on, `YYYY-MM`, for a year kept beside the current one (readership, #2230). */
     windowEnd?: string;
   }):

@@ -54,6 +54,12 @@ const partsOf = (wiki: string, date = run): DumpFile[] => Array.from({ length: P
   checksum: null, expectedBytes: 100, compression: 'bzip2',
 }));
 
+/** The database's disk, as the check before a build reads it. */
+const disk = { free: Number.MAX_SAFE_INTEGER };
+vi.mock('../localCopies.js', async importOriginal => ({
+  ...await importOriginal<typeof import('../localCopies.js')>(),
+  diskOf: vi.fn(async () => ({ device: 1, blocks: 1, bsize: 1, free: disk.free })),
+}));
 vi.mock('../read.js', () => ({
   readDump: vi.fn(async (file: DumpFile, consumer: DumpConsumer) => {
     const [, wiki, part] = /^(\w+)_content-\d+-0000(\d)/.exec(file.fileName)!;
@@ -235,6 +241,23 @@ describe('buildArticles (ADR-0300)', () => {
     listed = ['2026-12-06', '2026-12-13'];
     await build();
     expect(await latestArticles()).toMatchObject({ dumpDate: '2026-12-13', needs: 'nothing' });
+  });
+
+  it('reads nothing where the database\'s disk has no room for it', async () => {
+    disk.free = 23 * 1024 ** 3;
+    vi.stubEnv('DB_DISK_DIR', '/disk');
+    try {
+      await expect(build()).rejects.toThrow('Keeping the articles would write about 4 GB to the disk of /disk and keep 20 GB free, but it has 23 GB');
+      expect(read).toEqual([]);
+      // A build with nothing to read writes nothing, whatever the disk holds.
+      disk.free = Number.MAX_SAFE_INTEGER;
+      await build();
+      disk.free = 0;
+      expect(await build()).toMatchObject({ ownUnread: true });
+    } finally {
+      disk.free = Number.MAX_SAFE_INTEGER;
+      vi.unstubAllEnvs();
+    }
   });
 
   it('leaves an edition as it was where its files hold almost none of the places', async () => {

@@ -138,30 +138,24 @@ const worthRetrying = (error: unknown, signal: AbortSignal): boolean =>
   !signal.aborted && !isDamagedRead(error) && (error instanceof CutDownload || hostFailure(error) !== null);
 
 
-/** Where a cut read stopped: the file, and how much of it was on disk. */
-interface CutAt {
-  fileName: string;
-  held: number;
-}
+/** The most of each file a cut ever left on disk, by file name: a cut holding less than an earlier one is no new mark to pass. */
+type CutMarks = Map<string, number>;
 
 /**
- * Whether a cut came after the build moved forward (#2440): another file than
- * the last cut's, or more of the same file on disk. A read with no local copy
+ * Whether a cut came after the build moved forward (#2440), and its mark: a
+ * file not cut before, or more of it on disk than any cut left. Each file has a
+ * mark of its own, since a build that reads several at once is cut now in one,
+ * now in another, with nothing gained in either. A read with no local copy
  * keeps nothing of a file, so more bytes streamed is no progress there.
  * Counted from the build's start instead, attempts would run out on a build of
  * many large files, such as readership's twelve of about 5 GB, on a host that
  * cuts every few hundred megabytes.
  */
-function movedOn(error: unknown, last: CutAt | null): boolean {
-  if (!(error instanceof CutDownload) || !last) return false;
-  return error.file.fileName !== last.fileName || (error.local && error.held > last.held);
-}
-
-/** The mark a cut leaves: the most of one file ever held, so a cut holding less than an earlier one is no new mark to pass. */
-function cutMark(error: unknown, last: CutAt | null): CutAt | null {
-  if (!(error instanceof CutDownload)) return last;
-  const held = last?.fileName === error.file.fileName ? Math.max(last.held, error.held) : error.held;
-  return { fileName: error.file.fileName, held };
+function movedOn(error: unknown, marks: CutMarks): boolean {
+  if (!(error instanceof CutDownload)) return false;
+  const mark = marks.get(error.file.fileName);
+  marks.set(error.file.fileName, Math.max(mark ?? 0, error.held));
+  return mark === undefined || (error.local && error.held > mark);
 }
 
 /**
@@ -177,14 +171,13 @@ async function retrying<T>(
   pauses: readonly number[], tries: { made: number },
 ): Promise<T> {
   let sinceProgress = 0;
-  let lastCut: CutAt | null = null;
+  const marks: CutMarks = new Map();
   for (;;) {
     tries.made += 1;
     try {
       return await attempt();
     } catch (error) {
-      sinceProgress = movedOn(error, lastCut) ? 1 : sinceProgress + 1;
-      lastCut = cutMark(error, lastCut);
+      sinceProgress = movedOn(error, marks) ? 1 : sinceProgress + 1;
       const wait = dumpNamed(claimed.dump)?.retriesACut === false ? undefined : pauses[sinceProgress - 1];
       if (wait === undefined || !worthRetrying(error, signal)) throw error;
       await waitToRetry(claimed, progress, signal, { wait, next: sinceProgress + 1, of: pauses.length + 1, reason: (error as Error).message });
@@ -381,6 +374,7 @@ async function readTheDump(
       ...(windowEnd ? { windowEnd } : {}),
       // A new step: a pass starts its own clock, and a step that reads no file has no estimate.
       onPhase: message => { if (onPhase(message)) { progress.etaSeconds = null; clock.reset(); } },
+      onOwnFile: (read, lines) => { figures.bytes = read; figures.lines = lines; },
       onMeasure: (read, total) => {
         progress.read = read;
         progress.total = total;

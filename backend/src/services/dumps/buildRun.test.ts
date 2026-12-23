@@ -272,6 +272,19 @@ describe('a build in the dump worker (ADR-0106)', () => {
     expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'failed', bytes: 500, lines: 7 }));
   });
 
+  it('records what was read of its own file where the step is measured over several read at once', async () => {
+    keepers.build.mockImplementation(async (_file: unknown, options: {
+      onPhase: (m: string) => void; onMeasure: (read: number, total: number) => void; onOwnFile: (read: number, lines: number) => void;
+    }) => {
+      options.onPhase('Reading the search index of enwiki, 50 of its 50 files...');
+      options.onOwnFile(500, 7);
+      options.onMeasure(1_900, 90_000);
+      throw new Error('the database went away');
+    });
+    await runBuild({ id: 9, dump: 'wikidata-entities', request: { kind: 'keep' } }, new AbortController().signal);
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'failed', bytes: 500, lines: 7 }));
+  });
+
   it('cuts a sample of the local copy named, records it as the file, and says what it cut (#1527)', async () => {
     samples.cutSample.mockResolvedValue({ sample: SAMPLE, lines: 1200, read: 300 * 1024 ** 2 });
     await runBuild({ id: 9, dump: 'wikidata-entities', request: { kind: 'sample', only: SAMPLE.of } }, new AbortController().signal);
@@ -516,6 +529,16 @@ describe('a build the network cut (#2419)', () => {
     keepers.build.mockRejectedValue(cut(1_000_000));
     await runBuild(keep, new AbortController().signal, [0, 0, 0]);
     expect(keepers.build).toHaveBeenCalledTimes(4);
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'failed' }));
+    keepers.build.mockReset();
+  });
+
+  it('is not kept trying by cuts that fall now on one, now on another of the files read at once', async () => {
+    const of = (fileName: string) => new CutDownload('closed', { ...FILE, fileName, expectedBytes: 700_000_000 } as never, 1_000_000, true, new TypeError('terminated'));
+    for (let i = 0; i < 6; i += 1) keepers.build.mockRejectedValueOnce(of('enwiki_content-0')).mockRejectedValueOnce(of('enwiki_content-1'));
+    await runBuild(keep, new AbortController().signal, [0, 0, 0]);
+    // The second file's first cut starts the count again, and nothing after it does.
+    expect(keepers.build).toHaveBeenCalledTimes(5);
     expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'failed' }));
     keepers.build.mockReset();
   });

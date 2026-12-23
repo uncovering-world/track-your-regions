@@ -12,7 +12,7 @@ vi.mock('../localCopies.js', async (importOriginal) => ({
   diskOf: async (dir: string) => disks.get(dir)!,
 }));
 
-const { assertRoomForCopies, assertRoomToWrite, FREE_SPACE_SETTLE } = await import('./diskRoom.js');
+const { assertRoomFor, assertRoomToWrite, FREE_SPACE_SETTLE } = await import('./diskRoom.js');
 
 
 const GB = 1024 ** 3;
@@ -112,16 +112,29 @@ describe('room for the subset build to write (#1466)', () => {
 describe('room for a re-derive\'s copies of the derived tables (#1526)', () => {
   it('lets it write what the live tables take when the database\'s disk holds that and the headroom', async () => {
     disks.set('/app/db-disk', { device: 2, blocks: 200, bsize: 4096, free: 71 * GB });
-    await expect(assertRoomForCopies(50 * GB, '/app/db-disk')).resolves.toEqual([]);
+    await expect(assertRoomFor('Deriving the tables again', 50 * GB, '/app/db-disk')).resolves.toEqual([]);
   });
 
   it('refuses, naming the figures, when it cannot', async () => {
     disks.set('/app/db-disk', { device: 2, blocks: 200, bsize: 4096, free: 69 * GB });
-    await expect(assertRoomForCopies(50 * GB, '/app/db-disk'))
+    await expect(assertRoomFor('Deriving the tables again', 50 * GB, '/app/db-disk'))
       .rejects.toThrow('Deriving the tables again would write about 50 GB to the disk of /app/db-disk and keep 20 GB free, but it has 69 GB');
   });
 
+  it('holds what is written outside the database to that directory\'s own disk, and adds the two up on one', async () => {
+    const files = [{ dir: '/app/data/dumps', bytes: 2 * GB }];
+    const keep = () => assertRoomFor('Keeping the articles', 4 * GB, '/app/db-disk', files);
+    disks.set('/app/data/dumps', { device: 1, blocks: 100, bsize: 4096, free: 22 * GB });
+    disks.set('/app/db-disk', { device: 2, blocks: 200, bsize: 4096, free: 24 * GB });
+    await expect(keep()).resolves.toEqual([]);
+    disks.set('/app/data/dumps', { device: 1, blocks: 100, bsize: 4096, free: 21 * GB });
+    await expect(keep()).rejects.toThrow('would write about 2 GB to the disk of /app/data/dumps and keep 20 GB free, but it has 21 GB');
+    disks.set('/app/data/dumps', { device: 2, blocks: 200, bsize: 4096, free: 25 * GB });
+    disks.set('/app/db-disk', { device: 2, blocks: 200, bsize: 4096, free: 25 * GB });
+    await expect(keep()).rejects.toThrow('would write about 6 GB to the disk of /app/data/dumps and /app/db-disk');
+  });
+
   it('says it could not check when no path on the database\'s disk is named', async () => {
-    await expect(assertRoomForCopies(50 * GB, '')).resolves.toEqual(['the database\'s disk was not checked: DB_DISK_DIR names no path on it']);
+    await expect(assertRoomFor('Deriving the tables again', 50 * GB, '')).resolves.toEqual(['the database\'s disk was not checked: DB_DISK_DIR names no path on it']);
   });
 });

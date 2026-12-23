@@ -17,6 +17,7 @@ const BATCH = 20_000;
 export type TableBuildOptions = ReadOptions & {
   buildId: number; onPhase: (message: string) => void; trial?: boolean;
   onMeasure?: (read: number, total: number) => void;
+  onOwnFile?: (read: number, lines: number) => void;
 };
 
 /** Rows gathered and written a batch at a time. */
