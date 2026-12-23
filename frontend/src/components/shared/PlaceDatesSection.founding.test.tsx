@@ -42,7 +42,7 @@ const facts = (founded: number | null, addable = false): PlaceDatedFacts => ({
 
 /** The section on a place standing from one year, over what the read of its dated facts gives. */
 function draw(name: string, from: number) {
-  mockedRead.mockResolvedValue({ gone: false, periods: [since(from)], kinds: [], source: 'Art Museums', item: 'Q165631', byCurator: false, starts: [] } satisfies PlaceStanding);
+  mockedRead.mockResolvedValue({ gone: false, periods: [since(from)], kinds: [], source: 'Art Museums', item: 'Q165631', byCurator: false } satisfies PlaceStanding);
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>

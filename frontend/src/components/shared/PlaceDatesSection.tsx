@@ -21,8 +21,7 @@
  * curator sets, changes or takes off (`KindStarts`, #3133); its dates are not
  * listed again under it where they are no more than that start. The place's
  * uses, its ruins and its spans not in worship have rows of one kind
- * (`DatedFactRows`), and they and its founding are corrected in one form
- * (#3353).
+ * (`DatedFactRows`), and all of these are corrected in one form (#3353).
  */
 
 import { useState } from 'react';
@@ -31,6 +30,7 @@ import {
 } from '@mui/material';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { GONE_REASON_CODES, PERIOD_CORRECTION_REASON_CODES, STANDS_REASON_CODES } from '@tyr/shared/curationLog';
+import type { DatedFact } from '@tyr/shared/datedFacts';
 import { MEMBERSHIP_ENDING, PLACE_ENDINGS, ENDING_WORDS, type PlaceEnding } from '@tyr/shared/lifetime';
 import { fetchExperienceStanding, setExperienceStanding, type PlaceStanding } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
@@ -109,15 +109,16 @@ type KindRow = PlaceStanding['kinds'][number];
  * words: a kind the place is no longer there in is taken back here, and one
  * it stands in is ended here (`onEnd`, the place's end form). A curator
  * whose scope does not reach the kind's source reads its dates alone.
+ * `startKinds` are the kinds that read a start of their own.
  */
-function KindStandings({ data, busy, onStands, onEnd }: {
-  data: PlaceStanding; busy: boolean;
+function KindStandings({ data, startKinds, busy, onStands, onEnd }: {
+  data: PlaceStanding; startKinds: readonly (number | undefined)[]; busy: boolean;
   onStands: (kind: KindRow, reasonCode: (typeof STANDS_REASON_CODES)[number], note?: string) => void;
   onEnd: (kind: KindRow) => void;
 }) {
   // A kind whose dates are one open period from its start says no more than its start's row
   // (`KindStarts`): its dates are not listed again, but its end is still recorded here.
-  const startOnly = (kind: KindRow) => data.starts.some((one) => one.kindId === kind.kindId)
+  const startOnly = (kind: KindRow) => startKinds.includes(kind.kindId)
     && kind.periods.length === 1 && !kind.periods[0].ended;
   return data.kinds.filter((kind) => !startOnly(kind) || kind.canAnswer).map((kind) => (
     <Box key={kind.kindId} sx={{ mt: startOnly(kind) ? 0.5 : 1.5 }}>
@@ -193,7 +194,8 @@ export function PlaceDatesSection({ experienceId, name, kindNames, regionId, onA
   const data = standing.data;
   // A founding words the standing beside it, so the dates wait for both: never "Built 1830" and then "Founded 1830".
   if (!data || !facts.isFetched) return null;
-  const founded = facts.data?.facts.find((one) => one.fact === 'founded')?.periods.at(0)?.from ?? null;
+  const factsOf = (fact: DatedFact) => facts.data?.facts.filter((one) => one.fact === fact) ?? [];
+  const founded = factsOf('founded').at(0)?.periods.at(0)?.from ?? null;
   const last = data.periods.at(-1);
   const offer: PickedDay | null = data.gone && last?.until && last.until.span === null
     ? { year: last.until.year, month: last.until.month, day: last.until.day }
@@ -245,10 +247,10 @@ export function PlaceDatesSection({ experienceId, name, kindNames, regionId, onA
         </Alert>
       )}
       <KindStarts
-        experienceId={experienceId} name={name} standing={data} kindNames={kindNames} regionId={regionId} onAnswered={onAnswered}
+        experienceId={experienceId} name={name} placeBegan={last?.from ?? null} kindNames={kindNames} regionId={regionId} onAnswered={onAnswered}
       />
       <KindStandings
-        data={data} busy={answer.isPending}
+        data={data} startKinds={factsOf('began').map((one) => one.of?.kindId)} busy={answer.isPending}
         onStands={(kind, reasonCode, note) => answer.mutate({
           ...base, kindId: kind.kindId, expected: { gone: kind.gone }, answer: 'stands', reasonCode, ...(note ? { note } : {}),
         })}

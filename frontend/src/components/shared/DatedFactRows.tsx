@@ -20,7 +20,7 @@ import { useDatedFact, type DatedFactProps } from './useDatedFact';
 export function DatedFactRows({ fact, ...props }: DatedFactProps & { fact: SpanFact }) {
   const words = DATED_FACT_WORDS[fact];
   const edit = useDatedFact(fact, props);
-  const held = edit.unread ? undefined : edit.held;
+  const held = edit.unread ? undefined : edit.held.at(0);
   // A period with a name is dated by its own, though no kind of the place offers it now; one with none needs a name to pick.
   const nameable = (period: Period) => !DATED_FACTS[fact].named || !!held?.choices.length || !!period.what;
 
@@ -36,11 +36,11 @@ export function DatedFactRows({ fact, ...props }: DatedFactProps & { fact: SpanF
                 <Typography variant="body2">
                   {periodDays(period.from, period.ended, period.until)}{held.source ? ` (${held.source})` : ''}
                 </Typography>
-                <Button size="small" variant="text" disabled={edit.busy || !nameable(period)} onClick={() => edit.open(period)}>Change…</Button>
+                <Button size="small" variant="text" disabled={edit.busy || !nameable(period)} onClick={() => edit.open(held, period)}>Change…</Button>
                 <ReasonedButton
                   label="Remove" heading={words.removeHeading} reasons={datedFactReasons(fact, 'remove')} size="small" variant="text"
                   disabled={edit.busy}
-                  onRecord={(reasonCode, note) => edit.remove(period, { reasonCode, note })}
+                  onRecord={(reasonCode, note) => edit.remove(held, period, { reasonCode, note })}
                 />
               </Stack>
             </Box>
@@ -49,7 +49,7 @@ export function DatedFactRows({ fact, ...props }: DatedFactProps & { fact: SpanF
       )}
       {edit.refused}
       {held?.addable && (
-        <Button size="small" variant="text" onClick={() => edit.open(null)} disabled={edit.busy} sx={{ mt: 0.5 }}>{words.link}</Button>
+        <Button size="small" variant="text" onClick={() => edit.open(held, null)} disabled={edit.busy} sx={{ mt: 0.5 }}>{words.link}</Button>
       )}
       {edit.form}
     </>

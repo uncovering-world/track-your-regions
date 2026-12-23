@@ -3,8 +3,8 @@ import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { writePlacePeriods, writeRecordPeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
-import { answerKindStartUnderLock } from './kindStart.js';
-import { getExperienceStanding } from './standingController.js';
+import type { DatedFactChange } from '../../types/index.js';
+import { changeDatedFact, getDatedFacts } from './datedFactsController.js';
 
 /**
  * A curator sets when a place became what a kind offers it as (#3133,
@@ -101,13 +101,23 @@ afterAll(async () => {
   await pool.end();
 });
 
-const caller = () => ({ id: userId, role: 'admin' }) as Express.User;
-const startOf = async (id: number, kindId: number) => (await getExperienceStanding({ params: { id }, caller: caller() }))
-  .starts.find((one) => one.kindId === kindId);
-const setStart = (id: number, y: number | null, saw: number | null = null, by = userId) => answerKindStartUnderLock(id, by, null, {
-  kindId: MONUMENTS, began: y === null ? null : began(y), reasonCode: y === null ? 'source-page' : 'place-history',
-  expected: { began: saw === null ? null : shown(saw) },
-});
+const caller = (id = userId, role = 'admin') => ({ id, role }) as Express.User;
+/** The start a kind reads, as the Dates section shows it: whose kind, since when, and whose word. */
+async function startOf(id: number, kindId: number) {
+  const { facts } = await getDatedFacts({ params: { id }, caller: caller() });
+  const start = facts.find(({ fact, of }) => fact === 'began' && of?.kindId === kindId);
+  return start && { ...start.of, since: start.periods[0]?.from ?? null, source: start.source };
+}
+const since = <Day>(from: Day) => ({ from, ended: false, until: null });
+/** The curator's start in a kind, the year they give or none for since it was built, against the one their form showed. */
+function setStart(id: number, y: number | null, saw: number | null = null, { by = caller(), kindId = MONUMENTS, reasonCode = y === null ? 'source-page' : 'place-history' } = {}) {
+  const act = {
+    fact: 'began', of: { kindId }, reasonCode,
+    ...(saw === null ? { act: 'add' } : { act: y === null ? 'remove' : 'change', seen: since(shown(saw)) }),
+    ...(y === null ? {} : { period: since(began(y)) }),
+  };
+  return changeDatedFact({ params: { id }, body: act as DatedFactChange, caller: by });
+}
 
 /** The Monuments & memorials run's reading of a later start, on the membership, as the gate holds it: asked, or not. */
 async function sourceReads(id: number, y: number, asked: boolean): Promise<void> {
@@ -125,17 +135,17 @@ describe("a curator sets a kind's start (#3133)", () => {
   it('sets the Genbaku Dome a memorial since 1966, keeps its building from 1915, and logs the edit with before and after', async () => {
     expect(await startOf(GENBAKU, MONUMENTS)).toMatchObject({ kindName: 'Monuments & memorials', type: 'memorial', since: null, canAnswer: true });
 
-    expect(await setStart(GENBAKU, 1966)).toEqual({ result: { experienceId: GENBAKU, gone: false } });
+    expect(await setStart(GENBAKU, 1966)).toEqual({ experienceId: GENBAKU });
     expect(await lists(GENBAKU)).toEqual([
       { kind_id: null, from_year: 1915, until_year: null, source_id: heritageSource, decided_by: null },
       { kind_id: MONUMENTS, from_year: 1966, until_year: null, source_id: CURATOR_SOURCE_ID, decided_by: userId },
     ]);
     expect(await startOf(GENBAKU, MONUMENTS)).toMatchObject({ since: { year: 1966 }, source: 'Curators' });
 
-    const { rows: [logged] } = await pool.query<{ action: string; details: Record<string, unknown> }>(
-      'SELECT action, details FROM experience_curation_log WHERE experience_id = $1', [GENBAKU]);
+    const { rows: [logged] } = await pool.query<{ action: string; membership: number; details: Record<string, unknown> }>(
+      'SELECT action, record_id AS membership, details FROM experience_curation_log WHERE experience_id = $1', [GENBAKU]);
     expect(logged).toMatchObject({
-      action: 'edited',
+      action: 'edited', membership: await recordOf(GENBAKU, MONUMENTS),
       details: { kindStart: { kind: 'Monuments & memorials', old: null, new: { year: 1966, month: null, day: null } } },
     });
   });
@@ -145,7 +155,7 @@ describe("a curator sets a kind's start (#3133)", () => {
     // An end the rule could not settle, asked of the place on the same record (`LifetimeView.asked`).
     await pool.query(`INSERT INTO record_period_questions (record_id, of_membership, says, asked_at) VALUES ($1, false, 'stood', NOW())`,
       [await recordOf(GENBAKU, MONUMENTS)]);
-    expect(await setStart(GENBAKU, 1966)).toMatchObject({ result: {} });
+    await setStart(GENBAKU, 1966);
     expect(await questions(GENBAKU)).toEqual([
       { of_membership: false, asked: true, refused: false },
       { of_membership: true, asked: true, refused: true },
@@ -155,7 +165,7 @@ describe("a curator sets a kind's start (#3133)", () => {
   it("takes the start off as the card's no does: the kind follows the place, and the source's start is refused unasked", async () => {
     await sourceReads(GENBAKU, 1966, false);
     await setStart(GENBAKU, 1966);
-    expect((await setStart(GENBAKU, null, 1966)).result).toBeDefined();
+    await setStart(GENBAKU, null, 1966);
     // No list of the kind's own: no copy of the building's 1915 as the curator's.
     expect(await lists(GENBAKU)).toEqual([{ kind_id: null, from_year: 1915, until_year: null, source_id: heritageSource, decided_by: null }]);
     expect(await questions(GENBAKU)).toEqual([{ of_membership: true, asked: false, refused: true }]);
@@ -164,7 +174,7 @@ describe("a curator sets a kind's start (#3133)", () => {
 
   it('reads a start on the day it was built as since it was built, and refuses a membership read twice only once', async () => {
     // Its building's 1915 changes nothing while the kind follows the place.
-    expect((await setStart(GENBAKU, 1915)).refusal).toMatchObject({ status: 409 });
+    await expect(setStart(GENBAKU, 1915)).rejects.toMatchObject({ statusCode: 409, body: { error: 'Already answered: nothing here differs from what is recorded' } });
     expect(await lists(GENBAKU)).toHaveLength(1);
     // Set to 1966, then back to 1915: the kind follows the place again, as Since it was built does.
     const recordId = await recordOf(GENBAKU, MONUMENTS);
@@ -176,7 +186,7 @@ describe("a curator sets a kind's start (#3133)", () => {
       }, true);
     });
     await setStart(GENBAKU, 1966);
-    expect((await setStart(GENBAKU, 1915, 1966)).result).toBeDefined();
+    await setStart(GENBAKU, 1915, 1966);
     expect(await lists(GENBAKU)).toEqual([{ kind_id: null, from_year: 1915, until_year: null, source_id: heritageSource, decided_by: null }]);
     expect(await questions(GENBAKU)).toEqual([{ of_membership: true, asked: false, refused: true }]);
     expect(await startOf(GENBAKU, MONUMENTS)).toMatchObject({ since: null, source: null });
@@ -184,10 +194,10 @@ describe("a curator sets a kind's start (#3133)", () => {
 
   it("starts the present standing of a place that stood twice, keeps its first life, and takes the start off again", async () => {
     await seed(CHRIST_THE_SAVIOUR, 'Cathedral of Christ the Saviour', [DESTROYED, open(year(2000))]);
-    expect(await setStart(CHRIST_THE_SAVIOUR, 1990)).toMatchObject({
-      refusal: { status: 400, error: 'That year is before its present standing, which began in 2000. Choose 2000 or later' },
+    await expect(setStart(CHRIST_THE_SAVIOUR, 1990)).rejects.toMatchObject({
+      statusCode: 400, body: { error: 'That year is before its present standing, which began in 2000. Choose 2000 or later' },
     });
-    expect(await setStart(CHRIST_THE_SAVIOUR, 2005)).toMatchObject({ result: {} });
+    await setStart(CHRIST_THE_SAVIOUR, 2005);
     const place = [
       { kind_id: null, from_year: 1883, until_year: 1931, source_id: heritageSource, decided_by: null },
       { kind_id: null, from_year: 2000, until_year: null, source_id: heritageSource, decided_by: null },
@@ -198,39 +208,36 @@ describe("a curator sets a kind's start (#3133)", () => {
       { kind_id: MONUMENTS, from_year: 2005, until_year: null, source_id: CURATOR_SOURCE_ID, decided_by: userId },
     ]);
     expect(await startOf(CHRIST_THE_SAVIOUR, MONUMENTS)).toMatchObject({ since: { year: 2005 } });
-    expect((await setStart(CHRIST_THE_SAVIOUR, null, 2005)).result).toBeDefined();
+    await setStart(CHRIST_THE_SAVIOUR, null, 2005);
     expect(await lists(CHRIST_THE_SAVIOUR)).toEqual(place);
   });
 
   it('never moves the beginning of a place that dates none, also in World Heritage', async () => {
     await seed(UNDATED, 'A memorial no source dates', []);
-    expect(await setStart(UNDATED, 1966)).toMatchObject({ result: {} });
+    await setStart(UNDATED, 1966);
     expect(await lists(UNDATED)).toEqual([
       { kind_id: MONUMENTS, from_year: 1966, until_year: null, source_id: CURATOR_SOURCE_ID, decided_by: userId },
     ]);
     expect(await startOf(UNDATED, MONUMENTS)).toMatchObject({ since: { year: 1966 } });
   });
 
-  it('refuses a kind that reads no start, one the place is not in, a curator without its scope, a start before the building, one already changed, and one that changes nothing', async () => {
-    expect(await answerKindStartUnderLock(GENBAKU, userId, null, {
-      kindId: WORLD_HERITAGE, began: began(1996), reasonCode: 'place-history', expected: { began: null },
-    })).toMatchObject({ refusal: { status: 400, error: expect.stringMatching(/^This kind offers the place from the day it was built/) } });
-    expect(await answerKindStartUnderLock(GENBAKU, userId, null, {
-      kindId: ART_MUSEUMS, began: began(1996), reasonCode: 'place-history', expected: { began: null },
-    })).toMatchObject({ refusal: { status: 404, error: 'The place is not offered in that kind' } });
-    // A curator whose scope holds no region and no source answers for no kind's start.
+  it('refuses a kind that reads no start, one the place is not in, a curator without its scope before and under the lock, a start before the building, one already changed, and one that changes nothing', async () => {
+    const refused = (act: Promise<unknown>, statusCode: number, message: RegExp | string) =>
+      expect(act).rejects.toMatchObject({ statusCode, message: expect.stringMatching(message) });
+    await refused(setStart(GENBAKU, 1996, null, { kindId: WORLD_HERITAGE }), 400, /^This kind offers the place from the day it was built/);
+    await refused(setStart(GENBAKU, 1996, null, { kindId: ART_MUSEUMS }), 404, 'The place is not offered in that kind');
+    // A curator whose scope holds no region and no source answers for no kind's start, whatever role the request was let in with.
     const scoped = (await pool.query<{ id: number }>(
       `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A scoped curator', 'curator') RETURNING id`, [SCOPED_UUID],
     )).rows[0].id;
-    expect(await setStart(GENBAKU, 1966, null, scoped)).toMatchObject({ refusal: { status: 403 } });
-    expect(await setStart(GENBAKU, 1900)).toMatchObject({ refusal: { status: 400, error: 'That year is before the place itself began. Choose a later year' } });
-    expect(await setStart(GENBAKU, 1966, 1970)).toMatchObject({ refusal: { status: 409 } });
-    expect(await setStart(GENBAKU, null)).toMatchObject({ refusal: { status: 409, error: 'Already answered: nothing here differs from what is recorded' } });
-    // A reason the answer does not offer: a start set "from the source page" is not how a curator knows a later one.
-    expect(await answerKindStartUnderLock(GENBAKU, userId, null, {
-      kindId: MONUMENTS, began: began(1966), reasonCode: 'source-page', expected: { began: null },
-    })).toMatchObject({ refusal: { status: 400 } });
+    for (const role of ['curator', 'admin']) await refused(setStart(GENBAKU, 1966, null, { by: caller(scoped, role) }), 403, /curator permissions/);
+    await refused(setStart(GENBAKU, 1900), 400, 'That year is before the place itself began. Choose a later year');
+    await refused(setStart(GENBAKU, 1966, 1970), 409, 'That start is no longer there. Reload to see it');
     expect((await lists(GENBAKU)).filter((list) => list.kind_id !== null)).toEqual([]);
     expect((await pool.query('SELECT 1 FROM experience_curation_log WHERE experience_id = $1', [GENBAKU])).rows).toEqual([]);
+    // One another curator set meanwhile is not written over by a form that opened on none, and saving it again says nothing.
+    await setStart(GENBAKU, 1966);
+    await refused(setStart(GENBAKU, 1970), 409, 'A start is already there. Reload to see it');
+    await refused(setStart(GENBAKU, 1966, 1966), 409, 'Already answered: nothing here differs from what is recorded');
   });
 });

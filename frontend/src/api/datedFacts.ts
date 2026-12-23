@@ -1,9 +1,10 @@
 /**
  * The dated facts of a place a curator corrects, as the curate dialog's Dates
  * section lists and changes them (#3353, ADR-0302): when it stood in ruins,
- * when a place of worship was not in worship, what it was used as and when it
- * was founded. One read holds them all, and one call adds a period of a fact,
- * dates or ends one, or takes one off.
+ * when a place of worship was not in worship, what it was used as, when it
+ * was founded and when it became what a kind offers it as. One read holds
+ * them all, and one call adds a period of a fact, dates or ends one, or takes
+ * one off.
  */
 
 import {

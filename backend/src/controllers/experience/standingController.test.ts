@@ -177,18 +177,4 @@ describe('setExperienceStanding', () => {
     expect(parse({ answer: 'gone', reasonCode: 'missing-from-rule', kindId: 2147483647 })).toBe(true);
     expect(parse({ answer: 'gone', reasonCode: 'missing-from-rule', kindId: 2147483648 })).toBe(false);
   });
-
-  it('takes a start only with a began answer, on a kind, with the start the curator saw (#3133)', () => {
-    const parse = (body: object) => postStanding.body!.safeParse(body).success;
-    const saw = { gone: false, began: null };
-    const day = { year: 1966, month: null, day: null };
-    // The Genbaku Dome a memorial since 1966, and since it was built again.
-    expect(parse({ answer: 'began', began: day, kindId: 6, reasonCode: 'place-history', expected: saw })).toBe(true);
-    expect(parse({ answer: 'began', began: null, kindId: 6, reasonCode: 'source-page', expected: { gone: false, began: { ...day, span: null, circa: false } } })).toBe(true);
-    expect(parse({ answer: 'began', began: day, reasonCode: 'place-history', expected: saw })).toBe(false);
-    expect(parse({ answer: 'began', began: day, kindId: 6, reasonCode: 'place-history', expected: { gone: false } })).toBe(false);
-    expect(parse({ answer: 'began', kindId: 6, reasonCode: 'place-history', expected: saw })).toBe(false);
-    expect(parse({ answer: 'stands', began: day, kindId: 6, reasonCode: 'place-history', expected: saw })).toBe(false);
-    expect(parse({ answer: 'began', began: { year: 3000, month: null, day: null }, kindId: 6, reasonCode: 'place-history', expected: saw })).toBe(false);
-  });
 });

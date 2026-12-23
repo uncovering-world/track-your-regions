@@ -50,15 +50,6 @@ export const KindStanding = z.strictObject({
   canAnswer: z.boolean().describe("Whether the requester may answer this kind's standing: its source is in their curator scope."),
 }).describe("One kind's standing of its own (#3093), a source's that differs from the place's or a curator's word on that kind: the Serapeum, no longer there in Places of worship.");
 
-export const KindStart = z.strictObject({
-  kindId: z.number().int(),
-  kindName: z.string(),
-  type: z.string().nullable().describe("The place's type in the kind (`memorial`), which names what it became."),
-  since: PeriodDate.nullable().describe('When the place became what the kind offers it as; null where that is since it was built.'),
-  source: z.string().nullable().describe('Whose word the start is: Curators, or the source a run read it from; null where none is held.'),
-  canAnswer: z.boolean().describe("Whether the requester may set it: the kind's source is in their curator scope."),
-}).describe('When a place became what a kind that reads a start offers it as (#3133, ADR-0273): the Valentin pens a memorial since 2015.');
-
 export const PlaceStanding = z.strictObject({
   gone: z.boolean().describe('Whether the place is gone: it has standing periods and none is open.'),
   periods: z.array(Period).describe('Its standing periods for every kind, in time order.'),
@@ -66,7 +57,6 @@ export const PlaceStanding = z.strictObject({
   source: z.string().nullable().describe('The source whose view they are; null where none is held.'),
   item: z.string().nullable().describe('The Wikidata item that source knows the place by, where its ids are Wikidata\'s.'),
   byCurator: z.boolean().describe('Whether a curator set them, or decided the source\'s view.'),
-  starts: z.array(KindStart).describe('Each kind the place is in that reads a start of its own (`KINDS_READING_A_START`), with that start.'),
 }).describe("A place's standing as the curate dialog shows it (#2649).");
 export type PlaceStanding = z.infer<typeof PlaceStanding>;
 
@@ -83,19 +73,30 @@ export const PlacePastPositions = z.strictObject({
 }).describe("The sites a place stood at before, for the curate dialog (#2893).");
 export type PlacePastPositions = z.infer<typeof PlacePastPositions>;
 
+/** The kind a dated fact is of, on a fact of one kind of the place. */
+const FactKind = z.strictObject({
+  kindId: z.number().int(),
+  kindName: z.string(),
+  type: z.string().nullable().describe("The place's type in the kind (`memorial`), which names what it became."),
+  canAnswer: z.boolean().describe("Whether the requester may correct it: the kind's source is in their curator scope."),
+});
+
 /** The periods of one dated fact, with whose word they are and what may be added to them. */
 export const HeldDatedFact = z.strictObject({
-  fact: z.enum(Object.keys(DATED_FACTS) as [DatedFact, ...DatedFact[]]).describe('Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`) or its founding (`founded`).'),
+  fact: z.enum(Object.keys(DATED_FACTS) as [DatedFact, ...DatedFact[]]).describe('Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), its founding (`founded`) or its start in a kind (`began`).'),
+  of: FactKind.optional().describe('With a start in a kind: the kind it is in.'),
   periods: z.array(Period).describe('In time order, the one whose start is not known first. A change or a removal names one by sending it back as `seen`.'),
   source: z.string().nullable().describe('Whose word the list is: Curators, or the source a run read it from; null where none is held.'),
-  addable: z.boolean().describe('Whether one may be added on this place: a span not in worship only on a place in Places of worship, a use only where a kind of the place names one, a founding on an art museum or where a curator took one off, and no second founding.'),
+  addable: z.boolean().describe('Whether one may be added on this place: a span not in worship only on a place in Places of worship, a use only where a kind of the place names one, a founding on an art museum or where a curator took one off, and no second founding or start.'),
   choices: z.array(z.strictObject({ value: z.string(), label: z.string() }))
     .describe("What a use may be named: the types of the kinds the place is in, World Heritage's criteria left out. Empty for a fact whose periods have no name."),
 });
 
+export type HeldDatedFact = z.infer<typeof HeldDatedFact>;
+
 export const PlaceDatedFacts = z.strictObject({
-  facts: z.array(HeldDatedFact),
-}).describe("The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830.");
+  facts: z.array(HeldDatedFact).describe('One entry a fact; a start in a kind once for each kind the place is in that reads one, none held where it was that since it was built.'),
+}).describe("The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830, the Valentin pens a memorial since 2015.");
 export type PlaceDatedFacts = z.infer<typeof PlaceDatedFacts>;
 
 /** Where a closure or a season was read before a curator confirmed it (ADR-0059 decision 2). */

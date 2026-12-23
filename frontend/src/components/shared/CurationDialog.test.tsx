@@ -36,7 +36,7 @@ vi.mock('../../api/curation', () => ({
   setExperienceState: vi.fn(),
   setExperienceStanding: vi.fn(),
   // A place that stands with no dates recorded, unless a case says otherwise.
-  fetchExperienceStanding: vi.fn(async () => ({ gone: false, periods: [], kinds: [], starts: [], source: null, item: null, byCurator: false })),
+  fetchExperienceStanding: vi.fn(async () => ({ gone: false, periods: [], kinds: [], source: null, item: null, byCurator: false })),
   undoPlaceMerge: vi.fn(),
   undoSeparation: vi.fn(),
   takeBackPointItem: vi.fn(),
@@ -98,6 +98,7 @@ import {
   editExperience, fetchExperienceStanding, fetchPlaceKinds, rejectExperience, removeExperienceFromRegion, setExperienceStanding,
   unrejectExperience,
 } from '../../api/curation';
+import { fetchDatedFacts } from '../../api/datedFacts';
 import { fetchPlaceParts, type PlaceParts } from '../../api/parts';
 import { ApiError } from '../../api/fetchUtils';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
@@ -256,7 +257,7 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
     const standing = fetchExperienceStanding as unknown as ReturnType<typeof vi.fn>;
     standing.mockResolvedValueOnce({
       gone: true, periods: [{ from: year(570), ended: true, until: year(2001), ending: 'destroyed' }], kinds: [],
-      source: 'Wikidata', item: 'Q190072', byCurator: false, starts: [],
+      source: 'Wikidata', item: 'Q190072', byCurator: false,
     });
     const answer = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
     answer.mockResolvedValue({ experienceId: 1, gone: false });
@@ -281,7 +282,7 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
     const standing = fetchExperienceStanding as unknown as ReturnType<typeof vi.fn>;
     standing.mockResolvedValueOnce({
       gone: false, periods: [{ from: year(-287), ended: false, until: null, ending: null }], source: 'Wikidata', item: 'Q521646',
-      byCurator: false, starts: [],
+      byCurator: false,
       kinds: [{
         kindId: 4, kindName: 'Places of worship', gone: true, byCurator: false, canAnswer: true,
         periods: [{ from: year(-287), ended: true, until: year(391), ending: 'destroyed' }],
@@ -314,7 +315,7 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
     const standing = fetchExperienceStanding as unknown as ReturnType<typeof vi.fn>;
     standing.mockResolvedValueOnce({
       gone: false, periods: [{ from: year(-287), ended: false, until: null, ending: null }], source: 'Wikidata', item: 'Q521646',
-      byCurator: false, starts: [],
+      byCurator: false,
       kinds: [{
         kindId: 4, kindName: 'Places of worship', gone: false, byCurator: true, canAnswer: true,
         periods: [{ from: year(-287), ended: false, until: null, ending: null }],
@@ -346,7 +347,7 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
     const ended = [{ from: year(-287), ended: true, until: year(391), ending: 'destroyed' as const }];
     const standing = fetchExperienceStanding as unknown as ReturnType<typeof vi.fn>;
     standing.mockResolvedValueOnce({
-      gone: true, periods: ended, source: 'Wikidata', item: 'Q521646', byCurator: false, starts: [],
+      gone: true, periods: ended, source: 'Wikidata', item: 'Q521646', byCurator: false,
       kinds: [
         { kindId: 4, kindName: 'Places of worship', gone: true, byCurator: true, canAnswer: true, periods: ended },
         { kindId: 5, kindName: 'Archaeology', gone: true, byCurator: true, canAnswer: false, periods: ended },
@@ -367,10 +368,12 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
     const since = [{ from: year(1998), ended: false, until: null, ending: null }];
     standing.mockResolvedValueOnce({
       gone: false, periods: since, source: 'Wikidata', item: 'Q625962', byCurator: false,
-      // Art Museums reads a start, so its one open period is its start's row (#3133).
-      starts: [{ kindId: 2, kindName: 'Art Museums', type: 'art museum', since: null, source: null, canAnswer: true }],
       kinds: [{ kindId: 2, kindName: 'Art Museums', gone: false, byCurator: true, canAnswer: true, periods: since }],
     });
+    // Art Museums reads a start, so its one open period is its start's row (#3133).
+    vi.mocked(fetchDatedFacts).mockResolvedValueOnce({ facts: [{
+      fact: 'began', of: { kindId: 2, kindName: 'Art Museums', type: 'art museum', canAnswer: true }, periods: [], source: null, addable: true, choices: [],
+    }] });
     const answer = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
     answer.mockReset();
     answer.mockResolvedValue({ experienceId: 1, gone: false });

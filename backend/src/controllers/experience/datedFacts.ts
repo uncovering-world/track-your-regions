@@ -12,18 +12,18 @@ import type { CurationLogAction } from '@tyr/shared/curationLog';
 import type { DatedFact, DatedFactAct } from '@tyr/shared/datedFacts';
 import {
   keyOfUse, latestDayOnEarth, periodsFault, PLACE_FOUNDED, PLACE_RUINED, PLACE_SECULAR, PLACE_USED, PLACES_OF_WORSHIP_KIND_ID, startOrder,
-  type PlaceCondition,
+  type PeriodSays, type PlaceCondition,
 } from '@tyr/shared/lifetime';
 import { usesOfKinds } from '@tyr/shared/placeTypes';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import {
-  refuseAskedStanding, writeConditions, writePlacePeriods, type HeldPeriods, type SourcedDate, type SourcedPeriod,
+  heldPeriodsOf, refuseAskedStanding, writeConditions, writePlacePeriods, type HeldPeriods, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import { MOST_USES } from '../../types/index.js';
 import { settleOtherUses } from './heldPeriods.js';
-import { ART_MUSEUMS_KIND_ID } from '../../services/sync/places/kindStarts.js';
-import { loggedDate, sourceNameOf, whoseWord } from './kindStart.js';
+import { ART_MUSEUMS_KIND_ID, KINDS_READING_A_START } from '../../services/sync/places/kindStarts.js';
+import { heldStartOf, loggedDate, NO_START_IN_KIND, sourceNameOf, whoseWord, writeKindStart, type FactKind } from './kindStart.js';
 import { writeFounding } from './placeFounding.js';
 
 /** Why an act writes nothing, as the curator reads it. */
@@ -32,15 +32,19 @@ export interface DatedFactRefusal { status: 400 | 409; error: string }
 /** The act as the place's history names it: the period before, absent on an add, and after, absent on a removal. */
 export interface DatedFactMove { act: DatedFactAct; was?: SourcedPeriod; now?: SourcedPeriod }
 
-/** What an act writes: the list as it leaves it, the period before and after, and who acts. */
-export interface DatedFactWrite { periods: readonly SourcedPeriod[]; move: DatedFactMove; curatorId: number }
+/** What an act writes: the list as it leaves it, the period before and after, who acts, and the kind the fact is of. */
+export interface DatedFactWrite { periods: readonly SourcedPeriod[]; move: DatedFactMove; curatorId: number; kind: FactKind | null }
 
 type Client = Pick<PoolClient, 'query'>;
 
 export interface DatedFactRule {
-  /** "ruin", "span not in worship", "use", "founding": what a refusal calls one period. */
+  /** "ruin", "span not in worship", "use", "founding", "start": what a refusal calls one period. */
   one: string;
   action: Extract<CurationLogAction, 'ruin_changed' | 'worship_changed' | 'edited'>;
+  /** The kinds a fact of a kind (`ofKind`) may be corrected in, and why another takes none; none for a fact of the place. */
+  kinds?: { ids: readonly number[]; none: string };
+  /** The list the place holds, or the kind named does. */
+  held(client: Client, experienceId: number, kind: FactKind | null): Promise<HeldPeriods | undefined>;
   /** Whose word the list is, as its rows name it. */
   whose(client: Client, held: HeldPeriods | undefined): Promise<string | null>;
   /** What a period may be named on a place offered in these kinds; none where a period has no name. */
@@ -58,6 +62,10 @@ export interface DatedFactRule {
   /** The act as the log's `details` keep it, the note aside. */
   logged(move: DatedFactMove): Record<string, unknown>;
 }
+
+/** The list of a fact of the place. */
+const heldAs = (says: PeriodSays): DatedFactRule['held'] =>
+  async (client, experienceId) => (await heldPeriodsOf(client, experienceId))[says];
 
 const refusal = (status: 400 | 409, error: string) => ({ refusal: { status, error } });
 
@@ -90,6 +98,7 @@ const loggedDays = (period: SourcedPeriod | undefined) =>
 const condition = (says: PlaceCondition, { one, action }: Pick<DatedFactRule, 'one' | 'action'>): DatedFactRule => ({
   one,
   action,
+  held: heldAs(says),
   whose: async (client, held) => (held ? sourceNameOf(client, held.sourceId) : null),
   choices: () => [],
   addable: () => true,
@@ -131,6 +140,7 @@ export const DATED_FACT_RULES: Readonly<Record<DatedFact, DatedFactRule>> = {
   used: {
     one: 'use',
     action: 'edited',
+    held: heldAs(PLACE_USED),
     whose: whoseWord,
     choices: usesOfKinds,
     addable: (kindIds) => usesOfKinds(kindIds).length > 0,
@@ -159,11 +169,25 @@ export const DATED_FACT_RULES: Readonly<Record<DatedFact, DatedFactRule>> = {
   founded: {
     one: 'founding',
     action: 'edited',
+    held: heldAs(PLACE_FOUNDED),
     whose: whoseWord,
     choices: () => [],
     addable: (kindIds, claims) => kindIds.includes(ART_MUSEUMS_KIND_ID) || claims.includes(PLACE_FOUNDED),
     barred: () => null,
     write: (client, lock, { move, curatorId }) => writeFounding(client, lock, move, curatorId),
     logged: ({ was, now }) => ({ [PLACE_FOUNDED]: { old: loggedDate(was?.from ?? null), new: loggedDate(now?.from ?? null) } }),
+  },
+  /** When the place became what a kind offers it as (#3133, `kindStart.ts`), which its write logs as it was written. */
+  began: {
+    one: 'start',
+    action: 'edited',
+    kinds: { ids: KINDS_READING_A_START, none: NO_START_IN_KIND },
+    held: (client, experienceId, kind) => heldStartOf(client, experienceId, kind!.kindId),
+    whose: whoseWord,
+    choices: () => [],
+    addable: () => true,
+    barred: () => null,
+    write: (client, lock, { move, curatorId, kind }) => writeKindStart(client, lock, move, curatorId, kind!),
+    logged: () => ({}),
   },
 };

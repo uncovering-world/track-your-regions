@@ -17,7 +17,7 @@
 
 import { z } from 'zod/v4';
 import {
-  ADDITION_REASON_CODES, GONE_REASON_CODES, KIND_START_REMOVE_REASON_CODES, KIND_START_SET_REASON_CODES, REFUSAL_REASON_CODES, REGION_REFUSAL_REASON_CODES,
+  ADDITION_REASON_CODES, GONE_REASON_CODES, REFUSAL_REASON_CODES, REGION_REFUSAL_REASON_CODES,
   PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES, PERIOD_CONFIRM_REASON_CODES, PERIOD_CORRECTION_REASON_CODES, PERIOD_REFUSE_REASON_CODES, SOURCE_ANSWER_REASON_CODES,
   STANDS_REASON_CODES, type CurationReasonCode,
 } from '@tyr/shared/curationLog';
@@ -307,44 +307,27 @@ export const shownDateSchema = z.object({
  * membership's standing alone (#3093): the Serapeum stands again in Places of
  * worship, its standing in Archaeology unmoved; a museum's ends closed (the
  * Rodin Gallery in 2016), an ending only a kind takes.
- *
- * `began` sets, changes or takes off when the place became what a kind offers
- * it as (#3133, ADR-0273), on a kind that reads one (`KINDS_READING_A_START`),
- * against the start the curator saw (`expected.began`): the Genbaku Dome a
- * memorial since 1966, or the Valentin pens one since they were built.
  */
 export const placeStandingBodySchema = z.object({
-  answer: z.enum(['gone', 'stands', 'began']),
-  began: heldDaySchema.nullable().optional()
-    .describe("With began: the day the place became what the kind offers it as; null for since it was built, which takes the kind's own start off."),
+  answer: z.enum(['gone', 'stands']),
   until: placeEndDaySchema.nullable().optional()
     .describe('With gone: the day it ended, a year before the common era negative; null or absent where it is not known.'),
   ending: z.enum(PLACE_ENDINGS).nullable().optional()
     .describe(`With gone: how it ended; null or absent where it is not known. ${MEMBERSHIP_ENDING} only with a kind: a museum closes, its building does not.`),
-  reasonCode: z.enum(reasonsOf(
-    reasonsOf(reasonsOf(GONE_REASON_CODES, STANDS_REASON_CODES), PERIOD_CORRECTION_REASON_CODES),
-    reasonsOf(KIND_START_SET_REASON_CODES, KIND_START_REMOVE_REASON_CODES),
-  ))
-    .describe(`${ALWAYS} A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands, and with began a start's set or taken-off reasons (own-website and official-notice among them).`),
+  reasonCode: z.enum(reasonsOf(reasonsOf(GONE_REASON_CODES, STANDS_REASON_CODES), PERIOD_CORRECTION_REASON_CODES))
+    .describe(`${ALWAYS} A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands.`),
   note: NOTE,
   regionId: openRegionSchema,
   kindId: bodyRowIdSchema.nullable().optional()
     .describe("The kind whose membership's standing this is (#3093): the place no longer there in that kind, or there again; null or absent for the place's own."),
   /** Whether the place, or its membership in the kind named, was gone as the curator saw it, compared under the write lock. */
-  expected: z.object({
-    gone: z.boolean(),
-    began: shownDateSchema.optional().describe("With began: the kind's own start as the curator saw it, null for since it was built."),
-  }),
+  expected: z.object({ gone: z.boolean() }),
 }).refine(b => b.answer === 'gone' || (b.until == null && b.ending == null), {
   message: 'Only a gone answer gives a day or says how it ended',
   path: ['until'],
 }).refine(b => b.ending !== MEMBERSHIP_ENDING || b.kindId != null, {
   message: 'Only a kind closes: the Rodin Gallery closed as a museum, and its building stands',
   path: ['ending'],
-}).refine(b => (b.answer === 'began') === (b.began !== undefined)
-  && (b.answer !== 'began' || (b.expected.began !== undefined && b.kindId != null)), {
-  message: 'Only a began answer gives a start, and it names its kind and the start it saw',
-  path: ['began'],
 });
 
 /** The reasons a standing answer offers, by the answer and whether the place was gone. */
