@@ -31,7 +31,8 @@ The coverage reader and its load never read this folder (`readCoverageFiles` rea
 `calibration/`). A gold file names its survey line, and the survey lines are not changed, save for two corrections:
 
 - a line's Wikidata item, point or kind that is wrong, set right with its source in the line's `note`;
-- an alias that names another thing, dropped: a firm that offers the activity, or one house's dish.
+- an alias that names another thing, dropped: a firm that offers the activity, one house's dish, or a wider
+  or smaller place, as Roma Norte is only the northern half of Mexico City's Roma.
 
 ### The field table
 
@@ -132,7 +133,10 @@ notes: |
   A work is filed under its kinds and holds no membership statement.
 - **`sources`** are the pages the file was written from. A statement can name its own `source`.
   `judgement` stands for the annotator's word, and its `note` says why. The place's `website` is among the
-  `sources` only if it was read.
+  `sources` only if it was read. Its address is opened before it is stated: a lapsed one can belong to
+  somebody else, as the old one of Mexico City's Museo del Tequila y el Mezcal does to a casino, and is then
+  left out. A site that refuses programs or does not answer is not opened: its address then names as its `source`
+  the page that gives it, and its `note` says so.
 - **`unmodelled`** lists the facts about this subject that the model could not hold, each with the `class` of
   the gap (`gap-classes.yaml`) and what is `missing`. The files hold the only copy: together they are the gap
   register, and `npm run gold:gaps` reads it from them.
@@ -501,7 +505,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   place on another of the property's grounds, one that has no file, is `part_of` the property itself:
   Coptic Cairo and the Nilometer, beside the old city of Historic Cairo. The Colosseum, the Roman Forum
   and the Palatine are `part_of` the Colosseum Archaeological Park with the role `component`, and the park
-  has no survey line. The whole's own kinds are the ones a traveller would file it under.
+  has no survey line. The whole's own kinds are the ones a traveller would file it under. A property smaller
+  than the place the survey names has a file too, `within` that place: the listed central campus within
+  Mexico City's Ciudad Universitaria.
 - **A place that stands inside an area of the gold carries `within` it**: the Arch of Constantine within
   Rome's historic centre, St Peter's within Vatican City. This is the containment a tick reads, so a tick on
   the Arch of Constantine also visits the historic centre. The model derives most of these from geometry
