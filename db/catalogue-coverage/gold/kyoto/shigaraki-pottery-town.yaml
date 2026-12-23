@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Shigaraki,_Shiga
   picture: "Shigaraki.jpg"
+  outline: {value: {dataset: "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=25&coordSys=1&format=shape&downloadType=5&datum=2011", feature: "甲賀市 長野 (252091310)", licence: "CC BY 4.0"}, note: "the unit of the town's centre, which takes in the hills round it"}
 kinds:
   towns-and-villages: {}
 sources:

@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://ja.wikipedia.org/wiki/ならまち
   picture: "Naramachii01n3200.jpg"
+  outline: {dataset: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A35a.html", feature: "奈良町歴史的景観形成重点地区", licence: "non-commercial"}
 kinds:
   neighbourhoods: {}
 sources:

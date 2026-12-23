@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://ja.wikipedia.org/wiki/かやぶきの里・北村
   picture: "Kayabukinosato01.JPG"
+  outline: {dataset: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A43.html", feature: "重要伝統的建造物群保存地区 南丹市美山町北", licence: "CC BY 4.0"}
 kinds:
   towns-and-villages: {}
 sources:

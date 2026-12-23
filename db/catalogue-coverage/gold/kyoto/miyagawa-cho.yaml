@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Miyagawa-chō
   picture: "宮川町 花街.jpg"
+  outline: {value: {dataset: "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=26&coordSys=1&format=shape&downloadType=5&datum=2011", feature: "京都市東山区 宮川筋一丁目 to 八丁目 (26105008010 to 26105008017)", licence: "CC BY 4.0"}, note: "the eight blocks together"}
 kinds:
   neighbourhoods: {}
 sources:
