@@ -203,14 +203,12 @@ export const queryKeys = {
     placeKinds: (experienceId: Id) => ['curation', 'placeKinds', experienceId] as const,
     /** What the List says of a World Heritage Site, for the curator's card (#2648). A correction invalidates the place's. */
     placeHeritage: (experienceId: Id) => ['curation', 'placeHeritage', experienceId] as const,
-    /** A place's standing periods, for the curate dialog's Dates section (#2649). A standing answer invalidates the place's. */
-    placeStanding: (experienceId: Id) => ['curation', 'placeStanding', experienceId] as const,
     placeClosures: (experienceId: Id) => ['curation', 'placeClosures', experienceId] as const,
     pastPositions: (experienceId: Id) => ['curation', 'pastPositions', experienceId] as const,
     /**
-     * The dated facts of a place a curator corrects (#3353). A change invalidates the place's, and its standing too, whose
-     * gap a ruin closes; so does whatever changes its kinds, which decide what may be added: a crowded city's Apply, which
-     * takes many places out of theirs, invalidates every one.
+     * The dated facts of a place a curator corrects (#3353), its standing among them. A change invalidates the place's, since
+     * one fact moves another: a ruin closes a gap in the standing; so does whatever changes its kinds, which decide what may be
+     * added: a crowded city's Apply, which takes many places out of theirs, invalidates every one.
      */
     datedFactsAll: ['curation', 'datedFacts'] as const,
     datedFacts: (experienceId: Id) => ['curation', 'datedFacts', experienceId] as const,

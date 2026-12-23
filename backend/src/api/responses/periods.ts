@@ -41,25 +41,6 @@ export const Period = z.strictObject({
 });
 export type Period = z.infer<typeof Period>;
 
-export const KindStanding = z.strictObject({
-  kindId: z.number().int(),
-  kindName: z.string(),
-  gone: z.boolean().describe('Whether the place is gone in this kind: no longer there as what the kind offers it as.'),
-  periods: z.array(Period).describe("The kind's own standing periods, in time order."),
-  byCurator: z.boolean().describe('Whether a curator set them, or decided the source\'s view.'),
-  canAnswer: z.boolean().describe("Whether the requester may answer this kind's standing: its source is in their curator scope."),
-}).describe("One kind's standing of its own (#3093), a source's that differs from the place's or a curator's word on that kind: the Serapeum, no longer there in Places of worship.");
-
-export const PlaceStanding = z.strictObject({
-  gone: z.boolean().describe('Whether the place is gone: it has standing periods and none is open.'),
-  periods: z.array(Period).describe('Its standing periods for every kind, in time order.'),
-  kinds: z.array(KindStanding).describe('Each kind that holds a standing of its own, with its periods, a curator\'s that says what the place says included.'),
-  source: z.string().nullable().describe('The source whose view they are; null where none is held.'),
-  item: z.string().nullable().describe('The Wikidata item that source knows the place by, where its ids are Wikidata\'s.'),
-  byCurator: z.boolean().describe('Whether a curator set them, or decided the source\'s view.'),
-}).describe("A place's standing as the curate dialog shows it (#2649).");
-export type PlaceStanding = z.infer<typeof PlaceStanding>;
-
 export const PastPosition = z.strictObject({
   id: z.number().int().describe('The row that holds it, which a curator takes it off by.'),
   period: Period,

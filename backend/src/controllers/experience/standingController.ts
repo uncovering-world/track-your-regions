@@ -9,55 +9,54 @@
  * asks on the review page (`services/sync/lifetimeWrites.ts`). Whether the
  * place is gone is derived from those periods (`experiences.gone`), never set.
  *
- * An answer that names a kind is that membership's standing (#3093): the
+ * A word that names a kind is that membership's standing (#3093): the
  * Serapeum, no longer there in Places of worship and standing in Archaeology,
  * stands again in Places of worship by *It still stands* there, its kind's list
  * opened as the place's is, and the place stands by every kind's standing
  * (`writeStandingInKind`). Whether the membership is gone is derived too
  * (`source_records.gone`).
+ *
+ * Every such word is written by `writeStanding`: a correction in the Dates
+ * section, the dated fact `stood` (`datedFacts.ts`, ADR-0302), and a review
+ * card's answer that the place is gone, a missing place's *Lost* and a visit
+ * question's *gone* (`answerStandingWithin`).
  */
 
 import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { ExperienceStandingResult } from '../../api/responses/curation.js';
-import type { PlaceStanding } from '../../api/responses/periods.js';
 import { CURATOR_SOURCE_ID, KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { notFound, Refusal } from '../../middleware/errorHandler.js';
+import { Refusal } from '../../middleware/errorHandler.js';
 import { loggedRegion } from '../../middleware/auth.js';
-import { standingReasons, type idParamSchema, type placeStandingBodySchema } from '../../types/index.js';
-import { answersKind, resolveExperienceScope } from './experienceScope.js';
+import type { idParamSchema, placeStandingBodySchema } from '../../types/index.js';
+import { answersKind } from './experienceScope.js';
 import { sourcedDay } from './kindListingController.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import {
   closedStanding, heldPeriodsOf, membershipStandingsOf, PLACE_END_FIRST, refuseAskedStanding, setPlaceStanding, standingTakenBack, strandedWords,
-  type HeldPeriods, type PeriodEnd, type SourcedPeriod, type StandingAnswer, type StandingFault,
+  type HeldPeriods, type SourcedPeriod, type StandingAnswer, type StandingFault,
 } from '../../db/placePeriodsWriter.js';
-import { placeStandingsOf, writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
+import { writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
 import { placeScope } from './pastPositionsController.js';
-import { decidedByCurator } from '../../services/sync/standingByRole.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 import type { DatedFactRefusal } from './datedFacts.js';
 import { factKindsOf, NOTHING_DIFFERS, type FactKind } from './kindStart.js';
-import type { CurationReasonCode } from '@tyr/shared/curationLog';
-import { latestDayOnEarth, MEMBERSHIP_ENDING, periodsFault, PLACE_STOOD, samePlaceDate, type PlaceEnding } from '@tyr/shared/lifetime';
+import { GONE_REASON_CODES, type CurationReasonCode } from '@tyr/shared/curationLog';
+import { latestDayOnEarth, MEMBERSHIP_ENDING, periodsFault, PLACE_STOOD, type PlaceEnding } from '@tyr/shared/lifetime';
 
-/** What a curator sends about whether a place stands, and whether it was gone as they saw it. */
-export interface StandingVerdict {
-  answer: 'gone' | 'stands';
+/** A review card's answer that a place is gone, and whether it was gone as the curator saw it. */
+export interface GoneVerdict {
   until?: { year: number; month: number | null; day: number | null } | null;
   ending?: PlaceEnding | null;
   reasonCode: CurationReasonCode;
   note?: string;
-  /** The kind whose membership's standing this is; none for the place's own. */
-  kindId?: number | null;
-  /** Whether the place, or the kind's membership where one is named, was gone as the curator saw it. */
   expected: { gone: boolean };
 }
 
 /**
- * Record whether a place still stands.
+ * Record a place its source stopped listing as gone, the missing card's *Lost*.
  * POST /api/experiences/:id/standing
  */
 export async function setExperienceStanding(
@@ -65,10 +64,10 @@ export async function setExperienceStanding(
     params: z.output<typeof idParamSchema>; body: z.output<typeof placeStandingBodySchema>; caller: Express.User;
   },
 ): Promise<ExperienceStandingResult> {
-  const { logRegionId } = await placeScope(experienceId, caller, body.kindId);
+  const { logRegionId } = await placeScope(experienceId, caller);
   const regionId = await loggedRegion(caller, experienceId, body.regionId, logRegionId);
-  const { answer, until, ending, reasonCode, note, kindId, expected } = body;
-  const outcome = await answerStandingUnderLock(experienceId, caller.id, regionId, { answer, until, ending, reasonCode, note, kindId, expected });
+  const { reasonCode, note, expected } = body;
+  const outcome = await answerStandingUnderLock(experienceId, caller.id, regionId, { reasonCode, note, expected });
   if (outcome.refusal) {
     const { status, ...payload } = outcome.refusal;
     throw new Refusal(status, payload);
@@ -85,7 +84,7 @@ export async function answerStandingUnderLock(
   experienceId: number,
   userId: number,
   logRegionId: number | null,
-  verdict: StandingVerdict,
+  verdict: GoneVerdict,
 ): Promise<{ result?: ExperienceStandingResult; refusal?: AnswerRefusal }> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -112,10 +111,9 @@ export async function answerStandingUnderLock(
 
 /**
  * The answer's writes, in a transaction that already holds the place's lock,
- * the place's `gone` as the lock read it: what the standing card and a
+ * the place's `gone` as the lock read it: what the missing card and a
  * question that asks whether a place is gone (`visitQuestionController.ts`,
- * #3085) both write, so a curator's *gone* is one act wherever it is given.
- * A refusal writes nothing, and the caller rolls back.
+ * #3085) both write. A refusal writes nothing, and the caller rolls back.
  */
 export async function answerStandingWithin(
   client: PoolClient,
@@ -123,72 +121,23 @@ export async function answerStandingWithin(
   placeGone: boolean,
   userId: number,
   logRegionId: number | null,
-  verdict: StandingVerdict,
+  verdict: GoneVerdict,
 ): Promise<{ gone: boolean } | { refusal: AnswerRefusal }> {
-  const experienceId = lock.id;
-  const answered = await answeredStanding(client, experienceId, placeGone, verdict);
-  if ('refusal' in answered) return answered;
-  const { kind, before } = answered;
-  // A kind's standing is its source's: asked again of the membership the lock found, whatever was read before it.
-  if (kind && !await answersKind(client, userId, experienceId, kind.sourceId)) {
-    return { refusal: { status: 403, error: 'You do not have curator permissions for this experience' } };
+  if (placeGone !== verdict.expected.gone) {
+    return { refusal: { status: 409, error: 'Someone else answered this first. Reload to see where it stands', gone: placeGone } };
   }
-  const end: PeriodEnd = { until: sourcedDay(verdict.until), ending: verdict.ending ?? null };
-  const correcting = before && verdict.answer === 'gone';
-  const stood = kind?.stood ?? (correcting ? (await heldPeriodsOf(client, experienceId))[PLACE_STOOD]?.periods ?? [] : []);
-  const refusal = verdictRefusal(verdict, before, stood, end);
-  if (refusal) return { refusal };
-
-  const answer: StandingAnswer = verdict.answer === 'gone' ? { gone: true, end } : { gone: false };
-  const written = await writeStanding(client, lock, { before, answer, decidedBy: userId, kind });
-  if ('refusal' in written) return { refusal: { ...written.refusal, ...(written.refusal.status === 409 ? { gone: true } : {}) } };
+  if (placeGone) return { refusal: { status: 409, error: NOTHING_DIFFERS, gone: true } };
+  if (!(GONE_REASON_CODES as readonly string[]).includes(verdict.reasonCode)) {
+    return { refusal: { status: 400, error: 'Choose a reason this answer offers' } };
+  }
+  const end = { until: sourcedDay(verdict.until), ending: verdict.ending ?? null };
+  const written = await writeStanding(client, lock, { before: placeGone, answer: { gone: true, end }, decidedBy: userId, kind: null });
+  if ('refusal' in written) return { refusal: { ...written.refusal } };
   await logCurationAct(client, {
-    experienceId, curatorId: userId, regionId: logRegionId,
-    action: verdict.answer === 'gone' ? 'marked_lost' : 'state_restored',
-    reasonCode: verdict.reasonCode,
-    ...(kind ? { membership: { id: kind.id, kindId: kind.kindId } } : {}),
+    experienceId: lock.id, curatorId: userId, regionId: logRegionId, action: 'marked_lost', reasonCode: verdict.reasonCode,
     details: { ...written.moved, note: verdict.note ?? null },
   });
-  const { rows: [{ gone }] } = await client.query<{ gone: boolean }>('SELECT gone FROM experiences WHERE id = $1', [experienceId]);
-  return { gone };
-}
-
-/**
- * What an answer is about: the place, or its membership in the kind named,
- * and whether it was gone, as the card drew it. A kind the place is not
- * offered in is refused, and so is a card drawn before another curator
- * answered: it reads as a deliberate correction from the request alone, so
- * the request says what it saw.
- */
-async function answeredStanding(
-  client: PoolClient, experienceId: number, placeGone: boolean, verdict: StandingVerdict,
-): Promise<{ kind: MembershipStanding | null; before: boolean } | { refusal: AnswerRefusal }> {
-  const kind = verdict.kindId == null ? null : await membershipStandingOf(client, experienceId, verdict.kindId);
-  if (verdict.kindId != null && !kind) return { refusal: { status: 404, error: 'The place is not offered in that kind' } };
-  const before = kind ? kind.gone : placeGone;
-  if (before !== verdict.expected.gone) {
-    return { refusal: { status: 409, error: 'Someone else answered this first. Reload to see where it stands', gone: before } };
-  }
-  return { kind, before };
-}
-
-/**
- * Why an answer writes nothing, against what the place, or its membership in
- * the kind named, holds (`before`, `stood`); null where it is written.
- */
-function verdictRefusal(verdict: StandingVerdict, before: boolean, stood: readonly SourcedPeriod[], end: PeriodEnd): AnswerRefusal | null {
-  // A gone place's end changes to whatever the curator tells, a day not
-  // known among them: a museum's end read off its building's demolition
-  // is taken back to none (`closedStanding`).
-  const last = stood.at(-1);
-  const moves = verdict.answer === 'stands'
-    ? before
-    : !before || !last || !samePlaceDate(last.until, end.until) || last.ending !== end.ending;
-  if (!moves) return { status: 409, error: NOTHING_DIFFERS, gone: before };
-  if (!standingReasons(verdict.answer, before).includes(verdict.reasonCode)) {
-    return { status: 400, error: 'Choose a reason this answer offers' };
-  }
-  return null;
+  return { gone: written.moved.gone.new };
 }
 
 /** The kinds a standing is listed in beside the place's: each that holds one of its own. */
@@ -263,21 +212,6 @@ export async function writeStanding(
 
 /** Why a kind's answer wrote nothing: a day or a site that does not fit, or a word that waits on another (409). */
 type KindAnswerFault = StandingFault | { refusal: string };
-
-/** A membership's standing as the place's lock reads it: whether it is gone, and the list it stands by, its own or the place's. */
-interface MembershipStanding { id: number; kindId: number; sourceId: number; gone: boolean; stood: readonly SourcedPeriod[] }
-
-async function membershipStandingOf(client: PoolClient, experienceId: number, kindId: number): Promise<MembershipStanding | null> {
-  const { rows: [row] } = await client.query<{ id: number; source_id: number; gone: boolean }>(
-    `SELECT m.id, m.source_id, m.gone FROM ${MEMBERSHIPS} m WHERE m.experience_id = $1 AND m.kind_id = $2`, [experienceId, kindId],
-  );
-  if (!row) return null;
-  const { stored, storedMembership } = await placeStandingsOf(client, experienceId, kindId);
-  return {
-    id: row.id, kindId, sourceId: row.source_id, gone: row.gone,
-    stood: storedMembership?.periods ?? stored[PLACE_STOOD]?.periods ?? [],
-  };
-}
 
 /**
  * A curator's word on one kind's standing: its list, its own or the place's,
@@ -369,66 +303,4 @@ function stillGoneIn(kinds: readonly string[]): string {
   return kinds.length === 1
     ? `${kinds[0]} still holds this place as gone. A curator of that kind answers first.`
     : `${kinds.slice(0, -1).join(', ')} and ${kinds.at(-1)} still hold this place as gone. A curator of those kinds answers first.`;
-}
-
-const shownPeriod = ({ from, ended, until, ending }: SourcedPeriod) => ({ from, ended, until, ending });
-
-/**
- * Each kind that holds a standing of its own, with its list, whether the
- * place is gone there, and whether `caller` may answer it: a kind's standing
- * is its source's, so a curator scoped to Archaeology reads Places of
- * worship's dates and is not offered its answers.
- */
-async function kindStandingsOf(client: PoolClient, experienceId: number, caller: Express.User): Promise<PlaceStanding['kinds']> {
-  const own = (await membershipStandingsOf(client, experienceId)).filter((one) => one.held);
-  if (own.length === 0) return [];
-  const { rows } = await client.query<{ kind_id: number; source_id: number; name: string; gone: boolean }>(
-    `SELECT m.kind_id, m.source_id, k.name, m.gone FROM ${MEMBERSHIPS} m JOIN ${KINDS} k ON k.id = m.kind_id
-      WHERE m.experience_id = $1 AND m.kind_id = ANY($2::int[]) ORDER BY k.display_priority, k.id`,
-    [experienceId, own.map((one) => one.kindId)],
-  );
-  return Promise.all(rows.map(async (row) => {
-    const held = own.find((one) => one.kindId === row.kind_id)!.held;
-    const { permitted } = await resolveExperienceScope(caller.id, caller.role, experienceId, row.source_id, client);
-    return {
-      kindId: row.kind_id, kindName: row.name, gone: row.gone, periods: held!.periods.map(shownPeriod),
-      byCurator: decidedByCurator(held), canAnswer: permitted,
-    };
-  }));
-}
-
-/**
- * The place's standing as the curate dialog shows it (#2649): its standing
- * periods for every kind, whose view they are, and the item that source knows
- * the place by.
- * GET /api/experiences/:id/standing
- */
-export async function getExperienceStanding(
-  { params: { id: experienceId }, caller }: { params: z.output<typeof idParamSchema>; caller: Express.User },
-): Promise<PlaceStanding> {
-  await placeScope(experienceId, caller);
-  const client = await pool.connect();
-  try {
-    const held = (await heldPeriodsOf(client, experienceId))[PLACE_STOOD];
-    const { rows: [place] } = await client.query<{ gone: boolean; source: string | null; item: string | null }>(
-      `SELECT e.gone, src.name AS source,
-              (SELECT m.external_id FROM ${MEMBERSHIPS} m
-                WHERE m.experience_id = e.id AND m.source_id = src.id AND m.external_id ~ '^Q[1-9][0-9]*$'
-                ORDER BY m.id LIMIT 1) AS item
-         FROM experiences e LEFT JOIN experience_sources src ON src.id = $2
-        WHERE e.id = $1`,
-      [experienceId, held?.sourceId ?? null],
-    );
-    if (!place) throw notFound('Experience not found');
-    return {
-      gone: place.gone,
-      periods: (held?.periods ?? []).map(shownPeriod),
-      kinds: await kindStandingsOf(client, experienceId, caller),
-      source: held && held.sourceId !== CURATOR_SOURCE_ID ? place.source : null,
-      item: held && held.sourceId !== CURATOR_SOURCE_ID ? place.item : null,
-      byCurator: decidedByCurator(held),
-    };
-  } finally {
-    client.release();
-  }
 }

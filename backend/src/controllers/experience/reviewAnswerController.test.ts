@@ -34,7 +34,7 @@ vi.mock('./lifecycleController.js', () => ({
 }));
 vi.mock('./partRecordStateController.js', () => ({ answerPartRecordStateUnderLock: vi.fn(), setPartRecordState: vi.fn() }));
 vi.mock('./standingController.js', () => ({
-  answerStandingUnderLock: vi.fn(), getExperienceStanding: vi.fn(), setExperienceStanding: vi.fn(),
+  answerStandingUnderLock: vi.fn(), setExperienceStanding: vi.fn(),
 }));
 vi.mock('./componentItemController.js', () => ({
   answerComponentItems: vi.fn(), answerComponentItemsUnderLock: vi.fn(),
@@ -294,7 +294,7 @@ describe('the dispatch table', () => {
     await answerRoute(postReviewAnswer,
       req([{ kind: 'missing', id: 5 }], 'lost', { reasonCode: 'missing-from-rule', note: 'blown up in 2023' }), res as never);
     expect(mockedStanding).toHaveBeenCalledWith(5, 7, 12, {
-      answer: 'gone', reasonCode: 'missing-from-rule', note: 'blown up in 2023', expected: { gone: false },
+      reasonCode: 'missing-from-rule', note: 'blown up in 2023', expected: { gone: false },
     });
     expect(mockedState).not.toHaveBeenCalled();
   });

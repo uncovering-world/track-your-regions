@@ -72,7 +72,7 @@ export interface AnswerRefusal {
  * POST /api/experiences/:id/state
  * Body: { membership: 'present'|'former', note?: string, expected: { membership, flagged } }
  *
- * Whether the place still stands is its own answer (`standingController.ts`).
+ * Whether the place still stands is a dated fact of it (`standingController.ts`).
  *
  * `expected` is required — the row as the caller was looking at it. Compared
  * under the write lock; see the comment on that comparison for why nothing

@@ -18,7 +18,7 @@
 import { z } from 'zod/v4';
 import {
   ADDITION_REASON_CODES, GONE_REASON_CODES, REFUSAL_REASON_CODES, REGION_REFUSAL_REASON_CODES,
-  PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES, PERIOD_CONFIRM_REASON_CODES, PERIOD_CORRECTION_REASON_CODES, PERIOD_REFUSE_REASON_CODES, SOURCE_ANSWER_REASON_CODES,
+  PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES, PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES, SOURCE_ANSWER_REASON_CODES,
   STANDS_REASON_CODES, type CurationReasonCode,
 } from '@tyr/shared/curationLog';
 import { CHECK_VALUES } from '../db/schema.generated.js';
@@ -293,48 +293,20 @@ export const shownDateSchema = z.object({
 }).nullable();
 
 /**
- * A curator's word on whether a place still stands (ADR-0217 decision 5,
- * #2649): `gone` closes its standing on the day the curator gives, or on none,
- * told how it ended, or not; `stands` opens it again. On a place already gone,
- * `gone` with another day or word corrects its end (Nelson's Pillar's
- * 8 March 1966). A year before the common era is negative (the Colossus of
- * Rhodes, 226 BC).
- *
- * Each answer says why from its own reasons (#863): a place recorded as gone
- * from a gone answer's, its end corrected from a correction's, a gone place
- * that stands from a taken-back one's. Which fits is read under the lock
- * against what the curator saw (`expected.gone`). Naming a kind answers that
- * membership's standing alone (#3093): the Serapeum stands again in Places of
- * worship, its standing in Archaeology unmoved; a museum's ends closed (the
- * Rodin Gallery in 2016), an ending only a kind takes.
+ * The missing card's *Lost* (#2649): a place its source stopped listing is
+ * gone, on a day not known, for a *gone*'s reason (#863). When and how it
+ * ended is a correction of its standing (`datedFactChangeBodySchema`), so a
+ * body that names a day, a word or a kind is refused, never read as this
+ * answer: the whole place would end where one kind was meant.
  */
-export const placeStandingBodySchema = z.object({
-  answer: z.enum(['gone', 'stands']),
-  until: placeEndDaySchema.nullable().optional()
-    .describe('With gone: the day it ended, a year before the common era negative; null or absent where it is not known.'),
-  ending: z.enum(PLACE_ENDINGS).nullable().optional()
-    .describe(`With gone: how it ended; null or absent where it is not known. ${MEMBERSHIP_ENDING} only with a kind: a museum closes, its building does not.`),
-  reasonCode: z.enum(reasonsOf(reasonsOf(GONE_REASON_CODES, STANDS_REASON_CODES), PERIOD_CORRECTION_REASON_CODES))
-    .describe(`${ALWAYS} A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands.`),
+export const placeStandingBodySchema = z.strictObject({
+  answer: z.literal('gone'),
+  reasonCode: z.enum(GONE_REASON_CODES).describe(ALWAYS),
   note: NOTE,
   regionId: openRegionSchema,
-  kindId: bodyRowIdSchema.nullable().optional()
-    .describe("The kind whose membership's standing this is (#3093): the place no longer there in that kind, or there again; null or absent for the place's own."),
-  /** Whether the place, or its membership in the kind named, was gone as the curator saw it, compared under the write lock. */
+  /** Whether the place was gone as the curator saw it, compared under the write lock. */
   expected: z.object({ gone: z.boolean() }),
-}).refine(b => b.answer === 'gone' || (b.until == null && b.ending == null), {
-  message: 'Only a gone answer gives a day or says how it ended',
-  path: ['until'],
-}).refine(b => b.ending !== MEMBERSHIP_ENDING || b.kindId != null, {
-  message: 'Only a kind closes: the Rodin Gallery closed as a museum, and its building stands',
-  path: ['ending'],
 });
-
-/** The reasons a standing answer offers, by the answer and whether the place was gone. */
-export function standingReasons(answer: 'gone' | 'stands', wasGone: boolean): readonly CurationReasonCode[] {
-  if (answer === 'stands') return STANDS_REASON_CODES;
-  return wasGone ? PERIOD_CORRECTION_REASON_CODES : GONE_REASON_CODES;
-}
 
 /** Two surfaces' reasons as one list, each code once, for a body that takes either. */
 export function reasonsOf<A extends readonly CurationReasonCode[], B extends readonly CurationReasonCode[]>(
@@ -342,6 +314,11 @@ export function reasonsOf<A extends readonly CurationReasonCode[], B extends rea
 ): Array<A[number] | B[number]> {
   return [...new Set<A[number] | B[number]>([...a, ...b])];
 }
+
+/** The reasons each answer to a visit question offers; one that offers any must give one. */
+const VISIT_QUESTION_REASONS: Record<'keep' | 'refuse' | 'gone' | 'stands', readonly CurationReasonCode[]> = {
+  keep: [], refuse: [], gone: GONE_REASON_CODES, stands: STANDS_REASON_CODES,
+};
 
 /**
  * A curator's answer to a run's question about an offered place with nothing
@@ -364,9 +341,10 @@ export const visitQuestionAnswerBodySchema = z.object({
   note: NOTE,
 }).refine((b) => (b.decision === 'gone' || (b.until == null && b.ending == null)), {
   message: 'Only a gone answer gives a day or says how it ended', path: ['until'],
-}).refine((b) => (b.decision === 'gone' || b.decision === 'stands'
-  ? (standingReasons(b.decision, false) as readonly string[]).includes(b.reasonCode ?? '')
-  : b.reasonCode === undefined), {
+}).refine(({ decision, reasonCode }) => {
+  const offered = VISIT_QUESTION_REASONS[decision];
+  return reasonCode === undefined ? offered.length === 0 : offered.includes(reasonCode);
+}, {
   message: 'Choose a reason this answer offers', path: ['reasonCode'],
 });
 

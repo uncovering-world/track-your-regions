@@ -15,7 +15,7 @@ import type {
   ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, LiesWithinRefused, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, CatalogueRefusalTakenBack, PublishResult,
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
-  CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding, HandPlacementAnswered,
+  CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, HandPlacementAnswered,
   SeriesQuestionAnswered, SeriesAnswerTakenBack, BorderAnswered,
 } from './client.generated';
 import {
@@ -27,7 +27,7 @@ import {
   postExperiencesByIdComponentItemSuggestions, postExperiencesByIdPointHintSuggestions,
   postExperiencesByIdMergeProposals, type AnswerMergeProposalsBody, postExperiencesByIdMergeProposalSuggestions,
   postExperiencesByIdVisitSuggestion, postExperiencesByIdVisitQuestion, type VisitQuestionAnswerBody,
-  getExperiencesByIdStanding, postExperiencesByIdStanding, type PlaceStandingBody, postExperiencesByIdHeldPeriods,
+  postExperiencesByIdStanding, type PlaceStandingBody, postExperiencesByIdHeldPeriods,
   type HeldPeriodAnswerBody, postExperiencesByIdHandPlacements, type HandPlacementAnswerBody,
   getExperiencesByIdSeriesQuestionCandidates as getSeriesCandidates, postExperiencesByIdSeriesQuestion, type SeriesAnswerBody, postExperiencesByIdSeriesQuestionTakeBack,
   postExperiencesByIdBorderAsk, type BorderAnswerBody,
@@ -72,7 +72,7 @@ export type {
   AddableKind, AddToKindBody, KindAddedToPlace, ArrivalKindBody, ArrivalAnsweredWithKind,
   CommemorationCandidate, EditExperienceBodyCommemoratesItem, EditExperienceBodyMakersItem,
   ExperienceStandingResult, HeldPeriod, HeldPeriodAnswerBody, HeldPeriodAnswered,
-  PlaceStanding, PlaceStandingBody,
+  PlaceStandingBody,
   HandPlacement, HandPlacementAnswerBody, HandPlacementAnswered, HandPlacementChangeAct, HandPlacementOffersItem,
   SeriesCandidates, SeriesQuestion, SeriesQuestionMembersItem, SeriesAnswerBody, SeriesQuestionAnswered, SeriesAnswerTakenBack,
   BorderAsk, BorderAnswerBody, BorderAnswered,
@@ -94,7 +94,7 @@ export async function rejectExperience(
  *
  * Sending `membership: 'present'` on a row a run flagged is the "false alarm"
  * answer: the source hiccupped and nothing moved. Whether the place still
- * stands is its own answer (`setExperienceStanding`).
+ * stands is a dated fact of it (`changeDatedFact`).
  */
 export async function setExperienceState(
   experienceId: number,
@@ -108,9 +108,10 @@ export async function setExperienceState(
 }
 
 /**
- * Record whether a place still stands (#2649): gone, on a day or none and told
- * how, or standing again. The place's standing periods are written as the
- * curator's, so a later run that reads other dates asks first.
+ * Record a place its source stopped listing as gone (#2649), the missing
+ * card's *Lost*. Its standing periods are written as the curator's, so a later
+ * run that reads other dates asks first; when and how it ended is a correction
+ * of its standing (`changeDatedFact`).
  */
 export async function setExperienceStanding(experienceId: number, body: PlaceStandingBody): Promise<ExperienceStandingResult> {
   return postExperiencesByIdStanding(experienceId, body);
@@ -802,11 +803,6 @@ export async function setPartItem(
 /** Hand a part's Wikidata item back to the run. */
 export async function releasePartItem(experienceId: number, recordId: number, shown: string | null): Promise<PartItemSet> {
   return postExperiencesByIdPartItemsByRecordIdRelease(experienceId, recordId, { shown });
-}
-
-/** A place's standing periods for the curate dialog's Dates section (#2649). */
-export async function fetchExperienceStanding(experienceId: number): Promise<PlaceStanding> {
-  return getExperiencesByIdStanding(experienceId);
 }
 
 /**

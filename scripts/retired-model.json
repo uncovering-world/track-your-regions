@@ -110,7 +110,7 @@
     },
     {
       "id": "gone-refusals",
-      "what": "a place that stood and went refused by its kind, and a curator's lost kept beside the periods: an end of existence or a gone class ends the place's standing periods (places/gone.ts), a curator answers its standing on its own endpoint (standingController.ts), and gone is a derived column",
+      "what": "a place that stood and went refused by its kind, and a curator's lost kept beside the periods: an end of existence or a gone class ends the place's standing periods (places/gone.ts), a curator corrects its standing as a dated fact of the place (standingController.ts), and gone is a derived column",
       "names": [
         "refuseGone",
         "goneReason",

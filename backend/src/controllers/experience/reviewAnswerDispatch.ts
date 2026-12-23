@@ -493,7 +493,7 @@ async function answerMissing(who: Answerer, answer: Answer): Promise<Outcome> {
     // It says why, the batch's one reason for every place it reaches (#863).
     if (who.reasonCode === undefined) return refused(400, 'Recording a place as gone needs a reason, chosen under Lost');
     const outcome = await answerStandingUnderLock(experienceId, userId, logRegionId, {
-      answer: 'gone', reasonCode: who.reasonCode, note: who.note, expected: { gone: row.gone },
+      reasonCode: who.reasonCode, note: who.note, expected: { gone: row.gone },
     });
     return outcome.refusal ? refusedBy(outcome.refusal) : { did: {} };
   }

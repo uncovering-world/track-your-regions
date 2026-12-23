@@ -292,7 +292,7 @@ describe('a question whether a place is gone', () => {
 
   it('is no longer asked once the place is gone another way', async () => {
     await answerStandingUnderLock(EBORACUM, adminId, null, {
-      answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false },
+      reasonCode: 'missing-from-rule', expected: { gone: false },
     });
 
     expect((await queue()).visitQuestions).toEqual([]);

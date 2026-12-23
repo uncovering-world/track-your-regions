@@ -135,7 +135,7 @@ describe("a curator's lost is the end of the place's standing (#2584, #2649)", (
     expect(await standing(KAKHOVKA)).toEqual({ gone: false, stands: true, recordStands: true });
 
     const outcome = await answerStandingUnderLock(KAKHOVKA, userId, null, {
-      answer: 'gone', reasonCode: 'missing-from-rule', note: 'Breached on 6 June 2023', expected: { gone: false },
+      reasonCode: 'missing-from-rule', note: 'Breached on 6 June 2023', expected: { gone: false },
     });
 
     expect(outcome.refusal).toBeUndefined();
@@ -154,7 +154,7 @@ describe("a curator's lost is the end of the place's standing (#2584, #2649)", (
 
   it('opens it again when the verdict is taken back, still the curator\'s', async () => {
     await runSays(KAKHOVKA, [open(year(1956))]);
-    await answerStandingUnderLock(KAKHOVKA, userId, null, { answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } });
+    await answerStandingUnderLock(KAKHOVKA, userId, null, { reasonCode: 'missing-from-rule', expected: { gone: false } });
 
     expect(await stands(KAKHOVKA, year(1956))).toEqual({ experienceId: KAKHOVKA });
 
@@ -168,7 +168,7 @@ describe("a curator's lost is the end of the place's standing (#2584, #2649)", (
   });
 
   it('gives a place with no periods one that ended, and taking it back leaves one open, the curator\'s', async () => {
-    await answerStandingUnderLock(KAKHOVKA, userId, null, { answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } });
+    await answerStandingUnderLock(KAKHOVKA, userId, null, { reasonCode: 'missing-from-rule', expected: { gone: false } });
     expect(await periods(KAKHOVKA)).toEqual([
       { from_year: null, ended: true, until_year: null, source_id: CURATOR_SOURCE_ID, decided_by: userId, decided: true },
     ]);
@@ -199,9 +199,9 @@ describe("a curator's lost is the end of the place's standing (#2584, #2649)", (
   });
 
   it('refuses an answer drawn before someone else judged it', async () => {
-    await answerStandingUnderLock(KAKHOVKA, userId, null, { answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } });
+    await answerStandingUnderLock(KAKHOVKA, userId, null, { reasonCode: 'missing-from-rule', expected: { gone: false } });
 
-    const late = await answerStandingUnderLock(KAKHOVKA, userId, null, { answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } });
+    const late = await answerStandingUnderLock(KAKHOVKA, userId, null, { reasonCode: 'missing-from-rule', expected: { gone: false } });
 
     expect(late.refusal).toMatchObject({ status: 409, gone: true });
   });

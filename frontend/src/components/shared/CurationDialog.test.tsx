@@ -12,7 +12,7 @@
  * second block below.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -34,9 +34,6 @@ vi.mock('../../api/curation', () => ({
   removeExperienceFromRegion: vi.fn(),
   fetchCurationLog: vi.fn(),
   setExperienceState: vi.fn(),
-  setExperienceStanding: vi.fn(),
-  // A place that stands with no dates recorded, unless a case says otherwise.
-  fetchExperienceStanding: vi.fn(async () => ({ gone: false, periods: [], kinds: [], source: null, item: null, byCurator: false })),
   undoPlaceMerge: vi.fn(),
   undoSeparation: vi.fn(),
   takeBackPointItem: vi.fn(),
@@ -70,7 +67,13 @@ vi.mock('../../api/findSiteLinks', () => ({
 }));
 
 // Closures and seasons have their own test (ClosuresSection.test.tsx); here a place holds none.
-vi.mock('../../api/datedFacts', () => ({ fetchDatedFacts: vi.fn(async () => ({ facts: [] })), changeDatedFact: vi.fn() }));
+vi.mock('../../api/datedFacts', () => ({
+  // A place that stands with no dates recorded, unless a case says otherwise.
+  fetchDatedFacts: vi.fn(async () => ({ facts: [{
+    fact: 'stood', periods: [{ from: null, ended: false, until: null, ending: null }], source: null, readFrom: null, byCurator: false, addable: false, choices: [],
+  }] })),
+  changeDatedFact: vi.fn(),
+}));
 vi.mock('../../api/closures', () => ({
   fetchPlaceClosures: vi.fn(async () => ({ closures: [], seasons: [] })),
   changePlaceClosure: vi.fn(),
@@ -101,10 +104,10 @@ vi.mock('./PointPreviewDialog', () => ({
 
 import { fetchExperience, type Experience, type ExperienceLocationsResponse } from '../../api/experiences';
 import {
-  editExperience, fetchExperienceStanding, fetchPlaceKinds, rejectExperience, removeExperienceFromRegion, setExperienceStanding,
+  editExperience, fetchPlaceKinds, rejectExperience, removeExperienceFromRegion,
   unrejectExperience,
 } from '../../api/curation';
-import { fetchDatedFacts } from '../../api/datedFacts';
+import { changeDatedFact, fetchDatedFacts, type HeldDatedFact, type Period } from '../../api/datedFacts';
 import { fetchPlaceParts, type PlaceParts } from '../../api/parts';
 import { ApiError } from '../../api/fetchUtils';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
@@ -256,21 +259,32 @@ describe('rejecting from the region (#613)', () => {
 });
 
 describe('a place\'s dates and whether it stands (#2649)', () => {
-  const year = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false });
+  const year = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false, property: null, statement: null });
+  const answer = vi.mocked(changeDatedFact);
+  /** A standing as the read gives it: the place's, read from Wikidata, or a kind's (`of`), which a curator set. */
+  const stood = (periods: Period[], rest: Partial<HeldDatedFact> = {}): HeldDatedFact => ({
+    fact: 'stood', periods, source: 'Wikidata', readFrom: { source: 'Wikidata', item: 'Q521646' }, byCurator: false, addable: false, choices: [], ...rest,
+  });
+  const inKind = (kindId: number, kindName: string, periods: Period[], canAnswer = true) =>
+    stood(periods, { of: { kindId, kindName, type: null, canAnswer }, source: 'Curators', readFrom: null, byCurator: true });
+  const holds = (...facts: HeldDatedFact[]) => vi.mocked(fetchDatedFacts).mockResolvedValue({ facts });
+  const open = (from: number): Period => ({ from: year(from), ended: false, until: null, ending: null });
+  const ended = (from: number, until: number): Period => ({ from: year(from), ended: true, until: year(until), ending: 'destroyed' });
+
+  beforeEach(() => {
+    answer.mockReset().mockResolvedValue({ experienceId: 1 });
+  });
+  // Back to the place with no dates recorded.
+  afterEach(() => { vi.mocked(fetchDatedFacts).mockReset(); });
 
   it('shows a gone place\'s dates, and asks why it still stands, sent with the region open', async () => {
     // The Bamiyan Buddhas, built about 570 and destroyed in 2001; a curator takes it back.
-    const standing = fetchExperienceStanding as unknown as ReturnType<typeof vi.fn>;
-    standing.mockResolvedValueOnce({
-      gone: true, periods: [{ from: year(570), ended: true, until: year(2001), ending: 'destroyed' }], kinds: [],
-      source: 'Wikidata', item: 'Q190072', byCurator: false,
-    });
-    const answer = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
-    answer.mockResolvedValue({ experienceId: 1, gone: false });
+    holds(stood([ended(570, 2001)]));
     renderDialog({ ...bamiyan, gone: true });
 
     expect(await screen.findByText('Destroyed')).toBeInTheDocument();
     expect(screen.getByText('2001')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^From Wikidata: / })).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q521646');
     fireEvent.click(screen.getByRole('button', { name: 'It still stands' }));
     const lines = within(screen.getByRole('menu')).getAllByRole('menuitem').map(line => line.textContent);
     expect(lines).toEqual(['It was never gone', 'Rebuilt since', 'Other…']);
@@ -279,24 +293,13 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'It still stands: rebuilt since' }));
 
     await waitFor(() => expect(answer).toHaveBeenCalledWith(1, {
-      answer: 'stands', reasonCode: 'rebuilt', regionId: 5, expected: { gone: true },
+      act: 'change', fact: 'stood', seen: ended(570, 2001), period: { ended: false, until: null }, reasonCode: 'rebuilt', regionId: 5,
     }));
   });
 
   it('takes back a kind the place is no longer there in, naming the kind, while the place stands (#3093)', async () => {
     // The Serapeum of Alexandria: its ruins stand in Archaeology, its temple ended in 391 in Places of worship.
-    const standing = fetchExperienceStanding as unknown as ReturnType<typeof vi.fn>;
-    standing.mockResolvedValueOnce({
-      gone: false, periods: [{ from: year(-287), ended: false, until: null, ending: null }], source: 'Wikidata', item: 'Q521646',
-      byCurator: false,
-      kinds: [{
-        kindId: 4, kindName: 'Places of worship', gone: true, byCurator: false, canAnswer: true,
-        periods: [{ from: year(-287), ended: true, until: year(391), ending: 'destroyed' }],
-      }],
-    });
-    const answer = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
-    answer.mockReset();
-    answer.mockResolvedValue({ experienceId: 1, gone: false });
+    holds(stood([open(-287)]), inKind(4, 'Places of worship', [ended(-287, 391)]));
     renderDialog();
 
     expect(await screen.findByText('In Places of worship: no longer there')).toBeInTheDocument();
@@ -311,25 +314,14 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'It still stands in Places of worship: it was never gone' }));
 
     await waitFor(() => expect(answer).toHaveBeenCalledWith(1, {
-      answer: 'stands', reasonCode: 'never-gone', regionId: 5, kindId: 4, expected: { gone: true },
+      act: 'change', fact: 'stood', of: { kindId: 4 }, seen: ended(-287, 391), period: { ended: false, until: null }, reasonCode: 'never-gone', regionId: 5,
     }));
   });
 
   it('ends a kind the place stands in as the curator\'s, naming the kind, its dates as the place\'s (#3093)', async () => {
     // The Serapeum once a curator said it still stands in Places of worship:
     // the kind holds the place's dates as the curator's, and the word can be taken back.
-    const standing = fetchExperienceStanding as unknown as ReturnType<typeof vi.fn>;
-    standing.mockResolvedValueOnce({
-      gone: false, periods: [{ from: year(-287), ended: false, until: null, ending: null }], source: 'Wikidata', item: 'Q521646',
-      byCurator: false,
-      kinds: [{
-        kindId: 4, kindName: 'Places of worship', gone: false, byCurator: true, canAnswer: true,
-        periods: [{ from: year(-287), ended: false, until: null, ending: null }],
-      }],
-    });
-    const answer = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
-    answer.mockReset();
-    answer.mockResolvedValue({ experienceId: 1, gone: false });
+    holds(stood([open(-287)]), inKind(4, 'Places of worship', [open(-287)]));
     renderDialog();
 
     expect(await screen.findByText('In Places of worship')).toBeInTheDocument();
@@ -340,25 +332,18 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
     fireEvent.change(within(dialog).getByLabelText('Year'), { target: { value: '391' } });
     fireEvent.mouseDown(within(dialog).getByRole('combobox', { name: 'Why?' }));
     fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'The rule missed it' }));
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save: ended 391' }));
 
     await waitFor(() => expect(answer).toHaveBeenCalledWith(1, {
-      answer: 'gone', reasonCode: 'missing-from-rule', regionId: 5, kindId: 4, expected: { gone: false },
-      until: { year: 391, month: null, day: null }, ending: null,
+      act: 'change', fact: 'stood', of: { kindId: 4 }, seen: open(-287),
+      period: { ended: true, until: { year: 391, month: null, day: null }, ending: null }, reasonCode: 'missing-from-rule', regionId: 5,
     }));
   });
 
   it('takes a kind back on a place gone in every kind, and offers its answers only within the curator\'s scope (#3093)', async () => {
     // The Serapeum once both kinds' ends of 391 were said yes to: the place is gone.
-    const ended = [{ from: year(-287), ended: true, until: year(391), ending: 'destroyed' as const }];
-    const standing = fetchExperienceStanding as unknown as ReturnType<typeof vi.fn>;
-    standing.mockResolvedValueOnce({
-      gone: true, periods: ended, source: 'Wikidata', item: 'Q521646', byCurator: false,
-      kinds: [
-        { kindId: 4, kindName: 'Places of worship', gone: true, byCurator: true, canAnswer: true, periods: ended },
-        { kindId: 5, kindName: 'Archaeology', gone: true, byCurator: true, canAnswer: false, periods: ended },
-      ],
-    });
+    const temple = [ended(-287, 391)];
+    holds(stood(temple), inKind(4, 'Places of worship', temple), inKind(5, 'Archaeology', temple, false));
     renderDialog();
 
     expect(await screen.findByText('In Archaeology: no longer there')).toBeInTheDocument();
@@ -370,19 +355,12 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
 
   it('closes a museum in its kind, an ending the place\'s own end does not offer (#3093)', async () => {
     // The Rodin Gallery in Seoul: its building stands, the museum closed in 2016.
-    const standing = fetchExperienceStanding as unknown as ReturnType<typeof vi.fn>;
-    const since = [{ from: year(1998), ended: false, until: null, ending: null }];
-    standing.mockResolvedValueOnce({
-      gone: false, periods: since, source: 'Wikidata', item: 'Q625962', byCurator: false,
-      kinds: [{ kindId: 2, kindName: 'Art Museums', gone: false, byCurator: true, canAnswer: true, periods: since }],
-    });
     // Art Museums reads a start, so its one open period is its start's row (#3133).
-    vi.mocked(fetchDatedFacts).mockResolvedValueOnce({ facts: [{
-      fact: 'began', of: { kindId: 2, kindName: 'Art Museums', type: 'art museum', canAnswer: true }, periods: [], source: null, readFrom: null, byCurator: false, addable: true, choices: [],
-    }] });
-    const answer = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
-    answer.mockReset();
-    answer.mockResolvedValue({ experienceId: 1, gone: false });
+    const museum = { kindId: 2, kindName: 'Art Museums', type: 'art museum', canAnswer: true };
+    holds(
+      { ...stood([], { source: null, readFrom: null }), fact: 'began', of: museum, addable: true },
+      stood([open(1998)]), inKind(2, 'Art Museums', [open(1998)]),
+    );
     renderDialog();
 
     fireEvent.click(await screen.findByRole('button', { name: 'It no longer stands…' }));
@@ -401,33 +379,58 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
     fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Closed' }));
     fireEvent.mouseDown(within(dialog).getByRole('combobox', { name: 'Why?' }));
     fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'The rule missed it' }));
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save: closed 2016' }));
 
     await waitFor(() => expect(answer).toHaveBeenCalledWith(1, {
-      answer: 'gone', reasonCode: 'missing-from-rule', regionId: 5, kindId: 2, expected: { gone: false },
-      until: { year: 2016, month: null, day: null }, ending: 'closed',
+      act: 'change', fact: 'stood', of: { kindId: 2 }, seen: open(1998),
+      period: { ended: true, until: { year: 2016, month: null, day: null }, ending: 'closed' }, reasonCode: 'missing-from-rule', regionId: 5,
     }));
   });
 
   it('ends a standing place on the year a curator types, asking why', async () => {
-    const answer = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
-    answer.mockReset();
-    answer.mockResolvedValue({ experienceId: 1, gone: true });
     renderDialog();
 
     fireEvent.click(await screen.findByRole('button', { name: 'It no longer stands…' }));
     const dialog = await screen.findByRole('dialog', { name: 'It no longer stands' });
     fireEvent.change(within(dialog).getByLabelText('Year'), { target: { value: '2001' } });
     // The reason is a field of the form, and Save waits for it (#2676).
-    expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled();
+    const button = within(dialog).getByRole('button', { name: 'Save: ended 2001' });
+    expect(button).toBeDisabled();
     fireEvent.mouseDown(within(dialog).getByRole('combobox', { name: 'Why?' }));
     fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'The rule missed it' }));
     expect(answer).not.toHaveBeenCalled();
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+    fireEvent.click(button);
 
     await waitFor(() => expect(answer).toHaveBeenCalledWith(1, {
-      answer: 'gone', reasonCode: 'missing-from-rule', regionId: 5, expected: { gone: false },
-      until: { year: 2001, month: null, day: null }, ending: null,
+      act: 'change', fact: 'stood', seen: { from: null, ended: false, until: null, ending: null },
+      period: { ended: true, until: { year: 2001, month: null, day: null }, ending: null }, reasonCode: 'missing-from-rule', regionId: 5,
+    }));
+  });
+
+  it('says nothing of how a place ended where its one kind only closed, which a place does not', async () => {
+    holds(stood([{ ...ended(1998, 2016), ending: 'closed' }]));
+    renderDialog();
+    fireEvent.click(await screen.findByRole('button', { name: 'Change the end…' }));
+    expect(await screen.findByRole('button', { name: 'Save: ended 2016' })).toBeInTheDocument();
+  });
+
+  it('opens *Change the end* on the end held, and asks why another differs from the source', async () => {
+    holds(stood([ended(570, 2001)]));
+    renderDialog({ ...bamiyan, gone: true });
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Change the end…' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Change the end' });
+    expect(within(dialog).getByLabelText('Year')).toHaveValue('2001');
+    fireEvent.mouseDown(within(dialog).getByRole('combobox', { name: 'Why does it differ from the source?' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'News or a notice says so' }));
+    expect(within(dialog).getByRole('button', { name: 'Save: destroyed 2001' })).toBeEnabled();
+    fireEvent.mouseDown(within(dialog).getByRole('combobox', { name: 'Ended on' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Not known' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save: destroyed, date not known' }));
+
+    await waitFor(() => expect(answer).toHaveBeenCalledWith(1, {
+      act: 'change', fact: 'stood', seen: ended(570, 2001), period: { ended: true, until: null, ending: 'destroyed' },
+      reasonCode: 'official-notice', regionId: 5,
     }));
   });
 });
