@@ -12,6 +12,7 @@ statements:
   visible: something
   wikipedia_url: "https://es.wikipedia.org/wiki/Centro_histórico_de_Tlalpan"
   picture: "Palacio Municipal (Tlalpan) 2012-09-09 14-26-43.jpg"
+  outline: {dataset: "https://idegeo.centrogeo.org.mx/datasets/geonode:ids_colonias_2020/metadata_detail", feature: "Tlalpan Centro (12-177)", licence: "Public Domain"}
 kinds:
   neighbourhoods: {}
 sources:
