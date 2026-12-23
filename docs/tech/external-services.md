@@ -169,7 +169,9 @@ and is switched off in June 2027, and its hostname does not move over.
     not read in the last day, twenty titles an ask, waiting at most 5 s) and `articleLead`, and
     `services/wikipediaCoordinate.ts`. A run of Famous people's houses asks no Wikipedia: the articles
     come from the weekly search indexes (dumps.wikimedia.org below, ADR-0300)
-  - Commons: `sync/imageCredit.ts` (`extmetadata`, 50 titles a call), `sync/visit/commonsPhotos.ts`,
+  - Commons: `sync/imageCredit.ts` (`extmetadata`, 50 titles a call; a run asks through
+    `sync/commonsCredits.ts`, about the pictures it has no answer for and at most 250 answers older than
+    90 days, [ADR-0303](../decisions/0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md)), `sync/visit/commonsPhotos.ts`,
     `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `worldViewImport/geoshapeCache.ts`
     (a Commons `.map` file), `services/pictureFetch.ts` and `sync/lifeMarkers/photos.ts` (the files within
     60 m of a marker without words and their categories, through `askWikipediaOnce`: one marker an ask,
@@ -188,6 +190,8 @@ and is switched off in June 2027, and its hostname does not move over.
     can wait it out: the shared MediaWiki transport when its wait budget covers the first wait a
     refusal asks for (a run, not a curator's Save or card) and the coverage `lookup`; the picture
     credits, the Commons map files and the import's point matcher do not send it yet;
+  - a run sends at most 50 requests, or the larger number its source states, and is refused the next
+    (`services/liveRequests.ts`, ADR-0303);
   - the turn is held until the answer's body has arrived, which the pause after a slow answer counts;
     an answer past its caller's size ends the request there;
   - a refusal arrives as an HTTP 200 whose body holds an `error`, so every client reads its answer
