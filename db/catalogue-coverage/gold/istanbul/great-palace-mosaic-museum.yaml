@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: great-palace-mosaic-museum
+ids: {wikidata: Q2719230}
+statements:
+  name: Great Palace Mosaic Museum
+  alias: [Büyük Saray Mozaikleri Müzesi, Great Palace Mosaics Museum]
+  shape: point
+  location: {value: {lat: 41.00429, lon: 28.97743}, source: "https://www.openstreetmap.org/way/1153966162"}
+  outline: {osm: way/1153966162}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: arasta-bazaar, source: "https://istanbulclues.com/great-palace-mosaic-museum/", note: "inside the bazaar, behind the Blue Mosque"}
+  construction:
+    - {from: "0527", until: "0565", source: "https://tr.wikipedia.org/wiki/Büyük_Saray_Mozaikleri_Müzesi", note: "the mosaic floor of the palace court, laid under Justinian: the years of his reign. The other two articles tell of a newer analysis that has it under Heraclius"}
+    - {until: "1953", source: "https://tr.wikipedia.org/wiki/Büyük_Saray_Mozaikleri_Müzesi", note: "the museum building, over the remains of the court"}
+  use:
+    - {value: museum, from: "1953", source: "https://tr.wikipedia.org/wiki/Büyük_Saray_Mozaikleri_Müzesi"}
+  closure: {from: "2023-07", source: "https://en.wikipedia.org/wiki/Great_Palace_Mosaic_Museum", note: "for restoration; still shut in April 2026, with no date to open again, by istanbulclues"}
+  access: {value: none, source: "https://istanbulclues.com/great-palace-mosaic-museum/", note: "shut for restoration (page of April 2026), and marked closed in the guide muze.gen.tr; the last price was 10 euros"}
+  visible: nothing
+  address: "Arasta Çarşısı, Torun Sokak"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Great_Palace_Mosaic_Museum"
+  stood: {from: "1953", source: "https://tr.wikipedia.org/wiki/Büyük_Saray_Mozaikleri_Müzesi"}
+  picture: "Mosaic museum Istanbul 2007 021.jpg"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://en.wikipedia.org/wiki/Great_Palace_Mosaic_Museum"
+  - "https://tr.wikipedia.org/wiki/Büyük_Saray_Mozaikleri_Müzesi"
+  - "https://de.wikipedia.org/wiki/Mosaikenmuseum_(Istanbul)"
+  - "https://istanbulclues.com/great-palace-mosaic-museum/"
+  - "https://muze.gen.tr/muze-detay/mozaik"
+  - "https://www.openstreetmap.org/way/1153966162"
+notes: |
+  The floor of a court with columns in the Great Palace of Constantinople, kept where it was found, with pieces brought from its other
+  sides: hunters, shepherds, children at play and beasts of fable, and no religious picture. The guide muze.gen.tr dates it
+  between 450 and 550.
+  The University of St Andrews dug it out in 1935-1938 and 1951-1954. The museum opened in 1953 and took its present form in a
+  restoration of 1982-1987; the Austrian Academy of
+  Sciences studied and preserved the mosaic from 1983 to 1997.

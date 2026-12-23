@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: historic-areas-of-istanbul
+ids: {wikidata: Q5773394, whc: "356"}
+statements:
+  name: Historic Areas of Istanbul
+  alias: ["İstanbul'un Tarihî Alanları"]
+  shape: none
+  placed_in: Turkey > Istanbul > Fatih
+  wikipedia_url: "https://en.wikipedia.org/wiki/Historic_Areas_of_Istanbul"
+  picture: "Istanbul2010.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1985", source: "https://de.wikipedia.org/wiki/Historische_Bereiche_von_Istanbul", note: "by the committee's ninth session"}
+    criterion: [i, ii, iii, iv]
+    area_ha: {value: 765.5, source: "https://de.wikipedia.org/wiki/Historische_Bereiche_von_Istanbul", note: "since the bounds were made clear in 2017 and widened a little, by 96.2 ha"}
+sources:
+  - "https://en.wikipedia.org/wiki/Historic_Areas_of_Istanbul"
+  - "https://de.wikipedia.org/wiki/Historische_Bereiche_von_Istanbul"
+  - "https://tr.wikipedia.org/wiki/İstanbul'un_Tarihî_Alanları"
+notes: |
+  The World Heritage property 356, four grounds of the old city in the district of Fatih by its component records: the
+  Sultanahmet Urban Archaeological area (356bis-001), the Süleymaniye Mosque and its area (356bis-002), the Zeyrek Mosque
+  and its area (356bis-003) and the Istanbul Land Walls (356bis-004). A traveller meets it at its parts, so its shape is
+  none. The Süleymaniye Mosque, the Zeyrek Mosque and the Theodosian Land Walls are written as its components; what a page
+  names among its sights states `within` it.
+  The German article counts the remains of the Blachernae palace with the ground of the walls. No page read gives a
+  buffer zone.

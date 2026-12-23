@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: apse-mosaic-virgin-and-child
+statements:
+  name: Virgin and Child, apse mosaic
+  alias: [Apse mosaic of Hagia Sophia]
+  held_at: {value: hagia-sophia, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "in the half-dome above the apse"}
+  iconic: true
+  work_type: mosaic
+  depicts: [Q345, Q302]
+  picture: "Apse mosaic Hagia Sophia Virgin and Child.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hagia_Sophia"
+  - "https://istanbulclues.com/hagia-sophia-entrance-fee-opening-hours/"
+  - "https://istanbulclues.com/hagia-sophia-mosaics/"
+unmodelled:
+  - fact: "The apse mosaic of Hagia Sophia is usually dated to about 867, and it is not known when it was made"
+    class: work-date
+    missing: "when a work was made, and how sure it is"
+  - fact: "The apse mosaic of Hagia Sophia is hidden from visitors by a covering of the restoration in December 2026"
+    class: part-state
+    missing: "whether a work can be seen today, apart from the building that holds it"
+notes: |
+  The Virgin on a jewelled throne with the Child on her lap. It is generally held to be later than the end of the ban on images,
+  and has been tied to a sermon the Patriarch Photius gave in the cathedral on 29 March 867.
+  It was covered towards the end of the 18th century, found again by the Fossati brothers in 1847-1848 and laid bare by
+  Thomas Whittemore in 1935-1939.

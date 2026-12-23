@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zeyrek-mosque
+ids: {wikidata: Q197094}
+statements:
+  name: Zeyrek Mosque
+  alias: [Zeyrek Camii, Molla Zeyrek Camii, Monastery of the Pantokrator, Pantokrator Manastırı, Church of Christ Pantokrator]
+  shape: point
+  location: {lat: 41.01972, lon: 28.95722}
+  outline: {osm: way/137519649}
+  placed_in: Turkey > Istanbul > Fatih
+  part_of: {value: historic-areas-of-istanbul, role: component, source: "https://en.wikipedia.org/wiki/Historic_Areas_of_Istanbul", note: "one of the property's four zones, by its component record the Zeyrek Mosque and its area (356bis-003)"}
+  dedicated_to:
+    - {value: Q302, source: "https://en.wikipedia.org/wiki/Zeyrek_Mosque", note: "the southern church, to Christ Pantokrator"}
+    - {value: Q345, source: "https://en.wikipedia.org/wiki/Zeyrek_Mosque", note: "the northern church, to the Merciful Mother of God"}
+    - {value: Q45581, source: "https://en.wikipedia.org/wiki/Zeyrek_Mosque", note: "the chapel between them, to the Archangel Michael"}
+  construction:
+    - {from: "1118", until: "1124", source: "https://en.wikipedia.org/wiki/Zeyrek_Mosque", note: "the southern church with its monastery, for the Empress Irene of Hungary; the Turkish article has it begun about 1124"}
+    - {from: "1134~", until: "1136", source: "https://en.wikipedia.org/wiki/Zeyrek_Mosque", note: "the northern church, for the Emperor John II, then the chapel that joins the two, a southern courtyard and an outer narthex, by 1136 at the latest"}
+    - {from: "1766", until: "", source: "https://tr.wikipedia.org/wiki/Zeyrek_Camii", note: "after the fire of 1756 and the earthquake of 1766, under Mustafa III, a wide repair which gave it the look it has; the old columns were replaced by baroque ones, by istanbulclues"}
+  maker: {value: Nikeforos, role: architect, source: "https://tr.wikipedia.org/wiki/Zeyrek_Camii", note: "of the first church"}
+  use:
+    - {value: monastery church, from: "1124~", until: "1453", source: "https://en.wikipedia.org/wiki/Zeyrek_Mosque", note: "in the hands of the Venetian clergy under the Latin Empire"}
+    - {value: mausoleum, from: "1136~", until: "1453", source: "https://en.wikipedia.org/wiki/Zeyrek_Mosque", note: "the chapel, of the houses of Komnenos and Palaiologos"}
+    - {value: hospital, from: "1136", until: "", source: "https://de.wikipedia.org/wiki/Zeyrek-Moschee", note: "of the monastery"}
+    - {value: prison, from: "1282~", until: "", source: "https://de.wikipedia.org/wiki/Zeyrek-Moschee", note: "for political opponents, early in the reign of Andronikos II"}
+    - {value: palace, until: "1261", source: "https://en.wikipedia.org/wiki/Zeyrek_Mosque", note: "of Baldwin, the last Latin emperor; the Turkish article prints 1261 as the year the city was retaken"}
+    - {value: mosque, from: "1453~", source: "https://en.wikipedia.org/wiki/Zeyrek_Mosque", note: "shortly after the conquest"}
+    - {value: madrasa, from: "1453~", until: "1470", source: "https://tr.wikipedia.org/wiki/Zeyrek_Camii", note: "in the monks' cells; 1471 by the English article"}
+  closure: {from: "2009", until: "2019-05-29", source: "https://tr.wikipedia.org/wiki/Zeyrek_Camii", note: "for a large restoration"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-byzantine-churches/", note: "a working mosque: visits pause at prayer times, and Fridays can be more restricted (page of 2026). Wikivoyage has it free and open at all hours in February 2025"}
+  visible: something
+  address: "İbadethane Sokak 2"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zeyrek_Mosque"
+  stood: {from: "1124", source: "https://en.wikipedia.org/wiki/Zeyrek_Mosque"}
+  picture: "Istanbul Zeyrek Mosque (54523853532).jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Zeyrek_Mosque"
+  - "https://tr.wikipedia.org/wiki/Zeyrek_Camii"
+  - "https://de.wikipedia.org/wiki/Zeyrek-Moschee"
+  - "https://en.wikipedia.org/wiki/Historic_Areas_of_Istanbul"
+  - "https://istanbulclues.com/istanbul-byzantine-churches/"
+  - "https://istanbulclues.com/christ-pantokrator-church-istanbul/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+unmodelled:
+  - fact: "Only the southern church of the Zeyrek Mosque is used as the mosque"
+    class: part-state
+    missing: "which part of a place is in which use"
+  - fact: "Molla Zeyrek taught in the madrasa of the Zeyrek Mosque, and Gennadius II Scholarius was a monk here until he became Patriarch after the conquest"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Two churches and a chapel between them, joined in one building above the Golden Horn; after Hagia Sophia the largest Byzantine
+  religious building still standing in the city. The Ottomans named it after Molla Zeyrek, who taught in its madrasa.
+  John II, his wife Irene and Bertha of Sulzbach, the wife of Manuel I, were buried in the chapel.
+  The inlaid marble floor of the southern church is covered by a carpet, by the English article; istanbulclues has parts of it seen through glass panels.
+  The konak east of it, Zeyrekhane, is a restaurant and tea garden.
+  The minaret is thought to be of the time of Mehmed II, by the Turkish article.

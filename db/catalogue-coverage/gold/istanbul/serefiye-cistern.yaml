@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: serefiye-cistern
+ids: {wikidata: Q3150393}
+statements:
+  name: Şerefiye Cistern
+  alias: [Şerefiye Sarnıcı, Theodosius Cistern, Theodosius Sarnıcı]
+  shape: point
+  location: {value: {lat: 41.0074, lon: 28.9724}, source: "https://www.openstreetmap.org/way/1154702450"}
+  outline: {osm: way/1154702450}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://istanbulclues.com/serefiye-theodosius-cistern-istanbul/", note: "in the quarter, by the page"}
+  construction:
+    - {from: "0428", until: "0443", source: "https://en.wikipedia.org/wiki/Theodosius_Cistern", note: "under Theodosius II; the Turkish article dates it by the way it is built to the second quarter of the 5th century, and the German one says that no sure source names its builder"}
+    - {from: "2013", until: "2018", source: "https://tr.wikipedia.org/wiki/Şerefiye_Sarnıcı", note: "the glass entrance building and the ground around it"}
+  maker: {value: Cafer Bozkurt, role: architect, source: "https://de.wikipedia.org/wiki/Theodosius-Zisterne", note: "the entrance building"}
+  use:
+    - {value: cistern, from: "0443", until: "14XX", source: "https://en.wikipedia.org/wiki/Theodosius_Cistern", note: "given up in the 15th century"}
+    - {value: museum, from: "2018-04", source: "https://de.wikipedia.org/wiki/Theodosius-Zisterne", note: "after a restoration of eight years; concerts are held in it too"}
+  access: {value: open, source: "https://tr.euronews.com/2026/09/18/1600-yillik-serefiye-sarnicinin-turk-vatandaslarina-giris-ucreti-1-tl-oldu", note: "every day; 10:00-22:00 by Radar Türkiye, 09:00-19:00 by istanbulclues in 2025; 1 TL for Turkish citizens from 10:00 to 18:00 since 17 September 2026. For foreigners istanbulclues has 650 TL in December 2024, with a light show every hour and no Museum Pass, and a reader there 900 TL in September 2025"}
+  visible: something
+  address: "Piyer Loti Caddesi 2/1"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Theodosius_Cistern"
+  stood: {from: "0443", source: "https://en.wikipedia.org/wiki/Theodosius_Cistern"}
+  picture: "Theodosius cistern 08.jpg"
+kinds:
+  archaeology: {type: site}
+  historic-waterworks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Theodosius_Cistern"
+  - "https://tr.wikipedia.org/wiki/Şerefiye_Sarnıcı"
+  - "https://de.wikipedia.org/wiki/Theodosius-Zisterne"
+  - "https://tr.euronews.com/2026/09/18/1600-yillik-serefiye-sarnicinin-turk-vatandaslarina-giris-ucreti-1-tl-oldu"
+  - "https://istanbulclues.com/serefiye-theodosius-cistern-istanbul/"
+  - "https://www.radarturkiye.com/blog/serefiye-sarnici"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://www.openstreetmap.org/way/1154702450"
+notes: |
+  A covered cistern of the 5th century with 32 marble columns, about 11 m high, under 45 vaults, smaller than the Basilica
+  Cistern. A mansion of Arif Pasha stood over it from about 1900, later the offices of the municipality; it came to light again
+  in 2010, when an annex of theirs was pulled down.
+  Its other name, the Theodosius Cistern, may be a mistake: the Turkish article tells of a cistern of that name built before 425,
+  which is not this one.

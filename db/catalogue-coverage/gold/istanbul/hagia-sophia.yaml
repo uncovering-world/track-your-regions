@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hagia-sophia
+ids: {wikidata: Q12506}
+statements:
+  name: Hagia Sophia
+  alias: [Ayasofya, Aya Sofya, Hagia Sophia Grand Mosque, Ayasofya-i Kebîr Câmi-i Şerîfi, Sancta Sapientia, Ἁγία Σοφία]
+  shape: area
+  location: {lat: 41.00833, lon: 28.98}
+  outline: {osm: way/109862851}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://istanbulclues.com/hagia-sophia-entrance-fee-opening-hours/", note: "in the quarter, by the page"}
+  dedicated_to: {value: Q7501062, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the church was dedicated to Holy Wisdom"}
+  construction:
+    - {from: "0325~", until: "0360", source: "https://de.wikipedia.org/wiki/Hagia_Sophia", note: "the first church, begun under Constantine; the English and Turkish articles have it opened by Constantius II on 15 February 360"}
+    - {until: "0415-10-10", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the second church, ordered by Theodosius II after the fire of 404"}
+    - {from: "0532-02-23", until: "0537-12-27", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the third church, Justinian's, which stands today; the Turkish article has it begun on 23 December 532"}
+    - {from: "0558", until: "0562-12-24", source: "https://de.wikipedia.org/wiki/Hagia_Sophia", note: "the dome, which fell on 7 May 558, built again and higher"}
+    - {from: "0869", until: "", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "a half-dome brought down by an earthquake, and the arches and vaults that Basil I had repaired"}
+    - {from: "0989", until: "0994-05-13", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the western dome arch, fallen in the earthquake of 989, and the west side of the dome rebuilt"}
+    - {from: "1317", until: "", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "four new buttresses, ordered by Andronicus II"}
+    - {from: "1354", until: "", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the parts of the building that collapsed on 19 May 1346"}
+    - {from: "1466", until: "1466", source: "https://tr.wikipedia.org/wiki/Ayasofya", note: "a new madrasa on the north side, for Mehmed II"}
+    - {until: "1481", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "a small minaret on the south-west corner, put up before 1481"}
+    - {from: "1481", until: "1512", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "another minaret, under Bayezid II: the years of his reign"}
+    - {from: "1576", until: "1577", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the tomb of Selim II; Sinan also built outer supports, two minarets at the western end and the sultan's lodge, which the Turkish article dates to 1577. The German article has the two oldest minarets pulled down and replaced in 1573"}
+    - {from: "1594", until: "1594", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the tomb of Murad III"}
+    - {from: "1608", until: "1608", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the tomb of Mehmed III"}
+    - {from: "1739", until: "1740", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "a madrasa, a soup kitchen and a library under Mahmud I, and the fountain for ablutions in 1740"}
+    - {from: "1847", until: "1849-07-13", source: "https://tr.wikipedia.org/wiki/Ayasofya", note: "the Fossatis' restoration, which strengthened the dome, the vaults and the columns; a new madrasa and a timekeeper's house were built"}
+    - {from: "1850", until: "1850", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the Fossatis' new sultan's lodge"}
+  maker:
+    - {value: Rufinus, role: architect, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the second church"}
+    - {value: Anthemius of Tralles, role: architect, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the third church"}
+    - {value: Isidore of Miletus, role: architect, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the third church"}
+    - {value: Isidore the Younger, role: architect, source: "https://de.wikipedia.org/wiki/Hagia_Sophia", note: "the dome of 562"}
+    - {value: Trdat the Architect, role: architect, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the repairs of 989-994"}
+    - {value: Astras, role: architect, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the repairs from 1354"}
+    - {value: Peralta, role: architect, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the repairs from 1354"}
+    - {value: Mimar Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "outer supports, the two western minarets, the sultan's lodge and the tomb of Selim II"}
+    - {value: Davud Ağa, role: architect, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the tomb of Murad III"}
+    - {value: Dalgıç Mehmed Ağa, role: architect, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the tomb of Mehmed III"}
+    - {value: Gaspare Fossati, role: architect, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the restoration of 1847-1849"}
+    - {value: Giuseppe Fossati, role: architect, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the restoration of 1847-1849"}
+  use:
+    - {value: cathedral of the Patriarch of Constantinople, from: "0360", until: "1453", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "but for the years 1204-1261"}
+    - {value: Roman Catholic cathedral, from: "1204", until: "1261", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "under the Latin Empire"}
+    - {value: mosque, from: "1453-05-29", until: "1931", source: "https://de.wikipedia.org/wiki/Hagia_Sophia", note: "Mehmed II was at its first Friday prayer on 1 June 1453, by the English article"}
+    - {value: madrasa, from: "1466", until: "", source: "https://tr.wikipedia.org/wiki/Ayasofya"}
+    - {value: museum, from: "1935-02-01", until: "2020-07", source: "https://tr.wikipedia.org/wiki/Ayasofya", note: "by a decree of 24 November 1934, which the Council of State annulled in July 2020"}
+    - {value: mosque, from: "2020-07-24", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the day of the first Friday prayer"}
+    - {value: museum, from: "2024", source: "https://tr.wikipedia.org/wiki/Ayasofya", note: "the upper floor alone"}
+  closure:
+    - {from: "1346-05-19", until: "1354", source: "https://tr.wikipedia.org/wiki/Ayasofya", note: "after parts of it collapsed, until the works of 1354 began"}
+    - {from: "1931", until: "1935-02-01", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "shut to the public for four years before it opened as a museum; the Turkish article has it shut from 1930"}
+  not_in_worship: {from: "1931", until: "2020-07-24", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "from 1991 a pavilion of the museum's ground was open for prayer"}
+  access: {value: open, source: "https://istanbulclues.com/hagia-sophia-entrance-fee-opening-hours/", note: "tourists go to the upper galleries alone, by the entrance on the eastern side beside the gate of Topkapı Palace, for 25 euros, no Museum Pass; 08:00-19:00 in summer and 09:00-19:00 in winter, shut on Fridays from 12:00 to 14:00; no second entry on one ticket, no way for wheelchairs, and women need a headscarf. The southern gate and the prayer hall are for worshippers, free (page of 19 December 2026)"}
+  visible: something
+  address: "Ayasofya Meydanı"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hagia_Sophia"
+  stood:
+    - {from: "0360", until: "0404-06", reason: destroyed, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "largely burnt down in the riots after John Chrysostom was sent into exile on 20 June 404"}
+    - {from: "0415-10-10", until: "0532-01", reason: destroyed, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "burnt in the Nika revolt, on 13-14 January 532"}
+    - {from: "0537-12-27", source: "https://en.wikipedia.org/wiki/Hagia_Sophia"}
+  picture: "Hagia Sophia Mars 2013.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Hagia_Sophia"
+  - "https://tr.wikipedia.org/wiki/Ayasofya"
+  - "https://de.wikipedia.org/wiki/Hagia_Sophia"
+  - "https://en.wikipedia.org/wiki/Historic_Areas_of_Istanbul"
+  - "https://istanbulclues.com/hagia-sophia-entrance-fee-opening-hours/"
+  - "https://muze.gen.tr/muze-detay/ayasofya"
+  - "https://www.hurriyetdailynews.com/landmark-hagia-sophia-restoration-clears-key-milestone-226270"
+  - "https://www.hurriyetdailynews.com/massive-cleanup-uncovers-ancient-layers-beneath-hagia-sophia-229654"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+unmodelled:
+  - fact: "Since 15 January 2024 foreign visitors to Hagia Sophia may see its upper galleries only, on a ticket; the ground floor, the main prayer hall, is for worshippers"
+    class: part-state
+    missing: "who may enter which part of a place"
+  - fact: "Hagia Sophia's dome and apse are hidden by scaffolding and covers in December 2026, while its dome is strengthened under a temporary steel roof"
+    class: part-state
+    missing: "works that hide one part of a place while the rest is open"
+  - fact: "The tombs of the sultans beside Hagia Sophia are shut for restoration in December 2026; they are otherwise free to visit"
+    class: part-state
+    missing: "a closure of one part of a place"
+notes: |
+  Justinian's church of 532-537, the third on this ground, the cathedral of Constantinople for some nine centuries, then a
+  mosque, a museum from 1935 and a mosque again since July 2020. Within it, on two floors, lie 7,500 m2 by the Turkish article.
+  Mosaics of the southern gallery (the Deësis, the Empress Zoe and the Comnenus panels) have files of their own, and so has
+  the Virgin and Child of the apse, which the works hide. The mosaic above the vestibule door, with Constantine and Justinian,
+  is passed on the way out; that of Leo VI is off the visitors' route (istanbulclues, 19 December 2026).
+  The museum guide muze.gen.tr prints a closing hour of 19:30 and children free under 8; istanbulclues, the newer
+  page, has 19:00 and under 7. A combined ticket with the Hagia Sophia History and Experience Museum is sold by DEM Museums.
+  The works: by the Hürriyet Daily News of 1 September 2026 three of four phases are complete, and a platform on four columns
+  lets worship go on below. Its page of 21 November 2026 tells of tunnels under the building that were cleared.
+  The baptistery became the tomb of Mustafa I. The tombs, the madrasa and the fountain have no files of their own, so their
+  building stands in the construction.

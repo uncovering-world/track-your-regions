@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: valens-aqueduct
+ids: {wikidata: Q952924}
+statements:
+  name: Aqueduct of Valens
+  alias: [Valens Aqueduct, Bozdoğan Kemeri]
+  shape: point
+  location: {lat: 41.01603, lon: 28.95548}
+  outline: {osm: way/23276526}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: historic-areas-of-istanbul, source: "https://de.wikipedia.org/wiki/Historische_Bereiche_von_Istanbul", note: "named among what lies in the property's grounds"}
+  construction:
+    - {from: "0337", until: "0368", source: "https://en.wikipedia.org/wiki/Aqueduct_of_Valens", note: "begun under Constantius II, the first year of whose reign the article prints as 337, at a date it calls uncertain; opened in 373. The Turkish and German articles have it begun under Constantine and completed in 378"}
+    - {from: "0576", until: "0576", source: "https://en.wikipedia.org/wiki/Aqueduct_of_Valens", note: "repaired by Justin II, who built a second pipe"}
+    - {from: "1509", until: "", source: "https://tr.wikipedia.org/wiki/Bozdoğan_Kemeri", note: "the part near the Şehzade Mosque built again soon after the earthquake of that year"}
+    - {from: "1520", until: "1566", source: "https://en.wikipedia.org/wiki/Aqueduct_of_Valens", note: "arches built again under Süleyman I: the years of his reign. The article has them as 47 to 51 in one place and 52 to 56 in another, the Turkish one as 47 to 51"}
+    - {from: "1696", until: "1697", source: "https://en.wikipedia.org/wiki/Aqueduct_of_Valens", note: "the arches 41 to 45 built again under Mustafa II; an inscription on the bridge has the years"}
+  use: {value: aqueduct, from: "0373", until: "19XX", source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "in use until the 20th century; the English article has it opened in 373"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-byzantine-monuments/", note: "in the open, no ticket; Atatürk Boulevard passes under its arches"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Aqueduct_of_Valens"
+  stood: {from: "0368", source: "https://en.wikipedia.org/wiki/Aqueduct_of_Valens"}
+  picture: "Valens 2012 DK.jpg"
+kinds:
+  bridges-and-engineering: {type: aqueduct}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Aqueduct_of_Valens"
+  - "https://tr.wikipedia.org/wiki/Bozdoğan_Kemeri"
+  - "https://de.wikipedia.org/wiki/Valens-Aquädukt"
+  - "https://de.wikipedia.org/wiki/Historische_Bereiche_von_Istanbul"
+  - "https://istanbulclues.com/istanbul-byzantine-monuments/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+notes: |
+  The bridge that carried the water of Constantinople's long aqueduct over the valley between two of its hills, up to 29 m high in
+  two rows of arches. Of its 971 m, 921 stand; the German article has about 800. By tradition its stones came from the walls
+  of Chalcedon, pulled down after a revolt.
+  The Avars cut the line outside the walls in 626, and Constantine V repaired it after the drought of 758. Basil II repaired it in 1019.
+  The last 50 m, near the Fatih Mosque, were lost in 1912, pulled down by the English article and fallen by the Turkish one.

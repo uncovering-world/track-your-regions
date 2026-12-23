@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: basilica-cistern
+ids: {wikidata: Q216511}
+statements:
+  name: Basilica Cistern
+  alias: [Yerebatan Sarnıcı, Yerebatan Sarayı, Cisterna Basilica]
+  shape: point
+  location: {lat: 41.0084, lon: 28.97792}
+  outline: {osm: way/1184924695}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://istanbulclues.com/istanbul-basilica-cistern-entrance-fee/", note: "in the quarter, by the page"}
+  construction:
+    - {from: "0527", until: "0565", source: "https://tr.wikipedia.org/wiki/Yerebatan_Sarnıcı", note: "under Justinian I: the years of his reign the article prints. It also has the cistern built in 526-527, and the German article between 532 and about 542"}
+    - {from: "1723", until: "1723", source: "https://en.wikipedia.org/wiki/Basilica_Cistern", note: "repaired under Ahmed III, after arches beneath the road had fallen in"}
+  maker: {value: Muhammad Ağa of Kayseri, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_Cistern", note: "the repair of 1723"}
+  use:
+    - {value: cistern, from: "05XX", source: "https://en.wikipedia.org/wiki/Basilica_Cistern", note: "it is kept with little water today; when it stopped giving water to the city is not dated"}
+    - {value: museum, from: "1987-09-09", source: "https://en.wikipedia.org/wiki/Basilica_Cistern"}
+  closure:
+    - {from: "2017", until: "2022", source: "https://en.wikipedia.org/wiki/Basilica_Cistern", note: "for restoration and strengthening against earthquakes"}
+    - {until: "2026-06-06", source: "https://www.dunya.com/foto-galeri/kultur-sanat/yerebatan-sarnici-yeniden-aciliyor-turk-vatandaslarina-ay-sonuna-kadar-ucretsiz-olacak-galeri-827212", note: "for care and repairs, when the Directorate General of Foundations took it over, on 2 June 2026 by the page; it does not say since when it was shut"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-basilica-cistern-entrance-fee/", note: "every day 09:00-18:00, no evening hours; 2,250 TL for foreigners, by card only, and no Museum Pass; a lift for wheelchairs (page of 7 December 2026)"}
+  visible: something
+  address: "Yerebatan Caddesi 1/3"
+  website: "https://yerebatansarnici.gov.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basilica_Cistern"
+  stood: {from: "0542~", source: "https://de.wikipedia.org/wiki/Yerebatan-Zisterne"}
+  picture: "Cisterna Basílica, Estambul, Turquía, 2024-09-28, DD 58-60 HDR.jpg"
+kinds:
+  archaeology: {type: site}
+  historic-waterworks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Basilica_Cistern"
+  - "https://tr.wikipedia.org/wiki/Yerebatan_Sarnıcı"
+  - "https://de.wikipedia.org/wiki/Yerebatan-Zisterne"
+  - "https://istanbulclues.com/istanbul-basilica-cistern-entrance-fee/"
+  - "https://www.radarturkiye.com/blog/yerebatan-sarnici"
+  - "https://www.dunya.com/foto-galeri/kultur-sanat/yerebatan-sarnici-yeniden-aciliyor-turk-vatandaslarina-ay-sonuna-kadar-ucretsiz-olacak-galeri-827212"
+  - "https://www.turkiyetoday.com/culture/istanbuls-famous-basilica-cistern-now-under-ministry-control-3217656"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+unmodelled:
+  - fact: "41 of the 336 columns of the Basilica Cistern stand in a part walled off under Abdülhamid II and are not seen"
+    class: part-state
+    missing: "a part of a place that is never shown"
+notes: |
+  The largest of the covered cisterns under the city, 138 by 65 m, with 336 columns in 12 rows of 28 that hold up its vaults. It
+  was dug under the court of a portico, the Stoa Basilica, that gave it its name.
+  Two columns in its north-western corner stand on blocks carved with the head of Medusa, brought from another place that is not
+  known; they were found under the mud in the works of 1985-1987.
+  Before it opened as a museum 50,000 tons of mud were taken out and walkways laid. In 2020-2022 later concrete was removed, the
+  tie-rods were renewed against earthquakes and a steel walkway was laid.
+  In 2026 it passed from the city's municipality to the Directorate General of Foundations, by title in the spring (Türkiye Today,
+  8 April) and by management on 2 June, which let visitors in again on 6 June 2026 after repairs (Dünya, 3 June 2026).

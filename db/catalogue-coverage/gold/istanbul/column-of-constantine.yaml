@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: column-of-constantine
+ids: {wikidata: Q1247287}
+statements:
+  name: Column of Constantine
+  alias: [Çemberlitaş, Çemberlitaş Sütunu, Burnt Column, Yanık Sütun]
+  shape: point
+  location: {value: {lat: 41.00855, lon: 28.97128}, source: "https://www.openstreetmap.org/way/1153684927"}
+  outline: {osm: way/1153684927}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: historic-areas-of-istanbul, source: "https://en.wikipedia.org/wiki/Column_of_Constantine", note: "listed among the monuments of the historic areas of Istanbul, by the article"}
+  construction:
+    - {until: "0328", source: "https://en.wikipedia.org/wiki/Column_of_Constantine", note: "raised in the middle of his forum and dedicated with the city on 11 May 330"}
+    - {from: "1143", until: "1180", source: "https://en.wikipedia.org/wiki/Column_of_Constantine", note: "mended by Manuel I with a cross on top, in place of the statue that a gale threw down in 1106: the years of his reign the article prints. The Turkish article has the gale in 1107 and the mending by Alexios I"}
+    - {from: "1515~", until: "1515~", source: "https://en.wikipedia.org/wiki/Column_of_Constantine", note: "the iron hoops of its Turkish name, the hooped stone; the German article has them put on after a stroke of lightning in 416"}
+    - {from: "1779", until: "", source: "https://en.wikipedia.org/wiki/Column_of_Constantine", note: "the present masonry base, added under Abdülhamid I after a fire; the German article has it of 1701, under Mustafa II"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-byzantine-monuments/", note: "in the open beside the Çemberlitaş tram stop, no ticket"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Column_of_Constantine"
+  stood: {from: "0328", source: "https://en.wikipedia.org/wiki/Column_of_Constantine"}
+  picture: "Coluna de Constantino 01-2.jpg"
+kinds:
+  monuments-and-memorials: {type: column}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Column_of_Constantine"
+  - "https://tr.wikipedia.org/wiki/Çemberlitaş_Sütunu"
+  - "https://de.wikipedia.org/wiki/Konstantinssäule"
+  - "https://istanbulclues.com/istanbul-byzantine-monuments/"
+  - "https://www.openstreetmap.org/way/1153684927"
+notes: |
+  The column that Constantine raised for the dedication of his new capital, the oldest monument of his that survives in the city
+  by the English article: drums of porphyry on a pedestal now hidden, its top 34.8 m above the street. It carried a bronze
+  statue of him, and later the cross, which was taken down after 1453.
+  Crusaders tore out the bronze wreaths of its joints in 1204. The fire of 1779 left the scorch marks that made it
+  the Burnt Column.
+  The Turkish article has the column brought from the temple of Apollo in Rome, which the other two do not say.

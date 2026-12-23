@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: obelisk-of-theodosius
+ids: {wikidata: Q763854}
+statements:
+  name: Obelisk of Theodosius
+  alias: [Dikilitaş, Theodosius Dikilitaşı, Obelisk of Thutmose III]
+  shape: point
+  location: {value: {lat: 41.00593, lon: 28.9754}, source: "https://www.openstreetmap.org/way/1120852417"}
+  outline: {osm: way/1120852417}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: hippodrome, source: "https://en.wikipedia.org/wiki/Obelisk_of_Theodosius", note: "on the line down the middle of the old racecourse"}
+  construction: {from: "0390", until: "0390", source: "https://en.wikipedia.org/wiki/Obelisk_of_Theodosius", note: "set up here on a pedestal made for it"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-byzantine-monuments/", note: "in the open square, no ticket; it stands in a railed pit"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Obelisk_of_Theodosius"
+  stood: {from: "0390", source: "https://en.wikipedia.org/wiki/Obelisk_of_Theodosius", note: "its years in this place"}
+  picture: "Obelisco de Teodosio, Estambul, Turquía, 2024-09-28, DD 129.jpg"
+kinds:
+  monuments-and-memorials: {type: obelisk}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Obelisk_of_Theodosius"
+  - "https://tr.wikipedia.org/wiki/Dikilitaş_(Sultanahmet)"
+  - "https://de.wikipedia.org/wiki/Obelisk_des_Theodosius"
+  - "https://istanbulclues.com/istanbul-byzantine-monuments/"
+  - "https://www.openstreetmap.org/way/1120852417"
+notes: |
+  An Egyptian obelisk of red Aswan granite, the oldest monument in Istanbul by the German article. Thutmose III raised it about 1450
+  BC south of the seventh pylon of the temple of Karnak. Constantius II had it brought down the Nile to Alexandria in 357, and Theodosius I
+  from there to Constantinople in 390.
+  It was about 30 m tall. The lower part was lost, probably on the way or while it was raised, and what stands is 18.54 m or 19.6 m
+  high by the English article, 25.6 m with the base; the Turkish one has 18.45 m and 24.87 m.
+  The marble pedestal shows Theodosius and his court watching the races, and the raising of the obelisk itself. The verses on it
+  name the prefect Proculus, whose name was cut out and later put back. The foot of the pedestal was dug free in 1856.

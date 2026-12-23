@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tekfur-palace
+ids: {wikidata: Q1472490}
+statements:
+  name: Tekfur Palace
+  alias: [Tekfur Sarayı, Palace of the Porphyrogenitus, Tekfur Palace Museum, Porfirogenitus Sarayı]
+  shape: point
+  location: {value: {lat: 41.03405, lon: 28.9406}, source: "https://www.openstreetmap.org/relation/21597522"}
+  outline: {osm: relation/21597522}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: historic-areas-of-istanbul, source: "https://de.wikipedia.org/wiki/Historische_Bereiche_von_Istanbul", note: "the property's ground of the land walls takes in the remains of the Blachernae palace, of which this is a part"}
+  part_of: {value: land-walls-walk, role: member, ordinal: 1, source: "https://www.radarturkiye.com/blog/blakherna-dan-kalan-son-saray-tekfur-sarayi-ve-cinileri", note: "the page sends its visitors on along the walls"}
+  construction:
+    - {from: "12XX~", until: "13XX~", source: "https://en.wikipedia.org/wiki/Palace_of_the_Porphyrogenitus", note: "late in the 13th or early in the 14th century; its exact date is not known"}
+    - {from: "1721", until: "1721", source: "https://tr.wikipedia.org/wiki/Tekfur_Sarayı", note: "tile workshops, a kiln and a mill in the court"}
+    - {from: "2005", until: "2014", source: "https://tr.wikipedia.org/wiki/Tekfur_Sarayı", note: "restored, with its floors and its roof built again; 2010 is the start in the English article"}
+  maker: {value: Mehmed Ağa, role: architect, source: "https://tr.wikipedia.org/wiki/Tekfur_Sarayı", note: "the workshops of 1721, as chief architect"}
+  use:
+    - {value: palace, until: "1453", source: "https://en.wikipedia.org/wiki/Palace_of_the_Porphyrogenitus", note: "an imperial residence in the last years of the empire"}
+    - {value: menagerie, from: "15XX", until: "16XX", source: "https://en.wikipedia.org/wiki/Palace_of_the_Porphyrogenitus", note: "part of the sultan's"}
+    - {value: brothel, from: "16XX", until: "", source: "https://en.wikipedia.org/wiki/Palace_of_the_Porphyrogenitus", note: "after the animals had left, late in the 17th century"}
+    - {value: tile workshop, from: "1719", until: "1735", source: "https://tr.wikipedia.org/wiki/Tekfur_Sarayı", note: "in the palace court; the English article has it at work for around a century"}
+    - {value: poorhouse, from: "18XX", until: "18XX", source: "https://en.wikipedia.org/wiki/Palace_of_the_Porphyrogenitus", note: "for the Jews of the city, by the first half of the 19th century"}
+    - {value: glass factory, from: "18XX", until: "1955", source: "https://tr.wikipedia.org/wiki/Tekfur_Sarayı", note: "in the northern part; moved when the ruin was given to the Hagia Sophia museum"}
+    - {value: museum, from: "2019", source: "https://www.radarturkiye.com/blog/blakherna-dan-kalan-son-saray-tekfur-sarayi-ve-cinileri", note: "of the tiles, glass and pottery made and dug up here; 2014 by the Turkish article, 2021 by the German one"}
+  ruined: {from: "19XX", until: "2014", source: "https://tr.wikipedia.org/wiki/Tekfur_Sarayı", note: "four walls alone at the beginning of the 20th century"}
+  access: {value: open, source: "https://www.radarturkiye.com/blog/blakherna-dan-kalan-son-saray-tekfur-sarayi-ve-cinileri", note: "shut on Mondays (page of 27 November 2026). Wikivoyage, in February 2025, has 09:00-17:00 and 300 TL; the Museum Pass Istanbul is not valid by istanbulclues in 2024"}
+  visible: something
+  address: "Şişhane Caddesi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Palace_of_the_Porphyrogenitus"
+  stood: {from: "1300~", source: "https://en.wikipedia.org/wiki/Palace_of_the_Porphyrogenitus"}
+  picture: "Palace of the Porphyrogenitus 2.jpg"
+kinds:
+  archaeology: {type: museum}
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Palace_of_the_Porphyrogenitus"
+  - "https://tr.wikipedia.org/wiki/Tekfur_Sarayı"
+  - "https://de.wikipedia.org/wiki/Porphyrogennetos-Palast"
+  - "https://de.wikipedia.org/wiki/Historische_Bereiche_von_Istanbul"
+  - "https://www.radarturkiye.com/blog/blakherna-dan-kalan-son-saray-tekfur-sarayi-ve-cinileri"
+  - "https://istanbulclues.com/tekfur-palace-porphyrogenitus-museum/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://www.openstreetmap.org/relation/21597522"
+unmodelled:
+  - fact: "Constantine Palaiologos, son of Michael VIII, was born in the Tekfur Palace, by the Turkish article"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A Byzantine palace of three floors between the inner and the outer wall at the northern end of the Theodosian Walls, an annex of
+  the Blachernae palace and the best preserved palace of the empire in the city. It is named after Constantine Palaiologos, a
+  son of Michael VIII, and not after the emperor of the 10th century.
+  It was badly damaged in the siege of 1453.
+  The survey files it under archaeology; it is a palace a traveller goes through, so it is written under palaces too.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: theodosian-walls
+ids: {wikidata: Q89917}
+statements:
+  name: Theodosian Walls
+  alias: [Theodosian Land Walls, Istanbul Land Walls, Theodosius Surları, İstanbul Surları, Topkapı Surları]
+  shape: line
+  location: {lat: 41.01916, lon: 28.92428}
+  line: [{osm: way/23273457}, {osm: way/1478722718}, {osm: way/1478722719}, {osm: way/23261420}, {osm: way/1478722712}, {osm: way/1478722706}, {osm: way/963913184}, {osm: way/23276324}, {osm: way/23276385}, {osm: way/23276390}, {osm: way/23276399}]
+  placed_in: Turkey > Istanbul > Fatih
+  part_of: {value: historic-areas-of-istanbul, role: component, source: "https://en.wikipedia.org/wiki/Historic_Areas_of_Istanbul", note: "one of the property's four zones, by its component record the Istanbul Land Walls (356bis-004)"}
+  construction:
+    - {from: "0404~", until: "0413", source: "https://en.wikipedia.org/wiki/Walls_of_Constantinople", note: "the inner wall with its towers, under the prefect Anthemius; an inscription found in 1993 says that the work lasted nine years"}
+    - {from: "0447", until: "0447", source: "https://en.wikipedia.org/wiki/Walls_of_Constantinople", note: "large parts, with 57 towers, built again within sixty days of an earthquake under the prefect Constantine; it is mostly held that the outer wall and the moat were added then. The article dates the earthquake to 6 November, the German article and Turkish Archaeological News to 27 January"}
+    - {from: "0627", until: "0627", source: "https://www.turkisharchaeonews.net/object/theodosian-land-walls-constantinople", note: "a wall at Blachernae, under Heraclius"}
+    - {from: "0813", until: "0813", source: "https://www.turkisharchaeonews.net/object/theodosian-land-walls-constantinople", note: "the outer wall at Blachernae, by Leo V"}
+    - {from: "1143", until: "1180", source: "https://www.turkisharchaeonews.net/object/theodosian-land-walls-constantinople", note: "a new wall further west at Blachernae, under Manuel I: the years of his reign the page prints"}
+  length_km: {value: 5.7, source: "https://en.wikipedia.org/wiki/Walls_of_Constantinople", note: "from the Marble Tower on the Marmara to the area of the Tekfur Palace; 7.2 km with the walls of Blachernae down to the Golden Horn, by Turkish Archaeological News"}
+  access: {value: open, source: "https://www.turkisharchaeonews.net/object/theodosian-land-walls-constantinople", note: "visitor centres at the gates Mevlanakapı, Silivrikapı and Belgradkapı, where one can climb towers and walk along the battlements (page of October 2025); no ticket, by istanbulclues"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Walls_of_Constantinople"
+  stood: {from: "0413", source: "https://en.wikipedia.org/wiki/Walls_of_Constantinople"}
+  picture: "Theodosianische Landmauer in Istanbul.jpg"
+kinds:
+  city-gates-and-walls: {}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Walls_of_Constantinople"
+  - "https://tr.wikipedia.org/wiki/Konstantinopolis_Surları"
+  - "https://de.wikipedia.org/wiki/Theodosianische_Mauer"
+  - "https://en.wikipedia.org/wiki/Historic_Areas_of_Istanbul"
+  - "https://www.turkisharchaeonews.net/object/theodosian-land-walls-constantinople"
+  - "https://istanbulclues.com/istanbul-byzantine-monuments/"
+unmodelled:
+  - fact: "Later works on the Theodosian Walls are attributed to Anthemius of Tralles, by Turkish Archaeological News and the German article"
+    class: attributed-maker
+    missing: "a maker by attribution, and how sure it is"
+notes: |
+  The land walls of Constantinople, of the time of Theodosius II: an inner wall 12 m high with 96 towers, an outer wall and a
+  moat, across the peninsula from the Marmara to Blachernae. Mehmed II's army stormed them on 29 May 1453. The English article is
+  on all the walls of the city, the walls along the sea and that of Constantine included; this file is of the land walls alone.
+  The Anthemius of the first wall was the prefect, and not Anthemius of Tralles, to whom later works are attributed.
+  After an earthquake of 1344 the wall was repaired along its whole length, by the German article.
+  Many stretches were restored in the 1980s with money of UNESCO, and the English article tells of the criticism: materials that
+  did not fit, and historical evidence destroyed. Market gardens lie in parts of the moat, by Wikivoyage.

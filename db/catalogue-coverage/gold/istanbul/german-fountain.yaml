@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: german-fountain
+ids: {wikidata: Q322920}
+statements:
+  name: German Fountain
+  alias: [Alman Çeşmesi, Deutscher Brunnen, Kaiser Wilhelm Fountain]
+  shape: point
+  location: {lat: 41.00711, lon: 28.97669}
+  outline: {osm: way/109874498}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: hippodrome, source: "https://en.wikipedia.org/wiki/German_Fountain", note: "at the northern end of the old racecourse, now Sultanahmet Square"}
+  construction: {from: "1899", until: "1901-01-27", source: "https://tr.wikipedia.org/wiki/Alman_Çeşmesi", note: "its parts were made in Germany and put together here; the end is the day it was opened"}
+  maker:
+    - {value: Max Spitta, role: architect, source: "https://en.wikipedia.org/wiki/German_Fountain", note: "he drew the plans"}
+    - {value: Schoele, role: architect, source: "https://en.wikipedia.org/wiki/German_Fountain", note: "he led the building; the architects Carlitzik and Joseph Anthony worked on it too"}
+    - {value: August Oetken, role: artist, source: "https://de.wikipedia.org/wiki/Deutscher_Brunnen_(Istanbul)", note: "the gold mosaic"}
+  access: {value: open, source: "https://istanbulclues.com/hippodrome-of-constantinople-or-istanbul/", note: "in the open square"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/German_Fountain"
+  stood: {from: "1901-01-27", source: "https://en.wikipedia.org/wiki/German_Fountain"}
+  picture: "Istanbul asv2021-11 img36 German Fountain.jpg"
+kinds:
+  public-art: {type: fountain}
+sources:
+  - "https://en.wikipedia.org/wiki/German_Fountain"
+  - "https://tr.wikipedia.org/wiki/Alman_Çeşmesi"
+  - "https://de.wikipedia.org/wiki/Deutscher_Brunnen_(Istanbul)"
+  - "https://istanbulclues.com/hippodrome-of-constantinople-or-istanbul/"
+notes: |
+  An eight-sided pavilion of a fountain in the neo-Byzantine style, a gift of the German government in memory of the visit of
+  Wilhelm II to Istanbul in 1898. The opening was planned for 1 September 1900, the anniversary of Abdülhamid II's accession, and
+  held on 27 January 1901, the emperor's birthday.
+  Eight porphyry columns carry a dome lined with gold mosaic; the medallions between the arches bear the sign of the sultan and
+  the W of the emperor in turn. Its inscriptions were damaged in a cleaning in 2011 and restored in 2013, by the German article.
