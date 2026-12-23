@@ -89,7 +89,10 @@ function renderList(
   typed: {
     types?: { type: string; count: number }[];
     typeFilter?: string | null;
-    setTypeFilter?: (type: string | null) => void;
+    /** How many of the rows are of people known worldwide, and whether only they are left. */
+    worldwide?: number;
+    only?: boolean;
+    onNarrow?: ComponentProps<typeof DiscoverExperienceList>['onNarrow'];
     /** How many of the rows the narrowing keeps; all of them unless given. */
     kept?: number;
   } = {},
@@ -109,9 +112,11 @@ function renderList(
         filteredExperiences={experiences.slice(0, typed.kept ?? count)}
         tail={tailed.tail ?? null}
         onTailToggle={tailed.onTailToggle ?? noop}
-        types={typed.types ?? []}
-        typeFilter={typed.typeFilter ?? null}
-        setTypeFilter={typed.setTypeFilter ?? noop}
+        offer={{
+          types: typed.types ?? [], size: count, worldwide: typed.worldwide ?? null,
+          active: { type: typed.typeFilter ?? null, worldwide: typed.only ?? false },
+        }}
+        onNarrow={typed.onNarrow ?? noop}
         isLoading={false}
         sections={ended.noLonger ? [ended.noLonger] : []}
         onNoLongerToggle={ended.onNoLongerToggle ?? noop}
@@ -140,27 +145,38 @@ function renderList(
 
 describe("the list's types (#589)", () => {
   it('offers each type with the rows it keeps, and narrows to the one pressed', () => {
-    const setTypeFilter = vi.fn();
-    renderList(12, {}, { types: [{ type: 'cultural', count: 9 }, { type: 'natural', count: 3 }], setTypeFilter });
+    const onNarrow = vi.fn();
+    renderList(12, {}, { types: [{ type: 'cultural', count: 9 }, { type: 'natural', count: 3 }], onNarrow });
 
     expect(screen.getByRole('button', { name: 'All 12' })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Natural 3' }));
-    expect(setTypeFilter).toHaveBeenCalledWith('natural');
+    expect(onNarrow).toHaveBeenCalledWith({ type: 'natural', worldwide: false });
   });
 
   it('says how many rows the type keeps of the whole list, and offers the way back', () => {
-    const setTypeFilter = vi.fn();
-    renderList(12, {}, { types: [{ type: 'cultural', count: 9 }, { type: 'natural', count: 3 }], typeFilter: 'natural', setTypeFilter, kept: 3 });
+    const onNarrow = vi.fn();
+    renderList(12, {}, { types: [{ type: 'cultural', count: 9 }, { type: 'natural', count: 3 }], typeFilter: 'natural', onNarrow, kept: 3 });
 
     expect(screen.getByText(/^3 of 12 experiences/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Natural 3' })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Natural 3' }));
-    expect(setTypeFilter).toHaveBeenCalledWith(null);
+    expect(onNarrow).toHaveBeenCalledWith({ type: null, worldwide: false });
+  });
+
+  it('leaves only people known worldwide on a tick, and says of how many (#3361)', () => {
+    const onNarrow = vi.fn();
+    renderList(12, {}, { worldwide: 5, only: true, kept: 5, onNarrow });
+
+    expect(screen.getByText(/^5 of 12 experiences/)).toBeInTheDocument();
+    const box = screen.getByRole('checkbox', { name: 'Only places of people known worldwide (5)' });
+    expect(box).toBeChecked();
+    fireEvent.click(box);
+    expect(onNarrow).toHaveBeenCalledWith({ type: null, worldwide: false });
   });
 
   it('offers no types where the kind has none to choose between', () => {
     renderList(5);
-    expect(screen.queryByRole('group', { name: 'Narrow to one type' })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Narrow the list' })).toBeNull();
   });
 });
 

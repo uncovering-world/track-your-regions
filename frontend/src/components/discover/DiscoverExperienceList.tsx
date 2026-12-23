@@ -38,7 +38,8 @@ import { NoLongerPlace, NoLongerRow, type NoLongerRowSection } from '../shared/N
 import { ExperienceCard } from './ExperienceCard';
 import { TailPlace, TailRow } from '../ExperienceList/TailRow';
 import type { TailSection } from '../ExperienceList/tailRows';
-import type { TypeChoice } from '../../utils/typeChoices';
+import type { Narrowing, NarrowingOffer } from '../../utils/typeChoices';
+import { KnownWorldwideSwitch } from '../shared/KnownWorldwideSwitch';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { LazyVisitDateLine, LazyVisitRemovedLine } from '../shared/lazyVisitTrips';
 
@@ -179,10 +180,9 @@ interface DiscoverExperienceListProps {
   listYear: number | null;
   search: string;
   setSearch: (value: string) => void;
-  /** The types the list can be narrowed to, with how many rows each keeps; empty for none (#589). */
-  types: TypeChoice[];
-  typeFilter: string | null;
-  setTypeFilter: (type: string | null) => void;
+  /** What the list can be narrowed to and what it is: one type, people known worldwide (#589, #3361). */
+  offer: NarrowingOffer;
+  onNarrow: (to: Narrowing) => void;
   shortKindName: string | null;
   rejectedCount: number;
   hasCuratorScope: boolean;
@@ -216,9 +216,8 @@ export function DiscoverExperienceList({
   listYear,
   search,
   setSearch,
-  types,
-  typeFilter,
-  setTypeFilter,
+  offer: { types, size, worldwide, active },
+  onNarrow,
   shortKindName,
   rejectedCount,
   hasCuratorScope,
@@ -235,6 +234,8 @@ export function DiscoverExperienceList({
   onCurate,
   onAdd,
 }: DiscoverExperienceListProps) {
+  const { type: typeFilter } = active;
+  const narrowedNow = typeFilter !== null || active.worldwide;
   const { user } = useAuth();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -361,7 +362,7 @@ export function DiscoverExperienceList({
               <Typography variant="caption" color="text.secondary">
                 {(() => {
                   if (isLoading) return 'Loading...';
-                  const ofTotal = search || typeFilter ? ` of ${experiences.length}` : '';
+                  const ofTotal = search || narrowedNow ? ` of ${experiences.length}` : '';
                   return `${filteredExperiences.length}${ofTotal} experiences`;
                 })()}
                 {hasCuratorScope && rejectedCount > 0 && (
@@ -392,21 +393,22 @@ export function DiscoverExperienceList({
           {/* The Undo of an untick that took trips with it (#2120). */}
           <LazyVisitRemovedLine scope={`${activeView.regionId}:${activeView.kindId}`} />
 
-          {/* The kind's types, each with how many of the list's rows it keeps (#589). */}
-          {types.length > 0 && (
+          {/* The switch to people known worldwide (#3361), and the kind's types, each with how many of the rows it keeps (#589). */}
+          {(types.length > 0 || worldwide !== null) && (
             <Box
               role="group"
-              aria-label="Narrow to one type"
+              aria-label="Narrow the list"
               sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, px: 1.5, py: 0.75, borderBottom: '1px solid', borderColor: 'divider', flexShrink: 0 }}
             >
-              <Chip
+              <KnownWorldwideSwitch count={worldwide} checked={active.worldwide} onChange={only => onNarrow({ ...active, worldwide: only })} />
+              {types.length > 0 && <Chip
                 size="small"
-                label={`All ${experiences.length}`}
+                label={`All ${size}`}
                 variant={typeFilter === null ? 'filled' : 'outlined'}
                 color={typeFilter === null ? 'primary' : 'default'}
-                onClick={() => setTypeFilter(null)}
+                onClick={() => onNarrow({ ...active, type: null })}
                 aria-pressed={typeFilter === null}
-              />
+              />}
               {types.map(choice => (
                 <Chip
                   key={choice.type}
@@ -414,7 +416,7 @@ export function DiscoverExperienceList({
                   label={`${typeLabelFor(activeView.kindId, choice.type)} ${choice.count}`}
                   variant={typeFilter === choice.type ? 'filled' : 'outlined'}
                   color={typeFilter === choice.type ? 'primary' : 'default'}
-                  onClick={() => setTypeFilter(typeFilter === choice.type ? null : choice.type)}
+                  onClick={() => onNarrow({ ...active, type: typeFilter === choice.type ? null : choice.type })}
                   aria-pressed={typeFilter === choice.type}
                 />
               ))}
@@ -460,7 +462,7 @@ export function DiscoverExperienceList({
                 folded or opened without it, shows no place it matches: its row counts the
                 type, never the name. */}
             {!isLoading && filteredExperiences.length === 0 && sections.length === 0 && emptyBesideTail(tail, search) && (
-              <EmptyState message={search || typeFilter ? 'No experiences match your filter.' : 'No experiences found.'} />
+              <EmptyState message={search || narrowedNow ? 'No experiences match your filter.' : 'No experiences found.'} />
             )}
             {!isLoading && rows.length > 0 && (
               <List

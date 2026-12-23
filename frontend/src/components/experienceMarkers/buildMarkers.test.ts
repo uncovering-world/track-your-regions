@@ -297,7 +297,7 @@ describe('a kind narrowed to one type in the list (#589)', () => {
     const dolomites = site(1237, 'natural');
     const markers = buildExperienceMarkers(
       [pompeii, dolomites], {}, new Set(), null,
-      new Map([['World Heritage Sites', 'natural']]),
+      new Map([['World Heritage Sites', { type: 'natural', worldwide: false }]]),
     );
     expect(markers.map(m => m.experienceId)).toEqual([1237]);
   });
@@ -308,8 +308,21 @@ describe('a kind narrowed to one type in the list (#589)', () => {
       kind_id: 11, kind_name: name, type: 'residence', marked_lives: [{ label: 'Elin Pelin', acts: ['lived', 'died'], near: false }],
       kinds: [{ kind_id: 11, kind_name: name, kind_priority: 11, type: 'residence', source_id: 14, source_membership: 'present' }],
     });
-    const drawn = (type: string) => buildExperienceMarkers([pelin], {}, new Set(), null, new Map([[name, type]])).length;
+    const drawn = (type: string) => buildExperienceMarkers([pelin], {}, new Set(), null, new Map([[name, { type, worldwide: false }]])).length;
     expect(['residence', 'place-of-death', 'workplace'].map(drawn)).toEqual([1, 1, 0]);
+  });
+
+  it('draws only the homes of people known worldwide where the list leaves only them (#3361)', () => {
+    // Vienna: a home of Beethoven's and one of Elfriede Jelinek's.
+    const name = "Famous people's places";
+    const home = (id: number, known: Partial<Experience>) => makeExperience(id, {
+      kind_id: 11, kind_name: name, type: 'residence', ...known,
+      kinds: [{ kind_id: 11, kind_name: name, kind_priority: 11, type: 'residence', source_id: 14, source_membership: 'present' }],
+    });
+    const markers = buildExperienceMarkers(
+      [home(1, { person_known_worldwide: true }), home(2, {})], {}, new Set(), null, new Map([[name, { type: null, worldwide: true }]]),
+    );
+    expect(markers.map(m => m.experienceId)).toEqual([1]);
   });
 
   it("keeps a place another open kind shows, in that kind's colour", () => {
@@ -322,7 +335,7 @@ describe('a kind narrowed to one type in the list (#589)', () => {
     });
     const markers = buildExperienceMarkers(
       [capitoline], {}, new Set(), null,
-      new Map([['Archaeology', 'site']]),
+      new Map([['Archaeology', { type: 'site', worldwide: false }]]),
     );
     expect(markers[0].kindColors).toEqual([experienceColor(2, null)]);
   });

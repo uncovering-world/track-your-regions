@@ -29,7 +29,7 @@ function sectionFor(open: boolean, opts: { type?: string; keepId?: number | null
     groupNames: ['Places of worship'],
     kindIdOf,
     counts,
-    kindTypes: opts.type ? new Map([['Places of worship', opts.type]]) : new Map(),
+    kindNarrowings: opts.type ? new Map([['Places of worship', { type: opts.type }]]) : new Map(),
     open: open ? new Set([WORSHIP]) : new Set(),
     places: new Map([[WORSHIP, [SANTA_SABINA, SAN_CLEMENTE, TEMPLE]]]),
     keepId: opts.keepId ?? null,
@@ -84,7 +84,7 @@ describe('the tail in the region list', () => {
 
   it('says it is loading while an open tail has not arrived', () => {
     const section = tailSections({
-      groupNames: ['Places of worship'], kindIdOf, counts, kindTypes: new Map(),
+      groupNames: ['Places of worship'], kindIdOf, counts, kindNarrowings: new Map(),
       open: new Set([WORSHIP]), places: new Map(), keepId: null,
     }).get('Places of worship');
     expect(section).toMatchObject({ open: true, places: undefined });
@@ -92,7 +92,7 @@ describe('the tail in the region list', () => {
 
   it('shows no regional number while the new view is being counted, or when that read failed', () => {
     const options = {
-      groupNames: ['Places of worship'], kindIdOf, counts, kindTypes: new Map<string, string>(),
+      groupNames: ['Places of worship'], kindIdOf, counts, kindNarrowings: new Map<string, { type: string | null }>(),
       open: new Set<number>(), places: new Map<number, Experience[]>(), keepId: null,
     };
     expect(tailSections({ ...options, countState: 'pending' }).get('Places of worship')?.label)
@@ -103,7 +103,7 @@ describe('the tail in the region list', () => {
 
   it('keeps an open card outside an otherwise empty view without claiming it is in the box', () => {
     const sections = tailSections({
-      groupNames: ['Places of worship'], kindIdOf, counts: [], kindTypes: new Map(),
+      groupNames: ['Places of worship'], kindIdOf, counts: [], kindNarrowings: new Map(),
       open: new Set([WORSHIP]), places: new Map([[WORSHIP, [SANTA_SABINA]]]), keepId: SANTA_SABINA.id,
     });
     expect(sections.get('Places of worship')).toMatchObject({

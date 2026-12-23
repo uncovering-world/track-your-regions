@@ -31,7 +31,8 @@ import { useRegionTail, type RegionTail } from './useRegionTail';
 import { useNoLonger, type RegionNoLonger } from './useNoLonger';
 import { useTailLocations } from './useTailLocations';
 import type { MapView } from '../utils/viewBounds';
-import { effectiveKindTypes, kindTypeIndex, type KindTypeEntry } from '../utils/kindTypeIndex';
+import { effectiveNarrowings, kindTypeIndex, type KindTypeEntry } from '../utils/kindTypeIndex';
+import type { Narrowing } from '../utils/typeChoices';
 import { queryKeys } from '../api/queryKeys';
 
 // Re-export image utilities from their canonical location for backward compatibility
@@ -105,12 +106,12 @@ interface ExperienceContextType {
   foldedKindNames: Set<string>;
   setFoldedKindNames: (names: Set<string>) => void;
 
-  /** The type each kind's group is narrowed to, by kind name (#589), only while the kind still offers it; a kind absent from it shows every type. */
-  kindTypes: ReadonlyMap<string, string>;
-  /** Per kind name, its id, the types its places offer and how many places it holds (`kindTypeIndex`). */
+  /** What each kind's group is narrowed to, by kind name (#589, #3361), only while the kind still offers it; a kind absent from it shows every place. */
+  kindNarrowings: ReadonlyMap<string, Narrowing>;
+  /** Per kind name, its id, what its places offer to narrow by and how many places it holds (`kindTypeIndex`). */
   kindTypeIndex: ReadonlyMap<string, KindTypeEntry>;
-  /** Narrow one kind's group to a type, or show all of it again with `null`. */
-  setKindType: (kindName: string, type: string | null) => void;
+  /** Change what one kind's group is narrowed to: its type, or whether only people known worldwide are left. */
+  narrowKind: (kindName: string, to: Narrowing) => void;
 
   /**
    * What a crowded city leaves out of the region's list (ADR-0172, #2201): the
@@ -145,8 +146,8 @@ export interface ArtworkPreview {
   credit?: ImageCredit | null;
 }
 
-/** No kind narrowed to a type: one shared instance, so an unchanged choice keeps its identity. */
-const NO_KIND_TYPES: ReadonlyMap<string, string> = new Map();
+/** No kind narrowed: one shared instance, so an unchanged choice keeps its identity. */
+const NO_NARROWINGS: ReadonlyMap<string, Narrowing> = new Map();
 
 const ExperienceContext = createContext<ExperienceContextType | null>(null);
 
@@ -186,14 +187,13 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // Held for the region it was chosen in, as the view below is: a type chosen in
   // Lazio says nothing about Toscana's list, and carrying it over would narrow the
   // new list for the render before anything reset it.
-  const [typesFor, setTypesFor] = useState<{ regionId: number | null; types: ReadonlyMap<string, string> } | null>(null);
-  const chosenKindTypes = typesFor !== null && typesFor.regionId === regionId ? typesFor.types : NO_KIND_TYPES;
-  const setKindType = useCallback((kindName: string, type: string | null) => {
-    setTypesFor(prev => {
-      const next = new Map(prev !== null && prev.regionId === regionId ? prev.types : NO_KIND_TYPES);
-      if (type === null) next.delete(kindName);
-      else next.set(kindName, type);
-      return { regionId, types: next };
+  const [narrowedFor, setNarrowedFor] = useState<{ regionId: number | null; kinds: ReadonlyMap<string, Narrowing> } | null>(null);
+  const chosenNarrowings = narrowedFor !== null && narrowedFor.regionId === regionId ? narrowedFor.kinds : NO_NARROWINGS;
+  const narrowKind = useCallback((kindName: string, to: Narrowing) => {
+    setNarrowedFor(prev => {
+      const next = new Map(prev !== null && prev.regionId === regionId ? prev.kinds : NO_NARROWINGS);
+      next.set(kindName, to);
+      return { regionId, kinds: next };
     });
   }, [regionId]);
   const [artworkPreview, setArtworkPreview] = useState<ArtworkPreview | null>(null);
@@ -219,8 +219,10 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // that still hold against it: the list and the map read the one answer (#589).
   // The rows the list groups: a curator's answer also carries rejected places, which
   // no group lists, so they offer no chip and count toward none.
-  const typeIndex = useMemo(() => kindTypeIndex(experiences.filter(exp => !exp.is_rejected)), [experiences]);
-  const kindTypes = useMemo(() => effectiveKindTypes(typeIndex, chosenKindTypes), [typeIndex, chosenKindTypes]);
+  const typeIndex = useMemo(
+    () => kindTypeIndex(experiences.filter(exp => !exp.is_rejected), chosenNarrowings), [experiences, chosenNarrowings],
+  );
+  const kindNarrowings = useMemo(() => effectiveNarrowings(typeIndex), [typeIndex]);
 
   // A card this list does not hold — hidden, rejected, in another region, or
   // not there at all — is dropped from the address once the list has answered,
@@ -387,15 +389,15 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     getExperienceById,
     foldedKindNames,
     setFoldedKindNames,
-    kindTypes,
+    kindNarrowings,
     kindTypeIndex: typeIndex,
-    setKindType,
+    narrowKind,
     tail,
     tailPoints,
     tailGrounds,
     artworkPreview,
     setArtworkPreview,
-  }), [data, isLoading, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, arrivedAtExperienceId, settleArrival, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, foldedKindNames, kindTypes, typeIndex, setKindType, tail, tailPoints, tailGrounds, artworkPreview]);
+  }), [data, isLoading, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, arrivedAtExperienceId, settleArrival, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, foldedKindNames, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, artworkPreview]);
 
   return (
     <ExperienceContext.Provider value={value}>
