@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hauraki-gulf
+ids: {wikidata: Q767824}
+statements:
+  name: Hauraki Gulf
+  alias: [Hauraki Gulf / Tīkapa Moana, Tīkapa Moana, Te Moananui-ā-Toi]
+  shape: area
+  location: {lat: -36.33333, lon: 175.08333}
+  placed_in:
+    - {value: New Zealand > Auckland, source: "https://en.wikipedia.org/wiki/Hauraki_Gulf"}
+    - {value: New Zealand > Waikato, source: "https://en.wikipedia.org/wiki/Hauraki_Gulf", note: "its eastern and southern shores, with the towns of Coromandel and Thames"}
+  use: {value: marine park, from: "2000", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/hauraki-gulf-marine-park/"}
+  access: {value: open, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/hauraki-gulf-marine-park/keep-hauraki-gulf-islands-pest-free/", note: "by ferry, tour boat or one's own boat. Shoes and bags must be free of pests, soil and seeds before one lands on an island, dogs may not come to the island reserves, and a few islands need a permit (page of December 2026)"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/hauraki-gulf-marine-park/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hauraki_Gulf"
+  picture: "Coromandel.arp.375pix.jpg"
+  outline: {osm: relation/8536014}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q767824"
+  - "https://en.wikipedia.org/wiki/Hauraki_Gulf"
+  - "https://de.wikipedia.org/wiki/Hauraki_Gulf"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/hauraki-gulf-marine-park/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/hauraki-gulf-marine-park/hauraki-gulf-islands/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/hauraki-gulf-marine-park/what-is-the-marine-park/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/hauraki-gulf-marine-park/keep-hauraki-gulf-islands-pest-free/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/hauraki-gulf-marine-park/hauraki-gulf-marine-reserves/"
+unmodelled: []
+notes: |
+  The sea at Auckland's door, 4,000 square kilometres sheltered by the Coromandel Peninsula and Great Barrier Island, and full of islands: the volcano Rangitoto, Waiheke with its vineyards, the bird island Tiritiri Matangi, Kawau.
+  Bryde's whales live here all year, some 100 to 200 of them by the article, and common dolphins, orca and passing whales are seen.
+  The gulf was dry land in the last ice age; the sea reached its present level about 7,200 years ago.
+  Hauraki means north wind. Tīkapa is a stone that the people of the first canoes brought from their old home and left on Horuhoru, the Gannet Rock. The official name has been the double one since 2014, by the German article since 25 September.
+  The marine park of 2000 is wider than the gulf: more than 1.2 million hectares, with the Waitematā Harbour and the east coast of the Coromandel. It has not stopped the harm: the article tells of overfishing, dredged mussel beds and farm runoff.

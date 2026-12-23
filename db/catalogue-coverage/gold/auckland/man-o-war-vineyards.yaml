@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: man-o-war-vineyards
+statements:
+  name: Man O' War Vineyards
+  alias: [Man O' War, Man O'War Vineyards]
+  shape: area
+  location: {value: {lat: -36.7863, lon: 175.154}, source: "https://en.wikivoyage.org/wiki/Waiheke_Island", note: "the tasting room on the bay"}
+  address: "725 Man O' War Bay Road"
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://www.manowar.co.nz/pages/the-story", note: "in the north-east of the island"}
+  founded: {from: "2005", source: "https://www.vinography.com/2013/02/man_owar_vineyards_waiheke_isl", note: "under this name; the Spencer family bought the land early in the 1980s and made wine from 1996 to 2004 as Stony Batter"}
+  construction:
+    - {from: "2005~", until: "2005~", source: "https://www.vinography.com/2013/02/man_owar_vineyards_waiheke_isl", note: "the tasting room by the beach, told of together with the new name"}
+    - {from: "2007", until: "2007", source: "https://www.waihekewine.co.nz/pages/man-o-war", note: "a chapel in the manner of the 1920s, for a wedding in the family"}
+    - {from: "2024", until: "2024", source: "https://www.manowar.co.nz/pages/the-story", note: "the ziplines and boardwalks of the Forest Flight"}
+  stood: {from: "2005", source: "https://www.vinography.com/2013/02/man_owar_vineyards_waiheke_isl", note: "the wine estate under this name"}
+  use:
+    - {value: vineyard, source: "https://www.vinography.com/2013/02/man_owar_vineyards_waiheke_isl", note: "the first four acres were planted before 1993, when Matt Allen came to enlarge them; no page read gives the year"}
+    - {value: winery, from: "1996", source: "https://www.vinography.com/2013/02/man_owar_vineyards_waiheke_isl", note: "its wines were called Stony Batter until 2004"}
+    - {value: zipline course, from: "2024", source: "https://www.manowar.co.nz/pages/the-story", note: "the Forest Flight"}
+  access: {value: open, source: "https://www.manowar.co.nz/pages/eat-drink", note: "tasting room and restaurant Monday to Friday 10:30-17:00, Saturday and Sunday 10:30-17:30, closed on 24 and 25 December; tables are better booked. By road at the far end of the island; in summer the Eastern Explorer bus of Fullers comes from Matiatia, by booking. A ferry of the company Explore sails from Viaduct Harbour in some 90 minutes, 110 New Zealand dollars for an adult, 55 for a child, by https://www.exploregroup.co.nz/auckland/man-o-war/ (pages of December 2026)"}
+  visible: something
+  website: "https://www.manowar.co.nz/"
+  picture: "Man o' War Vineyards and Hooks Bay.jpg"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.manowar.co.nz/pages/the-story"
+  - "https://www.manowar.co.nz/pages/eat-drink"
+  - "https://www.manowar.co.nz/pages/contact"
+  - "https://www.waihekewine.co.nz/pages/man-o-war"
+  - "https://www.exploregroup.co.nz/auckland/man-o-war/"
+  - "https://www.vinography.com/2013/02/man_owar_vineyards_waiheke_isl"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+unmodelled: []
+notes: |
+  Wine with one's feet almost in the sea: the tasting room, a lawn and a playground lie on the beach of Man O' War Bay, a long way from the other vineyards. Some guests come in their own boats.
+  The estate fills much of the eastern end of Waiheke, some 4,500 acres with sheep, cattle, olives and restored forest. Its 75 small vineyards lie scattered over steep slopes, each its own patch of ground. Syrah, Chardonnay and Bordeaux blends are what it is known for.
+  The first four acres were planted with the help of the Goldwaters, the pioneers of the island's wine. The bay is said to be named after the warships for which its kauri trees were looked at as masts.
+  The house now sells wines from the South Island too, under the name Swiftsure. The tunnels of Stony Batter are about 4 km away.

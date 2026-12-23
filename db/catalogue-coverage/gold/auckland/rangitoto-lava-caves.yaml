@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rangitoto-lava-caves
+statements:
+  name: Rangitoto Lava Caves
+  alias: [Lava Caves]
+  shape: area
+  location: {value: {lat: -36.7906, lon: 174.8624}, source: "https://en.wikivoyage.org/wiki/Rangitoto_Island"}
+  placed_in: New Zealand > Auckland
+  within: {value: rangitoto-island, source: "https://en.wikipedia.org/wiki/Rangitoto_Island", note: "on the eastern side, near the top"}
+  access: {value: open, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/", note: "by a signposted side path off the Summit Track, 45 minutes from Rangitoto Wharf. The caves are dark, with low ceilings and jagged, uneven rock: bring a torch, and keep off the loose stones (page of December 2026)"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/"
+  picture: "Lava cave on Rangitoto.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rangitoto_Island"
+  - "https://en.wikivoyage.org/wiki/Rangitoto_Island"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/"
+  - "https://www.aucklandnz.com/explore/rangitoto-island"
+unmodelled: []
+notes: |
+  Tubes left in the lava about 600 years ago: the outside of a flow cooled to a crust while the melt ran on inside and drained away. The roof has fallen in here and there, so that one tube has several entrances. Visitors walk through parts of two of them.
+  The longest cave known on the island is about 120 metres, by the article. The city's tourism site speaks of yellow, orange and purple stains on the walls, from iron and sulphur.
+  Most people take the caves as a side trip on the way to or from the summit.

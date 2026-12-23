@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sculpture-on-the-gulf
+ids: {wikidata: Q104872674}
+statements:
+  name: Sculpture on the Gulf
+  alias: [headland Sculpture on the Gulf]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at: {value: waiheke-island, source: "https://en.wikipedia.org/wiki/Sculpture_on_the_Gulf", note: "on the headland at Matiatia, along 2.5 km of the coast path"}
+  season: {value: "held:02/03", source: "https://www.aucklandnz.com/events/all-events/sculpture-on-the-gulf", note: "26 February to 29 March in 2027"}
+  season_rule: {value: "Every second year, for about a month late in the summer", source: "https://www.aucklandnz.com/events/all-events/sculpture-on-the-gulf", note: "until 2017 it began in January, by https://en.wikipedia.org/wiki/Sculpture_on_the_Gulf"}
+  occurrence: {from: "2022-03-04", until: "2022-03-27", source: "https://en.wikipedia.org/wiki/Sculpture_on_the_Gulf", note: "the latest whose days a page written afterwards gives. Pictures on Commons show that it was held again early in 2024, but no page read gives those days, the show's own site included"}
+  access: {value: open, source: "https://www.sotg.nz/visit", note: "Monday to Thursday 10:00-16:00, Friday and Saturday 9:00-18:00, Sunday 9:00-16:00, by ticket, 25 New Zealand dollars for an adult and free to the age of 15; with the ferry and a bus 96 dollars, 26.60 for a child, 208 for a family. A walk of 2.5 km on the open cliffs, with little shade, steps and slopes, a couple of hours (page about the edition of 2027)"}
+  website: "https://www.sotg.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sculpture_on_the_Gulf"
+  picture: "Sculpture on the Gulf 2024 1.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.sotg.nz/visit"
+  - "https://www.sotg.nz/our-story"
+  - "https://www.wikidata.org/wiki/Q104872674"
+  - "https://en.wikipedia.org/wiki/Sculpture_on_the_Gulf"
+  - "https://www.aucklandnz.com/events/all-events/sculpture-on-the-gulf"
+  - "https://www.aucklandnz.com/explore/waiheke-island"
+unmodelled:
+  - fact: "Sculpture on the Gulf was first held from 24 January to 9 February 2003"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Works by some thirty artists, set for a month along the coast path at Matiatia, where the ferry lands. One walks from one to the next with the gulf behind them.
+  The Community Art Gallery of the island began it in 2003 on the model of Sculpture by the Sea in Sydney, with 27 works and 12,000 visitors; 40,000 came in 2017. After a pause for the pandemic it came back in March 2022.
+  The next one, called the eleventh, is announced for 26 February to 29 March 2027 under the title The Ocean Remembers the Shore, chosen by Heather Galbraith and Benjamin Work.

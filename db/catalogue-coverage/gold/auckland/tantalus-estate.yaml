@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tantalus-estate
+statements:
+  name: Tantalus Estate
+  alias: [Tantalus]
+  shape: area
+  location: {value: {lat: -36.7996, lon: 175.0684}, source: "https://en.wikivoyage.org/wiki/Waiheke_Island"}
+  address: "70-72 Onetangi Road"
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://tantalus.co.nz/about-us/", note: "in the Onetangi valley"}
+  founded: {from: "2013", source: "https://tantalus.co.nz/about-us/", note: "on land that already had vines; the same page also says that the Aitken family founded it in 2016"}
+  stood: {from: "2013", source: "https://tantalus.co.nz/about-us/", note: "the estate; no page read dates its buildings"}
+  use: {value: "vineyard, winery, restaurant and brewery", from: "2013", source: "https://tantalus.co.nz/about-us/"}
+  access: {value: open, source: "https://tantalus.co.nz/cellar-door/", note: "tastings every day 11:00-17:00 in the Alibi Brewer's Lounge downstairs, from 25 New Zealand dollars. The restaurant serves lunch every day and dinner on Saturday, in summer on Friday too, by https://tantalus.co.nz/frequently-asked-questions/. Dinner must be booked, and at lunch those without a table are taken if there is room. A menu of five courses costs 185 dollars, by https://tantalus.co.nz/restaurant/ (pages of November and December 2026)"}
+  visible: something
+  website: "https://tantalus.co.nz/"
+  picture: {rule: "the restaurant of Tantalus among its vines", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://tantalus.co.nz/"
+  - "https://tantalus.co.nz/about-us/"
+  - "https://tantalus.co.nz/vineyard/"
+  - "https://tantalus.co.nz/cellar-door/"
+  - "https://tantalus.co.nz/restaurant/"
+  - "https://tantalus.co.nz/contact-us/"
+  - "https://tantalus.co.nz/frequently-asked-questions/"
+  - "https://www.waihekewine.co.nz/pages/tantalus"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+unmodelled: []
+notes: |
+  A vineyard one visits for the table as much as for the wine: its restaurant has a MICHELIN star. The kitchen of Axel Curtet-Latreille cooks in the French manner with what the island and small farms of New Zealand give.
+  The house has a Spanish look, with chandeliers made of old vines and a small room lined with hand-painted tiles. Below it is a brewery, Alibi, whose beer is drunk in a brick-lined lounge or in the garden.
+  Vines grow on 5.5 of its 8.3 hectares, for Bordeaux reds, Chardonnay, Viognier and Pinot Gris, and a boardwalk crosses a restored wetland. The name comes from the lockable stands for decanters of the 19th century.

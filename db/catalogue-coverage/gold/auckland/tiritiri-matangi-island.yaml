@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tiritiri-matangi-island
+ids: {wikidata: Q830228}
+statements:
+  name: Tiritiri Matangi Island
+  alias: [Tiritiri Matangi, Tiritiri, Tiritiri Matangi Scientific Reserve]
+  shape: area
+  location: {lat: -36.6, lon: 174.89}
+  placed_in: New Zealand > Auckland
+  within: {value: hauraki-gulf, source: "https://en.wikipedia.org/wiki/Tiritiri_Matangi_Island"}
+  construction:
+    - {from: "1898", until: "1898", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/history/", note: "the fog station on the eastern cliffs, which fired explosive charges"}
+    - {from: "1912", until: "1912", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/history/", note: "the signal station of the Auckland Harbour Board"}
+    - {from: "1918", until: "1918", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/history/", note: "the keepers' houses, in place of two cottages of 1864"}
+    - {from: "1935", until: "1935", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/history/", note: "the foghorn in its concrete house"}
+    - {from: "1940", until: "1941", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/history/", note: "an observation post of the coastal defence"}
+  use:
+    - {value: "Māori settlement with two forts (pā)", until: "", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/history/", note: "people lived here by the 14th century"}
+    - {value: farm, from: "185X", until: "197X", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/history/", note: "by the Hobbs family from 1863 to 1971, by the article"}
+    - {value: post of the coastal defence, from: "1940", until: "1945", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/history/"}
+    - {value: open bird sanctuary, from: "1984", source: "https://en.wikipedia.org/wiki/Tiritiri_Matangi_Island", note: "the year the replanting of the forest began"}
+  access: {value: open, source: "https://www.exploregroup.co.nz/auckland/tiritiri-matangi-island/", note: "by the Explore ferry, about 80 minutes from Viaduct Harbour or 25 from Gulf Harbour, from Wednesday to Sunday and by a fuller summer timetable from 26 December to the third weekend of January, by the Department of Conservation; 110 dollars there and back for an adult, 55 for a child, 275 for a family, a guided walk 15 and 5 more. No pets or bicycles, no food for sale, food in closed boxes, clean shoes and bags; keep to the tracks. A bunkhouse can be booked (pages of December 2026)"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tiritiri_Matangi_Island"
+  picture: "Tiritiri Matangi Island Shakespear.jpg"
+  outline: {osm: relation/8536553}
+kinds:
+  national-parks-and-reserves: {}
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q830228"
+  - "https://en.wikipedia.org/wiki/Tiritiri_Matangi_Island"
+  - "https://de.wikipedia.org/wiki/Tiritiri_Matangi_Island"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/history/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/things-to-do/tiritiri-matangi-island-walks/"
+  - "https://www.exploregroup.co.nz/auckland/tiritiri-matangi-island/"
+  - "https://www.aucklandnz.com/explore/tiritiri-matangi-island"
+unmodelled:
+  - fact: "In December 2026 the Hobbs Beach Track on Tiritiri Matangi is partly closed, with a way round at low tide, while the rest of the island is open"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  A farm turned back into forest by volunteers, where birds that are rare or gone on the mainland are seen in the open: takahē, kōkako, saddleback, stitchbird, and kiwi by night. The article counts 87 kinds of birds on or near the island.
+  Between 250,000 and 280,000 native trees were planted from 1984 on; the figure differs by source. The Polynesian rat was poisoned in 1993, at the cost of many pūkeko. Tuatara were let go here in 2003.
+  The Supporters of Tiritiri Matangi, a society founded in 1988, run the island with the Department of Conservation and lead the walks. About 32,000 visitors a year is the most allowed, by the article.
+  The Wattle Track to the lighthouse and back is a loop of an hour; a round of the island takes three to four. Hobbs Beach is the place to swim.
+  The name means tossed by the wind, or looking to the wind; in legend the island is a float of an ancestor's fishing net. It lies 3.4 to 4 km off the Whangaparāoa Peninsula, as the sources measure.
+  The lighthouse at its southern end has a file of its own.

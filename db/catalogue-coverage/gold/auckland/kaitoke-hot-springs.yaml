@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kaitoke-hot-springs
+statements:
+  name: Kaitoke Hot Springs
+  alias: [Kaitoke Natural Hot Springs]
+  shape: area
+  location: {value: {lat: -36.2216, lon: 175.4267}, source: "https://en.wikivoyage.org/wiki/Great_Barrier_Island"}
+  placed_in: New Zealand > Auckland
+  within: {value: great-barrier-island-aotea, source: "https://www.greatbarrier.co.nz/activities-directory/listing/kaitoke-natural-hot-springs/", note: "in the Aotea Conservation Park"}
+  access: {value: open, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/tracks/kaitoke-hot-springs-track/", note: "45 minutes to an hour on foot by an easy track from Whangaparapara Road. The water can be very hot, and one must not put the head under it (page of December 2026). A dry toilet and picnic benches, by https://www.greatbarrier.co.nz/activities-directory/listing/kaitoke-natural-hot-springs/"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/tracks/kaitoke-hot-springs-track/"
+  picture: {rule: "the warm pools in Kaitoke Creek among the trees", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/tracks/kaitoke-hot-springs-track/"
+  - "https://www.greatbarrier.co.nz/activities-directory/listing/kaitoke-natural-hot-springs/"
+  - "https://en.wikivoyage.org/wiki/Great_Barrier_Island"
+  - "https://www.aucklandnz.com/explore/aotea-great-barrier-island"
+unmodelled: []
+notes: |
+  Hot sulphurous water comes up in a creek in the forest and is held back in a few natural-looking pools. The lower one is shallow and easy to get into; two more upstream are deeper, better hidden and take some scrambling. Nothing is built around them but a toilet and tables.
+  The way there is half the pleasure: a flat track on boardwalks along the edge of the Kaitoke Swamp, the home of fernbirds and spotless crakes. The first part can be done with a pushchair, and the island's own site has a wheelchair user's account of it.
+  The Aotea Track and the climb to Hirakimatā start or end here.

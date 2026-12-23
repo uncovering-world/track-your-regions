@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oneroa
+ids: {wikidata: Q7093746}
+statements:
+  name: Oneroa
+  alias: [Oneroa Beach]
+  shape: area
+  location: {lat: -36.782, lon: 175.009}
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://en.wikipedia.org/wiki/Oneroa,_New_Zealand"}
+  founded: {from: "192X", source: "https://en.wikipedia.org/wiki/Waiheke_Island", note: "the years when the land was cut up for houses"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/oneroa", note: "the beach is a short walk from the village; the slope is gentle, and headlands keep off the wind and the swell. Barbecues and tables stand along the beach. The page of December 2026 names no hours of lifeguards"}
+  visible: something
+  website: "https://safeswim.org.nz/locations/oneroa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Oneroa,_New_Zealand"
+  picture: "Oneroa.jpg"
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7093746"
+  - "https://en.wikipedia.org/wiki/Oneroa,_New_Zealand"
+  - "https://en.wikipedia.org/wiki/Waiheke_Island"
+  - "https://de.wikipedia.org/wiki/Waiheke_Island"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+  - "https://safeswim.org.nz/locations/oneroa"
+  - "https://www.aucklandnz.com/explore/waiheke-island"
+unmodelled: []
+notes: |
+  The westernmost village of Waiheke and the nearest to the ferry: the island's main shopping street, with restaurants, bars and galleries, and its main beach a short walk below. The name means long beach.
+  The sand is white and 1.5 km long by the swimming service of the region; the tourist office gives one kilometre. Little Oneroa, a smaller beach with a playground, lies behind a cliff at the eastern end.
+  The Community Art Gallery stands at 2 Korora Road, in one building with a music museum that has been here since 1996. Modern sculptures stand in Alison Park.
+  The village is where Waiheke narrows: on the south side of the isthmus, some 600 metres across, lies Blackpool with its own beach.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: whangapoua-beach
+ids: {wikidata: Q49325278}
+statements:
+  name: Whangapoua Beach
+  shape: area
+  location: {lat: -36.1242, lon: 175.4228}
+  placed_in: New Zealand > Auckland
+  within: {value: great-barrier-island-aotea, source: "https://en.wikipedia.org/wiki/Whangapoua_Beach", note: "on the north-east coast, near Okiwi"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Whangapoua_Beach", note: "to the northern part from Mabey Road, to the southern end over the flats of the estuary from the campsite by Okiwi Airfield. The campsite is to be booked, 18 dollars a night for an adult, no dogs, by https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/whangapoua-campsite/ (December 2026). No page read names lifeguards"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/whangapoua-campsite/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Whangapoua_Beach"
+  picture: "Stormy Beach On Great Barrier Island.jpg"
+  outline: {osm: way/144513404}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q49325278"
+  - "https://en.wikipedia.org/wiki/Whangapoua_Beach"
+  - "https://en.wikipedia.org/wiki/Great_Barrier_Island"
+  - "https://en.wikivoyage.org/wiki/Great_Barrier_Island"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/whangapoua-campsite/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/historic-great-barrier-island-aotea/"
+unmodelled: []
+notes: |
+  An empty surf beach in the north of Great Barrier Island, looking out to Rakitu Island, with a wide estuary behind it where many of the island's brown teal live. Surfers come for the bar at the mouth of the creek.
+  A short walk leads to the graves at Tapuwai Point, at the northern end, where some of the drowned of the steamer Wairarapa lie. She struck the rocks near Miners Head in October 1894, on the 24th by this beach's article and on the 29th by the island's and the Department of Conservation; Ngātiwai people cared for those who reached the shore.
+  The Harataonga Coastal Walkway starts a kilometre from the airfield and takes four to five hours.
+  Dotterels, oystercatchers and banded rails nest here, and the department asks for special care in that season.

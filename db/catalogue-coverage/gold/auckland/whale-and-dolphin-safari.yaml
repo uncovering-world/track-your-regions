@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: whale-and-dolphin-safari
+statements:
+  name: Whale and dolphin safari
+  alias: [Auckland Whale and Dolphin Safari]
+  shape: none
+  is_class: true
+  placed_in: New Zealand > Auckland
+  held_at: {value: hauraki-gulf, source: "https://whalewatchingauckland.com/tour-details/", note: "by boat from Viaduct Harbour in the city"}
+  season_rule: {value: "All year, every day but Christmas Day, when wind and sea allow", source: "https://whalewatchingauckland.com/faqs"}
+  access: {value: open, source: "https://whalewatchingauckland.com/tour-details/", note: "with Auckland Whale and Dolphin Safari, four and a half hours, better booked; 225 New Zealand dollars for an adult, 155 for a child to 14 years, 559 or 649 for a family of three or four. In December 2026 it sails at 7:30 and 13:00. Whoever sees neither whale nor dolphin may come again free. The company Explore sails as well, for 210 dollars, by https://www.exploregroup.co.nz/auckland/tikapa-moana-whale-dolphin-wildlife-cruise/ (pages of December 2026)"}
+  website: "https://whalewatchingauckland.com/"
+  picture: "Bryde's Whale - Hauraki Gulf Marine Park, New Zealand.jpg"
+kinds:
+  wildlife-encounters: {}
+sources:
+  - "https://whalewatchingauckland.com/"
+  - "https://whalewatchingauckland.com/tour-details/"
+  - "https://whalewatchingauckland.com/about-us/"
+  - "https://whalewatchingauckland.com/faqs"
+  - "https://www.exploregroup.co.nz/auckland/tikapa-moana-whale-dolphin-wildlife-cruise/"
+  - "https://www.aucklandnz.com/explore/auckland-whale-dolphin-safari"
+unmodelled: []
+notes: |
+  A morning or an afternoon on the open gulf in search of whales. Bryde's whales and common dolphins are the ones usually met, and at times pygmy blue whales, fur seals, manta rays or little penguins; the birds alone run to 26 kinds.
+  The company Auckland Whale and Dolphin Safari has gone out since 2000 with the Dolphin Explorer, a catamaran of 20 metres that also carries scientists, and passengers may join in their counts. It says that less than 5 % of its guests see no whale and no dolphin.
+  Explore's boat makes a day of it, most times with a stop at Rotoroa Island or at the vineyard of Man O' War.
+  It is colder on the water than in the city, even in summer: bring a jacket against wind and spray, and flat shoes.

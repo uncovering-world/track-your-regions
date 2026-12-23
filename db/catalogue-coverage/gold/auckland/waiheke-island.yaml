@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: waiheke-island
+ids: {wikidata: Q909136}
+statements:
+  name: Waiheke Island
+  alias:
+    - Waiheke
+    - {value: Te Motu-arai-roa, source: "https://en.wikipedia.org/wiki/Waiheke_Island", note: "the older Māori name, the long sheltering island; Te Motu Ārai Roa in the text of https://www.aucklandnz.com/events/all-events/sculpture-on-the-gulf"}
+    - {value: Motu-Wai-Heke, source: "https://en.wikipedia.org/wiki/Waiheke_Island", note: "the name when the first Europeans came, island of trickling waters"}
+    - {value: "Bell's Island", until: "", source: "https://en.wikipedia.org/wiki/Waiheke_Island", note: "while Frank Bell owned it, in the late 1800s or early 1900s"}
+  shape: area
+  location: {lat: -36.8, lon: 175.1}
+  placed_in: New Zealand > Auckland
+  within: {value: hauraki-gulf, source: "https://en.wikipedia.org/wiki/Waiheke_Island"}
+  use:
+    - {value: shipyard, from: "1836", until: "186X", source: "https://en.wikipedia.org/wiki/Waiheke_Island", note: "begun by Thomas Maxwell at Man o'War Bay, with timber of the island"}
+    - {value: manganese mines, from: "1872", until: "1900", source: "https://en.wikipedia.org/wiki/Waiheke_Island", note: "a first attempt was made in the 1840s"}
+    - {value: seaside resort, from: "188X", source: "https://en.wikipedia.org/wiki/Waiheke_Island", note: "since the shipping companies began to run day trips"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Waiheke_Island", note: "by passenger ferry from the city to Matiatia in about 40 minutes, with Fullers hourly or oftener from 6:00 to 19:15, or Island Direct; 59 New Zealand dollars return for an adult, 27 for a child. SeaLink's car ferry goes from Half Moon Bay to Kennedy Point in 45 to 60 minutes, and some sail from Hamer Street in the city. Buses run from Matiatia to Palm Beach, Onetangi and Rocky Bay, and the 501 to Kennedy Point by https://www.sealink.co.nz/explore/waiheke, but none to Orapiu or Stony Batter; cars, scooters and bicycles are for hire by the wharf (text of December 2026)"}
+  visible: something
+  website: "https://www.tourismwaiheke.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Waiheke_Island"
+  picture: "Waiheke Island Seen From Above West.jpg"
+  outline: {osm: relation/2567806}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q909136"
+  - "https://en.wikipedia.org/wiki/Waiheke_Island"
+  - "https://de.wikipedia.org/wiki/Waiheke_Island"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+  - "https://www.aucklandnz.com/explore/waiheke-island"
+  - "https://www.aucklandnz.com/events/all-events/sculpture-on-the-gulf"
+  - "https://www.sealink.co.nz/explore/waiheke"
+  - "https://www.tourismwaiheke.co.nz/"
+unmodelled:
+  - fact: "Frank Bell owned the island in the late 1800s or early 1900s, and it was called Bell's Island then"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The island of the gulf that is easiest to reach, and the one where most people live: hills, vineyards, white beaches in the north and tidal bays in the south, 21.5 km by water from the city. It is the second largest in the gulf, 92 square kilometres and 19.3 km long, and Maunganui is its highest point at 231 metres.
+  About 9,150 people live here by the estimate of June 2026, nearly all in the west, in Oneroa, Surfdale, Palm Beach, Ostend and Onetangi. The east is farms, vines and forest. There is no water main, and houses live on the rain from their roofs.
+  Ngāti Pāoa are the people of the island. They were driven out for a while in the Musket Wars and came back; by the 1850s only a piece of 2,100 acres was still theirs, and most of that was sold by 1914. Land was cut up for holiday houses from 1915, at Ostend first, and electricity came between 1953 and 1957.
+  Ten kiwi were brought to the eastern end from Pōnui Island in the middle of 2025, and a first chick hatched that October. The Te Matuku Marine Reserve in the south-east, of 613 hectares, dates from 2005.
+  The coast measures 133.5 km by the English article and some 100 km by the German one and by Auckland's tourist office.

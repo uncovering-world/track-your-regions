@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rangitoto-summit-track
+statements:
+  name: Rangitoto Summit Track
+  shape: line
+  placed_in: New Zealand > Auckland
+  within: {value: rangitoto-island, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/"}
+  length_km: {value: 7, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/", note: "there and back by the same track; the city's tourism site has 3.1 km return, which does not fit"}
+  construction: {from: "1925", until: "1936", source: "https://en.wikipedia.org/wiki/Rangitoto_Island", note: "a track to the summit, by prisoners; whether today's track follows it throughout no page read says"}
+  access: {value: open, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/", note: "from Rangitoto Wharf, where the ferry lands. No dogs, no drinking water, little shade; toilets at the wharf and near the summit (page of December 2026)"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/"
+  picture: "Rangitoto Island view of Auckland from Summit Track.jpg"
+  line: {osm: relation/6891933}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/"
+  - "https://www.aucklandnz.com/explore/rangitoto-island-summit-track"
+  - "https://en.wikipedia.org/wiki/Rangitoto_Island"
+unmodelled: []
+notes: |
+  The walk up the island volcano, by lava fields and pōhutukawa forest, about an hour each way and some 250 metres of climb. The ground is rough, with loose stones, and the black rock throws back the heat in summer.
+  It begins at a carved gateway that stands for the ancestor Peretū. A platform looks into the crater, 60 metres deep and full of trees; the lookout, with a fire command post of the Second World War, is two minutes further.
+  Two side trips are signposted: the Crater Rim Track, and the Lava Caves Track, 15 minutes below the summit. Wilson's Park Track is a longer way up, with more shade.
+  One must keep an eye on the last ferry: the Department of Conservation warns that other ways back to the mainland are dear.

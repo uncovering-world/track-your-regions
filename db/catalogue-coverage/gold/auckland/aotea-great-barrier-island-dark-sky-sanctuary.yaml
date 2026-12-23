@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aotea-great-barrier-island-dark-sky-sanctuary
+ids: {wikidata: Q124613559}
+statements:
+  name: Aotea / Great Barrier Island Dark Sky Sanctuary
+  alias: [Aotea Great Barrier Island Dark Sky Sanctuary, Great Barrier Island Dark Sky Sanctuary]
+  shape: area
+  placed_in: New Zealand > Auckland
+  within: {value: great-barrier-island-aotea, source: "https://en.wikipedia.org/wiki/Great_Barrier_Island", note: "the island as a whole"}
+  founded: {from: "2017", source: "https://en.wikipedia.org/wiki/Great_Barrier_Island", note: "recognised by the International Dark-Sky Association; its own page is of 25 June 2017"}
+  access: {value: open, source: "https://goodheavens.co.nz/", note: "anywhere on the island after dark. The company Good Heavens shows the sky with telescopes and binoculars on Medlands Beach, an hour and a half to two hours from 130 New Zealand dollars an adult, for groups of up to 12, by booking (page of December 2026)"}
+  visible: something
+  website: "https://darksky.org/places/aotea-great-barrier-island-dark-sky-sanctuary/"
+  picture: {rule: "the night sky over Great Barrier Island", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q124613559"
+  - "https://en.wikipedia.org/wiki/Great_Barrier_Island"
+  - "https://darksky.org/places/aotea-great-barrier-island-dark-sky-sanctuary/"
+  - "https://goodheavens.co.nz/"
+  - "https://goodheavens.co.nz/dark-sky-sanctuary/"
+  - "https://goodheavens.co.nz/different-stargazing-experiences-activities-attractions-aotea-great-barrier-island/"
+unmodelled: []
+notes: |
+  The whole of Great Barrier Island is kept dark for the stars. It has no power lines and no street lamps, every household makes its own electricity, and some 60 % of the land is a nature reserve, so on a clear night thousands of stars are seen wherever one stands, by a local guide.
+  It was the third Dark Sky Sanctuary in the world, and the first on an island.
+  There is no observatory and nothing to enter. One looks up from the dunes, or books an evening with local guides, who bring reclining chairs, blankets and telescopes. A night without the moon is best, and a cloud can spoil it, so more than one night on the island helps.

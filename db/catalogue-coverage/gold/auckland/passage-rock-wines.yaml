@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: passage-rock-wines
+statements:
+  name: Passage Rock
+  alias:
+    - Passage Rock Wines
+    - {value: Camana Farm, until: "2001", source: "https://passagerock.co.nz/our-story/", note: "the label of the first two wines, before the brand Passage Rock was made in 2001"}
+  shape: area
+  location: {value: {lat: -36.82194, lon: 175.13137}, source: "https://en.wikivoyage.org/wiki/Waiheke_Island"}
+  address: "438 Orapiu Road"
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://passagerock.co.nz/our-story/", note: "in the Te Matuku valley, at the eastern end"}
+  founded: {from: "1993", source: "https://passagerock.co.nz/", note: "when David and Veronika Evans-Gander bought the land; the wines have the name Passage Rock since 2001, by https://passagerock.co.nz/our-story/"}
+  stood: {from: "1993", source: "https://passagerock.co.nz/", note: "the estate; no page read dates the winery and the restaurant, which the owners built"}
+  use: {value: "vineyard, winery and restaurant", from: "1993", source: "https://passagerock.co.nz/", note: "the first Syrah vines were planted in 1996"}
+  access: {value: open, source: "https://passagerock.co.nz/", note: "restaurant and cellar door Wednesday to Sunday 11:00-17:00, and every day from Boxing Day to 10 January; another line of its home page has 11:30-16:30. Half an hour by car from Matiatia. The page also links to a bus of Fullers round the east of the island and back; a day trip with ferry, bus, lunch and a glass is sold for 215 New Zealand dollars (pages read in December 2026)"}
+  visible: something
+  website: "https://passagerock.co.nz/"
+  picture: {rule: "the vines and the restaurant in the Te Matuku valley", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://passagerock.co.nz/"
+  - "https://passagerock.co.nz/our-story/"
+  - "https://passagerock.co.nz/winery/"
+  - "https://passagerock.co.nz/contact/"
+  - "https://www.waihekewine.co.nz/pages/passage-rock"
+  - "https://www.waihekewine.co.nz/pages/history"
+  - "https://www.aucklandnz.com/explore/passage-rock-restaurant-winery"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+unmodelled: []
+notes: |
+  A family vineyard of 41 acres in the quiet east of Waiheke, where one eats pizza or a long lunch among the Syrah vines while the children play on the lawn. Dogs that behave are welcome.
+  Its Reserve Syrah is, by the house, the most decorated wine of the island. It was among the first here to bet on that grape, against the fashion for Bordeaux blends, and won the trophy for the best Syrah of New Zealand in 2004.
+  The owners built the vineyard, their mud-brick home, the winery and the restaurant themselves; he had worked in wine abroad, and she comes from Switzerland.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mudbrick-vineyard
+ids: {wikidata: Q125145837}
+statements:
+  name: Mudbrick Vineyard
+  alias: [Mudbrick, Mudbrick Vineyard and Restaurant, Mudbrick Restaurant]
+  shape: area
+  location: {lat: -36.791736, lon: 175.000214}
+  address: "126 Church Bay Road, Oneroa"
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://mudbrick.co.nz/about-our-vineyards/", note: "at its western end"}
+  founded: {from: "1992", source: "https://mudbrick.co.nz/about/", note: "when Nicholas and Robyn Jones bought the bare land and planted the first vines"}
+  construction:
+    - {from: "199X", until: "199X", source: "https://mudbrick.co.nz/about/", note: "the building of mud bricks, at first barn, house and winery in one; after the purchase of 1992 and before the restaurant, which https://mudbrick.co.nz/faq/ dates 1995"}
+  stood: {from: "1992", source: "https://mudbrick.co.nz/about/", note: "the estate on this ground"}
+  use:
+    - {value: vineyard, from: "1992", source: "https://mudbrick.co.nz/about-our-vineyards/"}
+    - {value: restaurant, from: "1995", source: "https://mudbrick.co.nz/faq/"}
+  access: {value: open, source: "https://mudbrick.co.nz/tours-tasting/", note: "tastings every day 10:00-17:00, from 18 to 31 New Zealand dollars, without booking for fewer than seven people; until 18:00 by https://mudbrick.co.nz/faq/, which names Good Friday, Easter Sunday, Christmas Day and the afternoon of Anzac Day as closed. The restaurants are better booked, and 15 % is added on public holidays. About 40 minutes uphill on foot from the ferry (pages of August and November 2026)"}
+  visible: something
+  website: "https://mudbrick.co.nz/"
+  picture: "Waiheke Island Mar 2024 MRD 14.jpg"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q125145837"
+  - "https://mudbrick.co.nz/"
+  - "https://mudbrick.co.nz/about/"
+  - "https://mudbrick.co.nz/about-our-vineyards/"
+  - "https://mudbrick.co.nz/faq/"
+  - "https://mudbrick.co.nz/tours-tasting/"
+  - "https://www.waihekewine.co.nz/pages/mudbrick"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+unmodelled: []
+notes: |
+  A slope of vines and kitchen gardens looking out over the gulf, where many a wedding is held. Two young accountants from the city began it at weekends in 1992, and their family still runs it.
+  There are two restaurants: the first one, which has a Michelin star by its own page and is for a long meal, and the Archive Bistro, which is simpler. A rooftop bar is open from Friday to Sunday in the summer months.
+  The winery itself is in Onetangi, where the house has two more vineyards; one of them, Shepherds Point, was bought in 1998. Velvet, a Cabernet blend, is its best-known red.

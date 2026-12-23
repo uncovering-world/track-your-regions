@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hirakimata-mount-hobson
+ids: {wikidata: Q6921210}
+statements:
+  name: Hirakimatā (Mount Hobson)
+  alias: [Mount Hobson, Hirakimatā, Hirakimata, Mt Hobson]
+  shape: area
+  location: {value: {lat: -36.18636, lon: 175.41256}, source: "https://www.wikidata.org/wiki/Q6921210", note: "the summit"}
+  placed_in: New Zealand > Auckland
+  within: {value: great-barrier-island-aotea, source: "https://en.wikipedia.org/wiki/Mount_Hobson_(Great_Barrier_Island)", note: "in the middle of the island"}
+  access: {value: open, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/tracks/windy-canyon-and-palmers-track/", note: "on foot. The shortest way is Windy Canyon and Palmers Track from Aotea Road, three hours there and back, with steps and steep, slippery stretches; the Peach Tree Track from the hot springs takes four hours one way. Keep to the track, for petrels nest beside it, and carry water (page of December 2026)"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/tracks/windy-canyon-and-palmers-track/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mount_Hobson_(Great_Barrier_Island)"
+  picture: "Mount Hobson Top In The Clouds.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6921210"
+  - "https://en.wikipedia.org/wiki/Mount_Hobson_(Great_Barrier_Island)"
+  - "https://en.wikivoyage.org/wiki/Great_Barrier_Island"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/tracks/windy-canyon-and-palmers-track/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/tracks/peach-tree-track-to-mt-hobson-hirakimata/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/tracks/aotea-track/"
+unmodelled: []
+notes: |
+  The highest point of Great Barrier Island, with a view all round: the whole island below, the Coromandel Peninsula, the Poor Knights Islands on a clear day. The Department of Conservation gives 621 metres, the article 627.
+  It is what is left of a volcano that was at work between 12 and 8 million years ago.
+  Black petrels breed in burrows on its slopes between October and May, and nowhere else in New Zealand but here and on Little Barrier Island; wooden steps keep walkers off them. Around the top grows some of the old kauri forest that the loggers never reached.
+  The way by Windy Canyon goes up through sheer rock faces, and that first quarter of an hour is a favourite walk by itself. Mt Heale Hut, 30 to 45 minutes below the summit, has 20 bunks.

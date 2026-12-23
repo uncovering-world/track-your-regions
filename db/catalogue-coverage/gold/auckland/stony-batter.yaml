@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stony-batter
+ids: {wikidata: Q7619480}
+statements:
+  name: Stony Batter
+  alias: [Stony Batter Historic Reserve, Stony Batter Tunnels]
+  shape: area
+  location: {lat: -36.76237, lon: 175.174964}
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waiheke-island/stony-batter-historic-reserve/", note: "at its eastern end"}
+  construction:
+    - {from: "1943", until: "1944", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waiheke-island/stony-batter-historic-reserve/", note: "three gun emplacements, tunnels and chambers, begun early in 1943; in October 1943 by https://en.wikipedia.org/wiki/Stony_Batter"}
+  maker: {value: Public Works Department, role: builder, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waiheke-island/stony-batter-historic-reserve/"}
+  stood: {from: "1944", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waiheke-island/stony-batter-historic-reserve/"}
+  use:
+    - {value: coastal battery, from: "1944", until: "1957", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waiheke-island/stony-batter-historic-reserve/", note: "with two 9.2-inch guns, put in between 1944 and 1948; only a caretaker lived here, and the army gave up its coastal artillery in 1957"}
+    - {value: guided tours of the tunnels, from: "2020", source: "https://en.wikipedia.org/wiki/Stony_Batter", note: "since December 2020, first by Fort Stony Batter Heritage Park; now by the guides of Tapuwae Tours, of the Ngāi Tai ki Tāmaki people, and Man O' War Vineyards, by https://www.stonybattertunnels.nz/risk-disclosure. A preservation society had kept the place open before"}
+  access: {value: open, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waiheke-island/stony-batter-historic-reserve/", note: "the reserve is free. The tunnels are seen on a tour of an hour, Wednesday to Sunday 10:00-15:00, for 35 New Zealand dollars, 15 for a child, 90 for a family (page of December 2026). No public transport comes here: about 40 minutes by car from Matiatia, then 10 to 25 minutes on foot over farmland; those with a tour booked are asked to be at the car park 45 minutes before it. The tunnels are cool, with many stairs and little light; closed shoes are a must, by https://www.stonybattertunnels.nz/home"}
+  visible: something
+  website: "https://www.stonybattertunnels.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Stony_Batter"
+  picture: "NZ-StonyBatter3.jpg"
+  outline: {osm: relation/18179136}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7619480"
+  - "https://en.wikipedia.org/wiki/Stony_Batter"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waiheke-island/stony-batter-historic-reserve/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waiheke-island/tracks/stony-batter-historic-reserve-walks/"
+  - "https://www.aucklandnz.com/explore/stony-batter-tunnels"
+  - "https://www.stonybattertunnels.nz/home"
+  - "https://www.stonybattertunnels.nz/about"
+  - "https://www.stonybattertunnels.nz/risk-disclosure"
+  - "https://www.tourismwaiheke.co.nz/play/freedom-walk-stony-batter/"
+unmodelled: []
+notes: |
+  A battery of the Second World War under a hill of great volcanic boulders, which gave the place its name. Three round concrete pits held or were to hold guns that could throw a shell over 30 km; below them run 1.2 km of tunnels, down to 60 metres, with engine rooms, magazines and stairs, much as the army left them.
+  It was approved in 1939 and hurried on once German raiders and then Japan came near. The tunnels were dug by hand and in secret, under the name A2, on plans borrowed from a railway tunnel. It was finished when the danger was passing, at 327,966 pounds instead of 140,000.
+  The guns never fired at an enemy. The Department of Conservation says that they were fired once, in 1951, and the guides that each fired twice in one exercise of that year. The third was never sent. They were cut up for scrap in 1960 and 1961.
+  It is a Category 1 historic place. For almost twenty years the owner of the farm around it kept the public off the way in, until the Privy Council decided for the city in 2002.
+  The gun pits and the paths among the rocks can be seen without a tour. Bring a jacket for the tunnels.

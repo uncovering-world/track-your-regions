@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: batch-winery
+statements:
+  name: Batch Winery
+  alias: [Thomas Estate, "Batch Winery & Thomas Estate"]
+  shape: area
+  location: {value: {lat: -36.81468, lon: 175.08315}, source: "https://en.wikivoyage.org/wiki/Waiheke_Island"}
+  address: "129 Carsons Road"
+  placed_in: New Zealand > Auckland
+  within: {value: waiheke-island, source: "https://www.batchwinery.com/about/", note: "on a hilltop above the Onetangi valley"}
+  founded: {from: "2009", source: "https://www.batchwinery.com/about/", note: "when the Thomas family bought the land, which already had vines; no page read says since when the winery is called Batch"}
+  construction:
+    - {from: "2008", until: "2008", source: "https://www.batchwinery.com/vineyard-and-winery/", note: "the winery, finished in that year, on two levels so that the juice runs down by its own weight"}
+  stood: {from: "2009", source: "https://www.batchwinery.com/about/", note: "the estate of this name; the winery on it was finished the year before"}
+  use: {value: "vineyard, winery and restaurant", from: "2009", source: "https://www.batchwinery.com/about/", note: "of the Thomas family"}
+  access: {value: open, source: "https://www.batchwinery.com/faqs/", note: "every day 11:00-17:00, to 19:00 from 27 December 2026 to 31 January 2027, and to 16:00 in winter; tastings and lunch. A tour of 30 minutes with a tasting costs 35 New Zealand dollars, at 11:00 and 14:00 on Saturday and Sunday, and every day from December to February, by https://www.batchwinery.com/winery-and-vineyard-tours/. The Waiheke Explorer bus stops here; from the stop of bus 502 it is 50 minutes on foot, mostly uphill (pages read in December 2026)"}
+  visible: something
+  website: "https://www.batchwinery.com"
+  picture: {rule: "the winery with its red and yellow panels on the hilltop", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.batchwinery.com"
+  - "https://www.batchwinery.com/about/"
+  - "https://www.batchwinery.com/vineyard-and-winery/"
+  - "https://www.batchwinery.com/faqs/"
+  - "https://www.batchwinery.com/getting-here/"
+  - "https://www.batchwinery.com/winery-and-vineyard-tours/"
+  - "https://www.waihekewine.co.nz/pages/batch-winery"
+  - "https://www.aucklandnz.com/explore/batch-winery"
+  - "https://en.wikivoyage.org/wiki/Waiheke_Island"
+unmodelled: []
+notes: |
+  The highest vineyard of Waiheke, at some 200 metres, with a view all round to Auckland and the Coromandel. It lies next to the island's airfield.
+  The Thomas family came from Canada. Chardonnay, Pinot Gris, Flora and Syrah grow on 15 acres and give about 15,000 bottles a year. It is, by its own word, the only house on the island that makes sparkling wine on the spot, in pressure tanks.
+  The winery is seen as well as tasted: its panels let the light through in ruby red and straw yellow, and there are tours of the vines and the cellar.

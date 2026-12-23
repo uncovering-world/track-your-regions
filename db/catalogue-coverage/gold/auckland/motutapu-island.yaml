@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: motutapu-island
+ids: {wikidata: Q239113}
+statements:
+  name: Motutapu Island
+  alias: [Motutapu, Te Motutapu a Taikehu]
+  shape: area
+  location: {lat: -36.75, lon: 174.91667}
+  placed_in: New Zealand > Auckland
+  within: {value: hauraki-gulf, source: "https://en.wikipedia.org/wiki/Motutapu_Island"}
+  construction:
+    - {from: "1901", until: "1903", source: "https://en.wikipedia.org/wiki/Motutapu_Island", note: "the Reid Homestead at Home Bay; the Department of Conservation has 1901"}
+    - {from: "1936", until: "1938-08", source: "https://en.wikipedia.org/wiki/Motutapu_Island", note: "the gun battery: the battery and its observation post were done by June 1937 and the guns mounted by the end of August 1938"}
+    - {from: "1942", until: "1943", source: "https://en.wikipedia.org/wiki/Motutapu_Island", note: "50 ammunition magazines for the United States Navy"}
+    - {from: "1936", until: "1944", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/historic-motutapu-island/", note: "camps, barracks, underground ammunition stores, roads and the causeway to Rangitoto"}
+  use:
+    - {value: "Māori villages, gardens and forts", until: "", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/historic-motutapu-island/", note: "from before the eruption of Rangitoto some 600 years ago"}
+    - {value: farm, from: "1840", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/historic-motutapu-island/"}
+    - {value: military base, from: "1936", until: "1944", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/historic-motutapu-island/", note: "at times for more than 1,000 people; the article has the works left within five years of 1945"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/motutapu-island", note: "by private boat, water taxi or charter boat, or by the Fullers360 ferry to Rangitoto Wharf and on foot over the causeway, three hours to Home Bay by https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/things-to-do/home-bay-motutapu-island-campsite/ and four by the city's tourism site. The wharf at Home Bay is unsafe at low tide. No dogs; bags are checked, cleaned and closed before the trip. No shops; a campsite at Home Bay, to be booked, 10 dollars for an adult and 5 for a child, by the same page of the department (pages of December 2026)"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Motutapu_Island"
+  picture: "Motutapu, Rakino and the Noises, from Rangitoto.jpg"
+  outline: {osm: relation/2568782}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q239113"
+  - "https://en.wikipedia.org/wiki/Motutapu_Island"
+  - "https://de.wikipedia.org/wiki/Motutapu_Island"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/historic-motutapu-island/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/things-to-do/home-bay-motutapu-island-campsite/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/things-to-do/motutapu-walkway/"
+  - "https://www.aucklandnz.com/explore/motutapu-island"
+unmodelled:
+  - fact: "In December 2026 Gun Emplacements 1, 2 and 3, Howitzer Camp, the Miniature Range and the western Searchlight Emplacement 2 on Motutapu are closed as unsafe, while the rest of the island is open"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+  - fact: "In December 2026 the vehicle road to Home Bay on Motutapu from the south is closed, since weather has laid bare high-voltage cables; walkers take the coastal Motutapu Walkway"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  The green neighbour of Rangitoto, joined to it by a causeway of the Second World War and nothing like it: rolling grass and young forest on rock that the Department of Conservation puts at 178 million years, over 1,510 hectares.
+  Māori lived here before Rangitoto rose out of the sea. Its ash buried their villages, and the footprints of people and dogs were found in the hardened layers; some are now in the Auckland War Memorial Museum. More than 300 archaeological sites are on record.
+  The name means the sacred island of Taikehu, an ancestor who came on the canoe Tainui; the Ngāi Tai people hold to it as theirs.
+  In the days of the steamers it was the city's picnic ground: as many as 14,000 people landed at Home Bay on one day in 1903. The Reid Homestead of 1901, now a visitor centre, opens at times.
+  The Motutapu Walkway leads over the hills from Home Bay to the causeway. Volunteers have replanted the forest since 1992, and in 2011 the island was declared free of pests; takahē, saddleback and kiwi were brought in.

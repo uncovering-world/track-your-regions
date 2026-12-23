@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rangitoto-island
+ids: {wikidata: Q1422715}
+statements:
+  name: Rangitoto Island
+  alias: [Rangitoto, Te Rangi-i-totongia-ai-te-ihu-o-Tamatekapua, Ngā Rangi-i-totongia-a Tama-te-kapua]
+  shape: area
+  location: {lat: -36.786742, lon: 174.860115}
+  placed_in: New Zealand > Auckland
+  within: {value: hauraki-gulf, source: "https://en.wikipedia.org/wiki/Rangitoto_Island"}
+  part_of: {value: auckland-volcanic-field, role: member, source: "https://en.wikipedia.org/wiki/Rangitoto_Island", note: "the youngest and largest volcano of the field"}
+  construction:
+    - {until: "1897", source: "https://en.wikipedia.org/wiki/Rangitoto_Island", note: "the wharf and the road to the summit; a road from the summit to Islington Bay followed by 1900"}
+    - {from: "1925", until: "1936", source: "https://en.wikipedia.org/wiki/Rangitoto_Island", note: "roads and a track to the summit, by prisoners; 19 km of roads and trails in the 1920s and 1930s, with stone walls and a swimming pool no longer in use, by https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/historic-rangitoto/"}
+    - {from: "1938", until: "1941", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/military-defences-on-rangitoto-island/", note: "the fire command post on the summit, built in 1938 and fitted out in 1941"}
+    - {from: "1940", until: "1941", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/military-defences-on-rangitoto-island/", note: "the battery of two 12-pounder guns on the coast south of Islington Bay"}
+    - {until: "1943-05", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/military-defences-on-rangitoto-island/", note: "the base at Islington Bay from which the harbour's minefields were worked"}
+    - {from: "1936", until: "1944", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/historic-motutapu-island/", note: "the causeway to Motutapu, one of the works of those years"}
+  use:
+    - {value: recreation reserve, from: "1890", source: "https://en.wikipedia.org/wiki/Rangitoto_Island"}
+    - {value: salt works, from: "1892", until: "", source: "https://en.wikipedia.org/wiki/Rangitoto_Island", note: "near Mackenzie Bay"}
+    - {value: scoria quarry, from: "1898", until: "1930", source: "https://en.wikipedia.org/wiki/Rangitoto_Island", note: "on the west side of Islington Bay, for Auckland's buildings"}
+    - {value: dumping ground for old ships, from: "1887", until: "1947", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/historic-rangitoto/", note: "at Wreck Bay; some of the wreckage can still be seen on the shore"}
+    - {value: military post of the harbour defences, from: "1935", until: "1957", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/military-defences-on-rangitoto-island/"}
+  access: {value: open, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/", note: "by the Fullers360 ferry to Rangitoto Wharf, 25 minutes from Queens Wharf downtown and 20 from Devonport; also by water taxi, private boat or kayak. No dogs; shoes and bags are to be clean of soil, seeds and pests. No food, drinking water or rubbish bins, no camping, and a total fire ban (page of December 2026)"}
+  visible: something
+  website: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rangitoto_Island"
+  picture: "Rangitoto09f.jpg"
+  outline: {osm: relation/2568783}
+kinds:
+  natural-landmarks: {}
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1422715"
+  - "https://en.wikipedia.org/wiki/Rangitoto_Island"
+  - "https://de.wikipedia.org/wiki/Rangitoto_Island"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/historic-rangitoto/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/military-defences-on-rangitoto-island/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/motutapu-island-recreation-reserve/historic-motutapu-island/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/"
+  - "https://www.aucklandnz.com/explore/rangitoto-island"
+  - "http://www.rangitoto.org/about-rangitoto/"
+unmodelled:
+  - fact: "In December 2026 the mine base of the Second World War at Islington Bay on Rangitoto is closed until further notice because of asbestos, while the rest of the island is open"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  The volcano that closes the view from the harbour: a round island, 5.5 km wide and 260 metres high, that came out of the sea about 600 years ago. The English article has it erupt in two phases, about 1450 and
+  1500; the German one 600 to 700 years ago. People on Motutapu next door saw it, for their footprints were found between the layers of its ash.
+  The Department of Conservation calls its pōhutukawa forest the largest in the world and names December and early January as the time it flowers. The trees grow straight out of black lava.
+  The full Māori name is of the day the blood of Tamatekapua was shed: he was chief of the canoe Te Arawa, and lost a fight here against the people of Tainui.
+  The Crown bought the island in 1854 for 15 pounds. Holiday huts, called baches, went up along the shore in the 1920s and 1930s, and some thirty remain; they have a file of their own, as have the walk to the summit and the lava caves.
+  A causeway made in the Second World War leads to Motutapu. Both islands were declared free of pests in August 2011.
+  Since a ruling of the Supreme Court in 2018 the Ngāi Tai ki Tāmaki tribe has had the sole right to run commercial tours on the two islands for at least five years, by the trust that looks after the baches.

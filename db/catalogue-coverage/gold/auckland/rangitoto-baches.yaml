@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rangitoto-baches
+statements:
+  name: Rangitoto baches
+  alias: [Rangitoto Island baches, Rangitoto bachs]
+  shape: area
+  location: {value: {lat: -36.80832, lon: 174.86139}, source: "https://www.openstreetmap.org/way/451976500", note: "Bach 38, the museum by Rangitoto Wharf; two more settlements lie along the shore"}
+  placed_in: New Zealand > Auckland
+  within: {value: rangitoto-island, source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/"}
+  construction:
+    - {from: "192X", until: "193X", source: "https://en.wikipedia.org/wiki/Rangitoto_Island", note: "the huts; building more was forbidden in 1937"}
+    - {from: "192X", until: "193X", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/historic-rangitoto/", note: "roads, stone walls at both wharves and the swimming pool, by prisoners; the hall at Islington Bay, first a tennis pavilion, was their work too, by http://www.rangitoto.org/social-heritage/"}
+    - {from: "1927", until: "1927", source: "http://www.rangitoto.org/bach-38/", note: "Bach 38, for Walter Pooley, the island's first caretaker"}
+  stood: {from: "192X", source: "https://en.wikipedia.org/wiki/Rangitoto_Island"}
+  use:
+    - {value: private holiday huts, from: "192X", source: "https://en.wikipedia.org/wiki/Rangitoto_Island"}
+    - {value: museum in Bach 38, from: "2005-04-16", source: "http://www.rangitoto.org/bach-38/"}
+    - {value: huts for rent, source: "http://www.rangitoto.org/overnight-rangitoto/", note: "Bach 78 and Bach 114 at Islington Bay and Bach 52 at Rangitoto Wharf; no page read says since when"}
+  access: {value: open, source: "http://www.rangitoto.org/museum-and-education/", note: "seen from outside on the paths along the shore. The museum in Bach 38, by Rangitoto Wharf, is open at weekends from Labour weekend in October to Easter, about 9:45 to 15:45, free, with donations welcome (page of August 2026); three other huts can be booked for the night"}
+  visible: something
+  website: "http://www.rangitoto.org/"
+  picture: "Bach 36 - The Collins Bach.jpg"
+kinds:
+  architecture: {}
+  historic-houses: {}
+sources:
+  - "https://www.openstreetmap.org/way/451976500"
+  - "http://www.rangitoto.org/"
+  - "http://www.rangitoto.org/bach-38/"
+  - "http://www.rangitoto.org/architectural-heritage/"
+  - "http://www.rangitoto.org/social-heritage/"
+  - "http://www.rangitoto.org/museum-and-education/"
+  - "http://www.rangitoto.org/overnight-rangitoto/"
+  - "http://www.rangitoto.org/unesco/"
+  - "https://en.wikipedia.org/wiki/Rangitoto_Island"
+  - "https://en.wikivoyage.org/wiki/Rangitoto_Island"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/historic-rangitoto/"
+unmodelled: []
+notes: |
+  A bach is a simple New Zealand holiday hut, often built without a permit from cheap or salvaged stuff. On Rangitoto families leased plots by the shore and built with what they had, wood from the ships scrapped on the island included. Water came from the roof, and there was no electricity.
+  There were 140 of them once. New ones were banned in 1937, and in the 1970s and 1980s most were pulled down as their holders died, until the Department of Conservation stopped that in 1990. About thirty are left, much as they were in the 1930s, at Rangitoto Wharf and at Islington Bay.
+  A trust founded in 1997 looks after them. Its repair of Bach 38 took four years and shared an honourable mention in UNESCO's Asia-Pacific heritage awards of 2008, by the trust's page.
+  Many of them can be seen on the path from Rangitoto Wharf to Flax Point. The other group is at Islington Bay, an hour and a half on foot by the inland road: huts and boatsheds on the shore, tennis courts, and a hall that prisoners built, where the families danced on Saturdays.

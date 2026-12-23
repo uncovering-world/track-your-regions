@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: great-barrier-island-aotea
+ids: {wikidata: Q1363130}
+statements:
+  name: Great Barrier Island (Aotea)
+  alias: [Great Barrier Island, Aotea, Aotea / Great Barrier Island, Aotea Great Barrier Island]
+  shape: area
+  location: {lat: -36.2, lon: 175.41667}
+  placed_in: New Zealand > Auckland
+  within: {value: hauraki-gulf, source: "https://en.wikipedia.org/wiki/Great_Barrier_Island", note: "on its outer edge"}
+  construction:
+    - {from: "1899", until: "1899", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/historic-great-barrier-island-aotea/", note: "the Oreville battery at Whangaparapara, where gold and silver ore was crushed; its stone walls are left"}
+    - {from: "1926", until: "1926", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/historic-great-barrier-island-aotea/", note: "the Kaiaraara main dam, 40 metres wide, for driving kauri logs down to the sea; a storm destroyed it in 2014 and its foot can still be seen"}
+  use:
+    - {value: copper mine, from: "1842", until: "", source: "https://en.wikipedia.org/wiki/Great_Barrier_Island", note: "at Miners Head"}
+    - {value: gold and silver mines, from: "189X", until: "", source: "https://en.wikipedia.org/wiki/Great_Barrier_Island", note: "at Okupu and Whangaparapara"}
+    - {value: kauri logging, from: "188X", until: "193X", source: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/tracks/aotea-track/", note: "the years when the most was felled, to the early 1930s"}
+    - {value: whaling station, from: "1956", until: "1962", source: "https://en.wikipedia.org/wiki/Great_Barrier_Island", note: "at Whangaparapara, the last to open in New Zealand; built in 1955, says the page of the Department of Conservation on the island's history"}
+  access: {value: open, source: "https://www.greatbarrier.co.nz/transport/guide-to-getting-here/", note: "by a small plane of Barrier Air or Island Aviation in 30 minutes from Auckland Airport or the North Shore to Claris, or by the SeaLink car ferry in four and a half hours to Tryphena, up to seven times a week in summer and four in the cooler months by https://www.sealink.co.nz/explore/great-barrier; bad weather can stop both. No public transport but one shuttle, six days a week, so people hire a car. Boots are scrubbed at the airport, the wharves and the entrances to the forest, against kauri dieback; no dogs on conservation land. Boats may not anchor everywhere, because of the seaweed caulerpa (pages of October 2025 and December 2026)"}
+  visible: something
+  website: "https://www.greatbarrier.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Great_Barrier_Island"
+  picture: "Medlands Beach From High Up West.jpg"
+  outline: {osm: relation/2565927}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1363130"
+  - "https://en.wikipedia.org/wiki/Great_Barrier_Island"
+  - "https://de.wikipedia.org/wiki/Great_Barrier_Island"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/historic-great-barrier-island-aotea/"
+  - "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/great-barrier-island-aotea/things-to-do/tracks/aotea-track/"
+  - "https://www.greatbarrier.co.nz/transport/guide-to-getting-here/"
+  - "https://www.greatbarrier.co.nz/travel-essentials/faqs/"
+  - "https://www.sealink.co.nz/explore/great-barrier"
+  - "https://www.aucklandnz.com/explore/aotea-great-barrier-island"
+unmodelled: []
+notes: |
+  The wild island at the edge of the gulf, 285 square kilometres and some 100 km from the city: long surf beaches in the east, small quiet bays in the west, mountains and young kauri forest between. More than 1,200 people live here, every house making its own power.
+  Some 60 % of the land is looked after by the Department of Conservation. There are no possums, stoats or weasels, and birds such as the brown teal and the black petrel hold on here.
+  Aotea is explained as white cloud, or by the canoe of that name. Ngāti Rehua Ngātiwai ki Aotea are its people; Captain Cook named it Great Barrier in 1769 because it shuts the gulf off from the ocean.
+  On 29 October 1894 the steamer Wairarapa ran on the rocks near Miners Head and about 140 people drowned. After that pigeons carried the mail to Auckland, with stamps of their own, until a cable came in 1908.
+  The Aotea Track, two or three days with nights in huts, crosses the middle of the island over Hirakimatā. The mountain, the hot springs, three beaches and the night sky have files of their own.
+  The article's infobox gives the highest point as 621 metres, its text 627.
