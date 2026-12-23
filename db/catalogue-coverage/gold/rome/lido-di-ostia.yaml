@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Ostia_(Rome)
   picture: {rule: "A photograph of Ostia's beach or seafront", note: "Wikidata's picture is a town hall building, not the beach the survey names"}
+  outline: {value: {dataset: "https://geoportale.comune.roma.it/geoserver/ows", feature: "DIPAU:nuova_geografia_urbana_localita, Ostia Ponente (QU.X.25), Ostia Levante (QU.X.23) and Lido di Castel Fusano (QU.X.24)", licence: "not stated"}, note: "the three quarters together"}
 kinds:
   beaches-and-swimming: {}
 sources:

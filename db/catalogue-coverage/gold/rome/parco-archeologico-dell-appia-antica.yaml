@@ -11,6 +11,7 @@ statements:
   website: https://www.parcoarcheologicoappiaantica.it/
   visible: something
   stood: true
+  outline: {value: {dataset: "https://geoportale.regione.lazio.it/geoserver/ows", feature: "geonode:aree_naturali_protette1, Appia Antica, Parco Naturale Regionale (id 154)", licence: "CC BY 4.0"}, note: "the regional park's, which the archaeological park's perimeter in fact matches"}
 kinds:
   archaeology: {type: site}
 sources:

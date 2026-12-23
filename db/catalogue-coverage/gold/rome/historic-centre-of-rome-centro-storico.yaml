@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Historic_district_of_Rome
   picture: "20140803 Rome View from Janiculum 0286.jpg"
+  outline: {value: {dataset: "https://geoportale.comune.roma.it/geoserver/ows", feature: "SOVR:SitoUnescoPoly, Centro storico di Roma (091ter-001)", licence: "not stated"}, note: "the World Heritage bounds of the centre as the city holds them, 1,391.5 ha; the region's landscape plan leaves out the Celio and the Baths of Caracalla"}
 kinds:
   neighbourhoods: {}
 sources:

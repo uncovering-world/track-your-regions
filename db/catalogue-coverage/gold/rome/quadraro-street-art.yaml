@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Quadraro
   stood: {from: "2010", source: "https://www.turismoroma.it/it/luoghi/muro-museo-urban-di-roma"}
+  outline: {dataset: "https://geoportale.comune.roma.it/geoserver/ows", feature: "DIPAU:nuova_geografia_urbana_localita, Quadraro (QU.VII.11)", licence: "not stated"}
 kinds:
   public-art: {type: street-art}
 sources:

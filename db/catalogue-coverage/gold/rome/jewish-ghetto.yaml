@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Roman_Ghetto
   picture: {rule: "A photograph of the quarter's streets, such as Via del Portico d'Ottavia", note: "Wikidata's picture is a 19th-century painting of the old ghetto"}
+  outline: {value: {dataset: "https://geoportale.comune.roma.it/geoserver/ows", feature: "DIPAU:nuova_geografia_urbana_localita, Sant'Angelo (R.XI)", licence: "not stated"}, note: "the rione the ghetto was in, a little larger than it"}
 kinds:
   neighbourhoods: {}
 sources:

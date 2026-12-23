@@ -8,6 +8,7 @@ statements:
   shape: point
   location: {lat: 41.8665, lon: 12.50372}
   placed_in: Italy > Lazio > Rome
+  within: {value: appia-antica-regional-park, source: "https://geoportale.regione.lazio.it/geoserver/ows", note: "inside the park's perimeter as the region holds it"}
   construction: {until: "1637"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_in_Palmis
@@ -21,6 +22,7 @@ sources:
   - https://en.wikipedia.org/wiki/Santa_Maria_in_Palmis
   - https://it.wikipedia.org/wiki/Chiesa_del_Domine_quo_vadis
   - https://www.wikidata.org/wiki/Q1081921
+  - https://geoportale.regione.lazio.it/geoserver/ows
 notes: |
   A small church on the Appian Way about 800 m from Porta San Sebastiano, where the Via Ardeatina branches off,
   at the spot where by tradition Peter met Christ while fleeing Rome. A sanctuary has stood here since the 9th
