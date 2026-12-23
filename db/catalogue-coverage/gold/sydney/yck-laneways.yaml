@@ -11,6 +11,7 @@ statements:
   visible: something
   website: {value: "https://www.ycklaneways.com.au/", source: "https://www.neonmarketplace.nsw.gov.au/district/yck-laneways"}
   picture: "Clarence Street Sydney - Flickr - Simon sees.jpg"
+  outline: {value: {dataset: "https://data.nsw.gov.au/data/dataset/environmental-planning-instrument-local-provisions", feature: "Sydney LEP 2012, Special Character Areas Map, York St/Clarence St/Kent St", licence: "CC BY"}, note: "the same three streets under the plan's name for them"}
 kinds:
   squares-and-streets: {type: street}
   neighbourhoods: {}

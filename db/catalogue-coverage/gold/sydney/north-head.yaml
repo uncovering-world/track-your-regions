@@ -20,6 +20,7 @@ statements:
   website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/north-head
   wikipedia_url: "https://en.wikipedia.org/wiki/North_Head,_New_South_Wales"
   picture: "AerialViewNorthHead, Sydney.png"
+  outline: {value: {dataset: "https://data.gov.au/data/dataset/national-heritage-list-spatial-database-nhl-public", feature: "105759 North Head - Sydney", licence: "CC BY 3.0 AU"}, note: "the headland as the National Heritage List draws it"}
 kinds:
   natural-landmarks: {}
   viewpoints: {}

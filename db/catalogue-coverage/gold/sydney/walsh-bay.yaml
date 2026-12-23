@@ -22,6 +22,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Walsh_Bay_Wharves_Precinct"
   picture: "Walsh Bay Sydney.jpg"
+  outline: {dataset: "https://data.nsw.gov.au/data/dataset/state-heritage-register-curtilages1c5ee", feature: "00559 Walsh Bay Wharves Precinct", licence: "CC BY"}
 kinds:
   neighbourhoods: {}
 sources:

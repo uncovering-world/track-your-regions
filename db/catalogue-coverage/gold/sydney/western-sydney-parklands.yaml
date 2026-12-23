@@ -14,6 +14,7 @@ statements:
   website: "https://www.greatersydneyparklands.nsw.gov.au/visit/western-sydney-parklands"
   wikipedia_url: "https://en.wikipedia.org/wiki/Western_Sydney_Parklands"
   picture: "Sydneywesternregionalpark.jpg"
+  outline: {dataset: "https://data.nsw.gov.au/data/dataset/state-environmental-planning-policy-precincts-western-parkland-city-2021", feature: "SEPP (Western Sydney Parklands) 2009, Land Application Map", licence: "CC BY"}
 kinds:
   parks-and-gardens: {type: park}
 sources:

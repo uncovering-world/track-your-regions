@@ -11,6 +11,7 @@ statements:
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-east/coogee/attractions/gordons-bay", note: "on foot only, from the streets round it or by the Bondi to Coogee Coastal Walk (page of 2026); no lifeguards"}
   visible: something
   picture: "(1)Gordons Bay Coogee-1.jpg"
+  outline: {value: {dataset: "https://data.nsw.gov.au/data/dataset/1-f9f7b8bea3e747a1ad8d2c33149fdac1", feature: "Fuzzy Extent Water Area, Gordons Bay", licence: "CC BY 4.0"}, note: "the water of the bay"}
 kinds:
   beaches-and-swimming: {}
 sources:

@@ -20,6 +20,7 @@ statements:
   website: "https://www.greatersydneyparklands.nsw.gov.au/moore-park-east"
   wikipedia_url: "https://en.wikipedia.org/wiki/Moore_Park,_New_South_Wales"
   picture: "Moore Park Rotunda.JPG"
+  outline: {value: {dataset: "https://data.nsw.gov.au/data/dataset/environmental-planning-instrument-heritage-her", feature: "Sydney LEP 2012, C36 Moore Park", licence: "CC BY"}, note: "the park as the city's plan protects it, without the cricket ground and the Hordern Pavilion"}
 kinds:
   parks-and-gardens: {type: park}
 sources:

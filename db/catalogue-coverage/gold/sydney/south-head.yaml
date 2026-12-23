@@ -16,6 +16,7 @@ statements:
   visible: something
   website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/south-head
   picture: "South Head and Hornby Lighthouse from ferry 2007.jpg"
+  outline: {dataset: "https://data.nsw.gov.au/data/dataset/state-heritage-register-curtilages1c5ee", feature: "02071 South Head Cultural Landscape", licence: "CC BY"}
 kinds:
   natural-landmarks: {}
   viewpoints: {}

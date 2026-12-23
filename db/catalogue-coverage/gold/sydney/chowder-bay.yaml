@@ -13,6 +13,7 @@ statements:
   visible: something
   website: https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/chowder-bay-gooree
   picture: "Clifton Gardens, Mosman.jpg"
+  outline: {value: {dataset: "https://data.nsw.gov.au/data/dataset/1-f9f7b8bea3e747a1ad8d2c33149fdac1", feature: "Fuzzy Extent Water Area, Chowder Bay / Gooree", licence: "CC BY 4.0"}, note: "the water of the bay"}
 kinds:
   beaches-and-swimming: {}
 sources:
