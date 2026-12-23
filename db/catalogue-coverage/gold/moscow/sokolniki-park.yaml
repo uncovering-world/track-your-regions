@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sokolniki-park
+ids: {wikidata: Q2375145}
+statements:
+  name: Sokolniki Park
+  alias: [Парк «Сокольники», Sokolniki]
+  shape: area
+  location: {lat: 55.80028, lon: 37.67417}
+  placed_in: Russia > Moscow
+  stood: {from: "1878", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "the city bought the woods and made them a park for all"}
+  construction:
+    - {from: "184X", until: "184X", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "the rides through the wood that spread like a fan from the round central ground"}
+    - {until: "1863", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "a wooden church of St Tikhon of Zadonsk, at the end of the Maisky ride"}
+    - {until: "1883", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "a wooden rotunda on the central ground, for concerts"}
+    - {until: "1896", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "a dam and the ponds in the Olenya grove"}
+    - {until: "1900", source: "https://en.wikipedia.org/wiki/Sokolniki_Park", note: "the maze"}
+    - {from: "193X", until: "1941", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "a fountain, a bandstand and rides; only a small part of the plan was built before the war"}
+    - {until: "1957", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "the Big Rose Garden, opened again after repair in 2006"}
+    - {until: "1959-07-25", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "two exhibition halls with glass walls, for the American exhibition"}
+    - {until: "1973", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "the Sokolniki Sports Palace in the south of the park"}
+    - {from: "2011", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "the city's programme for its parks: paths, ponds, the summer theatre, sports grounds"}
+  maker:
+    - {value: A. Ya. Karra, role: architect, source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "the plan of the 1930s"}
+    - {value: I. M. Petrov, role: architect, source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "the plan of the 1930s"}
+  use:
+    - {value: royal hunting ground, until: "", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "Ivan the Terrible hunted here, and Tsar Alexei with falcons from 1657; Peter the Great held feasts here"}
+    - {value: public park, from: "1878", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "a park of culture and rest since 16 May 1931"}
+    - {value: protected nature park, from: "2009-04-28", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "229.2 hectares of it, of regional rank"}
+  closure: {from: "1941-10-01", until: "1942", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "when the front came near; parts of it worked again in the summer of 1942"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/sokolniki/", note: "free, all year (August 2026); the Big Rose Garden, rides and animals have tickets of their own, and the small rose garden is free. The rink Lyod is open since 27 November 2026, every day 10:00-23:00 in five sessions, from 250 roubles, by m24.ru and msk1.ru. No other price for foreigners is given"}
+  visible: something
+  address: "ulitsa Sokolnichesky Val 1 str. 1"
+  website: {value: "https://parksokolniki.mos.ru/", source: "https://ru.wikipedia.org/wiki/Сокольники_(парк)", note: "it did not answer in December 2026 and was not read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sokolniki_Park"
+  picture: "Москва, Сокольники02.JPG"
+  outline: {osm: relation/1333996}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Sokolniki_Park"
+  - "https://ru.wikipedia.org/wiki/Сокольники_(парк)"
+  - "https://travelbelka.ru/ekskursii/mesta/sokolniki/"
+  - "https://www.m24.ru/news/27112026/969790"
+  - "https://msk1.ru/text/gorod/2026/11/26/76790759/"
+  - "https://um.mos.ru/posters/katok-led-v-parke-sokol-niki-1/"
+unmodelled:
+  - fact: "Natan Sharansky, the engineer who became a refusenik and later an Israeli politician, coached at the chess club of Sokolniki Park in the 1970s"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A park that turns into a wood: cafes, rides and a fountain by the gate, then eight straight rides that spread like a fan
+  through birch, elm and larch towards Losiny Ostrov, which it touches in the north. The name is from the sovereign's falconers,
+  sokolniki, who lived here.
+  Its size is 594 hectares by the Russian article and 516 by the English one.
+  In the American exhibition of 1959 Nikita Khrushchev and Richard Nixon had their Kitchen Debate here, on 25 July by the
+  Russian article.
+  A maze of five circles of paths, behind the ponds, was badly hurt by the hurricane of 1904.
+  A museum of the park has been open in its office by the gate since 5 September 2015, and a museum of calligraphy since 2008.
+  Until 1937 the park bore the name of Andrei Bubnov, the commissar of education.
+  The park has been a place to skate for over a hundred years; its first artificial ice was laid in 1956, by the city's
+  department of culture.

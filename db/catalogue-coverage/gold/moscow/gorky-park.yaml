@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gorky-park
+ids: {wikidata: Q126877}
+statements:
+  name: Gorky Park
+  alias: [Парк Горького, Gorky Central Park of Culture and Leisure, "Центральный парк культуры и отдыха имени М. Горького", ЦПКиО имени Горького]
+  shape: area
+  location: {lat: 55.73135, lon: 37.60464}
+  placed_in: Russia > Moscow
+  founded: {from: "1928-03", source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the decree of the city's council, of 16 March by the Russian article and of 15 March by the English one"}
+  stood: {from: "1928-08-12", source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "opened, still unfinished, as a park of culture and rest, on the ground of the farming exhibition of 1923"}
+  construction:
+    - {until: "1923", source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the First All-Russian Agricultural Exhibition, on an old rubbish dump by the river; the plan of its parterre is still that of the park"}
+    - {from: "1932", until: "1941", source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the general plan of the park: from 1936 the light buildings were cleared away and the big fountain was made"}
+    - {until: "1933", source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "a sound cinema at Krymsky Val 9/45, made out of the crafts pavilion of 1923, which had been a boatyard of the Bromley works; a bomb wrecked its middle in 1942, and the park's offices are in it today"}
+    - {until: "1934", source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the open-air Green Theatre for 20,000 people; the Russian article on Neskuchny Garden gives 1932"}
+    - {until: "1955", source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the arch of the main way in; in another place the article gives 1956"}
+    - {from: "2011", until: "2015", source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "about a hundred rides and unlawful stalls were taken away, lawns laid and the old buildings repaired"}
+    - {from: "2026~", source: "https://travelbelka.ru/ekskursii/mesta/park-gorkogo/", note: "works on the Parterre, the Fountain Square and the main way in, still going on in December 2026"}
+  maker:
+    - {value: Ivan Zholtovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the winning plan for the exhibition of 1923; his pavilion called the Hexagon still stands"}
+    - {value: Konstantin Melnikov, role: architect, source: "https://en.wikipedia.org/wiki/Gorky_Park_(Moscow)", note: "the plan of the park of 1928; the parterre keeps it"}
+    - {value: El Lissitzky, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "head of the planning office from the summer of 1929"}
+    - {value: Alexander Vlasov, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the general plan of 1932-1941 the Green Theatre and the big fountain"}
+    - {value: Alexey Shchusev, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the crafts pavilion of 1923"}
+    - {value: Rodrigo Dacosta, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "a Brazilian; the sound cinema of 1933"}
+    - {value: Vitaly Dolganov, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the banks of the Golitsyn pond, 1937-1938, and a plan of 1954 with K. I. Pavlova"}
+    - {value: K. I. Pavlova, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the plan of 1954"}
+    - {value: Isidor Frantsuz, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the dressing of some parts, 1944-1945"}
+    - {value: Georgy Shchuko, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the arch of the main way in"}
+    - {value: Anatoly Spasov, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "the arch of the main way in"}
+  use:
+    - {value: agricultural exhibition, from: "1923", until: "1923", source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)"}
+    - {value: public park, from: "1928-08-12", source: "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)", note: "it bears the name of Maxim Gorky since 1932; one paid at the gate at first, and again from the 1990s to 2011"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/park-gorkogo/", note: "free, day and night, all year (December 2026). From May to September the boats, open-air cafes, concerts and the rose garden work. The rink, open since 4 December 2026, has its own ticket for the day session, 10:00-15:00, or the evening one, 17:00-23:00, and skates to hire for 800 roubles, by parkgorkogo.ru/rinks. No other price for foreigners is given"}
+  visible: something
+  address: "ulitsa Krymsky Val 9"
+  website: "https://parkgorkogo.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gorky_Park_(Moscow)"
+  picture: "Moscow Gorky Park colonnades viewpoint 08-2016 img1.jpg"
+  outline: {osm: relation/2791365}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Gorky_Park_(Moscow)"
+  - "https://ru.wikipedia.org/wiki/Парк_Горького_(Москва)"
+  - "https://parkgorkogo.ru/"
+  - "https://parkgorkogo.ru/rinks/"
+  - "https://travelbelka.ru/ekskursii/mesta/park-gorkogo/"
+unmodelled:
+  - fact: "In Gorky Park the main way in, the Fountain Square and a part of the Parterre are shut for works in December 2026, while the rest of the park is open."
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+notes: |
+  The first of the Soviet parks of culture and rest: the Parterre behind an arch of 24 columns, 18 m high, then
+  ponds and a walk along the river to Neskuchny Garden and on to the wooded slope of Sparrow Hills, which joined it in 2013. Muzeon, across the
+  road, joined it in 2015.
+  The park has 219.7 hectares by the Russian article and 212 by the guide, with all four parts.
+  The rink round the fountain has over 18,000 square metres of ice, by the park's own page.
+  A Ferris wheel 52 m high turned here from 1958 to 2008.
+  Captured German arms were shown here in 1943. The first railway run by children in the country worked here from 1932 and was
+  gone by 1939.
+  A mock-up of the space shuttle Buran stood by the river from 1993 to 2014 and is now at VDNKh.
+  A museum of the park, with a deck on top, opened in a tower of the arch in 2015; it stands where the works of 2026 are.

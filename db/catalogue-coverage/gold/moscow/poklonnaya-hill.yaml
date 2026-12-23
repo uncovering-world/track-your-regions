@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: poklonnaya-hill
+ids: {wikidata: Q2370140}
+statements:
+  name: Poklonnaya Hill
+  alias: [Поклонная гора, Victory Park, Парк Победы, Park Pobedy]
+  shape: area
+  location: {lat: 55.73167, lon: 37.50667}
+  placed_in: Russia > Moscow
+  stood: {from: "1995-05-09", source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "Victory Park opened, on the 50th anniversary; the hill itself is first told of in the 14th century"}
+  construction:
+    - {from: "1961", until: "1961", source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "a first park, trees round the stone of 1958 that promised a monument"}
+    - {from: "1985", until: "1995", source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "the memorial; most of the old hill was dug away for it by the end of 1987, against protests"}
+    - {from: "1993-12-09", until: "1995-05-06", source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "the Church of St George, from the first stone to the consecration"}
+    - {from: "1994", until: "1995", source: "https://ru.wikipedia.org/wiki/Монумент_Победы", note: "the Victory Monument"}
+    - {until: "1997", source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "the Tragedy of the Peoples, to the victims of the Nazi genocide"}
+    - {until: "1997-09-06", source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "the memorial mosque"}
+    - {until: "1998-09-02", source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "the memorial synagogue, with a museum of the Holocaust"}
+    - {until: "2003-06-26", source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "the chapel to the Spanish volunteers of the Red Army"}
+  maker:
+    - {value: Anatoly Polyansky, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "the plan of the memorial, the museum and the Church of St George"}
+    - {value: Zurab Tsereteli, role: artist, source: "https://ru.wikipedia.org/wiki/Монумент_Победы", note: "the Victory Monument, the St George at its foot, and the Tragedy of the Peoples of 1997"}
+    - {value: Leonid Vavakin, role: architect, source: "https://ru.wikipedia.org/wiki/Монумент_Победы", note: "the Victory Monument"}
+    - {value: Vladimir Budayev, role: architect, source: "https://ru.wikipedia.org/wiki/Монумент_Победы", note: "the Victory Monument"}
+    - {value: Ilyas Tazhiev, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "the mosque"}
+    - {value: Moshe Zarhy, role: architect, source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "the synagogue"}
+  commemorates: {value: "Q189266", source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)", note: "the war of 1941-1945 against Germany and its allies, which Russia calls the Great Patriotic War"}
+  use: {value: memorial park, from: "1995-05-09", source: "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)"}
+  access: {value: open, source: "https://travel2moscow.com/monuments/monument-pobedy-na-poklonnoy-gore/", note: "the park is free, day and night (page of April 2026); one cannot go up the monument, and on holidays, above all on 9 May, the way to it may be closed. The Museum of Victory has its own ticket and is shut on Monday. No page read gives other hours for winter, or another price for foreigners"}
+  visible: something
+  address: "Ploshchad Pobedy"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Poklonnaya_Hill"
+  picture: "Museum to the Russian Victory in Great Patriotic War, Poklonnaya Hill in Moscow, Victory Park, Moscow, Russia.jpg"
+  outline: {osm: relation/2219993}
+kinds:
+  parks-and-gardens: {type: park}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Poklonnaya_Hill"
+  - "https://en.wikipedia.org/wiki/Victory_Park_(Moscow)"
+  - "https://ru.wikipedia.org/wiki/Поклонная_гора"
+  - "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)"
+  - "https://ru.wikipedia.org/wiki/Монумент_Победы"
+  - "https://travel2moscow.com/monuments/monument-pobedy-na-poklonnoy-gore/"
+  - "https://travelbelka.ru/ekskursii/mesta/muzey-pobedy/"
+  - "https://www.mos.ru/news/item/179795073/"
+unmodelled: []
+notes: |
+  A memorial park of 135 hectares to the victory of 1945: a wide avenue with fountains leads to a three-sided bayonet 141.8 m
+  high, ten centimetres for each of the 1,418 days of the war, and to the museum behind it. A guide to Moscow calls it the
+  tallest monument in Russia.
+  The English article has the name from the bows travellers made to the city here; the Russian one calls that a folk tale and
+  reads it as a plain word for a slope. In September 1812 Napoleon waited here in vain for the keys of the Kremlin. Little of
+  the hill is left: its east was cut away in the 1950s and 1960s, and the main top was levelled in 1987.
+  An orthodox church, a mosque and a synagogue stand in the park. Later monuments are to the soldiers of the First World War
+  (2014), to the dogs of the front (2013) and to those who cleared up after Chernobyl (2017). An eternal flame has burned here
+  since 30 April 2010.
+  The Triumphal Arch for the war of 1812 stands near the park, on Kutuzovsky Prospekt, where it was set up again in 1968.
+  In December 2026 a lit ball 20 m high stands on the hill for the New Year.

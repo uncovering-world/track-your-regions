@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sparrow-hills
+ids: {wikidata: Q592880}
+statements:
+  name: Sparrow Hills
+  alias: [Воробьёвы горы, Vorobyovy Gory, Lenin Hills, Ленинские горы]
+  shape: area
+  location: {lat: 55.71, lon: 37.545}
+  placed_in: Russia > Moscow
+  construction:
+    - {from: "193X", until: "193X", source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы", note: "the park on the slope"}
+    - {from: "1948", until: "1948", source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы", note: "the viewing platform; one guide to Moscow gives 1953, with the university"}
+    - {from: "1811", until: "1813", source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы", note: "the Trinity Church by the platform"}
+    - {until: "1953", source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы", note: "the big ski jump and a chair lift"}
+    - {from: "2016", until: "2018-11-26", source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы", note: "the cable car over the river to Luzhniki, in the place of the chair lift of 1953"}
+    - {from: "2018", until: "2022-12", source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы", note: "the sports centre on the slope, with three ski runs"}
+  maker:
+    - {value: Alexander Vitberg, role: architect, source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы", note: "the Trinity Church"}
+    - {value: Vitaly Dolganov, role: architect, source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы", note: "the park, and the viewing platform"}
+    - {value: M. I. Prokhorova, role: architect, source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы", note: "the park"}
+    - {value: Galli, role: designer, source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы", note: "engineer of the ski jump and the chair lift of 1953"}
+  use:
+    - {value: public park, from: "193X", source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы"}
+    - {value: protected nature reserve, from: "1998", source: "https://ru.wikipedia.org/wiki/Воробьёвы_горы", note: "of the city's rank; the hills were declared a monument of nature in 1987"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/vorobyevy-gory/", note: "the platform and the slope are free, day and night, all year. The cable car runs all year, 10:00-22:00, on Monday from 16:00: 800 roubles one way, 1,200 there and back. In winter there is a ski slope with a ticket of its own. No other price for foreigners is given (December 2026)"}
+  visible: something
+  website: "https://parkgorkogo.ru/areas/sparrow-hills/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sparrow_Hills"
+  picture: "Moscow 2008-06-26 Vorobyovy Gory.jpg"
+  outline: {osm: relation/1778770}
+kinds:
+  viewpoints: {}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Sparrow_Hills"
+  - "https://ru.wikipedia.org/wiki/Воробьёвы_горы"
+  - "https://parkgorkogo.ru/areas/sparrow-hills/"
+  - "https://travelbelka.ru/ekskursii/mesta/vorobyevy-gory/"
+  - "https://travel2moscow.com/attractions/smotrovye-ploshchadki-moskvy-2026/"
+unmodelled: []
+notes: |
+  The wooded slope with its nature reserve has been a part of Gorky Park since July 2013; the university and the rest of the hills are not.
+  The high right bank in a bend of the Moskva, wooded down to the water. From the platform before the university one sees the
+  stadium of Luzhniki, the towers of Moscow City and the Stalin high-rises of the centre. It is some 80 m above the river, 85 by
+  the English article.
+  They were the Lenin Hills from 1935 to 1999.
+  The village Vorobyovo gave the name; Sophia of Lithuania bought it in the middle of the 15th century. The wooden palace of the
+  grand princes and tsars there was finally lost in the fire of 1812, and the village went in 1956. Napoleon first looked at
+  Moscow from here in 1812.
+  The first Cathedral of Christ the Saviour was founded here in 1817 to a plan by Alexander Vitberg; the hill slid under it, and
+  in 1827 the work was given up.
+  The small Trinity Church by the platform was never shut in Soviet times. St Andrew's Monastery at the foot of the hills works again
+  since 2013.
+  A big ski jump was built on the slope in 1953, by the engineer Galli; its rebuilding was to end in 2018, and no page read says
+  that it did.

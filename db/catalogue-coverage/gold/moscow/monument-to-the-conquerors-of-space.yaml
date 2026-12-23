@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monument-to-the-conquerors-of-space
+ids: {wikidata: Q2299609}
+statements:
+  name: Monument to the Conquerors of Space
+  alias: [Покорителям космоса, Монумент «Покорителям космоса»]
+  shape: point
+  location: {lat: 55.82278, lon: 37.63972}
+  placed_in: Russia > Moscow
+  stood: {from: "1964-10-04", source: "https://en.wikipedia.org/wiki/Monument_to_the_Conquerors_of_Space", note: "seven years to the day after Sputnik 1; the history in the Russian article has 4 November, its first lines 4 October"}
+  construction:
+    - {from: "1958", until: "1964", source: "https://ru.wikipedia.org/wiki/Покорителям_космоса", note: "by the table of the article; 1958 is the year of the competition, and the order to build is of 10 March 1960"}
+  maker:
+    - {value: Andrei Faidysh-Krandievsky, role: artist, source: "https://en.wikipedia.org/wiki/Monument_to_the_Conquerors_of_Space", note: "the sculptor"}
+    - {value: Alexander Kolchin, role: architect, source: "https://en.wikipedia.org/wiki/Monument_to_the_Conquerors_of_Space"}
+    - {value: Mikhail Barshch, role: architect, source: "https://en.wikipedia.org/wiki/Monument_to_the_Conquerors_of_Space", note: "an architect of the Moscow Planetarium too"}
+    - {value: Lev Shchipakin, role: designer, source: "https://ru.wikipedia.org/wiki/Покорителям_космоса", note: "the engineer"}
+    - {value: Vladimir Laptev, role: designer, source: "https://ru.wikipedia.org/wiki/Покорителям_космоса", note: "led the institute that worked out the steel frame"}
+  commemorates: {value: Q849730, source: "https://ru.wikipedia.org/wiki/Покорителям_космоса", note: "the inscription: the achievements of the Soviet people in mastering space"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Monument_to_the_Conquerors_of_Space", note: "in the open beside the main way into VDNKh, seen from the street; no page read gives hours or a ticket for the monument itself"}
+  visible: something
+  address: "Prospekt Mira 111"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monument_to_the_Conquerors_of_Space"
+  picture: "Покорителям космоса.jpg"
+kinds:
+  monuments-and-memorials: {type: obelisk}
+sources:
+  - "https://en.wikipedia.org/wiki/Monument_to_the_Conquerors_of_Space"
+  - "https://ru.wikipedia.org/wiki/Покорителям_космоса"
+  - "https://travelbelka.ru/ekskursii/mesta/muzey-kosmonavtiki/"
+unmodelled: []
+notes: |
+  A rocket 11 m long on a curved plume of titanium, 107 m high in all; travelbelka.ru has 110. By the Russian article only the
+  Victory Monument is a higher one in Russia. Korolyov advised the titanium and got the metal for it.
+  It was first meant for the Lenin Hills beside the university.
+  Reliefs along the base show the engineers, workers and scientists of the space age, and the dog Laika. The words on the front
+  are by the poet Nikolai Gribachev.
+  It was restored from summer 2022 to December 2023: the titanium cleaned, the granite of the base and the bronze reliefs mended.
+  In front sits a statue of Konstantin Tsiolkovsky. An alley with busts of cosmonauts runs from it to the metro.
+  The Museum of Cosmonautics is in the base, with a door and a ticket of its own, and has its own file.

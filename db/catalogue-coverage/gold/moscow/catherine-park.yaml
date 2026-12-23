@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: catherine-park
+ids: {wikidata: Q4174363}
+statements:
+  name: Catherine Park
+  alias: [Yekaterininskiy Park, Ekaterininsky Park, Екатерининский парк, Парк ЦДСА]
+  shape: area
+  location: {lat: 55.78293, lon: 37.62022}
+  placed_in: Russia > Moscow
+  stood: {from: "1807", source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "the park of the school for noble girls, whose name it bears; the Saltykovs' garden round the big pond was laid from about 1758"}
+  construction:
+    - {from: "1758~", source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "the country house of Count V. S. Saltykov and its garden"}
+    - {until: "1936", source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "a tennis stadium for five thousand people, since gone"}
+    - {until: "1958", source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "a small planetarium"}
+    - {until: "2001", source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "the House of War Veterans, where an open-air theatre had burnt"}
+    - {from: "2025-12-13", source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "a full remaking: an arch at the way in, a boat station, steps to the pond, a stage for all seasons"}
+  maker:
+    - {value: Dmitry Ukhtomsky, role: architect, source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "the house of the Saltykovs"}
+    - {value: S. Palep, role: architect, source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "the tennis stadium"}
+    - {value: S. Sergiyevsky, role: architect, source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "the tennis stadium"}
+  use:
+    - {value: garden of a country estate, from: "1758~", until: "1777", source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)"}
+    - {value: garden of a home for old officers, from: "1777", until: "1807", source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "the English article has the school begin in 1802"}
+    - {value: garden of a girls' school, from: "1807", until: "", source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "the Catherine Institute for Noble Maidens; no page read dates its end"}
+    - {value: public park, from: "1928-02", source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "of the Central House of the Red Army, later the Soviet Army, whose letters it bore until 1999"}
+  closure: {from: "2025-12-13", source: "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)", note: "for the remaking, to end in the last quarter of 2026; no page read by 23 December 2026 says that it has opened again"}
+  access: {value: none, source: "https://tonkosti.ru/Екатерининский_парк_в_Москве", note: "shut for works since December 2025, the opening promised by the end of 2026. Before that one came in free"}
+  visible: something
+  address: "ulitsa Bolshaya Yekaterininskaya 27"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yekaterininskiy_Park"
+  picture: "Екатерининский парк москва с квадрокоптера.jpg"
+  outline: {osm: relation/16031}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Yekaterininskiy_Park"
+  - "https://ru.wikipedia.org/wiki/Екатерининский_парк_(Москва)"
+  - "https://tonkosti.ru/Екатерининский_парк_в_Москве"
+  - "https://mag.russpass.ru/rubric/usadby-moskvy/ekaterininskij-park"
+  - "https://www.mos.ru/news/item/175457073/"
+unmodelled: []
+notes: |
+  A quiet park of 16 hectares round a long pond of 1.9, all that is left of a chain of ponds on the river Naprudnaya, which was
+  put into a pipe in 1914.
+  The planetarium, a chess rotunda and the Museum of the Armed Forces, with weapons shown in the open, stand in it or beside it.
+  The city put the park in order in 1999-2005 and gave it its old name back.
+  The avenue Olimpiysky Prospekt cut off its eastern part in 1979. The hurricane of June 1998 broke many of its trees.
+  It is not the Catherine Park of Tsarskoye Selo, near Saint Petersburg.

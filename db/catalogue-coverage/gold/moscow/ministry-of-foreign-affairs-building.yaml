@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ministry-of-foreign-affairs-building
+ids: {wikidata: Q3954120}
+statements:
+  name: Ministry of Foreign Affairs building
+  alias: [Здание МИД, Здание Министерства иностранных дел России]
+  shape: area
+  location: {lat: 55.74583, lon: 37.58417}
+  placed_in: Russia > Moscow
+  part_of: {value: seven-sisters, role: member, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"}
+  stood: {from: "1953", source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "the Russian article has the works end in July 1952, by other accounts in 1953. Wings on Arbat and Denezhny pereulok are older, from a house begun in 1931"}
+  construction:
+    - {from: "1931", until: "", source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "a house for foreign, then for proletarian tourists, seven floors of it up by 1939, when it was made a wing of an office of the food industry; the war stopped that; it is now a wing"}
+    - {from: "1948-10", until: "1953", source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "the tower; the stone was laid on 7 September 1947"}
+    - {from: "2016-09", until: "2017-09-15", source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "the spire taken down and a full copy put up"}
+  maker:
+    - {value: Vladimir Gelfreikh, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России"}
+    - {value: Mikhail Minkus, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России"}
+    - {value: Georgy Limanovsky, role: designer, source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "the frame"}
+    - {value: S. D. Gomberg, role: designer, source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "the frame"}
+    - {value: Georgy Yakovlev, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "the house begun in 1931"}
+    - {value: Ilya Golosov, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "the same house, from 1934"}
+    - {value: Dmitry Bulgakov, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "the same house, from 1934"}
+    - {value: I. V. Shervud, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "the design of 1939 that made it a wing, on whose plan the ministry stands"}
+    - {value: S. S. Ganeshin, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "the design of 1939, with Shervud"}
+    - {value: Georgy Motovilov, role: artist, source: "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России", note: "the stucco of the portals"}
+  use: {value: ministry of foreign affairs, from: "1953", source: "https://en.wikipedia.org/wiki/Ministry_of_Foreign_Affairs_of_Russia_headquarters", note: "of the Soviet Union, and of Russia since its end"}
+  access: {value: none, source: judgement, note: "a working ministry behind guarded doors; no page read tells of a visit"}
+  visible: something
+  address: "Smolenskaya-Sennaya ploshchad 32/34"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ministry_of_Foreign_Affairs_of_Russia_headquarters"
+  picture: "Ministry of Foreign Affairs of Russia building (February 2024) - 6.jpg"
+  outline: {osm: relation/3881262}
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+sources:
+  - "https://en.wikipedia.org/wiki/Ministry_of_Foreign_Affairs_of_Russia_headquarters"
+  - "https://ru.wikipedia.org/wiki/Здание_Министерства_иностранных_дел_России"
+  - "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"
+  - "https://www.mos.ru/news/item/67480073/"
+unmodelled: []
+notes: |
+  One of the Seven Sisters, 172 m high with 27 floors, at the end of Arbat street. The arms of the Soviet Union, 144 m² of
+  ferroconcrete, are on the front at a height of 114 m.
+  The first design had no spire. It was added on Stalin's order, of painted steel sheets, as the top could not bear stone.
+  The city calls it a monument of regional rank; the right wing was restored after the spire.

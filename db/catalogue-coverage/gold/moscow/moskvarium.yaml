@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moskvarium
+ids: {wikidata: Q21641834}
+statements:
+  name: Moskvarium
+  alias: [Москвариум, Moskvarium Centre of Oceanography and Marine Biology, Центр океанографии и морской биологии «Москвариум»]
+  shape: area
+  location: {lat: 55.83306, lon: 37.61861}
+  placed_in: Russia > Moscow
+  within: {value: vdnkh, source: "https://ru.wikipedia.org/wiki/Москвариум", note: "beside the pavilion Cosmos"}
+  stood: {from: "2015-08-05", source: "https://ru.wikipedia.org/wiki/Москвариум", note: "the opening; the papers that put the house into use were given out in July"}
+  construction: {from: "2013", until: "2015-07", source: "https://ru.wikipedia.org/wiki/Москвариум", note: "begun in winter, where the exhibition had its greenhouses"}
+  use: {value: aquarium, from: "2015-08-05", source: "https://ru.wikipedia.org/wiki/Москвариум", note: "with a hall for shows and pools for swimming with dolphins"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/moskvarium/", note: "daily 10:00-22:00, the last way in 21:00, all year, but for one day a month: 21 December 2026 and 18 January 2027. An adult 1,450 roubles from Monday to Thursday, 1,700 on Friday, up to 1,850 at weekends; the show has its own ticket, from 1,750. No other price for foreigners is given (December 2026)"}
+  visible: something
+  address: "Prospekt Mira 119, stroyeniye 23"
+  website: {value: "https://moskvarium.ru/", source: "https://travelbelka.ru/ekskursii/mesta/moskvarium/", note: "its terms bar programs from reading it, so nothing here is taken from it"}
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Москвариум"
+  picture: "VDNKh Moskvarium.jpg"
+  outline: {osm: relation/11901212}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Москвариум"
+  - "https://travelbelka.ru/ekskursii/mesta/moskvarium/"
+unmodelled: []
+notes: |
+  A covered aquarium of 53,000 square metres: 80 tanks by region, from the rivers of Russia to a hall of reefs, a hall of 2,300
+  seats for shows with sea animals, and seven pools for swimming with dolphins.
+  Keeping killer whales in it has been fought over since before it opened: the animals lived in tanks on the exhibition grounds
+  for about a year, and the animal rights centre Vita asked the police to look into it. The killer whale Narnia died on 8
+  January 2023. One killer whale was left in 2024, by the Russian article.
+  No page read names an architect.
+  It has no English article of its own; the name leads to the one on VDNKh.

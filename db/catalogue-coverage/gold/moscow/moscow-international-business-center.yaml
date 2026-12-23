@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-international-business-center
+ids: {wikidata: Q211560}
+statements:
+  name: Moscow City
+  alias: [Moscow International Business Center, Moskva-City, Москва-Сити, Московский международный деловой центр]
+  shape: area
+  location: {lat: 55.74667, lon: 37.53694}
+  placed_in: Russia > Moscow
+  stood: {from: "1997", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "the Bagration bridge, its first work to be finished; the first office tower, Tower 2000, followed in 2001"}
+  construction:
+    - {from: "1996", until: "2001", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "Tower 2000 on the other bank, and in 1997 the covered Bagration bridge to it. The English article has the works of the whole begin in 1995"}
+    - {from: "2003", until: "2017", source: "https://ru.wikipedia.org/wiki/Федерация_(комплекс)", note: "the two towers of Federation, 374 m the higher"}
+    - {from: "2005", until: "2011", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "City of Capitals, 302 and 257 m"}
+    - {from: "2003", until: "2007", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "the three buildings of the Naberezhnaya Tower, 268 m the highest"}
+    - {from: "2003", until: "2008", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "the Northern Tower"}
+    - {from: "2004", until: "2015", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "Eurasia, 308.9 m"}
+    - {from: "2005-12", until: "2022", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "the Central Core over the metro stations: the shopping centre Afimall by May 2011, a hotel by July 2013, a concert hall by 2022"}
+    - {from: "2006", until: "2011", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "Imperia, 238.6 m"}
+    - {from: "2005", until: "2014", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "Mercury, of copper-coloured glass, 338.8 m"}
+    - {from: "2010", until: "2019", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "OKO: the northern tower of 245 m by 2014, the southern of 354 m by 2016, the car park by 2019"}
+    - {from: "2011", until: "2015", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "Evolution, 246 m, twisted like a screw"}
+    - {from: "2011", until: "2017", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "the IQ-quarter: three buildings, 173 m the highest"}
+    - {from: "2013", until: "2020", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "the Neva Towers, 345 and 302 m"}
+    - {from: "2013", until: "2024", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "Moscow Towers, 283 m; the works were taken up again in 2019"}
+    - {from: "2019", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "One Tower, still going up and due in 2030; the National Centre Russia is being built beside it from 2025 to 2028"}
+  maker:
+    - {value: Boris Tkhor, role: architect, source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "the idea of the quarter, 1991, and its first plan"}
+    - {value: Sergei Tchoban, role: architect, source: "https://en.wikipedia.org/wiki/Federation_Tower", note: "Federation, with Peter Schweger; a hand in Mercury too, by the Russian article on the quarter"}
+    - {value: Peter Schweger, role: architect, source: "https://en.wikipedia.org/wiki/Federation_Tower", note: "Federation"}
+    - {value: NBBJ, role: architect, source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "City of Capitals, Imperia and the IQ-quarter"}
+    - {value: Frank Williams, role: architect, source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "Mercury"}
+    - {value: Mikhail Posokhin, role: architect, source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "Mercury"}
+    - {value: G. L. Sirota, role: architect, source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "Mercury"}
+    - {value: Swanke Hayden Connell Architects, role: architect, source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "Eurasia"}
+    - {value: Enka, role: architect, source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "the Naberezhnaya Tower"}
+    - {value: "Skidmore, Owings & Merrill", role: architect, source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "OKO"}
+    - {value: Philipp Nikandrov, role: architect, source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "Evolution"}
+  use: {value: "offices, flats, hotels and a shopping centre", from: "2001", source: "https://ru.wikipedia.org/wiki/Москва-Сити", note: "the shopping centre, Afimall, opened in May 2011"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/smotrovaya-moskva-siti/", note: "the streets and the embankment are free to walk; the towers let a visitor up only to a deck, with a ticket (December 2026)"}
+  visible: something
+  address: "Presnenskaya naberezhnaya"
+  website: {value: "https://citymoscow.ru", source: "https://en.wikipedia.org/wiki/Moscow_International_Business_Center", note: "not read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_International_Business_Center"
+  picture: "MIBC in November 23.jpg (cropped).jpg"
+  outline: {osm: relation/10738136}
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_International_Business_Center"
+  - "https://ru.wikipedia.org/wiki/Москва-Сити"
+  - "https://en.wikipedia.org/wiki/Federation_Tower"
+  - "https://ru.wikipedia.org/wiki/Федерация_(комплекс)"
+  - "https://travelbelka.ru/ekskursii/mesta/smotrovaya-moskva-siti/"
+unmodelled: []
+notes: |
+  A quarter of glass towers on some 60 hectares of the Presnya embankment, thought up in 1991. Each plot has its own owner and architect.
+  The eastern tower of Federation, 374 m, was the tallest building in Europe until October 2017, when the Lakhta Centre in Saint Petersburg
+  passed it. By the English article no other city of Europe has so many skyscrapers.
+  The English article has the quarter completed in 2024. The Russian one tells of towers going up until 2030.
+  Drones hit towers of the quarter on 30 July, 1 August and 23 August 2023; one person was hurt.

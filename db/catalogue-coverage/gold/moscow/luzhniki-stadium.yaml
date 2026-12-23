@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: luzhniki-stadium
+ids: {wikidata: Q202163}
+statements:
+  name: Luzhniki Stadium
+  alias: [Стадион «Лужники», Большая спортивная арена «Лужники», Grand Sports Arena, Central Lenin Stadium, Центральный стадион имени В. И. Ленина]
+  shape: area
+  location: {lat: 55.71583, lon: 37.55361}
+  placed_in: Russia > Moscow
+  stood: {from: "1956-07-31", source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium"}
+  construction:
+    - {from: "1955-04", until: "1956-07-31", source: "https://ru.wikipedia.org/wiki/Лужники_(стадион)", note: "in 450 days; eight thousand people were moved out and the Tikhvin Church was pulled down for it"}
+    - {from: "1976", until: "1979", source: "https://ru.wikipedia.org/wiki/Лужники_(стадион)", note: "for the Olympic Games of 1980: four masts of lights, a torch for the flame"}
+    - {from: "1996", until: "1997", source: "https://ru.wikipedia.org/wiki/Лужники_(стадион)", note: "the roof over the stands, new seats"}
+    - {from: "2013", until: "2017", source: "https://ru.wikipedia.org/wiki/Лужники_(стадион)", note: "for the World Cup of 2018: the stands, rooms and foundations were pulled down and built anew inside the old outer wall and under the old roof, and the running track went"}
+  maker:
+    - {value: Alexander Vlasov, role: architect, source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium", note: "head of the group of 1955"}
+    - {value: Igor Rozhin, role: architect, source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium"}
+    - {value: Nikolai Ullas, role: architect, source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium"}
+    - {value: Alexander Khryakov, role: architect, source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium"}
+    - {value: Vsevolod Nasonov, role: designer, source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium", note: "engineer"}
+    - {value: Nikolai Reznikov, role: designer, source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium", note: "engineer"}
+    - {value: Vasily Polikarpov, role: designer, source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium", note: "engineer"}
+    - {value: gmp Architekten, role: architect, source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium", note: "the rebuilding of 2013-2017, with the offices Arena and Mosproject-4"}
+    - {value: PA Arena, role: architect, source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium", note: "the rebuilding of 2013-2017"}
+    - {value: Mosproject-4, role: architect, source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium", note: "the rebuilding of 2013-2017"}
+    - {value: SPEECH, role: architect, source: "https://ru.wikipedia.org/wiki/Лужники_(стадион)", note: "the office of Sergei Tchoban, which won a later competition for the rebuilding"}
+    - {value: Sergey Kuznetsov, role: architect, source: "https://ru.wikipedia.org/wiki/Лужники_(стадион)", note: "chief architect of Moscow, head of the authors of the rebuilding"}
+  use: {value: sports stadium, from: "1956-07-31", source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium", note: "for football only since 2017, and for concerts"}
+  closure: {from: "2013", until: "2017-11-11", source: "https://ru.wikipedia.org/wiki/Лужники_(стадион)", note: "for the rebuilding; it opened again with Russia against Argentina, 0:1"}
+  access: {value: restricted, source: "https://travel2moscow.com/attractions/smotrovye-ploshchadki-moskvy-2026/", note: "inside by ticket for a match or a concert, or with a guide. A walk on the roof lasts an hour and a half, from the age of 14, 1,400-2,500 roubles; the page of 2026 could not say whether it runs in October and November, and no page read gives it for winter. The grounds outside have a rink from 27 November 2026, 300 roubles and up, by msk1.ru. No other price for foreigners is given"}
+  visible: something
+  address: "ulitsa Luzhniki 24"
+  website: {value: "https://www.luzhniki.ru/", source: "https://en.wikipedia.org/wiki/Luzhniki_Stadium", note: "its certificate could not be checked in December 2026 and it was not read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Luzhniki_Stadium"
+  picture: "LuzhnikiStadium.jpg"
+  outline: {osm: relation/162802}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Luzhniki_Stadium"
+  - "https://ru.wikipedia.org/wiki/Лужники_(стадион)"
+  - "https://ru.wikipedia.org/wiki/Лужники_(олимпийский_комплекс)"
+  - "https://travel2moscow.com/attractions/smotrovye-ploshchadki-moskvy-2026/"
+  - "https://msk1.ru/text/gorod/2026/11/26/76790759/"
+unmodelled: []
+notes: |
+  The largest stadium of Russia, with 81,000 seats, in a bend of the river below Sparrow Hills: the main ground of the Olympic
+  Games of 1980, of the Champions League final of 2008 and of the World Cup of 2018, whose first match and final were played
+  here. The Russian article says that it was cut to 73,189 seats after the Cup.
+  Until 1992 the whole ground bore Lenin's name. His statue by Matvey Manizer, of 1960, stands before the main way in.
+  On 20 October 1982 a crush at Spartak's match with Haarlem killed 66 people; the English article calls it the country's worst
+  sporting disaster and its most infamous cover-up.
+  On 18 March 2022 Vladimir Putin held a rally here for the annexation of Crimea and in support of the invasion of Ukraine.
+  The English article says that the old stadium was pulled down in 2013 and its outer wall kept; the Russian one that the roof was
+  kept too. By the Russian one it had also been made over in 2001-2004.
+  The last concert of Viktor Tsoi and his band Kino was here, on 24 June 1990.
+  A market opened in the grounds in 1992, stood outside them from 2003 and was shut in August 2011.

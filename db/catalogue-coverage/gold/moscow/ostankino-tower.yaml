@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ostankino-tower
+ids: {wikidata: Q181324}
+statements:
+  name: Ostankino Tower
+  alias: [Останкинская телебашня, Ostankino TV Tower, All-Union Radio and TV Transmitting Station named after the 50th anniversary of October]
+  shape: point
+  location: {lat: 55.81972, lon: 37.61167}
+  placed_in: Russia > Moscow
+  stood: {from: "1967-11-04", source: "https://ru.wikipedia.org/wiki/Останкинская_телебашня", note: "the first broadcast from it; the works were not finished and a compromise let it open for the 50 years of the revolution"}
+  construction:
+    - {from: "1960", until: "1961", source: "https://ru.wikipedia.org/wiki/Останкинская_телебашня", note: "the ground opened in summer and the first blocks laid on 27 September 1960; stopped in spring 1961 over doubts of a foundation less than 5 m deep"}
+    - {from: "1963", until: "1968-12-26", source: "https://ru.wikipedia.org/wiki/Останкинская_телебашня", note: "taken up again after the last design was approved on 22 March 1963; the end is the handing over of the second stage"}
+  maker:
+    - {value: Nikolai Nikitin, role: designer, source: "https://en.wikipedia.org/wiki/Ostankino_Tower", note: "the structure: a hollow concrete cone held upright by steel cables pulled tight inside it"}
+    - {value: Leonid Batalov, role: architect, source: "https://ru.wikipedia.org/wiki/Останкинская_телебашня", note: "the chief architect"}
+    - {value: Dmitry Burdin, role: architect, source: "https://ru.wikipedia.org/wiki/Останкинская_телебашня"}
+    - {value: Moisei Shkud, role: architect, source: "https://ru.wikipedia.org/wiki/Останкинская_телебашня", note: "an engineer of the tower too"}
+    - {value: Boris Zlobin, role: designer, source: "https://ru.wikipedia.org/wiki/Останкинская_телебашня", note: "an engineer"}
+    - {value: Vladimir Travush, role: designer, source: "https://ru.wikipedia.org/wiki/Останкинская_телебашня", note: "an engineer"}
+    - {value: Viktor Khandzhi, role: designer, source: "https://ru.wikipedia.org/wiki/Останкинская_телебашня", note: "an engineer"}
+  use:
+    - {value: television and radio tower, from: "1967-11-04", source: "https://ru.wikipedia.org/wiki/Останкинская_телебашня"}
+    - {value: observation deck, from: "1969", source: "https://ru.wikipedia.org/wiki/Останкинская_телебашня", note: "with the restaurant Seventh Heaven, which was for delegations of the government only in 1967 and 1968"}
+  closure: {from: "2000-08-27", until: "2008-03-27", source: "https://en.wikipedia.org/wiki/Ostankino_Tower", note: "to visitors, after the fire; the end is the day of the first trial tours. The Russian article has the tours taken up in 2009 and daily since December 2010"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/ostankinskaya-bashnya/", note: "daily 9:00-22:00, all year; 31 December until 15:00, 1 January shut. The glazed deck from 1,900 roubles on weekdays and 2,300 at weekends, with a guide through the inside of the tower 2,600 and 2,900; no other price for foreigners is given. The open deck is open from May to October only. A passport is asked for, no child under 6 is let up, and one comes an hour before (December 2026)"}
+  visible: something
+  address: "Ulitsa Akademika Korolyova 15, korpus 2"
+  website: "https://www.tvtower.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ostankino_Tower"
+  picture: "Останкинская башня вечером.jpg"
+kinds:
+  towers: {type: observation-tower}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ostankino_Tower"
+  - "https://ru.wikipedia.org/wiki/Останкинская_телебашня"
+  - "https://ru.wikipedia.org/wiki/Седьмое_небо_(ресторан)"
+  - "https://www.tvtower.ru/"
+  - "https://www.tvtower.ru/history/"
+  - "https://www.tvtower.ru/visiting-rules/"
+  - "https://www.tvtower.ru/news/1990/"
+  - "https://travelbelka.ru/ekskursii/mesta/ostankinskaya-bashnya/"
+unmodelled: []
+notes: |
+  A television tower of concrete and steel, 540.1 m high, the tallest free-standing structure in the world from 1967 until the
+  CN Tower in Toronto passed it in 1975. Nikitin is said to have thought it up in a night, after a lily turned upside down.
+  The glazed deck is at 337 m with a floor of glass laid in 1997; the open one is above it at 340 m and took visitors again in
+  2011.
+  The restaurant Seventh Heaven, 328 to 334 m up, turns once in 40 minutes. The fire destroyed it; it opened again in November
+  2016.
+  The fire of 27 and 28 August 2000 began about 460 m up and killed three people in a lift that fell: the fireman Vladimir
+  Arsyukov, the lift operator Svetlana Loseva and a fitter, Shipilin. Of some 150 cables 19 were left whole.
+  It was made good in 2000-2007 by the Russian article while it went on broadcasting, and the deck was ready by January 2008.
+  Smoke in May 2007 was a small fire during the works.

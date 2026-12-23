@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: metro-tour
+statements:
+  name: Moscow Metro tour
+  alias: [Экскурсия по московскому метро, Метротур]
+  shape: none
+  placed_in: {value: Russia > Moscow, source: judgement, note: "the metro's"}
+  held_at: {value: moscow-metro, source: "https://www.mos.ru/news/item/155535073/"}
+  season_rule: {value: "on the days of the museum's programme", source: "https://www.mos.ru/news/item/175946073/", note: "no page read gives set days or hours"}
+  access: {value: open, source: "https://www.mos.ru/news/item/155535073/", note: "the walks of the Museum of Moscow Transport are paid, with the ride in the metro not in the price, and booked on its site (summer 2025); a walk on the stations' architecture and engineering takes an hour and a half (September 2026). No page that could be read gives a price for December 2026 or says in which language they are led. Anybody can go round the stations alone for the price of one ride"}
+  picture: "Elektrozavodskaya (Электрозаводская) (31154203700).jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Московский_метрополитен"
+  - "https://www.mos.ru/news/item/155535073/"
+  - "https://www.mos.ru/news/item/175946073/"
+  - "https://discover.moscow/moscows-most-beautiful-metro-stations"
+unmodelled: []
+notes: |
+  A walk with a guide from one station to the next. This is the kind of tour: many guides and firms lead one.
+  The Museum of Moscow Transport leads its own: "Metro. The start of an age", which sets out from Sokolniki on the first line,
+  "The unknown metro", and "The new age of the metro" on the Big Circle Line, all three led in summer 2025 for the 90 years of the metro.
+  Metrotour, of the city's excursion bureau and the metro, had about 15 routes by the Russian article, some into depots nobody
+  else may enter. Its first night tour was in May 2016, from Sokolniki to Park Kultury; later ones rode a train of three
+  restored cars of the 1930s type A.
+  The city's guide for visitors names these stations to see: Mayakovskaya, Ploshchad Revolyutsii, Komsomolskaya, Arbatskaya,
+  Novoslobodskaya, Dostoevskaya, Kievskaya, and Sokolniki on the Big Circle Line.

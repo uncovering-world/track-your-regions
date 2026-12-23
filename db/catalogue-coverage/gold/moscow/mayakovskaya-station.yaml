@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mayakovskaya-station
+ids: {wikidata: Q1190921}
+statements:
+  name: Mayakovskaya station
+  alias: [Маяковская]
+  shape: point
+  location: {lat: 55.76898, lon: 37.59696}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-metro, role: component, source: "https://en.wikipedia.org/wiki/Mayakovskaya_(Moscow_Metro)", note: "on the Zamoskvoretskaya line"}
+  stood: {from: "1938-09-11", source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)"}
+  construction:
+    - {until: "1938", source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "the hall and the south entrance"}
+    - {until: "1959-11-04", source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "a second way out of the south entrance, across Tverskaya; it was shut from 2005 to 2013"}
+    - {until: "2005-09-02", source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "the north entrance"}
+  maker:
+    - {value: Alexey Dushkin, role: architect, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "the station, whose first plan by Samuil Kravets he changed greatly, and a part in the south entrance"}
+    - {value: Alexander Deineka, role: artist, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "the sketches of the ceiling mosaics"}
+    - {value: V. A. Frolov, role: artist, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "his workshop in Leningrad set the mosaics"}
+    - {value: Ya. G. Likhtenberg, role: architect, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "the south entrance"}
+    - {value: Yu. P. Afanasyev, role: architect, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "the south entrance"}
+    - {value: D. N. Chechulin, role: architect, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "the front of the south entrance"}
+    - {value: N. I. Shumakov, role: architect, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "the north entrance"}
+    - {value: G. S. Mun, role: architect, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "the north entrance"}
+    - {value: Ya. V. Mun, role: architect, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "took part in the north entrance"}
+    - {value: Ivan Lubennikov, role: artist, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "the mosaics of the north entrance"}
+    - {value: A. P. Kibalnikov, role: artist, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "the bust of Mayakovsky"}
+  use:
+    - {value: metro station, from: "1938-09-11", source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)"}
+    - {value: air-raid shelter, from: "1941", until: "", source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "in the war with Germany; by the English article also a command post of the anti-aircraft regiment"}
+  access: {value: open, source: "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)", note: "every day 5:30-1:00, for the price of a ride: 75 to 90 roubles in 2026"}
+  visible: something
+  address: "Triumfalnaya ploshchad"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mayakovskaya_(Moscow_Metro)"
+  picture: "Mayakovskaya after renewing 2010.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mayakovskaya_(Moscow_Metro)"
+  - "https://ru.wikipedia.org/wiki/Маяковская_(станция_метро,_Москва)"
+  - "https://msk1.ru/text/transport/2026/01/01/76149552/"
+unmodelled: []
+notes: |
+  An art deco hall 33 m down on slim columns faced with steel and stone, often called one of the most beautiful of the metro, by
+  the English article. In the domes of the ceiling are Deineka's mosaics of a Soviet day in the sky. Of 35 of them 34 are left;
+  one was lost to a blast door in the 1950s.
+  On 6 November 1941, with the front near the city, Stalin spoke in this hall on the eve of the revolution's anniversary.
+  Its design took a Grand Prix at the New York fair of 1939, where a copy of it in full size was shown.
+  The south entrance was shut from 26 September 2005 to 15 May 2007 for new escalators, while people used the north one. Since
+  2021 weddings have been held on the platform at night.

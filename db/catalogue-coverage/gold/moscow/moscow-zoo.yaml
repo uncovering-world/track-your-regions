@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-zoo
+ids: {wikidata: Q613676}
+statements:
+  name: Moscow Zoo
+  alias: [Московский зоопарк, Moscow Zoological Park, Московский зоосад]
+  shape: area
+  location: {lat: 55.76194, lon: 37.57722}
+  placed_in: Russia > Moscow
+  founded: {from: "1864-02-12", source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the opening, on 31 January by the old calendar, by the Imperial Russian Society for the Acclimatisation of Animals and Plants. The zoologist Anatoly Bogdanov was one of its main movers; the English article names Karl Rouillier and S. A. Usov beside him"}
+  stood: {from: "1864-02-12", source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the Old Territory round the big pond; the English article gives 31 January, the old calendar's day, with no word on it"}
+  construction:
+    - {until: "1892", source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "a new main way in with towers"}
+    - {from: "1925", until: "1927", source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the New Territory across the street, opened on 3 October 1926: the Island of Animals, the Tur Hill, the ape house and the Polar World"}
+    - {from: "1936", until: "1938", source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the elephant house made anew, pools for hippopotamuses, sea lions and seals, and a new way in with groups of animals in sculpture"}
+    - {until: "1964", source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "a new main way in, for the 100 years"}
+    - {from: "1990", until: "", source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "a rebuilding by the office Mosproject-4: a rock of birds of prey, Australia, South America, a new Polar World; the page gives no end"}
+    - {until: "1997", source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the footbridge between the two halves, a part of the same works"}
+    - {until: "2022", source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the pavilion for walruses and seals, ready in July, and a new way in by the metro station Barrikadnaya"}
+  maker:
+    - {value: P. S. Campioni, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the first buildings"}
+    - {value: Karl Gippius, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the plan of the New Territory and its main works, 1925-1927"}
+    - {value: Vasily Vatagin, role: artist, source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the sculpture of the way in of the 1930s"}
+    - {value: Dmitry Gorlov, role: artist, source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the sculpture of the way in of the 1930s"}
+    - {value: A. Andreyev, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the rebuilding of the 1990s, at the office Mosproject-4"}
+    - {value: I. Gusev, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the rebuilding of the 1990s"}
+    - {value: L. Krauze, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the rebuilding of the 1990s"}
+    - {value: I. Gnedovskaya, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "the rebuilding of the 1990s"}
+    - {value: A. Belyaev, role: designer, source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "engineer of the rebuilding of the 1990s"}
+    - {value: I. Dergalov, role: designer, source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "engineer of the rebuilding of the 1990s"}
+  use: {value: zoo, from: "1864-02-12", source: "https://ru.wikipedia.org/wiki/Московский_зоопарк", note: "of a learned society until it was made the state's on 27 March 1919, and the city's from the 1920s"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/moskovskiy-zoopark/", note: "every day of the year. The guide's table has 7:30-20:00, checked on 29 September 2026, and its text 7:30-21:00 with the last way in at 20:00; it gives no hours of winter apart, and most pavilions shut at 19:45. An adult 1,700 roubles, a child 1,000; free entry for the young and the old asks for registration in Moscow. No other price for foreigners is given. The Russian article has 2,000 for 2026"}
+  visible: something
+  address: "Bolshaya Gruzinskaya ulitsa 1"
+  website: {value: "https://moscowzoo.ru/", source: "https://en.wikipedia.org/wiki/Moscow_Zoo", note: "its certificate could not be checked in December 2026 and it was not read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Zoo"
+  picture: "Moscow 05-2017 img25 Zoo main entrance.jpg"
+  outline: {osm: relation/1785922}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Zoo"
+  - "https://ru.wikipedia.org/wiki/Московский_зоопарк"
+  - "https://travelbelka.ru/ekskursii/mesta/moskovskiy-zoopark/"
+unmodelled:
+  - fact: "At Moscow Zoo part of the paths of the Old Territory is fenced off in 2026, where a new enclosure for the giant pandas is being built."
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+notes: |
+  A zoo of 21.5 hectares inside the city, in two halves with a street between them and a footbridge over it. The Old Territory
+  has the big pond, the New one the artificial rocks of the 1920s.
+  Giant pandas have lived here since April 2019, on a lease of 15 years from China: Ding Ding and Ru Yi. Their cub Katyusha, of
+  2023, is the first born in Russia.
+  The society let the zoo out to private hands in 1874-1878 and from 1903. In the fighting of December 1905 the aquarium was
+  ruined and the archives burned. A bomb raid in the night of 22 to 23 July 1941 set it on fire; the New Territory was shut in
+  the war and the Old one stayed open.
+  A dolphinarium on the ground worked from 2001 to 2014 and is gone.
+  A museum of the zoo in an old house on the ground was founded in 2008 and has let in all visitors since 2015, on the zoo's
+  ticket.
+  By the Russian article it kept 1,267 species and 10,531 animals in 2019. It has two branches outside the city: a breeding
+  centre for rare animals at Sychyovo and a small zoo in Veliky Ustyug.

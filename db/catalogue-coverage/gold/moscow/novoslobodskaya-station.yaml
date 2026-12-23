@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: novoslobodskaya-station
+ids: {wikidata: Q1200389}
+statements:
+  name: Novoslobodskaya station
+  alias: [Новослободская]
+  shape: point
+  location: {lat: 55.77952, lon: 37.60117}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-metro, role: component, source: "https://en.wikipedia.org/wiki/Novoslobodskaya", note: "on the Ring line"}
+  stood: {from: "1952-01-30", source: "https://ru.wikipedia.org/wiki/Новослободская_(станция_метро)"}
+  construction:
+    - {until: "1952", source: "https://ru.wikipedia.org/wiki/Новослободская_(станция_метро)"}
+    - {until: "1988", source: "https://ru.wikipedia.org/wiki/Новослободская_(станция_метро)", note: "the passage to Mendeleyevskaya"}
+  maker:
+    - {value: Alexey Dushkin, role: architect, source: "https://en.wikipedia.org/wiki/Novoslobodskaya"}
+    - {value: Alexander Strelkov, role: architect, source: "https://en.wikipedia.org/wiki/Novoslobodskaya", note: "with Dushkin; the entrance hall is by his design"}
+    - {value: Pavel Korin, role: artist, source: "https://en.wikipedia.org/wiki/Novoslobodskaya", note: "the sketches of the stained glass and the panel at the end of the hall"}
+    - {value: E. Veiland, role: artist, source: "https://ru.wikipedia.org/wiki/Новослободская_(станция_метро)", note: "the stained glass, made in Riga to the sketches of Korin"}
+    - {value: J. Bodnieks, role: artist, source: "https://ru.wikipedia.org/wiki/Новослободская_(станция_метро)", note: "the stained glass, made in Riga to the sketches of Korin"}
+    - {value: E. Krasts, role: artist, source: "https://ru.wikipedia.org/wiki/Новослободская_(станция_метро)", note: "the stained glass, made in Riga to the sketches of Korin"}
+    - {value: H. Rysin, role: artist, source: "https://ru.wikipedia.org/wiki/Новослободская_(станция_метро)", note: "the stained glass, made in Riga to the sketches of Korin"}
+  use: {value: metro station, from: "1952-01-30", source: "https://ru.wikipedia.org/wiki/Новослободская_(станция_метро)"}
+  access: {value: open, source: "https://ru.wikipedia.org/wiki/Новослободская_(станция_метро)", note: "every day 5:30-1:00, for the price of a ride: 75 to 90 roubles in 2026"}
+  visible: something
+  address: "Novoslobodskaya ulitsa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Novoslobodskaya"
+  picture: "Metro MSK Line5 Novoslobodskaya.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Novoslobodskaya"
+  - "https://ru.wikipedia.org/wiki/Новослободская_(станция_метро)"
+  - "https://www.mos.ru/news/item/174537073/"
+  - "https://msk1.ru/text/transport/2026/01/01/76149552/"
+unmodelled: []
+notes: |
+  A station of the Ring line, 40 m deep, lit through 32 panels of stained glass in frames of gilded brass and steel. They were
+  made in Riga, by Latvian artists, with old glass kept in Riga Cathedral. At the end of the hall a mosaic, "Peace throughout
+  the World", shows a mother with a child; a medallion with Stalin over her was changed for doves in Khrushchev's time.
+  The glass, the chandeliers and the end panel were restored from February to May 2003.
+  From 21 November 2020 to 4 March 2022 its own entrance was shut for new escalators, and one came in through Mendeleyevskaya;
+  the English article has the whole station closed for that time in one place and the entrance hall in another.
+  In August 2026 the city put the station and its 32 windows under state protection.

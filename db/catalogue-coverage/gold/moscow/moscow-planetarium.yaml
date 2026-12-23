@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-planetarium
+ids: {wikidata: Q4304240}
+statements:
+  name: Moscow Planetarium
+  alias: [Московский планетарий]
+  shape: point
+  location: {lat: 55.76139, lon: 37.58361}
+  placed_in: Russia > Moscow
+  stood: {from: "1929-11-05", source: "https://www.planetarium-moscow.ru/about/history", note: "the opening to all; its machine was shown to the city council from 3 August"}
+  construction:
+    - {from: "1928-09-23", until: "1929", source: "https://www.planetarium-moscow.ru/about/history", note: "the first stone was laid on the day of the autumn equinox"}
+    - {from: "1946", until: "1947", source: "https://www.planetarium-moscow.ru/about/history", note: "the astronomical ground beside it, today the Sky Park"}
+    - {until: "1990", source: "https://ru.wikipedia.org/wiki/Московский_планетарий", note: "the people's observatory; the old building of the observatory was taken down by 2003"}
+    - {from: "2002", until: "2011", source: "https://ru.wikipedia.org/wiki/Московский_планетарий", note: "the old building was lifted six metres and new floors were put below it"}
+  maker:
+    - {value: Mikhail Barshch, role: architect, source: "https://en.wikipedia.org/wiki/Moscow_Planetarium", note: "with Mikhail Sinyavsky"}
+    - {value: Mikhail Sinyavsky, role: architect, source: "https://en.wikipedia.org/wiki/Moscow_Planetarium"}
+    - {value: Georgy Zunblat, role: designer, source: "https://en.wikipedia.org/wiki/Moscow_Planetarium", note: "the engineer"}
+    - {value: A. V. Anisimov, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_планетарий", note: "head of the group at the office Mosproject-4 that drew the rebuilding, from 1997"}
+  use: {value: planetarium, from: "1929-11-05", source: "https://www.planetarium-moscow.ru/about/history"}
+  closure: {from: "1994", until: "2011-06-12", source: "https://ru.wikipedia.org/wiki/Московский_планетарий", note: "found unsafe, then fought over by its owners; the city bought it in May 2009. Shows for schools went on in the half ruined Star Hall until August 1997, and the observatory let people in from 1 May 1998"}
+  access: {value: open, source: "https://www.planetarium-moscow.ru/visitors/prices", note: "10:00-21:00 all year, shut on Tuesday (December 2026). Each part has its own ticket: the Large Star Hall with the Urania museum 900 roubles, 1,000 at weekends; the Lunarium 900, 1,100 at weekends; the Small Star Hall 350; the 4D cinema 600, 700 at weekends. No other price for foreigners is given. The Large Observatory and the Sky Park work from May to September, and not at all in 2026"}
+  visible: something
+  address: "Sadovaya-Kudrinskaya ulitsa 5 str. 1"
+  website: "https://www.planetarium-moscow.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Planetarium"
+  picture: "Moscow Planetarium 01-2016.jpg"
+kinds:
+  observatories-and-planetariums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Planetarium"
+  - "https://ru.wikipedia.org/wiki/Московский_планетарий"
+  - "https://www.planetarium-moscow.ru/"
+  - "https://www.planetarium-moscow.ru/about/history"
+  - "https://www.planetarium-moscow.ru/contacts"
+  - "https://www.planetarium-moscow.ru/visitors/prices"
+  - "https://travelbelka.ru/ekskursii/mesta/moskovskiy-planetariy/"
+unmodelled:
+  - fact: "At the Moscow Planetarium the Large Observatory and the Sky Park are shut for the whole of 2026, by its own price list."
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+notes: |
+  The first planetarium of the Soviet Union and the 13th in the world, by its own history: a building of the Constructivists
+  whose dome was drawn after the shape of an egg, beside the New Territory of the zoo.
+  The dome of the Large Star Hall is 25 m across, with 356 seats and a Zeiss machine that shows over nine thousand stars.
+  In 1934-1938 a committee on the stratosphere met here and worked on rockets; Sergei Korolev and Valentin Glushko came to it, by the
+  planetarium's own history.
+  It was refitted in 1977 with a new machine from Zeiss of Jena, in place of the first.
+  It worked through the whole war but for two months.
+  The museum Urania is part of the ticket to the Large Star Hall and opens only for the hour before a show.
