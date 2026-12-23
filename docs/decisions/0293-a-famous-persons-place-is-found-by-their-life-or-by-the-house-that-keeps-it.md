@@ -1,7 +1,7 @@
 # ADR-0293: A famous person's place is found by their life, or by the house that keeps it
 
 **Date:** 2026-12-22
-**Status:** Accepted — decisions 3 and 6 narrowed by [ADR-0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md)
+**Status:** Accepted — decisions 3 and 6 narrowed by [ADR-0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md), decision 4 by [ADR-0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md)
 
 ---
 

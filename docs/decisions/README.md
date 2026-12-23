@@ -368,10 +368,11 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0290](0290-a-famous-persons-place-says-who-they-were-in-wikidatas-words.md) | A famous person's place says who they were, in Wikidata's words | Accepted | 2026-12-22 |
 | [0291](0291-the-catalogue-answers-two-places-to-a-near-pair-jev-is-sure-of-standing-apart.md) | The catalogue answers *two places* to a near pair Jev is sure of, standing apart | Accepted | 2026-12-22 |
 | [0292](0292-the-land-is-divided-three-ways-and-each-division-has-one-name.md) | The land is divided three ways, and each division has one name | Accepted | 2026-12-22 |
-| [0293](0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md) | A famous person's place is found by their life, or by the house that keeps it | Accepted — decisions 3 and 6 narrowed by [0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md) | 2026-12-22 |
-| [0294](0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md) | A photo says what a marker without words marks, and a place of study alone is out | Accepted | 2026-12-23 |
+| [0293](0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md) | A famous person's place is found by their life, or by the house that keeps it | Accepted — decisions 3 and 6 narrowed by [0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md), decision 4 by [0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md) | 2026-12-22 |
+| [0294](0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md) | A photo says what a marker without words marks, and a place of study alone is out | Accepted — decision 5 narrowed by [0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md) | 2026-12-23 |
 | [0298](0298-a-parts-number-is-not-believed-where-the-sites-own-list-contradicts-it.md) | A part's number is not believed where the site's own list contradicts it | Accepted | 2026-12-23 |
 | [0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md) | An article about a house is read once for everybody it names | Accepted | 2026-12-23 |
+| [0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md) | An article about a house is read from Wikimedia's weekly search index | Accepted | 2026-12-23 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

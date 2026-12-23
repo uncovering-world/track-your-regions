@@ -1,7 +1,7 @@
 # ADR-0294: A photo says what a marker without words marks, and a place of study alone is out
 
 **Date:** 2026-12-23
-**Status:** Accepted
+**Status:** Accepted — decision 5 narrowed by [ADR-0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md)
 **Narrows:** [ADR-0277](0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md) decision 5, [ADR-0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md) decision 1
 
 ---
