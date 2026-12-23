@@ -32,7 +32,7 @@ Save the report as `docs/local/research/catalogue-coverage/reports/<date>.txt`, 
 
 ### 2. Compare with the report before
 
-When an earlier report is in that directory, say what moved, per region: the share of the demanded offered, and each verdict's count. A region whose offered count fell lost something a guide names; find which entries by comparing the two reports' lists, and treat each as step 4 treats a defect.
+Keep the state beside the report, `./scripts/catalogue-coverage.sh state docs/local/research/catalogue-coverage/reports/<date>.json`. Where an earlier one is in that directory, print what moved since: `./scripts/catalogue-coverage.sh diff <earlier> <later> --whole --other-data`. It leaves out the entries the lists gained or changed since, by name, and says where another copy of Wikidata stands behind the later one. Treat each entry it calls lost as step 4 treats a defect. What a rule of an open branch does to the lists is another question, `/lists-compare`'s.
 
 ### 3. Something else at its spot
 

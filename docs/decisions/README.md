@@ -350,7 +350,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0267](0267-a-places-ruin-is-a-period-of-its-condition-it-stands-keeps-its-roles-and-is-shown-as-a-mark.md) | A place's ruin is a period of its condition: it stands, keeps its roles, and is shown as a mark | Accepted | 2026-12-18 |
 | [0268](0268-a-curator-can-publish-a-missing-place-in-a-group-from-the-series-check.md) | A curator can publish a missing place in a group from the series check | Draft | 2026-12-18 |
 | [0269](0269-a-curator-certifies-a-groups-complete-list.md) | A curator certifies a group's complete list | Draft | 2026-12-18 |
-| [0270](0270-the-reference-cities-gold-standard-is-written-in-the-models-shape-and-is-right-by-assumption.md) | The reference cities' gold standard is written in the model's shape and is right by assumption | Draft | 2026-12-19 |
+| [0270](0270-the-reference-cities-gold-standard-is-written-in-the-models-shape-and-is-right-by-assumption.md) | The reference cities' gold standard is written in the model's shape and is right by assumption | Draft — decision 3 narrowed by [0308](0308-a-changed-rule-is-run-on-a-copy-of-the-database-and-says-what-it-did-to-the-lists.md) | 2026-12-19 |
 | [0271](0271-the-catalogue-refuses-a-component-candidate-jev-is-sure-is-another-place-standing-apart.md) | The catalogue refuses a component candidate Jev is sure is another place, standing apart | Accepted | 2026-12-19 |
 | [0272](0272-the-world-heritage-list-answers-two-of-its-components-a-near-pair-joins-two-places.md) | The World Heritage list answers two of its components a near pair joins: two places | Accepted | 2026-12-19 |
 | [0273](0273-a-kinds-membership-begins-at-its-opening-or-dedication-and-a-change-of-use-pauses-none.md) | A kind's membership begins at its opening or dedication, and a change of use pauses none | Accepted — decision 3 narrowed by [0275](0275-a-monument-built-as-one-reads-no-later-membership-start.md): a monument built as one reads no later start, so none is asked | 2026-12-20 |
@@ -387,6 +387,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0305](0305-an-item-held-by-number-is-refused-only-on-two-sure-readings.md) | An item held by number is refused only on two sure readings | Accepted | 2026-12-23 |
 | [0306](0306-a-work-holds-the-range-of-dates-its-source-gives.md) | A work holds the range of dates its source gives | Accepted | 2026-12-23 |
 | [0307](0307-the-kinds-the-catalogue-lacks-stand-in-one-order-the-survey-lists-give.md) | The kinds the catalogue lacks stand in one order, which the survey lists give | Accepted | 2026-12-23 |
+| [0308](0308-a-changed-rule-is-run-on-a-copy-of-the-database-and-says-what-it-did-to-the-lists.md) | A changed rule is run on a copy of the database and says what it did to the lists | Accepted | 2026-12-23 |
 | [0309](0309-a-markers-address-is-read-by-the-layers-build-from-the-house-it-hangs-on.md) | A marker's address is read by the layer's build from the house it hangs on | Accepted | 2026-12-23 |
 | [0310](0310-an-account-exists-only-once-its-address-is-proven.md) | An account exists only once its address is proven | Accepted | 2026-12-24 |
 | [0312](0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md) | A place's address is one line, shown as the order of its sources gives it | Accepted | 2026-12-24 |

@@ -140,6 +140,7 @@ Where it waits, say in the chat what will be built, the way that section's *How 
 
 - **If a screen that exists will change, take its *before* picture first** (`docs/tech/development-guide.md` § Screenshots in a pull request) and keep it in a scratch directory of your own, outside the checkout, where `/pr-create` finds it
 - **If the look of a screen is still to be chosen**, choose it first, as step 1 of § The screen is checked before the pull request there says
+- **If a rule of the catalogue changes** (what a run admits, matches, joins or writes, or what a reader is offered), the plan names the sources it reaches and the comparison with the lists, `/lists-compare`, which is made before the pull request opens (ADR-0308)
 - Implement the feature following the plan
 - Follow the code organization conventions in `docs/tech/development-guide.md`:
   - **Reuse first** — use existing utilities, hooks, and shared components

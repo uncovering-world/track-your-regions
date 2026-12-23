@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-19
 **Status:** Draft. Decisions 1, 2 and 3 amended, and decisions 6 and 7 added, on 2026-12-20, after Rome's first
-reading against the catalogue.
+reading against the catalogue. Decision 3 narrowed by ADR-0308 on 2026-12-23.
 **Extends:** ADR-0081.
 
 ## Context

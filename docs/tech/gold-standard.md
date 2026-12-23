@@ -217,7 +217,8 @@ Each field has a class in the gold, which the field table states and the compari
 | machinery | admission, tier, crowding, editions, readers, guide editions, OSM tags, component reference, list ordinal, kind answer, a source's named countries | a means of the pipeline, never stated. What it leads to, whether a place is shown, is asked of the screen |
 
 The gold is right by assumption, and every difference is adjudicated: if the gold was wrong, it is
-corrected with a source (ADR-0270 decision 3).
+corrected with a source (ADR-0270 decision 3). A change of a rule of the catalogue owes the comparison
+(`docs/tech/development-guide.md` § What a changed rule did to the lists, ADR-0308).
 
 ## The check
 
