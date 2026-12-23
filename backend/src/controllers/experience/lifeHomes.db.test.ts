@@ -383,10 +383,21 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     const once = await kindHolds();
     expect(once[FINCA]).toEqual({ place: gate, admission: 'admitted' });
     expect(once[plaqueRef(HEMINGWAY_GARDEN_PLAQUE)]).toEqual({ place: garden, admission: 'refused' });
+    const acts = () => pool.query(
+      'SELECT experience_id, action, actor, sync_log_id IS NOT NULL AS in_run, details FROM experience_curation_log WHERE experience_id = ANY($1::int[])', [[gate, garden]],
+    );
+    const said = { experience_id: garden, action: 'admission_changed', actor: 'catalogue', in_run: true, details: { systemNote: 'It stands at Finca Vigía, which is in the list instead' } };
+    expect((await acts()).rows).toEqual([said]);
+    // The place that became the house says so by its change of name.
+    const { rows: changes } = await pool.query(
+      "SELECT f.new FROM experience_sync_changes c JOIN experience_sync_change_fields f ON f.change_id = c.id WHERE c.experience_id = $1 AND f.field = 'name'", [gate],
+    );
+    expect(changes).toEqual([{ new: 'Finca Vigía' }]);
     expect(await visited()).toEqual([gate, garden].sort((a, b) => a - b));
     await runMarkers();
     await runHomes();
     expect(await kindHolds()).toEqual(once);
+    expect((await acts()).rows).toEqual([said]);
   });
 
   it('makes a refused marker\'s place the house, which a curator then has kept out already', async () => {

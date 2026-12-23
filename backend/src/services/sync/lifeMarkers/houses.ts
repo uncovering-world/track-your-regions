@@ -75,5 +75,5 @@ export interface JoinedMarkers {
   waiting: LifePlace[];
 }
 
-/** Makes one place of each house and the markers that are it. */
-export type JoinMarkers = (houses: readonly House[], markers: readonly LifePlace[]) => Promise<JoinedMarkers>;
+/** Makes one place of each house and the markers that are it, in the run `syncLogId`. */
+export type JoinMarkers = (houses: readonly House[], markers: readonly LifePlace[], syncLogId: number | null) => Promise<JoinedMarkers>;

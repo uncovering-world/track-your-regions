@@ -33,6 +33,7 @@ import { hasChangeFieldSql } from '../../db/changeFields.js';
 import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
 import type { PoolClient } from 'pg';
+import { membershipRead, type ActMembership } from '../../db/curationLogWriter.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
   CURATOR_SOURCE_ID, MEMBERSHIP_CLAIMS, MEMBERSHIPS, componentRecordSql, kindRecordSql, membershipAdmittedSql, partRecordSql, partRecordUnreadSql,
@@ -476,14 +477,17 @@ export async function giveRecordToSource(client: PoolClient, lock: LockedExperie
 /**
  * Take a record off what a reader sees because another place of its kind is the
  * same place now (ADR-0293 decision 6), with the reason the sweep gives a record
- * its run no longer selects. One a curator pinned keeps the curator's word.
+ * its run no longer selects. One a curator pinned keeps the curator's word. Answers
+ * the membership taken off, for the caller's log, or undefined where none was offered.
  */
-export async function standDownRecord(client: PoolClient, lock: LockedExperience, key: RecordKey): Promise<void> {
-  await client.query(`
+export async function standDownRecord(client: PoolClient, lock: LockedExperience, key: RecordKey): Promise<ActMembership | undefined> {
+  const { rows } = await client.query(`
       UPDATE ${MEMBERSHIPS} m
       SET admission = 'refused', admission_code = 'not-in-run', admission_evidence = '{}'::jsonb, updated_at = NOW()
-      WHERE m.experience_id = $1 AND m.source_id = $2 AND m.external_id = $3 AND NOT ${claimedSql('m', 'admission')}
+      WHERE m.experience_id = $1 AND m.source_id = $2 AND m.external_id = $3 AND m.admission = 'admitted' AND NOT ${claimedSql('m', 'admission')}
+      RETURNING m.id AS membership_id, m.kind_id
     `, [lock.id, key.sourceId, key.externalId]);
+  return membershipRead(rows[0]);
 }
 
 /**
