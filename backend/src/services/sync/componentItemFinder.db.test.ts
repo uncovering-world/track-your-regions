@@ -83,7 +83,7 @@ vi.mock('./componentItemQueries.js', async (importOriginal) => ({
   // The labels come from Wikidata's API, read only for the items the distance leaves.
   labelsOf: vi.fn(async (items: string[]) => new Map(items.map(item => {
     const all = [...parts, ...nearby, ...numbered].find(c => c.item === item)?.labels ?? [];
-    return [item, { all, english: all[0] ?? null }];
+    return [item, { all, everyName: all, english: all[0] ?? null }];
   }))),
 }));
 // Whether a copy is held is `heldSubset`'s own rule, specced in `subsetTables.test.ts`.
@@ -178,7 +178,7 @@ beforeEach(async () => {
   // A test that names its own labels must not leave them to the next one.
   vi.mocked(queries.labelsOf).mockImplementation(async (items: readonly string[]) => new Map(items.map(item => {
     const all = [...parts, ...nearby, ...numbered].find(c => c.item === item)?.labels ?? [];
-    return [item, { all, english: all[0] ?? null }];
+    return [item, { all, everyName: all, english: all[0] ?? null }];
   })));
   vi.mocked(queries.classesOfItems).mockImplementation(async (items: readonly string[]) =>
     new Map(items.map(item => [item, item === RESOLVED_ITEM ? [CASTRUM] : []])));
@@ -307,7 +307,7 @@ describe('findComponentItems', () => {
     ]));
     vi.mocked(queries.labelsOf).mockImplementation(async (items: readonly string[]) => new Map(items.map(item => {
       const all = item === GRESIA_ITEM ? ['Castrul roman de la Gresia'] : [...parts, ...nearby].find(c => c.item === item)?.labels ?? [];
-      return [item, { all, english: all[0] ?? null }];
+      return [item, { all, everyName: all, english: all[0] ?? null }];
     })));
     vi.mocked(queries.registerCodesOf).mockImplementation(async () => new Map([
       [GRESIA_ITEM, [{ property: 'P1770', code: 'TR-I-s-B-14205' }]],
@@ -344,7 +344,7 @@ describe('findComponentItems', () => {
     const names: Record<string, string> = { [WELTMUSEUM]: 'Weltmuseum Wien', [MERCURE]: 'Mercure Wien Zentrum' };
     vi.mocked(queries.labelsOf).mockImplementation(async (items: readonly string[]) => new Map(items.map(item => {
       const all = item in names ? [names[item]] : [];
-      return [item, { all, english: all[0] ?? null }];
+      return [item, { all, everyName: all, english: all[0] ?? null }];
     })));
     const canabae = await point('9840-006', 'Wien – Canabae Südwest', 48.2033, 16.3608, null);
     const offered = async () => (await pool.query(
@@ -388,7 +388,7 @@ describe('findComponentItems', () => {
     };
     vi.mocked(queries.labelsOf).mockImplementation(async (items: readonly string[]) => new Map(items.map(item => {
       const all = item in names ? [names[item]] : [];
-      return [item, { all, english: all[0] ?? null }];
+      return [item, { all, everyName: all, english: all[0] ?? null }];
     })));
     const centre = await point('9840-007', 'Pöchlarn – Kastell Zentralbereich', 48.2117, 15.2093, null);
     const west = await point('9840-008', 'Pöchlarn – Kastell Hufeisenturm West', 48.2121, 15.2076, null);
@@ -516,7 +516,7 @@ describe('findComponentItems', () => {
     ]));
     vi.mocked(queries.labelsOf).mockImplementation(async (items: readonly string[]) => new Map(items.map(item => {
       const all = item === VILLAGE_ITEM ? ['Bologa'] : ([...parts, ...nearby].find(c => c.item === item)?.labels ?? []);
-      return [item, { all, english: all[0] ?? null }];
+      return [item, { all, everyName: all, english: all[0] ?? null }];
     })));
     vi.mocked(queries.settlementsAmong).mockImplementation(async (ids: readonly string[], _hooks, asClasses) =>
       new Set(asClasses ? [] : ids.filter(id => id === VILLAGE_ITEM)));

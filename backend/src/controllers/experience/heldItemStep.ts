@@ -9,6 +9,9 @@
  * 1. Jev is asked about each item standing apart from its part
  *    (`readHeldItems`, `heldItemQuestion`), under the candidates' cap, stops
  *    and switch; an answer already kept for the same question is not asked again.
+ *    An item it is sure is another place is asked about a second time, with
+ *    every name Wikidata has for it, read live since the subset keeps no
+ *    aliases (`readAgain`, ADR-0305). Below, Jev is sure only where both are.
  * 2. The records in kinds that joined a part by an item that is another place
  *    leave it for one place of their own (`separateMembership`): the item Jev is
  *    now sure of, one refused before, or one the run did not believe the number
@@ -52,37 +55,48 @@ import { askCardsInTurn, sharedOut, type PassReadings } from '../../services/jev
 import { writeComponentContents } from '../../services/sync/componentContentWriter.js';
 import { releaseNumberItems } from '../../services/sync/componentItemRelease.js';
 import type { SettleHeldItems } from '../../services/sync/componentItemJob.js';
+import { labelsOf } from '../../services/sync/componentItemQueries.js';
 import { proposeHeldItems, readHeldItems, type HeldItem } from '../../services/sync/heldItems.js';
+import { WaitBudget } from '../../services/sync/sourceRetry.js';
+import { MEASURED_REFUSAL_MODELS, SURE_READING } from './candidateReading.js';
 import type { CandidateKey } from './componentItemAnswers.js';
 import { keyOf, writeAnswers, type CandidateAnswer } from './componentItemController.js';
 import { judgementOf, questionKey, storeJudgements } from './componentItemSuggestionController.js';
 import type { ComponentItemSuggestion } from './componentItemSuggestions.js';
 import { answerBySite, type Queryable } from './exactCandidates.js';
-import { HELD_ITEM_QUESTION_VERSION, heldItemAsked, heldItemQuestion, heldItemSite } from './heldItemQuestion.js';
+import {
+  HELD_ITEM_QUESTION_VERSION, MEASURED_HELD_QUESTION, confirmingAsked, firstAsked, heldItemAsked, heldItemQuestion, heldItemSite,
+} from './heldItemQuestion.js';
 import { separateMembership, type CatalogueSeparation } from './membershipSeparation.js';
-import { MEASURED_REFUSAL_MODELS, SURE_OTHER_DISTANCE_M, SURE_READING } from './sureReadings.js';
+import { SURE_OTHER_DISTANCE_M } from './sureReadings.js';
 
-/** The version of the held item's question `SURE_READING` was measured on (ADR-0301). */
-const MEASURED_HELD_QUESTION = 1;
 /** The most items one call asks about, as the question was measured. */
 const ASKED_TOGETHER = 12;
+/** How long the read of the items' names may wait on Wikidata. */
+const NAMES_WAIT_MS = 60_000;
 
-/** An item asked about, with the key its answer is kept under. */
+/** An item asked about, with the key its answer is kept under and, the second time, every name it has. */
 interface Asked {
   held: HeldItem;
   asked: Record<string, unknown>;
+  everyName?: readonly string[];
 }
 
 /** The questions as the parameters of `ASKED`. */
 const askedParams = (asks: readonly Asked[]) => [
-  asks.map(one => one.held.recordId), asks.map(one => one.held.item), asks.map(one => JSON.stringify(one.asked)),
+  asks.map(one => one.held.recordId), asks.map(one => one.held.item), asks.map(one => JSON.stringify(one.asked)), asks.map(one => firstAsked(one.held)),
 ];
-const ASKED = 'unnest($1::int[], $2::text[], $3::text[]) AS q(record_id, item, asked)';
-/** The newest answer kept for the question `q`; no row where there is none. */
-const KEPT_ANSWER = `(SELECT g.judgement, g.confidence, g.model
+const ASKED = 'unnest($1::int[], $2::text[], $3::text[], $4::text[]) AS q(record_id, item, asked, first)';
+/** The newest answer kept about the item of `q` where `asked` holds; no row where there is none. */
+const newestAnswer = (asked: string) => `(SELECT g.judgement, g.confidence, g.model
                         FROM experience_component_item_suggestions g
-                       WHERE g.record_id = q.record_id AND g.wikidata_item = q.item AND g.asked = q.asked::jsonb
+                       WHERE g.record_id = q.record_id AND g.wikidata_item = q.item AND ${asked}
                        ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)`;
+/** The answer to the question `q`, and the one to the second question about it. */
+const KEPT_ANSWER = newestAnswer('g.asked = q.asked::jsonb');
+const SECOND_ANSWER = newestAnswer("g.asked ->> 'confirms' = q.first");
+/** Whether an answer is sure that the item is another place, by the bar `$5` and the models `$6`. */
+const saysOther = (answer: string) => `${answer}.judgement = 'other' AND ${answer}.confidence >= $5 AND ${answer}.model = ANY($6::text[])`;
 
 /** The questions nobody has asked as they stand, each with the place its part answers under. */
 async function unread(asks: readonly Asked[]): Promise<Array<Asked & { answerer: number }>> {
@@ -104,7 +118,7 @@ async function ask(asks: ReadonlyArray<Asked & { answerer: number }>): Promise<{
   try {
     const named = asks.map(one => ({ ...one, key: { recordId: one.held.recordId, item: one.held.item, asked: one.asked } }));
     const { answers, model, inputTokens } = await askJevChoices(
-      heldItemSite(asks[0].held), Object.fromEntries(named.map(({ held, key }) => [questionKey(key), heldItemQuestion(held)])),
+      heldItemSite(asks[0].held), Object.fromEntries(named.map(({ held, everyName, key }) => [questionKey(key), heldItemQuestion(held, everyName)])),
     );
     const shares = sharedOut(inputTokens, asks.length);
     const byAnswerer = new Map<number, ComponentItemSuggestion[]>();
@@ -120,8 +134,14 @@ async function ask(asks: ReadonlyArray<Asked & { answerer: number }>): Promise<{
   }
 }
 
+/** A pass over the held items: when to stop, and the items Jev has answered about in it, by either question. */
+interface Pass {
+  isCancelled: () => boolean;
+  answered: Set<string>;
+}
+
 /** Read with Jev the items not yet asked about as they stand, some of one site at a time (`askCardsInTurn`). */
-async function readWithJev(asks: readonly Asked[], run: { isCancelled: () => boolean }): Promise<PassReadings> {
+async function readWithJev(asks: readonly Asked[], run: Pass): Promise<PassReadings> {
   const toAsk = await unread(asks);
   const cards: Array<{ unread: number; asks: typeof toAsk }> = [];
   for (const one of toAsk) {
@@ -135,38 +155,79 @@ async function readWithJev(asks: readonly Asked[], run: { isCancelled: () => boo
   }
   const { read, left } = await askCardsInTurn(cards, run, async (card, room) => {
     const some = card.asks.slice(0, room);
-    return { asked: some.length, ...await ask(some) };
+    const answer = await ask(some);
+    if (answer.read > 0) some.forEach(({ held }) => run.answered.add(questionKey(held)));
+    return { asked: some.length, ...answer };
   });
   return { read, left, kept: asks.length - toAsk.length };
 }
 
+interface SureRow {
+  answerer: number;
+  record_id: number;
+  item: string;
+  /** How sure Jev was of the item with every name told; null while it was not asked so. */
+  confidence: number | null;
+}
+
 /**
- * The items asked about that Jev reads as another place, sure of it, by the
- * place that answers for their part: held still, and never one a curator took
- * back, decided on or said is the part. Asked again under the place's lock (`answerBySite`).
+ * The items asked about that Jev reads as another place, sure of it: held
+ * still, and never one a curator took back, decided on or said is the part.
+ * Those it was sure of twice, or, not `confirmed`, those not asked about a second time.
  */
-async function sureOthers(asks: readonly Asked[], siteId?: number, db: Queryable = pool): Promise<Map<number, CandidateAnswer[]>> {
-  const bySite = new Map<number, CandidateAnswer[]>();
-  if (asks.length === 0 || HELD_ITEM_QUESTION_VERSION !== MEASURED_HELD_QUESTION) return bySite;
-  const { rows } = await db.query<{ answerer: number; record_id: number; item: string; confidence: number }>(
-    `SELECT ${recordAnswererSql('rec')} AS answerer, q.record_id, q.item, kept.confidence::float8 AS confidence
+async function readAsOthers(asks: readonly Asked[], confirmed: boolean, siteId?: number, db: Queryable = pool): Promise<SureRow[]> {
+  if (asks.length === 0 || HELD_ITEM_QUESTION_VERSION !== MEASURED_HELD_QUESTION) return [];
+  const { rows } = await db.query<SureRow>(
+    `SELECT ${recordAnswererSql('rec')} AS answerer, q.record_id, q.item, again.confidence::float8 AS confidence
        FROM ${ASKED}
        JOIN ${MEMBERSHIPS} rec ON rec.id = q.record_id
       CROSS JOIN LATERAL ${KEPT_ANSWER} kept
-      WHERE kept.judgement = 'other' AND kept.confidence >= $4 AND kept.model = ANY($5::text[])
+       LEFT JOIN LATERAL ${SECOND_ANSWER} again ON true
+      WHERE ${saysOther('kept')} AND ${confirmed ? saysOther('again') : 'again.model IS NULL'}
         AND rec.wikidata_items = ARRAY[q.item] AND rec.missing_since IS NULL AND NOT ${claimedSql('rec', 'wikidata_items')}
         AND NOT ${curatorSaidItSql('rec', 'q.item')}
         AND NOT EXISTS (SELECT 1 FROM experience_component_item_proposals p
                          WHERE p.record_id = q.record_id AND p.wikidata_item = q.item
                            AND (p.answer IS NOT NULL OR p.taken_back_at IS NOT NULL))
-        AND ($6::int IS NULL OR ${recordAnswererSql('rec')} = $6)
+        AND ($7::int IS NULL OR ${recordAnswererSql('rec')} = $7)
       ORDER BY 1, 2`,
     [...askedParams(asks), SURE_READING, MEASURED_REFUSAL_MODELS, siteId ?? null],
   );
-  for (const { answerer, record_id: recordId, item, confidence } of rows) {
-    bySite.set(answerer, [...(bySite.get(answerer) ?? []), { recordId, item, answer: 'refused', confidence }]);
+  return rows;
+}
+
+/** The refusals of the items Jev was sure of twice, by the place that answers for their part. Asked again under its lock (`answerBySite`). */
+async function sureOthers(asks: readonly Asked[], siteId?: number, db: Queryable = pool): Promise<Map<number, CandidateAnswer[]>> {
+  const bySite = new Map<number, CandidateAnswer[]>();
+  for (const { answerer, record_id: recordId, item, confidence } of await readAsOthers(asks, true, siteId, db)) {
+    bySite.set(answerer, [...(bySite.get(answerer) ?? []), { recordId, item, answer: 'refused', confidence: confidence! }]);
   }
   return bySite;
+}
+
+/**
+ * Ask a second time about the items Jev is sure are another place, with every
+ * name Wikidata has for them. Where the names cannot be read nothing is asked,
+ * and so nothing refused: the next pass tries again, and until then no such
+ * item joins its part with another place (`equalItemMerges.ts`). Answers how
+ * many are left for it.
+ */
+async function readAgain(asks: readonly Asked[], run: Pass): Promise<number> {
+  const once = new Set((await readAsOthers(asks, false)).map(row => questionKey({ recordId: row.record_id, item: row.item })));
+  const doubted = asks.filter(({ held }) => once.has(questionKey(held)));
+  if (doubted.length === 0) return 0;
+  const names = await labelsOf([...new Set(doubted.map(({ held }) => held.item))], { isCancelled: run.isCancelled, budget: new WaitBudget(NAMES_WAIT_MS) })
+    .catch((error: unknown) => {
+      console.error('[Component items] The names of %d items could not be read, so none of them is refused now:', once.size, error);
+      return null;
+    });
+  if (names === null) return doubted.length;
+  const { read } = await readWithJev(doubted.map(({ held }) => {
+    // Wikidata may have deleted the item since the subset was cut: its names are the subset's then.
+    const everyName = [...new Set([...names.get(held.item)?.everyName ?? [], ...held.names])];
+    return { held, everyName, asked: confirmingAsked(held, everyName) };
+  }), run);
+  return doubted.length - read;
 }
 
 /** What the step covers: the place `siteId` or everything, and the run whose log names the numbers it did not believe. */
@@ -369,7 +430,9 @@ async function itemsToAsk(siteId: number | undefined, isCancelled: () => boolean
 /** The whole step: the module note says what it does and in which order. */
 export const settleHeldItems: SettleHeldItems = async ({ siteId, logId, asksJev, isCancelled }) => {
   const asks = asksJev ? await itemsToAsk(siteId, isCancelled) : [];
-  const readings = asks.length > 0 ? await readWithJev(asks, { isCancelled }) : { read: 0, left: 0, kept: 0 };
+  const pass: Pass = { isCancelled, answered: new Set() };
+  const readings = asks.length > 0 ? await readWithJev(asks, pass) : { read: 0, left: 0, kept: 0 };
+  const waiting = await readAgain(asks, pass);
   const sure = [...(await sureOthers(asks)).values()].flat();
   // The candidate row a refusal is written on, first: the separation writes its refusal in its own transaction.
   const refusing = new Set(sure.map(questionKey));
@@ -378,5 +441,8 @@ export const settleHeldItems: SettleHeldItems = async ({ siteId, logId, asksJev,
   const { refused } = await answerBySite((site, db) => sureOthers(asks, site, db), 'reading', { isCancelled });
   const released = await releaseRefused(siteId, isCancelled);
   await emptySeparated(siteId, isCancelled);
-  return { ...readings, refused: refused + joined.refused, separated: joined.separated, released, places: [...new Set([...joined.places, ...released])] };
+  return {
+    kept: readings.kept, read: pass.answered.size, left: readings.left + waiting,
+    refused: refused + joined.refused, separated: joined.separated, released, places: [...new Set([...joined.places, ...released])],
+  };
 };

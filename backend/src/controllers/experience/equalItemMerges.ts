@@ -24,7 +24,9 @@
  * curator said are not one (`db/keptApart.ts`), and the merge asks that again
  * under its locks. Nor does a component claim an item refused for it
  * (`itemRefusedSql`), which it may hold until the next step takes it off: the
- * Danish Trelleborg is not joined with the place of the Swedish fort.
+ * Danish Trelleborg is not joined with the place of the Swedish fort. Nor one
+ * Jev last read as another place, sure of it, and nobody has settled
+ * (`itemDoubtedSql`): it may still be asked about a second time (ADR-0305).
  *
  * Each such item is joined into one place, one place at a time. The place
  * some kind offers, with the lowest id, keeps its id and its address: the
@@ -40,9 +42,11 @@
  */
 
 import { pool } from '../../db/index.js';
-import { itemRefusedSql } from '../../db/componentItemRefusal.js';
+import { curatorSaidItSql, itemRefusedSql } from '../../db/componentItemRefusal.js';
 import { curatorKeepsApartSql } from '../../db/keptApart.js';
-import { placeHoldsKindSql, placeJoinsByItemSql, placeOfferedSql } from '../../db/membership.js';
+import { MEMBERSHIPS, componentRecordSql, placeHoldsKindSql, placeJoinsByItemSql, placeOfferedSql } from '../../db/membership.js';
+import { MEASURED_REFUSAL_MODELS, SURE_READING } from './candidateReading.js';
+import { MEASURED_HELD_QUESTION } from './heldItemQuestion.js';
 import { mergePlaces } from './placeMerge.js';
 
 /** What a join did: the places merged, and the ones left apart with the reason. */
@@ -50,6 +54,26 @@ export interface EqualItemJoins {
   merged: Array<{ qid: string; survivorId: number; foldedId: number; mergeId: number; name: string }>;
   refused: Array<{ qid: string; placeIds: number[]; name: string; error: string }>;
 }
+
+/**
+ * Whether Jev's newest answer about `item`, held by the component `place` by
+ * its number, is a sure *another place* that no refusal followed: the second
+ * question was not asked (`heldItemStep.ts`), or the pass was cancelled after
+ * it. Only an answer the step would go by counts, of a model and a question the
+ * line was measured on. A curator's word on the item, a refusal taken back among them, ends the doubt.
+ */
+const itemDoubtedSql = (place: string, item: string) => `EXISTS (
+  SELECT 1 FROM ${MEMBERSHIPS} part
+   CROSS JOIN LATERAL (SELECT g.judgement, g.confidence, g.model, g.asked FROM experience_component_item_suggestions g
+                        WHERE g.record_id = part.id AND g.wikidata_item = ${item} AND g.asked ?| ARRAY['heldQuestion', 'confirms']
+                        ORDER BY g.asked_at DESC, g.id DESC LIMIT 1) last_read
+   WHERE part.experience_id = ${place} AND ${componentRecordSql('part')}
+     AND last_read.judgement = 'other' AND last_read.confidence >= ${SURE_READING}
+     AND last_read.model IN (${MEASURED_REFUSAL_MODELS.map(model => `'${model}'`).join(', ')})
+     AND (last_read.asked ? 'confirms' OR last_read.asked ->> 'heldQuestion' = '${MEASURED_HELD_QUESTION}')
+     AND NOT ${curatorSaidItSql('part', item)}
+     AND NOT EXISTS (SELECT 1 FROM experience_component_item_proposals back
+                      WHERE back.record_id = part.id AND back.wikidata_item = ${item} AND back.taken_back_at IS NOT NULL))`;
 
 /**
  * The Wikidata items two or more live places each claim as their own, one
@@ -84,7 +108,7 @@ function sharedItemsSql(onlyParam: string): string {
                 -- ADR-0203, ADR-0218 decision 13: a serial object is never merged.
                 AND ${placeJoinsByItemSql('e')}
                 -- An item refused for a component is not a reason to join it with the item's place (ADR-0301).
-                AND NOT ${itemRefusedSql('e.id', 'pi.value')}
+                AND NOT ${itemRefusedSql('e.id', 'pi.value')} AND NOT ${itemDoubtedSql('e.id', 'pi.value')}
            ) held
           GROUP BY held.qid
          HAVING count(*) > 1

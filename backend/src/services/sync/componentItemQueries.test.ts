@@ -84,10 +84,10 @@ describe('contentsOf', () => {
 });
 
 describe('labelsOf', () => {
-  it('keeps every label for matching and the English one, else the multilingual one, to name the item by (#1358)', async () => {
+  it('keeps every label for matching, the English one, else the multilingual one, to name the item by (#1358), and every name', async () => {
     vi.mocked(askWikipediaOnce).mockResolvedValueOnce({
       entities: {
-        Q98511: { labels: { tr: { value: 'Bir türbe' }, en: { value: 'A shrine' } } },
+        Q98511: { labels: { tr: { value: 'Bir türbe' }, en: { value: 'A shrine' } }, aliases: { tr: [{ value: 'Türbe' }, { value: 'A shrine' }], en: [{ value: 'The tomb' }] } },
         Q98512: { labels: { mul: { value: 'Kastell Fixture' }, de: { value: 'Kastell Fixture' }, ro: { value: 'Castrul Fixture' } } },
         Q98513: { labels: { fr: { value: 'Un phare' } } },
       },
@@ -95,8 +95,8 @@ describe('labelsOf', () => {
 
     const labels = await labelsOf(['Q98511', 'Q98512', 'Q98513'], hooks());
 
-    expect(labels.get('Q98511')).toEqual({ all: ['Bir türbe', 'A shrine'], english: 'A shrine' });
-    expect(labels.get('Q98512')).toEqual({ all: ['Kastell Fixture', 'Castrul Fixture'], english: 'Kastell Fixture' });
-    expect(labels.get('Q98513')).toEqual({ all: ['Un phare'], english: null });
+    expect(labels.get('Q98511')).toEqual({ all: ['Bir türbe', 'A shrine'], everyName: ['The tomb', 'Bir türbe', 'A shrine', 'Türbe'], english: 'A shrine' });
+    expect(labels.get('Q98512')).toEqual({ all: ['Kastell Fixture', 'Castrul Fixture'], everyName: ['Kastell Fixture', 'Castrul Fixture'], english: 'Kastell Fixture' });
+    expect(labels.get('Q98513')).toEqual({ all: ['Un phare'], everyName: ['Un phare'], english: null });
   });
 });

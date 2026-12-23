@@ -1,7 +1,8 @@
 /**
  * What the component-item search (#1272) still asks of Wikidata's own API
  * (`wbgetentities`): the labels of the few items that stand close enough to
- * be candidates, in every language, and the picture and description of an
+ * be candidates, in every language, every name of an item about to be refused
+ * (ADR-0305), and the picture and description of an
  * item a curator confirms. Everything else the search reads comes from the
  * local Wikidata subset (`subset/componentItems.ts`, #1435), which keeps
  * labels in eight languages only, while a component is often named in its
@@ -40,12 +41,16 @@ export interface QueryHooks {
 const textsByLanguage = wikiMap(z.record(z.string(), z.object({ value: z.string() })).optional());
 
 const labelsAnswerSchema = wikiEnvelopeSchema.extend({
-  entities: z.record(z.string(), z.object({ labels: textsByLanguage })).optional(),
+  entities: z.record(z.string(), z.object({
+    labels: textsByLanguage, aliases: wikiMap(z.record(z.string(), z.array(z.object({ value: z.string() }))).optional()),
+  })).optional(),
 });
 
 /** An item's labels: every one, for matching, and the English one a curator reads the item by. */
 export interface ItemLabels {
   all: string[];
+  /** Every name it has, its aliases among them: those in English first, then its labels, then the other aliases. */
+  everyName: string[];
   /**
    * The label in the product's language, or null where the item has none: its
    * English label, else its multilingual one (`mul`), which Wikidata uses for a
@@ -69,7 +74,7 @@ export async function labelsOf(items: readonly string[], hooks: QueryHooks): Pro
     if (i > 0) await delay(SPARQL_DELAY_MS);
     const ids = items.slice(i, i + ENTITY_BATCH);
     const answer = await askWikipediaOnce(
-      { action: 'wbgetentities', ids: ids.join('|'), props: 'labels', format: 'json', formatversion: '2' },
+      { action: 'wbgetentities', ids: ids.join('|'), props: 'labels|aliases', format: 'json', formatversion: '2' },
       {
         userAgent: WIKIDATA_USER_AGENT, endpoint: WIKIDATA_API,
         isCancelled: hooks.isCancelled, onWait: hooks.onWait, budget: hooks.budget,
@@ -80,8 +85,12 @@ export async function labelsOf(items: readonly string[], hooks: QueryHooks): Pro
     );
     hooks.onQuery?.();
     for (const [item, entity] of Object.entries(answer.entities ?? {})) {
+      const all = [...new Set(Object.values(entity.labels ?? {}).map(label => label.value))];
+      const { en = [], mul = [], ...others } = entity.aliases ?? {};
+      const aliases = (some: typeof en) => some.map(alias => alias.value);
       labels.set(item, {
-        all: [...new Set(Object.values(entity.labels ?? {}).map(label => label.value))],
+        all,
+        everyName: [...new Set([...aliases([...en, ...mul]), ...all, ...aliases(Object.values(others).flat())])],
         english: entity.labels?.en?.value ?? entity.labels?.mul?.value ?? null,
       });
     }

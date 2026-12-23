@@ -6,7 +6,8 @@
  *
  * The table's writers are a closed list the backend lint names
  * (`COMPONENT_ITEM_SUGGESTION_WRITE_RULES`): this module alone. A judgement is
- * recorded for the question's whole input (`askedSql`, or `heldItemAsked` for
+ * recorded for the question's whole input (`askedSql`, `heldItemAsked`, or
+ * `confirmingAsked` for the second one, for
  * the question about an item held by number: the question's version,
  * the site, the component's name, reference and coordinate, and the item's
  * label, coordinate, distance, name similarity and the rule that found it), so

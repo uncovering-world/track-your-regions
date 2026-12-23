@@ -155,8 +155,8 @@ describe('what the services do send', () => {
     answering(JSON.stringify({ query: { pages: [{ title: 'File:A.jpg', imageinfo: [{ extmetadata: [] }] }] } }));
     expect((await outcome(fetchCommonsCredits([url], { ...options, budget: budget() })) as Map<string, unknown>).get(url))
       .toMatchObject({ author: null, license: null });
-    answering(JSON.stringify({ entities: { Q1: { labels: [] } } }));
-    expect(await outcome(labelsOf(['Q1'], { budget: budget() }))).toEqual(new Map([['Q1', { all: [], english: null }]]));
+    answering(JSON.stringify({ entities: { Q1: { labels: [], aliases: [] } } }));
+    expect(await outcome(labelsOf(['Q1'], { budget: budget() }))).toEqual(new Map([['Q1', { all: [], everyName: [], english: null }]]));
     answering(JSON.stringify({ entities: { Q1: { labels: [], descriptions: [], sitelinks: [], claims: [] } } }));
     expect((await outcome(contentsOf(['Q1'], { budget: budget() })) as Map<string, unknown>).get('Q1'))
       .toMatchObject({ image: null, label: null, article: null, point: null });

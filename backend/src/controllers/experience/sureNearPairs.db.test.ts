@@ -15,11 +15,12 @@ import { pool } from '../../db/index.js';
 import { jevConfigured } from '../../services/jev/jevClient.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 import { nearPairAssertions } from '../admin/dataAssertions/nearPairAssertions.js';
+import { SURE_READING } from './candidateReading.js';
 import { refuseLiesWithinAnswer } from './liesWithinController.js';
 import { askedPairSql } from './mergeProposalSuggestions.js';
 import { takeBackMergeProposalAnswer } from './mergeProposalTakeBackController.js';
 import { answerSurePairs, CLEAR_OF_DRAWING_M, MEASURED_PAIR_QUESTION, surePairs } from './sureNearPairs.js';
-import { SURE_OTHER_DISTANCE_M, SURE_READING } from './sureReadings.js';
+import { SURE_OTHER_DISTANCE_M } from './sureReadings.js';
 
 /**
  * The catalogue answers *two places* where Jev is sure and the two stand apart

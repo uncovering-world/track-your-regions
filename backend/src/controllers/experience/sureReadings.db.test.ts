@@ -6,10 +6,11 @@ vi.mock('../../services/jev/jevClient.js', async (importOriginal) => ({
 }));
 import { pool } from '../../db/index.js';
 import { jevConfigured } from '../../services/jev/jevClient.js';
+import { MEASURED_REFUSAL_MODELS, SURE_READING } from './candidateReading.js';
 import { askedSql } from './componentItemSuggestions.js';
 import { answerComponentItemsUnderLock } from './componentItemController.js';
 import {
-  answerSureReadings, MEASURED_MODELS, MEASURED_REFUSAL_MODELS, SURE_OTHER_DISTANCE_M, SURE_READING, sureAnswers,
+  answerSureReadings, MEASURED_MODELS, SURE_OTHER_DISTANCE_M, sureAnswers,
 } from './sureReadings.js';
 
 /**
