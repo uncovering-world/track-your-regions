@@ -8,8 +8,9 @@
  * - **Where a listed person is among them, the house is theirs alone.** Sabarmati
  *   Ashram is Gandhi's, though his family lived there too.
  * - **A tomb is no such place**, whatever names it.
- * - **A house whose article could not be read stands where the source holds it.**
- *   A new one enters by a person's statement alone, and waits where it has none.
+ * - **A house whose article could not be read stands where the source holds it,**
+ *   and so does one held for somebody the Wikidata copy no longer knows. A new one
+ *   enters by a person's statement alone, and waits where it has none.
  */
 
 import type { ListedPerson } from '../../famousPeople/people.js';
@@ -38,8 +39,15 @@ export interface HomeLife {
   article: ReadArticle | null;
 }
 
-/** Whom an article says the place was part of the life of, in the order it was asked; `unread` where that is not known. */
-export type ArticleLives = 'unread' | ReadonlyArray<Pick<HomeLife, 'person' | 'name'> & { article: ReadArticle }>;
+/**
+ * Whom an article says the place was part of the life of, in the order it was
+ * asked. Where that is not known, `no-article` is a place whose article the copy
+ * does not hold, and `unread` one Jev did not answer of.
+ */
+export type ArticleLives = 'no-article' | 'unread' | ReadonlyArray<Pick<HomeLife, 'person' | 'name'> & { article: ReadArticle }>;
+
+/** The houses the source holds, by item, each with the people it is held for. */
+export type HeldHomes = ReadonlyMap<string, readonly string[]>;
 
 export interface ChosenHome {
   place: HomePlace;
@@ -48,10 +56,12 @@ export interface ChosenHome {
 
 export interface HomeChoice {
   chosen: ChosenHome[];
-  /** Held houses that could not be read: they stand. */
+  /** Held houses that could not be read, or whose person the Wikidata copy no longer holds: they stand. */
   standing: HomePlace[];
-  /** New houses that could not be read: they wait for the next run. */
+  /** New houses Jev did not answer of: the next run asks again. */
   waiting: number;
+  /** New houses the copy holds no article of: they wait for a build of it that does. */
+  noArticle: number;
 }
 
 /** As many Wikipedias write about the place. */
@@ -64,7 +74,7 @@ export const isTheirMuseum = ({ place, lives }: ChosenHome): boolean =>
 const LIST_ORDER = ['world', 'local', null];
 
 /** Everyone the place was part of the life of, once each: the listed ones alone where there are any. */
-function livesOf(place: HomePlace, read: Exclude<ArticleLives, 'unread'>, listed: ReadonlyMap<string, ListedPerson>): HomeLife[] {
+function livesOf(place: HomePlace, read: Exclude<ArticleLives, string>, listed: ReadonlyMap<string, ListedPerson>): HomeLife[] {
   const said = new Map<string, HomeLife>();
   for (const { person, name, article } of read) said.set(person, { person, name, article, list: null, statements: [] });
   for (const statement of place.statements) {
@@ -86,23 +96,28 @@ function livesOf(place: HomePlace, read: Exclude<ArticleLives, 'unread'>, listed
 
 /**
  * The houses that become places, given what each article was read as (`read`, by
- * item; a place with no article is absent) and the items the source holds.
+ * item; a place with no article in any edition read is absent), whom the source holds each of its
+ * houses for, and the linked items the Wikidata copy does not hold (`unknown`).
  */
 export function chooseHomes(
   places: readonly HomePlace[], read: ReadonlyMap<string, ArticleLives>,
-  listed: ReadonlyMap<string, ListedPerson>, held: ReadonlySet<string>,
+  listed: ReadonlyMap<string, ListedPerson>, held: HeldHomes, unknown: ReadonlySet<string>,
 ): HomeChoice {
-  const choice: HomeChoice = { chosen: [], standing: [], waiting: 0 };
+  const choice: HomeChoice = { chosen: [], standing: [], waiting: 0, noArticle: 0 };
   for (const place of places) {
     if (place.tomb) continue;
     const said = read.get(place.item) ?? [];
-    if (said === 'unread' && held.has(place.item)) {
+    const unread = typeof said === 'string';
+    const heldFor = held.get(place.item);
+    // Whoever else the article names: a house held for somebody the copy no longer knows is not read whole.
+    if (heldFor && (unread || heldFor.some(person => unknown.has(person)))) {
       choice.standing.push(place);
       continue;
     }
-    const lives = livesOf(place, said === 'unread' ? [] : said, listed);
+    const lives = livesOf(place, unread ? [] : said, listed);
     if (lives.length > 0) choice.chosen.push({ place, lives });
     else if (said === 'unread') choice.waiting += 1;
+    else if (said === 'no-article') choice.noArticle += 1;
   }
   return choice;
 }

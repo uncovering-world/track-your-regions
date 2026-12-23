@@ -1044,18 +1044,6 @@
    "when": "a run of Famous people's markers, a dry run included: one row per call to Jev about what one person did where one inscription says their life was"
   },
   {
-   "table": "life_home_articles",
-   "writer": "services/sync/lifeHomes/articleStore.ts",
-   "reader": "services/sync/lifeHomes/articleStore.ts",
-   "when": "a run of Famous people's houses, a dry run included: one row per place whose article may say whose home it was, as each batch of articles is read"
-  },
-  {
-   "table": "life_home_links",
-   "writer": "services/sync/lifeHomes/articleStore.ts",
-   "reader": "services/sync/lifeHomes/articleStore.ts",
-   "when": "a run of Famous people's houses, a dry run included: one row per title an article links and names, as each batch is looked up"
-  },
-  {
    "table": "life_home_readings",
    "writer": "services/sync/lifeHomes/readingStore.ts",
    "reader": "services/sync/lifeHomes/readingStore.ts",
@@ -1070,13 +1058,13 @@
   {
    "table": "house_articles",
    "writer": "services/dumps/houseArticles/articleTables.ts",
-   "reader": "services/dumps/houseArticles/articleTables.ts",
+   "reader": "services/sync/lifeHomes/articleStore.ts",
    "when": "a build of the wikipedia-articles copy, as each edition is read whole: one row per place that may have been somebody's home and has an article there, replaced for the edition"
   },
   {
    "table": "house_article_links",
    "writer": "services/dumps/houseArticles/articleTables.ts",
-   "reader": "services/dumps/houseArticles/articleTables.ts",
+   "reader": "services/sync/lifeHomes/articleStore.ts",
    "when": "with house_articles: one row per title those articles link and name, and its item"
   },
   {

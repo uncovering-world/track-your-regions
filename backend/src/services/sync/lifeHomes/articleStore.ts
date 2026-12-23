@@ -1,14 +1,13 @@
 /**
- * What a run of Famous people's houses keeps of the Wikipedia articles it read
- * (`workbench.life_home_articles`) and of whom the titles they link are about
- * (`workbench.life_home_links`, `db/init/15-life-markers.sql`). No dump held
- * here carries an article's text, so it is read live, and what is kept lets the
- * next run read only what was edited since (ADR-0293 decision 4).
+ * The articles a run of Famous people's houses reads, and whom the titles they
+ * link are about: out of the copy a dump build keeps of them
+ * (`dumps/houseArticles/`, ADR-0300) and the local Wikidata copy. Nothing here
+ * asks Wikipedia, and a run without a whole copy does not start (`service.ts`).
  */
 
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
 import { pool } from '../../../db/index.js';
-import type { LifeHomeArticlesRow, LifeHomeLinksRow } from '../../../db/schema.generated.js';
+import type { HouseArticleLinksRow, HouseArticlesRow } from '../../../db/schema.generated.js';
 import { HOUSE_EDITIONS } from '../../dumps/houseArticles/editions.js';
 import type { HomePlace } from './choice.js';
 
@@ -18,33 +17,30 @@ export interface HomeEdition {
   title: string;
 }
 
-/** An article as it is kept. */
+/** An article as the copy holds it. */
 export interface HomeArticle extends HomeEdition {
   item: string;
-  /** Null where the edition holds no such page. */
-  revision: number | null;
-  /** Its opening, as much of it as is sent. */
+  /** Its opening, as much of it as is sent; empty where it has none. */
   opening: string;
-  /** The first of the whole article; null where it was never read. */
-  further: string | null;
-  /** The titles it links; null where they were never asked. */
-  links: string[] | null;
-  /** When it was last asked whether it was edited. */
-  checkedAt: Date;
+  /** The first of the whole article. */
+  further: string;
+  /** The titles it links and its texts name. */
+  links: string[];
 }
 
-/** The person a linked title is about, or null for a title that is no person. */
-export type LinkedPerson = { wikidata: string; name: string } | null;
+/** What a linked title is about, as the Wikidata copy has it. */
+export interface LinkedItem {
+  wikidata: string;
+  name: string;
+  /** Whether it is a person; null where the copy does not hold it, so that nobody can say (ADR-0300 decision 5). */
+  human: boolean | null;
+}
 
 export interface ArticleStore {
+  /** The article of each place the copy has one of. */
   articles(items: readonly string[]): Promise<Map<string, HomeArticle>>;
-  /** Keep an article whole, over what was kept of the place. */
-  keep(article: Omit<HomeArticle, 'checkedAt'>): Promise<void>;
-  /** The article was not edited since. */
-  unchanged(items: readonly string[]): Promise<void>;
-  /** Whom each of an edition's titles is about, of those already looked up. */
-  links(wiki: string, titles: readonly string[]): Promise<Map<string, LinkedPerson>>;
-  keepLinks(wiki: string, links: ReadonlyMap<string, LinkedPerson>): Promise<void>;
+  /** The item of each title of an edition that leads to one. */
+  linked(wiki: string, titles: readonly string[]): Promise<Map<string, LinkedItem>>;
 }
 
 /** Which of its articles a place is read by, or null where none of the editions read has one (ADR-0300 decision 2). */
@@ -63,43 +59,26 @@ export function editionsOf(places: readonly HomePlace[]): Map<string, HomeEditio
   return editions;
 }
 
+const HUMAN = 'Q5';
+
 export const databaseArticles: ArticleStore = {
   async articles(items) {
-    const { rows } = await pool.query<LifeHomeArticlesRow>(
-      `SELECT item, wiki, title, revision, opening, further, links, read_at, checked_at
-         FROM life_home_articles WHERE item = ANY($1::text[])`,
-      [items],
+    const { rows } = await pool.query<Omit<HouseArticlesRow, 'revision'>>(
+      'SELECT item, wiki, title, opening, further, links FROM house_articles WHERE item = ANY($1::text[])', [items],
     );
-    return new Map(rows.map(({ item, wiki, title, revision, opening, further, links, checked_at }) => [item, {
-      item, wiki, title, revision: revision === null ? null : Number(revision), opening, further, links, checkedAt: checked_at,
-    }]));
+    return new Map(rows.map(row => [row.item, row]));
   },
-  async keep({ item, wiki, title, revision, opening, further, links }) {
-    await pool.query(
-      `INSERT INTO workbench.life_home_articles (item, wiki, title, revision, opening, further, links)
-       VALUES ($1, $2, $3, $4, $5, $6, $7::text[])
-       ON CONFLICT (item) DO UPDATE
-          SET wiki = EXCLUDED.wiki, title = EXCLUDED.title, revision = EXCLUDED.revision, opening = EXCLUDED.opening,
-              further = EXCLUDED.further, links = EXCLUDED.links, read_at = now(), checked_at = now()`,
-      [item, wiki, title, revision, opening, further, links],
+  async linked(wiki, titles) {
+    const { rows } = await pool.query<Pick<HouseArticleLinksRow, 'title' | 'item'> & { held: boolean; human: boolean; name: string | null }>(
+      `SELECT l.title, l.item, e.id IS NOT NULL AS held,
+              EXISTS (SELECT 1 FROM wikidata_claims c WHERE c.subject = l.item AND c.property = 'P31' AND c.value_item = $3 AND c.rank >= 0) AS human,
+              (SELECT n.label FROM wikidata_labels n
+                WHERE n.id = l.item AND n.language IN ('en', 'mul') AND n.label <> '' ORDER BY n.language LIMIT 1) AS name
+         FROM house_article_links l LEFT JOIN wikidata_entities e ON e.id = l.item
+        WHERE l.wiki = $1 AND l.title = ANY($2::text[])`,
+      [wiki, titles, HUMAN],
     );
-  },
-  async unchanged(items) {
-    await pool.query('UPDATE workbench.life_home_articles SET checked_at = now() WHERE item = ANY($1::text[])', [items]);
-  },
-  async links(wiki, titles) {
-    const { rows } = await pool.query<Pick<LifeHomeLinksRow, 'title' | 'person' | 'name'>>(
-      'SELECT title, person, name FROM life_home_links WHERE wiki = $1 AND title = ANY($2::text[])', [wiki, titles],
-    );
-    return new Map(rows.map(({ title, person, name }) => [title, person !== null && name !== null ? { wikidata: person, name } : null]));
-  },
-  async keepLinks(wiki, links) {
-    const known = [...links];
-    await pool.query(
-      `INSERT INTO workbench.life_home_links (wiki, title, person, name)
-       SELECT $1, l.title, l.person, l.name FROM unnest($2::text[], $3::text[], $4::text[]) AS l(title, person, name)
-       ON CONFLICT (wiki, title) DO UPDATE SET person = EXCLUDED.person, name = EXCLUDED.name, resolved_at = now()`,
-      [wiki, known.map(([title]) => title), known.map(([, person]) => person?.wikidata ?? null), known.map(([, person]) => person?.name ?? null)],
-    );
+    return new Map(rows.map(({ title, item, name, held, human }) =>
+      [title, { wikidata: item, name: name ?? title.split('(')[0].trim(), human: held ? human : null }]));
   },
 };

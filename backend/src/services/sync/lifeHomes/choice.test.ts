@@ -13,9 +13,9 @@ const place = (item: string, wikis: number, more: Partial<HomePlace> = {}): Home
 });
 const says = (...people: string[]): ArticleLives => people.map(person => ({ person, name: person, article: TEXT }));
 const born = (person: string) => [{ person, act: 'born' as const, statement: `${person}$1` }];
-const choose = (places: HomePlace[], read: Record<string, ArticleLives> = {}, held: string[] = []) => {
-  const { chosen, standing, waiting } = chooseHomes(places, new Map(Object.entries(read)), LISTED, new Set(held));
-  return { chosen: chosen.map(home => [home.place.item, ...home.lives.map(({ person }) => person)]), standing: standing.map(({ item }) => item), waiting };
+const choose = (places: HomePlace[], read: Record<string, ArticleLives> = {}, held: Record<string, string[]> = {}, unknown: string[] = []) => {
+  const { chosen, standing, waiting, noArticle } = chooseHomes(places, new Map(Object.entries(read)), LISTED, new Map(Object.entries(held)), new Set(unknown));
+  return { chosen: chosen.map(home => [home.place.item, ...home.lives.map(({ person }) => person)]), standing: standing.map(({ item }) => item), waiting, noArticle };
 };
 
 describe('which houses become places (ADR-0293)', () => {
@@ -29,7 +29,7 @@ describe('which houses become places (ADR-0293)', () => {
   });
 
   it('names the house for the listed alone, the world list first', () => {
-    const { chosen } = chooseHomes([place('Q10', 5, { statements: born('Q1001') })], new Map([['Q10', says('Q900', 'Q5', 'Q1001')]]), LISTED, new Set());
+    const { chosen } = chooseHomes([place('Q10', 5, { statements: born('Q1001') })], new Map([['Q10', says('Q900', 'Q5', 'Q1001')]]), LISTED, new Map(), new Set());
     expect(chosen[0].lives.map(({ name, list, statements, article }) => [name, list, statements.length, article !== null]))
       .toEqual([['Mahatma Gandhi', 'world', 1, true], ['A Local Poet', 'local', 0, true]]);
   });
@@ -39,13 +39,28 @@ describe('which houses become places (ADR-0293)', () => {
   });
 
   it('takes no house nobody is read at', () => {
-    expect(choose([place('Q10', 9), place('Q11', 0)], { Q10: [] })).toEqual({ chosen: [], standing: [], waiting: 0 });
+    expect(choose([place('Q10', 9), place('Q11', 0)], { Q10: [] })).toEqual({ chosen: [], standing: [], waiting: 0, noArticle: 0 });
   });
 
   it('leaves a held house standing where its article is unread, and a new one waiting or in by a statement', () => {
-    const unread = { Q10: 'unread', Q11: 'unread', Q12: 'unread' } as const;
-    expect(choose([place('Q10', 3), place('Q11', 3), place('Q12', 3, { statements: born('Q7327') })], unread, ['Q10']))
-      .toEqual({ chosen: [['Q12', 'Q7327']], standing: ['Q10'], waiting: 1 });
+    const unread = { Q10: 'unread', Q11: 'unread', Q12: 'unread', Q13: 'no-article', Q14: 'no-article' } as const;
+    const places = [place('Q10', 3), place('Q11', 3), place('Q12', 3, { statements: born('Q7327') }), place('Q13', 3), place('Q14', 1)];
+    expect(choose(places, unread, { Q10: ['Q900'], Q13: ['Q900'] }))
+      .toEqual({ chosen: [['Q12', 'Q7327']], standing: ['Q10', 'Q13'], waiting: 1, noArticle: 1 });
+  });
+
+  it('decides a held house in no edition read by its statements alone, and waits for no copy with it', () => {
+    const places = [place('Q10', 1, { statements: born('Q7327') }), place('Q11', 1)];
+    expect(choose(places, {}, { Q10: ['Q7327'], Q11: ['Q7327'] }))
+      .toEqual({ chosen: [['Q10', 'Q7327']], standing: [], waiting: 0, noArticle: 0 });
+  });
+
+  it('leaves a held house standing where the Wikidata copy no longer holds its person, and lets it go where it does', () => {
+    const places = [place('Q10', 3), place('Q11', 3)];
+    const { chosen, standing } = choose(places, { Q10: [], Q11: [] }, { Q10: ['Q900'], Q11: ['Q901'] }, ['Q900']);
+    expect({ chosen, standing }).toEqual({ chosen: [], standing: ['Q10'] });
+    // The article names somebody else besides, which says nothing of the one it is held for.
+    expect(choose([place('Q10', 3)], { Q10: says('Q901') }, { Q10: ['Q900'] }, ['Q900'])).toMatchObject({ chosen: [], standing: ['Q10'] });
   });
 });
 

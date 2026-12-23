@@ -36,7 +36,7 @@ vi.mock('../catalog.js', async importOriginal => ({
   searchIndexParts: vi.fn(async (_read: unknown, wiki: string) => [await partOf(wiki)]),
 }));
 vi.mock('../../sync/lifeHomes/pool.js', () => ({
-  heldHomes: async () => new Set(),
+  heldHomes: async () => new Map(),
   candidateHomes: async () => CASTLES.map(item => ({ item, titles: { lbwiki: item }, tomb: false, museum: false, statements: [] })),
 }));
 

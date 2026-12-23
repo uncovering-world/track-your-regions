@@ -9,8 +9,7 @@
 import type { ListedPerson } from '../../famousPeople/people.js';
 import type { ReadArticle } from '../../jev/homeQuestion.js';
 import type { UnreadWhy } from '../../jev/askPairs.js';
-import type { ArticleReader } from './articles.js';
-import { editionsOf, type HomeArticle, type LinkedPerson } from './articleStore.js';
+import { editionsOf, type ArticleStore, type HomeArticle } from './articleStore.js';
 import { KNOWN_HOUSE_WIKIS, namedAfter } from './candidates.js';
 import { wikisOf, type ArticleLives, type HomePlace } from './choice.js';
 import { homeKey, type HomePair } from './homeText.js';
@@ -19,20 +18,22 @@ import { admitsHome, readHomes, type HomeReadOptions } from './reading.js';
 import type { NamesByLanguage } from './statements.js';
 
 export interface WhoseOptions {
-  reader: ArticleReader;
+  store: ArticleStore;
   listed: ReadonlyMap<string, ListedPerson>;
-  /** What the listed people are called in each edition's language. */
-  names: NamesByLanguage;
+  /** What the listed people are called in the languages asked of, those the articles read are in. */
+  namesIn: (languages: readonly string[]) => Promise<NamesByLanguage>;
   jev: Omit<HomeReadOptions, 'onAsked'>;
   onPhase: (message: string) => void;
 }
 
 /** What was read of the articles, and what left any unread. */
 export interface WhoseHomes {
-  /** By item; a place with no article is absent. */
+  /** By item; a place with no article anywhere is absent. */
   read: Map<string, ArticleLives>;
   /** Articles read, whatever they said. */
   articles: number;
+  /** Linked items the Wikidata copy does not hold and no list names, which nobody was asked about. */
+  unknown: ReadonlySet<string>;
   why: UnreadWhy | null;
 }
 
@@ -42,67 +43,70 @@ export const languageOfWiki = (wiki: string): string => {
   return ({ simple: 'en', 'be-x-old': 'be-tarask', 'zh-classical': 'lzh', 'zh-min-nan': 'nan', 'zh-yue': 'yue', no: 'nb' } as Record<string, string>)[code] ?? code;
 };
 
+interface Person { wikidata: string; name: string }
+
 /** One text of one place, and everybody it is asked about. */
-interface Asked { place: HomePlace; article: ReadArticle; people: Array<{ wikidata: string; name: string }> }
+interface Asked { place: HomePlace; article: ReadArticle; people: Person[] }
 
 class Whose {
+  /** The linked items met that neither the Wikidata copy nor a list holds. */
+  readonly unknown = new Set<string>();
   private readonly namesOf = new Map<string, ListedNames>();
-  private readonly people = new Map<string, Map<string, LinkedPerson>>();
 
-  constructor(private readonly options: WhoseOptions, private readonly articles: Map<string, HomeArticle>) {}
+  constructor(
+    private readonly options: WhoseOptions, private readonly articles: ReadonlyMap<string, HomeArticle>, private readonly names: NamesByLanguage,
+  ) {}
 
   private listedIn(wiki: string, text: string) {
     const language = languageOfWiki(wiki);
     let names = this.namesOf.get(language);
     if (!names) {
-      names = new ListedNames(this.options.listed.values(), this.options.names, language);
+      names = new ListedNames(this.options.listed.values(), this.names, language);
       this.namesOf.set(language, names);
     }
     return names.in(text);
   }
 
-  /** Whom each linked title the texts name is about. */
-  private async lookUp(texts: ReadonlyArray<{ article: HomeArticle; text: string }>): Promise<void> {
+  /** The people among the titles the texts name, by edition and title: whom a list names, and whom the Wikidata copy says is one. */
+  private async linkedIn(texts: ReadonlyArray<{ wiki: string; titles: readonly string[] }>): Promise<Map<string, Map<string, Person>>> {
     const wanted = new Map<string, Set<string>>();
-    for (const { article, text } of texts) {
-      const known = this.people.get(article.wiki);
-      const titles = titlesNamed(text, article.links ?? []).filter(title => !known?.has(title));
-      wanted.set(article.wiki, new Set([...(wanted.get(article.wiki) ?? []), ...titles]));
+    for (const { wiki, titles } of texts) wanted.set(wiki, new Set([...(wanted.get(wiki) ?? []), ...titles]));
+    const byWiki = new Map<string, Map<string, Person>>();
+    for (const [wiki, titles] of wanted) {
+      const people = new Map<string, Person>();
+      for (const [title, { wikidata, name, human }] of await this.options.store.linked(wiki, [...titles])) {
+        const listed = this.options.listed.get(wikidata);
+        if (listed) people.set(title, { wikidata, name: listed.name });
+        else if (human) people.set(title, { wikidata, name });
+        else if (human === null) this.unknown.add(wikidata);
+      }
+      byWiki.set(wiki, people);
     }
-    for (const [wiki, found] of await this.options.reader.people(wanted)) {
-      this.people.set(wiki, new Map([...(this.people.get(wiki) ?? []), ...found]));
-    }
+    return byWiki;
   }
 
-  /**
-   * The places' texts with everybody each is asked about; a place whose links
-   * or linked people could not be read is `unread` instead.
-   */
+  /** The places' texts, each with everybody it is asked about: at a place few Wikipedias write about, the listed people alone. */
   async asked(
     places: readonly HomePlace[], textOf: (article: HomeArticle) => string,
-    askable: (place: HomePlace, person: { wikidata: string; name: string }) => boolean = () => true,
-  ): Promise<{ asked: Asked[]; unread: string[] }> {
-    const known = places.filter(place => wikisOf(place) >= KNOWN_HOUSE_WIKIS && textOf(this.articles.get(place.item)!) !== '');
-    await this.options.reader.links(known.map(({ item }) => item), this.articles);
-    await this.lookUp(known.map(({ item }) => this.articles.get(item)!).map(article => ({ article, text: textOf(article) })));
-    const linking = new Set(known.map(({ item }) => item));
-    const asked: Asked[] = [];
-    const unread: string[] = [];
-    for (const place of places) {
+    askable: (place: HomePlace, person: Person) => boolean = () => true,
+  ): Promise<Asked[]> {
+    const texts = places.flatMap((place) => {
       const article = this.articles.get(place.item)!;
       const text = textOf(article);
-      if (text === '') continue;
-      const titles = linking.has(place.item) ? titlesNamed(text, article.links ?? []) : [];
-      const linked = titles.map(title => ({ title, person: this.people.get(article.wiki)?.get(title) }));
-      if (linking.has(place.item) && (article.links === null || linked.some(({ person }) => person === undefined))) {
-        unread.push(place.item);
-        continue;
-      }
-      const people = askedAbout(text, this.listedIn(article.wiki, text), linked.flatMap(({ title, person }) => (person ? [{ ...person, title }] : [])))
-        .filter(person => askable(place, person));
-      asked.push({ place, article: { place: article.title, text }, people });
-    }
-    return { asked, unread };
+      if (text === '') return [];
+      return [{ place, article, text, wiki: article.wiki, titles: wikisOf(place) >= KNOWN_HOUSE_WIKIS ? titlesNamed(text, article.links) : [] }];
+    });
+    const linked = await this.linkedIn(texts);
+    return texts.map(({ place, article, text, wiki, titles }) => {
+      const people = titles.flatMap((title) => {
+        const person = linked.get(wiki)?.get(title);
+        return person ? [{ ...person, title }] : [];
+      });
+      return {
+        place, article: { place: article.title, text },
+        people: askedAbout(text, this.listedIn(wiki, text), people).filter(person => askable(place, person)),
+      };
+    });
   }
 }
 
@@ -135,31 +139,28 @@ function asking(what: string, onPhase: (message: string) => void): Pick<HomeRead
 
 /** Whose home every place's article says it was. */
 export async function whoseHomes(places: readonly HomePlace[], options: WhoseOptions): Promise<WhoseHomes> {
-  const { reader, listed, jev, onPhase } = options;
+  const { store, listed, jev, onPhase } = options;
   const editions = editionsOf(places);
-  const articles = await reader.articles(editions);
-  const read = new Map<string, ArticleLives>();
-  for (const item of editions.keys()) if (!articles.has(item)) read.set(item, 'unread');
+  const articles = await store.articles([...editions.keys()]);
+  // A place with an article in none of the editions read is absent here: its people's statements alone decide it.
+  const without = places.filter(({ item, tomb }) => !tomb && editions.has(item) && !articles.has(item));
+  const read = new Map<string, ArticleLives>(without.map(({ item }) => [item, 'no-article']));
   const withArticle = places.filter(({ item, tomb }) => !tomb && articles.has(item));
-  const whose = new Whose(options, articles);
+  // By the articles as they were kept: a place may have gained one in an earlier edition since.
+  const languages = [...new Set([...articles.values()].map(({ wiki }) => languageOfWiki(wiki)))].sort();
+  const whose = new Whose(options, articles, await options.namesIn(languages));
 
-  const openings = await whose.asked(withArticle, ({ opening }) => opening);
-  for (const item of openings.unread) read.set(item, 'unread');
-  const why = await answered(openings.asked, {
+  onPhase('Reading whom the articles name...');
+  const why = await answered(await whose.asked(withArticle, ({ opening }) => opening), {
     ...jev, ...asking('the openings say', onPhase),
   }, read);
 
   // Nobody: the opening admits no one, or names no one at all.
   const nobody = withArticle.filter(({ item }) => (read.get(item) ?? []).length === 0);
-  await reader.further(nobody.map(({ item }) => item), articles);
-  const further = nobody.filter(({ item }) => articles.get(item)?.further !== null && articles.get(item)?.revision !== null);
-  for (const { item } of nobody) if (articles.get(item)?.further === null && articles.get(item)?.revision !== null) read.set(item, 'unread');
-  const texts = await whose.asked(further, article => article.further ?? '', (place, person) =>
-    listed.has(person.wikidata) || (wikisOf(place) >= KNOWN_HOUSE_WIKIS && namedAfter(person.name, Object.values(place.titles))));
-  for (const item of texts.unread) read.set(item, 'unread');
-  const furtherWhy = await answered(texts.asked, {
+  const furtherWhy = await answered(await whose.asked(nobody, ({ further }) => further, (place, person) =>
+    listed.has(person.wikidata) || (wikisOf(place) >= KNOWN_HOUSE_WIKIS && namedAfter(person.name, Object.values(place.titles)))), {
     ...jev, ...asking('the articles say further', onPhase),
   }, read);
   if (jev.isCancelled?.()) throw new Error('Sync cancelled');
-  return { read, articles: articles.size, why: why ?? furtherWhy };
+  return { read, articles: articles.size, unknown: whose.unknown, why: why ?? furtherWhy };
 }

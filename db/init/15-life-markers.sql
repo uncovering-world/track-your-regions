@@ -125,50 +125,11 @@ SELECT 15, 'Famous people''s houses',
  WHERE NOT EXISTS (SELECT 1 FROM experience_sources s WHERE s.id = 15);
 SELECT setval('experience_sources_id_seq', GREATEST((SELECT MAX(id) FROM experience_sources), 1));
 
--- The Wikipedia article of one place that may be somebody's home, as the run of source 15 last read
--- it (ADR-0293 decision 4): no dump held here carries an article's text, so it is read live and kept
--- by revision, and a later run reads again only an article edited since. Writer and reader:
--- services/sync/lifeHomes/articleStore.ts.
-CREATE TABLE IF NOT EXISTS workbench.life_home_articles (
-    -- the place's item: the Casa Azul's
-    item       varchar(16) NOT NULL CONSTRAINT life_home_articles_pkey PRIMARY KEY
-        CONSTRAINT life_home_articles_item_check CHECK (item ~ '^Q[1-9][0-9]*$'),
-    -- the edition read and the article's title there: enwiki, 'Frida Kahlo Museum'. English where the
-    -- place has an English article, else the first of the editions articleOf() lists
-    wiki       varchar(40) NOT NULL CONSTRAINT life_home_articles_wiki_check CHECK (wiki <> ''),
-    title      text NOT NULL CONSTRAINT life_home_articles_title_check CHECK (title <> ''),
-    -- the revision the texts are of, NULL where the edition holds no such page
-    revision   bigint,
-    -- the article's opening on one line, as much of it as Jev is sent; empty where it has none
-    opening    text NOT NULL,
-    -- the first of the whole article on one line, read only where the opening admitted nobody
-    further    text,
-    -- the titles the article links, asked only of a place with articles in three or more Wikipedias
-    links      text[],
-    read_at    timestamptz NOT NULL DEFAULT now(),
-    -- when the run last asked whether the article was edited since
-    checked_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT life_home_articles_missing_page CHECK (revision IS NOT NULL OR (opening = '' AND further IS NULL))
-);
-
--- Whom a title an article links and names is about (ADR-0293 decision 3): the person's item and name,
--- both NULL for a title that is no person. enwiki 'Diego Rivera' is Q171128. Kept so that a person
--- many houses link is looked up once. Writer and reader: services/sync/lifeHomes/articleStore.ts.
-CREATE TABLE IF NOT EXISTS workbench.life_home_links (
-    wiki        varchar(40) NOT NULL,
-    title       text NOT NULL,
-    person      varchar(16) CONSTRAINT life_home_links_person_check CHECK (person ~ '^Q[1-9][0-9]*$'),
-    -- the person's English name, or the one Wikidata gives for every language
-    name        text,
-    resolved_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT life_home_links_pkey PRIMARY KEY (wiki, title),
-    CONSTRAINT life_home_links_named CHECK ((person IS NULL) = (name IS NULL))
-);
-
 -- The Wikipedia articles of the places that may have been somebody's home, cut from Wikimedia's weekly
 -- search indexes (#3426, ADR-0300). UNLOGGED for the reason every copy of a dump is: each row is made
 -- again from it, and the record of the editions goes with the rows in a crash, so the next build
--- reads again what is gone. Writer and reader: services/dumps/houseArticles/articleTables.ts.
+-- reads again what is gone. Writer: services/dumps/houseArticles/articleTables.ts. Reader:
+-- services/sync/lifeHomes/articleStore.ts.
 CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_articles (
     -- the place's item: Finca Vigía's
     item     varchar(16) NOT NULL CONSTRAINT house_articles_pkey PRIMARY KEY
@@ -187,7 +148,7 @@ CREATE INDEX IF NOT EXISTS house_articles_wiki ON workbench.house_articles (wiki
 
 -- The item of each title those articles link and name, a redirect's title giving the item of the
 -- article it leads to. A title of a page with no item, or of no page, has no row.
--- Writer and reader: services/dumps/houseArticles/articleTables.ts.
+-- Writer: services/dumps/houseArticles/articleTables.ts. Reader: services/sync/lifeHomes/articleStore.ts.
 CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_article_links (
     wiki  varchar(40) NOT NULL,
     title text NOT NULL,
@@ -245,7 +206,7 @@ CREATE TABLE IF NOT EXISTS workbench.life_home_readings (
     -- the article's title, which the question names the place by
     place         text NOT NULL CONSTRAINT life_home_readings_place_check CHECK (place <> ''),
     -- SHA-256 of the title and the text as Jev was sent them (articleKey in services/jev/homeQuestion.ts);
-    -- the text itself is in life_home_articles until the article is edited
+    -- the text itself is in house_articles until a later build brings another
     text_sha256   char(64) NOT NULL CONSTRAINT life_home_readings_text_sha256_check CHECK (text_sha256 ~ '^[0-9a-f]{64}$'),
     -- the version of the question asked (HOME_QUESTION_VERSION in services/jev/homeQuestion.ts)
     question      smallint NOT NULL CONSTRAINT life_home_readings_question_check CHECK (question > 0),

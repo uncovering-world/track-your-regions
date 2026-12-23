@@ -2,10 +2,10 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID, placeInSentence } from '@tyr/shared/commemorates';
 import { pool } from '../../db/index.js';
 import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
+import { HOUSE_EDITIONS } from '../../services/dumps/houseArticles/editions.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../../services/sync/experienceUpsert.js';
 import { syncLifeHomes } from '../../services/sync/lifeHomes/service.js';
-import { buildingsOfLives, peopleAmong } from '../../services/sync/lifeHomes/statements.js';
-import { readFurther, readItems, readLinks, readOpenings } from '../../services/sync/lifeHomes/wikipedia.js';
+import { buildingsOfLives } from '../../services/sync/lifeHomes/statements.js';
 import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
 import { getSyncStatus } from '../../services/sync/syncOrchestrator.js';
 import { editExperience } from './curationEditController.js';
@@ -72,14 +72,7 @@ vi.mock('../../services/sync/imageCredit.js', async importOriginal => ({
   ...await importOriginal<typeof import('../../services/sync/imageCredit.js')>(), fetchCommonsCredits: vi.fn(async () => new Map()),
 }));
 vi.mock('../../services/sync/lifeHomes/statements.js', () => ({
-  buildingsOfLives: vi.fn(), namesOfPeople: vi.fn(async () => new Map()), peopleAmong: vi.fn(async () => new Map()),
-}));
-vi.mock('../../services/sync/lifeHomes/wikipedia.js', async importOriginal => ({
-  ...await importOriginal<typeof import('../../services/sync/lifeHomes/wikipedia.js')>(),
-  readOpenings: vi.fn(), readFurther: vi.fn(),
-  readRevisions: vi.fn(async (_door: unknown, _wiki: string, titles: string[]) => new Map(titles.map(title => [title, 1]))),
-  readLinks: vi.fn(async (_door: unknown, _wiki: string, titles: string[]) => new Map(titles.map(title => [title, []]))),
-  readItems: vi.fn(async () => new Map()),
+  buildingsOfLives: vi.fn(), namesOfPeople: vi.fn(async () => new Map()),
 }));
 
 const textOf = (state: Record<string, unknown>) => String(state.inscription ?? state.text);
@@ -117,7 +110,34 @@ const buildOf = async (dump: string) => (await pool.query<{ id: number }>(
   "INSERT INTO dump_builds (dump, mode, status) VALUES ($1, 'local', 'success') RETURNING id", [dump],
 )).rows[0].id;
 
+async function clearArticles(): Promise<void> {
+  await pool.query('TRUNCATE house_articles, house_article_links, house_article_editions');
+  await pool.query("DELETE FROM dump_builds WHERE dump = 'wikipedia-articles'");
+}
+
+/** The copy of the houses' articles, whole, each read in the first of its editions; `links` gives the item of each title one links. */
+async function articlesOf(houses: readonly House[], links: Record<string, Record<string, string>> = {}): Promise<void> {
+  await clearArticles();
+  await pool.query(
+    "INSERT INTO house_article_editions (wiki, dump_date, build_id, looked_for, found) SELECT unnest($1::text[]), $2, $3, '{}', 0",
+    [HOUSE_EDITIONS, DUMP_DAY, await buildOf('wikipedia-articles')],
+  );
+  for (const { item, titles, opening } of houses) {
+    const wiki = HOUSE_EDITIONS.find(edition => titles[edition])!;
+    const linked = Object.entries(links[item] ?? {});
+    await pool.query(
+      `INSERT INTO house_articles (item, wiki, title, revision, opening, further, links)
+       VALUES ($1, $2, $3, 1, $4, 'A museum of a station. Yuri Gagarin opened it in 1961.', $5::text[])`,
+      [item, wiki, titles[wiki], opening, linked.map(([title]) => title)],
+    );
+    for (const [title, of] of linked) await pool.query('INSERT INTO house_article_links (wiki, title, item) VALUES ($1, $2, $3)', [wiki, title, of]);
+  }
+}
+/** The houses with other openings, by item. */
+const opening = (by: (house: House) => string | undefined) => HOUSES.map(house => ({ ...house, opening: by(house) ?? house.opening }));
+
 async function subsetOf(houses: readonly House[]): Promise<void> {
+  await articlesOf(houses);
   await clearSubset();
   await pool.query("INSERT INTO wikidata_subset_builds (build_id, dump_date, counts) VALUES ($1, $2, '{}')", [await buildOf('wikidata-entities'), DUMP_DAY]);
   await pool.query("INSERT INTO wikidata_class_closure (class, ancestor) SELECT $1, unnest($2::text[])", [HOUSE_MUSEUM, [HOUSE_MUSEUM, MUSEUM, BUILDING]]);
@@ -156,7 +176,8 @@ async function clearPlaces(): Promise<void> {
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1::int[]) OR folded_id = ANY($1::int[])', [ids]);
   await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [ids]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ids]);
-  await pool.query('TRUNCATE life_home_articles, life_home_links, life_home_readings, life_home_act_readings, life_marker_readings, life_act_readings');
+  await clearArticles();
+  await pool.query('TRUNCATE life_home_readings, life_home_act_readings, life_marker_readings, life_act_readings');
 }
 
 /** The closing line of the run a source just made. */
@@ -198,12 +219,6 @@ beforeEach(async () => {
   vi.mocked(askJevChoice).mockReset().mockImplementation(answerByWord);
   vi.mocked(askJevChoices).mockReset().mockImplementation(actsByWord);
   vi.mocked(buildingsOfLives).mockReset().mockResolvedValue(new Map());
-  vi.mocked(peopleAmong).mockReset().mockResolvedValue(new Map());
-  vi.mocked(readLinks).mockReset().mockImplementation(async (_door, _wiki, titles) => new Map(titles.map(title => [title, []])));
-  vi.mocked(readItems).mockReset().mockResolvedValue(new Map());
-  vi.mocked(readOpenings).mockReset().mockImplementation(async (_door, wiki, titles) => new Map(titles.map(title =>
-    [title, { revision: 1, opening: HOUSES.find(house => house.titles[wiki] === title)?.opening ?? '' }])));
-  vi.mocked(readFurther).mockReset().mockResolvedValue('A museum of a station. Yuri Gagarin opened it in 1961.');
   await clearPlaces();
   await subsetOf(HOUSES);
 });
@@ -236,18 +251,24 @@ describe("a run of famous people's houses (ADR-0293)", () => {
 
   it('says who each person was and links their article, on a list or not (#3363)', async () => {
     const DAUGHTER = 'Q990033492';
-    vi.mocked(readLinks).mockImplementation(async (_door, _wiki, titles) => new Map(titles.map(title => [title, title === 'Finca Vigía' ? ['Greta Holm'] : []])));
-    vi.mocked(readItems).mockResolvedValue(new Map([['Greta Holm', DAUGHTER]]));
-    vi.mocked(peopleAmong).mockResolvedValue(new Map([[DAUGHTER, 'Greta Holm']]));
-    // Hemingway is no longer named there, so the house is of somebody on no list.
-    vi.mocked(readOpenings).mockImplementation(async (_door, wiki, titles) => new Map(titles.map(title =>
-      [title, { revision: 1, opening: title === 'Finca Vigía' ? 'The house where Greta Holm lived.' : HOUSES.find(house => house.titles[wiki] === title)?.opening ?? '' }])));
+    const [ESTATE, UNHEARD_OF] = ['Q990033496', 'Q990033497'];
+    // Hemingway is no longer named there, so the house is of somebody on no list. Of the two other links, one is
+    // an estate, which the Wikidata copy says is no person, and one the copy does not hold.
+    await articlesOf(
+      opening(({ item }) => (item === FINCA ? 'The house where Greta Holm lived, on the Lookout Estate. Lena Dahl built it.' : undefined)),
+      { [FINCA]: { 'Greta Holm': DAUGHTER, 'Lookout Estate': ESTATE, 'Lena Dahl': UNHEARD_OF } },
+    );
+    await pool.query("INSERT INTO wikidata_entities (id, sitelink_count, entity) SELECT unnest($1::text[]), 1, '{}'", [[DAUGHTER, ESTATE]]);
+    await pool.query(
+      "INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item) VALUES ($1, 'P31', $1 || '$1', 0, 'Q5'), ($2, 'P31', $2 || '$1', 0, $3)",
+      [DAUGHTER, ESTATE, BUILDING],
+    );
     await pool.query(
       `INSERT INTO wikidata_labels (id, language, label, description) VALUES
          ($1, 'en', 'Yuri Gagarin', 'Soviet cosmonaut (1934–1968)'), ($2, 'en', 'Greta Holm', 'Danish painter (1880–1950)')`, [GAGARIN, DAUGHTER],
     );
     await pool.query("INSERT INTO wikidata_sitelinks (id, site, title) VALUES ($1, 'enwiki', 'Yuri Gagarin'), ($2, 'dawiki', 'Greta Holm')", [GAGARIN, DAUGHTER]);
-    await runHomes();
+    expect(await runHomes()).toContain('Linked articles not asked about, as the Wikidata copy does not hold them: 1');
     const { rows } = await pool.query(
       'SELECT item, article_url, description FROM experience_subjects WHERE item = ANY($1) ORDER BY item', [[GAGARIN, DAUGHTER]],
     );
@@ -255,6 +276,12 @@ describe("a run of famous people's houses (ADR-0293)", () => {
       { item: GAGARIN, article_url: 'https://en.wikipedia.org/wiki/Yuri_Gagarin', description: 'Soviet cosmonaut (1934–1968)' },
       { item: DAUGHTER, article_url: 'https://da.wikipedia.org/wiki/Greta_Holm', description: 'Danish painter (1880–1950)' },
     ]);
+
+    // The next Wikidata copy no longer holds her: nobody can say whether she is a person, so her house stands.
+    await pool.query('DELETE FROM wikidata_claims WHERE subject = $1', [DAUGHTER]);
+    await pool.query('DELETE FROM wikidata_entities WHERE id = $1', [DAUGHTER]);
+    expect(await runHomes()).toContain('. Houses left as they are, as this run could not tell whose they were: 1');
+    expect((await kindHolds())[FINCA].admission).toBe('admitted');
   });
 
   it('leaves out a school the person only studied at, and keeps their museum in one (ADR-0294)', async () => {
@@ -264,8 +291,6 @@ describe("a run of famous people's houses (ADR-0293)", () => {
       { ...at, item: SCHOOL, label: 'Industrial School', titles: { enwiki: 'Saratov Industrial School' } },
       { ...at, item: SCHOOL_MUSEUM, label: 'Gagarin Museum', titles: { enwiki: 'Gagarin Museum (Saratov)' } }];
     await subsetOf(houses);
-    vi.mocked(readOpenings).mockImplementation(async (_door, wiki, titles) => new Map(titles.map(title =>
-      [title, { revision: 1, opening: houses.find(house => house.titles[wiki] === title)?.opening ?? '' }])));
     expect(await runHomes()).toContain('Places where the person only studied, left out: 1');
     expect(Object.keys(await kindHolds())).toEqual([CASA_AZUL, FINCA, KLUSHINO, SCHOOL_MUSEUM]);
     expect((await card(await placeOf(SCHOOL_MUSEUM))).commemorates).toMatchObject([{ qid: GAGARIN, acts: ['studied'] }]);
@@ -273,9 +298,9 @@ describe("a run of famous people's houses (ADR-0293)", () => {
 
   it('asks nothing it has asked and changes nothing the second time', async () => {
     await runHomes();
-    const asked = [readOpenings, readFurther, askJevChoice, askJevChoices].map(ask => vi.mocked(ask).mock.calls.length);
+    const asked = [askJevChoice, askJevChoices].map(ask => vi.mocked(ask).mock.calls.length);
     expect(await runHomes()).toMatch(/0 created, 0 updated, 3 unchanged/);
-    expect([readOpenings, readFurther, askJevChoice, askJevChoices].map(ask => vi.mocked(ask).mock.calls.length)).toEqual(asked);
+    expect([askJevChoice, askJevChoices].map(ask => vi.mocked(ask).mock.calls.length)).toEqual(asked);
   });
 
   it('writes nothing in a dry run, and keeps what it read', async () => {
@@ -283,7 +308,8 @@ describe("a run of famous people's houses (ADR-0293)", () => {
     const before = await kindHolds();
     await runHomes({ dryRun: true });
     expect(await kindHolds()).toEqual(before);
-    expect((await pool.query('SELECT count(*)::int AS kept FROM life_home_articles')).rows[0].kept).toBe(4);
+    // Gagarin is asked about twice at the station, whose opening does not admit him: of it, and of the article further.
+    expect((await pool.query('SELECT count(*)::int AS kept FROM life_home_readings')).rows[0].kept).toBe(5);
   });
 
   it('admits a house by the person\'s own statement where its article says nothing', async () => {
@@ -295,22 +321,25 @@ describe("a run of famous people's houses (ADR-0293)", () => {
     expect(rows).toEqual([{ read_from: 'statement', statement: 'Q7327$1' }]);
   });
 
-  it('leaves a house it holds standing where nothing answers, and takes off one whose article stopped saying so', async () => {
+  it('leaves a house it holds standing where the copy has no article of it, and takes off one whose article stopped saying so', async () => {
     await runHomes();
-    await pool.query('TRUNCATE life_home_readings, life_home_articles');
+    await pool.query('DELETE FROM house_articles');
     vi.mocked(buildingsOfLives).mockResolvedValueOnce(new Map([[STATION, [{ person: GAGARIN, act: 'worked', statement: 'Q7327$2' }]]]));
-    vi.mocked(readOpenings).mockRejectedValue(new Error('503'));
-    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     // Partial: a run that could not read most of what it holds sweeps nothing away.
-    expect(await runHomes({}, 'partial')).toContain('as Wikipedia did not answer for some: 3 houses left as they are, 0 new places');
+    expect(await runHomes({}, 'partial')).toContain('. Houses left as they are, as this run could not tell whose they were: 3');
     expect(Object.values(await kindHolds()).map(({ admission }) => admission)).toEqual(['admitted', 'admitted', 'admitted', 'admitted']);
 
-    vi.mocked(readOpenings).mockImplementation(async (_door, _wiki, titles) => new Map(titles.map(title =>
-      [title, { revision: 2, opening: title.startsWith('Gagarin') ? 'A museum.' : 'The house where Frida Kahlo and Ernest Hemingway lived.' }])));
+    await articlesOf(opening(({ item }) => (item === KLUSHINO ? 'A museum.' : 'The house where Frida Kahlo and Ernest Hemingway lived.')));
     await runHomes();
     const { [KLUSHINO]: left, ...stay } = await kindHolds();
     expect(left.admission).not.toBe('admitted');
     expect([stay[CASA_AZUL], stay[FINCA]].map(({ admission }) => admission)).toEqual(['admitted', 'admitted']);
+  });
+
+  it('does not start without a whole copy of the articles, and says what to build', async () => {
+    await pool.query("DELETE FROM house_article_editions WHERE wiki = 'fawiki'");
+    await expect(runHomes()).rejects.toThrow('The copy of the articles about houses is missing or not whole');
+    expect(await kindHolds()).toEqual({});
   });
 
   it('honours a curator\'s refusal in every later run', async () => {
@@ -512,12 +541,6 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     const plaque = await placeOf(plaqueRef(HEMINGWAY_PLAQUE));
     await visit(plaque);
     await subsetOf([...HOUSES, NEXT_DOOR]);
-    const others = vi.mocked(readOpenings).getMockImplementation()!;
-    vi.mocked(readOpenings).mockImplementation(async (door, wiki, titles) => {
-      const read = await others(door, wiki, titles);
-      if (read.has(NEXT_DOOR.titles[wiki])) read.set(NEXT_DOOR.titles[wiki], { revision: 1, opening: NEXT_DOOR.opening });
-      return read;
-    });
     expect(await runHomes()).toMatch(/2 created, 2 updated.*0 errors/);
     const once = await kindHolds();
     expect(once[FINCA].place).toBe(plaque);

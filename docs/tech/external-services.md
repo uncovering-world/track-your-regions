@@ -167,16 +167,8 @@ and is switched off in June 2027, and its hostname does not move over.
     articles, extracts), `sync/visit/visitReading.ts` `articleLeads` (also behind a review card's first two sentences,
     `controllers/experience/reviewArticleLeads.ts`: a curator opening any review card, the articles
     not read in the last day, twenty titles an ask, waiting at most 5 s) and `articleLead`, and
-    `services/wikipediaCoordinate.ts`; and `sync/lifeHomes/wikipedia.ts`, a run of Famous people's
-    houses (#3349): openings twenty an ask, a whole article one an ask, the links of ten articles
-    together, the items of linked titles and the revisions fifty an ask, in every edition a house is
-    read in. Its first run makes about ten thousand requests: 631 for the openings of 11,776
-    articles, some 1,300 for links, 300 for the items of linked titles and 7,800 for whole articles,
-    which the service gives one a request (measured on 83 random places on 2026-12-22 and scaled). A
-    later run asks about 250 times for revisions, and for what was edited. With a quarter of a second
-    between them it stays under the 200 a minute of a client that names itself. A probe that sent no
-    contact got the 10 a minute of an unidentified one and a 429 at every seventh request. A run waits
-    as long as a 429 says, fifteen minutes in all, and the next goes on from what is kept
+    `services/wikipediaCoordinate.ts`. A run of Famous people's houses asks no Wikipedia: the articles
+    come from the weekly search indexes (dumps.wikimedia.org below, ADR-0300)
   - Commons: `sync/imageCredit.ts` (`extmetadata`, 50 titles a call), `sync/visit/commonsPhotos.ts`,
     `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `worldViewImport/geoshapeCache.ts`
     (a Commons `.map` file), `services/pictureFetch.ts` and `sync/lifeMarkers/photos.ts` (the files within
@@ -222,7 +214,8 @@ and is switched off in June 2027, and its hostname does not move over.
   lead a place. The text is CC BY-SA. Each read is flagged `modelInput`, so a site's
   `ai-input=no` signal would stop it, and enwiki states none; the robots check is asked of each
   edition's host it reads. Up to 1,500 characters of a house's opening, or 4,000 of its whole article,
-  in the edition it is read in, are sent to Jev by a run of Famous people's houses (ADR-0293).
+  in the edition it is read in, are sent to Jev by a run of Famous people's houses (ADR-0293), read
+  from the search indexes on dumps.wikimedia.org and not from an edition's host (ADR-0300).
 
 **Commons thumbnails** (`commons.wikimedia.org/wiki/Special:FilePath/…?width=N`, drawn by the
 reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).

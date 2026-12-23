@@ -2,8 +2,9 @@
  * What Wikidata says of the listed people themselves: the buildings their own
  * statements name as where they were born, died, lived or worked (ADR-0293
  * decision 2), and what each person is called in the languages their houses'
- * articles are written in. Asked live, since the subset keeps places and no
- * people; whether an answer is a building with a point is read from the subset.
+ * articles are written in. Asked live, since the subset keeps some people and
+ * not all of these, and their names in eight languages; whether an answer is a
+ * building with a point is read from the subset.
  *
  * A place of study (P69) is not asked: a university is no home (#3349).
  */
@@ -12,7 +13,7 @@ import type { LifeAct } from '@tyr/shared/commemorates';
 import { pool } from '../../../db/index.js';
 import { onEarthSql } from '../subset/kit.js';
 import { chunk, type QueryRunner } from '../wikidataQueries.js';
-import { extractQid, isQid, statementIdOf } from '../wikidataUtils.js';
+import { extractQid, statementIdOf } from '../wikidataUtils.js';
 
 const ACT_OF = { P19: 'born', P20: 'died', P551: 'lived', P937: 'worked' } as const satisfies Record<string, LifeAct>;
 type LifeProperty = keyof typeof ACT_OF;
@@ -98,27 +99,4 @@ export async function namesOfPeople(
     }
   }
   return names;
-}
-
-const LINKED_AN_ASK = 300;
-
-/** Which of the items are people, each with their English name, else the one Wikidata gives for every language, else null. */
-export async function peopleAmong(run: QueryRunner, items: readonly string[]): Promise<Map<string, string | null>> {
-  const people = new Map<string, string | null>();
-  // The ids come out of a wiki's answer, and only an id goes into the question.
-  for (const [i, batch] of chunk(items.filter(isQid), LINKED_AN_ASK).entries()) {
-    run.phase(`Reading which of the linked articles are of people: ${i * LINKED_AN_ASK} of ${items.length}`);
-    await run.step();
-    const rows = await run.sparql(`SELECT ?item ?en ?mul WHERE {
-      VALUES ?item { ${batch.map(id => `wd:${id}`).join(' ')} }
-      ?item wdt:P31 wd:Q5 .
-      OPTIONAL { ?item rdfs:label ?en . FILTER(LANG(?en) = "en") }
-      OPTIONAL { ?item rdfs:label ?mul . FILTER(LANG(?mul) = "mul") }
-    }`);
-    for (const row of rows) {
-      const item = extractQid(row.item?.value ?? '');
-      if (item) people.set(item, row.en?.value ?? row.mul?.value ?? null);
-    }
-  }
-  return people;
 }

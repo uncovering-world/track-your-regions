@@ -7,15 +7,15 @@
  *
  * A run computes the whole membership again: the buildings the listed people's
  * statements name (`statements.ts`), the places that may be a home
- * (`candidates.ts`), their articles (`articles.ts`, kept between runs), what each
+ * (`candidates.ts`), their articles (`articleStore.ts`), what each
  * says of the people it names (`whose.ts`), whose house each is (`choice.ts`) and
  * what they did there (`reading.ts`). What it does not choose leaves by the
  * ordinary sweep (ADR-0024), except a held house it could not read, which
  * stands (`FetchResult.unread`).
  *
- * The first run reads about ten thousand articles and takes hours. Every
- * article and every answer is kept as it comes, so a run cancelled or cut off
- * goes on from there the next time.
+ * The articles come from the copy cut from Wikimedia's weekly search indexes
+ * (ADR-0300), and without a whole one the run does not start. Every answer is
+ * kept as it comes, so a run cancelled or cut off goes on from there the next time.
  *
  * A house another kind already holds is the same place with one more record
  * (ADR-0143), and a person's marker within 150 m becomes the house
@@ -33,6 +33,7 @@ import { creditToWrite, fetchCommonsCredits, readStoredCredits, type ImageCredit
 import { upsertExperienceRecord } from '../experienceUpsert.js';
 import { liveSparql } from '../landmarkSyncService.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
+import { latestArticles } from '../../dumps/houseArticles/articleTables.js';
 import { subsetPlacedPoolOfIds } from '../subset/publicArt.js';
 import { subsetRunner } from '../subset/reader.js';
 import { subsetRunDoor, unreadOnSubset } from '../subset/runDoor.js';
@@ -40,7 +41,6 @@ import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig 
 import { orchestrateSync } from '../syncOrchestrator.js';
 import type { SyncProgress, SyncRunOptions } from '../types.js';
 import { chunk, type QueryRunner } from '../wikidataQueries.js';
-import { CATEGORY_WAIT_BUDGET_MS } from '../wikipediaCategories.js';
 import { delay, isQid, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage, WIKIDATA_USER_AGENT } from '../wikidataUtils.js';
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import {
@@ -50,15 +50,14 @@ import { typeValues } from '@tyr/shared/placeTypes';
 import { placesOfSource, type House, type JoinMarkers, type LifePlace } from '../lifeMarkers/houses.js';
 import { heldLifePlace, livesAfter, madeOf } from '../lifeMarkers/lifePlace.js';
 import { studiedOnly } from '../lifeMarkers/studies.js';
-import { ArticleReader } from './articles.js';
-import { articleOf, databaseArticles, editionsOf, type ArticleStore } from './articleStore.js';
-import { chooseHomes, isTheirMuseum, type ChosenHome, type HomeChoice, type HomeLife, type HomePlace } from './choice.js';
+import { articleOf, databaseArticles, type ArticleStore } from './articleStore.js';
+import { chooseHomes, isTheirMuseum, type ChosenHome, type HeldHomes, type HomeChoice, type HomeLife, type HomePlace } from './choice.js';
 import { homeKey, type HomePair } from './homeText.js';
 import { candidateHomes, heldHomes } from './pool.js';
 import { readHomeActs } from './reading.js';
 import { databaseHomeReadings, type HomeReadingStore } from './readingStore.js';
 import { namesOfPeople } from './statements.js';
-import { languageOfWiki, whoseHomes, type WhoseHomes } from './whose.js';
+import { whoseHomes, type WhoseHomes } from './whose.js';
 
 const LOG_PREFIX = '[Famous People\'s Houses Sync]';
 
@@ -79,25 +78,17 @@ export interface HomeRun {
   wikidata: QueryRunner;
   isCancelled: () => boolean;
   onPhase: (message: string) => void;
-  onWait?: (wait: Parameters<typeof waitMessage>[1], budget: WaitBudget) => void;
 }
 
 /** What the articles say, and which places the run chooses by them and by the people's statements. */
 export async function readAndChoose(
-  places: readonly HomePlace[], listed: ReadonlyMap<string, ListedPerson>, held: ReadonlySet<string>, run: HomeRun,
-): Promise<HomeChoice & Pick<WhoseHomes, 'articles' | 'why'> & { articlesFailed: boolean }> {
+  places: readonly HomePlace[], listed: ReadonlyMap<string, ListedPerson>, held: HeldHomes, run: HomeRun,
+): Promise<HomeChoice & Omit<WhoseHomes, 'read'>> {
   const { isCancelled, onPhase } = run;
-  const budget = new WaitBudget(CATEGORY_WAIT_BUDGET_MS);
-  const reader = new ArticleReader({
-    store: run.articles, wikidata: run.wikidata, onPhase,
-    door: { userAgent: WIKIDATA_USER_AGENT, budget, isCancelled, onWait: wait => run.onWait?.(wait, budget) },
+  const { read, ...rest } = await whoseHomes(places, {
+    store: run.articles, listed, onPhase, namesIn: languages => namesOfPeople(run.wikidata, [...listed.keys()], languages), jev: { store: run.readings, isCancelled },
   });
-  const languages = [...new Set([...editionsOf(places).values()].map(({ wiki }) => languageOfWiki(wiki)))].sort();
-  const names = await namesOfPeople(run.wikidata, [...listed.keys()], languages);
-  const { read, articles, why: unreadWhy } = await whoseHomes(places, {
-    reader, listed, names, onPhase, jev: { store: run.readings, isCancelled },
-  });
-  return { ...chooseHomes(places, read, listed, held), articles, why: unreadWhy, articlesFailed: reader.failed };
+  return { ...chooseHomes(places, read, listed, held, rest.unknown), ...rest };
 }
 
 /** Each admitted person with the text that says so, for what they did there. */
@@ -181,7 +172,6 @@ function runOf(progress: SyncProgress): HomeRun {
     },
     isCancelled: () => progress.cancel,
     onPhase: (message) => { progress.statusMessage = message; },
-    onWait: (wait, budget) => { progress.statusMessage = waitMessage('Wikipedia', wait, budget); },
   };
 }
 
@@ -189,13 +179,16 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   if (!await subsetRunDoor(LIFE_HOMES_SOURCE_ID, progress)) {
     throw new Error('Famous people\'s houses are read from the local Wikidata subset: switch the source to it, then start this sync again');
   }
+  if (!(await latestArticles())?.readable) {
+    throw new Error('The copy of the articles about houses is missing or not whole: start its build under Public Dumps, then start this sync again');
+  }
   const run = runOf(progress);
   const listed = readFamousPeople();
   const [held, gone] = [await heldHomes(), await unreadOnSubset(LIFE_HOMES_SOURCE_ID)];
   // What the subset does not hold it says nothing about: such a house stands.
   for (const { externalId } of gone) held.delete(externalId);
   const places = await candidateHomes(listed, held, run);
-  const { chosen, standing, waiting, articles, why: unreadWhy, articlesFailed } = await readAndChoose(places, listed, held, run);
+  const { chosen, standing, waiting, articles, noArticle, unknown, why: unreadWhy } = await readAndChoose(places, listed, held, run);
   const acts = await readHomeActs(pairsOf(chosen), {
     store: run.readings, isCancelled: run.isCancelled,
     onAsked: (asked, of) => run.onPhase(`Reading what each person did there: ${asked} of ${of}`),
@@ -209,7 +202,7 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   state.stored = await readStoredCredits(LIFE_HOMES_SOURCE_ID);
   state.credits = await creditsOf(items, progress);
   progress.lifeHomes = {
-    articles, standing: standing.length, waiting, why: unreadWhy, articlesFailed, actsUnread: acts.unread, actsWhy: acts.why,
+    articles, standing: standing.length, waiting, noArticle, unknown: unknown.size, why: unreadWhy, actsUnread: acts.unread, actsWhy: acts.why,
     studied: homes.length - items.length,
   };
   return {

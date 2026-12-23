@@ -193,16 +193,18 @@ export interface LifeMarkersTally {
  * places that may be somebody's home, and the houses it had to leave as they are.
  */
 export interface LifeHomesTally {
-  /** Articles read, this run or an earlier one and unchanged since. */
+  /** Articles read, out of the copy of them (ADR-0300). */
   articles: number;
   /** Held houses left as they are, unread. */
   standing: number;
-  /** New places left for the next run, unread. */
+  /** New places Jev did not answer of, left for the next run. */
   waiting: number;
   /** Houses left out because the person only studied there (ADR-0294). */
   studied: number;
-  /** Whether Wikipedia left any article, or whom one links, unread. */
-  articlesFailed: boolean;
+  /** New places whose article the copy does not hold, left for a build of it that does. */
+  noArticle: number;
+  /** Linked items the Wikidata copy does not hold, which nobody was asked about. */
+  unknown: number;
   /** Why Jev left any unread; null where it answered of every person. */
   why: LifeMarkersTally['why'];
   /** People of the houses written of whom it was not read what they did there. */
