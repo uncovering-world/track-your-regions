@@ -45,6 +45,10 @@
  * takes that back lets them join again. The picture and the text the kind had put on the part go by the
  * step that asked for the separation (`heldItemStep.ts`).
  *
+ * A part whose last kind leaves it, by a curator's separation or the
+ * catalogue's, gives the new place what that kind alone had written on it, and
+ * the undo brings it back at once (`kindContent.ts`).
+ *
  * What keeps the two apart after a curator's separation is the curator's word
  * in the identifier registry (ADR-0144 decision 4): where the original still
  * claims the identifier the membership carried — a World Heritage site's item,
@@ -62,8 +66,10 @@ import {
 import { KINDS, MEMBERSHIPS, kindRecordSql } from '../../db/membership.js';
 import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { SAME_GROUP } from '../../db/placeWholes.js';
+import { separatedRecordsSql } from '../../db/separations.js';
 import { moveChangesOfPlace } from '../../services/sync/changeRecorder.js';
 import { moveHeldDecisions } from './heldDecisions.js';
+import { bringKindContentBack, takeKindContentOff } from './kindContent.js';
 import { moveMemberships, moveSiteLineRecord } from './membershipWriter.js';
 import { takeBackIdentifierVerdict, writeIdentifierVerdict } from './placeIdentifierVerdictWriter.js';
 import { mergePlaces } from './placeMerge.js';
@@ -325,7 +331,10 @@ export async function separateMembership(
     const moved = await moveWhatIsItsOwn(client, original, separated, membershipIds, found.sources);
     // A part with no kind of its own left is named and placed for its line again;
     // one that still holds one is left alone (`followTheirRecords`).
-    if (found.is_part) await followTheirRecords(client, original, null);
+    if (found.is_part) {
+      await takeKindContentOff(client, original, separated, found.sources);
+      await followTheirRecords(client, original, null);
+    }
     const verdictWritten = await writeRefers(client, original, separated, identifier, separatedBy);
     const inserted = await client.query<{ id: number }>(
       `INSERT INTO experience_separations (original_id, separated_id, membership_id, scheme, value, verdict_written, separated_by, moved)
@@ -368,8 +377,10 @@ export async function undoSeparation(
 ): Promise<{ result?: { separationId: number; mergeId: number; originalId: number; separatedId: number }; refusal?: Refusal }> {
   const found = (await pool.query<{
     original_id: number; separated_id: number; undone_at: Date | null; scheme: string | null; value: string | null; verdict_written: boolean;
+    sources: number[];
   }>(
-    `SELECT s.original_id, s.separated_id, s.undone_at, s.scheme, s.value, s.verdict_written
+    `SELECT s.original_id, s.separated_id, s.undone_at, s.scheme, s.value, s.verdict_written,
+            ARRAY(SELECT m.source_id FROM ${MEMBERSHIPS} m WHERE m.id = ANY(${separatedRecordsSql('s')}) ORDER BY m.id) AS sources
        FROM experience_separations s WHERE s.id = $1`, [separationId],
   )).rows[0];
   if (!found) return { refusal: { status: 404, error: 'Separation not found' } };
@@ -394,6 +405,7 @@ export async function undoSeparation(
     detail: { separationId },
     within: async (client, mergeId, locks) => {
       await returnSeparatedUnescoText(client, locks.survivor, locks.folded, separationId);
+      await bringKindContentBack(client, locks.survivor, locks.folded, found.sources);
       if (found.verdict_written && found.scheme && found.value) {
         await client.query('SELECT lock_place_identifiers($1, ARRAY[$2::text])', [found.scheme, found.value]);
         await takeBackIdentifierVerdict(client, { experienceId: found.original_id, scheme: found.scheme, value: found.value });

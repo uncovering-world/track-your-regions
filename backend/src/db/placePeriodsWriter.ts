@@ -443,6 +443,33 @@ export async function writeConditions(
   return { bridged };
 }
 
+/**
+ * Give the place `to` the periods the source's run wrote on `from` for the
+ * place as a whole, each list as it stands: those of one kind move with their
+ * record. Not a list a curator decided, nor one `to` holds or a curator claimed
+ * there, emptied perhaps. Where a kind leaves a part for a place of its own,
+ * or comes back (`kindContent.ts`).
+ */
+export async function copySourcePeriods(client: PoolClient, from: LockedExperience, to: LockedExperience, sourceId: number): Promise<void> {
+  const [brought, held] = [await heldPeriodsOf(client, from.id), await heldPeriodsOf(client, to.id)];
+  const { rows: [{ claims }] } = await client.query<{ claims: string[] }>(
+    'SELECT curated_fields AS claims FROM experiences WHERE id = $1', [to.id],
+  );
+  for (const says of PERIOD_SAYS) {
+    const list = brought[says];
+    if (!list || list.sourceId !== sourceId || statedByCurator(list) || held[says] || claims.includes(says)) continue;
+    await writeList(client, to, says, list.periods, { sourceId, decidedBy: null }, null);
+  }
+}
+
+/** Take the periods the source's run wrote for the place as a whole off it; one a curator decided stays. */
+export async function clearSourcePeriods(client: PoolClient, lock: LockedExperience, sourceId: number): Promise<void> {
+  await client.query(
+    'DELETE FROM place_periods WHERE experience_id = $1 AND kind_id IS NULL AND source_id = $2 AND decided_at IS NULL',
+    [lock.id, sourceId],
+  );
+}
+
 /** Write one list whole, as `writePlacePeriods` says, a place's past positions among them. */
 async function writeList(
   client: PoolClient, lock: LockedExperience, says: PeriodSays, periods: readonly SourcedPeriod[], by: PeriodsBy, kindId: number | null,

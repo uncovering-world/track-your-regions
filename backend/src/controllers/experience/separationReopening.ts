@@ -2,14 +2,17 @@
  * What the undo of a merge does for a separation that merge had undone
  * (ADR-0144 decision 5): the two are separate again, so the separation
  * stands again — its record reopened, the curator's `refers` word written on
- * the original once more, and the travellers' questions raised again. Its
- * own module, since `placeMerge.ts` reads it and `membershipSeparation.ts`
- * reads `placeMerge.ts`.
+ * the original once more, the travellers' questions raised again, and what a
+ * part's last kind alone had written taken off the part again
+ * (`kindContent.ts`). Its own module, since `placeMerge.ts` reads it and
+ * `membershipSeparation.ts` reads `placeMerge.ts`.
  */
 
 import type { PoolClient } from 'pg';
 import { releaseUnescoText, type LockedExperience } from '../../db/experienceWriter.js';
 import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS } from '../../db/membership.js';
+import { separatedRecordsSql } from '../../db/separations.js';
+import { takeKindContentOff } from './kindContent.js';
 import { writeIdentifierVerdict } from './placeIdentifierVerdictWriter.js';
 import { askSeparatedVisits } from '../../db/visitWriter.js';
 
@@ -20,10 +23,10 @@ export async function reopenSeparationsUndoneBy(
   separated: LockedExperience,
   original: LockedExperience,
 ): Promise<void> {
-  const reopened = await client.query<{ id: number; original_id: number; scheme: string | null; value: string | null; verdict_written: boolean }>(
-    `UPDATE experience_separations SET undone_at = NULL, undone_by = NULL, merge_id = NULL
+  const reopened = await client.query<{ id: number; original_id: number; records: number[]; scheme: string | null; value: string | null; verdict_written: boolean }>(
+    `UPDATE experience_separations s SET undone_at = NULL, undone_by = NULL, merge_id = NULL
       WHERE merge_id = $1
-      RETURNING id, original_id, scheme, value, verdict_written`,
+      RETURNING id, original_id, ${separatedRecordsSql('s')} AS records, scheme, value, verdict_written`,
     [mergeId],
   );
   // UNESCO's text came back with the undone separation; standing again, the
@@ -35,6 +38,10 @@ export async function reopenSeparationsUndoneBy(
   );
   if (reopened.rows.length > 0 && (unescoLeft.rowCount ?? 0) > 0) await releaseUnescoText(client, original);
   for (const separation of reopened.rows) {
+    const left = await client.query<{ source_id: number }>(
+      `SELECT source_id FROM ${MEMBERSHIPS} WHERE id = ANY($1::int[]) ORDER BY id`, [separation.records],
+    );
+    await takeKindContentOff(client, original, separated, left.rows.map(row => row.source_id));
     if (separation.verdict_written && separation.scheme && separation.value) {
       await client.query('SELECT lock_place_identifiers($1, ARRAY[$2::text])', [separation.scheme, separation.value]);
       await writeIdentifierVerdict(client, {

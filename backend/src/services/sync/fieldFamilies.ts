@@ -69,6 +69,17 @@ export const FAMILY_FIELDS: Readonly<Record<SourceFamily, FamilyFields>> = {
 const familyOf = (sourceId: number): SourceFamily | null => SOURCE_FAMILY[sourceId] ?? null;
 
 /**
+ * The metadata a source's own runs write on a place, which goes with its kind
+ * when that leaves (`clearKindFields`, `db/experienceWriter.ts`); null for a
+ * source in no family, whose kind takes nothing along. The mark of UNESCO's
+ * text is left out: it goes with the text (`releaseUnescoText`).
+ */
+export function metadataOfSource(sourceId: number): readonly string[] | null {
+  const family = familyOf(sourceId);
+  return family && FAMILY_FIELDS[family].metadata.filter(key => key !== 'unesco');
+}
+
+/**
  * A field one family alone ever writes, which every other family's run keeps as
  * the place holds it whatever memberships stand: UNESCO's page about a site
  * (#1851). Migration 107 moved the World Heritage Centre addresses Wikidata had
