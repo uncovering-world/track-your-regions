@@ -17,7 +17,7 @@ const hold = vi.mocked(holdCopiesForReading);
 const read = vi.mocked(readPlacesOutlines);
 const release = vi.fn(async () => undefined);
 const BRITZ = 2914;
-const outlined: PlacesOutlinesRead = { sites: [], parts: [BRITZ], lines: [], placed: [BRITZ], waiting: [] };
+const outlined: PlacesOutlinesRead = { sites: [], parts: [BRITZ], lines: [], waiting: [] };
 
 /** A read that ends when the test says so. */
 function heldRead(): () => void {
@@ -56,13 +56,13 @@ describe('the outlines a curator\'s answer asks for', () => {
 
   it('logs a bridge whose line alone the answer changed, and nothing where nothing changed', async () => {
     const BRIDGE = 21702;
-    read.mockResolvedValueOnce({ sites: [], parts: [], lines: [BRIDGE], placed: [BRIDGE], waiting: [] });
+    read.mockResolvedValueOnce({ sites: [], parts: [], lines: [BRIDGE], waiting: [] });
     readOutlinesAfterCommit([BRIDGE]);
     await outlinesSettled();
     expect(console.log).toHaveBeenCalledWith(expect.stringContaining('and the lines of %s'), String(BRIDGE), 'none', 'none', String(BRIDGE), 'none');
 
     vi.mocked(console.log).mockClear();
-    read.mockResolvedValueOnce({ sites: [], parts: [], lines: [], placed: [], waiting: [] });
+    read.mockResolvedValueOnce({ sites: [], parts: [], lines: [], waiting: [] });
     readOutlinesAfterCommit([BRIDGE]);
     await outlinesSettled();
     expect(console.log).not.toHaveBeenCalled();

@@ -1765,8 +1765,8 @@ command line.
    and how many of each changed; a failure is a note, and the layer stays.
 
    **Between builds** (#3293), a run reads the same statements from the
-   layer in place for the places it created or moved, the set its own
-   placement read (`SyncProgress.moved`), and for the parts its search's
+   layer in place for the places it created or moved
+   (`SyncProgress.moved`), and for the parts its search's
    answers gave an item (`AcceptanceRun.onConfirmed`), as one of the steps after the run
    (`readPlacesOutlines`, `services/sync/osm/placesOutlines.ts`, called from
    `controllers/admin/afterRun.ts`): the outline of each site and square
@@ -1775,8 +1775,8 @@ command line.
    outlines they stand on as in a build; the line of each bridge, tunnel
    and dam among them (`writeLines`) and of each street and promenade
    (`writeStreetLines`), by step 8's rules and the street rules the layer is
-   cut by (`STREET_HIGHWAYS`, `STREET_REACH_M`); then it places again the places
-   whose outline or line changed and the parts that followed. Both the statements and
+   cut by (`STREET_HIGHWAYS`, `STREET_REACH_M`). Each write places the places it
+   changed at its commit. Both the statements and
    the records whose outline or line they decide are kept to those places, so a
    record outside them keeps what the last build read, and nothing
    is read over the whole world, which takes minutes on a busy host.

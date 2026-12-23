@@ -11,10 +11,10 @@
  * of each serial site one of them is or is a part of (`readPartOutlines`),
  * with the parts following the outlines they stand on; the line of each
  * bridge (`writeLines`) and of each street and promenade (`writeStreetLines`)
- * among them, by the rules the layer was cut by; then the places whose
- * outline or line changed and the parts that followed are placed again. A
- * place outside them keeps what it holds: a read over the whole world takes
- * minutes on a busy host, and is the layer build's.
+ * among them, by the rules the layer was cut by. Each write places the places
+ * it changed at its commit (`settle_place_ground()`). A place outside them
+ * keeps what it holds: a read over the whole world takes minutes on a busy
+ * host, and is the layer build's.
  *
  * The layer draws only the items it was cut for (`drawnItems`): a bridge, a
  * street or a square admitted after the cut stands in it as a point, and its
@@ -27,7 +27,6 @@ import { pool } from '../../../db/index.js';
 import { writeLines } from '../../../db/pathWriter.js';
 import { layerState } from '../../dumps/osm/layerTables.js';
 import { BRIDGES_SOURCE_ID } from '../bridges/source.js';
-import { assignRegionsForExperiences, worldViewsWithGeometry } from '../regionAssignmentService.js';
 import { readLiveOutlines, STREET_CUT } from './liveOutlines.js';
 import { readPartOutlines } from './partOutlines.js';
 import type { OsmDoor } from './readOsmObjects.js';
@@ -42,8 +41,6 @@ export interface PlacesOutlinesRead {
   parts: number[];
   /** The bridges, streets and promenades whose line was added, changed or removed. */
   lines: number[];
-  /** The places placed again: those whose outline or line changed, and the parts that followed theirs. */
-  placed: number[];
   /** The bridges, streets and squares whose line or outline waits for the layer's next build: the live read could not give it. */
   waiting: number[];
 }
@@ -62,10 +59,9 @@ export async function layerHeld(): Promise<Date | null> {
 
 /**
  * Read the outlines and lines of the places `places` from the layer in place,
- * let the parts among them follow theirs, and place again every place whose
- * outline or line changed. What the layer holds as a point only is read
- * through `door`, after the layer, so a mirror that does not answer leaves
- * what the layer gave. Null where no layer is held, which reads nothing.
+ * and let the parts among them follow theirs. What the layer holds as a point
+ * only is read through `door`, after the layer, so a mirror that does not
+ * answer leaves what the layer gave. Null where no layer is held, which reads nothing.
  */
 export async function readPlacesOutlines(places: readonly number[], door: Pick<OsmDoor, 'send'>): Promise<PlacesOutlinesRead | null> {
   const currentTo = await layerHeld();
@@ -77,11 +73,7 @@ export async function readPlacesOutlines(places: readonly number[], door: Pick<O
   const live = await readLiveOutlines(places, door);
   const outlined = [...new Set([...sites.changed, ...live.squares])].sort((a, b) => a - b);
   const lines = [...new Set([...bridges.changed, ...streets.changed, ...live.lines])].sort((a, b) => a - b);
-  const placed = [...new Set([...outlined, ...parts.followed, ...lines])].sort((a, b) => a - b);
-  if (placed.length > 0) {
-    for (const worldView of await worldViewsWithGeometry()) await assignRegionsForExperiences(placed, worldView);
-  }
-  return { sites: outlined, parts: parts.changed, lines, placed, waiting: live.waiting };
+  return { sites: outlined, parts: parts.changed, lines, waiting: live.waiting };
 }
 
 /** A count and its noun, singular for one. */

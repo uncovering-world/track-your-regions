@@ -101,8 +101,8 @@ function wholeRead(reader: LiveReader, shapes: ReadonlyMap<string, LiveShape>): 
 
 /**
  * The places whose view the reader's write changed, or null where it could not
- * be written: a shape the database cannot read must not cost the places the
- * layer drew their own placement, which follows this read.
+ * be written: a shape the database cannot read must not cost the read its
+ * answer for the places the layer drew.
  */
 async function writtenBy(reader: LiveReader, live: LiveRead, readAt: Date): Promise<number[] | null> {
   if (live.records.length === 0) return [];
