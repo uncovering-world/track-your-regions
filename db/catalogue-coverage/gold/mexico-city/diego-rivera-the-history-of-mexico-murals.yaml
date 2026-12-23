@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: diego-rivera-the-history-of-mexico-murals
+ids: {wikidata: Q16685337}
+statements:
+  name: The History of Mexico
+  alias: [Epopeya del pueblo mexicano, "Historia de México a través de los siglos", The Epic of the Mexican People]
+  held_at: {value: palacio-nacional, source: "https://es.wikipedia.org/wiki/Epopeya_del_pueblo_mexicano", note: "on the walls of the main staircase"}
+  maker: {value: Diego Rivera, role: artist, source: "https://es.wikipedia.org/wiki/Epopeya_del_pueblo_mexicano"}
+  iconic: true
+  work_type: fresco
+  depicts: {value: Q212763, source: "https://en.wikipedia.org/wiki/The_History_of_Mexico_(mural)", note: "the history of Mexico, from the ancient peoples to a future Rivera imagined"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_History_of_Mexico_(mural)"
+  picture: "Palacio Nacional Murals view.JPG"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_History_of_Mexico_(mural)"
+  - "https://es.wikipedia.org/wiki/Epopeya_del_pueblo_mexicano"
+  - "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México"
+  - "https://en.wikipedia.org/wiki/National_Palace_(Mexico)"
+  - "https://foodandpleasure.com/que-hay-dentro-del-palacio-nacional/"
+unmodelled:
+  - fact: "Diego Rivera painted The History of Mexico in the National Palace from August 1929 to 1935, and the panels of the upper corridor from 1944 to 1951"
+    class: work-date
+    missing: "when a work was made, and how sure it is"
+notes: |
+  Three walls of the main staircase of the National Palace: on the north wall Mexico before the Spaniards, with
+  Quetzalcóatl; on the west wall, the largest, from the conquest to 1930, round an eagle with a snake; on the south
+  wall the class struggle, with Karl Marx, and Frida Kahlo and her sister Cristina as teachers. The Spanish article
+  measures them at 276 m2, the English article of the palace at 450 m2.
+  In 1944 Rivera came back to paint a second series on movable concrete panels in the corridor of the floor above,
+  among them the view of Tenochtitlan from the market of Tlatelolco, dated 1945.
+  The staircase murals were restored in 2009. They are seen only on the palace's guided tours (food and pleasure, May
+  2026): days, door and identity paper are in the file of the palace.

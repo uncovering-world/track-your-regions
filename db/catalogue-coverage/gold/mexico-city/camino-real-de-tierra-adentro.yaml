@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {whc: "1351", wikidata: Q911953}
+statements:
+  name: Camino Real de Tierra Adentro
+  alias: [Royal Road of the Interior Land, Silver Route]
+  shape: none
+  placed_in: {value: Mexico, source: "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro", note: "the listed parts, from Mexico City to Valle de Allende in Chihuahua; the road itself went on to New Mexico in the United States"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro"
+  picture: "Puente La Quemada - San Felipe, Guanajuato - Camino Real de Tierra Adentro 1.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2010-08-01", source: "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro"}
+    criterion: [ii, iv]
+    area_ha: {value: 3101.91, source: "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro", note: "the infobox"}
+    buffer_ha: {value: 268057.2, source: "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro", note: "the infobox"}
+sources:
+  - "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro"
+unmodelled: []
+notes: |
+  The World Heritage property 1351: 60 sites on the road that carried silver from the mines of the north to Mexico
+  City, five of them listed before. The whole road was 2,560 km long and was used from 1598 to 1882; the listed
+  stretch runs for 1,400 km.
+  A traveller meets single towns, bridges and haciendas, not the property, so its shape is none and it has no point.
+  Its part near Mexico City is the former college in Tepotzotlán, now the Museo Nacional del Virreinato. The Historic
+  Centre of Mexico City is a part too (1351-000), and so is a hospital in San Miguel de Allende (1351-012), which has
+  no file. The picture shows the bridge of La Quemada in Guanajuato, 1351-014.

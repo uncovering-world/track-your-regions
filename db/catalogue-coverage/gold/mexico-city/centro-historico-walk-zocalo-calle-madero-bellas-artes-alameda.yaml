@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-historico-walk-zocalo-calle-madero-bellas-artes-alameda
+statements:
+  name: Centro Histórico walk from the Zócalo to the Alameda
+  alias: [Alameda Central – Av. Madero Walking Route]
+  shape: line
+  location: {value: {lat: 19.4336, lon: -99.1373}, source: "https://es.wikipedia.org/wiki/Avenida_Francisco_I._Madero_(Ciudad_de_México)", note: "a point of Calle Madero, which it follows"}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/avenida-francisco-i-madero/?lang=es", note: "along a street without cars and through a park, open at any time"}
+  visible: something
+  picture: "Calle Francisco I. Madero - Mexico 2024.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/avenida-francisco-i-madero/?lang=es"
+  - "https://es.wikipedia.org/wiki/Avenida_Francisco_I._Madero_(Ciudad_de_México)"
+unmodelled: []
+notes: |
+  The walk every guide sends a newcomer on: from the Zócalo west along Calle Madero, past La Profesa and the Museo del
+  Estanquillo, the Palacio de Iturbide and the Casa de los Azulejos, to the Torre Latinoamericana, the Palacio de
+  Bellas Artes and the Alameda Central. No page read gives its length. The city's own walking route has the same stops
+  the other way round, from the Alameda, and adds the Hemiciclo a Juárez, Corpus Christi and the church of San
+  Francisco. The ordinals of the stops follow the survey's direction. No Wikidata item of the walk was found.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calle-tacuba
+ids: {wikidata: Q17761583}
+statements:
+  name: Calle Tacuba
+  alias: [Calle de Tacuba, Calzada Tlacopan]
+  shape: line
+  location: {lat: 19.43557, lon: -99.13725}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Calzada_México-Tacuba"}
+  construction: {from: "13XX", until: "13XX", source: "https://foodandpleasure.com/calle-mas-antigua-de-la-cdmx-2/", note: "the causeway to Tlacopan, by the Mexica"}
+  access: {value: open, source: "https://foodandpleasure.com/calle-mas-antigua-de-la-cdmx-2/", note: "a public street (page of November 2024)"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Calzada_México-Tacuba"
+  stood: true
+  picture: "EnteringTacubaSt2010.JPG"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://es.wikipedia.org/wiki/Calzada_México-Tacuba"
+  - "https://foodandpleasure.com/calle-mas-antigua-de-la-cdmx-2/"
+  - "https://mexicocity.cdmx.gob.mx/tag/calzada-mexico-tacuba/?lang=en"
+  - "https://es.wikipedia.org/wiki/Centro_Histórico_de_la_Ciudad_de_México"
+unmodelled: []
+notes: |
+  The street from the north of the cathedral's side square to the Eje Central, thought to be the oldest of the capital
+  and even of America (Food and Pleasure). It is the first stretch of the causeway that tied the island of
+  Tenochtitlan to Tlacopan, today Tacuba, on the western shore, one of the four the Mexica built. Cortés's troops fled
+  along it on the Noche Triste, and an aqueduct later ran along a good part of it. On it are the Palacio Postal at no.
+  1, the Museo Nacional de Arte at no. 8 with the statue of Charles IV before it, and the Café de Tacuba at no. 28.
+  The article is of the whole causeway, which goes on under other names to Tacuba; it has a passage on this street.

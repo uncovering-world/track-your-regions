@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: templo-mayor
+ids: {wikidata: Q774021}
+statements:
+  name: Templo Mayor
+  alias: [Huēyi Teōcalli, Zona arqueológica del Templo Mayor, Great Temple of Tenochtitlan]
+  shape: area
+  location: {lat: 19.435, lon: -99.13139}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://en.wikipedia.org/wiki/Templo_Mayor", note: "the site is part of the Historic Center, listed in 1987"}
+  construction:
+    - {from: "1325~", until: "", source: "https://en.wikipedia.org/wiki/Templo_Mayor", note: "the first temple, begun some time after 1325"}
+    - {from: "1375", until: "1427", source: "https://en.wikipedia.org/wiki/Templo_Mayor", note: "the second temple: the reigns of Acamapichtli, Huitzilihuitl and Chimalpopoca"}
+    - {from: "1427", until: "1440", source: "https://en.wikipedia.org/wiki/Templo_Mayor", note: "the third temple: the reign of Itzcoatl; a glyph on it has the year 1431"}
+    - {from: "1440", until: "1481", source: "https://en.wikipedia.org/wiki/Templo_Mayor", note: "the fourth temple: Moctezuma I and Axayacatl"}
+    - {from: "1481", until: "1486", source: "https://en.wikipedia.org/wiki/Templo_Mayor", note: "the fifth temple: the reign of Tizoc"}
+    - {from: "1486", until: "1487-12-19", source: "https://en.wikipedia.org/wiki/Templo_Mayor", note: "the sixth temple: Ahuitzotl's; the start is the end of Tizoc's reign, the end the day it was opened"}
+    - {until: "1520", source: "https://en.wikipedia.org/wiki/Templo_Mayor", note: "the seventh temple, last altered in 1520"}
+  use: {value: temple, from: "1325~", until: "1521", source: "https://en.wikipedia.org/wiki/Templo_Mayor"}
+  dedicated_to:
+    - {value: Q219412, source: "https://en.wikipedia.org/wiki/Coyolxauhqui_Stone", note: "Huitzilopochtli, on the south half"}
+    - {value: Q232870, source: "https://en.wikipedia.org/wiki/Coyolxauhqui_Stone", note: "Tlaloc, on the north half"}
+  ruined: {from: "1521", source: "https://en.wikipedia.org/wiki/Templo_Mayor", note: "destroyed by the Spaniards; the lower parts of its stages were dug out from 1978 to 1982"}
+  access: {value: open, source: "https://www.inah.gob.mx/images/boletines/2026/267/Boletin_267.pdf", note: "with the ticket of the Museo del Templo Mayor, Seminario 8: Tuesday to Sunday 9:00-17:00, 105 pesos for Mexicans and foreigners who live in Mexico (June 2026)"}
+  visible: something
+  address: "Seminario 8, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Templo_Mayor"
+  stood: {from: "1325~", source: "https://en.wikipedia.org/wiki/Templo_Mayor"}
+  picture: "Templo Mayor 2015 019.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Templo_Mayor"
+  - "https://es.wikipedia.org/wiki/Templo_Mayor"
+  - "https://en.wikipedia.org/wiki/Coyolxauhqui_Stone"
+  - "https://mexicocity.cdmx.gob.mx/venues/templo-mayor/?lang=en"
+  - "https://www.inah.gob.mx/images/boletines/2026/267/Boletin_267.pdf"
+unmodelled:
+  - fact: "The Temple of Ehécatl and part of the ball court of the sacred precinct of Tenochtitlan, on República de Guatemala beside the Templo Mayor, were shown on guided tours until 19 July 2026 and were then to close again for the digging"
+    class: part-state
+    missing: "which part of a place lets people in, and when, when it differs from the whole"
+notes: |
+  The main temple of Tenochtitlan, two shrines on one pyramid. It was rebuilt six times, each temple over the last, so
+  the walk through the dig shows one stage inside another. The Spanish article dates the stages otherwise: the sixth
+  about 1500 and the seventh between 1500 and 1521. Manuel Gamio found its south-west corner in May 1914. On 21
+  February 1978 workers of the electricity company struck the Coyolxauhqui stone, and Eduardo Matos Moctezuma led the
+  digging from 1978 to 1982; 13 buildings were pulled down for it. The site covers 1.2 ha (Spanish article). The
+  cathedral stands beside it, not on it, as was long believed. The museum and the two stones found with it, the
+  Coyolxauhqui and the Tlaltecuhtli, have files of their own.

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: torre-latinoamericana
+ids: {wikidata: Q947870}
+statements:
+  name: Torre Latinoamericana
+  alias: [Torre Latino, La Latino, Latinoamericana Tower, Mirador Torre Latino]
+  shape: point
+  location: {lat: 19.43389, lon: -99.14056}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://www.miradortorrelatino.com/la-torre"}
+  part_of: {value: centro-historico-walk-zocalo-calle-madero-bellas-artes-alameda, role: member, ordinal: 7, source: "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"}
+  construction:
+    - {from: "1948-02", until: "1956-03", source: "https://es.wikipedia.org/wiki/Torre_Latinoamericana", note: "opened on 30 April 1956"}
+    - {until: "2006-04-30", source: "https://en.wikipedia.org/wiki/Torre_Latinoamericana", note: "the 37th to the 44th floor remodelled, with the observation deck"}
+  maker:
+    - {value: Augusto H. Álvarez, role: architect, source: "https://www.miradortorrelatino.com/la-torre"}
+    - {value: Alfonso González Paullada, role: architect, source: "https://www.miradortorrelatino.com/la-torre"}
+    - {value: Adolfo Zeevaert, role: builder, source: "https://www.miradortorrelatino.com/la-torre", note: "the engineer who directed the works"}
+    - {value: Leonardo Zeevaert, role: designer, source: "https://www.miradortorrelatino.com/la-torre", note: "the consultant for the structure"}
+    - {value: Nathan M. Newmark, role: designer, source: "https://www.miradortorrelatino.com/la-torre", note: "the consultant for the design against earthquakes"}
+    - {value: Eduardo Espinosa, role: designer, source: "https://www.miradortorrelatino.com/la-torre", note: "in charge of the engineering"}
+    - {value: Palle Seiersen Frost, role: architect, source: "https://en.wikipedia.org/wiki/Torre_Latinoamericana", note: "the observation deck of 2006"}
+  use:
+    - {value: offices, from: "1956", source: "https://www.miradortorrelatino.com/la-torre", note: "the insurance company's own on the 4th to the 8th floor, the others let"}
+    - {value: observation deck, from: "1956", source: "https://es.wikipedia.org/wiki/Torre_Latinoamericana", note: "on the 44th floor, the highest of the city until December 2004"}
+    - {value: aquarium, until: "", source: "https://es.wikipedia.org/wiki/Torre_Latinoamericana", note: "on the 38th floor, until the museum took its place"}
+    - {value: museum, from: "2006-04-30", source: "https://en.wikipedia.org/wiki/Torre_Latinoamericana", note: "of the city and the tower, on the 38th floor"}
+  access: {value: open, source: "https://www.miradortorrelatino.com/boletos", note: "every day of the year 9:00-22:00: the deck on floors 37, 42, 43 and 44 with the museum on the 38th for 220 pesos (read in December 2026)"}
+  visible: something
+  address: "Eje Central Lázaro Cárdenas 2, Centro"
+  website: "https://www.miradortorrelatino.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Torre_Latinoamericana"
+  stood: {from: "1956", source: "https://en.wikipedia.org/wiki/Torre_Latinoamericana"}
+  picture: "Mexico df - Torre Latinoamerica.jpg"
+kinds:
+  skyscrapers: {type: observation-deck}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Torre_Latinoamericana"
+  - "https://es.wikipedia.org/wiki/Torre_Latinoamericana"
+  - "https://www.miradortorrelatino.com/la-torre"
+  - "https://www.miradortorrelatino.com/boletos"
+  - "https://mexicocity.cdmx.gob.mx/venues/torre-latinoamericana/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled: []
+notes: |
+  A steel-framed office tower of 44 floors at the corner of Madero and the Eje Central, 166 m high and 182 m with its
+  mast. The city's page calls it the most popular viewing platform in Mexico City. It was the city's tallest building
+  from 1956 to 1972 by its own page and the Spanish article, and to 1982 by the English one, which does not count a
+  hotel then unfinished. It came through the earthquakes of 1957, 1985 and 2017 without great harm, on a steel frame
+  and deep piles. The Museo del Bicentenario on the 36th floor has a ticket of its own and no view. The monastery of
+  San Francisco once stood on this ground. The register keeps Towers for observation and television towers, and gives
+  a skyscraper with a deck to Skyscrapers.

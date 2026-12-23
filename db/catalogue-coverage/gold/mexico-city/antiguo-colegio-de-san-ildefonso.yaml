@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: antiguo-colegio-de-san-ildefonso
+ids: {wikidata: Q2297137}
+statements:
+  name: Antiguo Colegio de San Ildefonso
+  alias: [Colegio de San Ildefonso, San Ildefonso College, Museo de San Ildefonso, "Real y Más Antiguo Colegio de San Ildefonso"]
+  shape: point
+  location: {lat: 19.43585, lon: -99.13058}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso"}
+  founded: {from: "1588", source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso", note: "by the Jesuits, as in https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso; another passage of the Spanish article has it born in 1583 of the union of three seminaries"}
+  construction:
+    - {from: "1712", until: "1749", source: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso", note: "the baroque college of today; the Spanish article puts the rebuilding in the first four decades of the 18th century and the chapel in December 1739"}
+    - {from: "1906", until: "1911", source: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso", note: "the Simón Bolívar Amphitheatre on Justo Sierra; finished in 1910 and first used on 22 September of that year by https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso"}
+    - {until: "1931", source: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso", note: "the offices beside the amphitheatre"}
+  maker:
+    - {value: Samuel Chávez, role: architect, source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso", note: "the amphitheatre"}
+    - {value: Pablo Flores, role: architect, source: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso", note: "the offices of 1931"}
+  use:
+    - {value: Jesuit college, from: "1588", until: "1767", source: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso"}
+    - {value: "college under the viceroy's government and secular priests", from: "1767", until: "1867", source: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso"}
+    - {value: barracks, from: "1767", until: "", source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso", note: "of the Flanders regiment, in one part"}
+    - {value: law school, until: "", source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso", note: "for a time, after independence"}
+    - {value: medical school, until: "", source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso", note: "some of its chairs, for a time"}
+    - {value: "barracks of the United States troops", from: "1847", until: "", source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso"}
+    - {value: "barracks of the French troops", from: "1862", until: "", source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso", note: "1863 in a heading of the article"}
+    - {value: National Preparatory School, from: "1868-02-03", until: "1978", source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso", note: "the day its lessons began; founded by law in 1867"}
+    - {value: film archive of the UNAM, from: "1983", until: "2011", source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso", note: "in the small courtyard"}
+    - {value: "museum of the preparatory school (MENPEA)", from: "1986", until: "1990", source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso"}
+    - {value: museum, from: "1992", source: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso", note: "opened for one exhibition, for good in 1994"}
+    - {value: "Museum of Light", from: "2011", source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso", note: "in the small college, with a street door of its own"}
+  closure: {from: "1978", until: "1992", source: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso", note: "to the public"}
+  access: {value: open, source: "https://www.sanildefonso.org.mx/visitante/", note: "by Justo Sierra 16: Tuesday to Sunday 11:00-18:00, tickets until 17:30, 50 pesos, free on Sunday; tours of the murals and the building at 11:30, 13:30 and 16:00 (read in December 2026)"}
+  visible: something
+  address: "Justo Sierra 16, Centro"
+  website: "https://www.sanildefonso.org.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso"
+  stood: {from: "1749", source: "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso", note: "no page dates the first houses of the college on this ground"}
+  picture: "Antiguo Colegio de San Ildefonso - 2026 - 74.jpg"
+kinds:
+  art-museums: {}
+  historic-colleges: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso"
+  - "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso"
+  - "https://www.sanildefonso.org.mx/visitante/"
+  - "https://www.sanildefonso.org.mx/"
+  - "https://mexicocity.cdmx.gob.mx/venues/colegio-san-ildefonso/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "Octavio Paz, Carlos Fuentes and the presidents Miguel Alemán and Adolfo López Mateos were pupils of the National Preparatory School in San Ildefonso"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it"
+notes: |
+  The Jesuits' great boarding college, where Mexican muralism began: from 1922 the minister José Vasconcelos had the
+  school painted by José Clemente Orozco, whose murals have a file of their own, and by Ramón Alva de la Canal, Fermín
+  Revueltas, Jean Charlot, Fernando Leal, David Alfaro Siqueiros and Diego Rivera, whose first mural, The Creation of
+  1922, is in the amphitheatre. The city's page dates the founding to 1582. In the hall El Generalito stand the carved
+  choir stalls of the church of San Agustín, moved here in 1890. In 1968 the army blew the old door on San Ildefonso
+  street open with a bazooka; the doors of that street no longer let visitors in. The Museum of Light, a museum of the
+  university in the small college, is no part of the visit. Wikivoyage's hours and free Tuesday are of 2017.

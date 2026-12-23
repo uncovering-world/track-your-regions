@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sagrario-metropolitano
+statements:
+  name: Sagrario Metropolitano
+  alias: [Metropolitan Tabernacle]
+  shape: point
+  location: {value: {lat: 19.43393, lon: -99.13262}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro"}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  part_of: {value: catedral-metropolitana, role: component, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "one of the half-independent buildings that make up the cathedral's complex; it has two street doors of its own and a way through the chapel of San Isidro"}
+  construction:
+    - {from: "1749", until: "1760", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "another passage of the article has it finished in 1768, and Wikivoyage in 1769"}
+    - {until: "1829", source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral", note: "the high altar"}
+  maker:
+    - {value: Lorenzo Rodríguez, role: architect, source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral"}
+    - {value: Pedro Patiño Ixtolinque, role: artist, source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral", note: "the high altar"}
+  use:
+    - {value: parish church, from: "1760", source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral", note: "where parishioners receive the Eucharist and are registered"}
+    - {value: "archive and vestry of the archbishop", from: "1760", until: "", source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral", note: "what it was built to house"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro", note: "daily 7:00-19:00"}
+  visible: something
+  stood: {from: "1760", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "1768 in another passage of the article"}
+  picture: "El Sagrario Metropolitano.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral"
+  - "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+  - "https://mexicocity.cdmx.gob.mx/venues/metropolitan-cathedral/?lang=en"
+unmodelled: []
+notes: |
+  The parish church joined to the east side of the cathedral, a Greek cross of red tezontle and white chiluca stone.
+  Its two fronts, one to the Zócalo and the richer, the other to Seminario, are carved like altarpieces with estípite
+  columns. The first church on the ground had a tabernacle too, at a place no longer known; while the cathedral was
+  being built it was kept in two of its chapels.
+  The Spanish article says that Patiño Ixtolinque's altar of 1829 is lost, the English one describes it as standing.
+  In the earthquake of 19 September 2017 the cross of the cathedral's east tower fell through a vault. The middle
+  vault was mended in the works of 7 September 2022 to January 2023.
+  Neither Wikidata nor Wikipedia has an item or an article of it alone.

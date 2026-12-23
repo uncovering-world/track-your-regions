@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: catedral-metropolitana
+ids: {wikidata: Q610961}
+statements:
+  name: Mexico City Metropolitan Cathedral
+  alias: [Catedral Metropolitana, Catedral Metropolitana de la Ciudad de México, Metropolitan Cathedral, "Catedral de la Asunción de María de México", "Catedral Metropolitana de la Asunción de la Bienaventurada Virgen María a los cielos", "Metropolitan Cathedral of the Assumption of the Most Blessed Virgin Mary into Heaven"]
+  shape: point
+  location: {lat: 19.43439, lon: -99.13308}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the infobox names the World Heritage ground 412-001"}
+  construction:
+    - {from: "1524", until: "1532", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the first church, a cathedral from 1534; the present building rose round it, and it was pulled down in 1625"}
+    - {from: "1573", until: "1667-12-22", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the body of the church; the first stone had been laid in 1571, and the last vault was closed in the year of the second dedication"}
+    - {from: "1642", until: "1672", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the base and the first stage of the east tower"}
+    - {until: "1675", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the middle part of the main front"}
+    - {until: "1689", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the east portal of 1688, the west portal of 1689 and the buttresses of the main front"}
+    - {from: "1696", until: "1697", source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral", note: "the choir"}
+    - {from: "1711", until: "1713", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the Chapel of the Angels, built anew after a fire of 1711"}
+    - {until: "1720", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the Capilla de las Ánimas, against the north side"}
+    - {from: "1734", until: "1736", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the two organs of today"}
+    - {until: "1735", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the Altar of Forgiveness"}
+    - {until: "1737~", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the tribunes round the choir"}
+    - {from: "1787", until: "1791", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the towers"}
+    - {from: "1793", until: "1813-08-15", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the dome, the clock and the Virtues over the main front; the end is the day the cathedral was declared finished"}
+    - {until: "1804~", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the west front rebuilt, plainer, under Manuel Tolsá"}
+    - {from: "1848-06", until: "1851", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "a neoclassical high altar, taken away in 1943"}
+    - {until: "1937", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the crypts of the archbishops, under the Altar of the Kings"}
+    - {until: "1950", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the high altar of today, of tecali marble"}
+    - {until: "1979", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the choir, rebuilt after the fire of 1967; the English article has the rebuilding begin in 1979"}
+  maker:
+    - {value: Martín de Sepúlveda, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the first church"}
+    - {value: Claudio de Arciniega, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the plan of the present building"}
+    - {value: Juan Miguel de Agüero, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the model with vaults, a dome and two towers"}
+    - {value: Juan Gómez de Trasmonte, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "he led the works after the flood of 1629"}
+    - {value: Juan Lozano, role: architect, source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral", note: "the first stage of the east tower"}
+    - {value: Juan Serrano, role: architect, source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral", note: "the first stage of the east tower"}
+    - {value: Cristóbal de Medina Vargas, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the middle part of the main front"}
+    - {value: Juan de Rojas, role: artist, source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral", note: "the choir"}
+    - {value: José Nassarre, role: builder, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the organs"}
+    - {value: Jerónimo de Balbás, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the Altar of Forgiveness"}
+    - {value: Domingo de Arrieta, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the tribunes round the choir, about 1737"}
+    - {value: José Eduardo de Herrera, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the tribunes round the choir, with Domingo de Arrieta"}
+    - {value: José Damián Ortiz de Castro, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the towers"}
+    - {value: Manuel Tolsá, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the dome, the clock and the Virtues"}
+    - {value: Lorenzo de la Hidalga, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the high altar of 1851, taken away since"}
+    - {value: Antonio Muñoz García, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the high altar of 1950"}
+    - {value: Ernesto Tamariz, role: artist, source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "he carved the high altar of 1950"}
+  use: {value: cathedral, from: "1534", source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral", note: "the first church was raised to a cathedral by the bull of 9 September 1534; the present building took over in the 17th century"}
+  dedicated_to: {value: Q162691, source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral", note: "the Assumption of Mary"}
+  closure:
+    - {from: "1926", until: "1929-06-21", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "during the quarrel of Church and State; https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral has it closed for four years and reopened in 1930"}
+    - {from: "2007-11-18", until: "2007-11~", source: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral", note: "locked for a number of days after protesters stormed into Sunday Mass"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/metropolitan-cathedral/?lang=en", note: "free, usually every day 9:00-17:30; some areas may be shut during services. Metro Zócalo/Tenochtitlan, line 2, is in front of it"}
+  visible: something
+  address: "Plaza de la Constitución s/n, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral"
+  stood: {from: "1532", source: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México", note: "the first church on this ground; the present building was begun in 1573 round it"}
+  picture: "Catedral Metropolitana de la Ciudad de México 1.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral"
+  - "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México"
+  - "https://mexicocity.cdmx.gob.mx/venues/metropolitan-cathedral/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "The chapels, the choir and the crypts of the Metropolitan Cathedral of Mexico City are shown on tours with their own hours and fees, and the remains under it only on tours the responsible institutions authorise"
+    class: part-state
+    missing: "how a part of a place is entered, when it differs from the whole"
+notes: |
+  The cathedral of Mexico City, on the north side of the Zócalo. It has five naves. Of its great altars, the
+  Altar of the Kings in the apse has a file of its own, as has the Sagrario beside the church.
+  Dedicated twice before it was finished, on 2 February 1656 and on 22 December 1667.
+  The pages differ on the start: the city's page has the project begin in 1563, the articles have the first stone laid
+  in 1571 and the building begun in 1573.
+  A short circuit on the night of 17 to 18 January 1967 burnt the Altar of Forgiveness, 75 of the 99 choir seats and
+  the painting of the dome. The ground sinks unevenly; from August 1993 to May 1998 soil was dug from under the
+  building to even it out.
+  The earthquake of 19 September 2017 threw down the statue of Hope and the cross of the east tower, which broke through
+  a vault of the Sagrario. The repairs began in 2019 and ended on 27 February 2024, when the three Virtues were back
+  on the front; no page read says that the church was shut for them.
+  Wikivoyage gives 7:00-19:00 for the hours, and a tour of the upper levels and the bell towers in Spanish.
+  The heroes of Independence lay here until 1925; Agustín de Iturbide still does, in the chapel of San Felipe de Jesús.

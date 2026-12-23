@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calle-madero
+ids: {wikidata: Q8255434}
+statements:
+  name: Calle Madero
+  alias: [Avenida Francisco I. Madero, Madero Street, Francisco I. Madero Avenue, Corredor Peatonal Madero]
+  shape: line
+  location: {lat: 19.4336, lon: -99.1373}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Avenida_Francisco_I._Madero_(Ciudad_de_México)"}
+  part_of: {value: centro-historico-walk-zocalo-calle-madero-bellas-artes-alameda, role: member, ordinal: 2, source: "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"}
+  maker: {value: Alonso García Bravo, role: designer, source: "https://en.wikipedia.org/wiki/Madero_Street", note: "he laid out the streets of the new Spanish city, this among the first"}
+  use: {value: pedestrian street, from: "2010-10-18", source: "https://es.wikipedia.org/wiki/Avenida_Francisco_I._Madero_(Ciudad_de_México)"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/avenida-francisco-i-madero/?lang=es", note: "a street without cars, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Madero_Street"
+  stood: true
+  picture: "Calle Madero - Mexico City.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Madero_Street"
+  - "https://es.wikipedia.org/wiki/Avenida_Francisco_I._Madero_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/avenida-francisco-i-madero/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"
+unmodelled: []
+notes: |
+  The pedestrian street between the Zócalo and the Eje Central, where the Torre Latinoamericana stands and the way
+  goes on to Bellas Artes. More people walk it each day than many of the main avenues, by the city's page of 2026:
+  shops, street performers, and on both sides mansions and churches, among them the Casa de los Azulejos, the church
+  of San Francisco, the Palacio de Iturbide, La Profesa and the Museo del Estanquillo. It was San Francisco street in
+  the west, Profesa in the middle and Plateros, the silversmiths' street, by the Zócalo. Pancho Villa put the plaque
+  with Madero's name up himself on 8 December 1914, and announced that whoever took it down would be shot. The first
+  cinema show in Mexico was given here on 14 August 1896.

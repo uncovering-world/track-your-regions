@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: jose-clemente-orozco-murals
+statements:
+  name: José Clemente Orozco murals
+  alias: ["Murales de José Clemente Orozco en San Ildefonso"]
+  held_at: {value: antiguo-colegio-de-san-ildefonso, source: "https://www.sanildefonso.org.mx/", note: "the north walls of the great courtyard on three floors, and the staircase"}
+  maker: {value: José Clemente Orozco, role: artist, source: "https://www.sanildefonso.org.mx/"}
+  iconic: true
+  work_type: fresco
+  depicts: {value: Q214426, source: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso", note: "the Mexican Revolution, in The Trench, Revolutionary Trinity and Revolutionaries; the conquest is on the staircase"}
+  picture: "Jose Clemente Orozco mural at San Ildefonso.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://www.sanildefonso.org.mx/"
+  - "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso"
+  - "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso"
+  - "https://www.sanildefonso.org.mx/visitante/"
+unmodelled:
+  - fact: "José Clemente Orozco painted the great courtyard of San Ildefonso from 1923 to 1926, by the college's site, and between 1922 and 1927 by the English article"
+    class: work-date
+    missing: "when a work was made, and how sure it is"
+notes: |
+  The largest set of murals in the college. On the ground floor are Maternity, The Destruction of the Old Order, The
+  Trench, The Strike, Revolutionary Trinity and The Banquet of the Rich; on the first floor The Aristocrats, The Last
+  Judgement and other satires; on the second The Family, The Farewell and The Gravedigger, all of 1926. On the
+  staircase are Cortés and La Malinche. The Trench of 1926, three men fallen against a block of stone, is the best
+  known; Wikidata has an item of it alone, Q141324120, and none of the whole. The college is open Tuesday to Sunday,
+  and its guides show the murals at 11:30, 13:30 and 16:00.

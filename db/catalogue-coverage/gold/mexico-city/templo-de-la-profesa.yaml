@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: templo-de-la-profesa
+ids: {wikidata: Q7698749}
+statements:
+  name: Templo de la Profesa
+  alias: [La Profesa, Oratorio de San Felipe Neri, Templo de San Felipe Neri, Church of San Felipe Neri, Templo de San José el Real]
+  shape: point
+  location: {lat: 19.4337, lon: -99.1366}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/La_Profesa"}
+  part_of: {value: centro-historico-walk-zocalo-calle-madero-bellas-artes-alameda, role: member, ordinal: 4, source: "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"}
+  founded: {from: "1585", source: "https://es.wikipedia.org/wiki/La_Profesa", note: "the Jesuits' professed house; 1578 by https://en.wikipedia.org/wiki/Church_of_San_Felipe_Neri_%22La_Profesa%22"}
+  construction:
+    - {from: "1597", until: "1610-07-31", source: "https://en.wikipedia.org/wiki/Church_of_San_Felipe_Neri_%22La_Profesa%22", note: "the first church, the end being its consecration; nearly destroyed by the flood of 1629"}
+    - {from: "1714", until: "1720", source: "https://es.wikipedia.org/wiki/La_Profesa", note: "the church of today"}
+    - {from: "1799", until: "1805", source: "https://es.wikipedia.org/wiki/La_Profesa", note: "the inside and the main altar made neoclassical, about the middle of 1805 by this article; https://en.wikipedia.org/wiki/Church_of_San_Felipe_Neri_%22La_Profesa%22 has the altar of 1799 and all done by 1802"}
+  maker:
+    - {value: Juan Pérez de Soto, role: architect, source: "https://en.wikipedia.org/wiki/Church_of_San_Felipe_Neri_%22La_Profesa%22", note: "the first church; https://es.wikipedia.org/wiki/La_Profesa has a Melchor Pérez de Soto build its roof"}
+    - {value: Pedro de Arrieta, role: architect, source: "https://es.wikipedia.org/wiki/La_Profesa", note: "the church of today"}
+    - {value: Manuel Tolsá, role: architect, source: "https://es.wikipedia.org/wiki/La_Profesa", note: "the main altar"}
+    - {value: Pedro Patiño Ixtolinque, role: artist, source: "https://es.wikipedia.org/wiki/La_Profesa", note: "sculptures of the main altar"}
+    - {value: Pelegrín Clavé, role: artist, source: "https://es.wikipedia.org/wiki/La_Profesa", note: "the paintings of the dome, 1859 to 1867, by his pupils to his designs; lost in the fire of 1914"}
+  dedicated_to: {value: Q217791, source: "https://es.wikipedia.org/wiki/La_Profesa", note: "Saint Philip Neri"}
+  use:
+    - {value: "church of the Jesuits' professed house", from: "1610", until: "1767", source: "https://en.wikipedia.org/wiki/Church_of_San_Felipe_Neri_%22La_Profesa%22"}
+    - {value: church of the Oratorians, from: "1771-03-26", source: "https://es.wikipedia.org/wiki/La_Profesa", note: "the day they got it in exchange for their own"}
+    - {value: provisional cathedral, from: "1926", until: "1929", source: "https://es.wikipedia.org/wiki/La_Profesa", note: "while the cathedral was shut in the Cristero War"}
+    - {value: picture gallery, from: "1977-05-26", source: "https://es.wikipedia.org/wiki/La_Profesa", note: "the Pinacoteca, in rooms beside the church; 1978 in one passage of https://mexicocity.cdmx.gob.mx/venues/la-profesa/?lang=en and 1973 in another"}
+  closure: {from: "1861", until: "1861", source: "https://es.wikipedia.org/wiki/La_Profesa", note: "under the Reform Laws, and open again before the year was out"}
+  not_in_worship: {from: "1861", until: "1861", source: "https://es.wikipedia.org/wiki/La_Profesa", note: "for part of the year"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/La_Profesa", note: "the church daily, by the infobox; https://en.wikivoyage.org/wiki/Mexico_City/Centro has visitors in from Monday to Friday 10:30-14:00 and only Mass at the weekend; the Pinacoteca beside it is closed since the earthquake of 2017 by https://mexicocity.cdmx.gob.mx/venues/la-profesa/?lang=en (March 2026)"}
+  visible: something
+  address: "Isabel la Católica 21, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_San_Felipe_Neri_%22La_Profesa%22"
+  stood: {from: "1610", source: "https://en.wikipedia.org/wiki/Church_of_San_Felipe_Neri_%22La_Profesa%22", note: "the first church on this ground; the present one from 1720"}
+  picture: "TemploSanFelipeNeriDF.JPG"
+kinds:
+  places-of-worship: {type: church}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_San_Felipe_Neri_%22La_Profesa%22"
+  - "https://es.wikipedia.org/wiki/La_Profesa"
+  - "https://mexicocity.cdmx.gob.mx/venues/la-profesa/?lang=en"
+  - "https://www.cronica.com.mx/cultura/muestran-riqueza-artistica-mistica-iglesia-profesa.html"
+  - "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "The Pinacoteca of La Profesa in Mexico City, the picture gallery beside the church, was damaged by the earthquake of September 2017 and is still closed by the city's page of March 2026"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  A Jesuit church of 1720 at the corner of Madero and Isabel la Católica, baroque of tezontle outside and neoclassical
+  inside, with a main altar by Manuel Tolsá. In 1820 the Conspiracy of La Profesa met here, which helped Iturbide to
+  the throne after independence.
+  The gallery holds pictures of the 17th to the 19th century by Cristóbal de Villalpando, Juan Correa, Miguel Cabrera
+  and others. In June 2022 La Crónica told that its more than 215 oils were packed away after the earthquakes of 2017.
+  A fire on 31 January 1914 destroyed the dome's paintings, the choir and, by the Spanish article, the main altar,
+  which the English one has still standing; a home-made bomb under the pulpit on 31 August 1931 killed nobody.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-caballito-equestrian-statue-of-charles-iv
+ids: {wikidata: Q3968677}
+statements:
+  name: El Caballito
+  alias: [Equestrian statue of Charles IV of Spain, Estatua ecuestre de Carlos IV, El Caballito de Tolsá]
+  shape: point
+  location: {lat: 19.43605, lon: -99.13948}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/El_Caballito_(estatua)", note: "on Plaza Manuel Tolsá, before the Museo Nacional de Arte, since 1979"}
+  construction:
+    - {from: "1796", until: "1803-12-09", source: "https://es.wikipedia.org/wiki/El_Caballito_(estatua)", note: "from the pedestal with a wooden statue, opened on 8 December 1796, to the unveiling of the bronze on the Zócalo"}
+    - {from: "1852", until: "1852", source: "https://mexicocity.cdmx.gob.mx/venues/el-caballito-de-tolsa/?lang=en", note: "the pedestal it stands on"}
+  maker:
+    - {value: Manuel Tolsá, role: artist, source: "https://es.wikipedia.org/wiki/El_Caballito_(estatua)"}
+    - {value: Salvador de la Vega, role: builder, source: "https://es.wikipedia.org/wiki/El_Caballito_(estatua)", note: "the bell founder who cast it with Tolsá"}
+    - {value: Lorenzo de la Hidalga, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/el-caballito-de-tolsa/?lang=en", note: "the pedestal of 1852"}
+  commemorates: {value: Q183226, source: "https://en.wikipedia.org/wiki/Equestrian_statue_of_Charles_IV_of_Spain", note: "made in honour of King Charles IV of Spain; the plaque says that Mexico keeps it as a monument to art"}
+  depicts: {value: Q183226, source: "https://en.wikipedia.org/wiki/Equestrian_statue_of_Charles_IV_of_Spain", note: "Charles IV of Spain on horseback"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/el-caballito-de-tolsa/?lang=en", note: "on an open square (page of June 2024)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Equestrian_statue_of_Charles_IV_of_Spain"
+  stood: {from: "1979", source: "https://es.wikipedia.org/wiki/El_Caballito_(estatua)", note: "in its present place; the statue is of 1803"}
+  picture: "El caballito de Tolsa a.jpg"
+kinds:
+  public-art: {type: equestrian-statue}
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://es.wikipedia.org/wiki/El_Caballito_(estatua)"
+  - "https://en.wikipedia.org/wiki/Equestrian_statue_of_Charles_IV_of_Spain"
+  - "https://mexicocity.cdmx.gob.mx/venues/el-caballito-de-tolsa/?lang=en"
+unmodelled: []
+notes: |
+  Tolsá's bronze of the king of Spain, horse and rider cast in one pour, 4.88 m high. Its weight is some 13 tonnes by
+  the Spanish article and 26 by the English one. It stood on the Zócalo from 1803 until independence, when it was
+  hidden under a blue tent, then from 1822 (1824 in the Spanish infobox) in the courtyard of the university, which
+  saved it from being melted down, and from 1852 to 1979 where Paseo de la Reforma meets Bucareli. The yellow horse's
+  head by Sebastián that stands there now, also called El Caballito, is another work. In September 2013 a contractor
+  of the city cleaned it with nitric acid without leave of INAH, which stopped the work on the 20th; about half of its
+  surface layer was lost for good, and the pedestal was stained. INAH's restorers worked on it from May 2016, found
+  the old green paint under the black wax, and it was shown again on 28 June 2017.

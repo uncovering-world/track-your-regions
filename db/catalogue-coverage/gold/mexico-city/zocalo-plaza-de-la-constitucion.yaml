@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zocalo-plaza-de-la-constitucion
+ids: {wikidata: Q1348507}
+statements:
+  name: Zócalo
+  alias: [Plaza de la Constitución, El Zócalo, Plaza Mayor, Plaza de Armas]
+  shape: area
+  location: {lat: 19.43278, lon: -99.13333}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)"}
+  part_of: {value: centro-historico-walk-zocalo-calle-madero-bellas-artes-alameda, role: member, ordinal: 1, source: "https://en.wikipedia.org/wiki/Madero_Street", note: "the end of the street the walk follows"}
+  construction:
+    - {from: "1521", until: "1524", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)", note: "the Plaza Mayor, laid with stones of the Templo Mayor; the infobox has it built by 1523 and opened in 1524"}
+    - {from: "1789", until: "1790", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)", note: "levelled and paved anew under the viceroy Revillagigedo, with a fountain in each corner"}
+    - {from: "1843", until: "1843", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)", note: "the base of a column for independence that was never put up; it gave the square its name"}
+    - {from: "1866", until: "1866", source: "https://en.wikipedia.org/wiki/Zócalo", note: "a promenade with trees round the base"}
+    - {from: "1914", until: "1914", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)", note: "a garden with new paths and a palm in each corner; the ash trees and the bandstand of 1878 taken away"}
+    - {from: "1921", until: "1921", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)", note: "the garden laid anew with four fountains and four bronze Pegasuses, which left in 1934"}
+    - {from: "1958", until: "1958", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)", note: "the bare concrete rectangle of today"}
+    - {from: "2017-03-29", until: "2017-08-26", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)", note: "paved anew and made 2,000 m2 larger"}
+  maker:
+    - {value: Alonso García Bravo, role: designer, source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)", note: "the first layout of the square, soon after the fall of Tenochtitlan"}
+    - {value: Lorenzo de la Hidalga, role: architect, source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)", note: "the column of which only the base was built"}
+  use: {value: market, from: "1703", until: "1843", source: "https://en.wikipedia.org/wiki/Zócalo", note: "the Parián, permanent shops in the south-west of the square"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/plaza-de-la-constitucion-the-zocalo/?lang=en", note: "a public square; metro station Zócalo/Tenochtitlan. It is often filled by fairs, concerts and marches"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zócalo"
+  stood: {from: "1524", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)"}
+  picture: "Panorámicas CDMX IMG 4013 (25660958945).jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Zócalo"
+  - "https://es.wikipedia.org/wiki/Plaza_de_la_Constitución_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/plaza-de-la-constitucion-the-zocalo/?lang=en"
+  - "https://en.wikipedia.org/wiki/Madero_Street"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled: []
+notes: |
+  The main square of the country, with the cathedral on the north, the Palacio Nacional on the east, the city's
+  government on the south and old business houses with restaurant terraces on the west. A great flag flies in the
+  middle. It measures some 195 by 240 m, 46,800 m2, by the Spanish article, and 57,600 m2 by the English one. The
+  present surface is of 1958 in the Spanish article and of the 1970s in the English. The square lay by the sacred
+  precinct of Tenochtitlan, between two palaces of its rulers. The Constitution in its name is the Spanish one of
+  Cádiz, sworn here in 1813. The Parián, a market of permanent shops, filled its south-west from 1703 until Santa Anna
+  had it pulled down, in 1843 by the English article; he ordered it in 1842 by the Spanish one. The equestrian statue
+  of Charles IV, now on Plaza Tolsá, was unveiled here in December 1803. On the night of 15 September the president
+  gives the cry of independence from the palace balcony. Shakira's free concert of 1 March 2026 drew more than 400,000
+  people, the most ever here, and the square held the fan festival of the World Cup of 2026. An ice rink has been set
+  up every winter since 2007, and the Day of the Dead parade has ended here since 2016. On 14 January 2024 the city
+  declared the street round the square pedestrian.

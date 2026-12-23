@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-del-templo-mayor
+ids: {wikidata: Q3330387}
+statements:
+  name: Templo Mayor Museum
+  alias: [Museo del Templo Mayor]
+  shape: point
+  location: {value: {lat: 19.43489, lon: -99.13029}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro", note: "Wikidata and the Spanish article give a point 200 m west, by the cathedral"}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  part_of: {value: templo-mayor, role: feature, source: "https://es.wikipedia.org/wiki/Templo_Mayor", note: "built beside the temple; the visit begins on the walkway round the dig and goes on into the museum"}
+  construction: {until: "1987", source: "https://es.wikipedia.org/wiki/Templo_Mayor"}
+  maker:
+    - {value: Pedro Ramírez Vázquez, role: architect, source: "https://es.wikipedia.org/wiki/Templo_Mayor"}
+    - {value: Jorge Ramírez Campuzano, role: architect, source: "https://es.wikipedia.org/wiki/Templo_Mayor", note: "the museum's own article calls him Jorge Campuzano"}
+  use: {value: museum, from: "1987-10-12", source: "https://es.wikipedia.org/wiki/Museo_del_Templo_Mayor"}
+  access: {value: open, source: "https://www.inah.gob.mx/images/boletines/2026/267/Boletin_267.pdf", note: "Tuesday to Sunday 9:00-17:00; 105 pesos for Mexicans and foreigners who live in Mexico (June 2026)"}
+  visible: something
+  address: "Seminario 8, Centro"
+  website: {value: "https://www.templomayor.inah.gob.mx/", source: "https://es.wikipedia.org/wiki/Museo_del_Templo_Mayor", note: "it did not answer in December 2026"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_del_Templo_Mayor"
+  stood: {from: "1987", source: "https://es.wikipedia.org/wiki/Museo_del_Templo_Mayor"}
+  picture: "Templo Mayor 2015 229.jpg"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_del_Templo_Mayor"
+  - "https://es.wikipedia.org/wiki/Templo_Mayor"
+  - "https://en.wikipedia.org/wiki/Templo_Mayor"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+  - "https://www.inah.gob.mx/images/boletines/2026/267/Boletin_267.pdf"
+  - "https://mexicocity.cdmx.gob.mx/venues/templo-mayor/?lang=en"
+unmodelled: []
+notes: |
+  Eight halls of what was dug up at the Templo Mayor, among them the offerings, which came from about 120 deposits, and
+  the great stones of Coyolxauhqui and Tlaltecuhtli. The south halls are on Huitzilopochtli, the north halls on
+  Tlaloc, as the temple was divided.
+  Eduardo Matos Moctezuma, who led the digging, planned the display. One ticket and one way in serve the ruin and the
+  museum, so it is written as a feature of the Templo Mayor: a judgement.

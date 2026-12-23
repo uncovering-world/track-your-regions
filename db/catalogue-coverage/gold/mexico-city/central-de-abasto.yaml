@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-de-abasto
+ids: {wikidata: Q5062089}
+statements:
+  name: Central de Abasto
+  alias: [CEDA, Central de Abastos, Central de Abasto de la Ciudad de México]
+  shape: area
+  location: {lat: 19.37391, lon: -99.08844}
+  placed_in: Mexico > Mexico City > Iztapalapa
+  construction: {from: "1981-03", until: "1982-11-22", source: "https://es.wikipedia.org/wiki/Central_de_Abasto_de_la_Ciudad_de_México", note: "the end is the day it was opened"}
+  maker: {value: Abraham Zabludovsky, role: architect, source: "https://en.wikipedia.org/wiki/Central_de_Abasto"}
+  use: {value: wholesale and retail market, from: "1982-11-22", source: "https://es.wikipedia.org/wiki/Central_de_Abasto_de_la_Ciudad_de_México"}
+  access: {value: open, source: "https://ficeda.com.mx/", note: "every day of the year, the hours by hall; cars are kept out 18:00-22:00 for the cleaning; metro Aculco and a bus (read in December 2026). Guided visits are booked, Monday to Friday 9:00-15:00, by https://ficeda.com.mx/visitas-guiadas/"}
+  visible: something
+  address: "Avenida Río Churubusco s/n, Iztapalapa"
+  website: "https://ficeda.com.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Central_de_Abasto"
+  stood: {from: "1982", source: "https://en.wikipedia.org/wiki/Central_de_Abasto"}
+  picture: "CEDA Andenes N-O Frutas y legumbres.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Central_de_Abasto"
+  - "https://es.wikipedia.org/wiki/Central_de_Abasto_de_la_Ciudad_de_México"
+  - "https://ficeda.com.mx/"
+  - "https://ficeda.com.mx/visitas-guiadas/"
+  - "https://mexicocity.cdmx.gob.mx/venues/central-de-abasto/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Iztapalapa"
+unmodelled: []
+notes: |
+  The wholesale market that feeds the city, called the largest in the world: 327 hectares (246 in the Spanish
+  infobox), some 30,000 tonnes of food a day, and porters with loaded barrows who shout ¡golpe avisa! to clear the
+  way. It took the wholesale trade over from La Merced. Restaurant buyers come between 5:00 and 8:00 and other
+  visitors mostly after 8:00 (Wikivoyage). It was built on the last chinampas of Iztapalapa, over Aztec remains that
+  were covered and left in the ground. The English article tells of robberies and worse in the market and around it.

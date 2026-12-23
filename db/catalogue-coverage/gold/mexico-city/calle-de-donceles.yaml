@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calle-de-donceles
+ids: {wikidata: Q5740823}
+statements:
+  name: Calle de Donceles
+  alias: [Calle Donceles, Calle de los Donceles]
+  shape: line
+  location: {lat: 19.43628, lon: -99.13585}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Calle_de_Donceles"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Calle_de_Donceles", note: "a public street; the second-hand bookshops keep about 10:00-20:00 from Monday to Friday and 10:00-18:00 at the weekend"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Calle_de_Donceles"
+  stood: true
+  picture: "Donceles.jpg"
+kinds:
+  squares-and-streets: {type: street}
+  markets: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Calle_de_Donceles"
+  - "https://es.wikipedia.org/wiki/Centro_Histórico_de_la_Ciudad_de_México"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "Calle de Donceles in Mexico City is known since 1524, by the Spanish article, which gives no source for it"
+    class: first-date
+    missing: "the year a place is first heard of, where nothing says when it was made"
+notes: |
+  The street of second-hand bookshops, from the Eje Central to República de Argentina, where it goes on as Justo
+  Sierra. Students have come here for old and out-of-print books since the middle of the 20th century. Wikivoyage has
+  it as the street of photography. It is one of the oldest streets of the Spanish city. On it stand the Teatro de la
+  Ciudad Esperanza Iris, the seat of the city's congress, the palaces of the counts of Heras y Soto and of the Marqués
+  del Apartado, and the church of La Enseñanza. Before 1910 its blocks had names of their own, among them Cordobanes,
+  for the leather workers.

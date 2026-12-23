@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-de-los-azulejos
+ids: {wikidata: Q1267814}
+statements:
+  name: Casa de los Azulejos
+  alias: [House of Tiles, Palacio de los Condes del Valle de Orizaba, Casa de los Condes del Valle de Orizaba, Palacio Azul]
+  shape: point
+  location: {lat: 19.43422, lon: -99.14021}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Casa_de_los_Azulejos"}
+  part_of: {value: centro-historico-walk-zocalo-calle-madero-bellas-artes-alameda, role: member, ordinal: 6, source: "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"}
+  construction:
+    - {from: "15XX", until: "15XX", source: "https://es.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "two houses, joined into one after a marriage of their owners' families"}
+    - {from: "1737", until: "1737", source: "https://en.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "the tiles of the front and the stonework, for Graciana Suárez de Peredo; another passage has the present building begun in 1793"}
+    - {from: "1903", until: "1904", source: "https://es.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "the north side cut back some twenty metres for 5 de Mayo street and given a tiled front like the old one; 1904 in https://mexicocity.cdmx.gob.mx/venues/la-casa-de-los-azulejos/?lang=en"}
+    - {from: "1917", until: "1919", source: "https://en.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "made into Sanborns, with new floors and a stained-glass roof over the courtyard"}
+  maker:
+    - {value: Diego Durán Berruecos, role: architect, source: "https://es.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "the works of 1737"}
+    - {value: Guillermo de Heredia, role: architect, source: "https://es.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "the north side"}
+    - {value: Pacologue, role: artist, source: "https://en.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "the peacock mural of 1919 in the courtyard"}
+    - {value: José Clemente Orozco, role: artist, source: "https://en.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "the mural Omniscience on the staircase, 1925"}
+  use:
+    - {value: palace, until: "1881", source: "https://es.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "of the Counts of the Valle de Orizaba until 1871, then of a lawyer and of the Yturbe family"}
+    - {value: Jockey Club, from: "1881", until: "1914", source: "https://en.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "on the top floor"}
+    - {value: "women's clothing shop", until: "1914", source: "https://en.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "on the lower floor"}
+    - {value: "house of the workers' union Casa del Obrero Mundial", from: "1915", until: "", source: "https://es.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "one floor, for a short time"}
+    - {value: "restaurant and shop, Sanborns", from: "1919", source: "https://es.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "leased by the brothers Sanborn in 1917"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/la-casa-de-los-azulejos/?lang=en", note: "a restaurant and shop, daily 7:00-1:00 (page of March 2026)"}
+  visible: something
+  address: "Avenida Francisco I. Madero 4, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Casa_de_los_Azulejos"
+  stood: {from: "15XX", source: "https://es.wikipedia.org/wiki/Casa_de_los_Azulejos", note: "the two houses; the tiles are of 1737"}
+  picture: "Casa de Azulejos 3.jpg"
+kinds:
+  architecture: {}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Casa_de_los_Azulejos"
+  - "https://es.wikipedia.org/wiki/Casa_de_los_Azulejos"
+  - "https://mexicocity.cdmx.gob.mx/venues/la-casa-de-los-azulejos/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "The former count Andrés Diego Suárez de Peredo was murdered at the foot of the stairs of the Casa de los Azulejos in Mexico City during the riot of the Acordada"
+    class: person-tie
+    missing: "who died in a place and when: the gold has no field for it"
+notes: |
+  A palace covered on three sides with blue and white tiles from Puebla, near the west end of Calle Madero. It has
+  been a house of the Sanborns chain since 1919, today its flagship, and a meal in its glass-roofed courtyard is how
+  it is seen inside. Orozco's mural is on the main stairs. The city's page has the fifth countess give it its look in
+  1653, against 1737 in both articles. In the revolution Zapata's army held the building for a short time. A small
+  fire on the second floor led to a restoration from 1993 to 1995.

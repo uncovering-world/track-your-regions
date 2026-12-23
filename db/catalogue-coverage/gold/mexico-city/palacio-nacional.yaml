@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-nacional
+ids: {wikidata: Q1517884}
+statements:
+  name: National Palace
+  alias: [Palacio Nacional, Palacio Nacional de México, Palacio Virreinal, Palacio Imperial, Palace of the Viceroy]
+  shape: point
+  location: {lat: 19.4325, lon: -99.13139}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the infobox names the World Heritage ground 412-001"}
+  construction:
+    - {from: "1522", until: "1550", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "Hernán Cortés's palace; the article's infobox ends it in 1526"}
+    - {from: "1562", until: "1563", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "fitted for the viceroy after the Crown had bought it"}
+    - {from: "1628", until: "", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "rooms for the viceroy and twelve balconies on the square, after the sack of 1624"}
+    - {from: "1692", until: "", source: "https://en.wikipedia.org/wiki/National_Palace_(Mexico)", note: "rebuilt after the fire of 8 June 1692; the infobox of https://es.wikipedia.org/wiki/Palacio_Nacional_de_México gives 1695"}
+    - {from: "1711", until: "", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the rebuilding taken up again and the palace enlarged north to Moneda, in works that went on nearly all the 18th century"}
+    - {until: "1829", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the chamber of the deputies, burnt in 1872"}
+    - {from: "1850", until: "1852", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the Mariana Door and the Marian courtyards; the start is the year https://en.wikipedia.org/wiki/National_Palace_(Mexico) gives for the door"}
+    - {until: "1867", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the Empress's Staircase"}
+    - {until: "1901", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "nearly all the state rooms made anew, with the Pan-American Hall"}
+    - {from: "1925", until: "1926", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the hall of the Treasury"}
+    - {from: "1926", until: "1928", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the third floor, the front in tezontle and the great staircase; 1929 for the end in https://en.wikipedia.org/wiki/National_Palace_(Mexico)"}
+    - {until: "1972-07-18", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the chamber of the deputies built again from pictures and descriptions"}
+    - {from: "1972", until: "1973", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the Pegasus fountain"}
+    - {until: "2006-11", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the new buildings on Correo Mayor"}
+  maker:
+    - {value: Rodrigo de Pontocillos, role: architect, source: "https://en.wikipedia.org/wiki/National_Palace_(Mexico)", note: "Cortés's palace"}
+    - {value: Juan Rodríguez, role: architect, source: "https://en.wikipedia.org/wiki/National_Palace_(Mexico)", note: "Cortés's palace"}
+    - {value: Claudio de Arciniega, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "he fitted Cortés's palace for the viceroy"}
+    - {value: Juan Gómez de Trasmonte, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the works from 1628"}
+    - {value: Diego Valverde, role: architect, source: "https://en.wikipedia.org/wiki/National_Palace_(Mexico)", note: "the friar who rebuilt it after 1692"}
+    - {value: Juan Agea, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the Empress's Staircase"}
+    - {value: Ramón Agea, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the Empress's Staircase"}
+    - {value: Ramón Rodríguez Arangoiti, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the works for the emperor Maximilian, with Ramón Agea"}
+    - {value: Gonzalo Garita, role: builder, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the engineer who directed the works of 1901"}
+    - {value: Antonio Rivas Mercado, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the Pan-American Hall"}
+    - {value: Manuel Ortiz Monasterio, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the hall of the Treasury"}
+    - {value: Augusto Petriccioli, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the third floor and the fronts of 1926"}
+    - {value: Manuel Centurión, role: artist, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the sculptures over the central door"}
+    - {value: Sergio Zaldívar, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the Pegasus fountain"}
+  use:
+    - {value: "palace of Hernán Cortés and his heirs", from: "1522", until: "1562", source: "https://en.wikipedia.org/wiki/National_Palace_(Mexico)", note: "until the Crown bought it"}
+    - {value: "palace of the viceroys and seat of the royal court", from: "1563", until: "1821", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the end is Mexico's independence, by https://mexicocity.cdmx.gob.mx/venues/national-palace/?lang=en"}
+    - {value: prison, from: "1563", until: "1830", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "the court's prison, on the ground floor; elsewhere the article has it leave in 1832"}
+    - {value: "residence of the head of state", from: "1822", until: "1884", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México"}
+    - {value: supreme court, from: "1825-03-15", until: "1853", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México"}
+    - {value: supreme court, from: "1855", until: "1868", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México"}
+    - {value: chamber of deputies, from: "1829", until: "1872-08-22", source: "https://en.wikipedia.org/wiki/National_Palace_(Mexico)"}
+    - {value: senate, from: "1845", until: "", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "on the upper floor of the south wing"}
+    - {value: barracks, until: "1852", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "in the former prison"}
+    - {value: observatory, from: "1877", until: "", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "one for the stars and one for the weather"}
+    - {value: "offices of the treasury ministry", from: "1877", source: "https://en.wikipedia.org/wiki/National_Palace_(Mexico)", note: "in the north wing, the move finished in 1902"}
+    - {value: "library of the treasury ministry", from: "1928", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "in the former foundry of the Mint, called the Empress's Chapel"}
+    - {value: "office of the president", until: "1968", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México"}
+    - {value: museum, from: "1957", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "Benito Juárez's rooms; the deputies' chamber since 1972"}
+    - {value: "office of the president", from: "2018-12-01", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "in part again from 30 November 2012"}
+    - {value: "residence of the president", from: "2019-07-22", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "a flat on the third floor of the south wing"}
+  closure: {from: "2024", until: "2025", source: "https://grupoanimal.mx/politica/restringen-visitas-palacio-nacional", note: "to visitors, with the change of government; the tours began again early in 2025"}
+  access: {value: restricted, source: "https://foodandpleasure.com/que-hay-dentro-del-palacio-nacional/", note: "guided tours alone, free, Tuesday to Sunday 9:00-17:00, by this page of May 2026: one asks for a place at the Museo de Arte of the treasury ministry, Moneda 4, by mail or early the same day. Bring an identity paper; the hours change for acts of state (https://www.nomadotravel.app/en/attractions/national-palace, June 2026). In February 2025 the tours were on Fridays alone (https://grupoanimal.mx/politica/restringen-visitas-palacio-nacional), and no official page of 2026 with days was found"}
+  visible: something
+  address: "Plaza de la Constitución s/n, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Palace_(Mexico)"
+  stood: {from: "1550", source: "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México", note: "Cortés's palace finished; 1526 in the article's infobox. Half pulled down after the fire of 1692 and rebuilt"}
+  picture: "Palacio Nacional, México D.F., México, 2013-10-16, DD 119.JPG"
+kinds:
+  palaces-and-residences: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Palace_(Mexico)"
+  - "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México"
+  - "https://mexicocity.cdmx.gob.mx/venues/national-palace/?lang=en"
+  - "https://foodandpleasure.com/que-hay-dentro-del-palacio-nacional/"
+  - "https://www.nomadotravel.app/en/attractions/national-palace"
+  - "https://grupoanimal.mx/politica/restringen-visitas-palacio-nacional"
+  - "https://www.gob.mx/cms/uploads/attachment/file/831641/Visita_PalNal1-comprimido.pdf"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "Visitors to Mexico's National Palace see the central courtyard, Rivera's murals, the old deputies' chamber, Benito Juárez's rooms and the Marian courtyards; the president's rooms, the libraries and the hall of the Treasury are shut to them"
+    class: part-state
+    missing: "which part of a place lets people in, and how, when it differs from the whole"
+  - fact: "Benito Juárez lived in the north wing of the National Palace from 1867 and died there on 18 July 1872"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it"
+  - fact: "Fray Servando Teresa de Mier lived and died in the National Palace of Mexico City"
+    class: person-tie
+    missing: "who lived or died in a place and when: the gold has no field for it"
+notes: |
+  The east side of the Zócalo, 40,000 m2, the seat of Mexico's president. It stands where Moctezuma II had his New
+  Houses of 1502, and stones of his palace are in its walls. The bell that Miguel Hidalgo rang in Dolores has hung
+  over the main door since 1896 by the English article and since 14 September 1886 by the Spanish one;
+  the president rings it on the night of 15 September.
+  An undated leaflet of the treasury ministry
+  (https://www.gob.mx/cms/uploads/attachment/file/831641/Visita_PalNal1-comprimido.pdf) has tours in Spanish from
+  11:00 to 16:00 and in English at 10:30 and 15:30, asks adults for an official identity paper and says that bags are
+  left at the door and that a tour may be called off without notice. Wikivoyage still has it open to all every day
+  9:00-17:00.
+  Rebels sacked it on 15 January 1624, and a hungry crowd burnt it on 8 June 1692. Demonstrators burnt its door in
+  November 2014 and rammed another on 6 March 2024.
+  Rivera's murals have a file of their own.

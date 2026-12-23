@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gran-hotel-ciudad-de-mexico
+ids: {wikidata: Q123243624}
+statements:
+  name: Gran Hotel Ciudad de México
+  alias: [Gran Hotel de la Ciudad de México, Centro Mercantil]
+  shape: point
+  location: {lat: 19.43221, lon: -99.13465}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://mexicocity.cdmx.gob.mx/venues/gran-hotel/?lang=en"}
+  construction:
+    - {from: "1526", until: "1526", source: "https://escapadas.mexicodesconocido.com.mx/hoteles/gran-hotel-ciudad-de-mexico/", note: "a house for Rodrigo de Albornoz, the accountant of New Spain"}
+    - {from: "1895", until: "1899", source: "https://escapadas.mexicodesconocido.com.mx/hoteles/gran-hotel-ciudad-de-mexico/", note: "made into the department store by Sebastien Robert, who bought it in 1895"}
+    - {from: "1908", until: "1908", source: "https://mexicocity.cdmx.gob.mx/venues/gran-hotel/?lang=en", note: "the stained-glass ceiling finished"}
+    - {until: "1968", source: "https://mexicocity.cdmx.gob.mx/venues/gran-hotel/?lang=en", note: "made into a hotel; the main staircase was pulled down in the 1960s"}
+    - {from: "2003", until: "2005", source: "https://mexicocity.cdmx.gob.mx/venues/gran-hotel/?lang=en", note: "remodelled, with fewer rooms and a better roof terrace"}
+  maker: {value: Jacques Grüber, role: artist, source: "https://mexicocity.cdmx.gob.mx/venues/gran-hotel/?lang=en", note: "the stained-glass ceiling"}
+  use:
+    - {value: residence, from: "1526", until: "", source: "https://escapadas.mexicodesconocido.com.mx/hoteles/gran-hotel-ciudad-de-mexico/"}
+    - {value: "department store, El Centro Mercantil", from: "1899", until: "1958", source: "https://mexicocity.cdmx.gob.mx/venues/gran-hotel/?lang=en"}
+    - {value: hotel, from: "1968", source: "https://mexicocity.cdmx.gob.mx/venues/gran-hotel/?lang=en", note: "for the Olympic Games; 1966 by https://en.wikivoyage.org/wiki/Mexico_City/Centro"}
+  access: {value: open, source: "https://granhoteldelaciudaddemexico.com.mx/es/", note: "a working hotel with a restaurant on its terrace over the Zócalo (read in December 2026)"}
+  visible: something
+  address: "16 de Septiembre 82, Centro"
+  website: "https://granhoteldelaciudaddemexico.com.mx/es/"
+  stood: {from: "1899", source: "https://mexicocity.cdmx.gob.mx/venues/gran-hotel/?lang=en", note: "the store that is the hotel of today"}
+  picture: "16 de Septiembre facade - Gran Hotel Ciudad de México - Mexico 2024 (3).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  architecture: {}
+sources:
+  - "https://mexicocity.cdmx.gob.mx/venues/gran-hotel/?lang=en"
+  - "https://granhoteldelaciudaddemexico.com.mx/es/"
+  - "https://escapadas.mexicodesconocido.com.mx/hoteles/gran-hotel-ciudad-de-mexico/"
+  - "https://www.hmdb.org/m.asp?m=125337"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled: []
+notes: |
+  A department store of 1899 at the corner of the Zócalo, opened by Porfirio Díaz, whose Art Nouveau hall is the
+  reason to go in: a great stained-glass ceiling of 1908, and the lifts and lamps kept from the store. The ceiling is
+  called a Tiffany on the building's plaque, and is Jacques Grüber's by the city's page. The terrace restaurant on the
+  fifth floor has a view of the square, the cathedral and the Palacio Nacional; the hotel has 60 rooms. Scenes of the
+  Bond films License to Kill (1989) and Spectre (2015) were shot here (The Historical Marker Database). Neither the
+  English nor the Spanish Wikipedia has an article on it.
