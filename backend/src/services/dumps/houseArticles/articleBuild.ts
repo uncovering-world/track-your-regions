@@ -230,10 +230,11 @@ async function checkRoom(first: Edition, { dumpsDir, onNote }: TableBuildOptions
   for (const note of await assertRoomFor('Keeping the articles', staging, undefined, copies)) onNote?.(note);
 }
 
-async function readEdition({ wiki, files, lookedFor }: Edition, own: DumpFile, totals: Totals, options: TableBuildOptions): Promise<string> {
+/** Read one edition and keep it; `place` says which it is of those this build reads, since the time left on the panel is this edition's alone. */
+async function readEdition({ wiki, files, lookedFor }: Edition, place: string, own: DumpFile, totals: Totals, options: TableBuildOptions): Promise<string> {
   const had = await filesRead(files.map(({ fileName }) => fileName), lookedFor);
   const toRead = files.filter(({ fileName }) => !had.has(fileName));
-  options.onPhase(`Reading the search index of ${wiki}, ${toRead.length} of its ${files.length} files...`);
+  options.onPhase(`Reading the search index of ${wiki}, Wikipedia ${place}: ${toRead.length} of its ${files.length} files...`);
   const measure = measured(toRead, own, options);
   await inLanes(toRead, FILES_AT_ONCE, options.signal, async (file, signal) => {
     const consumer = shapeChecked(fileConsumer(file.fileName, lookedFor), file, INDEX_SHAPE, { writesAsItReads: true });
@@ -254,7 +255,7 @@ export async function buildArticles(own: DumpFile, options: TableBuildOptions): 
   const said: string[] = [];
   const editions = await editionsToRead(own, options);
   if (editions.length > 0) await checkRoom(editions[0], options);
-  for (const edition of editions) said.push(await readEdition(edition, own, totals, options));
+  for (const [at, edition] of editions.entries()) said.push(await readEdition(edition, `${at + 1} of ${editions.length}`, own, totals, options));
   return {
     // The build's row records its own file, which a build before this one may have read, or no build had to.
     ...(totals.own ?? { bytes: 0, lines: 0, checksumActual: null, ownUnread: true }),
