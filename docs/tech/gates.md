@@ -1259,9 +1259,10 @@ line (or none, for a whole file, as for the spec that holds a dropped column out
 and `why`. An allow line that matches nothing fails the gate, so none outlives what it allowed.
 
 **What it does not prove** is that the schema a database is migrated to is the schema a fresh
-build makes. `db:migrate-on-rows` holds that for every migration a change adds: it applies the
-file to a fixture that holds rows, re-applies `db/init/`, and compares the result with a fresh
-build (§ A migration on rows).
+build makes. `db:migrate-on-rows` holds that for every migration a change adds and every change of
+`db/init/` that adds none: it applies the files to a fixture that holds rows, re-applies the domain
+files as `db:migrate` does, without `01-schema.sql`, and compares the result with a fresh build
+(§ A migration on rows).
 
 ## The live questions
 
