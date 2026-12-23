@@ -11,8 +11,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('../../../db/index.js', () => {
   const query = vi.fn();
   return {
-    pool: { query, connect: vi.fn(async () => ({ query, release: vi.fn() })) },
-    rollbackQuietly: vi.fn(),
+    pool: { query },
+    inTransaction: async (work: (client: unknown) => Promise<unknown>) => {
+      await query('BEGIN');
+      const result = await work({ query });
+      await query('COMMIT');
+      return result;
+    },
   };
 });
 vi.mock('../curationDecay.js', () => ({ retirePassAfterNewContent: vi.fn() }));
@@ -24,15 +29,14 @@ import { upsertVenueTreasures } from './treasureWriter.js';
 import type { TreasureCredits } from './treasureWriter.js';
 import type { ProcessedContent } from '../types.js';
 import type { ImageCredit } from '../imageCredit.js';
+import { scriptedCatalogue } from './treasureWriter.fixtures.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const mockedRetire = retirePassAfterNewContent as unknown as ReturnType<typeof vi.fn>;
 const EXPERIENCE_ID = 77;
 
-const resetQueries = () => {
-  mockedQuery.mockReset();
-  mockedQuery.mockResolvedValue({ rows: [] });
-};
+const catalogue = scriptedCatalogue(mockedQuery);
+const resetQueries = catalogue.reset;
 
 const upsertMuseumTreasures = (
   experienceId: number, artworks: ProcessedContent[],
@@ -52,21 +56,11 @@ function artwork(overrides: Partial<ProcessedContent> = {}): ProcessedContent {
   };
 }
 
-/** What the museum's works looked like before the run, and whether these are its first works (ADR-0230). */
-function scriptStored(rows: unknown[]) {
-  mockedQuery.mockResolvedValueOnce({ rows });
-  mockedQuery.mockResolvedValueOnce({ rows: [{ first: false }] });
-}
+/** A work the catalogue does not hold yet, and whether its link is new. */
+const scriptWorks = (link: 'new' | 'already linked') =>
+  catalogue.writes({ id: 900, name: 'Mona Lisa' }, { link_id: 1900, inserted: link === 'new', hidden: false });
 
-/** The snapshot, then the upsert's answer and the link's: a new link returns its row. */
-function scriptWorks(link: 'new' | 'already linked') {
-  scriptStored([]);
-  mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
-  mockedQuery.mockResolvedValueOnce({ rows: link === 'new' ? [{ treasure_id: 900 }] : [] });
-}
-
-// Past the two reads that open the call.
-const treasureCall = () => mockedQuery.mock.calls[2];
+const treasureCall = () => catalogue.workCalls()[0];
 
 /** What the insert binds for a column, resolved through the statement's own column list. */
 function written(column: string): unknown {
@@ -176,8 +170,7 @@ describe('what a run stores about where a find was dug up', () => {
     await upsertMuseumTreasures(EXPERIENCE_ID, [find()]);
     const sql = String(treasureCall()[0]);
     const spot = sql.slice(sql.indexOf('found_at_item = CASE'), sql.indexOf('updated_at = NOW()'));
-    expect(spot).not.toContain('curated_fields');
-    expect(spot).not.toContain('requires_curation');
+    expect(spot).not.toContain('text[]');
   });
 
   const STORED_ROSETTA = {
@@ -191,9 +184,8 @@ describe('what a run stores about where a find was dug up', () => {
     // A discovery place could arrive, change or go away with nothing in the
     // record: a curator reading a gated source's changeset saw the work and not
     // the ground it came out of (#887).
-    scriptStored([STORED_ROSETTA]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Rosetta Stone' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
+    catalogue.holds([STORED_ROSETTA]);
+    catalogue.writes({ id: 900, name: 'Rosetta Stone' });
 
     const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [find({
       findSpot: { qid: 'Q13217298', label: 'Rashid' },
@@ -210,9 +202,8 @@ describe('what a run stores about where a find was dug up', () => {
   });
 
   it('reports a find spot taken away, which is the only way one ever goes', async () => {
-    scriptStored([STORED_ROSETTA]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Rosetta Stone' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
+    catalogue.holds([STORED_ROSETTA]);
+    catalogue.writes({ id: 900, name: 'Rosetta Stone' });
 
     const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [find({ findSpot: null })]);
 
@@ -224,9 +215,8 @@ describe('what a run stores about where a find was dug up', () => {
   it('says nothing about a find spot a run of another kind never read', async () => {
     // The art and worship runs offer none, the upsert keeps what the row holds,
     // and an entry here would report a change nobody made.
-    scriptStored([{ ...STORED_ROSETTA, external_id: 'Q12418', name: 'Mona Lisa' }]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
+    catalogue.holds([{ ...STORED_ROSETTA, external_id: 'Q12418', name: 'Mona Lisa' }]);
+    catalogue.writes({ id: 900, name: 'Mona Lisa' });
 
     const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({ made: null, artists: [], imageUrl: null })]);
 
@@ -275,8 +265,7 @@ describe("what a run stores about when a work was made", () => {
     const sql = String(treasureCall()[0]);
     const onUpdate = sql.slice(sql.indexOf('DO UPDATE SET'));
     for (const column of ['made_year', 'made_month', 'made_day', 'made_span', 'made_circa']) {
-      expect(onUpdate).toContain(`${column} = CASE WHEN ('made' = ANY(treasures.curated_fields))`);
-      expect(onUpdate).toContain(`THEN treasures.${column} ELSE EXCLUDED.${column} END`);
+      expect(onUpdate).toMatch(new RegExp(`${column} = CASE WHEN \\('made' = ANY\\(\\$\\d+::text\\[\\]\\)\\) THEN treasures\\.${column} ELSE EXCLUDED\\.${column} END`));
     }
   });
 });

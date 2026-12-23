@@ -42,15 +42,14 @@
  * paragraph was wrong once already — and each is outside for its own reason
  * rather than by oversight:
  *
- * - `upsertVenueTreasures` links works to a venue and then retires that venue's
- *   curator pass, running each of those statements on the pool with no `BEGIN`.
- *   Each is its own transaction, so it holds nothing across them: it can wait
- *   for a lock, never be half of a cycle. The two of them that write the
+ * - `upsertVenueTreasures` writes each work in a transaction that locks that
+ *   work and nothing else, links it on the pool with no `BEGIN`, and then
+ *   retires the venue's curator pass. It holds one row at a time: it can wait
+ *   for a lock, never be half of a cycle. The two writes to the
  *   venue's membership — the pass's decay and the held-proposal pointer — are
  *   the exception, and run in one transaction that takes the venue first,
  *   under the rule and for the reason the snapshot paragraph below gives: each
- *   chooses its rows by the membership's state. The one transaction inside it
- *   before that —
+ *   chooses its rows by the membership's state. The transaction before that —
  *   `reconcileLinks` (ADR-0044), which restores and marks the venue's links in
  *   one `BEGIN` — is under the rule for exactly that reason, and takes the object
  *   first.

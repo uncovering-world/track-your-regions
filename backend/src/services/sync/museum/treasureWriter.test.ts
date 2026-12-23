@@ -27,8 +27,13 @@ vi.mock('../../../db/index.js', () => {
     // The membership writes at the end run on a client of their own, holding
     // the museum's lock (`db/locks.ts`). It answers through the same `query`,
     // so a scripted run and the pointer assertions read one stream.
-    pool: { query, connect: vi.fn(async () => ({ query, release: vi.fn() })) },
-    rollbackQuietly: vi.fn(),
+    pool: { query },
+    inTransaction: vi.fn(async (work: (client: unknown) => Promise<unknown>) => {
+      await query('BEGIN');
+      const result = await work({ query, inTransaction: true });
+      await query('COMMIT');
+      return result;
+    }),
   };
 });
 
@@ -43,7 +48,7 @@ vi.mock('./linkWithdrawal.js', () => ({
   reconcileLinks: vi.fn().mockResolvedValue({ returned: [], withdrawn: [] }),
 }));
 
-import { pool, rollbackQuietly } from '../../../db/index.js';
+import { inTransaction, pool } from '../../../db/index.js';
 import { retirePassAfterNewContent } from '../curationDecay.js';
 import { reconcileLinks } from './linkWithdrawal.js';
 import { treasureMetadata, upsertVenueTreasures as writeTreasures } from './treasureWriter.js';
@@ -51,32 +56,22 @@ import { ICONIC_SITELINKS, ICONIC_RELEASE } from './tier1.js';
 import type { TreasureCredits, TreasureWriteRun } from './treasureWriter.js';
 import type { ProcessedContent } from '../types.js';
 import type { ImageCredit, StoredCredit } from '../imageCredit.js';
+import { scriptedCatalogue } from './treasureWriter.fixtures.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
-const mockedConnect = pool.connect as unknown as ReturnType<typeof vi.fn>;
-const mockedRollback = rollbackQuietly as unknown as ReturnType<typeof vi.fn>;
-/** The client the last transaction ran on — its `release` says how it ended. */
-const lastClient = async () => await mockedConnect.mock.results.at(-1)?.value;
+const mockedTransaction = inTransaction as unknown as ReturnType<typeof vi.fn>;
+/** The client of a transaction, as the mock above hands it to the work. */
+const CLIENT = { query: mockedQuery, inTransaction: true };
 /** Every statement the writer sent, on the pool or on its transaction's client, in order. */
 const sentSql = () => mockedQuery.mock.calls.map(c => String(c[0]));
 
-/**
- * A fresh statement stream: the scripted answers first, then an answer to
- * anything unscripted as a real statement would give it. The lock a transaction
- * opens with reads the museum's row (`lockExperience`) and finds it, since the
- * writes under the lock require it; anything else answers with no rows.
- */
-const resetQueries = () => {
-  mockedQuery.mockReset();
-  mockedQuery.mockImplementation(async (sql: unknown, params?: unknown[]) => (
-    /^SELECT id FROM experiences WHERE id = \$1/.test(String(sql)) ? { rows: [{ id: params?.[0] }] } : { rows: [] }));
-};
+const catalogue = scriptedCatalogue(mockedQuery);
+const resetQueries = catalogue.reset;
 
 beforeEach(() => {
   // Calls, not the implementation: a test that expects no transaction must not
   // see the one the previous test opened.
-  mockedConnect.mockClear();
-  mockedRollback.mockReset();
+  mockedTransaction.mockClear();
 });
 
 /**
@@ -121,47 +116,26 @@ function artwork(overrides: Partial<ProcessedContent> = {}): ProcessedContent {
 }
 
 /**
- * Answer the two statements each work sends, in order: the treasure upsert always
- * returns an id, and the link returns a row only when it was really inserted —
- * `DO NOTHING` returns none.
+ * Works the catalogue does not hold yet, each with its link: the work's write
+ * always answers an id, and the link says whether it was new.
  */
 type ScriptedWork = 'new' | 'already linked' | { link: 'new' | 'already linked'; name: string };
 
 function scriptWorks(...links: ScriptedWork[]) {
-  scriptStored([]);
   links.forEach((entry, index) => {
     const kind = typeof entry === 'string' ? entry : entry.link;
-    const name = typeof entry === 'string' ? 'Mona Lisa' : entry.name;
-    mockedQuery.mockResolvedValueOnce({
-      // The row the statement wrote. It names the link in `added` — on a claimed
-      // field that is the stored value rather than the source's — and nothing
-      // else: what the run *compares* is the snapshot above against the source's
-      // own offer, which is what lets a refusal read as one.
-      // Two columns, because `RETURNING id, name` is two: a fixture carrying
-      // four would let a regression widening the clause pass unnoticed.
-      rows: [{ id: 900 + index, name }],
-    });
-    // The link the statement wrote or found, whether it was new, and whether a reader saw it before.
-    mockedQuery.mockResolvedValueOnce({
-      rows: [{ link_id: 1900 + index, inserted: kind === 'new', hidden: false }],
-    });
+    // The row the statement wrote names the link in `added`: on a claimed field
+    // that is the stored value rather than the source's.
+    catalogue.writes(
+      { id: 900 + index, name: typeof entry === 'string' ? 'Mona Lisa' : entry.name },
+      // The link the statement wrote or found, whether it was new, and whether a reader saw it before.
+      { link_id: 1900 + index, inserted: kind === 'new', hidden: false },
+    );
   });
 }
 
-/**
- * What the museum's works looked like before the run, read once for all of
- * them, and whether these are its first works (ADR-0230): by default a museum
- * a reader already sees works at.
- */
-function scriptStored(rows: unknown[], first = false) {
-  mockedQuery.mockResolvedValueOnce({ rows });
-  mockedQuery.mockResolvedValueOnce({ rows: [{ first }] });
-}
-
-// Past the two reads that open the call, so these still name the two
-// statements each work sends.
-const treasureCall = () => mockedQuery.mock.calls[2];
-const linkCall = () => mockedQuery.mock.calls[3];
+const treasureCall = () => catalogue.workCalls()[0];
+const linkCall = () => catalogue.linkCalls()[0];
 
 describe('a work arrives marked as unread', () => {
   beforeEach(() => {
@@ -202,26 +176,25 @@ describe('a work arrives marked as unread', () => {
   it("passes a source's first works at a museum, read once before the first work and bound to every work and link (ADR-0230, ADR-0231)", async () => {
     // The verified Louvre, showing no work today, takes two paintings: the
     // second must not find the first one's link and wait.
-    scriptStored([], true);
-    for (const id of [900, 901]) {
-      mockedQuery.mockResolvedValueOnce({ rows: [{ id, name: 'Mona Lisa' }] });
-      mockedQuery.mockResolvedValueOnce({ rows: [{ link_id: id + 1000, inserted: true, hidden: false }] });
-    }
+    catalogue.holds([], true);
+    scriptWorks('new', 'new');
 
     await upsertMuseumTreasures(EXPERIENCE_ID, [artwork(), artwork({ externalId: 'Q29530' })]);
 
-    const sql = sentSql();
-    expect(sql.filter(s => /AS first/.test(s))).toHaveLength(1);
-    expect(sql[1]).toMatch(/AS first/);
+    const asked = mockedQuery.mock.calls.filter(([sql]) => /AS first/.test(String(sql)));
+    expect(asked).toHaveLength(1);
+    expect(sentSql()[0]).toMatch(/AS first/);
+    const question = String(asked[0][0]).replace(/\s+/g, ' ');
     // Asked of the run's own source's membership, not of any kind's (ADR-0230 decision 1).
-    expect(sql[1].replace(/\s+/g, ' ')).toContain('m.experience_id = e.id AND m.source_id = $2');
+    expect(question).toContain('m.experience_id = e.id AND m.source_id = $2');
     // And counted against the works that source places there, not every work on show (ADR-0231).
-    expect(sql[1].replace(/\s+/g, ' ')).toContain(
+    expect(question).toContain(
       'FROM experience_treasure_placements p JOIN source_records pm ON pm.id = p.membership_id WHERE p.link_id = et.id AND pm.source_id = $2',
     );
-    expect(mockedQuery.mock.calls[1][1]).toEqual([EXPERIENCE_ID, RUN.sourceId]);
+    expect(asked[0][1]).toEqual([EXPERIENCE_ID, RUN.sourceId]);
     // The two works' upserts and their links, each answering the hold with the museum's answer.
-    const writes = mockedQuery.mock.calls.slice(2, 6) as [string, unknown[]][];
+    const writes = [...catalogue.workCalls(), ...catalogue.linkCalls()];
+    expect(writes).toHaveLength(4);
     for (const [statement, params] of writes) {
       const first = /AND NOT \$(\d+)::boolean\) THEN 'pending' ELSE 'auto' END/.exec(statement.replace(/\s+/g, ' '));
       expect(first, 'an insert no longer asks whether these are the first works').not.toBeNull();
@@ -256,50 +229,43 @@ describe('a work arrives marked as unread', () => {
   });
 
   it('keeps the fields a curator claimed, and follows the source everywhere else', async () => {
-    scriptWorks('new');
+    catalogue.holds([{
+      external_id: 'Q12418', name: 'La Gioconda', artists: ['Leonardo'], image_url: null, curated_fields: ['name', 'made', 'image_url'],
+      made_year: 1506, made_month: null, made_day: null, made_span: null, made_circa: false, held: true,
+    }]);
+    scriptWorks('already linked');
 
     await upsertMuseumTreasures(EXPERIENCE_ID, [artwork()]);
 
     // The same guard an experience's columns carry (#488), a level down: without
     // it a curator who corrects an attribution has it back the source's way after
     // the next run, and nothing anywhere says so happened.
+    expect(catalogue.kept()).toEqual(['name', 'made', 'image_url', 'artists']);
     const onUpdate = String(treasureCall()[0]).slice(String(treasureCall()[0]).indexOf('DO UPDATE SET'));
-    for (const column of ['name', 'made_year', 'image_url']) {
-      const claim = column === 'made_year' ? 'made' : column;
-      expect(onUpdate).toContain(`CASE WHEN ('${claim}' = ANY(treasures.curated_fields))`);
+    for (const [column, claim] of [['name', 'name'], ['artists', 'artists'], ['made_year', 'made'], ['image_url', 'image_url']]) {
+      expect(onUpdate).toMatch(new RegExp(`${column} = CASE WHEN \\('${claim}' = ANY\\(\\$\\d+::text\\[\\]\\)\\) THEN treasures\\.${column} ELSE EXCLUDED\\.${column} END`));
     }
-    // The makers carry the same claim, on an arm of their own because the column
-    // is a list and has a second reason to keep what it holds (below).
-    expect(onUpdate).toContain("WHEN ('artists' = ANY(treasures.curated_fields))");
     // A count and the threshold read off it are a measurement rather than a
     // judgement, so they stay the source's on every run.
     expect(onUpdate).toContain('sitelinks_count = EXCLUDED.sitelinks_count');
-    expect(onUpdate).not.toContain("('sitelinks_count' = ANY(curated_fields))");
-    expect(onUpdate).not.toContain("('is_iconic' = ANY(curated_fields))");
   });
 
   it('keeps the stored order where the source names the same makers in another order', async () => {
     // Stored one way, offered the other: the diff reports nothing, so the row
     // must not move either (#720).
-    scriptStored([{
+    catalogue.holds([{
       external_id: 'Q12418', name: 'Mona Lisa',
       artists: ['Ivan Shishkin', 'Konstantin Savitsky'],
       made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
+    catalogue.writes({ id: 900, name: 'Mona Lisa' });
 
     const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [
       artwork({ artists: ['Konstantin Savitsky', 'Ivan Shishkin'] }),
     ]);
 
-    const sql = String(treasureCall()[0]);
-    const keep = /WHEN \$(\d+)::boolean THEN treasures\.artists/.exec(
-      sql.slice(sql.indexOf('DO UPDATE SET')),
-    );
-    expect(keep, 'the keep-the-stored-order arm is gone').not.toBeNull();
-    expect((treasureCall()[1] as unknown[])[Number(keep![1]) - 1]).toBe(true);
+    expect(catalogue.kept()).toEqual(['artists']);
     expect(delta.changed).toEqual([]);
   });
 
@@ -309,58 +275,46 @@ describe('a work arrives marked as unread', () => {
     // maker whose label gains a typographic edit *and* moves position would
     // otherwise be reported as no change and written anyway — a row moving with
     // nothing recorded, which is what this arm exists to prevent.
-    scriptStored([{
+    catalogue.holds([{
       external_id: 'Q12418', name: 'Mona Lisa',
       artists: ['Antonio del Pollaiuolo', 'Piero del Pollaiuolo'],
       made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
+    catalogue.writes({ id: 900, name: 'Mona Lisa' });
 
     const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [
       artwork({ artists: ['piero  del Pollaiuolo', 'Antonio del Pollaiuolo'] }),
     ]);
 
-    const sql = String(treasureCall()[0]);
-    const keep = /WHEN \$(\d+)::boolean THEN treasures\.artists/.exec(
-      sql.slice(sql.indexOf('DO UPDATE SET')),
-    );
-    expect((treasureCall()[1] as unknown[])[Number(keep![1]) - 1]).toBe(true);
+    expect(catalogue.kept()).toEqual(['artists']);
     expect(delta.changed).toEqual([]);
   });
 
   it('replaces the makers where a name really was added or dropped', async () => {
-    scriptStored([{
+    catalogue.holds([{
       external_id: 'Q12418', name: 'Mona Lisa', artists: ['Ivan Shishkin'],
       made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
+    catalogue.writes({ id: 900, name: 'Mona Lisa' });
 
     const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [
       artwork({ artists: ['Ivan Shishkin', 'Konstantin Savitsky'] }),
     ]);
 
-    const sql = String(treasureCall()[0]);
-    const keep = /WHEN \$(\d+)::boolean THEN treasures\.artists/.exec(
-      sql.slice(sql.indexOf('DO UPDATE SET')),
-    );
-    expect((treasureCall()[1] as unknown[])[Number(keep![1]) - 1]).toBe(false);
+    expect(catalogue.kept()).toEqual([]);
     expect(delta.changed[0].fields[0]).toMatchObject({ field: 'artists' });
   });
 
-  it('treats a work it has never seen as one to write, not one to keep', async () => {
+  it('keeps every field of a work another run stored after this one looked for it', async () => {
     scriptWorks('new');
 
     await upsertMuseumTreasures(EXPERIENCE_ID, [artwork()]);
 
-    const sql = String(treasureCall()[0]);
-    const keep = /WHEN \$(\d+)::boolean THEN treasures\.artists/.exec(
-      sql.slice(sql.indexOf('DO UPDATE SET')),
-    );
-    expect((treasureCall()[1] as unknown[])[Number(keep![1]) - 1]).toBe(false);
+    // The insert writes a new work whole; the update arm meets only a row that
+    // was not there under the lock, which no gate was asked about.
+    expect(catalogue.kept()).toEqual(['name', 'artists', 'made', 'image_url']);
   });
 
   it('sends the makers as a list, not as a joined string', async () => {
@@ -422,22 +376,22 @@ describe('new works retire the pass that covered the museum', () => {
     // On the client holding the museum's lock, never the pool: the decay
     // chooses rows by their state, and a statement on the pool would choose
     // them under a snapshot older than the lock it waited for (`db/locks.ts`).
-    expect(mockedRetire).toHaveBeenCalledWith(await lastClient(), EXPERIENCE_ID);
+    expect(mockedRetire).toHaveBeenCalledWith(CLIENT, EXPERIENCE_ID);
     const sql = sentSql();
     const lock = sql.indexOf('SELECT id FROM experiences WHERE id = $1 FOR NO KEY UPDATE');
-    expect(sql.indexOf('BEGIN')).toBeLessThan(lock);
-    expect(lock).toBeLessThan(sql.indexOf('COMMIT'));
+    expect(sql.lastIndexOf('BEGIN')).toBeLessThan(lock);
+    expect(lock).toBeLessThan(sql.lastIndexOf('COMMIT'));
     expect(mockedQuery.mock.calls[lock][1]).toEqual([EXPERIENCE_ID]);
-    expect((await lastClient()).release).toHaveBeenCalledWith(undefined);
   });
 
-  it('opens no transaction for a museum that gained nothing and holds nothing', async () => {
+  it('takes no lock on a museum that gained nothing and holds nothing', async () => {
     scriptWorks('already linked');
 
     await upsertMuseumTreasures(EXPERIENCE_ID, [artwork()]);
 
-    expect(mockedConnect).not.toHaveBeenCalled();
-    expect(sentSql()).not.toContain('BEGIN');
+    // One transaction, the work's own.
+    expect(mockedTransaction).toHaveBeenCalledTimes(1);
+    expect(sentSql()).not.toContain('SELECT id FROM experiences WHERE id = $1 FOR NO KEY UPDATE');
   });
 
   it('retires nothing when every work was already on show', async () => {
@@ -512,13 +466,12 @@ describe('the works delta a museum run reports', () => {
   it('reports what the run rewrote about a work the museum already held', async () => {
     // The "before" the upsert cannot answer for itself: it is one
     // `INSERT … ON CONFLICT` and `RETURNING` gives back the new values.
-    scriptStored([{
+    catalogue.holds([{
       external_id: 'Q12418', name: 'La Gioconda', artists: ['Leonardo'],
       made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
+    catalogue.writes({ id: 900, name: 'Mona Lisa' });
 
     const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [artwork()]);
 
@@ -536,14 +489,13 @@ describe('the works delta a museum run reports', () => {
   });
 
   it('names a claimed work by what the catalogue calls it, not by the source', async () => {
-    scriptStored([{
+    catalogue.holds([{
       external_id: 'Q12418', name: 'La Gioconda', artists: ['Leonardo da Vinci'],
       made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: ['name'],
     }]);
     // The claim held, so the statement wrote the stored name back over itself.
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'La Gioconda' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [{ link_id: 1900, inserted: true, hidden: false }] });
+    catalogue.writes({ id: 900, name: 'La Gioconda' }, { link_id: 1900, inserted: true, hidden: false });
 
     const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [artwork()]);
 
@@ -698,24 +650,21 @@ describe('what a run stores about a work photograph', () => {
     expect(JSON.parse(String(params[index]))).toEqual({ imageCredit: CREDIT });
   });
 
-  it('refuses the metadata too where a curator owns the picture, at write time', async () => {
-    scriptWorks('new');
+  it('refuses the metadata too where a curator claimed the picture while the run was going', async () => {
+    // `treasureMetadata` reads a claim set snapshotted before the collection,
+    // where this picture was nobody's; the work's own row, under its lock, says
+    // a curator has claimed it since. Without this the credit would name the
+    // source's photographer under a photograph a person chose.
+    catalogue.holds([{ external_id: 'Q12418', name: 'Mona Lisa', artists: ['Leonardo da Vinci'], image_url: null, curated_fields: ['image_url'] }]);
+    scriptWorks('already linked');
 
     await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({ imageUrl: FILE })], {
       fetched: new Map([[FILE, CREDIT]]), stored: new Map(),
     });
 
-    // `treasureMetadata` reads a claim set snapshotted before the collection, and a
-    // museum run lasts long enough for a curator to claim `image_url` while it is
-    // still going. The row keeps their picture either way; without this the credit
-    // beside it would be replaced, printing the source's photographer under a
-    // photograph a person chose.
-    const onUpdate = String(treasureCall()[0]).slice(String(treasureCall()[0]).indexOf('DO UPDATE SET'));
-    // The claim opens the CASE; the gate's term follows it (ADR-0037), pinned
-    // by the describe block at the foot. Its THEN arm is the *stored* object:
-    // the credit the curator's picture came with.
-    expect(onUpdate).toMatch(
-      /metadata = CASE WHEN \('image_url' = ANY\(treasures\.curated_fields\)\)[\s\S]*?THEN treasures\.metadata ELSE EXCLUDED\.metadata END/,
+    expect(catalogue.kept()).toContain('image_url');
+    expect(String(treasureCall()[0])).toMatch(
+      /metadata = CASE WHEN \('image_url' = ANY\(\$\d+::text\[\]\)\) THEN treasures\.metadata ELSE EXCLUDED\.metadata END/,
     );
   });
 
@@ -846,11 +795,10 @@ describe('a visible work under a gated source', () => {
     ...overrides,
   });
 
-  /** One stored work, the upsert's answer about the hold, and a link already there. */
-  function scriptHeld(wasHeld: boolean, stored: Partial<typeof GLASS> = {}) {
-    scriptStored([{ ...GLASS, ...stored }]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'The Wine Glass', was_held: wasHeld }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [{ link_id: 1900, inserted: false, hidden: false }] });
+  /** One stored work, whether a reader sees it under a source that holds its changes, and a link already there. */
+  function scriptHeld(held: boolean, stored: Partial<typeof GLASS> = {}) {
+    catalogue.holds([{ ...GLASS, ...stored, held }]);
+    catalogue.writes({ id: 900, name: 'The Wine Glass' }, { link_id: 1900, inserted: false, hidden: false });
   }
 
   beforeEach(() => {
@@ -858,41 +806,33 @@ describe('a visible work under a gated source', () => {
     mockedRetire.mockReset();
   });
 
-  it('keeps every field a curator could be asked about where the row is visible and gated', async () => {
+  it('asks the gate under the work\'s lock, by the run\'s source and the work\'s own state', async () => {
     scriptHeld(true);
 
     await upsertMuseumTreasures(EXPERIENCE_ID, [offer()]);
 
-    const sql = String(treasureCall()[0]);
-    const onUpdate = sql.slice(sql.indexOf('DO UPDATE SET'));
-    // The gate, bound as the same parameter the insert reads it from, and the
-    // row's own state — never the link's, and never EXCLUDED's.
-    const gate = "OR ((SELECT requires_curation FROM experience_sources WHERE id = $12)";
-    for (const column of ['name', 'made_year', 'image_url']) {
-      const claim = column === 'made_year' ? 'made' : column;
-      expect(onUpdate, column).toContain(`${column} = CASE WHEN ('${claim}' = ANY(treasures.curated_fields)) ${gate}`);
-    }
-    expect(onUpdate).toContain(`WHEN ('artists' = ANY(treasures.curated_fields)) ${gate}`);
-    expect(onUpdate).toContain("AND treasures.curation_state <> 'pending')");
-    expect(onUpdate).not.toContain('EXCLUDED.curation_state');
-    // The credit follows its picture — held with it, or the row would name the
-    // source's photographer under the photograph the hold just kept — and *only*
-    // with it: a credit fetched for the picture the row already shows is the
-    // row's own, and holding it would leave every visible work under a gated
-    // museum unable to gain a credit for as long as the gate stands, with
-    // nothing recorded and no card to apply it from (the review of #717).
-    expect(onUpdate).toContain(
-      `metadata = CASE WHEN ('image_url' = ANY(treasures.curated_fields))\n                             OR (${gate.slice(3)}`,
+    const read = mockedQuery.mock.calls.findIndex(([sql]) => /FOR UPDATE$/.test(String(sql)));
+    const [sql, params] = mockedQuery.mock.calls[read];
+    // The row's own state, never the link's.
+    expect(String(sql).replace(/\s+/g, ' ')).toContain(
+      "((SELECT requires_curation FROM experience_sources WHERE id = $2) AND treasures.curation_state <> 'pending') AS held",
     );
-    // The stored object kept: the credit is the picture's and is held with it.
-    // The find spot is two columns of its own, which the hold does not reach.
-    expect(onUpdate).toMatch(
-      /AND treasures\.image_url IS DISTINCT FROM EXCLUDED\.image_url\)\s+THEN treasures\.metadata ELSE EXCLUDED\.metadata END/,
-    );
-    // The guard's own answer, on the row the statement locked.
-    expect(sql).toMatch(/RETURNING id, name,[\s\S]*AS was_held/);
-    // Still outside every guard: a count and a threshold on it are measurements.
-    expect(onUpdate).toContain('sitelinks_count = EXCLUDED.sitelinks_count');
+    expect(params).toEqual(['Q12418', MUSEUM_SOURCE_ID]);
+    // Read, decided and written in one transaction.
+    expect(sentSql().slice(read - 1, read + 3).map(text => text.trim().split(/[\s(]/)[0])).toEqual(['BEGIN', 'SELECT', 'INSERT', 'COMMIT']);
+  });
+
+  it('keeps what the gate held, and the credit only with its picture', async () => {
+    scriptHeld(true);
+    await upsertMuseumTreasures(EXPERIENCE_ID, [offer()]);
+    // The attribution alone moved: a credit fetched for the picture the row
+    // already shows is the row's own, and is written (the review of #717).
+    expect(catalogue.kept()).toEqual(['artists']);
+
+    resetQueries();
+    scriptHeld(true);
+    await upsertMuseumTreasures(EXPERIENCE_ID, [offer({ artists: ['Johannes Vermeer'], imageUrl: NEW_FILE })]);
+    expect(catalogue.kept()).toEqual(['image_url', 'artists']);
   });
 
   it('reports the re-attribution as held and points the museum at the run', async () => {
@@ -915,33 +855,24 @@ describe('a visible work under a gated source', () => {
     // released by COMMIT: a lock folded into the UPDATE would choose the
     // membership under the pre-wait snapshot (`db/locks.ts`).
     const sql = sentSql();
-    const begin = sql.indexOf('BEGIN');
+    const begin = sql.lastIndexOf('BEGIN');
     const lock = sql.indexOf('SELECT id FROM experiences WHERE id = $1 FOR NO KEY UPDATE');
     const pointerAt = sql.findIndex(s => POINTER.test(s));
     expect(begin).toBeGreaterThanOrEqual(0);
     expect(lock).toBeGreaterThan(begin);
     expect(pointerAt).toBeGreaterThan(lock);
-    expect(sql.indexOf('COMMIT')).toBeGreaterThan(pointerAt);
+    expect(sql.lastIndexOf('COMMIT')).toBeGreaterThan(pointerAt);
     expect(mockedQuery.mock.calls[lock][1]).toEqual([EXPERIENCE_ID]);
   });
 
-  it('rolls back and rethrows when the pointer cannot be written, releasing the client as marked', async () => {
+  it('commits nothing and rethrows when the pointer cannot be written', async () => {
     scriptHeld(true);
     const failure = new Error('deadlock detected');
-    mockedQuery.mockImplementation(async (sql: string, params?: unknown[]) => {
-      if (POINTER.test(sql)) throw failure;
-      return /^SELECT id FROM experiences WHERE id = \$1/.test(sql) ? { rows: [{ id: params?.[0] }] } : { rows: [] };
-    });
-    mockedRollback.mockResolvedValueOnce(failure);
+    catalogue.failsOn(POINTER, failure);
 
     await expect(upsertMuseumTreasures(EXPERIENCE_ID, [offer()])).rejects.toBe(failure);
 
-    const client = await lastClient();
-    expect(mockedRollback).toHaveBeenCalledWith(client);
-    expect(sentSql()).not.toContain('COMMIT');
-    // What rollbackQuietly hands back is what release is told: a client whose
-    // ROLLBACK also failed must be destroyed, not pooled.
-    expect(client.release).toHaveBeenCalledWith(failure);
+    expect(sentSql().lastIndexOf('COMMIT')).toBeLessThan(sentSql().lastIndexOf('BEGIN'));
   });
 
   it('carries the new picture\'s credit beside a held picture, so publishing can credit it', async () => {
@@ -1062,10 +993,8 @@ describe('the links of works a run no longer places here', () => {
   });
 
   it('reconciles only after every work is written', async () => {
-    scriptStored([]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [{ link_id: 1900, inserted: true, hidden: false }] });
-    mockedQuery.mockRejectedValueOnce(new Error('connection reset'));
+    catalogue.writes({ id: 900, name: 'Mona Lisa' }, { link_id: 1900, inserted: true, hidden: false });
+    catalogue.writes(new Error('connection reset'));
 
     await expect(upsertMuseumTreasures(EXPERIENCE_ID, [
       artwork(), artwork({ externalId: 'Q45585', name: 'The Night Watch' }),

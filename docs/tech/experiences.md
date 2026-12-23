@@ -3110,10 +3110,8 @@ line is paired with its record whatever the list renumbers or moves (§ A site's
 lines), so a moved component is a `changed` entry, held for a curator under a gated source where a
 reader sees the part (`contents.locations.changed[]`, ADR-0037). Works fill it the same way and are expected to fill it rarely: 120 works re-asked of
 Wikidata eleven days after import differed in name, makers, year and image exactly zero times, which
-says how often a card will appear rather than whether the run should be able to raise one. The
-measurement is why the read is one query per museum rather than one per work —
-`museum/treasureWriter.ts` takes the snapshot of every work it is about to write before writing
-any of them, and compares it
+says how often a card will appear rather than whether the run should be able to raise one. `museum/treasureWriter.ts` reads each work under its own lock, in the transaction that writes it
+(`writeWork`), so a claim a curator made while the run went is seen, and compares it
 against **what the source offered**, as the line writer compares a record's view with the list's
 line, not with the row it wrote. Compared against the written row instead, a
 claimed field would equal itself — the upsert's own `CASE` put the stored value back — and the one
@@ -3277,13 +3275,11 @@ Migration 155 took the moves the earlier runs held: 25 cards closed (485 → 460
 catalogue on 2026-10-23. Each
 is written on a held row and filed with the written fields, carrying its class in `passedTheGate`,
 so the run's record says what moved and why nobody was asked; none raises a question, sets the held
-pointer or demotes a verified membership (`wroteContent`). On an object the rule is
-`metadataPassesTheGate`: the diff files a key by it, and the upsert merges the same keys
-(`passingMetadataKeys`, bound as `$29`) over the held `metadata` column, and the guarded columns
-by the same diff (`passingColumns`, bound as `$32`: the name, local names, subtitle, description and
-countries), so the write and the record cannot disagree. On a part the location writer's keeping arm decides it in SQL
-(`qualifierAdded`, and `sameTypographySql` from `labelFold.ts`, pinned to the TypeScript rule by
-`labelFold.db.test.ts`) and returns its answer (`name_pass`, the class) beside `was_held`. A claimed field still wins
+pointer or demotes a verified membership (`wroteContent`). On an object the rule of a metadata key is
+`metadataPassesTheGate`, and the diff files every field by its class. On a component's line the class of
+a name is read in SQL with the line (`name_pass`: a qualifier added, and `sameTypographySql` from
+`labelFold.ts`, pinned to the TypeScript rule by `labelFold.db.test.ts`) and handed to the gate
+(`changesOf`, `componentLineWriter.ts`). A claimed field still wins
 (ADR-0029), and every other rewrite — a name replaced, another picture, a licence changed, an area
 moved more — is held as before.
 
@@ -3334,22 +3330,28 @@ the code every function by which a run writes a catalogue fact, the steps after 
 the function that asks the gate for it, to which a call must lead from it, or with the reason the
 gate does not decide: a new record that replaces nothing, a curator's answer, a record's own view of
 an outline, a mark that says how a record stands with its source. A reason cites its ADR or the
-issue that settles it. Named as owed are the upsert's (`writeUnderLock`), the
-component lines' (`writePlan`) and the works' (`upsertVenueTreasures`): each repeats the gate's rule in its
-statement and asks the gate only for what the run reports.
+issue that settles it.
+
+**The gate answers before the write, and the statement keeps what it answered.** A writer locks the row,
+reads it, asks the gate about each difference, and binds what stays into its statement, which spells
+no rule of its own: the upsert the columns and the metadata keys (`keptByTheGate`, `changeSet.ts`), a
+museum's works their columns (`keptOfWork`, `contentsChangeSet.ts`), a component's line its name and
+its coordinate (`heldIn`). The same change set is what the run records, so the write and the record
+cannot disagree. A claimed column is kept whether or not the run's value differs. A work that another
+run stored between this run's look for it and its write keeps every field, since nobody was asked.
 
 **And a field of a part readers can already see is held the same way**
 ([ADR-0037](../decisions/0037-a-part-field-readers-see-is-held-like-the-objects.md)). A run rewrote a
 visible work's attribution or a visible place's name on the spot — 73 such changes on the dev database,
 22 of them attributions, *The Wine Glass* moved from Johannes Vermeer to a namesake with nobody asked —
-while the same run's change to the museum's own name waited on a card. The location writer's keeping
-arm and the treasures upsert now carry the object's guard one level down: a visible point keeps its
+while the same run's change to the museum's own name waited on a card. The component lines and a
+museum's works go through the same gate one level down: a visible point keeps its
 `name` — and its part's own picture, credit and subtitle on the part row once they hold a value
 (ADR-0156), which the point content writer holds the same way, filling an empty one ([ADR-0089](../decisions/0089-a-parts-empty-field-is-filled-without-a-hold.md), #1270) — a visible work keeps `name`, `artists`, `made`, `image_url` and, with the picture, its credit.
-Each statement reads the gate as it already read it for the row it inserts, evaluates the guard on the
-row it locked, and returns the guard's own answer (`was_held`) so the record cannot disagree with the
-write; `pointChanges` and `workChanges` take that answer as their fourth argument and file each
-unclaimed change as `held`. The claim wins where both are true. Visibility is the **row's own**
+Each writer reads under its lock whether a reader sees the row and the run's source holds its changes,
+and `lineChanges` and `workChanges` ask the gate with that. A work is locked, decided and written in a
+transaction of its own (`writeWork`, `treasureWriter.ts`), since a museum's run is long and a curator
+may claim a field while it goes. The claim wins where both are true. Visibility is the **row's own**
 state — `treasures.curation_state`, never the link's, since a work verified through another venue is
 on show there. Outside the hold, on purpose: a coordinate rewritten within ten metres (the same point,
 more precisely — ADR-0027, and nothing a reader can see), a work's `sitelinks_count`, `is_iconic`,
@@ -3379,13 +3381,12 @@ same key under the same name, so the card's vocabulary needs nothing new to say 
 **A held field is reported as a refused write, not as one the run made.** `computeChangeSet` files
 every difference in exactly one of three buckets, and the bucket is what the run reports:
 `changedFields` means *written*, `curatedConflicts` means a curator's claim refused it, `heldFields`
-means the gate refused it. The hold itself is decided in SQL — it reads the stored `curation_state`
-the same statement is about to overwrite — and the rule **is answered once and the answer handed
-on**: since #822 the hold is a question about the place's memberships (some one membership admitted and passed, or the run's own refusing a place a curator passed),
+means the gate refused it. Whether the source holds the place's changes is read in SQL, and the rule
+**is answered once and the answer handed on**: since #822 the hold is a question about the place's memberships (some one membership admitted and passed, or the run's own refusing a place a curator passed),
 which an `ON CONFLICT DO UPDATE` cannot read under the row lock — a subselect there reads the
 statement's snapshot — so the upsert locks the place first, in a statement of its own, answers
-`was_held` in the next statement beside the `before` snapshot, and binds the answer into the write as a parameter every guard reads
-(`(SELECT held FROM hold)`); the preview asks the same expression in its own `SELECT`. `PLACE_HELD`
+`was_held` in the next statement beside the `before` snapshot, asks the gate with it, and binds it into the write
+(`(SELECT held FROM hold)`) for the membership's pointer; the preview asks the same expression in its own `SELECT`. `PLACE_HELD`
 in `experienceUpsert.ts` is the rule's only home, and the diff takes the answer as a boolean
 rather than re-deriving anything. A row whose only differences were held is
 therefore `unchanged` (nothing about it changed) and its changeset row is `change_type = 'held'`.
@@ -12259,9 +12260,9 @@ curator and every admin.
 transaction that locks a row of an existing object's contents takes it on the object first.
 Both halves matter, and both were learned from the same failure. The rule is about
 transactions and about which rows they hold, and what it leaves outside is named rather than
-counted — the count went stale here once already — each for its own reason: `upsertVenueTreasures` runs each of its per-work statements on the
-pool with no `BEGIN`, so it holds nothing across them and can wait for a lock without ever being
-half of a cycle, and the one transaction inside it — `reconcileLinks`, which restores and marks
+counted — the count went stale here once already — each for its own reason: `upsertVenueTreasures` writes each work in a transaction that locks that work
+and nothing else (`writeWork`), and links it on the pool with no `BEGIN`, so it can wait for a lock
+without ever being half of a cycle, and its transaction over the venue's links — `reconcileLinks`, which restores and marks
 the venue's links (ADR-0044) — is under the rule for exactly that reason and takes the object
 first; `createManualExperience` creates the object in the same transaction, so the INSERT's
 own row lock is the "object first" the rule asks for, and its membership insert spends the token
