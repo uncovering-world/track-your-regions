@@ -10,17 +10,21 @@
 import type { PoolClient } from 'pg';
 import type { CurationLogAction } from '@tyr/shared/curationLog';
 import type { DatedFact, DatedFactAct } from '@tyr/shared/datedFacts';
+import { FIRST_LIST_YEAR } from '@tyr/shared/heritage';
 import {
   keyOfUse, latestDayOnEarth, periodsFault, PLACE_FOUNDED, PLACE_RUINED, PLACE_SECULAR, PLACE_USED, PLACES_OF_WORSHIP_KIND_ID, startOrder,
   type PeriodSays, type PlaceCondition,
 } from '@tyr/shared/lifetime';
 import { usesOfKinds } from '@tyr/shared/placeTypes';
 import type { LockedExperience } from '../../db/experienceWriter.js';
+import { WORLD_HERITAGE_KIND_ID } from '../../db/inscription.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import {
   heldPeriodsOf, refuseAskedStanding, writeConditions, writePlacePeriods, type HeldPeriods, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
+import type { StatedBy } from '../../db/statedBy.js';
 import { MOST_USES } from '../../types/index.js';
+import { heldStaysOf, writeStays } from './dangerStays.js';
 import { settleOtherUses } from './heldPeriods.js';
 import { ART_MUSEUMS_KIND_ID, KINDS_READING_A_START } from '../../services/sync/places/kindStarts.js';
 import { factKindsOf, heldStartOf, loggedDate, NO_START_IN_KIND, NOTHING_DIFFERS, sourceNameOf, whoseWord, writeKindStart, type FactKind } from './kindStart.js';
@@ -39,7 +43,7 @@ export interface DatedFactWrite { periods: readonly SourcedPeriod[]; move: Dated
 type Client = Pick<PoolClient, 'query'>;
 
 export interface DatedFactRule {
-  /** "ruin", "span not in worship", "use", "founding", "start", "standing": what a refusal calls one period. */
+  /** "ruin", "span not in worship", "use", "founding", "start", "standing", "stay on the Danger List": what a refusal calls one period. */
   one: string;
   /** What the place's history calls the act. */
   action(move: DatedFactMove): Extract<CurationLogAction, 'ruin_changed' | 'worship_changed' | 'edited' | 'marked_lost' | 'state_restored'>;
@@ -49,8 +53,8 @@ export interface DatedFactRule {
   kinds?: { ids: readonly number[]; none: string };
   /** The list the place holds, or the kind named does. */
   held(client: Client, experienceId: number, kind: FactKind | null): Promise<HeldPeriods | undefined>;
-  /** Whose word the list is, as its rows name it. */
-  whose(client: Client, held: HeldPeriods | undefined): Promise<string | null>;
+  /** Whose word the list is, or a period stated apart (`SourcedPeriod.by`), as its rows name it. */
+  whose(client: Client, stated: StatedBy | undefined): Promise<string | null>;
   /** What a period may be named on a place offered in these kinds; none where a period has no name. */
   choices(kindIds: readonly number[]): readonly { value: string; label: string }[];
   /** Whether a period may be added on a place offered in these kinds, with these fields its curators claimed. */
@@ -76,8 +80,8 @@ const heldAs = (says: PeriodSays): DatedFactRule['held'] =>
 
 const refusal = (status: 400 | 409, error: string) => ({ refusal: { status, error } });
 
-/** What a curator reads for each fault a condition's rule finds (`conditionsFault`), keyed by the rule's own words. */
-function conditionFaultWords(fault: string, one: string): string {
+/** What a curator reads for each fault the rule of periods that hold apart finds (`periodsFault`, `conditionsFault`), keyed by the rule's own words. */
+function faultWords(fault: string, one: string): string {
   const words: Readonly<Record<string, string>> = {
     'it ends before it starts': `That ${one} ends before it starts. Choose other dates`,
     'a period that has not ended is followed by another':
@@ -107,13 +111,13 @@ const condition = (says: PlaceCondition, one: string, action: 'ruin_changed' | '
   action: () => action,
   listedFor: ofThePlace,
   held: heldAs(says),
-  whose: async (client, held) => (held ? sourceNameOf(client, held.sourceId) : null),
+  whose: async (client, stated) => (stated ? sourceNameOf(client, stated.sourceId) : null),
   choices: () => [],
   addable: () => true,
   barred: () => null,
   async write(client, lock, { periods, curatorId }) {
     const written = await writeConditions(client, lock, says, periods, { sourceId: CURATOR_SOURCE_ID, decidedBy: curatorId });
-    if ('fault' in written) return refusal(400, conditionFaultWords(written.fault, one));
+    if ('fault' in written) return refusal(400, faultWords(written.fault, one));
     if (written.bridged) await refuseAskedStanding(client, lock, curatorId);
     return { moved: { bridged: written.bridged } };
   },
@@ -127,6 +131,8 @@ function loggedUse(use: SourcedPeriod | undefined) {
   const day = (d: SourcedDate | null) => (d ? { year: d.year, month: d.month, day: d.day } : null);
   return use ? { what: use.what, from: day(use.from), until: use.ended ? day(use.until) : null, ended: use.ended } : null;
 }
+
+const STAY = 'stay on the Danger List';
 
 export const DATED_FACT_RULES: Readonly<Record<DatedFact, DatedFactRule>> = {
   ruined: condition(PLACE_RUINED, 'ruin', 'ruin_changed'),
@@ -199,6 +205,30 @@ export const DATED_FACT_RULES: Readonly<Record<DatedFact, DatedFactRule>> = {
     addable: () => true,
     barred: () => null,
     write: (client, lock, { move, curatorId, kind }) => writeKindStart(client, lock, move, curatorId, kind!),
+    logged: () => ({}),
+  },
+  /**
+   * When a World Heritage Site stood on the List of World Heritage in Danger
+   * (#2648, `dangerStays.ts`), each stay stated apart: one the curator adds or
+   * changes is theirs, and every other stays whose it was. Its write logs the
+   * list before and after, as the site's other facts are logged.
+   */
+  endangered: {
+    one: STAY,
+    action: () => 'edited',
+    listedFor: (client, experienceId) => factKindsOf(client, experienceId, [WORLD_HERITAGE_KIND_ID]),
+    kinds: { ids: [WORLD_HERITAGE_KIND_ID], none: 'Only a World Heritage Site stands on the Danger List. Nothing was saved' },
+    held: (client, _experienceId, kind) => heldStaysOf(client, kind!),
+    whose: whoseWord,
+    choices: () => [],
+    addable: () => true,
+    barred: ({ now }) => ([now?.from, now?.until].some((day) => day && day.year < FIRST_LIST_YEAR)
+      ? { status: 400, error: `The Danger List began with the World Heritage Convention of ${FIRST_LIST_YEAR}. Choose a day since then` }
+      : null),
+    async write(client, lock, { periods, curatorId, kind }) {
+      const written = await writeStays(client, lock, periods, curatorId, kind!);
+      return 'fault' in written ? refusal(400, faultWords(written.fault, STAY)) : written;
+    },
     logged: () => ({}),
   },
   /**

@@ -1,7 +1,7 @@
 /**
  * The one form a curator dates a period in (#3353, ADR-0302), whatever the
  * fact: a ruin, a span not in worship, a use, a founding, a start in a kind,
- * the end of a standing. It says the place and what the fact means for a
+ * a stay on the Danger List, the end of a standing. It says the place and what the fact means for a
  * reader, asks what it was where a period has a name, since when, until when
  * or that it still holds, and how the curator knows, and has one button that
  * says what it records:
@@ -148,7 +148,7 @@ export function PeriodDialog({ held, name, editing, busy, error, effect, onSave,
           )}
           {end && <EndingChoice<PlaceEnding> value={ending} onChange={setEnding} choices={end.endings} />}
           <ReasonPick
-            label={whyLabel(end !== null, dated !== null)} value={why} onChange={setWhy} disabled={busy}
+            label={whyLabel(end !== null, dated !== null)} value={why} onChange={setWhy} disabled={busy} words={words.reasons}
             reasons={datedFactReasons(fact, editing ? changes : 'add', editing?.ended, end ? true : editing?.ended)}
           />
           {start && <Typography variant="caption" color="text.secondary">Later runs keep what you set here.</Typography>}

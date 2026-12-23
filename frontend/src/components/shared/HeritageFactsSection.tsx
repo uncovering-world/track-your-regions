@@ -1,8 +1,9 @@
 /**
  * The World Heritage block of the curate dialog (#2648): what the List says of
- * the site as its record holds it, and *Correct…*, which opens the dialog that
- * corrects the criteria, the area and the Danger List stays. Seville reads:
- * listed since 1987, three criteria, 12 ha, no Danger List stay recorded.
+ * the site as its record holds it, the dialog that corrects its criteria and
+ * its area, and its stays on the Danger List, a dated fact with an act of its
+ * own on each (`DatedFactRows`). Seville reads: listed since 1987, three
+ * criteria, 12 ha, no Danger List stay recorded.
  *
  * Drawn only for a place UNESCO holds as a World Heritage Site; for any other
  * place the read answers none and the block is not there.
@@ -14,20 +15,25 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchPlaceHeritage } from '../../api/heritage';
 import { queryKeys } from '../../api/queryKeys';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
-import { areaText, listedSince, staysText } from '../../utils/heritageWords';
+import { areaText, listedSince } from '../../utils/heritageWords';
 import { CriteriaChips } from '../curation/CriteriaChips';
+import { DatedFactRows } from './DatedFactRows';
 import { HeritageCorrectionDialog } from './HeritageCorrectionDialog';
 
-export function HeritageFactsSection({ experienceId, regionId, enabled = true }: {
+export function HeritageFactsSection({ experienceId, name, regionId, enabled = true }: {
   experienceId: number;
+  name: string;
   regionId?: number | null;
   /** Whether the place may be a World Heritage Site: off, nothing is read. */
   enabled?: boolean;
 }) {
   const queryClient = useQueryClient();
   const [correcting, setCorrecting] = useState(false);
+  const heritageKey = queryKeys.curation.placeHeritage(experienceId);
+  // The badge reads the stays: one corrected moves "In Danger since".
+  const refreshReaders = () => invalidateExperiences(queryClient, { regionId: regionId ?? undefined, experienceId });
   const read = useQuery({
-    queryKey: queryKeys.curation.placeHeritage(experienceId),
+    queryKey: heritageKey,
     queryFn: () => fetchPlaceHeritage(experienceId),
     enabled,
     staleTime: 0,
@@ -40,7 +46,6 @@ export function HeritageFactsSection({ experienceId, regionId, enabled = true }:
     ['Listed since', since === null ? 'Not given' : String(since)],
     ['Criteria', <CriteriaChips key="criteria" criteria={listed.criteria ?? []} />],
     ['Area', areaText(listed.area_ha)],
-    ['Danger List', staysText(listed.stays)],
   ];
 
   return (
@@ -55,7 +60,16 @@ export function HeritageFactsSection({ experienceId, regionId, enabled = true }:
             </Box>
           ))}
         </Box>
-        <Button size="small" variant="outlined" onClick={() => setCorrecting(true)}>Correct…</Button>
+        <Button size="small" variant="outlined" onClick={() => setCorrecting(true)}>Correct the criteria or the area…</Button>
+        <Box sx={{ mt: 1.5 }}>
+          <DatedFactRows
+            fact="endangered" experienceId={experienceId} name={name} regionId={regionId}
+            onAnswered={() => {
+              void queryClient.invalidateQueries({ queryKey: heritageKey });
+              refreshReaders();
+            }}
+          />
+        </Box>
       </Box>
       {correcting && (
         <HeritageCorrectionDialog
@@ -64,9 +78,8 @@ export function HeritageFactsSection({ experienceId, regionId, enabled = true }:
           regionId={regionId}
           onClose={() => setCorrecting(false)}
           onSaved={(result) => {
-            queryClient.setQueryData(queryKeys.curation.placeHeritage(experienceId), { heritage: result.heritage });
-            // The badge reads the stays: an open stay corrected moves "In Danger since".
-            invalidateExperiences(queryClient, { regionId: regionId ?? undefined, experienceId });
+            queryClient.setQueryData(heritageKey, { heritage: result.heritage });
+            refreshReaders();
             setCorrecting(false);
           }}
         />

@@ -23,7 +23,7 @@ export const experienceHeritageRoutes = [
   }),
   defineRoute({
     method: 'put', path: '/:id/heritage', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: "Correct a World Heritage Site's criteria, area or Danger List stays; a later run that reads otherwise asks",
+    summary: "Correct a World Heritage Site's criteria or area; a later run that reads otherwise asks",
     params: idParamSchema,
     body: heritageCorrectionBodySchema,
     response: HeritageCorrected,

@@ -380,7 +380,8 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
         />
         {/* What the List says of a World Heritage Site, and its correction (#2648). */}
         <HeritageFactsSection
-          key={`heritage-${experience.id}`} experienceId={experience.id} regionId={regionId} enabled={standsInWorldHeritage(experience)}
+          key={`heritage-${experience.id}`} experienceId={experience.id} name={experience.name} regionId={regionId}
+          enabled={standsInWorldHeritage(experience)}
         />
 
         {/* The parts it is made of and the wholes it is a part of, above the form: each

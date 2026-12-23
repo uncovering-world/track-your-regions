@@ -118,6 +118,11 @@ export interface SourcedPeriod {
    * else: the Arch of Neutrality's old site in central Ashgabat.
    */
   at?: PastSite | null;
+  /**
+   * Who states this period, on a list whose periods are each stated apart, a
+   * site's stays on the Danger List; absent, whoever states the list.
+   */
+  by?: StatedBy;
 }
 
 /** The point a past position holds, in degrees. */

@@ -15,6 +15,10 @@
  * among the types of its kinds alone; the form says the card's dates do not
  * show a use over before 1900. One that ended on a day not known reads
  * "from 1920" and stays ended. An act names the period as the form opened on it.
+ *
+ * Stays on the Danger List (#2648), a fact of the World Heritage kind: Cologne
+ * Cathedral's, July 2004 to July 2006, is added beside UNESCO's own, and each
+ * row names whose word it is.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -268,5 +272,64 @@ describe('the rows of a use (#3133)', () => {
     showUses([], []);
     await waitFor(() => expect(mockedFetch).toHaveBeenCalled());
     expect(screen.queryByRole('button', { name: 'Add a use…' })).toBeNull();
+  });
+});
+
+describe('the rows of a stay on the Danger List (#2648)', () => {
+  const UNESCO = 'UNESCO World Heritage Sites';
+  const heritage = (canAnswer = true) => ({ kindId: 1, kindName: 'World Heritage Sites', type: 'cultural', canAnswer });
+  const OPEN = { ...period(2013, null), source: UNESCO };
+  const COLOGNE = { ...period(2004, null), from: on(2004, 7), ended: true, until: on(2006, 7), source: 'Curators' };
+  const showStays = (periods: Period[], canAnswer = true) => draw({
+    fact: 'endangered', of: heritage(canAnswer), periods, source: periods.length > 0 ? 'Curators' : null, addable: true, choices: [],
+  }, 'Cologne Cathedral', 7);
+
+  beforeEach(() => mockedChange.mockReset().mockResolvedValue({ experienceId: 3135 }));
+
+  it('says none is recorded, not that the site was never on it, and adds Cologne\'s 2004 to 2006', async () => {
+    showStays([]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Add a stay on the Danger List…' }));
+    expect(screen.getByRole('definition', { hidden: true })).toHaveTextContent('None recorded');
+    type('Year', '2004');
+    fireEvent.mouseDown(screen.getAllByRole('combobox', { name: 'Month' })[0]);
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'July' }));
+    type('Year', '2006', 1);
+    expect(screen.getByText(/so readers do not see this one/)).toBeInTheDocument();
+    choose('How do you know?', 'UNESCO’s own page says otherwise');
+    fireEvent.click(screen.getByRole('button', { name: /^Save: on the Danger List from .*2004 until 2006$/ }));
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, {
+      act: 'add', fact: 'endangered', of: { kindId: 1 }, period: { from: day(2004, 7), ended: true, until: day(2006) },
+      reasonCode: 'source-page', regionId: 7,
+    }));
+  });
+
+  it('names each stay\'s own source: a curator\'s beside UNESCO\'s leaves UNESCO\'s as it is', async () => {
+    showStays([COLOGNE, OPEN]);
+    const [cologne, open] = await screen.findAllByRole('definition');
+    expect(cologne).toHaveTextContent(/2004 until .*2006 \(Curators\)/);
+    expect(open).toHaveTextContent(`since 2013 (${UNESCO})`);
+  });
+
+  it('ends UNESCO\'s open stay on a day nobody states, and takes one off with its reason', async () => {
+    showStays([OPEN]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Change…' }));
+    expect(screen.getByText('Readers see "In Danger" on its card, and since when.')).toBeInTheDocument();
+    choose('On the list until', 'Ended, date not known');
+    choose('How do you know?', 'UNESCO’s data can’t be used as written');
+    fireEvent.click(screen.getByRole('button', { name: 'Save: on the Danger List from 2013' }));
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, expect.objectContaining({
+      act: 'change', seen: OPEN, period: { from: day(2013), ended: true, until: null },
+    })));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
+    fireEvent.click(within(screen.getByRole('menu')).getByRole('menuitem', { name: 'UNESCO’s own page says otherwise' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Remove: / }));
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(3135, expect.objectContaining({ act: 'remove', seen: OPEN, reasonCode: 'source-page' })));
+  });
+
+  it('lists the stays, and offers no act, where the curator does not answer for UNESCO\'s source', async () => {
+    showStays([OPEN], false);
+    expect(await screen.findByRole('definition')).toHaveTextContent('since 2013');
+    expect(screen.queryAllByRole('button')).toEqual([]);
   });
 });

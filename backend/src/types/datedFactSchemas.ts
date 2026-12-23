@@ -5,8 +5,9 @@
  * since 22 November 1943; the Old Synagogue in Kraków has not been in worship
  * since 1958; the Mosque-Cathedral of Córdoba was a mosque until 1236; the
  * Gemäldegalerie was founded in 1830; the Genbaku Dome has been a memorial
- * since 1966; Nelson's Pillar stood until 8 March 1966. What differs between the facts is `DATED_FACTS`
- * (`@tyr/shared/datedFacts`), which a body is held to.
+ * since 1966; Cologne Cathedral was on the Danger List from July 2004 until
+ * July 2006; Nelson's Pillar stood until 8 March 1966. What differs between
+ * the facts is `DATED_FACTS` (`@tyr/shared/datedFacts`), which a body is held to.
  */
 
 import { z } from 'zod/v4';
@@ -19,10 +20,11 @@ const FACTS = Object.keys(DATED_FACTS) as [DatedFact, ...DatedFact[]];
 const REASONS = [...new Set(Object.values(DATED_FACTS).flatMap(({ reasons }) => Object.values(reasons).flat()))] as [DatedFactReason, ...DatedFactReason[]];
 
 const FACT = z.enum(FACTS).describe('Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), '
-  + 'the founding of the institution it is (`founded`), when it became what a kind offers it as (`began`) or whether and until when it stood (`stood`).');
+  + 'the founding of the institution it is (`founded`), when it became what a kind offers it as (`began`), '
+  + 'its stays on the List of World Heritage in Danger (`endangered`) or whether and until when it stood (`stood`).');
 
 const OF = z.object({ kindId: bodyRowIdSchema }).optional()
-  .describe('With began, always: the kind the start is in, one the read lists. With stood: the kind whose standing it is, absent for the place\'s own. Nowhere else.');
+  .describe('With began and endangered, always: the kind the start or the stay is in, one the read lists. With stood: the kind whose standing it is, absent for the place\'s own. Nowhere else.');
 
 const ENDING = z.enum(PLACE_ENDINGS).nullable().optional();
 
@@ -33,7 +35,7 @@ const PERIOD = z.object({
   from: heldDaySchema.nullable().optional()
     .describe('The first day of it, or null where that is not known, which a founding and a start in a kind may not be; absent on a standing, and only there, which keeps the start it has.'),
   ended: z.boolean().describe('Whether it has ended: false while it still holds, and always on a founding and a start in a kind.'),
-  until: heldDaySchema.nullable().describe('The last day of it; null while it still holds, or where it ended on a day not known, which only a use and a standing may.'),
+  until: heldDaySchema.nullable().describe('The last day of it; null while it still holds, or where it ended on a day not known, which only a use, a stay on the Danger List and a standing may.'),
   ending: ENDING.describe(`With a standing that ended, and only there: how, or null where that is not known; ${MEMBERSHIP_ENDING} only in a kind: a museum closes, its building does not.`),
   what: WHAT.optional()
     .describe('With a use, and only there: a type of a kind the place is in (`mosque`), one of the `choices` the read lists.'),
@@ -79,7 +81,7 @@ export const datedFactChangeBodySchema = changeBodySchema.superRefine((body, ctx
   if (!datedFactReasons(body.fact, body.act, ...ends).includes(body.reasonCode)) refuse('Choose a reason this answer offers', ['reasonCode']);
   const { ofKind } = DATED_FACTS[body.fact];
   if (ofKind !== 'either' && ofKind !== (body.of !== undefined)) {
-    refuse(ofKind ? 'A start in a kind names its kind' : 'Only a start or a standing in a kind names a kind', ['of']);
+    refuse(ofKind ? 'A fact of a kind names its kind' : 'This fact is the place\'s, and names no kind', ['of']);
   }
   if (body.act === 'remove') return;
   for (const [refused, message, field] of periodRefusals(body)) if (refused) refuse(message, ['period', field]);

@@ -82,7 +82,9 @@ export async function getDatedFacts(
     return {
       fact,
       ...(kind ? { of: await shownKind(experienceId, caller, kind) } : {}),
-      periods: periods.map(({ from, ended, until, ending, what }) => ({ from, ended, until, ending, ...(what ? { what } : {}) })),
+      periods: await Promise.all(periods.map(async ({ from, ended, until, ending, what, by }) => ({
+        from, ended, until, ending, ...(what ? { what } : {}), ...(by ? { source: await rule.whose(pool, by) } : {}),
+      }))),
       source: await rule.whose(pool, held),
       readFrom: await readFrom(experienceId, held),
       byCurator: held !== undefined && statedByCurator(held),
@@ -191,8 +193,12 @@ export async function changeDatedFact(
     const { was, now } = move;
     if (!was && holdsItsOne(body.fact, periods)) return refuse({ status: 409, error: `A ${rule.one} is already there. Reload to see it` });
     // A run's dates saved as they are become the curator's; a curator's own would only repeat themselves in the log.
-    if (held && was && now && samePeriod(was, now) && statedByCurator(held)) {
+    if (held && was && now && samePeriod(was, now) && statedByCurator(was.by ?? held)) {
       return refuse({ status: 409, error: NOTHING_DIFFERS });
+    }
+    // An act finds its period by what it says (`moveOf`), so a list never holds the same one twice.
+    if (now && periods.some((one) => one !== was && samePeriod(one, now))) {
+      return refuse({ status: 409, error: `That ${rule.one} is already there` });
     }
     const barred = now && rule.barred(move, await kindsOf(client, experienceId));
     if (barred) return refuse(barred);

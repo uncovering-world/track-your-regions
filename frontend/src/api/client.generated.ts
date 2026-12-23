@@ -7969,6 +7969,11 @@ export interface Period {
   useClass?: string | null;
   /** On a source's span not in worship (#3254): the label of the class or the use it was read from (`secularized church`). */
   classLabel?: string;
+  /**
+     * On a stay on the Danger List (#2648), which each state apart: whose word this one is, Curators or UNESCO's source, whoever corrected another.
+     * @nullable
+     */
+  source?: string | null;
 }
 
 /**
@@ -13583,41 +13588,6 @@ export const HeritageCorrectionBodyCriteriaItem = {
 } as const;
 
 /**
- * When the stay began; null where that is not known.
- */
-export type HeritageCorrectionBodyStaysItemFrom = {
-  /**
-     * @minimum 1972
-     * @maximum 9999
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-
-/**
- * When it left; null on the open stay, and on one that ended on a day not known.
- */
-export type HeritageCorrectionBodyStaysItemUntil = {
-  /**
-     * @minimum 1972
-     * @maximum 9999
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-
-export type HeritageCorrectionBodyStaysItem = {
-  /** When the stay began; null where that is not known. */
-  from: HeritageCorrectionBodyStaysItemFrom;
-  /** Whether the site has left the Danger List since; false for the stay it is on today. */
-  ended: boolean;
-  /** When it left; null on the open stay, and on one that ended on a day not known. */
-  until: HeritageCorrectionBodyStaysItemUntil;
-};
-
-/**
  * Why the facts differ from UNESCO's data, kept in the log entry.
  */
 export type HeritageCorrectionBodyReasonCode = typeof HeritageCorrectionBodyReasonCode[keyof typeof HeritageCorrectionBodyReasonCode];
@@ -13642,11 +13612,6 @@ export interface HeritageCorrectionBody {
      * @exclusiveMinimum 0
      */
   areaHa?: number;
-  /**
-     * Every stay on the List of World Heritage in Danger, the whole list, any order.
-     * @maxItems 30
-     */
-  stays?: HeritageCorrectionBodyStaysItem[];
   /** Why the facts differ from UNESCO's data, kept in the log entry. */
   reasonCode: HeritageCorrectionBodyReasonCode;
   /**
@@ -13668,11 +13633,10 @@ export type HeritageCorrectedCorrectedItem = typeof HeritageCorrectedCorrectedIt
 export const HeritageCorrectedCorrectedItem = {
   heritagecriteria: 'heritage.criteria',
   heritagearea: 'heritage.area',
-  heritagedanger: 'heritage.danger',
 } as const;
 
 /**
- * A curator's correction of a World Heritage Site's facts (#2648).
+ * A curator's correction of a World Heritage Site's criteria or area (#2648).
  */
 export interface HeritageCorrected {
   heritage: HeritageRecord;
@@ -14392,7 +14356,7 @@ export type PastPositionChangeBody = {
 };
 
 /**
- * Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), its founding (`founded`), its start in a kind (`began`) or its standing (`stood`).
+ * Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), its founding (`founded`), its start in a kind (`began`), its stays on the List of World Heritage in Danger (`endangered`) or its standing (`stood`).
  */
 export type HeldDatedFactFact = typeof HeldDatedFactFact[keyof typeof HeldDatedFactFact];
 
@@ -14403,11 +14367,12 @@ export const HeldDatedFactFact = {
   used: 'used',
   founded: 'founded',
   began: 'began',
+  endangered: 'endangered',
   stood: 'stood',
 } as const;
 
 /**
- * With a start in a kind, and a standing in one: the kind it is in.
+ * With a start in a kind, a stay on the Danger List and a standing in a kind: the kind it is in.
  */
 export type HeldDatedFactOf = {
   /**
@@ -14443,14 +14408,14 @@ export type HeldDatedFactChoicesItem = {
 };
 
 export interface HeldDatedFact {
-  /** Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), its founding (`founded`), its start in a kind (`began`) or its standing (`stood`). */
+  /** Its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), its founding (`founded`), its start in a kind (`began`), its stays on the List of World Heritage in Danger (`endangered`) or its standing (`stood`). */
   fact: HeldDatedFactFact;
-  /** With a start in a kind, and a standing in one: the kind it is in. */
+  /** With a start in a kind, a stay on the Danger List and a standing in a kind: the kind it is in. */
   of?: HeldDatedFactOf;
   /** In time order, the one whose start is not known first; a standing none is held of is one open period, its start not known. A change or a removal names one by sending it back as `seen`. */
   periods: Period[];
   /**
-     * Whose word the list is: Curators, or the source a run read it from; null where none is held.
+     * Whose word the list is: Curators, or the source a run read it from; null where none is held. Of stays on the Danger List, Curators once one corrected them, and each stay names its own.
      * @nullable
      */
   source: string | null;
@@ -14465,18 +14430,18 @@ export interface HeldDatedFact {
 }
 
 /**
- * The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830, the Valentin pens a memorial since 2015, Nelson's Pillar standing until 1966.
+ * The dated facts of a place a curator corrects, for the curate dialog (#3353, ADR-0302): the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958, the Mosque-Cathedral of Córdoba a mosque until 1236, the Gemäldegalerie founded in 1830, the Valentin pens a memorial since 2015, Cologne Cathedral on the Danger List 2004 until 2006, Nelson's Pillar standing until 1966.
  */
 export interface PlaceDatedFacts {
-  /** One entry a fact; a start in a kind once for each kind the place is in that reads one, none held where it was that since it was built; a standing once for the place and once for each kind that holds one of its own. */
+  /** One entry a fact; a start in a kind once for each kind the place is in that reads one, none held where it was that since it was built; its stays on the Danger List only on a World Heritage Site; a standing once for the place and once for each kind that holds one of its own. */
   facts: HeldDatedFact[];
 }
 
 export type DatedFactChangeBody = {
   act: 'add';
-  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`), when it became what a kind offers it as (`began`) or whether and until when it stood (`stood`). */
-  fact: 'ruined' | 'secular' | 'used' | 'founded' | 'began' | 'stood';
-  /** With began, always: the kind the start is in, one the read lists. With stood: the kind whose standing it is, absent for the place's own. Nowhere else. */
+  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`), when it became what a kind offers it as (`began`), its stays on the List of World Heritage in Danger (`endangered`) or whether and until when it stood (`stood`). */
+  fact: 'ruined' | 'secular' | 'used' | 'founded' | 'began' | 'endangered' | 'stood';
+  /** With began and endangered, always: the kind the start or the stay is in, one the read lists. With stood: the kind whose standing it is, absent for the place's own. Nowhere else. */
   of?: {
   /**
      * @maximum 2147483647
@@ -14498,7 +14463,7 @@ export type DatedFactChangeBody = {
 } | null;
   /** Whether it has ended: false while it still holds, and always on a founding and a start in a kind. */
   ended: boolean;
-  /** The last day of it; null while it still holds, or where it ended on a day not known, which only a use and a standing may. */
+  /** The last day of it; null while it still holds, or where it ended on a day not known, which only a use, a stay on the Danger List and a standing may. */
   until: {
   /**
      * @minimum -9007199254740991
@@ -14518,7 +14483,7 @@ export type DatedFactChangeBody = {
   what?: string;
 };
   /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
-  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held' | 'source-page' | 'missing-from-rule' | 'never-gone';
+  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held' | 'source-page' | 'source-text' | 'missing-from-rule' | 'never-gone';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -14529,9 +14494,9 @@ export type DatedFactChangeBody = {
   regionId?: number;
 } | {
   act: 'change';
-  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`), when it became what a kind offers it as (`began`) or whether and until when it stood (`stood`). */
-  fact: 'ruined' | 'secular' | 'used' | 'founded' | 'began' | 'stood';
-  /** With began, always: the kind the start is in, one the read lists. With stood: the kind whose standing it is, absent for the place's own. Nowhere else. */
+  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`), when it became what a kind offers it as (`began`), its stays on the List of World Heritage in Danger (`endangered`) or whether and until when it stood (`stood`). */
+  fact: 'ruined' | 'secular' | 'used' | 'founded' | 'began' | 'endangered' | 'stood';
+  /** With began and endangered, always: the kind the start or the stay is in, one the read lists. With stood: the kind whose standing it is, absent for the place's own. Nowhere else. */
   of?: {
   /**
      * @maximum 2147483647
@@ -14585,7 +14550,7 @@ export type DatedFactChangeBody = {
 } | null;
   /** Whether it has ended: false while it still holds, and always on a founding and a start in a kind. */
   ended: boolean;
-  /** The last day of it; null while it still holds, or where it ended on a day not known, which only a use and a standing may. */
+  /** The last day of it; null while it still holds, or where it ended on a day not known, which only a use, a stay on the Danger List and a standing may. */
   until: {
   /**
      * @minimum -9007199254740991
@@ -14605,7 +14570,7 @@ export type DatedFactChangeBody = {
   what?: string;
 };
   /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
-  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held' | 'source-page' | 'missing-from-rule' | 'never-gone';
+  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held' | 'source-page' | 'source-text' | 'missing-from-rule' | 'never-gone';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -14616,9 +14581,9 @@ export type DatedFactChangeBody = {
   regionId?: number;
 } | {
   act: 'remove';
-  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`), when it became what a kind offers it as (`began`) or whether and until when it stood (`stood`). */
-  fact: 'ruined' | 'secular' | 'used' | 'founded' | 'began' | 'stood';
-  /** With began, always: the kind the start is in, one the read lists. With stood: the kind whose standing it is, absent for the place's own. Nowhere else. */
+  /** Which fact: its ruins (`ruined`), its spans not in worship (`secular`), its uses (`used`), the founding of the institution it is (`founded`), when it became what a kind offers it as (`began`), its stays on the List of World Heritage in Danger (`endangered`) or whether and until when it stood (`stood`). */
+  fact: 'ruined' | 'secular' | 'used' | 'founded' | 'began' | 'endangered' | 'stood';
+  /** With began and endangered, always: the kind the start or the stay is in, one the read lists. With stood: the kind whose standing it is, absent for the place's own. Nowhere else. */
   of?: {
   /**
      * @maximum 2147483647
@@ -14659,7 +14624,7 @@ export type DatedFactChangeBody = {
   what?: string;
 };
   /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
-  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held' | 'source-page' | 'missing-from-rule' | 'never-gone';
+  reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held' | 'source-page' | 'source-text' | 'missing-from-rule' | 'never-gone';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -22447,7 +22412,7 @@ export const getPutExperiencesByIdHeritageUrl = (id: number,) => {
 
 /**
  * Requires a curator or an admin.
- * @summary Correct a World Heritage Site's criteria, area or Danger List stays; a later run that reads otherwise asks
+ * @summary Correct a World Heritage Site's criteria or area; a later run that reads otherwise asks
  */
 export const putExperiencesByIdHeritage = async (id: number,
     heritageCorrectionBody: HeritageCorrectionBody, options?: Parameters<typeof apiFetch>[1]): Promise<HeritageCorrected> => {
@@ -22802,7 +22767,7 @@ export const getPostExperiencesByIdDatedFactsUrl = (id: number,) => {
 
 /**
  * Requires a curator or an admin.
- * @summary Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses, its founding, its start in a kind, its standing
+ * @summary Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses, its founding, its start in a kind, its stays on the Danger List, its standing
  */
 export const postExperiencesByIdDatedFacts = async (id: number,
     datedFactChangeBody: DatedFactChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {

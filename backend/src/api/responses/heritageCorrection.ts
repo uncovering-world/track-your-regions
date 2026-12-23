@@ -16,12 +16,12 @@ import { z } from 'zod/v4';
 import { HERITAGE_FIELDS } from '@tyr/shared/heritage';
 import { HeritageFacts } from './reviewQueue.js';
 
-const CORRECTED_FIELDS = [HERITAGE_FIELDS.criteria, HERITAGE_FIELDS.area, HERITAGE_FIELDS.danger] as const;
+const CORRECTED_FIELDS = [HERITAGE_FIELDS.criteria, HERITAGE_FIELDS.area] as const;
 
 export const HeritageRecord = z.strictObject({
   membership_id: z.number().int().describe("The place's World Heritage membership, which holds the facts."),
   facts: HeritageFacts,
-  claimed: z.array(z.enum(CORRECTED_FIELDS))
+  claimed: z.array(z.enum([...CORRECTED_FIELDS, HERITAGE_FIELDS.danger]))
     .describe('The facts a curator corrected, which a run leaves as they stand and asks about where it reads otherwise.'),
 }).describe("A World Heritage Site's facts, as its record holds them.");
 export type HeritageRecord = z.infer<typeof HeritageRecord>;
@@ -34,5 +34,5 @@ export type PlaceHeritage = z.infer<typeof PlaceHeritage>;
 export const HeritageCorrected = z.strictObject({
   heritage: HeritageRecord,
   corrected: z.array(z.enum(CORRECTED_FIELDS)).describe('The facts this correction changed and claimed.'),
-}).describe("A curator's correction of a World Heritage Site's facts (#2648).");
+}).describe("A curator's correction of a World Heritage Site's criteria or area (#2648).");
 export type HeritageCorrected = z.infer<typeof HeritageCorrected>;
