@@ -1,22 +1,53 @@
 /**
  * How a World Heritage run's components resolved to their Wikidata items
  * (#1269), in the run's details: how many resolved, the references more than
- * one item carries (left without one, since picking would be guessing), and the
+ * one item carries (left without one, since picking would be guessing), the
+ * components whose number Wikidata gives to another part of their site (left
+ * without one too, and named beside the item that states the number), and the
  * sites with components left without an item — Frontiers of the Roman Empire –
  * Dacia's 277 components carry no item on Wikidata at all.
  */
 
-import { Box, Link, Typography } from '@mui/material';
+import { Box, Link, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import type { SyncLogDetail } from '../../api/admin';
 import { plural } from '../../utils/plural';
 
 type ComponentItems = NonNullable<SyncLogDetail['component_items']>;
 
-const itemLink = (item: string) => (
+const itemLink = (item: string, label: string = item) => (
   <Link key={item} href={`https://www.wikidata.org/wiki/${item}`} target="_blank" rel="noopener noreferrer" sx={{ mr: 0.75 }}>
-    {item}
+    {label}
   </Link>
 );
+
+/** The components whose number Wikidata gives to another part of the site, each beside the item that states it. */
+function NumbersOfOtherParts({ numbers }: { numbers: NonNullable<ComponentItems['notBelieved']> }) {
+  return (
+    <Box sx={{ mb: 1 }}>
+      <Typography variant="body2">
+        {plural(numbers.length, 'component')} left without an item, because Wikidata gives their number to another part of the site:
+      </Typography>
+      <Table size="small" sx={{ width: 'auto' }}>
+        <TableHead>
+          <TableRow>
+            <TableCell>Number</TableCell>
+            <TableCell>Component</TableCell>
+            <TableCell>Item with this number on Wikidata</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {numbers.map(one => (
+            <TableRow key={`${one.ref}-${one.name}`}>
+              <TableCell sx={{ whiteSpace: 'nowrap' }}>{one.ref}</TableCell>
+              <TableCell>{one.name}</TableCell>
+              <TableCell>{itemLink(one.item, one.label ?? one.item)}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </Box>
+  );
+}
 
 export function ComponentItemsSummary({ items }: { items: ComponentItems }) {
   return (
@@ -38,11 +69,12 @@ export function ComponentItemsSummary({ items }: { items: ComponentItems }) {
           </Typography>
           {items.ambiguous.map(one => (
             <Typography key={`${one.site}-${one.ref}`} variant="body2" color="text.secondary" sx={{ pl: 2 }}>
-              {one.ref}: {one.items.map(itemLink)}
+              {one.ref}: {one.items.map(item => itemLink(item))}
             </Typography>
           ))}
         </Box>
       )}
+      {items.notBelieved && items.notBelieved.length > 0 && <NumbersOfOtherParts numbers={items.notBelieved} />}
       {items.unresolvedSites.length > 0 && (
         <Box>
           <Typography variant="body2">Sites with components left without an item:</Typography>

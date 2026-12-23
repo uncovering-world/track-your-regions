@@ -21,4 +21,31 @@ describe('the components summary of a run', () => {
     expect(screen.getByRole('link', { name: 'Q64462277' }).getAttribute('href')).toBe('https://www.wikidata.org/wiki/Q64462277');
     expect(screen.getByText('Frontiers of the Roman Empire – Dacia: 0 of 277')).toBeTruthy();
   });
+
+  it('names each component whose number Wikidata gives to another part, beside the item that has it', () => {
+    render(<ComponentItemsSummary items={{
+      resolved: 3948, total: 6354, failedSites: 0, ambiguous: [], unresolvedSites: [],
+      notBelieved: [
+        { site: '1215', ref: '1215-004', name: 'Trewavas (A3ii)', item: 'Q64810745', label: 'Wendron Mining District' },
+        { site: '1448', ref: '1448rev-003', name: 'Chuh-Nuur Lake cluster', item: 'Q64787655', label: null },
+      ],
+    }} />);
+
+    expect(screen.getByText('2 components left without an item, because Wikidata gives their number to another part of the site:')).toBeTruthy();
+    expect(screen.getAllByRole('row').map(row => row.textContent)).toEqual([
+      'NumberComponentItem with this number on Wikidata',
+      '1215-004Trewavas (A3ii)Wendron Mining District',
+      '1448rev-003Chuh-Nuur Lake clusterQ64787655',
+    ]);
+    expect(screen.getByRole('link', { name: 'Wendron Mining District' }).getAttribute('href'))
+      .toBe('https://www.wikidata.org/wiki/Q64810745');
+  });
+
+  it('says nothing of such numbers for a run that found none, or ran before they were read', () => {
+    const items = { resolved: 1, total: 1, failedSites: 0, ambiguous: [], unresolvedSites: [] };
+    const { rerender } = render(<ComponentItemsSummary items={items} />);
+    expect(screen.queryByRole('table')).toBeNull();
+    rerender(<ComponentItemsSummary items={{ ...items, notBelieved: [] }} />);
+    expect(screen.queryByRole('table')).toBeNull();
+  });
 });
