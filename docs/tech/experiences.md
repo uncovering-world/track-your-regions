@@ -3000,6 +3000,7 @@ Common sync logic lives in shared utility files:
 - **`syncProgressWriter.ts`** — A running run's progress written to its log row as it goes (`startProgressWriter()`, #1131): once a second it looks at the run and writes on a change of phase, at most every two seconds while the figures move, and every fifteen seconds while they do not, so `progress_at` says a long collection is alive. With them it writes the objects the run has moved and not yet placed (`unplaced_experience_ids`, #1152), written on the same gap as the figures, and none on a preview. One write in flight at a time, the newest of what came up meanwhile waiting behind it; a failed write is logged, never thrown. The orchestrator starts it beside `runningSyncs.set`, writes at once after the row is created, and closes it before either path closes the row. Dry runs write too; the picture repairs keep no row
 - **`runLog.ts`** — The run's log row: the changeset recorded or marked lost (`recordChangesetOrMark()`), the status it is closed with (`computeFinalStatus()`, where the three things called `partial` are told apart), its counters (`runCounters()`), the panel's completion line (`completionMessage()`), and the close of a failed or cancelled run (`recordSyncFailure()`)
 - **`commonsCredits.ts`** — Who took a run's pictures (`creditsForRun()`), answered from `workbench.commons_credits` and asked of Commons only where nobody has asked yet or the answer is old (§ Picture credits)
+- **`places/articleOpenings.ts`** — The openings of articles a run reads to say what a place commemorates (`openingsOfRun()`), answered from `workbench.article_openings` and asked of Wikipedia only where nobody has asked yet or the answer is old
 - **`wikidataUtils.ts`** — SPARQL query execution with retry/backoff (`sparqlQuery()`), QID extraction, WKT point parsing, delay helper, and constants (endpoint URL, user agent, timeouts). Used by museum and landmark services.
 - **`experienceUpsert.ts`** — The object upsert with curated_fields-aware conflict handling (`upsertExperienceRecord()`): one transaction per object that locks the place first (`lockSourcedExperience`, in a statement of its own), decides the hold and the `before` snapshot in the statement after it — a statement's snapshot predates the lock it waits for, `db/locks.ts` — writes the place and — in the same statement — its membership in the kind the run's source fills (#822), then the decay and the pointer on the same connection. Its preview (`dryRun`) asks the hold rule of the same memberships with one unlocked `SELECT`. Also the run's picture rule (`withShowablePicture`, ADR-0043). Re-exported from `syncUtils.ts`, so every sync service keeps one import.
 - **`syncUtils.ts`** — Sync log CRUD (`createSyncLog()`, `updateSyncLog()`, and `annotateClosedSyncLog()` for the narrow status/`error_details` write of the log a follow-up step needs, one UPDATE of the log), plus the progress a running run writes (`writeSyncLogProgress()`, which touches only a `running` row, so a write in flight at the close changes nothing), the two startup sweeps (`closeOrphanedSyncLogs()`, then `closeStoppedPlacements()`), the read and the clear of what earlier runs left unplaced (`readUnplacedExperiences()`, `clearUnplacedExperiences()`, #1152) and the status endpoint's read of a source's newest run (`readLatestSyncLog()`, `lastLiveRunSql()` for its last live, closed one). Used by every sync service — `unescoSyncService`, `museumSyncService`, `landmarkSyncService`, `worshipSyncService` and Archaeology's `writer.ts`. It deletes nothing: the FK-ordered per-source cleanup that force sync used lived here and is gone with it. `recordComponentItemsReport()` writes a World Heritage run's account of its components (`component_items`).
@@ -7312,8 +7313,10 @@ its own deadline; a declared 600 s per Overpass selector), since a planet-wide t
 not fit a batch's two minutes on a slow afternoon and a value regex is a scan of every
 `historic` object (dry runs 134 and 135) —
 (`readOsmDigs`, tags only, never a geometry; an answer with no dig at all ends the pass and drops the door's cached answers, as the per-item floor does), plus the 2,027 such objects carrying a
-`wikipedia` tag and no item (1,532 articles), resolved to their items through the wiki each
-tag names (`wikipediaArticles.ts`: Nemrut's tumulus is `tr:Nemrut Dağı`; a tag naming a section,
+`wikipedia` tag and no item (1,532 articles), resolved to their items from the local copies of
+Wikidata's sitelinks and of the editions' redirects where the run reads the subset
+(`subset/articleItems.ts`, no request: an item the copies do not name is one the subset does not keep,
+which the run leaves out anyway), and through the wiki each tag names otherwise (`wikipediaArticles.ts`: Nemrut's tumulus is `tr:Nemrut Dağı`; a tag naming a section,
 `es:Antuco#Historia` on a fort's node, is left out — a section is a part of what the article
 is about, and the town's item is not what the mapper linked). Wikidata is then asked only
 **how many articles** each item the tree did not already name has, five hundred to a question
@@ -9071,10 +9074,19 @@ main's code and this one over the development subset on 2026-11-11, the line cha
 the 1 525 admitted places of the two kinds (58 gain one, 3 fold), and no dedication or retype
 changes.
 
+**Openings of articles** (`articleOpenings.ts`, #3439, [ADR-0303](../decisions/0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md)).
+Two steps below read the lead of a place's article, its section 0 as wikitext. Both ask
+`openingsOfRun`, which answers from `workbench.article_openings`: each lead by its edition and title,
+with the revision it was read from, or that the edition has no such article. Wikipedia is asked only
+for a lead nobody has read, and then for at most `OPENINGS_RENEWED_PER_RUN` of the leads older than
+`OPENING_KEPT_DAYS`, the oldest first, 50 articles an ask (`fetchLeads`, `rvsection=0`). A lead the run
+did not reach is among the failed, so its place keeps the line it has, and the next run asks for it. A
+kept lead goes to a model only where the edition's `robots.txt` allows that on the day of the run.
+
 **A war narrowed to what the memorial is for** (`warNarrowing.ts`, #2404, #2412). Wikidata's
 *commemorates* or a category often names the whole war where a memorial is one event's. Where a
 reading names a war (an instance of a class under *war*, Q198), the lead of the place's English
-article is read live, one article at a time (`fetchLeads`, `rvsection=0`), and every article its
+article is read (*Openings of articles* above), and every article its
 prose links is resolved to its item (`leadLinks`), those of the sentences that say what the place
 commemorates, remembers or honours, or who fell there (`dedicationLinks`) apart. Each war is then
 replaced by the first of four that names something within its dates (`narrowWars`, `within`), an
@@ -9127,8 +9139,8 @@ Peace Memorial, Arcul de Triumf, Miła 18 and the Shukhevych bust), and none of 
 Some monuments state their dedication only in their article's lead: the Shaheed Minar in Dhaka was
 "established to commemorate those killed during the Bengali language movement", and the Jallianwala
 Bagh is preserved in the memory of those killed in the massacre of 1919. After a war is narrowed,
-every place no step named a dedication for has the lead of its English article read live
-(`fetchLeads`, with its revision, flagged as a model's input so a site's `ai-input=no` refuses it).
+every place no step named a dedication for has the lead of its English article read
+(*Openings of articles* above, with its revision, flagged as a model's input so a site's `ai-input=no` refuses it).
 The lead's prose is written with each link marked `⟦words→Article title⟧` (`markedLead` in
 `warNarrowing.ts`: infobox, references, templates and files dropped as `proseOf` drops them, a
 category link dropped, another namespaced link kept as its words) and sent, with the place's name,
@@ -9227,8 +9239,8 @@ lead that links nothing, or one the two models did not agree on — has its arti
 country's language read the same way. A place whose English lead a failed fetch or call, or a
 model's unreadable answer (a refusal, one cut at the limit, one outside the asked shape: `linkOf`'s
 `read`), left unread is not, on that pass, so its English lead is asked again first (`LeadsRead.failed` from
-`fetchLeads` names a fetch whose retries were spent; a host's refusal, robots or `ai-input=no`,
-counts as no English lead). The language is Wikidata's
+`fetchLeads` names a fetch whose retries were spent and a lead the run did not reach; a host's refusal,
+robots or `ai-input=no`, counts as no English lead). The language is Wikidata's
 (`fetchOwnLanguageArticles`, from the local subset in `subset/ownLanguage.ts` where the run reads
 it, live otherwise): the place's standing countries (`P17` at its best rank, no end time), each
 country's official languages (`P37`, the same, leaving out one whose *applies to part* `P518` or
@@ -9265,8 +9277,10 @@ one is; a file link in the edition's own words (`Datei:`, `Файл:`) is droppe
 extension as `File:` is (`fileLinkAt` in `warNarrowing.ts`). The instructions are the same English
 ones, and the question adds the lead's language, `Language of the lead: <<<Russian (ru)>>>`
 (`dedicationQuestion`, `languageName`); an English lead's question names none, as measured. The
-agreed title is resolved on its own edition by that edition's own lookup (`articleItems` with a
-host, `resolveWikipediaArticles` on `ru:Пётр I`, following a redirect), typed as an English one
+agreed title is resolved on its own edition (`articleItems` with a host, `places/articleItems.ts`):
+from the local copies of Wikidata's sitelinks and of the edition's redirects, then from what the
+edition said before (`workbench.article_items`, "of no item" included), and only then asked of the
+edition itself, once, and again after 90 days (ADR-0303). It is typed as an English one
 is, and the subject's article is the item's English article (`fetchEnglishArticles`), or none. Measured on #2435's places on the English wikitext the step reads, the pair typed this way named
 14 right, one arguable and one wrong (ADR-0201 has both measurements). Each answer is kept per model with the edition and the revision of the lead it read
 (`workbench.lead_dedication_readings`, migration 240, keyed by `wiki`, title and model: `enwiki`
@@ -9297,7 +9311,7 @@ did not keep is neither a person nor an event there. The live twins, `fetchSubje
 `fetchSubjectKinds`, have no statement order, so the live answer is sorted by item id. English
 Wikipedia's categories come from the copy of its structure where one is built (`structureCategories`,
 `structureArticleItems` in `wikipediaStructure.ts`), and from the live API otherwise
-(`fetchWikipediaCategories`, `resolveWikipediaArticles`, `commemorationWiki`). Both follow a title
+(`fetchWikipediaCategories`, `editionArticleItems`, `commemorationWiki`). Both follow a title
 that is a redirect to its article: the live API with `redirects=1`, the copy one hop through English
 Wikipedia's redirect table where a build of it is in place (`wikipedia_redirects`, #2416), which keeps
 only redirects to an article an item of the subset names. A category's subject only a redirect names
