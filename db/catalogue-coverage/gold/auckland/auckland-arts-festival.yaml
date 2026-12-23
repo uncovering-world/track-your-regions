@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-arts-festival
+ids: {wikidata: Q4819520}
+statements:
+  name: Auckland Arts Festival
+  alias: [Te Ahurei Toi o Tāmaki, Te Ahurei Toi o Tāmaki Makaurau, {value: Auckland Festival, until: "2011", source: "https://www.aaf.co.nz/about/history"}]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: auckland-town-hall, source: "https://www.aaf.co.nz/info/venues"}
+    - {value: the-civic, source: "https://www.aaf.co.nz/info/venues"}
+    - {value: auckland-art-gallery-toi-o-tamaki, source: "https://www.aaf.co.nz/info/venues"}
+    - {value: pah-homestead, source: "https://www.aaf.co.nz/info/venues"}
+    - {value: te-uru-waitakere-contemporary-gallery, source: "https://www.aaf.co.nz/info/venues"}
+  season: {value: "held:03/03", source: "https://www.aaf.co.nz/about/about-the-festival"}
+  season_rule: {value: "Eighteen days in March", source: "https://www.aaf.co.nz/about/about-the-festival"}
+  occurrence: {from: "2027-03-04", until: "2027-03-21", source: "https://www.aaf.co.nz/about/about-the-festival", note: "announced. The last was held from 5 to 22 March 2026, by the festival's own history"}
+  access: {value: open, source: "https://www.aaf.co.nz/about/news/te-ahurei-toi-o-tamaki-auckland-arts-festival-generates-24-8-million-for-auckland-s-economy-attracting-more-than-188-000-attendances-in-2026", note: "part free, part by ticket: in 2026 there were 47 free events in the Festival Garden alone"}
+  website: "https://www.aaf.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_Arts_Festival"
+  picture: "AAF 2018 04 Deabru Beltzak.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.aaf.co.nz/about/history"
+  - "https://www.aaf.co.nz/info/venues"
+  - "https://www.aaf.co.nz/about/about-the-festival"
+  - "https://en.wikipedia.org/wiki/Auckland_Arts_Festival"
+  - "https://www.aaf.co.nz/about/news/te-ahurei-toi-o-tamaki-auckland-arts-festival-generates-24-8-million-for-auckland-s-economy-attracting-more-than-188-000-attendances-in-2026"
+  - "https://www.aucklandnz.com/auckland-arts-festival"
+  - "https://www.wikidata.org/wiki/Q4819520"
+unmodelled:
+  - fact: "The present festival was first held from 20 September 2003, as AK03"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "It is also held on Aotea Square and in the Aotea Centre, the Q Theatre, the ASB Waterfront Theatre, Te Pou Theatre and other houses"
+    class: one-of-many-places
+    missing: "the other places of a festival, for which the gold has no file that held_at could name"
+notes: |
+  Theatre, dance, opera, music and art from New Zealand and abroad, in the halls and galleries of the city and, free of charge, in the Festival Garden and the great tent on Aotea Square. In 2026 it counted more than 188,000 attendances.
+  An older Auckland Festival went before it. Its own history says 1948 to 1982; the English article says that music festivals were held from 1949 to 1952 and the first festival of the arts in 1953.
+  The new one began in September 2003, then came every second March from 2005 to 2015, and every year from 2016.
+  In 2019 its family day was called off after the shootings in the mosques of Christchurch. Covid stopped most of the shows of 2020, ten of 83 in 2021 and all the live ones of 2022.
+  The picture shows a fire walk of 2018.

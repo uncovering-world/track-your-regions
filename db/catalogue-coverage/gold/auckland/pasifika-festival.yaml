@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pasifika-festival
+ids: {wikidata: Q7142119}
+statements:
+  name: Pasifika Festival
+  alias: [Pasifika]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at: {value: western-springs, from: "1993", source: "https://en.wikipedia.org/wiki/Pasifika_Festival", note: "in 2015 it was at Hayman Park in Manukau, to keep the Queensland fruit fly from spreading, and in 2021 at Mount Smart Stadium"}
+  season: {value: "held:03/03", source: "https://www.aucklandnz.com/pasifika"}
+  season_rule: {value: "A weekend in March", source: "https://www.aucklandnz.com/pasifika"}
+  occurrence: {from: "2027-03-13", until: "2027-03-14", source: "https://www.aucklandnz.com/pasifika", note: "announced. The last was held on 14 and 15 March 2026: The Spinoff told of it on the 16th"}
+  access: {value: open, source: "https://www.aucklandnz.com/pasifika", note: "free; in 2026 Saturday 9:00-18:00 and Sunday 12:00-18:00"}
+  website: "https://www.aucklandnz.com/pasifika"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pasifika_Festival"
+  picture: "Tuvalu stage Pasifika 2025 Auckland New Zealand 18.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pasifika_Festival"
+  - "https://www.aucklandnz.com/pasifika"
+  - "https://www.aucklandlive.co.nz/show/pasifika-festival"
+  - "https://thespinoff.co.nz/society/16-03-2026/eight-things-we-loved-about-pasifika-festival-2026"
+  - "https://www.wikidata.org/wiki/Q7142119"
+unmodelled:
+  - fact: "The first Pasifika Festival was held from 6 to 12 March 1993"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The peoples of the Pacific who live in Auckland set up villages in the park of Western Springs, each with its dances, food and crafts. Cook Islands drums, Niue dances and Tuvaluan singing go on side by side, and one drinks 'otai, fruit with coconut milk.
+  A report written after the edition of 2026, the 33rd, counted 20,000 visitors, eight villages and eleven nations. The English article speaks of more than 200,000 a year and calls it the largest festival of its kind in the world.
+  The idea was Roy Vaughan's, of the South Pacific Forum, in 1991. It was called off in 2019, after the shootings in the mosques of Christchurch, and in 2020, for Covid.
+  The picture is of 2025.

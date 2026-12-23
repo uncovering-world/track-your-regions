@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-zealand-international-film-festival
+ids: {wikidata: Q7015453}
+statements:
+  name: New Zealand International Film Festival
+  alias: [NZIFF, "Whānau Mārama: New Zealand International Film Festival", {value: Auckland International Film Festival, until: "2009", source: "https://en.wikipedia.org/wiki/New_Zealand_International_Film_Festival"}]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at: {value: the-civic, from: "2000", source: "https://www.nziff.co.nz/about/history", note: "a return, after the theatre was done up; still a house of the festival in 2026"}
+  season: {value: "held:07/08", source: "https://www.nziff.co.nz/about/festival-faqs"}
+  occurrence: {from: "2027-07-30", until: "2027-08-15", source: "https://www.nziff.co.nz/about/festival-faqs", note: "the days in Auckland, announced. The last were 29 July to 9 August 2026; the festival's site shows the pictures of its opening night"}
+  access: {value: open, source: "https://www.nziff.co.nz/about/festival-faqs", note: "by ticket for each film"}
+  website: "https://www.nziff.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/New_Zealand_International_Film_Festival"
+  picture: {rule: "a full house at a screening of the festival in the Civic, Auckland", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/New_Zealand_International_Film_Festival"
+  - "https://www.nziff.co.nz/about/history"
+  - "https://www.nziff.co.nz/about/festival-faqs"
+  - "https://www.nziff.co.nz/"
+  - "https://www.nziff.co.nz/2027/nziff-2027"
+  - "https://www.wikidata.org/wiki/Q7015453"
+unmodelled:
+  - fact: "The festival in Auckland was founded in 1969, as a part of the Auckland Festival"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "In Auckland films are also shown in houses other than the Civic"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+notes: |
+  Films from all over the world and new ones from New Zealand, opening each winter in Auckland and going on to ten other towns.
+  Auckland was the first city of the country with a film festival, by the English article. Wellington's followed in 1972, and since 2009 all have run under one name. The Māori name Whānau Mārama was put before it in 2020.
+  In 2019 the Auckland part had its largest audience, more than 112,000. In 2020 most of the festival was shown online, and in 2021 there was none in Auckland, which was under Covid restrictions; it came back in 2022.

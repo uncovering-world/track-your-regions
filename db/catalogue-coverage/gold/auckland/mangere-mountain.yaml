@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mangere-mountain
+ids: {wikidata: Q6748981}
+statements:
+  name: Māngere Mountain
+  alias: [Te Pane o Mataoho, Te Pane-o-Mataaho, Te Ara Pueru, Mangere Mountain]
+  shape: area
+  location: {lat: -36.9496, lon: 174.7831}
+  address: "15 Domain Road, Māngere Bridge"
+  placed_in: New Zealand > Auckland
+  part_of: {value: auckland-volcanic-field, role: member, source: "https://en.wikipedia.org/wiki/Māngere_Mountain"}
+  construction:
+    - {from: "2021", until: "2022-12", source: "https://en.wikipedia.org/wiki/Māngere_Mountain", note: "tracks made anew, native bush planted, a playground and a field for the ball game kī-o-rahi"}
+    - {until: "1932", source: "https://en.wikipedia.org/wiki/Māngere_Mountain", note: "a water reservoir on the top"}
+  use:
+    - {value: Māngere Mountain Education Centre, from: "1995", source: "https://en.wikipedia.org/wiki/Māngere_Mountain", note: "Māori gardening, weaving, tool-making and stories"}
+    - {value: public reserve, from: "1890", source: "https://en.wikipedia.org/wiki/Māngere_Mountain"}
+    - {value: water reservoir, from: "1932", source: "https://en.wikipedia.org/wiki/Māngere_Mountain"}
+    - {value: quarry, from: "1924", until: "1963", source: "https://en.wikipedia.org/wiki/Māngere_Mountain", note: "in the northern part, now bowling greens and tennis courts; scoria was taken for a church as early as the late 1850s"}
+    - {value: "village of Ngāti Mahuta round the foot of the hill", from: "184X", until: "1863?", source: "https://en.wikipedia.org/wiki/Māngere_Mountain", note: "from the late 1840s; seized under the New Zealand Settlements Act 1863"}
+    - {value: "Whakarongo, a pā of Ngāti Whātua", from: "183X", until: "", source: "https://en.wikipedia.org/wiki/Māngere_Mountain", note: "set up by the middle of the 1830s, when the tribe came back after the raids of the Musket Wars"}
+    - {value: "Māori fortified settlement (pā)", from: "17XX", until: "", source: "https://en.wikipedia.org/wiki/Māngere_Mountain", note: "of the Waiohua from early in the 18th century; the slopes were gardens by the 15th"}
+  access: {value: open, source: "https://maunga.nz/maunga/te-pane-o-mataoho-te-ara-pueru", note: "on foot, from Domain Road or Coronation Road; open 7:00-20:30 in summer and 7:00-19:00 in winter (page of December 2026). No road goes to the summit, by the same authority's news of December 2019"}
+  visible: something
+  website: "https://maunga.nz/maunga/te-pane-o-mataoho-te-ara-pueru"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Māngere_Mountain"
+  picture: "Mangere Mountain.jpg"
+kinds:
+  natural-landmarks: {}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Māngere_Mountain"
+  - "https://maunga.nz/maunga/te-pane-o-mataoho-te-ara-pueru"
+  - "https://maunga.nz/news/mangere-mountain-fire-tupuna-maunga-authority-working-with-fenz"
+  - "https://maunga.nz/news/major-track-upgrades-begin-on-mangere-mountain"
+  - "https://maunga.nz/news/te-pane-o-mataoho-te-ara-pueru-mangere-mountain-secondary-track-upgrade"
+  - "https://www.aucklandnz.com/explore/te-pane-o-mataoho-te-ara-pueru-mangere-mountain"
+  - "https://www.aucklandnz.com/explore/mangere-mountain-education-centre"
+  - "https://www.tripideas.nz/place/mangere-mountain"
+  - "https://www.wikidata.org/wiki/Q6748981"
+unmodelled:
+  - fact: "Pōtatau Te Wherowhero, later the first Māori King, settled at the foot of the mountain in the late 1840s"
+    class: person-tie
+    missing: "who lived in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+  - fact: "Kiwi Tāmaki, paramount chief of the Waiohua, lived on the mountain in the season of the shark hunt until he was killed early in the 1740s"
+    class: person-tie
+    missing: "who lived in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A grassy volcano of 106 metres above Māngere Bridge, one of the largest and best kept of Auckland's cones; the tourist office has 105. It has two craters, and in the wide one stands a small dome of lava 12 metres high, which no other volcano of the city has. The walk round the rim and up to the top takes about 45 minutes, and one sees the Manukau Harbour and the city.
+  It was one of the great Māori strongholds of the isthmus. Terraces can be seen on the south and north-west slopes, and rows of storage pits on the eastern rim of the smaller crater. The tracks were built anew to protect them, so keep to the tracks.
+  The lava that made most of Māngere Bridge flowed about 50,000 years ago; the article puts the first eruption at some 70,000.
+  In the 1740s warriors of Te Taoū took the pā at dawn. The defenders had strewn shells round the foot of the hill to hear them come, and the attackers laid dogskin cloaks over the shells. That is the name Te Ara Pueru, the dogskin cloak path. Te Pane o Mataoho is the head of Mataoho, the god of volcanoes.
+  Pōtatau Te Wherowhero, later the first Māori King, settled his people here in the late 1840s at the asking of Governor Grey, to defend Auckland. The Crown seized their land under the New Zealand Settlements Act 1863. In 2014 the mountain passed to the tribes together, and the Tūpuna Maunga Authority looks after it.
+  The education centre, at 100 Coronation Road, is open Monday to Friday 9:00-17:00, and its guided walks must be booked. In 2017 a cottage was moved to it that had been built near the mountain in the 1890s for King Tāwhiao.

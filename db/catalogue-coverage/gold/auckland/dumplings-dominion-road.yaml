@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dumplings-dominion-road
+statements:
+  name: Dumplings on Dominion Road
+  alias: [Dumplings]
+  shape: none
+  placed_in: {value: New Zealand > Auckland, source: "https://www.aucklandnz.com/collections/aucklands-must-try-dumpling-spots"}
+  held_at: {value: dominion-road, source: "https://www.aucklandnz.com/collections/aucklands-must-try-dumpling-spots"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/xian-food-bar", note: "Xi'an Food Bar at 650 Dominion Road, for one, 11:30-21:30 every day (page of December 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jiaozi"
+  picture: {rule: "a plate of boiled or fried dumplings on the table of a restaurant on Dominion Road", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://www.aucklandnz.com/collections/aucklands-must-try-dumpling-spots"
+  - "https://www.aucklandnz.com/explore/xian-food-bar"
+  - "https://en.wikipedia.org/wiki/Jiaozi"
+  - "https://www.aucklandnz.com/explore/new-flavour"
+  - "https://concreteplayground.com/auckland/food-drink/food-2/the-seven-best-places-to-eat-dumplings-in-auckland"
+  - "https://thespinoff.co.nz/kai/24-06-2024/chinese-but-not-a-chinatown-the-rise-and-rise-of-dominion-road"
+  - "https://en.wikipedia.org/wiki/Dominion_Road"
+unmodelled:
+  - fact: "Houses the pages name for dumplings on Dominion Road are New Flavour at number 537, Xi'an Food Bar at 650 and, in 2015, Jolin Shanghai at 248 and Barilla"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Thin dough folded round minced pork with chives and prawns, or round vegetables, boiled, steamed or fried, with a dip of black vinegar and soy sauce. Shanghai's xiao long bao hold soup as well: bite off the tip and let it cool.
+  A shopkeeper who came to the street in 1982 remembers that nobody there knew dumplings. After the Immigration Act of 1987 came cooks from Hong Kong and the south, and from about 2000 those of northern China, where dumplings are at home. By 2015 Chinese owners held 61 per cent of the businesses on the road.
+  In 2020 thirty-seven businesses took part in a festival called Dumplings on Dominion.
+  Jiaozi, a kind of Chinese dumpling, are eaten all the year round in the north of China. The Wikipedia article is of jiaozi and not of the street.

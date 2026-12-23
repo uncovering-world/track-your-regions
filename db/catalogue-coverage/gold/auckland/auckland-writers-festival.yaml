@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-writers-festival
+ids: {wikidata: Q108969884}
+statements:
+  name: Auckland Writers Festival
+  alias: [Auckland Writers Festival Waituhi o Tāmaki, Waituhi o Tāmaki, AWF]
+  shape: none
+  placed_in: New Zealand > Auckland
+  season: {value: "held:05/05", source: "https://www.writersfestival.co.nz/news/Page1/a-new-chapter-awf26-is-a-record-breaker/"}
+  occurrence: {from: "2026-05-12", until: "2026-05-17", source: "https://www.writersfestival.co.nz/news/Page1/a-new-chapter-awf26-is-a-record-breaker/", note: "held, by its own news written after it; no page read names the days of the next"}
+  access: {value: open, source: "https://www.writersfestival.co.nz/past-festivals", note: "by ticket; in 2025 a quarter of the events were free"}
+  website: "https://www.writersfestival.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_Writers_Festival"
+  picture: {rule: "a talk on a stage of the Aotea Centre during the festival", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.writersfestival.co.nz/news/Page1/a-new-chapter-awf26-is-a-record-breaker/"
+  - "https://en.wikipedia.org/wiki/Auckland_Writers_Festival"
+  - "https://www.writersfestival.co.nz/past-festivals"
+  - "https://www.writersfestival.co.nz/news"
+  - "https://www.wikidata.org/wiki/Q108969884"
+unmodelled:
+  - fact: "The first festival was held in May 1999"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The festival is held in the Aotea Centre and houses near it"
+    class: one-of-many-places
+    missing: "the places of a festival, for which the gold has no file that held_at could name"
+notes: |
+  Six days of talks and readings in the Aotea Centre and houses near it, with writers from New Zealand and abroad. In 2026 more than forty came from other countries, 13,000 books were sold, and the festival counted more tickets than ever before.
+  The English article calls it the largest literary festival held every year in New Zealand. The writers Stephanie Johnson and Peter Wells were among its founding trustees. It took its Māori name in 2019.
+  The edition of 2020 was called off for Covid. In December 2026 no page read named the days of the next one, though its site already names authors for the school programme of 2027.

@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hunua-ranges
+ids: {wikidata: Q821483}
+statements:
+  name: Hunua Ranges
+  alias: [Hūnua Ranges, Ngāherehere ō Kohukohunui]
+  shape: area
+  location: {lat: -37.07, lon: 175.18}
+  placed_in:
+    - {value: New Zealand > Auckland, source: "https://en.wikipedia.org/wiki/Hunua_Ranges"}
+    - {value: New Zealand > Waikato, source: "https://en.wikipedia.org/wiki/Hunua_Ranges", note: "the southernmost part, since November 2010; Auckland Council still owns the parkland there"}
+  construction:
+    - {until: "1977", source: "https://en.wikipedia.org/wiki/Hunua_Ranges", note: "the Mangatangi dam"}
+    - {until: "1975", source: "https://en.wikipedia.org/wiki/Hunua_Ranges", note: "the Wairoa dam"}
+    - {until: "1965", source: "https://en.wikipedia.org/wiki/Hunua_Ranges", note: "the Upper Mangatāwhiri dam"}
+    - {from: "1946", until: "1956", source: "https://en.wikipedia.org/wiki/Hunua_Ranges", note: "the first dam, Cossey's; 1946 is when the works for the water supply began"}
+  use:
+    - {value: regional park, source: "https://en.wikipedia.org/wiki/Hunua_Ranges", note: "178 of the 250 square kilometres; the land came to the regional authority in 1964, and no page says in which year the park began"}
+    - {value: planted forest, from: "196X", source: "https://en.wikipedia.org/wiki/Hunua_Ranges", note: "from the early 1960s; the forestry service was shut late in the 1980s, and the planted forest was leased out"}
+    - {value: drinking water for Auckland from four reservoirs, from: "1956", source: "https://en.wikipedia.org/wiki/Hunua_Ranges", note: "the year of the first dam"}
+  closure:
+    - {from: "2018-09", until: "2018-10", source: "https://en.wikipedia.org/wiki/Hunua_Ranges", note: "the whole park, while 1080 poison was laid against introduced animals"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/hunua-ranges-regional-park", note: "no charge is named; open 24 hours on foot; by the English article the gates for cars are open 6:00-21:00 in summer time and 6:00-19:00 in the rest of the year. A car park is at 203 Falls Road. Walk only the tracks that are open and clean shoes at the stations against kauri dieback; fishing for trout needs a licence and a campsite a booking (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/hunua-ranges-regional-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hunua_Ranges"
+  picture: "Mangatangi-Reservoir-Hunua-Ranges.JPG"
+  outline: {osm: relation/3570376}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hunua_Ranges"
+  - "https://www.aucklandnz.com/explore/hunua-ranges-regional-park"
+  - "https://de.wikipedia.org/wiki/Hunua_Ranges"
+  - "https://www.aucklandnz.com/explore/hunua-ranges"
+  - "https://www.aucklandnz.com/inspire/a-guide-to-aucklands-regional-parks"
+  - "https://www.tripideas.nz/place/hunua-ranges"
+  - "https://www.tripideas.nz/blog/south-auckland-part-1"
+  - "https://freewalks.nz/wairoa-loop-suspension-bridge/"
+  - "https://www.wikidata.org/wiki/Q821483"
+unmodelled:
+  - fact: "In October 2026 some tracks of the Hunua Ranges are closed because of kauri dieback, while most are open"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  Forested hills 50 km south-east of Auckland, between the city and the Firth of Thames, with the largest area of native bush in the region. The highest point is Kohukohunui, 688 metres. The four reservoirs give about 68 percent of the city's tap water.
+  What is open: a guide changed in October 2026 says that some tracks are closed because of kauri dieback, a disease of the kauri tree, and that most are open. It names as open the walk to Hūnua Falls and the Cossey Massey Loop, about three hours from the falls. Another, changed the same month, has the Wairoa Loop Track open all year, 7.5 km. The tourist office names five tracks for bicycles and lists none that are shut. The council's own list could not be read.
+  Parts of the park were closed in May 2018 to stop the disease, and some tracks reopened late in 2020. A flood in March 2017 cut the roads.
+  Ngāi Tai ki Tāmaki are the people of this land. By the English article the main part of the ranges was confiscated after the New Zealand Wars. Auckland City Council bought the land bit by bit from the 1920s, with money from its water supply, and it was planted with trees again from the early 1960s.
+  The Mangatāwhiri Ridge is one of the last places where the North Island kōkako breeds.

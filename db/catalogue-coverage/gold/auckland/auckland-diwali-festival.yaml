@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-diwali-festival
+statements:
+  name: Auckland Diwali Festival
+  alias: [BNZ Auckland Diwali Festival, Diwali]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at: {value: queen-street, source: "https://www.aucklandlive.co.nz/show/auckland-diwali-festival"}
+  season: {value: "held:10/11", source: "https://www.aucklandnz.com/diwali/festival-information"}
+  occurrence: {from: "2026-10-31", until: "2026-11-01", source: "https://www.aucklandnz.com/diwali/festival-information", note: "the theatres' page lists it as past; no page that tells of it afterwards was found"}
+  access: {value: open, source: "https://www.aucklandnz.com/diwali/festival-information", note: "free, no ticket; 12:00-21:00 on both days of 2026. No alcohol, no smoking (page of December 2026)"}
+  website: "https://www.aucklandnz.com/diwali"
+  picture: "Diwali in Auckland 20221008 165227.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.aucklandlive.co.nz/show/auckland-diwali-festival"
+  - "https://www.aucklandnz.com/diwali/festival-information"
+  - "https://www.aucklandnz.com/diwali"
+  - "https://www.aucklandnz.com/diwali/history"
+unmodelled:
+  - fact: "The festival has been held since 2002"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Its centre is Aotea Square, 291 Queen Street"
+    class: one-of-many-places
+    missing: "the other places of a festival, for which the gold has no file that held_at could name"
+notes: |
+  The Indian festival of lights fills Aotea Square and the streets beside it for a weekend: dance and music on several stages, workshops, crafts and food without meat, such as pakora, pav bhaji and kulfi. Fireworks close the evening at about 20:50. Its page counts 65,000 people a year.
+  Aotea Square is three minutes on foot from Te Waihorotiu Station.
+  In December 2026 its page still told of the edition of that autumn and named no days for the next.
+  The picture is of 8 October 2022.

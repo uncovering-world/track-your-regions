@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-anniversary-day-regatta
+ids: {wikidata: Q4819487}
+statements:
+  name: Auckland Anniversary Day Regatta
+  alias: [Auckland Anniversary Regatta]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: waitemata-harbour, source: "https://www.aucklandnz.com/events/all-events/auckland-anniversary-day-regatta-2026"}
+    - {value: viaduct-harbour, source: "https://regatta.org.nz/auckland-anniversary-day-regatta-cancelled-for-only-second-time-in-history/", note: "the dragon boats, by the plan for 2023, a year in which the regatta was then called off"}
+  season: {value: "held:01/02", source: "https://regatta.org.nz/"}
+  season_rule: {value: "On Auckland Anniversary Day, the Monday closest to 29 January", source: "https://en.wikipedia.org/wiki/Auckland_Anniversary_Day"}
+  occurrence: {from: "2027-02-01", until: "2027-02-01", source: "https://regatta.org.nz/", note: "announced. The last was held on 26 January 2026, by the regatta's own report of the day after"}
+  access: {value: open, source: "https://www.aucklandnz.com/events/all-events/auckland-anniversary-day-regatta-2026", note: "free to watch, from Westhaven, Tamaki Drive and the North Shore (page of December 2026)"}
+  website: "https://regatta.org.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_Anniversary_Regatta"
+  picture: "2001 Auckland Anniversary Day Regatta 02.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.aucklandnz.com/events/all-events/auckland-anniversary-day-regatta-2026"
+  - "https://regatta.org.nz/auckland-anniversary-day-regatta-cancelled-for-only-second-time-in-history/"
+  - "https://regatta.org.nz/"
+  - "https://en.wikipedia.org/wiki/Auckland_Anniversary_Day"
+  - "https://regatta.org.nz/results-and-photos-from-a-blustery-auckland-anniversary-day-regatta-2026/"
+  - "https://en.wikipedia.org/wiki/Auckland_Anniversary_Regatta"
+  - "https://www.wikidata.org/wiki/Q4819487"
+unmodelled:
+  - fact: "The first regatta was held on 18 September 1840"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Fleets also start from the sailing clubs of Kohimarama, Manly, Murrays Bay, Bayswater and Tāmaki"
+    class: one-of-many-places
+    missing: "the other places of a festival, for which the gold has no file that held_at could name"
+notes: |
+  Keelboats, classic launches, dinghies, dragon boats and radio-controlled yachts race on one day all over the Waitematā Harbour, and tugboats have raced each other since 2007. The English article calls it the oldest sporting event in New Zealand and one of the largest regattas held on a single day.
+  In 2026, in winds that passed 30 knots, nine tugboats came out, four crews from China raced dragon boats, and for the first time the fleets sailed past together, with four Harvard aeroplanes overhead.
+  In the 1840s it moved from September to 29 January. By its own count it has been called off twice: in 1900, for the war in South Africa, and in 2023, after the floods of that weekend. In 2022 it was sailed without dragon boats and outrigger canoes, because of Covid.
+  The picture is of 2001.

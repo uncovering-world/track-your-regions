@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: duder-regional-park
+ids: {wikidata: Q5311716}
+statements:
+  name: Duder Regional Park
+  shape: area
+  location: {lat: -36.9061, lon: 175.0841}
+  address: "933R North Road, Clevedon"
+  placed_in: New Zealand > Auckland
+  founded: {from: "1995", source: "https://en.wikipedia.org/wiki/Duder_Regional_Park"}
+  use:
+    - {value: regional park, from: "1995", source: "https://en.wikipedia.org/wiki/Duder_Regional_Park", note: "bought from the Duder family; 13.7 hectares were added in 2010"}
+    - {value: rocket range, from: "1944", until: "1945", source: "https://en.wikipedia.org/wiki/Duder_Regional_Park", note: "for training, until the end of the Second World War; an underground seaplane base begun in 1942 was given up after 18 months"}
+    - {value: sheep farm, from: "1866", source: "https://en.wikipedia.org/wiki/Duder_Regional_Park", note: "of the Duder family until 1995; the park is still a working farm"}
+    - {value: "Ngāi Tai villages and fortified settlements (pā)", until: "", source: "https://en.wikipedia.org/wiki/Duder_Regional_Park", note: "Whakakaiwhara Pā and Te Oue Pā were the centre of the tribe by the 1600s"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/duder-regional-park", note: "on foot at any hour; the gates for cars 6:00-21:00 in summer time and 6:00-19:00 in the rest of the year, by the English article; no charge is named; no dogs; riding a horse needs a permit, and swimming is for high tide (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/duder-regional-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Duder_Regional_Park"
+  picture: "Duder Park near Auckland New Zealand.jpg"
+  outline: {osm: relation/9852336}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Duder_Regional_Park"
+  - "https://www.aucklandnz.com/explore/duder-regional-park"
+  - "https://www.aucklandnz.com/explore/duder-sustainable-trail"
+  - "https://www.tripideas.nz/place/duder-regional-park"
+  - "https://www.wikidata.org/wiki/Q5311716"
+unmodelled:
+  - fact: "The shell banks south of the park, where dotterels breed, are closed to visitors"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  A green headland of grass and sheep, with the islands of the Hauraki Gulf in front and the Hunua Ranges behind. The Farm Loop takes two hours, and the walk to Whakakaiwhara Pā goes out to the old fort at the point. The article gives the park 162 hectares in its text and 165 in its table.
+  The Tainui canoe sheltered here in the 1300s, and its crew came ashore to eat the flowers of a vine: Whakakaiwhara is named after that. Those who stayed became Ngāi Tai ki Tāmaki.
+  In July 1866 the chief Hori Te Whētuki sold the peninsula to Thomas Duder, once boatswain of HMS Buffalo. His family farmed it for more than a century.
+  The shell banks to the south, where dotterels breed, are closed to visitors.

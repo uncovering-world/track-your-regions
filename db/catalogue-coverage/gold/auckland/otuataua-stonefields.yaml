@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: otuataua-stonefields
+ids: {wikidata: Q7110034}
+statements:
+  name: Ōtuataua Stonefields
+  alias: [Otuataua Stonefields, Ōtuataua Stonefields Historic Reserve]
+  shape: area
+  location: {lat: -36.98579, lon: 174.75406}
+  placed_in: New Zealand > Auckland
+  part_of: {value: auckland-volcanic-field, role: member, source: "https://en.wikipedia.org/wiki/Ihumātao", note: "the cone Ōtuataua, which the article counts to the field and puts within the reserve"}
+  founded: {from: "2001", source: "https://en.wikipedia.org/wiki/Ihumātao", note: "the historic reserve; a guide of 2026 says 1999"}
+  use:
+    - {value: historic reserve, from: "2001", source: "https://en.wikipedia.org/wiki/Ihumātao"}
+    - {value: quarry, from: "195X", until: "195X", source: "https://en.wikipedia.org/wiki/Ihumātao", note: "of scoria from the cone, some of it for Auckland Airport"}
+    - {value: farms of European settlers, from: "1867?", until: "2001?", source: "https://en.wikipedia.org/wiki/Ihumātao", note: "the Crown granted land here in 1867, and four farming families sold the reserve's"}
+    - {value: "Māori stone gardens and settlement", from: "14XX", until: "", source: "https://en.wikipedia.org/wiki/Ihumātao", note: "the gardens; the cone Ōtuataua was their fortified village. The coast was first settled as early as the 14th century"}
+  access: {value: open, source: "https://www.tripideas.nz/place/otuataua-stonefields", note: "by walking paths, no charge is named; from the small car park on Ihumātao Road, or on foot along the coast from Ambury. At the end of Ihumātao Quarry Road part of the barriers of the protest still stood and no sign showed the way (page changed in October 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/mangere"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ihumātao"
+  picture: "Otuataua Stonefields.jpg"
+  outline: {osm: way/97144423}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Ihumātao"
+  - "https://www.tripideas.nz/place/otuataua-stonefields"
+  - "https://www.aucklandnz.com/explore/mangere"
+  - "https://mi.wikipedia.org/wiki/Ihumātao"
+  - "https://www.wikidata.org/wiki/Q7110034"
+unmodelled: []
+notes: |
+  Fields of lava rock by the Manukau Harbour, where Māori gardeners grew kūmara and taro from the 15th century. They heaped the stones into mounds and walls, which kept off the wind and held the heat of the sun, so that plants from warmer islands would grow. The article estimates that there were once 8,000 hectares of such gardens in Auckland; the 100 hectares here are the last. The long dry-stone walls are partly the farmers'.
+  The cone of Ōtuataua, 64 metres above the sea, was quarried in the 1950s and put back as a shallow grass crater one can walk round. Beside it is Pukeiti, the smallest of Auckland's volcanoes.
+  In 1863 Governor Grey ordered out all Māori of the area who would not swear loyalty to the Queen and give up their arms. The article says that their land was confiscated, and that the Crown granted land here to the Wallace family in 1867.
+  The field next to the reserve became known all over the country as Ihumātao. Fletcher Building planned 480 houses on it, and a group led by Pania Newton camped there from 4 November 2016 to stop them. An eviction notice was served on 23 July 2019, and three days later the prime minister, Jacinda Ardern, said that nothing would be built while the parties talked. On 17 December 2020 the Government agreed to buy the land for 30 million New Zealand dollars; the article also gives December 2021 for the purchase. On 20 April 2021 the Auditor-General found the purchase unlawful, for the money had not been approved in the right way. In May 2026 the minister said that nothing had been decided about its future.
+  The Wikipedia article is of Ihumātao, the whole headland with its village, and not of the reserve alone.

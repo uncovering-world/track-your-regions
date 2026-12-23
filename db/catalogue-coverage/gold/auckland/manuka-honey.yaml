@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manuka-honey
+ids: {wikidata: Q953395}
+statements:
+  name: Mānuka honey
+  alias: [Manuka honey]
+  shape: none
+  placed_in:
+    - {value: New Zealand, source: "https://en.wikipedia.org/wiki/Mānuka_honey"}
+    - {value: Australia, source: "https://en.wikipedia.org/wiki/Mānuka_honey", note: "the south-east, where the same tree grows"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mānuka_honey"
+  picture: "Manuka Honey Examples.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mānuka_honey"
+  - "https://www.aucklandnz.com/inspire/the-auckland-pantry-where-to-find-local-honey,-coffee,-chocolate,-wine-and-preserves"
+  - "https://de.wikipedia.org/wiki/Manuka-Honig"
+  - "https://www.wikidata.org/wiki/Q953395"
+unmodelled:
+  - fact: "Mānuka honey is a food of a whole country that a traveller to Auckland expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in New Zealand it is not listed in Auckland, and placing it in Auckland would claim it as Auckland's"
+  - fact: "Around Auckland it is sold by Tirimoana Honey of Te Atatū South, which also has a stall at the Grey Lynn Farmers Market on most Sundays"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+  - fact: "Since 5 January 2018 honey leaves New Zealand under the name of mānuka only if it passes a test of five marks set by the Ministry for Primary Industries"
+    class: product-label
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  A dark, thick honey with a strong, slightly bitter taste, which bees make from the flower of the mānuka tree, Leptospermum scoparium. Māori hold the tree a treasure and used its leaves and bark as medicine.
+  Jars are graded by a number: MGO counts one of the honey's own chemicals, and UMF is the scale of the makers' association. Much is sold in the world under the name that is not mānuka: by the makers' association, six times what New Zealand produces.
+  The picture shows jars of two makers, in 2015.

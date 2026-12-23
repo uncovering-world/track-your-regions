@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-pride-festival
+ids: {wikidata: Q28135542}
+statements:
+  name: Auckland Pride Festival
+  alias: [Auckland Pride]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: ponsonby, source: "https://www.aucklandnz.com/events/all-events/auckland-pride-festival-2026", note: "the Rainbow Parade, on Ponsonby Road"}
+    - {value: albert-park, from: "2019", source: "https://en.wikipedia.org/wiki/Auckland_Pride_Festival", note: "the start of the Pride March, which ends on Aotea Square"}
+  season: {value: "held:02/02", source: "https://www.aucklandnz.com/events/all-events/auckland-pride-festival-2026"}
+  season_rule: {value: "Every February", source: "https://www.aucklandnz.com/collections/how-to-celebrate-pride-in-auckland"}
+  occurrence: {from: "2026-02-01", until: "2026-02-28", source: "https://www.aucklandnz.com/events/all-events/auckland-pride-festival-2026", note: "held: the tourist office wrote on 10 December 2026 that the events of the year were over. No page read names days for 2027"}
+  access: {value: open, source: "https://www.aucklandnz.com/events/all-events/auckland-pride-festival-2026", note: "part free, part by ticket"}
+  website: {value: "https://www.aucklandpride.org.nz/", source: "https://en.wikipedia.org/wiki/Auckland_Pride_Festival", note: "its terms refuse programs, so its pages were not used"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_Pride_Festival"
+  picture: "Auckland Pride Parade 2013 8484577358.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.aucklandnz.com/events/all-events/auckland-pride-festival-2026"
+  - "https://en.wikipedia.org/wiki/Auckland_Pride_Festival"
+  - "https://www.aucklandnz.com/collections/how-to-celebrate-pride-in-auckland"
+  - "https://www.wikidata.org/wiki/Q28135542"
+unmodelled:
+  - fact: "The festival was first held in 2013"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Its shows, talks and parties are held in houses all over Auckland, and the march of 2019 ended on Aotea Square"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+notes: |
+  A month of shows, talks, parties and gatherings of the city's queer community, all over Auckland. The English article calls it the largest Pride festival in New Zealand; in 2021, when it first took the whole of February, it counted 203 events and 75,796 people.
+  Two processions belong to the month and are run by two groups. The first parades went down Ponsonby Road, as the Hero Parade had before them. In 2019 the festival's board would not have the police march in uniform, sponsors left, and the parade became a march on political questions, from Albert Park to Aotea Square. A second group formed to bring the parade back, and it runs down Ponsonby Road again.
+  The tourist office wrote in December 2026 that the events of 2026 were over; it named no days for the next.
+  The picture is of the parade of 2013.

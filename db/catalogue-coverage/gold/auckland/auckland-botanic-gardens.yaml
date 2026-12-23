@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-botanic-gardens
+ids: {wikidata: Q4819495}
+statements:
+  name: Auckland Botanic Gardens
+  shape: area
+  location: {lat: -37.013, lon: 174.908}
+  address: "102 Hill Road, Manurewa"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "2005", source: "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens", note: "the present visitor centre, Huakaiwaka"}
+    - {until: "2005-03-10", source: "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens", note: "the Children's Garden, opened by the Prince of Wales; a second stage followed late in the 2000s"}
+    - {until: "2001-09-29", source: "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens", note: "the Threatened Native Plant Garden"}
+    - {until: "1992", source: "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens", note: "the library of the Friends of the gardens"}
+    - {until: "1986", source: "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens", note: "the entrance at Katote Place, and a classroom for gardeners with a model home garden"}
+    - {until: "1983", source: "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens", note: "the Sir John Logan Campbell Lecture Building"}
+    - {from: "1973-02-19", until: "1982-02-23", source: "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens", note: "laid out, from the first sod to the opening"}
+  stood: {from: "1982-02-23", source: "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens", note: "opened"}
+  founded: {from: "1982-02-23", source: "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens", note: "opened by David Bellamy"}
+  use: {value: botanic garden, from: "1982-02-23", source: "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens"}
+  access: {value: open, source: "https://www.aucklandbotanicgardens.co.nz/", note: "free, every day 8:00-20:00 in summer; the visitor centre 8:00-16:30, closed on Christmas Day (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandbotanicgardens.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens"
+  picture: "Auckland Botanic Gardens kz3.jpg"
+  outline: {osm: relation/11248549}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Auckland_Botanic_Gardens"
+  - "https://www.aucklandbotanicgardens.co.nz/"
+  - "https://www.aucklandbotanicgardens.co.nz/about-us"
+  - "https://www.aucklandnz.com/explore/auckland-botanic-gardens"
+  - "https://www.wikidata.org/wiki/Q4819495"
+unmodelled: []
+notes: |
+  Sixty-four hectares in the south of the city, with more than 10,000 plants, lakes, a rose garden and ten hectares of native forest. The rarest things are in the garden of threatened native plants, which the picture shows. The Potter Children's Garden has a maze, a bog and a jungle.
+  Every second summer large sculptures stand among the plants for three months; the walks round them in January 2027 are announced. About a million people come in a year.
+  A botanic garden was first proposed for Auckland in 1926, and in 1957 a professor of botany, V. J. Chapman, pointed out that it was the only one of the country's chief cities without one.
+  From 1910 the land was an estate of the Nathan family. In the Second World War American marines and then New Zealand troops camped on it. The regional authority bought it on 9 February 1968 and let it as grazing land until 1970.
+  In 2024 the council spent 12 million New Zealand dollars on a piece of land next door, to make the gardens larger.

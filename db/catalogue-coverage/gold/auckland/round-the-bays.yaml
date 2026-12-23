@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: round-the-bays
+ids: {wikidata: Q11998515}
+statements:
+  name: Round the Bays
+  alias: [Southern Cross Round the Bays]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: tamaki-drive, source: "https://www.roundthebays.co.nz/auckland"}
+    - {value: st-heliers, source: "https://www.roundthebays.co.nz/auckland/race-day", note: "the finish, on Vellenoweth Green"}
+  season: {value: "held:03/03", source: "https://www.roundthebays.co.nz/auckland"}
+  season_rule: {value: "A Sunday at the start of March", source: "https://www.roundthebays.co.nz/auckland"}
+  occurrence: {from: "2027-03-07", until: "2027-03-07", source: "https://www.roundthebays.co.nz/auckland/race-day", note: "announced; no page written after the run of 2026 was read"}
+  access: {value: open, source: "https://www.roundthebays.co.nz/auckland", note: "by entry: for 2027 from 35 New Zealand dollars early to 75 on the day, a child 18 to 35, and free under the age of five; walkers and prams are welcome"}
+  website: "https://www.roundthebays.co.nz/auckland"
+  picture: "Round the Bays run on Tāmaki Drive, Parnell.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.roundthebays.co.nz/auckland"
+  - "https://www.roundthebays.co.nz/auckland/race-day"
+  - "https://www.roundthebays.co.nz/stories/55-years-of-round-the-bays"
+  - "https://da.wikipedia.org/wiki/Round_the_Bays"
+  - "https://no.wikipedia.org/wiki/Round_the_Bays"
+  - "https://www.wikidata.org/wiki/Q11998515"
+unmodelled:
+  - fact: "The first run was held on 17 March 1972"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Tens of thousands run, walk or push a pram along the water from Quay Street in the centre to St Heliers, 8.4 km on a flat road, and end with music and food on the green. By its own page more than 35,000 take part; the Danish and Norwegian articles say about 70,000.
+  Colin Kay and Eric Woods of the Auckland Joggers Club thought of it after seeing the City to Surf in Sydney, and 700 people came to the first, by its own page; the Danish and Norwegian articles say 1,200.
+  The picture is of the early 1980s.

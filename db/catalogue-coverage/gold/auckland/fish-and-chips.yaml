@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fish-and-chips
+ids: {wikidata: Q203925}
+statements:
+  name: Fish and chips
+  shape: none
+  placed_in:
+    - {value: New Zealand, source: "https://en.wikipedia.org/wiki/Fish_and_chips", note: "the most popular takeaway food there"}
+    - {value: United Kingdom, source: "https://en.wikipedia.org/wiki/Fish_and_chips", note: "where the dish comes from"}
+    - {value: Australia, source: "https://en.wikipedia.org/wiki/Fish_and_chips"}
+    - {value: Ireland, source: "https://en.wikipedia.org/wiki/Fish_and_chips"}
+    - {value: Canada, source: "https://en.wikipedia.org/wiki/Fish_and_chips", note: "a pub dish across the country, and a staple on its Atlantic side"}
+  held_at:
+    - {value: auckland-fish-market, source: "https://www.aucklandnz.com/inspire/where-to-find-aucklands-best-fish-and-chips", note: "the shop of Sanford and Sons"}
+    - {value: mission-bay, source: "https://www.aucklandnz.com/inspire/where-to-find-aucklands-best-fish-and-chips", note: "Oceanz, across the road from the beach"}
+    - {value: takapuna-beach, source: "https://www.aucklandnz.com/inspire/where-to-find-aucklands-best-fish-and-chips", note: "the Takapuna Beach Café, and its own shop for it next door"}
+    - {value: the-oyster-inn, source: "https://www.aucklandnz.com/inspire/where-to-find-aucklands-best-fish-and-chips"}
+    - {value: oneroa, source: "https://www.aucklandnz.com/inspire/where-to-find-aucklands-best-fish-and-chips", note: "The Local"}
+    - {value: leigh, source: "https://www.aucklandnz.com/inspire/where-to-find-aucklands-best-fish-and-chips", note: "Leigh Eats"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fish_and_chips"
+  picture: "Fish and chips u Aucklandu.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fish_and_chips"
+  - "https://www.aucklandnz.com/inspire/where-to-find-aucklands-best-fish-and-chips"
+  - "https://www.wikidata.org/wiki/Q203925"
+unmodelled:
+  - fact: "Fish and chips is a dish of a whole country that a traveller to Auckland expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in New Zealand it is not listed in Auckland, and placing it in Auckland would claim it as Auckland's"
+  - fact: "Shops all over the city sell it, among them FishSmith in Herne Bay and The Seafood Collective in Mount Eden"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+  - fact: "Meals of fish and chips were advertised in New Zealand as early as 1903"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Fish in batter and thick fried potatoes, wrapped in paper and eaten by the sea, with lemon and tomato sauce. Friday night is the old day for it. The dish came from Britain and settled in New Zealand in the first decade of the twentieth century.
+  In the north of the country the fish was first snapper or gurnard; as catches fell, hoki, tarakihi and shark, sold as lemon fish, took their place.
+  The British Fried Fish and Chip Potato Saloon opened in Auckland in 1903.
+  The picture was taken in Auckland in 2023.
