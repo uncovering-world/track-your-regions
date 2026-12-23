@@ -3,7 +3,7 @@
  * Apply every migration a change adds to a database that holds rows, and hold
  * what it leaves to the schema a fresh database gets (#2464).
  *
- *   node scripts/migrate-on-rows.mjs      the migrations this change adds, against its base
+ *   node scripts/migrate-on-rows.mjs      the migrations and the schema this change adds, against its base
  *
  * Every other lane builds its database from the schema files of `db/init/`, so a file
  * in `db/migrations/` used to run for the first time on the development
@@ -28,15 +28,18 @@
  *    wrapped around it. The runner itself is not called: it reads `.env`, whose
  *    `DB_PORT` would win over this container's port, and it refuses a database
  *    with an empty ledger on purpose.
- * 4. The head's `db/init/` re-applied to that database, the other half of the
- *    workflow (`db/migrations/README.md` § Applying them): new tables and
- *    columns arrive that way, and a migration says whether it runs before the
- *    next re-application.
+ * 4. The head's domain files re-applied to that database, as `db:migrate` does
+ *    after the pending files: every `.sql` file of `db/init/` but the legacy
+ *    `01-schema.sql`, each in one transaction. A change of `01-schema.sql`
+ *    therefore reaches a database that holds data by a migration or not at all.
  * 5. Its schema against a fresh database built from the head's `db/init/`, as
  *    sorted catalogue lines (`SNAPSHOT_SQL`): relations, each column's type,
  *    nullability and default, constraints, indexes, triggers, functions by
- *    signature, schemas and extensions. Column order and comments are out of
- *    scope; a function's body and a view's definition are too.
+ *    signature and by body, views by definition, schemas and extensions.
+ *    Column order, comments and seeded rows are out of scope.
+ *
+ * A change that adds no migration but moves `db/init/` is asked the same: the
+ * domain files alone must bring the base's database to the head's schema.
  *
  * Before each file it prints the tables the file's text writes or alters and
  * how many rows each held, and warns where one held none: the gate proved less
@@ -44,7 +47,8 @@
  * volumes, which is still a hand-run's on the development database.
  *
  * `MIGRATE_ON_ROWS_MIGRATIONS_DIR` names a directory whose `.sql` files are
- * applied instead of the ones the change adds: the gate's own test
+ * applied instead of the ones the change adds, and `MIGRATE_ON_ROWS_INIT_DIR`
+ * one that stands for the head's `db/init/`: the gate's own test
  * (`scripts/test-migrate-on-rows.sh`) drives it over files written to fail.
  */
 import { spawnSync } from 'node:child_process';
@@ -170,7 +174,8 @@ SELECT line FROM (
   UNION ALL
   SELECT 'extension ' || extname || ' ' || extversion FROM pg_extension
   UNION ALL
-  SELECT 'relation ' || name || ' kind ' || relkind::text FROM rel
+  SELECT 'relation ' || name || ' kind ' || relkind::text
+         || CASE WHEN relkind IN ('v', 'm') THEN ' definition ' || md5(pg_get_viewdef(oid)) ELSE '' END FROM rel
   UNION ALL
   SELECT 'column ' || rel.name || '.' || a.attname || ' ' || format_type(a.atttypid, a.atttypmod)
          || CASE WHEN a.attnotnull THEN ' not null' ELSE ' null' END
@@ -193,6 +198,7 @@ SELECT line FROM (
   UNION ALL
   SELECT 'function ' || ns.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')'
          || ' kind ' || p.prokind::text || COALESCE(' returns ' || pg_get_function_result(p.oid), '')
+         || ' body ' || md5(p.prosrc)
     FROM pg_proc p JOIN ns ON ns.oid = p.pronamespace
    WHERE ('pg_proc'::regclass, p.oid) NOT IN (SELECT classid, objid FROM member)
 ) lines
@@ -288,14 +294,22 @@ class Database {
   }
 }
 
+/** The legacy schema: the one file of `db/init/` that `scripts/db-migrate.sh` never re-applies (its `LEGACY_SCHEMA`). */
+export const LEGACY_SCHEMA = '01-schema.sql';
+
+/** The files `db:migrate` re-applies after the pending migrations, each in one transaction as it does. */
+export const reappliedFiles = (files) => files.filter(({ path }) => !path.endsWith(`/${LEGACY_SCHEMA}`))
+  .map(({ path, text }) => ({ path, text: `BEGIN;\n${text}\nCOMMIT;\n` }));
+
 /** Every `.sql` file of `db/init/`, at a commit or on disk, in the order initdb applies them. */
 function initFiles(at) {
   if (at) {
     return git('ls-tree', '--name-only', at, 'db/init/').split('\n').filter((path) => path.endsWith('.sql')).sort()
       .map((path) => ({ path, text: git('show', `${at}:${path}`) }));
   }
-  return readdirSync(repoFile('db', 'init')).filter((name) => name.endsWith('.sql')).sort()
-    .map((name) => ({ path: `db/init/${name}`, text: readFileSync(repoFile('db', 'init', name), 'utf8') }));
+  const dir = process.env.MIGRATE_ON_ROWS_INIT_DIR ?? repoFile('db', 'init');
+  return readdirSync(dir).filter((name) => name.endsWith('.sql')).sort()
+    .map((name) => ({ path: `db/init/${name}`, text: readFileSync(join(dir, name), 'utf8') }));
 }
 
 function buildSchema(db, database, files, what) {
@@ -429,8 +443,10 @@ function main() {
     return 1;
   }
   const files = migrationsToApply(mergeBase);
-  if (files.length === 0) {
-    say(`No migration added over ${mergeBase.slice(0, 9)}: nothing to apply on rows.`);
+  const base = initFiles(mergeBase);
+  const head = initFiles(null);
+  if (files.length === 0 && JSON.stringify(base) === JSON.stringify(head)) {
+    say(`No migration added over ${mergeBase.slice(0, 9)} and no schema file changed: nothing to apply on rows.`);
     return 0;
   }
 
@@ -442,28 +458,28 @@ function main() {
     say(`Applying ${files.length} migration(s) to the base ${mergeBase.slice(0, 9)} with its fixture's rows (${db.image})`);
     db.start();
     for (const database of [MIGRATED_DB, FRESH_DB]) db.query('postgres', `CREATE DATABASE ${database}`, `creating ${database}`);
-    buildSchema(db, MIGRATED_DB, initFiles(mergeBase), "The base's schema");
+    buildSchema(db, MIGRATED_DB, base, "The base's schema");
     seedBaseFixture(db, mergeBase);
     say(`The base's fixture holds rows in: ${heldRows(db).join(', ')}`);
 
     if (!migrate(db, files)) return 1;
 
     const migratedOnly = db.query(MIGRATED_DB, SNAPSHOT_SQL, 'reading the migrated schema');
-    const head = initFiles(null);
-    buildSchema(db, MIGRATED_DB, head, "Re-applying the head's schema to the migrated database");
+    buildSchema(db, MIGRATED_DB, reappliedFiles(head), "Re-applying the head's domain files to the migrated database, as db:migrate does");
     buildSchema(db, FRESH_DB, head, "The head's schema");
     const migrated = db.query(MIGRATED_DB, SNAPSHOT_SQL, 'reading the migrated schema');
     const fresh = db.query(FRESH_DB, SNAPSHOT_SQL, 'reading the fresh schema');
 
     const before = snapshotDiff(migratedOnly, fresh);
     if (before.onlyMigrated.length + before.onlyFresh.length > 0) {
-      say(`Before db/init is re-applied, the migrated schema differs from a fresh one in ${before.onlyMigrated.length + before.onlyFresh.length} line(s):`);
+      say(`Before the domain files are re-applied, the migrated schema differs from a fresh one in ${before.onlyMigrated.length + before.onlyFresh.length} line(s):`);
       describeDiff(before, 20).forEach((line) => say(line));
     }
     const after = snapshotDiff(migrated, fresh);
     if (after.onlyMigrated.length + after.onlyFresh.length > 0) {
       say('');
-      say('The migrated database, with db/init re-applied, is not the schema a fresh database gets.');
+      say('The migrated database, with the domain files re-applied, is not the schema a fresh database gets.');
+      say(`db:migrate never re-applies ${LEGACY_SCHEMA}: what changes there belongs in a domain file, or in a migration too.`);
       say('  - only in the migrated database   + only in a fresh one');
       describeDiff(after).forEach((line) => say(line));
       return 1;

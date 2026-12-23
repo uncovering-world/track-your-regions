@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import {
-  addedMigrations, composeDbImage, describeDiff, FILENAME_PATTERN, snapshotDiff, sqlCode, touchedTables,
+  addedMigrations, composeDbImage, describeDiff, FILENAME_PATTERN, LEGACY_SCHEMA, reappliedFiles, snapshotDiff, sqlCode, touchedTables,
 } from './migrate-on-rows.mjs';
 import { repoFile } from './repo-root.mjs';
 
@@ -70,6 +70,13 @@ describe('the migration-on-rows gate', () => {
     const compose = readFileSync(repoFile('docker-compose.yml'), 'utf8');
     expect(composeDbImage(compose)).toMatch(/^postgis\/postgis:/);
     expect(() => composeDbImage('services:\n  backend:\n    image: node\n')).toThrow(/no image for its db service/);
+  });
+
+  it('re-applies what db:migrate does: each domain file in a transaction, and never the legacy schema', () => {
+    expect(reappliedFiles([
+      { path: 'db/init/01-schema.sql', text: 'SELECT 1;' }, { path: 'db/init/05-time.sql', text: 'SELECT 5;' },
+    ])).toEqual([{ path: 'db/init/05-time.sql', text: 'BEGIN;\nSELECT 5;\nCOMMIT;\n' }]);
+    expect(readFileSync(repoFile('scripts', 'db-migrate.sh'), 'utf8')).toContain(`\nLEGACY_SCHEMA="${LEGACY_SCHEMA}"\n`);
   });
 
   it('compares two schemas as sets of lines and says which side holds each', () => {
