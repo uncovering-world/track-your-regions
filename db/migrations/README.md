@@ -140,15 +140,16 @@ check-tier gate: `npm run check` runs it whenever a file here, `db/init/` or the
 image `docker-compose.yml` pins changes, and CI runs it in `Lint & Type Check`.
 It builds a throwaway database from the base's `db/init/`, seeds the base's
 smoke fixture into it, applies every file the change adds here the way the
-runner does, re-applies the head's `db/init/`, and compares the schema with a
-fresh database built from the head's. `docs/tech/gates.md` § A migration on rows
+runner does, re-applies the head's domain files as the runner does, and compares
+the schema with a fresh database built from the head's `db/init/`. `docs/tech/gates.md` § A migration on rows
 has the mechanics.
 
-The gate applies an added file before it re-applies the head's `db/init/`, so a
-new file runs **before** the next re-application of `01-schema.sql`. A file
-written to run only after it, whose guard refuses until the schema file has added
-its column or function, cannot pass the gate: what it needs from the schema file
-goes into the file itself.
+The gate never re-applies `01-schema.sql`, as `db:migrate` does not. A change
+of that file reaches a database that holds data only by a migration, which holds
+the same statement: a new column of a table the file creates, a new body of a
+function it defines. What needs no legacy file goes into a domain file instead,
+where the re-apply carries it. A migration therefore never waits for the schema
+file: what it needs from it goes into the migration itself.
 
 What it proves:
 
@@ -156,12 +157,13 @@ What it proves:
   on rows — an ALTER TABLE after a backfill of a table with deferred triggers, a
   constraint the rows violate, a premise the file asserts and the rows break —
   fails the gate, named, with Postgres's error.
-- **The database lands on the schema file's schema.** After the file and the
-  re-application of `01-schema.sql`, every table, column (type, nullability,
-  default), constraint, index, trigger, function signature and extension is the
+- **The database lands on the schema files' schema.** After the file and the
+  re-application of the domain files, every table, column (type, nullability,
+  default), constraint, index, trigger, function, view and extension is the
   one a fresh database gets. A column left behind, a constraint under its old
-  name or a trigger the schema no longer declares fails it. Comments, function
-  bodies and column order are not compared.
+  name, a trigger the schema no longer declares or a function only
+  `01-schema.sql` gained fails it. Comments, column order and seeded rows are
+  not compared.
 
 What it does not prove, and a hand-run on the development database is still
 owed for:
@@ -237,15 +239,17 @@ the base's schema with the base's fixture.
 
 ## Re-applying the schema files
 
-Re-applying `01-schema.sql` to an existing database is the other half of the
-workflow: it is how new tables and columns arrive between migrations. That is
-why the file has to stay idempotent — DDL uses `IF NOT EXISTS` / `OR REPLACE`,
+`db:migrate` re-applies the domain files and never `01-schema.sql`: what that
+file gains reaches a database in use by a migration (§ The gate that applies a
+new migration to rows). Re-applying it is a repair done by hand, on a database
+that fell behind it, and the domain files are re-applied by every `db:migrate`.
+That is why each of them has to stay idempotent — DDL uses `IF NOT EXISTS` / `OR REPLACE`,
 and every seed `INSERT` names an explicit `ON CONFLICT` arbiter backed by a real
 unique index. A bare `ON CONFLICT DO NOTHING` is not a guard: on a table whose
 only unique constraint is a serial primary key it never fires, and the seed row
 is inserted again on every run. That is exactly how a second default world view
 appeared (#434). `backend/src/db/schemaSeeds.test.ts` guards the rule.
 
-A migration that adds a constraint the existing rows violate has to run *before*
-the next re-application of `01-schema.sql`, since the schema file will otherwise
-fail on the same constraint. Each such migration says so in its header.
+A migration that clears rows a constraint of `01-schema.sql` refuses has to run
+*before* any re-application of that file by hand, which fails on the same rows
+otherwise. Each such migration says so in its header.

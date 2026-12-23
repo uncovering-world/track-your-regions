@@ -234,9 +234,10 @@ services/
 The schema is the files of `db/init/`: `01-schema.sql` is the legacy schema,
 and each new area goes into a domain file beside it,
 gated by the SQL gates (§ SQL in the database, ADR-0227). A fresh database gets every file of
-`db/init/` automatically, in name order; `01-schema.sql` is re-applied by hand
-as it changes, and `npm run db:migrate` re-applies the domain files after the
-pending migrations (`db/migrations/README.md` § Applying them). Each file's
+`db/init/` automatically, in name order; `npm run db:migrate` re-applies the
+domain files after the pending migrations and never `01-schema.sql`, whose
+changes reach a database in use by a migration that holds them too, which
+`db:migrate-on-rows` checks (`db/migrations/README.md` § Applying them). Each file's
 re-apply first takes the near-places pairing drain's key (`PAIRING_LOCK`), so it
 waits for a running backend's drain batch instead of deadlocking with it. A
 re-apply that another session deadlocks with, or that times out on a lock, is

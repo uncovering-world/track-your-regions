@@ -1103,7 +1103,8 @@ table no row queues an event. `db:migrate-on-rows`
 
 - It runs whenever the `migrations` class moves: a file under `db/migrations/`,
   `db/init/`, or the compose file that pins the image. A change that adds no
-  migration file passes with one line saying there was nothing to apply.
+  migration file and moves no schema file passes with one line saying there was
+  nothing to apply.
 - It stands a throwaway Postgres up on the image `docker-compose.yml` pins for
   `db`, capped at 2 GB, on an ephemeral port of 127.0.0.1, and takes it down on
   every exit. It reads neither `.env` nor `DB_PORT`, so it cannot reach the
@@ -1120,15 +1121,19 @@ table no row queues an event. `db:migrate-on-rows`
   stops the run, named, with Postgres's error. Before each file it prints the
   tables the file's text writes or alters and how many rows each held; a table
   that held none is a warning (the gate proved less there), never a failure.
-- It re-applies the head's `db/init/` to the migrated database, the other half
-  of the workflow (`db/migrations/README.md` § Applying them), and compares the result with a fresh database built from the same
-  files. The comparison is of catalogue lines, sorted (`SNAPSHOT_SQL`):
+- It re-applies the head's domain files to the migrated database, each in one
+  transaction, and leaves `01-schema.sql` out, exactly as `db:migrate` does
+  (`db/migrations/README.md` § Applying them). It compares the result with a
+  fresh database built from the whole of the head's `db/init/`. So a change of
+  `01-schema.sql` that no migration carries fails here, a change with no
+  migration at all included: on a database in use it would be missing. The
+  comparison is of catalogue lines, sorted (`SNAPSHOT_SQL`):
   relations, each column's type, nullability and default, constraints, indexes,
-  triggers as `pg_get_triggerdef` states them, functions by signature, schemas
-  and extensions. Column order, comments, function bodies and view definitions
-  are out of its reach. A line one side holds and the other does not fails the
+  triggers as `pg_get_triggerdef` states them, functions by signature and body,
+  views by definition, schemas and extensions. Column order, comments and the
+  rows a schema file seeds are out of its reach. A line one side holds and the other does not fails the
   gate. What differed before the re-application is printed above it, for the
-  reader, since that part reaches a database only when the file is re-applied.
+  reader, since that part reaches a database only with the domain files.
 
 It runs in the `check` tier, beside `db:types`, which stands a fresh Postgres up
 the same way; in CI it is a step of `Lint & Type Check` through `npm run check`,
@@ -1140,8 +1145,9 @@ What it does not prove is how a file behaves on real volumes: the fixture holds
 a handful of rows, so a lock held for a minute on the development database (232
 held `source_records` exclusively for 61 s) takes a fraction of a second here.
 That stays a hand-run's, and `db/migrations/README.md` says when one is owed.
-Its own cases — 232's shape failing, the same backfill alone passing, and a
-constraint the schema does not declare failing the comparison — are
+Its own cases — 232's shape failing, the same backfill alone passing, a
+constraint the schema does not declare failing the comparison, and a function
+added to `01-schema.sql` alone failing it — are
 `npm run test:migrate-on-rows` (`scripts/test-migrate-on-rows.sh`), a local test
 outside the map like `test:db-migrate`, since each case stands a database up.
 

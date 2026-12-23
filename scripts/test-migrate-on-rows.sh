@@ -12,8 +12,9 @@
 # rows of source_records, whose deferred crowding triggers queue an event per
 # row, followed by an ALTER TABLE on the same table in the same transaction.
 # The smoke fixture holds source_records rows, so Postgres refuses it. Beside
-# it: the same backfill alone passes, and a migration that leaves a constraint
-# 01-schema.sql does not declare fails the comparison.
+# it: the same backfill alone passes, a migration that leaves a constraint
+# 01-schema.sql does not declare fails the comparison, and so does a function
+# added to 01-schema.sql alone, which db:migrate never re-applies.
 #
 # Each case stands a throwaway Postgres up and takes it down (about a minute
 # each), so this is a local test, like test:db-migrate, outside the gate map.
@@ -146,6 +147,17 @@ show "$out"
 check_code non-zero "$code"
 check_contains "$out" "is not the schema a fresh database gets" "it says the schemas differ"
 check_contains "$out" "- constraint public.source_records migrate_on_rows_probe" "it names the constraint"
+
+echo ""
+echo "a function only 01-schema.sql gains fails: no migrated database gets it"
+mkdir -p "$FIXTURES/legacy-alone"
+cp "$SCRIPT_DIR"/../db/init/*.sql "$FIXTURES/legacy-alone/"
+echo 'CREATE FUNCTION migrate_on_rows_probe() RETURNS integer LANGUAGE sql AS $$ SELECT 1 $$;' >> "$FIXTURES/legacy-alone/01-schema.sql"
+out="$(MIGRATE_ON_ROWS_INIT_DIR="$FIXTURES/legacy-alone" run_gate "$FIXTURES/empty")" && code=0 || code=$?
+show "$out"
+check_code non-zero "$code"
+check_contains "$out" "db:migrate never re-applies 01-schema.sql" "it says why the file does not reach a database"
+check_contains "$out" "+ function public.migrate_on_rows_probe()" "it names the function"
 
 echo ""
 if [[ $FAILURES -eq 0 ]]; then
