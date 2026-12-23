@@ -243,6 +243,11 @@ export interface SyncServiceConfig<T> {
    * ambiguous silence ADR-0020 was written about (ADR-0024).
    */
   recomputesMembership?: boolean;
+  /**
+   * How often a run of this source may ask Wikipedia and Commons, where the
+   * fifty of every run (`LIVE_REQUESTS_PER_RUN`, ADR-0303) are not enough.
+   */
+  liveRequestsPerRun?: number;
   /** Fetch and prepare items for processing. Can append to errorDetails for pre-processing errors. */
   fetchItems: (progress: SyncProgress, errorDetails: ErrorDetail[]) => Promise<FetchResult<T>>;
   /** Process a single item and describe what happened to it. Throw to count as error. */

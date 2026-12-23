@@ -8,6 +8,7 @@ import type { Commemorates, Depicts } from '@tyr/shared/commemorates';
 import type { Maker } from '@tyr/shared/makers';
 import type { PlaceDate } from '@tyr/shared/lifetime';
 import type { Operation } from '../operationProgress.js';
+import type { LiveRequests } from '../liveRequests.js';
 import type { FieldChange } from './changeSet.js';
 import type { LinkPeriod } from '../../db/linkPeriodsWriter.js';
 import type { WikidataReading } from './fieldEvidence.js';
@@ -73,6 +74,8 @@ export interface SyncProgress {
    * how many it asked a curator about.
    */
   visitQuestions?: VisitQuestionTally;
+  /** What the run asked outside services, by host (`liveRequests.ts`); set as it ends. */
+  liveRequests?: LiveRequests;
   /**
    * A model a step asked that its provider no longer serves (#3086), once one
    * answered so: the step, the AI Settings row its model is picked on (null

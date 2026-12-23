@@ -51,6 +51,7 @@ import { WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD, WARS_NARROWED_TO_PERSON 
 import { askWikipediaOnce, enwikiTitleOf, LOG_PREFIX, pagesOf, type CategoryOptions } from '../wikipediaCategories.js';
 import { WaitBudget } from '../wikidataUtils.js';
 import { pagesAnswerSchema } from '../../actionApiAnswer.js';
+import { mayAskLive } from '../../liveRequests.js';
 import { RobotsRefusal } from '../../robots/robotsSignals.js';
 import { articleUrl } from '../subset/values.js';
 import type { CommemorationPlace, CommemorationWiki, PlaceReading, SubjectClaims, SubjectKind } from './commemorates.js';
@@ -483,6 +484,17 @@ function unread(out: LeadsRead, title: string, error: unknown): void {
   console.warn(`${LOG_PREFIX} the lead of ${title} was not read, its war stays: ${error instanceof Error ? error.message : String(error)}`);
 }
 
+/** One article's lead, or null where the API has no page for the title; a read that failed throws. */
+async function leadOf(title: string, options: CategoryOptions, budget: WaitBudget): Promise<Lead | null> {
+  const answer = await askWikipediaOnce({
+    action: 'query', prop: 'revisions', rvprop: 'content|ids', rvslots: 'main', rvsection: '0',
+    redirects: '1', format: 'json', formatversion: '2', titles: title,
+  }, options, budget, `the lead of ${title}`, leadAnswerSchema);
+  const revision = pagesOf(answer)[0]?.revisions?.[0];
+  const content = revision?.slots?.main?.content;
+  return content && revision?.revid ? { wikitext: content, revid: revision.revid } : null;
+}
+
 /**
  * The wikitext of each article's lead (section 0) and the revision it was
  * read from, by the title asked; an article the API has no page for has no
@@ -490,21 +502,22 @@ function unread(out: LeadsRead, title: string, error: unknown): void {
  * section is answered for one page at a time. A lead that cannot be read, its
  * retries spent or the host refusing it, has no entry either and is logged:
  * its war stays as the reading named it, and a read whose retries were spent
- * is named among the failed (`LeadsRead`). A cancelled run stops here.
+ * is named among the failed (`LeadsRead`). A cancelled run stops here, and so
+ * does one that has spent its share of requests (`liveRequests.ts`): every
+ * title it did not reach is among the failed.
  */
 export async function fetchLeads(titles: readonly string[], options: CategoryOptions): Promise<LeadsRead> {
   const out = new LeadsRead();
   const budget = options.budget ?? new WaitBudget(0);
-  for (const title of titles) {
+  for (const [at, title] of titles.entries()) {
     if (options.isCancelled?.()) break;
+    if (!mayAskLive()) {
+      titles.slice(at).forEach((left) => out.failed.add(left));
+      break;
+    }
     try {
-      const answer = await askWikipediaOnce({
-        action: 'query', prop: 'revisions', rvprop: 'content|ids', rvslots: 'main', rvsection: '0',
-        redirects: '1', format: 'json', formatversion: '2', titles: title,
-      }, options, budget, `the lead of ${title}`, leadAnswerSchema);
-      const revision = pagesOf(answer)[0]?.revisions?.[0];
-      const content = revision?.slots?.main?.content;
-      if (content && revision?.revid) out.set(title, { wikitext: content, revid: revision.revid });
+      const lead = await leadOf(title, options, budget);
+      if (lead) out.set(title, lead);
     } catch (error) {
       if (options.isCancelled?.()) throw error;
       unread(out, title, error);

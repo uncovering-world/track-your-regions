@@ -22,6 +22,7 @@ vi.mock('../wikipediaCategories.js', async (actual) => ({ ...(await actual<objec
 import { askWikipediaOnce } from '../wikipediaCategories.js';
 import { RobotsRefusal } from '../../robots/robotsSignals.js';
 import type { SubjectKind } from './commemorates.js';
+import { countingLiveRequests, LIVE_REQUESTS_PER_RUN, spendLiveRequest } from '../../liveRequests.js';
 import {
   BIOGRAPHY_CATEGORY, dedicationLinks, fetchLeads, leadLinks, markedLead, narrowWars, overlaps, within, type WarEvidence,
 } from './warNarrowing.js';
@@ -228,6 +229,17 @@ describe('reading the leads', () => {
     const leads = await fetchLeads(['Basra Memorial', 'Dunkirk Memorial'], { userAgent: 'test' });
     expect(leads.size).toBe(0);
     expect(leads.failed.size).toBe(0);
+  });
+
+  it('asks no further once the run has spent its share, and names what it did not reach as failed (ADR-0303)', async () => {
+    vi.mocked(askWikipediaOnce).mockReset().mockImplementation(async () => {
+      spendLiveRequest('https://en.wikipedia.org/w/api.php');
+      return page('It commemorates the [[Battle of Berlin]].');
+    });
+    const titles = Array.from({ length: LIVE_REQUESTS_PER_RUN + 3 }, (_, n) => `Memorial ${n}`);
+    const leads = await countingLiveRequests(() => fetchLeads(titles, { userAgent: 'test' }));
+    expect(leads.size).toBe(LIVE_REQUESTS_PER_RUN);
+    expect([...leads.failed]).toEqual(titles.slice(LIVE_REQUESTS_PER_RUN));
   });
 
   it('stops a cancelled run rather than reading on', async () => {

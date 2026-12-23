@@ -30,6 +30,7 @@ import type { LiveShape, OsmObjectKey } from '../../../db/liveShapes.js';
 import type { OsmDoor } from './readOsmObjects.js';
 import { classifyOsmError, OSM_MAX_RETRIES, refuseOrRetry } from './retry.js';
 import { assertTagValues, OSM_TAG_KEYS, type DigTags, type KeepWkt } from './types.js';
+import { countLiveRequest } from '../../liveRequests.js';
 import { ANSWER_MEGABYTES, readJsonAnswer } from '../../outsideAnswer.js';
 import { assertRobotsAllow } from '../../robots/robotsSignals.js';
 
@@ -200,6 +201,7 @@ async function askQlever(
   await assertRobotsAllow(OSM_ENDPOINT);
   const { signal, release } = abortOn(questionBudgetMs(query), options.isCancelled);
   try {
+    countLiveRequest(OSM_ENDPOINT);
     const response = await (options.fetchImpl ?? fetch)(OSM_ENDPOINT, {
       method: 'POST',
       headers: {

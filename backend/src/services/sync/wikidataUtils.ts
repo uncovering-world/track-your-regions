@@ -21,6 +21,7 @@ import { z } from 'zod/v4';
 import { distanceMeters, SHORT_MOVE_METERS } from '@tyr/shared/moves';
 import { userAgent } from '../../config/userAgent.js';
 import type { Operation } from '../operationProgress.js';
+import { countLiveRequest } from '../liveRequests.js';
 import { ANSWER_MEGABYTES, fitAnswer, OutsideAnswerError, readRefusalText, readTextAnswer } from '../outsideAnswer.js';
 import { assertRobotsAllow } from '../robots/robotsSignals.js';
 
@@ -297,6 +298,7 @@ const backoffOf = (attempt: number) => exponentialBackoff(attempt, SPARQL_BACKOF
 
 async function fetchSparqlResponse(query: string, signal: AbortSignal): Promise<Response> {
   await assertRobotsAllow(WIKIDATA_ENDPOINT);
+  countLiveRequest(WIKIDATA_ENDPOINT);
   return fetch(WIKIDATA_ENDPOINT, {
     method: 'POST',
     headers: {

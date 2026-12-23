@@ -68,6 +68,7 @@ vi.mock('./missingDetection.js', () => ({
 
 import { orchestrateSync, getSyncStatus, cancelSync, isCancellable } from './syncOrchestrator.js';
 import { runningSyncs, type SyncProgress } from './types.js';
+import { mayAskLive, spendLiveRequest } from '../liveRequests.js';
 import { annotateClosedSyncLog, createSyncLog, updateSyncLog } from './syncUtils.js';
 import { restoreAdmission } from './admission.js';
 import { assignRegionsForExperiences } from './regionAssignmentService.js';
@@ -134,6 +135,23 @@ describe('orchestrateSync', () => {
     // A cancel exits ahead of the admission step, so a row this run selected
     // but had not yet re-admitted is left as it was (#760).
     expect(restoreAdmission).not.toHaveBeenCalled();
+  });
+
+  it('counts what the run asks outside, stops it at its share and says so as it ends (ADR-0303)', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const fetchItems = vi.fn(async () => {
+      while (mayAskLive()) spendLiveRequest('https://en.wikipedia.org/w/api.php');
+      return { items: [], fetchedCount: 0 };
+    });
+
+    await orchestrateSync(makeConfig({ fetchItems }), null);
+    expect(runningSyncs.get(TEST_SOURCE_ID)?.statusMessage).toMatch(/Wikipedia and Commons were asked 50 times, the most this run may/);
+    expect(log.mock.calls.flat()).toContain('[Test Sync] Asked outside services 50 times: en.wikipedia.org 50; its share of 50 is spent, the rest is left for the next run');
+
+    runningSyncs.clear();
+    await orchestrateSync(makeConfig({ fetchItems, liveRequestsPerRun: 60 }), null);
+    expect(runningSyncs.get(TEST_SOURCE_ID)?.liveRequests).toMatchObject({ total: 60, share: 60 });
+    log.mockRestore();
   });
 
   it('should propagate fetch errors as sync failures', async () => {
