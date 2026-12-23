@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: istanbul-biennial
+ids: {wikidata: Q1674845}
+statements:
+  name: Istanbul Biennial
+  alias: [İstanbul Bienali]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://en.wikipedia.org/wiki/Istanbul_Biennial"}
+  held_at: {value: feshane, from: "2027-09-18", until: "2027-11-14", source: "https://bienal.iksv.org/en/news/artistanbul-feshane-announced-as-main-venue-of-the-19th-istanbul-biennial", note: "the main place of the 19th"}
+  season: {value: "held:09/11", source: "https://bienal.iksv.org/en/news/artistanbul-feshane-announced-as-main-venue-of-the-19th-istanbul-biennial", note: "every second year; the next in 2027"}
+  occurrence: {from: "2027-09-18", until: "2027-11-14", source: "https://bienal.iksv.org/en/news/artistanbul-feshane-announced-as-main-venue-of-the-19th-istanbul-biennial", note: "the 19th"}
+  access: {value: open, source: "https://bienal.iksv.org/en/18th-istanbul-biennial/visit", note: "the 18th, in 2025, was free at all places, except Monday 10:00-18:00"}
+  website: "https://bienal.iksv.org/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Biennial"
+  picture: {value: "Istanbul Bienale.jpg", note: "an installation of 2005"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Biennial"
+  - "https://bienal.iksv.org/en/biennial/history"
+  - "https://bienal.iksv.org/en/news/artistanbul-feshane-announced-as-main-venue-of-the-19th-istanbul-biennial"
+  - "https://bienal.iksv.org/en/news/19th-istanbul-biennial-announces-title-and-conceptual-framework"
+  - "https://bienal.iksv.org/en/18th-istanbul-biennial/visit"
+unmodelled:
+  - fact: "The Istanbul Biennial was first held in 1987"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Istanbul Biennial of 2027 is to be held in a number of places across the city beside Artİstanbul Feshane, to be announced later"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+notes: |
+  Contemporary art from many countries for some two months of every second autumn, spread over buildings that visitors walk between. İKSV holds it.
+  The 19th has the title Heart of the Storm: Trembling of Life, Practice of Freedom, and is to show more than 50 artists and groups; LIU Ding and Carol Yinghua LU are its
+  curators.
+  It falls in odd years as a rule; the third was in 1992, and the 17th was put off from 2021 to 2022. A visitor of 2026 found only the plans.

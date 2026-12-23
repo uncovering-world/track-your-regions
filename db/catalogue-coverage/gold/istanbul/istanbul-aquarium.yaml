@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: istanbul-aquarium
+ids: {wikidata: Q2859182}
+statements:
+  name: Istanbul Aquarium
+  alias: [İstanbul Akvaryum]
+  shape: area
+  location: {lat: 40.96417, lon: 28.8}
+  placed_in: Turkey > Istanbul > Bakırköy
+  construction: {from: "2003", until: "2011", source: "https://tr.wikipedia.org/wiki/İstanbul_Akvaryum", note: "with breaks for want of money and for changes of the design"}
+  stood: {from: "2011", source: "https://tr.wikipedia.org/wiki/İstanbul_Akvaryum"}
+  maker: {value: OCEAN Projects, role: designer, source: "https://en.wikipedia.org/wiki/Istanbul_Aquarium", note: "consultants for public aquariums"}
+  use: {value: aquarium, from: "2011-06-25", source: "https://tr.wikipedia.org/wiki/İstanbul_Akvaryum", note: "the English article has it open in April 2011; the aquarium counted its 15 years on 25 June 2026, https://www.istanbulakvaryum.com/"}
+  access: {value: open, source: "https://www.istanbulakvaryum.com/ziyaretinizi-planlayin/ziyaret-saatleri", note: "weekdays 10:00-19:00, weekends 10:00-20:00 (page of December 2026)"}
+  visible: something
+  website: "https://www.istanbulakvaryum.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Aquarium"
+  picture: "İstanbul Akvaryumun girişi.jpg"
+  outline: {osm: way/315607041}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Aquarium"
+  - "https://tr.wikipedia.org/wiki/İstanbul_Akvaryum"
+  - "https://www.istanbulakvaryum.com/"
+  - "https://www.istanbulakvaryum.com/ziyaretinizi-planlayin/ziyaret-saatleri"
+  - "https://www.istanbulakvaryum.com/kurumsal/istanbul-akvaryum-hakkinda"
+unmodelled: []
+notes: |
+  The big aquarium by the sea in Florya. A walk of 1.2 km leads from the Black Sea to the Pacific, theme by theme, and through an indoor rainforest; the aquarium counts
+  17,000 sea creatures in 18 themed areas, with rays, lemon sharks and the only gentoo penguins in Turkey.
+  The building of two storeys has 22,000 m² on some ten hectares by the shore, next to Atatürk's Sea Pavilion, which has a file of its own.
+  It was built for the city under a contract that leaves its running to the company for 30 years.
+  Trains between Gebze and Halkalı stop at Florya.

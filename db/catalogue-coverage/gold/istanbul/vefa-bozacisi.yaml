@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vefa-bozacisi
+ids: {wikidata: Q6030568}
+statements:
+  name: Vefa Bozacısı
+  alias: [Vefa Boza]
+  shape: point
+  location: {lat: 41.01525, lon: 28.95835}
+  placed_in: Turkey > Istanbul > Fatih
+  founded: {from: "1876-09", source: "https://www.vefa.com.tr/index.php?dil=tr&sayfa=tarihce", note: "the shop, after six winters in which Hacı Sadık Bey sold boza from his house"}
+  use: {value: boza shop, from: "1876-09", source: "https://www.vefa.com.tr/index.php?dil=tr&sayfa=tarihce", note: "still in the hands of the family"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "daily 08:00-00:00, in an entry of February 2025; in December 2025 it served its boza as ever, by https://lepetitjournal.com/istanbul/comprendre-turquie/vefa-bozacisi-istanbul-adresse-historique"}
+  visible: something
+  address: "Vefa Cad. No: 66, 34134 Fatih, İstanbul"
+  website: "https://www.vefa.com.tr/"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Vefa_Bozacısı"
+  stood: true
+  picture: "Istanbul Vefa Bozaci 4881.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Vefa_Bozacısı"
+  - "https://www.vefa.com.tr/index.php?dil=tr&sayfa=tarihce"
+  - "https://www.vefa.com.tr/index.php?dil=tr&sayfa=iletisim"
+  - "https://lepetitjournal.com/istanbul/comprendre-turquie/vefa-bozacisi-istanbul-adresse-historique"
+  - "https://www.cnnturk.com/turkiye/vefa-sadece-semt-adi-mi-nesilden-nesile-bitmeyen-marka-davasi-2039277"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+unmodelled:
+  - fact: "Atatürk is said to have drunk boza at Vefa Bozacısı on a visit in 1937; the glass is shown in the shop"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The shop of boza, a thick and slightly sour drink of fermented grain for winter evenings, ladled into a glass and served with cinnamon. The front has changed little,
+  and wooden shelves and big metal vessels fill the room, by Le Petit Journal.
+  The founding is told in more than one way. The firm's page has Hacı Sadık Bey come from Prizren in 1870 and open the shop in September 1876. The Turkish article
+  has two brothers, Sadık and İbrahim, come from Prizren in the Ottoman-Russian war and work around Zeyrek first. CNN Türk has Hacı Sadık come in 1870 from Albania,
+  and says that the name Vefa Bozacısı was first used by his son İsmail. The heirs of the two brothers went to court over the name; those of İbrahim lost.
+  No page read dates the house, so it stands undated. The firm's own page of contact puts it some 180 m west of the point here, which is Wikidata's and close to Wikivoyage's.

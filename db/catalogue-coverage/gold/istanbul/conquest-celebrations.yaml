@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: conquest-celebrations
+statements:
+  name: Celebrations of the Conquest of Istanbul
+  alias: [Fetih Kutlamaları, İstanbul'un fethi kutlamaları]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636"}
+  held_at:
+    - {value: fatih-mosque, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636", note: "a visit to the tomb of Mehmed II, and the janissary band"}
+    - {value: hagia-sophia, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636", note: "the walk from Beyazıt Square ends on the square before it; the janissary band"}
+    - {value: uskudar, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636", note: "the evening on the shore: a military band, drones and fireworks"}
+    - {value: taksim-square, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636", note: "the janissary band"}
+    - {value: kadikoy, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636", note: "the janissary band on the square"}
+    - {value: eminonu, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636", note: "the janissary band on the square"}
+    - {value: galata-tower, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636", note: "pictures cast on the walls"}
+    - {value: rumeli-hisari, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636", note: "pictures cast on the walls"}
+    - {value: yedikule-fortress, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636", note: "pictures cast on the walls"}
+    - {value: eyup, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636", note: "the janissary band on the square of Eyüpsultan"}
+  season: {value: "held:05-29/05-29", source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636"}
+  occurrence: {from: "2026-05-29", until: "2026-05-29", source: "https://www.aa.com.tr/en/turkiye/turkish-president-marks-573rd-anniversary-of-istanbuls-conquest-hails-legacy-of-mehmed-ii/3951446", note: "the 573rd anniversary"}
+  commemorates: [Q160077]
+  access: {value: open, source: "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636", note: "the governor asked everybody to come; most of it is in the streets and squares"}
+  picture: {rule: "The walk of the Conquest with flags and the janissary band before Hagia Sophia on 29 May", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.gzt.com/gundem/istanbulun-fethinin-573-yil-donumu-etkinliklerle-kutlanacak-4227636"
+  - "https://www.dunya.com/foto-galeri/gundem/istanbul-fethin-573-yil-donumunu-kutluyor-galeri-826781"
+  - "https://www.turkiyegazetesi.com.tr/gundem/istanbulda-fetih-soleni-basladi-beyazittan-ayasofyaya-coskulu-yuruyus-1793585"
+  - "https://www.aa.com.tr/en/turkiye/turkish-president-marks-573rd-anniversary-of-istanbuls-conquest-hails-legacy-of-mehmed-ii/3951446"
+  - "https://tr.wikipedia.org/wiki/İstanbul'un_Fethi"
+unmodelled:
+  - fact: "The celebrations of the Conquest of Istanbul are held on many more squares and shores, among them Beyazıt, Ümraniye and Kartal, the quay of Sarayburnu, the ground at Yenikapı and the Haliç Congress Center"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+notes: |
+  On 29 May the city remembers the day in 1453 when Mehmed II took Constantinople. In 2026 a frigate lay open to visitors at Sarayburnu from the morning; mounted police and the
+  janissary band led a walk from Beyazıt to the square of Hagia Sophia at 11:00; ships passed at 15:00 and an aerobatic jet flew over Yenikapı at 18:00.
+  In the evening came the shore of Üsküdar, with drones that acted the conquest out for a quarter of an hour, for the first time, and fireworks.
+  The president spoke at the Haliç Congress Center to a gathering of his party. The programme changes from year to year, and so do its places.
+  No page read tells when the day was first kept in this way. No Wikidata item.

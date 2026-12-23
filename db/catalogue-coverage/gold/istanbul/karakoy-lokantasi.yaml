@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karakoy-lokantasi
+statements:
+  name: Karaköy Lokantası
+  shape: point
+  location: {value: {lat: 41.02459, lon: 28.98003}, source: "https://www.openstreetmap.org/node/1898334690"}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: karakoy, source: "https://www.inyourpocket.com/turkey/istanbul/venues/karakoy-lokantasi"}
+  founded: {from: "2007", source: "https://istanbultourstudio.com/things-to-do/karakoy-lokantasi", note: "by Oral Kurt and Aylin Okutan, at another address of the same street"}
+  use: {value: restaurant, from: "202X", source: "https://istanbultourstudio.com/things-to-do/karakoy-lokantasi", note: "it moved here in the pandemic"}
+  access: {value: open, source: "https://istanbultourstudio.com/things-to-do/karakoy-lokantasi", note: "every day from noon to midnight, about 40-80 USD; at dinner only children over 12 (page read in December 2026)"}
+  visible: something
+  address: "Kemankeş, Kemankeş Cd. No:57, Karaköy, Beyoğlu/İstanbul"
+  website: "https://www.karakoylokantasi.com/"
+  stood: true
+  picture: {rule: "The tiled dining room of Karaköy Lokantası", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.inyourpocket.com/turkey/istanbul/venues/karakoy-lokantasi"
+  - "https://istanbultourstudio.com/things-to-do/karakoy-lokantasi"
+  - "https://istanbulclues.com/best-restaurants-in-taksim-beyoglu/"
+  - "https://www.openstreetmap.org/node/1898334690"
+unmodelled: []
+notes: |
+  By day a lokanta with home-style dishes such as hünkar beğendi, slow-cooked meat on smoky aubergine purée; in the evening a meyhane with rakı and mezes. It was one of the first
+  restaurants of today's Karaköy, when the quarter was "the docks".
+  In Your Pocket describes turquoise tiles and a spiral stair to a mezzanine. The other guide says that the owners moved to a new place on the same street and lined it with
+  tiles again, so part of the first description may be of the old room.
+  No Wikidata item.

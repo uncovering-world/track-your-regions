@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: street-food-round
+statements:
+  name: Street-food round of Istanbul
+  alias: [Istanbul street food tour]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://yummyistanbul.com/istanbul-street-food-tour/"}
+  held_at:
+    - {value: kadikoy-market, source: "https://yummyistanbul.com/istanbul-street-food-tour/", note: "the evening tour of this company"}
+    - {value: moda, source: "https://yummyistanbul.com/istanbul-street-food-tour/", note: "its back streets, on the same tour"}
+  season_rule: {value: "Tuesday to Saturday at 18:00", source: "https://yummyistanbul.com/istanbul-street-food-tour/"}
+  access: {value: open, source: "https://yummyistanbul.com/istanbul-street-food-tour/", note: "by booking, 89 US dollars, children of 6-12 years 49, at most 10 guests, about 3 hours (page read in December 2026)"}
+  picture: {value: "Simit seller in Istanbul.jpg", note: "a cart with simit, taken in 2022"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://yummyistanbul.com/istanbul-street-food-tour/"
+  - "https://yummyistanbul.com/taste-of-two-continents-tour/"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+unmodelled:
+  - fact: "Food walks of Istanbul are led by many guides through Eminönü, Beyoğlu and Kadıköy, each with its own stops"
+    class: one-of-many-places
+    missing: "a round offered by an open set of guides with stops of their own, which held_at would have to name whole"
+notes: |
+  Eating one's way along the streets: stuffed mussels with lemon, lahmacun from the oven, kokoreç, a soup of lamb and garlic, goat's-milk ice cream. The tour written here meets at the
+  ferry in Kadıköy and has more than ten tastings; the ferry back is in the price.
+  The same company has a day of 5.5 hours over two continents, from the Spice Bazaar by ferry to Kadıköy, for 135 US dollars.
+  The round can be made alone too: the fish market of Beyoğlu and the market of Kadıköy are open to all and have files. No Wikidata item.

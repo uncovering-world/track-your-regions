@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: akbank-jazz-festival
+ids: {wikidata: Q6089234}
+statements:
+  name: Akbank Jazz Festival
+  alias: [Akbank Caz Festivali]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://tr.wikipedia.org/wiki/Akbank_Caz_Festivali", note: "with concerts in other Turkish cities over the years"}
+  held_at:
+    - {value: sakip-sabanci-museum, from: "2026-09-27", until: "2026-09-27", source: "https://www.akbank.com/ajournal/36inci-akbank-caz-festivali"}
+    - {value: arter, from: "2026-10-11", until: "2026-10-11", source: "https://www.akbank.com/ajournal/36inci-akbank-caz-festivali", note: "the closing day"}
+  season: {value: "held:09/10", source: "https://tr.euronews.com/2026/09/02/36-akbank-caz-festivali-26-eylulde-istanbulda-basliyor", note: "by the days of 2026"}
+  occurrence: {from: "2026-09-26", until: "2026-10-11", source: "https://tr.euronews.com/2026/09/02/36-akbank-caz-festivali-26-eylulde-istanbulda-basliyor", note: "the 36th"}
+  access: {value: open, source: "https://gazeteoksijen.com/turkiye/36-akbank-caz-festivali-26-eylul-11-ekim-tarihleri-arasinda-sehri-cazla-bulusturuyor-biletler-biletixte-290527", note: "with a ticket"}
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Akbank_Caz_Festivali"
+  picture: {value: "Sun Ar Arkestra.jpg", note: "the Sun Ra Arkestra at the 20th festival, in 2010"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Akbank_Caz_Festivali"
+  - "https://tr.euronews.com/2026/09/02/36-akbank-caz-festivali-26-eylulde-istanbulda-basliyor"
+  - "https://gazeteoksijen.com/turkiye/36-akbank-caz-festivali-26-eylul-11-ekim-tarihleri-arasinda-sehri-cazla-bulusturuyor-biletler-biletixte-290527"
+  - "https://www.akbank.com/ajournal/36inci-akbank-caz-festivali"
+unmodelled:
+  - fact: "The Akbank Jazz Festival was first held in 1991, with eight concerts"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Akbank Jazz Festival of 2026 played in 22 places of Istanbul, among them Zorlu PSM and Babylon"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+notes: |
+  The jazz festival of the autumn, paid for by a bank, with classical and modern jazz, electronic and world music in halls and clubs. The 36th had 36 concerts and about
+  200 artists of more than 15 countries, with talks and workshops beside them; Arturo Sandoval, James Carter and Dhafer Youssef played.
+  It is not the Istanbul Jazz Festival of July, which has a file of its own.
+  Of the places the pages name, only these two museums have files.

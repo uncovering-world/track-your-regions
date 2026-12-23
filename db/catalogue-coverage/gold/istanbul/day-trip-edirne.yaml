@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-edirne
+statements:
+  name: Day trip to Edirne
+  alias: [Edirne day trip from Istanbul]
+  shape: line
+  placed_in: {value: Turkey > Edirne, source: "https://www.inyourpocket.com/turkey/articles/edirne-the-ottoman-capital-everyone-forgets", note: "about two and a half hours from Istanbul each way by road"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Edirne", note: "buses from Esenler at least once an hour, 2 to 4 hours (an entry of early 2021); in late 2026 the train asks for a change at Çerkezköy, and direct ones are expected in 2027"}
+  picture: "Edirne 7333 Nevit.JPG"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.inyourpocket.com/turkey/articles/edirne-the-ottoman-capital-everyone-forgets"
+  - "https://en.wikivoyage.org/wiki/Edirne"
+  - "https://www.guidedistanbultours.com/en/tour/private-edirne-trip-from-istanbul"
+  - "https://www.gzt.com/kultur/selimiye-camisini-restorasyon-sonrasi-2-milyon-kisi-gezdi-4243001"
+notes: |
+  The day out to the old Ottoman capital by the Greek and Bulgarian borders, the seat of the sultans from 1369 to 1453. The goal is the Selimiye Mosque of Mimar Sinan, built in
+  1569-1575 and a World Heritage site of its own: one dome over one great room, and four slender minarets.
+  A day covers the Selimiye, the Old Mosque and the bazaar, with fried liver for lunch; for the health museum in the complex of Bayezid II and an evening by the rivers
+  In Your Pocket advises a night. A private tour with a guide takes 12 hours and has a drive of 3 hours.
+  The Selimiye was under restoration from November 2021. The whole of it has been open for prayer again since 18 February 2026, and some 2 million people came by July, by GZT.
+  None of the stops is in the survey of Istanbul and none has a file, so none states a membership. The line is not drawn. No Wikidata item.

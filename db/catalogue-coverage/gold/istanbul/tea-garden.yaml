@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tea-garden
+statements:
+  name: Tea in a tea garden
+  alias: [Çay bahçesi]
+  shape: none
+  is_class: true
+  placed_in: {value: Turkey, source: "https://en.wikipedia.org/wiki/Tea_in_Turkey"}
+  held_at:
+    - {value: moda, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "Moda Çay Bahçesi, daily 07:00-00:00"}
+    - {value: pierre-loti-hill, source: "https://tr.wikipedia.org/wiki/Pierre_Loti_Tepesi"}
+    - {value: sultanahmet, source: "https://en.wikipedia.org/wiki/Tea_in_Turkey"}
+    - {value: taksim-square, source: "https://en.wikipedia.org/wiki/Tea_in_Turkey", note: "the page says Taksim"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "each garden has its own hours; that of Moda daily 07:00-00:00"}
+  picture: {value: "Turkish tea at Tarihi Çınaraltı Tea Garden overlooking the Bosphorus, 2026.jpg", note: "tea by the Bosphorus, taken in 2026"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tea_in_Turkey"
+  - "https://tr.wikipedia.org/wiki/Çay_bahçesi"
+  - "https://tr.wikipedia.org/wiki/Pierre_Loti_Tepesi"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://istanbulclues.com/best-turkish-coffee-istanbul/"
+unmodelled:
+  - fact: "Tea gardens are kept all over Turkey, and a traveller in Istanbul expects to sit in one by the water"
+    class: belongs-elsewhere
+    missing: "a custom of many countries that a city's travellers expect: its countries are placed, and nothing says that Istanbul's visitor looks for it"
+  - fact: "Beside the gardens at places with files, Istanbul has many more, among them Emirgan Tarihi Çınaraltı, open since 1948"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of houses, most of which have no file that held_at could name"
+notes: |
+  Tea at a table in the open, under trees and often with a view of the water, for as long as one likes; backgammon is a common game there. Turks drink more tea than anybody, 3.16 kg
+  a head in a year.
+  The tea house, the kıraathane, was for men first of all; the gardens draw tourists as well.
+  Tea came late: the state set people to drink it in place of coffee, which had grown dear after the First World War.
+  A class object: a tick on it is "I went to one".
+  Wikidata's Q1827414 is the tea garden of any country, England's and Japan's too, so it is not the item of this file.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: street-cats
+ids: {wikidata: Q107713288}
+statements:
+  name: The street cats of Istanbul
+  alias: [Feral cats in Istanbul, Catstanbul]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://en.wikipedia.org/wiki/Feral_cats_in_Istanbul"}
+  held_at: {value: macka-park, source: "https://turkishminute.com/2026/01/26/living-like-sultans-istanbuls-pampered-street-cats/amp/", note: "at least 100 cats in January 2026"}
+  access: {value: open, source: "https://turkishminute.com/2026/01/26/living-like-sultans-istanbuls-pampered-street-cats/amp/", note: "on both shores, in the streets, the restaurants and the ferries"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Feral_cats_in_Istanbul"
+  picture: {value: "Cat house at the Egyptian Bazaar, Istanbul, March 2024.jpg", note: "taken at the Spice Bazaar"}
+kinds:
+  wildlife-encounters: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Feral_cats_in_Istanbul"
+  - "https://turkishminute.com/2026/01/26/living-like-sultans-istanbuls-pampered-street-cats/amp/"
+  - "https://www.hurriyetdailynews.com/istanbul-moves-to-curb-uncontrolled-feeding-of-stray-animals-216086"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+unmodelled:
+  - fact: "The street cats of Istanbul live all over the city, not only in the park with a file"
+    class: one-of-many-places
+    missing: "animals met anywhere in a city, for which held_at would have to name every quarter"
+notes: |
+  Cats asleep on café chairs, on ferries and in shops, fed by the neighbours and belonging to nobody: the people of the city see them as everybody's. City Hall spoke of more than
+  160,000 in January 2026; the estimates run from a hundred thousand to over a million.
+  They came on trading ships, it is told, and kept the rats down in a city of close-set houses and unpaved streets. They were not always spared: the authorities had them killed in the 1830s, from the late 1920s to
+  the early 1940s and in 1996.
+  The city sterilised more than 43,000 cats in the year before. A circular of the governor of November 2025 orders the districts to stop feeding outside set places, because of rats; he
+  said in 2025 that it was not about rounding up cats. The film Kedi of 2016 made them known abroad.

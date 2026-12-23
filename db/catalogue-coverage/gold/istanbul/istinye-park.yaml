@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: istinye-park
+ids: {wikidata: Q8080241}
+statements:
+  name: İstinye Park
+  alias: [Istinye Park, İstinyePark]
+  shape: area
+  location: {lat: 41.1104, lon: 29.0329}
+  outline: {osm: way/163625174}
+  placed_in: Turkey > Istanbul > Sarıyer
+  construction: {from: "2005", until: "2007", source: "https://tr.wikipedia.org/wiki/İstinye_Park", note: "finished in March 2007 by this article; the mall's own page has the foundations laid in 2005 too, https://istinyepark.com.tr/about"}
+  stood: {from: "2007", source: "https://istinyepark.com.tr/about"}
+  maker: {value: Ömerler Mimarlık, role: architect, source: "https://tr.wikipedia.org/wiki/İstinye_Park", note: "an office of Istanbul; the English article gives it the construction drawings and the design to an American firm"}
+  use: {value: shopping mall, from: "2007-09", source: "https://istinyepark.com.tr/about", note: "the Turkish article has the official opening on 19 October 2007"}
+  access: {value: open, source: "https://istinyepark.com.tr/faq", note: "every day 10:00-22:00; some restaurants keep other hours (page read in December 2026)"}
+  visible: something
+  website: "https://istinyepark.com.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/İstinye_Park"
+  picture: {value: "İstinye Park.jpg", note: "taken in 2015"}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/İstinye_Park"
+  - "https://tr.wikipedia.org/wiki/İstinye_Park"
+  - "https://istinyepark.com.tr/about"
+  - "https://istanbulclues.com/best-shopping-malls-in-istanbul/"
+  - "https://istinyepark.com.tr/faq"
+unmodelled:
+  - fact: "İstinye Park was designed with an American firm: BCT Design Group of Baltimore by the English article, DDG Group by the Turkish one"
+    class: attributed-maker
+    missing: "two rival makers, apart from one known for certain"
+notes: |
+  A luxury mall in the north of the city, half of it under the open sky: a square with a park and shop streets, a domed rotunda of four levels, and a food bazaar with
+  façades in the old Turkish manner. It has cinemas and four levels of parking under the ground.
+  The mall counts 316 shops on 95,000 m² of rented space and 15 million visitors a year; the English article has 291 stores on 85,250 m².
+  İ.T.Ü.-Ayazağa is the metro station, a short walk away by the English article.

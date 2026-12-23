@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sultanahmet-koftecisi
+ids: {wikidata: Q19612651}
+statements:
+  name: Tarihi Sultanahmet Köftecisi
+  alias: [Sultanahmet Köftecisi, Selim Usta, Turan Kebapçısı, Halk Kebapçısı, Meşhur Halk Köftecisi]
+  shape: point
+  location: {value: {lat: 41.008, lon: 28.97697}, source: "https://www.openstreetmap.org/node/4790800225"}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://tr.wikipedia.org/wiki/Tarihi_Sultanahmet_Köftecisi"}
+  founded: {from: "1920", source: "https://sultanahmetkoftesi.com/kurumsal/", note: "by Mehmet Seracettin Efendi, as Turan Kebapçısı; a guide gives 1926, https://istanbulclues.com/best-restaurants-sultanahmet-old-city/"}
+  use: {value: meatball restaurant, from: "1964", source: "https://sultanahmetkoftesi.com/kurumsal/", note: "in this shop, which the firm calls a hundred years old, first as Meşhur Halk Kebapçısı"}
+  closure: {from: "2020-03-20", until: "", source: "https://tr.wikipedia.org/wiki/Tarihi_Sultanahmet_Köftecisi", note: "in the pandemic, the first time in its history; the article does not give the end, and it was at work in November 2023 by https://www.ekonomist.com.tr/haberler/103-yillik-marka-peki-sultanahmet-koftecisi-nasil-kuruldu--45479"}
+  access: {value: open, source: "https://sultanahmetkoftesi.com/lezzet-noktalarimiz/", note: "the first of the shops on the firm's page, read in December 2026, which gives no hours"}
+  visible: something
+  address: "Alemdar Mahallesi, Divan Yolu Caddesi, No:12, Fatih, İstanbul"
+  website: "https://sultanahmetkoftesi.com/"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Tarihi_Sultanahmet_Köftecisi"
+  stood: true
+  picture: {value: "Lezzet Kuyruğu.jpg", note: "taken in July 2013"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Tarihi_Sultanahmet_Köftecisi"
+  - "https://sultanahmetkoftesi.com/kurumsal/"
+  - "https://sultanahmetkoftesi.com/lezzet-noktalarimiz/"
+  - "https://www.ekonomist.com.tr/haberler/103-yillik-marka-peki-sultanahmet-koftecisi-nasil-kuruldu--45479"
+  - "https://istanbulclues.com/best-restaurants-sultanahmet-old-city/"
+  - "https://www.openstreetmap.org/node/4790800225"
+unmodelled: []
+notes: |
+  Grilled meatballs without spices, bean salad and semolina halva, on Divan Yolu, at tables where a shoeshiner and a prime minister eat side by side,
+  as its head told the Anadolu agency in 2023.
+  Several restaurants with nearly the same name stand side by side. This is the one with the sign "Selim Usta", at number 12; Selim, a son of the founder, had no children, and the
+  family put his name on the shop.
+  The shop was Turan Kebapçısı first, Halk Kebapçısı from 1944, and took Sultanahmet into its name in 1976. The founder's first shop was in Sultanahmet too, on the same street by
+  the guide. The firm has branches in the city, in Munich, in Manchester and on Cyprus.

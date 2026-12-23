@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kanyon
+ids: {wikidata: Q1593303}
+statements:
+  name: Kanyon
+  alias: [Kanyon Alışveriş Merkezi, Kanyon Shopping Mall]
+  shape: area
+  location: {lat: 41.07833, lon: 29.01111}
+  placed_in: Turkey > Istanbul > Şişli
+  construction: {from: "2003", until: "2006", source: "https://tr.wikipedia.org/wiki/Kanyon_Alışveriş_Merkezi"}
+  stood: {from: "2006", source: "https://tr.wikipedia.org/wiki/Kanyon_Alışveriş_Merkezi"}
+  maker:
+    - {value: The Jerde Partnership, role: architect, source: "https://en.wikipedia.org/wiki/Kanyon_Shopping_Mall", note: "of Los Angeles"}
+    - {value: Tabanlıoğlu Mimarlık, role: architect, source: "https://en.wikipedia.org/wiki/Kanyon_Shopping_Mall", note: "of Istanbul"}
+    - {value: Tepe İnşaat, role: builder, source: "https://en.wikipedia.org/wiki/Kanyon_Shopping_Mall", note: "the main construction company"}
+  use:
+    - {value: shopping mall, from: "2006-06-06", source: "https://en.wikipedia.org/wiki/Kanyon_Shopping_Mall", note: "opened on 30 May 2006 by the Turkish infobox"}
+    - {value: offices and flats, from: "2006", source: "https://en.wikipedia.org/wiki/Kanyon_Shopping_Mall", note: "in the towers of the same complex"}
+  access: {value: open, source: "https://www.kanyon.com.tr/sikca-sorulan-sorular", note: "every day 10:00-22:00 (page read in December 2026)"}
+  visible: something
+  address: "Büyükdere Cad. No:185"
+  website: "https://www.kanyon.com.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kanyon_Shopping_Mall"
+  picture: "Istanbul Kanyon.jpg"
+  outline: {osm: way/152274167}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kanyon_Shopping_Mall"
+  - "https://tr.wikipedia.org/wiki/Kanyon_Alışveriş_Merkezi"
+  - "https://www.kanyon.com.tr/hakkimizda"
+  - "https://www.kanyon.com.tr/sikca-sorulan-sorular"
+  - "https://www.kanyon.com.tr/tr"
+unmodelled: []
+notes: |
+  A mall shaped like a canyon, with four floors of shops along a winding walk under the open sky, cafés and a cinema, in the business quarter of Levent. A tower of offices
+  and a block of 179 flats belong to it.
+  The plan won an international competition in 2001, and the design was begun in November 2002; Arup did the engineering. It was given the Architectural Review's
+  Cityscape award in Dubai in December 2006.
+  The Eczacıbaşı Group and İş GYO built it as partners.
+  In December 2026 it had a programme of events for the month on its site.

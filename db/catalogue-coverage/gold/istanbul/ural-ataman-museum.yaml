@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ural-ataman-museum
+ids: {wikidata: Q132681981}
+statements:
+  name: Ural Ataman Classic Car Museum
+  alias: [Ural Ataman Klasik Otomobil Müzesi, Ataman Classic Car Museum]
+  shape: point
+  location: {lat: 41.12811, lon: 29.04791}
+  placed_in: Turkey > Istanbul > Sarıyer
+  use: {value: museum, from: "2000", source: "https://www.atamanmuseum.com/about-us/", note: "the cars moved in in the spring of 2000"}
+  access: {value: open, source: "https://www.atamanmuseum.com/", note: "Fri-Sun 11:00-18:00 (page read in December 2026); no price is given"}
+  visible: something
+  address: "Ferahevler, Nuri Paşa Cd. No:107, 34457 Sarıyer/İstanbul"
+  website: "https://www.atamanmuseum.com/"
+  stood: true
+  picture: "Ataman museum pictures inside.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://www.atamanmuseum.com/"
+  - "https://www.atamanmuseum.com/about-us/"
+  - "https://www.atamanmuseum.com/halls/"
+unmodelled: []
+notes: |
+  A private collection of over 80 classic cars on the hills of Tarabya, with a diner, petrol pumps and neon signs around them. American cars of 1920 to 1970 have one hall and
+  European ones another.
+  Ural Ataman's father bought a Ford in 1937, the first car in Bodrum; he found one like it at an auction in Miami, and it stands here. His daughter Ayşe Ataman Keçeci
+  collected with him, beginning with a Mercedes of 1939.
+  The house was a half-built warehouse that they finished as a museum; no page read gives the year it was begun. Its halls are let for parties too.

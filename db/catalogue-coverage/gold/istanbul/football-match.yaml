@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: football-match
+statements:
+  name: A football match in Istanbul
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://en.wikipedia.org/wiki/Rams_Park"}
+  held_at:
+    - {value: rams-park, from: "2011-01-23", source: "https://tr.wikipedia.org/wiki/Ali_Sami_Yen_Spor_Kompleksi", note: "home of Galatasaray, with its first league match against Sivasspor"}
+    - {value: besiktas-stadium, source: "https://en.wikipedia.org/wiki/Beşiktaş_Stadium", note: "home of Beşiktaş"}
+    - {value: sukru-saracoglu-stadium, source: "https://en.wikipedia.org/wiki/Rams_Park", note: "home of Fenerbahçe"}
+  season_rule: {value: "The league season of 2026-27 began on 14 August 2026", source: "https://www.gzt.com/spor/super-lig-ne-zaman-baslayacak-2026-2027-fikstur-super-lig-ilk-mac-ne-zaman-galatasaray-fenerbahce-besiktas-ve-trabzonspor-ilk-hafta-maclari-ve-derbi-tarihleri-4245281", note: "no page read gives its last day"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul", note: "with a ticket, booked well ahead for the matches between the big clubs"}
+  picture: {value: "G.Saray Sivasspor tribun.JPG", note: "Galatasaray's stand at a match against Sivasspor"}
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rams_Park"
+  - "https://tr.wikipedia.org/wiki/Ali_Sami_Yen_Spor_Kompleksi"
+  - "https://en.wikipedia.org/wiki/Beşiktaş_Stadium"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://www.gzt.com/spor/super-lig-ne-zaman-baslayacak-2026-2027-fikstur-super-lig-ilk-mac-ne-zaman-galatasaray-fenerbahce-besiktas-ve-trabzonspor-ilk-hafta-maclari-ve-derbi-tarihleri-4245281"
+  - "https://www.turkiyegazetesi.com.tr/haberler/super-lig-ne-zaman-basliyor-transfer-donemi-ne-zaman-bitiyor-2026-2027-sezonu-ilk-haf-1806721"
+unmodelled: []
+notes: |
+  An evening at a match of Galatasaray, Fenerbahçe or Beşiktaş, the three big clubs of the city, each with a stadium and a file of its own. Three more clubs of Istanbul play in
+  the Süper Lig: Başakşehir, Eyüpspor and Kasımpaşa.
+  When two of the big three meet the stands are sold out, and a ticket has to be booked long before. Wikivoyage asks visitors not to wear a club's shirt on such a
+  day, and to keep clear of any trouble after the match: the rivalry is fierce.
+  No Wikidata item.
