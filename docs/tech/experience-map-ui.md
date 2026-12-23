@@ -32,7 +32,7 @@ This document describes how experience markers work in both map surfaces:
 
 `ExperienceProvider` is the source of truth for region exploration state:
 
-- Fetches region experiences with `includeChildren=false` and `limit=WHOLE_REGION_LIMIT` — a region is read whole, never paged. "Whole" is bounded: `WHOLE_REGION_LIMIT` is 5000, equal to the route's ceiling, so a region holding more than that is returned incompletely and neither surface has a paging path to fetch the rest. Europe on the Administrative world view holds more than `WHOLE_REGION_LIMIT` places, so its list stops at the 5 000th by name; read whole, even with the rows cut to what the list draws (#657), its page would pass its byte budget, so the ceiling stands (`docs/tech/performance.md` § Known breaches and gaps). `total` is a real count, so the cut is detectable rather than silent. Neither this list nor Discover has a "load more", and the rows come back by name (ties between two places of one name by id), so a limit under the region's size truncated alphabetically rather than paging: at 200, Europe's 661 ended after "G". The markers are built from this same array, so the cut removed pins as well as rows. Within each kind's group the list then puts the best known first (`groupByEveryKind`, `byFame`): each kind of a row carries its `fame` (ADR-0172), Rome's places of worship open on St Peter's and the Pantheon, a place not measured yet follows the measured ones, and a kind that measures no fame — World Heritage Sites, Art Museums, Archaeology — keeps the rows' name order
+- Fetches region experiences with `includeChildren=false` and `limit=WHOLE_REGION_LIMIT` — a region is read whole, never paged. "Whole" is bounded: `WHOLE_REGION_LIMIT` is 5000, equal to the route's ceiling, so a region holding more than that is returned incompletely and neither surface has a paging path to fetch the rest. Europe on the Administrative world view holds more than `WHOLE_REGION_LIMIT` places, so its list stops at the 5 000th by name; read whole, even with the rows cut to what the list draws (#657), its page would pass its byte budget, so the ceiling stands (`docs/tech/performance.md` § Known breaches and gaps). `total` is a real count, and a list that holds fewer says so above its rows (`CutListLine`, in both surfaces): "This list ends at 5,000 of 8,625 places, in name order." Discover's list is one kind's and asks the server for that kind (`kindId`), so the ceiling cuts the kind alone, and every kind of Europe fits under it. Neither this list nor Discover has a "load more", and the rows come back by name (ties between two places of one name by id), so a limit under the region's size truncated alphabetically rather than paging: at 200, Europe's 661 ended after "G". The markers are built from this same array, so the cut removed pins as well as rows. Within each kind's group the list then puts the best known first (`groupByEveryKind`, `byFame`): each kind of a row carries its `fame` (ADR-0172), Rome's places of worship open on St Peter's and the Pantheon, a place not measured yet follows the measured ones, and a kind that measures no fame — World Heritage Sites, Art Museums, Archaeology — keeps the rows' name order
 - **Derives** the selection (`selectedExperienceId`) from the address rather than storing it: a
   card is a place, so `/wv/5/r/6737-europe/e/1234-stonehenge` is what says which one is open
   (#644, [addresses.md](addresses.md)). Opening and closing write the address, pushed, so Back
@@ -960,11 +960,11 @@ than copies of them:
   (`listMissing` waits for `tail.settled`), and `findExperience` answers the card's place from the
   list or the tail, so the detail panel, its slug and its map fallback work for it. A card the
   address names without a kind — Map mode hands Discover its open card so, and a shared link may —
-  is looked for in the region's list and then in every kind's tail at once (`lookupKindId` null,
-  `fetchRegionTail(regionId, null, true)`), and opens in the kind of the place found
-  (`useKindlessCard`, `hooks/useKindlessCard.ts`, #2236): Santa Sabina, open in Map mode among
-  Lazio's shadowed places of worship, stays open in Discover. A card found in neither is moved where
-  a merge folded it, or dropped.
+  takes the kind its own by-id read names (`useKindlessCard`, `hooks/useKindlessCard.ts`, #2236),
+  and that kind's list, section or tail opens it: Santa Sabina, open in Map mode among Lazio's
+  shadowed places of worship, stays open in Discover. It is never looked up in a list of every
+  kind, which Europe's size cuts before Stonehenge (#3410). A card a merge folded moves to the place
+  it is now, and one its kind holds nowhere in the region is dropped, with the kind's list left open.
 - **The row.** `DiscoverExperienceView` builds one `TailSection` for the open kind, counted over the
   type the list is narrowed to and worded by `tailLabel()`, and `DiscoverExperienceList` draws it
   with `TailRow` as the window's next row, after the list's rows. Opened, its places follow in `TailPlace`, each a

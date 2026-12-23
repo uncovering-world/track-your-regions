@@ -1668,7 +1668,11 @@ Filed, and linked here so the baseline is read with them in mind:
   decimals, and leaves out of an object's own pin what its row says. The
   region holds 7 944 places a list shows, so a 5 000-row ceiling still cuts
   it by name. Read whole, the list would put Europe's page past its byte
-  budget, so the ceiling stays where it is until the list is paged.
+  budget, so the ceiling stays where it is until the list is paged. It cuts
+  Map mode's list alone, which says so above its rows (`CutListLine`), and a
+  link to a card past the cut is dropped there. Discover reads one kind at a
+  time, and the largest of Europe's, 4,190 places of worship on 2026-12-23,
+  fits under the ceiling (#3410).
 
 What the lane does not measure, by design or not yet:
 
