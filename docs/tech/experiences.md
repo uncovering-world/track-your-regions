@@ -11782,6 +11782,10 @@ it; the run filter also finds the held and conflict questions a run proposed aga
 again by the run of 1 November* (`askedSince`, from the card's `first_asked_at` and
 `run_completed_at`) — and answering still names the latest run (`expectedSyncLogId`).
 
+A question a pass asks keeps its date the same way: an open pair of near places, or an open
+Wikidata candidate for a site's part, found again takes the new measures and keeps `proposed_at`.
+The date of a pair starts anew only where another rule, item or statement finds it now.
+
 `contents` is the one kind with **no** run pointer at all: nothing on an unread part or work
 names the run that brought it, so the question is dated by when that row was written rather than
 by when its run finished. ADR-0051 decision 1 phrases it as the newest pending part's first-seen

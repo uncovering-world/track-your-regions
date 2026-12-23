@@ -491,6 +491,22 @@ describe('findComponentItems', () => {
     expect((await proposals()).filter(p => p.answer === null)).toHaveLength(2);
   });
 
+  it('keeps the date an open candidate was first asked when a later pass finds it again', async () => {
+    await run();
+    await pool.query(
+      `UPDATE experience_component_item_proposals SET proposed_at = '2026-10-01', distance_m = 900 WHERE record_id = $1 AND wikidata_item = $2`,
+      [points.bologa, BOLOGA_ITEM],
+    );
+    await run();
+
+    const { rows } = await pool.query<{ first: boolean; measured: boolean }>(
+      `SELECT proposed_at = '2026-10-01' AS first, distance_m < 100 AS measured
+         FROM experience_component_item_proposals WHERE record_id = $1 AND wikidata_item = $2`,
+      [points.bologa, BOLOGA_ITEM],
+    );
+    expect(rows).toEqual([{ first: true, measured: true }]);
+  });
+
   it('sets a village aside before choosing, so the next candidate is taken, and counts it', async () => {
     // The tree names Bologa's first candidate a village; the castrum beside it is taken instead.
     const VILLAGE_ITEM = 'Q98406';
