@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: addis-ababa-museum
+ids: {wikidata: Q56072786}
+statements:
+  name: Addis Ababa Museum
+  alias: [Addis Abeba Museum, Ras Birru House]
+  shape: point
+  location: {lat: 9.0094, lon: 38.763}
+  placed_in: Ethiopia > Addis Ababa
+  founded: {from: "1984?", source: "https://en.wikipedia.org/wiki/Timeline_of_Addis_Ababa", note: "a caption on Commons has 1986, and a newspaper's visitor 1974, which may be a year of the Ethiopian calendar"}
+  stood: {from: "188X?", source: "https://commons.wikimedia.org/wiki/File:Addis_Ababa_Museum_(11243068196).jpg", note: "the caption's date; a newspaper's visitor read \"the late 80s\" in the museum"}
+  construction: {until: "188X?", source: "https://addisfortune.news/a-treasure-trove-of-ethiopian-history/", note: "\"the late 80s\", read in the museum, which may be of the Ethiopian calendar"}
+  maker: {value: Hajji Qawas, role: builder, source: "https://addisfortune.news/a-treasure-trove-of-ethiopian-history/", note: "by a framed text in the museum"}
+  use:
+    - {value: munitions store, until: "", source: "https://addisfortune.news/a-treasure-trove-of-ethiopian-history/", note: "what it was first"}
+    - {value: residence of Ras Birru, until: "", source: "https://addisfortune.news/a-treasure-trove-of-ethiopian-history/", note: "a wedding gift; his family lived in it for many years"}
+    - {value: city museum, from: "198X?", source: "https://en.wikipedia.org/wiki/Timeline_of_Addis_Ababa"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "Tuesday to Friday 08:30-12:30 and 13:30-17:30, Saturday 08:30-11:30, by an entry without a date; no page read gives a price"}
+  visible: something
+  address: "Bole Road, near Meskel Square, Addis Ababa"
+  picture: "Addis Ababa Museum (11243068196).jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Timeline_of_Addis_Ababa"
+  - "https://commons.wikimedia.org/wiki/File:Addis_Ababa_Museum_(11243068196).jpg"
+  - "https://addisfortune.news/a-treasure-trove-of-ethiopian-history/"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+notes: |
+  The city's own museum, in a mansion of two storeys with a small tower, wooden floors and long windows above Meskel
+  Square. Its halls tell of the older capitals and the founding of Addis Ababa, its first growth, the Battle of Adwa,
+  the Italian occupation with a bombshell of the air raids, and the city's hundredth year.
+  Pages do not agree on whose house it was. Addis Fortune's visitor read there that a Hajji Qawas built it and that it
+  went to Ras Biru Woldegebriel and his wife Amakelech Ali; Wikivoyage names Ras Biru Habte-Gabriel, a minister of war;
+  the caption on Commons says it was built for a son of Menelik II.
+  Addis Fortune's page bears no date, and no page of 2025 or 2026 read says that it is open.

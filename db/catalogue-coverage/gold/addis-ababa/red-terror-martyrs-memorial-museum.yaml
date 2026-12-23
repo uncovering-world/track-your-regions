@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: red-terror-martyrs-memorial-museum
+ids: {wikidata: Q15856263}
+statements:
+  name: "\"Red Terror\" Martyrs' Memorial Museum"
+  alias: [Red Terror Martyrs Memorial Museum, RTMMM, "Martyrs' Memorial Museum", የቀይ ሽብር ሰማዕታት መታሰቢያ ሙዚየም]
+  shape: point
+  location: {lat: 9.010204, lon: 38.76323}
+  placed_in: Ethiopia > Addis Ababa
+  founded: {from: "2010", source: "https://en.wikipedia.org/wiki/Red_Terror_Martyrs'_Memorial_Museum"}
+  stood: {from: "2010", source: "https://it.wikipedia.org/wiki/Museo_memoriale_dei_martiri_del_Terrore_rosso", note: "its opening"}
+  use: {value: memorial and museum, from: "2010", source: "https://www.thereporterethiopia.com/39517/"}
+  commemorates: [Q2610662]
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "daily 08:00-18:30, for a donation (entry of January 2020), with free guided tours by the English article; its guide told The Reporter in April 2024 that it is for people of 15 and over. A traveller's page of 17 December 2025 tells of a visit"}
+  visible: something
+  address: "Bole Road, Meskel Square, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Red_Terror_Martyrs'_Memorial_Museum"
+  picture: "ET Addis asv2018-02 img7.jpg"
+kinds:
+  history-museums: {}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Red_Terror_Martyrs'_Memorial_Museum"
+  - "https://de.wikipedia.org/wiki/Red_Terror_Martyrs_Memorial_Museum"
+  - "https://it.wikipedia.org/wiki/Museo_memoriale_dei_martiri_del_Terrore_rosso"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.thereporterethiopia.com/39517/"
+  - "https://liveandletsfly.com/red-terror-martyrs-memorial-museum"
+notes: |
+  A museum and memorial beside Meskel Square to those killed by the Derg, the military government that overthrew
+  Haile Selassie, in the campaign it called the Red Terror: 1977 and 1978 by The Reporter, 1976 to 1978 by a traveller's
+  page. It shows photographs of victims, instruments of torture, blood-stained clothes, coffins, skulls and bones.
+  Bronze figures of three grieving girls stand at the entrance over the words "Never Again".
+  The Reporter names Kebush Admasu, who lost four children in one night, as the one who led its founding, and its guide
+  Muluneh Haile as a man who lived through the terror and lost a brother in it.
+  The numbers are others' and differ. The Reporter cites records of at least 100,000 killed; a text on the museum's
+  wall cites Amnesty International for over half a million; the German article cites the same body for several million.
+  The museum's list of 755 "wanted" people is of people convicted of no crime, by its guide.

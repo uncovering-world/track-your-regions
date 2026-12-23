@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lion-of-judah-monument
+ids: {wikidata: Q3323361}
+statements:
+  name: Monument to the Lion of Judah
+  alias: [Lion of Judah Monument, Lion of Judah Statue, Lion of Judah of Menelik]
+  shape: point
+  location: {lat: 9.010861, lon: 38.753111}
+  placed_in: Ethiopia > Addis Ababa
+  stood:
+    - {from: "1930-11-02", until: "1936?", reason: removed, source: "https://visitethiopia.et/space/the-lion-of-judah-statue", note: "the day of the coronation; the Italians carried it off to Rome, in 1936 by the English and Italian articles, and in 1935, before Addis Ababa fell, by this site and the French one"}
+    - {from: "1969?", source: "https://it.wikipedia.org/wiki/Monumento_al_Leone_di_Giuda", note: "back from Rome; the other articles have the 1960s"}
+  maker: {value: Georges Gardet, role: artist, source: "https://en.wikipedia.org/wiki/Monument_to_the_Lion_of_Judah"}
+  depicts: [Q1365128]
+  access: {value: open, source: judgement, note: "on the square before the old railway station, seen at any time"}
+  visible: something
+  address: "Churchill Avenue, before the old railway station, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monument_to_the_Lion_of_Judah"
+  picture: "Judský lev, Addis Abeba.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/Monument_to_the_Lion_of_Judah"
+  - "https://fr.wikipedia.org/wiki/Monument_du_Lion_de_Judah"
+  - "https://it.wikipedia.org/wiki/Monumento_al_Leone_di_Giuda"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://visitethiopia.et/space/the-lion-of-judah-statue"
+  - "https://www.thereporterethiopia.com/40042/"
+notes: |
+  A lion of gilded bronze on a pedestal of black granite, with portraits in relief of Menelik II, Haile Selassie,
+  Empress Zewditu and Ras Makonnen, set up for Haile Selassie's coronation on 2 November 1930.
+  In Rome it stood from 8 May 1937 by the obelisk for the Italian dead of Dogali. On 15 June 1938 the young Eritrean Zerai Deres made his protest before it with a sword; he died in custody in 1945 and is
+  a hero in both Eritrea and Ethiopia. Haile Selassie recalled him at the statue's second unveiling.
+  The Derg meant to take it down as a sign of the monarchy and left it at the word of the veterans of the resistance.
+  The Lion of Judah by Maurice Calka, of the 1950s, before the National Theatre is another monument. That is the one that The Reporter
+  said in May 2024 was to be moved some 50 metres for road works.

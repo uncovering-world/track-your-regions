@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: holy-trinity-cathedral
+ids: {wikidata: Q2599114}
+statements:
+  name: Holy Trinity Cathedral
+  alias: [Kidist Selassie, Trinity Cathedral, Haile Selassie Church, Menbere Tsebaot, መንበረ ጸባኦት ቅድስት ሥላሴ]
+  shape: point
+  location: {lat: 9.030799, lon: 38.766562}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "1942?", source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Addis_Ababa", note: "completed; the German article has 1943, and the Italian one has it inaugurated on 8 January 1944, the Amharic one on 7 Tir 1936 of the Ethiopian calendar"}
+  construction:
+    - {from: "1931-12", until: "1936", source: "https://it.wikipedia.org/wiki/Cattedrale_della_Santissima_Trinità_(Addis_Abeba)", note: "the first stone on 4 December; the English and German articles have 22 December, and the French one a stone laid by Empress Zewditu in 1928. The Italian invasion stopped the work"}
+    - {from: "1941", until: "1942?", source: "https://fr.wikipedia.org/wiki/Cathédrale_de_la_Sainte-Trinité_d'Addis-Abeba", note: "finished after the emperor's return"}
+  maker:
+    - {value: Afewerk Tekle, role: artist, source: "https://it.wikipedia.org/wiki/Cattedrale_della_Santissima_Trinità_(Addis_Abeba)", note: "the large painting of the Trinity in the nave"}
+    - {value: Agegnehu Engida, role: artist, source: "https://am.wikipedia.org/wiki/መንበረ_ጸባኦት_ቅድስት_ሥላሴ", note: "paintings, the Ascension in the dome among them, with the three below"}
+    - {value: Emaelaf Hiruy, role: artist, source: "https://am.wikipedia.org/wiki/መንበረ_ጸባኦት_ቅድስት_ሥላሴ"}
+    - {value: Ale Felege Selam, role: artist, source: "https://am.wikipedia.org/wiki/መንበረ_ጸባኦት_ቅድስት_ሥላሴ"}
+    - {value: Mezmur Zedawit, role: artist, source: "https://am.wikipedia.org/wiki/መንበረ_ጸባኦት_ቅድስት_ሥላሴ"}
+  dedicated_to: [Q37090]
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "08:00-13:00 and 14:00-18:00, its museum 08:00-12:00 and 14:00-17:00, shoes off (entry of December 2019). Only priests enter the innermost part, where the ark is (English article). A hotel's guide without a date has the church free and a small fee for the museum, with shoulders and knees covered; a traveller of January 2020 writes of 3 to 5 US dollars"}
+  visible: something
+  address: "off Niger Street, Arat Kilo, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Addis_Ababa"
+  picture: "Addis abeba, chiesa della trinità, esterno 02.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Addis_Ababa"
+  - "https://fr.wikipedia.org/wiki/Cathédrale_de_la_Sainte-Trinité_d'Addis-Abeba"
+  - "https://it.wikipedia.org/wiki/Cattedrale_della_Santissima_Trinità_(Addis_Abeba)"
+  - "https://de.wikipedia.org/wiki/Kathedrale_der_Heiligsten_Dreifaltigkeit_(Addis_Abeba)"
+  - "https://am.wikipedia.org/wiki/መንበረ_ጸባኦት_ቅድስት_ሥላሴ"
+  - "https://en.wikipedia.org/wiki/Afewerk_Tekle"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://ethiopiancrown.org/?p=17009"
+  - "https://dark-tourism.com/index.php/1322-trinity-cathedral-and-cemetery"
+  - "https://www.ramadaaddis.com/blogs/holy-trinity-cathedral-addis-ababa.html"
+unmodelled:
+  - fact: "The monument to the officials of the emperor's government whom the Derg shot in November 1974, beside Holy Trinity Cathedral, was guarded and not to be approached in January 2020"
+    class: part-state
+    missing: "who may go up to one part of a churchyard, which has no file of its own"
+  - fact: "Prime Minister Meles Zenawi, Ras Imru Haile Selassie, the patriarchs Tekle Haymanot and Paulos and the painter Afewerk Tekle are buried at Holy Trinity Cathedral"
+    class: person-tie
+    missing: "a person's burial at a place"
+notes: |
+  The highest-ranking Orthodox cathedral of the city, where patriarchs are enthroned: a front with columns, pinnacles
+  and statues, a dome, and inside it paintings, stained glass and two thrones made for the emperor and the empress. It
+  is also the memorial of the liberation from Italy.
+  By the Amharic article it was soon too small, and was enlarged to its present form from 1939 of the Ethiopian calendar;
+  no page read gives the year in ours. No page read names its architect.
+  It was restored and consecrated again on 14 January 2025. While the work went on its arks were in the church of Be'ale Wold; no
+  page read says that the building was shut.
+  An ark of St Michael that British troops took from Magdala in 1868 was found in Edinburgh and has been in the south
+  transept since 2002.
+  Haile Selassie and Empress Menen lie in the north transept, and Sylvia Pankhurst before the church; each has a file. Others
+  of the imperial family are in the crypt. Beside the church are the graves of people killed in the Italian massacre of
+  February 1937 and of fighters of the occupation, and a mausoleum of 60 officials whom the Derg killed on 23 November
+  1974, by the Italian article.
+  Be'ale Wold, in the same compound, is the older Trinity church, of Menelik II's time.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sylvia-pankhurst-grave
+statements:
+  name: Grave of Sylvia Pankhurst
+  alias: ["Sylvia Pankhurst's tomb"]
+  shape: point
+  placed_in: Ethiopia > Addis Ababa
+  part_of: {value: holy-trinity-cathedral, role: feature, source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Addis_Ababa", note: "in its churchyard, before the front"}
+  stood: {source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Addis_Ababa", note: "she died in 1960; no page read says when the headstone was put up"}
+  commemorates: [Q298213]
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "with the cathedral"}
+  visible: something
+  picture: "Sylvia Pankhurst Grave.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Sylvia_Pankhurst"
+  - "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Addis_Ababa"
+  - "https://fr.wikipedia.org/wiki/Cathédrale_de_la_Sainte-Trinité_d'Addis-Abeba"
+  - "https://de.wikipedia.org/wiki/Kathedrale_der_Heiligsten_Dreifaltigkeit_(Addis_Abeba)"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://dark-tourism.com/index.php/1322-trinity-cathedral-and-cemetery"
+unmodelled:
+  - fact: "Sylvia Pankhurst, who had lived in Addis Ababa since 1956, died there in 1960 and is buried before Holy Trinity Cathedral"
+    class: person-tie
+    missing: "a person's burial at a place"
+notes: |
+  The British suffragette and campaigner against fascism, who took up Ethiopia's cause after the Italian invasion and moved
+  to the city with her son Richard. She had a state funeral, at which Haile Selassie named her an honorary
+  Ethiopian. She is the only foreigner buried in front of the cathedral, in ground kept for patriots of the Italian war.
+  The German article on the cathedral puts her in the crypt, which the picture of the grave in the open refutes.
+  Richard Pankhurst has been buried here too since 2017, by a visitor's page.

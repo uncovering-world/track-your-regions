@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: lucy
+ids: {wikidata: Q245388}
+statements:
+  name: Lucy
+  alias: [Dinkinesh, Dinkʼinesh, Dinknesh, AL 288-1, ድንቅ ነሽ, ድንቅነሽ]
+  held_at: {value: national-museum-of-ethiopia, from: "1980?", source: "https://de.wikipedia.org/wiki/Lucy", note: "since her return from study in Cleveland; the bones lie in a safe there when they are not lent abroad"}
+  found_at_item: {value: Q1567353, source: "https://en.wikipedia.org/wiki/Lucy_(hominid)", note: "Hadar, in the Awash Valley of the Afar Triangle, in 1974"}
+  iconic: true
+  work_type: skeleton
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lucy_(hominid)"
+  picture: "Reconstruction of the fossil skeleton of \"Lucy\" the Australopithecus afarensis.jpg"
+kinds:
+  notable-works: {}
+  natural-history-specimens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lucy_(hominid)"
+  - "https://de.wikipedia.org/wiki/Lucy"
+  - "https://fr.wikipedia.org/wiki/Lucy_(australopithèque)"
+  - "https://it.wikipedia.org/wiki/Lucy_(australopiteco)"
+  - "https://am.wikipedia.org/wiki/ድንቅ_ነሽ"
+  - "https://www.ucl.ac.uk/news/2026/jun/comment-three-million-years-after-she-walked-upright-lucy-has-made-another-journey"
+  - "https://www.thenationalnews.com/arts-culture/2026/02/27/from-ethiopia-to-abu-dhabi-what-lucy-our-prehuman-ancestor-teaches-us-50/"
+  - "https://apanews.net/renowned-hominid-fossils-return-home-to-ethiopia/"
+  - "https://www.ramadaaddis.com/blogs/national-museum-of-ethiopia.html"
+notes: |
+  A partial skeleton of Australopithecus afarensis, about 40 percent of one female who lived some 3.2 million years ago,
+  found in 1974 by Donald Johanson's team. Her Amharic name means "you are marvellous"; the other comes from a song of
+  the Beatles.
+  What a visitor sees is a cast: so say the English, German and French articles and a hotel's guide that gives prices for
+  2026. The French article has her shown anew since 3 December 2014, with Selam and Ardi.
+  Her bones have travelled: to Cleveland for study until 1980, by the German article; to the United States from 2007 to
+  2013; to Prague, where an exhibition with Selam opened on 25 August 2025, and back by 29 October 2025; then to the
+  Natural History Museum Abu Dhabi, which showed the bones from its opening in November 2025. In February 2026 The
+  National had them there until 23 March; on 24 June 2026 the museum's director wrote that she returns to Addis Ababa in
+  July 2026. No page read says that she did.

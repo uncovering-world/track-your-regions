@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: menelik-ii-mausoleum
+ids: {wikidata: [Q124458911, Q107183503]}
+statements:
+  name: Mausoleum of Menelik II
+  alias: [Menelik II Mausoleum, "Ta'eka Negest Ba'eta Mariam", Bata Maryam Church, Bete Maryam Mausoleum, Bhata Church]
+  shape: point
+  location: {lat: 9.0252, lon: 38.76496}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "191X", source: "https://en.wikipedia.org/wiki/Mausoleum_of_Menelik_II", note: "1913 by its article, the year the emperor died; 1917 by Wikidata"}
+  use:
+    - {value: imperial mausoleum, source: "https://en.wikipedia.org/wiki/Mausoleum_of_Menelik_II"}
+    - {value: church, source: "https://en.wikipedia.org/wiki/Mausoleum_of_Menelik_II", note: "active"}
+  commemorates: [Q244748]
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mausoleum_of_Menelik_II"
+  picture: "Menelik II Mausoleum.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Mausoleum_of_Menelik_II"
+  - "https://en.wikipedia.org/wiki/Menelik_Palace"
+  - "https://it.wikipedia.org/wiki/Palazzo_di_Menelik_II"
+  - "https://fr.wikipedia.org/wiki/Palais_Ménélik"
+  - "https://en.wikipedia.org/wiki/Taytu_Betul"
+  - "https://en.wikipedia.org/wiki/Haile_Selassie"
+  - "https://www.wikidata.org/wiki/Q107183503"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+unmodelled:
+  - fact: "Emperor Menelik II, his wife Empress Taytu and his daughter Empress Zewditu are buried in the Mausoleum of Menelik II"
+    class: person-tie
+    missing: "a person's burial at a place"
+notes: |
+  The church of a monastery on the palace hill, by the map just outside Unity Park, with a large dome under an imperial crown, over the white tombs of
+  Menelik II, his wife Taytu and his daughter Zewditu. The English article on the palace names Lij Iyasu among those buried
+  here too, in one of its two lists.
+  Supporters of Zewditu rose here against Ras Tafari, the later Haile Selassie, in 1928, and lost. His own coffin rested
+  in the church from the 1990s until his funeral in Holy Trinity Cathedral on 5 November 2000.
+  It is not the church of Kidane Mehret, which stands near it in the same grounds. The English article on the mausoleum puts it
+  at Sidist Kilo, which its place on the palace hill refutes; the point here is Wikivoyage's.
+  No page read says when a visitor may go in, by which gate, what it costs or how to dress; Wikivoyage says that shoes are left
+  outside every church of the country.

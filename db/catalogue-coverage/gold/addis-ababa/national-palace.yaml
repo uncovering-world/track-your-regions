@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-palace
+ids: {wikidata: Q3609008}
+statements:
+  name: National Palace
+  alias: [Jubilee Palace, National Palace Museum, Palace Museum, የብሔራዊ ቤተ መንግሥት]
+  shape: area
+  location: {lat: 9.0165, lon: 38.760472}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "1955", source: "https://en.wikipedia.org/wiki/National_Palace,_Addis_Ababa", note: "for the 25th year of Haile Selassie's reign"}
+  construction:
+    - {until: "1955", source: "https://en.wikipedia.org/wiki/National_Palace,_Addis_Ababa"}
+    - {from: "1966", until: "1967", source: "https://en.wikipedia.org/wiki/National_Palace,_Addis_Ababa", note: "made twice as large"}
+  use:
+    - {value: imperial residence, until: "1974-09", source: "https://en.wikipedia.org/wiki/National_Palace,_Addis_Ababa", note: "the emperor's chief one after the coup attempt of 1960"}
+    - {value: palace of state ceremonies, from: "1974", until: "1991", source: "https://it.wikipedia.org/wiki/Palazzo_Nazionale_(Addis_Abeba)", note: "under the Derg, which gave it its present name"}
+    - {value: "residence of Ethiopia's president", from: "1992?", until: "", source: "https://it.wikipedia.org/wiki/Palazzo_Nazionale_(Addis_Abeba)", note: "the French article has 1995; until its renovation, by Wikivoyage"}
+    - {value: museum, from: "2025-06-17?", source: "https://addisinsight.net/2025/06/17/national-palace-museum-officially-opens-its-doors-to-the-public/", note: "open to the public from that day, and inaugurated four months before"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "Tuesday to Sunday 9:00-17:00, last entry 16:00; a foreigner pays 10 US dollars for the grounds and 25 with a guided tour of the palace. The entry bears no date. At the opening in June 2025 its director gave Tuesday as the closed day, and tickets of 300 and 1,000 birr"}
+  visible: something
+  website: "https://palacemuseum.gov.et/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Palace,_Addis_Ababa"
+  picture: "Jubilee Palace.png"
+kinds:
+  palaces-and-residences: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Palace,_Addis_Ababa"
+  - "https://fr.wikipedia.org/wiki/Palais_national_(Éthiopie)"
+  - "https://it.wikipedia.org/wiki/Palazzo_Nazionale_(Addis_Abeba)"
+  - "https://en.wikipedia.org/wiki/Haile_Selassie"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://visitethiopia.et/space/the-palace-museum"
+  - "https://addisinsight.net/2025/06/17/national-palace-museum-officially-opens-its-doors-to-the-public/"
+  - "https://capitalethiopia.com/?p=53143"
+  - "https://capitalethiopia.com/?p=67938"
+  - "https://www.afd.fr/fr/projets/addis-abeba-renovation-et-ouverture-au-public-du-palais-national"
+  - "https://www.ena.et/web/eng/w/eng_8731982"
+notes: |
+  Haile Selassie's last palace, not to be taken for Menelik's old one on the hill to the north, which is Unity Park. The French agency that
+  helped to pay for its restoration calls it neoclassical, with a deep mark of art deco; reliefs on the front tell of
+  Ethiopia's history. Its grounds of 27 hectares have fountains, sculptures and a coffee garden.
+  The visit goes to the emperor's cars, of which he had over 80 by Capital, and in the palace to gifts of state and the
+  coronation throne.
+  In September 1974 officers of the Derg read the emperor his removal from the throne in the palace library.
+  It was shut to the public until the restoration, for which an agreement with France was signed in July 2020. It was in use as a museum in April 2026,
+  when Mozambique's president was shown round; two rooms by its entrance still
+  serve state functions (Wikivoyage). The ticket for foreigners in dollars is Wikivoyage's alone.
+  The English article on Haile Selassie has him killed in this palace on 27 August 1975; the Italian one on Menelik's
+  palace has it there.
+  No page read names an architect. The museum's website answers but shows its text only by script and was not read.

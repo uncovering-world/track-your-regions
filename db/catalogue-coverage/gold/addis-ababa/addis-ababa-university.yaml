@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: addis-ababa-university
+ids: {wikidata: Q1238770}
+statements:
+  name: Addis Ababa University
+  alias: [AAU, Haile Selassie I University, አዲስ አበባ ዩኒቨርሲቲ]
+  shape: area
+  location: {lat: 9.046613, lon: 38.7587357}
+  placed_in: Ethiopia > Addis Ababa
+  founded: {from: "1950-03-20", source: "https://en.wikipedia.org/wiki/Addis_Ababa_University", note: "as a college of two years under the Jesuit Lucien Matte; the German article has it open a year later"}
+  use:
+    - {value: grounds of an imperial palace, until: "1961", source: "https://en.wikipedia.org/wiki/Addis_Ababa_University", note: "the Guenete Leul Palace"}
+    - {value: university campus, from: "1961-02", source: "https://en.wikipedia.org/wiki/Addis_Ababa_University", note: "when the colleges were joined and the emperor gave his palace for the main campus. The French article has the college on the palace's ground from 1950, and its article on the palace has the gift in 1974"}
+  visible: something
+  address: "Algeria Street, Sidist Kilo, Addis Ababa"
+  website: "https://www.aau.edu.et/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Addis_Ababa_University"
+  picture: "ET Addis asv2018-01 img13 University gate.jpg"
+  outline: {osm: way/44049500}
+kinds:
+  universities-and-libraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Addis_Ababa_University"
+  - "https://fr.wikipedia.org/wiki/Université_d'Addis-Abeba"
+  - "https://de.wikipedia.org/wiki/Universität_Addis_Abeba"
+  - "https://it.wikipedia.org/wiki/Università_di_Addis_Abeba"
+  - "https://am.wikipedia.org/wiki/አዲስ_አበባ_ዩኒቨርስቲ"
+  - "https://fr.wikipedia.org/wiki/Palais_Guenete_Leul"
+  - "https://it.wikipedia.org/wiki/Palazzo_Guenete_Leul"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.ena.et/web/eng/w/eng_7071779"
+unmodelled:
+  - fact: "Meles Zenawi and Isaias Afwerki studied at Addis Ababa University and left it, in 1975 and 1966, for the liberation fronts"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The main campus of Ethiopia's oldest university, at Sidist Kilo, one of more than a dozen it has; the German and
+  Italian articles count seven. It was the ground of Haile Selassie's Guenete Leul Palace; the palace is told with the
+  Ethnological Museum in it. One comes in through a gate crowned by two lions. In the park are fountains, the imperial church of St Mark and the library named after John F.
+  Kennedy.
+  It was Haile Selassie I University, was shut by the military government in March 1975 while its students were sent to
+  the countryside, and has had its present name since that year.
+  Its student movement helped to bring about the revolution of 1974, by the English article.
+  No page read says who is let into the grounds; foreigners go in to see the museum. The street before it was rebuilt
+  with the corridor from Arat Kilo to Entoto, opened on 3 August 2025.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tiglachin-monument
+ids: {wikidata: Q3528328}
+statements:
+  name: Tiglachin Monument
+  alias: [Our Struggle Monument, Derg Monument, Ethiopia-Cuba Friendship Memorial, ትግላችን ሐውልት]
+  shape: area
+  location: {lat: 9.02014, lon: 38.751317}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "1984-09-12", source: "https://en.wikipedia.org/wiki/Tiglachin_Monument", note: "its inauguration, ten years after Haile Selassie was overthrown"}
+  maker: {value: Mansudae Art Studio, role: artist, source: "https://en.wikipedia.org/wiki/Tiglachin_Monument", note: "the statues, a gift of North Korea"}
+  commemorates: [Q318250]
+  access: {value: open, source: "https://dark-tourism.com/index.php/1283-tiglachinmonument", note: "through a gate in the fence, with guards who allowed photographs by telephone only, no hours posted and no fee asked (January 2020). Wikivoyage tells of a man who asks a small fee for pictures"}
+  visible: something
+  address: "Churchill Avenue, before the Black Lion Hospital, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tiglachin_Monument"
+  picture: "Ethiopia-Cuba Friendship Memorial Park (11292868226).jpg"
+  outline: {osm: way/42553612}
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Tiglachin_Monument"
+  - "https://fr.wikipedia.org/wiki/Tiglachin"
+  - "https://it.wikipedia.org/wiki/Tiglachin"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://dark-tourism.com/index.php/1283-tiglachinmonument"
+  - "https://publicdelivery.org/tiglachin-monument/"
+  - "https://www.thereporterethiopia.com/10648/"
+notes: |
+  The memorial that the Derg built to the Ethiopian and Cuban soldiers of the Ogaden War with Somalia, 1977 to 1978:
+  a pillar 50 metres high with a red star, three armed figures before it, a long relief on either side and two walls of portraits
+  of the Cuban dead. One relief shows the emperor on horseback turning from the hungry, the other the people led by Mengistu.
+  The pillar carries a copy of a medal 2.7 metres across that weighs 700 kilograms.
+  Public Delivery names a Soviet architect, V. Savchenko, as adviser or coordinator of the work, and gives the grounds as
+  50,000 square metres; the Italian article gives the park as 30 hectares.
+  Cuba's ambassador spoke in 2020 of 163 Cuban fallen. The Reporter wrote then of a café, a public library and a green
+  space on the site. Wikivoyage warns that "Derg Monument" offends, since it does not honour the regime.
+  Public Delivery, whose page was last changed in April 2025, says that the fountain before it no longer works and that it is lit
+  in colours at night. No page read says in what hours the gate was open in 2025 or 2026.

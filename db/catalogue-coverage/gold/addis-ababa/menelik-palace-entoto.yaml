@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: menelik-palace-entoto
+statements:
+  name: "Menelik II's palace on Entoto"
+  alias: [Entoto Palace, Menelik II Entoto Palace]
+  shape: point
+  location: {value: {lat: 9.08938, lon: 38.76454}, source: "https://www.openstreetmap.org/way/385685561", note: "the middle of its ground"}
+  placed_in: Ethiopia > Addis Ababa
+  within: {value: mount-entoto, source: "https://en.wikipedia.org/wiki/Mount_Entoto"}
+  stood: {from: "188X", source: "https://capitalethiopia.com/2019/01/16/old-emperor-menilek-ii-palace-in-very-bad-condition/", note: "begun when Menelik settled at Entoto in 1881, before he founded Addis Ababa in 1887"}
+  construction: {from: "1881", until: "", source: "https://capitalethiopia.com/2019/01/16/old-emperor-menilek-ii-palace-in-very-bad-condition/", note: "of wood and mud under a grass roof"}
+  use:
+    - {value: royal residence, until: "", source: "https://capitalethiopia.com/2019/01/16/old-emperor-menilek-ii-palace-in-very-bad-condition/", note: "Menelik II's and the seat of his government, until Addis Ababa took its place as the capital"}
+    - {value: residence of Empress Taytu, until: "1918", source: "https://en.wikipedia.org/wiki/Taytu_Betul", note: "in her last years, after Menelik's death in 1913"}
+  visible: something
+  picture: "ET Addis asv2018-01 img23 Entoto.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://www.openstreetmap.org/way/385685561"
+  - "https://capitalethiopia.com/2019/01/16/old-emperor-menilek-ii-palace-in-very-bad-condition/"
+  - "https://en.wikipedia.org/wiki/Mount_Entoto"
+  - "https://en.wikipedia.org/wiki/Taytu_Betul"
+  - "https://en.wikipedia.org/wiki/Entoto_Maryam_Church"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://commons.wikimedia.org/wiki/File:ET_Addis_asv2018-01_img23_Entoto.jpg"
+notes: |
+  The houses of wood and mud under grass roofs where Menelik II lived before he came down to the plain and Addis Ababa, next to Entoto Maryam Church.
+  In January 2019 Capital found the roof falling in, a hole that let in sun and rain, and stairs and balconies so poor that
+  visitors could not easily see the house. The roof was to be laid anew every ten years with grass from Ankober, the
+  last time was overdue, and the church lacked the half million birr. No page read says that it was repaired, or what
+  can be seen inside in 2026.
+  The museum of the emperor's belongings beside it is the church's and is told in that file.

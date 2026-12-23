@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miyazia-27-square
+ids: {wikidata: [Q3317315, Q3317316]}
+statements:
+  name: Meyazia 27 Square
+  alias: [Miyazya 27, Piazza Meyazia 27, Arat Kilo, Arat Kilo Monument, 5 May Square, Victory Monument, "ሚያዝያ 27 አደባባይ", የአራት ኪሎ ሀውልት]
+  shape: area
+  location: {lat: 9.03286, lon: 38.763376}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "1930", source: "https://en.wikipedia.org/wiki/Meyazia_27_Square", note: "the square, with its first monument"}
+  construction:
+    - {from: "1930", until: "1930", source: "https://en.wikipedia.org/wiki/Meyazia_27_Square", note: "the first monument, for Haile Selassie's coronation; the Italians took it down in 1936"}
+    - {until: "194X", source: "https://it.wikipedia.org/wiki/Monumento_al_Meyazia_27", note: "the monument of today, inaugurated before the emperor in 1944; the English article on it has it restored in 1949"}
+  commemorates: {value: Q113499420, source: "https://en.wikipedia.org/wiki/Ethiopian_Patriots'_Victory_Day", note: "Patriots' Victory Day, itself called Meyazia 27: 5 May 1941, when the emperor came back to the city"}
+  access: {value: open, source: judgement, note: "a road junction; the monument stands in the middle of the roundabout"}
+  visible: something
+  address: "Arat Kilo, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Meyazia_27_Square"
+  picture: "Meyazia 27 Monument.jpg"
+kinds:
+  squares-and-streets: {type: square}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Meyazia_27_Square"
+  - "https://en.wikipedia.org/wiki/Arat_Kilo_Monument"
+  - "https://en.wikipedia.org/wiki/Ethiopian_Patriots'_Victory_Day"
+  - "https://fr.wikipedia.org/wiki/Miyazya_27"
+  - "https://fr.wikipedia.org/wiki/Miyazya_27_adebabay"
+  - "https://it.wikipedia.org/wiki/Monumento_al_Meyazia_27"
+  - "https://it.wikipedia.org/wiki/Piazza_Meyazia_27"
+  - "https://de.wikipedia.org/wiki/Miyazya-27-Denkmal"
+  - "https://de.wikipedia.org/wiki/Miyazya-27-Platz"
+  - "https://am.wikipedia.org/wiki/ሚያዝያ_27_አደባባይ"
+notes: |
+  The junction that everybody calls Arat Kilo, by the Ministry of Education and the university and near the parliament, with the city's
+  monument to the end of the Italian occupation. Meyazia 27 is 5 May in the Ethiopian calendar: the day the city
+  fell in 1936 and the day Haile Selassie came back in 1941.
+  The monument is 15 metres high: a round base on four piers with reliefs, an obelisk after the stele of Axum and a lion of Judah on
+  top. The reliefs are for the patriots who fought, for those who fell, for the emperor and for those who went into exile.
+  Pages differ on how much of it is older than the war: by the French article the obelisk is, and the base and
+  figures were added; by the English and German ones the Italians took the whole down and it was built again.
+  The Derg turned the emperor's face on it into a fighter's, and it was put back in the 1990s. Italy's president Sergio Mattarella laid a
+  wreath here on 15 March 2016.
+  No page read names its makers.

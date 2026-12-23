@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lion-zoo
+ids: {wikidata: Q55603199}
+statements:
+  name: Addis Ababa Zoo
+  alias: [Lion Zoo, Lion Zoo Park, Lion Park, አንበሳ ጊቢ]
+  shape: area
+  location: {lat: 9.042778, lon: 38.761944}
+  placed_in: Ethiopia > Addis Ababa
+  founded: {from: "1948", source: "https://en.wikipedia.org/wiki/Addis_Ababa_Zoo"}
+  stood: {from: "1948", source: "https://en.wikipedia.org/wiki/Addis_Ababa_Zoo"}
+  use: {value: zoo, from: "1948", source: "https://en.wikipedia.org/wiki/Addis_Ababa_Zoo"}
+  visible: something
+  address: "Sidist Kilo, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Addis_Ababa_Zoo"
+  picture: "Addis Abeba Lion Zoo gate, Ethiopia, 2004-11-07.jpg"
+  outline: {osm: way/44049504}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Addis_Ababa_Zoo"
+  - "https://en.wikipedia.org/wiki/Addis_Ababa"
+  - "https://de.wikipedia.org/wiki/Yekatit-12-Platz"
+  - "https://www.wantedinafrica.com/news/addis-ababa-to-build-new-zoo.html"
+  - "https://addisinsight.net/2018/09/04/the-curious-case-of-anbessa-gebi-lions/"
+notes: |
+  A small zoo beside the Yekatit 12 roundabout, with lions, monkeys, kudus and tortoises, begun with lions given to Haile Selassie and known for lions with
+  long dark manes. A study of their genes, for which fifteen were sampled, found several close to wild lions of Cameroon
+  and Chad and unlike those of East and southern Africa.
+  A page of April 2012 tells of a contract to move it from its 1.2 hectares here to 26 at Peacock Park in the Bole area; it
+  says that many tourists found the old park depressing.
+  In September 2018 Addis Insight wrote that it had been closed for nearly three years for a renovation of which a fifth was done,
+  that six lions had died in 18 months and that ten were left.
+  No page read says whether that move was made, nor whether the old zoo is open in 2026, at what hours or price: so no access is
+  stated. The lions shown at Unity Park since 2019 are another place's, told in that file.

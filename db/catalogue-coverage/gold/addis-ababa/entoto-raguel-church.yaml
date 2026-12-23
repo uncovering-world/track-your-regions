@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: entoto-raguel-church
+ids: {wikidata: Q114196422}
+statements:
+  name: Entoto Raguel Church
+  alias: [Entoto Kidus Raguel Church, Saint Raguel, እንጦጦ ራጉኤል ቤተክርስቲያን]
+  shape: point
+  location: {lat: 9.089555, lon: 38.750998}
+  placed_in: Ethiopia > Addis Ababa
+  within: {value: mount-entoto, source: "https://en.wikipedia.org/wiki/Mount_Entoto"}
+  stood: {from: "1887?", source: "https://en.wikipedia.org/wiki/Entoto_Raguel_Church", note: "the head of the article; its text and its infobox have 1877"}
+  dedicated_to: [Q1194685]
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Entoto_Raguel_Church"
+  picture: "Entoto Kidist Ragel.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Entoto_Raguel_Church"
+  - "https://en.wikipedia.org/wiki/Mount_Entoto"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://capitalethiopia.com/2019/01/16/old-emperor-menilek-ii-palace-in-very-bad-condition/"
+notes: |
+  Menelik II's other church on the ridge, with paintings on its inner walls. A small museum shows old manuscripts and
+  crosses, and in the grounds is an abandoned church cut in the rock, which the English article puts 700 years back.
+  The English article dates it 1887 in its first lines and 1877 below; Menelik settled at Entoto in 1881, by Capital.
+  Wikivoyage recommends a walk on the mountain, with the view over the city, from Entoto Maryam to a church it calls St Urael; no page read
+  says whether it means this one.
+  No page read gives hours, a price or a rule for visitors, nor tells of its state in 2025 or 2026; Wikivoyage says that
+  shoes are left outside every church of the country.

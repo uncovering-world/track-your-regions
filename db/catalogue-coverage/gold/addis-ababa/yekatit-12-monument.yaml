@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yekatit-12-monument
+ids: {wikidata: [Q2916449, Q16683669]}
+statements:
+  name: Yekatit 12 Monument
+  alias: [Monument to the Victims of Fascism, Monument to the Martyrs, Martyrs Memorial, Sidist Kilo, Yekatit 12 Square, የካቲት ፲፪]
+  shape: point
+  location: {lat: 9.04378, lon: 38.7612}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "1944-11-02", source: "https://en.wikipedia.org/wiki/Yekatit_12_monument", note: "the obelisk's inauguration; the Italian article has the whole monument made in 1955"}
+  construction: {until: "1955-12-14", source: "https://en.wikipedia.org/wiki/Yekatit_12_monument", note: "the bronze reliefs, inaugurated with President Tito of Yugoslavia"}
+  maker:
+    - {value: Antun Augustinčić, role: artist, source: "https://en.wikipedia.org/wiki/Yekatit_12_monument", note: "the reliefs"}
+    - {value: Frano Kršinić, role: artist, source: "https://en.wikipedia.org/wiki/Yekatit_12_monument", note: "the reliefs, with him"}
+  commemorates: [Q3297436]
+  access: {value: open, source: judgement, note: "in the middle of a roundabout, seen at any time; no page read says whether its steps may be climbed"}
+  visible: something
+  address: "Sidist Kilo, Addis Ababa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yekatit_12_monument"
+  picture: "Antun Augustinčić e Frano Kršinić, monumento allo yehkatit 12, 1955, 01.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Yekatit_12_monument"
+  - "https://fr.wikipedia.org/wiki/Yekatit_12"
+  - "https://fr.wikipedia.org/wiki/Yekatit_12_adebabay"
+  - "https://it.wikipedia.org/wiki/Monumento_allo_Yekatit_12"
+  - "https://de.wikipedia.org/wiki/Yekatit-12-Denkmal"
+  - "https://de.wikipedia.org/wiki/Yekatit-12-Platz"
+  - "https://en.wikipedia.org/wiki/Yekatit_12"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.thereporterethiopia.com/38792/"
+  - "https://www.ena.et/web/eng/w/eng_7071779"
+notes: |
+  A white obelisk 28 metres high to the people of Addis Ababa whom Italians killed from 19 to 21 February 1937, after the
+  attempt on the viceroy Graziani. Yekatit 12 is the first of the three days in the Ethiopian calendar.
+  Bronze reliefs round its foot show the killing, the use of poison gas and the burial of the dead. A lion of Judah above them
+  is one of the few that the Derg left in place. The Italian article names two Ethiopians, Yofthe Negusie and Agegnehu Engida, who worked with the
+  two sculptors.
+  The numbers of the dead are others': 30,000 in Ethiopian sources, 1,400 to 6,000 in French and American newspapers of the
+  time, and about 19,200 in a study by Ian Campbell of 2017 (English article on the massacre).
+  A wreath is laid here every 19 February. The monument and the square round it have an item each on Wikidata and one
+  file here. The street through the square was rebuilt with wider pavements and opened on 3 August 2025.
