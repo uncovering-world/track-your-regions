@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Darling_Harbour"
   picture: "Darlingharbour today.jpg"
+  outline: {dataset: "https://data.nsw.gov.au/data/dataset/state-environmental-planning-policy-precincts-eastern-harbour-city-2021", feature: "Sydney Harbour Foreshore Sites, Darling Harbour", licence: "CC BY"}
 kinds:
   neighbourhoods: {}
 sources:

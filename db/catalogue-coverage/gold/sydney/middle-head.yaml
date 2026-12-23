@@ -27,6 +27,7 @@ statements:
   website: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/middle-head-gubbuh-gubbuh"
   wikipedia_url: "https://en.wikipedia.org/wiki/Middle_Head_Fortifications"
   picture: "Middheadfort.jpg"
+  outline: {value: {dataset: "https://data.nsw.gov.au/data/dataset/state-heritage-register-curtilages1c5ee", feature: "00999 Middle Head Military Fortifications", licence: "CC BY"}, note: "the end of the headland and the slope above Obelisk Beach, which the old forts take up"}
 kinds:
   natural-landmarks: {}
   viewpoints: {}

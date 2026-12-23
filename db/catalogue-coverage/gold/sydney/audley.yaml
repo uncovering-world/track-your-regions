@@ -18,6 +18,7 @@ statements:
   website: "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/royal-national-park-visitor-centre"
   wikipedia_url: "https://en.wikipedia.org/wiki/Audley,_New_South_Wales"
   picture: "Audley, New South Wales.jpg"
+  outline: {dataset: "https://data.nsw.gov.au/data/dataset/environmental-planning-instrument-heritage-her", feature: "Sutherland Shire LEP 2015, A3423 Audley Historic Recreational Complex", licence: "CC BY"}
 kinds: {}
 sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/royal-national-park-visitor-centre"

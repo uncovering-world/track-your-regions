@@ -16,6 +16,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Circular_Quay"
   picture: "North view of Sydney Opera House, the Rocks and Sydney CBD 20230223 1.jpg"
+  outline: {dataset: "https://data.nsw.gov.au/data/dataset/environmental-planning-instrument-local-provisions", feature: "Sydney LEP 2012, Special Character Areas Map, Circular Quay", licence: "CC BY"}
 kinds:
   neighbourhoods: {}
 sources:

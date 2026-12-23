@@ -18,6 +18,7 @@ statements:
   visible: something
   website: "https://www.bvn.com.au/project/cook-and-phillip-park"
   picture: {rule: "the reflection pools and the lawns between St Mary's Cathedral and the Australian Museum", note: "no picture of the park was found on Commons in December 2026"}
+  outline: {dataset: "https://data.nsw.gov.au/data/dataset/environmental-planning-instrument-heritage-her", feature: "Sydney LEP 2012, I1655 Cook & Phillip Park", licence: "CC BY"}
 kinds:
   parks-and-gardens: {type: park}
 sources:

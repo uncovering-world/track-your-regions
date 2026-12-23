@@ -14,6 +14,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Gunnamatta_Bay"
   picture: "Gunnamatta Bay.JPG"
+  outline: {value: {dataset: "https://data.nsw.gov.au/data/dataset/1-f9f7b8bea3e747a1ad8d2c33149fdac1", feature: "Fuzzy Extent Water Area, Gunnamatta Bay", licence: "CC BY 4.0"}, note: "the water of the bay"}
 kinds:
   beaches-and-swimming: {}
 sources:
