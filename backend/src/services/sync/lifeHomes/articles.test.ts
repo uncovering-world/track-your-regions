@@ -49,10 +49,11 @@ beforeEach(() => {
 afterEach(() => { vi.resetAllMocks(); vi.restoreAllMocks(); });
 
 describe('which of its articles a place is read by', () => {
-  it('is the English one, else the first of the editions, else any', () => {
+  it('is the English one, else the first of the editions, and none in any other', () => {
     expect(articleOf({ dewiki: 'Haus', enwiki: 'House' })).toEqual({ wiki: 'enwiki', title: 'House' });
     expect(articleOf({ ukwiki: 'Будинок', ruwiki: 'Дом' })).toEqual({ wiki: 'ruwiki', title: 'Дом' });
-    expect(articleOf({ ukwiki: 'Будинок', bewiki: 'Дом' })).toEqual({ wiki: 'bewiki', title: 'Дом' });
+    expect(articleOf({ bewiki: 'Дом', ukwiki: 'Будинок' })).toEqual({ wiki: 'ukwiki', title: 'Будинок' });
+    expect(articleOf({ bewiki: 'Дом' })).toBeNull();
     expect(articleOf({})).toBeNull();
   });
 });
