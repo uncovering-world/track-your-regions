@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q105078358}
+statements:
+  name: Walls of Galata
+  alias: [Galata Surları, Ceneviz Surları, Genoese walls of Galata]
+  shape: line
+  line: [{osm: way/708327980}, {osm: way/708327982}, {osm: way/708327981}, {osm: way/708327979}]
+  location: {value: {lat: 41.0247, lon: 28.9687}, source: "https://www.openstreetmap.org/way/708327980", note: "the remains at Azapkapı"}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: galata, source: "https://tr.wikipedia.org/wiki/Galata_Surları", note: "they went round the old quarter, from Azapkapı up to Şişhane and down to Tophane and Karaköy"}
+  construction:
+    - {from: "1335", until: "1349", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "walls, towers and moats on the slopes of the hill"}
+    - {from: "1387", until: "1404", source: "https://tr.wikipedia.org/wiki/Galata_Surları", note: "widened in 1387, 1397 and 1404"}
+    - {until: "1452-04-01", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "the barbican before the tower, the last work before the conquest"}
+  use: {value: city wall, until: "", source: "https://tr.wikipedia.org/wiki/Galata_Surları"}
+  access: {value: open, source: "judgement", note: "the remains stand by the street, below the metro bridge at Azapkapı and beside the Galata Tower; the city began to restore them in 2021, and no page read says how far that has come"}
+  visible: something
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Galata_Surları"
+  stood: {from: "1349", source: "https://en.wikipedia.org/wiki/Galata_Tower"}
+  ruined: {from: "1864", source: "https://tr.wikipedia.org/wiki/Galata_Surları", note: "a few ruined stretches are left, at Azapkapı and beside the Galata Tower"}
+  picture: {rule: "the remains of the wall at Azapkapı or beside the Galata Tower", note: "no picture of them was found on Commons in December 2026"}
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Galata_Surları"
+  - "https://en.wikipedia.org/wiki/Galata_Tower"
+  - "https://en.wikipedia.org/wiki/Karaköy"
+  - "https://www.openstreetmap.org/way/708327980"
+unmodelled: []
+notes: |
+  The walls of the Genoese colony, built against the will of the Byzantine emperor, who had forbidden them to fortify it. The
+  survey does not name them; they have a file because the Galata Tower is a part of them and guides tell of it so.
+  Some stretches fell under Mehmed II and most in 1864, when the city grew towards the north. The first remains stand at Azapkapı, near the Saliha
+  Sultan Fountain and the mosque of Sokollu Mehmed Pasha, in two walls, one at right angles to the Golden Horn.

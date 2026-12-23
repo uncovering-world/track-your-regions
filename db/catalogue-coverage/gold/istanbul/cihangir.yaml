@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cihangir
+ids: {wikidata: Q3300867}
+statements:
+  name: Cihangir
+  shape: area
+  location: {lat: 41.03306, lon: 28.98528}
+  outline: {osm: relation/7982394}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://en.wikipedia.org/wiki/Cihangir"}
+  access: {value: open, source: "https://www.thetraveler.org/cihangir-in-beyoglu-cafes-cats-views-and-where-to-stay/", note: "streets, steep and cobbled, between Taksim Square and the Bosphorus (page of August 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cihangir"
+  picture: "View from Cihangir.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cihangir"
+  - "https://tr.wikipedia.org/wiki/Cihangir,_Beyoğlu"
+  - "https://www.thetraveler.org/cihangir-in-beyoglu-cafes-cats-views-and-where-to-stay/"
+unmodelled: []
+notes: |
+  A quarter of artists, writers and foreigners on the slope between Taksim and the Bosphorus: cafés round Akarsu Yokuşu, apartment houses of the early
+  20th century, antique shops in Çukurcuma next door, and street cats that the people of the quarter feed. The film Kedi was largely shot here.
+  The terrace of the Cihangir Mosque looks over the Bosphorus. Süleyman I had Sinan build one there in 1559 for his son Cihangir, who had died
+  young, and the quarter took the name; the mosque of today is of 1889.
+  A fire in 1916 burned every wooden house. The families who lived in it, many of them not Muslims, left in the 20th century; artists came from the late 1980s on.

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: besiktas-stadium
+ids: {wikidata: Q14914703}
+statements:
+  name: Beşiktaş Stadium
+  alias: [Tüpraş Stadyumu, Beşiktaş Park, Beşiktaş Stadyumu, Vodafone Park, Vodafone Arena, BJK İnönü Stadium, Dolmabahçe Stadium, Mithat Paşa Stadium]
+  shape: area
+  location: {lat: 41.03917, lon: 28.99417}
+  outline: {osm: way/1328815936}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  construction:
+    - {from: "1939-05-19", until: "1947-05-19", source: "https://en.wikipedia.org/wiki/Beşiktaş_Stadium", note: "the first stadium, held up by the war"}
+    - {until: "1950", source: "https://en.wikipedia.org/wiki/Beşiktaş_Stadium", note: "its fourth stand, Yeni Açık, on the ground of an oil factory"}
+    - {from: "2004", until: "2004", source: "https://en.wikipedia.org/wiki/Beşiktaş_Stadium", note: "the running track taken out, the pitch sunk four metres, a roof over Yeni Açık"}
+    - {from: "2013", until: "2016", source: "https://tr.wikipedia.org/wiki/Beşiktaş_Park", note: "the stadium of today; its foundation was laid in December 2013"}
+  maker:
+    - {value: Paolo Vietti-Violi, role: architect, source: "https://en.wikipedia.org/wiki/Beşiktaş_Stadium", note: "of the first stadium"}
+    - {value: Şinasi Şahingiray, role: architect, source: "https://en.wikipedia.org/wiki/Beşiktaş_Stadium", note: "of the first stadium"}
+    - {value: Fazıl Aysu, role: architect, source: "https://en.wikipedia.org/wiki/Beşiktaş_Stadium", note: "of the first stadium"}
+    - {value: Bünyamin Derman, role: architect, source: "https://en.wikipedia.org/wiki/Beşiktaş_Stadium", note: "of the stadium of today, with his office DB Architects"}
+  use:
+    - {value: stadium, from: "1947-05-19", until: "2013", source: "https://en.wikipedia.org/wiki/Beşiktaş_Stadium"}
+    - {value: museum, from: "2001-12-11", until: "2013", source: "https://www.turkishmuseums.com/museum/detail/12310-istanbul-besiktas-jk-museum/12310/4", note: "the club's; the end is the old stadium's"}
+    - {value: stadium, from: "2016-04-10", source: "https://tr.wikipedia.org/wiki/Beşiktaş_Park", note: "the home of Beşiktaş"}
+    - {value: museum, from: "2017-02-14", source: "https://www.turkishmuseums.com/museum/detail/12310-istanbul-besiktas-jk-museum/12310/4", note: "the club's"}
+  access: {value: restricted, source: "https://www.turkishmuseums.com/museum/detail/12310-istanbul-besiktas-jk-museum/12310/4", note: "with a ticket for a match or a concert; on other days the club's museum inside, by the old 19 May gate, open except Monday 10:00-18:00 in summer and 10:00-17:00 in winter. The page still uses an older name of the stadium, so ask about hours and price; no page read tells of a tour of the stands"}
+  visible: something
+  address: "Dolmabahçe Caddesi No:1"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beşiktaş_Stadium"
+  stood:
+    - {from: "1947", until: "2013-06-02", reason: demolished, source: "https://en.wikipedia.org/wiki/Beşiktaş_Stadium", note: "the day the demolition began; the stand Eski Açık with its towers was kept"}
+    - {from: "2016", source: "https://tr.wikipedia.org/wiki/Beşiktaş_Park"}
+  picture: "Tüpraş Stadyumu 20231011 2.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beşiktaş_Stadium"
+  - "https://tr.wikipedia.org/wiki/Beşiktaş_Park"
+  - "https://www.forbes.com.tr/haberler/tupras-ve-besiktas-stadyom-sponsorluk-anlasmasini-yeniledi"
+  - "https://www.turkishmuseums.com/museum/detail/12310-istanbul-besiktas-jk-museum/12310/4"
+unmodelled: []
+notes: |
+  The football ground of Beşiktaş, above Dolmabahçe Palace, with the Bosphorus over its low eastern stand. Its name today is Tüpraş Stadyumu, after a sponsor whose
+  contract was renewed in April 2026 for three seasons; UEFA calls it Beşiktaş Park. It was Vodafone Arena when it opened, and Vodafone Park from 2017.
+  It holds 42,684 people in seats; the club's president said in October 2026 that it would be raised to 46,000 by the end of November, and no page read says
+  that this was done. It had the UEFA Super Cup of 2019 and the Europa League final of 2026, and is to have the Conference League final of 2027.
+  The preservation board asked for a stone outer wall and for stands that do not hide the Bosphorus. The stadium before it, on the same ground, was
+  Dolmabahçe, then Mithat Paşa from 1952 and İnönü from 1973.
+  On 10 December 2016 two bombs after a match killed at least 46 people, 38 of them police officers.

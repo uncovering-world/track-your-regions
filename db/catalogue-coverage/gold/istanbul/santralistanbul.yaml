@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santralistanbul
+ids: {wikidata: [Q2797197, Q117012211]}
+statements:
+  name: Santralistanbul
+  alias: [SantralIstanbul, Museum of Energy, Energy Museum, Enerji Müzesi, Silahtarağa Power Station, Silahtarağa Elektrik Santrali]
+  shape: area
+  location: {lat: 41.0665, lon: 28.9461}
+  outline: {osm: way/397789973}
+  placed_in: Turkey > Istanbul > Eyüpsultan
+  construction:
+    - {from: "1911~", until: "1914-02-11", source: "https://tr.wikipedia.org/wiki/Silahtarağa_Elektrik_Santrali", note: "the power station, by the Austro-Hungarian company Ganz; its form of today was complete in the 1950s, by https://www.gazetebirlik.com/yerel-haberler/silahtaraga-santrali-turkiyenin-elektrik-tarihine-isik-tutuyor/179338"}
+    - {until: "1921", source: "https://tr.wikipedia.org/wiki/Santralistanbul", note: "the second engine room; the first is of 1913"}
+    - {from: "2004", until: "2007", source: "https://en.wikipedia.org/wiki/SantralIstanbul", note: "made over into a campus, with two new buildings of steel and glass on the foundations of lost boiler houses"}
+  maker:
+    - {value: Ganz, role: builder, source: "https://tr.wikipedia.org/wiki/Silahtarağa_Elektrik_Santrali", note: "of the power station"}
+    - {value: İhsan Bilgin, role: architect, source: "https://en.wikipedia.org/wiki/SantralIstanbul", note: "led the works of 2004 to 2007"}
+    - {value: Nevzat Sayın, role: architect, source: "https://en.wikipedia.org/wiki/SantralIstanbul", note: "of the plan and the library"}
+    - {value: Emre Arolat, role: architect, source: "https://en.wikipedia.org/wiki/SantralIstanbul", note: "of the plan"}
+    - {value: Han Tümertekin, role: architect, source: "https://en.wikipedia.org/wiki/SantralIstanbul", note: "of the Energy Museum"}
+  use:
+    - {value: power station, from: "1914-02-11", until: "1983-03-01", source: "https://tr.wikipedia.org/wiki/Silahtarağa_Elektrik_Santrali"}
+    - {value: university campus, from: "2007", source: "https://en.wikipedia.org/wiki/SantralIstanbul", note: "of Istanbul Bilgi University"}
+    - {value: art museum, from: "2007-09-08", until: "", source: "https://en.wikipedia.org/wiki/SantralIstanbul", note: "in the two new buildings, classrooms now"}
+    - {value: museum, from: "2007-09-08", source: "https://tr.wikipedia.org/wiki/Santralistanbul", note: "the Energy Museum, in the engine rooms; a first opening on 17 July 2007"}
+  access: {value: open, source: "https://www.gazetebirlik.com/yerel-haberler/silahtaraga-santrali-turkiyenin-elektrik-tarihine-isik-tutuyor/179338", note: "the Energy Museum, which the paper has at work on a page brought up to date in September 2026. It gives no hours: the guide https://en.wikivoyage.org/wiki/Istanbul/Golden_Horn has every day 08:30-17:00, free, on a line of 2022; https://tr.wikipedia.org/wiki/Silahtarağa_Elektrik_Santrali has 10:00-18:00, to 20:00 at the weekend, shut on Monday; and the museum's own site did not answer"}
+  visible: something
+  address: "Kazım Karabekir Caddesi, Silahtarağa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/SantralIstanbul"
+  stood: {from: "1914", source: "https://tr.wikipedia.org/wiki/Silahtarağa_Elektrik_Santrali"}
+  picture: "Santralistanbul, December 2021.jpg"
+kinds:
+  science-and-nature-museums: {}
+  mines-and-industrial-heritage: {}
+  universities-and-libraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/SantralIstanbul"
+  - "https://tr.wikipedia.org/wiki/Santralistanbul"
+  - "https://tr.wikipedia.org/wiki/Silahtarağa_Elektrik_Santrali"
+  - "https://www.gazetebirlik.com/yerel-haberler/silahtaraga-santrali-turkiyenin-elektrik-tarihine-isik-tutuyor/179338"
+  - "https://www.gzt.com/mimari/santralistanbul-eski-elektrik-santrali-muze-ve-kutuphaneye-ev-sahipligi-yapiyor-3579238"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Golden_Horn"
+unmodelled:
+  - fact: "The museum of modern art of Santralistanbul, opened in 2007, is no longer an art museum but classrooms, while the Energy Museum goes on"
+    class: part-state
+    missing: "the use of one part of a campus, and until when it was open to visitors"
+notes: |
+  The first power station of Istanbul and of the Ottoman Empire that served a city, at the head of the Golden Horn, now a campus. In the Energy Museum the engine rooms are as they were, with
+  their old machines, and walkways lead among them. The boiler houses hold the library and the school of architecture.
+  The Turkish article names one plant before it, a small water power station near Tarsus of 1902.
+  Guides still send people here for modern art: two new buildings were made for it, and exhibitions ran in them from 2007. They are classrooms now, by the
+  English article; the Turkish one says that they are used as classrooms too.
+  Coal came from Zonguldak by sea. Until 1952 the station alone lit the city. It stood empty for twenty years after 1983, or served as a store of the electricity board, by the paper.

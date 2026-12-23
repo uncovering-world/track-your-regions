@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galata-tower
+ids: {wikidata: Q91274}
+statements:
+  name: Galata Tower
+  alias: [Galata Kulesi, Galata Tower Museum, Galata Kulesi Müzesi, Turris Sancte Crucis, Tower of the Holy Cross, Christea Turris]
+  shape: point
+  location: {lat: 41.02563, lon: 28.97415}
+  outline: {osm: way/23236783}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  part_of: {value: galata-walls, role: feature, source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "the principal tower of the walls round the Genoese colony; the walls beside it are mostly gone since 1864"}
+  construction:
+    - {from: "1348", until: "1348", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "by the Genoese, as part of the fortifications of 1335 to 1349"}
+    - {from: "1453", until: "", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "its summit, damaged at the conquest, raised again under Zağanos Pasha"}
+    - {from: "1509", until: "1510", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "raised again after the earthquake of 1509"}
+    - {from: "1794", until: "", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "after the fire of 27 July 1794 lowered, and its top rebuilt with projecting rooms as a coffeehouse"}
+    - {from: "1831", until: "1832", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "the top rebuilt after the fire of 2 and 3 August 1831"}
+    - {from: "1875", until: "", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "two storeys of timber and masonry put on top after a storm took the roof"}
+    - {from: "1965", until: "1967", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "the cone of today, in reinforced concrete under lead, the basement, the lifts and the floors inside"}
+    - {from: "2020-06-30", until: "2020-10-06", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "what the 1960s and later had added inside was taken out, and the museum fitted"}
+  maker:
+    - {value: Mimar Hayreddin, role: architect, source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "led the work of 1510"}
+    - {value: Köksal Anadol, role: architect, source: "https://de.wikipedia.org/wiki/Galataturm", note: "of the works finished in 1967, the cone among them"}
+    - {value: Yapıtaş, role: builder, source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "won the tender for those works on 15 September 1964"}
+  use:
+    - {value: watchtower, from: "1348", until: "", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "of the Genoese walls"}
+    - {value: prison, from: "15XX", until: "", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "for Christian prisoners of war who worked in the shipyards of Kasımpaşa"}
+    - {value: warehouse, from: "16XX", until: "", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "of the shipyard, in the time of Evliya Çelebi"}
+    - {value: fire lookout, from: "17XX", until: "1960~", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "from the 18th century; its rooms at the top were given up in the winter of 1959 to 1960"}
+    - {value: coffeehouse, from: "1794", until: "", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "in the rebuilt upper part"}
+    - {value: naval signal station, from: "1875", until: "", source: "https://en.wikipedia.org/wiki/Galata_Tower"}
+    - {value: restaurant and nightclub, from: "1969-05-30", until: "2020", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "from 2013 a restaurant and a café; the operator's lease ended on 31 December 2019, and the cafeteria was taken out in 2020 by https://muze.gov.tr/muze-detay?SectionId=GLT04&DistId=MRK"}
+    - {value: museum, from: "2020-10-06", source: "https://en.wikipedia.org/wiki/Galata_Tower"}
+  closure:
+    - {until: "1967-09-28", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "for the works of the 1960s; the page gives no first day"}
+    - {until: "2000-11-13", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "for the works on its outside, allowed on 7 May 1999"}
+    - {until: "2020-10-06", source: "https://en.wikipedia.org/wiki/Galata_Tower", note: "until it opened again as a museum; the works began on 30 June 2020"}
+    - {from: "2024-02-23", until: "2024-05-25", source: "https://www.hurriyetdailynews.com/galata-tower-reopens-to-visitors-193939", note: "the whole tower, for strengthening against earthquakes"}
+  access: {value: open, source: "https://muze.gov.tr/muze-detay?SectionId=GLT04&DistId=MRK", note: "every day 08:30-18:30, ticket office to 18:14, and a night session 18:30-22:00; EUR 30 (read in December 2026). A lift goes to the sixth floor and stairs to the balcony on the eighth; the Museum Pass counts only by day, by https://istanbulclues.com/galata-tower-entrance-fee/"}
+  visible: something
+  address: "Bereketzade, Galata Kulesi, 34421 Beyoğlu/İstanbul"
+  website: "https://muze.gov.tr/muze-detay?SectionId=GLT04&DistId=MRK"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Galata_Tower"
+  stood: {from: "1348", source: "https://en.wikipedia.org/wiki/Galata_Tower"}
+  picture: "Istanbul asv2020-02 img48 Galata Tower.jpg"
+kinds:
+  towers: {type: fortified-tower}
+  viewpoints: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Galata_Tower"
+  - "https://tr.wikipedia.org/wiki/Galata_Kulesi"
+  - "https://de.wikipedia.org/wiki/Galataturm"
+  - "https://muze.gov.tr/muze-detay?SectionId=GLT04&DistId=MRK"
+  - "https://istanbulclues.com/galata-tower-entrance-fee/"
+  - "https://www.hurriyetdailynews.com/galata-tower-reopens-to-visitors-193939"
+  - "https://www.hurriyetdailynews.com/galata-tower-restoration-nears-completion-with-new-lightning-rod-installed-192779"
+unmodelled:
+  - fact: "The balcony of the Galata Tower on the eighth floor was shut from 1 November 2023, months before the whole tower was"
+    class: part-state
+    missing: "which part of a building was shut, and when"
+  - fact: "The astronomer Taqi al-Din worked in the Galata Tower before he had his observatory"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The round stone tower over Galata, 62.59 m to the tip of its cone, and the view from its balcony over the Golden Horn, the
+  Bosphorus and the old city. The Genoese built it at the highest point of the walls of their colony, against attacks from
+  the land. By a study of 2021 their masonry goes up to about the fourth floor and the rest is Ottoman (Istanbul Clues).
+  After each of its fires, storms and earthquakes it got another top; the cone copies the one it had from 1832 to 1876.
+  Evliya Çelebi tells that Hezârfen Ahmed Çelebi flew from it across the
+  Bosphorus; no other written source has it.
+  The German article tells of an older tower of Galata, built about 527 under Justinian and destroyed in 1204; the tower of
+  1348 is another one.
+  It belongs to the Directorate General of Foundations since 2019, after a dispute with the city. Turkey has it on its
+  Tentative List since 2013, among the Genoese trading posts and forts.
+  Not more than 100 people an hour were to be let in when it opened again in May 2024 (Hürriyet Daily News).

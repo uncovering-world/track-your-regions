@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pera-museum
+ids: {wikidata: Q1662392}
+statements:
+  name: Pera Museum
+  alias: [Pera Müzesi]
+  shape: point
+  location: {lat: 41.03181, lon: 28.97519}
+  outline: {osm: way/112676117}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://en.wikivoyage.org/wiki/Istanbul/Galata"}
+  founded: {from: "2005-06-08", source: "https://en.wikipedia.org/wiki/Pera_Museum", note: "by the Suna and İnan Kıraç Foundation"}
+  construction:
+    - {until: "1893", source: "https://www.peramuseum.org/about", note: "the Hôtel Bristol"}
+    - {until: "", source: "https://www.peramuseum.org/about", note: "made anew for a bank and joined with the house next door, the two street fronts kept; after the sale that followed 1983, the page gives no year"}
+    - {from: "2003", until: "2005", source: "https://tr.wikipedia.org/wiki/Pera_Müzesi", note: "made over behind the old front into a museum"}
+  maker:
+    - {value: Achille Manoussos, role: architect, source: "https://www.peramuseum.org/about", note: "of the hotel, whose front stands"}
+    - {value: Doğan Hasol, role: architect, source: "https://www.peramuseum.org/about", note: "joined the hotel with the house beside it for a bank"}
+    - {value: Sinan Genim, role: architect, source: "https://www.peramuseum.org/about", note: "of the museum"}
+  use:
+    - {value: hotel, from: "1893", until: "198X", source: "https://www.peramuseum.org/about", note: "until the early 1980s; https://www.peramuseum.org/visit has the 1970s"}
+    - {value: bank head office, until: "2002", source: "https://www.peramuseum.org/about", note: "of Esbank"}
+    - {value: museum, from: "2005-06-08", source: "https://en.wikipedia.org/wiki/Pera_Museum"}
+  access: {value: open, source: "https://www.peramuseum.org/visit", note: "Tuesday to Saturday 10:00-19:00, Friday to 22:00, Sunday 12:00-18:00; shut on 1 January and the first day of the religious holidays; 450 TL, 250 TL reduced, free on Friday from 18:00 and for students on Wednesday; a wheelchair gets everywhere (read in December 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.peramuseum.org/visit"}
+  visible: something
+  address: "Meşrutiyet Caddesi No. 65, Tepebaşı"
+  website: "https://www.peramuseum.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pera_Museum"
+  stood: {from: "1893", source: "https://www.peramuseum.org/about", note: "the front; what is behind it was made anew for the bank and again for the museum"}
+  picture: "Istanbul Beyoglu Pera museum.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pera_Museum"
+  - "https://tr.wikipedia.org/wiki/Pera_Müzesi"
+  - "https://www.peramuseum.org/about"
+  - "https://www.peramuseum.org/visit"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+unmodelled: []
+notes: |
+  A private museum behind the front of an old hotel, known for its Orientalist paintings, Osman Hamdi Bey's Tortoise Trainer among them.
+  It also keeps Anatolian weights and measures and tiles and pottery of Kütahya, and holds changing exhibitions. The museum's café is
+  made to recall the hotel's.
+  The Hôtel Bristol belonged to the Armenian Catholic Patriarchate. Its last owner, Ömer Lütfi Bengü, died in 1983, and the heirs sold it. The bank
+  that came after joined it with the five-storey house next door and kept only the two fronts on the street.

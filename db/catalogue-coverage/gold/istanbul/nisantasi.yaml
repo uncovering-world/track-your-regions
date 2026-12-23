@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nisantasi
+ids: {wikidata: Q251601}
+statements:
+  name: Nişantaşı
+  shape: area
+  location: {lat: 41.05167, lon: 28.99139}
+  placed_in: Turkey > Istanbul > Şişli
+  founded: {from: "1853~", source: "https://tr.wikipedia.org/wiki/Nişantaşı", note: "Abdülmecid I had a new quarter cut into two marker stones in 1853-54; its first mansions came some ten years later"}
+  access: {value: open, source: judgement, note: "streets; metro M2 at Osmanbey is a short walk away"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nişantaşı"
+  picture: "Nişantaşı Abdi İpekçi Avenue.jpg"
+kinds:
+  neighbourhoods: {}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nişantaşı"
+  - "https://tr.wikipedia.org/wiki/Nişantaşı"
+  - "https://de.wikipedia.org/wiki/Nişantaşı"
+  - "https://en.wikivoyage.org/wiki/Istanbul/New_City"
+unmodelled:
+  - fact: "Orhan Pamuk lived in Nişantaşı for many years and set several of his novels there"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and a quarter is no residence"
+  - fact: "Abdi İpekçi, the editor of the newspaper Milliyet, was shot dead in Nişantaşı in 1979, and a memorial marks the spot"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the memorial has no file"
+  - fact: "Celâl Bayar, the poet Abdülhak Hamid Tarhan and the goalkeeper Turgay Şeren lived in Maçka Palas in Nişantaşı"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The family of the poet Nâzım Hikmet settled in Nişantaşı after the Balkan Wars"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The well-to-do shopping quarter of the city: luxury brands on Abdi İpekçi Caddesi, cafés, restaurants, and apartment houses of the late 19th and early
+  20th centuries. At New Year its streets are lit up for the crowds.
+  The name means target stone. Sultans shot at marks here when it was open country, and stones record their shots: two stand in the court of Teşvikiye Mosque,
+  of 1790-91 and of 1811. The stones of 1853-54, which mark the new quarter, stand at the crossing of Teşvikiye, Rumeli and Vali Konağı streets and beside the
+  police station.
+  Worth a look: the mosque, which Abdülmecid built anew; the house that the architect Vedat Tek built for himself in 1913-14; and Maçka Palas of 1922 by
+  Giulio Mongeri, a hotel now. Maçka Park begins at its southern edge.
+  How far it reaches is told in two ways: the English article counts Teşvikiye, Maçka, Osmanbey and Pangaltı as its parts, the Turkish one as its neighbours.

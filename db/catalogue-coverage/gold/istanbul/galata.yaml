@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galata
+ids: {wikidata: Q501817}
+statements:
+  name: Galata
+  alias: [Pera, Γαλατάς, Sykai, Iustinianopolis]
+  shape: area
+  location: {lat: 41.02278, lon: 28.97361}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://en.wikipedia.org/wiki/Beyoğlu", note: "one of the quarters of the district"}
+  access: {value: open, source: "https://www.thetraveler.org/galata-tower-galata-views-streets-cafes-and-smart-tips/", note: "streets, steep and cobbled; 10 to 15 minutes on foot uphill from the tram stop of Karaköy, or down from the upper station of the Tünel (page of August 2026)"}
+  visible: something
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Galata"
+  picture: "Istanbul Galata (54527446009).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Karaköy"
+  - "https://tr.wikipedia.org/wiki/Galata"
+  - "https://de.wikipedia.org/wiki/Galata_(Istanbul)"
+  - "https://www.thetraveler.org/galata-tower-galata-views-streets-cafes-and-smart-tips/"
+  - "https://istanbulclues.com/istanbul-galata-neighborhood/"
+  - "https://en.wikipedia.org/wiki/Beyoğlu"
+unmodelled:
+  - fact: "The admiral Seydi Ali Reis (1498), the banker Abraham Salomon Camondo (1781) and the naturalist Constantine Rafinesque (1783) were born in Galata"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The old quarter on the north shore of the Golden Horn, which climbs from the quays to the Galata Tower: narrow cobbled
+  streets, apartment houses of the 19th century, small shops, cafés and hotels (The Traveler). The Turkish article bounds it by Azapkapı, Tophane
+  and the tower. Its lower part by the bridge is now called Karaköy, and the English and German articles take the two for one;
+  the survey asks for both, and karakoy has a file of its own.
+  It stood in the 13th region of Constantinople about 425, under the name of Sykai; Justinian called it
+  Iustinianopolis. The Genoese were given it in 1267, and their walled town, called Pera as well, gave itself up to Mehmed II
+  in 1453. The walls came down in the 19th century. Banks, synagogues and churches of many rites stand close together in it.
+  Where the name comes from is not known: Gauls, milk and the Italian word for a landing place have been proposed.

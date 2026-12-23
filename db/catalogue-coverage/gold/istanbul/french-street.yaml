@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: french-street
+ids: {wikidata: Q6061491}
+statements:
+  name: French Street
+  alias: [Cezayir Sokağı, Fransız Sokağı, La Rue Française, Cezayir Street, Algeria Street, Cezayir Çıkmazı]
+  shape: point
+  location: {lat: 41.03135, lon: 28.97917}
+  line: {osm: way/28584861}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://de.wikipedia.org/wiki/Cezayir_Sokağı", note: "behind Galatasaray High School"}
+  construction: {from: "2002", until: "2004", source: "https://de.wikipedia.org/wiki/Cezayir_Sokağı", note: "its houses bought up and done over as a French street, with old street lamps from Paris; https://tr.wikipedia.org/wiki/Cezayir_Sokağı puts the work in the last months of 2003"}
+  use: {value: cafés and restaurants, from: "2004-07", source: "https://de.wikipedia.org/wiki/Cezayir_Sokağı", note: "opened with a feast of four days"}
+  access: {value: open, source: "judgement", note: "a public street of steps without cars, open at any time. The last pages read that describe its cafés are of February 2024 (gezibilen.com) and November 2020 (sevenhillssaga.com)"}
+  visible: something
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Cezayir_Sokağı"
+  stood: true
+  picture: "CezayirSk.jpg"
+kinds:
+  squares-and-streets: {type: stairway}
+sources:
+  - "https://tr.wikipedia.org/wiki/Cezayir_Sokağı"
+  - "https://de.wikipedia.org/wiki/Cezayir_Sokağı"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://gezibilen.com/en/travelpoint/istanbul/fransiz-sokagi"
+  - "https://sevenhillssaga.com/en/cezayir-street-cezayir-sokagi/"
+unmodelled: []
+notes: |
+  A steep lane of steps with brightly painted houses, cafés and flowers in the windows, on the way from Beyoğlu down to Tophane. Live music plays in it
+  at night, by a blog of 2020.
+  A company bought most of the houses and sold the street as a piece of Paris; Mehmet Taşdiken led the work, and the city of Paris sent
+  street lamps a hundred years old. Its real name is Cezayir, Algeria, and the change was disputed from the start. After France recognised the genocide of the
+  Armenians the signs with Fransız Sokağı came down, by the Turkish article; the German one has the council leave them up and say that the street had never
+  been renamed. Only some of the houses still use the French name.
+  Wikivoyage has it opened in 2005.

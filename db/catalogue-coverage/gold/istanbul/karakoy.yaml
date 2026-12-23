@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karakoy
+ids: {wikidata: Q2706262}
+statements:
+  name: Karaköy
+  alias: [Galata]
+  shape: area
+  location: {lat: 41.02278, lon: 28.975}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://en.wikipedia.org/wiki/Beyoğlu", note: "one of the quarters of the district"}
+  access: {value: open, source: "https://www.thetraveler.org/karakoy-guide-for-first-time-istanbul-visitors/", note: "streets and quays; tram T1, the lower station of the Tünel and ferries to Kadıköy and Üsküdar, often every 10 to 20 minutes at busy times (page of September 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Karaköy"
+  picture: "Istanbul asv2020-02 img46 Galata Bridge and Tower.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Karaköy"
+  - "https://tr.wikipedia.org/wiki/Karaköy"
+  - "https://www.thetraveler.org/karakoy-guide-for-first-time-istanbul-visitors/"
+  - "https://istanbulclues.com/istanbul-karakoy-neighborhood/"
+  - "https://en.wikipedia.org/wiki/Beyoğlu"
+unmodelled:
+  - fact: "The poet André Chénier was born in Karaköy in Istanbul in 1762"
+    class: person-tie
+    missing: "who was born in a quarter whose house is not known, and when"
+notes: |
+  The port quarter at the north end of the Galata Bridge, where the tram, the Tünel and the ferries meet. Coffee bars, galleries and hotels
+  have moved into its old offices and warehouses round Mumhane Caddesi, beside hardware shops and lunch houses, and from the
+  bridge eastwards the shore is Galataport, with an underground terminal for cruise ships (The Traveler). The English article
+  has Galataport opened in 2022.
+  It has been a harbour since Byzantine times. A French company built its quay from a concession of 1879 to 1895. In the last
+  years of the 19th century the banks and insurers of the empire stood here along Bankalar Caddesi; tools and pipes are sold round Perşembe Pazarı.
+  It is the modern name of old Galata, by the Turkish article; the wider quarter up to the tower has the file galata.

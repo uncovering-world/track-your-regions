@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tunel
+ids: {wikidata: Q387264}
+statements:
+  name: Tünel funicular
+  alias: [Tünel, F2 Karaköy-Beyoğlu, Tarihi Tünel Füniküler Hattı, Tunnel, Metropolitan Railway of Constantinople]
+  shape: line
+  location: {lat: 41.02638, lon: 28.97406}
+  line: [{osm: way/670177728}, {osm: way/1137107307}, {osm: way/1137107306}]
+  length_km: {value: 0.573, source: "https://en.wikipedia.org/wiki/Tünel"}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://www.openstreetmap.org/relation/1765892", note: "by its point, inside OpenStreetMap's outline"}
+  construction:
+    - {from: "1871-06-30", until: "1874-12-05", source: "https://iett.istanbul/icerik/Tunnel", note: "begun on 30 July by https://en.wikipedia.org/wiki/Tünel"}
+    - {from: "1968", until: "1971-11-02", source: "https://iett.istanbul/icerik/Tunnel", note: "made electric; a single track with a passing loop in place of two, by https://de.wikipedia.org/wiki/Tünel , which has the works end on 3 November"}
+  maker: {value: Eugène-Henri Gavand, role: designer, source: "https://en.wikipedia.org/wiki/Tünel", note: "the French engineer whose idea it was, and who held the first concession"}
+  use: {value: funicular railway, from: "1875-01-17", source: "https://iett.istanbul/icerik/Tunnel"}
+  closure: {from: "1968", until: "1971-11-02", source: "https://en.wikipedia.org/wiki/Tünel", note: "for the works; the day of the reopening from https://iett.istanbul/icerik/Tunnel"}
+  access: {value: open, source: "https://tr.wikipedia.org/wiki/Tünel_(İstanbul)", note: "07:00-22:45, a car every 5 minutes, paid like the other city lines; the ride takes about a minute and a half. It was running in 2026: the governor had it stopped for 1 May alone, by https://www.birgun.net/haber/istanbul-abluka-altinda-metro-vapur-ve-yollar-kapatildi-709659"}
+  visible: something
+  website: "https://iett.istanbul/icerik/Tunnel"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tünel"
+  stood: {from: "1874-12-05", source: "https://iett.istanbul/icerik/Tunnel"}
+  picture: "Istanbul asv2020-02 img03 Tünel Beyoğlu station.jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tünel"
+  - "https://tr.wikipedia.org/wiki/Tünel_(İstanbul)"
+  - "https://de.wikipedia.org/wiki/Tünel"
+  - "https://iett.istanbul/icerik/Tunnel"
+  - "https://turkeytravelplanner.com/go/Istanbul/Transport/IstanbulTunel.html"
+  - "https://www.birgun.net/haber/istanbul-abluka-altinda-metro-vapur-ve-yollar-kapatildi-709659"
+  - "https://www.openstreetmap.org/relation/1765892"
+unmodelled: []
+notes: |
+  The world's second oldest underground city railway after London's of 1863: a short funicular between two stations, Karaköy near the Galata
+  Bridge and Tünel Square at the lower end of İstiklal, 61.55 metres higher. It spares the climb up Yüksek Kaldırım, which 40,000
+  people a day walked when Gavand saw it in 1867. The nostalgic tram starts outside the upper station.
+  The Turkish article has the change to electricity begun in 1910. Its first cars were of wood, drawn by a steam engine and lit by gas, and carried goods and animals too. The cars of today are of 2007 by the English
+  article, of 2009 by Turkey Travel Planner. An old car of 1876 is in the Rahmi M. Koç Museum.
+  In the Second World War it stood still for three and a half months for want of parts. On 6 July 1943 a cable broke, and
+  one person died (the German article). In 2007 the tunnel was strengthened against earthquakes.

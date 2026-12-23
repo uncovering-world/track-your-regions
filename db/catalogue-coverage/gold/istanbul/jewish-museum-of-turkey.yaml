@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jewish-museum-of-turkey
+ids: {wikidata: Q1059699}
+statements:
+  name: Jewish Museum of Turkey
+  alias: [Quincentennial Foundation Museum of Turkish Jews, "500. Yıl Vakfı Türk Musevileri Müzesi", Museum of Turkish Jews]
+  shape: point
+  location: {lat: 41.02676, lon: 28.97275}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  part_of: {value: neve-shalom-synagogue, role: component, source: "https://tr.wikipedia.org/wiki/500._Yıl_Vakfı_Türk_Musevileri_Müzesi", note: "beside the synagogue and joined to it by a study hall; the synagogue is visited through the museum's entrance"}
+  founded: {from: "2001-11-25", source: "https://en.wikipedia.org/wiki/Jewish_Museum_of_Turkey", note: "by the Quincentennial Foundation"}
+  use: {value: museum, from: "2016-01-14", source: "https://tr.wikipedia.org/wiki/500._Yıl_Vakfı_Türk_Musevileri_Müzesi"}
+  access: {value: open, source: "https://www.muze500.com/tr/ziyaret.html", note: "Monday to Thursday and Sunday 10:00-17:00, Friday 10:00-13:00, last entry 45 minutes before closing; shut on national and religious holidays; 500 TL for foreigners, 250 TL for Turkish citizens. Bring an identity card or passport; there is a security check (read in December 2026)"}
+  season_rule: {value: "every day but Saturday", source: "https://www.muze500.com/tr/ziyaret.html"}
+  visible: something
+  address: "Büyük Hendek Caddesi No: 39"
+  website: "https://www.muze500.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jewish_Museum_of_Turkey"
+  stood: true
+  picture: "Müze 1. Kat genel görünüm.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jewish_Museum_of_Turkey"
+  - "https://tr.wikipedia.org/wiki/500._Yıl_Vakfı_Türk_Musevileri_Müzesi"
+  - "https://tr.wikipedia.org/wiki/Zülfaris_Sinagogu"
+  - "https://www.muze500.com/tr/ziyaret.html"
+unmodelled: []
+notes: |
+  The life of the Jews of Turkey: their history in Anatolia from the fourth century before Christ, the things of worship, customs from birth to
+  death, feasts, food and the Judeo-Spanish language. The foundation was set up in 1989 by 113 people, Jews and Muslims, for the five
+  hundredth year since the Sephardic Jews came from Spain.
+  No page read tells how old its house of today is. The English article still describes the old one. The Zülfaris Synagogue in Karaköy, known since 1671 and rebuilt
+  probably in 1823, stopped serving as a synagogue in 1985 for want of a congregation. The museum moved from it to Neve Shalom on
+  20 September 2015 and opened again on 14 January 2016.

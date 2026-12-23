@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nostalgic-tram
+ids: {wikidata: Q6088696}
+statements:
+  name: Nostalgic tram on İstiklal
+  alias: [Taksim-Tünel Nostalgia Tramway, Taksim-Tünel Nostaljik Tramvay Hattı, T2 tram, İstiklal tram]
+  shape: line
+  length_km: {value: 1.64, source: "https://iett.istanbul/icerik/Nostalgic-Tramvay"}
+  line: [{osm: way/322208182}, {osm: way/322208184}, {osm: way/4471924}, {osm: way/1498970029}]
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: istiklal-avenue, source: "https://en.wikipedia.org/wiki/Istanbul_nostalgic_tramways", note: "it runs down the middle of the avenue"}
+  access: {value: open, source: "https://www.thetraveler.org/best-things-to-do-in-taksim-square-and-istiklal-avenue/", note: "paid with the city's transport card, Istanbulkart; it may be stopped for security on some days (page of September 2026). From 07:00 to 20:00 every 10 to 20 minutes, by https://en.wikipedia.org/wiki/Istanbul_nostalgic_tramways"}
+  visible: something
+  website: "https://iett.istanbul/icerik/Nostalgic-Tramvay"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_nostalgic_tramways"
+  picture: "Istanbul Istiklal cad. tram - Galatasaray Lisesi.JPG"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_nostalgic_tramways"
+  - "https://tr.wikipedia.org/wiki/İstanbul_nostaljik_tramvayı"
+  - "https://iett.istanbul/icerik/Nostalgic-Tramvay"
+  - "https://www.thetraveler.org/best-things-to-do-in-taksim-square-and-istiklal-avenue/"
+  - "https://www.dunya.com/gundem/ibb-duyurdu-istiklal-caddesine-bataryali-tramvay-geliyor-haberi-723790"
+unmodelled:
+  - fact: "The nostalgic tram on İstiklal Avenue has run since 29 December 1990"
+    class: first-date
+    missing: "the date a line began; a line that is no building states no stood"
+notes: |
+  The red tram of İstiklal, a single track with five stops between Taksim and Tünel; the two cars pass each other at Galatasaray Square.
+  It came when the street was closed to cars in 1990. The city's transport company says that old cars were taken out of the museum for it; the English
+  article says that cars were built after the old ones.
+  The old trams ran on this side of the city until 1961: until 12 January by both articles, until 12 August by the company.
+  In April 2024 the city began to try a car with a battery that looks the same, and said that all would run so in time
+  and that the wires over the street would go. No page read says how far that has come.
+  The Wikidata item and the articles are also on the other old-fashioned line, the T3 ring from Kadıköy to Moda, which opened on 1 November 2003.

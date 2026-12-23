@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miniaturk
+ids: {wikidata: Q1085952}
+statements:
+  name: Miniatürk
+  alias: [Minyatür Türkiye Parkı, Miniaturk Museum]
+  shape: area
+  location: {lat: 41.06, lon: 28.94861}
+  outline: {osm: way/1041976901}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://www.openstreetmap.org/relation/1765892", note: "by its point, inside OpenStreetMap's outline"}
+  construction: {from: "2001-06-30", until: "2003-05-02", source: "https://tr.wikipedia.org/wiki/Miniatürk"}
+  use: {value: miniature park, from: "2003-05-02", source: "https://www.miniaturk.com.tr/hakkimizda"}
+  access: {value: open, source: "https://www.miniaturk.com.tr/ziyaret-bilgileri", note: "10:00-18:00; 330 TL, for foreigners 900 TL by https://www.miniaturk.com.tr/bilet-fiyatlari ; by card only, no cash; wheelchairs are lent at the entrance (read in December 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://www.miniaturk.com.tr/ziyaret-bilgileri"}
+  visible: something
+  address: "Örnektepe Mahallesi, İmrahor Caddesi No. 7, Sütlüce"
+  website: "https://www.miniaturk.com.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Miniatürk"
+  stood: {from: "2003", source: "https://www.miniaturk.com.tr/hakkimizda"}
+  picture: "Miniatürk genel görünüm.JPG"
+kinds:
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Miniatürk"
+  - "https://tr.wikipedia.org/wiki/Miniatürk"
+  - "https://www.miniaturk.com.tr/hakkimizda"
+  - "https://www.miniaturk.com.tr/ziyaret-bilgileri"
+  - "https://www.miniaturk.com.tr/bilet-fiyatlari"
+  - "https://www.openstreetmap.org/relation/1765892"
+unmodelled: []
+notes: |
+  Turkey in models at one twenty-fifth of the real size, in the open air on the Golden Horn: mosques, palaces, bridges, castles, the rocks of Cappadocia and the
+  terraces of Pamukkale, and two buildings that are lost, the Temple of Artemis and the Mausoleum of Halicarnassus. The park speaks of 138 models,
+  and counts 62 of Istanbul, 64 of Anatolia and 13 of Ottoman lands abroad, which make 139; the English article has 135.
+  The models stand on 15,000 of its 60,000 square metres. There are also a small train, a maze and a flight simulator. The city's
+  company Kültür AŞ runs it. The Museum Pass is not valid.

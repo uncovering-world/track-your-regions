@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: painting-and-sculpture-museum
+ids: {wikidata: Q6447963}
+statements:
+  name: Istanbul Museum of Painting and Sculpture
+  alias: [İstanbul Resim ve Heykel Müzesi, İRHM, Istanbul Painting and Sculpture Museum]
+  shape: point
+  location: {value: {lat: 41.02744, lon: 28.98428}, source: "https://www.openstreetmap.org/node/8050489585"}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://irhm.msgsu.edu.tr/ziyaret/", note: "at Tophane, on the shore road"}
+  founded: {from: "1937-07-18", source: "https://irhm.msgsu.edu.tr/muze-hakkinda/", note: "the day Atatürk gave it the Crown Prince's apartments of Dolmabahçe Palace; it opened there on 20 September 1937"}
+  construction:
+    - {until: "1955", source: "https://tr.wikipedia.org/wiki/İstanbul_Resim_ve_Heykel_Müzesi", note: "Antrepo No. 5, a warehouse of the port; 1960 in another place of the same page"}
+    - {from: "2012", until: "2021", source: "https://irhm.msgsu.edu.tr/muze-hakkinda/", note: "made over into a museum; https://tr.wikipedia.org/wiki/İstanbul_Resim_ve_Heykel_Müzesi has a new building on the old foundations, with the old front repeated, begun in 2011"}
+  maker:
+    - {value: Sedad Hakkı Eldem, role: architect, source: "https://irhm.msgsu.edu.tr/muze-hakkinda/", note: "of the warehouse"}
+    - {value: Emre Arolat, role: architect, source: "https://irhm.msgsu.edu.tr/muze-hakkinda/", note: "of the museum in it"}
+  use:
+    - {value: warehouse, from: "1955", until: "", source: "https://tr.wikipedia.org/wiki/İstanbul_Resim_ve_Heykel_Müzesi"}
+    - {value: exhibition hall, from: "2014-02-15", until: "", source: "https://tr.wikipedia.org/wiki/İstanbul_Resim_ve_Heykel_Müzesi", note: "on the entrance floor, while the works went on"}
+    - {value: museum, from: "2021-12", source: "https://irhm.msgsu.edu.tr/muze-hakkinda/"}
+  access: {value: open, source: "https://irhm.msgsu.edu.tr/ziyaret/", note: "10:00-17:00, Tuesday to 20:00; shut on 1 January and the first day of the religious holidays; 550 TL for foreigners, 200 TL for Turkish citizens (read in December 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://irhm.msgsu.edu.tr/ziyaret/"}
+  visible: something
+  address: "Meclis-i Mebusan Caddesi No: 6, Tophane"
+  website: "https://irhm.msgsu.edu.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Museum_of_Painting_and_Sculpture"
+  stood: {from: "1955", source: "https://tr.wikipedia.org/wiki/İstanbul_Resim_ve_Heykel_Müzesi", note: "the warehouse, made over by the museum's own page, https://irhm.msgsu.edu.tr/muze-hakkinda/ ; this page too has its front and its frame kept in one place, and in another a new building on the old foundations. https://en.wikipedia.org/wiki/Istanbul_Museum_of_Painting_and_Sculpture has it pulled down and rebuilt"}
+  picture: "Istanbul Painting and Sculpture Museum.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Museum_of_Painting_and_Sculpture"
+  - "https://tr.wikipedia.org/wiki/İstanbul_Resim_ve_Heykel_Müzesi"
+  - "https://irhm.msgsu.edu.tr/muze-hakkinda/"
+  - "https://irhm.msgsu.edu.tr/ziyaret/"
+  - "https://visit.istanbul/istanbul-museumpainting-and-sculpture"
+  - "https://www.openstreetmap.org/node/8050489585"
+unmodelled: []
+notes: |
+  Turkey's first museum of painting and sculpture, of the Mimar Sinan Fine Arts University: Ottoman and Turkish art of the 19th and 20th
+  centuries, about 12,000 works by the Turkish article.
+  From 1937 it was in the Crown Prince's apartments of Dolmabahçe Palace; it was shut there from about 1939 to 1951 and from 1976 to 1981.
+  It closed in the palace for good in 2007, showed a part of its opening exhibition there once more in 2009, and moved its works to Antrepo No. 5
+  in 2011. The building was finished in 2021, and the exhibition of December 2021 began its opening.
+  The city's guide still puts it at Dolmabahçe, on a page dated March 2026. It is at Tophane, beside İstanbul Modern.

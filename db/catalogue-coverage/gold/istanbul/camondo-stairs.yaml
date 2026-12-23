@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camondo-stairs
+ids: {wikidata: Q6027749}
+statements:
+  name: Camondo Stairs
+  alias: [Kamondo Merdivenleri, Kamondo Stairs, Camondo Steps]
+  shape: point
+  location: {lat: 41.02397, lon: 28.97378}
+  line: {osm: way/319029239}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: galata, source: "https://en.wikipedia.org/wiki/Camondo_Stairs"}
+  construction: {from: "1870~", until: "1880~", source: "https://en.wikipedia.org/wiki/Camondo_Stairs", note: "https://tr.wikipedia.org/wiki/Kamondo_Merdivenleri has the 1850s"}
+  access: {value: open, source: "judgement", note: "a public stairway, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Camondo_Stairs"
+  stood: {from: "1880~", source: "https://en.wikipedia.org/wiki/Camondo_Stairs"}
+  picture: "İstanbul - Kamondo Merdivenleri - Mart 2013.JPG"
+kinds:
+  squares-and-streets: {type: stairway}
+sources:
+  - "https://en.wikipedia.org/wiki/Camondo_Stairs"
+  - "https://tr.wikipedia.org/wiki/Kamondo_Merdivenleri"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+unmodelled: []
+notes: |
+  A curving double stairway, part Neo-Baroque and part early Art Nouveau, from Bankalar Caddesi up towards the Galata Tower. The banker Abraham Salomon Camondo
+  paid for it, so that he could walk from his house on the street above to his bank below, and his children to the Austrian
+  school. The six-sided shape is thought to have been drawn so that a child who slipped would not fall all the way down (Turkish article).
+  Who designed it no page read says.
+  Henri Cartier-Bresson photographed it in 1964.

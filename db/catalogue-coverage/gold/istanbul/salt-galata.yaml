@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: salt-galata
+ids: {wikidata: [Q133490906, Q3169139]}
+statements:
+  name: SALT Galata
+  alias: [Ottoman Bank building, Ottoman Bank Headquarters, Osmanlı Bankası Genel Müdürlük binası, Salt Galata]
+  shape: point
+  location: {lat: 41.02392, lon: 28.97349}
+  outline: {osm: way/165520904}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: karakoy, source: "https://saltonline.org/en/about-salt"}
+  construction:
+    - {until: "1892", source: "https://en.wikipedia.org/wiki/Salt_Research", note: "the bank; 1890 by https://tr.wikipedia.org/wiki/Osmanlı_Bankası"}
+    - {until: "2011", source: "https://en.wikipedia.org/wiki/Salt_Research", note: "a fourth floor on top, and an annex on the side of the Golden Horn"}
+  maker:
+    - {value: Alexandre Vallaury, role: architect, source: "https://en.wikipedia.org/wiki/Salt_Research", note: "of the bank"}
+    - {value: Han Tümertekin, role: architect, source: "https://en.wikipedia.org/wiki/Salt_Research", note: "of the works of 2011, with his office Mimarlar Tasarım"}
+  use:
+    - {value: bank head office, from: "1892-05-27", until: "1999", source: "https://tr.wikipedia.org/wiki/SALT", note: "of the Ottoman Bank"}
+    - {value: archive and research centre, from: "1998", until: "2010", source: "https://en.wikipedia.org/wiki/Salt_Research", note: "of the Ottoman Bank, with a branch of the bank on the ground floor; the end by https://tr.wikipedia.org/wiki/SALT"}
+    - {value: arts centre, from: "2011-11-22", source: "https://tr.wikipedia.org/wiki/SALT", note: "with a library, an archive and the Ottoman Bank Museum"}
+  access: {value: open, source: "https://saltonline.org/en/visit", note: "Tuesday to Saturday 11:00-19:00, Sunday 11:00-18:00; free; shut on 1 January, 1 May and the first two days of the two great feasts (read in December 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://saltonline.org/en/visit", note: "the page lists Tuesday to Sunday"}
+  visible: something
+  address: "Bankalar Caddesi 11, Karaköy"
+  website: "https://saltonline.org/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Salt_Research"
+  stood: {from: "1892", source: "https://tr.wikipedia.org/wiki/SALT"}
+  picture: "Ottoman Bank head office, now SALT Galata, İstanbul, 12967651205.jpg"
+kinds:
+  art-museums: {}
+  architecture: {}
+  universities-and-libraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Salt_Research"
+  - "https://tr.wikipedia.org/wiki/SALT"
+  - "https://tr.wikipedia.org/wiki/Osmanlı_Bankası"
+  - "https://en.wikipedia.org/wiki/Bankalar_Caddesi"
+  - "https://saltonline.org/en/visit"
+  - "https://saltonline.org/en/about-salt"
+unmodelled: []
+notes: |
+  The head office of the Ottoman Bank on Bankalar Caddesi, the street of banks, now a house for exhibitions and research. A hall open through the floors
+  above, a library on the ground floor, exhibitions, the small museum of the bank, a bookshop, a café and the restaurant Neolokal. The
+  street front is neoclassical, the back towards the Golden Horn in an Oriental manner. Number 11 is one half of a twin
+  building with number 13.
+  SALT was founded by Garanti Bank in April 2011 from three institutions of the bank. It has a second house, Salt Beyoğlu, at
+  İstiklal Caddesi 136, which is not this place. The Wikipedia articles are on the institution, one of the two Wikidata items on the building.
+  Yegân Kahya led the restoration of the old parts in 2011. The Camondo Stairs begin on the same street.
