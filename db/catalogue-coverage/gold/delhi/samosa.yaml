@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samosa
+ids: {wikidata: Q491517}
+statements:
+  name: Samosa
+  alias: [Singara, Samsa, Sambusak, समोसा]
+  shape: none
+  placed_in:
+    - {value: India, source: "https://en.wikipedia.org/wiki/Samosa", note: "potato, peas and onion in the north; the smaller singara in the east; chamuças in Goa"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Samosa", note: "among them the paper-thin kaghazi samosa of Karachi"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Samosa", note: "both the flat samosa and the shingara"}
+    - {value: Nepal, source: "https://en.wikipedia.org/wiki/Samosa", note: "singada in its east"}
+    - {value: Maldives, source: "https://en.wikipedia.org/wiki/Samosa", note: "bajiyaa, with fish and onion"}
+    - {value: Myanmar, source: "https://en.wikipedia.org/wiki/Samosa", note: "samuza, also cut up in a salad"}
+    - {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Samosa", note: "samsa, with meat, baked in a tandoor"}
+    - {value: Tajikistan, source: "https://en.wikipedia.org/wiki/Samosa", note: "sambusa-i varaki, baked in a tandoor"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Samosa", note: "sambuseh, rare there now"}
+    - {value: Somalia, source: "https://en.wikipedia.org/wiki/Samosa", note: "sambuus"}
+    - {value: France > Réunion, source: "https://en.wikipedia.org/wiki/Samosa", note: "samoussa"}
+    - {value: South Africa, source: "https://en.wikipedia.org/wiki/Samosa", note: "samoosa, smaller than the Indian one"}
+    - {value: Ghana, source: "https://en.wikipedia.org/wiki/Samosa", note: "a street food"}
+    - {value: Nigeria, source: "https://en.wikipedia.org/wiki/Samosa", note: "among the small chops of parties"}
+    - {value: Angola, source: "https://en.wikipedia.org/wiki/Samosa", note: "chamuças"}
+    - {value: Portugal, source: "https://en.wikipedia.org/wiki/Samosa", note: "chamuças"}
+  held_at:
+    - {value: hanuman-temple-connaught-place, source: "https://delhitourism.gov.in/dt/food_tour/shri_hanuman_kachori_wala.html", note: "Shri Hanuman Kachori Wala by the temple, open 8:00 to 22:00"}
+    - {value: old-famous-jalebi-wala, source: "https://oteats.outlooktraveller.com/features/guides/5-legendary-restaurants-in-delhi-that-are-over-100-years-old", note: "beside the jalebi (page of June 2025)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Samosa"
+  picture: "Samosa with Cilantro Chutney, New Delhi.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Samosa"
+  - "https://delhitourism.gov.in/dt/food_tour/shri_hanuman_kachori_wala.html"
+  - "https://oteats.outlooktraveller.com/features/guides/5-legendary-restaurants-in-delhi-that-are-over-100-years-old"
+unmodelled:
+  - fact: "Samosa is eaten in many countries, and a traveller in Delhi expects it at every tea stall"
+    class: belongs-elsewhere
+    missing: "a dish of many countries at home in a city: no page gives Delhi a samosa of its own, so it is not placed there and only held_at ties it to the city"
+  - fact: "Samosa is sold by sweet shops and stalls all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Amir Khusrau, poet of the Delhi Sultanate, wrote about 1300 that its princes and nobles enjoyed samosas of meat, ghee and onion"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  A fried pastry, most often a three-sided one of white flour filled with spiced potato, peas and onion, served hot with chutney.
+  It came to India in the 13th or 14th century with cooks from the Middle East and Central Asia who worked in the kitchens of the
+  Delhi sultans; Ibn Battuta was served one, of minced meat and nuts, at the court of Muhammad bin Tughluq.
+  Its name is Middle Persian. The item and the article are of the whole family.

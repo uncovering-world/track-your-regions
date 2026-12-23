@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: butter-chicken
+ids: {wikidata: Q1322549}
+statements:
+  name: Butter chicken
+  alias: [Murgh makhani, Chicken makhani]
+  shape: none
+  placed_in:
+    - {value: India > Delhi, source: "https://en.wikipedia.org/wiki/Butter_chicken", note: "popularised by Moti Mahal in Daryaganj in the 1950s, and a staple of the city's cooking"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Butter_chicken", note: "common in the whole country"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Butter_chicken", note: "common there; the Gujral family says that it was made first in Peshawar"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Butter_chicken", note: "common there"}
+    - {value: Canada, source: "https://en.wikipedia.org/wiki/Butter_chicken", note: "as a filling of pizza, poutine, wraps and rolls"}
+    - {value: Australia, source: "https://en.wikipedia.org/wiki/Butter_chicken", note: "as a filling of pies"}
+    - {value: New Zealand, source: "https://en.wikipedia.org/wiki/Butter_chicken", note: "as a filling of pies"}
+  held_at:
+    - {value: moti-mahal, source: "https://en.wikipedia.org/wiki/Butter_chicken", note: "often said to have been invented there"}
+    - {value: kake-da-hotel, source: "https://delhitourism.gov.in/dt/food_tour/kake-da-hotel.html"}
+    - {value: al-jawahar, source: "https://delhitourism.gov.in/dt/food_tour/al-jawahar.html"}
+    - {value: old-delhi, source: "https://delhitourism.gov.in/dt/food_tour/aslam_butter_chicken_corner.html", note: "Aslam Butter Chicken Corner by Jama Masjid, grilled chicken in a butter gravy"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Butter_chicken"
+  picture: "Butter Chicken.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Butter_chicken"
+  - "https://delhitourism.gov.in/dt/food_tour/kake-da-hotel.html"
+  - "https://delhitourism.gov.in/dt/food_tour/al-jawahar.html"
+  - "https://delhitourism.gov.in/dt/food_tour/aslam_butter_chicken_corner.html"
+  - "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to"
+  - "https://www.barandbench.com/news/moti-mahal-daryaganj-delhi-high-court-butter-chicken-dal-makhani"
+  - "https://www.thenationalnews.com/news/asia/2024/05/24/butter-chicken-daryaganj-moti-mahal-delux"
+  - "https://www.barandbench.com/news/butter-chicken-dispute-daryaganj-says-moti-mahal-defamed-it"
+  - "https://oteats.outlooktraveller.com/features/guides/a-butter-chicken-lover-these-hotspots-in-delhi-will-never-disappoint"
+  - "https://motimahal.in/our-story/"
+  - "https://www.tribuneindia.com/news/business/5-most-popular-butter-chicken-restaurants-in-delhi-ncr-2026/"
+unmodelled:
+  - fact: "Moti Mahal Delux claims butter chicken for the forebear of its owners, Kundan Lal Gujral, and the Daryaganj chain for Kundan Lal Jaggi; the dispute has been before the Delhi High Court since January 2024"
+    class: attributed-maker
+    missing: "a maker by contested claim, and whose claim it is; a dish has no maker field"
+  - fact: "Butter chicken is told to date from 1947 or the 1950s at Moti Mahal in Delhi, or from the 1920s or 1930s in Peshawar; its English name was first printed in 1975"
+    class: first-date
+    missing: "when a dish was first made and first named, by whose account"
+  - fact: "Butter chicken is on the menu of Punjabi and Mughlai restaurants all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Tandoori chicken in a smooth gravy of tomato and butter, eaten with naan. Moti Mahal's story is that leftover chicken from
+  the tandoor was drying out and was saved in the gravy; Daryaganj's, that it was put together for a late guest in 1947.
+  The two men, Kundan Lal Gujral and Kundan Lal Jaggi, were refugees from Peshawar and, with Thakur Dass, partners in Moti
+  Mahal. In January 2024 the Gujral family's Moti Mahal sued the restaurant chain Daryaganj, begun in 2019 by a grandson of
+  Jaggi, over its line "inventors of butter chicken and dal makhani". In March 2024 Daryaganj complained to the court of
+  remarks to a newspaper. The National of 24 May 2024 expected the next hearing on 29 May. No page read tells of a judgment by
+  December 2026; a paid article of May 2026 in The Tribune still tells Daryaganj's story and credits Jaggi, in 1947.
+  Monish Gujral said in 2024 that the dish was made in Peshawar before partition; his own book of 2013 gave it to Moti Mahal
+  in the 1950s.

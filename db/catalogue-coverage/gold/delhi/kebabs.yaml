@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kebabs
+statements:
+  name: Kebabs of Delhi
+  alias: [Kababs, Seekh kebab, Shami kebab, Burra kebab]
+  shape: none
+  placed_in: {value: India > Delhi, source: "https://so.city/delhi/article/rich-spicy-and-satisfyingly-meaty-join-us-on-our-kebab-trail-through-the-city", note: "the kebabs of the city's own houses; the single kinds have homes elsewhere too, told in the notes"}
+  held_at:
+    - {value: karims, source: "https://so.city/delhi/article/rich-spicy-and-satisfyingly-meaty-join-us-on-our-kebab-trail-through-the-city", note: "shami kebab above all (page of November 2024)"}
+    - {value: al-jawahar, source: "https://delhitourism.gov.in/dt/food_tour/al-jawahar.html", note: "seekh kebab"}
+    - {value: nizamuddin-basti, source: "https://lbb.in/delhi/food-nizamuddin-basti/", note: "Ghalib Kabab Corner, shop 57 on Mirza Ghalib Road"}
+    - {value: old-delhi, source: "https://delhitourism.gov.in/dt/food_tour/abdul_ghani_qureshi_kabab_corner.html", note: "Qureshi Kabab Corner by Jama Masjid, open 17:00 to 24:00"}
+    - {value: kake-da-hotel, source: "https://curlytales.com/kake-da-hotel-in-delhi-serves-the-best-rogan-josh-chicken-seekh-kebabs", note: "chicken seekh kebab (page of March 2022)"}
+  picture: "Grilled Kebabs.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://so.city/delhi/article/rich-spicy-and-satisfyingly-meaty-join-us-on-our-kebab-trail-through-the-city"
+  - "https://delhitourism.gov.in/dt/food_tour/al-jawahar.html"
+  - "https://lbb.in/delhi/food-nizamuddin-basti/"
+  - "https://delhitourism.gov.in/dt/food_tour/abdul_ghani_qureshi_kabab_corner.html"
+  - "https://curlytales.com/kake-da-hotel-in-delhi-serves-the-best-rogan-josh-chicken-seekh-kebabs"
+  - "https://en.wikipedia.org/wiki/Seekh_kebab"
+  - "https://en.wikipedia.org/wiki/Shami_kebab"
+  - "https://en.wikipedia.org/wiki/Kebab"
+unmodelled:
+  - fact: "Kebabs are grilled at stalls and houses all over Delhi, most thickly round Jama Masjid and in Nizamuddin Basti"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  The survey's entry is the group: seekh, minced meat on a skewer over coals or in the tandoor; shami, a fried patty of minced
+  meat and chickpeas; burra, of mutton or chicken in a marinade.
+  Seekh kebab is made in the whole Indian subcontinent; shami comes from the Lucknow region and is eaten in India, Pakistan and
+  Bangladesh. Kakori kebab is named after a town of Uttar Pradesh and galouti is of Awadh; both are sold in Delhi.
+  The meat is mutton, chicken or buffalo; the bada kebab of Nizamuddin is buffalo, not beef, as a writer on the lanes explains.
+  The Kebab items of Wikidata are of the whole world's kebabs or of one kind each, so none is stated.

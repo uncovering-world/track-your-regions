@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: indian-coffee-house
+statements:
+  name: Indian Coffee House, Mohan Singh Place
+  alias: [Indian Coffee House, India Coffee House]
+  shape: point
+  location: {value: {lat: 28.630605, lon: 77.216175}, source: "https://www.district.in/dining/ncr/indian-coffee-house-connaught-place-new-delhi"}
+  placed_in: India > Delhi
+  within: {value: connaught-place, source: "https://thepatriot.in/culture/history/the-coffee-house-delhi-refuses-to-forget-80882", note: "in the Mohan Singh Place shopping centre on Baba Kharak Singh Marg"}
+  founded: {from: "1957", source: "https://thepatriot.in/culture/history/the-coffee-house-delhi-refuses-to-forget-80882", note: "as the Tent Coffee House of the workers' cooperative, opened on 27 December 1957 where Palika Bazaar is now"}
+  use:
+    - {value: cafe, from: "1975~", source: "https://thedelhiwalla.blog/2009/06/05/city-institution-%e2%80%93-indian-coffee-house-baba-kharak-singh-marg/", note: "in this building; 1975 by a regular, after the demolition of 1976 by Patriot"}
+  access: {value: open, source: "https://www.district.in/dining/ncr/indian-coffee-house-connaught-place-new-delhi", note: "9:00 to 20:30 every day (page of December 2026)"}
+  visible: something
+  address: "2nd Floor, Mohan Singh Place, Baba Kharak Singh Marg, New Delhi"
+  stood: true
+  picture: "Mohan Singh Place - Commercial Complex - Baba Kharak Singh Marg - New Delhi 2014-05-14 3542.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://thepatriot.in/culture/history/the-coffee-house-delhi-refuses-to-forget-80882"
+  - "https://thedelhiwalla.blog/2009/06/05/city-institution-%e2%80%93-indian-coffee-house-baba-kharak-singh-marg/"
+  - "https://www.district.in/dining/ncr/indian-coffee-house-connaught-place-new-delhi"
+  - "https://so.city/delhi/article/10-seriously-iconic-delhi-restaurants-over-50-years-old-and-still-standing-strong"
+unmodelled:
+  - fact: "M.F. Husain and Inder Kumar Gujral, later prime minister, were regulars of the Tent Coffee House, and Vishnu Prabhakar, Bhisham Sahni and Rajendra Yadav of the Indian Coffee House at Mohan Singh Place"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A plain upstairs coffee house with a hall, a corridor and a roof terrace, run by the Indian Coffee Workers' Cooperative
+  Society. Delhi's first coffee house of the Coffee Board, near Janpath, was shut in 1950. Its workers struck, and with the
+  help of the socialist leader Ram Manohar Lohia they opened one of their own; politicians, writers and union men met there.
+  It was demolished in the Emergency, in 1976, and Palika Bazaar was built on the ground.
+  In June 2009 the cooperative spoke of closing for lack of income. Patriot found it lively in January 2026.
+  The picture shows the building it is in. The item found on Wikidata is of the whole chain, so none is stated.

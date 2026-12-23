@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lohri
+ids: {wikidata: Q3006213}
+statements:
+  name: Lohri in Delhi
+  alias: [Lohri, लोहड़ी]
+  shape: none
+  placed_in: India > Delhi
+  season: {value: "held:01-13/01-14", source: "https://en.wikipedia.org/wiki/Lohri", note: "13 January every year by Delhi Tourism"}
+  occurrence: {from: "2026-01-13", until: "2026-01-13", source: "https://www.tribuneindia.com/news/business/india-habitat-centre-celebrated-lohri-with-folk-music-festive-flavours-and-community-spirit/"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/festivals/lohri.html", note: "the public bonfire is at Dilli Haat in Janakpuri; most keep the feast at home or with their neighbours"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lohri"
+  picture: "Lohri Festival.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://delhitourism.gov.in/dt/festivals/lohri.html"
+  - "https://en.wikipedia.org/wiki/Lohri"
+  - "https://www.tribuneindia.com/news/business/india-habitat-centre-celebrated-lohri-with-folk-music-festive-flavours-and-community-spirit/"
+  - "https://www.newsonair.gov.in/festival-of-harvest-lohri-being-celebrated-with-traditional-bonfire-rituals-across-north-india"
+unmodelled:
+  - fact: "Lohri is kept with bonfires before homes and at events all over Delhi, among them at Dilli Haat in Janakpuri"
+    class: one-of-many-places
+    missing: "a feast kept in many places, none of which has a file"
+notes: |
+  The midwinter bonfire of the Punjab, on the evening before Makar Sankranti. People walk round the fire, throw in peanuts,
+  sesame and popcorn, sing of Dulla Bhatti, who freed girls taken to be sold as slaves, and dance the bhangra.
+  Dilli Haat in Janakpuri is another market than the Dilli Haat at INA, which has a file.
+  The feast follows the solar calendar, so its date hardly moves. It is a holiday in Punjab and not in Delhi.
+  The India Habitat Centre has held a bonfire for its members and guests every year since 1999.
+  No page read gives the date of 2027 for Delhi apart.
+  The item and the article are of the feast everywhere, not of Delhi's. The picture was taken in Delhi in 2017.

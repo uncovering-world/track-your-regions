@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: papri-chaat
+ids: {wikidata: Q7133125}
+statements:
+  name: Papri chaat
+  alias: [Papdi chaat, Papri chat, पापड़ी चाट]
+  shape: none
+  placed_in:
+    - {value: India, source: "https://en.wikipedia.org/wiki/Papri_chat", note: "above all in the north"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Papri_chat", note: "in parts of it"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Papri_chat"}
+    - {value: Nepal, source: "https://en.wikipedia.org/wiki/Papri_chat"}
+  held_at:
+    - {value: padam-chaat-corner, source: "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html", note: "as bhalla papdi, with dahi bhalla"}
+    - {value: kamla-nagar-market, source: "https://delhitourism.gov.in/dt/delhi_delicacies/kamla_nagar.html"}
+    - {value: chandni-chowk, source: "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to", note: "as dahi papdi"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Papri_chat"
+  picture: "Papri Pakori Chat.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Papri_chat"
+  - "https://hi.wikipedia.org/wiki/पापड़ी_चाट"
+  - "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html"
+  - "https://delhitourism.gov.in/dt/delhi_delicacies/kamla_nagar.html"
+  - "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to"
+unmodelled:
+  - fact: "Papri chaat is eaten all over north India, and a traveller in Delhi expects it at a chaat stall"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: no page gives Delhi a papri chaat of its own, so it is not placed there and only held_at ties it to the city"
+  - fact: "Papri chaat is sold by chaat stalls all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "A recipe for papri, as purika, is in the Manasollasa, a Sanskrit book of the 12th century"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Crisp fried wafers of white flour, the papri, laid with boiled potato and chickpeas under curd, tamarind chutney, spice and
+  sev, the thin noodles of chickpea flour. It is sweet, sour and hot at once.
+  The Commons page of the picture does not say where it was taken.

@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paratha
+ids: {wikidata: Q59707}
+statements:
+  name: Paratha
+  alias: [Parantha, Parotta, Palata, Farata, परांठा]
+  shape: none
+  placed_in:
+    - {value: India > Delhi, source: "https://en.wikipedia.org/wiki/Gali_Paranthe_Wali", note: "the lane of Paranthe Wali Gali, with fillings such as cashew, almond, peas and rabri; there they are fried in deep oil (https://curlytales.com/street-food-capital-delhi-chandni-chowk/)"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Paratha", note: "of wholemeal flour in the north; parotta of white flour in the south; triangular in Bengal"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Paratha", note: "among them the dulhan paratha of Hyderabad"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Paratha", note: "the Dhakai paratha, deep-fried, with many layers and a hollow centre"}
+    - {value: Sri Lanka, source: "https://en.wikipedia.org/wiki/Paratha", note: "as godamba roti"}
+    - {value: Afghanistan, source: "https://en.wikipedia.org/wiki/Paratha", note: "naun-i-parauta, leavened"}
+    - {value: Myanmar, source: "https://en.wikipedia.org/wiki/Paratha", note: "palata, with peas or banana in it"}
+    - {value: Mauritius, source: "https://en.wikipedia.org/wiki/Paratha", note: "as farata"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Paratha", note: "as roti canai"}
+    - {value: Singapore, source: "https://en.wikipedia.org/wiki/Paratha", note: "as roti prata"}
+    - {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Paratha", note: "as buss-up-shut, crisp and made with milk"}
+    - {value: Suriname, source: "https://en.wikipedia.org/wiki/Paratha", note: "its roti came from the paratha"}
+    - {value: South Africa, source: "https://en.wikipedia.org/wiki/Paratha", note: "it has its variations there"}
+    - {value: Guyana, source: "https://en.wikipedia.org/wiki/Paratha", note: "by the infobox alone"}
+    - {value: Brunei, source: "https://en.wikipedia.org/wiki/Paratha", note: "by the infobox alone"}
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Paratha", note: "by the infobox alone"}
+    - {value: Maldives, source: "https://en.wikipedia.org/wiki/Paratha", note: "by the infobox alone"}
+    - {value: Thailand, source: "https://en.wikipedia.org/wiki/Paratha", note: "by the infobox alone"}
+    - {value: Nepal, source: "https://en.wikipedia.org/wiki/Paratha", note: "eaten there too"}
+    - {value: Yemen, source: "https://en.wikipedia.org/wiki/Paratha", note: "widespread"}
+    - {value: Oman, source: "https://en.wikipedia.org/wiki/Paratha", note: "widespread"}
+    - {value: United Arab Emirates, source: "https://en.wikipedia.org/wiki/Paratha", note: "as a wrap with potato chips"}
+  held_at:
+    - {value: paranthe-wali-gali, source: "https://oteats.outlooktraveller.com/features/guides/5-legendary-restaurants-in-delhi-that-are-over-100-years-old", note: "Pandit Gaya Prasad Shiv Charan, from 1872 by the page, at no. 34; the page is of June 2025"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Paratha"
+  picture: "A typical plate of parantha sabzi at paranthe wali gali, Delhi, India.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Paratha"
+  - "https://en.wikipedia.org/wiki/Gali_Paranthe_Wali"
+  - "https://curlytales.com/street-food-capital-delhi-chandni-chowk/"
+  - "https://oteats.outlooktraveller.com/features/guides/5-legendary-restaurants-in-delhi-that-are-over-100-years-old"
+  - "https://delhitourism.gov.in/dt/food_tour/pt._babu_ram_devi_dayal_parathe_wale.html"
+unmodelled:
+  - fact: "Paratha is made in homes and eating houses all over Delhi, beside the shops of Paranthe Wali Gali"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Sanskrit recipes for versions of the paratha are known from the 12th century"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  A flat bread of wheat dough folded with ghee into layers and fried on an iron griddle, plain or filled, most often with
+  potato. It is eaten with curd and pickle, at breakfast with tea.
+  In Paranthe Wali Gali, off Chandni Chowk, it comes from a pan of oil and is stuffed with peas, cauliflower, nuts, rabri or
+  papad. The cooks use no onion or garlic. Sweet tamarind chutney, pickle, potato curries and a mash of pumpkin go with it.
+  Delhi Tourism names the rabri, the lime and the papad paratha of the house of Babu Ram Devi Dayal, open 9:00 to 23:00. Where
+  it began is not agreed: the article names Punjab, and older flat breads of Persia or brought by Arabs as possible sources.

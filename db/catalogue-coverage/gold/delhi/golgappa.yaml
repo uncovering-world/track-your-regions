@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: golgappa
+ids: {wikidata: Q2722122}
+statements:
+  name: Golgappa
+  alias: [Panipuri, Phuchka, Pani ke batashe, गोलगप्पा]
+  shape: none
+  placed_in:
+    - {value: India > Delhi, source: "https://en.wikipedia.org/wiki/Panipuri", note: "the Delhi style is filled with both potato and black chickpeas"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Panipuri", note: "in every region, under other names and with other fillings: phuchka in Kolkata, pani puri in Mumbai"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Panipuri", note: "phuchka, filled with chotpoti and topped with egg"}
+    - {value: Nepal, source: "https://en.wikipedia.org/wiki/Panipuri", note: "as pani puri, phuchka or phulki"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Panipuri", note: "golgappe, once from street carts, now more in snack restaurants"}
+  held_at:
+    - {value: chandni-chowk, source: "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to", note: "at Shree Balaji Chaat Bhandar (page of February 2025)"}
+    - {value: padam-chaat-corner, source: "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html"}
+    - {value: kamla-nagar-market, source: "https://delhitourism.gov.in/dt/delhi_delicacies/kamla_nagar.html"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Panipuri"
+  picture: "Golgappe-StreetFood-DelhiNCR08.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Panipuri"
+  - "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to"
+  - "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html"
+  - "https://delhitourism.gov.in/dt/delhi_delicacies/kamla_nagar.html"
+unmodelled:
+  - fact: "Golgappa is sold from stalls all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Golgappa spread across India in the 20th century, and where and when it was first made is unknown"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  A hollow ball of crisp fried dough, broken open with a finger, filled, dipped in spiced water and eaten in one bite. The
+  waters are most often a hot green one of mint or coriander and a sweet one of tamarind. The seller hands them out one by
+  one. Golgappa is the name used in Delhi and in the parts of north India round it. The item and the article are of the whole
+  family. Studies of golgappa sold by street vendors have found bacteria in it: the water often stands in open vessels.

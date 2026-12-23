@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jalebi
+ids: {wikidata: Q59139}
+statements:
+  name: Jalebi
+  alias: [Zulbia, Zalabia, जलेबी]
+  shape: none
+  placed_in:
+    - {value: India, source: "https://en.wikipedia.org/wiki/Jalebi", note: "eaten with curd or rabri in the north"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Jalebi", note: "with warm milk for breakfast in winter"}
+    - {value: Nepal, source: "https://en.wikipedia.org/wiki/Jalebi", note: "as jerry"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Jalebi", note: "by the infobox alone"}
+    - {value: Sri Lanka, source: "https://en.wikipedia.org/wiki/Jalebi", note: "by the infobox alone"}
+    - {value: Fiji, source: "https://en.wikipedia.org/wiki/Jalebi", note: "by the infobox alone"}
+    - {value: Mauritius, source: "https://en.wikipedia.org/wiki/Jalebi", note: "as gateau moutaille"}
+    - {value: Afghanistan, source: "https://en.wikipedia.org/wiki/Jalebi", note: "thinner and without colouring"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Jalebi", note: "zoolbia, with saffron or rose water, for Ramadan"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Jalebi", note: "zulbiya, a sweet of Ganja for Novruz"}
+    - {value: Iraq, source: "https://en.wikipedia.org/wiki/Jalebi", note: "as zalabia"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Jalebi", note: "by the infobox alone"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Jalebi", note: "by the infobox alone"}
+    - {value: Yemen, source: "https://en.wikipedia.org/wiki/Jalebi", note: "a soft fried yeast bread, without syrup"}
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Jalebi", note: "as zalabia"}
+    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Jalebi", note: "as zlabia, above all that of Boufarik"}
+    - {value: Tunisia, source: "https://en.wikipedia.org/wiki/Jalebi", note: "as zlabia, a speciality of Beja"}
+    - {value: Libya, source: "https://en.wikipedia.org/wiki/Jalebi", note: "as zlabia"}
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Jalebi", note: "as mushabak, in the Oromo region"}
+  held_at:
+    - {value: old-famous-jalebi-wala, source: "https://delhitourism.gov.in/dt/food_tour/old_famous_jalebi_wala.html"}
+    - {value: chandni-chowk, source: "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jalebi"
+  picture: "Famous jalebi at Old and famous Jalebiwala shop at Chandni Chowk, DelhiIMG 20150401 135556.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jalebi"
+  - "https://delhitourism.gov.in/dt/food_tour/old_famous_jalebi_wala.html"
+  - "https://so.city/delhi/article/join-us-on-a-chandni-chowk-street-food-trail-you-know-you-want-to"
+unmodelled:
+  - fact: "Jalebi is a sweet of a large part of Asia and of north Africa, and a traveller in Delhi expects it in Chandni Chowk"
+    class: belongs-elsewhere
+    missing: "a dish of many countries at home in a city: no page gives Delhi a jalebi of its own, so it is not placed there and only held_at ties it to the city"
+  - fact: "Jalebi is sold by sweet shops and stalls all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The earliest known recipe of jalebi is in an Arabic cookbook of the 10th century, and a Jain work of about 1450 names it in India"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Batter of white flour poured in rings into hot fat and soaked in sugar syrup.
+  At the Old Famous Jalebi Wala it is fried in ghee, thick, and has rabri, a thick sweet of milk, poured over it.
+  The word comes from the Arabic zulabiya or the Persian zolbiya. The item and the article are of the whole family.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ramlila
+ids: {wikidata: Q167067}
+statements:
+  name: Ramlila in Delhi
+  alias: [Ramlila, Ramleela, Luv Kush Ramlila, रामलीला]
+  shape: none
+  placed_in: India > Delhi
+  held_at: {value: red-fort, source: "https://www.outlooktraveller.com/amp/story/experiences/heritage/dussehra-2025-6-famous-ramlilas-in-delhi-you-must-watch-this-year", note: "the Luv Kush Ramlila on the grounds before the fort"}
+  season: {value: "held:09/10", source: "https://en.wikipedia.org/wiki/Ramlila"}
+  season_rule: {value: "The evenings of Navaratri in the month of Ashvin, in autumn, up to the night of Dussehra, when the effigies are burnt", source: "https://en.wikipedia.org/wiki/Ramlila"}
+  occurrence: {from: "2026-10-11", until: "2026-10-21", source: "https://dailypioneer.com/news/slug-lite/ramleela-productions-integrates-ai-3d-mapping-and-digital-effects-to-create-immersive-audience-experiences?year=2026", note: "the Luv Kush Ramlila, by its programme; on 20 October its effigies stood ready by the Red Fort (https://www.thedailyjagran.com/india/news/from-30-foot-cockroach-effigy-to-221-foot-ravana-how-delhi-ncr-is-celebrating-dussehra-watch-10333402)"}
+  access: {value: open, source: "https://www.outlooktraveller.com/amp/story/experiences/heritage/dussehra-2025-6-famous-ramlilas-in-delhi-you-must-watch-this-year", note: "most are free and open to all; the staged ones indoors, as at Siri Fort Auditorium, have tickets (page of 2025)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ramlila"
+  picture: "RamLila at Red Fort.jpg"
+kinds:
+  festivals-and-events: {}
+  intangible-heritage: {}
+sources:
+  - "https://www.outlooktraveller.com/amp/story/experiences/heritage/dussehra-2025-6-famous-ramlilas-in-delhi-you-must-watch-this-year"
+  - "https://en.wikipedia.org/wiki/Ramlila"
+  - "https://dailypioneer.com/news/slug-lite/ramleela-productions-integrates-ai-3d-mapping-and-digital-effects-to-create-immersive-audience-experiences?year=2026"
+  - "https://www.thedailyjagran.com/india/news/from-30-foot-cockroach-effigy-to-221-foot-ravana-how-delhi-ncr-is-celebrating-dussehra-watch-10333402"
+  - "https://www.tribuneindia.com/news/delhi/rain-fails-to-dampen-dasehras-festive-spirit-in-delhi"
+  - "https://www.gconnect.in/top-stories/central-government-holiday-list-2027.html"
+unmodelled:
+  - fact: "Ramlila is played on many grounds of Delhi, among them Ramlila Maidan, Dwarka, Janakpuri, Rohini and Ashok Vihar"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file that a visitor is sent to"
+notes: |
+  The life of Rama played in the open over some ten evenings, from his exile to the war with Ravana, by actors on a wide stage
+  before a crowd. The last night is Dussehra, which has a file of its own.
+  The Luv Kush committee's play has film and television actors, cranes and in 2026 a screen with computer-made pictures. The
+  one at Ramlila Maidan, near New Delhi station, is known as the traditional one.
+  One comes by metro to Chandni Chowk, best by 18:00.
+  Ramlila was put on UNESCO's list of the intangible heritage of humanity in 2008, by the article.
+  The item is the tradition of all India, though it has the point of Delhi's Ramlila Maidan. The picture is of 2018.

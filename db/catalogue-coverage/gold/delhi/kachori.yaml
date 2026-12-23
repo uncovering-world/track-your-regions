@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kachori
+ids: {wikidata: Q2726464}
+statements:
+  name: Kachori
+  alias: [Kachauri, Kachodi, कचौड़ी]
+  shape: none
+  placed_in:
+    - {value: India > Delhi, source: "https://en.wikipedia.org/wiki/Kachori", note: "the hard form, with a spiced filling"}
+    - {value: India > Rajasthan, source: "https://en.wikipedia.org/wiki/Kachori", note: "believed to have begun in Marwar; Kota, Jodhpur and Bikaner have their own"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Kachori", note: "with other fillings in Gujarat, Maharashtra, Bengal and the Bhojpuri country"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Kachori", note: "by the infobox alone"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Kachori", note: "by the infobox alone"}
+    - {value: Nepal, source: "https://en.wikipedia.org/wiki/Kachori", note: "by the infobox alone"}
+    - {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Kachori", note: "by the infobox alone"}
+  held_at:
+    - {value: nai-sarak, source: "https://delhitourism.gov.in/dt/food_tour/jung_bahadur_kachori_wala_(jb_kachori_wala).html", note: "Jung Bahadur, open 10:30 to 19:30, not on Sundays"}
+    - {value: hanuman-temple-connaught-place, source: "https://delhitourism.gov.in/dt/food_tour/shri_hanuman_kachori_wala.html", note: "Shri Hanuman Kachori Wala, for over 40 years"}
+    - {value: padam-chaat-corner, source: "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html", note: "broken up as kachori chaat"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kachori"
+  picture: "Urad Dal Kachori.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kachori"
+  - "https://delhitourism.gov.in/dt/food_tour/jung_bahadur_kachori_wala_(jb_kachori_wala).html"
+  - "https://delhitourism.gov.in/dt/food_tour/shri_hanuman_kachori_wala.html"
+  - "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html"
+unmodelled:
+  - fact: "Kachori is sold by sweet shops and stalls all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Recipes like kachori stand in the Susruta Samhita and in a Jain text of the 7th century; Banarasidas bought kachoris daily in 1613"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  A round fried pastry with a filling of spiced lentils, in Delhi served with a hot potato curry.
+  Jung Bahadur has two shops, one in Nai Sarak and one in Kinari Bazaar, and began as a corner stall.
+  The article speaks of the hard kind with a dry filling as the one of Delhi and does not say more of it.
+  The Commons page of the picture does not say where it was taken.

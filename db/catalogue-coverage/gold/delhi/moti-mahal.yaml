@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moti-mahal
+ids: {wikidata: Q17074715}
+statements:
+  name: Moti Mahal
+  shape: point
+  location: {value: {lat: 28.646492, lon: 77.24012}, source: "https://www.district.in/dining/ncr/moti-mahal-restaurant-daryaganj-new-delhi"}
+  placed_in: India > Delhi
+  within: {value: old-delhi, source: "https://en.wikipedia.org/wiki/Butter_chicken", note: "in Daryaganj"}
+  founded: {from: "1947", source: "https://en.wikipedia.org/wiki/Moti_Mahal_(restaurant)", note: "by Kundan Lal Gujral, Kundan Lal Jaggi and Thakur Das Magu"}
+  use:
+    - {value: restaurant, from: "1947", source: "https://en.wikipedia.org/wiki/Moti_Mahal_(restaurant)"}
+  access: {value: open, source: "https://www.district.in/dining/ncr/moti-mahal-restaurant-daryaganj-new-delhi", note: "11:00 to 23:59 (page of December 2026); 12:00 to 23:00 every day by Outlook Traveller in February 2026"}
+  visible: something
+  address: "3704, Netaji Subhash Marg, Daryaganj, Delhi 110002"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moti_Mahal_(restaurant)"
+  stood: true
+  picture: "Kundan Lal Jaggi at First Moti Mahal.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moti_Mahal_(restaurant)"
+  - "https://www.district.in/dining/ncr/moti-mahal-restaurant-daryaganj-new-delhi"
+  - "https://oteats.outlooktraveller.com/features/guides/a-butter-chicken-lover-these-hotspots-in-delhi-will-never-disappoint"
+  - "https://www.thenationalnews.com/news/asia/2024/05/24/butter-chicken-daryaganj-moti-mahal-delux"
+  - "https://so.city/delhi/article/10-seriously-iconic-delhi-restaurants-over-50-years-old-and-still-standing-strong"
+  - "https://motimahal.in/our-story/"
+  - "https://motimahal.in/?p=28078"
+  - "https://en.wikipedia.org/wiki/Tandoori_chicken"
+  - "https://en.wikipedia.org/wiki/Butter_chicken"
+unmodelled:
+  - fact: "Jawaharlal Nehru ate tandoori chicken at Moti Mahal, and its site names Richard Nixon and Jacqueline Kennedy among the guests"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The house from which butter chicken and tandoori chicken spread; whose invention they are is told in those two files. The
+  three founders were refugees from Peshawar, where they had worked in an eating house of the same name. They began with a
+  booth. The partners dissolved the business in 1992, by The National, and the Gujral family then set up the chain Moti Mahal
+  Delux. So the house in Daryaganj and the chain are two firms. The pages read do not say who owns the house today; the
+  chain's own site tells the history of Daryaganj as its own. The heirs of Jaggi run a third firm, the restaurants named
+  Daryaganj, from 2019. The article and the item are of the chain, with the point of this house.
+  The picture is an old one of the front of the house with its staff.

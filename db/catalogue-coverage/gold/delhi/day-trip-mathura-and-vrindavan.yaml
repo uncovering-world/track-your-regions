@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-mathura-and-vrindavan
+statements:
+  name: Day trip to Mathura and Vrindavan
+  alias: [Braj day trip from Delhi]
+  shape: line
+  placed_in: {value: India > Uttar Pradesh > Mathura, source: "https://en.wikivoyage.org/wiki/Vrindavan", note: "in another state; Vrindavan is Mathura's twin town, 12 km away, both about 150 km south of Delhi"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Vrindavan", note: "the temples are free; Banke Bihari shuts in the afternoon"}
+  picture: "Vishram Ghat.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Mathura"
+  - "https://en.wikivoyage.org/wiki/Vrindavan"
+  - "https://www.thedailyjagran.com/lifestyle/news/best-places-to-visit-near-delhi-in-december-for-a-oneday-road-trip-10338126"
+  - "https://www.outlooktraveller.com/destinations/india/how-to-spend-48-hours-in-mathura-and-vrindavan-this-janmashtami"
+  - "https://curlytales.com/india/travel/vrindavans-banke-bihari-temple-extends-darshan-timings-sets-up-systematic-queuing-system-for-devotees/"
+unmodelled: []
+notes: |
+  The land of Krishna in the state of Uttar Pradesh: Mathura is held to be his birthplace, Vrindavan the forest of his
+  childhood. In Mathura one sees the Krishna Janmabhoomi, with the cell he is said to have been born in, the Dwarkadhish
+  temple of 1814 and the steps of Vishram Ghat on the Yamuna. In Vrindavan there are the Banke Bihari temple, the grove
+  Nidhivan, the ISKCON temple and the Prem Mandir of 2012 with its light show. Mathura's sweet is the peda.
+  By car it is 140 to 160 km and 3 to 3.5 hours; by train 2 to 3 hours to Mathura Junction, and a rickshaw on to Vrindavan.
+  Banke Bihari's afternoon gap sets the day: since September 2025 the Banke Bihari temple opens from 8:00 to 13:30 and from 16:00 to
+  21:00 in winter, and from 7:00 to 12:30 and from 16:15 to 21:30 in summer.
+  At Janmashtami, Krishna's birthday, on 4 September in 2026, the roads round the temples are jammed.
+  None of the stops is in the survey of Delhi and none has a file, so none states a membership. The line is not drawn. No
+  Wikidata item.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aloo-tikki
+ids: {wikidata: Q2624505}
+statements:
+  name: Aloo tikki
+  alias: [Alu tikki, Aloo ki tikki, आलू टिक्की]
+  shape: none
+  placed_in:
+    - {value: India, source: "https://en.wikipedia.org/wiki/Aloo_tikki", note: "in Maharashtra as ragda pattice"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Aloo_tikki"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Aloo_tikki"}
+  held_at:
+    - {value: chandni-chowk, source: "https://delhitourism.gov.in/dt/food_tour/natraj_dahi_bhalla.html", note: "Natraj, whose second dish it is"}
+    - {value: kamla-nagar-market, source: "https://delhitourism.gov.in/dt/delhi_delicacies/kamla_nagar.html"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Aloo_tikki"
+  picture: "Aloo Tikki at Delhi-6.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Aloo_tikki"
+  - "https://delhitourism.gov.in/dt/food_tour/natraj_dahi_bhalla.html"
+  - "https://delhitourism.gov.in/dt/delhi_delicacies/kamla_nagar.html"
+unmodelled:
+  - fact: "Aloo tikki is eaten all over north India, and a traveller in Delhi expects it at a chaat stall"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: no page gives Delhi a tikki of its own, so it is not placed there and only held_at ties it to the city"
+  - fact: "Aloo tikki is sold by chaat stalls all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A round cake of boiled potato, peas and spices, fried on an iron plate and served hot with tamarind and green chutney, at
+  times with curd or chickpeas. Aloo is potato.
+  The picture was taken at Natraj in Chandni Chowk in 2015.

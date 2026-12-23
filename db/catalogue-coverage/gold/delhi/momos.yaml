@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: momos
+ids: {wikidata: Q134092}
+statements:
+  name: Momos
+  alias: [Momo, मोमो]
+  shape: none
+  placed_in:
+    - {value: India > Delhi, source: "https://thethirdeyeportal.in/body/how-momo-aunties-changed-delhi/", note: "the city's most common street food by the page, with a tandoori momo of its own"}
+    - {value: Nepal, source: "https://en.wikipedia.org/wiki/Momo_(food)", note: "with a sauce of tomato or sesame, or in a thin broth"}
+    - {value: China > Tibet, source: "https://en.wikipedia.org/wiki/Momo_(food)", note: "with chilli and garlic sauce and pickled radish"}
+    - {value: Bhutan, source: "https://en.wikipedia.org/wiki/Momo_(food)", note: "among them hoentay, of buckwheat with spinach and cheese"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Momo_(food)", note: "in Sikkim and the Himalaya; chicken and vegetable momos in the plains"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Momo_(food)", note: "popular there"}
+  held_at:
+    - {value: lajpat-nagar-central-market, source: "https://thethirdeyeportal.in/body/how-momo-aunties-changed-delhi/", note: "Dolma Aunty Momos, from 1994"}
+    - {value: majnu-ka-tilla, source: "https://thethirdeyeportal.in/body/how-momo-aunties-changed-delhi/", note: "where the first stalls of the refugees stood"}
+    - {value: dilli-haat, source: "https://homegrown.co.in/amp/story/homegrown-explore/a-locals-guide-to-delhis-best-momos"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Momo_(food)"
+  picture: "Veg tandoori momos at Hunger Strike, Amar Colony, Delhi, India..jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://thethirdeyeportal.in/body/how-momo-aunties-changed-delhi/"
+  - "https://en.wikipedia.org/wiki/Momo_(food)"
+  - "https://homegrown.co.in/amp/story/homegrown-explore/a-locals-guide-to-delhis-best-momos"
+  - "https://curlytales.com/dolma-aunty-momos-delhi"
+unmodelled:
+  - fact: "Momos are sold at metro stations, bus stops and markets all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Momos came to Delhi with the Tibetan refugees after 1959 and were little known outside their settlements until the 1980s"
+    class: first-date
+    missing: "when a dish came to a city; a dish has no field for it"
+  - fact: "Dolma Tsering's stall of 1994 in Lajpat Nagar is told to be the first momo stall of Delhi, and the restaurant QD's to have made the first tandoori momos"
+    class: attributed-maker
+    missing: "a maker by the word of a page; a dish has no maker field"
+notes: |
+  Steamed dumplings of white flour filled with vegetables, chicken or pork, served with a red chilli sauce.
+  Tibetans brought them to small stalls in Majnu ka Tilla and other settlements. Women from Tibet, Nepal and India's north-east
+  made them the street food of the whole city; the page calls them the momo aunties.
+  Delhi's own ways are the momo roasted in a tandoor, eaten with mint chutney, the fried one and one with chocolate.

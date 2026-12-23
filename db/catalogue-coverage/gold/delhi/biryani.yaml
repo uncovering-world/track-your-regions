@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: biryani
+ids: {wikidata: Q271555}
+statements:
+  name: Biryani
+  alias: [Biriyani, बिरयानी]
+  shape: none
+  placed_in:
+    - {value: India, source: "https://en.wikipedia.org/wiki/Biryani", note: "in many kinds, most of them named after a town or a region"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Biryani", note: "among them the biryani of Karachi"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Biryani", note: "the kacchi biryani of Old Dhaka's weddings"}
+    - {value: Myanmar, source: "https://en.wikipedia.org/wiki/Biryani", note: "danpauk, for feasts"}
+    - {value: Thailand, source: "https://en.wikipedia.org/wiki/Biryani", note: "khao mhok, with fried garlic and a green sauce"}
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Biryani", note: "nasi kebuli, in goat broth and milk"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Biryani", note: "nasi briyani, at times with pandan leaf"}
+    - {value: Singapore, source: "https://en.wikipedia.org/wiki/Biryani", note: "nasi briyani, at times with pandan leaf"}
+  held_at:
+    - {value: karims, source: "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die"}
+    - {value: al-jawahar, source: "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die"}
+    - {value: nizamuddin-basti, source: "https://lbb.in/delhi/food-nizamuddin-basti/", note: "the Moradabad kind, on Dargah Road"}
+    - {value: state-bhavan-canteens, source: "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die", note: "at Andhra Bhavan, on Sundays from 14:00 (page of April 2023)"}
+    - {value: khan-market, source: "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die", note: "at Khan Chacha"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Biryani"
+  picture: "The best buffalo biryani at Delhi-6.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Biryani"
+  - "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die"
+  - "https://lbb.in/delhi/food-nizamuddin-basti/"
+  - "https://blog.delhifoodwalks.com/nizamuddin-food-walk/"
+unmodelled:
+  - fact: "Biryani is a dish of several countries, and a traveller in Delhi expects it round Jama Masjid and in Nizamuddin"
+    class: belongs-elsewhere
+    missing: "a dish of many countries at home in a city: no page read describes a biryani of Delhi's own, so it is not placed there and only held_at ties it to the city"
+  - fact: "Biryani is sold from pots and in restaurants all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The Ain-i-Akbari, written from 1589 to 1596, names biryani; the earliest recipe proper is from the time of Bahadur Shah Zafar"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Rice cooked with spiced meat. The kind most sold in the lanes of Nizamuddin and Old Delhi is that of Moradabad, a town of
+  Uttar Pradesh: long-grained rice, chicken or buffalo, whole cumin and green chilli, little else.
+  In Nizamuddin a cook's son from Moradabad opened his shop in 2000. Karim's, Al-Jawahar and Andhra Bhavan sell others.
+  Whether biryani was made first in the kitchens of the Mughal court or came from Persia is debated.
+  The article tells of biryani on the shores of the Persian Gulf too, without naming a country there.

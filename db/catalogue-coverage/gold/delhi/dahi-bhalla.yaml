@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dahi-bhalla
+ids: {wikidata: Q3348124}
+statements:
+  name: Dahi bhalla
+  alias: [Dahi vada, Dahi bada, Dahi balle, दही भल्ला, दही वड़ा]
+  shape: none
+  placed_in:
+    - {value: India > Delhi, source: "https://en.wikipedia.org/wiki/Dahi_vada", note: "Delhi Dahi Bhalla stands among the variations of the infobox"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Dahi_vada", note: "from Punjab, Rajasthan and Bihar to Bengal, Odisha and Tamil Nadu, under many names"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Dahi_vada", note: "above all Karachi, as dahi baray"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Dahi_vada", note: "by the infobox alone"}
+  held_at:
+    - {value: chandni-chowk, source: "https://delhitourism.gov.in/dt/food_tour/natraj_dahi_bhalla.html", note: "Natraj, with two dishes, this one and aloo tikki, open 10:30 to 21:30"}
+    - {value: padam-chaat-corner, source: "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html", note: "the best-loved dish of the shop"}
+    - {value: lajpat-nagar-central-market, source: "https://delhitourism.gov.in/dt/delhi_delicacies/lajpat_nagar.html", note: "at Bhalla King"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dahi_vada"
+  picture: "Dahi Bhalley.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dahi_vada"
+  - "https://delhitourism.gov.in/dt/food_tour/natraj_dahi_bhalla.html"
+  - "https://delhitourism.gov.in/dt/food_tour/padam_chaat_corner.html"
+  - "https://delhitourism.gov.in/dt/delhi_delicacies/lajpat_nagar.html"
+  - "https://enrouteindianhistory.com/legends-in-every-bite-chaats-mythical-origins"
+unmodelled:
+  - fact: "Dahi bhalla is sold by chaat shops all over Delhi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "A dish like dahi bhalla, kshiravata, is in the Manasollasa, a Sanskrit book of the 12th century"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Balls of ground lentils, fried, soaked and laid in thick curd, with a sauce of tamarind and one of green coriander, cumin and
+  chilli on top. It is eaten cold. Bhalla is the Punjabi word, vada or bada the one of other parts.
+  Homes make it for Holi. Enroute Indian History dates Natraj, by the Central Bank in Chandni Chowk, to 1940.
+  The Commons page of the picture does not say where it was taken.

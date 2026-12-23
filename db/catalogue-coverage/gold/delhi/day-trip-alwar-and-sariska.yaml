@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-alwar-and-sariska
+statements:
+  name: Trip to Alwar and Sariska
+  alias: [Sariska Tiger Reserve trip from Delhi]
+  shape: line
+  placed_in: {value: India > Rajasthan > Alwar, source: "https://en.wikipedia.org/wiki/Sariska_Tiger_Reserve", note: "in another state; the reserve lies in Alwar district"}
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/rajasthan/alwar/sariska-national-park", note: "by morning and evening safaris; November to March is best"}
+  picture: "City-Palace-Alwar.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.incredibleindia.gov.in/en/rajasthan/alwar/sariska-national-park"
+  - "https://www.incredibleindia.gov.in/content/incredible-india/en/destinations/rajasthan/alwar.html"
+  - "https://en.wikipedia.org/wiki/Sariska_Tiger_Reserve"
+  - "https://en.wikivoyage.org/wiki/Alwar"
+  - "https://www.freepressjournal.in/india/rajasthan-sariska-tiger-cub-dies-during-treatment-in-jaipur-after-suspected-territorial-fight-reserves-population-falls-to-57"
+  - "https://www.freepressjournal.in/india/sariska-tiger-reserves-tiger-count-rises-to-58-as-tigress-st-26-is-spotted-with-two-cubs"
+unmodelled: []
+notes: |
+  A princely town of Rajasthan under the Aravalli hills, and a tiger reserve beyond it.
+  Alwar has the City Palace of 1793, with the Government Museum in it, the hill fort Bala Quila, and the cenotaph of Moosi
+  Maharani. Sariska is 30 to 36 km on: dry forest with tigers, leopards, hyenas and over 200 kinds of birds, and the temple of
+  Pandupol inside. Bhangarh, a ruined town said to be haunted, is 28 km from it.
+  The reserve had lost all its tigers by January 2005, and new ones were brought from Ranthambore from July 2008. In December
+  2026 it had 57. Alwar is 160 km (Wikivoyage) or 180 km (Incredible India) from Delhi, 3.5 to 4 hours by bus, and has trains;
+  Sariska is about 200 km by road. With a safari it is a long day, and the morning one needs a night there.
+  No page read gives the price of a safari in 2026.
+  None of the stops is in the survey of Delhi and none has a file, so none states a membership. The line is not drawn. No
+  Wikidata item.
