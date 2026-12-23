@@ -303,9 +303,9 @@ export function archaeologySource(
   return {
     sourceId: ARCHAEOLOGY_SOURCE_ID,
     logPrefix: LOG_PREFIX,
-    // The items of the articles the map names are asked in 49 Wikipedias, a batch of titles in each,
-    // and the sites cannot be read without them (`resolveWikipediaArticles`).
-    // It goes back to every run's fifty when they are read from the copy (#3439).
+    // For a deployment with no local Wikidata subset: there the items of the articles the map names
+    // are asked in 49 Wikipedias, a batch of titles in each, and the sites cannot be read without
+    // them (`resolveWikipediaArticles`). On the subset they come from it, and none is asked.
     liveRequestsPerRun: 150,
     // A fame line over two pools, so absence from a run says a row fell below
     // it or stopped passing the rule — nothing about whether the museum still

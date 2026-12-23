@@ -21,6 +21,7 @@ vi.mock('../osm/overpassOsm.js', () => ({
 }));
 
 import { forgetCached, withCache } from '../wikidataCache.js';
+import { subsetArticleItems } from '../subset/articleItems.js';
 import { doorsForAPass } from './runDoors.js';
 import type { SyncProgress } from '../types.js';
 
@@ -48,6 +49,12 @@ describe('doorsForAPass', () => {
 
     await pass.forgetOsm();
     expect(mockedForget).toHaveBeenCalledWith(5, ['batch 1', 'digs']);
+  });
+
+  it('reads the items of the articles the map names from the subset where the run reads it, and asks no wiki (#3439)', () => {
+    const subset = vi.fn() as unknown as Parameters<typeof doorsForAPass>[3];
+    expect(doorsForAPass('qlever', progress, false, subset).deps.resolveArticles).toBe(subsetArticleItems);
+    expect(doorsForAPass('qlever', progress, false).deps.resolveArticles).not.toBe(subsetArticleItems);
   });
 
   it('takes back nothing on a run started without the cache, which read and wrote no row', async () => {
