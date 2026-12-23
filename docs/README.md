@@ -123,7 +123,7 @@ the one statement of the rule; `CLAUDE.md`, the development guide and the comman
 
 | What | Home | Lifetime |
 |------|------|----------|
-| **Intent**: what to do, why, its priority and order | GitHub issues. The roadmap is the open milestones (each with an exit criterion), a theme is an Epic, a far-off idea is a Low Epic with no milestone | until done |
+| **Intent**: what to do, why, its priority and order | GitHub issues. The roadmap is the open milestones (each with an exit criterion), a theme is an Epic, a far-off idea is a Low Epic with no milestone. The order of the kinds the catalogue lacks is computed: `db/catalogue-coverage/missing-kinds.md` ([ADR-0307](decisions/0307-the-kinds-the-catalogue-lacks-stand-in-one-order-the-survey-lists-give.md)) | until done |
 | **The order of the work toward a goal**: its items, their reasons, who holds it, what it claims, and how the order changed | a queue: one issue labelled `queue`, with its journal in the comments ([ADR-0114](decisions/0114-work-is-held-in-queues-one-issue-per-goal.md), `/queue`) | until its *Done when* holds |
 | **What exists** | `docs/tech/`, `docs/security/`, `docs/sources/` | updated with the code that changes it |
 | **The product, as it is and where it is heading** | `docs/vision/` (the direction in words; each step of it is an issue) | updated with every user-facing change |

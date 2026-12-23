@@ -158,9 +158,9 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0076](0076-a-dialogs-fields-and-refusals-come-from-one-form-hook.md) | A dialog's fields and its refusals come from one form hook | Accepted | 2026-09-29 |
 | [0077](0077-the-curation-gate-keeps-its-tables-and-a-claims-reach-is-decided-once.md) | The curation gate keeps its tables, and a claim's reach is decided in one place | Accepted | 2026-09-29 |
 | [0078](0078-the-product-is-public-and-non-commercial-and-gadm-is-asked-before-it-is-published.md) | The product is public and non-commercial, and GADM is asked before it is published | Accepted | 2026-09-30 |
-| [0079](0079-each-kind-of-project-information-has-one-home.md) | Each kind of project information has one home, and drafts stay local | Accepted | 2026-10-01 |
+| [0079](0079-each-kind-of-project-information-has-one-home.md) | Each kind of project information has one home, and drafts stay local | Accepted — decision 1 narrowed by [0307](0307-the-kinds-the-catalogue-lacks-stand-in-one-order-the-survey-lists-give.md) | 2026-10-01 |
 | [0080](0080-the-repositorys-workflows-are-skills-both-agents-read-from-one-copy.md) | The repository's workflows are skills both agents read from one copy | Accepted | 2026-10-01 |
-| [0081](0081-a-kind-is-a-record-before-it-is-code-and-an-expectation-is-listed-before-the-catalogue-holds-it.md) | A kind is a record before it is code, and an expectation is listed before the catalogue holds it | Accepted | 2026-10-01 |
+| [0081](0081-a-kind-is-a-record-before-it-is-code-and-an-expectation-is-listed-before-the-catalogue-holds-it.md) | A kind is a record before it is code, and an expectation is listed before the catalogue holds it | Accepted — decisions 2 and 8 narrowed by [0307](0307-the-kinds-the-catalogue-lacks-stand-in-one-order-the-survey-lists-give.md) | 2026-10-01 |
 | [0082](0082-a-fame-line-counts-wikipedia-language-editions.md) | A fame line counts Wikipedia language editions | Accepted | 2026-10-03 |
 | [0083](0083-a-no-to-a-moved-point-keeps-the-stored-pin.md) | A no to a moved point keeps the stored pin | Accepted | 2026-10-04 |
 | [0084](0084-a-place-belongs-to-no-source-and-no-kind.md) | A place belongs to no source and no kind | Accepted — decision 4 narrowed by [0085](0085-one-wikidata-item-is-one-reading-whichever-source-reads-it.md), by [0109](0109-a-field-belongs-to-the-family-of-sources-that-brings-it.md) and by [0287](0287-a-places-shown-value-follows-the-fields-order-of-sources-over-accepted-views.md); decisions 2 and 3 narrowed by [0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md) | 2026-10-04 |
@@ -378,6 +378,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0303](0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md) | A run asks an outside service only what was not read before, and at most fifty times | Accepted | 2026-12-23 |
 | [0305](0305-an-item-held-by-number-is-refused-only-on-two-sure-readings.md) | An item held by number is refused only on two sure readings | Accepted | 2026-12-23 |
 | [0306](0306-a-work-holds-the-range-of-dates-its-source-gives.md) | A work holds the range of dates its source gives | Accepted | 2026-12-23 |
+| [0307](0307-the-kinds-the-catalogue-lacks-stand-in-one-order-the-survey-lists-give.md) | The kinds the catalogue lacks stand in one order, which the survey lists give | Accepted | 2026-12-23 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
