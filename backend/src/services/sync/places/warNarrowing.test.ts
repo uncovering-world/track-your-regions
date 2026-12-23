@@ -15,16 +15,16 @@
  */
 
 import { readFileSync } from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../wikipediaCategories.js', async (actual) => ({ ...(await actual<object>()), askWikipediaOnce: vi.fn() }));
 
 import { askWikipediaOnce } from '../wikipediaCategories.js';
 import { RobotsRefusal } from '../../robots/robotsSignals.js';
 import type { SubjectKind } from './commemorates.js';
-import { countingLiveRequests, LIVE_REQUESTS_PER_RUN, spendLiveRequest } from '../../liveRequests.js';
+import { countingLiveRequests, spendLiveRequest } from '../../liveRequests.js';
 import {
-  BIOGRAPHY_CATEGORY, dedicationLinks, fetchLeads, leadLinks, markedLead, narrowWars, overlaps, within, type WarEvidence,
+  BIOGRAPHY_CATEGORY, dedicationLinks, fetchLeads, leadLinks, LEADS_PER_ASK, markedLead, narrowWars, overlaps, within, type WarEvidence,
 } from './warNarrowing.js';
 
 const WW2 = 'Q362';
@@ -203,43 +203,57 @@ describe('the links of a lead and the categories of a biography', () => {
 });
 
 describe('reading the leads', () => {
-  const page = (content: string, revid = 7) => ({ query: { pages: [{ title: 't', revisions: [{ revid, slots: { main: { content } } }] }] } });
+  const page = (title: string, content: string, revid = 7) => ({ title, revisions: [{ revid, slots: { main: { content } } }] });
+  const answer = (pages: object[], hops: object = {}) => ({ query: { pages, ...hops } }) as never;
+  /** Wikipedia answers every title of an ask. */
+  const answersAll = async ({ titles }: Record<string, string>) => answer(titles.split('|').map((title) => page(title, `The opening of ${title}.`)));
+  const door = vi.mocked(askWikipediaOnce);
+  const fiftyOf = (word: string) => Array.from({ length: LEADS_PER_ASK }, (_, n) => `${word} ${n}`);
+  beforeEach(() => { door.mockReset(); vi.spyOn(console, 'warn').mockImplementation(() => undefined); });
 
-  it('reads each lead with the revision it was read from (#2472)', async () => {
-    vi.mocked(askWikipediaOnce).mockReset().mockResolvedValueOnce(page('It commemorates the [[Battle of Berlin]].', 1356230814));
-    const leads = await fetchLeads(['Soviet War Memorial (Treptower Park)'], { userAgent: 'test' });
-    expect(leads.get('Soviet War Memorial (Treptower Park)')).toEqual({ wikitext: 'It commemorates the [[Battle of Berlin]].', revid: 1356230814 });
-    expect(vi.mocked(askWikipediaOnce).mock.calls[0][0]).toMatchObject({ rvprop: 'content|ids', rvsection: '0' });
+  it('reads the leads of fifty articles in one ask, each with the revision it was read from (#2472, #3439)', async () => {
+    door.mockResolvedValueOnce(answer([
+      page('Democracy Monument', 'It commemorates the [[Siamese revolution of 1932]].', 1391551229),
+      page('Shaheed Minar, Dhaka', 'It commemorates the [[Bengali language movement]].', 1356230814),
+    ], { redirects: [{ from: 'Democracy Monument, Bangkok', to: 'Democracy Monument' }] }));
+    const leads = await fetchLeads(['Shaheed Minar, Dhaka', 'Democracy Monument, Bangkok'], { userAgent: 'test' });
+    expect(new Map(leads)).toEqual(new Map([
+      ['Democracy Monument, Bangkok', { wikitext: 'It commemorates the [[Siamese revolution of 1932]].', revid: 1391551229 }],
+      ['Shaheed Minar, Dhaka', { wikitext: 'It commemorates the [[Bengali language movement]].', revid: 1356230814 }],
+    ]));
+    expect(door).toHaveBeenCalledTimes(1);
+    expect(door.mock.calls[0][0]).toMatchObject({ rvprop: 'content|ids', rvsection: '0', titles: 'Shaheed Minar, Dhaka|Democracy Monument, Bangkok' });
   });
 
-  it('goes on past a lead it cannot read, which keeps its war', async () => {
-    vi.mocked(askWikipediaOnce).mockReset()
-      .mockRejectedValueOnce(new Error('[Wikipedia] the lead of Basra Memorial could not be read: 503'))
-      .mockResolvedValueOnce(page('It commemorates those who fell in the [[Battle of Berlin]].'));
-    const leads = await fetchLeads(['Basra Memorial', 'Soviet War Memorial (Treptower Park)'], { userAgent: 'test' });
-    expect([...leads.keys()]).toEqual(['Soviet War Memorial (Treptower Park)']);
-    // Named as failed, so the lead step does not take it for a place with no lead (#2491).
-    expect([...leads.failed]).toEqual(['Basra Memorial']);
+  it('goes on past an ask that fails, whose places keep their lines', async () => {
+    door.mockRejectedValueOnce(new Error('503')).mockImplementation(answersAll);
+    const leads = await fetchLeads([...fiftyOf('Basra Memorial'), 'Dunkirk Memorial'], { userAgent: 'test' });
+    expect([...leads.keys()]).toEqual(['Dunkirk Memorial']);
+    // Named as failed, so the lead step does not take them for places with no lead (#2491).
+    expect([...leads.failed]).toEqual(fiftyOf('Basra Memorial'));
+  });
+
+  it('tells an article the edition does not have from one the answer left out', async () => {
+    door.mockResolvedValueOnce(answer([{ title: 'No such memorial', missing: true }, { title: 'A[b', invalid: true }, { title: 'Cut off' }]));
+    const leads = await fetchLeads(['No such memorial', 'A[b', 'Cut off', 'Unnamed'], { userAgent: 'test' });
+    expect([...leads.absent]).toEqual(['No such memorial', 'A[b']);
+    expect([...leads.failed]).toEqual(['Cut off', 'Unnamed']);
   });
 
   it('names no lead a host refused as failed: that lead is none, and asking again changes nothing (#2491)', async () => {
-    vi.mocked(askWikipediaOnce).mockReset()
-      .mockRejectedValueOnce(new RobotsRefusal('xx.wikipedia.org', 'ai-input=no'))
-      .mockResolvedValueOnce({ query: { pages: [{ title: 'Dunkirk Memorial', missing: true }] } });
+    door.mockRejectedValueOnce(new RobotsRefusal('xx.wikipedia.org', 'ai-input=no'));
     const leads = await fetchLeads(['Basra Memorial', 'Dunkirk Memorial'], { userAgent: 'test' });
-    expect(leads.size).toBe(0);
-    expect(leads.failed.size).toBe(0);
+    expect([leads.size, leads.failed.size, leads.absent.size]).toEqual([0, 0, 0]);
   });
 
   it('asks no further once the run has spent its share, and names what it did not reach as failed (ADR-0303)', async () => {
-    vi.mocked(askWikipediaOnce).mockReset().mockImplementation(async () => {
+    door.mockImplementation(async (params) => {
       spendLiveRequest('https://en.wikipedia.org/w/api.php');
-      return page('It commemorates the [[Battle of Berlin]].');
+      return answersAll(params);
     });
-    const titles = Array.from({ length: LIVE_REQUESTS_PER_RUN + 3 }, (_, n) => `Memorial ${n}`);
-    const leads = await countingLiveRequests(() => fetchLeads(titles, { userAgent: 'test' }));
-    expect(leads.size).toBe(LIVE_REQUESTS_PER_RUN);
-    expect([...leads.failed]).toEqual(titles.slice(LIVE_REQUESTS_PER_RUN));
+    const leads = await countingLiveRequests(() => fetchLeads([...fiftyOf('Memorial'), 'Dunkirk Memorial'], { userAgent: 'test' }), 1);
+    expect(leads.size).toBe(LEADS_PER_ASK);
+    expect([...leads.failed]).toEqual(['Dunkirk Memorial']);
   });
 
   it('stops a cancelled run rather than reading on', async () => {
@@ -248,7 +262,7 @@ describe('reading the leads', () => {
       cancelled = true;
       throw new Error('cancelled');
     });
-    await expect(fetchLeads(['Basra Memorial', 'Dunkirk Memorial'], { userAgent: 'test', isCancelled: () => cancelled }))
+    await expect(fetchLeads([...fiftyOf('Basra Memorial'), 'Dunkirk Memorial'], { userAgent: 'test', isCancelled: () => cancelled }))
       .rejects.toThrow('cancelled');
     expect(askWikipediaOnce).toHaveBeenCalledTimes(1);
   });
