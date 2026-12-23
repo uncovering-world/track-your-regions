@@ -55,3 +55,6 @@ notes: |
   Every line of the Kyoto survey has a file; none is skipped. The outlines and lines are read from OpenStreetMap's planet
   data of 14 December 2026. A place with neither is one OpenStreetMap draws only as a point, or draws otherwise than
   the place its pages describe, as its own notes say: most quarters, and the hiking routes.
+  On 23 December 2026 the places without an outline were looked for in other open data. Twelve outlines are of
+  Japan's national land data or its census blocks, each named in its file; three of them, open to non-commercial use
+  only, are named and not kept.

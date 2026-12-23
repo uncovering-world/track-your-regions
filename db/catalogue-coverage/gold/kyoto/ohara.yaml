@@ -12,6 +12,7 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/大原_(京都市)
   picture: "大原 - panoramio - kajikawa.jpg"
   website: {value: https://kyoto-ohara-kankouhosyoukai.net/, source: https://www.wikidata.org/wiki/Q3594017}
+  outline: {dataset: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A42.html", feature: "歴史的風土保存区域 大原", licence: "CC BY 4.0"}
 kinds:
   towns-and-villages: {}
 sources:

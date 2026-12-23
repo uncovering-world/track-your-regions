@@ -12,6 +12,7 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/高雄_(京都市)
   picture: "Kiyotaki stream.jpg"
   website: {value: https://www.kyo-takao.com/, source: https://www.wikidata.org/wiki/Q11673228}
+  outline: {value: {dataset: "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=26&coordSys=1&format=shape&downloadType=5&datum=2011", feature: "京都市右京区 梅ケ畑高雄町, 梅ケ畑槇尾町, 梅ケ畑栂尾町 (26108020031, 26108020029, 26108020030)", licence: "CC BY 4.0"}, note: "the three villages together"}
 kinds:
   towns-and-villages: {}
 sources:

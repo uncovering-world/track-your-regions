@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Kamishichiken
   picture: "KamiShichiken.jpg"
+  outline: {dataset: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A35b.html", feature: "上京北野界わい景観整備地区", licence: "non-commercial"}
 kinds:
   neighbourhoods: {}
 sources:

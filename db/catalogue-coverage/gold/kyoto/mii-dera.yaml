@@ -41,6 +41,7 @@ statements:
     - {from: "1134", until: "1140", reason: destroyed, source: https://ja.wikipedia.org/wiki/園城寺, note: "its golden hall rebuilt in the 8th month of Chōshō 3 (1134); burned whole by Enryaku-ji in Hōen 6 (1140)"}
     - {from: "1148", until: "1214", reason: destroyed, source: https://ja.wikipedia.org/wiki/園城寺, note: "its golden hall's ridge raised in the 11th month of Kyūan 4 (1148); burned whole in Chōkan 1 (1163) and rebuilt at a date the page does not give (unmodelled), and burned whole again, 129 halls lost, in the 4th month of Kenpō 2 (1214)"}
     - {from: "1216", source: https://ja.wikipedia.org/wiki/園城寺, note: "rebuilt on the orders of Hōjō Masako and Minamoto no Sanetomo and restored in Kenpō 4 (1216); burned whole in 1264 and 1319 and rebuilt at dates the page does not give (unmodelled)"}
+  outline: {value: {dataset: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A42.html", feature: "歴史的風土特別保存地区 園城寺", licence: "CC BY 4.0"}, note: "the special preservation area round the temple; its Niō gate is 15 m outside"}
 kinds:
   places-of-worship: {type: temple}
 sources:

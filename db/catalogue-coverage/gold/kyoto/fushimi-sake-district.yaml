@@ -9,6 +9,7 @@ statements:
   placed_in: Japan > Kyoto Prefecture > Kyoto
   access: open
   picture: {rule: "A photograph of the willow-lined Horikawa canal between the breweries' white-walled storehouses, or of the brewery buildings", note: "no Wikidata item for the district, so no P18"}
+  outline: {value: {dataset: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A44.html", feature: "重点区域, 京都市歴史的風致維持向上計画, the polygon at Fushimi", licence: "CC BY 4.0"}, note: "the feature gives its plan and no name of its own, so that it is Fushimi's is read from where it lies; two of the breweries stand 50 to 70 m outside"}
 kinds:
   neighbourhoods: {}
 sources:

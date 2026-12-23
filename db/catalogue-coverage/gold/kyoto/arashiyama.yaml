@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Arashiyama
   picture: "Arashiyama (8741759830).jpg"
+  outline: {value: {dataset: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A42.html", feature: "歴史的風土保存区域 嵯峨嵐山", licence: "CC BY 4.0"}, note: "the preservation area of Saga and Arashiyama with its hills; the shopping street north of the bridge lies 46 m outside"}
 kinds:
   neighbourhoods: {}
 sources:
