@@ -1,7 +1,7 @@
 /**
  * A place's time, read and answered from the curate dialog and the review
  * page (#2649, ADR-0217), mounted at /api/experiences with the curation
- * routes (ADR-0071): whether it still stands, a list of its dates a run held
+ * routes (ADR-0071): a missing place recorded as gone, a list of its dates a run held
  * back, a closure or a season OpenStreetMap proposes, the closures and
  * seasons a curator confirmed, the sites the place stood at before (#2893),
  * and its dated facts, corrected through one route whatever the fact (#3353,
@@ -10,9 +10,9 @@
 
 import { defineRoute } from '../api/route.js';
 import { ExperienceStandingResult } from '../api/responses/curation.js';
-import { ClosuresChanged, PlaceClosuresAndSeasons, PlaceDatedFacts, PlacePastPositions, PlaceStanding } from '../api/responses/periods.js';
+import { ClosuresChanged, PlaceClosuresAndSeasons, PlaceDatedFacts, PlacePastPositions } from '../api/responses/periods.js';
 import { HeldPeriodAnswered, TimeProposalAnswered } from '../api/responses/reviewQueue.js';
-import { getExperienceStanding, setExperienceStanding } from '../controllers/experience/standingController.js';
+import { setExperienceStanding } from '../controllers/experience/standingController.js';
 import { answerHeldPeriod } from '../controllers/experience/heldPeriods.js';
 import { answerTimeProposalRoute } from '../controllers/experience/timeProposals.js';
 import { changePlaceClosure, changePlaceSeason, getPlaceClosures } from '../controllers/experience/closuresController.js';
@@ -26,15 +26,8 @@ import {
 
 export const experienceTimeRoutes = [
   defineRoute({
-    method: 'get', path: '/:id/standing', access: 'curator', cache: 'no-store',
-    summary: "A place's standing periods, whose view they are and the item that source knows it by, for the curate dialog",
-    params: idParamSchema,
-    response: PlaceStanding,
-    handler: getExperienceStanding,
-  }),
-  defineRoute({
     method: 'post', path: '/:id/standing', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: 'Record whether a place still stands, and when and how it ended, or take that back',
+    summary: 'Record a place its source stopped listing as gone, on a day not known',
     params: idParamSchema,
     body: placeStandingBodySchema,
     response: ExperienceStandingResult,

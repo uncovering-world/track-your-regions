@@ -10,24 +10,17 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { PlaceStanding } from '../../api/curation';
 
-vi.mock('../../api/curation', async (original) => ({
-  ...await original<typeof import('../../api/curation')>(),
-  fetchExperienceStanding: vi.fn(),
-}));
 vi.mock('../../api/pastPositions', async (original) => ({
   ...await original<typeof import('../../api/pastPositions')>(),
   fetchPastPositions: vi.fn(async () => ({ positions: [], today: null })),
 }));
 vi.mock('../../api/datedFacts', () => ({ fetchDatedFacts: vi.fn(), changeDatedFact: vi.fn() }));
 
-import { fetchExperienceStanding } from '../../api/curation';
 import { changeDatedFact, fetchDatedFacts, type PlaceDatedFacts } from '../../api/datedFacts';
 import { ApiError } from '../../api/fetchUtils';
 import { PlaceDatesSection } from './PlaceDatesSection';
 
-const mockedRead = vi.mocked(fetchExperienceStanding);
 const mockedFacts = vi.mocked(fetchDatedFacts);
 const mockedChange = vi.mocked(changeDatedFact);
 
@@ -35,14 +28,17 @@ const on = (year: number) => ({ year, month: null, day: null, span: null, circa:
 
 const since = (year: number) => ({ from: on(year), ended: false, until: null, ending: null });
 
-/** The read of a place founded in a year or in none, where one may be added or not. */
-const facts = (founded: number | null, addable = false): PlaceDatedFacts => ({
-  facts: [{ fact: 'founded', periods: founded === null ? [] : [since(founded)], source: founded === null ? null : 'Art Museums', readFrom: null, byCurator: false, addable, choices: [] }],
-});
+/** The read of a place standing from one year, founded in another or in none, where a founding may be added or not. */
+const facts = (from: number, founded: number | null, addable = false): PlaceDatedFacts => {
+  const read = { source: 'Art Museums', readFrom: { source: 'Art Museums', item: 'Q165631' }, byCurator: false, choices: [] };
+  return { facts: [
+    { ...read, fact: 'founded', periods: founded === null ? [] : [since(founded)], ...(founded === null ? { source: null, readFrom: null } : {}), addable },
+    { ...read, fact: 'stood', periods: [since(from)], addable: false },
+  ] };
+};
 
-/** The section on a place standing from one year, over what the read of its dated facts gives. */
-function draw(name: string, from: number) {
-  mockedRead.mockResolvedValue({ gone: false, periods: [since(from)], kinds: [], source: 'Art Museums', item: 'Q165631', byCurator: false } satisfies PlaceStanding);
+/** The section, over what the read of the place's dated facts gives. */
+function draw(name: string) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
@@ -53,8 +49,8 @@ function draw(name: string, from: number) {
 
 /** The section on a place standing from one year, founded in another or in none, where one may be added or not. */
 function show(name: string, from: number, founded: number | null, addable = false) {
-  mockedFacts.mockResolvedValue(facts(founded, addable));
-  draw(name, from);
+  mockedFacts.mockReset().mockResolvedValue(facts(from, founded, addable));
+  draw(name);
 }
 
 /** The section's lines as label and date, in order. */
@@ -70,7 +66,6 @@ function knowFrom(reason: RegExp) {
 }
 
 beforeEach(() => {
-  mockedRead.mockReset();
   mockedChange.mockReset().mockResolvedValue({ experienceId: 5 });
 });
 
@@ -94,14 +89,15 @@ describe('the founding in the Dates section (#3174)', () => {
     const dialog = screen.getByRole('dialog');
     fireEvent.change(within(dialog).getByLabelText('Year'), { target: { value: '1830' } });
     knowFrom(/history says so/);
+    mockedFacts.mockClear();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save: founded 1830' }));
 
     await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(5, {
       act: 'change', fact: 'founded', seen: since(1930), period: { from: { year: 1830, month: null, day: null }, ended: false, until: null },
       reasonCode: 'place-history',
     }));
-    // The standing it started moves with it, so both are read again.
-    await waitFor(() => expect([mockedRead.mock.calls.length, mockedFacts.mock.calls.length > 1]).toEqual([2, true]));
+    // The standing it started moves with it, and the one read holds both.
+    await waitFor(() => expect(mockedFacts).toHaveBeenCalled());
   });
 
   it('takes a founding off as no founding, which a place with none is not offered', async () => {
@@ -147,12 +143,12 @@ describe('the founding in the Dates section (#3174)', () => {
 
   it('says once that its dates were not read, draws none to correct until they are, and keeps an open form through a failed read', async () => {
     mockedFacts.mockRejectedValue(new Error('offline'));
-    draw('Gemäldegalerie', 1930);
+    draw('Gemäldegalerie');
     const unread = 'Could not read all of its dates.';
     expect(await screen.findAllByText(unread)).toHaveLength(1);
-    expect(screen.queryByRole('button', { name: 'Change the founding…' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /founding|stands/ })).toBeNull();
 
-    mockedFacts.mockResolvedValue(facts(1930));
+    mockedFacts.mockResolvedValue(facts(1930, 1930));
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Change the founding…' }));
     expect(screen.queryByText(unread)).toBeNull();

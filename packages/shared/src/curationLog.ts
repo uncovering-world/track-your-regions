@@ -342,14 +342,6 @@ export const PAST_POSITION_REFUSE_REASON_CODES = [
   'other',
 ] as const satisfies readonly CurationReasonCode[];
 
-/** The reasons a curator gives for an end date of their own, apart from the source's (#2649). */
-export const PERIOD_CORRECTION_REASON_CODES = [
-  'source-page',
-  'place-history',
-  'official-notice',
-  'other',
-] as const satisfies readonly CurationReasonCode[];
-
 /**
  * The reasons a curator gives for agreeing that a place is closed, or for
  * correcting a closure (#2649, mock C6): OpenStreetMap says the Pergamon

@@ -148,7 +148,7 @@ export async function answerVisitQuestionUnderLock(
     }
     if (answer === 'gone') {
       const standing = await answerStandingWithin(client, locked.lock, locked.row.gone, userId, logRegionId, {
-        answer: 'gone', until, ending, reasonCode: reasonCode!, note, expected: { gone: false },
+        until, ending, reasonCode: reasonCode!, note, expected: { gone: false },
       });
       if ('refusal' in standing) return await refuse(standing.refusal);
     }

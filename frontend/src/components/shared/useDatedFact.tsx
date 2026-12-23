@@ -3,8 +3,9 @@
  * (#3353, ADR-0302), whatever draws it: the fact as the one read of them all
  * gives it, the form that adds or changes a period (`PeriodDialog`), the act
  * that takes one off, and what a refusal says. `DatedFactRows` draws the facts
- * held from one day until another, `FoundingEdit` a founding and `KindStarts`
- * when the place became what its kinds offer it as.
+ * held from one day until another, `FoundingEdit` a founding, `KindStarts`
+ * when the place became what its kinds offer it as and `PlaceDatesSection`
+ * whether it stands.
  */
 
 import { useState, type ReactElement, type ReactNode } from 'react';
@@ -61,22 +62,18 @@ export function useDatedFact(
   // The fact the form is on and the period it changes, null while it adds one; null while it is closed.
   const [editing, setEditing] = useState<{ held: HeldDatedFact; period: Period | null } | null>(null);
 
-  const refresh = () => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.curation.datedFacts(experienceId) });
-    // A ruin that spans a gap closes it, and a founding moves the standing it started: the standing is read again too.
-    queryClient.invalidateQueries({ queryKey: queryKeys.curation.placeStanding(experienceId) });
-  };
+  const refresh = () => queryClient.invalidateQueries({ queryKey: queryKeys.curation.datedFacts(experienceId) });
   const change = useMutation({
     mutationFn: (body: DatedFactChangeBody) => changeDatedFact(experienceId, body),
     onSuccess: () => {
-      refresh();
+      void refresh();
       setEditing(null);
       onAnswered();
     },
     // A refusal can mean the list changed meanwhile: read it again. A 409 names a period no longer there,
     // so the form closes and the curator chooses from the list read again; a 400 keeps what they typed.
     onError: (error) => {
-      refresh();
+      void refresh();
       if (error instanceof ApiError && error.status === 409) setEditing(null);
     },
   });

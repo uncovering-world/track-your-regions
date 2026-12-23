@@ -19306,57 +19306,9 @@
       }
     },
     "/api/experiences/{id}/standing": {
-      "get": {
-        "operationId": "getExperiencesByIdStanding",
-        "summary": "A place's standing periods, whose view they are and the item that source knows it by, for the curate dialog",
-        "tags": [
-          "experiences"
-        ],
-        "description": "Requires a curator or an admin.",
-        "x-access": "curator",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlaceStanding"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
       "post": {
         "operationId": "postExperiencesByIdStanding",
-        "summary": "Record whether a place still stands, and when and how it ended, or take that back",
+        "summary": "Record a place its source stopped listing as gone, on a day not known",
         "tags": [
           "experiences"
         ],
@@ -38837,48 +38789,6 @@
         "additionalProperties": false,
         "description": "A kind's rule as its code and its last run state it (#2185)."
       },
-      "KindStanding": {
-        "type": "object",
-        "properties": {
-          "kindId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "kindName": {
-            "type": "string"
-          },
-          "gone": {
-            "type": "boolean",
-            "description": "Whether the place is gone in this kind: no longer there as what the kind offers it as."
-          },
-          "periods": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Period"
-            },
-            "description": "The kind's own standing periods, in time order."
-          },
-          "byCurator": {
-            "type": "boolean",
-            "description": "Whether a curator set them, or decided the source's view."
-          },
-          "canAnswer": {
-            "type": "boolean",
-            "description": "Whether the requester may answer this kind's standing: its source is in their curator scope."
-          }
-        },
-        "required": [
-          "kindId",
-          "kindName",
-          "gone",
-          "periods",
-          "byCurator",
-          "canAnswer"
-        ],
-        "additionalProperties": false,
-        "description": "One kind's standing of its own (#3093), a source's that differs from the place's or a curator's word on that kind: the Serapeum, no longer there in Places of worship."
-      },
       "KindSuggestion": {
         "type": "object",
         "properties": {
@@ -46653,144 +46563,20 @@
         },
         "description": "The places the reader ticked whose ground lies on two or more regions of one world view, each with the regions it lies on (ADR-0219 decision 5). The answer to \"which side\" is a region tick of its own, so a side is said by any tick that holds it, and both sides by two ticks. Read from the reader's ticks, never stored."
       },
-      "PlaceStanding": {
-        "type": "object",
-        "properties": {
-          "gone": {
-            "type": "boolean",
-            "description": "Whether the place is gone: it has standing periods and none is open."
-          },
-          "periods": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Period"
-            },
-            "description": "Its standing periods for every kind, in time order."
-          },
-          "kinds": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/KindStanding"
-            },
-            "description": "Each kind that holds a standing of its own, with its periods, a curator's that says what the place says included."
-          },
-          "source": {
-            "description": "The source whose view they are; null where none is held.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "item": {
-            "description": "The Wikidata item that source knows the place by, where its ids are Wikidata's.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "byCurator": {
-            "type": "boolean",
-            "description": "Whether a curator set them, or decided the source's view."
-          }
-        },
-        "required": [
-          "gone",
-          "periods",
-          "kinds",
-          "source",
-          "item",
-          "byCurator"
-        ],
-        "additionalProperties": false,
-        "description": "A place's standing as the curate dialog shows it (#2649)."
-      },
       "PlaceStandingBody": {
         "type": "object",
         "properties": {
           "answer": {
             "type": "string",
-            "enum": [
-              "gone",
-              "stands"
-            ]
-          },
-          "until": {
-            "description": "With gone: the day it ended, a year before the common era negative; null or absent where it is not known.",
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "year": {
-                    "type": "integer",
-                    "minimum": -9007199254740991,
-                    "maximum": 9007199254740991
-                  },
-                  "month": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 12
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "day": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 31
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  }
-                },
-                "required": [
-                  "year",
-                  "month",
-                  "day"
-                ]
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "ending": {
-            "description": "With gone: how it ended; null or absent where it is not known. closed only with a kind: a museum closes, its building does not.",
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "destroyed",
-                  "demolished",
-                  "removed",
-                  "collapsed",
-                  "closed"
-                ]
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "const": "gone"
           },
           "reasonCode": {
             "type": "string",
             "enum": [
               "missing-from-rule",
-              "other",
-              "never-gone",
-              "rebuilt",
-              "source-page",
-              "place-history",
-              "official-notice"
+              "other"
             ],
-            "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands."
+            "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
           },
           "note": {
             "type": "string",
@@ -46801,19 +46587,6 @@
             "type": "integer",
             "exclusiveMinimum": 0,
             "maximum": 2147483647
-          },
-          "kindId": {
-            "description": "The kind whose membership's standing this is (#3093): the place no longer there in that kind, or there again; null or absent for the place's own.",
-            "anyOf": [
-              {
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 2147483647
-              },
-              {
-                "type": "null"
-              }
-            ]
           },
           "expected": {
             "type": "object",
@@ -46831,7 +46604,8 @@
           "answer",
           "reasonCode",
           "expected"
-        ]
+        ],
+        "additionalProperties": false
       },
       "PlaceStateBody": {
         "type": "object",
