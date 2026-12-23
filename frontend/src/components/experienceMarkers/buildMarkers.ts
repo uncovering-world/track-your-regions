@@ -16,9 +16,9 @@ import { experienceColor } from '../../utils/kindColors';
 import { locationLabel, pinLabel } from '../../utils/locationLabel';
 import { ownPoint } from '../../utils/placePosition';
 import { nameInKind, placeKindNames } from '../../utils/placeKinds';
-import { typesOf } from '../../utils/typeChoices';
+import { keeps, type Narrowing } from '../../utils/typeChoices';
 
-const NO_KIND_TYPES: ReadonlyMap<string, string> = new Map();
+const NOT_ONE_NARROWED: ReadonlyMap<string, Narrowing> = new Map();
 const NO_GROUNDS: Readonly<Record<number, HeldGround>> = {};
 
 /**
@@ -90,18 +90,18 @@ function shownKinds(
   exp: Experience,
   foldedKindNames: ReadonlySet<string>,
   onlyKindId: number | null,
-  kindTypes: ReadonlyMap<string, string>,
+  kindNarrowings: ReadonlyMap<string, Narrowing>,
 ): ShownKind[] {
   const kinds = exp.kinds ?? [{
     kind_id: exp.kind_id, kind_name: exp.kind_name || 'Experiences', kind_priority: exp.kind_priority, type: exp.type,
   }];
   if (onlyKindId !== null) return kinds.filter(kind => kind.kind_id === onlyKindId);
-  // A kind narrowed to one type in the list (#589) shows the place only as that type.
-  const ofItsType = (kind: { kind_id: number; kind_name: string; type: string | null }) => {
-    const type = kindTypes.get(kind.kind_name);
-    return type === undefined || typesOf({ ...kind, marked_lives: exp.marked_lives }).includes(type);
+  // A kind narrowed in the list (#589, #3361) shows only the places it keeps there.
+  const keptThere = (kind: { kind_id: number; kind_name: string; type: string | null }) => {
+    const by = kindNarrowings.get(kind.kind_name);
+    return by === undefined || keeps(by, { ...kind, marked_lives: exp.marked_lives, person_known_worldwide: exp.person_known_worldwide });
   };
-  return kinds.filter(kind => !foldedKindNames.has(kind.kind_name) && ofItsType(kind));
+  return kinds.filter(kind => !foldedKindNames.has(kind.kind_name) && keptThere(kind));
 }
 
 /** A kind as a pin shows it: which kind, its type there, and where it stands in the kinds' order. */
@@ -236,7 +236,7 @@ export function buildExperienceMarkers(
   locationsByExperience: Record<number, ExperienceLocation[]>,
   foldedKindNames: ReadonlySet<string>,
   onlyKindId: number | null = null,
-  kindTypes: ReadonlyMap<string, string> = NO_KIND_TYPES,
+  kindNarrowings: ReadonlyMap<string, Narrowing> = NOT_ONE_NARROWED,
   grounds: Readonly<Record<number, HeldGround>> = NO_GROUNDS,
 ): MarkerData[] {
   // No cap. A cap silently breaks the list-to-map hover for everything past it:
@@ -253,7 +253,7 @@ export function buildExperienceMarkers(
   for (const exp of experiences) {
     // One pin per place, drawn while any of its kinds is shown, in the colours
     // of the kinds it shows (#1245, #1262).
-    const kinds = shownKinds(exp, foldedKindNames, onlyKindId, kindTypes);
+    const kinds = shownKinds(exp, foldedKindNames, onlyKindId, kindNarrowings);
     if (kinds.length === 0) continue;
 
     const locations = locationsByExperience[exp.id];
@@ -291,7 +291,7 @@ export function buildGroundedPlaces(
   locationsByExperience: Readonly<Record<number, ExperienceLocation[]>>,
   foldedKindNames: ReadonlySet<string>,
   onlyKindId: number | null = null,
-  kindTypes: ReadonlyMap<string, string> = NO_KIND_TYPES,
+  kindNarrowings: ReadonlyMap<string, Narrowing> = NOT_ONE_NARROWED,
   wholly: number | null = null,
 ): GroundedPlace[] {
   const drawn = new Map<number, GroundedPlace>();
@@ -310,7 +310,7 @@ export function buildGroundedPlaces(
     drawn.set(place.placeId, { ...place, ...(alsoOf.length > 0 ? { alsoOf } : {}), ground: { ...ground, geometry: ground.geometry } });
   };
   for (const exp of experiences) {
-    const [first] = shownKinds(exp, foldedKindNames, onlyKindId, kindTypes);
+    const [first] = shownKinds(exp, foldedKindNames, onlyKindId, kindNarrowings);
     if (!first) continue;
     const color = experienceColor(first.kind_id, first.type);
     const kindName = placeKindNames(exp);

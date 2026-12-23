@@ -13,6 +13,7 @@ import { fetchExperienceKinds } from '../../api/experiences';
 import { queryKeys } from '../../api/queryKeys';
 import type { RegionTail } from '../../hooks/useRegionTail';
 import type { KindTypeEntry } from '../../utils/kindTypeIndex';
+import type { Narrowing } from '../../utils/typeChoices';
 import type { KindGroup } from './kindRows';
 import { tailSections, withTailGroups, type TailKind, type TailSection } from './tailRows';
 
@@ -23,7 +24,7 @@ export function useListTails(opts: {
   groups: KindGroup[];
   tail: RegionTail;
   kindTypeIndex: ReadonlyMap<string, KindTypeEntry>;
-  kindTypes: ReadonlyMap<string, string>;
+  kindNarrowings: ReadonlyMap<string, Narrowing>;
   selectedExperienceId: number | null;
   countsInView?: boolean;
   countState?: 'ready' | 'pending' | 'failed';
@@ -31,7 +32,7 @@ export function useListTails(opts: {
   groups: KindGroup[];
   sections: ReadonlyMap<string, TailSection>;
 } {
-  const { groups, tail, kindTypeIndex, kindTypes, selectedExperienceId, countsInView = false, countState = 'ready' } = opts;
+  const { groups, tail, kindTypeIndex, kindNarrowings, selectedExperienceId, countsInView = false, countState = 'ready' } = opts;
   const kindIdsInRegion = useMemo(
     () => new Set([...kindTypeIndex.values()].map(entry => entry.kindId)),
     [kindTypeIndex],
@@ -61,14 +62,14 @@ export function useListTails(opts: {
       groupNames: withTails.map(group => group.kindName),
       kindIdOf,
       counts: tail.counts,
-      kindTypes,
+      kindNarrowings,
       open: tail.open,
       places: tail.places,
       failed: tail.failed,
       keepId: selectedExperienceId,
       countState,
     });
-  }, [withTails, kinds, kindTypeIndex, kindTypes, tail.counts, tail.open, tail.places, tail.failed, tail.card, selectedExperienceId, countState]);
+  }, [withTails, kinds, kindTypeIndex, kindNarrowings, tail.counts, tail.open, tail.places, tail.failed, tail.card, selectedExperienceId, countState]);
 
   return { groups: withTails, sections };
 }

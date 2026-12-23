@@ -45,7 +45,7 @@ import { useDiscoverMap } from './useDiscoverMap';
 import { useDiscoverHover } from './useDiscoverHover';
 import { clickedPart, groundLocations, groundedRows, highlightPlaces, shouldFrameSelection, type FlownFor, type SelectedPlace } from './discoverSelection';
 import { frameFocus, frameGeoJson, smartFitBounds } from '../../utils/mapUtils';
-import { narrowToType, offeredType, typeChoices } from '../../utils/typeChoices';
+import { NOT_NARROWED, narrowed, narrowingOffer, type Narrowing } from '../../utils/typeChoices';
 import type { RegionTail } from '../../hooks/useRegionTail';
 import type { RegionNoLonger } from '../../hooks/useNoLonger';
 import { tailLabel } from '../shared/tailNotice';
@@ -337,15 +337,15 @@ export function DiscoverExperienceView({
         .replace('Places of worship', 'Worship')
     : '';
 
-  // The type the list is narrowed to (#589): like the kind, it chooses what the
+  // What the list is narrowed to, a type or people known worldwide (#589, #3361): like the kind, it chooses what the
   // list is about, so the map's pins follow it; the name filter below only
   // narrows the rows. A choice the rows no longer offer — the lost places it
   // lived on hidden again — narrows nothing, since no chip would be left to
   // take it back.
-  const [typeFilter, setTypeFilter] = useState<string | null>(null);
-  const types = useMemo(() => typeChoices(experiences), [experiences]);
-  const activeType = offeredType(types, typeFilter);
-  const typedExperiences = useMemo(() => narrowToType(experiences, activeType), [experiences, activeType]);
+  const [chosen, setChosen] = useState<Narrowing>(NOT_NARROWED);
+  const offer = useMemo(() => narrowingOffer(experiences, chosen), [experiences, chosen]);
+  const { active: { type: activeType } } = offer;
+  const typedExperiences = useMemo(() => narrowed(experiences, offer.active), [experiences, offer.active]);
   // The outlines and lines the map draws: the rows on show, and the open card's
   // place when the list leaves it out.
   const drawnGrounds = useMemo(() => groundedRows(
@@ -391,7 +391,7 @@ export function DiscoverExperienceView({
   // Reset search and type when active view changes
   useEffect(() => {
     setSearch('');
-    setTypeFilter(null);
+    setChosen(NOT_NARROWED);
   }, [activeView?.regionId, activeView?.kindId]);
 
   // A selection made on the map, which the delayed fly-to stands down for.
@@ -714,9 +714,8 @@ export function DiscoverExperienceView({
           listYear={listYear}
           search={search}
           setSearch={setSearch}
-          types={types}
-          typeFilter={activeType}
-          setTypeFilter={setTypeFilter}
+          offer={offer}
+          onNarrow={setChosen}
           shortKindName={shortKindName}
           rejectedCount={rejectedCount}
           hasCuratorScope={hasCuratorScope}

@@ -129,7 +129,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     clearFlyTo,
     getExperienceById,
     foldedKindNames,
-    kindTypes,
+    kindNarrowings,
     noLonger,
     tail,
     tailPoints,
@@ -219,8 +219,8 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     return [...listed, ...tailPins(listed, new Map([[0, [...noLonger.shown]]]))];
   }, [experiences, tail.places, noLonger.shown]);
   const markers = useMemo(
-    () => buildExperienceMarkers(drawnPlaces, locationsByExperience, foldedKindNames, null, kindTypes, groundsByExperience),
-    [drawnPlaces, locationsByExperience, foldedKindNames, kindTypes, groundsByExperience],
+    () => buildExperienceMarkers(drawnPlaces, locationsByExperience, foldedKindNames, null, kindNarrowings, groundsByExperience),
+    [drawnPlaces, locationsByExperience, foldedKindNames, kindNarrowings, groundsByExperience],
   );
 
   // An area or a line standing on its own outline or line, drawn as it from
@@ -228,10 +228,10 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // stays drawn, stronger: its outline is what the reader selected (#2763).
   const groundGeoJson = useMemo(
     () => buildGroundFeatures(
-      buildGroundedPlaces(drawnPlaces, groundsByExperience, locationsByExperience, foldedKindNames, null, kindTypes),
+      buildGroundedPlaces(drawnPlaces, groundsByExperience, locationsByExperience, foldedKindNames, null, kindNarrowings),
       selectedExperienceId,
     ),
-    [drawnPlaces, groundsByExperience, locationsByExperience, foldedKindNames, kindTypes, selectedExperienceId],
+    [drawnPlaces, groundsByExperience, locationsByExperience, foldedKindNames, kindNarrowings, selectedExperienceId],
   );
 
   // The outline of whichever place the reader is looking at, written straight

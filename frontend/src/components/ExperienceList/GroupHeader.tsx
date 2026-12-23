@@ -13,8 +13,9 @@ import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import AddIcon from '@mui/icons-material/Add';
 import type { ExperienceGroupLike } from './utils';
-import type { TypeChoice } from '../../utils/typeChoices';
+import type { Narrowing, NarrowingOffer } from '../../utils/typeChoices';
 import { typeLabelFor } from '../../utils/experienceTypes';
+import { KnownWorldwideSwitch } from '../shared/KnownWorldwideSwitch';
 
 interface GroupHeaderProps {
   group: ExperienceGroupLike;
@@ -27,19 +28,15 @@ interface GroupHeaderProps {
   regionTotal: number | null;
   canAdd: boolean;
   onAdd: () => void;
-  /** The types the kind's rows hold (`typeChoices`), drawn as chips on an open group; none when fewer than two. */
-  types?: TypeChoice[];
-  /** The type the group is narrowed to, or null for every type. */
-  activeType?: string | null;
-  onType?: (type: string | null) => void;
-  /** How many rows the group holds before a type narrows it, for the "All" chip. */
-  allCount?: number;
+  /** What the kind's rows offer to narrow by, drawn under the header of an open group: a switch, and the types as chips. */
+  offer?: NarrowingOffer;
+  onNarrow?: (to: Narrowing) => void;
   /** The kind, whose own vocabulary labels a chip (`typeLabelFor`). */
   kindId?: number | null;
 }
 
 export function GroupHeader({
-  group, expanded, onToggle, regionTotal, canAdd, onAdd, types = [], activeType = null, onType, allCount, kindId = null,
+  group, expanded, onToggle, regionTotal, canAdd, onAdd, offer, onNarrow, kindId = null,
 }: GroupHeaderProps) {
   // Both numbers while the view is filtering: "12 of 467" says what is here *and*
   // that the kind holds more, which one number cannot (#553).
@@ -97,17 +94,21 @@ export function GroupHeader({
       )}
     </ListItem>
   );
-  if (!expanded || types.length === 0 || !onType) return header;
+  if (!expanded || !offer || !onNarrow || (offer.types.length === 0 && offer.worldwide === null)) return header;
+  const { types, size, worldwide, active } = offer;
+  const { type: activeType } = active;
+  const onType = (type: string | null) => onNarrow({ ...active, type });
   // An open group of several types narrows to one, as Discover's list does (#589):
   // the rows and the map's pins follow, and the choice resets with the region.
   return (
     <Box>
       {header}
-      <Box role="group" aria-label={`Narrow ${group.kindName} to one type`}
+      <Box role="group" aria-label={`Narrow ${group.kindName}`}
         sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, px: 2, py: 0.75, borderBottom: '1px solid', borderColor: 'divider' }}>
-        <Chip size="small" label={`All ${allCount ?? shown}`}
+        <KnownWorldwideSwitch count={worldwide} checked={active.worldwide} onChange={only => onNarrow({ ...active, worldwide: only })} />
+        {types.length > 0 && <Chip size="small" label={`All ${size}`}
           variant={activeType === null ? 'filled' : 'outlined'} color={activeType === null ? 'primary' : 'default'}
-          onClick={() => onType(null)} aria-pressed={activeType === null} />
+          onClick={() => onType(null)} aria-pressed={activeType === null} />}
         {types.map(choice => (
           <Chip key={choice.type} size="small" label={`${typeLabelFor(kindId, choice.type)} ${choice.count}`}
             variant={activeType === choice.type ? 'filled' : 'outlined'}

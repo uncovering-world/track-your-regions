@@ -94,9 +94,9 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     settleArrival,
     triggerFlyTo,
     setFoldedKindNames,
-    kindTypes,
+    kindNarrowings,
     kindTypeIndex,
-    setKindType,
+    narrowKind,
     tail,
     tailPoints: tailLocations,
     tailGrounds,
@@ -243,7 +243,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   const kindGroups = useMemo(() => groupByEveryKind(listedExperiences), [listedExperiences]);
   // With each kind's tail, the row that ends its group (ADR-0172, #2201).
   const { groups: tailGroups, sections: tails } = useListTails({
-    groups: kindGroups, tail: visibleTail, kindTypeIndex, kindTypes, selectedExperienceId,
+    groups: kindGroups, tail: visibleTail, kindTypeIndex, kindNarrowings, selectedExperienceId,
     countsInView, countState: tailCountState,
   });
   // And each kind's section, the last row of its group (ADR-0217 decision 7):
@@ -260,10 +260,10 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       ? null : noLonger.find(selectedExperienceId) ?? null),
     [selectedExperienceId, experiences, noLonger],
   );
-  // A kind's group narrowed to the type its chips chose, the pins with it (#589).
+  // A kind's group narrowed to what the reader chose under its header, the pins with it (#589).
   const groups = useMemo(
-    () => narrowGroups(allGroups, kindTypes, selectedExperienceId),
-    [allGroups, kindTypes, selectedExperienceId],
+    () => narrowGroups(allGroups, kindNarrowings, selectedExperienceId),
+    [allGroups, kindNarrowings, selectedExperienceId],
   );
   // A place in several kinds opened from its pin or an address has its card
   // above the groups, and every row of it is an echo (#1262). The card is a row
@@ -522,11 +522,11 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   // Takes the narrower shape: a header draws a name and a count and has no use
   // for the priority the sort above needs.
   // What a header counts its rows against: the kind's whole region while the
-  // view filters the list, the group before its type narrowed it while a type
+  // view filters the list, the group before the reader narrowed it while a choice
   // does, and nothing — the shown count alone — otherwise.
   const headerTotal = (kindName: string): number | null => {
     if (groupsAreFiltered) return totalByKind.get(kindName) ?? null;
-    if (kindTypes.has(kindName)) return kindTypeIndex.get(kindName)?.size ?? null;
+    if (kindNarrowings.has(kindName)) return kindTypeIndex.get(kindName)?.size ?? null;
     return null;
   };
 
@@ -536,11 +536,9 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       expanded={expandedGroups.has(group.kindName)}
       onToggle={() => toggleGroup(group.kindName)}
       regionTotal={headerTotal(group.kindName)}
-      types={kindTypeIndex.get(group.kindName)?.choices ?? []}
-      activeType={kindTypes.get(group.kindName) ?? null}
-      onType={(type) => setKindType(group.kindName, type)}
+      offer={kindTypeIndex.get(group.kindName)?.offer}
+      onNarrow={(to) => narrowKind(group.kindName, to)}
       kindId={kindTypeIndex.get(group.kindName)?.kindId ?? null}
-      allCount={kindTypeIndex.get(group.kindName)?.size}
       canAdd={!!hasCuratorScope && !!regionId}
       onAdd={() => setAddDialogState({
         open: true,

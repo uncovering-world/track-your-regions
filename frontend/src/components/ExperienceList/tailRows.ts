@@ -9,6 +9,7 @@
 
 import type { Experience } from '../../api/experiences';
 import type { CrowdedOutCount } from '../../hooks/useRegionTail';
+import type { Narrowing } from '../../utils/typeChoices';
 import { tailLabel, type TailCount } from '../shared/tailNotice';
 import type { KindGroup } from './kindRows';
 
@@ -91,7 +92,7 @@ export function tailSections(opts: {
   groupNames: readonly string[];
   kindIdOf: ReadonlyMap<string, number>;
   counts: readonly CrowdedOutCount[];
-  kindTypes: ReadonlyMap<string, string>;
+  kindNarrowings: ReadonlyMap<string, Pick<Narrowing, 'type'>>;
   open: ReadonlySet<number>;
   places: ReadonlyMap<number, Experience[]>;
   /** The open kinds whose tail could not be read. */
@@ -99,13 +100,13 @@ export function tailSections(opts: {
   keepId: number | null;
   countState?: 'ready' | 'pending' | 'failed';
 }): Map<string, TailSection> {
-  const { groupNames, kindIdOf, counts, kindTypes, open, places, failed, keepId } = opts;
+  const { groupNames, kindIdOf, counts, kindNarrowings, open, places, failed, keepId } = opts;
   const sections = new Map<string, TailSection>();
   for (const name of groupNames) {
     const kindId = kindIdOf.get(name);
     if (kindId === undefined) continue;
     const ofKind = counts.filter(entry => entry.kindId === kindId);
-    const type = kindTypes.get(name);
+    const type = kindNarrowings.get(name)?.type ?? undefined;
     const ofType = type === undefined ? ofKind : ofKind.filter(entry => entry.type === type);
     const loaded = open.has(kindId) ? places.get(kindId) : [];
     const rows = loaded?.filter(exp => type === undefined || exp.type === type || exp.id === keepId);
