@@ -29,6 +29,7 @@ import { ROW_CAUSES, type Cause } from '../../../services/catalogueCoverage/file
 import { ICONIC_SITELINKS } from '../../../services/sync/museum/tier1.js';
 import {
   readCoverageFacts,
+  type CoverageDb,
   type CalibrationRow, type CoverageFacts, type ExpectationRow, type JudgementRow, type KindRow, type MatchRow, type NearbyRow,
 } from './reportQueries.js';
 
@@ -204,6 +205,8 @@ export interface KindCalibration {
   admitted: number;
   /** Every top the kind does not offer, the most known first. */
   misses: CalibrationTop[];
+  /** The admitted ones no reader sees yet, which the report counts and does not name. */
+  waiting: CalibrationTop[];
   /**
    * The tops offered by a place that holds them rather than as themselves (#2151), each with
    * that place's name (`detail`), so a reader of the report sees both: the Getty Center,
@@ -578,6 +581,7 @@ function calibrationOf(
     // The admitted are the line's passes, counted rather than named: a list of waiting
     // arrivals would bury the misses the list is there to show.
     misses: tops.filter(top => top.standing !== 'offered' && top.standing !== 'admitted').sort(byFame),
+    waiting: tops.filter(top => top.standing === 'admitted').sort(byFame),
     offeredAs: tops.filter(top => top.standing === 'offered' && top.detail !== null).sort(byFame),
     bySource: [...bySource.values()].sort((a, b) => b.named - a.named || a.slug.localeCompare(b.slug)),
   };
@@ -725,6 +729,6 @@ export function buildCoverageReport(facts: CoverageFacts): CoverageReport {
 }
 
 /** The report over what is loaded now, for every region or for `regionSlugs`. */
-export async function coverageReport(regionSlugs?: string[]): Promise<CoverageReport> {
-  return buildCoverageReport(await readCoverageFacts(regionSlugs));
+export async function coverageReport(regionSlugs?: string[], db?: CoverageDb): Promise<CoverageReport> {
+  return buildCoverageReport(await readCoverageFacts(regionSlugs, db));
 }

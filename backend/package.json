@@ -20,6 +20,7 @@
     "seed:e2e": "tsx src/db/seed/runE2eFixture.ts",
     "catalogue:coverage:load": "tsx src/scripts/loadCatalogueCoverage.ts",
     "catalogue:coverage": "tsx src/scripts/catalogueCoverageReport.ts",
+    "catalogue:coverage:compare": "tsx src/scripts/compareLists.ts",
     "catalogue:coverage:lookup": "tsx src/scripts/catalogueCoverageLookup.ts",
     "part-years:measure": "tsx src/scripts/measurePartYears.ts",
     "gold:check": "tsx src/scripts/goldStandardCheck.ts",

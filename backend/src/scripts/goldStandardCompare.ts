@@ -12,6 +12,7 @@
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { config } from 'dotenv';
+import type { PoolClient } from 'pg';
 import { defaultCoverageDir, readCoverageFiles } from '../services/catalogueCoverage/files.js';
 import { align, goldPoint, type Alignment } from '../services/goldStandard/compare/align.js';
 import { readCommonGround } from '../services/goldStandard/compare/commonGround.js';
@@ -88,12 +89,14 @@ export class CityReadError extends Error {
   }
 }
 
-/**
- * Read the cities' gold and the catalogue around each, and align the two. The database is read in one read-only
- * transaction at one snapshot, rolled back, so every city is held to one state of it; the pool is ended, so a caller
- * reads the database through this alone. With no city named, every complete one is read.
- */
-export async function readCities(wanted?: string[]): Promise<CityRead[]> {
+/** The gold as the folder holds it, checked, with the register beside it: what every city's reading starts from. */
+export interface GoldRead {
+  coverage: ReturnType<typeof readCoverageFiles>;
+  registry: GoldRegistry;
+  gold: ReturnType<typeof validateGold>;
+}
+
+export function readGold(): GoldRead {
   const coverageDir = defaultCoverageDir();
   const coverage = readCoverageFiles(coverageDir);
   const registry = goldRegistry();
@@ -101,39 +104,62 @@ export async function readCities(wanted?: string[]): Promise<CityRead[]> {
   if (gold.problems.length > 0) {
     throw new CityReadError(`The gold standard has ${gold.problems.length} problem(s): run npm run gold:check first.`, 1);
   }
-  const cities = wanted ?? gold.complete;
-  const unknown = cities.find((city) => !gold.declared.has(city));
-  if (unknown !== undefined) {
-    throw new CityReadError(`No gold city ${unknown}: the cities are the folders of db/catalogue-coverage/gold/ with a city.yaml.`, 2);
+  return { coverage, registry, gold };
+}
+
+/** What a city's gold declares of itself; a name with no folder of its own is refused. */
+function declaredOf({ gold }: Pick<GoldRead, 'gold'>, city: string): Record<string, number> {
+  const declared = gold.declared.get(city);
+  if (!declared) {
+    throw new CityReadError(`No gold city ${city}: the cities are the folders of db/catalogue-coverage/gold/ with a city.yaml.`, 2);
   }
+  return declared;
+}
+
+/** Read one city's gold against the catalogue around it, over a connection whose transaction is the caller's. */
+export async function readCityWith(client: PoolClient, { coverage, registry, gold }: GoldRead, city: string): Promise<CityRead> {
+  const declared = declaredOf({ gold }, city);
+  const own = [...gold.subjects.values()].filter((subject) => subject.city === city);
   const kindSlugs = new Map(coverage.kinds.filter((kind) => kind.experience_kind_id !== null)
     .map((kind) => [kind.experience_kind_id as number, kind.slug]));
   const liveOf = (form: string): Set<string> => new Set(coverage.kinds.filter((kind) => kind.status === 'live' && kind.form === form).map((kind) => kind.slug));
   const liveKinds = { place: liveOf('place'), work: liveOf('work') };
 
+  const catalogue = await readCatalogue(client, scopeOf(own, namedElsewhere(own, gold.subjects)), kindSlugs);
+  const names = await placeNames(client, relationTargets(catalogue));
+  const alignment = align(city, gold.subjects, catalogue);
+  await readCommonGround(client, alignment.found);
+  for (const held of catalogue.filter((subject) => subject.sort === 'place')) names.set(held.id, held.name);
+  return { city, subjects: gold.subjects, declared, registry, alignment, liveKinds, kindSlugs, names };
+}
+
+/** Read the database in one read-only transaction at one snapshot, rolled back. The pool is ended, so a caller reads through this alone. */
+export async function readOnly<T>(read: (client: PoolClient) => Promise<T>): Promise<T> {
   // the pool reads the environment when its module loads, so the repository's .env is read first, as other runs do
   config({ path: resolve(process.cwd(), '.env') });
   config({ path: resolve(process.cwd(), '../.env') });
   const { pool } = await import('../db/index.js');
   const client = await pool.connect();
-  const reads: CityRead[] = [];
   try {
     await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
-    for (const city of cities) {
-      const own = [...gold.subjects.values()].filter((subject) => subject.city === city);
-      const catalogue = await readCatalogue(client, scopeOf(own, namedElsewhere(own, gold.subjects)), kindSlugs);
-      const names = await placeNames(client, relationTargets(catalogue));
-      const alignment = align(city, gold.subjects, catalogue);
-      await readCommonGround(client, alignment.found);
-      for (const held of catalogue.filter((subject) => subject.sort === 'place')) names.set(held.id, held.name);
-      reads.push({ city, subjects: gold.subjects, declared: gold.declared.get(city)!, registry, alignment, liveKinds, kindSlugs, names });
-    }
+    return await read(client);
   } finally {
     await client.query('ROLLBACK');
     client.release();
     await pool.end();
   }
-  return reads;
+}
+
+/** Read the cities' gold and the catalogue around each, all at one state of the database. With no city named, every complete one is read. */
+export async function readCities(wanted?: string[]): Promise<CityRead[]> {
+  const gold = readGold();
+  // Asked before the database is, so a name nobody wrote is said to be that even where the database is down.
+  for (const city of wanted ?? []) declaredOf(gold, city);
+  return readOnly(async (client) => {
+    const reads: CityRead[] = [];
+    for (const city of wanted ?? gold.gold.complete) reads.push(await readCityWith(client, gold, city));
+    return reads;
+  });
 }
 
 /** One city's reading. */

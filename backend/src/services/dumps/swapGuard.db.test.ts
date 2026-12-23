@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { buildsWaitingFor, openRunLog } from './runInputs.js';
-import { holdCopiesForReading, SWAP_LOCK, swapWhenNoRunReads, type RunsWait } from './swapGuard.js';
+import { copiesAreHeld, holdCopiesForReading, SWAP_LOCK, swapWhenNoRunReads, type RunsWait } from './swapGuard.js';
 
 /**
  * The swap guard against PostgreSQL (#2415): a kept copy is swapped in only
@@ -59,6 +59,16 @@ function cancelledOnWait(): { options: Parameters<typeof swapWhenNoRunReads>[0];
 }
 
 describe('a swap and a run (#2415)', () => {
+  it('says that a pass or the steps after a run hold the copies, though no row runs, until they let go (#3459)', async () => {
+    const release = await holdCopiesForReading();
+    try {
+      expect(await copiesAreHeld(pool)).toBe(true);
+    } finally {
+      await release();
+    }
+    await expect.poll(() => copiesAreHeld(pool)).toBe(false);
+  });
+
   it('swaps at once when no run is alive, and passes over a run that stopped writing its progress', async () => {
     await run(10);
     const { options, told } = cancelledOnWait();
