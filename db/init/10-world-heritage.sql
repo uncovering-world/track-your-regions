@@ -247,8 +247,11 @@ CREATE TRIGGER trg_place_shape_inscription_change
 -- component's number under another variant of the inscription and is named like it (numbered,
 -- #1394), or it is of the site's kind near the component and its label holds a place name of the
 -- component's name (toponym, #1340). Kastell Pfünz, 430ter-034 of the Frontiers of the Roman
--- Empire, is offered the fort's own item at 12 m. Writer: services/sync/componentItemFinder.ts,
--- the Find component items pass, which proposes; a curator answers through
+-- Empire, is offered the fort's own item at 12 m. The last basis is no search's (own_number,
+-- ADR-0301): the item the component held by its own World Heritage number, which the catalogue
+-- refuses as another place. Trelleborg in Denmark, 1660-004, held the ring fort of Trelleborg in
+-- Sweden. Writers: services/sync/componentItemFinder.ts, the Find component items pass, which
+-- proposes, and services/sync/heldItems.ts, an item held by number; a curator answers through
 -- controllers/experience/componentItemAnswers.ts under the site's lock, accepted recording the item
 -- on the record as the curator's choice and refused kept so the candidate never comes back. Reader:
 -- controllers/experience/reviewQueueComponentItems.ts, the review queue's card.
@@ -263,8 +266,7 @@ CREATE TABLE IF NOT EXISTS experience_component_item_proposals (
     name_similarity real NOT NULL,
     -- The same name, folded, within 50 m: what the catalogue accepts by its rule (ADR-0141).
     exact boolean NOT NULL DEFAULT false,
-    basis varchar(10) NOT NULL
-        CONSTRAINT experience_component_item_proposals_basis_check CHECK (basis IN ('part_of', 'near', 'numbered', 'toponym')),
+    basis varchar(10) NOT NULL,
     proposed_at timestamptz NOT NULL DEFAULT now(),
     answer varchar(10) CONSTRAINT experience_component_item_proposals_answer_check CHECK (answer IN ('accepted', 'refused')),
     answered_by integer CONSTRAINT experience_component_item_proposals_answered_by_fkey REFERENCES users(id) ON DELETE SET NULL,
@@ -295,18 +297,22 @@ CREATE TABLE IF NOT EXISTS experience_component_item_proposals (
         CHECK (jsonb_typeof(reference_carriers) = 'array'),
     CONSTRAINT experience_component_item_proposals_record_id_wikidata_item_key UNIQUE (record_id, wikidata_item)
 );
+ALTER TABLE experience_component_item_proposals DROP CONSTRAINT IF EXISTS experience_component_item_proposals_basis_check;
+ALTER TABLE experience_component_item_proposals ADD CONSTRAINT experience_component_item_proposals_basis_check
+    CHECK (basis IN ('part_of', 'near', 'numbered', 'toponym', 'own_number'));
 CREATE INDEX IF NOT EXISTS idx_component_item_proposals_open
     ON experience_component_item_proposals (record_id) WHERE answer IS NULL;
 
--- Jev's judgement of a candidate item for a component (#1272, ADR-0087): same, the item is the
+-- Jev's judgement of a candidate item for a component (#1272, ADR-0087), or of the item a component
+-- holds by its World Heritage number (heldQuestion in asked, ADR-0301): same, the item is the
 -- component; other, another place; null, an answer the client refused. One row per question, for
--- the question as recorded in asked (everything it is built from, askedSql), and stale once any of
--- that changes or the question is worded anew; input_tokens is the question's share of
--- what its call cost, Jev being priced per input token. Shown to a curator, and applied only as
--- ADR-0264 says: a sure same, the catalogue's answer. Writer:
--- controllers/experience/componentItemSuggestions.ts, under the site's lock. Readers:
--- controllers/experience/componentItemSuggestionController.ts, controllers/experience/sureReadings.ts,
--- and the admin panel's usage figures.
+-- the question as recorded in asked (everything it is built from, askedSql or heldItemAsked), and
+-- stale once any of that changes or the question is worded anew; input_tokens is the question's
+-- share of what its call cost, Jev being priced per input token. Shown to a curator, and applied
+-- only as ADR-0264, ADR-0271 and ADR-0301 say: a sure same, or a sure other standing apart, is the
+-- catalogue's answer. Writer: controllers/experience/componentItemSuggestions.ts, under the site's
+-- lock. Readers: controllers/experience/componentItemSuggestionController.ts, and beside it
+-- sureReadings.ts and heldItemStep.ts, and the admin panel's usage figures.
 CREATE TABLE IF NOT EXISTS experience_component_item_suggestions (
     id serial CONSTRAINT experience_component_item_suggestions_pkey PRIMARY KEY,
     record_id integer NOT NULL

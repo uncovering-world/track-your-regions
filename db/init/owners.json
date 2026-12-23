@@ -838,7 +838,7 @@
    "table": "experience_component_item_proposals",
    "writer": "services/sync/componentItemFinder.ts",
    "reader": "controllers/experience/reviewQueueComponentItems.ts",
-   "when": "the Find component items pass's proposals for a component's record; a curator's answer through controllers/experience/componentItemAnswers.ts under the site's lock"
+   "when": "the Find component items pass's proposals for a component's record; the item a component holds by its own number, as the catalogue refuses it, through services/sync/heldItems.ts; a curator's answer through controllers/experience/componentItemAnswers.ts under the site's lock"
   },
   {
    "table": "experience_component_item_suggestions",

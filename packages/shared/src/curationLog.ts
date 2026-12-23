@@ -84,8 +84,9 @@ export type CurationLogAction = (typeof CURATION_LOG_ACTIONS)[number];
  * ADR-0291), a run that refuses a membership it had
  * admitted (`admission_changed`), a run that lets in, unasked, an arrival
  * whose place no longer stands and whose end its source dates (`published`,
- * #2682), and a group of places the World Heritage list answers
- * (`series_question_answered`, ADR-0260).
+ * #2682), a group of places the World Heritage list answers
+ * (`series_question_answered`, ADR-0260), and a kind's record taken off a part
+ * it joined by an item that is another place (`separated`, ADR-0301).
  */
 export const CURATION_LOG_ACTORS = ['curator', 'catalogue'] as const;
 
@@ -100,6 +101,7 @@ export const CATALOGUE_ACTIONS = [
   'admission_changed',
   'published',
   'series_question_answered',
+  'separated',
 ] as const satisfies readonly CurationLogAction[];
 
 /**

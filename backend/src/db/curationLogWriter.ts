@@ -35,8 +35,9 @@ import type { CATALOGUE_ACTIONS, CurationLogAction, CurationReasonCode, RUN_ACTI
  * The acts the schema lets name no curator (`experience_curation_log_curator_check`):
  * a merge of two places on one Wikidata item, an exact component candidate
  * accepted by its rule, a near pair Wikidata answers "part of", a run's
- * refusal of a membership it had admitted, and a run's publication of an
- * arrival whose end its source dates (#2682).
+ * refusal of a membership it had admitted, a run's publication of an
+ * arrival whose end its source dates (#2682), and a kind's record taken off a
+ * part it joined by an item that is another place (ADR-0301).
  */
 type CatalogueOwnAction = (typeof CATALOGUE_ACTIONS)[number];
 
