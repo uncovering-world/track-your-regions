@@ -96,6 +96,7 @@ describe('what a change asks for', () => {
       'lint:pointers',
       'lint:retired',
       'gold:check',
+      'kinds:rank',
       'lint:allowance',
       'lint:shrunk',
       'test:backend',
@@ -293,7 +294,7 @@ describe('what a change asks for', () => {
       'db/catalogue-coverage/kinds.jsonl',
       'db/catalogue-coverage/regions.jsonl',
     ]) {
-      expect(applying([path]), path).toEqual(['security:secrets', 'gold:check', 'lint:shrunk', 'test:backend', 'security:scan']);
+      expect(applying([path]), path).toEqual(['security:secrets', 'gold:check', 'kinds:rank', 'lint:shrunk', 'test:backend', 'security:scan']);
       const out = outputs([path]);
       expect(out.job_test, path).toBe('true');
       expect(out.job_security_node, path).toBe('true');

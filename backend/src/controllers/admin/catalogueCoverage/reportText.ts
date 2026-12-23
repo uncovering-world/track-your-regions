@@ -50,13 +50,14 @@ function regionLines(report: CoverageReport): string[] {
 }
 
 function proposedLines(report: CoverageReport): string[] {
-  const lines = ['What the surveys expect of kinds the product does not have', '(most regions first, then most entries)', ''];
+  const lines = ['What the surveys expect of kinds the product does not have', '(in the order of db/catalogue-coverage/missing-kinds.md)', ''];
   for (const kind of report.proposedKinds) {
     const owner = kind.issue === null ? 'no issue' : `#${kind.issue}`;
     const elsewhere = kind.offeredElsewhere > 0 ? `, ${kind.offeredElsewhere} already offered through another kind` : '';
+    const ranked = kind.ranked < kind.expected ? `, ${kind.ranked} of them under no live kind, which the order counts` : '';
     const holds = kind.inVenue ? `${kind.form}, inside a place` : kind.form;
     lines.push(`${kind.name} [${kind.slug}; holds: ${holds}; ${owner}]`);
-    lines.push(`    ${kind.expected} expected in ${kind.regions} region(s)${elsewhere}`);
+    lines.push(`    ${kind.expected} expected in ${kind.regions} region(s)${ranked}${elsewhere}`);
     lines.push(`    such as: ${kind.examples.join('; ')}`);
   }
   if (report.proposedKinds.length === 0) lines.push('(nothing is filed under a proposed kind)');

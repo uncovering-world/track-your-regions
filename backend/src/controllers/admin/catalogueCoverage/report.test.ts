@@ -15,7 +15,7 @@ import { TODAY, placeStandsSql } from '../../../db/readDays.js';
 import { placePinsSql } from '../../../db/placePins.js';
 import { countedMembershipSql } from '../../experience/experienceCounts.js';
 import { venuesShowingSql } from '../../experience/siteFinds.js';
-import { buildCoverageReport } from './report.js';
+import { buildCoverageReport, inRankingOrder } from './report.js';
 import { calibrationRow, coverageSql, type CalibrationRow, type CoverageFacts, type ExpectationRow, type JudgementRow, type KindRow } from './reportQueries.js';
 import { renderCoverageReport } from './reportText.js';
 
@@ -147,11 +147,14 @@ describe('what the surveys expect of a proposed kind', () => {
     matches: [{ ...at('old-town'), catalogue_name: 'City of Cuzco', kind_id: 1, offered: true, shadowed: false }],
   }));
 
-  it('orders by the regions that ask for it before the number of entries', () => {
-    expect(report.proposedKinds.map(demand => [demand.slug, demand.expected, demand.regions])).toEqual([
+  const demandOf = (slug: string) => report.proposedKinds.find(demand => demand.slug === slug);
+
+  it('counts the entries and the regions of each, and prints them in the order of the ranking, the kinds it leaves off last', () => {
+    const ordered = inRankingOrder(report, ['festivals-and-events', 'markets']);
+    expect(ordered.proposedKinds.map(demand => [demand.slug, demand.expected, demand.regions])).toEqual([
+      ['festivals-and-events', 1, 1],
       ['markets', 4, 2],
       ['beaches-and-swimming', 4, 1],
-      ['festivals-and-events', 1, 1],
     ]);
   });
 
@@ -161,11 +164,16 @@ describe('what the surveys expect of a proposed kind', () => {
   });
 
   it('says how much of the demand a reader already sees through another kind', () => {
-    expect(report.proposedKinds[0].offeredElsewhere).toBe(1);
+    expect(demandOf('markets')?.offeredElsewhere).toBe(1);
+  });
+
+  it('says how many of them the order counts, where a live kind holds some', () => {
+    expect(demandOf('markets')?.ranked).toBe(3);
+    expect(demandOf('beaches-and-swimming')?.ranked).toBe(4);
   });
 
   it('names the most named first', () => {
-    expect(report.proposedKinds[1].examples).toEqual(['bondi', 'manly', 'bronte', 'coogee']);
+    expect(demandOf('beaches-and-swimming')?.examples).toEqual(['bondi', 'manly', 'bronte', 'coogee']);
   });
 
   it('leaves out a proposed kind nothing is filed under', () => {

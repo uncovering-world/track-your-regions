@@ -18,10 +18,10 @@ const KINDS: Line[] = [
   { slug: 'world-heritage', name: 'World Heritage Sites', form: 'place', definition: 'A site on the List.', status: 'live', experience_kind_id: 1, issue: null, vision: null, in_venue: false },
   { slug: 'archaeology', name: 'Archaeology', form: 'place', definition: 'A dig or its museum.', status: 'live', experience_kind_id: 5, issue: null, vision: null, in_venue: false },
   { slug: 'markets', name: 'Markets', form: 'place', definition: 'A market.', status: 'proposed', experience_kind_id: null, issue: null, vision: 'Markets', in_venue: false },
-  { slug: 'regional-food', name: 'Regional food', form: 'food', definition: 'A dish.', status: 'proposed', experience_kind_id: null, issue: null, vision: 'Regional Food', in_venue: false },
+  { slug: 'regional-food', name: 'Regional food', form: 'food', definition: 'A dish.', status: 'proposed', experience_kind_id: null, issue: null, vision: 'Regional Food', in_venue: false, waits_for: 1676 },
   { slug: 'notable-works', name: 'Notable works', form: 'work', definition: 'A work in a venue.', status: 'live', experience_kind_id: null, issue: null, vision: null, in_venue: true },
-  { slug: 'on-site-activities', name: 'On-site activities', form: 'activity', definition: 'Something done at one place.', status: 'proposed', experience_kind_id: null, issue: null, vision: null, in_venue: true },
-  { slug: 'shows-and-performances', name: 'Shows & performances', form: 'activity', definition: 'A show.', status: 'proposed', experience_kind_id: null, issue: null, vision: null, in_venue: false },
+  { slug: 'on-site-activities', name: 'On-site activities', form: 'activity', definition: 'Something done at one place.', status: 'proposed', experience_kind_id: null, issue: null, vision: null, in_venue: true, waits_for: 1214 },
+  { slug: 'shows-and-performances', name: 'Shows & performances', form: 'activity', definition: 'A show.', status: 'proposed', experience_kind_id: null, issue: null, vision: null, in_venue: false, waits_for: 1676 },
 ];
 const REGIONS: Line[] = [
   { slug: 'cusco-region', name: 'Cusco region', country: 'Peru', country_code: 'PE', lat: -13.532, lon: -71.967, radius_km: 110, surveyed: '2026-10-01' },
@@ -257,8 +257,7 @@ describe('the calibration lists (#1864)', () => {
 
   it('refuses a list for a kind the register lacks, or one that holds neither a place nor a work', () => {
     expect(problemsOf(calibrated({ digs: [top()] }))).toEqual(['calibration/digs.jsonl: no kind digs in kinds.jsonl']);
-    const liveActivity = KINDS.map(kind => (kind.slug === 'on-site-activities' ? { ...kind, status: 'live' } : kind));
-    expect(problemsOf(files({ kinds: liveActivity, calibrationSources: [source()], calibration: { 'on-site-activities': [top()] } }))).toEqual([
+    expect(problemsOf(calibrated({ 'on-site-activities': [top()] }))).toEqual([
       'calibration/on-site-activities.jsonl: on-site-activities is a kind of activity: a calibration list names places or works, by their Wikidata items',
     ]);
   });
@@ -431,6 +430,15 @@ describe('the register', () => {
   it('refuses a slug used twice', () => {
     const dir = files({ kinds: [...KINDS, KINDS[2]] });
     expect(problemsOf(dir)).toEqual(['kinds.jsonl line 8: slug markets is already used on line 3']);
+  });
+
+  it('refuses a live kind that says how it would be built, a proposed kind of no place that waits for nothing, and a cover the register lacks (ADR-0307)', () => {
+    const food = { ...KINDS[3], waits_for: undefined };
+    expect(problemsOf(files({ kinds: [{ ...KINDS[0], pipeline: 'place-pass' }, KINDS[1], { ...KINDS[2], covered_by: 'bazaars' }, food, ...KINDS.slice(4)] }))).toEqual([
+      `kinds.jsonl line 1: ${KINDS[0].slug} is live and says how it would be built: waits_for, pipeline and covered_by are a proposed kind's`,
+      'kinds.jsonl line 4: regional-food holds a food and names no issue it waits_for: no kind of what is neither a place nor a work is built yet',
+      'kinds.jsonl line 3: markets is covered_by bazaars, which is not in the register',
+    ]);
   });
 
   it('refuses a live kind of place with no catalogue kind behind it, and a proposed kind with one', () => {

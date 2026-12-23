@@ -41,7 +41,7 @@ const kindSchema = z.strictObject({
   status: z.enum(STATUSES),
   /** The `experience_kinds` row of a live kind of place; a live kind of work has none. */
   experience_kind_id: z.number().int().positive().nullable(),
-  /** The issue that owns building the kind. Priority and order live there, never here (ADR-0079). */
+  /** The issue that owns building the kind. Its Priority and milestone live there (ADR-0079); its order is computed (ADR-0307). */
   issue: z.number().int().positive().nullable(),
   /** The heading that describes the kind in `docs/vision/PROPOSED-EXPERIENCE-CATEGORIES.md`. */
   vision: text.nullable(),
@@ -50,6 +50,16 @@ const kindSchema = z.strictObject({
    * A traveller finds it on the place's card and never browses a region by it.
    */
   in_venue: z.boolean(),
+  // What the order of the missing kinds reads (ADR-0307), each absent where it does not apply.
+  /** The issue that has to close before the kind can be built: how a dish belongs to a region, how a walked trail is recorded. */
+  waits_for: z.number().int().positive().optional(),
+  /**
+   * The way of filling a kind, already built, that this one fits. The museums' way admits a venue for
+   * a famous work it holds, and no proposed kind of museum is visited for that (#882).
+   */
+  pipeline: z.enum(['place-pass']).optional(),
+  /** The kind of the register that holds this one's members, so that it is not built. */
+  covered_by: slug.optional(),
 });
 
 const regionSchema = z.strictObject({
@@ -250,7 +260,21 @@ function checkKind(kind: CoverageKind): string[] {
   if (kind.status === 'live' && kind.form !== 'place' && kind.experience_kind_id !== null) {
     found.push(`${kind.slug} holds a ${kind.form} and names experience_kind_id ${kind.experience_kind_id}: only a kind of place has a catalogue kind`);
   }
+  if (kind.status === 'live' && (kind.waits_for ?? kind.pipeline ?? kind.covered_by) !== undefined) {
+    found.push(`${kind.slug} is live and says how it would be built: waits_for, pipeline and covered_by are a proposed kind's`);
+  }
+  if (kind.status === 'proposed' && kind.form !== 'place' && kind.form !== 'work' && kind.waits_for === undefined) {
+    found.push(`${kind.slug} holds a ${kind.form} and names no issue it waits_for: no kind of what is neither a place nor a work is built yet`);
+  }
   return found;
+}
+
+/** A cover is another kind of the register. */
+function checkCovers(rows: Row<CoverageKind>[], bySlug: ReadonlyMap<string, unknown>): string[] {
+  return rows.flatMap(({ value: { slug: own, covered_by: other }, line }) => {
+    if (other === undefined || (other !== own && bySlug.has(other))) return [];
+    return [`kinds.jsonl line ${line}: ${own} is covered_by ${other}, which is ${other === own ? 'itself' : 'not in the register'}`];
+  });
 }
 
 function checkKinds(rows: Row<CoverageKind>[], problems: string[]): Map<string, CoverageKind> {
@@ -278,6 +302,7 @@ function checkKinds(rows: Row<CoverageKind>[], problems: string[]): Map<string, 
       }
     }
   }
+  problems.push(...checkCovers(rows, bySlug));
   return new Map([...bySlug].map(([key, row]) => [key, row.value]));
 }
 

@@ -26,6 +26,7 @@
     "./lifetime": "./src/lifetime.ts",
     "./links": "./src/links.ts",
     "./makers": "./src/makers.ts",
+    "./missingKinds": "./src/missingKinds.ts",
     "./moves": "./src/moves.ts",
     "./paragraphs": "./src/paragraphs.ts",
     "./openapi": "./src/openapi.generated.json",
