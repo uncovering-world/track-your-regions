@@ -44,7 +44,7 @@ import { byFame, inNameOrder, shownInKind } from '../utils/placeKinds';
 import { ownPoint } from '../utils/placePosition';
 import { useRegionTail, type CrowdedOutCount } from './useRegionTail';
 import { useNoLonger } from './useNoLonger';
-import { kindlessLookup, kindlessOutcome, useKindlessCard } from './useKindlessCard';
+import { useKindlessCard } from './useKindlessCard';
 
 /** The active experience view: region + kind selection */
 export interface ActiveView {
@@ -66,19 +66,12 @@ export interface DiscoverBreadcrumb {
  * descendants — so the row counts what this list misses. A card the tail holds
  * is not missing from the list: it opens there, as in Map mode.
  *
- * A card the address names without a kind (#2236) — Map mode hands Discover its
- * open card so — is looked for in every kind's tail at once, since no kind is
- * open yet: Santa Sabina, shadowed among Lazio's places of worship, is found
- * there and opens in its kind rather than being dropped.
- *
  * And the open kind's section (ADR-0217 decision 7, `useNoLonger`): a card it
  * holds is not missing from the list either — Nelson's Pillar opens in Dublin's
  * Monuments & memorials section.
  */
 function useDiscoverTail(opts: {
   activeView: ActiveView | null;
-  /** The region shown, for a card the address names without a kind. */
-  regionId: number | null;
   crowdedOut: readonly CrowdedOutCount[] | undefined;
   listAnswered: boolean;
   experiences: Experience[];
@@ -87,16 +80,15 @@ function useDiscoverTail(opts: {
   selectedExperienceId: number | null;
 }) {
   const { activeView, crowdedOut, listAnswered, experiences, noLongerRows, selectedExperienceId } = opts;
-  const regionId = activeView?.regionId ?? opts.regionId;
+  const regionId = activeView?.regionId ?? null;
   const kindId = activeView?.kindId ?? null;
   const listHoldsSelected = selectedExperienceId !== null && experiences.some(e => e.id === selectedExperienceId);
   const counts = useMemo(() => {
     if (!listAnswered) return undefined;
-    return kindId !== null ? (crowdedOut ?? []).filter(entry => entry.kindId === kindId) : crowdedOut ?? [];
+    return (crowdedOut ?? []).filter(entry => entry.kindId === kindId);
   }, [listAnswered, kindId, crowdedOut]);
   // A card is looked for in the open kind's tail alone: one of another kind is
-  // not this list's, and is dropped as the list's own rule says. With no kind
-  // open, every kind's tail is asked (`lookupKindId` null).
+  // not this list's, and is dropped as the list's own rule says.
   const tail = useRegionTail({
     regionId, counts, selectedExperienceId, listHoldsSelected, includeChildren: true, lookupKindId: kindId,
   });
@@ -113,11 +105,16 @@ function useDiscoverTail(opts: {
 }
 
 /**
- * A region's whole list, with its subregions: today's, or as of the year the
- * traveller set (#2653). One function for the two reads that share its key.
+ * One kind's list in a region and its subregions: today's, or as of the year
+ * the traveller set (#2653). One function for the two reads that share its key.
+ *
+ * The kind is asked of the server, never picked out of a list of every kind:
+ * such a list is cut at the limit by name, and Europe's holds 8,625 places
+ * (2026-12-23), so each of its kinds lost the end of its alphabet, Stonehenge
+ * and Venice among the World Heritage Sites (#3410).
  */
-function readRegion(regionId: number, year: number | null) {
-  const options = { includeChildren: true, limit: WHOLE_REGION_LIMIT };
+function readKindList(regionId: number, kindId: number, year: number | null) {
+  const options = { includeChildren: true, limit: WHOLE_REGION_LIMIT, kindId };
   return year === null ? fetchExperiencesByRegion(regionId, options) : fetchPastRegionList(regionId, options, year);
 }
 
@@ -223,26 +220,15 @@ export function useDiscoverExperiences() {
     ? address.experienceId
     : null;
 
-  // Fetch experiences for active view (region + source)
-  const { data: experiencesData, isLoading: experiencesLoading } = useQuery({
-    // Keyed on the region alone. The response is kind-independent — the
-    // filter below runs in `select`, per observer — so carrying `kindId` in
-    // the key gave each tab its own cache entry and refetched the whole region
-    // on every switch. That was wasteful at 500 rows and is more so now that a
-    // region is fetched whole. The `queryKeys.discover.experiencesAll` prefix used for
-    // invalidation is unchanged.
-    //
-    // Read for an open list, and also for a card the address names without a
-    // kind — the header writes that on the way from the map — so that the
-    // kind can be read off the object below.
-    queryKey: queryKeys.discover.experiences(selectedRegion?.id, listYear),
-    // The kind filter runs in `select` below, on what came back — so a
-    // truncated response is filtered, not a filtered response truncated. At 500
-    // that lost the smaller kinds first: on 2026-08-19 Europe held 69 museums
-    // among 661 experiences, and `Museo del Prado` sorted past the cut.
-    queryFn: () => readRegion(selectedRegion!.id, listYear),
-    enabled: selectedRegion !== null && (listOpen || addressedExperienceId !== null),
+  // Fetch the open list's places: one kind's, in the region.
+  const kindListQuery = {
+    queryKey: queryKeys.discover.experiences(selectedRegion?.id, kindId, listYear),
+    queryFn: () => readKindList(selectedRegion!.id, kindId!, listYear),
+    enabled: listOpen,
     staleTime: 120000,
+  };
+  const { data: experiencesData, isLoading: experiencesLoading } = useQuery({
+    ...kindListQuery,
     select: (data) => {
       const sections = sectionRows(data);
       if (!activeView) return { ...data, sections };
@@ -277,12 +263,7 @@ export function useDiscoverExperiences() {
   // former under World Heritage Sites and listed elsewhere is not former itself,
   // and its verdict is the place's (#1289). Same key, so the same cache entry
   // and no second request; no `select`, so the rows are the answer's own.
-  const { data: placesData } = useQuery({
-    queryKey: queryKeys.discover.experiences(selectedRegion?.id, listYear),
-    queryFn: () => readRegion(selectedRegion!.id, listYear),
-    enabled: selectedRegion !== null && (listOpen || addressedExperienceId !== null),
-    staleTime: 120000,
-  });
+  const { data: placesData } = useQuery(kindListQuery);
   const placeRows = useMemo(
     () => new Map((placesData?.experiences ?? []).map(place => [place.id, place])),
     [placesData?.experiences],
@@ -295,47 +276,31 @@ export function useDiscoverExperiences() {
     [placeRows],
   );
 
-  // A card without a kind: the kind is the object's own, so it is read
-  // off the object and written into the address in place; an object the region
-  // does not hold is dropped the same way. Not before the kinds and the
-  // region have answered — until then every object is unknown — and a read that
-  // failed is not an answer: it must not spend a shared link on a hiccup.
-  //
-  // Both this and the open list's own drop below first ask whether a merge
-  // folded the card into another place (#1247): its address then moves to the
-  // surviving place's card instead of being dropped, and the next pass finds
-  // that place in the list.
+  // An open card the list does not hold is dropped below, once the list has
+  // answered; a read that failed is not an answer, and must not spend a shared
+  // link on a hiccup. First it is asked whether a merge folded the card into
+  // another place (#1247): its address then moves to the surviving place's card,
+  // and the next pass finds that place in the list. A card the address names
+  // without a kind is `useKindlessCard`'s.
   const selectedExperienceId = activeView ? addressedExperienceId : null;
-  // A card a section holds opens in that section's kind: Nelson's Pillar in
-  // Monuments & memorials, or as of 1980 Liverpool in World Heritage Sites.
-  const addressedObject = addressedExperienceId === null
-    ? undefined
-    : experiencesData?.experiences.find(e => e.id === addressedExperienceId)
-      ?? experiencesData?.sections.find(row => row.id === addressedExperienceId);
-  const lookup = kindlessLookup({ address, addressedExperienceId, kindId, selectedExperienceId });
   const { tail, noLonger, findExperience, listLacksSelected } = useDiscoverTail({
     activeView,
-    regionId: selectedRegion?.id ?? null,
     crowdedOut: experiencesData?.crowdedOut,
     listAnswered: experiencesData !== undefined,
     experiences,
     noLongerRows: activeView ? experiencesData?.sections : undefined,
-    selectedExperienceId: lookup.cardId,
+    selectedExperienceId,
   });
-  const kindless = kindlessOutcome({
-    unkinded: lookup.unkinded, addressedObject, tail, kindsKnown: kinds.length > 0, listAnswered: experiencesData !== undefined,
-  });
-  const unkindedMissing = kindless.missing;
 
   const listMissing = address !== null && selectedExperienceId !== null && experiencesData !== undefined
     && listLacksSelected;
-  const foldedInto = useFoldedCard(addressedExperienceId, unkindedMissing || listMissing);
+  const foldedInto = useFoldedCard(selectedExperienceId, listMissing);
   const moveOrDrop = useCallback((at: AppAddress, into: FoldedInto | null) => go(
     { ...at, experienceId: into?.id ?? null, pointId: into?.pointId ?? null },
     { replace: true, names: { experience: into?.name, point: into?.pointName } },
   ), [go]);
 
-  useKindlessCard({ address, ...kindless, kinds, foldedInto, moveOrDrop, go });
+  useKindlessCard({ address, addressedExperienceId, kinds, moveOrDrop, go });
 
   // A card the open list does not hold — hidden, rejected, elsewhere, of
   // another kind, or not there at all — is dropped from the address once
@@ -488,6 +453,8 @@ export function useDiscoverExperiences() {
     openExperienceView,
     closeExperienceView,
     experiences,
+    /** How many places the open list has: more than `experiences` holds only where the read was cut at its limit. */
+    listTotal: experiencesData?.total ?? 0,
     findExperience,
     tail,
     placeRowOf,

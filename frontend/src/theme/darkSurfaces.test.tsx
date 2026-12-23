@@ -21,7 +21,7 @@ import type * as maplibregl from 'maplibre-gl';
 import { createAppTheme, type ThemeMode } from './theme';
 
 vi.mock('../hooks/useNavigation', () => ({ useNavigation: () => ({ selectedRegion: { id: 1, name: 'Scotland' } }) }));
-vi.mock('../hooks/useExperienceContext', () => ({ useExperienceContext: () => ({ totalExperiences: 29, selectedExperienceId: null }) }));
+vi.mock('../hooks/useExperienceContext', () => ({ useExperienceContext: () => ({ experiences: [], totalExperiences: 29, selectedExperienceId: null }) }));
 vi.mock('../components/ExperienceList', () => ({ ExperienceList: () => null }));
 vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false }) }));
 

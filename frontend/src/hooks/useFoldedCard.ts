@@ -41,6 +41,17 @@ export interface FoldedInto {
 const isNotFound = (error: unknown) => error instanceof ApiError && error.status === 404;
 
 /**
+ * What a card's id answers with now, under a key of its own (above). Shared
+ * with the read of a card the address names without a kind
+ * (`useKindlessCard`), so one request answers both.
+ */
+export const survivorQuery = (id: number | null) => ({
+  queryKey: queryKeys.experience.survivor(id ?? 0),
+  queryFn: () => fetchExperience(id!),
+  retry: (count: number, failure: unknown) => !isNotFound(failure) && count < 1,
+});
+
+/**
  * `undefined` while the answer is out, or when the read failed for a reason
  * that says nothing about the card — a failed read must not spend a shared
  * link; `null` when the card is not one to open (hidden, refused, elsewhere,
@@ -49,12 +60,7 @@ const isNotFound = (error: unknown) => error instanceof ApiError && error.status
  */
 export function useFoldedCard(id: number | null, missing: boolean): FoldedInto | null | undefined {
   const asked = id !== null && missing;
-  const { data, error } = useQuery({
-    queryKey: queryKeys.experience.survivor(id ?? 0),
-    queryFn: () => fetchExperience(id!),
-    enabled: asked,
-    retry: (count, failure) => !isNotFound(failure) && count < 1,
-  });
+  const { data, error } = useQuery({ ...survivorQuery(id), enabled: asked });
   if (!asked) return null;
   // A part with a kind of its own is a place in its own right (ADR-0100 decision 2): its card is its own.
   if (data?.part_of && data.kinds.length === 0) {

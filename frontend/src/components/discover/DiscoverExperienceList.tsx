@@ -30,6 +30,7 @@ import { subscribeToHoverTarget, useHoverActions, useHoverSelector } from '../..
 import { useSeenWindowIds } from '../../hooks/useSeenWindowIds';
 import { useNewBadgeImpressions } from '../../hooks/useNewBadgeImpressions';
 import { useAuth } from '../../hooks/useAuth';
+import { CutListLine } from '../shared/CutListLine';
 import { LoadingSpinner } from '../shared/LoadingSpinner';
 import { EmptyState } from '../shared/EmptyState';
 import { VirtualRow } from '../shared/VirtualRow';
@@ -157,6 +158,8 @@ function emptyBesideTail(tail: TailSection | null, search: string): boolean {
 interface DiscoverExperienceListProps {
   activeView: ActiveView;
   experiences: Experience[];
+  /** How many places the list has: more than `experiences` where the read was cut (`CutListLine`). */
+  listTotal: number;
   filteredExperiences: Experience[];
   /** The folded row of what a crowded city leaves out of this kind's list, or null where it leaves out nothing (#2224). */
   tail: TailSection | null;
@@ -202,6 +205,7 @@ interface DiscoverExperienceListProps {
 export function DiscoverExperienceList({
   activeView,
   experiences,
+  listTotal,
   filteredExperiences,
   tail,
   tailPlaces = NO_PLACES,
@@ -379,6 +383,8 @@ export function DiscoverExperienceList({
               </Button>
             )}
           </Box>
+
+          <CutListLine shown={experiences.length} total={listTotal} />
 
           {/* The year the lists are read as of (#2653): today, or a past trip's. */}
           {isAuthenticated && <PastYearControl />}

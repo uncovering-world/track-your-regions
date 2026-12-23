@@ -58,6 +58,7 @@ export function DiscoverPage() {
     closeExperienceView,
     experiences,
     experiencesLoading,
+    listTotal,
     placeRowOf,
     curatesRegion,
     experienceSet,
@@ -288,6 +289,7 @@ export function DiscoverPage() {
         <DiscoverExperienceView
           activeView={activeView}
           experiences={experiences}
+          listTotal={listTotal}
           tail={tail}
           findExperience={findExperience}
           placeRowOf={placeRowOf}

@@ -75,6 +75,8 @@ const NO_KIND_FILTER: Set<string> = new Set();
 interface DiscoverExperienceViewProps {
   activeView: ActiveView | null;
   experiences: Experience[];
+  /** How many places the list has: more than `experiences` where the read was cut (`CutListLine`). */
+  listTotal: number;
   /** The places of the open kind a crowded city leaves out of the list (ADR-0172, #2224). */
   tail: RegionTail;
   /** A row of the list or of its tail, by id (`useDiscoverExperiences`): the one lookup for both. */
@@ -108,6 +110,7 @@ interface DiscoverExperienceViewProps {
 export function DiscoverExperienceView({
   activeView,
   experiences,
+  listTotal,
   tail,
   findExperience,
   placeRowOf,
@@ -700,6 +703,7 @@ export function DiscoverExperienceView({
         <DiscoverExperienceList
           activeView={activeView}
           experiences={experiences}
+          listTotal={listTotal}
           filteredExperiences={filteredExperiences}
           tail={tailSection}
           tailPlaces={tail.places.get(activeView.kindId)}

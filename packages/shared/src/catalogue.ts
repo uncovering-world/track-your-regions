@@ -13,6 +13,8 @@
  * hold the largest region whole: Europe on the Administrative world view holds
  * more places than this, and read whole its list would put the page past its
  * byte budget (#657, `docs/tech/performance.md` § Known breaches and gaps,
- * which holds the dated measurement).
+ * which holds the dated measurement). So a list that holds fewer than its
+ * `total` says so (`CutListLine`), and one kind's list asks for its kind
+ * (`kindId`) rather than being picked out of a cut list of every kind (#3410).
  */
 export const WHOLE_REGION_LIMIT = 5000;

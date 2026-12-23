@@ -169,9 +169,10 @@ export const queryKeys = {
 
   discover: {
     experiencesAll: ['discover-experiences'] as const,
-    /** A region's whole list, today's or as of a past year (#2653), under the region's prefix. */
-    experiences: (regionId: Id, year: number | null = null) =>
-      (year === null ? ['discover-experiences', regionId] as const : ['discover-experiences', regionId, year] as const),
+    /** One kind's list in a region, today's or as of a past year (#2653). */
+    experiences: (regionId: Id, kindId: Id, year: number | null = null) =>
+      (year === null ? ['discover-experiences', regionId, kindId] as const
+        : ['discover-experiences', regionId, kindId, year] as const),
     regionCountsAll: ['discover-region-counts'] as const,
     /** One level of the tree's counts, today's or as of a past year. */
     regionCounts: (worldViewId: Id, parentId: Id, year: number | null = null) =>
