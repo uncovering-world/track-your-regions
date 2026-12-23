@@ -193,6 +193,18 @@ describe('validateGold', () => {
     expect(problemsWith({ 'currywurst-2.yaml': sameLine }).join('\n')).toMatch(/expectation currywurst is already/);
   });
 
+  it('lets a dish have a file in each of two cities, and a building in one alone', () => {
+    const doner = (slug: string): string => (BERLIN['currywurst.yaml'] ?? '').replace('expectation: currywurst', `expectation: ${slug}`).replace('Q176063', 'Q20734');
+    mkdirSync(join(dir, 'istanbul'));
+    writeFileSync(join(dir, 'istanbul', 'city.yaml'), BERLIN['city.yaml'] ?? '');
+    writeFileSync(join(dir, 'istanbul', 'doner.yaml'), doner('doner'));
+    expect(problemsWith({ 'doener-kebab.yaml': doner('doener-kebab') })).toEqual([]);
+
+    const museum = (BERLIN['neues-museum.yaml'] ?? '').replace('expectation: neues-museum', 'expectation: null').replace('value: museum-island', 'value: berlin/museum-island');
+    writeFileSync(join(dir, 'istanbul', 'neues-museum.yaml'), museum);
+    expect(problemsWith({ 'doener-kebab.yaml': doner('doener-kebab') }).join('\n')).toMatch(/wikidata:Q157316 already identifies/);
+  });
+
   it('refuses a survey line that is not in the city, and a complete city that leaves one out', () => {
     const stray = BERLIN['currywurst.yaml']?.replace('expectation: currywurst', 'expectation: colosseum') ?? '';
     expect(problemsWith({ 'currywurst.yaml': stray }).join('\n')).toMatch(/expectation colosseum is no line of expectations\/berlin\.jsonl/);
