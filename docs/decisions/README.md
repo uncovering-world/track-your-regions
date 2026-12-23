@@ -373,9 +373,10 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0298](0298-a-parts-number-is-not-believed-where-the-sites-own-list-contradicts-it.md) | A part's number is not believed where the site's own list contradicts it | Accepted — decisions 4 and 5 narrowed by [0301](0301-an-item-held-by-number-that-is-another-place-is-refused-on-jevs-reading.md) | 2026-12-23 |
 | [0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md) | An article about a house is read once for everybody it names | Accepted | 2026-12-23 |
 | [0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md) | An article about a house is read from Wikimedia's weekly search index | Accepted | 2026-12-23 |
-| [0301](0301-an-item-held-by-number-that-is-another-place-is-refused-on-jevs-reading.md) | An item held by number that is another place is refused on Jev's reading | Accepted | 2026-12-23 |
+| [0301](0301-an-item-held-by-number-that-is-another-place-is-refused-on-jevs-reading.md) | An item held by number that is another place is refused on Jev's reading | Accepted — decisions 2 and 3 narrowed by [0305](0305-an-item-held-by-number-is-refused-only-on-two-sure-readings.md) | 2026-12-23 |
 | [0302](0302-a-curators-correction-of-a-dated-fact-goes-by-one-path.md) | A curator's correction of a dated fact goes by one path | Accepted | 2026-12-23 |
 | [0303](0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md) | A run asks an outside service only what was not read before, and at most fifty times | Accepted | 2026-12-23 |
+| [0305](0305-an-item-held-by-number-is-refused-only-on-two-sure-readings.md) | An item held by number is refused only on two sure readings | Accepted | 2026-12-23 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
