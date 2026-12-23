@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: diego-rivera-sueno-de-una-tarde-dominical-en-la-alameda-central
+ids: {wikidata: Q6135245}
+statements:
+  name: Dream of a Sunday Afternoon in the Alameda Central
+  alias: [Sueño de una tarde dominical en la Alameda Central, Dream of a Sunday Afternoon at Alameda Central Park]
+  held_at: {value: museo-mural-diego-rivera, from: "1986", source: "https://es.wikipedia.org/wiki/Sueño_de_una_tarde_dominical_en_la_Alameda_Central", note: "moved from the Hotel del Prado to this spot, where the museum was then built round it"}
+  maker: {value: Diego Rivera, role: artist, source: "https://en.wikipedia.org/wiki/Sueño_de_una_Tarde_Dominical_en_la_Alameda_Central"}
+  work_type: fresco
+  iconic: true
+  depicts:
+    - {value: Q3355305, source: "https://es.wikipedia.org/wiki/Sueño_de_una_tarde_dominical_en_la_Alameda_Central", note: "the park, with the people of 400 years of Mexican history walking in it"}
+    - {value: Q1084690, source: "https://en.wikipedia.org/wiki/Sueño_de_una_Tarde_Dominical_en_la_Alameda_Central", note: "La Catrina"}
+    - {value: Q732526, source: "https://en.wikipedia.org/wiki/Sueño_de_una_Tarde_Dominical_en_la_Alameda_Central", note: "José Guadalupe Posada"}
+    - {value: Q5588, source: "https://en.wikipedia.org/wiki/Sueño_de_una_Tarde_Dominical_en_la_Alameda_Central", note: "Frida Kahlo"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sueño_de_una_Tarde_Dominical_en_la_Alameda_Central"
+  picture: "'Dream of a Sunday Afternoon in the Alameda' - Museo Mural Diego Rivera - Mexico 2024.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sueño_de_una_Tarde_Dominical_en_la_Alameda_Central"
+  - "https://es.wikipedia.org/wiki/Sueño_de_una_tarde_dominical_en_la_Alameda_Central"
+  - "https://en.wikipedia.org/wiki/Museo_Mural_Diego_Rivera"
+  - "https://mexicocity.cdmx.gob.mx/venues/diego-rivera-mural-museum/?lang=en"
+unmodelled:
+  - fact: "Diego Rivera painted Dream of a Sunday Afternoon in the Alameda Central in 1946 and 1947"
+    class: work-date
+    missing: "when a work was made"
+notes: |
+  A fresco of 4.70 by 15.6 m with some 150 figures. In the middle La Catrina, the elegant skeleton in a feather boa,
+  holds the arm of José Guadalupe Posada and the hand of Rivera as a boy; Frida Kahlo stands behind him. To the left
+  are the conquest and the colony, to the right the Revolution.
+  The architect Carlos Obregón Santacilia ordered it for the Versalles dining room of the Hotel del Prado, across the
+  street from the park. Because of the words "Dios no existe" on a sheet held by Ignacio Ramírez it was kept from
+  view, until Rivera took them out nine years later. It then hung in the lobby until the earthquake of 1985 wrecked
+  the hotel.

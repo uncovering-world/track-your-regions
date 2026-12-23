@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zona-arqueologica-de-tlatelolco
+ids: {wikidata: Q14623034}
+statements:
+  name: Zona Arqueológica de Tlatelolco
+  alias: [Tlatelolco, México-Tlatelolco, Tlatelolco archaeological site]
+  shape: area
+  location: {lat: 19.4511, lon: -99.1375}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  founded: {from: "1337~", source: "https://www.inah.gob.mx/zonas/zona-arqueologica-tlatelolco", note: "by Mexica who had left Tenochtitlan; 1338 by https://en.wikipedia.org/wiki/Tlatelolco_(archaeological_site), which tells of a pyramid found inside the temple that is older, more than 700 years"}
+  use: {value: city and market, from: "1337~", until: "1521", source: "https://www.inah.gob.mx/zonas/zona-arqueologica-tlatelolco"}
+  ruined: {from: "1521", source: "https://es.wikipedia.org/wiki/Zona_Arqueológica_de_Tlatelolco", note: "sacked and pulled down by the conquerors, who built the church of Santiago of its stones"}
+  access: {value: open, source: "https://www.inah.gob.mx/zonas/zona-arqueologica-tlatelolco", note: "every day 9:00-17:00, 155 pesos, 85 for Mexicans and foreigners who live in Mexico (page of January 2026); free by https://www.infobae.com/mexico/2026/07/08/los-destinos-arqueologicos-que-puedes-visitar-sin-salir-de-cdmx-durante-estas-vacaciones-de-verano/"}
+  visible: something
+  address: "Eje Central Lázaro Cárdenas, corner of Ricardo Flores Magón, Tlatelolco"
+  website: "https://www.inah.gob.mx/zonas/zona-arqueologica-tlatelolco"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tlatelolco_(archaeological_site)"
+  stood: {from: "1337~", source: "https://www.inah.gob.mx/zonas/zona-arqueologica-tlatelolco"}
+  picture: "Zona Arqueológica de Tlatelolco, TlatelolcoTV 6.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Tlatelolco_(archaeological_site)"
+  - "https://es.wikipedia.org/wiki/Zona_Arqueológica_de_Tlatelolco"
+  - "https://www.inah.gob.mx/zonas/zona-arqueologica-tlatelolco"
+  - "https://inah.gob.mx/boletines/invierten-en-conservacion-de-estucos-y-optimizacion-del-modulo-de-atencion-a-visitantes-de-tlatelolco"
+  - "https://mexicocity.cdmx.gob.mx/venues/tlatelolco-archaeological-site/?lang=en"
+  - "https://www.infobae.com/mexico/2026/07/08/los-destinos-arqueologicos-que-puedes-visitar-sin-salir-de-cdmx-durante-estas-vacaciones-de-verano/"
+unmodelled: []
+notes: |
+  What is left of the twin city of Tenochtitlan, whose market amazed the Spaniards: the great temple in its stages,
+  the round temple of the wind god Ehécatl, the calendar temple with its carved days and the wall of snakes. A walkway
+  leads through it, below the church and the towers of the Plaza de las Tres Culturas. Tenochtitlan conquered the city
+  in 1473. On 13 August 1521 the last battle of the conquest ended here, by the Spanish article with more than 40,000
+  dead. Digging began on 8 April 1944 and laid bare 67 buildings, most of them between 1960 and 1968. Of a burial of
+  54 people the couple found in each other's arms are called the lovers of Tlatelolco. The plaster of the great temple
+  and of the stairs was conserved in April 2026; no page says the site was shut for it.

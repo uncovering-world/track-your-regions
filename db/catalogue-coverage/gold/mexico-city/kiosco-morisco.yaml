@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kiosco-morisco
+ids: {wikidata: Q54820837}
+statements:
+  name: Kiosco Morisco
+  alias: [Morisco Kiosk, Moorish Kiosk, Quiosco Morisco, Palacio de la Alhambra]
+  shape: point
+  location: {lat: 19.44967, lon: -99.15685}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: santa-maria-la-ribera, source: "https://es.wikipedia.org/wiki/Kiosco_morisco", note: "in the middle of its Alameda"}
+  founded: {from: "1884", source: "https://en.wikipedia.org/wiki/Morisco_Kiosk", note: "made as Mexico's pavilion for the world's fair in New Orleans"}
+  construction: {until: "1910-09", source: "https://www.infobae.com/america/mexico/2022/06/15/kiosco-morisco-en-que-lugares-estuvo-la-iconica-estructura-antes-de-llegar-a-santa-maria-la-ribera/", note: "put up here; its iron is of 1884"}
+  maker: {value: José Ramón Ibarrola, role: architect, source: "https://es.wikipedia.org/wiki/Kiosco_morisco", note: "an engineer, who designed it"}
+  use:
+    - {value: exhibition pavilion, from: "1884", until: "1885", source: "https://es.wikipedia.org/wiki/Kiosco_morisco", note: "in New Orleans"}
+    - {value: lottery hall, from: "1906", until: "1910", source: "https://www.infobae.com/america/mexico/2022/06/15/kiosco-morisco-en-que-lugares-estuvo-la-iconica-estructura-antes-de-llegar-a-santa-maria-la-ribera/", note: "the national lottery was drawn in it, on the south side of the Alameda Central; 25 years there by the city's page"}
+    - {value: bandstand, from: "1910", source: "https://en.wikipedia.org/wiki/Colonia_Santa_María_la_Ribera", note: "bands, chamber music and dancing"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Colonia_Santa_María_la_Ribera", note: "in a public park"}
+  visible: something
+  address: "Alameda de Santa María la Ribera"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Kiosco_morisco"
+  stood: {from: "1910", source: "https://mexicocity.cdmx.gob.mx/venues/kiosco-morisco/?lang=en", note: "in its present place"}
+  picture: "Kiosco morisco 1827.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Morisco_Kiosk"
+  - "https://es.wikipedia.org/wiki/Kiosco_morisco"
+  - "https://en.wikipedia.org/wiki/Colonia_Santa_María_la_Ribera"
+  - "https://mexicocity.cdmx.gob.mx/venues/kiosco-morisco/?lang=en"
+  - "https://www.infobae.com/america/mexico/2022/06/15/kiosco-morisco-en-que-lugares-estuvo-la-iconica-estructura-antes-de-llegar-a-santa-maria-la-ribera/"
+  - "https://www.infobae.com/mexico/2024/03/04/cual-es-la-historia-detras-del-kiosco-morisco-hoy-el-corazon-de-santa-maria-la-ribera/"
+unmodelled:
+  - fact: "The Kiosco Morisco in Mexico City was declared an artistic monument of the nation in 1972"
+    class: designation
+    missing: "a list or title that is not one of a kind's own registers"
+notes: |
+  An eight-sided hall of painted cast iron under a glass dome, every arch and column covered with patterns after the
+  Moorish palaces of Spain. It comes apart in panels and has travelled: New Orleans in 1884 and 1885, then the south
+  side of the Alameda Central, where the national lottery was drawn in it. Several pages have it at the fair in Saint
+  Louis too, in 1902. When the Hemiciclo a Juárez took its place in 1910, the people of Santa María asked for it.
+  Pages differ on how long it stood in the Alameda Central: 25 years by the city's page, from 1906 by Infobae. The
+  iron was probably cast in Pittsburgh.
+  It was restored in 2003. The survey calls the Alameda de Santa María la Ribera another name of it; that is the park
+  round it.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-tezozomoc
+ids: {wikidata: Q3375727}
+statements:
+  name: Parque Tezozómoc
+  alias: [Tezozómoc Park]
+  shape: area
+  location: {lat: 19.49917, lon: -99.20944}
+  placed_in: Mexico > Mexico City > Azcapotzalco
+  construction:
+    - {until: "1982-03-21", source: "https://es.wikipedia.org/wiki/Parque_Tezozómoc", note: "day of the opening; the borough turned to its designers in 1979 by https://www.local.mx/ciudad-de-mexico/caminatas/parque-tezozomoc-azcapotzalco/"}
+    - {until: "2018", source: "https://www.local.mx/ciudad-de-mexico/caminatas/parque-tezozomoc-azcapotzalco/", note: "a chinampa added, by the same designers"}
+  maker:
+    - {value: Mario Schjetnan, role: architect, source: "https://en.wikipedia.org/wiki/Parque_Tezozómoc"}
+    - {value: José Luis Pérez Maldonado, role: architect, source: "https://www.local.mx/ciudad-de-mexico/caminatas/parque-tezozomoc-azcapotzalco/", note: "his partner"}
+  use:
+    - {value: dairy farm, until: "", source: "https://www.local.mx/ciudad-de-mexico/caminatas/parque-tezozomoc-azcapotzalco/", note: "of the Hacienda del Rosario"}
+    - {value: park, from: "1982", source: "https://es.wikipedia.org/wiki/Parque_Tezozómoc"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/tezozomoc-park/?lang=en", note: "free, Tuesday to Sunday 6:00-18:00; no dogs"}
+  season_rule: {value: "every day but Monday", source: "https://mexicocity.cdmx.gob.mx/venues/tezozomoc-park/?lang=en"}
+  visible: something
+  address: "Manuel Salazar, Prados del Rosario"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parque_Tezozómoc"
+  stood: {from: "1982-03-21", source: "https://es.wikipedia.org/wiki/Parque_Tezozómoc"}
+  picture: "Lago Tezozómoc.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Parque_Tezozómoc"
+  - "https://es.wikipedia.org/wiki/Parque_Tezozómoc"
+  - "https://mexicocity.cdmx.gob.mx/venues/tezozomoc-park/?lang=en"
+  - "https://www.local.mx/ciudad-de-mexico/caminatas/parque-tezozomoc-azcapotzalco/"
+  - "https://www.cronica.com.mx/metropoli/2024/10/26/brugada-inicia-programa-parques-alegria-en-el-tezozomoc/"
+  - "https://www.infobae.com/mexico/2026/11/10/azcapotzalco-tendra-festival-del-pulque-y-su-famoso-antijito-las-petroleras-con-mas-de-20-conciertos-gratuitos/"
+unmodelled: []
+notes: |
+  A park of 28 ha in the north-west of the city that is also a model one can walk in: its lake and hills are the
+  Valley of Mexico at the time of the Mexica, to scale, and signs along the shore tell of the towns that stood there.
+  The hills are of the earth dug out for line 6 of the metro.
+  There are boats, a cycle track, a running track, playgrounds and an open-air stage, and herons and ducks on the
+  island. Before 1982 the ground was a dairy farm of the Hacienda del Rosario. The city cleaned the lake and mended
+  the lamps and courts from October 2024; a festival of pulque was held here on 13-15 November 2026. It is named after
+  the Tepanec lord of Azcapotzalco. The English article puts two art museums on its northern edge.

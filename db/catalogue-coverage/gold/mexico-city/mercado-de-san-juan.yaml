@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-de-san-juan
+ids: {wikidata: Q18354379}
+statements:
+  name: Mercado de San Juan
+  alias: [San Juan Market, Mercado de San Juan Pugibet, Mercado San Juan Ernesto Pugibet]
+  shape: point
+  location: {lat: 19.43004, lon: -99.14467}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://en.wikipedia.org/wiki/San_Juan_Market,_Mexico_City"}
+  founded: {from: "1933", source: "https://es.wikipedia.org/wiki/Mercado_de_San_Juan_(Ciudad_de_México)", note: "when the traders of the old market, pulled down, were lodged in a warehouse of the cigar factory El Buen Tono"}
+  construction: {until: "1955", source: "https://en.wikipedia.org/wiki/San_Juan_Market,_Mexico_City", note: "the market hall of today, on the ground of the warehouses"}
+  use: {value: market, from: "1955", source: "https://en.wikipedia.org/wiki/San_Juan_Market,_Mexico_City"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/", note: "Monday to Saturday 9:00-17:00 (June 2026); https://en.wikivoyage.org/wiki/Mexico_City/Centro has it open daily"}
+  visible: something
+  address: "Ernesto Pugibet 21, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/San_Juan_Market,_Mexico_City"
+  stood: {from: "1955", source: "https://en.wikipedia.org/wiki/San_Juan_Market,_Mexico_City"}
+  picture: "Mercado de san Juan Pugibet.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/San_Juan_Market,_Mexico_City"
+  - "https://es.wikipedia.org/wiki/Mercado_de_San_Juan_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/san-juan-market/?lang=en"
+  - "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled: []
+notes: |
+  The market of the city's cooks: game from venison to crocodile, fish, cheeses and sausages from Europe, edible
+  flowers, and the insects Mexicans ate before the Spaniards, escamoles and maguey worms among them. Several counters
+  serve baguettes with a glass of wine. It turned from plain food to fine food from the 1970s on.
+  Four markets carry the name San Juan: this one on Ernesto Pugibet, Arcos de Belén, the flower hall and the crafts
+  market. The Spanish article and Wikidata's Q28517857 are about the group, the English article and this file about
+  the one on Pugibet. A trading place in the quarter of San Juan is older by centuries; a market opened on its square
+  in 1850.

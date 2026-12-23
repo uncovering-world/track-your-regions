@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: feast-of-our-lady-of-guadalupe-12-december
+ids: {wikidata: Q5815789}
+statements:
+  name: Feast of Our Lady of Guadalupe
+  alias: [Día de la Virgen de Guadalupe]
+  shape: none
+  placed_in: Mexico > Mexico City > Gustavo A. Madero
+  held_at: {value: basilica-de-santa-maria-de-guadalupe, source: "https://es.wikipedia.org/wiki/Día_de_la_Virgen_de_Guadalupe"}
+  season: {value: "held:12-11/12-12", source: "https://www.infobae.com/mexico/2026/12/08/calendario-de-peregrinaciones-a-la-basilica-de-guadalupe-por-el-dia-de-la-virgen/", note: "the eve and the day; pilgrims arrive from the 5th"}
+  occurrence: {from: "2026-12-11", until: "2026-12-12", source: "https://www.infobae.com/mexico/2026/12/08/calendario-de-peregrinaciones-a-la-basilica-de-guadalupe-por-el-dia-de-la-virgen/"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/12/08/calendario-de-peregrinaciones-a-la-basilica-de-guadalupe-por-el-dia-de-la-virgen/", note: "free; the basilica stays open all night"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Día_de_la_Virgen_de_Guadalupe"
+  picture: "Danzantes Basílica de Guadalupe.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Día_de_la_Virgen_de_Guadalupe"
+  - "https://en.wikipedia.org/wiki/Our_Lady_of_Guadalupe"
+  - "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"
+  - "https://www.infobae.com/mexico/2026/12/08/calendario-de-peregrinaciones-a-la-basilica-de-guadalupe-por-el-dia-de-la-virgen/"
+  - "https://www.infobae.com/mexico/2026/12/12/basilica-de-guadalupe-reune-a-casi-9-millones-de-peregrinos-preven-13-para-el-domingo/"
+  - "https://www.infobae.com/america/agencias/2026/12/12/millones-de-peregrinos-se-entregan-a-la-virgen-de-guadalupe-y-activan-la-economia-mexicana/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/La_Villa_de_Guadalupe"
+unmodelled:
+  - fact: "The day of Our Lady of Guadalupe on 12 December is kept in churches all over Mexico as well as at the basilica in Mexico City"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+  - fact: "The feast of Our Lady of Guadalupe in Mexico City was moved from 8 September to 12 December on a request of 1666, which Rome granted in 1754"
+    class: first-date
+    missing: "the date an event was first held"
+notes: |
+  The greatest pilgrimage of the Americas. People come for days on foot, by bicycle and by bus, and concheros and
+  matachines dance on the great square before the basilica. At midnight on the 11th the crowd sings the Mañanitas to
+  the Virgin, with mass after it. In 2026 the city counted almost nine million people on the night of the feast and
+  expected 13 million by the Sunday. It keeps the day in 1531 when, by tradition, the image appeared on Juan Diego's
+  cloak.

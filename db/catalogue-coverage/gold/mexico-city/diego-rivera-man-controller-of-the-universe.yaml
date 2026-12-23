@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: diego-rivera-man-controller-of-the-universe
+ids: {wikidata: Q105530002}
+statements:
+  name: Man, Controller of the Universe
+  alias: [El hombre controlador del universo, El hombre en el cruce de caminos, Man at the Crossroads]
+  held_at: {value: palacio-de-bellas-artes, source: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes", note: "at the west end of the third floor by this article, on the second floor by the city's page"}
+  maker: {value: Diego Rivera, role: artist, source: "https://en.wikipedia.org/wiki/Man_at_the_Crossroads"}
+  work_type: fresco
+  depicts:
+    - {value: Q1394, source: "https://en.wikipedia.org/wiki/Man_at_the_Crossroads", note: "Vladimir Lenin"}
+    - {value: Q33391, source: "https://en.wikipedia.org/wiki/Man_at_the_Crossroads", note: "Leon Trotsky"}
+    - {value: Q9061, source: "https://en.wikipedia.org/wiki/Man_at_the_Crossroads", note: "Karl Marx"}
+    - {value: Q34787, source: "https://en.wikipedia.org/wiki/Man_at_the_Crossroads", note: "Friedrich Engels"}
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Man_at_the_Crossroads"
+  picture: "Mural. El hombre en el cruce de caminos. Diego rivera (1934).JPG"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Man_at_the_Crossroads"
+  - "https://es.wikipedia.org/wiki/El_hombre_controlador_del_universo"
+  - "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes"
+  - "https://mexicocity.cdmx.gob.mx/venues/bellas-artes/?lang=en"
+unmodelled:
+  - fact: "Diego Rivera painted Man, Controller of the Universe in the Palacio de Bellas Artes in Mexico City from January to November 1934"
+    class: work-date
+    missing: "when a work was made"
+  - fact: "Man, Controller of the Universe in Mexico City is Diego Rivera's second painting of Man at the Crossroads, which he began in the Rockefeller Center in New York in 1933 and which was destroyed there in February 1934"
+    class: lost-original
+    missing: "a work repeated by its own painter after the first was destroyed"
+notes: |
+  A worker at the controls of a machine, between two crossed ellipses of cells and stars: on one side the rich at
+  cards and drink, on the other Lenin joining the hands of workers. Rivera began it for the lobby of the RCA Building
+  in New York; the Rockefellers objected to Lenin, Rivera would not take him out, and the unfinished fresco was
+  plastered over and knocked off the wall. From photographs he painted it again here, a little smaller and under a new
+  name, and added Leon Trotsky, Karl Marx and Friedrich Engels, and John D. Rockefeller Jr. drinking with a woman. It
+  is a fresco on a movable metal frame, 4.46 by 11.46 m by the Spanish article (4.80 by 11.45 in its infobox), signed
+  and dated 1934. The articles and the city's page do not count the floors alike. Hours and price are in the file of
+  the palace.

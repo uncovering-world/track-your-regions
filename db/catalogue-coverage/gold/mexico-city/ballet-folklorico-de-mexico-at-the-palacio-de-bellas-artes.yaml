@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ballet-folklorico-de-mexico-at-the-palacio-de-bellas-artes
+ids: {}
+statements:
+  name: Ballet Folklórico de México
+  alias: [Ballet Folklórico de México de Amalia Hernández, Ballet Folklórico de Amalia Hernández]
+  shape: none
+  placed_in: Mexico > Mexico City
+  held_at:
+    - {value: palacio-de-bellas-artes, source: "https://es.wikipedia.org/wiki/Ballet_Folklórico_de_México"}
+    - {value: castillo-de-chapultepec-museo-nacional-de-historia, source: "https://es.wikipedia.org/wiki/Ballet_Folklórico_de_México", note: "at events"}
+  founded: {from: "1952", source: "https://en.wikipedia.org/wiki/Ballet_Folklórico_de_México", note: "the company, by Amalia Hernández"}
+  season_rule: {value: "as a rule Wednesday evening and Sunday morning; the calendar changes with the season", source: "https://www.nomadotravel.app/es/attractions/palacio-de-bellas-artes"}
+  access: {value: open, source: "https://www.nomadotravel.app/es/attractions/palacio-de-bellas-artes", note: "with a ticket for the performance, from the theatre's box office or online"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ballet_Folklórico_de_México"
+  picture: "Ballet Folklórico de Amalia Hernández .jpeg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ballet_Folklórico_de_México"
+  - "https://es.wikipedia.org/wiki/Ballet_Folklórico_de_México"
+  - "https://mexicocity.cdmx.gob.mx/venues/bellas-artes/?lang=en"
+  - "https://www.nomadotravel.app/es/attractions/palacio-de-bellas-artes"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "The Ballet Folklórico de México came to dance at the Palacio de Bellas Artes after its success in Chicago in 1959"
+    class: first-date
+    missing: "the date an event was first held"
+notes: |
+  Dances and music of the regions of Mexico in costume, on the stage of the Palacio de Bellas Artes: the show most
+  foreign visitors come to the theatre for, by the city's page. The company began with eight dancers in 1952, had some
+  fifty by 1959, and has toured more than 80 countries.
+  The English article counts three shows a week. When the company is abroad there is none, by Wikivoyage.
+  Wikidata's Q4851637 is the company itself, not its show in this theatre.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-franz-mayer
+ids: {wikidata: Q1148324}
+statements:
+  name: Museo Franz Mayer
+  alias: [Franz Mayer Museum, Antiguo Hospital de San Juan de Dios]
+  shape: point
+  location: {lat: 19.43726, lon: -99.14321}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://en.wikipedia.org/wiki/Franz_Mayer_Museum"}
+  construction:
+    - {until: "1582", source: "https://es.wikipedia.org/wiki/Museo_Franz_Mayer", note: "a house for weighing flour, made into a hospital that year"}
+    - {from: "1620", until: "1673", source: "https://en.wikipedia.org/wiki/Franz_Mayer_Museum", note: "rebuilt as church, hospital and monastery; the end is when the infirmaries were done"}
+    - {from: "17XX", until: "17XX", source: "https://en.wikipedia.org/wiki/Franz_Mayer_Museum", note: "the building of today, raised over most of the century"}
+  use:
+    - {value: flour weigh house, until: "1582", source: "https://es.wikipedia.org/wiki/Museo_Franz_Mayer"}
+    - {value: hospital, from: "1582", until: "", source: "https://es.wikipedia.org/wiki/Museo_Franz_Mayer", note: "founded by the physician Pedro López for the helpless; of the Order of Saint John of God from 1604 by https://en.wikipedia.org/wiki/Franz_Mayer_Museum. The city's council ran it from 1820, after the order was dissolved"}
+    - {value: monastery, from: "1604", until: "1820", source: "https://mexicocity.cdmx.gob.mx/venues/museo-franz-mayer/?lang=en", note: "of the hospital brothers; until 1821 by https://en.wikipedia.org/wiki/Franz_Mayer_Museum"}
+    - {value: school, from: "1830", until: "1834", source: "https://en.wikipedia.org/wiki/Franz_Mayer_Museum", note: "run by nuns"}
+    - {value: convent of the Sisters of Charity, from: "1845", until: "1873", source: "https://en.wikipedia.org/wiki/Franz_Mayer_Museum"}
+    - {value: hospital, from: "1865", until: "196X", source: "https://en.wikipedia.org/wiki/Franz_Mayer_Museum", note: "for women; the emperor Maximilian set it aside for prostitutes, and it was the Hospital Morelos from 1875"}
+    - {value: handicraft exhibition, from: "1968~", until: "197X", source: "https://en.wikipedia.org/wiki/Franz_Mayer_Museum", note: "from the Olympic Games, which the article does not date; https://en.wikipedia.org/wiki/Ciudadela_Market has them in 1968"}
+    - {value: museum, from: "1986", source: "https://en.wikipedia.org/wiki/Franz_Mayer_Museum"}
+  access: {value: open, source: "https://cityvoyagerhub.com/es/cultura-local/museo-franz-mayer-ciudad-de-mexico-visita/", note: "Tuesday to Sunday 10:00-17:00; 130 pesos, free on Tuesday for the regular shows (November 2026)"}
+  season_rule: {value: "every day but Monday", source: "https://cityvoyagerhub.com/es/cultura-local/museo-franz-mayer-ciudad-de-mexico-visita/"}
+  visible: something
+  address: "Avenida Hidalgo 45, Plaza de la Santa Veracruz"
+  website: {value: "https://franzmayer.org.mx/", source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Franz_Mayer_Museum"
+  stood: {from: "1582", source: "https://es.wikipedia.org/wiki/Museo_Franz_Mayer", note: "the hospital; rebuilt from 1620 and again over the 18th century"}
+  picture: "Museo Franz Mayer.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Franz_Mayer_Museum"
+  - "https://es.wikipedia.org/wiki/Museo_Franz_Mayer"
+  - "https://mexicocity.cdmx.gob.mx/venues/museo-franz-mayer/?lang=en"
+  - "https://cityvoyagerhub.com/es/cultura-local/museo-franz-mayer-ciudad-de-mexico-visita/"
+  - "https://en.wikipedia.org/wiki/Ciudadela_Market"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled: []
+notes: |
+  The largest collection of decorative arts in Latin America, by the English article: silver, Talavera pottery,
+  furniture, textiles and paintings, gathered over fifty years by the financier Franz Mayer, who left it to a trust
+  and died in 1975. A little over a quarter is on view. The quiet cloister with its garden and café is a sight in
+  itself, and the library above it has some 800 editions of Don Quixote. It stands north of the Alameda, beside the
+  church of San Juan de Dios. The old hospital was falling down when the government gave it to the trust in 1981.

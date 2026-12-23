@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capilla-del-cerrito
+ids: {wikidata: Q5748432}
+statements:
+  name: Capilla del Cerrito
+  alias: [Capilla de las Rosas, Chapel of the Little Hill]
+  shape: point
+  location: {lat: 19.48618, lon: -99.11598}
+  placed_in: Mexico > Mexico City > Gustavo A. Madero
+  founded: {from: "1660~", source: "https://es.wikipedia.org/wiki/Capilla_del_Cerrito", note: "the first chapel, by Cristóbal de Aguirre and his wife Teresa; 1666 by https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
+  construction:
+    - {from: "1740~", source: "https://es.wikipedia.org/wiki/Capilla_del_Cerrito", note: "the present church, by the priest Juan de Montúfar; no page gives its end"}
+    - {from: "1945", until: "1950", source: "https://es.wikipedia.org/wiki/Capilla_del_Cerrito", note: "the front restored and the terrace laid out, with four archangels"}
+  maker:
+    - {value: Ernesto Tamariz, role: artist, source: "https://es.wikipedia.org/wiki/Capilla_del_Cerrito", note: "the archangels on the terrace"}
+    - {value: Fernando Leal, role: artist, source: "https://es.wikipedia.org/wiki/Capilla_del_Cerrito", note: "the frescoes"}
+  use:
+    - {value: chapel, source: "https://es.wikipedia.org/wiki/Capilla_del_Cerrito"}
+    - {value: convent, source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "of enclosed Carmelites"}
+  dedicated_to: {value: Q45581, source: "https://mexicocity.cdmx.gob.mx/venues/capilla-del-cerrito/?lang=en", note: "Saint Michael the Archangel"}
+  access: {value: open, source: "https://virgendeguadalupe.org.mx/horarios/", note: "every day 7:00-18:00, mass at 12:00; on top of the hill, up a ramp"}
+  visible: something
+  address: "Cerro del Tepeyac, Villa Gustavo A. Madero"
+  website: "https://virgendeguadalupe.org.mx/horarios/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Capilla_del_Cerrito"
+  stood: {from: "174X", source: "https://es.wikipedia.org/wiki/Capilla_del_Cerrito", note: "begun about 1740"}
+  picture: "Capilla del Cerrito.JPG"
+kinds:
+  places-of-worship: {type: chapel}
+  viewpoints: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Capilla_del_Cerrito"
+  - "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"
+  - "https://mexicocity.cdmx.gob.mx/venues/capilla-del-cerrito/?lang=en"
+  - "https://virgendeguadalupe.org.mx/horarios/"
+unmodelled: []
+notes: |
+  The chapel on top of the hill of Tepeyac, where by tradition Juan Diego picked roses in December 1531 as the sign
+  the bishop had asked for. The climb is rewarded with a view over the shrine and the city. Inside are the frescoes of
+  the apparitions by Fernando Leal.
+  Between 1945 and 1950 the front was restored and the terrace laid out, with four archangels by Ernesto Tamariz. In
+  Spanish times the chapel was Saint Michael's. The Spanish article speaks of an original work by Francisco de
+  Guerrero y Torres, and Wikidata makes him its architect; he built the Pocito of 1777 to 1791, too late for a church
+  begun about 1740, so no maker of the church is stated.
+  The old cemetery of Tepeyac lies beside it.

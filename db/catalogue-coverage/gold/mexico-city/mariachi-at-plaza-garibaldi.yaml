@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mariachi-at-plaza-garibaldi
+ids: {wikidata: Q464129}
+statements:
+  name: Mariachi
+  alias: ["El Mariachi, música de cuerdas, canto y trompeta"]
+  shape: none
+  placed_in: {value: Mexico, source: "https://es.wikipedia.org/wiki/Mariachi", note: "a music of the west of the country, Jalisco and its neighbours, played all over it"}
+  held_at:
+    - {value: plaza-garibaldi, source: "https://es.wikipedia.org/wiki/Mariachi", note: "the chief place for mariachis in Mexico City"}
+    - {value: salon-tenampa, source: "https://en.wikipedia.org/wiki/Plaza_Garibaldi"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/02/12/serenata-mexicana-cuanto-cobran-los-mariachis-en-garibaldi-para-san-valentin/", note: "listened to for nothing on the square; a serenade for Saint Valentine's day cost 1,500 to 3,500 pesos there in 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mariachi"
+  picture: "Mariachien en Plaza Garibaldi.jpg"
+kinds:
+  intangible-heritage:
+    listed: {from: "2011", source: "https://es.wikipedia.org/wiki/Mariachi", note: "UNESCO's Representative List, in November, as Mariachi, string music, song and trumpet"}
+sources:
+  - "https://en.wikipedia.org/wiki/Mariachi"
+  - "https://es.wikipedia.org/wiki/Mariachi"
+  - "https://es.wikipedia.org/wiki/Plaza_Garibaldi"
+  - "https://www.infobae.com/mexico/2026/02/12/serenata-mexicana-cuanto-cobran-los-mariachis-en-garibaldi-para-san-valentin/"
+  - "https://en.wikipedia.org/wiki/Plaza_Garibaldi"
+unmodelled:
+  - fact: "Mariachi is a music of Jalisco and western Mexico that travellers to Mexico City look for on Plaza Garibaldi"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country or a wider region that a city's travellers expect"
+  - fact: "Mariachi bands play all over Mexico at weddings, birthdays and feasts, as well as on Plaza Garibaldi in Mexico City"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+notes: |
+  Violins, guitars, the deep guitarrón, the small vihuela and trumpets, in the silver-buttoned dress of the charro.
+  The music came from the villages of the west, with Cocula in Jalisco the best known of its cradles; the first
+  players are told of in the capital in 1905. From the 1920s bands from Cocula played in the Salón Tenampa and on the
+  square before it, and radio and film made the city's mariachi the picture of Mexico. The musicians keep Saint
+  Cecilia's day here on 22 November.

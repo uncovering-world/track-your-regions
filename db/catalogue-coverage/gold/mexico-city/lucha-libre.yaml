@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lucha-libre
+ids: {wikidata: Q927431}
+statements:
+  name: Lucha libre
+  alias: [Mexican wrestling, Lucha libre mexicana]
+  shape: none
+  placed_in: {value: Mexico, source: "https://en.wikipedia.org/wiki/Lucha_libre", note: "the wrestling of the whole country"}
+  held_at:
+    - {value: arena-mexico, source: "https://cmll.com/arenas"}
+    - {value: arena-coliseo, source: "https://cmll.com/arenas"}
+  season_rule: {value: "on five evenings a week, Tuesday, Friday and Sunday in the Arena México, Thursday and Saturday in the Arena Coliseo", source: "https://cmll.com/arenas"}
+  access: {value: open, source: "https://cmll.com/arenas", note: "by ticket"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lucha_libre"
+  picture: "Lucha estelar.jpg"
+kinds:
+  shows-and-performances: {}
+  regional-sports-and-games: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lucha_libre"
+  - "https://es.wikipedia.org/wiki/Lucha_libre_mexicana"
+  - "https://cmll.com/arenas"
+  - "https://cmll.com/historia"
+  - "https://www.cronica.com.mx/deportes/2026/09/18/cmll-93-aniversario-horario-como-y-donde-ver-en-vivo-las-luchas-desde-la-arena-mexico/"
+unmodelled:
+  - fact: "Lucha libre is the professional wrestling of all Mexico that travellers to Mexico City come to see"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country or a wider region that a city's travellers expect"
+  - fact: "Lucha libre is fought in arenas all over Mexico, those of Guadalajara and Puebla among them, as well as in the two of Mexico City"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+  - fact: "The first show of the Empresa Mexicana de Lucha Libre was held on 21 September 1933 in the Arena Modelo in Mexico City"
+    class: first-date
+    missing: "when a subject that states no stood began"
+  - fact: "The government of Mexico City declared lucha libre intangible heritage of the city on 21 July 2018"
+    class: designation
+    missing: "a list or title that is not one of a kind's own registers"
+notes: |
+  Wrestling as theatre: masked fighters, leaps from the ropes, teams of three, and a crowd that takes sides between
+  the clean técnicos and the foul rudos. A mask is staked on the greatest fights, and whoever loses it shows his face
+  for good.
+  Salvador Lutteroth saw wrestling in El Paso in 1929 and started a company in Mexico City, today's Consejo Mundial de
+  Lucha Libre, whose 93rd anniversary show was in the Arena México on 18 September 2026. El Santo, first seen in 1942,
+  became its hero.

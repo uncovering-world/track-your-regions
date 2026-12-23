@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-del-juguete-antiguo
+ids: {wikidata: Q19950375}
+statements:
+  name: Museo del Juguete Antiguo México
+  alias: [MUJAM, Antique Toy Museum, Museo del Juguete Antiguo]
+  shape: point
+  location: {lat: 19.41544, lon: -99.14451}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  use:
+    - {value: flats, until: "", source: "https://mexiconewsdaily.com/culture/museo-del-juguete-antiguo-mexico-a-toy-wonderland-in-mexico-city/"}
+    - {value: stationer's shop, until: "", source: "https://mexiconewsdaily.com/culture/museo-del-juguete-antiguo-mexico-a-toy-wonderland-in-mexico-city/"}
+    - {value: museum, from: "2008-04", source: "https://es.wikipedia.org/wiki/Museo_del_Juguete_Antiguo_México", note: "2006 by https://www.mexicodesconocido.com.mx/museo-juguete-antiguo-ciudad-mexico.html"}
+  access: {value: open, source: "https://mexiconewsdaily.com/culture/museo-del-juguete-antiguo-mexico-a-toy-wonderland-in-mexico-city/", note: "with a show of football toys from June 2026; Monday to Friday 9:00-17:00, Saturday 9:00-16:00, Sunday 10:00-16:00, 50 pesos by https://www.infobae.com/mexico/2025/04/24/los-6-lugares-imperdibles-en-la-colonia-doctores-que-probablemente-no-conocias/"}
+  visible: something
+  address: "Dr. Olvera 15, Doctores"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_del_Juguete_Antiguo_México"
+  stood: true
+  picture: "Museo del Juguete Antiguo México.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_del_Juguete_Antiguo_México"
+  - "https://mexicocity.cdmx.gob.mx/venues/antique-toy-museum/?lang=en"
+  - "https://mexiconewsdaily.com/culture/museo-del-juguete-antiguo-mexico-a-toy-wonderland-in-mexico-city/"
+  - "https://www.mexicodesconocido.com.mx/museo-juguete-antiguo-ciudad-mexico.html"
+  - "https://www.infobae.com/mexico/2025/04/24/los-6-lugares-imperdibles-en-la-colonia-doctores-que-probablemente-no-conocias/"
+unmodelled: []
+notes: |
+  Four floors of an old block of flats crammed with toys: tin cars, robots, dolls, wrestlers, boats, one room after
+  another of what Mexican children played with from the nineteenth century to the 1980s. The architect Roberto Shimizu
+  began the collection as a boy in the 1950s. Counts of what is on show run from 20,000 to 60,000 pieces. His family,
+  from Japan, built the house and kept a stationer's shop in it. No page gives the year of the house.
+  Street artists have painted the walls, the old bathrooms and the roof terrace.
+  The web address the city's page prints was taken by another site by December 2026, so no website is stated.

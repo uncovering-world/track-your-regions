@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-maria-la-ribera
+ids: {wikidata: Q2056718}
+statements:
+  name: Santa María la Ribera
+  alias: [Colonia Santa María la Ribera]
+  shape: area
+  location: {lat: 19.44936, lon: -99.15728}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  founded: {from: "1859", source: "https://es.wikipedia.org/wiki/Santa_María_la_Ribera", note: "leave given in June and the plots on sale from the 15th"}
+  maker: {value: Francisco Jiménez, role: designer, source: "https://es.wikipedia.org/wiki/Santa_María_la_Ribera", note: "the surveyor; the street plan of 1858"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro", note: "streets and a park; Metro Buenavista and San Cosme"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Colonia_Santa_María_la_Ribera"
+  picture: "Vista aérea de la colonia Santa María la Ribera.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Colonia_Santa_María_la_Ribera"
+  - "https://es.wikipedia.org/wiki/Santa_María_la_Ribera"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+  - "https://mexiconewsdaily.com/travel/santa-maria-la-ribera-neighborhood/"
+unmodelled:
+  - fact: "The painter Dr. Atl and the writer Mariano Azuela lived in Santa María la Ribera in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  One of the first planned suburbs of the city, west of the old centre, laid out on a farm of the Hacienda de la Teja
+  for people who wanted houses with gardens. The rich left after the 1930s, and mansions became tenements, shops or
+  ruins; 1,040 buildings are listed for their architecture. In its middle is the Alameda with the Kiosco Morisco,
+  which has a file of its own, and beside the park the Museo de Geología with its glass and fossils. The Museo del
+  Chopo, an iron hall brought from Germany, and the Casa de los Mascarones are the other sights. Several writers lived
+  here, and Doctor Atl spent his last years in the street that now bears his name.
+  It lies outside the Centro Histórico.

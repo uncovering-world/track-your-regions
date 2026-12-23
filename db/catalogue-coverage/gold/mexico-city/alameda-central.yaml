@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alameda-central
+ids: {wikidata: Q3355305}
+statements:
+  name: Alameda Central
+  alias: [Alameda Park, La Alameda]
+  shape: area
+  location: {lat: 19.43556, lon: -99.14389}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://en.wikipedia.org/wiki/Alameda_Central"}
+  part_of: {value: centro-historico-walk-zocalo-calle-madero-bellas-artes-alameda, role: member, ordinal: 9, source: "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"}
+  founded: {from: "1592-01-11", source: "https://es.wikipedia.org/wiki/Alameda_Central", note: "the day the viceroy Luis de Velasco ordered it"}
+  construction:
+    - {from: "1592", until: "", source: "https://es.wikipedia.org/wiki/Alameda_Central", note: "the first promenade, less than half of today's park by https://en.wikipedia.org/wiki/Alameda_Central"}
+    - {from: "1770", until: "1775", source: "https://es.wikipedia.org/wiki/Alameda_Central", note: "the paths laid anew with five fountains, and the ground made larger to the west"}
+    - {from: "1791", until: "", source: "https://en.wikipedia.org/wiki/Alameda_Central", note: "made larger again under the viceroy Revillagigedo, with a wooden fence"}
+    - {from: "2012", until: "2012-11-26", source: "https://es.wikipedia.org/wiki/Alameda_Central", note: "marble paving, new planting and lamps; the date is the reopening, and https://en.wikipedia.org/wiki/Alameda_Central has the works run from May to December"}
+  maker:
+    - {value: Francisco de Avis, role: designer, source: "https://es.wikipedia.org/wiki/Alameda_Central", note: "the first gardens"}
+    - {value: Alejandro Dancourt, role: designer, source: "https://es.wikipedia.org/wiki/Alameda_Central", note: "the larger park of 1770"}
+    - {value: Enrique Lastra, role: architect, source: "https://es.wikipedia.org/wiki/Alameda_Central", note: "the works of 2012"}
+  closure: {from: "202X", until: "", source: "https://en.wikipedia.org/wiki/Alameda_Central", note: "during the COVID-19 pandemic; the article gives no days"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/alameda-central/?lang=en", note: "a public park, free; metro Bellas Artes, lines 2 and 8"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Alameda_Central"
+  stood: {from: "1592", source: "https://en.wikipedia.org/wiki/Alameda_Central"}
+  picture: "Alameda Central CDMX IMG 0731 (25892685445).jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Alameda_Central"
+  - "https://es.wikipedia.org/wiki/Alameda_Central"
+  - "https://mexicocity.cdmx.gob.mx/venues/alameda-central/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"
+unmodelled: []
+notes: |
+  The oldest public park of the Americas, a rectangle of tall trees, straight paths and fountains between the Palacio
+  de Bellas Artes and Calle Doctor Mora. The Hemiciclo a Juárez stands on its south side and has a file of its own.
+  Its western part was an open ground where the Inquisition burnt the condemned. In 1791 the fence kept the park for
+  the nobility; since independence in 1821 it is everybody's. Gas lamps came in 1868 and electric light in 1892.
+  The Kiosco Morisco stood here before it went to Santa María la Ribera. Diego Rivera painted a Sunday afternoon in
+  this park; the mural is in the museum at the park's western end. The bronzes are copies: the marble originals are in
+  the Museo Nacional de Arte and the Museo Nacional de San Carlos. Since the works of 2012 street vendors may not
+  trade in the park, by the English article.

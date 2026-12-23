@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: biblioteca-vasconcelos
+ids: {wikidata: Q6294156}
+statements:
+  name: Biblioteca Vasconcelos
+  alias: [Vasconcelos Library, Megabiblioteca]
+  shape: point
+  location: {lat: 19.44741, lon: -99.15081}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  construction: {until: "2006", source: "https://es.wikipedia.org/wiki/Biblioteca_Vasconcelos", note: "opened on 16 May; the competition was won in October 2003"}
+  maker:
+    - {value: Alberto Kalach, role: architect, source: "https://en.wikipedia.org/wiki/Biblioteca_Vasconcelos"}
+    - {value: Juan Palomar, role: architect, source: "https://en.wikipedia.org/wiki/Biblioteca_Vasconcelos"}
+    - {value: Gustavo Lipkau, role: architect, source: "https://es.wikipedia.org/wiki/Biblioteca_Vasconcelos"}
+    - {value: Tonatiuh Martínez, role: architect, source: "https://es.wikipedia.org/wiki/Biblioteca_Vasconcelos"}
+  use: {value: library, from: "2006-05-16", source: "https://es.wikipedia.org/wiki/Biblioteca_Vasconcelos"}
+  closure: {from: "2007-03", until: "2008-11", source: "https://es.wikipedia.org/wiki/Biblioteca_Vasconcelos", note: "water came in through faults of its hurried building"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/10/21/cine-de-terror-leyendas-mexicanas-conciertos-y-literatura-gotica-la-biblioteca-vasconcelos-lanza-su-cartel/", note: "free, every day 8:30-19:30 (October 2026)"}
+  visible: something
+  address: "Eje 1 Norte (Mosqueta), corner of Aldama, Buenavista"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Biblioteca_Vasconcelos"
+  stood: {from: "2006-05-16", source: "https://es.wikipedia.org/wiki/Biblioteca_Vasconcelos"}
+  picture: "Biblioteca Vasconcelos, Ciudad de México, México, 2015-07-20, DD 13-15 HDR.jpg"
+kinds:
+  universities-and-libraries: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Biblioteca_Vasconcelos"
+  - "https://es.wikipedia.org/wiki/Biblioteca_Vasconcelos"
+  - "https://mexicocity.cdmx.gob.mx/venues/vasconcelos-library/?lang=en"
+  - "https://www.gob.mx/cultura/prensa/la-biblioteca-vasconcelos-un-espacio-mas-alla-de-la-lectura?state=published"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+  - "https://www.infobae.com/mexico/2026/10/21/cine-de-terror-leyendas-mexicanas-conciertos-y-literatura-gotica-la-biblioteca-vasconcelos-lanza-su-cartel/"
+unmodelled: []
+notes: |
+  A public library whose hanging steel shelves seem to run back without end on both sides of a long nave, with Gabriel
+  Orozco's whale, Mátrix Móvil, afloat in the middle. A garden of 26,000 m2 wraps it. It stands beside the Buenavista
+  station.
+  President Fox opened it a week before the law forbade him to boast of works ahead of the elections of 2006, and it
+  had to be shut in March 2007. It is named after José Vasconcelos, philosopher and once head of the national library.

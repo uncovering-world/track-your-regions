@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monumento-a-la-revolucion
+ids: {wikidata: Q1389520}
+statements:
+  name: Monumento a la Revolución
+  alias: [Monument to the Revolution, Monumento a la Revolución Mexicana]
+  shape: point
+  location: {lat: 19.43618, lon: -99.15463}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  construction:
+    - {from: "1906", until: "1912", source: "https://www.mrm.mx/historia-del-monumento", note: "steel frame of the Palacio Legislativo Federal, left unfinished; the first stone was laid in 1910 and the works ran on to 1913 by https://en.wikipedia.org/wiki/Monumento_a_la_Revolución"}
+    - {from: "1933", until: "1938", source: "https://www.mrm.mx/historia-del-monumento", note: "the monument, made of the frame under the parliament's dome"}
+    - {from: "2009", until: "2010", source: "https://www.mrm.mx/historia-del-monumento", note: "a glass lift to the lookout and a new way into the museum"}
+  maker:
+    - {value: Émile Bénard, role: architect, source: "https://www.mrm.mx/historia-del-monumento", note: "the parliament"}
+    - {value: Carlos Obregón Santacilia, role: architect, source: "https://www.mrm.mx/historia-del-monumento", note: "the monument"}
+    - {value: Oliverio Martínez, role: artist, source: "https://www.mrm.mx/historia-del-monumento", note: "the four groups of figures"}
+  use:
+    - {value: memorial, from: "1938", source: "https://www.mrm.mx/historia-del-monumento"}
+    - {value: mausoleum, from: "1936", source: "https://www.mrm.mx/historia-del-monumento", note: "by a decree of 4 February 1936; the first burial was in 1942"}
+    - {value: viewpoint, from: "1938", until: "1970", source: "https://www.mrm.mx/historia-del-monumento"}
+    - {value: viewpoint, from: "2010", source: "https://www.mrm.mx/historia-del-monumento", note: "shut from 1970 until the new lift opened"}
+  access: {value: open, source: "https://www.mrm.mx/prepare-su-visita", note: "the square and the arches freely; the lift to the lookout by ticket, 170 pesos, Monday to Thursday 12:00-20:00, Friday and Saturday 12:00-22:00, Sunday 10:00-20:00 (page of 2024)"}
+  commemorates: {value: Q214426, source: "https://en.wikipedia.org/wiki/Monumento_a_la_Revolución", note: "the Mexican Revolution"}
+  visible: something
+  address: "Plaza de la República, Tabacalera"
+  website: "https://www.mrm.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monumento_a_la_Revolución"
+  stood: {from: "1938", source: "https://www.mrm.mx/historia-del-monumento", note: "as a monument; its steel frame stood bare on the spot from 1912"}
+  picture: "Monumento a la revolucion2020.jpg"
+kinds:
+  monuments-and-memorials:
+    type: arch
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Monumento_a_la_Revolución"
+  - "https://es.wikipedia.org/wiki/Monumento_a_la_Revolución_(México)"
+  - "https://es.wikipedia.org/wiki/Palacio_Legislativo_Federal"
+  - "https://www.mrm.mx/"
+  - "https://www.mrm.mx/historia-del-monumento"
+  - "https://www.mrm.mx/prepare-su-visita"
+  - "https://mexicocity.cdmx.gob.mx/venues/monument-to-the-revolution/?lang=en"
+  - "https://www.infobae.com/mexico/2026/12/15/harry-potter-llega-al-monumento-a-la-revolucion-fecha-horarios-y-lo-que-se-sabe-de-la-experiencia-gratis/"
+unmodelled:
+  - fact: "The square and the arches of the Monumento a la Revolución in Mexico City are free to walk through, while its lookout is reached by a lift with a ticket and keeps hours"
+    class: part-state
+    missing: "how a part of a place is entered, when it differs from the whole"
+  - fact: "Venustiano Carranza, Francisco Madero, Plutarco Elías Calles, Lázaro Cárdenas and Pancho Villa are buried in the pillars of the Monumento a la Revolución in Mexico City"
+    class: person-tie
+    missing: "whose remains a monument holds, and since when"
+notes: |
+  A dome of copper on four arches, 67 m high, which the English article calls the tallest triumphal arch in the world:
+  all that was built of a parliament larger than the Capitol in Washington. Porfirio Díaz ordered it; the revolution
+  that threw him out stopped the works, and twenty years later the frame under the dome was clad in stone as the
+  monument to that revolution. In the four pillars lie Venustiano Carranza (since 1942), Francisco Madero (1960),
+  Plutarco Elías Calles (1969), Lázaro Cárdenas (1970) and Pancho Villa (1976), several of them enemies in life. The
+  groups on the corners are Independence, the Reform Laws, the Agrarian Laws and the Labour Laws. A glass lift goes up
+  through the middle since the restoration of 2009 and 2010. The Museo Nacional de la Revolución below has its own
+  entrance and a file of its own. The eagle meant for the dome stands on the Monumento a la Raza, and the lions meant
+  for the steps guard the gate of Chapultepec.

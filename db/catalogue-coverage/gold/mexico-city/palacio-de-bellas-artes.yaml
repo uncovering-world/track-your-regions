@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-de-bellas-artes
+ids: {wikidata: Q1139081}
+statements:
+  name: Palacio de Bellas Artes
+  alias: [Palace of Fine Arts, Bellas Artes]
+  shape: point
+  location: {lat: 19.43528, lon: -99.14139}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)"}
+  part_of: {value: centro-historico-walk-zocalo-calle-madero-bellas-artes-alameda, role: member, ordinal: 8, source: "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"}
+  construction:
+    - {from: "1904-08-02", until: "1916", source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "the frame and the marble outside, to Boari's plans; the first stone was laid on 2 April 1905. https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes has the work stop by 1913"}
+    - {from: "1919", until: "1928", source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "attempts to go on, with little progress; Maróti's ceiling and mosaic were put in place on 4 June 1924"}
+    - {from: "1932", until: "1934", source: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes", note: "the inside and the domes, in Art Deco; https://mexicocity.cdmx.gob.mx/venues/bellas-artes/?lang=en has Mariscal take over in 1930, and the Spanish article the work go on again in 1931"}
+    - {until: "2010-11-19", source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "the main hall made over in three years; the date is its reopening"}
+  maker:
+    - {value: Adamo Boari, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "the design and the outside, until he left Mexico in 1916"}
+    - {value: Federico Mariscal, role: architect, source: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes", note: "the inside, and the finished building"}
+    - {value: Géza Maróti, role: artist, source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "the glass ceiling of the theatre and the mosaic over its stage"}
+    - {value: Leonardo Bistolfi, role: artist, source: "https://mexicocity.cdmx.gob.mx/venues/bellas-artes/?lang=en", note: "the sculptures of the main front"}
+    - {value: Agustí Querol Subirats, role: artist, source: "https://mexicocity.cdmx.gob.mx/venues/bellas-artes/?lang=en", note: "the four Pegasuses on the square before it"}
+    - {value: Alessandro Mazzucotelli, role: designer, source: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes", note: "ironwork"}
+    - {value: Luis Romero Soto, role: designer, source: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes", note: "ironwork made in Mexico"}
+    - {value: Edgar Brandt, role: artist, source: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes", note: "the crystal lamps"}
+    - {value: Gianette Fiorenzo, role: designer, source: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes", note: "the masks of Tlaloc and Chaac"}
+    - {value: William H. Birkmire, role: designer, source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "the engineer; the steel frame, for Milliken Brothers"}
+  use:
+    - {value: "theatre and opera house", from: "1934-09-29", source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "the inauguration, and the date on the plaque; https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes gives 29 November 1934"}
+    - {value: museum of plastic arts, from: "1947-09-18", until: "1964", source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "it moved to Chapultepec as the Museo de Arte Moderno"}
+    - {value: Museo del Palacio de Bellas Artes, from: "1968", source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "the name of the exhibition halls since; the murals are its permanent part"}
+    - {value: offices, source: "https://mexicocity.cdmx.gob.mx/venues/bellas-artes/?lang=en", note: "of the national arts institute, the Instituto Nacional de Bellas Artes y Literatura"}
+    - {value: Museo Nacional de Arquitectura, source: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes", note: "on the top floor"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/06/01/roberto-montenegro-en-el-museo-palacio-de-bellas-artes-todo-sobre-la-exposicion-sobre-muralismo-fuera-de-la-norma/", note: "the museum with its murals, Tuesday to Sunday 10:00-18:00 (June 2026)"}
+  visible: something
+  address: "Avenida Juárez s/n, Centro"
+  website: {value: "https://palacio.inba.gob.mx/", source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes"
+  stood: {from: "1934", source: "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)", note: "finished; the marble shell stood unfinished for years before"}
+  picture: "Bellas Artes 01.jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes"
+  - "https://es.wikipedia.org/wiki/Palacio_de_Bellas_Artes_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/bellas-artes/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"
+  - "https://www.infobae.com/mexico/2026/06/01/roberto-montenegro-en-el-museo-palacio-de-bellas-artes-todo-sobre-la-exposicion-sobre-muralismo-fuera-de-la-norma/"
+  - "https://www.cronica.com.mx/cultura/2026/02/04/que-ver-en-el-palacio-de-bellas-artes-en-febrero-2026-cuanto-cuesta-la-entrada-horarios-y-descuentos/"
+  - "https://www.nomadotravel.app/es/attractions/palacio-de-bellas-artes"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "The theatre hall of the Palacio de Bellas Artes in Mexico City is entered with a ticket to a performance, while its museum and murals keep hours and a price of their own"
+    class: part-state
+    missing: "how a part of a place is entered, when it differs from the whole"
+notes: |
+  The white marble opera house of Mexico City, Art Nouveau outside and Art Deco inside, thirty years in the building
+  because of the soft ground and the Revolution. Two works in it have files of their own: the glass curtain by
+  Tiffany, and Rivera's Man, Controller of the Universe. So has the Ballet Folklórico, which dances here.
+  On the upper floors hang 17 murals of 1928 to 1963 by seven painters, among them Orozco, Siqueiros and Tamayo. The
+  Museo Nacional de Arquitectura has the top floor. The foyer is free by Wikivoyage; La Crónica gave 150 pesos for
+  adults for the museum in February 2026. The building is heavy: it has sunk some four metres since 1904, by the
+  English article.
+  A concert was given in the unfinished hall on 18 September 1928. The convent of Santa Isabel stood on this ground
+  before. The pergola on the side of the Alameda, built for the shows of 1910, was pulled down in 1973.
+  The great of the arts are mourned here before their burial, Orozco the first in 1949.
