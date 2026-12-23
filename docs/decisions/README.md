@@ -367,9 +367,10 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0289](0289-a-famous-persons-place-is-titled-by-the-person-then-what-they-did-there.md) | A famous person's place is titled by the person, then what they did there | Accepted | 2026-12-22 |
 | [0290](0290-a-famous-persons-place-says-who-they-were-in-wikidatas-words.md) | A famous person's place says who they were, in Wikidata's words | Accepted | 2026-12-22 |
 | [0292](0292-the-land-is-divided-three-ways-and-each-division-has-one-name.md) | The land is divided three ways, and each division has one name | Accepted | 2026-12-22 |
-| [0293](0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md) | A famous person's place is found by their life, or by the house that keeps it | Accepted | 2026-12-22 |
+| [0293](0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md) | A famous person's place is found by their life, or by the house that keeps it | Accepted — decisions 3 and 6 narrowed by [0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md) | 2026-12-22 |
 | [0294](0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md) | A photo says what a marker without words marks, and a place of study alone is out | Accepted | 2026-12-23 |
 | [0298](0298-a-parts-number-is-not-believed-where-the-sites-own-list-contradicts-it.md) | A part's number is not believed where the site's own list contradicts it | Accepted | 2026-12-23 |
+| [0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md) | An article about a house is read once for everybody it names | Accepted | 2026-12-23 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
