@@ -6674,19 +6674,29 @@ What an answer leaves out, or refuses inside an HTTP 200, stays unread and is ne
 titles are looked up in the local dumps first; those keep no redirect to a person, so a title they know
 nothing of (*Hayyim Nahman Bialik*) is asked live.
 
-**Whose home it was** (`whose.ts`, `reading.ts`). Jev is asked one closed question for each person the text
-names (`services/jev/homeQuestion.ts`): was the place part of their life (`life`), was it only made or
-owned by them (`made`), is it about them (`about`), or none of these? The text goes in as data. The people
+**Whose home it was** (`whose.ts`, `reading.ts`). Jev is asked of each article once, in one call that holds the
+text and a yes/no question for each person it names (`services/jev/homeQuestion.ts`): were they born here, or did
+they live, study, work or die in this very building? The text and the names go in as data. The people
 asked about are the listed ones the text names (`named.ts`), and, at a place of three or more Wikipedias,
 those the article links besides: fifteen at most, the listed first, each in the order the text names them.
 A name of one word that only stands inside another's is not asked about: Iqbal Manzil is Muhammad Iqbal's
-birthplace and not Muhammad's. A listed person is found by their name in the article's
+birthplace and not Muhammad's. Nor is a relative (`withoutRelatives`): somebody the article links and the text
+holds by a surname alone, where it names another person of that surname. Finca Vigía's article links a dozen
+Hemingways, and Ernest is asked about. A listed person is found by their name in the article's
 language, so "Юрия Алексеевича Гагарина" is Yuri Gagarin, and by a surname alone never: a street named
 after him is not his house. The opening is read first. Where it admits nobody, the first 4,000 characters
 of the whole article are read, and there only a listed person counts, or one the place is named after
-(`namedAfter`): Luchino Visconti filmed in Palazzo Viti and is no reason to go there for him. `life` at 0.6
-or more admits. Each answer is a row of `workbench.life_home_readings`, asked again only when the title,
-the text, the question or the model changes.
+(`namedAfter`): Luchino Visconti filmed in Palazzo Viti and is no reason to go there for him. A yes at 0.5
+or more admits (`HOME_ADMITS_AT`). Each person's answer is a row of `workbench.life_home_readings` with its
+share of the call's tokens, asked again only when the title, the text, the question or the model changes.
+While it asks, the run's status says from how many articles the answers come and about what they cost.
+
+The question, the rule about relatives and the bar
+([ADR-0299](../decisions/0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md)) were measured on 2026-12-23 on 162 places: the 120 of ADR-0293 read
+by hand and those the surveys name. They let in 28 of the 42 homes among the 120 and 28 surveyed places, as a call for each
+person at 0.6 did, and 11 wrong, doubtful or incidental ones where that let in 13. The whole list is estimated at 8,400
+calls and 0.33 US dollars. At 0.6 a surveyed place is lost, and at 0.7 a home. Only a listed person and one in the
+house's own name would be cheaper to ask about and loses 4 of the 28 homes, William Morris's Kelmscott Manor among them.
 
 **Which places enter** (`chooseHomes` in `choice.ts`). A listed person, by their statement or by the
 article, is enough. Anybody else is only at a house three or more Wikipedias write about, as Bulgakov's
@@ -6731,6 +6741,10 @@ house gives the place its record and its name:
 - the house has its place: the marker's visits are written on it too, and the marker is offered no more
   (`standDownRecord`).
 
+Two places a curator set apart stay two on every one of these ways (`apartFrom`, ADR-0299 decision 5): the pair answered *two
+places*, one separated from the other, or a merge of the two undone. The markers' run then chooses the marker
+as if that house were not there. An answer the catalogue gave alone does not hold them apart.
+
 Both runs join them, the houses' before it writes a house and the markers' before it chooses, and the
 markers' run puts no marker of the person beside their house (`chooseMarkers`), so neither undoes the
 other. A marker within reach of two houses of the person joins one of them. A marker that names somebody else besides stays, and so does one a curator let in by hand. One a
@@ -6741,10 +6755,6 @@ one place, so the curator's word on it stands whichever source finds it next.
 
 **What the kind is for.** The two things a traveller into archaeology browses together: the
 excavation they stand in — Pompeii, Saqqara, Mycenae — and the museum that shows what came out of
-Two places a curator set apart stay two on every one of these ways (`apartFrom`, ADR-0299 decision 5): the pair answered *two
-places*, one separated from the other, or a merge of the two undone. The markers' run then chooses the marker
-as if that house were not there. An answer the catalogue gave alone does not hold them apart.
-
 it — the British Museum, the Egyptian Museum, Naples, the Museo Nacional de Antropología. They had
 no list until this kind. The art test (ADR-0024) rightly expelled the institutions whose famous
 holdings are archaeological rather than art — the British Museum by name, in `EDITORIAL_OUT` — so a

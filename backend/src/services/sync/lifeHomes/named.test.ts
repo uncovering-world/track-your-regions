@@ -58,17 +58,40 @@ describe('the linked titles a text names', () => {
 
 describe('whom one article is asked about', () => {
   it('asks of the listed first, of nobody twice, and of no more than fifteen', () => {
-    const linked = Array.from({ length: 20 }, (_, i) => ({ wikidata: `Q${i + 100}`, name: `Person ${i}` }));
-    const asked = askedAbout('Gagarin was born here', [PEOPLE[0]], [{ wikidata: 'Q7327', name: 'Gagarin' }, ...linked]);
+    const linked = Array.from({ length: 20 }, (_, i) => ({ wikidata: `Q${i + 100}`, name: `Person ${i}`, title: `Person ${i}` }));
+    const asked = askedAbout('Gagarin was born here', [PEOPLE[0]], [{ wikidata: 'Q7327', name: 'Gagarin', title: 'Gagarin' }, ...linked]);
     expect(asked).toHaveLength(PEOPLE_AN_ARTICLE);
-    expect(asked.slice(0, 2)).toEqual([{ wikidata: 'Q7327', name: 'Yuri Gagarin' }, linked[0]]);
+    expect(asked.slice(0, 2)).toEqual([{ wikidata: 'Q7327', name: 'Yuri Gagarin' }, { wikidata: 'Q100', name: 'Person 0' }]);
   });
 
   it('asks nothing of a name of one word that only stands in a longer one', () => {
     const prophet = person('Q9458', 'Muhammad');
-    const poet = { wikidata: 'Q484141', name: 'Muhammad Iqbal' };
+    const poet = { wikidata: 'Q484141', name: 'Muhammad Iqbal', title: 'Muhammad Iqbal' };
     const asked = (text: string) => askedAbout(text, [prophet], [poet]).map(({ wikidata }) => wikidata);
     expect(asked('Iqbal Manzil is the birthplace of the poet Muhammad Iqbal in Sialkot')).toEqual(['Q484141']);
     expect(asked('A house of the poet Muhammad Iqbal, with a verse on the life of Muhammad in its hall')).toEqual(['Q9458', 'Q484141']);
+  });
+
+  const linkedAs = (wikidata: string, name: string, title = name) => ({ wikidata, name, title });
+  const namesAsked = (...given: Parameters<typeof askedAbout>) => askedAbout(...given).map(({ name }) => name);
+
+  it('asks nothing of a relative the text holds by the surname alone', () => {
+    const mary = linkedAs('Q1', 'Mary Welsh Hemingway');
+    const text = 'Finca Vigía was once the residence of Ernest Hemingway.';
+    expect(namesAsked(text, [person('Q23434', 'Ernest Hemingway')], [mary])).toEqual(['Ernest Hemingway']);
+    expect(namesAsked(text, [], [linkedAs('Q23434', 'Ernest Hemingway'), mary])).toEqual(['Ernest Hemingway']);
+    expect(namesAsked(`${text} Mary Hemingway gave it away.`, [person('Q23434', 'Ernest Hemingway')], [mary])).toEqual(['Ernest Hemingway', 'Mary Welsh Hemingway']);
+  });
+
+  it('asks of a namesake the text names in its own language', () => {
+    const text = 'Музей-квартира А. Н. Толстого. Здесь Алексей Николаевич Толстой жил, а Лев Толстой не бывал.';
+    expect(namesAsked(text, [person('Q7243', 'Leo Tolstoy')], [linkedAs('Q192555', 'Aleksey Tolstoy', 'Толстой, Алексей Николаевич')]))
+      .toEqual(['Leo Tolstoy', 'Aleksey Tolstoy']);
+  });
+
+  it('asks of somebody no one else of the surname is named beside, and takes no number for a surname', () => {
+    expect(namesAsked('The Blanco museum in Ubud', [], [linkedAs('Q2', 'Antonio Blanco')])).toEqual(['Antonio Blanco']);
+    expect(namesAsked('A palace of Victor Emmanuel III and of King Umberto', [], [linkedAs('Q3', 'Victor Emmanuel III'), linkedAs('Q4', 'Gustav III')]))
+      .toEqual(['Victor Emmanuel III', 'Gustav III']);
   });
 });

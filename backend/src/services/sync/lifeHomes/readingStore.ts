@@ -1,8 +1,8 @@
 /**
  * The answers kept of what a house's article says of a person, and of what they
  * did there (`workbench.life_home_readings`, `workbench.life_home_act_readings`,
- * `db/init/15-life-markers.sql`): one row per call to Jev, since the rows are
- * what the calls cost, and the newest that holds a reading is the pair's. An
+ * `db/init/15-life-markers.sql`): one row per person asked about, with its share
+ * of what the call cost, since the rows are what the calls cost, and the newest that holds a reading is the pair's. An
  * article is known by `articleKey`, so an edit of its opening asks again.
  */
 
@@ -13,7 +13,7 @@ import type { HomeReading } from '../../jev/homeQuestion.js';
 import type { ActsReading } from '../../jev/actsQuestion.js';
 import type { JevChoiceOutcome } from '../../jev/jevClient.js';
 
-/** One call about one person and one text. */
+/** One person asked about in a call, and one text. */
 interface Asked {
   person: string;
   /** The title of the article, as sent. */
@@ -25,7 +25,7 @@ interface Asked {
   inputTokens: number;
 }
 
-/** A call's answer as it is kept; `reading` is null for one the client refused. */
+/** A person's answer as it is kept; `reading` is null for one the client refused. */
 export interface AskedHome extends Asked {
   reading: HomeReading | null;
   confidence: number;

@@ -464,11 +464,11 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   person a marker is admitted for, about 630, it makes one more call of six questions, some 1,200
   tokens, on what they did there; they were evaluated on 70 random inscriptions, 64 of them right on
   every act. A run of Famous people's houses admits a house on its reading the same way (ADR-0293
-  decision 3): of 42 homes among 120 places read by hand it admitted 37 at 0.6, and 9 of the other
-  78, three of which are homes too. Its first run
-  asks some 36,000 questions of about a thousand tokens, three a place, by a probe of 83 random places on
-  2026-12-22, and one more of some 1,700 tokens for each person admitted; a later run asks only of a text
-  that changed. A
+  decision 3), in one call an article that asks of everybody it names. At 0.5 the rule lets in 28 of the 42
+  homes among 120 places read by hand and 11 of the other 78, three of which are homes too; 13 of the 14 left
+  out are known to one or two Wikipedias and belong to nobody on the lists. Its first run is estimated at 8,400
+  calls of some 950 tokens (2026-12-23, scaled from 162 places), and one more call for each person admitted; a
+  later run asks only of a text that changed. A
   curator decides on every other reading (ADR-0087) but two kinds: the *Find component items* pass, and the same search after a World Heritage run
   and after each new Wikidata copy unless AI Settings turns those off (#3138), records a component
   candidate read as the same place at 0.9 or more (ADR-0264). Its output was evaluated independently

@@ -32,7 +32,7 @@ async function askActs(pair: Pair, store: ActsStore): Promise<Answered<ActsReadi
   const { answers, model, inputTokens } = await askJevChoices(state, questions);
   const reading = actsOf(questions, answers);
   return {
-    reading,
+    readings: [reading],
     keep: () => store.keep({
       person: pair.person, inscription: sentInscription(pair.inscription), question: ACTS_QUESTION_VERSION, model,
       reading, answers, inputTokens,
@@ -52,7 +52,7 @@ export async function readActs(chosen: readonly ChosenMarker[], { store, ...opti
     keyOf: keyOfPair,
     kept: async people => new Map((await store.kept(people, ACTS_QUESTION_VERSION, JEV_MODEL))
       .map(({ person, inscription, reading }) => [pairKey(person, inscription), reading])),
-    ask: pair => askActs(pair, store),
+    ask: ([pair]) => askActs(pair, store),
   }, options);
   return { byPair, why, unread: pairs.filter(pair => !byPair.has(keyOfPair(pair))).length };
 }

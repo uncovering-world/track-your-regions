@@ -92,6 +92,11 @@ async function answerByWord({ state }: JevChoiceQuestion) {
 
 /** A yes to each act the text holds the word of, and no year. */
 async function actsByWord(state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>) {
+  // An article's own question: of each person it names, whether the place was part of their life.
+  if (state.people) {
+    const choice = /lived|studied/.test(textOf(state)) ? 'yes' : 'no';
+    return { answers: Object.fromEntries(Object.keys(questions).map(key => [key, { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } }])), model: JEV_MODEL, inputTokens: 600 };
+  }
   const answers = Object.fromEntries(Object.keys(questions).map((key) => {
     // By the whole word: "studied" holds "died".
     const said = textOf(state).split(/\W+/).includes(key) ? 'yes' : 'no';
@@ -147,12 +152,12 @@ async function clearPlaces(): Promise<void> {
     [[LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID], [CASA_AZUL, SITE]],
   );
   const ids = rows.map(({ id }) => id);
+  await pool.query('DELETE FROM experience_separations WHERE original_id = ANY($1::int[]) OR separated_id = ANY($1::int[])', [ids]);
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1::int[]) OR folded_id = ANY($1::int[])', [ids]);
   await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [ids]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ids]);
   await pool.query('TRUNCATE life_home_articles, life_home_links, life_home_readings, life_home_act_readings, life_marker_readings, life_act_readings');
 }
-  await pool.query('DELETE FROM experience_separations WHERE original_id = ANY($1::int[]) OR separated_id = ANY($1::int[])', [ids]);
 
 /** The closing line of the run a source just made. */
 async function lineOf(sourceId: number, status = 'success'): Promise<string> {
@@ -432,11 +437,6 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     expect(await kindHolds()).toEqual(once);
   });
 
-  it('joins a marker near two houses of the person with one of them', async () => {
-    const NEXT_DOOR: House = {
-      item: 'Q990033495', label: 'Hemingway Guest House', words: 'house in Cuba', lat: 23.0685, lon: -82.2958,
-      titles: { enwiki: 'Hemingway Guest House' }, opening: 'The house where Ernest Hemingway lived in 1940.',
-    };
   /** The plaque beside the Casa Azul and the place Monuments & memorials holds the house by, once `say` has set them apart. */
   async function afterACuratorSaidTwo(say: (plaque: number, house: number) => Promise<void>) {
     const { experienceId } = await upsertExperienceRecord(monument());
@@ -492,6 +492,11 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     expect(await kindHolds()).not.toHaveProperty([plaqueRef(KAHLO_PLAQUE)]);
   });
 
+  it('joins a marker near two houses of the person with one of them', async () => {
+    const NEXT_DOOR: House = {
+      item: 'Q990033495', label: 'Hemingway Guest House', words: 'house in Cuba', lat: 23.0685, lon: -82.2958,
+      titles: { enwiki: 'Hemingway Guest House' }, opening: 'The house where Ernest Hemingway lived in 1940.',
+    };
     await runMarkers();
     const plaque = await placeOf(plaqueRef(HEMINGWAY_PLAQUE));
     await visit(plaque);

@@ -177,7 +177,7 @@ function outcomeOf(asked: JevChoiceAsked, answer: unknown): JevChoiceOutcome {
 }
 
 /** A rough count of the tokens `value` takes, from the bytes of its JSON (`BYTES_PER_TOKEN`). */
-function estimatedTokens(value: unknown): number {
+export function estimatedTokens(value: unknown): number {
   return Math.ceil(Buffer.byteLength(JSON.stringify(value), 'utf8') / BYTES_PER_TOKEN);
 }
 
