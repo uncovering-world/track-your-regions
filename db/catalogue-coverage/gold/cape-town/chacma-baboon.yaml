@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chacma-baboon
+ids: {wikidata: Q257670}
+statements:
+  name: Chacma baboon
+  alias: [Papio ursinus, Cape baboon, Kaapse bobbejaan]
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://www.capetown.gov.za/explore-and-enjoy/nature-and-outdoors/mountains-and-hiking/focus-on-baboons/", note: "on the Cape Peninsula"}
+  held_at:
+    - {value: cape-of-good-hope, source: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope", note: "four troops live wholly inside the reserve; the operator of Cape Point counts five"}
+    - {value: cape-point, source: "https://capepoint.co.za/the-seafood-loving-baboons-of-cape-point-a-rare-feeding-habit-in-primates/", note: "the Kanonkop troop, which also feeds on the shore at Platboom"}
+    - {value: tokai-forest, source: "https://www.capetown.gov.za/media-and-news/city-s-baboon-programme-achieves-80-increase-in-peninsula-s-baboon-population/", note: "the Tokai troop, by a page of 2020"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope", note: "seen from the road and the paths of the reserve, with its ticket"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chacma_baboon"
+  picture: "Papio ursinus - cape of good hope.JPG"
+kinds:
+  wildlife: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q257670"
+  - "https://en.wikipedia.org/wiki/Chacma_baboon"
+  - "https://af.wikipedia.org/wiki/Kaapse_bobbejaan"
+  - "https://en.wikipedia.org/wiki/Cape_of_Good_Hope"
+  - "https://en.wikipedia.org/wiki/Table_Mountain"
+  - "https://capepoint.co.za/the-seafood-loving-baboons-of-cape-point-a-rare-feeding-habit-in-primates/"
+  - "https://capepoint.co.za/cape-of-primates-cape-points-chacma-baboons-2/"
+  - "https://www.capetown.gov.za/explore-and-enjoy/nature-and-outdoors/mountains-and-hiking/focus-on-baboons/"
+  - "https://www.capetown.gov.za/media-and-news/city-s-baboon-programme-achieves-80-increase-in-peninsula-s-baboon-population/"
+  - "https://www.capetown.gov.za/media-and-news/female-baboon-reunited-with-the-rest-of-the-waterfall-troop-at-kogelfontein/"
+  - "https://www.capetown.gov.za/media-and-news/joint-task-team-welcomes-judgment-continues-with-baboon-action-plan/"
+unmodelled:
+  - fact: "The chacma baboon lives widely across southern Africa, as far as Zambia and Angola"
+    class: one-of-many-places
+    missing: "the open set of places where a species is met, most of them without a file"
+notes: |
+  One of the largest of all monkeys, dark brown to grey, with a long face that slopes down; a male weighs 32 kg on average. On the Cape Peninsula it
+  lives only south of Constantia Nek, and no longer on Table Mountain. Over 530 run free there, by the City's page of November 2026,
+  against 248 in 2006.
+  The troops of Cape Point go to the shore at low tide for mussels, limpets, crabs and shark eggs.
+  They open car doors and snatch food. Keep doors, windows and the sunroof shut, put bags and food out of sight, and never chase a baboon that has taken a bag:
+  it takes the food and leaves the rest. Feeding them is an offence, with a fine of up to R10,000 or two years in prison or both. A red feather banner means that they are near.
+  Under an action plan of November 2025 the authorities keep them out of the suburbs, among other ways with fences, and in November 2026
+  they moved the 45 baboons of the Waterfall troop from Simon's Town to an enclosure at Kogelfontein, beside the national park.

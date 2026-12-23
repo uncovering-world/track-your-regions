@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mother-city-queer-project
+statements:
+  name: Mother City Queer Project
+  alias: [MCQP]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://www.ewn.co.za/2024/12/07/mother-of-all-parties-mcqp-celebrates-30-years-with-mother-of-pearl-dec-bash"}
+  season: {value: "held:12/12", source: "https://www.ewn.co.za/2024/12/07/mother-of-all-parties-mcqp-celebrates-30-years-with-mother-of-pearl-dec-bash", note: "as it was held up to 2024"}
+  occurrence: {from: "2024-12-14", until: "2024-12-14", source: "https://www.mambaonline.com/?p=119571", note: "the 30th, the latest edition found in December 2026"}
+  access: {value: open, source: "https://www.bizcommunity.com/Article/196/443/243203.html", note: "by ticket (page of the edition of 2023)"}
+  picture: {value: "MCQP Cape Town Pink Taxi Cab.jpg", note: "guests in costume by a pink taxi"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.mambaonline.com/?p=119571"
+  - "https://www.mambaonline.com/?p=114103"
+  - "https://www.ewn.co.za/2024/12/07/mother-of-all-parties-mcqp-celebrates-30-years-with-mother-of-pearl-dec-bash"
+  - "https://www.bizcommunity.com/Article/196/443/243203.html"
+  - "https://www.capetownetc.com/?p=346727"
+  - "https://mg.co.za/friday/2006-12-08-as-queer-as-comic/"
+unmodelled:
+  - fact: "The Mother City Queer Project was first held in 1994"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  A costume party of one night for queer people and their friends, with a new theme each year that everybody is expected to dress to: Locker Room in 1994, Mother of Pearl in 2024.
+  Andre Vorster and Andrew Putter began it to celebrate the gay rights in the new South African constitution.
+  It has no fixed home: the Cabo Beach Club at the Waterfront in 2023, after three years without a party, and Gardens Commercial High School, with
+  four dance floors, in 2024. No page that could be read tells of an edition in 2025 or 2026, so one should look for a date before counting on it.
+  Its own site could not be opened, because its certificate is for another name. No Wikidata item was found.

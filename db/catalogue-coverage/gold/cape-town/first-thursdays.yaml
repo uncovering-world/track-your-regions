@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: first-thursdays
+statements:
+  name: First Thursdays
+  alias: [First Thursdays Cape Town]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://www.dailymaverick.co.za/article/2024-12-08-first-thursdays-marks-start-of-cape-towns-festive-cheer"}
+  held_at:
+    - {value: bree-street, source: "https://capetowner.co.za/2026-08-06-first-thursdays-cape-town-7-exhibitions-worth-seeing-tonight/"}
+    - {value: church-street, source: "https://capetowner.co.za/2026-08-06-first-thursdays-cape-town-7-exhibitions-worth-seeing-tonight/"}
+    - {value: long-street, source: "https://capetowner.co.za/2026-08-06-first-thursdays-cape-town-7-exhibitions-worth-seeing-tonight/"}
+  season_rule: {value: "On the first Thursday of every month, in the evening", source: "https://www.first-thursdays.co.za/"}
+  occurrence: {from: "2026-08-06", until: "2026-08-06", source: "https://capetowner.co.za/2026-08-06-first-thursdays-cape-town-7-exhibitions-worth-seeing-tonight/", note: "the latest evening a page was found for in December 2026"}
+  access: {value: open, source: "https://www.capetownetc.com/lifestyle/first-thursdays-cape-town-guide-art-food-vibes/", note: "no ticket; in August 2026 most galleries stayed open until 20:00"}
+  website: "https://www.first-thursdays.co.za/"
+  picture: {rule: "people in the galleries or on Bree Street on such an evening", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.first-thursdays.co.za/"
+  - "https://capetowner.co.za/2026-08-06-first-thursdays-cape-town-7-exhibitions-worth-seeing-tonight/"
+  - "https://www.capetownetc.com/lifestyle/first-thursdays-cape-town-guide-art-food-vibes/"
+  - "https://www.dailymaverick.co.za/article/2024-12-08-first-thursdays-marks-start-of-cape-towns-festive-cheer"
+unmodelled:
+  - fact: "First Thursdays was first held in Cape Town in 2012"
+    class: first-date
+    missing: "the year a recurring event was first held; occurrence holds one evening"
+notes: |
+  One evening a month the galleries of the city centre stay open late and people walk from one to the next, with music, street food and pop-up markets between them. Loop Street, which has no file, is
+  part of it as well. The gallery of the Association for Visual Arts at 35 Church Street is one of the fixed stops.
+  Gareth Pearson and Michael Tymbios began it with six places taking part; by 2024 some of the busiest galleries had up to 1,000 visitors in a night. The evening in December is the liveliest.
+  A guide of March 2026 tells people to stay with their group and keep valuables out of sight. No Wikidata item was found.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: braai
+ids: {wikidata: Q896442}
+statements:
+  name: Braai
+  alias: [Braaivleis]
+  shape: none
+  placed_in:
+    - {value: South Africa, source: "https://en.wikipedia.org/wiki/Braai"}
+    - {value: Botswana, source: "https://af.wikipedia.org/wiki/Braai", note: "the custom has spread there"}
+    - {value: Namibia, source: "https://af.wikipedia.org/wiki/Braai", note: "the custom has spread there"}
+    - {value: Lesotho, source: "https://af.wikipedia.org/wiki/Braai", note: "the custom has spread there"}
+    - {value: Zimbabwe, source: "https://af.wikipedia.org/wiki/Braai", note: "the custom has spread there"}
+    - {value: Zambia, source: "https://af.wikipedia.org/wiki/Braai", note: "the custom has spread there"}
+  held_at:
+    - {value: buffels-bay, source: "https://capepoint.co.za/where-to-braai-at-cape-point-2/", note: "single braai places by the beach"}
+    - {value: bordjiesrif, source: "https://capepoint.co.za/where-to-braai-at-cape-point-2/", note: "round braai places for groups, and grass"}
+    - {value: maidens-cove, source: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/tidal-pools/maidens-cove-1-tidal-pool/", note: "places to braai and picnic nearby"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Braai"
+  picture: "Boerewors braai.jpg"
+kinds:
+  local-customs: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q896442"
+  - "https://en.wikipedia.org/wiki/Braai"
+  - "https://af.wikipedia.org/wiki/Braai"
+  - "https://capepoint.co.za/where-to-braai-at-cape-point-2/"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/tidal-pools/maidens-cove-1-tidal-pool/"
+unmodelled:
+  - fact: "The braai is a custom of all South Africa and its neighbours, and a traveller in Cape Town expects to join one"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in South Africa it is not listed in Cape Town"
+notes: |
+  Meat grilled over wood or charcoal, outdoors and among friends: the standing around the fire is the point as much as the food. The word and the custom are the Afrikaners', and South Africans of every background have made it theirs. Guests bring meat, a salad or drinks.
+  On the grid lie boerewors, a farmer's sausage in a coil, sosaties, chops and chicken; on the coast fish and crayfish too. At the Cape a toasted sandwich with
+  onion, tomato and cheese goes with it.
+  One person is in charge of the fire, and nobody else touches the meat unasked. In the townships the same is called shisa nyama, by a butcher's shop where the meat is bought.
+  National Braai Day is 24 September, the public holiday of Heritage Day; Desmond Tutu was its patron from 2007.
+  At Cape Point bring your own grid and wood, and do not feed the baboons.
+  The English link leads into an article on barbecue in many countries; the Afrikaans one is on the braai itself.

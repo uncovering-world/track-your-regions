@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kitesurfing
+statements:
+  name: Kitesurfing
+  alias: [Kiteboarding]
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikivoyage.org/wiki/Cape_Town"}
+  held_at:
+    - {value: bloubergstrand, source: "https://www.capetownmagazine.com/kitesurf-lessons", note: "at Kite Beach and Big Bay"}
+    - {value: muizenberg-beach, source: "https://en.wikivoyage.org/wiki/Muizenberg", note: "at Sunrise Beach, the east end"}
+  season_rule: {value: "All year when it blows; the best wind comes between October and March", source: "https://www.southafrica.net/gl/en/travel/article/kitesurfing-in-south-africa"}
+  access: {value: open, source: "https://www.capetownmagazine.com/kitesurf-lessons", note: "schools beside Kite Beach teach beginners and lend the gear; a group lesson of two hours costs around R500 and a private one R1000, by an undated page, https://www.southafrica.net/gl/en/travel/article/kitesurfing-in-south-africa"}
+  visible: something
+  website: "https://www.southafrica.net/gl/en/travel/article/kitesurfing-in-south-africa"
+  picture: {value: "Kitesurfing in Capetown.jpg", note: "off Bloubergstrand, with Lion's Head behind"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.capetownmagazine.com/kitesurf-lessons"
+  - "https://www.southafrica.net/gl/en/travel/article/kitesurfing-in-south-africa"
+  - "https://www.southafrica.net/gl/en/travel/article/bloubergstrand-is-the-ideal-water-sport-destination"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://en.wikivoyage.org/wiki/Muizenberg"
+unmodelled:
+  - fact: "Kitesurfing is also done at the town of Langebaan, on the lagoon north of Cape Town"
+    class: one-of-many-places
+    missing: "a place where an activity is offered that has no file of its own"
+notes: |
+  Riding a board over the sea behind a kite. The summer wind makes Bloubergstrand one of the world's best-known places for it, and the contest Red Bull King of the Air is held at Kite Beach.
+  One need not do it to enjoy it: people stop along the road to watch the kites, with Table Mountain across the bay.
+  Beginners get the hang of it in three or four lessons. The water is cold, so a wetsuit is worn.

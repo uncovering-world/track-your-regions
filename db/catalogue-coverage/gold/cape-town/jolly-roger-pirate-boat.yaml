@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jolly-roger-pirate-boat
+statements:
+  name: Jolly Roger Pirate Boat
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://www.yacoobyachts.co.za/jolly-roger-pirate-boat"}
+  held_at: {value: victoria-and-alfred-waterfront, source: "https://www.yacoobyachts.co.za/jolly-roger-pirate-boat", note: "from Quay 5"}
+  season_rule: {value: "Every day from 10:00 to the sunset cruise, which leaves at 19:00 in high summer and at 17:00 on the shortest winter days, if the weather lets it", source: "https://www.yacoobyachts.co.za/jolly-roger-pirate-boat"}
+  access: {value: open, source: "https://www.yacoobyachts.co.za/jolly-roger-pirate-boat", note: "by ticket, sold on the quay; children under 12 pay too. The page gives no price; an undated one, https://www.capetownmagazine.com/jolly-roger, has the sunset cruise from R380"}
+  visible: something
+  website: "https://www.yacoobyachts.co.za/jolly-roger-pirate-boat"
+  picture: "Jolly Roger Pirate Boat 3.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.yacoobyachts.co.za/jolly-roger-pirate-boat"
+  - "https://www.capetownmagazine.com/jolly-roger"
+unmodelled: []
+notes: |
+  A wooden boat got up as a pirate ship, with a crew in costume, face painting and a bar on board. It takes up to 75 people out of the harbour into Table Bay, with Table Mountain,
+  Lion's Head and Signal Hill behind. It is made for families with children by day and for parties in the evening.
+  A trip needs at least 10 paying passengers, or it is called off.
+  The boat belongs to Yacoob Yachts, who also sail the catamaran Tigresse from the same quay. No Wikidata item was found.

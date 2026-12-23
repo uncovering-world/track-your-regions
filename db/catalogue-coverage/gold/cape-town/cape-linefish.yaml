@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-linefish
+statements:
+  name: Cape linefish
+  alias: [Linefish]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikivoyage.org/wiki/Cape_Town"}
+  held_at:
+    - {value: kalk-bay, source: "https://www.capetownmagazine.com/snoek-recipe", note: "snoek at the harbour"}
+    - {value: hout-bay, source: "https://www.capetownmagazine.com/snoek-recipe", note: "snoek at the harbour"}
+  picture: "Kingklip Two Oceans Restaurant 2014-10-22 01-04-18 PM.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://en.wikipedia.org/wiki/Leionura_atun"
+  - "https://en.wikipedia.org/wiki/Kingklip"
+  - "https://www.capetownmagazine.com/snoek-recipe"
+  - "https://wwfsassi.co.za/sassi-list/"
+  - "https://iol.co.za/weekend-argus/2026-03-26-easter-dreams-on-the-line-cape-towns-fish-hawkers-fight-for-survival-amid-snoek-shortage"
+  - "https://www.hookedonafrica.co.za/fishing-options/"
+unmodelled: []
+notes: |
+  On a menu linefish means the local fish of the day, so ask which it is. Yellowtail, snoek, kingklip and cape salmon are the names to know.
+  Snoek is the Capetonians' own: a long, oily fish with big bones, grilled over coals with apricot jam, butter and lemon and eaten with sweet potatoes, above all at Easter. Break it
+  with a fork rather than cut it, so that the bones stay whole. It is in the bay in great numbers from May to September. It can be bought at the harbours of Kalk Bay and Hout Bay.
+  In March 2026 the city's fish hawkers complained of a shortage of snoek, and some of what was sold came from New Zealand.
+  The WWF's seafood list has snoek and yellowtail on green, and kingklip on green or orange by how it was caught. Kingklip is a deep-water
+  fish taken only as by-catch, one of the most popular on South African menus.

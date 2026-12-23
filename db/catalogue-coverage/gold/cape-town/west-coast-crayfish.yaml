@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: west-coast-crayfish
+ids: {wikidata: Q5237944}
+statements:
+  name: West Coast rock lobster
+  alias: [Jasus lalandii, Cape rock lobster, South African rock lobster, Crayfish, Kreef, Weskuskreef]
+  shape: none
+  placed_in:
+    - {value: South Africa > Western Cape, source: "https://en.wikipedia.org/wiki/Jasus_lalandii", note: "caught and grilled along the coast"}
+    - {value: South Africa > Eastern Cape, source: "https://en.wikipedia.org/wiki/Jasus_lalandii", note: "found as far east as Algoa Bay"}
+    - {value: Namibia, source: "https://en.wikipedia.org/wiki/Jasus_lalandii", note: "found from Cape Cross south"}
+  held_at:
+    - {value: hout-bay, source: "https://en.wikivoyage.org/wiki/Cape_Town", note: "named as the place for fresh crayfish"}
+    - {value: kalkys, source: "https://www.capetownmagazine.com/fish-and-chips", note: "grilled"}
+  season_rule: {value: "Amateurs may catch it on 12 days between 16 December 2026 and 27 March 2027", source: "https://www.sanews.gov.za/node/86266", note: "with a permit, by https://www.capetown.gov.za/explore-and-enjoy/nature-and-outdoors/our-beaches-and-coast/ocean-fishing"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jasus_lalandii"
+  picture: "JanusLalandiiPlatter.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5237944"
+  - "https://en.wikipedia.org/wiki/Jasus_lalandii"
+  - "https://af.wikipedia.org/wiki/Weskuskreef"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://www.sanews.gov.za/node/86266"
+  - "https://wwfsassi.co.za/sassi-list/"
+  - "https://en.wikipedia.org/wiki/Table_Mountain_National_Park_Marine_Protected_Area"
+  - "https://www.capetownmagazine.com/fish-and-chips"
+  - "https://www.capetown.gov.za/explore-and-enjoy/nature-and-outdoors/our-beaches-and-coast/ocean-fishing"
+unmodelled: []
+notes: |
+  A spiny lobster, orange to red-brown with long antennae, that South Africans call crayfish or kreef and often grill over coals.
+  It has been overfished, and the WWF's seafood list has it on red. It is poached off Cape Town as well, by the English article on the marine reserve.
+  In a restaurant ask the price before you order; Wikivoyage tells of cases of heavy overcharging.
+  By the English article the closed season runs from 1 June to 15 November and none under 80 mm of shell may be taken. For amateurs the state sets the days each year.

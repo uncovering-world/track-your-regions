@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: biesmiellah
+statements:
+  name: Biesmiellah
+  alias: [Biesmiellah Restaurant]
+  shape: point
+  location: {lat: -33.920222, lon: 18.413896}
+  address: "corner of Wale and Pentz Streets"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: bo-kaap, source: "https://iol.co.za/capeargus/news/2021-07-29-much-loved-bo-kaap-landmark-biesmiellah-restaurant-damaged-in-blaze/"}
+  stood: true
+  use: {value: "restaurant and café", source: "https://iol.co.za/capeargus/news/2021-07-29-much-loved-bo-kaap-landmark-biesmiellah-restaurant-damaged-in-blaze/"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cape_Town", note: "no page of 2026 with its hours was found"}
+  visible: something
+  website: {value: "https://biesmiellah.co.za/", note: "it shows only a logo in December 2026"}
+  picture: {rule: "the restaurant on the corner of Wale and Pentz Streets, or its table", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://iol.co.za/capeargus/news/2021-07-29-much-loved-bo-kaap-landmark-biesmiellah-restaurant-damaged-in-blaze/"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://www.southafrica.net/gl/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul"
+  - "https://biesmiellah.co.za/"
+  - "https://www.iziko.org.za/museums/bo-kaap-museum/"
+unmodelled: []
+notes: |
+  A family restaurant and corner shop that Bo-Kaap calls its landmark, known for Cape Malay cooking, among it the bredies. No alcohol is served.
+  A fire damaged the back of the kitchen on the night of 27 July 2021. No page read tells the repair, nor that it has closed; telephone before you go: +27 21 423 0850.
+  Wikivoyage calls it one of the oldest restaurants around, and the Bo-Kaap Museum names it among the family businesses handed down from one generation to the next.
+  No page read says in which year it opened.

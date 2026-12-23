@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sea-kayaking
+statements:
+  name: Sea kayaking
+  shape: none
+  is_class: true
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://kayakcapetown.co.za/"}
+  held_at:
+    - {value: simons-town, source: "https://kayakcapetown.co.za/", note: "from the jetty"}
+    - {value: boulders-beach, source: "https://kayakcapetown.co.za/", note: "the turning point, to see the penguins from the water"}
+  season_rule: {value: "Every day unless it is too windy; from Simon's Town at 08:30 from September to April and at 09:00 from May to August, at weekends a second time", source: "https://kayakcapetown.co.za/"}
+  access: {value: open, source: "https://kayakcapetown.co.za/", note: "by booking, two hours with a guide; children over 8"}
+  visible: something
+  website: "https://kayakcapetown.co.za/"
+  picture: {rule: "people in sea kayaks off Simon's Town or Sea Point", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://kayakcapetown.co.za/"
+  - "https://kayak.co.za/"
+  - "https://iol.co.za/capeargus/news/2026-02-26-caution-urged-as-rabies-fears-rise-after-seal-attack-in-hout-bay/"
+unmodelled:
+  - fact: "Guided sea kayak trips also start from Three Anchor Bay Beach, on the Atlantic side of the city"
+    class: one-of-many-places
+    missing: "a place where an activity is offered that has no file of its own"
+notes: |
+  Two trips are the usual ones. From Simon's Town one paddles 7 km past the naval harbour to Boulders Beach and back, among penguins, seals and starfish. From Three Anchor Bay
+  the oldest company, at work since 1995, goes out for two hours in the morning or at sunset for R600; in the morning dolphins, seals and sunfish are the most likely.
+  Both use kayaks for two, and nobody needs to have paddled before.
+  Seals are best left alone: after one attacked kayakers in Hout Bay, the sea rescue institute warned in February 2026 of rabies among the seals of this coast.

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koeksister
+ids: {wikidata: Q286829}
+statements:
+  name: Koeksister
+  shape: none
+  placed_in: {value: South Africa, source: "https://en.wikipedia.org/wiki/Koeksister", note: "of the Afrikaners"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Koeksister"
+  picture: "Koeksisters.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q286829"
+  - "https://en.wikipedia.org/wiki/Koeksister"
+  - "https://af.wikipedia.org/wiki/Koeksister"
+unmodelled:
+  - fact: "The plaited koeksister is an Afrikaner sweet of all South Africa, and a traveller in Cape Town expects it beside the round Cape Malay koesister"
+    class: belongs-elsewhere
+    missing: "a sweet of a whole country that a city's travellers expect: placed in South Africa it is not listed in Cape Town"
+notes: |
+  A plait of dough, deep-fried and plunged into ice-cold syrup: a golden crunchy crust with syrup inside. The Afrikaners bake them to raise money for
+  churches and schools.
+  It is not the koesister, the round spiced sweet of the Cape Malays, which almost shares its name and has a file of its own.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-town-fashion-week
+statements:
+  name: Cape Town Fashion Week
+  alias: [AFI Cape Town Fashion Week, African Fashion International Fashion Week]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://www.capetown.gov.za/media-and-news/cape-town-fashion-week-makes-a-comeback-beyond-the-catwalk/"}
+  occurrence: {from: "2024-11-29", until: "2024-11-30", source: "https://www.capetownetc.com/news/cape-town-fashion-week-set-to-showcase-africas-finest-designers/", note: "The Edit Spring Summer 24, the latest edition found in December 2026"}
+  access: {value: open, source: "https://www.capetownmagazine.com/afi-fashion-week", note: "by ticket to single shows or for a day (page of the edition of 2020)"}
+  website: "https://africanfashioninternational.com/"
+  picture: {rule: "a show of it, with a designer's clothes on the catwalk", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.capetownetc.com/news/cape-town-fashion-week-set-to-showcase-africas-finest-designers/"
+  - "https://www.iol.co.za/the-star/news/cape-town-fashion-week-showcases-africas-finest-designers-and-cultural-heritage-1261fbb3-2de2-4994-a265-e30173a6ce56"
+  - "https://www.capetown.gov.za/media-and-news/cape-town-fashion-week-makes-a-comeback-beyond-the-catwalk/"
+  - "https://www.capetownmagazine.com/afi-fashion-week"
+  - "https://africanfashioninternational.com/"
+unmodelled: []
+notes: |
+  Shows by designers from South Africa and other African countries, put on by African Fashion International, with talks and a market where the clothes are sold.
+  It keeps to no month and no hall: in March at the Cape Town International Convention Centre in the editions of 2020 and 2023, at the
+  end of November at Kenilworth Racecourse in 2024. So no season is written, and neither hall has a file.
+  It paused for two years in the pandemic. No page of an edition in 2025 or 2026 was found, so one should look for a date before counting on it.
+  The organiser's site is drawn by a script and showed no dates to a plain reading. No Wikidata item was found.

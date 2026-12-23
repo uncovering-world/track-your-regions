@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-town-international-jazz-festival
+ids: {wikidata: Q1034491}
+statements:
+  name: Cape Town International Jazz Festival
+  alias: [CTIJF, Cape Town North Sea Jazz Festival, Kaapstad Internasionale Jazzfees]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Cape_Town_International_Jazz_Festival"}
+  held_at:
+    - {value: greenmarket-square, from: "2026-03-25", until: "2026-03-25", source: "https://www.wesgro.co.za/travel/events/cape-town-international-jazz-festival-3", note: "the free concert before the festival"}
+  season: {value: "held:03/04", source: "https://www.ewn.co.za/cape-town-international-jazz-fest-steps-into-a-new-chapter-exciting-expansion-announced-for-2027", note: "in March in 2026 and 2027"}
+  occurrence: {from: "2026-03-27", until: "2026-03-28", source: "https://mg.co.za/friday/2026-03-19-cape-town-international-jazz-festival-composes-its-new-era/", note: "the 23rd"}
+  access: {value: open, source: "https://www.wesgro.co.za/travel/events/cape-town-international-jazz-festival-3", note: "by ticket at any age; a pass of two days for 2027 cost R1950 when booked early, by https://www.riotimesonline.com/cape-town-jazz-festival-march-2027-guide-2026/; in 2027 no children under 10 on Friday and Saturday"}
+  website: "https://capetownjazzfest.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cape_Town_International_Jazz_Festival"
+  picture: {value: "Cape Town International Jazz Festival.jpg", note: "the free concert on Greenmarket Square"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1034491"
+  - "https://en.wikipedia.org/wiki/Cape_Town_International_Jazz_Festival"
+  - "https://af.wikipedia.org/wiki/Kaapstad_Internasionale_Jazzfees"
+  - "https://mg.co.za/friday/2026-03-19-cape-town-international-jazz-festival-composes-its-new-era/"
+  - "https://www.wesgro.co.za/travel/events/cape-town-international-jazz-festival-3"
+  - "https://capetownjazzfest.com/"
+  - "https://www.ewn.co.za/cape-town-international-jazz-fest-steps-into-a-new-chapter-exciting-expansion-announced-for-2027"
+  - "https://www.riotimesonline.com/cape-town-jazz-festival-march-2027-guide-2026/"
+unmodelled:
+  - fact: "The Cape Town International Jazz Festival was first held in 2000"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Two nights, until 2026, of South African and foreign jazz on several stages, called Kippies, Rosies, Manenberg and Moses Molelekwa.
+  The edition of 2026 was held in the Cape Town International Convention Centre, which has no file. The next, from 19 to 21 March 2027, leaves
+  it for the city centre, with stages in the Company's Garden, on Greenmarket Square and in St George's Cathedral. It is
+  to last three days, in a month of music with two such weekends and three free concerts.
+  In the days before the festival a free concert is given in the open on Greenmarket Square; in 2026 it ran from 16:00 to 22:00.
+  It began in 2000 as the Cape Town leg of the Dutch North Sea Jazz Festival and took its own name in 2005. By the articles 14,000 people came in
+  2000 and 34,000 in 2013, and it is the largest jazz festival in Africa.

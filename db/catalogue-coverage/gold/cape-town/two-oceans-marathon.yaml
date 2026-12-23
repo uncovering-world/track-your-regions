@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: two-oceans-marathon
+ids: {wikidata: Q355450}
+statements:
+  name: Two Oceans Marathon
+  alias: [Totalsports Two Oceans Marathon, TTOM]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Two_Oceans_Marathon"}
+  held_at:
+    - {value: newlands, source: "https://en.wikipedia.org/wiki/Two_Oceans_Marathon", note: "the start of both races"}
+    - {value: chapmans-peak-drive, source: "https://www.capetown.gov.za/media-and-news/two-oceans-marathon-week-guide/", note: "on the way of the 56 km race"}
+    - {value: hout-bay, source: "https://en.wikipedia.org/wiki/Two_Oceans_Marathon", note: "on the way of the 56 km race"}
+    - {value: kirstenbosch, source: "https://en.wikipedia.org/wiki/Two_Oceans_Marathon", note: "passed by the half marathon"}
+    - {value: kalk-bay, source: "https://www.capetown.gov.za/media-and-news/two-oceans-marathon-week-essential-logistics-and-road-closures/", note: "on the way of the 56 km race in 2025"}
+    - {value: cape-town-stadium, source: "https://www.capetown.gov.za/media-and-news/two-oceans-marathon-week-essential-logistics-and-road-closures/", note: "the start and the finish of the Friendship Run of 5 km, before the race weekend"}
+    - {value: sea-point-promenade, source: "https://www.capetown.gov.za/media-and-news/two-oceans-marathon-week-essential-logistics-and-road-closures/", note: "on the way of the Friendship Run"}
+  season: {value: "held:04/04", source: "https://en.wikipedia.org/wiki/Two_Oceans_Marathon", note: "on the Easter weekend before"}
+  occurrence: {from: "2026-04-11", until: "2026-04-12", source: "https://www.capetown.gov.za/media-and-news/two-oceans-marathon-week-guide/", note: "the long race on Saturday and the half marathon on Sunday; the week began on 8 April"}
+  length_km: {value: 56, source: "https://www.capetown.gov.za/media-and-news/two-oceans-marathon-week-guide/", note: "beside a half marathon of 21.1 km"}
+  access: {value: open, source: "https://www.twooceansmarathon.org.za/?p=9246", note: "runners must enter; places for 2027 were given by ballot"}
+  website: "https://www.twooceansmarathon.org.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Two_Oceans_Marathon"
+  picture: {value: "TwoOceansFinish.JPG", note: "the finish in 2007"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q355450"
+  - "https://en.wikipedia.org/wiki/Two_Oceans_Marathon"
+  - "https://af.wikipedia.org/wiki/Twee_Oseane-maraton"
+  - "https://www.capetown.gov.za/media-and-news/two-oceans-marathon-week-guide/"
+  - "https://www.twooceansmarathon.org.za/?p=9246"
+  - "https://iol.co.za/sport/athletics/teamsa/2026-04-11-arthur-jantjies-shines-at-the-totalsports-two-oceans-marathon/"
+  - "https://www.capetown.gov.za/media-and-news/two-oceans-marathon-week-essential-logistics-and-road-closures/"
+  - "https://www.dailymaverick.co.za/article/2026-04-11-seventh-heaven-for-sa-road-running-queen-gerda-steyn-at-two-oceans-marathon"
+unmodelled:
+  - fact: "The Two Oceans Marathon was first run in 1970"
+    class: first-date
+    missing: "the year a recurring race was first held; occurrence holds the days of one edition"
+notes: |
+  A race longer than a marathon round the Cape Peninsula: from Newlands to Muizenberg and Fish Hoek on False Bay, over Chapman's Peak to Hout Bay on the
+  Atlantic, up to Constantia Nek and down to the campus of the University of Cape Town. It calls itself the world's most beautiful marathon.
+  When Chapman's Peak Drive is shut the race goes over Ou Kaapse Weg instead. On race weekend the drive is closed to cars, in 2026 from
+  18:00 on Friday to 12:00 on Saturday.
+  In 2026 Arthur Jantjies won in 3:09:25, and Gerda Steyn won the women's race for the seventh time. The editions of 2020 and 2021 were cancelled.
+  In 2027 the order is turned round: the half marathon on Saturday 3 April and the long race on Sunday 4 April, each with 21,000 places.

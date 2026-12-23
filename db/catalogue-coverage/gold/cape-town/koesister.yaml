@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q48781104}
+statements:
+  name: Koesister
+  alias: [Koe'sister]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Koe'sister", note: "of the Cape Malays"}
+  held_at: {value: bo-kaap, source: "https://www.dailymaverick.co.za/article/2020-07-30-the-complex-history-of-cape-muslim-cuisine/", note: "sold fresh there"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Koe'sister"
+  picture: "Koe'sister.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q48781104"
+  - "https://en.wikipedia.org/wiki/Koe'sister"
+  - "https://af.wikipedia.org/wiki/Koesister"
+  - "https://www.southafrica.net/gl/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul"
+  - "https://www.dailymaverick.co.za/article/2020-07-30-the-complex-history-of-cape-muslim-cuisine/"
+unmodelled: []
+notes: |
+  A soft ball of yeast dough with cinnamon, aniseed, ginger, cardamom and dried tangerine peel, fried, boiled a minute in syrup and rolled in coconut. The Cape Malays
+  eat it on Sundays, and in Bo-Kaap it is sold hot from tables on the street.
+  It came with the slaves brought from what is now Indonesia, and may owe something to India too; at first it was eaten without the syrup, at breakfast.
+  It has a day of its own, the first Sunday of September, kept since 2019.
+  The koeksister, the plaited sweet of the Afrikaners, has a file of its own.
