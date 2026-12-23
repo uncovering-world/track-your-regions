@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jama-masjid
+ids: {wikidata: Q233678}
+statements:
+  name: Jama Masjid
+  alias: [Masjid-i-Jehan-Numa, Friday Mosque of Delhi, जामा मस्जिद, جامع مسجد]
+  shape: area
+  location: {lat: 28.65083, lon: 77.23306}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1656-07-23", source: "https://en.wikipedia.org/wiki/Jama_Masjid,_Delhi", note: "the day it was inaugurated"}
+  construction: {from: "1650", until: "1656", source: "https://en.wikipedia.org/wiki/Jama_Masjid,_Delhi", note: "for Shah Jahan, by about 5,000 workers; the head of the article begins it in 1644"}
+  not_in_worship: {from: "1857", until: "1862", source: "https://en.wikipedia.org/wiki/Jama_Masjid,_Delhi", note: "taken by the British after the rebellion and given back in 1862"}
+  use:
+    - {value: Friday mosque, from: "1656", until: "1857", source: "https://en.wikipedia.org/wiki/Jama_Masjid,_Delhi", note: "the emperors' own"}
+    - {value: barracks, from: "1857", until: "1862", source: "https://en.wikipedia.org/wiki/Jama_Masjid,_Delhi", note: "for Sikh and European soldiers"}
+    - {value: Friday mosque, from: "1862", source: "https://en.wikipedia.org/wiki/Jama_Masjid,_Delhi"}
+  access: {value: open, source: "https://delhitourism.gov.in/tourist_place/jama_masjid.html", note: "outside the prayers; foreigners from 8:00 to sunset for ₹400, Indians from 11:00 to sunset, free; after sunset only worshippers, for the night prayer (page without a date); shoes come off, shoulders and legs are covered, and robes can be hired at the northern gate"}
+  visible: something
+  website: "https://delhitourism.gov.in/tourist_place/jama_masjid.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jama_Masjid,_Delhi"
+  picture: "Jama Masjid, Delhi.jpg"
+  outline: {osm: way/265824669}
+kinds:
+  places-of-worship: {type: mosque}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jama_Masjid,_Delhi"
+  - "https://hi.wikipedia.org/wiki/जामा_मस्जिद,_दिल्ली"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://delhitourism.gov.in/tourist_place/jama_masjid.html"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/jama-masjid"
+  - "https://thepatriot.in/reports/women-who-opened-the-door-to-mosques-31924"
+unmodelled: []
+notes: |
+  Shah Jahan's great mosque, red sandstone striped with white marble, on the highest ground of the old city: three
+  gates with stairs before them, a courtyard for 25,000, three domes and two minarets some 40 metres high. A minaret can be
+  climbed for the view over the city, for ₹100 more; the way up is steep, dark and tight (Wikivoyage).
+  Wikivoyage has it shut
+  to visitors from 12:15 to 13:45; the hours differ from page to page.
+  At the end of 2022 its committee decided to let women in for prayer alone (The Patriot, 8 December 2022); no page read
+  says what came of it.
+  A school, a college and a dispensary beside it were destroyed in 1857. Abul Kalam Azad spoke from it to the Muslims of
+  Delhi on 23 October 1947. Two explosions on 14 April 2006 hurt nine people, and on 15 September 2010 gunmen shot at a
+  tourist bus by gate three and hurt two Taiwanese.
+  Sadullah Khan and Fazil Khan oversaw the building and are not written as makers.

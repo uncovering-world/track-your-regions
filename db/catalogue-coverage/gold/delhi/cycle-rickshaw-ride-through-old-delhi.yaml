@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cycle-rickshaw-ride-through-old-delhi
+ids: {wikidata: Q1362895}
+statements:
+  name: Cycle-rickshaw ride through Old Delhi
+  alias: [Rickshaw ride in Chandni Chowk]
+  shape: none
+  placed_in: India > Delhi
+  held_at:
+    - {value: old-delhi, source: "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi", note: "for very short trips"}
+    - {value: chandni-chowk, source: "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi", note: "the price is agreed before the ride; ₹20 is what to aim for from Chawri Bazar metro station to the Red Fort"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cycle_rickshaw"
+  picture: "Cycle Rickshaw - Chandni Chowk Road - Delhi 2014-05-13 3517.JPG"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://en.wikipedia.org/wiki/Cycle_rickshaw"
+  - "https://thepatriot.in/delhi-ncr/delhi-chandni-chowks-rs-140-crore-revamp-buckles-under-poor-maintenance-tardy-sanitation-and-chaos-of-rickshaws-72589"
+  - "https://www.outlooktraveller.com/explore/features/a-weekend-in-old-delhi"
+unmodelled: []
+notes: |
+  A ride on the seat behind a man on pedals, through the crowded bazaars of the old city or down Chandni Chowk. Electric
+  rickshaws ply the same streets. Outlook Traveller took a guided round of three hours past mosques, markets and fallen
+  mansions to the spice market (its page is of 2014). On Chandni Chowk 400 rickshaws are permitted, and traders put the
+  number at over 4,000 (The Patriot, 12 July 2025). The item is the class of vehicle; the survey line is the ride.

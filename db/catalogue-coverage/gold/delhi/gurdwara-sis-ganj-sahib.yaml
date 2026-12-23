@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gurdwara-sis-ganj-sahib
+ids: {wikidata: Q5620491}
+statements:
+  name: Gurdwara Sis Ganj Sahib
+  alias: [Gurudwara Sis Ganj Sahib, Sisganj Sahib, गुरुद्वारा सीस गंज साहिब]
+  shape: point
+  location: {lat: 28.6558, lon: 77.2325}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1783", source: "https://en.wikipedia.org/wiki/Gurdwara_Sis_Ganj_Sahib"}
+  construction:
+    - {from: "1783-04", until: "1783-11", source: "https://en.wikipedia.org/wiki/Gurdwara_Sis_Ganj_Sahib", note: "a small shrine by Baghel Singh, one of eight raised in the city in those months"}
+    - {until: "1930", source: "https://en.wikipedia.org/wiki/Gurdwara_Sis_Ganj_Sahib", note: "the present building; its domes were gilded in the years after"}
+  maker: {value: Narain Singh, role: builder, source: "https://en.wikipedia.org/wiki/Gurdwara_Sis_Ganj_Sahib", note: "a contractor of the roads of New Delhi; of the present building"}
+  commemorates: Q2019145
+  access: {value: open, source: "https://thepatriot.in/buzz/suffering-burnout-5-delhi-spots-thatll-help-you-rejuvenate-free-of-cost-88859", note: "to everybody, day and night, with a free meal; heads are covered, with scarves to borrow free, and shoes are left at the door (https://en.wikivoyage.org/wiki/Delhi/Old_Delhi)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gurdwara_Sis_Ganj_Sahib"
+  picture: "Gurdwara sis ganj.jpg"
+kinds:
+  places-of-worship: {type: temple}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gurdwara_Sis_Ganj_Sahib"
+  - "https://en.wikipedia.org/wiki/Chandni_Chowk"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.tribuneindia.com/news/delhi/devotees-gather-at-gurdwara-sis-ganj-sahib-to-mark-guru-tegh-bahadurs-350th-martyrdom-anniversary"
+  - "https://www.tribuneindia.com/news/delhi/sis-ganj-rakab-ganj-sahib-recount-sikh-valour-sacrifice"
+  - "https://scroll.in/article/820242/lest-we-forget-what-five-eminent-sikhs-and-a-former-prime-minister-witnessed-during-the-1984-riots"
+  - "https://thepatriot.in/buzz/suffering-burnout-5-delhi-spots-thatll-help-you-rejuvenate-free-of-cost-88859"
+unmodelled:
+  - fact: "Guru Tegh Bahadur, the ninth Guru of the Sikhs, was beheaded in November 1675 where the Gurdwara Sis Ganj Sahib stands"
+    class: person-tie
+    missing: "a person's death at a place, with its date"
+notes: |
+  The Sikh shrine on the main street of Chandni Chowk, at the spot where the Mughal emperor Aurangzeb had Guru Tegh Bahadur
+  beheaded, on 11 November 1675 by The Tribune and the article's head, 24 November by the article's text. Three followers, Mati Das, Dayala and Sati
+  Das, had been tortured to death the day before. The trunk of the tree under which he died and the well he washed at in
+  prison are kept inside. The old police station where he was held was pulled down after 1857 by one line of the article; by another it
+  adjoins the shrine and was handed over about 1971.
+  Mosque and gurdwara took turns on the ground in the 19th century, until the Privy Council found for the Sikhs.
+  In the violence against Sikhs in 1984 a mob surrounded it while hundreds sheltered inside; a few policemen under Maxwell
+  Pereira fired, one person died and the mob broke up (Scroll, 31 October 2016).
+  In November 2025 thousands came for the 350th anniversary of the Guru's death.

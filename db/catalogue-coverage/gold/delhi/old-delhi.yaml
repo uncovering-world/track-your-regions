@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-delhi
+ids: {wikidata: Q3242297}
+statements:
+  name: Old Delhi
+  alias: [Shahjahanabad, Walled City of Delhi, Purani Dilli, पुरानी दिल्ली, शाहजहानाबाद]
+  shape: area
+  location: {lat: 28.66, lon: 77.23}
+  placed_in: India > Delhi
+  founded: {from: "1648", source: "https://scroll.in/article/1079945/in-photos-a-walk-through-the-gates-of-old-delhi", note: "the year Shah Jahan moved his capital here from Agra; the building of the city began in 1638 (https://en.wikipedia.org/wiki/Shahjahanabad)"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shahjahanabad"
+  picture: "Old Delhi from Jama Masjid.JPG"
+  outline: {osm: relation/3555784}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shahjahanabad"
+  - "https://hi.wikipedia.org/wiki/पुरानी_दिल्ली"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://en.wikipedia.org/wiki/Chandni_Chowk"
+  - "https://en.wikipedia.org/wiki/Kashmiri_Gate,_Delhi"
+  - "https://scroll.in/article/1079945/in-photos-a-walk-through-the-gates-of-old-delhi"
+  - "https://www.tribuneindia.com/news/delhi/cm-reviews-functioning-of-shahjahanabad-redevelopment-corp/"
+  - "https://en.wikipedia.org/wiki/Gates_of_Delhi"
+unmodelled: []
+notes: |
+  The walled city Shah Jahan had built, called Shahjahanabad, and the capital of the Mughals until the end of the empire in
+  1857. It took the name Old Delhi after New Delhi was made. The Red Fort, Jama Masjid and Chandni Chowk are its great
+  sights; the rest is narrow, winding lanes with bazaars, temples, mosques, a gurdwara, churches and old mansions.
+  Fourteen gates stood in the wall. Five remain by Scroll (16 March 2025), four by the article on Delhi's gates. The wall was of mud at first and
+  of red stone from 1657 by the city's article; the article on the gates has a wall of red brick in 1649. Pieces of the wall stand by Kashmere Gate.
+  The Persian Nadir Shah had its people massacred in March 1739, and the British stormed it in September 1857. The Muslims were driven out of the
+  city after it, and the ban on their living here was lifted in 1877 (Wikivoyage).
+  In March 2026 works on 28 roads of the old city were in hand for ₹160 crore, with wires to go underground and the Town
+  Hall to become a heritage monument
+  (https://www.tribuneindia.com/news/delhi/cm-reviews-functioning-of-shahjahanabad-redevelopment-corp/). What stands inside
+  the old wall states `within` this file, a judgement made once for all; the Nicholson Cemetery, Khooni Darwaza and Feroz
+  Shah Kotla lie outside it. The point is Wikidata's, rounded.

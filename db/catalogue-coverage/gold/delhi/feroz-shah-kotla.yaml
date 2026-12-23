@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: feroz-shah-kotla
+ids: {wikidata: Q1187568}
+statements:
+  name: Feroz Shah Kotla
+  alias: [Firoz Shah Kotla, Kotla Firoz Shah, Firozabad, Kushk-i-Firoz]
+  shape: area
+  location: {lat: 28.63551, lon: 77.24505}
+  placed_in: India > Delhi
+  stood: {from: "1354~", source: "https://en.wikipedia.org/wiki/Feroz_Shah_Kotla"}
+  construction:
+    - {from: "1354~", until: "", source: "https://en.wikipedia.org/wiki/Feroz_Shah_Kotla", note: "the citadel of Firozabad, for Sultan Feroz Shah Tughlaq"}
+    - {from: "1356", until: "1356", source: "https://en.wikipedia.org/wiki/Feroz_Shah_Kotla", note: "the raising of Ashoka's pillar on its stepped building"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Feroz_Shah_Kotla", note: "later rulers took it apart for its stone"}
+  use: {value: refugee camp, from: "1947", until: "", source: "https://en.wikipedia.org/wiki/Feroz_Shah_Kotla", note: "of the Partition"}
+  access: {value: open, source: "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/", note: "on the usual ticket of the Archaeological Survey again since 9 December 2026, 8:30 to 19:00 (https://www.incredibleindia.gov.in/en/delhi/delhi/feroz-shah-kotla-fort, undated); for the days before only the India Biennale pass was taken"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/feroz-shah-kotla-fort"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Feroz_Shah_Kotla"
+  picture: "Ferozabad Panorama.jpg"
+  outline: {osm: way/97230893}
+kinds:
+  archaeology: {type: site}
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Feroz_Shah_Kotla"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/feroz-shah-kotla-fort"
+  - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
+  - "https://www.outlooktraveller.com/experiences/heritage/of-dungeons-and-djinns-explore-this-fort-in-delhi-that-houses-history-and-faith"
+  - "https://www.tribuneindia.com/news/delhi/from-tughlaq-to-djinns-ruins-of-firoz-shah-kotla-fort-are-a-treasure-trove-of-legends/"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+unmodelled:
+  - fact: "The round stepwell of Feroz Shah Kotla is kept locked, and in September 2026 emergency repairs were under way among the ruins"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  The ruined citadel of Firozabad, a city of Delhi older than Shahjahanabad, beside the cricket ground long called by its
+  name. A polished sandstone pillar of the emperor Ashoka, 13.1 metres high and of the 3rd century BC, stands on a stepped
+  pyramid that can be climbed; Feroz Shah had it carried here from Topra. James Prinsep read its script in 1837. The Jami
+  Masjid next to it has lost its roof and is still prayed in; Timur prayed there in 1398. The stepwell is the one round one
+  in Delhi. On Thursdays crowds come with letters, candles and incense for the djinns said to live in the vaults, a custom
+  known since 1977.
+  In 1928 Bhagat Singh and others founded the Hindustan Socialist Republican Association in the ruins, and in 1947 they
+  were a camp for refugees of the Partition. The Tribune prints 1334 for the building, against 1354 elsewhere.
+  Outlook Traveller gave ₹15 for Indians and ₹200 for foreigners in August 2024; no page read has the ordinary price of 2026.
+  The pillar has an item and an article of its own and no line in the survey.

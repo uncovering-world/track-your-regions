@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-baptist-church
+ids: {wikidata: Q5060428}
+statements:
+  name: Central Baptist Church
+  alias: [सेंट्रल बैप्टिस्ट चर्च]
+  shape: point
+  location: {lat: 28.65623, lon: 77.23372}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1814", source: "https://en.wikipedia.org/wiki/Chandni_Chowk"}
+  construction: {until: "1814", source: "https://zh.wikipedia.org/wiki/中央浸信会_(德里)", note: "on land by the Red Fort bought by the Baptist mission from London in the late 18th century"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/中央浸信会_(德里)"
+  picture: "Central Baptist Church, Delhi 04.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://zh.wikipedia.org/wiki/中央浸信会_(德里)"
+  - "https://en.wikipedia.org/wiki/Chandni_Chowk"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+unmodelled: []
+notes: |
+  One of the oldest churches of Delhi, on Chandni Chowk across from the Gurdwara Sis Ganj Sahib and the fountain, of a mission
+  that may be the oldest in northern India. One enters from the south through a deep porch of heavy columns; tablets on the
+  walls remember those who served the church. The roof has been laid anew with stone and iron beams, and the rest is as it
+  was built (https://zh.wikipedia.org/wiki/中央浸信会_(德里)).
+  No page read says when it is open to a visitor, so no access is written.

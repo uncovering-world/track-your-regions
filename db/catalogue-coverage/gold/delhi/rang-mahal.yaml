@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rang-mahal
+ids: {wikidata: Q16899120}
+statements:
+  name: Rang Mahal
+  alias: [Palace of Colour, Palace of Colours, Colour Palace, Imtiaz Mahal, Palace of Distinction]
+  shape: point
+  location: {lat: 28.65567, lon: 77.24354}
+  placed_in: India > Delhi
+  part_of: {value: red-fort, role: feature, source: "https://en.wikipedia.org/wiki/Rang_Mahal_(Red_Fort)"}
+  stood: {from: "1648", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "with the fort; no page dates the pavilion by itself"}
+  construction: {from: "1639", until: "1648", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the years of the fort"}
+  use:
+    - {value: harem of the emperor, from: "1648", until: "1857", source: "https://en.wikipedia.org/wiki/Rang_Mahal_(Red_Fort)", note: "the years are the emperors' in the fort"}
+    - {value: mess hall, from: "1857", until: "", source: "https://en.wikipedia.org/wiki/Rang_Mahal_(Red_Fort)", note: "of the British troops, for a short time"}
+  access: {value: restricted, source: "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works", note: "seen from outside: one of six buildings of the fort that visitors were kept out of on 14 September 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rang_Mahal_(Red_Fort)"
+  picture: "Red Fort 04.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rang_Mahal_(Red_Fort)"
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+unmodelled: []
+notes: |
+  The pavilion of the emperor's women in the row of palaces along the old river front, named for the paint that once covered
+  its rooms. Some of its apartments, their ceilings set with bits of mirror, are called Shish Mahal, and the Pioneer's page
+  counts the Sheesh Mahal among the shut buildings too. A shallow channel, the Stream of Paradise, ran through it into a
+  marble basin in the floor; the water is gone.

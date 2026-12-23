@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: turkman-gate
+statements:
+  name: Turkman Gate
+  shape: point
+  location: {lat: 28.64223, lon: 77.23259}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1649~", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "one of the fourteen gates of the walled city Shah Jahan built"}
+  construction: {until: "1649~", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "with the wall of the city"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gates_of_Delhi"
+  picture: "Turkman gate view.JPG"
+kinds:
+  city-gates-and-walls: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gates_of_Delhi"
+  - "https://en.wikipedia.org/wiki/Turkman_gate_demolition_and_rioting"
+  - "https://scroll.in/article/1079945/in-photos-a-walk-through-the-gates-of-old-delhi"
+  - "https://thepatriot.in/reports/delhi-20-forgotten-monuments-get-a-much-needed-facelift-69783"
+  - "https://www.indiatvnews.com/delhi/turkman-gate-violence-one-more-held-total-arrests-now-stand-at-12-faiz-e-elahi-masjid-demolition-drive-latest-updates-2026-01-09-1025111"
+unmodelled: []
+notes: |
+  A southern gate of the walled city, a square building with high arches on Asaf Ali Road, named for the Sufi Shah Turkman
+  Bayabani, whose tomb of 1240 is older than the city by four hundred years. In May 2025 its stone was being cleaned and its
+  joints filled with lime. Whether one may go in no page read says, so no access is written.
+  During the Emergency, in 1976, the government sent bulldozers against the homes of the quarter, and the police shot at the
+  people who resisted: on 18 April by the text of the article, 31 May by its opening. The police owned to six dead, an
+  officer spoke of at least 20, and a book on the Emergency counts 12.
+  In the night of 6 January 2026 a clearing of land beside the Faiz-e-Elahi mosque, across the road, set off stone-throwing
+  that hurt five policemen; twelve people had been arrested by 9 January. The mosque was not touched.
+  No Wikidata item: the name stands wrongly among the aliases of the Delhi Gate's item, Q5253759. The point is the article's.

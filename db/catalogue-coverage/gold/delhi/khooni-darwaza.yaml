@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khooni-darwaza
+ids: {wikidata: Q3535259}
+statements:
+  name: Khooni Darwaza
+  alias: [Bloody Gate, Lal Darwaza, Kabuli Darwaza, खूनी दरवाजा, خونی دروازہ]
+  shape: point
+  location: {lat: 28.636, lon: 77.241}
+  placed_in: India > Delhi
+  stood: {from: "154X", source: "https://en.wikipedia.org/wiki/Khooni_Darwaza", note: "of the reign of Sher Shah Suri, in the middle of the 16th century"}
+  construction: {from: "1540", until: "1545", source: "https://en.wikipedia.org/wiki/Gates_of_Delhi", note: "the years of Sher Shah Suri; its own article has it probably a gate of his city"}
+  access: {value: none, source: "https://en.wikipedia.org/wiki/Khooni_Darwaza", note: "sealed after the crime of November 2002; the stairs are kept locked (https://en.wikivoyage.org/wiki/Delhi/Old_Delhi)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khooni_Darwaza"
+  picture: "Khuni Darwaza.jpg"
+kinds:
+  city-gates-and-walls: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khooni_Darwaza"
+  - "https://hi.wikipedia.org/wiki/खूनी_दरवाजा"
+  - "https://en.wikipedia.org/wiki/Gates_of_Delhi"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+unmodelled: []
+notes: |
+  The Bloody Gate, 15.5 metres high, of Delhi quartzite with red sandstone round the openings, on Bahadur Shah Zafar Marg half a
+  kilometre south of the Delhi Gate and across from Feroz Shah Kotla. It is a century older than the walled city and stood
+  outside it. One sees it from the road.
+  In September 1857 the British officer William Hodson stopped here with two sons and a grandson of the last Mughal emperor,
+  Mirza Mughal, Mirza Khizr Sultan and Mirza Abu Bakht, who had given themselves up to him, and shot them dead; the pages
+  differ on the day, the 21st or the 22nd. No record of the name is older than that. The tales of earlier heads and killings
+  here are told by the same article, some of them as disputed.
+  In 1947 refugees on their way to the camp in Purana Qila were killed near it. In November 2002 a student was raped inside, and
+  the gate was sealed.

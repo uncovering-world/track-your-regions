@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nicholson-cemetery
+ids: {wikidata: Q22807299}
+statements:
+  name: Nicholson Cemetery
+  alias: [Old Delhi Military Cemetery, Kashmere Gate Cemetery, निकोलसन कब्रिस्तान]
+  shape: area
+  location: {lat: 28.66875, lon: 77.22468}
+  placed_in: India > Delhi
+  stood: {from: "1857", source: "https://en.wikipedia.org/wiki/Nicholson_Cemetery,_Delhi"}
+  construction: {from: "1857", until: "1857", source: "https://en.wikipedia.org/wiki/Nicholson_Cemetery,_Delhi", note: "opened for the dead of the siege of Delhi"}
+  use: {value: Christian cemetery, from: "1857", source: "https://en.wikipedia.org/wiki/Nicholson_Cemetery,_Delhi", note: "burials go on in the eastern part"}
+  access: {value: open, source: "https://dark-tourism.com/index.php/1186-nicholson-cemetery", note: "free, 9:00 to 17:00 from October to March and 8:00 to 18:00 the rest of the year"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nicholson_Cemetery,_Delhi"
+  picture: "Nicholson Cemetery in Old Delhi 04.jpg"
+  outline: {osm: way/80431099}
+kinds:
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nicholson_Cemetery,_Delhi"
+  - "https://hi.wikipedia.org/wiki/निकोलसन_कब्रिस्तान,_नई_दिल्ली"
+  - "https://dark-tourism.com/index.php/1186-nicholson-cemetery"
+  - "https://www.outlooktraveller.com/experiences/places-of-interest/nicholson-cemetery-delhi"
+unmodelled: []
+notes: |
+  A Christian burial ground just outside the old wall, by the Kashmere Gate metro station. It is named for John Nicholson, who
+  led the storming of Delhi on 14 September 1857, was shot in the chest and died on 23 September, aged 35. His grave, under a
+  white marble slab taken from the Red Fort, is by the entrance inside a metal fence. He was a hero to the British of
+  his day and is remembered in India for the cruelty of his punishments.
+  Many of the other graves are of children. The British High Commission had the ground put in order in 2006; the old part is
+  overgrown again. Outlook Traveller (February 2024) warns that the hours change and entry may be restricted.
+  The parish of St. James' Church owns it.

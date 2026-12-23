@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: digambar-jain-lal-mandir
+ids: {wikidata: Q3635137}
+statements:
+  name: Digambar Jain Lal Mandir
+  alias: [Shri Digambar Jain Lal Mandir, Lal Mandir, Red Temple, जैन लाल मंदिर]
+  shape: point
+  location: {lat: 28.65578, lon: 77.23628}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1656", source: "https://en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir"}
+  construction:
+    - {until: "1656", source: "https://en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir", note: "the first temple, for the Jains of Shah Jahan's new city"}
+    - {until: "1878", source: "https://en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir", note: "the buildings that stand now"}
+    - {until: "1957", source: "https://en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir", note: "the building of the bird hospital"}
+  use: {value: bird hospital, from: "1930~", source: "https://en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir", note: "behind the temple; https://en.wikipedia.org/wiki/Chandni_Chowk has 1929"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi", note: "morning and evening; no shoes and nothing of leather inside"}
+  season_rule: {value: "From Holi to Diwali 5:30 to 11:30 and 18:00 to 21:30; from Diwali to Holi 6:00 to 12:00 and 17:30 to 21:00", source: "https://en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir"
+  picture: "Digambar Jain Lal Mandir, Chandni Chowk, Delhi.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir"
+  - "https://hi.wikipedia.org/wiki/जैन_लाल_मंदिर,_दिल्ली"
+  - "https://en.wikipedia.org/wiki/Chandni_Chowk"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+unmodelled: []
+notes: |
+  The oldest Jain temple of Delhi, three red sandstone spires across the road from the Red Fort, with a column, the
+  manastambha, before it. The main hall is one floor up, past a small courtyard with a colonnade. One of its images is dated
+  1491, older than the temple; by the tradition a Jain officer of the Mughal army kept a first one in his tent here.
+  A hospital for birds stands behind the temple, begun in 1930: it treats about 15,000 birds a year.
+  The Hindi article dates the first temple to 1526. No page read says whether people of other faiths may go in.

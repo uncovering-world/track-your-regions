@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khari-baoli
+ids: {wikidata: Q6400651}
+statements:
+  name: Khari Baoli
+  alias: [Khari Baoli spice market, खारी बावली]
+  shape: line
+  location: {lat: 28.6579, lon: 77.2212}
+  placed_in: India > Delhi
+  within: old-delhi
+  part_of: {value: old-delhi-walk, role: member, ordinal: 4, source: "https://www.outlooktraveller.com/destinations/india/guide-to-chandni-chowk-delhi"}
+  stood: {from: "16XX", source: "https://en.wikipedia.org/wiki/Khari_Baoli", note: "a spice market since the 17th century; https://en.wikipedia.org/wiki/Shahjahanabad has the wholesale market open in 1850"}
+  construction: {from: "192X", until: "192X", source: "https://en.wikipedia.org/wiki/Khari_Baoli", note: "Gadodia Market, round a courtyard"}
+  use: {value: wholesale spice market, from: "16XX", source: "https://en.wikipedia.org/wiki/Khari_Baoli"}
+  access: {value: open, source: "https://www.outlooktraveller.com/experiences/shopping/all-about-khari-baoli-from-a-mughal-stepwell-to-a-spice-market", note: "Monday to Saturday, 10:00 to 20:00; closed on Sunday"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khari_Baoli"
+  picture: "33 - Old Delhi Khari Baoli.jpg"
+  line: {osm: way/44923693}
+kinds:
+  markets: {}
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Khari_Baoli"
+  - "https://hi.wikipedia.org/wiki/खारी_बावली"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.outlooktraveller.com/experiences/shopping/all-about-khari-baoli-from-a-mughal-stepwell-to-a-spice-market"
+  - "https://www.outlooktraveller.com/destinations/india/guide-to-chandni-chowk-delhi"
+  - "https://en.wikipedia.org/wiki/Shahjahanabad"
+unmodelled: []
+notes: |
+  Asia's largest wholesale market of spices, a street that carries on from the west end of Chandni Chowk beside the Fatehpuri
+  Masjid: red chillies, turmeric, nuts, dates, herbs, rice and tea, in air that makes one sneeze.
+  Gadodia Market, built in the 1920s round a courtyard, has a roof with a view of the mosque and of Chandni Chowk.
+  From 14:00 to 16:00 is the quiet time (Outlook Traveller, February 2024). The name is of a salty stepwell
+  that Khwaja Abdullah Lazar Qureshi had finished in 1551; nothing of it is left. The metro stations are Chandni Chowk and
+  Chawri Bazar.

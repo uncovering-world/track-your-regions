@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-delhi-walk
+statements:
+  name: Old Delhi walk
+  alias: [Chandni Chowk heritage walk]
+  shape: line
+  placed_in: India > Delhi
+  within: old-delhi
+  length_km: {value: 1.3, source: "https://en.wikipedia.org/wiki/Chandni_Chowk", note: "from the Red Fort to the Fatehpuri Masjid; Khari Baoli goes on from there"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi", note: "city streets, free to walk; cars and motorcycles are banned from 9:00 to 21:00, not always enforced"}
+  visible: something
+  picture: "Chandni Chowk,Old Delhi.JPG"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chandni_Chowk"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.outlooktraveller.com/destinations/india/guide-to-chandni-chowk-delhi"
+  - "https://www.outlooktraveller.com/experiences/places-of-interest/7-unusual-walks-to-take-around-delhi"
+unmodelled: []
+notes: |
+  The straight walk through the old city, from the Lahori Gate of the Red Fort along Chandni Chowk to the Fatehpuri Masjid and
+  on into the spice market of Khari Baoli. On the way are the Jain and Shiva temples, the Gurdwara Sis Ganj Sahib and the
+  Sunehri Masjid, with Paranthe Wali Gali and Nai Sarak to the south.
+  Its stops state their membership from their side: the Red Fort 1, Chandni Chowk 2, the Fatehpuri Masjid 3, Khari Baoli 4,
+  the four the survey's line names. Most guided tours start at the Red Fort (Outlook Traveller, June 2025). India City Walks
+  led one past the same sights, and DelhiByFoot a breakfast walk of 3.5 hours from ₹750 a head (August 2024).
+  The picture, of 2014, is older than the rebuilding of the street. No Wikidata item.

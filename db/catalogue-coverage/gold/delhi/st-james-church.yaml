@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-james-church
+ids: {wikidata: Q2985087}
+statements:
+  name: St. James' Church
+  alias: [Skinner's Church, St James Church, सेंट जेम्स चर्च]
+  shape: area
+  location: {lat: 28.66564, lon: 77.23078}
+  placed_in: India > Delhi
+  within: old-delhi
+  stood: {from: "1836", source: "https://en.wikipedia.org/wiki/St._James'_Church,_Delhi", note: "consecrated on 21 November"}
+  construction:
+    - {from: "1826", until: "1836", source: "https://en.wikipedia.org/wiki/St._James'_Church,_Delhi", note: "for Colonel James Skinner, at his own cost of 95,000 rupees"}
+    - {from: "2022-11", until: "2023-08", source: "https://www.outlookindia.com/national/delhi-lg-re-dedicates-renovated-187-yr-old-st-james-church-news-308625", note: "the restoration, by the Delhi Development Authority"}
+  maker: {value: Robert Smith, role: architect, source: "https://en.wikipedia.org/wiki/St._James'_Church,_Delhi", note: "a major; built to his design"}
+  access: {value: open, source: "https://thepatriot.in/heritage/st-james-church-gets-new-look-39200", note: "Sunday worship 9:00 to 10:30 from October and 8:30 to 10:00 until September"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/St._James'_Church,_Delhi"
+  picture: "St.james b.jpg"
+  outline: {osm: way/87354076}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/St._James'_Church,_Delhi"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.outlookindia.com/national/delhi-lg-re-dedicates-renovated-187-yr-old-st-james-church-news-308625"
+  - "https://thepatriot.in/heritage/st-james-church-gets-new-look-39200"
+unmodelled: []
+notes: |
+  The church James Skinner, the soldier who raised the cavalry regiment Skinner's Horse, built near Kashmere Gate: a Greek
+  cross with three porches, stained glass and an eight-sided dome like that of the cathedral of Florence. He died in 1841 and
+  lies under white marble below the communion table; the graves of his family, and of the British commissioners William Fraser
+  and Thomas Metcalfe, are in the churchyard. The copper ball and cross on top were damaged in the rebellion of 1857 and
+  replaced. Until 1931 the Viceroy worshipped here.
+  It was repaired from November 2022 and dedicated again in August 2023. The parish owns the Nicholson Cemetery.
+  The Patriot met visitors at the Sunday mass. No page read sets a rule of dress, or says whether the church is open outside the service.

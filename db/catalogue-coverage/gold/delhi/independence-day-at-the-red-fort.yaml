@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: independence-day-at-the-red-fort
+statements:
+  name: Independence Day at the Red Fort
+  alias: [स्वतंत्रता दिवस]
+  shape: none
+  placed_in: {value: India > Delhi, source: judgement, note: "the ceremony's place"}
+  held_at:
+    - {value: red-fort, source: "https://thepatriot.in/delhi-ncr/red-fort-to-remain-closed-to-public-till-august-15-87666"}
+    - {value: lahori-gate, source: "https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi", note: "the flag is raised and the speech given on its ramparts"}
+  season: {value: "held:08-15/08-15", source: "https://thepatriot.in/delhi-ncr/red-fort-to-remain-closed-to-public-till-august-15-87666"}
+  season_rule: {value: "Every year on 15 August", source: "https://thepatriot.in/delhi-ncr/red-fort-to-remain-closed-to-public-till-august-15-87666"}
+  occurrence: {from: "2026-08-15", until: "2026-08-15", source: "https://dailypioneer.com/news/75-minute-address-among-modis-shortest-iday-speeches", note: "the 80th Independence Day; Narendra Modi's thirteenth speech in a row, 75 minutes long"}
+  access: {value: restricted, source: "https://thepatriot.in/delhi-ncr/red-fort-to-remain-closed-to-public-till-august-15-87666", note: "only holders of a pass given out by the government may enter the area"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Independence_Day_(India)"
+  picture: "80th Independence Day celebrations at Red Fort.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://thepatriot.in/delhi-ncr/red-fort-to-remain-closed-to-public-till-august-15-87666"
+  - "https://thepatriot.in/delhi-ncr/security-tightened-ahead-of-80th-independence-day-88332"
+  - "https://dailypioneer.com/news/75-minute-address-among-modis-shortest-iday-speeches"
+  - "https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi"
+  - "https://en.wikipedia.org/wiki/Independence_Day_(India)"
+  - "https://en.wikipedia.org/wiki/Red_Fort"
+  - "https://hi.wikipedia.org/wiki/स्वतंत्रता_दिवस_(भारत)"
+unmodelled:
+  - fact: "Independence Day has been celebrated at the Red Fort since 15 August 1947"
+    class: first-date
+    missing: "the year a yearly ceremony was first held; occurrence holds the days of one edition"
+notes: |
+  The Prime Minister raises the flag on the ramparts of the Lahori Gate and speaks to the nation. For a visitor it means weeks
+  without the fort: it was shut from 15 July to the afternoon of 15 August 2026, and such an order comes every year. In 2026
+  more than 11,000 security personnel and 3,000 traffic police were set out round it, the first ceremony after the blast of
+  10 November 2025. The speech is broadcast nationwide.
+  Wikidata's Q56106 is the national day itself, wider than this ceremony, which has no item.

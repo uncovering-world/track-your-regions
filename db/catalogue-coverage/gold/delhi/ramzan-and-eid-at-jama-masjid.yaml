@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ramzan-and-eid-at-jama-masjid
+statements:
+  name: Ramzan evenings and Eid at Jama Masjid
+  alias: [Iftar at Jama Masjid, Ramadan at Jama Masjid, Eid-ul-Fitr at Jama Masjid]
+  shape: none
+  placed_in: India > Delhi
+  held_at: {value: jama-masjid, source: "https://www.outlooktraveller.com/destinations/india/ramadan-2026-in-delhi-10-places-from-jama-masjid-to-meena-bazaar-you-cannot-miss", note: "the courtyard and the steps, and the food lane of Matia Mahal before them"}
+  season_rule: {value: "Every evening of Ramzan, the ninth month of the Islamic calendar, from sunset into the night, and the morning of Eid-ul-Fitr after it; the first day is set by the sighting of the moon", source: "https://thepatriot.in/delhi-ncr/ramzan-moon-sighted-fasting-to-begin-from-thursday-81977"}
+  occurrence: {from: "2026-02-19", until: "2026-03-21", source: "https://thepatriot.in/delhi-ncr/ramzan-moon-sighted-fasting-to-begin-from-thursday-81977", note: "from the first fast to the prayers of Eid on a Saturday (https://www.tribuneindia.com/news/delhi/prayers-feasting-togetherness-mark-eid-ul-fitr-celebrations-in-delhi/)"}
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/iftar-at-jama-masjid-delhi", note: "visitors have joined a group's meal in the courtyard, holding back from food and water till sunset. Delhi Tourism lets only worshippers in after sunset, for the night prayer (https://delhitourism.gov.in/tourist_place/jama_masjid.html, undated), while Outlook Traveller tells visitors to stay for taraweeh"}
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/iftar-at-jama-masjid-delhi"
+  picture: "Iftar at jama masjid.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/iftar-at-jama-masjid-delhi"
+  - "https://www.outlooktraveller.com/destinations/india/ramadan-2026-in-delhi-10-places-from-jama-masjid-to-meena-bazaar-you-cannot-miss"
+  - "https://thepatriot.in/delhi-ncr/ramzan-moon-sighted-fasting-to-begin-from-thursday-81977"
+  - "https://dailypioneer.com/news/dua-aur-dastarkhwan"
+  - "https://www.tribuneindia.com/news/delhi/prayers-feasting-togetherness-mark-eid-ul-fitr-celebrations-in-delhi/"
+  - "https://www.outlookindia.com/brand-studio/ramadan-in-old-delhi-2026-iftar-food-walk-sehri-jama-masjid-guide"
+  - "https://delhitourism.gov.in/tourist_place/jama_masjid.html"
+unmodelled:
+  - fact: "Ramzan moves through the solar year by the moon; at Jama Masjid in Delhi it began on 19 February in 2026"
+    class: moving-season
+    missing: "the season of a month of the lunar calendar, which wanders through all the months; season holds days of the solar year, and only season_rule can say it"
+notes: |
+  In the month of fasting thousands come to the courtyard of Jama Masjid before sunset, spread sheets on the stone and set out
+  dates, fruit and fried snacks; at the call to prayer all break the fast together. By 18:00 the steps are packed. Afterwards
+  the crowd goes out to Matia Mahal for haleem, nihari, kebabs and shahi tukda, and the night prayers, taraweeh, are said in
+  the lit mosque. The lanes stay awake until three or four in the morning.
+  On the morning of Eid thousands pray at the mosque, and Old Delhi feasts and shops all day.
+  By day the lanes are quiet, and many shops open late. The metro is the best way there. No page read gives the date of 2027.
+  No Wikidata item was found for these evenings; Q464458 is Eid al-Fitr everywhere.
