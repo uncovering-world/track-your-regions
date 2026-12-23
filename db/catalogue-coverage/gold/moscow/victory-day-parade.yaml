@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: victory-day-parade
+statements:
+  name: Victory Day Parade
+  alias: [Парад Победы, Moscow Victory Day Parade, Парад Победы в Москве]
+  shape: none
+  placed_in: {value: Russia > Moscow, source: "https://ru.wikipedia.org/wiki/Парад_Победы_в_Москве"}
+  held_at: {value: red-square, source: "https://ru.wikipedia.org/wiki/Парад_Победы_в_Москве", note: "in 1995 the troops marched on Poklonnaya Hill, and veterans alone on the square"}
+  season: {value: "held:05-09/05-09", source: "https://en.wikipedia.org/wiki/Moscow_Victory_Day_Parade", note: "in 2020 it was put off to 24 June, for the pandemic"}
+  occurrence: {from: "2026-05-09", until: "2026-05-09", source: "https://msk1.ru/text/gorod/2026/05/10/76413358/", note: "for the 81st anniversary, from 10:00"}
+  commemorates: {value: Q189266, source: "https://en.wikipedia.org/wiki/Moscow_Victory_Day_Parade", note: "the victory in it"}
+  access: {value: restricted, source: "https://travel2moscow.com/attractions/krasnaya-ploschad/", note: "by invitation alone; the square is shut. The guide advises Vasilyevsky Slope to those without one"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Victory_Day_Parade"
+  picture: "2025 Moscow Victory Day Parade 55.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Victory_Day_Parade"
+  - "https://ru.wikipedia.org/wiki/Парад_Победы_в_Москве"
+  - "https://travel2moscow.com/attractions/krasnaya-ploschad/"
+  - "https://msk1.ru/text/gorod/2026/05/10/76413358/"
+  - "https://msk1.ru/text/gorod/2026/05/10/76413894/"
+  - "https://rtvi.com/visual/kak-proshli-parady-pobedy-v-moskve-i-rossii/"
+unmodelled:
+  - fact: "The first Victory Parade on Red Square was held on 24 June 1945; the next were in 1965, 1985 and 1990, and it has been held every year since 1995"
+    class: first-date
+    missing: "the first edition of a yearly event, and the gaps between its early ones; occurrence holds the days of the latest"
+notes: |
+  The military parade for the end of the war with Germany, watched by the president from a stand before Lenin's Mausoleum.
+  In 2026 it was held without vehicles, for the first time since 2008. The Ministry of Defence gave as its reason "the present
+  operational situation"; the English article has it "due to concerns over Ukrainian attacks". Cadets marched, with "more than
+  a thousand participants of the SVO" in the words of msk1.ru, which is the war in Ukraine, and for the first time soldiers of
+  North Korea; aircraft flew over. The square opened to walkers the day after.
+  There was none in 1991-1994, by the English article.

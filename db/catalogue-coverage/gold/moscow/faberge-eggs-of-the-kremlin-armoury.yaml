@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: faberge-eggs-of-the-kremlin-armoury
+statements:
+  name: Fabergé eggs of the Kremlin Armoury
+  alias: [Imperial Easter eggs of the Kremlin Armoury]
+  held_at: {value: kremlin-armoury, source: "https://en.wikipedia.org/wiki/Fabergé_egg", note: "in showcase 20 of hall 2, by the museum's page, https://kreml.ru/ru/museums/oruzeinaia-palata/ekspoziciia/zal-2"}
+  iconic: true
+  work_type: jewellery
+  maker:
+    - {value: Peter Carl Fabergé, role: designer, source: "https://kreml.ru/ru/museums/oruzeinaia-palata/ekspoziciia/zal-2", note: "head of the firm that made them"}
+    - {value: House of Fabergé, role: creator, source: "https://en.wikipedia.org/wiki/Fabergé_egg"}
+  picture: "Moscow Kremlin Egg.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fabergé_egg"
+  - "https://ru.wikipedia.org/wiki/Яйца_Фаберже"
+  - "https://kreml.ru/ru/museums/oruzeinaia-palata/ekspoziciia/zal-2"
+  - "https://kreml.ru/ru/tickets"
+unmodelled:
+  - fact: "The ten Fabergé eggs of the Kremlin Armoury were made between 1891 and 1916, the Memory of Azov first and the Steel Military last"
+    class: work-date
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+notes: |
+  Ten of the Easter eggs that the last two emperors ordered for their wives and mother, each with a surprise inside: Memory of
+  Azov (1891), Bouquet of Lilies Clock (1899), Trans-Siberian Railway (1900), Clover Leaf (1902), Moscow Kremlin (1906),
+  Alexander Palace (1908), Standart Yacht (1909), Alexander III Equestrian (1910), Romanov Tercentenary (1913) and Steel
+  Military (1916). It is the largest group of them in one place.
+  They came to the Kremlin when the palaces were emptied after the revolution, on Lenin's order by the English article.
+  Seen on a ticket to the Armoury, where no pictures may be taken. No Wikidata item of the ten together was found.

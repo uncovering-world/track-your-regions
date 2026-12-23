@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: changing-of-the-guard-at-the-tomb-of-the-unknown-soldier
+statements:
+  name: Changing of the guard at the Tomb of the Unknown Soldier
+  alias: [Смена почётного караула у Могилы Неизвестного Солдата, Post No. 1, Пост № 1]
+  shape: none
+  placed_in: {value: Russia > Moscow, source: judgement, note: "the tomb's"}
+  held_at: {value: tomb-of-the-unknown-soldier, source: "https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Moscow)"}
+  season_rule: {value: "every day, on the hour from 8:00 to 20:00", source: "https://travel2moscow.com/monuments/pamyatnik-na-mogile-neizvestnogo-soldata/"}
+  closure: {from: "2009-12-16", until: "2010-02-19", source: "https://ru.wikipedia.org/wiki/Могила_Неизвестного_Солдата", note: "while the memorial was rebuilt"}
+  access: {value: open, source: "https://travel2moscow.com/monuments/pamyatnik-na-mogile-neizvestnogo-soldata/", note: "free, seen from the garden; it takes some minutes, and fewest people stand there in the morning"}
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Пост_№_1"
+  picture: "Change of Guards, Tomb of the Unknown Soldier, Moscow (149199033).jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Moscow)"
+  - "https://ru.wikipedia.org/wiki/Могила_Неизвестного_Солдата"
+  - "https://ru.wikipedia.org/wiki/Пост_№_1"
+  - "https://travel2moscow.com/monuments/pamyatnik-na-mogile-neizvestnogo-soldata/"
+unmodelled:
+  - fact: "The guard of honour of the Presidential Regiment has stood at the Tomb of the Unknown Soldier in Moscow since 12 December 1997"
+    class: first-date
+    missing: "a start of an activity, which states no stood"
+notes: |
+  Two soldiers of the Presidential Regiment stand by the flame, and each hour a new pair marches up at the Kremlin parade step and
+  takes their place. They stand in glass boxes in every weather, in lighter dress in great heat.
+  It is not the change of the foot and horse guards on Cathedral Square inside the Kremlin, held on Saturdays at 12:00 from April to
+  October.
+  The guard called Post No. 1 stood at Lenin's Mausoleum before, from January 1924 to 6 October 1993.

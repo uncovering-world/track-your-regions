@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dormition-cathedral
+ids: {wikidata: Q748910}
+statements:
+  name: Dormition Cathedral
+  alias: [Успенский собор, Cathedral of the Dormition, Assumption Cathedral]
+  shape: point
+  location: {lat: 55.75093, lon: 37.61705}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-kremlin, role: feature, source: "https://kreml.ru/ru/tickets", note: "one of the museums on Cathedral Square, inside the walls and on their ticket"}
+  within: {value: cathedral-square, source: "https://ru.wikipedia.org/wiki/Успенский_собор_(Московский_Кремль)", note: "its address in the infobox"}
+  stood:
+    - {from: "1327-08-14", until: "1472", reason: demolished, source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "the first stone cathedral, from its consecration to the laying of the next one, on 13 April 1472. The English article consecrates it on 4 August 1327"}
+    - {from: "1479-08-12", source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "consecrated by Metropolitan Geronty"}
+  construction:
+    - {from: "1326-08-04", until: "1327-08-14", source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "for Ivan Kalita and Metropolitan Peter"}
+    - {from: "1472-04-13", until: "1474-05-20", source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "the cathedral of Krivtsov and Myshkin, which fell when it was almost finished; the chronicles name an earthquake that day"}
+    - {from: "1475", until: "1479-08-12", source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "the present cathedral, for Ivan III, after the cathedral of Vladimir"}
+    - {from: "1624", until: "1624", source: "https://ru.wikipedia.org/wiki/Успенский_собор_(Московский_Кремль)", note: "the vaults, close to falling, taken down and built again with iron ties"}
+  maker:
+    - {value: Aristotele Fioravanti, role: architect, source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "the present cathedral"}
+    - {value: Krivtsov, role: builder, source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "with Myshkin, the cathedral that fell in 1474; the page gives no first name"}
+    - {value: Myshkin, role: builder, source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "with Krivtsov, the cathedral that fell in 1474"}
+  use:
+    - {value: "cathedral, the chief church of the Russian state", from: "1479-08-12", until: "1918", source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "grand princes were installed here, tsars and emperors crowned, metropolitans and patriarchs raised and buried; the end is from the Russian article, https://ru.wikipedia.org/wiki/Успенский_собор_(Московский_Кремль)"}
+    - {value: museum, source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "turned into a museum after the revolution of 1917; by the Russian article visitors were let in from the summer of 1955"}
+    - {value: "church, for some services", from: "1990", source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "beside the museum"}
+  not_in_worship: {from: "1918-05-05", until: "1990", source: "https://ru.wikipedia.org/wiki/Успенский_собор_(Московский_Кремль)", note: "shut after the Easter service of 22 April 1918 by the Julian calendar. The end is the museum's own year, https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2; the Russian article has services on some feasts from August 1991"}
+  dedicated_to: {value: Q4069073, source: "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2", note: "the feast of the Dormition, 15 August by the old calendar"}
+  access: {value: open, source: "https://kreml.ru/ru/tickets", note: "with the one ticket to the museums on Cathedral Square and the grounds, 1,100 roubles; 10:00-17:00 from 1 October to 14 May, 9:30-18:00 from 15 May to 30 September. A holder of an Armoury ticket can add this church alone for 300 roubles (https://kreml.ru/ru/services/frequent-questions)"}
+  season_rule: {value: "every day but Thursday; part of the day only on 2, 3, 8, 11, 12, 22, 24 and 25 January 2027", source: "https://kreml.ru/ru", note: "the museums give the hours of those days without a reason"}
+  visible: something
+  address: "Moscow Kremlin, Sobornaya ploshchad"
+  website: "https://kreml.ru/ru/museums/uspenskii-sobor"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dormition_Cathedral,_Moscow"
+  picture: "Dormition (Kremlin).JPG"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Dormition_Cathedral,_Moscow"
+  - "https://ru.wikipedia.org/wiki/Успенский_собор_(Московский_Кремль)"
+  - "https://kreml.ru/ru"
+  - "https://kreml.ru/ru/tickets"
+  - "https://kreml.ru/ru/services/frequent-questions"
+  - "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2"
+unmodelled: []
+notes: |
+  The coronation church of Russia: Ivan IV was crowned tsar here on 16 January 1547 and Nicholas II emperor in May 1896, the
+  last. The metropolitans and patriarchs of the 14th to 17th centuries are buried in it.
+  A wooden church probably stood here before the first stone one, by the museum's page.
+  On 15 August 1917 the council that brought back the patriarchate opened here, and Tikhon was enthroned in November. In 1930
+  icons and other things went to the Armoury and the Tretyakov Gallery, by the Russian article.
+  Amateur photographs are allowed without flash. No page of the museums read states a rule of dress.
+  The English article says that the cathedral was given back to the church in 1991; by the Russian one it remains a museum with
+  services on some feasts, and its ticket is the museums'.

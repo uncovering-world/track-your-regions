@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kremlin-wall-necropolis
+ids: {wikidata: Q1130019}
+statements:
+  name: Kremlin Wall Necropolis
+  alias: [Некрополь у Кремлёвской стены]
+  shape: area
+  location: {lat: 55.75378, lon: 37.61931}
+  placed_in: Russia > Moscow
+  within: {value: red-square, source: "https://en.wikipedia.org/wiki/Red_Square", note: "along the outside of the Kremlin wall, on both sides of Lenin's Mausoleum"}
+  stood: {from: "1917-11-10", source: "https://ru.wikipedia.org/wiki/Некрополь_у_Кремлёвской_стены", note: "the first burials"}
+  construction:
+    - {from: "1917-11", until: "1917-11-10", source: "https://ru.wikipedia.org/wiki/Некрополь_у_Кремлёвской_стены", note: "the mass graves"}
+    - {from: "1930", until: "1930", source: "https://ru.wikipedia.org/wiki/Некрополь_у_Кремлёвской_стены", note: "monuments and gravestones of one pattern, the graves by the two gate towers joined to the two mass graves, and stands for guests"}
+    - {from: "1946", until: "", source: "https://ru.wikipedia.org/wiki/Некрополь_у_Кремлёвской_стены", note: "laid out anew by Isidor Frantsuz"}
+    - {from: "1973", until: "1974", source: "https://ru.wikipedia.org/wiki/Некрополь_у_Кремлёвской_стены", note: "rebuilt on a large scale, with blue spruces in place of rowans, lilacs and hawthorns"}
+  maker:
+    - {value: Isidor Frantsuz, role: architect, source: "https://ru.wikipedia.org/wiki/Некрополь_у_Кремлёвской_стены", note: "the layout of 1946"}
+    - {value: Sergei Merkurov, role: artist, source: "https://en.wikipedia.org/wiki/Kremlin_Wall_Necropolis", note: "the first five tombs behind the mausoleum, made after the war"}
+    - {value: Grigory Vulfson, role: architect, source: "https://ru.wikipedia.org/wiki/Некрополь_у_Кремлёвской_стены", note: "the works of 1973-1974"}
+    - {value: V. Danilushkin, role: architect, source: "https://ru.wikipedia.org/wiki/Некрополь_у_Кремлёвской_стены", note: "the works of 1973-1974"}
+    - {value: Pavel Bondarenko, role: artist, source: "https://ru.wikipedia.org/wiki/Некрополь_у_Кремлёвской_стены", note: "the works of 1973-1974"}
+  use: {value: cemetery, from: "1917-11-10", until: "1985-03", source: "https://en.wikipedia.org/wiki/Kremlin_Wall_Necropolis", note: "the last burial was Konstantin Chernenko's; the last urn in the wall was Dmitry Ustinov's in December 1984. The infobox has it closed in 1986"}
+  closure: {from: "2026-04-23", until: "2026-05-17", source: "https://expert.ru/news/mavzoley-lenina-zakroyut-dlya-posetiteley-s-23-aprelya-po-17-maya/", note: "with the mausoleum, for the parade and the feasts of May"}
+  access: {value: open, source: "https://travel2moscow.com/attractions/mavzoley-lenina/", note: "free, behind the mausoleum and with its hours, 10:00-13:00; the Federal Guard Service opens and shuts the two together, as on 4 November 2026 (https://msk1.ru/text/gorod/2026/10/30/76735059/). No page read says how near one comes at other hours"}
+  season_rule: {value: "the days of Lenin's Mausoleum: Tuesday, Wednesday, Thursday, Saturday and Sunday", source: "https://travel2moscow.com/attractions/mavzoley-lenina/"}
+  visible: something
+  address: "Krasnaya ploshchad"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kremlin_Wall_Necropolis"
+  picture: "Kremlin Wall Necropolis 04.JPG"
+  outline: {osm: relation/6459366}
+kinds:
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kremlin_Wall_Necropolis"
+  - "https://ru.wikipedia.org/wiki/Некрополь_у_Кремлёвской_стены"
+  - "https://en.wikipedia.org/wiki/Red_Square"
+  - "https://travel2moscow.com/attractions/mavzoley-lenina/"
+  - "https://msk1.ru/text/gorod/2026/10/30/76735059/"
+  - "https://expert.ru/news/mavzoley-lenina-zakroyut-dlya-posetiteley-s-23-aprelya-po-17-maya/"
+unmodelled:
+  - fact: "Stalin, Brezhnev, Dzerzhinsky, Sverdlov and Kalinin lie in graves of their own in the Kremlin Wall Necropolis, John Reed in one of the mass graves, and the ashes of Yuri Gagarin, Georgy Zhukov and Sergei Korolev in the wall"
+    class: person-tie
+    missing: "a tie of a place to the persons buried in it"
+notes: |
+  The burial ground of the Soviet state, between the Nikolskaya and Spasskaya towers. It began with those who fell on the
+  Bolshevik side in the fighting in Moscow of November 1917: 240 by the English article. More than 300 people lie in mass graves
+  by the Russian article, twelve statesmen in graves of their own, and 115 urns stand in the wall behind plates of granite, the
+  first one since 1925.
+  A relief by Sergei Konenkov to the fallen was unveiled here on 7 November 1918.
+  Most of the blue spruces of the 1970s were cut down in August and September 2007 and young ones planted. It has been a protected
+  monument since 1974.
+  Moving the graves elsewhere has been proposed since 1953 and never done.

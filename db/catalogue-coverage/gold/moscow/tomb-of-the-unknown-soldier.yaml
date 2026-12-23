@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-the-unknown-soldier
+ids: {wikidata: Q2075146}
+statements:
+  name: Tomb of the Unknown Soldier
+  alias: [Могила Неизвестного Солдата]
+  shape: point
+  location: {lat: 55.75472, lon: 37.61611}
+  placed_in: Russia > Moscow
+  within: {value: alexander-garden, source: "https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Moscow)", note: "at the outside of the Kremlin wall, near the main way in to the garden"}
+  stood: {from: "1967-05-08", source: "https://ru.wikipedia.org/wiki/Могила_Неизвестного_Солдата", note: "unveiled; the soldier was buried here on 3 December 1966"}
+  construction:
+    - {from: "1966", until: "1967-05-08", source: "https://ru.wikipedia.org/wiki/Могила_Неизвестного_Солдата"}
+    - {until: "1975", source: "https://ru.wikipedia.org/wiki/Могила_Неизвестного_Солдата", note: "finished by the 30th year of the victory: the bronze banner, helmet and laurel on the slab, and more blocks for hero cities"}
+    - {from: "2009", until: "2010-05-08", source: "https://ru.wikipedia.org/wiki/Могила_Неизвестного_Солдата", note: "rebuilt, with a new stone for the cities of military glory"}
+  maker:
+    - {value: Nikolai Tomsky, role: artist, source: "https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Moscow)", note: "the helmet, banner and laurel in bronze too"}
+    - {value: Dmitry Burdin, role: architect, source: "https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Moscow)"}
+    - {value: Vladimir Klimov, role: architect, source: "https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Moscow)"}
+    - {value: Yuri Rabayev, role: architect, source: "https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Moscow)"}
+  commemorates: {value: Q189266, source: "https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Moscow)", note: "the Soviet soldiers killed in the war; the one who lies here fell near Moscow in 1941"}
+  access: {value: open, source: "https://travel2moscow.com/monuments/pamyatnik-na-mogile-neizvestnogo-soldata/", note: "free, day and night. Nobody steps over the chain, and as at a grave there is no singing or music"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Moscow)"
+  picture: "2014 Moscow Tomb of the Unknown Soldier 2.JPG"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Moscow)"
+  - "https://ru.wikipedia.org/wiki/Могила_Неизвестного_Солдата"
+  - "https://travel2moscow.com/monuments/pamyatnik-na-mogile-neizvestnogo-soldata/"
+unmodelled: []
+notes: |
+  A slab with a bronze helmet and an eternal flame, and the words "Your name is unknown, your deed is immortal". Leonid Brezhnev
+  lit the flame in 1967 from a torch brought from the Field of Mars in Leningrad.
+  The body was taken from a mass grave on the Leningrad highway: at its 40th km by the first part of the English article, and at
+  the 41st by the guide.
+  Twelve blocks beside it stand for the hero cities, with earth from each; "Volgograd" was changed to "Stalingrad" on its block in
+  2004. Beyond them is the stone of the cities of military glory, unveiled on 8 May 2010.
+  From 27 December 2009 to 23 February 2010 the flame burned on Poklonnaya Hill, and no guard stood here from 16 December 2009 to
+  19 February 2010.
+  3 December has been the Day of the Unknown Soldier since 2014. The guard of honour is written as an activity of its own.

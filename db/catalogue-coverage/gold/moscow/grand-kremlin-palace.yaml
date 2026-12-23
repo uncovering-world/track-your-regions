@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-kremlin-palace
+ids: {wikidata: Q1370087}
+statements:
+  name: Grand Kremlin Palace
+  alias: [Большой Кремлёвский дворец]
+  shape: area
+  location: {lat: 55.75, lon: 37.61583}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-kremlin, role: feature, source: "https://ru.wikipedia.org/wiki/Большой_Кремлёвский_дворец", note: "inside the walls, over the river"}
+  stood: {from: "1849-04-03", source: "https://ru.wikipedia.org/wiki/Большой_Кремлёвский_дворец", note: "consecrated on Easter Day, by the article's date"}
+  construction:
+    - {from: "1838", until: "1849", source: "https://ru.wikipedia.org/wiki/Большой_Кремлёвский_дворец", note: "for Nicholas I, on the ground of the palace of the Empress Elizabeth; the memorial stone is of 30 June 1838, and the English article begins in 1837"}
+    - {from: "1933", until: "1934", source: "https://ru.wikipedia.org/wiki/Большой_Кремлёвский_дворец", note: "the halls of St Andrew and St Alexander made one hall for the Supreme Soviet; the Red Porch of the Palace of Facets taken down for a canteen, in 1930 by the article on Cathedral Square, https://ru.wikipedia.org/wiki/Соборная_площадь_(Москва)"}
+    - {from: "1994", until: "1999", source: "https://ru.wikipedia.org/wiki/Большой_Кремлёвский_дворец", note: "the two halls built again from the old drawings"}
+  maker:
+    - {value: Konstantin Thon, role: architect, source: "https://ru.wikipedia.org/wiki/Большой_Кремлёвский_дворец", note: "head of a group of architects"}
+    - {value: Fyodor Richter, role: architect, source: "https://ru.wikipedia.org/wiki/Большой_Кремлёвский_дворец", note: "stood in for Thon from 1843, and designed the interiors with others"}
+    - {value: Ivan Ivanov-Shitz, role: architect, source: "https://ru.wikipedia.org/wiki/Большой_Кремлёвский_дворец", note: "the hall of 1933-1934, since taken out"}
+  use:
+    - {value: residence of the tsars in Moscow, from: "1849-04-03", until: "1918", source: "https://en.wikipedia.org/wiki/Grand_Kremlin_Palace", note: "until the Soviet government moved in, by the Russian article, https://ru.wikipedia.org/wiki/Большой_Кремлёвский_дворец"}
+    - {value: "seat of the Soviet government, with flats", from: "1918", until: "1991", source: "https://ru.wikipedia.org/wiki/Большой_Кремлёвский_дворец", note: "to the end of the Soviet Union, https://ru.wikipedia.org/wiki/Московский_Кремль; tours were let in from 26 January 1919; the last who lived here left in 1962. The Supreme Soviet and the party congresses met here"}
+    - {value: "ceremonial residence of the president of Russia", source: "https://kreml.ru/ru/services/frequent-questions"}
+  access: {value: restricted, source: "https://kreml.ru/ru/services/frequent-questions", note: "only in groups, on the request of an organisation to the Kremlin's commandant, at times free of state events; private people cannot book. A guide gives a price from 6,000 roubles, by passport, nobody under 10 (https://tonkosti.ru/Большой_Кремлевский_дворец)"}
+  visible: something
+  address: "Moscow Kremlin"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Kremlin_Palace"
+  picture: "Moscow 09-13 img20 Grand Kremlin Palace.jpg"
+  outline: {osm: relation/225033}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Grand_Kremlin_Palace"
+  - "https://ru.wikipedia.org/wiki/Большой_Кремлёвский_дворец"
+  - "https://ru.wikipedia.org/wiki/Московский_Кремль"
+  - "https://ru.wikipedia.org/wiki/Соборная_площадь_(Москва)"
+  - "https://kreml.ru/ru/services/frequent-questions"
+  - "https://tonkosti.ru/Большой_Кремлевский_дворец"
+  - "https://tonkosti.ru/Грановитая_палата"
+unmodelled:
+  - fact: "Tours of the Grand Kremlin Palace show the halls of the orders, the private rooms, the Palace of Facets and the Terem Palace, but not St Catherine's Hall, the emperor's study or the Tsarina's Golden Chamber"
+    class: part-state
+    missing: "the rooms of a place that its tours leave out"
+notes: |
+  The palace of Nicholas I above the river, seen by everyone from the embankment and by few from inside. Its five halls are named
+  for the orders of the empire: St George, St Vladimir, St Andrew, St Alexander and St Catherine.
+  Older houses are joined to it: the Terem Palace, the Tsarina's Golden Chamber and the Palace of Facets, begun by Marco
+  Ruffo in 1487 and finished four years later by Pietro Antonio Solari. The Armoury is of the same group and a museum with its own ticket.
+  Earlier palaces stood here, the last by Rastrelli. The Church of the Saviour in the Wood, founded in 1330, was pulled down in
+  its court for the works of the 1930s.

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nikolskaya-street
+ids: {wikidata: Q4320845}
+statements:
+  name: Nikolskaya Street
+  alias: [Никольская улица, Nikolskaya ulitsa]
+  shape: line
+  location: {lat: 55.75726, lon: 37.62268}
+  placed_in: Russia > Moscow
+  within: {value: kitay-gorod, source: "https://en.wikipedia.org/wiki/Nikolskaya_Street", note: "from Red Square to Lubyanka Square"}
+  stood: {from: "12XX", source: "https://ru.wikipedia.org/wiki/Никольская_улица_(Москва)", note: "no page dates its laying out; it was part of the old Vladimir road, on which a monastery was founded in 1292. Its name is first met in 1547"}
+  construction: {until: "2013-08", source: "https://ru.wikipedia.org/wiki/Никольская_улица_(Москва)", note: "made a street for people on foot"}
+  use: {value: "pedestrian street with shops", from: "2013-08", source: "https://en.wikipedia.org/wiki/Nikolskaya_Street"}
+  access: {value: open, source: "https://travel2moscow.com/walking/nikolskaya-ulica-progulka/", note: "no cars since 2013"}
+  visible: something
+  address: "ulitsa Nikolskaya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nikolskaya_Street"
+  picture: "Moscow NikolskayaStreet F12 (cropped).jpg"
+  length_km: {value: 0.63, source: "https://ru.wikipedia.org/wiki/Никольская_улица_(Москва)"}
+  line: [{osm: way/22744522}, {osm: way/1176312940}, {osm: way/1427410813}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Nikolskaya_Street"
+  - "https://ru.wikipedia.org/wiki/Никольская_улица_(Москва)"
+  - "https://travel2moscow.com/walking/nikolskaya-ulica-progulka/"
+  - "https://msk1.ru/text/culture/2025/04/15/75341348/"
+  - "https://www.bfm.ru/special/pmef-2026/spage/608732"
+unmodelled:
+  - fact: "Mikhail Lomonosov studied in the 1730s in the Slavic Greek Latin Academy, in the Zaikonospassky Monastery on Nikolskaya Street"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+  - fact: "Konstantin Stanislavsky and Vladimir Nemirovich-Danchenko agreed to found the Art Theatre in the Slavyansky Bazar restaurant on Nikolskaya Street in 1897"
+    class: person-tie
+    missing: "a tie of a person to a place by an event, with its date"
+notes: |
+  630 m from the Kazan Cathedral and GUM to Lubyanka, under strings of lights in winter. The Printing House, where Ivan Fyodorov
+  printed his Apostle in 1564, and two old monasteries stand along it. The restaurant of the Slavyansky Bazar, at No. 17, burnt in
+  1993. The chamber theatre of Boris Pokrovsky moved into its house in 1997 and has been a stage of the Bolshoi Theatre since 2018. The house was found
+  unsafe, and in April 2025 a contract was offered to rebuild it in nearly three years, with a hall of 476 seats; in June 2026 the works were spoken of as going on.
+  No. 23 was the seat of the Military Collegium of the Supreme Court of the USSR from 1935 to 1950, "one of the chief places of
+  Stalin's repressions" in the words of the city guide.
+  The name is from the monastery of St Nicholas the Old. It was the Street of the 25th of October from 1935 to 1990.
+  At its far end the Vladimir Gate of the wall of Kitay-gorod and the churches by it were pulled down in 1934.

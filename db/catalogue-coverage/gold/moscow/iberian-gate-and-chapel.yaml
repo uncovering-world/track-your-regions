@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iberian-gate-and-chapel
+ids: {wikidata: [Q200705, Q4197137]}
+statements:
+  name: Iberian Gate and Chapel
+  alias: [Resurrection Gate, Воскресенские ворота, Иверские ворота, Иверская часовня, Iverskaya Chapel]
+  shape: point
+  location: {lat: 55.75564, lon: 37.61797}
+  placed_in: Russia > Moscow
+  within: {value: red-square, source: "https://en.wikipedia.org/wiki/Red_Square", note: "the way in at the north end, between the Historical Museum and the old City Duma"}
+  stood:
+    - {from: "1538", until: "1931", reason: demolished, source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "pulled down for the parades; the chapel went earlier, in the night of 28 to 29 July 1929, though the English article has both in 1931"}
+    - {from: "1995", source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "gate and chapel built again; the English article on Red Square has 1996"}
+  construction:
+    - {from: "1535", until: "1538", source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "a gate of the wall of Kitay-gorod"}
+    - {from: "1680", until: "1680", source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "taken down and built anew, with rooms over the passages and two tent roofs"}
+    - {from: "1781", until: "1782", source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "the chapel in stone, in place of a wooden one of 1669; the English article has 1781"}
+    - {from: "1994", until: "1995", source: "https://en.wikipedia.org/wiki/Iberian_Gate_and_Chapel", note: "the gate as it was at the end of the 17th century, the chapel as at the end of the 18th"}
+  maker:
+    - {value: Petrok Maly, role: architect, source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "the first gate"}
+    - {value: Matvey Kazakov, role: architect, source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "the stone chapel"}
+    - {value: Oleg Zhurin, role: architect, source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "the rebuilding of 1994-1995"}
+  use:
+    - {value: "gate of the wall of Kitay-gorod", from: "1538", until: "1931", source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота"}
+    - {value: "chapel of the Iberian icon", from: "1669", until: "1929-07", source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "the icon was then taken to the Church of the Resurrection in Sokolniki"}
+    - {value: "assay laboratory of the Mint, in the rooms over the gate", from: "17XX", until: "17XX", source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "in the first half of the century"}
+    - {value: "university press, in the rooms over the gate", from: "1775", until: "", source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "let to Nikolay Novikov in 1779"}
+    - {value: "archive of the governor's office, in the rooms over the gate", from: "18XX", until: "18XX", source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота"}
+    - {value: "gate for people on foot, and chapel", from: "1995", source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота"}
+  access: {value: open, source: "https://ru.wikipedia.org/wiki/Воскресенские_ворота", note: "anyone walks through the gate to Red Square when the square is open; no page read gives the hours of the chapel or tells of a way into the rooms above"}
+  visible: something
+  address: "proyezd Voskresenskiye Vorota"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Iberian_Gate_and_Chapel"
+  picture: "MoscowKremlin ResurrectionGate S82.jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Iberian_Gate_and_Chapel"
+  - "https://ru.wikipedia.org/wiki/Воскресенские_ворота"
+  - "https://ru.wikipedia.org/wiki/Манежная_площадь_(Москва)"
+  - "https://en.wikipedia.org/wiki/Red_Square"
+unmodelled: []
+notes: |
+  The double gate with two spires at the north end of Red Square, and the small chapel with a starred cupola between its arches on
+  the outer side. What stands is a rebuilding of the 1990s.
+  The chapel held a copy of the icon Portaitissa, the keeper of the gate, of the Iveron Monastery on Mount Athos, and gave the gate
+  its second name. By custom everyone on the way to Red Square or the Kremlin stopped to pray there. The copy in it now is new.
+  The sign of the zero kilometre of Russia's roads has been by the gate, on the side of Manezhnaya Square, since 1996.

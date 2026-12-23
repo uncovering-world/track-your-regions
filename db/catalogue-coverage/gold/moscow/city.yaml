@@ -1,0 +1,67 @@
+complete: true
+# The fields Moscow's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+fields:
+  name: 1
+  stood: 1
+  founded: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1
+notes: |
+  Every line of the survey has a file; none is skipped, and no subject is added.
+  The outlines and lines are read from OpenStreetMap's planet data of December 2026. Eight subjects have none, since the
+  map draws no ground of theirs or one that is not theirs alone: the kremlin of Kolomna, Krasny Oktyabr, the Kuzminki
+  estate, which it draws with the park of Lyublino, Serebryany Bor, of which it draws a third, the Vernissage at
+  Izmailovo, Yasnaya Polyana, where it draws the village, Zamoskvorechye, whose name it gives to a wider district, and
+  the Golden Ring, whose towns each guide takes in an order of its own. The city's open data portal did not answer.
+  What was shut late in 2026, by the pages read in December: Catherine Park, the Burganov House, the Polytechnic Museum,
+  the climb of Ivan the Great, the main room of the Church of the Ascension until spring, and most of Ostankino Palace.
+  The Gulag History Museum is shut for good. A place wholly shut says so in its access, and a part shut is a gap of the
+  class part-state.
+  Prices are those a foreign visitor pays where a page tells the two apart.
+  Days before February 1918 are the pages' own. Where a page prints one day and names no calendar, it can be of the
+  Julian calendar.

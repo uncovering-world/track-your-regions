@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spasskaya-tower
+ids: {wikidata: Q2416732}
+statements:
+  name: Spasskaya Tower
+  alias: [Спасская башня, Saviour Tower, Frolovskaya Tower]
+  shape: point
+  location: {lat: 55.7525, lon: 37.6214}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-kremlin, role: feature, source: "https://en.wikipedia.org/wiki/Spasskaya_Tower", note: "in the east wall, over the gate to Red Square"}
+  stood: {from: "1491", source: "https://en.wikipedia.org/wiki/Spasskaya_Tower"}
+  construction:
+    - {until: "1491", source: "https://en.wikipedia.org/wiki/Spasskaya_Tower", note: "for Ivan III, on or near the place of an older tower"}
+    - {from: "1624", until: "1625", source: "https://en.wikipedia.org/wiki/Spasskaya_Tower", note: "the upper tiers and the tent roof, the first of the Kremlin's towers to have one; of 1626 by another account the Russian article tells"}
+    - {from: "1935", until: "1937", source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/basni", note: "a star set on top, and the present one, 3.75 m wide, in 1937"}
+  maker:
+    - {value: Pietro Antonio Solari, role: architect, source: "https://en.wikipedia.org/wiki/Spasskaya_Tower", note: "the tower of 1491, by the inscription over its gate"}
+    - {value: Bazhen Ogurtsov, role: architect, source: "https://en.wikipedia.org/wiki/Spasskaya_Tower", note: "the top of 1624-1625"}
+    - {value: Christopher Galloway, role: architect, source: "https://en.wikipedia.org/wiki/Spasskaya_Tower", note: "the top of 1624-1625 and the first clock known by its maker"}
+  use:
+    - {value: "gate tower, the main way into the Kremlin", from: "1491", source: "https://ru.wikipedia.org/wiki/Спасская_башня", note: "for tsars, embassies and troops; shut to motor traffic in 1999, by the English article"}
+    - {value: clock tower, from: "15XX", source: "https://ru.wikipedia.org/wiki/Спасская_башня", note: "the works are of 1851-1852; a clock was here by the 16th century"}
+  access: {value: none, source: "https://travel2moscow.com/attractions/bilety-v-kreml-2026/", note: "no page read tells of a way up. Visitors of the Kremlin may walk out through its gate to Red Square while the museums are open; the ways in are the Kutafya Tower and the Borovitskaya Gate"}
+  visible: something
+  address: "Krasnaya ploshchad"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Spasskaya_Tower"
+  picture: "Spasskaya Tower - Red Square - Moscow4.jpg"
+kinds:
+  towers: {type: fortified-tower}
+sources:
+  - "https://en.wikipedia.org/wiki/Spasskaya_Tower"
+  - "https://ru.wikipedia.org/wiki/Спасская_башня"
+  - "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/basni"
+  - "https://travel2moscow.com/attractions/bilety-v-kreml-2026/"
+  - "https://en.wikipedia.org/wiki/Moscow_Victory_Day_Parade"
+unmodelled: []
+notes: |
+  The Kremlin's best-known tower, 71 m high with its star, and with the clock whose chimes at 10:00
+  open the Victory Day Parade.
+  It was the Frolovskaya Tower until Tsar Alexei named it for the icon of the Saviour over the gate in 1658. A painting of the
+  Smolensk Saviour on the outside, plastered over in 1937, was found and restored in 2010.
+  By custom men took off their hats in the gate, and riders got down from their horses.
+  A star has been on top since 1935; the double eagle was there before.
+  The tower was repaired in 2014-2015. An exact copy, 55 m high, stands in Yoshkar-Ola since 2007.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monument-to-minin-and-pozharsky
+ids: {wikidata: Q187531}
+statements:
+  name: Monument to Minin and Pozharsky
+  alias: [Памятник Минину и Пожарскому]
+  shape: point
+  location: {lat: 55.75278, lon: 37.6225}
+  placed_in: Russia > Moscow
+  within: {value: red-square, source: "https://en.wikipedia.org/wiki/Monument_to_Minin_and_Pozharsky", note: "in front of St Basil's Cathedral"}
+  stood: {from: "1818-03-04", source: "https://ru.wikipedia.org/wiki/Памятник_Минину_и_Пожарскому", note: "unveiled in the middle of the square, 20 February by the Julian calendar; moved to its present place on the same square in 1931, by the English article in 1936"}
+  construction: {until: "1818", source: "https://ru.wikipedia.org/wiki/Памятник_Минину_и_Пожарскому", note: "cast in bronze; the model was begun at the end of 1811"}
+  maker:
+    - {value: Ivan Martos, role: artist, source: "https://en.wikipedia.org/wiki/Monument_to_Minin_and_Pozharsky", note: "won the competition in 1808"}
+    - {value: Vasily Yekimov, role: builder, source: "https://ru.wikipedia.org/wiki/Памятник_Минину_и_Пожарскому", note: "cast it in bronze"}
+    - {value: Avraam Melnikov, role: designer, source: "https://ru.wikipedia.org/wiki/Памятник_Минину_и_Пожарскому", note: "the drawings and templates of the pedestal"}
+    - {value: Samson Sukhanov, role: builder, source: "https://ru.wikipedia.org/wiki/Памятник_Минину_и_Пожарскому", note: "cut the granite blocks of the pedestal"}
+  commemorates:
+    - {value: Q469785, source: "https://en.wikipedia.org/wiki/Monument_to_Minin_and_Pozharsky", note: "Kuzma Minin"}
+    - {value: Q15756, source: "https://en.wikipedia.org/wiki/Monument_to_Minin_and_Pozharsky", note: "Prince Dmitry Pozharsky"}
+    - {value: Q4303874, source: "https://ru.wikipedia.org/wiki/Памятник_Минину_и_Пожарскому", note: "the driving of the Polish army out of Moscow in 1612"}
+  depicts:
+    - {value: Q469785, source: "https://en.wikipedia.org/wiki/Monument_to_Minin_and_Pozharsky", note: "standing"}
+    - {value: Q15756, source: "https://en.wikipedia.org/wiki/Monument_to_Minin_and_Pozharsky", note: "sitting"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Monument_to_Minin_and_Pozharsky", note: "in the open on Red Square, seen when the square is open"}
+  visible: something
+  address: "Krasnaya ploshchad"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monument_to_Minin_and_Pozharsky"
+  picture: "0340 - Moskau 2015 (26399133935).jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/Monument_to_Minin_and_Pozharsky"
+  - "https://ru.wikipedia.org/wiki/Памятник_Минину_и_Пожарскому"
+unmodelled: []
+notes: |
+  The first large sculptural monument in Moscow, by the Russian article.
+  It stood in the middle of the square, with Minin's hand held out to the Kremlin, and was moved for the parades and the new
+  Mausoleum. It has belonged to the State Historical Museum since
+  2016, which had it restored from November 2020; it was shown again on 31 October 2022.
+  A copy by Zurab Tsereteli stands in Nizhny Novgorod since 4 November 2005.

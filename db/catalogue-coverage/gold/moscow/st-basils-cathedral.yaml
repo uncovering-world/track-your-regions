@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-basils-cathedral
+ids: {wikidata: Q129846}
+statements:
+  name: St Basil's Cathedral
+  alias: [Храм Василия Блаженного, Покровский собор, Cathedral of the Intercession on the Moat, Intercession Cathedral]
+  shape: point
+  location: {lat: 55.7525, lon: 37.62306}
+  placed_in: Russia > Moscow
+  within: {value: red-square, source: "https://en.wikipedia.org/wiki/Saint_Basil's_Cathedral", note: "at its south end; its address is Red Square 7"}
+  stood: {from: "1561-06-29", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "consecrated, by the Julian calendar; the English article has 12 July"}
+  construction:
+    - {from: "1555", until: "1561", source: "https://en.wikipedia.org/wiki/Saint_Basil's_Cathedral", note: "for Ivan the Terrible; a wooden church of 1554 stood before it"}
+    - {from: "1588", until: "1588", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "a tenth church over the grave of St Basil"}
+    - {from: "1672", until: "1672", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "a chapel over the grave of the Blessed John"}
+    - {from: "1680", until: "1683", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "great repairs, with the tiles of the outside; the English article has the cathedral finished in its colours in 1683"}
+    - {from: "1737", until: "", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "after the fire of that year, in which it burnt almost whole"}
+    - {from: "1784", until: "1786", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "for Catherine II: the upper part of a church on the north side taken down, its ground floor made a porch, and a sacristy set up above"}
+    - {from: "1817", until: "1834", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "the terrace wall and iron fence"}
+  maker:
+    - {value: Ivan Michurin, role: architect, source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "the works after the fire of 1737"}
+    - {value: Ivan Yakovlev, role: architect, source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "the works of 1784-1786"}
+    - {value: Joseph Bové, role: architect, source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "the terrace wall and fence of 1817-1834"}
+  use:
+    - {value: "cathedral", from: "1561-06-29", until: "1929", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "services in the upper churches stopped in 1918, in the lower ones in 1929"}
+    - {value: museum, from: "1923-05-21", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "a branch of the State Historical Museum since 1928"}
+    - {value: "church, for some services", from: "1991", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "shared by the museum and the Russian Orthodox Church"}
+  closure: {from: "1941~", until: "1947-09-07", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "in the war, the only time the museum was shut by this article; the English one has the church locked in the spring of 1939"}
+  not_in_worship: {from: "1929", until: "1991", source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "Sunday services came back to the church of St Basil on 15 August 1997, by the museum, https://shm.ru/museum/hvb/"}
+  dedicated_to: {value: Q1410684, source: "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного", note: "the Intercession of the Mother of God, the middle church; the others have saints and feasts of their own"}
+  commemorates: {value: Q2670327, source: "https://en.wikipedia.org/wiki/Saint_Basil's_Cathedral", note: "the taking of Kazan, and that of Astrakhan"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/sobor-vasiliya-blazhennogo/", note: "by ticket as a museum: 700 roubles for citizens of Russia and the Eurasian Economic Union, 2,000 for others, 350 and 1,000 for children of 7 to 17. 10:00-18:00 from June to August, 11:00-18:00 in September and October, 11:00-17:00 from November to April; the page with these hours, https://travel2moscow.com/temples/hram-vasiliya-blazhennogo-na-krasnoy-ploschadi/, leaves out May. In winter the last way in is at 16:00. It shuts earlier when it is below -15 degrees, and an hour later in the winter and spring school holidays (https://shm.ru/visit/kontakty-i-rezhim-raboty/). Pilgrims are let in free to the church of St Basil"}
+  season_rule: {value: "every day but the first Wednesday of the month", source: "https://shm.ru/museum/hvb/"}
+  visible: something
+  address: "Krasnaya ploshchad 7"
+  website: "https://shm.ru/museum/hvb/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Saint_Basil's_Cathedral"
+  picture: "00 0568 Saint Basil's Cathedral - Moscow.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Saint_Basil's_Cathedral"
+  - "https://ru.wikipedia.org/wiki/Храм_Василия_Блаженного"
+  - "https://shm.ru/museum/hvb/"
+  - "https://shm.ru/visit/kontakty-i-rezhim-raboty/"
+  - "https://travelbelka.ru/ekskursii/mesta/sobor-vasiliya-blazhennogo/"
+  - "https://travel2moscow.com/temples/hram-vasiliya-blazhennogo-na-krasnoy-ploschadi/"
+unmodelled:
+  - fact: "St Basil's Cathedral is given to Barma and Postnik, whom a manuscript of the 17th century names; whether they were two men or one, Postnik Yakovlev called Barma, is not settled. By a third view, of A. L. Batalov, its maker was an unknown master from Western Europe, perhaps an Italian"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "St Basil the Blessed, and St John the Blessed, who was buried in 1589, lie in St Basil's Cathedral, each under a church of his own"
+    class: person-tie
+    missing: "a tie of a place to the persons buried in it"
+notes: |
+  Eleven churches on one base, each with a dome of its own, round a tent-roofed middle one 47.5 m high.
+  It was built as the Trinity Church on the moat and takes its common name from Basil the Blessed, a holy fool buried beside it.
+  French soldiers stabled horses in it in 1812.
+  The restoration led by Andrey Pavlinov and Sergey Solovyov ended in 1909 by the English article and in 1912 by the Russian one.
+  It was to be pulled down in the 1930s. By the Russian article the architect Pyotr Baranovsky was asked in 1936 to measure it for
+  that and refused, though no official paper shows that he spoke up for it; by the English one he was called for this in the
+  autumn of 1933 and then arrested for his objections. The tale that Stalin told Kaganovich to put its model back has no document
+  behind it, by the museum's director in the Russian article.
+  There is a liturgy on Sundays at 10:00, by the English article.
+  The tale that Ivan had the builders blinded is a legend first told by a traveller of the 17th century.
+  No page read says how a visitor is to dress, or bars one who does not worship.

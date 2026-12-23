@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kremlin-and-red-square
+ids: {wikidata: Q16961872, whc: "545"}
+statements:
+  name: Kremlin and Red Square, Moscow
+  alias: [Московский Кремль и Красная площадь, Kremlin and Red Square]
+  shape: none
+  placed_in: Russia > Moscow
+  picture: "Kremlin and Red Square.1.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1990", source: "https://en.wikipedia.org/wiki/Kremlin", note: "by the committee's 14th session; in December, by the Kremlin Museums, https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/istoriia"}
+    criterion: [i, ii, iv, vi]
+    area_ha: {value: 42.1, source: "https://www.wikidata.org/wiki/Q16961872", note: "the item gives no reference for it"}
+    buffer_ha: {value: 1121.3, source: "https://www.wikidata.org/wiki/Q16961872", note: "the item gives no reference for it"}
+sources:
+  - "https://en.wikipedia.org/wiki/Kremlin"
+  - "https://en.wikipedia.org/wiki/Red_Square"
+  - "https://ru.wikipedia.org/wiki/Красная_площадь"
+  - "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/istoriia"
+  - "https://www.wikidata.org/wiki/Q16961872"
+notes: |
+  The World Heritage property 545. A traveller meets it at its two parts, the walled Kremlin and the square before its east wall,
+  so its shape is none; both are written as its components. What stands on them, as St Basil's Cathedral or Lenin's Mausoleum, is
+  within them.
+  No Wikipedia article is on the property as such: the English articles of the Kremlin and of Red Square each carry its infobox.
+  The criteria are those of the Russian infobox and of the article of the Kremlin; the one of Red Square prints them garbled.

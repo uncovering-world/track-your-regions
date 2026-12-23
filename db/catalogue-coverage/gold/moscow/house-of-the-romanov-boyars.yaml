@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: house-of-the-romanov-boyars
+ids: {wikidata: Q4342476}
+statements:
+  name: Palace of the Romanov Boyars
+  alias: [Палаты бояр Романовых, Chambers of the Romanov Boyars, House of the Romanov Boyars, Romanov Chambers in Zaryadye]
+  shape: point
+  location: {lat: 55.75248, lon: 37.62952}
+  placed_in: Russia > Moscow
+  within: {value: varvarka-street, source: "https://shm.ru/visit/kontakty-i-rezhim-raboty/", note: "Varvarka 10"}
+  stood: {from: "1500~", source: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых", note: "built at the turn of the 15th and 16th centuries"}
+  construction:
+    - {until: "1500~", source: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых", note: "the white stone cellar is of that time"}
+    - {from: "1668~", until: "", source: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых", note: "new chambers on the old stone base after the fire of 1668"}
+    - {from: "1856", until: "1859", source: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых", note: "given back the look of the 16th and 17th centuries, with a new wooden top floor"}
+    - {from: "1984", until: "1991", source: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых", note: "restored, the wooden rooms made anew to Richter's design"}
+  maker:
+    - {value: Melety Alekseyev, role: builder, source: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых", note: "the chambers after the fire of 1668"}
+    - {value: Fyodor Richter, role: architect, source: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых", note: "the works of 1856-1859"}
+  use:
+    - {value: "house of the Romanov boyars", from: "154X", until: "1599", source: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых", note: "until the family fell from favour under Boris Godunov"}
+    - {value: "chambers of the Znamensky Monastery", from: "1631", until: "1856~", source: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых", note: "let to lodgers for a part of the 18th century"}
+    - {value: museum, from: "1859-08", source: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых", note: "a house of the tsar's forebears, a museum of old Russian life after 1917, a branch of the State Historical Museum since March 1932"}
+  closure: {from: "1941~", until: "", source: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых", note: "shut in the first months of the war and its rooms let; no page read says when it opened again"}
+  access: {value: open, source: "https://travel2moscow.com/museums/palaty-boyar-romanovyh-varvarka/", note: "by ticket for a set time, few to each: 700 roubles for citizens of Russia and the Eurasian Economic Union, 1,000 for others, 350 and 500 for children of 7 to 17. 10:00-18:00, on Wednesday 11:00-19:00; from 21 to 28 December 2026 shorter hours, for children's New Year shows"}
+  season_rule: {value: "every day but Tuesday and the first Monday of the month; shut on 30 December 2026 and 1 January 2027", source: "https://shm.ru/visit/kontakty-i-rezhim-raboty/"}
+  visible: something
+  address: "ulitsa Varvarka 10"
+  website: "https://shm.ru/museum/pbr/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых"
+  picture: "Moscow ZnamenskyMonRomanovChambers D49.jpg"
+kinds:
+  historic-houses: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Палаты_бояр_Романовых"
+  - "https://shm.ru/museum/pbr/"
+  - "https://shm.ru/visit/kontakty-i-rezhim-raboty/"
+  - "https://shm.ru/shows/poseshchenie-muzeya-v-novogodnie-kanikuly/"
+  - "https://travel2moscow.com/museums/palaty-boyar-romanovyh-varvarka/"
+unmodelled:
+  - fact: "Michael, the first Romanov tsar, was born in the Palace of the Romanov Boyars on 12 July 1596, by tradition"
+    class: person-tie
+    missing: "a tie of a person to a place by an event, with its date"
+notes: |
+  A small white house with a wooden top floor and a gilt griffin on the roof, furnished as a boyar's home of the 17th century: the
+  men's rooms on the second floor, the women's on the third, chests and armour in the cellar. Its present look is for a good part
+  the work of the 1850s.
+  An underground museum shows what was dug up in Zaryadye.

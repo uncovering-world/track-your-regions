@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cathedral-square
+ids: {wikidata: Q2570082}
+statements:
+  name: Cathedral Square
+  alias: [Соборная площадь, Sobornaya Square]
+  shape: area
+  location: {lat: 55.75056, lon: 37.6175}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-kremlin, role: feature, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/ploshhadi", note: "the chief and oldest square of the Kremlin, in its middle"}
+  stood: {from: "13XX", source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/ploshhadi", note: "laid out in the first half of the 14th century, when Ivan Kalita built the first stone churches here"}
+  construction:
+    - {from: "13XX", until: "", source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/ploshhadi", note: "the first stone churches round it, none of which is left"}
+    - {from: "1955", until: "1955", source: "https://ru.wikipedia.org/wiki/Соборная_площадь_(Москва)", note: "the asphalt taken up and the stone paving laid again"}
+  access: {value: open, source: "https://kreml.ru/ru/tickets", note: "only through the ticket desks of the Kremlin: 1,100 roubles with the churches and museums on the square; 10:00-17:00 from 1 October to 14 May, 9:30-18:00 from 15 May to 30 September. An Armoury ticket lets one walk on the square but not into its churches (https://kreml.ru/ru/services/frequent-questions)"}
+  season_rule: {value: "every day but Thursday; shut on 31 December, open from 12:00 on 1 January 2027", source: "https://kreml.ru/ru", note: "on Saturdays at 12:00 from April to October the foot and horse guards of the Presidential Regiment change here, in 2026 until 17 October (https://travel2moscow.com/attractions/bilety-v-kreml-2026/)"}
+  visible: something
+  address: "Moscow Kremlin, Sobornaya ploshchad"
+  website: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cathedral_Square,_Moscow"
+  picture: "Cathedral of the Archangel in Moscow 05 by shakko.JPG"
+  outline: {osm: relation/1359293}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Cathedral_Square,_Moscow"
+  - "https://ru.wikipedia.org/wiki/Соборная_площадь_(Москва)"
+  - "https://kreml.ru/ru"
+  - "https://kreml.ru/ru/tickets"
+  - "https://kreml.ru/ru/services/frequent-questions"
+  - "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/ploshhadi"
+  - "https://travel2moscow.com/attractions/bilety-v-kreml-2026/"
+unmodelled: []
+notes: |
+  The square of the tsars' processions and coronations. Round it stand the Dormition, Archangel and Annunciation cathedrals, the
+  Church of the Deposition of the Robe, the Patriarch's Palace with the Church of the Twelve Apostles, the Ivan the Great Bell
+  Tower and the Palace of Facets, which no visitor enters alone.
+  The Red Porch of the Palace of Facets was pulled down in 1930 by the Russian article and built again in 1994.

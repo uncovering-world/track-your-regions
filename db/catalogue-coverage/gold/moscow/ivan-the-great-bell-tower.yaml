@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ivan-the-great-bell-tower
+ids: {wikidata: Q957441}
+statements:
+  name: Ivan the Great Bell Tower
+  alias: [Колокольня Ивана Великого, Колокольня «Иван Великий», Church of St John Climacus]
+  shape: point
+  location: {lat: 55.75083, lon: 37.61806}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-kremlin, role: feature, source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "on the line between Cathedral Square and Ivanovskaya Square, the centre of the Kremlin's composition"}
+  within: {value: cathedral-square, source: "https://en.wikipedia.org/wiki/Ivan_the_Great_Bell_Tower"}
+  stood: {from: "1508", source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "the pillar, which stood when the French blew up the belfry and the annex beside it in October 1812. A church of St John Climacus of 1329 was taken down for it in 1505, and scholars place that one further west"}
+  construction:
+    - {from: "1505", until: "1508", source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "the pillar, about 60 m high; the Russian article ends it in 1509"}
+    - {from: "1532", until: "1552", source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "the church beside it that became the Assumption Belfry in the 17th century"}
+    - {from: "1600", until: "1600", source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "one more tier and the dome for Boris Godunov, 81 m in all"}
+    - {from: "1624", until: "1624", source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "the annex of Patriarch Filaret"}
+    - {from: "1814", until: "1815", source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "the belfry and the annex, blown up in 1812, built again with classical details"}
+    - {from: "1849", until: "1852", source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "the porch on the side of Cathedral Square"}
+  maker:
+    - {value: Bon Fryazin, role: architect, source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "the pillar"}
+    - {value: Petrok Maly, role: architect, source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "the church that became the belfry; it was finished after he had left Moscow"}
+    - {value: Fyodor Kon, role: architect, source: "https://ru.wikipedia.org/wiki/Колокольня_Ивана_Великого", note: "the tier of 1600"}
+    - {value: Bazhen Ogurtsov, role: architect, source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "Filaret's annex"}
+    - {value: Domenico Gilardi, role: architect, source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "led the rebuilding of 1814-1815"}
+    - {value: Ivan Yegotov, role: architect, source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "with Luigi Rusca, the design of the rebuilding of 1814-1815"}
+    - {value: Luigi Rusca, role: architect, source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "with Ivan Yegotov, the design of the rebuilding of 1814-1815"}
+    - {value: Konstantin Thon, role: architect, source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "the porch"}
+  use:
+    - {value: "bell tower and church", from: "1508", until: "1918", source: "https://ru.wikipedia.org/wiki/Колокольня_Ивана_Великого", note: "the bell tower of the cathedrals; there was a service every day until 1917 and the bells rang at Easter and the Dormition of 1918"}
+    - {value: "bell tower, for services in the cathedrals", from: "1992", source: "https://ru.wikipedia.org/wiki/Колокольня_Ивана_Великого", note: "the bells rang again from Easter of that year; the museum's page has the belfry used at the services, https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii"}
+    - {value: museum, from: "2008", source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii", note: "of the tower itself and the buildings of the Kremlin, with a gallery to look from; the Russian article opens it on 18 May 2009"}
+  not_in_worship: {from: "1918", source: "https://ru.wikipedia.org/wiki/Колокольня_Ивана_Великого", note: "the infobox says that the church is not in use, while the article's opening calls it a working one; no page read tells of a service in it"}
+  closure: {source: "https://kreml.ru/ru", note: "\"temporarily closed for visits\", read in December 2026; the page gives neither a start nor an end"}
+  dedicated_to: {value: Q317072, source: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii", note: "St John of the Ladder"}
+  access: {value: none, source: "https://kreml.ru/ru", note: "the climb and its museum are shut in December 2026. The outside is seen from Cathedral Square, with the ticket to the grounds; on open days it was shown on tours with an audio guide"}
+  visible: something
+  address: "Moscow Kremlin, Sobornaya ploshchad"
+  website: "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ivan_the_Great_Bell_Tower"
+  picture: "Ivan the Great Bell Tower Kremlin.ru.jpg"
+kinds:
+  towers: {type: bell-tower}
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Ivan_the_Great_Bell_Tower"
+  - "https://ru.wikipedia.org/wiki/Колокольня_Ивана_Великого"
+  - "https://kreml.ru/ru"
+  - "https://kreml.ru/ru/tickets"
+  - "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii"
+  - "https://kreml.ru/ru/museums/ansambl-kolokolni-ivan-velikii/istorii"
+unmodelled:
+  - fact: "The ground floor of the Assumption Belfry beside the Ivan the Great Bell Tower stays open as an exhibition hall while the tower is shut: an exhibition on Jacob Bruce from 13 November 2026 to 28 February 2027, with a ticket of its own at 600 roubles"
+    class: part-state
+    missing: "a part of a building that is open while the rest of it is closed"
+notes: |
+  The tallest building of old Moscow, 81 m, but for a few years when the Menshikov Tower was higher.
+  The museum shows the 24 bells of the 16th and 17th centuries that hang in the tower and the belfry; the Tsar Bell stands at
+  its foot.
+  Napoleon had the cross taken down in 1812, for the tale that it was of gold; it was gilded.
+  An inscription under the dome names Boris Godunov and his son and the year 1600.

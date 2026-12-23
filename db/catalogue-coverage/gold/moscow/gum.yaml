@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gum
+ids: {wikidata: Q549498}
+statements:
+  name: GUM
+  alias: [ГУМ, State Department Store, Upper Trading Rows, Верхние торговые ряды]
+  shape: area
+  location: {lat: 55.75472, lon: 37.6215}
+  placed_in: Russia > Moscow
+  within:
+    - {value: red-square, source: "https://en.wikipedia.org/wiki/Red_Square", note: "the whole of its east side between Nikolskaya and Ilyinka streets"}
+    - {value: kitay-gorod, source: "https://www.openstreetmap.org/relation/4045505", note: "by its point, inside OpenStreetMap's outline"}
+  stood:
+    - {from: "1815", until: "1888~", reason: demolished, source: "https://en.wikipedia.org/wiki/Red_Square", note: "the Upper Trading Rows by Joseph Bové; shut as unsafe in 1886 and taken down from the autumn of 1888, by the Russian article"}
+    - {from: "1893-12-02", source: "https://gum.ru/history/", note: "the day of the opening; the English article has 1894"}
+  construction:
+    - {until: "1815", source: "https://en.wikipedia.org/wiki/Red_Square", note: "after the fire of 1812"}
+    - {from: "1890", until: "1893", source: "https://en.wikipedia.org/wiki/GUM_(department_store)", note: "the stone was laid on 21 May 1890, and some rooms were finished only in 1896, by the Russian article"}
+    - {from: "1952", until: "1953", source: "https://ru.wikipedia.org/wiki/ГУМ", note: "made a store again"}
+  maker:
+    - {value: Joseph Bové, role: architect, source: "https://en.wikipedia.org/wiki/GUM_(department_store)", note: "the rows of 1815"}
+    - {value: Alexander Pomerantsev, role: architect, source: "https://en.wikipedia.org/wiki/GUM_(department_store)", note: "the building of 1890-1893"}
+  use:
+    - {value: shopping arcade, from: "1893-12-02", until: "1917", source: "https://gum.ru/history/"}
+    - {value: "food commissariat, with a store of seized goods and a canteen", from: "1917", until: "1921", source: "https://gum.ru/history/"}
+    - {value: state department store, from: "1921-12-01", until: "1930", source: "https://gum.ru/history/", note: "the date is of Lenin's decree; the Russian article has the store open in 1923, and the English one has Stalin turn it into offices in 1928"}
+    - {value: "ministries and offices, Beria's among them", from: "1930", until: "1953", source: "https://gum.ru/history/", note: "a few shops went on trading; its first line was shut to the public"}
+    - {value: department store, from: "1953-12-24", source: "https://gum.ru/history/"}
+  access: {value: open, source: "https://gum.ru/history/", note: "free, every day 10:00-22:00"}
+  visible: something
+  address: "Krasnaya ploshchad 3"
+  website: "https://gum.ru"
+  wikipedia_url: "https://en.wikipedia.org/wiki/GUM_(department_store)"
+  picture: "ГУМ (1).jpg"
+  outline: {osm: relation/3330565}
+kinds:
+  markets: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/GUM_(department_store)"
+  - "https://ru.wikipedia.org/wiki/ГУМ"
+  - "https://en.wikipedia.org/wiki/Red_Square"
+  - "https://gum.ru/history/"
+  - "https://travel2moscow.com/capital/gum-yarmarka-na-krasnoy-ploshchadi-2026-2027/"
+  - "https://www.openstreetmap.org/relation/4045505"
+unmodelled:
+  - fact: "The glass roofs of GUM are Vladimir Shukhov's by the store's own page and the English article; by the Russian article that is a mistake and a city legend, and the St Petersburg Metal Works made them on a system of its director, Otto Krel"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  Three glass-roofed arcades on three floors, joined by bridges, behind a front of 242 m on Red Square. It was the largest arcade
+  of Europe when it opened, by the store's own page.
+  Orders to pull it down were given in 1935 and 1947 and never carried out.
+  The fountain in the middle was renewed in 2007. The letters first stood for State Department Store and now stand for Main
+  Department Store.
+  In winter a fair and a rink stand in front of it: the fair free, from 29 November 2026 to 28 February 2027, the rink by ticket,
+  with sessions from 9:00 to 23:30.

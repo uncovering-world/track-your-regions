@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cathedral-of-the-archangel
+ids: {wikidata: Q917830}
+statements:
+  name: Cathedral of the Archangel
+  alias: [Архангельский собор, Archangel Cathedral, Cathedral of the Archangel Michael]
+  shape: point
+  location: {lat: 55.75028, lon: 37.61778}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-kremlin, role: feature, source: "https://kreml.ru/ru/tickets", note: "one of the museums on Cathedral Square, inside the walls and on their ticket"}
+  within: {value: cathedral-square, source: "https://ru.wikipedia.org/wiki/Архангельский_собор_(Московский_Кремль)", note: "its address in the infobox"}
+  stood:
+    - {from: "1333", until: "1505", reason: demolished, source: "https://kreml.ru/ru/museums/arxangelskii-sobor/istoriia-4", note: "the first stone cathedral, of Ivan Kalita, taken down as old and crowded with graves"}
+    - {from: "1508-11-08", source: "https://ru.wikipedia.org/wiki/Архангельский_собор_(Московский_Кремль)", note: "the day of its consecration; the English article has the work done by the end of 1508 and the church consecrated on 8 November 1509"}
+  construction:
+    - {until: "1333", source: "https://kreml.ru/ru/museums/arxangelskii-sobor/istoriia-4", note: "the first stone cathedral, for Ivan Kalita"}
+    - {from: "1505", until: "1508", source: "https://ru.wikipedia.org/wiki/Архангельский_собор_(Московский_Кремль)", note: "the present cathedral, ordered by Ivan III and finished under Vasily III"}
+    - {from: "15XX", until: "15XX", source: "https://ru.wikipedia.org/wiki/Архангельский_собор_(Московский_Кремль)", note: "the two chapels on the east side, of the second half of the century"}
+    - {from: "1826", until: "", source: "https://kreml.ru/ru/museums/arxangelskii-sobor/istoriia-4", note: "a two-storey house for the clergy at the south wall, on the ground of the cathedral's court house; cut to one storey in the 20th century"}
+  maker: {value: Aloisio the New, role: architect, source: "https://en.wikipedia.org/wiki/Cathedral_of_the_Archangel", note: "Aleviz Novy, an Italian: the present cathedral"}
+  use:
+    - {value: "church and burial place of the grand princes and tsars of Moscow", from: "1508-11-08", until: "1918", source: "https://kreml.ru/ru/museums/arxangelskii-sobor/istoriia-4", note: "the cathedral of the Moscow diocese from 1742"}
+    - {value: museum, from: "1955", source: "https://ru.wikipedia.org/wiki/Архангельский_собор_(Московский_Кремль)", note: "declared a monument of culture in 1918 and repaired for showing from the 1920s"}
+    - {value: "church, for some services", from: "1991-05-28", source: "https://kreml.ru/ru/museums/arxangelskii-sobor/istoriia-4", note: "beside the museum: on its feasts and the days of the saints who lie here, by the Russian article"}
+  not_in_worship: {from: "1918", until: "1991-05-28", source: "https://kreml.ru/ru/museums/arxangelskii-sobor/istoriia-4", note: "the first service again was for the Tsarevich Dmitry. The English article has services from after 1992"}
+  dedicated_to: {value: Q45581, source: "https://ru.wikipedia.org/wiki/Архангельский_собор_(Московский_Кремль)"}
+  access: {value: open, source: "https://kreml.ru/ru/tickets", note: "with the one ticket to the museums on Cathedral Square and the grounds, 1,100 roubles; 10:00-17:00 from 1 October to 14 May, 9:30-18:00 from 15 May to 30 September. A holder of an Armoury ticket can add this church alone for 300 roubles (https://kreml.ru/ru/services/frequent-questions)"}
+  season_rule: {value: "every day but Thursday", source: "https://kreml.ru/ru/tickets"}
+  visible: something
+  address: "Moscow Kremlin, Sobornaya ploshchad"
+  website: "https://kreml.ru/ru/museums/arxangelskii-sobor"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cathedral_of_the_Archangel"
+  picture: "Cathedral of the Archangel in Moscow 01 by shakko.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cathedral_of_the_Archangel"
+  - "https://ru.wikipedia.org/wiki/Архангельский_собор_(Московский_Кремль)"
+  - "https://kreml.ru/ru/tickets"
+  - "https://kreml.ru/ru/services/frequent-questions"
+  - "https://kreml.ru/ru/museums/arxangelskii-sobor/istoriia-4"
+  - "https://kreml.ru/ru/guide"
+unmodelled: []
+notes: |
+  The burial church of the Rurikids and the first Romanovs. Ivan the Terrible lies in the south apse, with his son Ivan, buried
+  there in 1581; Boris Godunov lay there until False Dmitry I had him moved.
+  A wooden church of the Archangel stood here from 1247-1248, by a supposition the Russian article tells; the English one has a
+  forerunner of 1250.
+  The French made a kitchen in its altar in 1812, and the cathedral was consecrated again on 1 February 1813.
+  Two exhibitions are on the same ticket: the chapel of St Uar, and the Ascension Monastery of the Kremlin in the annex.
+  Amateur photographs are allowed without flash. No page of the museums read states a rule of dress.
