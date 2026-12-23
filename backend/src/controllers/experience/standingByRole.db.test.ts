@@ -5,7 +5,8 @@ import { pool } from '../../db/index.js';
 import { PLACE_END_FIRST, type RecordPeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { answerHeldPeriodUnderLock } from './heldPeriods.js';
 import { addUnderLock } from './kindAddController.js';
-import { answerStandingUnderLock, getExperienceStanding } from './standingController.js';
+import { changeDatedFact, getDatedFacts } from './datedFactsController.js';
+import type { DatedFactChange } from '../../types/index.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../../services/sync/experienceUpsert.js';
 import type { LifetimeView } from '../../services/sync/lifetimeWrites.js';
 
@@ -159,6 +160,36 @@ async function answer(source: Source, qid: string, placeId: number, said: 'yes' 
     reasonCode: said === 'yes' ? 'place-history' : 'source-page', expected: { askedAt: question.asked_at },
   });
   expect(outcome.refusal).toBeUndefined();
+}
+
+/** The period of a standing a curator's word leaves: standing, or ended in a year and told how. */
+const STANDS = { ended: false, until: null };
+const ended = (year: number | null, ending: SourcedPeriod['ending'] = null) =>
+  ({ ended: true, until: year === null ? null : { year, month: null, day: null }, ending });
+const asCurator = (id: number, role = 'curator') => ({ id, role }) as Express.User;
+
+/** What the Dates section reads of a standing as `by`: the place's, or a kind's; undefined where the kind holds none of its own. */
+const listed = async (placeId: number, kindId?: number, by = curator) =>
+  (await getDatedFacts({ params: { id: placeId }, caller: asCurator(by) })).facts.find(({ fact, of }) => fact === 'stood' && of?.kindId === kindId);
+
+/**
+ * A curator's word in the Dates section on the place's standing, or on a kind's (`in`), against the last period it
+ * showed (`seen`): what it was refused with, or nothing.
+ */
+async function say(
+  placeId: number, period: { ended: boolean; until: object | null },
+  { in: kindId, by = curator, role, seen }: { in?: number; by?: number; role?: string; seen?: { ended: boolean } } = {},
+): Promise<{ status?: number; error?: string }> {
+  const shown = seen ?? (await listed(placeId, kindId) ?? await listed(placeId))!.periods.at(-1)!;
+  const change = shown.ended ? 'place-history' : 'missing-from-rule';
+  const body = {
+    act: 'change', fact: 'stood', ...(kindId ? { of: { kindId } } : {}), seen: shown, period, reasonCode: period.ended ? change : 'never-gone',
+  } as unknown as DatedFactChange;
+  return changeDatedFact({ params: { id: placeId }, body, caller: asCurator(by, role) })
+    .then(() => ({}), (error: { statusCode?: number; message: string }) => {
+      if (!error.statusCode) throw error;
+      return { status: error.statusCode, error: error.message };
+    });
 }
 
 async function clear(): Promise<void> {
@@ -327,8 +358,7 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     await answer(archaeology, SERAPEUM, placeId, 'yes');
     expect((await standing(placeId)).gone).toBe(true);
 
-    const outcome = await answerStandingUnderLock(placeId, curator, null, { answer: 'stands', reasonCode: 'never-gone', expected: { gone: true } });
-    expect(outcome).toEqual({ result: { experienceId: placeId, gone: false } });
+    expect(await say(placeId, STANDS)).toEqual({});
     // The place stands in no kind no more: each kind's end is taken back with it, as the curator's.
     expect(await standing(placeId)).toEqual({
       place: [{ from_year: -287, ended: false, until_year: null, curator: true }],
@@ -352,12 +382,11 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     await answer(archaeology, SERAPEUM, placeId, 'yes');
     const archaeologist = await scopedTo(ARCHAEOLOGIST_UUID, archaeology);
 
-    let outcome: Awaited<ReturnType<typeof answerStandingUnderLock>> = {};
-    // Each kind's scope is asked through the client that holds the place's lock.
+    const [seen] = (await listed(placeId))!.periods;
+    // The place's scope is asked before a client is held, and each kind's through the client that holds the place's lock.
     expect(await scopeAsksOfThePool(async () => {
-      outcome = await answerStandingUnderLock(placeId, archaeologist, null, { answer: 'stands', reasonCode: 'never-gone', expected: { gone: true } });
-    })).toBe(0);
-    expect(outcome).toEqual({ result: { experienceId: placeId, gone: false } });
+      expect(await say(placeId, STANDS, { by: archaeologist, seen })).toEqual({});
+    })).toBe(1);
     expect(await standing(placeId)).toMatchObject({
       kinds: [
         { kind_id: worship.kindId, ended: true, until_year: 391, curator: true },
@@ -375,21 +404,15 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     await run(museum, RODIN, { place: building, membership: closing });
     const placeId = await run(worship, RODIN, { place: building });
     await publish(placeId);
-    await answerStandingUnderLock(placeId, curator, null, {
-      answer: 'gone', reasonCode: 'missing-from-rule', kindId: worship.kindId, expected: { gone: false },
-      until: { year: 2020, month: null, day: null }, ending: 'closed',
-    });
+    await say(placeId, ended(2020, 'closed'), { in: worship.kindId });
     // Each kind closed a use, not the building: the place stands, and no place's list ends closed.
     expect(await standing(placeId)).toMatchObject({
       place: [{ from_year: 1998, ended: false }], gone: false, goneIn: { [museum.kindId]: true, [worship.kindId]: true },
     });
     // Recorded demolished by mistake, then said to stand: it stands, and neither kind opens with it.
-    await answerStandingUnderLock(placeId, curator, null, {
-      answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false }, until: { year: 2021, month: null, day: null }, ending: 'demolished',
-    });
+    await say(placeId, ended(2021, 'demolished'));
     expect((await standing(placeId)).gone).toBe(true);
-    const outcome = await answerStandingUnderLock(placeId, curator, null, { answer: 'stands', reasonCode: 'never-gone', expected: { gone: true } });
-    expect(outcome).toEqual({ result: { experienceId: placeId, gone: false } });
+    expect(await say(placeId, STANDS)).toEqual({});
     const stands = {
       place: [{ from_year: 1998, ended: false, until_year: null, curator: true }],
       kinds: [
@@ -414,10 +437,7 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     await run(museum, RODIN, { place: { stood: building }, membership: closing });
     const placeId = await run(worship, RODIN, { place: { stood: building } });
     await publish(placeId);
-    await answerStandingUnderLock(placeId, curator, null, {
-      answer: 'gone', reasonCode: 'missing-from-rule', kindId: worship.kindId, expected: { gone: false },
-      until: { year: 2020, month: null, day: null }, ending: 'destroyed',
-    });
+    await say(placeId, ended(2020, 'destroyed'), { in: worship.kindId });
     const before = await standing(placeId);
     expect(before).toMatchObject({ gone: true, goneIn: { [museum.kindId]: true, [worship.kindId]: true } });
     // The museum's next run still reads the building open: its closing takes no part, and it neither reopens nor asks.
@@ -427,9 +447,8 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     expect(await questions(worship, RODIN)).toEqual([]);
 
     const museumCurator = await scopedTo(MUSEUM_CURATOR_UUID, museum);
-    const outcome = await answerStandingUnderLock(placeId, museumCurator, null, { answer: 'stands', reasonCode: 'never-gone', expected: { gone: true } });
-    expect(outcome.refusal).toEqual({
-      status: 409, gone: true, error: 'Places of worship still holds this place as gone. A curator of that kind answers first.',
+    expect(await say(placeId, STANDS, { by: museumCurator })).toEqual({
+      status: 409, error: 'Places of worship still holds this place as gone. A curator of that kind answers first.',
     });
     expect(await standing(placeId)).toEqual(before);
   });
@@ -460,11 +479,11 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     const placeId = await serapeumEndedInWorship();
     const archaeologist = await scopedTo(ARCHAEOLOGIST_UUID, archaeology);
     const before = await standing(placeId);
-    // As though Places of worship's membership had been taken from the place and put back while the request was read.
-    const outcome = await answerStandingUnderLock(placeId, archaeologist, null, {
-      answer: 'stands', reasonCode: 'never-gone', kindId: worship.kindId, expected: { gone: true },
-    });
-    expect(outcome.refusal).toEqual({ status: 403, error: 'You do not have curator permissions for this experience' });
+    // The request let in with a role the account no longer holds is refused by the lock's own question.
+    for (const role of ['curator', 'admin']) {
+      expect(await say(placeId, STANDS, { in: worship.kindId, by: archaeologist, role }))
+        .toEqual({ status: 403, error: 'You do not have curator permissions for this experience' });
+    }
     expect(await standing(placeId)).toEqual(before);
   });
 
@@ -474,14 +493,10 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     await run(archaeology, SERAPEUM, { place: SERAPEUM_STANDS, asked: SERAPEUM_ENDED });
     await answer(archaeology, SERAPEUM, placeId, 'yes');
     const archaeologist = await scopedTo(ARCHAEOLOGIST_UUID, archaeology);
-    await answerStandingUnderLock(placeId, archaeologist, null, { answer: 'stands', reasonCode: 'never-gone', expected: { gone: true } });
+    await say(placeId, STANDS, { by: archaeologist });
     expect(await placeDecidedBy(placeId)).toEqual([archaeologist]);
 
-    const outcome = await answerStandingUnderLock(placeId, curator, null, {
-      answer: 'gone', reasonCode: 'missing-from-rule', kindId: archaeology.kindId, expected: { gone: false },
-      until: { year: 391, month: null, day: null }, ending: 'destroyed',
-    });
-    expect(outcome.refusal).toBeUndefined();
+    expect(await say(placeId, ended(391, 'destroyed'), { in: archaeology.kindId })).toEqual({});
     expect(await standing(placeId)).toMatchObject({ place: [{ from_year: -287, ended: true, until_year: 391, curator: true }], gone: true });
     expect(await placeDecidedBy(placeId)).toEqual([curator]);
   });
@@ -492,15 +507,12 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     const closing = [until(on(1998), on(2016, { month: 8, day: 31, property: 'P576' }), 'closed')];
     const placeId = await run(museum, RODIN, { place: { stood: building }, membership: closing });
     await publish(placeId);
-    const correct = (year: number, ending: 'closed' | 'destroyed') => answerStandingUnderLock(placeId, curator, null, {
-      answer: 'gone', reasonCode: 'place-history', kindId: museum.kindId, expected: { gone: true },
-      until: { year, month: null, day: null }, ending,
-    });
+    const correct = (year: number, ending: 'closed' | 'destroyed') => say(placeId, ended(year, ending), { in: museum.kindId });
 
-    expect((await correct(2017, 'closed')).refusal).toBeUndefined();
+    expect(await correct(2017, 'closed')).toEqual({});
     expect(await standing(placeId)).toMatchObject({ place: [{ from_year: 1998, ended: false }], gone: false });
 
-    expect((await correct(2020, 'destroyed')).refusal).toBeUndefined();
+    expect(await correct(2020, 'destroyed')).toEqual({});
     expect(await standing(placeId)).toMatchObject({
       place: [{ from_year: 1998, ended: true, until_year: 2020, curator: true }],
       kinds: [{ kind_id: museum.kindId, ended: true, until_year: 2020, curator: true }],
@@ -508,7 +520,7 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     });
 
     // Corrected again, the building's end moves with it: the place holds one end, the kind's.
-    expect((await correct(2019, 'destroyed')).refusal).toBeUndefined();
+    expect(await correct(2019, 'destroyed')).toEqual({});
     const destroyed2019 = await standing(placeId);
     expect(destroyed2019).toEqual({
       place: [{ from_year: 1998, ended: true, until_year: 2019, curator: true }],
@@ -518,7 +530,7 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     });
 
     // A closing says nothing of a building the kind's own word destroyed: that end is taken back first.
-    expect((await correct(2017, 'closed')).refusal).toEqual({ status: 409, error: PLACE_END_FIRST, gone: true });
+    expect(await correct(2017, 'closed')).toEqual({ status: 409, error: PLACE_END_FIRST });
     expect(await standing(placeId)).toEqual(destroyed2019);
   });
 
@@ -530,11 +542,7 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     const before = await standing(placeId);
     expect(before).toMatchObject({ place: [{ from_year: 1998, ended: true, until_year: 2020, curator: false }], kinds: [], gone: true });
 
-    const outcome = await answerStandingUnderLock(placeId, curator, null, {
-      answer: 'gone', reasonCode: 'place-history', kindId: museum.kindId, expected: { gone: true },
-      until: { year: 2017, month: null, day: null }, ending: 'closed',
-    });
-    expect(outcome.refusal).toEqual({ status: 409, error: PLACE_END_FIRST, gone: true });
+    expect(await say(placeId, ended(2017, 'closed'), { in: museum.kindId })).toEqual({ status: 409, error: PLACE_END_FIRST });
     expect(await standing(placeId)).toEqual(before);
   });
 
@@ -544,15 +552,9 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     const closing = [until(on(1998), on(2016, { month: 8, day: 31, property: 'P576' }), 'closed')];
     const placeId = await run(museum, RODIN, { place: { stood: building }, membership: closing });
     await publish(placeId);
-    await answerStandingUnderLock(placeId, curator, null, {
-      answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false }, until: { year: 2020, month: null, day: null }, ending: 'demolished',
-    });
+    await say(placeId, ended(2020, 'demolished'));
 
-    const outcome = await answerStandingUnderLock(placeId, curator, null, {
-      answer: 'gone', reasonCode: 'place-history', kindId: museum.kindId, expected: { gone: true },
-      until: { year: 2015, month: null, day: null }, ending: 'closed',
-    });
-    expect(outcome.refusal).toBeUndefined();
+    expect(await say(placeId, ended(2015, 'closed'), { in: museum.kindId })).toEqual({});
     expect(await standing(placeId)).toMatchObject({
       place: [{ from_year: 1998, ended: true, until_year: 2020, curator: true }],
       kinds: [{ kind_id: museum.kindId, ended: true, until_year: 2015, curator: true }],
@@ -591,12 +593,10 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     const closing = [until(on(1998), on(2016, { month: 8, day: 31, property: 'P576' }), 'closed')];
     const placeId = await run(museum, RODIN, { place: { stood: building }, membership: closing });
     await publish(placeId);
-    await answerStandingUnderLock(placeId, curator, null, {
-      answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false }, until: { year: 2020, month: null, day: null }, ending: 'demolished',
-    });
+    await say(placeId, ended(2020, 'demolished'));
     expect((await standing(placeId)).gone).toBe(true);
 
-    await answerStandingUnderLock(placeId, curator, null, { answer: 'stands', reasonCode: 'never-gone', expected: { gone: true } });
+    await say(placeId, STANDS);
     expect(await standing(placeId)).toMatchObject({
       kinds: [{ kind_id: museum.kindId, ended: true, until_year: 2016, curator: false }],
       gone: false,
@@ -625,17 +625,15 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
   it('stands the Serapeum again in Places of worship on *It still stands* there, Archaeology and the place unmoved', async () => {
     const { worship, archaeology } = sources;
     const placeId = await serapeumEndedInWorship();
-    const said = { answer: 'stands' as const, reasonCode: 'never-gone' as const, kindId: worship.kindId };
+    const [shown] = (await listed(placeId, worship.kindId))!.periods;
 
-    // The card drew the kind standing, or names a kind the place is not in: nothing is written.
-    expect((await answerStandingUnderLock(placeId, curator, null, { ...said, expected: { gone: false } })).refusal)
-      .toMatchObject({ status: 409, gone: true });
-    expect((await answerStandingUnderLock(placeId, curator, null, { ...said, kindId: 999_999, expected: { gone: true } })).refusal)
-      .toMatchObject({ status: 404 });
+    // The section showed another end, or the act names a kind the place is not in: nothing is written.
+    expect(await say(placeId, STANDS, { in: worship.kindId, seen: { ...shown, until: on(390) } as typeof shown }))
+      .toEqual({ status: 409, error: 'That standing is no longer there. Reload to see it' });
+    expect(await say(placeId, STANDS, { in: 999_999, seen: shown })).toMatchObject({ status: 404 });
     expect((await standing(placeId)).goneIn).toEqual({ [worship.kindId]: true, [archaeology.kindId]: false });
 
-    const outcome = await answerStandingUnderLock(placeId, curator, null, { ...said, expected: { gone: true } });
-    expect(outcome).toEqual({ result: { experienceId: placeId, gone: false } });
+    expect(await say(placeId, STANDS, { in: worship.kindId, seen: shown })).toEqual({});
     // The word is Places of worship's, kept on its membership though it says what the place says.
     expect(await standing(placeId)).toEqual({
       place: [{ from_year: -287, ended: false, until_year: null, curator: false }],
@@ -648,8 +646,8 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     );
     expect(log.rows).toEqual([{ action: 'state_restored', kind_id: worship.kindId }]);
     // Taken back once, it is not taken back again.
-    expect((await answerStandingUnderLock(placeId, curator, null, { ...said, expected: { gone: false } })).refusal)
-      .toMatchObject({ status: 409, error: expect.stringContaining('Already answered') });
+    expect(await say(placeId, STANDS, { in: worship.kindId, seen: shown })).toMatchObject({ status: 409 });
+    expect(await say(placeId, STANDS, { in: worship.kindId })).toMatchObject({ status: 409, error: expect.stringContaining('Already answered') });
     // Archaeology's own end of 391 is still Archaeology's run's to ask, and Places of worship's is not asked again.
     await run(archaeology, SERAPEUM, { place: SERAPEUM_STANDS, asked: SERAPEUM_ENDED });
     expect((await questions(archaeology, SERAPEUM)).map((q) => [q.of_membership, q.refused])).toEqual([[true, false]]);
@@ -660,20 +658,13 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
   it('ends the Serapeum again in Places of worship on *It no longer stands* there, Archaeology and the place unmoved', async () => {
     const { worship, archaeology } = sources;
     const placeId = await serapeumEndedInWorship();
-    await answerStandingUnderLock(placeId, curator, null, {
-      answer: 'stands', reasonCode: 'never-gone', kindId: worship.kindId, expected: { gone: true },
-    });
-    const ended = {
-      answer: 'gone' as const, reasonCode: 'missing-from-rule' as const, kindId: worship.kindId,
-      until: { year: 391, month: null, day: null }, ending: 'destroyed' as const,
-    };
+    const [seen] = (await listed(placeId, worship.kindId))!.periods;
+    await say(placeId, STANDS, { in: worship.kindId });
 
-    // The card drew the kind gone: nothing is written.
-    expect((await answerStandingUnderLock(placeId, curator, null, { ...ended, expected: { gone: true } })).refusal)
-      .toMatchObject({ status: 409, gone: false });
+    // The section showed the kind gone: nothing is written.
+    expect(await say(placeId, ended(391, 'destroyed'), { in: worship.kindId, seen })).toMatchObject({ status: 409 });
 
-    const outcome = await answerStandingUnderLock(placeId, curator, null, { ...ended, expected: { gone: false } });
-    expect(outcome).toEqual({ result: { experienceId: placeId, gone: false } });
+    expect(await say(placeId, ended(391, 'destroyed'), { in: worship.kindId })).toEqual({});
     // The kind's word is the curator's again, and the place stands in Archaeology as its source's.
     expect(await standing(placeId)).toEqual({
       place: [{ from_year: -287, ended: false, until_year: null, curator: false }],
@@ -694,27 +685,34 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     const before = await standing(placeId);
     expect(before).toMatchObject({ gone: true, goneIn: { [monument.kindId]: true } });
 
-    const outcome = await answerStandingUnderLock(placeId, curator, null, {
-      answer: 'stands', reasonCode: 'never-gone', kindId: monument.kindId, expected: { gone: true },
-    });
-    expect(outcome.refusal).toMatchObject({ status: 409, gone: true, error: expect.stringContaining("Take back the place's end first") });
+    expect(await say(placeId, STANDS, { in: monument.kindId })).toMatchObject({ status: 409, error: expect.stringContaining("Take back the place's end first") });
     expect(await standing(placeId)).toEqual(before);
     const log = await pool.query('SELECT 1 FROM experience_curation_log WHERE experience_id = $1 AND action = $2', [placeId, 'state_restored']);
     expect(log.rows).toEqual([]);
+  });
+
+  it('reads a kind still open on a place that has ended as ended with it, and stands the place again on *It still stands* there', async () => {
+    const { worship, archaeology } = sources;
+    const placeId = await serapeumEndedInWorship();
+    await say(placeId, STANDS, { in: worship.kindId });
+    await say(placeId, ended(1900, 'demolished'));
+    expect(await standing(placeId)).toMatchObject({ gone: true, goneIn: { [worship.kindId]: true, [archaeology.kindId]: true } });
+    expect((await listed(placeId, worship.kindId))!.periods).toMatchObject([{ from: { year: -287 }, ended: true, until: { year: 1900 }, ending: 'demolished' }]);
+
+    expect(await say(placeId, STANDS, { in: worship.kindId })).toEqual({});
+    expect(await standing(placeId)).toMatchObject({ gone: false, goneIn: { [worship.kindId]: false } });
   });
 
   it('offers a kind\'s answers to a curator of its source alone, and its dates to every curator of the place', async () => {
     const { worship, archaeology } = sources;
     const placeId = await serapeumEndedInWorship();
     const archaeologist = await scopedTo(ARCHAEOLOGIST_UUID, archaeology);
-    const read = async (caller: Pick<Express.User, 'id' | 'role'>) =>
-      (await getExperienceStanding({ params: { id: placeId }, caller: caller as Express.User })).kinds
-        .map(({ kindId, gone, canAnswer }) => ({ kindId, gone, canAnswer }));
-
-    expect(await read({ id: archaeologist, role: 'curator' })).toEqual([{ kindId: worship.kindId, gone: true, canAnswer: false }]);
-    // The place's scope is asked before a client is held, and each kind's through the client.
-    expect(await scopeAsksOfThePool(() => read({ id: archaeologist, role: 'curator' }))).toBe(1);
-    expect(await read({ id: curator, role: 'admin' })).toEqual([{ kindId: worship.kindId, gone: true, canAnswer: true }]);
+    const read = async (by: number) => {
+      const { of, periods } = (await listed(placeId, worship.kindId, by))!;
+      return { ended: periods.at(-1)?.ended, canAnswer: of?.canAnswer };
+    };
+    expect(await read(archaeologist)).toEqual({ ended: true, canAnswer: false });
+    expect(await read(curator)).toEqual({ ended: true, canAnswer: true });
   });
 
   it('keeps a curator\'s word on a museum alone in its kind on its membership, and its run does not ask the closing again', async () => {
@@ -726,10 +724,7 @@ describe('a curator\'s word on a kind\'s standing makes the place\'s the union a
     await publish(placeId);
     expect((await standing(placeId)).goneIn).toEqual({ [museum.kindId]: true });
 
-    const outcome = await answerStandingUnderLock(placeId, curator, null, {
-      answer: 'stands', reasonCode: 'never-gone', kindId: museum.kindId, expected: { gone: true },
-    });
-    expect(outcome.refusal).toBeUndefined();
+    expect(await say(placeId, STANDS, { in: museum.kindId })).toEqual({});
     expect(await standing(placeId)).toEqual({
       place: [{ from_year: 1998, ended: false, until_year: null, curator: false }],
       kinds: [{ kind_id: museum.kindId, from_year: 1998, ended: false, until_year: null, curator: true }],
@@ -916,8 +911,7 @@ describe('a famous person\'s place outlasts its building (ADR-0293 decision 8)',
   it('leaves a place a curator said is gone as the curator left it', async () => {
     const placeId = await run(sources.monument, HOUSE, { place: { stood: [open(on(1890))] } });
     await publish(placeId);
-    const said = await answerStandingUnderLock(placeId, curator, null, { answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } });
-    expect(said).not.toHaveProperty('refusal');
+    expect(await say(placeId, ended(null))).toEqual({});
     await run(life, HOUSE);
     expect(await standing(placeId)).toMatchObject({ gone: true, goneIn: { [life.kindId]: true } });
   });

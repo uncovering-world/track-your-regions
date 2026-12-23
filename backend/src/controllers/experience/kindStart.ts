@@ -29,7 +29,7 @@ import type { PoolClient } from 'pg';
 import { comparePlaceDates, latestDayOnEarth, periodsFault, PLACE_STOOD, type PlaceDate } from '@tyr/shared/lifetime';
 import { CURATOR_SOURCE_ID, KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
-import { refuseMembershipStart, writePlacePeriods, type HeldPeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import { OPEN_UNDATED, refuseMembershipStart, writePlacePeriods, type HeldPeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { placeStandingsOf } from '../../services/sync/lifetimeWrites.js';
 import { decidedByCurator } from '../../services/sync/standingByRole.js';
 import { ROLE_BEFORE_THE_PLACE } from './heldPeriods.js';
@@ -65,8 +65,8 @@ export const NO_START_IN_KIND = 'This kind offers the place from the day it was 
 /** What a curator reads where the place, or its time in the kind, has ended: a start is set only within an open one. */
 const NO_OPEN_STANDING = 'It no longer stands here, so it takes no later start. Nothing was saved';
 
-/** One open period whose start is not known: the standing of a place that holds no list, which stands. */
-const STANDS_UNDATED: SourcedPeriod = { from: null, ended: false, until: null, ending: null, what: null };
+/** What a curator reads where an act would leave what is held as it is. */
+export const NOTHING_DIFFERS = 'Already answered: nothing here differs from what is recorded';
 
 /** A year as a curator reads it: "2000", "226 BC". */
 const yearWords = (date: PlaceDate): string => (date.year < 0 ? `${-date.year} BC` : String(date.year));
@@ -94,7 +94,7 @@ export async function heldStartOf(
 ): Promise<HeldPeriods | undefined> {
   const { stored, storedMembership: held } = await placeStandingsOf(client, experienceId, kindId);
   const since = laterStart(held?.periods, stored[PLACE_STOOD]?.periods ?? []);
-  return held && since ? { ...held, periods: [{ ...STANDS_UNDATED, from: since }] } : undefined;
+  return held && since ? { ...held, periods: [{ ...OPEN_UNDATED, from: since }] } : undefined;
 }
 
 /** A start or a founding as the log keeps it: its date to its precision, or null for none. */
@@ -122,7 +122,7 @@ export async function sourceNameOf(client: Pick<PoolClient, 'query'>, sourceId: 
 export function startedList(
   own: readonly SourcedPeriod[] | undefined, place: readonly SourcedPeriod[], placeGone: boolean, began: SourcedDate,
 ): { list: SourcedPeriod[] } | { refusal: DatedFactRefusal } {
-  const undated = placeGone ? [] : [STANDS_UNDATED];
+  const undated = placeGone ? [] : [OPEN_UNDATED];
   const base = own ?? (place.length > 0 ? place : undated);
   const last = base.at(-1);
   const placeLast = place.length > 0 ? place.at(-1) : undated[0];
@@ -151,7 +151,7 @@ export async function writeKindStart(
   const placeFrom = place.at(-1)?.from ?? null;
   const typed = now?.from ?? null;
   const began = typed && placeFrom && comparePlaceDates(typed, placeFrom) === 0 ? null : typed;
-  if (!was && !began) return { refusal: { status: 409, error: 'Already answered: nothing here differs from what is recorded' } };
+  if (!was && !began) return { refusal: { status: 409, error: NOTHING_DIFFERS } };
   let list: SourcedPeriod[] = [];
   if (began) {
     const { rows: [{ gone }] } = await client.query<{ gone: boolean }>('SELECT gone FROM experiences WHERE id = $1', [lock.id]);

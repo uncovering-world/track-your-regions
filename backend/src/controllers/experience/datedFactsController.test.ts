@@ -1,7 +1,7 @@
 /**
  * The one path of a curator's correction of a dated fact (#3353, ADR-0302),
  * over its facts: a ruin (#3135), a span not in worship (#3254), a use
- * (#3133), a founding (#3174) and a start in a kind (#3133). A period added by hand joins the others, one dated or ended
+ * (#3133), a founding (#3174), a start in a kind (#3133) and a standing (#2649). A period added by hand joins the others, one dated or ended
  * replaces itself and nothing else, one taken off leaves the rest, and one no
  * longer there is said so. The period an act is on is found by what the form
  * opened on. A span not in worship is added only on a place in Places of
@@ -189,10 +189,36 @@ describe('an act on a founding (#3174), and on a start in a kind alike (#3133)',
   });
 });
 
+describe('an act on a standing (#2649)', () => {
+  /** The Cathedral of Christ the Saviour: demolished on 5 December 1931, and standing again since 2000. */
+  const FIRST: SourcedPeriod = { from: on(1883), ended: true, until: { ...on(1931), property: 'P576' }, ending: 'demolished', what: null };
+  const REBUILT: SourcedPeriod = { from: { ...on(2000), property: 'P571' }, ended: false, until: null, ending: null, what: null };
+  const change = (held: SourcedPeriod, period: object, reasonCode: string) =>
+    ({ act: 'change', fact: 'stood', seen: { ...seenAs(held), ending: held.ending }, period, reasonCode });
+
+  it('ends the last period and keeps its start, and finds no earlier one', () => {
+    const ended = { ended: true, until: day(2020), ending: 'destroyed' };
+    expect(after([FIRST, REBUILT], change(REBUILT, ended, 'missing-from-rule')))
+      .toEqual([FIRST, { ...REBUILT, ended: true, until: on(2020), ending: 'destroyed' }]);
+    expect(after([FIRST, REBUILT], change(FIRST, ended, 'place-history'))).toBeNull();
+  });
+
+  it('tells how it ended apart, keeping the day with its source', () => {
+    const destroyed = change(FIRST, { ended: true, until: day(1931), ending: 'destroyed' }, 'place-history');
+    expect(after([FIRST], destroyed)).toEqual([{ ...FIRST, ending: 'destroyed' }]);
+    // Another curator told how it ended meanwhile: the form's reading is of an end no longer there.
+    expect(after([{ ...FIRST, ending: null }], destroyed)).toBeNull();
+  });
+});
+
 describe('the body of an act', () => {
   const seen = seenAs(URAKAMI);
   const memorial = { act: 'add', fact: 'began', of: { kindId: 6 }, period: said(1966, null), reasonCode: 'place-history' };
   const mosque = { ...seen, what: 'mosque' };
+  const stands = { ended: false, until: null };
+  const standing = { from: seen.from, ...stands };
+  const gone = { act: 'change', fact: 'stood', seen: standing, period: { ended: true, until: day(1966) }, reasonCode: 'missing-from-rule' };
+  const closed = { ...gone, period: { ...gone.period, ending: 'closed' } };
   it.each<[boolean, string, object]>([
     [true, 'a use with its name', { act: 'add', fact: 'used', period: said(786, 1236, 'mosque'), reasonCode: 'place-history' }],
     [true, 'a use taken off', { act: 'remove', fact: 'used', seen: mosque, reasonCode: 'other' }],
@@ -218,6 +244,31 @@ describe('the body of an act', () => {
     [false, "a start set by a taken-off start's reason", { ...memorial, reasonCode: 'source-page' }],
     [false, 'a start that names no kind', { ...memorial, of: undefined }],
     [false, 'a start still ahead', { ...memorial, period: said(3000, null) }],
+    [false, 'a ruin that does not say when it began', { act: 'add', fact: 'ruined', period: { ended: true, until: day(1959) }, reasonCode: 'other' }],
+    [false, 'a ruin told how it ended', { act: 'add', fact: 'ruined', period: { ...said(1945, 1959), ending: 'destroyed' }, reasonCode: 'other' }],
+    [true, 'a place no longer there', gone],
+    [true, 'one gone on a day not known', { ...gone, period: { ended: true, until: null } }],
+    // The Colossus of Rhodes fell in 226 BC; no place ends on a day still ahead, or on 31 February.
+    [true, 'one gone before our era', { ...gone, period: { ended: true, until: day(-226) } }],
+    [false, 'one gone on a day still ahead', { ...gone, period: { ended: true, until: day(3000) } }],
+    [false, 'one gone on no day of the calendar', { ...gone, period: { ended: true, until: { year: 1966, month: 2, day: 31 } } }],
+    [false, 'one gone for no reason', { ...gone, reasonCode: undefined }],
+    [false, 'one gone for a reason of a place taken back', { ...gone, reasonCode: 'never-gone' }],
+    [true, 'a place taken back', { ...gone, seen, period: stands, reasonCode: 'never-gone' }],
+    [false, 'one taken back for a reason of a gone one', { ...gone, seen, period: stands, reasonCode: 'missing-from-rule' }],
+    [false, 'one that stands with a day it ended', { ...gone, seen, period: { ended: false, until: day(1966) }, reasonCode: 'never-gone' }],
+    [false, 'one that stands with how it ended', { ...gone, seen, period: { ...stands, ending: 'destroyed' }, reasonCode: 'never-gone' }],
+    [true, "an end corrected, apart from the source's", { ...gone, seen, reasonCode: 'official-notice' }],
+    [false, "an end corrected for a first end's reason", { ...gone, seen }],
+    [false, 'a standing given another start', { ...gone, period: { ...gone.period, from: day(1900) } }],
+    [false, 'a standing added', { act: 'add', fact: 'stood', period: gone.period, reasonCode: 'other' }],
+    [false, 'a standing taken off', { act: 'remove', fact: 'stood', seen, reasonCode: 'other' }],
+    // A place does not close: a kind's standing does, as the Rodin Gallery closed as a museum in 2016.
+    [false, 'a place that closed', closed],
+    [true, 'a kind that closed', { ...closed, of: { kindId: 2 } }],
+    // A kind is a row: one past the integer column's last is refused before any lookup.
+    [true, "the integer column's last kind", { ...closed, of: { kindId: 2147483647 } }],
+    [false, 'a kind past it', { ...closed, of: { kindId: 2147483648 } }],
   ])('%s: %s', (taken, _name, body) => {
     expect(datedFactChangeBodySchema.safeParse(body).success).toBe(taken);
   });

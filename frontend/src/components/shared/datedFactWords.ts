@@ -7,11 +7,14 @@
  */
 
 import type { DATED_FACTS, DatedFact } from '@tyr/shared/datedFacts';
+import type { PlaceEnding } from '@tyr/shared/lifetime';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { HeldDatedFact } from '../../api/datedFacts';
 import { roleWords } from '../../utils/experienceTypes';
 import { dayWords, type PickedDay } from './DayChoice';
+import { KIND_ENDING_CHOICES, PLACE_ENDING_CHOICES } from './EndingChoice';
 import { onTheDatesLine, wordsOfUse } from './noLongerWords';
+import { endingWord } from './periodWords';
 import { periodDays } from './stayWords';
 
 /** A period as the form holds it, an end undefined until it is a day. */
@@ -22,10 +25,13 @@ export interface TypedPeriod {
   until: PickedDay | null | undefined;
 }
 
-/** What the form of every fact says: its title while one is added and on a change, and what its first day is. */
+/** What the form of every fact says. */
 interface FormWords {
+  /** Its title while a period is added, or ended. */
   addTitle: string;
+  /** Its title on a change of a day held. */
   changeTitle: string;
+  /** What its first day is, or the one day it has. */
   since: string;
 }
 
@@ -55,11 +61,22 @@ export interface StartWords extends FormWords {
   records: (day: PickedDay | null) => string;
 }
 
+/** The words of a fact that is an end alone (`days: 'end'`), how it ended beside it. */
+export interface EndWords extends FormWords {
+  /** How it may have ended: a kind closes too, a place does not. */
+  endings: readonly PlaceEnding[];
+  /** What the button records: "destroyed 8 March 1966", "ended, date not known". */
+  ended: (day: PickedDay | null, ending: PlaceEnding | null) => string;
+}
+
+type WordsOfDays = { span: SpanWords; start: StartWords; end: EndWords };
 /** The facts whose periods are rows of their own (`DatedFactRows`). */
 export type SpanFact = { [F in DatedFact]: (typeof DATED_FACTS)[F]['days'] extends 'span' ? F : never }[DatedFact];
 type KindOfFact = NonNullable<HeldDatedFact['of']>;
-/** A fact of a kind (`ofKind`) is worded by the kind it is in. */
-type WordsFor<F extends DatedFact, Words> = (typeof DATED_FACTS)[F]['ofKind'] extends true ? (of: KindOfFact) => Words : Words;
+/** A fact of a kind (`ofKind`) is worded by the kind it is in, and one of either by whether it is in one. */
+type WordsFor<F extends DatedFact, Words = WordsOfDays[(typeof DATED_FACTS)[F]['days']]> = {
+  true: (of: KindOfFact) => Words; false: Words; either: (of?: KindOfFact) => Words;
+}[`${(typeof DATED_FACTS)[F]['ofKind']}`];
 
 /** Whether the card's dates show the use (`onTheDatesLine`); a day not typed yet leaves it unsaid. */
 function shownOnCard({ from, ended, until }: TypedPeriod): boolean {
@@ -68,7 +85,7 @@ function shownOnCard({ from, ended, until }: TypedPeriod): boolean {
   return onTheDatesLine({ from: dated(from), ended, until: dated(until) });
 }
 
-export const DATED_FACT_WORDS: { readonly [F in DatedFact]: WordsFor<F, F extends SpanFact ? SpanWords : StartWords> } = {
+export const DATED_FACT_WORDS: { readonly [F in DatedFact]: WordsFor<F> } = {
   ruined: {
     row: () => 'In ruins',
     link: 'It stood in ruins…', addTitle: 'It stood in ruins', changeTitle: 'Change the ruin',
@@ -107,19 +124,26 @@ export const DATED_FACT_WORDS: { readonly [F in DatedFact]: WordsFor<F, F extend
       records: (day) => `${role} since ${day ? dayWords(day) : 'it was built'}`,
     };
   },
+  stood: (of) => ({
+    addTitle: of ? `It no longer stands in ${of.kindName}` : 'It no longer stands', changeTitle: 'Change the end', since: 'Ended on',
+    endings: of ? KIND_ENDING_CHOICES : PLACE_ENDING_CHOICES,
+    ended: (day, ending) => endingWord(ending).toLowerCase() + (day ? ` ${dayWords(day)}` : ', date not known'),
+  }),
 };
 
 /** The words of a fact as the read gave it, its kind's where it is a fact of one. */
-export function wordsOf({ fact, of }: HeldDatedFact): SpanWords | StartWords {
+export function wordsOf({ fact, of }: HeldDatedFact): SpanWords | StartWords | EndWords {
   const words = DATED_FACT_WORDS[fact];
   return typeof words === 'function' ? words(of!) : words;
 }
 
-/** What the form's one button records: "in ruins from 1945 until 2005", "a memorial since 1966". */
+/** What the form's one button records: "in ruins from 1945 until 2005", "a memorial since 1966", "destroyed 8 March 1966". */
 export function recordsWords(
-  words: SpanWords | StartWords, { what, from, ended, until }: { what?: string; from: PickedDay | null; ended: boolean; until: PickedDay | null },
+  words: SpanWords | StartWords | EndWords,
+  { what, from = null, ended, until, ending = null }: { what?: string; from?: PickedDay | null; ended: boolean; until: PickedDay | null; ending?: PlaceEnding | null },
 ): string {
   if ('none' in words) return words.records(from);
+  if ('ended' in words) return words.ended(until, ending);
   const row = words.row(what);
   return `${row.charAt(0).toLowerCase()}${row.slice(1)} ${periodDays(from, ended, until)}`;
 }

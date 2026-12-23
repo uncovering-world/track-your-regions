@@ -836,8 +836,11 @@ export function closedStanding(stood: readonly SourcedPeriod[], today: CalendarD
   return [...begun.slice(0, -1), { ...last, ended: true, until: end.until, ending: end.ending }];
 }
 
-/** A standing period open since a date not known: a curator's word that a place stands, with nothing known of when it began. */
-const OPEN_UNDATED: SourcedPeriod = { from: null, ended: false, until: null, ending: null, what: null };
+/**
+ * A standing period open since a date not known: a place that stands, with
+ * nothing known of when it began, on a curator's word or since it holds no list.
+ */
+export const OPEN_UNDATED: SourcedPeriod = { from: null, ended: false, until: null, ending: null, what: null };
 
 /**
  * The standing periods once a curator takes a *lost* back: the last one open

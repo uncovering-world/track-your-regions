@@ -30,7 +30,7 @@ import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { AnswerChoice, answerNote, NotSure, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
 import { chosenDay, DayChoice, dayWords, NOTHING_TYPED, type DayPick, type PickedDay, type TypedDay } from '../shared/DayChoice';
-import { EndingChoice, type PlaceEndingChoice } from '../shared/PlaceDatesSection';
+import { EndingChoice, type PlaceEndingChoice } from '../shared/EndingChoice';
 import { endingWord, periodDateWords, standingRows, type DateRow, type PeriodDate } from '../shared/periodWords';
 import { conditionDays } from '../shared/stayWords';
 import { roleWords } from '../../utils/experienceTypes';

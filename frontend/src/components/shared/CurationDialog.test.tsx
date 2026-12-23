@@ -372,7 +372,7 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
     });
     // Art Museums reads a start, so its one open period is its start's row (#3133).
     vi.mocked(fetchDatedFacts).mockResolvedValueOnce({ facts: [{
-      fact: 'began', of: { kindId: 2, kindName: 'Art Museums', type: 'art museum', canAnswer: true }, periods: [], source: null, addable: true, choices: [],
+      fact: 'began', of: { kindId: 2, kindName: 'Art Museums', type: 'art museum', canAnswer: true }, periods: [], source: null, readFrom: null, byCurator: false, addable: true, choices: [],
     }] });
     const answer = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
     answer.mockReset();

@@ -37,7 +37,7 @@ const since = (year: number) => ({ from: on(year), ended: false, until: null, en
 
 /** The read of a place founded in a year or in none, where one may be added or not. */
 const facts = (founded: number | null, addable = false): PlaceDatedFacts => ({
-  facts: [{ fact: 'founded', periods: founded === null ? [] : [since(founded)], source: founded === null ? null : 'Art Museums', addable, choices: [] }],
+  facts: [{ fact: 'founded', periods: founded === null ? [] : [since(founded)], source: founded === null ? null : 'Art Museums', readFrom: null, byCurator: false, addable, choices: [] }],
 });
 
 /** The section on a place standing from one year, over what the read of its dated facts gives. */

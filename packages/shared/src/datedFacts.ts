@@ -91,22 +91,49 @@ export const DATED_FACTS = {
       remove: ['place-history', 'source-page', 'other'],
     },
   },
+  /**
+   * Whether it stands, and until when it stood (#2649, ADR-0217 decision 5):
+   * Nelson's Pillar until 8 March 1966, destroyed. The place's, or a kind's:
+   * the Rodin Gallery closed as a museum in 2016, and its building stands
+   * (#3093). It is ended, told another end, or said to stand again.
+   */
+  stood: {
+    days: 'end',
+    ofKind: 'either',
+    named: false,
+    endsUnknown: true,
+    reasons: {
+      end: ['missing-from-rule', 'other'],
+      change: ['source-page', 'place-history', 'official-notice', 'other'],
+      reopen: ['never-gone', 'rebuilt', 'other'],
+    },
+  },
 } as const satisfies Record<string, {
-  /** Which days its period takes: from one until another, or its start alone, and then the list holds one at most. */
-  days: 'span' | 'start';
-  /** Whether it is a fact of one kind the place is in, which an act names, and not of the place. */
-  ofKind: boolean;
+  /**
+   * Which days its period takes: from one until another; its start alone, and
+   * then the list holds one at most; or its end alone, and then an act is a
+   * change of the list's last period, which keeps its start and may say how it ended.
+   */
+  days: 'span' | 'start' | 'end';
+  /** Whether it is a fact of one kind the place is in, which an act names, of the place, or of either. */
+  ofKind: boolean | 'either';
   /** Whether a period names what it was (`what`). */
   named: boolean;
   /** Whether a period may have ended on a day not known. */
   endsUnknown: boolean;
-  reasons: Record<DatedFactAct, readonly string[]>;
+  /** By act, one that is not here not being taken; a change that ends an open period (`end`) or opens an ended one (`reopen`) may ask its own. */
+  reasons: Partial<Record<DatedFactAct | 'end' | 'reopen', readonly string[]>>;
 }>;
 
 export type DatedFact = keyof typeof DATED_FACTS;
 
+type ReasonsOf<Reasons> = Reasons[keyof Reasons];
 /** A reason some act on a dated fact offers. */
-export type DatedFactReason = (typeof DATED_FACTS)[DatedFact]['reasons'][DatedFactAct][number];
+export type DatedFactReason = Extract<{ [F in DatedFact]: ReasonsOf<(typeof DATED_FACTS)[F]['reasons']> }[DatedFact], readonly string[]>[number];
 
-/** The reasons one act on one fact offers. */
-export const datedFactReasons = (fact: DatedFact, act: DatedFactAct): readonly DatedFactReason[] => DATED_FACTS[fact].reasons[act];
+/** The reasons one act on one fact offers, a change by whether the period had ended (`was`) and has (`now`); none where the fact takes no such act. */
+export function datedFactReasons(fact: DatedFact, act: DatedFactAct, was = false, now = was): readonly DatedFactReason[] {
+  const reasons: Partial<Record<DatedFactAct | 'end' | 'reopen', readonly DatedFactReason[]>> = DATED_FACTS[fact].reasons;
+  const turned = was ? reasons.reopen : reasons.end;
+  return (act === 'change' && was !== now ? turned : undefined) ?? reasons[act] ?? [];
+}

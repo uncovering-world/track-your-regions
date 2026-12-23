@@ -9,6 +9,8 @@ import { placeTimeOf, placeTimeSql } from './placeTime.js';
 import { writeLifetime, type LifetimeGate } from '../../services/sync/lifetimeWrites.js';
 import { flagMissingExperiences } from '../../services/sync/missingDetection.js';
 import { answerStandingUnderLock } from './standingController.js';
+import { changeDatedFact } from './datedFactsController.js';
+import { datedFactChangeBodySchema } from '../../types/index.js';
 import { setListed } from '../../testSupport/listings.js';
 
 /**
@@ -81,6 +83,14 @@ async function runSays(id: number, stood: SourcedPeriod[]): Promise<void> {
   });
 }
 
+/** A curator's *It still stands* in the Dates section, on a place that ended on no known day. */
+const stands = (id: number, from: SourcedDate | null) => changeDatedFact({
+  params: { id }, caller: { id: userId, role: 'admin' } as Express.User,
+  body: datedFactChangeBodySchema.parse({
+    act: 'change', fact: 'stood', seen: { from, ended: true, until: null }, period: { ended: false, until: null }, reasonCode: 'never-gone',
+  }),
+});
+
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1::int[])', [PLACES]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
@@ -146,11 +156,8 @@ describe("a curator's lost is the end of the place's standing (#2584, #2649)", (
     await runSays(KAKHOVKA, [open(year(1956))]);
     await answerStandingUnderLock(KAKHOVKA, userId, null, { answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } });
 
-    const taken = await answerStandingUnderLock(KAKHOVKA, userId, null, {
-      answer: 'stands', reasonCode: 'never-gone', expected: { gone: true },
-    });
+    expect(await stands(KAKHOVKA, year(1956))).toEqual({ experienceId: KAKHOVKA });
 
-    expect(taken.refusal).toBeUndefined();
     expect(await standing(KAKHOVKA)).toEqual({ gone: false, stands: true, recordStands: true });
     expect(await periods(KAKHOVKA)).toEqual([
       { from_year: 1956, ended: false, until_year: null, source_id: CURATOR_SOURCE_ID, decided_by: userId, decided: true },
@@ -167,9 +174,7 @@ describe("a curator's lost is the end of the place's standing (#2584, #2649)", (
     ]);
     expect(await standing(KAKHOVKA)).toMatchObject({ gone: true, stands: false });
 
-    await answerStandingUnderLock(KAKHOVKA, userId, null, {
-      answer: 'stands', reasonCode: 'never-gone', expected: { gone: true },
-    });
+    await stands(KAKHOVKA, null);
     expect(await periods(KAKHOVKA)).toEqual([
       { from_year: null, ended: false, until_year: null, source_id: CURATOR_SOURCE_ID, decided_by: userId, decided: true },
     ]);
@@ -183,9 +188,7 @@ describe("a curator's lost is the end of the place's standing (#2584, #2649)", (
     await runReads(KAKHOVKA, [goneUndated], { held: false });
     expect(await standing(KAKHOVKA)).toMatchObject({ gone: true, stands: false });
 
-    await answerStandingUnderLock(KAKHOVKA, userId, null, {
-      answer: 'stands', reasonCode: 'never-gone', expected: { gone: true },
-    });
+    await stands(KAKHOVKA, null);
     // A trusted source would write its view over a list of none: the curator's open period is what it keeps.
     await runReads(KAKHOVKA, [goneUndated], { gated: false });
 

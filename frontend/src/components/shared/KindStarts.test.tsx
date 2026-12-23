@@ -26,7 +26,7 @@ const said = (year: number) => ({ from: { year, month: null, day: null }, ended:
 const MEMORIAL = { kindId: MONUMENTS, kindName: 'Monuments & memorials', type: 'memorial', canAnswer: true };
 /** A start in a kind as the read gives it, a memorial's where no other is named; none held for since it was built. */
 const start = (from: ReturnType<typeof on> | null, of: HeldDatedFact['of'] = MEMORIAL): HeldDatedFact => ({
-  fact: 'began', of, periods: from ? [since(from)] : [], source: from ? 'Curators' : null, addable: !from, choices: [],
+  fact: 'began', of, periods: from ? [since(from)] : [], source: from ? 'Curators' : null, readFrom: null, byCurator: from !== null, addable: !from, choices: [],
 });
 
 /** The rows of a place whose present standing began in one year. */

@@ -23,13 +23,13 @@ import { createError, notFound, Refusal } from '../../middleware/errorHandler.js
 import { loggedRegion } from '../../middleware/auth.js';
 import type { DatedFactChange, idParamSchema } from '../../types/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import type { SourcedDate, SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import { OPEN_UNDATED, type HeldPeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
-import { membershipOfferedSql, MEMBERSHIPS } from '../../db/membership.js';
+import { CURATOR_SOURCE_ID, membershipOfferedSql, MEMBERSHIPS } from '../../db/membership.js';
 import { statedByCurator } from '../../db/statedBy.js';
 import { DATED_FACT_RULES, type DatedFactMove, type DatedFactRefusal } from './datedFacts.js';
 import { answersKind, resolveExperienceScope } from './experienceScope.js';
-import { factKindsOf, type FactKind } from './kindStart.js';
+import { factKindsOf, NOTHING_DIFFERS, type FactKind } from './kindStart.js';
 import { sourcedDay } from './kindListingController.js';
 import { placeScope } from './pastPositionsController.js';
 
@@ -40,6 +40,27 @@ async function kindsOf(client: Pick<PoolClient, 'query'>, experienceId: number):
       WHERE m.experience_id = $1 AND ${membershipOfferedSql('m')} ORDER BY m.kind_id`, [experienceId],
   );
   return rows.map((row) => row.kind_id);
+}
+
+/**
+ * The periods an act on the fact may name, those of its list. A fact that is
+ * an end alone (`days: 'end'`) is of a place that stands: where it holds no
+ * list, one period open since a date not known.
+ */
+const periodsOf = (fact: DatedFact, held: HeldPeriods | undefined): readonly SourcedPeriod[] =>
+  held?.periods ?? (DATED_FACTS[fact].days === 'end' ? [OPEN_UNDATED] : []);
+
+/** The source a run read the list from, and the item that source knows the place by; null where none is held and on a curator's own. */
+async function readFrom(experienceId: number, held: HeldPeriods | undefined): Promise<HeldDatedFact['readFrom']> {
+  if (!held || held.sourceId === CURATOR_SOURCE_ID) return null;
+  const { rows: [source] } = await pool.query<{ source: string; item: string | null }>(
+    `SELECT src.name AS source,
+            (SELECT m.external_id FROM ${MEMBERSHIPS} m
+              WHERE m.experience_id = $1 AND m.source_id = src.id AND m.external_id ~ '^Q[1-9][0-9]*$'
+              ORDER BY m.id LIMIT 1) AS item
+       FROM experience_sources src WHERE src.id = $2`, [experienceId, held.sourceId],
+  );
+  return source ?? null;
 }
 
 /**
@@ -57,19 +78,20 @@ export async function getDatedFacts(
   const listed = async (fact: DatedFact, kind: FactKind | null): Promise<HeldDatedFact> => {
     const rule = DATED_FACT_RULES[fact];
     const held = await rule.held(pool, experienceId, kind);
-    const periods = held?.periods ?? [];
+    const periods = periodsOf(fact, held);
     return {
       fact,
       ...(kind ? { of: await shownKind(experienceId, caller, kind) } : {}),
       periods: periods.map(({ from, ended, until, ending, what }) => ({ from, ended, until, ending, ...(what ? { what } : {}) })),
       source: await rule.whose(pool, held),
+      readFrom: await readFrom(experienceId, held),
+      byCurator: held !== undefined && statedByCurator(held),
       addable: rule.addable(kindIds, place?.claims ?? []) && !holdsItsOne(fact, periods),
       choices: [...rule.choices(kindIds)],
     };
   };
   const facts = await Promise.all((Object.keys(DATED_FACT_RULES) as DatedFact[]).map(async (fact) => {
-    const { kinds } = DATED_FACT_RULES[fact];
-    const of = kinds ? await factKindsOf(pool, experienceId, kinds.ids) : [null];
+    const of = await DATED_FACT_RULES[fact].listedFor(pool, experienceId);
     return Promise.all(of.map((kind) => listed(fact, kind)));
   }));
   return { facts: facts.flat() };
@@ -112,19 +134,21 @@ function keptEnd(sent: { year: number; month: number | null; day: number | null 
 /**
  * The act as the list takes it: the period it is on, `was`, and the period it
  * writes, `now`, which keeps each end the curator left as it was and, where
- * its name stays, the Wikidata class it was read as (`useClass`). Null where
- * the list no longer holds the period.
+ * its name stays, the Wikidata class it was read as (`useClass`). A start the
+ * act does not state is the held one, and an end alone is the last period's.
+ * Null where the list no longer holds the period.
  */
 export function moveOf(held: readonly SourcedPeriod[], body: DatedFactChange): DatedFactMove | null {
   const { act } = body;
-  const was = act === 'add' ? undefined : held.find((one) => samePeriod(one, body.seen));
+  const named = DATED_FACTS[body.fact].days === 'end' ? held.slice(-1) : held;
+  const was = act === 'add' ? undefined : named.find((one) => samePeriod(one, body.seen));
   if (act !== 'add' && !was) return null;
   if (act === 'remove') return { act, was };
-  const { from, ended, until, what = null } = body.period;
+  const { from, ended, until, ending = null, what = null } = body.period;
   return {
     act, was,
     now: {
-      from: keptEnd(from, was?.from), ended, until: keptEnd(until, was?.until), ending: null, what,
+      from: from === undefined ? was?.from ?? null : keptEnd(from, was?.from), ended, until: keptEnd(until, was?.until), ending, what,
       ...(was?.useClass && was.what === what ? { useClass: was.useClass } : {}),
     },
   };
@@ -161,21 +185,21 @@ export async function changeDatedFact(
     if (!locked) throw notFound('Experience not found');
     const kind = kindId === undefined ? null : await kindActedOn(client, experienceId, caller.id, kindId);
     const held = await rule.held(client, experienceId, kind);
-    const periods = held?.periods ?? [];
+    const periods = periodsOf(body.fact, held);
     const move = moveOf(periods, body);
     if (!move) return refuse({ status: 409, error: `That ${rule.one} is no longer there. Reload to see it` });
     const { was, now } = move;
     if (!was && holdsItsOne(body.fact, periods)) return refuse({ status: 409, error: `A ${rule.one} is already there. Reload to see it` });
     // A run's dates saved as they are become the curator's; a curator's own would only repeat themselves in the log.
     if (held && was && now && samePeriod(was, now) && statedByCurator(held)) {
-      return refuse({ status: 409, error: 'Already answered: nothing here differs from what is recorded' });
+      return refuse({ status: 409, error: NOTHING_DIFFERS });
     }
     const barred = now && rule.barred(move, await kindsOf(client, experienceId));
     if (barred) return refuse(barred);
     const written = await rule.write(client, locked.lock, { periods: listAfter(periods, move), move, curatorId: caller.id, kind });
     if ('refusal' in written) return refuse(written.refusal);
     await logCurationAct(client, {
-      experienceId, curatorId: caller.id, regionId, action: rule.action, reasonCode: body.reasonCode,
+      experienceId, curatorId: caller.id, regionId, action: rule.action(move), reasonCode: body.reasonCode,
       ...(kind ? { membership: { id: kind.id, kindId: kind.kindId } } : {}),
       details: { ...rule.logged(move), ...written.moved, ...(body.note ? { note: body.note } : {}) },
     });
