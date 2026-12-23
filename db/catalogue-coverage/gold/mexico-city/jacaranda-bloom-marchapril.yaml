@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jacaranda-bloom-marchapril
+ids: {}
+statements:
+  name: Jacaranda bloom
+  alias: [Jacaranda season, Jacarandas]
+  shape: none
+  placed_in: {value: Mexico > Mexico City, source: "https://mexiconewsdaily.com/mexico-city-plus/when-cdmx-turns-purple-jacarandas-in-mexico-city/"}
+  season: {value: "held:02-20/04-30~", source: "https://mexiconewsdaily.com/mexico-city-plus/when-cdmx-turns-purple-jacarandas-in-mexico-city/", note: "from the last weeks of February until well into April, best in March and April; the weather moves it by some weeks"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/02/27/temporada-de-jacarandas-2026-cuando-inicia-y-donde-verlas-en-cdmx/", note: "in streets and parks"}
+  picture: "Condesa Mexico City neighborhood main street jacaranda flowering.jpg"
+kinds:
+  seasonal-phenomena: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Tatsugoro_Matsumoto"
+  - "https://es.wikipedia.org/wiki/Jacaranda_mimosifolia"
+  - "https://mexiconewsdaily.com/mexico-city-plus/when-cdmx-turns-purple-jacarandas-in-mexico-city/"
+  - "https://www.infobae.com/mexico/2026/02/27/temporada-de-jacarandas-2026-cuando-inicia-y-donde-verlas-en-cdmx/"
+  - "https://www.infobae.com/mexico/2026/03/11/la-razon-por-la-que-las-jacarandas-se-han-convertido-en-un-emblema-de-la-ciudad-de-mexico/"
+unmodelled:
+  - fact: "Jacarandas flower in streets and parks all over Mexico City, along Paseo de la Reforma, in Chapultepec, at the Hemiciclo a Juárez and round the Kiosco Morisco among them"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+notes: |
+  For some weeks in spring the trees stand in violet flower and carpet the paths with it. Paseo de la Reforma, the
+  forest of Chapultepec, the Hemiciclo a Juárez and the park of the Kiosco Morisco in Santa María la Ribera are good
+  places to see it.
+  The tree is from South America. That it lines Mexico City's avenues is owed to a Japanese gardener, Tatsugoro
+  Matsumoto, who settled in Mexico in 1896. President Pascual Ortiz Rubio wished for cherry trees like those of
+  Washington; Matsumoto told him that they would not flower in so warm a climate, and proposed the jacaranda. Mexico
+  News Daily calls the gardener Sashiro and has him at work on the avenues already under President Obregón in the
+  1920s; Tatsugoro's son was Sanshiro.
+  No Wikidata item of the bloom was found.

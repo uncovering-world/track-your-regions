@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-cera
+ids: {wikidata: Q135431671}
+statements:
+  name: Museo de Cera de la Ciudad de México
+  alias: [Museo de Cera, Wax Museum]
+  shape: point
+  location: {lat: 19.42838, lon: -99.15703}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: colonia-juarez, source: "https://es.wikipedia.org/wiki/Colonia_Juárez_(Ciudad_de_México)"}
+  construction:
+    - {from: "1900~", until: "1904", source: "https://mexicocity.cdmx.gob.mx/venues/wax-figures-museum/", note: "the house"}
+    - {until: "1979", source: "https://es.wikipedia.org/wiki/Colonia_Juárez_(Ciudad_de_México)", note: "restored to take the museum"}
+  maker: {value: Antonio Rivas Mercado, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/wax-figures-museum/"}
+  stood: {from: "1904", source: "https://mexicocity.cdmx.gob.mx/venues/wax-figures-museum/"}
+  use:
+    - {value: private house, until: "", source: "https://mexicocity.cdmx.gob.mx/venues/wax-figures-museum/"}
+    - {value: restaurant, until: "", source: "https://mexicocity.cdmx.gob.mx/venues/wax-figures-museum/"}
+    - {value: music research centre, until: "", source: "https://mexicocity.cdmx.gob.mx/venues/wax-figures-museum/", note: "for a short time"}
+    - {value: museum, from: "1979", source: "https://es.wikipedia.org/wiki/Colonia_Juárez_(Ciudad_de_México)"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/07/25/harry-styles-llega-al-museo-de-cera-de-cdmx-horarios-precios-y-ubicacion/", note: "daily 11:00-19:00, 220 pesos (July 2026); 10:00-17:00 by the city's page"}
+  visible: something
+  address: "Londres 6, Juárez"
+  website: "https://museodecera.com.mx/"
+  picture: "WaxMuseumMexicoCity.JPG"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Colonia_Juárez_(Ciudad_de_México)"
+  - "https://en.wikipedia.org/wiki/Colonia_Juárez,_Mexico_City"
+  - "https://mexicocity.cdmx.gob.mx/venues/wax-figures-museum/"
+  - "https://www.infobae.com/mexico/2026/07/25/harry-styles-llega-al-museo-de-cera-de-cdmx-horarios-precios-y-ubicacion/"
+unmodelled:
+  - fact: "The lawyer José Natividad Macías lived in the house at Londres 6 in Mexico City that is the Museo de Cera now"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+notes: |
+  Wax figures of Mexican and foreign singers, actors, footballers, presidents and heroes. One of Harry Styles was
+  added in July 2026. The museum of Ripley's Believe It or Not is next door, and one ticket can cover both.
+  The house is worth the look by itself: an Art Nouveau mansion by the architect of the Ángel de la Independencia,
+  with stained glass and parquet. It stood empty after its owner's death and was to be pulled down before the museum
+  bought it. María Félix was married to Alex Berger in it in 1956.

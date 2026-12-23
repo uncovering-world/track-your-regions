@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mexico-city-grand-prix-formula-1
+ids: {wikidata: Q8109}
+statements:
+  name: Mexico City Grand Prix
+  alias: [Mexican Grand Prix, Gran Premio de la Ciudad de México, Gran Premio de México]
+  shape: none
+  placed_in: Mexico > Mexico City > Iztacalco
+  held_at: {value: autodromo-hermanos-rodriguez, source: "https://en.wikipedia.org/wiki/2026_Mexico_City_Grand_Prix"}
+  season: {value: "held:10/11", source: "https://www.infobae.com/mexico/deportes/2026/11/02/gp-de-mexico-2027-conoce-las-fechas-para-poder-adquirir-tus-entradas-y-disfrutar-de-la-formula-1-en-cdmx/", note: "three days round the end of October"}
+  occurrence: {from: "2026-10-30", until: "2026-11-01", source: "https://en.wikipedia.org/wiki/2026_Mexico_City_Grand_Prix", note: "the race on 1 November"}
+  access: {value: open, source: "https://www.infobae.com/mexico/deportes/2026/11/02/gran-premio-de-la-ciudad-de-mexico-rompe-record-de-asistencia-todo-lo-que-dejo-el-fin-de-semana/", note: "by ticket"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mexican_Grand_Prix"
+  picture: "2021 Mexico City Grand Prix (51349315666).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/2026_Mexico_City_Grand_Prix"
+  - "https://es.wikipedia.org/wiki/Gran_Premio_de_México"
+  - "https://www.infobae.com/mexico/deportes/2026/11/02/gp-de-mexico-2027-conoce-las-fechas-para-poder-adquirir-tus-entradas-y-disfrutar-de-la-formula-1-en-cdmx/"
+  - "https://www.infobae.com/mexico/deportes/2026/11/02/gran-premio-de-la-ciudad-de-mexico-rompe-record-de-asistencia-todo-lo-que-dejo-el-fin-de-semana/"
+  - "https://mexiconewsdaily.com/sports/record-crowd-checo-perez-mexico-city-grand-prix/"
+unmodelled:
+  - fact: "The Mexican Grand Prix was first held in Mexico City on 4 November 1962, outside the championship"
+    class: first-date
+    missing: "the date an event was first held"
+notes: |
+  Mexico's round of the Formula One world championship. The cars go through a stadium full of people near the end of
+  each lap. In 2026 it drew 405,363 people in three days, its record. Max Verstappen won, Lewis Hamilton was second,
+  and Kimi Antonelli, third, became world champion.
+  The Grand Prix was held up to 1970, from 1986 to 1992 and again since 2015, but not in 2020. It has its present name
+  since 2021. The contract runs to 2028, and the next one is announced for 29-31 October 2027, with Formula 2 for the
+  first time.
+  The Wikidata item and the articles are of the Mexican Grand Prix as a whole, always on this track.

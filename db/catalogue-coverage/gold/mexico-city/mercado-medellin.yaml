@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-medellin
+ids: {wikidata: Q18343880}
+statements:
+  name: Mercado Medellín
+  alias: [La Pequeña Habana, Mercado Melchor Ocampo, Mercado de Medellín]
+  shape: point
+  location: {lat: 19.41035, lon: -99.16343}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: roma, source: "https://mexicocity.cdmx.gob.mx/venues/mercado-medellin/", note: "in Roma Sur"}
+  stood: true
+  use: {value: market, source: "https://es.wikipedia.org/wiki/Mercado_de_Medellín"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/", note: "a public market, named among the markets of the city in June 2026; 8:00-18:00 by https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"}
+  visible: something
+  address: "Campeche 101, Roma Sur"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Mercado_de_Medellín"
+  picture: "Mercado Medellín.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Mercado_de_Medellín"
+  - "https://en.wikipedia.org/wiki/Mercado_Medellín"
+  - "https://mexicocity.cdmx.gob.mx/venues/mercado-medellin/"
+  - "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+  - "https://mexiconewsdaily.com/mexico-living/colonia-romas-best-old-school-market/"
+unmodelled: []
+notes: |
+  The neighbourhood market of Roma Sur, and the place in the city for food from the rest of Latin America: Cuban,
+  Colombian, Peruvian and Venezuelan traders sell yuca, arepas, coffee, beer and ice cream beside the fruit,
+  vegetables and meat. More than 500 stalls, some of them kitchens; the city's page names La Morenita for seafood.
+  Its official name is of the liberal politician Melchor Ocampo; people call it by the street. By the Spanish article
+  Jewish traders ran it until the earthquake of 1985, and the newcomers took their places. The city lists it as
+  intangible heritage since 2016.
+  No page read says when the building was put up.

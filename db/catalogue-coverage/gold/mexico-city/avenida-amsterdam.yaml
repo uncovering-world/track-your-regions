@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: avenida-amsterdam
+ids: {wikidata: Q5714299}
+statements:
+  name: Avenida Ámsterdam
+  alias: [Amsterdam Avenue, Avenida del Hipódromo]
+  shape: line
+  location: {lat: 19.4095, lon: -99.1714}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: condesa, source: "https://es.wikipedia.org/wiki/Avenida_Ámsterdam_(Ciudad_de_México)", note: "in the Hipódromo, one of the colonias known together as the Condesa"}
+  length_km: {value: 1.9, source: "https://es.wikipedia.org/wiki/Avenida_Ámsterdam_(Ciudad_de_México)", note: "once round the oval"}
+  construction: {from: "1924", until: "1927", source: "https://es.wikipedia.org/wiki/Avenida_Ámsterdam_(Ciudad_de_México)", note: "the race track closed in 1924 and the works of the new quarter ended in 1927"}
+  maker: {value: José Luis Cuevas Pietrasanta, role: architect, source: "https://es.wikipedia.org/wiki/Avenida_Ámsterdam_(Ciudad_de_México)", note: "he planned the quarter"}
+  stood: {from: "1927", source: "https://es.wikipedia.org/wiki/Avenida_Ámsterdam_(Ciudad_de_México)"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/avenida-amsterdam/", note: "a public street with a path for walkers down its middle"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Avenida_Ámsterdam_(Ciudad_de_México)"
+  picture: "Avenida Amsterdam - Colonia Condesa 2.JPG"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://es.wikipedia.org/wiki/Avenida_Ámsterdam_(Ciudad_de_México)"
+  - "https://en.wikipedia.org/wiki/Amsterdam_Avenue_(Mexico_City)"
+  - "https://es.wikipedia.org/wiki/Colonia_Condesa_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/avenida-amsterdam/"
+unmodelled:
+  - fact: "Pascual Ortiz Rubio, president of Mexico, lived on Avenida Ámsterdam in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "The writers Salvador Elizondo and Fernando Vallejo and the photographer Paulina Lavista lived on Avenida Ámsterdam in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A street that has no end: it goes round the Parque México in an oval, 28 m wide, because it follows the track of the
+  Condesa race course, opened in October 1910. A path under trees runs down the middle, and to walk or run a round of
+  it is what people do here.
+  Its three roundabouts have the names of volcanoes, Popocatépetl, Iztaccíhuatl and Citlaltépetl. The benches of
+  concrete and tiles, each with a lamp, are the first ones, in the Art Deco style. Among the houses are the Casas
+  Jardines at number 285, by Francisco J. Serrano. A block at the corner of Laredo fell in the earthquake of 2017.

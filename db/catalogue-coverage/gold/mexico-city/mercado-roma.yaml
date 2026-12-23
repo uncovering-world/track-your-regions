@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-roma
+ids: {}
+statements:
+  name: Mercado Roma
+  shape: point
+  location: {value: {lat: 19.41409, lon: -99.16457}, source: "https://es.wikipedia.org/wiki/Mercado_Roma"}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: roma, source: "https://es.wikipedia.org/wiki/Mercado_Roma", note: "in Roma Norte"}
+  construction: {until: "2014", source: "https://mexicocity.cdmx.gob.mx/venues/mercado-roma/", note: "an industrial building made over; the Spanish article's table of facts gives 2013 for the project"}
+  maker:
+    - {value: Michel Rojkind, role: architect, source: "https://es.wikipedia.org/wiki/Mercado_Roma", note: "with his office, Rojkind Arquitectos"}
+    - {value: Cecilia León de la Barra, role: designer, source: "https://es.wikipedia.org/wiki/Mercado_Roma", note: "the patterned floor"}
+  stood: true
+  use:
+    - {value: music bar, until: "", source: "https://es.wikipedia.org/wiki/Mercado_Roma", note: "Bar Gran León, for more than 40 years"}
+    - {value: food hall, from: "2014", source: "https://es.wikipedia.org/wiki/Mercado_Roma"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/", note: "June 2026. Ground floor daily 9:00-21:30, restaurants and bars above 13:00-2:00, by the market's own page https://mercadoroma.com/"}
+  visible: something
+  address: "Querétaro 225, Roma Norte"
+  website: "https://mercadoroma.com/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Mercado_Roma"
+  picture: "Mercado Roma (39701016555).jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Mercado_Roma"
+  - "https://mexicocity.cdmx.gob.mx/venues/mercado-roma/"
+  - "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/"
+  - "https://mercadoroma.com/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+unmodelled: []
+notes: |
+  A food hall, not a market for the week's shopping: some fifty small stalls with tacos, pozole, tapas, burgers,
+  chocolate and craft beer, eaten at long tables, and restaurants and bars on the floors above. It was the first of
+  its sort in the city and is dear by the city's measure, about 300 pesos a head (infobae, June 2026).
+  Michel Rojkind's design plays on the grid of an old market. The patterned floor is by Cecilia León de la Barra, and
+  one wall of the yard is a kitchen garden. The bar here before it was where Pepe Arévalo and his Mulatos made people
+  dance; the end of the bar is not dated.
+  No Wikidata item was found.

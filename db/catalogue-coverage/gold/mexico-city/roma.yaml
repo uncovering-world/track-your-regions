@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: roma
+ids: {wikidata: Q584381}
+statements:
+  name: Colonia Roma
+  alias: [La Roma, Roma, Roma Norte and Roma Sur]
+  shape: area
+  location: {lat: 19.41641, lon: -99.1617}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  founded: {from: "1903", source: "https://es.wikipedia.org/wiki/Plaza_Río_de_Janeiro", note: "its public deed is of 13 February 1903; the city's page https://mexicocity.cdmx.gob.mx/venues/colonia-roma/ gives 1903 too"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/06/24/el-barrio-de-la-cdmx-que-arquitectos-internacionales-estudian-como-modelo-urbanistico-y-que-hoy-es-el-mas-visitado-de-america-latina/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Colonia_Roma"
+  picture: "Edificio Balmori, Colonia Roma.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Plaza_Río_de_Janeiro"
+  - "https://en.wikipedia.org/wiki/Colonia_Roma"
+  - "https://es.wikipedia.org/wiki/Colonia_Roma"
+  - "https://mexicocity.cdmx.gob.mx/venues/colonia-roma/"
+  - "https://www.infobae.com/mexico/2026/06/24/el-barrio-de-la-cdmx-que-arquitectos-internacionales-estudian-como-modelo-urbanistico-y-que-hoy-es-el-mas-visitado-de-america-latina/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+unmodelled:
+  - fact: "William S. Burroughs lived in Colonia Roma in Mexico City in the early 1950s, and shot his wife Joan Vollmer dead there on 6 September 1951"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "The poet Ramón López Velarde lived in Colonia Roma, at Álvaro Obregón 73, from 1914 until his death in 1921; the house is a museum, the Casa del Poeta, since 1991"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "The painter Leonora Carrington had her home and studio in Colonia Roma, at Chihuahua 194, for 60 years"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "The film director Alfonso Cuarón grew up on Tepeji Street in Roma Sur, where he shot part of his film Roma of 2018"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "Álvaro Obregón, Sara Pérez de Madero, Fidel Castro, Jack Kerouac, Tina Modotti, Edward Weston, Antonieta Rivas Mercado, José Vasconcelos, Carlos Fuentes, Fernando del Paso and Pita Amor lived in Colonia Roma in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A quarter of tree-lined streets with about 1,100 mansions and other old buildings, most of them of 1906 to 1939, and
+  in them restaurants, bars, galleries and shops. Avenida Álvaro Obregón, a boulevard with trees and benches down its
+  middle, is the spine. Avenida Coahuila divides it into Roma Norte, where most visitors go, and the quieter Roma Sur.
+  Edward Walter Orrin, who owned the Orrin circus, laid it out with Pedro Lascuráin and Cassius Lamm for the rich, on
+  the pastures of the village of La Romita. By the Spanish article the streets have the names of the places where his
+  circus was applauded most.
+  To see: the Plaza Río de Janeiro and the Casa de las Brujas on it, the Edificio Balmori of 1922, the Casa Lamm, the
+  church of the Sagrada Familia, the Fuente de Cibeles, the markets Medellín and Roma, and the house of Guillermo
+  Tovar de Teresa. The rich moved away from the 1940s on, the earthquake of 1985 did great harm, and in that of 2017
+  the building at Álvaro Obregón 286 fell and killed 49 people.
+  Since 2020 many foreigners have come to live and work here, and rents have risen. A march against this went through
+  Condesa and Roma on 4 July 2025. By a count that infobae printed in June 2026, Roma Norte has 2,598 flats on Airbnb,
+  the most in the city.

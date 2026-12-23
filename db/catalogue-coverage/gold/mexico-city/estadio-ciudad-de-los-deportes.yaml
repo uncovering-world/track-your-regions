@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estadio-ciudad-de-los-deportes
+ids: {wikidata: Q1369097}
+statements:
+  name: Estadio Ciudad de los Deportes
+  alias: [Estadio Azul, Estadio de la Ciudad de los Deportes, Estadio Olímpico de la Ciudad de los Deportes, Estadio Azulgrana]
+  shape: area
+  location: {lat: 19.38339, lon: -99.17822}
+  placed_in: Mexico > Mexico City > Benito Juárez
+  construction: {from: "1944", until: "1946-10-06", source: "https://es.wikipedia.org/wiki/Estadio_de_la_Ciudad_de_los_Deportes", note: "the end is the day it was opened"}
+  maker: {value: Modesto C. Rolland, role: designer, source: "https://es.wikipedia.org/wiki/Estadio_de_la_Ciudad_de_los_Deportes", note: "the engineer"}
+  stood: {from: "1946", source: "https://es.wikipedia.org/wiki/Estadio_de_la_Ciudad_de_los_Deportes"}
+  use: {value: stadium, from: "1946-10-06", source: "https://es.wikipedia.org/wiki/Estadio_de_la_Ciudad_de_los_Deportes", note: "the home of Cruz Azul from 1996 to 2018; no club of the first division has its home here since América left in 2026, by https://www.infobae.com/mexico/2026/12/13/el-estadio-ciudad-de-los-deportes-deja-atras-el-amarillo-del-america-y-recupera-el-azul-de-cruz-azul/"}
+  closure:
+    - {from: "2024-11-02", until: "2024-11-07", source: "https://en.wikipedia.org/wiki/Estadio_Ciudad_de_los_Deportes", note: "by the authorities, for want of safety papers"}
+    - {from: "1958-01-24", until: "", source: "https://es.wikipedia.org/wiki/Estadio_de_la_Ciudad_de_los_Deportes", note: "over unpaid taxes and parking"}
+    - {from: "1959-06-25", until: "", source: "https://es.wikipedia.org/wiki/Estadio_de_la_Ciudad_de_los_Deportes", note: "shut again; league football came back in the season 1966-67"}
+  access: {value: restricted, source: "https://www.infobae.com/mexico/2026/12/13/el-estadio-ciudad-de-los-deportes-deja-atras-el-amarillo-del-america-y-recupera-el-azul-de-cruz-azul/", note: "with a ticket for a match (December 2026)"}
+  visible: something
+  address: "Calle Indiana 255, Ciudad de los Deportes"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Estadio_Ciudad_de_los_Deportes"
+  picture: "Vista aérea del Estadio de la Ciudad de los Deportes 02.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Estadio_de_la_Ciudad_de_los_Deportes"
+  - "https://en.wikipedia.org/wiki/Estadio_Ciudad_de_los_Deportes"
+  - "https://www.infobae.com/mexico/2026/12/13/el-estadio-ciudad-de-los-deportes-deja-atras-el-amarillo-del-america-y-recupera-el-azul-de-cruz-azul/"
+  - "https://mexicocity.cdmx.gob.mx/venues/estadio-ciudad-de-los-deportes/"
+unmodelled: []
+notes: |
+  A stadium in a pit: the brickworks that dug clay here left the hole, and the pitch lies below the street. It was
+  planned with the bullring beside it, the Plaza México, as part of a whole city of sport by the businessman Neguib
+  Simón; of that only the two were built. It opened with a game of American football.
+  América, Necaxa, Marte, Atlante, Pumas and Cruz Azul have all played at home here. Its names went with them:
+  Azulgrana from 1983, for Atlante, and Estadio Azul from 1996 to 2018. Its pulling down to make way for a shopping
+  centre was announced in 2016 and put off in 2018, and the firm behind it withdrew.
+  In 2026 it still had América's matches, with the first leg of the league final between Cruz Azul and Pumas on 21
+  May. In December its yellow stands were being painted blue again. It holds 34,253 people by the English article and
+  30,247 by the Spanish one.

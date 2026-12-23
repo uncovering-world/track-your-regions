@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cablebus
+ids: {wikidata: Q65166549}
+statements:
+  name: Cablebús
+  alias: [Cablebus, Mexico City Cablebús]
+  shape: line
+  length_km: {value: 24.75, source: "https://es.wikipedia.org/wiki/Cablebús", note: "its three lines, 19 stations; 25.17 in the infobox"}
+  placed_in: {value: Mexico > Mexico City, source: "https://es.wikipedia.org/wiki/Cablebús", note: "lines in Gustavo A. Madero, in Iztapalapa, and from Miguel Hidalgo to Álvaro Obregón"}
+  construction:
+    - {from: "2019-09-12", until: "2021-07-11", source: "https://es.wikipedia.org/wiki/Cablebús", note: "line 1; its branch to Tlalpexco opened on 4 March 2021"}
+    - {from: "2020-01-14", until: "2021-08-08", source: "https://es.wikipedia.org/wiki/Cablebús", note: "line 2; the end is the day it opened"}
+    - {until: "2024-09-24", source: "https://es.wikipedia.org/wiki/Cablebús", note: "line 3; the day it opened"}
+  maker:
+    - {value: Doppelmayr, role: builder, source: "https://en.wikipedia.org/wiki/Cablebús", note: "line 1"}
+    - {value: Leitner, role: builder, source: "https://en.wikipedia.org/wiki/Cablebús", note: "line 2"}
+    - {value: Grupo Indi, role: builder, source: "https://en.wikipedia.org/wiki/Cablebús", note: "line 1"}
+  stood: {from: "2021", source: "https://es.wikipedia.org/wiki/Cablebús"}
+  use: {value: cable car, from: "2021-03-04", source: "https://es.wikipedia.org/wiki/Cablebús", note: "part of the city's public transport"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/e/getting-around/cablebus-telefericos-urbanos/", note: "Monday to Friday 5:00-23:00, Saturday from 6:00, Sunday and holidays from 7:00; 7 pesos a ride with the city's transport card; it stops for a while in thunderstorms and high wind"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cablebús"
+  picture: "Cablebús Iztapalapa 01.jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Cablebús"
+  - "https://en.wikipedia.org/wiki/Cablebús"
+  - "https://mexicocity.cdmx.gob.mx/e/getting-around/cablebus-telefericos-urbanos/"
+  - "https://www.cronica.com.mx/metropoli/2026/08/04/aceleran-construccion-de-tres-nuevas-lineas-de-cablebus-beneficiaran-a-mas-de-200-mil-personas-al-dia/"
+  - "https://www.infobae.com/mexico/2026/12/13/gobierno-cdmx-mantiene-proyecto-de-la-linea-5-del-cablebus-pese-a-manifestaciones-brugada-promete-soluciones/"
+unmodelled: []
+notes: |
+  Cable cars as city buses. They were built so that people on the steep hillsides can reach the metro, and visitors
+  ride them for the view.
+  Line 2 in Iztapalapa, from the metro Constitución de 1917 to Santa Marta, passes over roofs painted with murals; at
+  10.55 km it was the longest line of its sort in public transport in 2021. Line 3 goes from Los Pinos over the forest
+  of Chapultepec to Vasco de Quiroga, with stops at the Cineteca Nacional and the PARCUR. Line 1 climbs from the metro
+  Indios Verdes to Cuautepec.
+  Lines 4, 5 and 6 were being built in December 2026, and none of them had opened.

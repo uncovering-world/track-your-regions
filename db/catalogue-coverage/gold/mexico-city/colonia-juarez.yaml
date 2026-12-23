@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: colonia-juarez
+ids: {wikidata: Q5148241}
+statements:
+  name: Colonia Juárez
+  alias: [La Juárez, Juárez, Colonia Americana]
+  shape: area
+  location: {lat: 19.4275, lon: -99.16088}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  founded: {from: "1906-03-21", source: "https://es.wikipedia.org/wiki/Colonia_Juárez_(Ciudad_de_México)", note: "four colonias were joined under the name of Juárez, a hundred years after his birth; the oldest of them, Bucareli, is of 31 October 1890"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Zona_Rosa"}
+  visible: something
+  commemorates: {value: Q182276, source: "https://es.wikipedia.org/wiki/Colonia_Juárez_(Ciudad_de_México)", note: "Benito Juárez"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Colonia_Juárez,_Mexico_City"
+  picture: "Reloj chino Bucareli.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Colonia_Juárez_(Ciudad_de_México)"
+  - "https://en.wikipedia.org/wiki/Colonia_Juárez,_Mexico_City"
+  - "https://es.wikipedia.org/wiki/Zona_Rosa_(Ciudad_de_México)"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Zona_Rosa"
+  - "https://www.infobae.com/mexico/2026/10/22/aprende-a-hacer-chocolate-en-metate-en-la-cdmx-cuanto-cuesta-y-donde-sera/"
+  - "https://www.infobae.com/mexico/2026/07/25/harry-styles-llega-al-museo-de-cera-de-cdmx-horarios-precios-y-ubicacion/"
+unmodelled:
+  - fact: "The house of the Madero family in Colonia Juárez in Mexico City, at Berlín and Liverpool, was burnt in February 1913, in the ten days that brought President Francisco I. Madero down"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "The minister José Yves Limantour and the painter Chucho Reyes, he in Calle Milán, lived in Colonia Juárez in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The long triangle between Paseo de la Reforma, Bucareli and Avenida Chapultepec. Insurgentes cuts it in two: the
+  Zona Rosa is in the west, and the east is the quieter part, with cafés, design shops and theatres among old mansions
+  and empty houses.
+  It was built for people who left the old centre, and the streets have names of European cities, by the idea of the
+  diplomat Ricardo García Granados. A lake and a marsh lay here before. The first plan for the land is of 1875. The
+  English article says that the four colonias are older, of the middle of the 19th century.
+  By the Spanish article 31 buildings of historical worth are left. The wax museum in Londres is a mansion by Antonio
+  Rivas Mercado, and the chocolate museum in Milán is a house of 1909. The Mascota flats were built for the workers of
+  the cigarette factory El Buen Tono. The Chinese Clock stands in Bucareli, on the eastern edge.
+  The earthquake of 1985 did much harm here, round the Plaza Washington above all.

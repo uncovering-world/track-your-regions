@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: turibus
+ids: {wikidata: Q6153903}
+statements:
+  name: Turibús
+  alias: [Turibus, Turibus City Tour]
+  shape: none
+  placed_in: Mexico > Mexico City
+  access: {value: open, source: "https://www.turibus.com.mx/en/cdmx/circuits/turibus-mexico-city-circuit-historic-center-route", note: "every day 9:00-19:00, 400 pesos for a day (page read in December 2026)"}
+  website: "https://www.turibus.com.mx/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Turibús"
+  picture: "Turibus en la calle Plaza Villa de Madrid.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.turibus.com.mx/en/cdmx/circuits/turibus-mexico-city-circuit-historic-center-route"
+  - "https://mexicocity.cdmx.gob.mx/e/getting-around/turibus-capital-bus-services/"
+  - "https://www.turibus.com.mx/"
+  - "https://www.cronica.com.mx/tendencias/2026/10/02/turibus-del-terror-precio-y-horarios-para-descubrir-el-lado-mas-oscuro-de-cdmx/"
+  - "https://es.wikipedia.org/wiki/Turibús"
+unmodelled:
+  - fact: "The Turibús has run in Mexico City since September 2002, and its southern circuit since May 2007"
+    class: first-date
+    missing: "the date an activity or a line began; a line that is no building states no stood"
+  - fact: "The Turibús stops at dozens of places in Mexico City, on four circuits"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+notes: |
+  The red buses with an open upper deck. One ticket is good for a day on all four circuits, the Historic Centre, the
+  South, Polanco and the Basilica, and one gets off and on at any stop. Recorded talk comes in ten languages.
+  The wait at a stop is about 30 minutes on the Centre circuit, 40 on the South, an hour on the Basilica and an hour
+  and a half on Polanco, and traffic can make it longer. The company sells day trips too, to Teotihuacan among them,
+  and evening tours, such as the one of haunted houses in October 2026.
+  Its rival is the Capital Bus. Turibús runs in other Mexican cities as well.

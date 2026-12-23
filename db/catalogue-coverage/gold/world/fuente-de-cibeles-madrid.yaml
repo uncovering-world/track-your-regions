@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q2736564}
+statements:
+  name: Fuente de Cibeles (Madrid)
+  shape: point
+  location: {lat: 40.41933, lon: -3.69309}
+  placed_in: Spain > Comunidad de Madrid > Madrid
+  access: open
+kinds:
+  public-art: {type: fountain}
+sources:
+  - "https://es.wikipedia.org/wiki/Fuente_de_Cibeles"
+unmodelled: []
+notes: |
+  In the gold as the original of the Fuente de Cibeles in Mexico City, which is a copy of 1980.

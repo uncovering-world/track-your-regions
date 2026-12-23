@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mama-rumba
+ids: {}
+statements:
+  name: Mama Rumba
+  shape: point
+  location: {value: {lat: 19.41398, lon: -99.16493}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: roma, source: "https://mexicocity.cdmx.gob.mx/venues/mama-rumba/", note: "in Roma Norte"}
+  stood: true
+  use: {value: dance club, source: "https://mexicocity.cdmx.gob.mx/venues/mama-rumba/", note: "in a house of two floors made over for it"}
+  access: {value: open, source: "https://www.salsavida.com/event/mexico/mexico-city/salsa-nights-at-mama-rumba", note: "Wednesday to Saturday 21:00-3:00 (page changed in September 2026, next night 23 December 2026)"}
+  visible: something
+  address: "Querétaro 230, Roma Norte"
+  picture: {rule: "the dance floor or the house at Querétaro 230", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+  - "https://mexicocity.cdmx.gob.mx/venues/mama-rumba/"
+  - "https://www.salsavida.com/event/mexico/mexico-city/salsa-nights-at-mama-rumba"
+unmodelled: []
+notes: |
+  The city's best known place to dance to Cuban music: a live band plays son, salsa and timba, and a DJ fills the
+  breaks. The ground floor is almost all dance floor, and the upper one looks down on it. It fills up, so come early.
+  On Wednesday and Thursday a class of Cuban salsa before the music is part of the ticket. Mojitos are the drink.
+  Wikivoyage tells of a second branch in San Ángel. No page read says when the club was opened. No Wikidata item was
+  found.

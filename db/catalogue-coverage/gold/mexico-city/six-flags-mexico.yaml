@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: six-flags-mexico
+ids: {wikidata: Q2562111}
+statements:
+  name: Six Flags México
+  alias: [Reino Aventura, El Nuevo Reino Aventura]
+  shape: area
+  location: {lat: 19.295, lon: -99.209}
+  placed_in: Mexico > Mexico City > Tlalpan
+  construction:
+    - {until: "1982-03-03", source: "https://en.wikipedia.org/wiki/Six_Flags_México", note: "the opening"}
+    - {from: "1992", until: "1993-07-03", source: "https://en.wikipedia.org/wiki/Six_Flags_México", note: "rebuilt and made larger"}
+    - {from: "1999", until: "2000-04-14", source: "https://es.wikipedia.org/wiki/Six_Flags_México", note: "rebuilt after its sale to the owner of Six Flags"}
+  stood: {from: "1982-03-03", source: "https://en.wikipedia.org/wiki/Six_Flags_México", note: "24 August 1982 in the text of the Spanish article, 3 March in its infobox"}
+  use: {value: theme park, from: "1982-03-03", source: "https://en.wikipedia.org/wiki/Six_Flags_México"}
+  closure:
+    - {from: "1992", until: "1993-07-03", source: "https://en.wikipedia.org/wiki/Six_Flags_México"}
+    - {until: "2000-04-14", source: "https://es.wikipedia.org/wiki/Six_Flags_México", note: "for the works after the sale of March 1999; the day it shut is not given"}
+  access: {value: open, source: "https://www.cronica.com.mx/tendencias/2026/11/26/hoy-inicia-christmas-in-the-park-de-six-flags-fechas-horarios-y-precios-para-el-evento-navideno/", note: "by ticket: 10:00-22:00 as a rule in the Christmas season to 17 January 2027, a day 1,149 pesos (November 2026)"}
+  visible: something
+  address: "Carretera Picacho-Ajusco km 1.5"
+  website: "https://www.sixflags.com/mexico"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Six_Flags_México"
+  picture: "Batman The Ride and Superman el Último Escape.jpg"
+kinds:
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Six_Flags_México"
+  - "https://es.wikipedia.org/wiki/Six_Flags_México"
+  - "https://www.cronica.com.mx/tendencias/2026/11/26/hoy-inicia-christmas-in-the-park-de-six-flags-fechas-horarios-y-precios-para-el-evento-navideno/"
+  - "https://www.sixflags.com/mexico"
+  - "https://mexicocity.cdmx.gob.mx/venues/six-flags-mexico/"
+unmodelled: []
+notes: |
+  A park of roller coasters on the way up to the Ajusco, the biggest of the city. Superman el Último Escape and
+  Medusa, rebuilt in steel on wood, are the rides people come for, among more than 35; one part is for small children.
+  In October it has the Festival del Terror and at the end of the year Christmas in the Park.
+  It began as Reino Aventura, a Mexican park, where the orca Keiko lived. In 2000 it became the first Six Flags
+  outside the United States and Canada.
+  A bus goes from the metro station Universidad in about 40 minutes.

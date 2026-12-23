@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: narvarte
+ids: {}
+statements:
+  name: Narvarte
+  alias: [Colonia Narvarte, La Narvarte]
+  shape: area
+  location: {value: {lat: 19.39167, lon: -99.15694}, source: "https://en.wikipedia.org/wiki/Colonia_Narvarte"}
+  placed_in: Mexico > Mexico City > Benito Juárez
+  founded: {from: "194X", source: "https://en.wikipedia.org/wiki/Colonia_Narvarte", note: "developed from the 1940s on"}
+  access: {value: open, source: "https://foodandpleasure.com/colonia-narvarte-cdmx/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Colonia_Narvarte"
+  picture: "Calle Concepción Beístegui en primavera.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Colonia_Narvarte"
+  - "https://es.wikipedia.org/wiki/Colonia_Narvarte"
+  - "https://foodandpleasure.com/colonia-narvarte-cdmx/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Del_Valle"
+unmodelled:
+  - fact: "The composer Agustín Lara spent some seasons in the Narvarte in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "The writer Parménides García Saldaña grew up in the Narvarte in Mexico City, at Tajín 451"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "The actor and singer Pedro Infante lived in Calle Rébsamen in the Narvarte in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The writer Sergio Loo lived all his life in the Narvarte in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A quarter of the middle class south of the Viaducto and of Roma, with wide streets, trees down the middle of its
+  avenues, and houses in the Art Deco, Californian and Functionalist styles. People go there to eat: taquerías, cafés
+  and small restaurants. The jacarandas of Calle Concepción Beistegui flower in spring.
+  Narvarte is a name for several official colonias: Piedad Narvarte, Narvarte Poniente, Narvarte Oriente and Vértiz
+  Narvarte by the Spanish article, and Atenor Salas too by the English one. The Hacienda de Narvarte, which grew
+  maize, alfalfa and maguey, was here before.
+  The Centro SCOP, once the ministry of communications, is covered with murals by Juan O'Gorman and others; the
+  building has been empty since the earthquake of 2017. A baseball ground stood where the shopping centre Parque Delta
+  is now.

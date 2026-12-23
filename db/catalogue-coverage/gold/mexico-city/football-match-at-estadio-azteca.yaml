@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: football-match-at-estadio-azteca
+ids: {}
+statements:
+  name: A football match at the Estadio Azteca
+  alias: [Football match at the Estadio Banorte]
+  shape: none
+  placed_in: {value: Mexico > Mexico City > Coyoacán, source: "https://es.wikipedia.org/wiki/Estadio_Azteca"}
+  held_at: {value: estadio-azteca, source: "https://es.wikipedia.org/wiki/Estadio_Azteca", note: "home of América, Cruz Azul, Atlante and the national team"}
+  season_rule: {value: "Liga MX plays two tournaments a year, the Apertura in the second half and the Clausura in the first; the Clausura of 2027 starts in January", source: "https://www.infobae.com/mexico/deportes/2026/12/16/nuevo-estadio-de-cruz-azul-avanza-asegura-victor-velazquez-no-se-que-es-cruzazulear/", note: "Cruz Azul's first match is on 8 January 2027, away"}
+  access: {value: open, source: "https://www.infobae.com/mexico/deportes/2026/07/08/del-mundial-2026-a-la-liga-mx-el-estadio-ciudad-de-mexico-alista-su-desmantelamiento-para-el-america-atlante-y-cruz-azul/", note: "with a ticket"}
+  picture: "Club América versus Santos Laguna.jpg"
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Estadio_Azteca"
+  - "https://en.wikipedia.org/wiki/Estadio_Azteca"
+  - "https://www.infobae.com/mexico/deportes/2026/12/16/nuevo-estadio-de-cruz-azul-avanza-asegura-victor-velazquez-no-se-que-es-cruzazulear/"
+  - "https://www.infobae.com/mexico/deportes/2026/07/08/del-mundial-2026-a-la-liga-mx-el-estadio-ciudad-de-mexico-alista-su-desmantelamiento-para-el-america-atlante-y-cruz-azul/"
+unmodelled:
+  - fact: "League football in Mexico City is played at the Estadio Olímpico Universitario by Pumas too, and in other years at the Estadio Ciudad de los Deportes, as well as at the Estadio Azteca"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+notes: |
+  An evening with tens of thousands of people in the ground of two World Cup finals. Three clubs of
+  the first division have shared it since the summer of 2026: América, Cruz Azul, who won both tournaments of 2026,
+  and Atlante, back in the first division after more than ten years.
+  The greatest match is the Clásico, América against Guadalajara; those between two of the city's clubs come next.
+  No Wikidata item.

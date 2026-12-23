@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estadio-azteca
+ids: {wikidata: Q320454}
+statements:
+  name: Estadio Azteca
+  alias: [Estadio Guillermo Cañedo, Estadio Banorte, Estadio Ciudad de México, Aztec Stadium, Mexico City Stadium, Coloso de Santa Úrsula]
+  shape: area
+  location: {lat: 19.30306, lon: -99.15056}
+  placed_in: Mexico > Mexico City > Coyoacán
+  construction:
+    - {from: "1962-08", until: "1966-05", source: "https://es.wikipedia.org/wiki/Estadio_Azteca", note: "the English article has the ground broken in 1961; the metal roof took over a year more"}
+    - {from: "1985", until: "1985", source: "https://es.wikipedia.org/wiki/Estadio_Azteca", note: "made larger, to 115,000 people"}
+    - {from: "2015", until: "2016-11", source: "https://en.wikipedia.org/wiki/Estadio_Azteca", note: "new boxes and halls for guests, fewer seats"}
+    - {from: "2024-05", until: "2026-03-28", source: "https://en.wikipedia.org/wiki/Estadio_Azteca", note: "done up for the World Cup; the end is the day it opened again"}
+  maker:
+    - {value: Pedro Ramírez Vázquez, role: architect, source: "https://en.wikipedia.org/wiki/Estadio_Azteca"}
+    - {value: Rafael Mijares Alcérreca, role: architect, source: "https://en.wikipedia.org/wiki/Estadio_Azteca"}
+    - {value: Óscar de Buen, role: designer, source: "https://es.wikipedia.org/wiki/Estadio_Azteca", note: "the structure"}
+    - {value: Félix Colinas, role: designer, source: "https://es.wikipedia.org/wiki/Estadio_Azteca", note: "the structure"}
+  stood: {from: "1966", source: "https://en.wikipedia.org/wiki/Estadio_Azteca"}
+  use: {value: stadium, from: "1966-05-29", source: "https://en.wikipedia.org/wiki/Estadio_Azteca", note: "in December 2026 the home of América, Cruz Azul, Atlante and the national team"}
+  closure: {from: "2024-05-26~", until: "2026-03-28", source: "https://en.wikipedia.org/wiki/Estadio_Azteca", note: "for the works; the day of the last match before them from the Spanish article"}
+  access: {value: restricted, source: "https://www.infobae.com/mexico/deportes/2026/07/08/del-mundial-2026-a-la-liga-mx-el-estadio-ciudad-de-mexico-alista-su-desmantelamiento-para-el-america-atlante-y-cruz-azul/", note: "with a ticket for a match or a concert (July 2026)"}
+  visible: something
+  address: "Calzada de Tlalpan 3465, Santa Úrsula"
+  website: "https://estadiobanorte.com.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Estadio_Azteca"
+  picture: "Vista aérea del Estadio Azteca - 2026 - 02.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Estadio_Azteca"
+  - "https://en.wikipedia.org/wiki/Estadio_Azteca"
+  - "https://www.infobae.com/mexico/deportes/2026/07/08/del-mundial-2026-a-la-liga-mx-el-estadio-ciudad-de-mexico-alista-su-desmantelamiento-para-el-america-atlante-y-cruz-azul/"
+  - "https://mexicocity.cdmx.gob.mx/venues/estadio-banorte/"
+  - "https://www.infobae.com/mexico/deportes/2026/12/16/nuevo-estadio-de-cruz-azul-avanza-asegura-victor-velazquez-no-se-que-es-cruzazulear/"
+unmodelled: []
+notes: |
+  The largest football ground of Latin America and the only one that has had three men's World Cups. Pelé lifted the
+  cup here in 1970 and Maradona in 1986, after the Hand of God and the goal of the century against England. It had the
+  football of the Olympic Games of 1968 and the women's World Cup of 1971 too.
+  Its name has been Estadio Banorte, after a bank, since 14 March 2025; nearly everybody says Estadio Azteca. It was
+  Guillermo Cañedo for a time from 1997, and Estadio Ciudad de México during the World Cup of 2026.
+  It opened on 29 May 1966 with América against Torino. The works for the World Cup shut it from May 2024 until 28
+  March 2026, when Mexico and Portugal drew 0-0. It then held five matches of the tournament, from the opening one,
+  Mexico against South Africa on 11 June, to Mexico's defeat by England, 2-3, on 5 July. League football was back from
+  11 April, and again from 21 July. In November the American football league NFL played here, as it had done in years
+  before.
+  It holds some 87,000 people: 87,523 by the English article, 87,000 by the Spanish one. The Red Sun by Alexander
+  Calder, a steel sculpture of 1968, stands on the forecourt. The light rail from the metro station Tasqueña has a
+  stop at the gate.

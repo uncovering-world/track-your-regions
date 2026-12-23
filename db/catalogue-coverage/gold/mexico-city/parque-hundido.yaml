@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-hundido
+ids: {wikidata: Q3438112}
+statements:
+  name: Parque Hundido
+  alias: [Chinese Park, Parque Luis G. Urbina, Parque Luis Gonzaga Urbina, Sunken Park, Bosque de la Nochebuena]
+  shape: area
+  location: {lat: 19.37806, lon: -99.17889}
+  placed_in: Mexico > Mexico City > Benito Juárez
+  construction:
+    - {until: "193X", source: "https://es.wikipedia.org/wiki/Parque_Hundido", note: "laid out with gardens and paths after Insurgentes was widened; the late 1930s by the English article"}
+    - {from: "1972", until: "1972", source: "https://es.wikipedia.org/wiki/Parque_Hundido", note: "copies of archaeological pieces set up along six routes"}
+  stood: {from: "193X", source: "https://es.wikipedia.org/wiki/Parque_Hundido", note: "another page, https://mexicocity.cdmx.gob.mx/venues/francisco-villa-park-parque-de-los-venados/, says it was opened in 1957"}
+  use: {value: public park, from: "193X", source: "https://es.wikipedia.org/wiki/Parque_Hundido"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/09/30/festival-son-para-milo-2026-de-musica-tradicional-mexicana-llega-a-cdmx-con-35-talleres-y-cuatro-dias-de-presentaciones-gratis/", note: "a public park; a free festival of music was held in it on 1-4 October 2026"}
+  visible: something
+  address: "Avenida de los Insurgentes Sur and Porfirio Díaz, Extremadura Insurgentes"
+  commemorates: {value: Q5983576, source: "https://es.wikipedia.org/wiki/Parque_Hundido", note: "the poet Luis G. Urbina"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parque_Hundido"
+  picture: "Reloj del Parque Hundido.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://es.wikipedia.org/wiki/Parque_Hundido"
+  - "https://mexicocity.cdmx.gob.mx/venues/francisco-villa-park-parque-de-los-venados/"
+  - "https://www.infobae.com/mexico/2026/09/30/festival-son-para-milo-2026-de-musica-tradicional-mexicana-llega-a-cdmx-con-35-talleres-y-cuatro-dias-de-presentaciones-gratis/"
+  - "https://mexicocity.cdmx.gob.mx/venues/parque-hundido/"
+unmodelled: []
+notes: |
+  The Sunken Park lies in a hollow beside Avenida de los Insurgentes, where the Nochebuena brickworks dug its clay.
+  When the firm left, trees were planted, and the place was the Bosque de la Nochebuena before it was a park. From the
+  late 1940s to 1972 people called it the Chinese Park, for its planting. A walk goes past copies of old Mexican
+  sculptures, by six routes in six colours: the highlands, the Zapotecs, the Maya, the Olmecs, the Totonacs and the
+  Huastecs. The floral clock is the largest in Mexico by the city's page. In the audiorama 141 people can sit among
+  trees and listen to music and poetry. At the corner of Porfirio Díaz is Vicente Guerrero on horseback, where
+  cyclists have met on Sundays since the 1970s.
+  It covers about 100,000 m2 by the Spanish article.
