@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-science-centre
+ids: {wikidata: Q6978272}
+statements:
+  name: National Science Centre
+  alias: ["National Science Centre, Delhi", "राष्ट्रीय विज्ञान केंद्र, दिल्ली"]
+  shape: area
+  location: {lat: 28.61324, lon: 77.2453}
+  placed_in: India > Delhi
+  stood: {from: "1992-01-09", source: "https://en.wikipedia.org/wiki/National_Science_Centre,_Delhi"}
+  construction: {from: "1986", until: "1992~", source: "https://en.wikipedia.org/wiki/National_Science_Centre,_Delhi"}
+  maker: {value: Achyut Kanvinde, role: architect, source: "https://en.wikipedia.org/wiki/National_Science_Centre,_Delhi"}
+  use: {value: museum, from: "1992-01-09", source: "https://en.wikipedia.org/wiki/National_Science_Centre,_Delhi"}
+  access: {value: open, source: "https://nscd.gov.in/opening-hours/", note: "every day but Holi and Diwali, 9:30 to 18:00, tickets sold until 17:15; ₹100, the shows extra (https://nscd.gov.in/ticket-rates/)"}
+  visible: something
+  website: "https://nscd.gov.in/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Science_Centre,_Delhi"
+  picture: "National Science Centre 2.jpg"
+  outline: {osm: way/1248096979}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://nscd.gov.in/about-us/"
+  - "https://nscd.gov.in/opening-hours/"
+  - "https://nscd.gov.in/ticket-rates/"
+  - "https://en.wikipedia.org/wiki/National_Science_Centre,_Delhi"
+  - "https://hi.wikipedia.org/wiki/राष्ट्रीय_विज्ञान_केंद्र,_दिल्ली"
+unmodelled: []
+notes: |
+  A science museum of exhibits to try, on Bhairon Road by the Bharat Mandapam fairground, across from Purana Qila. Its seven galleries run from the history of science and technology in India to the human body, the
+  history of the Earth and water. A gallery of prehistoric life with robot dinosaurs opened on 26 August 2026.
+  The 3D films, the dome, the science show and the mock coal mine have tickets of their own, ₹20 to 100 each. The museum gives its visitors as about a million a year.

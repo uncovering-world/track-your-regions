@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: isa-khans-tomb
+ids: {wikidata: [Q65041035, Q37141672]}
+statements:
+  name: Isa Khan's Tomb
+  alias: [Tomb of Isa Khan, Isa Khan Niyazi's Tomb, ईसा खान का मक़बरा]
+  shape: point
+  location: {lat: 28.5922, lon: 77.2462}
+  placed_in: India > Delhi
+  part_of: {value: humayuns-tomb, role: feature, source: "https://www.nizamuddinrenewal.org/conservation/isa-khan", note: "inside the World Heritage property since its extension of 2016"}
+  commemorates: [Q6075713]
+  stood: {from: "1548~", source: "https://en.wikipedia.org/wiki/Tomb_of_Isa_Khan"}
+  construction: {from: "1547~", until: "1548~", source: "https://en.wikipedia.org/wiki/Tomb_of_Isa_Khan", note: "by an inscription; the mosque about 1547"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Tomb_of_Isa_Khan", note: "in the grounds of Humayun's Tomb and on its entry, until 21 March 2027 the India Biennale pass (https://twogoplaces.com/delhi-monument-tickets-biennale-pass/)"}
+  visible: something
+  website: "https://www.nizamuddinrenewal.org/conservation/isa-khan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tomb_of_Isa_Khan"
+  picture: "Elevation View of Isa Khan Tomb.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tomb_of_Isa_Khan"
+  - "https://hi.wikipedia.org/wiki/ईसा_खान_का_मक़बरा"
+  - "https://en.wikipedia.org/wiki/Humayun's_tomb"
+  - "https://www.nizamuddinrenewal.org/conservation/isa-khan"
+  - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
+unmodelled: []
+notes: |
+  The eight-sided tomb of a noble at the courts of Sher Shah Suri and his son Islam Shah, at the entrance of Humayun's Tomb and some twenty years older. It holds six graves; by the
+  article on Humayun's Tomb he had it built in his lifetime, and his whole family was later buried in it. A mosque of
+  three bays stands to its west.
+  Works from 2011 rebuilt the fallen parts of the gateway, repaired the mosque and brought back the glazed tiles of the canopies. The ground was dug down to its
+  first level, which makes it the earliest sunken garden of the Persian tradition still to be seen, by the restorers' site. It reopened on 18 April 2013.
+  The English article prints the reign of Sher Shah beside the years 1547 and 1548; no page read squares the two.
+  Wikidata has a second item for the tomb, Q37141672.

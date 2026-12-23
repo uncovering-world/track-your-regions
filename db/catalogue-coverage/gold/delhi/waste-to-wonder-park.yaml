@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: waste-to-wonder-park
+ids: {wikidata: Q141539331}
+statements:
+  name: Waste to Wonder Park
+  alias: [Seven Wonders Park]
+  shape: area
+  location: {lat: 28.592906, lon: 77.256924}
+  placed_in: India > Delhi
+  within: {value: indraprastha-park, source: "https://www.openstreetmap.org/way/80439675", note: "by its point, inside OpenStreetMap's outline"}
+  stood: {from: "2019", source: "https://www.incredibleindia.gov.in/en/delhi/delhi/waste-to-wonder-park"}
+  construction: {until: "2019", source: "https://www.incredibleindia.gov.in/en/delhi/delhi/waste-to-wonder-park", note: "in six months, by the South Delhi Municipal Corporation"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/explore_the_city/waste_to_wonder_park.html", note: "closed on Mondays; 11:00 to 23:00 from Tuesday to Saturday, 10:00 to 22:00 on Sunday; ₹50, children of 3 to 12 ₹25"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/explore_the_city/waste_to_wonder_park.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Waste_to_Wonder_Park"
+  picture: "Waste to Wonder Park 07.jpg"
+kinds:
+  theme-parks: {}
+sources:
+  - "https://delhitourism.gov.in/dt/explore_the_city/waste_to_wonder_park.html"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/waste-to-wonder-park"
+  - "https://en.wikivoyage.org/wiki/Delhi/South_East"
+  - "https://en.wikipedia.org/wiki/Waste_to_Wonder_Park"
+  - "https://www.openstreetmap.org/way/80439675"
+unmodelled: []
+notes: |
+  A park of seven acres near Sarai Kale Khan with copies of seven famous monuments made of 150 tonnes of scrap: car parts, pipes, iron and metal pots. They are the Taj Mahal, the Eiffel Tower, the Leaning Tower of Pisa, the
+  Colosseum, a pyramid of Giza, the Statue of Liberty and Christ the Redeemer. The figures are lit after dark.
+  The English article gives close to 80 tonnes of scrap, and a dinosaur beside the seven.

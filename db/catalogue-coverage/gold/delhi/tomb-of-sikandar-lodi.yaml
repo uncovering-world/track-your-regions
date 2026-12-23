@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-sikandar-lodi
+ids: {wikidata: Q21475086}
+statements:
+  name: Tomb of Sikandar Lodi
+  alias: ["Sikandar Lodi's Tomb", सिकंदर लोधी का मक़बरा]
+  shape: point
+  location: {lat: 28.596259, lon: 77.221565}
+  placed_in: India > Delhi
+  part_of: {value: lodi-gardens, role: feature, source: "https://en.wikipedia.org/wiki/Tomb_of_Sikandar_Lodi"}
+  commemorates: [Q2597227]
+  stood: {from: "1518", source: "https://en.wikipedia.org/wiki/Tomb_of_Sikandar_Lodi"}
+  construction: {from: "1517", until: "1518", source: "https://en.wikipedia.org/wiki/Tomb_of_Sikandar_Lodi", note: "by his son Ibrahim Lodi"}
+  access: {value: open, source: "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283", note: "in the open park; no page read says whether one may go inside"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/lodhi-garden"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tomb_of_Sikandar_Lodi"
+  picture: "Sikandar Lodi's tomb sunset.JPG"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tomb_of_Sikandar_Lodi"
+  - "https://hi.wikipedia.org/wiki/सिकंदर_लोधी_का_मक़बरा"
+  - "https://en.wikipedia.org/wiki/Bara_Gumbad"
+  - "https://de.wikipedia.org/wiki/Lodi-Gärten"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/South"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/lodhi-garden"
+  - "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283"
+unmodelled: []
+notes: |
+  The tomb of the second Lodi sultan, who reigned from 1489 to 1517, in the north of the Lodi Gardens, about 400 metres from the Bara Gumbad (its own article says 100). It
+  is eight-sided like that of Muhammad Shah, without the small pavilions on the roof, and stands inside its own high battlemented wall; the west wall of the court is shaped as an open-air mosque.
+  Tiles of several colours are left on it. The article calls it the earliest walled garden tomb of India still standing.
+  He lies alone in it, by the German article.

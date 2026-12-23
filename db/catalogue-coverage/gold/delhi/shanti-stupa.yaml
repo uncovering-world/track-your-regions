@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shanti-stupa
+ids: {wikidata: Q104802923}
+statements:
+  name: Shanti Stupa
+  alias: [Vishwa Shanti Stupa, World Peace Stupa, Peace Pagoda, शांति स्तूप]
+  shape: point
+  location: {lat: 28.60239, lon: 77.25344}
+  placed_in: India > Delhi
+  part_of: {value: indraprastha-park, role: feature, source: "https://en.wikipedia.org/wiki/Indraprastha_Park"}
+  stood: {from: "2007-11-14", source: "https://en.wikipedia.org/wiki/Shanti_Stupa,_Delhi", note: "the same article also has the Dalai Lama open it on 4 November; Audiala has 13 November"}
+  construction: {from: "2004~", until: "2007-11", source: "https://en.wikipedia.org/wiki/Shanti_Stupa,_Delhi"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Delhi/South_East", note: "6:00 to 19:15 with the park"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shanti_Stupa,_Delhi"
+  picture: "IndraprasthaPark-Stupa-1.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://en.wikipedia.org/wiki/Shanti_Stupa,_Delhi"
+  - "https://en.wikipedia.org/wiki/Indraprastha_Park"
+  - "https://en.wikivoyage.org/wiki/Delhi/South_East"
+  - "https://audiala.com/en/india/noida/indraprastha-park/"
+unmodelled: []
+notes: |
+  A Buddhist peace pagoda, 30 metres high and 37 across, in Indraprastha Park by the ring road. It is one of about 80 that the Japanese order Nipponzan-Myohoji has put up in the world, as a sign of peace; its founder
+  Nichidatsu Fujii had planned one for Delhi with Jawaharlal Nehru. The Dalai Lama blessed it at the opening.

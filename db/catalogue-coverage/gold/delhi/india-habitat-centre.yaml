@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: india-habitat-centre
+ids: {wikidata: Q6019319}
+statements:
+  name: India Habitat Centre
+  alias: [IHC, Habitat Centre]
+  shape: area
+  location: {lat: 28.5897, lon: 77.2249}
+  placed_in: India > Delhi
+  stood: {from: "199X", source: "https://en.wikipedia.org/wiki/India_Habitat_Centre", note: "the article says it was started in 1993; no page read dates its finish"}
+  construction: {from: "1993", until: "", source: "https://en.wikipedia.org/wiki/India_Habitat_Centre"}
+  maker: {value: Joseph Allen Stein, role: architect, source: "https://indiahabitat.org/About", note: "with his partners Doshi and Bhalla"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/India_Habitat_Centre", note: "in part: some of its spaces and shows are for everyone, others for members and offices"}
+  visible: something
+  website: "https://indiahabitat.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/India_Habitat_Centre"
+  picture: "IndiaHabitatCentre.jpg"
+  outline: {osm: way/287659125}
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://indiahabitat.org/About"
+  - "https://en.wikipedia.org/wiki/India_Habitat_Centre"
+  - "https://www.outlooktraveller.com/experiences/places-of-interest/how-to-plan-your-india-biennale-visit-venues-passes-transport-and-what-to-see"
+unmodelled: []
+notes: |
+  A campus of five office blocks on nine acres by Lodhi Road, joined by walkways over planted courtyards, with the Stein Auditorium, an amphitheatre, an art gallery and restaurants. Delhi comes for plays, films, talks and exhibitions, among them the Old World Theatre Festival,
+  which the article calls the city's oldest.
+  It was the largest project of Joseph Allen Stein, who also laid out the nearby Lodi Gardens anew. It is one of the venues of the India Biennale until 21 March 2027.

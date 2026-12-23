@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: purana-qila
+ids: {wikidata: Q1151529}
+statements:
+  name: Purana Qila
+  alias: [Old Fort, Purana Quila, Dinpanah, Shergarh, पुराना किला]
+  shape: area
+  location: {lat: 28.60944, lon: 77.24417}
+  placed_in: India > Delhi
+  stood: {from: "1540~", source: "https://en.wikipedia.org/wiki/Purana_Qila", note: "the walls were almost finished in Humayun's time, which ended here in 1540; Sher Shah went on to 1545. The site was lived in from about 1000 BC"}
+  construction:
+    - {from: "1538~", until: "1540", source: "https://en.wikipedia.org/wiki/Purana_Qila", note: "for Humayun, as the citadel of his city Dinpanah; other pages have it begun in the 1530s"}
+    - {from: "1540", until: "1545", source: "https://hi.wikipedia.org/wiki/पुराना_किला,_दिल्ली", note: "for Sher Shah Suri, whom this page takes for the builder of the whole; historians dispute his share"}
+  use:
+    - {value: camp for interned Japanese civilians, from: "194X", until: "194X", source: "https://en.wikipedia.org/wiki/Purana_Qila", note: "over 2,000 people in tents in December 1942"}
+    - {value: refugee camp, from: "1947-08", until: "1948", source: "https://en.wikipedia.org/wiki/Purana_Qila", note: "for Muslims leaving for Pakistan at the Partition, 150,000 to 200,000 people by September 1947; the article on Humayun's Tomb gives both camps about five years"}
+  access: {value: open, source: "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/", note: "until 21 March 2027 only on the pass of the India Biennale, whose main place it is: one day ₹100, three days ₹200, a week ₹400; 7:00 to 21:00 by the Biennale's page. An event can shut it, as on 7 December 2026"}
+  visible: something
+  website: "https://delhitourism.gov.in/tourist_place/purana_quila.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Purana_Qila"
+  picture: "Purana Qila in Delhi 03-2016 img1.jpg"
+  outline: {osm: way/973075081}
+kinds:
+  castles-and-fortresses: {}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Purana_Qila"
+  - "https://hi.wikipedia.org/wiki/पुराना_किला,_दिल्ली"
+  - "https://delhitourism.gov.in/tourist_place/purana_quila.html"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/purana-quila"
+  - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
+  - "https://indiabiennale.culture.gov.in/venues"
+  - "https://www.dailypioneer.com/2023/page1/purana-qila-reveals-more-of-its-historic-past.html"
+  - "https://dailypioneer.com/delhi/asi-declares-purana-qila-bastion-critical-and-unsafe"
+  - "https://www.outlooktraveller.com/News/boating-at-delhis-purana-qila-makes-a-comeback-after-a-decade"
+  - "https://thepatriot.in/reports/purana-qila-light-and-sound-show-delayed-amid-revamp-plans-67421"
+  - "https://thepatriot.in/?p=70139"
+  - "https://luxindiatours.com/blog/purana-qila-delhi"
+  - "https://indiago.app/en/delhi/purana-qila/"
+  - "https://www.triphippies.com/purana-qila-delhi/"
+unmodelled:
+  - fact: "A north-western bastion of Purana Qila has been fenced off as unsafe since August 2026, after part of it fell in August 2025, while the fort is open"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  A 16th-century fort by the zoo, with walls 18 metres high and about 1.5 kilometres round (two by Delhi Tourism) and three great gates, of which the western, the Bara Darwaza, is the way in. Humayun began it as the
+  citadel of his new city, Dinpanah; Sher Shah Suri, who drove him out, went on building and called it Shergarh. Of what stood within, the Qila-i-Kuhna mosque and the Sher Mandal are the main remains.
+  On 7 October 1556 the Hindu king Hemu was crowned here, a month before the Mughals defeated him at Panipat.
+  Tradition holds the mound for Indraprastha, the capital of the Pandavas in the Mahabharata, and a village of that name stood inside until New Delhi was built. The digs of 1954-55, 1969-73, 2013-14, 2017-18
+  and 2023 found layers from before the Mauryas to the Mughals, and grey painted pottery. Whether that pottery proves the epic is disputed: the English article says that matching finds with legend is almost always impossible.
+  A museum of the finds stands by the gate. The Patriot described it as open in May 2025, and a guide (TripHippies) has it shut on Fridays; no page read tells how it stands during the Biennale.
+  Pedal boats run again on the lake in the old moat since the summer of 2025. The sound and light show stopped with the Covid-19 pandemic and was not
+  running in October 2026, while it is being upgraded (India GO); a guide of November 2026 still lists it.
+  The ordinary ticket is published at different prices: about ₹25 for Indians and ₹300 for foreigners by one guide of 2026, ₹20 to 45 and ₹200 to 300 by another.

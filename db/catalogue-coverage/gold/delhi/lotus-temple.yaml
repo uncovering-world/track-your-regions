@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lotus-temple
+ids: {wikidata: Q940843}
+statements:
+  name: Lotus Temple
+  alias: ["Bahá'í House of Worship, New Delhi", Kamal Mandir, कमल मंदिर]
+  shape: point
+  location: {lat: 28.553328, lon: 77.258456}
+  placed_in: India > Delhi
+  stood: {from: "1986-09-30", source: "https://en.wikipedia.org/wiki/Lotus_Temple", note: "the day the builders finished; it was dedicated on 24 December and opened to everyone on 1 January 1987"}
+  construction: {from: "1980-04", until: "1986-09-30", source: "https://en.wikipedia.org/wiki/Lotus_Temple"}
+  maker: {value: Fariborz Sahba, role: architect, source: "https://en.wikipedia.org/wiki/Lotus_Temple"}
+  access: {value: open, source: "https://delhitourism.gov.in/tourist_place/bahai_temple.html", note: "free, closed on Mondays; 9:00 to 17:30 on this page, from 9:00 or 9:30 and until 19:00 in summer by guides of 2026; people of any faith, or none, may come in and sit"}
+  visible: something
+  website: "https://delhitourism.gov.in/tourist_place/bahai_temple.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lotus_Temple"
+  picture: "Lotus temple daytime.jpg"
+kinds:
+  places-of-worship: {type: temple}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lotus_Temple"
+  - "https://hi.wikipedia.org/wiki/कमल_मंदिर_(बहाई_उपासना_मंदिर)"
+  - "https://de.wikipedia.org/wiki/Lotustempel"
+  - "https://delhitourism.gov.in/tourist_place/bahai_temple.html"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/lotus-temple"
+  - "https://chalbanjare.com/blog/delhi/lotus-temple-delhi-timings-entry"
+  - "https://www.trivenicabs.in/blog/lotus-temple-delhi-complete-guide-2026"
+unmodelled: []
+notes: |
+  The Bahá'í house of worship of India: 27 petals of concrete clad in white Greek marble, set as a half-open lotus round a hall for up to 2,500 people (1,300 by the German article), with nine doors and nine pools. It is
+  about 40 metres high by the English article. There is no image, no sermon and no clergy, and scripture of several religions is read aloud.
+  Silence is kept in the hall and no photographs are taken inside.
+  It is among the most visited sights of India, with several million people a year. The marble has greyed in Delhi's air: dust and fumes were blamed as early as 1994. India put the temple on its tentative list for World Heritage in 2014; it is not
+  a World Heritage site.

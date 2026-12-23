@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kalkaji-mandir
+ids: {wikidata: Q6353337}
+statements:
+  name: Kalkaji Mandir
+  alias: [Kalkaji Temple, Jayanti Peetha, Manokamna Siddha Peetha, कालकाजी मंदिर]
+  shape: point
+  location: {lat: 28.5498, lon: 77.2607}
+  placed_in: India > Delhi
+  dedicated_to: [Q132127]
+  stood: {from: "1764~", source: "https://en.wikipedia.org/wiki/Kalkaji_Mandir", note: "the oldest part standing is no earlier; the shrine is believed to be far older"}
+  construction:
+    - {from: "1764~", until: "1764~", source: "https://en.wikipedia.org/wiki/Kalkaji_Mandir", note: "the core, no earlier than 1764"}
+    - {from: "1783~", until: "1783~", source: "https://en.wikipedia.org/wiki/Kalkaji_Mandir", note: "Durga Singh's screen of red sandstone and marble round the goddess"}
+    - {from: "1816", until: "1816~", source: "https://en.wikipedia.org/wiki/Kalkaji_Mandir", note: "twelve outer rooms and the tall pyramid roof, paid for by Mirza Raja Kidarnath"}
+  access: {value: open, source: "https://www.bhaktibharat.com/amp/en/mandir/shri-kalkaji-mandir", note: "4:00 to 23:30 with breaks at 11:30 to 12:00 and 15:00 to 16:00, by this page of October 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kalkaji_Mandir"
+  picture: "Kalkaji Mandir illuminated at night, New Delhi.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Kalkaji_Mandir"
+  - "https://hi.wikipedia.org/wiki/कालकाजी_मंदिर,दिल्ली"
+  - "https://www.bhaktibharat.com/amp/en/mandir/shri-kalkaji-mandir"
+  - "https://www.livelaw.in/high-court/delhi-high-court/kalkaji-temple-female-heirs-perform-pooja-sewa-through-male-representatives-551371"
+unmodelled: []
+notes: |
+  A temple of the goddess Kali, called Kalka here, which gave the district of Kalkaji its name. Legend sets her birth on this spot, in the first age of the world, when she drank the blood of the demon Raktabija.
+  The shrine is a twelve-sided room with a door in every side, ringed by a verandah of 36 arches under a pyramid of a roof. Pilgrims come above all at Navratri. Photographs are not taken inside.
+  Families of priests hold the right to serve the goddess by turns of a month. The Delhi High Court oversees the temple's affairs and a plan to rebuild its surroundings (LiveLaw, September 2026).
+  No page read says whether people of other faiths may go in.

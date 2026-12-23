@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qawwali-at-nizamuddin
+ids: {wikidata: Q512410}
+statements:
+  name: Qawwali at the Nizamuddin Dargah
+  shape: none
+  placed_in: India > Delhi
+  held_at: {value: hazrat-nizamuddin-dargah, source: "https://thedelhiwalla.blog/2026/10/01/city-faith-hazrat-nizamuddins-723rd-urs-hazrat-nizamuddin-dargah/", note: "in the shrine's big courtyard"}
+  season_rule: {value: "Every Thursday evening after the sunset prayer, about 18:00 to 21:00, and for the urs of the saint", source: "https://www.nizamuddinaulia.org/", note: "the English article has it every evening, with the great one on Thursday"}
+  access: {value: open, source: "https://www.nizamuddinaulia.org/", note: "free, for people of all faiths"}
+  website: "https://www.nizamuddinaulia.org/"
+  picture: "Qawwali hazrat nizamuddin delhi.jpg"
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hazrat_Nizamuddin_Dargah"
+  - "https://en.wikipedia.org/wiki/Qawwali"
+  - "https://hi.wikipedia.org/wiki/हज़रत_निज़ामुद्दीन_दरगाह"
+  - "https://www.nizamuddinaulia.org/"
+  - "https://thedelhiwalla.blog/2026/10/01/city-faith-hazrat-nizamuddins-723rd-urs-hazrat-nizamuddin-dargah/"
+unmodelled: []
+notes: |
+  Sufi devotional song at the grave of Nizamuddin Auliya, sung by families of singers who have served the shrine for generations. It is an act of worship, to which a visitor may sit down.
+  The making of qawwali is widely credited to the poet Amir Khusrau, the saint's disciple, who is buried a few steps away. About 1,500 people come on a Thursday.
+  At the urs of 2026 the singing was announced for the night of Friday 2 October, from 23:00 to 2:00.
+  Heads and shoulders are covered and shoes left at the entrance, as for the shrine.
+  The survey's item is qawwali as sung all over South Asia, not the evenings at this shrine.

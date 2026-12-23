@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sultanpur-national-park
+ids: {wikidata: Q2985097}
+statements:
+  name: Sultanpur National Park
+  alias: [Sultanpur Bird Sanctuary, Sultanpur Jheel, सुल्तानपुर राष्ट्रीय अभ्यारण्य]
+  shape: area
+  location: {lat: 28.4623, lon: 76.8899}
+  placed_in: {value: India > Haryana, source: "https://haryanaforest.gov.in/centers/sultanpur-national-park-district-gurgaon/"}
+  founded: {from: "1971-04-02", source: "https://haryanaforest.gov.in/centers/sultanpur-national-park-district-gurgaon/", note: "as a sanctuary, and a national park since 5 July 1991; the English article has the sanctuary in 1972"}
+  season: {value: "open:10/05", source: "https://curlytales.com/sultanpur-national-park-to-reopen-on-oct-after-month-closure-entry-free-for-days/"}
+  season_rule: {value: "Shut every year from 1 June to 30 September", source: "https://curlytales.com/sultanpur-national-park-to-reopen-on-oct-after-month-closure-entry-free-for-days/"}
+  access: {value: open, source: "https://touristinindia.com/sultanpur-national-park-visit-guide", note: "about 7:00 to 16:30 from October to May; ₹5 for Indians and ₹40 for foreigners by this page of October 2025, cameras extra"}
+  visible: something
+  website: "https://haryanaforest.gov.in/centers/sultanpur-national-park-district-gurgaon/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sultanpur_National_Park"
+  picture: "Sultanpur Bird Sanctuary, Haryana..JPG"
+  outline: {osm: relation/21132682}
+kinds:
+  national-parks-and-reserves: {}
+  wildlife-encounters: {}
+sources:
+  - "https://haryanaforest.gov.in/centers/sultanpur-national-park-district-gurgaon/"
+  - "https://en.wikipedia.org/wiki/Sultanpur_National_Park"
+  - "https://hi.wikipedia.org/wiki/सुल्तानपुर_राष्ट्रीय_अभ्यारण्य"
+  - "https://de.wikipedia.org/wiki/Sultanpur-Nationalpark"
+  - "https://curlytales.com/sultanpur-national-park-to-reopen-on-oct-after-month-closure-entry-free-for-days/"
+  - "https://touristinindia.com/sultanpur-national-park-visit-guide"
+  - "https://www.outlooktraveller.com/experiences/nature/5-places-to-go-birding-in-delhi"
+unmodelled: []
+notes: |
+  A shallow lake and its marsh, 1.42 square kilometres in all, 15 kilometres from Gurgaon and about 50 from Delhi. Birds from Europe, Siberia and Central Asia arrive from September and stay until March or April; December to February is the time to see them, early in the day.
+  Flamingos, pelicans, pintails and teals are among the guests, and painted storks nest here. Nilgai antelopes are seen too. A walk of about three kilometres goes round it, with watchtowers.
+  The ornithologist Peter Jackson won Indira Gandhi for its protection around 1970. It has been a Ramsar wetland since 25 May 2021.
+  Water is pumped in from the Yamuna, by the German article. The Siberian cranes that the English article lists are not named by the park's own page.
+  While it was shut in 2026 its waters were cleared of silt, and it opened again on 1 October (Curly Tales).

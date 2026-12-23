@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bharat-mandapam
+ids: {wikidata: Q2723163}
+statements:
+  name: Bharat Mandapam
+  alias: [Pragati Maidan, भारत मंडपम, प्रगति मैदान]
+  shape: area
+  location: {lat: 28.616813, lon: 77.243359}
+  placed_in: India > Delhi
+  stood: {from: "1972-11-03", source: "https://en.wikipedia.org/wiki/Bharat_Mandapam", note: "the fairground Pragati Maidan; its new convention centre, which gave the name Bharat Mandapam, was opened in July 2023"}
+  construction:
+    - {until: "1972-11-03", source: "https://de.wikipedia.org/wiki/Pragati_Maidan", note: "the fairground, with the Hall of Nations by Raj Rewal"}
+    - {from: "2017", until: "2023-07", source: "https://en.wikipedia.org/wiki/Bharat_Mandapam", note: "the old halls were pulled down in April 2017, and the convention centre and new halls built in their place"}
+  maker:
+    - {value: Arcop, role: architect, source: "https://en.wikipedia.org/wiki/Bharat_Mandapam", note: "the convention centre and new halls, with Aedas"}
+    - {value: Aedas, role: architect, source: "https://en.wikipedia.org/wiki/Bharat_Mandapam"}
+    - {value: Raj Rewal, role: architect, source: "https://de.wikipedia.org/wiki/Pragati_Maidan", note: "the fairground of 1972"}
+  access: {value: restricted, source: "https://www.nbtindia.gov.in/bookfairs/", note: "one goes in for a fair or an event held there, such as the World Book Fair; no page read tells of a visit without one"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bharat_Mandapam"
+  picture: "Bharat Mandapam Pragati Maidan.jpg"
+  outline: {osm: way/28103691}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bharat_Mandapam"
+  - "https://hi.wikipedia.org/wiki/भारत_मंडपम"
+  - "https://de.wikipedia.org/wiki/Pragati_Maidan"
+  - "https://www.nbtindia.gov.in/bookfairs/"
+unmodelled: []
+notes: |
+  Delhi's fairground, 123 acres between Purana Qila and the railway, open since 1972 as Pragati Maidan and since 2023 with a new convention centre that seats 7,000 in one hall. The leaders of the G20 met in it on 9 and 10 September 2023.
+  People come for its fairs: the World Book Fair, and the India International Trade Fair, which begins every year on 14 November.
+  It stands where Raj Rewal's Hall of Nations stood, by the article then the largest space frame in reinforced concrete in the world. The hall was pulled down on the night of 24 April 2017 while a court case about it was running, against the
+  protests of architects in India and abroad; the builders' side said it had outlived its use.
+  No kind of the survey is for a fairground. It is filed under architecture, as a modern landmark, for want of a nearer one.

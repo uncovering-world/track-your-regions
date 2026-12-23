@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lodhi-art-district
+ids: {wikidata: Q113426962}
+statements:
+  name: Lodhi Art District
+  alias: [Lodi Art District]
+  shape: area
+  location: {lat: 28.58647, lon: 77.22518}
+  placed_in: India > Delhi
+  stood: {from: "2015~", source: "https://en.wikipedia.org/wiki/Lodhi_Art_District"}
+  construction: {from: "2015", until: "2016", source: "https://en.wikipedia.org/wiki/Lodhi_Art_District", note: "the first murals; new ones are added at festivals, six in February 2026"}
+  access: {value: open, source: "https://homegrown.co.in/homegrown-explore/watch-the-walls-come-alive-at-the-lodhi-art-festival-2026-a-homegrown-guide", note: "the murals are on the outer walls of houses in open streets"}
+  visible: something
+  website: "https://www.st-artindia.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lodhi_Art_District"
+  picture: "PXL 20231130 071550829 Wall Mural Art Lodhi Art District Lodhi Rd, Gokalpuri, Institutional Area, Lodi Colony, New Delhi, Delhi 110003 06.jpg"
+kinds:
+  public-art: {type: street-art}
+sources:
+  - "https://en.wikipedia.org/wiki/Lodhi_Art_District"
+  - "https://en.wikipedia.org/wiki/Lodhi_Colony"
+  - "https://www.st-artindia.org/"
+  - "https://homegrown.co.in/homegrown-explore/watch-the-walls-come-alive-at-the-lodhi-art-festival-2026-a-homegrown-guide"
+  - "https://www.abirpothi.com/?p=100416"
+unmodelled: []
+notes: |
+  Over 65 large murals on the house walls of Lodhi Colony, a government housing estate of the 1940s, one of the last the British built in Delhi. The St+art India Foundation began it in 2015 with artists from India and abroad, and it is
+  called India's first public art district. People live behind the walls.
+  A festival marked its ten years from 1 to 28 February 2026.
+  The point in the English article lies in Old Delhi and is wrong; the one here is the item's, in the colony.

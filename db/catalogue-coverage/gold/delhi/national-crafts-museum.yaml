@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-crafts-museum
+ids: {wikidata: Q3630755}
+statements:
+  name: National Crafts Museum
+  alias: [National Handicrafts and Handlooms Museum, National Crafts Museum & Hastkala Academy, Crafts Museum, "शिल्प संग्रहालय, नई दिल्ली"]
+  shape: area
+  location: {lat: 28.613551, lon: 77.24232}
+  placed_in: India > Delhi
+  founded: {from: "1956", source: "https://en.wikipedia.org/wiki/National_Handicrafts_and_Handlooms_Museum", note: "by the All India Handicrafts Board"}
+  stood: {from: "1990", source: "https://en.wikipedia.org/wiki/National_Handicrafts_and_Handlooms_Museum"}
+  use: {value: museum, from: "1991-12-21", source: "https://hi.wikipedia.org/wiki/शिल्प_संग्रहालय,_नई_दिल्ली", note: "the day President Venkataraman opened it; the village in its grounds is left from an exhibition of 1972"}
+  construction: {from: "1975", until: "1990", source: "https://en.wikipedia.org/wiki/National_Handicrafts_and_Handlooms_Museum"}
+  maker: {value: Charles Correa, role: architect, source: "https://en.wikipedia.org/wiki/National_Handicrafts_and_Handlooms_Museum"}
+  access: {value: open, source: "https://delhitourism.gov.in/entertainment/crafts_museum.html", note: "galleries 10:00 to 17:00, closed on Mondays and national holidays; free for Indians, ₹300 for foreigners (Incredible India)"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/national-crafts-museum-and-hastkala-academy"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Handicrafts_and_Handlooms_Museum"
+  picture: "शिल्प कला कौशल कार्यक्रम का क्षेत्र.JPG"
+  outline: {osm: way/895122216}
+kinds:
+  specialty-museums: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Handicrafts_and_Handlooms_Museum"
+  - "https://hi.wikipedia.org/wiki/शिल्प_संग्रहालय,_नई_दिल्ली"
+  - "https://delhitourism.gov.in/entertainment/crafts_museum.html"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/national-crafts-museum-and-hastkala-academy"
+unmodelled: []
+notes: |
+  The museum of India's village and court crafts, opposite Purana Qila: over 35,000 pieces of textile, wood, clay, metal and stone, among them bhuta figures from Karnataka and Kashmir shawls some 300 years old.
+  In the grounds of five acres stand 15 houses, courtyards and shrines built as in the villages of different states, and craftspeople invited from all over the country work and sell what they make.
+  In 2015 a renovation painted over the wedding room that the Madhubani artist Ganga Devi had covered with murals in the museum in the 1990s; this was widely criticised. Works were still going on in 2019, by the English article; no
+  newer page read tells how they ended.

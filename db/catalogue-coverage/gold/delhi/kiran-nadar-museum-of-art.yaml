@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kiran-nadar-museum-of-art
+ids: {wikidata: Q55616048}
+statements:
+  name: Kiran Nadar Museum of Art
+  alias: [KNMA]
+  shape: point
+  location: {lat: 28.52884, lon: 77.22008}
+  placed_in: India > Delhi
+  founded: {from: "2010-01", source: "https://en.wikipedia.org/wiki/Kiran_Nadar_Museum_of_Art", note: "in Noida, at a gallery now closed"}
+  stood: true
+  use: {value: art museum, from: "2011-12", source: "https://www.knma.org/visit/saket/", note: "in a hall of the mall"}
+  access: {value: open, source: "https://www.knma.org/visit/saket/", note: "free, Tuesday to Sunday 11:00 to 20:00; visitors sign in at the reception"}
+  visible: something
+  website: "https://www.knma.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kiran_Nadar_Museum_of_Art"
+  picture: {rule: "A gallery of the museum with paintings from its collection", note: "Commons had only pictures of an official visit in December 2026"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.knma.org/"
+  - "https://www.knma.org/visit/saket/"
+  - "https://www.knma.org/about/"
+  - "https://en.wikipedia.org/wiki/Kiran_Nadar_Museum_of_Art"
+unmodelled: []
+notes: |
+  A private museum of modern and contemporary Indian art on the ground floor of a shopping mall in Saket, free to all. The collection of Kiran Nadar holds Raja Ravi Varma, M. F. Husain, F. N. Souza, S. H. Raza, V. S. Gaitonde and
+  Subodh Gupta, among others, and is shown in changing exhibitions.
+  A far larger building by David Adjaye's office, near the airport at Aerocity, was not open in December 2026: the museum's own page says it is coming soon.
+  The museum also shows an exhibition in Purana Qila from 4 December 2026 to 21 March 2027, during the India Biennale.

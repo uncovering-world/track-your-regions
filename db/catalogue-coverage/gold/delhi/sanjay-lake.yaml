@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanjay-lake
+ids: {wikidata: Q7418449}
+statements:
+  name: Sanjay Lake
+  alias: [Sanjay Jheel, Sanjay Lake Park]
+  shape: area
+  location: {lat: 28.61417, lon: 77.30389}
+  placed_in: India > Delhi
+  stood: {from: "1982", source: "https://en.wikipedia.org/wiki/Sanjay_Lake"}
+  construction: {from: "1970", until: "1982", source: "https://en.wikipedia.org/wiki/Sanjay_Lake", note: "a hollow where rain and river water stood, made into a lake by the Delhi Development Authority"}
+  access: {value: open, source: "https://www.tribuneindia.com/news/delhi/dda-opens-e-auction-for-restaurant-at-sanjay-lake", note: "every day 6:00 to 18:00 (October 2025); works on the lake are to last until May 2027"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/entertainment_%26_fun/boating_at_sanjay_lake.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sanjay_Lake"
+  picture: "Sanjay Lake.jpg"
+  outline: {osm: way/504043105}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Sanjay_Lake"
+  - "https://delhitourism.gov.in/dt/entertainment_%26_fun/boating_at_sanjay_lake.html"
+  - "https://www.tribuneindia.com/news/delhi/dda-opens-e-auction-for-restaurant-at-sanjay-lake"
+  - "https://dailypioneer.com/delhi/lg-directs-dda-to-initiate-revival-of-sanjay-lake"
+  - "https://theaarchnews.com/?p=7407"
+unmodelled: []
+notes: |
+  A made lake in a wooded park of 69 hectares between the housing estates of Trilokpuri and Mayur Vihar in East Delhi, used for walking and exercise. The water covers 17 hectares by the article and Delhi Tourism, 52 acres by the city in 2026. Ducks such as shovelers and pintails
+  winter on it until the end of February, and local birdwatchers count 90 kinds of birds.
+  In May 2026 the lake dried up when its supply of treated sewage water failed, and hundreds of fish died. The Development Authority is reviving it in stages, to end by May 2027.
+  Delhi Tourism lists boating from 11:00 to 18:00; no page read says whether boats go during the works.

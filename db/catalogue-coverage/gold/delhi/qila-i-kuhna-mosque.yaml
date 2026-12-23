@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qila-i-kuhna-mosque
+ids: {wikidata: Q19895556}
+statements:
+  name: Qila-i-Kuhna Mosque
+  alias: [Qila Kuhna Masjid, Mosque of Sher Shah, Kila Kohna Masjid]
+  shape: point
+  location: {lat: 28.61, lon: 77.245}
+  placed_in: India > Delhi
+  part_of: {value: purana-qila, role: feature, source: "https://en.wikipedia.org/wiki/Qila-i-Kuhna_Mosque"}
+  stood: {from: "1541~", source: "https://en.wikipedia.org/wiki/Qila-i-Kuhna_Mosque"}
+  construction: {from: "1540~", until: "1541~", source: "https://en.wikipedia.org/wiki/Qila-i-Kuhna_Mosque", note: "for Sher Shah Suri; the historian M. C. Joshi holds that Humayun began it, others that it is not Sher Shah's at all (the article on the Sher Mandal)"}
+  access: {value: open, source: "https://luxindiatours.com/blog/purana-qila-delhi", note: "on the way in of Purana Qila, until 21 March 2027 the pass of the India Biennale (https://twogoplaces.com/delhi-monument-tickets-biennale-pass/)"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/purana-quila"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Qila-i-Kuhna_Mosque"
+  picture: "Qila Kuhna Masjid inside Puran Qila, Delhi.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Qila-i-Kuhna_Mosque"
+  - "https://en.wikipedia.org/wiki/Purana_Qila"
+  - "https://en.wikipedia.org/wiki/Sher_Mandal"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/purana-quila"
+  - "https://luxindiatours.com/blog/purana-qila-delhi"
+  - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
+unmodelled: []
+notes: |
+  The mosque of the Old Fort, the best preserved building in Purana Qila: a hall of five arches, about 51 metres wide and 20 high with its dome, faced in red sandstone, marble and slate. Sher Shah is held to
+  have built it for himself and his court; it stands between the mosques of the Lodi time and those of the Mughals. A narrow upper passage let the women of the court pray.
+  A marble slab in it reads, in the article's English: "As long as there are people on the earth, may this edifice be frequented and people be happy and cheerful in it".
+  It is a monument of the Archaeological Survey. The infobox of the English article calls it active; no other page read tells
+  of prayers in it, nor who may pray.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bara-gumbad
+ids: {wikidata: Q11914956}
+statements:
+  name: Bara Gumbad
+  alias: [Bada Gumbad, Bara Gumbad Mosque, बड़ा गुम्बद]
+  shape: point
+  location: {lat: 28.59309, lon: 77.22034}
+  placed_in: India > Delhi
+  part_of: {value: lodi-gardens, role: feature, source: "https://en.wikipedia.org/wiki/Bara_Gumbad"}
+  stood: {from: "1490", source: "https://en.wikipedia.org/wiki/Bara_Gumbad"}
+  construction:
+    - {from: "1490", until: "1490", source: "https://en.wikipedia.org/wiki/Bara_Gumbad", note: "the domed building; the article on the gardens has 1494 for both"}
+    - {from: "1494", until: "1495", source: "https://en.wikipedia.org/wiki/Bara_Gumbad", note: "the mosque, by the year 900 of the Islamic calendar on its prayer niche"}
+  access: {value: open, source: "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283", note: "in the open park; no page read says whether the inside or the mosque is locked"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/lodhi-garden"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bara_Gumbad"
+  picture: "Bada Gumbad in Lodi Gardens 01.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Bara_Gumbad"
+  - "https://en.wikipedia.org/wiki/Lodi_Gardens"
+  - "https://de.wikipedia.org/wiki/Lodi-Gärten"
+  - "https://hi.wikipedia.org/wiki/लोधी_उद्यान,_दिल्ली"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/South"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/lodhi-garden"
+  - "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283"
+unmodelled: []
+notes: |
+  The big domed block in the middle of the Lodi Gardens, 29 metres high, with a mosque and a long hall, called the guest house, on one platform. No grave has been
+  found in it, and what it was for is not known: a gateway to the mosque, or by Simon Digby to a larger walled court with the Shish Gumbad in
+  it, or a tomb never used. Wikivoyage and the Hindi article take it for the tomb of an unnamed officer of Sikandar Lodi. The English article reports the belief that it is the
+  earliest full dome of Delhi.
+  The mosque's walls are covered with carved and painted plaster: leaves, patterns and verses of the Quran. The infobox of the English article calls it active; no
+  other page read tells of prayers in it.

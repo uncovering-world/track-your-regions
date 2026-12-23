@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shish-gumbad
+ids: {wikidata: Q22077087}
+statements:
+  name: Shish Gumbad
+  alias: [Sheesh Gumbad, Shisha Gumbad, शीश गुम्बद]
+  shape: point
+  location: {lat: 28.59375, lon: 77.22017}
+  placed_in: India > Delhi
+  part_of: {value: lodi-gardens, role: feature, source: "https://en.wikipedia.org/wiki/Shish_Gumbad"}
+  stood: {from: "1494~", source: "https://en.wikipedia.org/wiki/Shish_Gumbad"}
+  construction: {from: "1489", until: "1517", source: "https://en.wikipedia.org/wiki/Shish_Gumbad", note: "the reign of Sikandar Lodi; the exact date is not known, and Simon Digby argues for 1494 by an inscription in the mosque beside it"}
+  access: {value: open, source: "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283", note: "in the open park; no page read says whether one may go inside"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/lodhi-garden"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shish_Gumbad"
+  picture: "Sheesh Gumbad at Lodhi Gardens.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shish_Gumbad"
+  - "https://de.wikipedia.org/wiki/Lodi-Gärten"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/South"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/lodhi-garden"
+  - "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283"
+unmodelled: []
+notes: |
+  A square domed tomb facing the Bara Gumbad in the Lodi Gardens. Its name, the glazed dome, comes from the blue tiles that once covered it; some are left at the top of
+  the front. It looks two floors high and is one.
+  Several graves lie inside, without names. Historians hold it for the tomb of a family of Sikandar Lodi's court, or, with Simon Digby, for that of Bahlul Lodi, the founder of the dynasty, who
+  died in 1489; there is no agreement. The west wall has a prayer niche, so that it served as a mosque too. The English article also says that Ibrahim Lodi built it, who came
+  to the throne only in 1517.

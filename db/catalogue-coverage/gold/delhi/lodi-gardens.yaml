@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lodi-gardens
+ids: {wikidata: Q2985076}
+statements:
+  name: Lodi Gardens
+  alias: [Lodhi Garden, Lodhi Gardens, Lady Willingdon Park, लोधी उद्यान]
+  shape: area
+  location: {lat: 28.593, lon: 77.22}
+  placed_in: India > Delhi
+  stood: {from: "1936-04-09", source: "https://en.wikipedia.org/wiki/Bara_Gumbad", note: "opened by Lady Willingdon, the viceroy's wife, as the park that bore her name; the tombs in it are older"}
+  construction:
+    - {until: "1936-04-09", source: "https://en.wikipedia.org/wiki/Bara_Gumbad", note: "the park"}
+    - {from: "1968", until: "1968", source: "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283", note: "laid out anew"}
+  maker:
+    - {value: Joseph Allen Stein, role: designer, source: "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283", note: "of the garden as it is since 1968"}
+    - {value: Garrett Eckbo, role: designer, source: "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283"}
+  access: {value: open, source: "https://www.thedelhitours.com/blog/hauz-khas-village-delhi/", note: "free, 5:00 to 20:00 by the page of December 2026; exhibitions of the India Biennale stand in it until 21 March 2027, 10:00 to 20:00 (https://indiabiennale.culture.gov.in/venues)"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/lodhi-garden"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lodi_Gardens"
+  picture: "Lodhi Gardens on a sunny day.jpg"
+  outline: {osm: way/80442502}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Lodi_Gardens"
+  - "https://hi.wikipedia.org/wiki/लोधी_उद्यान,_दिल्ली"
+  - "https://de.wikipedia.org/wiki/Lodi-Gärten"
+  - "https://en.wikipedia.org/wiki/Bara_Gumbad"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/lodhi-garden"
+  - "https://thepatriot.in/delhi-ncr/lodhi-garden-90-years-of-shared-city-space-84283"
+  - "https://thepatriot.in/?p=45351"
+  - "https://www.thedelhitours.com/blog/hauz-khas-village-delhi/"
+  - "https://indiabiennale.culture.gov.in/venues"
+unmodelled: []
+notes: |
+  A park of 90 acres between Khan Market and Safdarjung's Tomb, where Delhi walks in the morning. Tombs of the Sayyid and
+  Lodi sultans, of the 15th and 16th centuries, stand on its lawns: those of Muhammad Shah and Sikandar Lodi, the Shish Gumbad, and the Bara Gumbad with its mosque.
+  The Athpula in the north, a bridge of eight piers, is of the time of the emperor Akbar.
+  Until 1936 the village of Khairpur stood among the tombs. It was cleared for the park, and its people were moved to Youngpura, now Jangpura, under
+  the British officer Charles Young (The Patriot; the German article speaks of two villages). The park took its present name after independence in 1947.
+  There are over 5,400 trees (The Patriot, April 2026), a bonsai park, a rose garden and a glass house.

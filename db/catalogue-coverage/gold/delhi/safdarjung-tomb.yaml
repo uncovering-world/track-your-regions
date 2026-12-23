@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: safdarjung-tomb
+ids: {wikidata: Q375624}
+statements:
+  name: Safdarjung's Tomb
+  alias: [Tomb of Safdar Jang, Safdarjung Tomb, सफदरजंग का मकबरा]
+  shape: area
+  location: {lat: 28.58929, lon: 77.21061}
+  placed_in: India > Delhi
+  commemorates: [Q391381]
+  stood: {from: "1754", source: "https://en.wikipedia.org/wiki/Tomb_of_Safdar_Jang"}
+  construction: {from: "1753", until: "1754", source: "https://delhitourism.gov.in/tourist_place/safdarjang_tomb.html", note: "the English and Hindi articles have 1754 and the son Shuja-ud-Daula; the German one has it begun in Safdarjung's lifetime"}
+  maker: {value: Bilal Muhammad Khan, role: architect, source: "https://en.wikipedia.org/wiki/Tomb_of_Safdar_Jang", note: "an Abyssinian"}
+  use: {value: offices of the Archaeological Survey, until: "2014-06", source: "https://en.wikipedia.org/wiki/Tomb_of_Safdar_Jang", note: "in the garden pavilions"}
+  access: {value: open, source: "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/", note: "until 21 March 2027 only on the pass of the India Biennale: one day ₹100, three days ₹200, a week ₹400; 7:00 to 21:00 by the Biennale's page (https://indiabiennale.culture.gov.in/venues)"}
+  visible: something
+  website: "https://delhitourism.gov.in/tourist_place/safdarjang_tomb.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tomb_of_Safdar_Jang"
+  picture: "Tomb of Safdar Jang in Delhi (10).jpg"
+  outline: {osm: way/80950088}
+kinds:
+  tombs-and-mausoleums: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Tomb_of_Safdar_Jang"
+  - "https://hi.wikipedia.org/wiki/सफदरजंग_का_मकबरा"
+  - "https://de.wikipedia.org/wiki/Safdarjung-Mausoleum"
+  - "https://delhitourism.gov.in/tourist_place/safdarjang_tomb.html"
+  - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
+  - "https://edefines.com/safdarjungs-tomb-delhi/"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+  - "https://indiabiennale.culture.gov.in/venues"
+unmodelled:
+  - fact: "The mosque and the rooms beside it at Safdarjung's Tomb were under repair in September 2026, and the chamber with the graves below the hall is not shown to visitors"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  The tomb of Safdarjung, nawab of Awadh and prime minister of the Mughal Empire, built by his son Shuja-ud-Daula after his death in 1754. By the article it was the first time that someone outside
+  the emperor's own family raised such a tomb and garden, a sign of how weak the emperors had become. It is of red and buff stone with marble, in a walled square garden of about 280 metres
+  a side, on the pattern of Humayun's Tomb. Slabs from the tomb of Abdul Rahim Khan-i-Khana were used for it.
+  Bishop Heber of Calcutta found its stone the colour of potted meat, and its proportions have been blamed too. Safdarjung and his wife lie in a chamber under the hall. Three pavilions on the garden walls, Jangli Mahal,
+  Moti Mahal and Badshah Pasand, housed the nawab's family. There is a library over the gate.
+  Open every day from sunrise to sunset by Delhi Tourism; the ordinary ticket was ₹25 for Indians and ₹300 for foreigners in October 2026 (Edefines, after Delhi Tourism).

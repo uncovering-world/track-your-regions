@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: indraprastha-park
+ids: {wikidata: Q6026969}
+statements:
+  name: Indraprastha Park
+  alias: [Millennium Park, Millennium Indraprastha Park]
+  shape: area
+  location: {lat: 28.601064, lon: 77.253511}
+  placed_in: India > Delhi
+  stood: {from: "2004", source: "https://en.wikipedia.org/wiki/Indraprastha_Park"}
+  construction: {until: "2004", source: "https://en.wikipedia.org/wiki/Indraprastha_Park", note: "by the Delhi Development Authority, on a rubbish tip"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Delhi/South_East", note: "6:00 to 19:15; no page read names a price"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Indraprastha_Park"
+  picture: "Indraprastha Park,New Delhi (2).jpg"
+  outline: {osm: way/80439675}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Indraprastha_Park"
+  - "https://en.wikivoyage.org/wiki/Delhi/South_East"
+unmodelled: []
+notes: |
+  A park on the Outer Ring Road in the east of the city, made on a landfill. It has a children's park, an amphitheatre and a food court. The Shanti Stupa of 2007, a Buddhist peace pagoda, stands in it.
