@@ -727,6 +727,15 @@ which reads the file twice through `readDump`, each pass verified:
    instead of scanning the dump again, about four hours on the entities dump;
    one for another file, checksum or rules is removed, not read. The second
    pass still verifies the file.
+
+   **Items asked about** (`askedItems.ts`, ADR-0300 decision 5) are kept besides, though no rule reaches
+   them: everybody on the lists of famous people, and the items the articles about houses link and name
+   (`house_article_links`, [below](#the-articles-about-houses)). A run of Famous people's houses asks this copy
+   whether such an item is a person. They are added after the first pass and are no part of its kept
+   result, so a new build of the articles costs the next Wikidata build no scan. A build cut in its second
+   pass is picked up only where the same items are asked about. The build's summary says how many there were.
+   Where no articles are kept, as after a crash of the database, which empties both copies, the build notes it:
+   the articles are then built after this copy, and this copy once more after them.
 2. **Write** (`subsetWriter.ts`). `SubsetWriter` parses each kept line,
    writes its compact form (`compactEntity.ts`) to `wikidata_entities_next` in
    batches, and gathers the items the kept ones name (the labels ring). Every
@@ -872,7 +881,7 @@ pool the API shares. Any other failure — a refused statement, a worker that
 ended — keeps the copies, the record and the spool (ADR-0107, narrowing
 ADR-0105 decision 4). The next build of the same file finds them when
 `wikidata_build_resume_next` holds its key: the file's name and checksum,
-the scope's counts, `PIECE_BYTES` and `WRITE_VERSION` (`lineWork.ts`,
+the scope's counts, which items asked about were added, `PIECE_BYTES` and `WRITE_VERSION` (`lineWork.ts`,
 raised by hand with any change to what pass 2 writes from a line), so rows
 of two versions never meet — and when the spool is still there at least as
 long as the records say; a spool in a temporary directory goes with a

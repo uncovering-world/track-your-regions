@@ -27,6 +27,7 @@ import { TermsSpool } from './labelsRing.js';
 import { insertRefusing, Refusals } from './refusals.js';
 import type { Scope, ScopeCounts } from './scope.js';
 import { ScopeReader } from './scopeReader.js';
+import { itemsAsked, keepAsked, type AskedItems } from './askedItems.js';
 import { loadScope, saveScope, scopePath } from './scopeFile.js';
 import { SubsetWriter } from './subsetWriter.js';
 import {
@@ -56,7 +57,8 @@ export interface SubsetResult {
   bytes: number;
   lines: number;
   checksumActual: string | null;
-  counts: ScopeCounts & { written: number; ring: number; ringLabelled: number; refused: number };
+  /** `asked` counts the items added to the scope's own (`askedItems.ts`), whether or not the dump holds them. */
+  counts: ScopeCounts & { asked: number; written: number; ring: number; ringLabelled: number; refused: number };
   /** What the build kept and what its tables took, in words, for its row. */
   summary: string;
 }
@@ -70,6 +72,7 @@ function summaryOf(counts: SubsetResult['counts'], tableBytes: number): string {
   const share = counts.keptBytes > 0 ? (tableBytes / counts.keptBytes).toFixed(3) : '—';
   return `kept ${n(counts.kept)} of ${n(counts.items)} items (${n(counts.seeds)} seeds), wrote ${n(counts.written)}, `
     + `labelled ${n(counts.ringLabelled)} of the ${n(counts.ring)} entities they name, refused ${n(counts.refused)}; `
+    + `looked for ${n(counts.asked)} more that a run asks about; `
     + `the tables took ${gb(tableBytes)}, ${share} of the kept lines' ${gb(counts.keptBytes)}`;
 }
 
@@ -130,12 +133,13 @@ async function scopeOf(file: DumpFile, options: SubsetBuildOptions): Promise<Sco
 /**
  * What the `_next` copies of an earlier build must have been built from for
  * this one to pick up after them: the same file, its checksum, the same
- * scope (its counts, which the kept first pass reads back unchanged), the
+ * scope (its counts, which the kept first pass reads back unchanged, and which
+ * items asked about were added to it), the
  * same grid of pieces, and the same way of writing a line (`WRITE_VERSION`),
  * so rows of two versions of the code never end up in one subset.
  */
-const resumeKeyOf = (file: DumpFile, scope: Scope) => JSON.stringify({
-  file: file.fileName, checksum: file.checksum?.value ?? null, scope: scope.counts, piece: PIECE_BYTES, write: WRITE_VERSION,
+const resumeKeyOf = (file: DumpFile, scope: Scope, asked: AskedItems) => JSON.stringify({
+  file: file.fileName, checksum: file.checksum?.value ?? null, scope: scope.counts, asked: asked.key, piece: PIECE_BYTES, write: WRITE_VERSION,
 });
 
 /** The size of the file at `path`, or 0 where there is none. */
@@ -176,11 +180,12 @@ export async function buildSubset(file: DumpFile, options: SubsetBuildOptions): 
     throw new Error('A build cut in its second pass left its copies for the next build of its file to pick up after: a trial would throw them away. Finish that build first.');
   }
   const scope = await scopeOf(file, options);
+  const asked = keepAsked(scope.kept, await itemsAsked(options.onNote));
 
   // An earlier build of the same file and scope that was cut in pass 2 left
   // its copies and its spool (#1493): this one picks up after the pieces it
   // finds written, reading the file whole all the same, which verifies it.
-  const resumeKey = resumeKeyOf(file, scope);
+  const resumeKey = resumeKeyOf(file, scope, asked);
   const spoolDir = options.dumpsDir ?? tmpdir();
   const spoolPath = join(spoolDir, `${file.fileName}.terms.gz`);
   const resume = await whatToPickUpAfter(resumeKey, spoolPath, options);
@@ -220,7 +225,7 @@ export async function buildSubset(file: DumpFile, options: SubsetBuildOptions): 
     await indexNextTables(signal, ['wikidata_class_closure'], inStep(onPhase, 'Walking the class tree'));
 
     const counts = {
-      ...scope.counts, written: writer.counts.written, ring: writer.ring.size, ringLabelled,
+      ...scope.counts, asked: asked.count, written: writer.counts.written, ring: writer.ring.size, ringLabelled,
       refused: refusals.count,
     };
     const summary = summaryOf(counts, await nextTablesSize());
