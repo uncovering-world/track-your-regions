@@ -150,7 +150,8 @@ export async function subsetIdsOfClasses(classes: string[], minSitelinks: number
       WHERE c.property = 'P31' AND c.value_item = ANY($1::text[]) AND c.rank >= 0 AND ${BEST('c')}
         AND e.sitelink_count >= $2
         AND EXISTS (SELECT 1 FROM wikidata_claims p
-                     WHERE p.subject = c.subject AND p.property = 'P625' AND p.rank >= 0 AND p.value ? 'latitude' AND ${BEST('p')})`,
+                     WHERE p.subject = c.subject AND p.property = 'P625' AND p.rank >= 0 AND p.value ? 'latitude' AND ${BEST('p')})
+      ORDER BY c.subject`,
     [classes, minSitelinks],
   );
   return result.rows.map(row => row.subject);
