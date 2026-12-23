@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ivanovsky-convent
+ids: {wikidata: Q1989280}
+statements:
+  name: Ivanovsky Convent
+  alias: [St John the Baptist Convent, Ioanno-Predtechensky Convent, Ивановский монастырь, Иоанно-Предтеченский монастырь]
+  shape: area
+  location: {lat: 55.75453, lon: 37.64007}
+  placed_in: Russia > Moscow
+  founded: {from: "14XX", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "for monks, south of the river; moved to this hill in the 1530s and made a convent. The English article has it first documented in 1604"}
+  stood: {from: "15XX", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "the first cathedral, by an Italian of those who worked in Moscow from the 1510s to the 1530s; it outlived the fire of 1812 and was pulled down for the convent of today, begun in 1860, which is all that stands"}
+  construction:
+    - {from: "15XX", until: "", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "the first cathedral on this ground, of the first third of the century"}
+    - {from: "164X", until: "", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "the refectory of the cathedral with the chapel of St Nicholas, and, as is supposed, the bell tower"}
+    - {from: "16XX", until: "", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "a stone wall and the church above the Holy Gate, by the end of the century"}
+    - {from: "170X", until: "", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "29 stone cells along the walls"}
+    - {from: "1860", until: "1879", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "the convent of today; nearly finished by 1865 and consecrated in October 1879"}
+  maker: {value: Mikhail Bykovsky, role: architect, source: "https://en.wikipedia.org/wiki/Ivanovsky_Convent", note: "the convent of today; its great dome follows Brunelleschi"}
+  use:
+    - {value: convent, from: "153X", until: "1812", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)"}
+    - {value: prison, until: "", source: "https://en.wikipedia.org/wiki/Ivanovsky_Convent", note: "for women of royal and noble blood; no years are given"}
+    - {value: parish church, from: "1812", until: "", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "the church of the abolished convent"}
+    - {value: dwellings of the Synod's printers, from: "1814-06", until: "", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "the stone cells that had not burnt"}
+    - {value: military hospital, from: "1877", until: "", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "in the war with Turkey"}
+    - {value: convent, from: "1879-10", until: "1918", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "one of the first to be closed"}
+    - {value: concentration camp, from: "1919", until: "", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "up to four hundred prisoners at a time in the 1920s; a prison of one sort or another also after the war"}
+    - {value: barracks, from: "1941-10", until: "", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "a regiment of the NKVD"}
+    - {value: archive, from: "1926", until: "2001", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "of the province, in the cathedral"}
+    - {value: convent, from: "2002", source: "https://en.wikipedia.org/wiki/Ivanovsky_Convent", note: "part of the buildings was handed to the Church in 1992"}
+    - {value: police school, source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "one of the houses of the Moscow University of the Ministry of the Interior"}
+  closure: {from: "1919-07", until: "1992", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "from the month the parish was shut out of the churches until the first buildings came back; a camp, an archive and offices of the ministry of the interior in between"}
+  not_in_worship: {from: "1919-07", until: "1995", source: "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)", note: "the Church of St Elizabeth was consecrated again in 1995; the cathedral has had services since July 2001. The gate chapel has worked since 1991"}
+  dedicated_to: {value: Q40662, source: "https://en.wikipedia.org/wiki/Ivanovsky_Convent", note: "the cathedral is of the beheading of St John the Baptist"}
+  access: {value: open, source: "https://ioannpredtecha.ru/2026/12/22/rozhdestvenskie-ekskursii-po-ioanno-predtechenskomu-monastyryu/", note: "a working convent with services, and tours of it: from 1 to 10 January 2027 daily at 12:00 and 14:00, for a gift of 500 roubles. No page read gives the hours of the gate"}
+  visible: something
+  address: "Maly Ivanovsky pereulok 2, str. 33"
+  website: "https://ioannpredtecha.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ivanovsky_Convent"
+  picture: "Ivanovsky Convent Jan 2010 02.jpg"
+  outline: {osm: way/23412084}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Ivanovsky_Convent"
+  - "https://ru.wikipedia.org/wiki/Иоанно-Предтеченский_монастырь_(Москва)"
+  - "https://ioannpredtecha.ru/"
+  - "https://ioannpredtecha.ru/kontakty/"
+  - "https://ioannpredtecha.ru/2026/12/22/rozhdestvenskie-ekskursii-po-ioanno-predtechenskomu-monastyryu/"
+  - "https://inmon.ru/"
+unmodelled:
+  - fact: "The murderess Darya Saltykova was shut up in the Ivanovsky Convent"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "A wife of Tsar Vasily Shuisky and one of Tsarevich Ivan were held in the Ivanovsky Convent"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A convent of the 1860s with twin bell towers and a domed cathedral in the manner of Florence, on the Ivanovskaya hill east of
+  Kitay-gorod; the main shrine of John the Baptist in Moscow.
+  The old convent held women that the state wanted out of sight. One of its nuns, Dosifeya, is told to have been Princess
+  Tarakanova, a daughter of the Empress Elizabeth; she is buried at the Novospassky Monastery. In the 1730s its nuns were
+  accused of the secret rites of the Khlysts.
+  After the fire of 1812 it was abolished, and a parish church stayed on; a gift of the merchant's daughter Makarova-Zubacheva paid for
+  the new one.
+  The Orthodox education centre of the convent (https://inmon.ru/) sells the tours. No page read says how a visitor is to dress.

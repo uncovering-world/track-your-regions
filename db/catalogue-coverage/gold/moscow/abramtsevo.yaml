@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: abramtsevo
+ids: {wikidata: Q4055021}
+statements:
+  name: Abramtsevo
+  alias: [Abramtsevo Colony, Abramtsevo Estate, Абрамцево]
+  shape: area
+  location: {lat: 56.23406, lon: 37.96861}
+  placed_in: Russia > Moscow Oblast > Sergiyevo-Posadsky District
+  stood: {from: "17XX", source: "https://abramtsevo.net/tour/mansion.html", note: "the main house, of the end of the century"}
+  construction:
+    - {from: "17XX", source: "https://abramtsevo.net/tour/mansion.html", note: "at the end of the century, for the Golovins: the wooden main house of one floor. The Molchanovs, owners from 1797, put a mezzanine on it, and Mamontov renewed its foundations, roof, floors and stoves after 1870"}
+    - {from: "1870", source: "https://abramtsevo.net/tour/kitchen.html", note: "the Kitchen, in place of an older one"}
+    - {from: "1873", source: "https://abramtsevo.net/tour/manufactory.html", note: "the Studio"}
+    - {from: "1877", until: "1878", source: "https://abramtsevo.net/tour/baniy.html", note: "the Teremok bath house"}
+    - {from: "1881-05", until: "1882", source: "https://abramtsevo.net/tour/charch.html", note: "the Church of the Saviour Not Made by Hands"}
+    - {from: "1882", source: "https://abramtsevo.net/tour/polenovskay.html", note: "Polenov's dacha"}
+    - {from: "1883", source: "https://abramtsevo.net/tour/charch.html", note: "the Hut on Chicken Legs"}
+    - {from: "1891", until: "1892", source: "https://abramtsevo.net/tour/charch.html", note: "the sacristy of the church rebuilt as a chapel over the grave of the Mamontovs' son Andrei"}
+    - {from: "193X", until: "", source: "https://abramtsevo.net/history/-xx-.html", note: "the treatment block of the sanatorium opposite the main house, now a hall for painters of the 20th century"}
+  maker:
+    - {value: Viktor Hartmann, role: architect, source: "https://abramtsevo.net/tour/manufactory.html", note: "the Studio"}
+    - {value: Ivan Ropet, role: architect, source: "https://abramtsevo.net/tour/baniy.html", note: "the bath house"}
+    - {value: Viktor Vasnetsov, role: architect, source: "https://abramtsevo.net/tour/charch.html", note: "the church, with Polenov; the Hut on Chicken Legs; the chapel"}
+    - {value: Vasily Polenov, role: architect, source: "https://abramtsevo.net/tour/charch.html", note: "the church and most of what is in it"}
+  use:
+    - {value: country estate, until: "1917", source: "https://abramtsevo.net/", note: "of the writer Sergei Aksakov from 1843 and of Savva Mamontov, who built railways, from 1870"}
+    - {value: artists' colony, from: "187X", until: "189X", source: "https://ru.wikipedia.org/wiki/Абрамцево_(музей-заповедник)", note: "from the middle of the 1870s and for a quarter of a century, with a joiners' workshop from 1885 and a pottery from 1890"}
+    - {value: military hospital, from: "1915", until: "1916", source: "https://abramtsevo.net/tour/polenovskay.html", note: "for the blind, in Polenov's dacha"}
+    - {value: museum, from: "1918-10-10", until: "1932", source: "https://abramtsevo.net/history/-xx-.html", note: "the Russian article has 10 October 1919"}
+    - {value: rest home and sanatorium, from: "1932", until: "1977", source: "https://abramtsevo.net/history/-xx-.html", note: "for people of the arts, from 1938 for school teachers, and after 1947 for the Academy of Sciences on half of the ground"}
+    - {value: military hospital, from: "194X", until: "", source: "https://abramtsevo.net/history/-xx-.html", note: "in the war, when the things of the museum had been taken to Zagorsk"}
+    - {value: museum, from: "1950", source: "https://abramtsevo.net/history/-xx-.html", note: "the first visitors after the war; the whole estate since 1977"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/abramcevo/", note: "checked on 22 December 2026: the houses from Wednesday to Sunday 10:00-18:00, and not on the last Thursday of a month; the park daily 10:00-17:45 in winter. The main house only with a tour by turns, 450 roubles; the park 60 (August 2026)"}
+  visible: something
+  website: "https://abramtsevo.net/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Abramtsevo_Colony"
+  picture: "Vadimrazumov copter - Abramtsevo 4.jpg"
+  outline: {osm: relation/2253389}
+kinds:
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Abramtsevo_Colony"
+  - "https://ru.wikipedia.org/wiki/Абрамцево_(музей-заповедник)"
+  - "https://abramtsevo.net/"
+  - "https://abramtsevo.net/history/-xvi.html"
+  - "https://abramtsevo.net/history/-xx-.html"
+  - "https://abramtsevo.net/kontakti/bileti.html"
+  - "https://abramtsevo.net/tour/mansion.html"
+  - "https://abramtsevo.net/tour/kitchen.html"
+  - "https://abramtsevo.net/tour/manufactory.html"
+  - "https://abramtsevo.net/tour/baniy.html"
+  - "https://abramtsevo.net/tour/charch.html"
+  - "https://abramtsevo.net/tour/polenovskay.html"
+  - "https://travelbelka.ru/ekskursii/mesta/abramcevo/"
+unmodelled:
+  - fact: "The writer Sergei Aksakov owned Abramtsevo from 1843, and Nikolai Gogol stayed there in 1849 and 1851 and read chapters of the second part of Dead Souls in August 1849"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Savva Mamontov owned Abramtsevo from 1870, and Repin, Vasnetsov, Polenov, Serov, Vrubel and Korovin worked there as his guests; he was buried by the wall of its church in 1918"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A wooden country house on the river Vorya, about 60 km north-east of Moscow, where Russian art twice looked for its own way: with
+  the Slavophile writers round Aksakov, and with the painters whom Mamontov asked to stay for a summer or for years. Serov painted
+  the Girl with Peaches in the dining room.
+  The houses are small and stand apart in a park of about 50 ha: the studio, a bath house like a carved toy, a hut on chicken legs, and a white church which
+  the painters drew, built and furnished themselves in 1881 and 1882.
+  The main house is an old one, of the end of the 18th century, much repaired; it is not a copy.
+  A joint ticket covers six of the exhibitions and leaves out the main house, whose tours fill up: the museum advises buying online. In December 2026 its
+  page of tickets tells of works on a part of the park; no house is named as shut.
+  No bicycles in the park. The museum warns of ticks in the grass in the warm months.

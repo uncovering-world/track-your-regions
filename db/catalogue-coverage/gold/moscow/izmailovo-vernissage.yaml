@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: izmailovo-vernissage
+statements:
+  name: Izmailovo Vernissage
+  alias: [Izmailovo Market, Вернисаж в Измайлово, Измайловский вернисаж]
+  shape: area
+  location: {value: {lat: 55.79397, lon: 37.75258}, source: "https://www.openstreetmap.org/node/5126566641", note: "OpenStreetMap's node of the market, just east of the kremlin"}
+  placed_in: Russia > Moscow
+  founded: {from: "198X", source: "https://ru.wikipedia.org/wiki/Кремль_в_Измайлове", note: "at the end of the 1980s, as a market without permission; it was given the standing of a vernissage in 1991"}
+  stood: {from: "198X", source: "https://ru.wikipedia.org/wiki/Кремль_в_Измайлове"}
+  construction: {from: "199X", source: "https://ru.wikipedia.org/wiki/Кремль_в_Измайлове", note: "in the middle of the decade: two-storey rows of stalls"}
+  use: {value: "market of souvenirs, crafts and old things", from: "198X", source: "https://ru.wikipedia.org/wiki/Кремль_в_Измайлове"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-kreml/", note: "free. The souvenir rows daily 9:00-18:00, about half of the stalls on working days; the flea market on Saturdays and Sundays only, from 9:00 (checked on 22 December 2026)"}
+  visible: something
+  address: "Izmailovskoye shosse 73Zh"
+  picture: "Izmailovsky Market (11407595624).jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Кремль_в_Измайлове"
+  - "https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-kreml/"
+  - "https://msk1.ru/text/gorod/2025/11/21/76125051/"
+  - "https://www.openstreetmap.org/node/5126566641"
+notes: |
+  Two markets in one, under the wooden towers of the Izmailovo Kremlin. The covered rows sell nesting dolls, fur hats, painted plates and
+  shawls, much of it factory-made. Behind and above them, at weekends, dealers and private sellers lay out Soviet badges,
+  china, cutlery, records, appliances and Christmas toys, in part straight on the ground.
+  It began with painters: a show of avant-garde artists was moved to Izmailovo in 1974, after the show on the waste ground at
+  Belyayevo had been bulldozed, and was then allowed by the authorities. In 2019 a
+  building plan would have pulled it down, and residents talked the city out of it.
+  A reporter of msk1.ru, there on a Sunday in November 2025, advises coming at 10 or 11, bargaining, and taking some cash. Wednesday
+  morning is for wholesale.
+  No Wikidata item and no article of its own was found; it is told in the article about the Izmailovo Kremlin.

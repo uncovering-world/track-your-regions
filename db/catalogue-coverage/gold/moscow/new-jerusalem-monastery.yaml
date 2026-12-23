@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-jerusalem-monastery
+ids: {wikidata: Q773979}
+statements:
+  name: New Jerusalem Monastery
+  alias: [Resurrection Monastery, Voskresensky Monastery, Новоиерусалимский монастырь]
+  shape: area
+  location: {lat: 55.92167, lon: 36.84528}
+  placed_in: Russia > Moscow Oblast > Istra
+  founded: {from: "1656", source: "https://en.wikipedia.org/wiki/New_Jerusalem_Monastery", note: "by Patriarch Nikon"}
+  stood: {from: "1656", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the first Church of the Resurrection, of wood. The stone cathedral, its oldest building now, was consecrated on 18 January 1685, blown up in part in 1941 and built up again"}
+  construction:
+    - {from: "1656", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the wooden Church of the Resurrection with a refectory, consecrated on 18 October 1657"}
+    - {from: "1658", until: "", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "Nikon's skete by the river, whose two churches were consecrated in 1662"}
+    - {from: "1658-09", until: "1685", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the Resurrection Cathedral; nobody built between Nikon's fall in 1666 and the reign of Tsar Fyodor"}
+    - {from: "1658", until: "1690", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the underground Church of Sts Constantine and Helena"}
+    - {from: "1686", until: "1692", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the Church of the Nativity with the refectory"}
+    - {from: "1690", until: "1697", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the stone walls with towers; the English article ends them in 1694"}
+    - {from: "1694", until: "1697", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the Holy Gate with the church above it"}
+    - {until: "1736", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the two lower tiers of the rotunda again, after its fall"}
+    - {from: "1749", until: "1759", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the great tent roof of the rotunda anew, of wood: the first, of brick, had fallen in on 23 May 1723"}
+    - {from: "1957", until: "1993", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "what the explosion of 1941 had brought down in the cathedral: the pillars, the main dome of 1975 and a tent roof on a metal frame"}
+    - {from: "2011", until: "2016", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the bell tower, built anew to the old design, and the inside of the cathedral"}
+  maker:
+    - {value: Pyotr Zaborsky, role: architect, source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the first master of the cathedral and its tiles"}
+    - {value: Yakov Bukhvostov, role: architect, source: "https://en.wikipedia.org/wiki/New_Jerusalem_Monastery", note: "the walls and towers"}
+    - {value: Ivan Michurin, role: architect, source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the rotunda by 1736"}
+    - {value: Francesco Bartolomeo Rastrelli, role: architect, source: "https://en.wikipedia.org/wiki/New_Jerusalem_Monastery", note: "the wooden roof of the rotunda and the rooms of the 1750s"}
+    - {value: Karl Blank, role: architect, source: "https://en.wikipedia.org/wiki/New_Jerusalem_Monastery", note: "carried out Rastrelli's design"}
+    - {value: Vincenzo Bernardacci, role: designer, source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the engineer who worked out the wooden roof of the rotunda"}
+    - {value: B. Malkhasov, role: architect, source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the main dome of 1975 and the tent roof on a metal frame"}
+    - {value: A. Klimanov, role: architect, source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the tent roof on a metal frame"}
+  use:
+    - {value: monastery, from: "1656", until: "1919", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the English article has it closed in 1918"}
+    - {value: printing house, from: "1666", until: "1676", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "brought by Nikon from the Iversky Monastery"}
+    - {value: museum, from: "1874", until: "", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "of Patriarch Nikon, in the north refectory hall"}
+    - {value: museum, from: "1921", until: "1941", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "two museums, made one in 1922; the English article begins them in 1920"}
+    - {value: museum, from: "1959", until: "2014", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "it moved into a new building next to the monastery"}
+    - {value: monastery, from: "1994-07-18", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "for twenty years beside the museum"}
+  not_in_worship: {from: "1919", until: "1994", source: "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь", note: "the years between the monastery's closing and its return; no page read dates the first service"}
+  dedicated_to: {value: Q51624, source: "https://en.wikipedia.org/wiki/New_Jerusalem_Monastery", note: "the Resurrection of Christ"}
+  access: {value: open, source: "https://n-jerusalem.ru/", note: "free, daily 9:00-18:00. The bell tower and the upper floor of the cathedral only with the monastery's own tour, 500 roubles in a mixed group (https://travelbelka.ru/ekskursii/mesta/novyy-ierusalim/, August 2026)"}
+  visible: something
+  address: "Sovetskaya ul. 2, Istra"
+  website: "https://n-jerusalem.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/New_Jerusalem_Monastery"
+  picture: "Istra, Moscow Oblast, Russia - panoramio (10).jpg"
+  outline: {osm: way/216649646}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/New_Jerusalem_Monastery"
+  - "https://ru.wikipedia.org/wiki/Новоиерусалимский_монастырь"
+  - "https://n-jerusalem.ru/"
+  - "https://travelbelka.ru/ekskursii/mesta/novyy-ierusalim/"
+unmodelled:
+  - fact: "Patriarch Nikon lived at the New Jerusalem Monastery until the end of 1666, while its cathedral was being built, and was buried in it in 1681"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Patriarch Nikon's Holy Land in the woods west of Moscow. The hills and the river were given names from the Gospel, the Istra became
+  the Jordan, and the cathedral repeats the Church of the Holy Sepulchre in Jerusalem, with its rotunda, its tomb chapel, Golgotha
+  and an underground church. It is a likeness made from drawings, a model and tales, not a copy stone by stone.
+  Much of what a visitor sees is of our time. German sappers blew the cathedral up on 10 December 1941: the bell tower, the main dome and the tent
+  roof went, and the tomb chapel under it stayed whole. The bell tower is a building of the 2010s. Old are the lower walls of the cathedral with a part of their coloured tiles, the
+  ring of walls and the living houses.
+  The restoration cost ten milliard roubles and was declared finished in November 2019.
+  The museum named New Jerusalem, across the river, holds what had been shown in the monastery until 2014. It has its own tickets
+  and is another place.
+  The two pages of the monastery's site that were read say nothing of how to dress.

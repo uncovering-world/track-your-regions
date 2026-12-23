@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kuskovo
+ids: {wikidata: Q29587}
+statements:
+  name: Kuskovo
+  alias: [Kuskovo Estate, Усадьба Кусково]
+  shape: area
+  location: {lat: 55.73528, lon: 37.8075}
+  placed_in: Russia > Moscow
+  stood: {from: "1739", source: "https://ru.wikipedia.org/wiki/Кусково", note: "the Church of the All-Merciful Saviour, its oldest building"}
+  construction:
+    - {from: "1737", until: "1739", source: "https://ru.wikipedia.org/wiki/Кусково", note: "the Church of the All-Merciful Saviour"}
+    - {from: "1749", until: "1751", source: "https://en.wikipedia.org/wiki/Kuskovo", note: "the Dutch House"}
+    - {from: "1754", until: "1755", source: "https://ru.wikipedia.org/wiki/Кусково", note: "the Italian House"}
+    - {from: "1755", until: "1757", source: "https://ru.wikipedia.org/wiki/Кусково", note: "the Kitchen wing; the text has 1755, the heading of its section 1756-1757"}
+    - {from: "1756", until: "1761", source: "https://ru.wikipedia.org/wiki/Кусково", note: "the Grotto; its shell lining took from 1761 to 1775"}
+    - {from: "1761", until: "1764", source: "https://en.wikipedia.org/wiki/Kuskovo", note: "the great stone Orangery; done by 1763 in the Russian article"}
+    - {from: "1765", until: "1767", source: "https://ru.wikipedia.org/wiki/Кусково", note: "the Hermitage pavilion; the English article gives 1764-77"}
+    - {from: "1769", until: "1775", source: "https://ru.wikipedia.org/wiki/Кусково", note: "the palace, of wood, plastered to look like stone"}
+    - {from: "1792", source: "https://ru.wikipedia.org/wiki/Кусково", note: "the wooden bell tower, the last large building of the 18th century"}
+    - {from: "187X", source: "https://ru.wikipedia.org/wiki/Кусково", note: "the Swiss House"}
+  maker:
+    - {value: Yury Kologrivov, role: architect, source: "https://en.wikipedia.org/wiki/Kuskovo", note: "the Dutch House, the pond and the park, until his death in 1754; the Russian article gives him a part in the Italian House too"}
+    - {value: Fyodor Argunov, role: architect, source: "https://ru.wikipedia.org/wiki/Кусково", note: "a serf of the Sheremetevs; the Grotto, the Orangery and the Kitchen wing"}
+    - {value: Karl Blank, role: architect, source: "https://ru.wikipedia.org/wiki/Кусково", note: "the Hermitage"}
+    - {value: Johann Focht, role: artist, source: "https://ru.wikipedia.org/wiki/Кусково", note: "the shell lining of the Grotto, from 1761 to 1775"}
+    - {value: Alexei Mironov, role: architect, source: "https://ru.wikipedia.org/wiki/Кусково", note: "a serf; the bell tower"}
+    - {value: Grigory Dikushin, role: architect, source: "https://ru.wikipedia.org/wiki/Кусково", note: "a serf; the bell tower"}
+    - {value: Nikolai Benois, role: architect, source: "https://ru.wikipedia.org/wiki/Кусково", note: "the Swiss House"}
+  use:
+    - {value: summer estate for receptions, until: "1917", source: "https://ru.wikipedia.org/wiki/Кусково", note: "of the Sheremetevs"}
+    - {value: museum, from: "1918", source: "https://ru.wikipedia.org/wiki/Кусково", note: "of the estate; the English article has a museum of natural history in the palace from 1919"}
+    - {value: museum of ceramics, from: "1932", source: "https://ru.wikipedia.org/wiki/Кусково", note: "moved here from the city; its shows are in the park's pavilions"}
+    - {value: barracks, from: "194X", until: "194X", source: "https://ru.wikipedia.org/wiki/Кусково", note: "of the women's sniper school, in the Second World War"}
+  access: {value: open, source: "https://kuskovo.ru/", note: "winter hours: palace and Grotto 10:00-16:00, pavilions and park 10:00-18:00; summer hours: park 10:00-20:00, pavilions to 18:00 (https://ru.wikipedia.org/wiki/Кусково). Shut on Mondays, and by the Russian article on Tuesdays and the last Wednesday of a month; the museum's own pages do not agree on those. Park 100 roubles, palace 500, other houses 300 each, and a ticket to a house lets into the park (https://travelbelka.ru/ekskursii/mesta/kuskovo/, August 2026)"}
+  visible: something
+  address: "ul. Yunosti 2"
+  website: "https://kuskovo.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kuskovo"
+  picture: "Moscow Kuskovo Park asv2018-08 img2.jpg"
+  outline: {osm: relation/9219894}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Kuskovo"
+  - "https://ru.wikipedia.org/wiki/Кусково"
+  - "https://kuskovo.ru/"
+  - "https://kuskovo.ru/posetitelyam/independent_visit/"
+  - "https://travelbelka.ru/ekskursii/mesta/kuskovo/"
+unmodelled:
+  - fact: "In 2025 the bell tower of Kuskovo is being restored and its American Orangery is shut, waiting for its own restoration, while the palace is open"
+    class: part-state
+    missing: "works in one building of a place while the rest is open"
+  - fact: "The architect of the palace of Kuskovo is not known for certain: it was built under Karl Blank, with the use of drawings by Charles De Wailly"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  The summer estate of the Sheremetevs, made for feasts and not for living: a wooden palace of 26 rooms painted to pass for stone,
+  a French park with statues, a large pond and a set of small houses, Dutch, Italian and Swiss, round it. The palace is the 18th
+  century's own, with its floors, stoves and papier-mache mouldings. Shells of 24 kinds cover the Grotto inside, a lining kept
+  from the 18th century; it opened again after restoration in 2019.
+  The Swiss House was restored by 2026 and opened to visitors for the first time on 15 July 2026, with a show to 27 June 2027.
+  The palace and the Grotto have no heating, and the museum asks visitors to dress for it in the cold months.
+  Catherine II came in 1775 and 1787. Marshal Ney's corps held it in 1812 and tore the cloth off the walls;
+  the serf theatre was pulled down in the 1830s.
+  The American Orangery is a modern rebuilding of one of the 1750s. The church has been a parish church again since 1992.
+  Kuskovo has stood inside Moscow since 1960, and has been one museum with Ostankino since the autumn of 2022;
+  the wood of Kuskovo beside it was joined to the museum in 2024.
+  The museum's own pages do not agree on the closing days, so the day is worth checking before a visit.

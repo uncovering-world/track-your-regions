@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gorki-leninskiye
+ids: {wikidata: [Q3286190, Q16638324]}
+statements:
+  name: Gorki Leninskiye
+  alias: [Gorki Estate, Lenin's estate at Gorki, Горки Ленинские, Большие Горки]
+  shape: area
+  location: {lat: 55.5047, lon: 37.76452}
+  placed_in: Russia > Moscow Oblast > Leninsky District > Gorki Leninskiye
+  stood: {from: "180X", source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "the estate as it is now, made by Agrafena Durasova, who bought the land from 1800 to 1803"}
+  construction:
+    - {until: "17XX", source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "the first main house, at the end of the century, under the Spasitelevs"}
+    - {from: "180X", source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "the house and the park for Durasova"}
+    - {from: "1909", until: "", source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "the house rebuilt for Zinaida Morozova under Fyodor Schechtel"}
+    - {from: "1913", until: "1915", source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "the farm yard, water tower, stables and pavilions"}
+    - {from: "1961", until: "1962", source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "the grounds laid out anew"}
+    - {from: "1980", until: "1987", source: "https://ru.wikipedia.org/wiki/Горки_Ленинские_(музей-заповедник)", note: "the Lenin Museum, eleven cubes and a cylinder faced with white marble and red tuff, 800 m from the main house"}
+  maker:
+    - {value: Fyodor Schechtel, role: architect, source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "the rebuilding for Morozova"}
+    - {value: Fyodor Kolbe, role: architect, source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "the farm buildings and pavilions of 1913-1915"}
+    - {value: V. I. Dolganov, role: architect, source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "the grounds in 1961 and 1962"}
+    - {value: G. A. Mekhanoshina, role: architect, source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "the grounds in 1961 and 1962"}
+    - {value: Leonid Pavlov, role: architect, source: "https://ru.wikipedia.org/wiki/Горки_Ленинские_(музей-заповедник)", note: "the Lenin Museum, with L. Gonchar"}
+  use:
+    - {value: country estate, until: "1917", source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "from 1909 of Zinaida Morozova, widow of the manufacturer Savva Morozov"}
+    - {value: residence of Lenin, from: "1918-09", until: "1924", source: "https://ru.wikipedia.org/wiki/Горки_(усадьба)", note: "about two years in all; at first on free days and after the wound of 1918, from the winter of 1921-22 for most of the time"}
+    - {value: dwelling, until: "1949", source: "https://ru.wikipedia.org/wiki/Горки_Ленинские_(музей-заповедник)", note: "of the family of Lenin's brother Dmitry, after Lenin's death; the museum opened for its 25th anniversary"}
+    - {value: museum, from: "1949-01", source: "https://ru.wikipedia.org/wiki/Горки_Ленинские_(музей-заповедник)"}
+  access: {value: open, source: "https://mgorki.ru/posetitelyam/obshhaya-informacziya/", note: "the park daily, round the main house 9:00-20:00 and elsewhere 9:00-21:00 from September to April, and to 21:00 and 23:00 from May to August. The museums from Wednesday to Sunday 10:00-19:00 (https://mgorki.ru/); the main house and Lenin's Kremlin flat only with a tour, 800 and 500 roubles, the park 150, and foreigners pay more (https://travelbelka.ru/ekskursii/mesta/gorki-leninskie/, August 2026)"}
+  visible: something
+  website: "https://mgorki.ru/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Горки_(усадьба)"
+  picture: "LeninDistrictMO Gorki estate 05-2017 img5.jpg"
+  outline: {osm: relation/8835076}
+kinds:
+  historic-houses: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://ru.wikipedia.org/wiki/Горки_(усадьба)"
+  - "https://ru.wikipedia.org/wiki/Горки_Ленинские_(музей-заповедник)"
+  - "https://mgorki.ru/"
+  - "https://mgorki.ru/posetitelyam/obshhaya-informacziya/"
+  - "https://travelbelka.ru/ekskursii/mesta/gorki-leninskie/"
+unmodelled:
+  - fact: "Lenin lived at Gorki from September 1918 with breaks, came back ill for the last time on 15 May 1923 and died there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The house of a rich widow, kept because a head of state died in it. Lenin's people chose the estate for its working stoves
+  and order, and changed little; the gilded furniture stood under white covers for decades, so that visitors would not ask, and was uncovered only in this century.
+  Lenin's rooms and flat from the Kremlin were moved here whole and are shown in a house of their own. It is not the place where he lived in
+  Moscow. A garage shows his Rolls-Royce, turned into a snow car with tracks and skis.
+  The Lenin Museum of 1987, a temple of marble cubes on a hill, is one of the last great works of Soviet building; it now also shows
+  exhibitions of new art.
+  Plan a day, and book the two tours: a ticket for the park lets into no house. No coats or large bags in the exhibitions; photographs are free.
+  The Russian article counts 9,500 ha for the whole reserve; what is walked is the park by the river Pakhra.
+  The film sets that some maps still give are shut or gone, by the guide of travelbelka.ru.

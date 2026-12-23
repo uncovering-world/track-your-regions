@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: donskoy-monastery
+ids: {wikidata: Q1242146}
+statements:
+  name: Donskoy Monastery
+  alias: [Monastery of the Don Icon, Донской монастырь]
+  shape: area
+  location: {lat: 55.71444, lon: 37.60208}
+  placed_in: Russia > Moscow
+  founded: {from: "1591", source: "https://en.wikipedia.org/wiki/Donskoy_Monastery", note: "by Tsar Feodor I, on the ground of Boris Godunov's camp of wagons, after the khan of Crimea had turned back. The monastery's own site counts from 1593, the consecration of its first cathedral"}
+  stood: {from: "1593", source: "https://en.wikipedia.org/wiki/Donskoy_Monastery", note: "the Old Cathedral, its oldest building, consecrated in 1593"}
+  construction:
+    - {from: "1591", until: "1593", source: "https://en.wikipedia.org/wiki/Donskoy_Monastery", note: "the Old Cathedral"}
+    - {from: "1673", until: "1679", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Old Cathedral's refectory, its two side chapels and, last, its tent-roofed bell tower"}
+    - {from: "1684", until: "1698", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Great Cathedral, up to its domes in 1686 and then stopped for two years"}
+    - {from: "1686", until: "1711", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the brick walls with twelve towers"}
+    - {from: "1713", until: "1714", source: "https://en.wikipedia.org/wiki/Donskoy_Monastery", note: "the Tikhvin church above the north gate"}
+    - {from: "1730", until: "1753", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the bell tower above the west gate"}
+    - {from: "1748", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the sacristy of two floors on the south of the Great Cathedral"}
+    - {from: "1786", until: "1789", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Church of St Alexander Svirsky, burial church of the Zubovs; the English article has 1796 to 1798"}
+    - {from: "1806", until: "1809", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Church of the Archangel Michael, burial church of the Golitsyn princes, in place of one of 1714"}
+    - {from: "1873", source: "https://donskoi.org/about-monastery/restoration", note: "the house of the theological school, rebuilt; the seminary house of today"}
+    - {from: "1888", until: "1891", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Church of St John Chrysostom, in the Byzantine manner; the English article begins it in 1881"}
+    - {from: "1898", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Church of St John Climacus, at first the burial chapel of the Tereshchenko family"}
+    - {from: "1997", until: "", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Church of St Tikhon, Patriarch of Russia"}
+    - {from: "2000", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Church of St George"}
+    - {from: "2006", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Church of St Alexander Nevsky"}
+  maker:
+    - {value: Vasily Obukhov, role: architect, source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the sacristy of 1748"}
+    - {value: Alexey Yevlashev, role: architect, source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the bell tower, finished under him from 1750 to 1753"}
+    - {value: Ivan Yevgotov, role: architect, source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Church of the Archangel Michael of 1809"}
+    - {value: N. N. Stepanov, role: architect, source: "https://donskoi.org/about-monastery/restoration", note: "the house of the theological school, in 1873"}
+    - {value: Alfons Vincent, role: architect, source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Church of St John Chrysostom"}
+  use:
+    - {value: monastery, from: "1591", until: "1929", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "closed on paper in 1918; the community went on until the authorities broke it up in 1929"}
+    - {value: theological school, from: "1834", until: "", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "it made pupils ready for the seminary"}
+    - {value: prison, from: "1922", until: "1925", source: "https://en.wikipedia.org/wiki/Donskoy_Monastery", note: "of one man: Patriarch Tikhon was held in rooms by the north gate"}
+    - {value: penal colony for children, from: "1924", until: "", source: "https://en.wikipedia.org/wiki/Donskoy_Monastery", note: "in some of the buildings"}
+    - {value: museum, from: "1926~", until: "1929", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "of history and daily life; on the city's list by 1926"}
+    - {value: museum, from: "1929", until: "", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Anti-religious Museum of Art"}
+    - {value: museum, from: "1934", until: "", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Museum of Architecture, which had sculpture in the Church of the Archangel Michael and still restored the west gate in the 1980s"}
+    - {value: factory, from: "1930", until: "1946", source: "https://en.wikipedia.org/wiki/Donskoy_Monastery", note: "in the Old Cathedral"}
+    - {value: monastery, from: "1991-05", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "seven churches were handed back on 30 October 1990; the English article has the monastery returned in 1992"}
+  not_in_worship: {from: "1930", until: "1946", source: "https://en.wikipedia.org/wiki/Donskoy_Monastery", note: "the Old Cathedral, the first of its churches to be used again; services were held in it from 1946, by the Russian article until 1960 and after that on feasts and memorial days alone. The Great Cathedral was consecrated again on 18 August 1991"}
+  dedicated_to: {value: Q3649209, source: "https://en.wikipedia.org/wiki/Donskoy_Monastery", note: "both cathedrals and the name are of the icon Our Lady of the Don"}
+  access: {value: open, source: "https://donskoi.org/contacts", note: "free. The gate is open 6:00-21:00 from 1 May to 30 September and 6:00-20:00 from 1 October to 30 April"}
+  visible: something
+  address: "Donskaya ploshchad 1-3"
+  website: "https://donskoi.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Donskoy_Monastery"
+  picture: "Donskoy Monastery1.jpg"
+  outline: {osm: way/25056967}
+kinds:
+  places-of-worship: {type: monastery}
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Donskoy_Monastery"
+  - "https://ru.wikipedia.org/wiki/Донской_монастырь"
+  - "https://donskoi.org/"
+  - "https://donskoi.org/contacts"
+  - "https://donskoi.org/about-monastery/restoration"
+  - "https://travelbelka.ru/ekskursii/mesta/donskoy-monastyr/"
+unmodelled:
+  - fact: "In August 2026 the Great Cathedral of the Donskoy Monastery is full of scaffolding up to its dome, which hides the paintings of 1782-1785; services in it go on"
+    class: part-state
+    missing: "works in one building of a place while the rest is open"
+  - fact: "The Old Cathedral of the Donskoy Monastery is thought to be by Fyodor Kon, the builder of the walls of Smolensk"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The Tikhvin gate church of the Donskoy Monastery is given to Ivan Zarudny by the historian Igor Grabar"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "Patriarch Tikhon was held in the Donskoy Monastery from May 1922, stayed there after his release and was buried there in 1925"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The bell tower of the Donskoy Monastery is sometimes attributed to Pietro Antonio Trezzini; by the Russian article he watched over its building from 1730 to 1733, and Dmitry Ukhtomsky in 1749"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "Archbishop Ambrose of Moscow hid in the Donskoy Monastery from the crowd of the Plague Riot in 1771 and was killed there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A walled monastery of the south of Moscow, the last of the ring that guarded the roads from the steppe, with two cathedrals and the
+  best-kept old burial ground of the city's nobility: Sumarokov, Kheraskov, Chaadayev, the architect Osip Bove, the painter
+  Vasily Perov, and since the 2000s the reburied Whites Denikin and Kappel, the philosopher Ilyin, and Alexander Solzhenitsyn.
+  Marble reliefs of the first Cathedral of Christ the Saviour stand by its wall. Stones and carvings of other pulled-down
+  churches were brought to it in the 1920s and 1930s; the Triumphal Arch was kept in it in pieces from 1936 to its new raising on
+  Kutuzovsky prospekt in 1967.
+  The New Donskoy Cemetery, outside the wall, is another place: its church of 1904 (1914 in another line of the same article) was
+  made Moscow's crematorium in 1927, and the ashes of people shot under Stalin lie in it.
+  In 1812 the cavalry of Napoleon's guard was
+  quartered in it.
+  Some passages are shut to visitors by a sign. The two pages of the monastery's own site that were read say nothing of how to dress.

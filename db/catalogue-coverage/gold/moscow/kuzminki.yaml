@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kuzminki
+ids: {wikidata: Q15057084}
+statements:
+  name: Kuzminki estate
+  alias: [Vlakhernskoye-Kuzminki, Кузьминки, Влахернское-Кузьминки]
+  shape: area
+  location: {lat: 55.68993, lon: 37.7849}
+  placed_in: Russia > Moscow
+  stood: {from: "1774", source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "the stone church, the oldest dated building left"}
+  construction:
+    - {from: "1759", until: "1774", source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "the stone Church of the Blachernae Icon"}
+    - {from: "1805", source: "https://en.wikipedia.org/wiki/Vlakhernskoye-Kuzminki", note: "the Horse Yard, rebuilt in 1823"}
+    - {from: "1811", until: "1815", source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "the Orangery"}
+    - {from: "1813", until: "1815", source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "the lord's kitchen in the Egyptian manner, the Egyptian Pavilion"}
+    - {from: "1840", source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "the Cattle Yard"}
+    - {from: "193X", source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "a new main house where the wooden one had burned on 19 February 1916, built for the veterinary institute in the manner of a classical palace"}
+  maker:
+    - {value: Domenico Gilardi, role: architect, source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "the Horse Yard as it was rebuilt; the Egyptian Pavilion; the Orangery"}
+    - {value: Alessandro Gilardi, role: architect, source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "the Orangery and the Cattle Yard"}
+    - {value: Andrey Voronikhin, role: architect, source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "the Egyptian Pavilion"}
+    - {value: Afanasy Grigoriev, role: architect, source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "the Orangery"}
+    - {value: Ivan Yegotov, role: architect, source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "the Cattle Yard"}
+    - {value: Sergey Toropov, role: architect, source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "the main house of the 1930s"}
+  use:
+    - {value: country estate, until: "1917", source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "of the Stroganovs and from 1757 of the Golitsyns, who sold it to the city in 1912"}
+    - {value: military hospital, until: "1916-02-19", source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "in the main house, until it burned"}
+    - {value: veterinary institute, from: "1918", until: "2001", source: "https://www.mos.ru/news/item/179944073/", note: "with laboratories and flats in the old houses; the city's page has it here to the end of the 20th century, the Russian article from 1917 to 2001"}
+    - {value: museum, from: "1999", source: "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)", note: "of the life of Russian estates; shut in 2026 for the restoration"}
+    - {value: public park, source: "https://travelbelka.ru/ekskursii/mesta/usadba-kuzminki/", note: "the grounds and the ponds"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/usadba-kuzminki/", note: "the park, free and at any hour. The core of the estate is fenced off and its museum shut; the Paustovsky Museum in the gardener's house is open every day but Tuesday, 400 roubles (checked on 29 September 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vlakhernskoye-Kuzminki"
+  picture: "Kuzminki manor.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Vlakhernskoye-Kuzminki"
+  - "https://ru.wikipedia.org/wiki/Кузьминки_(усадьба)"
+  - "https://www.mos.ru/mayor/themes/16441050/"
+  - "https://www.mos.ru/news/item/179944073/"
+  - "https://travelbelka.ru/ekskursii/mesta/usadba-kuzminki/"
+unmodelled:
+  - fact: "At Kuzminki in 2026 the lord's court is shut and fenced for a restoration; 13 of the estate's buildings were restored in 2025 and 2026, among them the Lion Landing, the bath house and the Griffin Bridge, and the Egyptian Pavilion, the Horse Yard and the Cattle Yard are to follow in 2027 and 2028"
+    class: part-state
+    missing: "works in one building of a place while the rest is open"
+notes: |
+  A chain of ponds with an estate round it, spread through a wood that is now a city park. The Golitsyns had its iron gates
+  cast at their own works in the Urals.
+  Peter I had given the land to Grigory Stroganov in 1704, or in 1702 by the English article, and the first church, of wood, was built by 1720.
+  Little of what looks old in the middle is so. The wooden palace burned in 1916; the house in its place is of the 1930s, made
+  to look like one. The Music Pavilion of the Horse Yard burned in 1978 and was made again, with the whole yard, in the early
+  2000s; a ceiling fell in it in January 2019.
+  The church was closed in 1929 and made into dwellings, given back in 1992 and consecrated in September 1995 after repairs. It is
+  open for services, and with the Paustovsky Museum it is one of the two rooms a visitor can enter, by the guide's page of
+  September 2026.
+  The city began the restoration of the estate in 2024. Opening hours that maps still give for the estate's museum are out of date.

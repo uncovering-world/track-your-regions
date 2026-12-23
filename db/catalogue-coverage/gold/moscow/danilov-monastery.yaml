@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: danilov-monastery
+ids: {wikidata: Q658262}
+statements:
+  name: Danilov Monastery
+  alias: [Holy Danilov Monastery, St Daniel Monastery, Svyato-Danilov Monastery, Данилов монастырь]
+  shape: area
+  location: {lat: 55.71083, lon: 37.63056}
+  placed_in: Russia > Moscow
+  founded: {from: "1282?", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "by Prince Daniel of Moscow in the late 13th century; the year is one historian's and the one the monastery goes by. The English article says the founding is claimed"}
+  stood: {from: "1561", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the year the cathedral of the monastery's second founding was finished; nothing of the 13th century is left"}
+  construction:
+    - {until: "1561", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the first cathedral of the Holy Fathers of the Seven Councils, under Ivan the Terrible; pulled down in 1729"}
+    - {from: "16XX", until: "", source: "https://en.wikipedia.org/wiki/Danilov_Monastery", note: "the brick wall with seven towers, of the early 17th century"}
+    - {from: "167X", until: "", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the refectory with the Church of the Protection, today the lower church of the cathedral"}
+    - {from: "1729", until: "1752", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the upper churches of the cathedral, the second of them that of St Daniel the Stylite; the English article gives 1730 and 1752"}
+    - {until: "1732", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the gate church of St Simeon the Stylite; the text of the article has it done in 1731 and the bell tower set up in it in 1736"}
+    - {from: "1828", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the abbot's rooms"}
+    - {from: "1833", until: "1838", source: "https://en.wikipedia.org/wiki/Danilov_Monastery", note: "the Cathedral of the Trinity"}
+    - {from: "18XX", until: "", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the west wall, pulled down to the ground and built anew with two corner towers, about the middle of the century, to give the cemetery more ground"}
+    - {from: "1869", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the monks' house"}
+    - {from: "1890", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the house that was the hospital for the clergy of the diocese"}
+    - {from: "19XX", until: "", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the burial vault of the Lyapin brothers, merchants, under the cathedral"}
+    - {from: "1983", until: "1988", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the residence of the Patriarch and the Synod and two chapels, all new, and the top of the gate tower raised again in its old form two years after 1982"}
+  maker:
+    - {value: Ivan Michurin, role: architect, source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the gate church of 1732"}
+    - {value: Osip Bove, role: architect, source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the Cathedral of the Trinity"}
+    - {value: Fyodor Schechtel, role: architect, source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the vault of the Lyapin brothers"}
+    - {value: Yuri Rabayev, role: architect, source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the residence of 1988, at the head of a team"}
+    - {value: Yuri Alonov, role: architect, source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the memorial chapel of 1988"}
+  use:
+    - {value: monastery, from: "1282?", until: "1330", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "Ivan Kalita moved the monks to the Kremlin, and a wooden church with a graveyard was left"}
+    - {value: monastery, from: "1560", until: "1930-10", source: "https://en.wikipedia.org/wiki/Danilov_Monastery", note: "settled again by Ivan the Terrible; closed on paper in 1919 and the last monastery of Moscow to be shut"}
+    - {value: almshouse, from: "1805", until: "", source: "https://en.wikipedia.org/wiki/Danilov_Monastery", note: "for old women; later for old clergymen and their widows"}
+    - {value: parish school, from: "1892-08", until: "", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "free, for the poor; 52 pupils by 1903"}
+    - {value: hospital, from: "1902", until: "", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "for the clergy of the diocese"}
+    - {value: theological school, from: "1918", until: "1920", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the Higher Theological School of Archbishop Feodor"}
+    - {value: warehouse, from: "1929-10", until: "", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "flour in the Cathedral of the Trinity"}
+    - {value: detention centre for children, from: "1931", until: "1983", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "of the NKVD, for street children, young offenders and the children of people arrested or shot; 1,000 places and later twice as many. The English article begins it in 1930"}
+    - {value: workshops, until: "1983", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "of restorers, and a branch of the Iskra factory beside them"}
+    - {value: monastery, from: "1983-05", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the first in Moscow to be given back, by a decision of 18 May 1983"}
+    - {value: residence of the Patriarch of Moscow, from: "1983", source: "https://en.wikipedia.org/wiki/Danilov_Monastery", note: "and the seat of the Holy Synod"}
+    - {value: museum, from: "1988", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "of the monastery's own things"}
+  closure: {from: "1930-10", until: "1983-05", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь"}
+  not_in_worship: {from: "1930-10", until: "1983", source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the keys of every building were taken on 6 October 1930; no article gives the day of the first service after the return"}
+  dedicated_to: {value: Q295186, source: "https://ru.wikipedia.org/wiki/Данилов_монастырь", note: "the prince and founder, whose relics are kept in it; the first church was of his own patron, St Daniel the Stylite"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/danilov-monastyr/", note: "free, daily 6:00-20:00 (checked on 22 December 2026). A scarf and a long skirt for women, a bare head for men, no shorts. Pictures are allowed, without a flash at services"}
+  visible: something
+  address: "ul. Danilovsky Val 22"
+  website: "https://msdm.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Danilov_Monastery"
+  picture: "Moscow 05-2017 img10 Danilov Monastery.jpg"
+  outline: {osm: way/355669596}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Danilov_Monastery"
+  - "https://ru.wikipedia.org/wiki/Данилов_монастырь"
+  - "https://msdm.ru/"
+  - "https://travelbelka.ru/ekskursii/mesta/danilov-monastyr/"
+unmodelled:
+  - fact: "The residence of the Patriarch and the monks' buildings of the Danilov Monastery are shut to visitors, and two of its old churches are not open every day"
+    class: part-state
+    missing: "the rule of access of one part of a place"
+notes: |
+  By tradition Moscow's oldest monastery, and since 1983 the seat of the Russian Orthodox Church. The founder's monastery was
+  moved to the Kremlin within fifty years; the one that stands is of Ivan the Terrible's new founding, with walls of the
+  17th century.
+  The cathedral of the Holy Fathers of the Seven Ecumenical Councils has two upper churches above one lower church. By the English
+  article it is the only building of its sort in Moscow, and its dedication is found nowhere else.
+  The bells were sold to the American Charles Crane in 1930, which saved them from the furnace, and hung at Harvard;
+  the first came back on 12 September 2007 and the other seventeen a year later, and Harvard has copies.
+  Gogol, Yazykov and others lay in its cemetery, destroyed after the closing; Gogol was moved to the
+  Novodevichy Cemetery.
+  A chapel stands by the wall where the remains of many children who had died in the detention centre were found.
+  The large church of the Resurrection (1832-1837, by Fyodor Shestakov) and the Danilovskaya hotel stand outside its wall.
+  The rooms and the bell tower are shown on the monastery's own tour, by a call at least a day before.

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: intercession-convent
+ids: {wikidata: Q4369351}
+statements:
+  name: Intercession Convent
+  alias: [Pokrovsky Convent, Pokrovsky Monastery, Intercession Monastery, St Matrona's Convent, Покровский монастырь]
+  shape: area
+  location: {lat: 55.73833, lon: 37.67083}
+  placed_in: Russia > Moscow
+  founded: {from: "1635", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "for monks, by Tsar Michael in memory of his father, Patriarch Filaret, who died on the feast of the Protection of the Mother of God"}
+  stood: {from: "1655", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "its first stone cathedral; the churches of today are of the 19th century"}
+  construction:
+    - {until: "1655", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "the first stone Church of the Protection"}
+    - {from: "17XX", until: "", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "the first Church of the Resurrection and a bell tower of 30 m in three tiers"}
+    - {from: "1806", until: "1814", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "the Church of the Protection built anew; the article's list has 1808 for the start"}
+    - {from: "1833", until: "1855", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "walls and gates; the south wall in 1886"}
+    - {until: "1855", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "the Church of the Resurrection, with five domes in the Byzantine manner, round four pillars of the one of the 18th century"}
+    - {until: "2002", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "the bell tower, a new building after the one blown up in the 1920s"}
+  maker:
+    - {value: Mikhail Bykovsky, role: architect, source: "https://en.wikipedia.org/wiki/Intercession_Monastery_(Moscow)", note: "the Church of the Resurrection"}
+    - {value: Vasily Karneyev, role: architect, source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "the south wall of 1886"}
+  use:
+    - {value: monastery, from: "1635", until: "1929", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "for men; a missionary monastery from about 1870"}
+    - {value: theological school, from: "1751", until: "1776", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "the seminary of Krutitsy"}
+    - {value: "printing house, magazine office and film studio", until: "1994", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "with a sports hall, a billiard room and the office that ran the cinemas"}
+    - {value: convent, from: "1994-11-24", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "for women now, by a decision of the Synod; about 50 sisters in 2014"}
+    - {value: "place of pilgrimage, to the relics of St Matrona of Moscow", from: "1998-05-01", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)"}
+  closure: {from: "1929", until: "1994", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)"}
+  not_in_worship: {from: "1926", until: "1995-10", source: "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)", note: "the churches were shut three years before the monastery; the first liturgy after that was said in the half-ruined Church of the Protection"}
+  dedicated_to: {value: Q1410684, source: "https://en.wikipedia.org/wiki/Intercession_Monastery_(Moscow)"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/pokrovskiy-monastyr/", note: "free, Monday to Saturday 7:00-20:00, Sunday from 6:00; the queue to the relics is one to two hours long. The museum and its free tours are 10:00-19:00 with a break from 13:00 to 14:00 (August 2026)"}
+  visible: something
+  address: "Taganskaya ul. 58"
+  website: "https://pokrov-monastir.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Intercession_Monastery_(Moscow)"
+  picture: "Pokrovskiy stavropigialniy monastyr.JPG"
+  outline: {osm: relation/4848258}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Intercession_Monastery_(Moscow)"
+  - "https://ru.wikipedia.org/wiki/Покровский_монастырь_(Москва)"
+  - "https://pokrov-monastir.ru/"
+  - "https://travelbelka.ru/ekskursii/mesta/pokrovskiy-monastyr/"
+unmodelled:
+  - fact: "The French general Michel Claparède lived in the Intercession Monastery in 1812"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The most visited convent of Moscow, for the relics of Matrona, a blind woman to whom people came for help, who was made a saint
+  in 1999 for Moscow and in 2004 for the whole Church. She was moved to it from the Danilovskoye cemetery.
+  It was founded for men on the burial ground of the homeless, for which it was also called the monastery at the Poor Houses. It
+  was plundered in 1812.
+  The Taganka park, laid out in 1934 on the monastery's cemetery, holds half of its old ground; a plan to give it back was dropped in
+  2009. The merchant families Botkin, Khludov and Shchukin were buried in that cemetery.
+  The day the bell tower was blown up is not certain: the article sets it in the same year as the closing, 1929 or 1926 by how one reads it.
+  No page read says how a visitor is to dress, or bars one who does not worship.

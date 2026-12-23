@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: krutitsy-metochion
+ids: {wikidata: [Q1790299, Q4426044]}
+statements:
+  name: Krutitsy Metochion
+  alias: [Krutitsy Patriarchal Metochion, Krutitsy, Krutitskoye Podvorye, Крутицкое подворье, Крутицкое патриаршее подворье]
+  shape: area
+  location: {lat: 55.7275, lon: 37.65833}
+  placed_in: Russia > Moscow
+  founded: {from: "12XX", source: "https://en.wikipedia.org/wiki/Krutitsy", note: "in the late 13th century, its first church in 1272; the Russian article has a monastery here from 1262"}
+  stood: {from: "1272", source: "https://en.wikipedia.org/wiki/Krutitsy", note: "the first church on this ground; no page dates its end. The oldest building that stands is the Church of the Resurrection of the 1650s, on foundations of the early 16th century"}
+  construction:
+    - {from: "1516", source: "https://ru.wikipedia.org/wiki/Собор_Успения_Пресвятой_Богородицы_на_Крутицах", note: "the stone church of Sts Peter and Paul rebuilt and consecrated as the Dormition Church"}
+    - {until: "165X", source: "https://en.wikipedia.org/wiki/Krutitsy", note: "the Church of the Resurrection"}
+    - {from: "1655", until: "1670", source: "https://en.wikipedia.org/wiki/Krutitsy", note: "the Metropolitan's Chambers"}
+    - {from: "1667", until: "1700", source: "https://en.wikipedia.org/wiki/Krutitsy", note: "the Dormition Cathedral: the lower church by 1689, the upper by 1700. The Russian article on the cathedral begins it in 1682"}
+    - {from: "1693", until: "1694", source: "https://en.wikipedia.org/wiki/Krutitsy", note: "the gallery and the tiled Teremok above the gate"}
+    - {until: "1719", source: "https://en.wikipedia.org/wiki/Krutitsy", note: "the Riverside Dormitory"}
+    - {until: "1840", source: "https://ru.wikipedia.org/wiki/Крутицкое_подворье", note: "the Church of the Resurrection, rebuilt in part"}
+    - {from: "1895", source: "https://ru.wikipedia.org/wiki/Собор_Успения_Пресвятой_Богородицы_на_Крутицах", note: "a side chapel of St Sergius of Radonezh in the Dormition Cathedral"}
+    - {from: "1936", until: "1938", source: "https://ru.wikipedia.org/wiki/Крутицкое_подворье", note: "the Church of the Resurrection made into dwellings"}
+  maker:
+    - {value: Osip Startsev, role: architect, source: "https://en.wikipedia.org/wiki/Krutitsy", note: "the gallery and the Teremok; the Russian article on the cathedral gives him that too"}
+    - {value: Illarion Kovalyov, role: architect, source: "https://en.wikipedia.org/wiki/Krutitsy", note: "the gallery and the Teremok"}
+    - {value: Stepan Ivanov, role: artist, source: "https://en.wikipedia.org/wiki/Krutitsy", note: "the tiles of the Teremok"}
+    - {value: Konstantin Thon, role: architect, source: "https://ru.wikipedia.org/wiki/Крутицкое_подворье", note: "the Church of the Resurrection as it was by 1840"}
+    - {value: Batagov, role: architect, source: "https://ru.wikipedia.org/wiki/Крутицкое_подворье", note: "the Church of the Resurrection as dwellings"}
+  use:
+    - {value: "residence of the bishops of Krutitsy, metropolitans from 1589", from: "1454", until: "1788", source: "https://ru.wikipedia.org/wiki/Крутицкое_подворье", note: "the English article has the diocese abolished in 1785"}
+    - {value: theological seminary, from: "1744", until: "1751", source: "https://ru.wikipedia.org/wiki/Крутицкое_подворье", note: "moved to the Intercession Monastery"}
+    - {value: barracks, from: "1788", until: "1996", source: "https://ru.wikipedia.org/wiki/Крутицкое_подворье", note: "with a military prison, that of the Moscow garrison to early 1996; Alexander Herzen was held in it"}
+    - {value: workshops, from: "198X", until: "", source: "https://ru.wikipedia.org/wiki/Крутицкое_подворье", note: "of restorers, in the cathedral; it had been a house of culture before them"}
+    - {value: museum, from: "1982", until: "", source: "https://en.wikipedia.org/wiki/Krutitsy", note: "a branch of the State Historical Museum"}
+    - {value: metochion of the Patriarch of Moscow, from: "1991", source: "https://ru.wikipedia.org/wiki/Крутицкое_подворье", note: "handed over between 1991 and 1996; the Church's department for the young since 2001"}
+    - {value: museum, source: "https://travelbelka.ru/ekskursii/mesta/krutickoe-podvorye/", note: "of military history, private, with copies of arms that may be handled"}
+  not_in_worship: {from: "1925", until: "1992", source: "https://ru.wikipedia.org/wiki/Крутицкое_подворье", note: "the English article shuts the cathedral in 1924 and the article on the cathedral in 1920; the first service after that was in the Church of the Resurrection"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/krutickoe-podvorye/", note: "the grounds are free, and their hours are not published; the English article has visitors leave after the evening service. The museum of military history is open daily 11:00-19:00, 500 roubles (checked on 29 September 2026)"}
+  visible: something
+  address: "Krutitskaya ul. 13"
+  website: "https://kruticy.moscow/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Krutitsy"
+  picture: "Krutitsy Patriarchal Metochion 03.jpg"
+  outline: {osm: relation/19809008}
+kinds:
+  places-of-worship: {type: church}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Krutitsy"
+  - "https://ru.wikipedia.org/wiki/Крутицкое_подворье"
+  - "https://ru.wikipedia.org/wiki/Собор_Успения_Пресвятой_Богородицы_на_Крутицах"
+  - "https://kruticy.moscow/"
+  - "https://kruticy.moscow/kontakty/"
+  - "https://kruticy.moscow/bozhestvennaya-liturgiya-v-hrame-apostolov-petra-i-pavla/"
+  - "https://travelbelka.ru/ekskursii/mesta/krutickoe-podvorye/"
+unmodelled:
+  - fact: "Part of the buildings of the Krutitsy Metochion stands in scaffolding in 2026, and its Church of the Resurrection holds no services"
+    class: part-state
+    missing: "works in one building of a place while the rest is open"
+  - fact: "The archpriest Avvakum was imprisoned at Krutitsy in 1666"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The walled town residence of the bishops of Krutitsy, on a hill above the Moskva by the Novospassky Monastery: brick chambers of the
+  17th century, a covered gallery and a small house over the gate whose front is all coloured tiles, the Teremok. It is no monastery.
+  The bishops served the Christians of the Golden Horde in Sarai and moved to Moscow in 1454. While the Poles held the Kremlin,
+  its Dormition church was the first church of Moscow; in July 1612 the militia of Minin and Pozharsky swore its oath there.
+  In 1812 it burnt, and the military governor had begun to pull the cathedral down when the clergy stopped him.
+  Pyotr Baranovsky restored it from 1947. The metochion's own news tells of a liturgy in the Church of Sts Peter and Paul, the lower
+  church of the cathedral, on 20 December 2026; the page that gives the hours still calls that church shut for repairs begun in 2018.
+  The Wikidata item Q4426044 is of its Dormition Cathedral, for all its English label; the item of the whole is Q1790299,
+  whose point stands above.
+  The English article asks for leave before pictures are taken; no newer page repeats it.

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trinity-lavra-of-st-sergius
+ids: {wikidata: Q211962, whc: "657"}
+statements:
+  name: Trinity Lavra of St Sergius
+  alias: [Troitse-Sergiyeva Lavra, Trinity Monastery of St Sergius, Троице-Сергиева лавра]
+  shape: area
+  location: {lat: 56.31035, lon: 38.13065}
+  placed_in: Russia > Moscow Oblast > Sergiev Posad
+  part_of: {value: golden-ring, role: member, source: "https://en.wikipedia.org/wiki/Golden_Ring_of_Russia", note: "the sight for which Sergiev Posad is on the route"}
+  founded: {from: "1337", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the year held as the date of its beginning, when Sergius settled on Makovets hill; some historians say the early 1340s. The box of the English article has 1345, its text 1337"}
+  stood:
+    - {from: "1340", until: "1408", reason: destroyed, source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the first wooden Church of the Trinity, consecrated in 1340; the whole monastery was burnt in Edigu's raid of 1408"}
+    - {from: "1423", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the Trinity Cathedral, its oldest building; no page dates the wooden church that stood on its spot after the raid"}
+  construction:
+    - {from: "1422", until: "1423", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the white-stone Trinity Cathedral"}
+    - {from: "1476", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the Church of the Holy Spirit, with its bells in the drum under the dome, by masters from Pskov"}
+    - {from: "155X", source: "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius", note: "the stone walls, 1.5 km long, with twelve towers"}
+    - {from: "1559", until: "1585", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the Dormition Cathedral"}
+    - {from: "1623", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the Church of St Nikon at the Trinity Cathedral, by the article's list; its text has 1552"}
+    - {from: "1635", until: "1637", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the Hospital Chambers with the Church of Sts Zosima and Savvaty"}
+    - {from: "1640~", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "a stone house of cells on two floors"}
+    - {from: "16XX", until: "", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the Tsar's Chambers, in the second half of the century"}
+    - {from: "1686", until: "1692", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the refectory with the Church of St Sergius"}
+    - {from: "1693", until: "1699", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the gate church of the Nativity of St John the Baptist, paid for by the Stroganovs"}
+    - {from: "1732", until: "1734", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the Church of St Micah"}
+    - {from: "1741", until: "1770", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the bell tower, 88 m high by the English article"}
+    - {from: "1746", until: "1753", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the round Smolensk Church, by the article's list; its text ends it in 1748"}
+    - {from: "1778", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the Metropolitan's Chambers, rebuilt whole"}
+    - {from: "1783", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "St Serapion's Chamber at the Trinity Cathedral"}
+    - {from: "1892", until: "1914", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "a house for pilgrims (1892), a hospital, a toy factory, rows of shops and a house to let (1910-1914)"}
+  maker:
+    - {value: Dmitry Ukhtomsky, role: architect, source: "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius", note: "the bell tower, with Ivan Michurin"}
+    - {value: Ivan Michurin, role: architect, source: "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius", note: "the bell tower"}
+    - {value: Alexander Latkov, role: architect, source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the houses of 1892 to 1914"}
+    - {value: Andrei Rublev, role: artist, source: "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius", note: "the first paintings of the Trinity Cathedral, with Daniil Chyorny. The wall paintings were knocked off in 1635; the icon screen is kept"}
+  use:
+    - {value: monastery, from: "1337", until: "1920-04-20", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "a lavra since the 1740s"}
+    - {value: museum, from: "1920", until: "", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "of history and architecture"}
+    - {value: dwellings, until: "1959", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "some of the churches and houses, by the end of the 1930s; the restoration of 1956 to 1959 cleared all of them"}
+    - {value: teachers' institute, until: "1953", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "of Zagorsk"}
+    - {value: monastery, from: "1946", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the seat of the patriarch until 1983"}
+    - {value: theological seminary, from: "1742-10-01", until: "18XX", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "to the beginning of the 19th century"}
+    - {value: theological academy, from: "1814", until: "1919-03", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра"}
+    - {value: school of icon painting, from: "1885", until: "1918", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра"}
+    - {value: printing house, from: "1895-01-10", until: "", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра"}
+    - {value: theological academy, from: "1948-10", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра"}
+  not_in_worship: {from: "1920-05-31", until: "1946-04-21", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "from the last service in the Trinity Cathedral to the Easter liturgy in the Dormition Cathedral; by the English article services began again on 16 April. The refectory church was consecrated again on 21 November 1946"}
+  dedicated_to: {value: Q37090, source: "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius", note: "the Holy Trinity"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/troice-sergieva-lavra/", note: "free, no ticket; daily 5:00-21:00 (checked on 25 August 2026). A tour is paid, and the bell tower is climbed only with one, 500 roubles"}
+  visible: something
+  website: "https://stsl.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius"
+  picture: "Сергиев Посад. Троице-Сергиева лавра. 1.jpg"
+  outline: {osm: way/219706573}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1993", source: "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius"}
+    criterion: [ii, iv]
+    area_ha: {value: 22.75, source: "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius", note: "the infobox"}
+    buffer_ha: {value: 15.57, source: "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius", note: "the infobox"}
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius"
+  - "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра"
+  - "https://en.wikipedia.org/wiki/Golden_Ring_of_Russia"
+  - "https://ru.wikipedia.org/wiki/Троица_(икона_Рублёва)"
+  - "https://stsl.ru/"
+  - "https://travelbelka.ru/ekskursii/mesta/troice-sergieva-lavra/"
+unmodelled:
+  - fact: "In August 2026 a part of the buildings of the Trinity Lavra of St Sergius is under scaffolding, while most of them are open"
+    class: part-state
+    missing: "works in one building of a place while the rest is open"
+  - fact: "St Sergius of Radonezh founded the Trinity Lavra, died there in 1392 and lies in its Trinity Cathedral"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The Smolensk Church of the Trinity Lavra was probably built by Dmitry Ukhtomsky"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  The first monastery of Russia by rank and pilgrims, about 70 km north-east of Moscow: a walled town of churches from the 15th to
+  the 18th century, with over 300 monks by the English article, about 200 by the Russian, and the church's own academy. The
+  queue in the small white Trinity Cathedral is for the relics of St Sergius.
+  Andrei Rublev's own Trinity is here again. The icon was in the Tretyakov Gallery from 1929 to 2023, went to the Cathedral of
+  Christ the Saviour in June 2023, and has stood in the icon screen of the Trinity Cathedral since June 2024, against the word of restorers. It was taken out
+  in September 2026, when its climate case was mended, and put back on 5 October 2026. The gallery's museum fund still owns it.
+  The walls stood a siege of sixteen months from 1608 to 1610. The bells, the largest of 65 tonnes, were broken in 1930; a new Tsar Bell of
+  72 tonnes was hung in 2004.
+  The monastery asks for closed clothes: no shorts, no short skirts; for women a headscarf, and no trousers. No photographs during
+  services, none of monks, no flash in the churches, and no dogs.
+  The museum of the town, in houses outside the walls, is another place.

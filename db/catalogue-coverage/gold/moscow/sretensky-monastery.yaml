@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sretensky-monastery
+ids: {wikidata: Q1810846}
+statements:
+  name: Sretensky Monastery
+  alias: [Monastery of the Meeting of the Vladimir Icon, Candlemas Monastery, Сретенский монастырь]
+  shape: area
+  location: {lat: 55.76556, lon: 37.63028}
+  placed_in: Russia > Moscow
+  founded: {from: "1397", source: "https://en.wikipedia.org/wiki/Sretensky_Monastery", note: "by Grand Prince Vasily I, where Moscow had met the Vladimir icon on 26 August 1395, before Tamerlane turned back. The articles have it moved to today's ground later, the English one in the early 16th century, the Russian one in the 17th"}
+  stood: {from: "15XX", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "the church of the 16th century that the cathedral of 1679 took the place of; the English article moves the monastery to this ground early in that century. The oldest building left is the cathedral"}
+  construction:
+    - {until: "1679", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "the old cathedral, built anew by the text on another spot, by the list of buildings in place of a church of the 16th century. A caption of the English article gives 1677 for the start"}
+    - {from: "167X", until: "", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "the gate bell tower, pulled down in 1928"}
+    - {from: "1679", until: "1688", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "the Church of St Nicholas in stone, gone"}
+    - {from: "1706", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "the cathedral's side chapel of St John the Baptist"}
+    - {from: "1740", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "the top of the bell tower made anew, after the fire of 1737"}
+    - {until: "2017-05-25", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "the new Cathedral of the Resurrection and the New Martyrs, the day it was consecrated; six old buildings were pulled down for it in December 2013"}
+  maker:
+    - {value: Ivan Michurin, role: architect, source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "the top of the bell tower, in 1740"}
+    - {value: workshop of D. Smirnov, role: architect, source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "the new cathedral; the workshop won the competition of 2012"}
+  use:
+    - {value: monastery, from: "1397", until: "1925", source: "https://en.wikipedia.org/wiki/Sretensky_Monastery"}
+    - {value: military hospital, from: "1812", until: "1812", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "for the wounded of Borodino; the French then had a hospital of their own in two of its churches"}
+    - {value: "dwellings, a hostel of the NKVD", from: "1930~", until: "", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "in the cathedral, which was then a garage; no year is given"}
+    - {value: restoration workshops, until: "1994~", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "in the cathedral, those of sculpture of the Grabar centre in 1990; shared with a parish from 1991"}
+    - {value: school, from: "1952", until: "2010", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "in a new house on the ground of the cells and the cemetery"}
+    - {value: monastery, from: "1994", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "first as a house of the Pskov-Caves Monastery, on its own since 6 July 1995"}
+    - {value: theological school, from: "1999", source: "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)", note: "a seminary since December 2002, in the rebuilt school house since 2013"}
+  closure: {until: "1991", source: "https://en.wikipedia.org/wiki/Sretensky_Monastery", note: "to the first services in the cathedral. The monastery was closed in 1925, but its cathedral stayed a parish church for some time, by the Russian article"}
+  not_in_worship: {until: "1991", source: "https://en.wikipedia.org/wiki/Sretensky_Monastery", note: "the cathedral was a parish church for some time after 1925, by the Russian article"}
+  dedicated_to: {value: Q546241, source: "https://en.wikipedia.org/wiki/Sretensky_Monastery", note: "the meeting of the icon Our Lady of Vladimir, not the feast of the Presentation, which bears the same Russian name"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/sretenskiy-monastyr/", note: "free, both churches too, daily 7:00-20:00 (checked on 25 August 2026). The exhibition of the New Martyrs is free, daily 10:00-18:00 with a break from 13:00 to 14:00"}
+  visible: something
+  address: "ul. Bolshaya Lubyanka 19"
+  website: "https://monastery.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sretensky_Monastery"
+  picture: "Собор Сретенского монастыря.jpg"
+  outline: {osm: relation/3325777}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Sretensky_Monastery"
+  - "https://ru.wikipedia.org/wiki/Сретенский_монастырь_(Москва)"
+  - "https://monastery.ru/"
+  - "https://monastery.ru/articles/monastyr/kontakty/"
+  - "https://travelbelka.ru/ekskursii/mesta/sretenskiy-monastyr/"
+unmodelled:
+  - fact: "Hilarion Troitsky, abbot of the Sretensky Monastery from 1920, was arrested in 1922, and his relics are kept in its new cathedral"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A small monastery on the Bolshaya Lubyanka, beside the headquarters of the secret police, with one old church of 1679 and a tall new
+  cathedral to those killed for their faith under the Soviets, 61 m high by the English article. The Church of St Mary of Egypt,
+  the oldest of it, the Church of St Nicholas and the gate bell tower were pulled down from 1928 to 1930.
+  The great fire of 1812 passed it by.
+  Preservationists fought the new cathedral for its size and for the houses of the 19th and early 20th centuries that made way for it.
+  The men's choir of the monastery gives concerts at home and abroad.

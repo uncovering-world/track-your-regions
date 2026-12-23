@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cathedral-of-christ-the-saviour
+ids: {wikidata: Q194474}
+statements:
+  name: Cathedral of Christ the Saviour
+  alias: [Храм Христа Спасителя]
+  shape: area
+  location: {lat: 55.74444, lon: 37.60556}
+  placed_in: Russia > Moscow
+  stood:
+    - {from: "1883-06-07", until: "1931-12-05", reason: demolished, source: "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя", note: "from its consecration, 26 May by the Julian calendar, to the day it was blown up for the Palace of the Soviets; its scaffolding had been taken down in 1860"}
+    - {from: "1999-12-31", source: "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя", note: "the day the upper church of the new building opened to visitors; consecrated on 19 August 2000"}
+  construction:
+    - {from: "1837", until: "1883-06-07", source: "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя", note: "the foundations from the summer of 1837, the cornerstone laid on 10 September 1839 (Julian; 22 September), the vault of the great dome finished eight years after 1841, the outer scaffolding down in 1860, the painting and the marble for twenty years more. The English article begins it in 1839"}
+    - {from: "1994", until: "1999", source: "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя", note: "built again as an outward copy, on a new base storey that holds the Church of the Transfiguration, consecrated in August 1996; the decision to build is of 31 May 1994. The English article gives 1995 to 2000 and has the lower church consecrated in 1997"}
+  maker:
+    - {value: Konstantin Thon, role: architect, source: "https://en.wikipedia.org/wiki/Cathedral_of_Christ_the_Saviour", note: "the first building; his design was approved in 1832"}
+    - {value: Aleksey Denisov, role: architect, source: "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя", note: "the new building; by the English article he was soon taken off the project"}
+    - {value: Mikhail Posokhin, role: architect, source: "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя", note: "the new building"}
+    - {value: Zurab Tsereteli, role: designer, source: "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя", note: "the new building: the infobox names him with the two architects, and the English article has him take Denisov's place"}
+  use:
+    - {value: cathedral, from: "1883-06-07", until: "1931", source: "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя", note: "from 1922 in the hands of the Renovationists, whom the state backed against the patriarch's church"}
+    - {value: "cathedral, a church of the Patriarch of Moscow", from: "1999-12-31", source: "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя"}
+    - {value: museum, source: "https://travelbelka.ru/ekskursii/mesta/hram-hrista-spasitelya/", note: "the Patriarch's museum of church art, in the gallery round the lower church, daily 10:00-17:00"}
+  dedicated_to: {value: Q51628, source: "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя", note: "consecrated in honour of the Nativity of Christ"}
+  commemorates: {value: Q179250, source: "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя", note: "vowed by Alexander I on 25 December 1812; marble slabs in the lower corridor give the battles and the officers killed or wounded"}
+  access: {value: open, source: "https://xxc.ru/contacts/", note: "free. The upper church 10:00-18:00, on Mondays from 13:00; the lower Church of the Transfiguration 7:00-17:00. No shorts and no bare shoulders, and no pictures inside (https://travelbelka.ru/ekskursii/mesta/hram-hrista-spasitelya/, checked on 29 September 2026)"}
+  visible: something
+  address: "ul. Volkhonka 15"
+  website: "https://xxc.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cathedral_of_Christ_the_Saviour"
+  picture: "Cathedral of Christ the Saviour - Moscow 2024-8.jpg"
+  outline: {osm: relation/7314898}
+kinds:
+  places-of-worship: {type: cathedral}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Cathedral_of_Christ_the_Saviour"
+  - "https://ru.wikipedia.org/wiki/Храм_Христа_Спасителя"
+  - "https://xxc.ru/contacts/"
+  - "https://travelbelka.ru/ekskursii/mesta/hram-hrista-spasitelya/"
+unmodelled:
+  - fact: "The four viewing platforms of the Cathedral of Christ the Saviour, 40 m up between its bell towers, are reached on a guided tour alone"
+    class: part-state
+    missing: "the rule of access of one part of a place that is otherwise open and free"
+  - fact: "Works on the front and the domes of the Cathedral of Christ the Saviour hide parts of it in August 2026, while the inside stays open"
+    class: part-state
+    missing: "works that hide one part of a place while the rest is open"
+notes: |
+  The largest church of the Russian Orthodox Church, a cathedral of the Patriarch of Moscow, vowed in thanks for the end of
+  Napoleon's invasion. What stands is of the 1990s: a copy of the outside of Thon's cathedral, on a base with a hall for church
+  councils, the lower church and the museum.
+  A first cathedral, by Alexander Vitberg, was begun on the Sparrow Hills on 24 October 1817 (12 October by the Julian
+  calendar) and given up under Nicholas I; Vitberg was tried for waste of the money and sent to Vyatka. For Thon's building the
+  Alekseyevsky convent of the 17th century was pulled down on Volkhonka.
+  On 13 July 1931 the Central Executive Committee, under Mikhail Kalinin, chose the ground for a Palace of the Soviets; the
+  cathedral was blown up on 5 December 1931. The palace was begun and never finished, its steel used in the war. In its
+  foundations lay the open-air Moskva swimming pool, from 1960 by the Russian article and 1958 by the English one, until 1994.
+  Six marble reliefs of the first building are at the Donskoy Monastery.
+  Painters of the first building named by the articles are Kramskoi, Surikov and Vereshchagin.
+  Tours for people who come alone gather on Saturdays and Sundays at 12:00, 1,400 roubles, by the page of August 2026.
+  In 2000 the last tsar and his family were canonised here. On 21 February 2012 members of Pussy Riot sang a song against
+  Vladimir Putin before the altar; three were jailed.

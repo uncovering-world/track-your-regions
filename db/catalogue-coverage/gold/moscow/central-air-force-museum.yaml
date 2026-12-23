@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-air-force-museum
+ids: {wikidata: Q190445}
+statements:
+  name: Central Air Force Museum
+  alias: [Monino Air Force Museum, Центральный музей Военно-воздушных сил]
+  shape: area
+  location: {lat: 55.83278, lon: 38.18306}
+  placed_in: Russia > Moscow Oblast > Monino
+  founded: {from: "1958-11-28", source: "https://ru.wikipedia.org/wiki/Центральный_музей_Военно-воздушных_сил"}
+  stood: {from: "1960-02-23", source: "https://ru.wikipedia.org/wiki/Центральный_музей_Военно-воздушных_сил", note: "opened to visitors"}
+  construction:
+    - {until: "2013", source: "https://en.wikipedia.org/wiki/Central_Air_Force_Museum", note: "a new hangar for the aircraft of the Second World War; the main hall had burned in 2005"}
+    - {from: "2020-02", source: "https://en.wikipedia.org/wiki/Central_Air_Force_Museum", note: "a new exhibition hall opened"}
+  use:
+    - {value: military airfield, until: "1956", source: "https://ru.wikipedia.org/wiki/Центральный_музей_Военно-воздушных_сил", note: "its runway of 1,300 m was too short for the new aircraft"}
+    - {value: museum, from: "1960-02-23", source: "https://ru.wikipedia.org/wiki/Центральный_музей_Военно-воздушных_сил", note: "a branch of the Central Armed Forces Museum"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/muzey-vvs-monino/", note: "from Wednesday to Sunday 9:00-17:45; from 1 April to 30 September the open field is open 10:00-18:45 (checked on 29 September 2026). Two tickets of 400 roubles each, one for the halls and one for the open field with hangars 7 and 8"}
+  visible: something
+  address: "ul. Muzeynaya 1, Monino"
+  website: {value: "https://cmvvs.ru/", source: "https://ru.wikipedia.org/wiki/Центральный_музей_Военно-воздушных_сил", note: "its server answered with an error on 23 December 2026, twice, and no page of it was read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Central_Air_Force_Museum"
+  picture: "Aviation museum in Monino.jpg"
+  outline: {osm: way/130305650}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Central_Air_Force_Museum"
+  - "https://ru.wikipedia.org/wiki/Центральный_музей_Военно-воздушных_сил"
+  - "https://travelbelka.ru/ekskursii/mesta/muzey-vvs-monino/"
+notes: |
+  A field of Soviet aircraft in rows on an old military airfield, 40 km east of Moscow by the English article: 173 aircraft on display
+  by that article, 194 in the collection in 2020 by the Russian one. Here stand the Tu-144, the airliner that flew faster than sound, and the V-12,
+  the largest helicopter built, one of two.
+  In 2016 it was reported that the museum would shut and its aircraft go to Patriot Park; it did not, and a new hall opened in 2020.
+  The aircraft may not be touched. Some are entered with a tour on weekends from the second Saturday of May to the last Sunday of
+  September, on tickets sold only on the day. The best part is under the open sky, so the season and the weather count.
+  No animals.
