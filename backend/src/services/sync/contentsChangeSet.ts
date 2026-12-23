@@ -49,35 +49,31 @@ const plain = (field: string, before: unknown, after: unknown, significance: Fie
  * columns — so unlike the object's diff, which maps `imageUrl` to `image_url` and
  * `metadata.website` to `metadata`, there is nothing to translate here.
  *
- * `heldFields` is the writer's own answer about the row, not a rule re-applied here
- * — the same arrangement `computeChangeSet` has with `experienceUpsert.ts`: the hold is
- * decided in SQL against the stored row as the write locked it, and the diff takes
- * the answer as given. The gate holds a contents *row* by writing it invisible
- * (ADR-0025 decision 5) and, since ADR-0037, holds a *field* of a row readers can
- * already see exactly as it holds the object's own fields. The claim wins where
- * both are true, for the reason `changeSet.ts` gives: the two are answered by
- * different endpoints, and a field carrying both would raise two contradictory
- * cards over one value.
+ * `held` says whether a reader sees the row under a source that holds its
+ * changes, read under the lock the write is made under. The gate holds a contents
+ * *row* by writing it invisible (ADR-0025 decision 5) and, since ADR-0037, holds a
+ * *field* of a row readers can already see exactly as it holds the object's own
+ * fields. The claim wins where both are true, for the reason `changeSet.ts`
+ * gives: the two are answered by different endpoints, and a field carrying both
+ * would raise two contradictory cards over one value.
  *
- * Stamped per field rather than per row, because the writers' guards are per
- * column and the two do not always coincide — see `lineChanges`. A field marked
- * held that the writer wrote is a proposal publishing cannot apply, and the card
- * that carries it can never be cleared.
+ * Asked before the write, which keeps what this answers (`heldIn`,
+ * `keptOfWork`): a field marked held that was written is a proposal publishing
+ * cannot apply, and the card that carries it can never be cleared.
  */
 function underClaims(
-  changes: StatedChange[], curatedFields: readonly string[], heldFields: ReadonlySet<string>, passes: Readonly<Record<string, GatePass>> = {},
+  changes: StatedChange[], curatedFields: readonly string[], held: boolean, passes: Readonly<Record<string, GatePass | undefined>> = {},
 ): FieldChange[] {
   const claimed = new Set(curatedFields);
   return changes.map((change) => {
     const pass = passes[change.field];
-    return filedAs(gateVerdict({ claimed: claimed.has(change.field), held: heldFields.has(change.field), pass }), change, pass);
+    return filedAs(gateVerdict({ claimed: claimed.has(change.field), held, pass }), change, pass);
   });
 }
 
-/** What the treasures upsert's guard covers: every field the diff reports. */
-const WORK_HELD_FIELDS: ReadonlySet<string> = new Set(['name', 'artists', 'made', 'image_url']);
-
-const NONE_HELD: ReadonlySet<string> = new Set();
+/** Whether the gate held `field` of a row for a curator, by the changes it filed. */
+export const heldIn = (changes: readonly FieldChange[], field: string): boolean =>
+  changes.some(change => change.field === field && change.held);
 
 /**
  * What a run would change about one list line of a serial site it already
@@ -86,16 +82,18 @@ const NONE_HELD: ReadonlySet<string> = new Set();
  * `location` carries the object's own thresholds, and for the same reasons:
  * under ten metres is the source rewriting a coordinate more precisely
  * (ADR-0027), and a kilometre is a traveller in the wrong place. A rename is
- * minor. `held` says which fields the writer kept on the record because the
- * part is visible under a gated source (ADR-0037); the writer knows, this does
- * not. `claims` are the part's, a curator's name or coordinate for it.
+ * minor. `held` says whether the part is visible under a gated source
+ * (ADR-0037), and `passes` which rewrite the gate lets through all the same: a
+ * qualifier added to the name (#1353) or its typesetting alone (#1834), and a
+ * short move (ADR-0140). `claims` are the part's, a curator's name or
+ * coordinate for it.
  */
 export function lineChanges(
   before: LineSnapshot,
   after: LineSnapshot,
   claims: readonly string[],
-  held: { name: boolean; location: boolean },
-  namePass?: Extract<GatePass, 'qualifier' | 'typography'>,
+  held: boolean,
+  passes: { name?: Extract<GatePass, 'qualifier' | 'typography'>; location?: Extract<GatePass, 'short-move'> } = {},
 ): FieldChange[] {
   const changes: StatedChange[] = [];
 
@@ -116,10 +114,7 @@ export function lineChanges(
     ));
   }
 
-  const heldFields = new Set<string>([...(held.name ? ['name'] : []), ...(held.location ? ['location'] : [])]);
-  // A name the gate let through says why: a qualifier added (#1353), or its
-  // typesetting alone (#1834).
-  return underClaims(changes, claims, heldFields, namePass ? { name: namePass } : {});
+  return underClaims(changes, claims, held, passes);
 }
 
 /**
@@ -138,7 +133,7 @@ export function lineChanges(
  * dropped is a real change and is reported. The writer's guard asks the same
  * question of the same pair, so the row cannot move while the record says it did.
  *
- * `held` as on `lineChanges`: the writer's answer about the row, taken as given.
+ * `held` as on `lineChanges`: whether a reader sees the work under a gated source.
  */
 export function workChanges(
   before: WorkSnapshot,
@@ -161,5 +156,18 @@ export function workChanges(
     changes.push(plain('image_url', before.imageUrl, after.imageUrl, 'minor'));
   }
 
-  return underClaims(changes, curatedFields, held ? WORK_HELD_FIELDS : NONE_HELD);
+  return underClaims(changes, curatedFields, held);
+}
+
+/**
+ * The columns a work keeps of its own when the run's offer is written: what a
+ * curator claimed, and what the gate held (`changes`). Its makers stay too where
+ * the source names the same people in another order (#720), so that the row
+ * does not move while the record says it did not.
+ */
+export function keptOfWork(changes: readonly FieldChange[], curatedFields: readonly string[]): string[] {
+  const moved = changes.some(change => change.field === 'artists');
+  return [...new Set([
+    ...curatedFields, ...changes.filter(change => change.held || change.curatedConflict).map(change => change.field), ...(moved ? [] : ['artists']),
+  ])];
 }

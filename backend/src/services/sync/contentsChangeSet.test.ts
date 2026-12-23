@@ -13,7 +13,7 @@ import { lineChanges, workChanges, type LineSnapshot } from './contentsChangeSet
 
 /** A line's changes, with the writer holding both fields or neither. */
 function changesOf(before: LineSnapshot, after: LineSnapshot, claims: readonly string[] = [], held = false) {
-  return lineChanges(before, after, claims, { name: held, location: held });
+  return lineChanges(before, after, claims, held);
 }
 
 const BOMA = { name: 'Boma-Badingilo Migratory Landscape', lon: 31.5, lat: 6.1 };
