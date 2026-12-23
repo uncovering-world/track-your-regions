@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: southern-right-whale
+ids: {wikidata: Q244410}
+statements:
+  name: Southern right whale
+  alias: [Eubalaena australis, Suidelike noorkapper]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: South Africa > Western Cape > Overberg > Overstrand, source: "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/"}
+    - {value: South Africa > Western Cape > Cape Town, source: "https://www.boatcompany.co.za/whale-dolphin-watching/"}
+  held_at:
+    - {value: hermanus, source: "https://en.wikipedia.org/wiki/Hermanus", note: "within sight of the cliffs"}
+    - {value: false-bay, source: "https://www.boatcompany.co.za/whale-dolphin-watching/"}
+  season: {value: "held:06/11", source: "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/", note: "the months it spends on this coast"}
+  access: {value: open, source: "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/", note: "seen from the shore and from licensed boats"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Southern_right_whale"
+  picture: "HER - Southern right whales near Hermanus, South Africa, 2017.jpg"
+kinds:
+  wildlife: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q244410"
+  - "https://en.wikipedia.org/wiki/Southern_right_whale"
+  - "https://af.wikipedia.org/wiki/Suidelike_noorkapper"
+  - "https://en.wikipedia.org/wiki/Hermanus"
+  - "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/"
+  - "https://www.boatcompany.co.za/whale-dolphin-watching/"
+  - "https://www.capenature.co.za/news/2025/2025-annual-southern-right-whale-aerial-survey"
+  - "https://www.ewn.co.za/2026/09/16/south-africa-s-whales-are-getting-thinner-and-struggling-to-reproduce"
+unmodelled:
+  - fact: "The southern right whale also winters off Argentina, Brazil, Australia and New Zealand"
+    class: one-of-many-places
+    missing: "the open set of coasts where a species is met, most of them without a file"
+notes: |
+  A dark whale of about 15 metres without a fin on its back, known by the pale rough patches on its head. It feeds near Antarctica in summer and comes to this
+  coast in winter to mate and to give birth, often close to the rocks.
+  Hunted almost to extinction, it is now protected. Researchers have counted the mothers from the air every year since 1969, between Nature's
+  Valley and Muizenberg. By their count of 2025 there are about 6500 whales, 6.5 per cent more each year.
+  All is not well with them, though: the mothers are 23 per cent thinner than in the 1980s, and a calf now comes every seven years on average, not every three. The cause may be a
+  lack of krill in the Southern Ocean.
+  The file whale-watching tells how and where to see it.

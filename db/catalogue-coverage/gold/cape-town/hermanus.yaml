@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hermanus
+ids: {wikidata: Q1613480}
+statements:
+  name: Hermanus
+  alias:
+    - {value: Hermanuspietersfontein, until: "1902", source: "https://en.wikipedia.org/wiki/Hermanus", note: "shortened because it was too long for the post; the German and Afrikaans articles have 1904, the year it became a municipality"}
+  shape: area
+  location: {value: {lat: -34.4175, lon: 19.23611}, source: "https://www.openstreetmap.org/node/29162331", note: "OpenStreetMap's node of the town; the articles' point, -34.41667, 19.25, lies in the bay"}
+  placed_in: South Africa > Western Cape > Overberg > Overstrand
+  founded: {from: "1855", source: "https://de.wikipedia.org/wiki/Hermanus", note: "the article's opening; further down it has the first settlers in 1857 and the village officially founded in 1891"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Hermanus", note: "a town"}
+  visible: something
+  website: "https://hermanus-tourism.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hermanus"
+  picture: "Hermanus-harbour.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1613480"
+  - "https://en.wikipedia.org/wiki/Hermanus"
+  - "https://af.wikipedia.org/wiki/Hermanus"
+  - "https://de.wikipedia.org/wiki/Hermanus"
+  - "https://hermanus-tourism.co.za/"
+  - "https://hermanus-tourism.co.za/whale-crier/"
+  - "https://hermanus-tourism.co.za/things-to-do/museums-and-culture/"
+  - "https://whalecoast.info/attraction/hermanus-cliff-path/"
+  - "https://hermanuswhalefestival.co.za/"
+  - "https://novanews.co.za/?p=346102"
+  - "https://www.openstreetmap.org/node/29162331"
+unmodelled:
+  - fact: "The Afrikaans writer Uys Krige and the novelist Stuart Cloete lived in Hermanus"
+    class: person-tie
+    missing: "a person's tie to a place that is not its making, its owning or its remembering"
+notes: |
+  A seaside town on Walker Bay, about 115 km south-east of Cape Town, where from June to early December one can watch whales from the cliffs of the town itself.
+  A cliff path of about 12 km runs along the whole shore, from the New Harbour to the mouth of the Klein River. The whale crier blows a horn of
+  kelp to tell where whales have been seen; the first began in August 1992.
+  The Old Harbour is a museum of fishing and whaling. There are also a Whale Museum and a museum of old photographs. In the hills
+  behind, the Fernkloof Nature Reserve has paths through the fynbos. Grotto Beach is the largest beach.
+  Zwelihle, a poor quarter of the town, is where the apartheid government made Black people live apart.
+  The Whale Festival was held on 2-4 October in 2026.
+  It is named after Hermanus Pieters, a teacher who grazed his sheep at the spring. The railway station of the town never had a railway.

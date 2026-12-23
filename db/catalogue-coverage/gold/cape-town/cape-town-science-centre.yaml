@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-town-science-centre
+ids: {wikidata: Q15243271}
+statements:
+  name: Cape Town Science Centre
+  alias:
+    - CTSC
+    - {value: MTN Sciencentre, from: "2000", until: "2010", source: "https://www.ctsc.org.za/about/history/", note: "its name in the shopping centre Canal Walk, after the telephone company that paid for its start"}
+  shape: point
+  location: {lat: -33.9383, lon: 18.464}
+  address: {value: "370B Main Road, Observatory", source: "https://www.ctsc.org.za/visit-us/"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: observatory, source: "https://www.ctsc.org.za/visit-us/"}
+  founded: {from: "2000-11-03", source: "https://www.ctsc.org.za/about/history/", note: "the day it opened as the MTN Sciencentre in Canal Walk; that place closed on 12 September 2010"}
+  stood: true
+  use: {value: science centre, from: "2011-12-28", source: "https://www.ctsc.org.za/about/history/", note: "at this address"}
+  access: {value: open, source: "https://www.ctsc.org.za/visit-us/", note: "Monday to Saturday 09:00-16:30, public holidays 10:00-16:30, closed on Sundays; shut from 25 December 2026 to 3 January 2027 by its notice of December 2026. For a ticket"}
+  visible: something
+  website: "https://www.ctsc.org.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cape_Town_Science_Centre"
+  picture: "Cape Town Science Centre.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q15243271"
+  - "https://en.wikipedia.org/wiki/Cape_Town_Science_Centre"
+  - "https://www.ctsc.org.za/visit-us/"
+  - "https://www.ctsc.org.za/about/history/"
+  - "https://www.ctsc.org.za/ctsc-holiday-season-operating-hours/"
+notes: |
+  A hall of science exhibits to touch and try, made for children and school classes, with workshops and holiday programmes; among the exhibits is a
+  gyroscope to ride in.
+  It is a non-profit body and stands in the Lamson-Paragon Building, which it rents from the province. No page read says when that building was put up.
+  The Minister of Science held an official opening on 26 February 2013, more than a year after the public was let in.

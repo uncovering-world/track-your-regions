@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: buitenverwachting
+ids: {wikidata: Q118383294}
+statements:
+  name: Buitenverwachting
+  shape: area
+  location: {lat: -34.0413, lon: 18.41661}
+  address: "37 Klein Constantia Road, Constantia"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: constantia-wine-route, source: "https://constantiawineroute.com/our-winefarms/", note: "one of the farms of the wine route"}
+  founded: {from: "1773", source: "https://buitenverwachting.com/history/", note: "the year 200 morgen of the Constantia estate were first sold on their own, to Cornelis Brink"}
+  stood: {from: "1773", source: "https://buitenverwachting.com/history/"}
+  use: {value: wine farm, source: "https://buitenverwachting.com/history/", note: "90,000 vines were planted in 1825; after some 30 years with no harvest it was planted again by the Mueller family"}
+  access: {value: open, source: "https://buitenverwachting.com/contact/", note: "tastings Monday to Saturday 10:00-17:00, closed on Sunday; a table must be booked. Five wines cost R150 by the tasting page, R100 by this one (pages of late 2026)"}
+  visible: something
+  website: "https://buitenverwachting.com/"
+  picture: "Constantia Winelands Cultural Landscape. Buitenverwachting homestead..jpg"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q118383294"
+  - "https://buitenverwachting.com/"
+  - "https://buitenverwachting.com/history/"
+  - "https://buitenverwachting.com/contact/"
+  - "https://buitenverwachting.com/wine-tasting-2/"
+  - "https://buitenverwachting.com/restaurant-2/"
+  - "https://buitenverwachting.com/coffee-bloc/"
+  - "https://constantiawineroute.com/our-winefarms/"
+  - "https://www.wosa.co.za/The-Industry/History/Three-Centuries-of-Cape-Wine/The-Iconic-Sweet-Wines-of-Constantia/"
+notes: |
+  A wine farm on the eastern slope of the Constantiaberg whose name means beyond expectation. The wine is tasted in the old cellar, a thatched
+  house that the farm calls 250 years old, with a terrace over the lawns and a Norfolk pine of the same age. Platters are sold to
+  eat on the grass and need no booking for fewer than 20 people. The restaurant Beyond, of the chef Peter Tempelhoff, is shut on
+  Monday and takes a deposit with the booking; the Coffee BloC serves breakfast and lunch, not on Sunday.
+  Ryk Arnoldus Cloete, who planted the vines of 1825, was a brother of Hendrik Cloete of Constantia. The Louw and Lategan
+  families had the farm from 1866. Its sweet wine 1769, first of the vintage 2006, follows the old Constantia.
+  No page read that may be used dates the manor house, so no building year is written.

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: klein-constantia
+ids: {wikidata: Q17065808}
+statements:
+  name: Klein Constantia
+  shape: area
+  location: {lat: -34.03889, lon: 18.41323}
+  address: "Klein Constantia Road, Constantia"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: constantia-wine-route, source: "https://constantiawineroute.com/our-winefarms/", note: "one of the farms of the wine route"}
+  founded: {from: "1818", source: "https://en.wikipedia.org/wiki/Klein_Constantia", note: "1823 by the site of the wine trade, https://www.wosa.co.za/The-Industry/History/Three-Centuries-of-Cape-Wine/The-Iconic-Sweet-Wines-of-Constantia/. The farm of this name: the upper part of Hendrik Cloete's Constantia, split off at his death for his son Johan Gerhard. The land was farmed from 1685 as part of Van der Stel's Constantia"}
+  construction:
+    - {from: "1913", until: "", source: "https://en.wikipedia.org/wiki/Klein_Constantia", note: "Abraham de Villiers and Clara Hussey restored the manor house and added a dining hall, a chapel, a pavilion and a pool"}
+    - {from: "1980", until: "198X", source: "https://en.wikipedia.org/wiki/Klein_Constantia", note: "the cellar and the tasting room, completed by the mid-1980s"}
+  stood: {from: "1818", source: "https://en.wikipedia.org/wiki/Klein_Constantia"}
+  use: {value: wine farm, source: "https://en.wikipedia.org/wiki/Klein_Constantia", note: "planted anew after 1980; the first vintage of its modern days is of 1986"}
+  access: {value: open, source: "https://www.kleinconstantia.com/wine-tastings/", note: "tastings every day 10:00-17:00, the last an hour before closing; closed on Christmas Day and Good Friday. The signature tasting costs R450. The page asks to book ahead, as places are few; by the FAQ one may also walk in when there is room. The page says that the farm is not suitable for children (page of November 2026)"}
+  visible: something
+  website: "https://www.kleinconstantia.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Klein_Constantia"
+  picture: "Klein Constantia Entrance.JPG"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wosa.co.za/The-Industry/History/Three-Centuries-of-Cape-Wine/The-Iconic-Sweet-Wines-of-Constantia/"
+  - "https://www.wikidata.org/wiki/Q17065808"
+  - "https://en.wikipedia.org/wiki/Klein_Constantia"
+  - "https://www.kleinconstantia.com/"
+  - "https://www.kleinconstantia.com/our-estate/"
+  - "https://www.kleinconstantia.com/wine-tastings/"
+  - "https://www.kleinconstantia.com/bistro/"
+  - "https://www.kleinconstantia.com/contact-us/faq/"
+  - "https://constantiawineroute.com/our-winefarms/"
+unmodelled:
+  - fact: "Sheikh Abdurachman Matebe Shah, banished to the Cape in 1661 and held to be one of the three who brought Islam to South Africa, is buried at Klein Constantia in a kramat"
+    class: person-tie
+    missing: "a person's tie to a place: exiled to it, and buried there"
+notes: |
+  A wine estate of 146 hectares on the upper slope of the Constantiaberg, with a view to False Bay. It makes the sweet Vin de
+  Constance, which brought back the wine of the 18th and 19th centuries and has a file of its own; the tasting ends with it.
+  The first Klein Constantia was another farm: the part of Van der Stel's land that was later called Hoop op Constantia.
+  Duggie Jooste bought this one in 1980 and brought it back to life; his family sold it in 2011 to Zdeněk Bakala and Charles Harman.
+  The bistro's page still said in December 2026 that it was shut for renovation and would open at the end of October. At the estate
+  is the kramat, a Muslim saint's grave, of Sheikh Abdurachman Matebe Shah, who died there in 1681 or 1682.

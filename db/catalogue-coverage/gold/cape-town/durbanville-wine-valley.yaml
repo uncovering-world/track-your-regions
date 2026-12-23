@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: durbanville-wine-valley
+statements:
+  name: Durbanville Wine Valley
+  alias: [Durbanville Wine Route]
+  shape: area
+  location: {value: {lat: -33.8325, lon: 18.6475}, source: "https://en.wikipedia.org/wiki/Durbanville", note: "the point of the suburb of Durbanville; the farms lie in the hills around it"}
+  placed_in: South Africa > Western Cape > Cape Town
+  use: {value: vineyards, from: "1698", source: "https://durbanvillewine.co.za/"}
+  access: {value: open, source: "https://durbanvillewine.co.za/", note: "each farm has its own days, hours and prices"}
+  visible: something
+  website: "https://durbanvillewine.co.za/"
+  picture: "Durbanville Hills Wine Estate.jpg"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3041548"
+  - "https://en.wikipedia.org/wiki/Durbanville"
+  - "https://af.wikipedia.org/wiki/Durbanville"
+  - "https://durbanvillewine.co.za/"
+  - "https://durbanvillewine.co.za/drink-durbanville-wine/"
+  - "https://durbanvillewine.co.za/events/"
+  - "https://www.wosa.co.za/The-Industry/Winegrowing-Areas/Winelands-of-South-Africa/"
+unmodelled:
+  - fact: "Durbanville is a ward of the Wine of Origin scheme, in the district of Cape Town"
+    class: product-label
+    missing: "a protected designation of a wine's origin, and when it was granted"
+notes: |
+  The wine farms in the Tygerberg Hills on the northern edge of Cape Town, about twenty minutes by car from the centre, best known for Sauvignon Blanc.
+  Thirteen farms are on its site: Canto, D'Aria, De Grendel, Diemersdal, Durbanville Hills, Groot Phesantekraal, Hillcrest, Klein Roosboom, Loch Lynne,
+  Maastricht, Meerendal, Mellish and Nitida. Several have a restaurant. None has a file of its own.
+  On some evenings the tasting rooms stay open late for Tasting Under the Stars, the last time on 15 October 2026.
+  The article, and its item Q3041548, are of the suburb, a town founded in the 19th century, whose dates are not those of the valley.

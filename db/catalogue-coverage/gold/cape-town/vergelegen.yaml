@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vergelegen
+ids: {wikidata: Q787543}
+statements:
+  name: Vergelegen
+  alias: [Vergelegen Estate, Vergelegen Wine Estate]
+  shape: area
+  location: {lat: -34.07694, lon: 18.89194}
+  address: {value: "Lourensford Road, Somerset West", source: "https://vergelegen.co.za/contact/"}
+  placed_in: South Africa > Western Cape > Cape Town
+  founded: {from: "1700-02-01", source: "https://vergelegen.co.za/heritage/"}
+  construction:
+    - {from: "2011", until: "2012", source: "https://vergelegen.co.za/gardens/", note: "the Sundial Garden, the East Garden and the Stables Restaurant made over"}
+    - {from: "1700", until: "1701", source: "https://af.wikipedia.org/wiki/Vergelegen", note: "the homestead and the eight-sided wall around it"}
+    - {from: "1917", until: "", source: "https://vergelegen.co.za/heritage/", note: "the homestead restored for the Phillips family and the old winery made into a library; 1917 is the year of the purchase, by the English article"}
+    - {from: "1987", until: "", source: "https://vergelegen.co.za/celebrating-anglo-americans-enduring-investment-in-south-africas-heritage/", note: "the homestead restored and concrete structures taken out of the eight-sided garden, for Anglo American; 1987 is the year of the purchase"}
+    - {until: "1992", source: "https://vergelegen.co.za/heritage/", note: "the new winery on the hilltop, most of it under the ground"}
+  maker:
+    - {value: C. Percy Walgate, role: architect, source: "https://vergelegen.co.za/heritage/", note: "of the restoration for the Phillips family"}
+    - {value: John Rennie, role: architect, source: "https://vergelegen.co.za/celebrating-anglo-americans-enduring-investment-in-south-africas-heritage/", note: "of the restoration for Anglo American"}
+    - {value: Patrick Dillon, role: architect, source: "https://vergelegen.co.za/cellar/", note: "of the winery of 1992"}
+  stood: {from: "1700", source: "https://vergelegen.co.za/heritage/", note: "the estate on this ground"}
+  use: {value: farm, from: "1700", source: "https://vergelegen.co.za/heritage/", note: "a wine farm at first and again since the first modern vintage of 1992; between 1917 and 1987 it had few vines or none"}
+  access: {value: open, source: "https://vergelegen.co.za/contact/", note: "every day 08:30-17:00, last entry at 16:00; R40, pensioners and scholars R20; closed on Good Friday and 25 December. Wine tasting 10:00-16:15 (pages of late 2026)"}
+  visible: something
+  website: "https://vergelegen.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vergelegen"
+  picture: "Vergelegen Homestead, North wing.jpg"
+kinds:
+  wineries-and-vineyards: {}
+  parks-and-gardens: {}
+  historic-houses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q787543"
+  - "https://en.wikipedia.org/wiki/Vergelegen"
+  - "https://af.wikipedia.org/wiki/Vergelegen"
+  - "https://de.wikipedia.org/wiki/Vergelegen"
+  - "https://vergelegen.co.za/heritage/"
+  - "https://vergelegen.co.za/celebrating-anglo-americans-enduring-investment-in-south-africas-heritage/"
+  - "https://vergelegen.co.za/gardens/"
+  - "https://vergelegen.co.za/cellar/"
+  - "https://vergelegen.co.za/contact/"
+  - "https://vergelegen.co.za/wine-tasting/"
+  - "https://vergelegen.co.za/restaurants/"
+  - "https://vergelegen.co.za/experiences/heritage-tour/"
+unmodelled:
+  - fact: "Lady Florence Phillips lived at Vergelegen in Somerset West and died there in 1940"
+    class: person-tie
+    missing: "a person's tie to a place that is not its making, its owning or its remembering"
+notes: |
+  A wine estate below the Hottentots Holland Mountains that one visits as much for its gardens and old trees as for the wine. The name means "situated far away": it was three
+  days by ox-wagon from Cape Town.
+  Governor Willem Adriaan van der Stel laid it out on the means of the Dutch East India Company, with a lodge for its slaves. The free farmers complained, he was called back in 1706, and the land was sold
+  in four parts. Five camphor trees that he is said to have planted stand before the house, protected as monuments since 1942.
+  There are 17 gardens, among them the walled eight-sided one, a rose garden and camellias. The homestead is furnished with old furniture and art,
+  and a small centre tells of slavery here and of the slave lodge, which archaeologists dug up in 1990-1992. A guided heritage tour leaves at 09:30 and 14:30, by booking.
+  One can eat at the Stables and the Rose Terrace, and in summer have a picnic from the estate's kitchen under the camphor trees; own picnics and
+  dogs are not allowed.
+  Lionel Phillips, a mining magnate, bought it for his wife in 1917, the Barlow family in 1941, and the mining company Anglo American in 1987. In May 1990
+  the ANC's leaders, Nelson Mandela among them, met here. A bush fire burnt about 40 per cent of the land in 2017. The core of the estate has been a provincial heritage site since 2019, and 1900 hectares
+  of it a private nature reserve since 2018.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hottentots-holland-nature-reserve
+ids: {wikidata: Q123291269}
+statements:
+  name: Hottentots Holland Nature Reserve
+  alias: [Hottentotsholland Nature Reserve, Hottentots-Holland-natuurreservaat]
+  shape: area
+  location: {value: {lat: -34.0046, lon: 19.0283}, source: "https://www.wikidata.org/wiki/Q123291269", note: "in the mountains; the office and the start of the trails are at Nuweberg, some 8 km to the south"}
+  placed_in:
+    - {value: South Africa > Western Cape > Overberg > Theewaterskloof, source: "https://en.wikipedia.org/wiki/Hottentots_Holland_Mountains", note: "the entrance at Nuweberg, between Grabouw and Villiersdorp"}
+    - {value: South Africa > Western Cape > Cape Winelands > Stellenbosch, source: "https://www.capenature.co.za/reserves/hottentots-holland-nature-reserve", note: "the western side, in the Stellenbosch Mountains"}
+  part_of: {value: cape-floral-region-protected-areas, role: component, source: "https://www.capenature.co.za/reserves/hottentots-holland-nature-reserve"}
+  founded: {from: "1979-03-16", source: "https://www.wikidata.org/wiki/Q123291269"}
+  access: {value: open, source: "https://www.capenature.co.za/reserves/hottentots-holland-nature-reserve", note: "for a permit of R55, children R35, by the list of fees; elsewhere the same page has R50 and R30. Overnight walks by booking, for groups of 3 or more, from the age of 12 (page of December 2026)"}
+  visible: something
+  website: "https://www.capenature.co.za/reserves/hottentots-holland-nature-reserve"
+  picture: "Boegoekloof - Hottentots Holland Nature Reserve - SA.JPG"
+  outline: {osm: relation/2526509}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q123291269"
+  - "https://en.wikipedia.org/wiki/Hottentots_Holland_Mountains"
+  - "https://www.capenature.co.za/reserves/hottentots-holland-nature-reserve"
+unmodelled:
+  - fact: "In the Hottentots Holland Nature Reserve the gorge trails, Suicide Gorge among them, are walked only from November to April"
+    class: part-state
+    missing: "the season of one trail of a reserve that is open all year"
+  - fact: "Two overnight routes of the Boland Hiking Trail in the Hottentots Holland Nature Reserve were closed until further notice in December 2026"
+    class: part-state
+    missing: "a closure that holds for some routes while the reserve is open"
+notes: |
+  70,000 hectares of wild mountains about 90 km south-east of Cape Town, for people who walk: day trails, two- and three-day walks with huts at Landdroskop
+  and Boesmanskloof, and kloofing, the way down a gorge by swimming and jumping.
+  The best known gorge, Suicide Gorge, is 17 km long and takes about eight hours; its highest jump is 14 metres, and once in, there is no other way out.
+  The mountain fynbos has about 1300 kinds of plants, and about 110 of birds have been counted.
+  The articles are of the mountains, not of the reserve, so no article is written; the English one has a section on it.

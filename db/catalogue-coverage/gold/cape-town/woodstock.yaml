@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: woodstock
+ids: {wikidata: Q15976093}
+statements:
+  name: Woodstock
+  alias:
+    - {value: Papendorp, until: "", source: "https://en.wikipedia.org/wiki/Woodstock,_Cape_Town", note: "the village's first name, after Pieter van Papendorp"}
+    - {value: New Brighton, until: "1867", source: "https://en.wikipedia.org/wiki/Woodstock,_Cape_Town", note: "for a short time, until the residents voted for Woodstock"}
+  shape: area
+  location: {lat: -33.93056, lon: 18.44722}
+  placed_in: South Africa > Western Cape > Cape Town
+  access: {value: open, source: "https://www.southafrica.net/gl/en/travel/article/quick-guide-to-the-street-galleries-of-cape-town", note: "public streets; the page advises walking in a group and calls them generally safe by day"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Woodstock,_Cape_Town"
+  picture: "WoodstockSouthCapeTown.jpg"
+  outline: {osm: relation/2034285}
+kinds:
+  neighbourhoods: {}
+  public-art: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q15976093"
+  - "https://en.wikipedia.org/wiki/Woodstock,_Cape_Town"
+  - "https://af.wikipedia.org/wiki/Woodstock"
+  - "https://www.southafrica.net/gl/en/travel/article/quick-guide-to-the-street-galleries-of-cape-town"
+  - "https://www.wesgro.co.za/travel/blog/woodstock-street-art-tour"
+  - "https://theoldbiscuitmill.co.za/"
+notes: |
+  An old working quarter between the docks and Devil's Peak, about a kilometre east of the centre, known for the murals on its houses and for the Old Biscuit
+  Mill. Faith47, Jack Fox and Freddy Sam are among the painters. The artists paint with the owners' leave, and guides who know them lead walks through the streets.
+  The Old Biscuit Mill, 373-375 Albert Road, has shops, studios and restaurants; on Saturdays the Neighbourgoods Market fills it.
+  In the middle of the 19th century it was a seaside suburb with a beach that reached to the Castle; the beach was lost in the 1950s, when land was won from Table Bay.
+  It had a municipality of its own from 1881, by the Afrikaans article, or about 1883, by the English one, and joined Cape Town in 1913. Under apartheid it stayed mixed and was spared the
+  clearing that ended District Six. The first glass of South Africa was made here in 1879.
+  Under the Treaty Tree, an old milkwood, the Dutch signed the peace with the British in 1806 after the Battle of Blaauwberg. Until 1834 slaves were sold and convicts hanged under it.

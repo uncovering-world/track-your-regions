@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: groot-constantia
+ids: {wikidata: Q2487774}
+statements:
+  name: Groot Constantia
+  alias:
+    - {value: Constantia, from: "1685", until: "", source: "https://www.iziko.org.za/museums/groot-constantia/", note: "Simon van der Stel's name for the whole farm; today it is the suburb's name. Groot Constantia became official in the middle of the 19th century"}
+  shape: area
+  location: {lat: -34.03111, lon: 18.41889}
+  address: "Groot Constantia Road, Constantia"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: constantia-wine-route, source: "https://constantiawineroute.com/our-winefarms/", note: "one of the farms of the wine route"}
+  founded: {from: "1685-07-13", source: "https://grootconstantia.co.za/our-history/", note: "the farm: the day Van der Stel received title to 891 morgen, about 763 hectares"}
+  construction:
+    - {from: "1685", until: "", source: "https://en.wikipedia.org/wiki/Groot_Constantia", note: "Van der Stel's house, two storeys high by Iziko; no page read dates its building"}
+    - {from: "1778", until: "1792", source: "https://grootconstantia.co.za/our-history/", note: "Hendrik Cloete's new buildings and his alteration of the house, with gables and sash windows by https://www.iziko.org.za/museums/groot-constantia/"}
+    - {from: "1791", until: "1791", source: "https://en.wikipedia.org/wiki/Groot_Constantia", note: "the Cloete Cellar behind the house; 1791 is the date on its pediment, and the Dutch article holds the cellar itself to be some years older"}
+    - {from: "1926", until: "1927", source: "https://grootconstantia.co.za/our-history/", note: "the manor house built up again after the fire of December 1925; it opened as a museum in 1927"}
+  maker:
+    - {value: Franklin Kendall, role: architect, source: "https://grootconstantia.co.za/our-history/", note: "of the rebuilding after the fire"}
+  stood: {from: "1685", source: "https://grootconstantia.co.za/our-history/", note: "the estate on this ground; the fire of 1925 took the manor house, not the farm"}
+  use:
+    - {value: wine farm, from: "1685", source: "https://grootconstantia.co.za/about-us/"}
+    - {value: museum, from: "1927", source: "https://grootconstantia.co.za/our-history/", note: "the manor house"}
+  access: {value: open, source: "https://grootconstantia.co.za/opening-times/", note: "every day. The tasting room and the shop 09:00-18:00, last tasting ticket at 17:00; the Manor House, the Cloete Cellar and the production cellar 10:00-17:00, last ticket at 16:00. Closed on Good Friday and Christmas Day, and from 16:00 on 24 and 31 December (page of December 2026). The Manor House costs R50, children R30, and is closed on Workers' Day too, by https://www.iziko.org.za/museums/groot-constantia/"}
+  visible: something
+  website: "https://grootconstantia.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Groot_Constantia"
+  picture: "GrootConstantiaHomestead.jpg"
+kinds:
+  wineries-and-vineyards: {}
+  historic-houses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2487774"
+  - "https://en.wikipedia.org/wiki/Groot_Constantia"
+  - "https://af.wikipedia.org/wiki/Groot_Constantia"
+  - "https://nl.wikipedia.org/wiki/Groot_Constantia"
+  - "https://grootconstantia.co.za/"
+  - "https://grootconstantia.co.za/about-us/"
+  - "https://grootconstantia.co.za/our-history/"
+  - "https://grootconstantia.co.za/opening-times/"
+  - "https://grootconstantia.co.za/experience-groot-constantia/"
+  - "https://www.iziko.org.za/museums/groot-constantia/"
+  - "https://constantiawineroute.com/our-winefarms/"
+unmodelled:
+  - fact: "Louis Michel Thibault and Anton Anreith are regarded as the architect and the sculptor of the Cloete Cellar and of Hendrik Cloete's work on the manor house at Groot Constantia; the Dutch article says that nothing proves it of Thibault"
+    class: attributed-maker
+    missing: "a maker held by attribution"
+  - fact: "Simon van der Stel, governor of the Cape, lived at Groot Constantia after he left office in 1699 and died there on 24 June 1712"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Groot Constantia's slave bell, cast in 1716, was stolen on 2 September 2024 and has not been found"
+    class: part-state
+    missing: "the state of a part of a place that is lost while the rest stands"
+notes: |
+  The oldest wine estate in South Africa, given in 1685 to the governor Simon van der Stel, with a thatched white manor house at the end of an avenue.
+  The visitor walks among three things: the manor house, a museum run by Iziko with furniture, paintings and the story of rural slavery;
+  the Cloete Cellar behind it, with the sculpted pediment and a wine museum; and the modern cellar, where the wine is made and tasted.
+  The outbuildings beside the avenue, the Jonkershuis, hold Iziko's Orientation Centre and a restaurant of the same name; Simon's is the other one.
+  Picnic baskets are ordered from either at least 24 hours ahead, and no food may be brought in.
+  Slaves worked the farm for about 150 years: Van der Stel had 22 a year after the grant. Some of them lived and worked in the rooms
+  under the house, and in 1712 some 23 planned an escape, led by Santrij, a priest exiled from Java. After his death the land was divided, and the
+  family of Hendrik Cloete, who bought this part in 1778, made the sweet Constantia wine famous, until the government of the Cape
+  bought the farm in 1885. A fire gutted the house just before Christmas 1925. The estate has belonged to a trust since 1993, and since 2003 it makes a sweet
+  wine again, the Grand Constance.

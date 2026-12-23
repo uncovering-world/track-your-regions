@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arderne-gardens
+ids: {wikidata: Q20981364}
+statements:
+  name: Arderne Gardens
+  alias:
+    - Arderne-tuin
+    - {value: The Hill, from: "1845", until: "", source: "https://en.wikipedia.org/wiki/Arderne_Gardens", note: "the property and its house under the Ardernes; the city's part was named Arderne Gardens in 1961"}
+  shape: area
+  location: {lat: -33.98728, lon: 18.46486}
+  address: {value: "222 Main Road, Claremont", source: "https://www.ardernegardens.org.za/location"}
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "197X", until: "197X", source: "https://www.ardernegardens.org.za/history", note: "the Great Lawn and the two lower ponds"}
+    - {from: "1928", until: "", source: "https://www.ardernegardens.org.za/history", note: "the city's part laid out with rose gardens, pergolas and arbours; 1928 is the year of the purchase"}
+    - {from: "1845", until: "", source: "https://www.ardernegardens.org.za/history", note: "the planting by Ralph Henry Arderne, carried on by his son Henry Mathew"}
+  maker:
+    - {value: Ralph Henry Arderne, role: creator, source: "https://www.ardernegardens.org.za/history", note: "a timber merchant from Cheshire, who made the garden for himself"}
+    - {value: Henry Mathew Arderne, role: creator, source: "https://www.ardernegardens.org.za/history", note: "the son, who carried the garden on"}
+    - {value: A. W. van den Houten, role: designer, source: "https://www.ardernegardens.org.za/history", note: "the city's director of parks, who laid out the part the city bought"}
+    - {value: Richard Jamieson, role: designer, source: "https://www.ardernegardens.org.za/history", note: "the Great Lawn and the two lower ponds, in the 1970s"}
+  stood: {from: "1845", source: "https://www.ardernegardens.org.za/history"}
+  use: {value: public park, from: "1928", source: "https://en.wikipedia.org/wiki/Arderne_Gardens", note: "the year the city was persuaded to buy 4.5 hectares; the German article has the council's decision in 1926"}
+  access: {value: open, source: "https://www.ardernegardens.org.za/location", note: "every day 08:00-18:00, free; dogs on a lead are allowed, alcohol is not (page of December 2026)"}
+  visible: something
+  website: "https://www.ardernegardens.org.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arderne_Gardens"
+  picture: "The grand Norfolk Pine in Arderne Gardens.JPG"
+  outline: {osm: way/32607875}
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q20981364"
+  - "https://en.wikipedia.org/wiki/Arderne_Gardens"
+  - "https://af.wikipedia.org/wiki/Arderne-tuin"
+  - "https://de.wikipedia.org/wiki/Arderne_Gardens"
+  - "https://www.ardernegardens.org.za/history"
+  - "https://www.ardernegardens.org.za/location"
+  - "https://www.ardernegardens.org.za/inside"
+  - "https://www.ardernegardens.org.za/champion-trees"
+notes: |
+  A small park of old and very large trees from all over the world, 4.5 hectares beside the main road of Claremont, with a wide lawn and ponds. Kirstenbosch
+  shows the plants of South Africa; here one sees those of other lands. A survey of 2015 listed 414 trees.
+  Six of them, four by the garden's own page, are protected as Champion Trees, among them a Moreton Bay fig near the gate, called the Wedding Tree, whose branches spread more than 30 metres,
+  a Norfolk Island pine and an Aleppo pine that may be the largest in the world. Couples have their wedding pictures taken here,
+  above all at weekends.
+  Arderne bought the land in July 1845 and got trees from the ships that called at the Cape. The spring he led into the top pond is a source of the Black River.
+  After the son's death in 1914 the land was sold and the house pulled down. The garden has been a protected
+  monument since 1979, and the Friends of the Arderne Gardens have looked after it with the city since 2004.

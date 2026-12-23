@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: steenberg
+ids: {wikidata: Q98745600}
+statements:
+  name: Steenberg
+  alias:
+    - Steenberg Vineyards
+    - Steenberg Farm
+    - {value: Swaaneweide, from: "1682", until: "", source: "https://en.wikipedia.org/wiki/Steenberg_Estate", note: "the farm's first name, the feeding place of the swans; Zwaanswyk by South African History Online"}
+  shape: area
+  location: {value: {lat: -34.0711, lon: 18.4218}, source: "https://sahistory.org.za/place/steenberg-farmstead-tokai-road-constantia", note: "the farmstead"}
+  address: "Steenberg Road, Tokai"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: constantia-wine-route, source: "https://constantiawineroute.com/our-winefarms/", note: "one of the farms of the wine route"}
+  founded: {from: "1682", source: "https://steenbergfarm.com/our-story/", note: "the farm, by Catharina Ras; it was granted to her in 1688, by https://sahistory.org.za/place/steenberg-farmstead-tokai-road-constantia"}
+  construction:
+    - {from: "1740~", until: "1740~", source: "https://sahistory.org.za/place/steenberg-farmstead-tokai-road-constantia", note: "the manor house"}
+    - {from: "18XX", until: "18XX", source: "https://sahistory.org.za/place/steenberg-farmstead-tokai-road-constantia", note: "its verandah and the outbuildings, at the beginning of the century"}
+    - {from: "1990", until: "", source: "https://en.wikipedia.org/wiki/Steenberg_Estate", note: "made over with a hotel in the old farm buildings, new vineyards and a golf course; 1990 is the year of the sale"}
+  maker: {value: Peter Matkovich, role: designer, source: "https://steenbergfarm.com/", note: "of the golf course"}
+  stood: {from: "1682", source: "https://steenbergfarm.com/our-story/", note: "the estate on this ground"}
+  use:
+    - {value: farm, from: "1682", until: "1990", source: "https://en.wikipedia.org/wiki/Steenberg_Estate", note: "its first vines were planted by Frederick Russouw, who bought it in 1695"}
+    - {value: "wine estate, hotel and golf course", source: "https://en.wikipedia.org/wiki/Steenberg_Estate", note: "made over after the sale of 1990; no page read dates the opening"}
+  access: {value: open, source: "https://steenbergfarm.com/wine-tasting/", note: "tastings every day 10:00-18:00, the last at 17:00; closed on Christmas Day. Booking is advised, and groups must book; cards only (page of July 2026)"}
+  visible: something
+  website: "https://steenbergfarm.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Steenberg_Estate"
+  picture: "Domaine de Steenberg Wineyards Afrique du Sud.jpg"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q98745600"
+  - "https://en.wikipedia.org/wiki/Steenberg_Estate"
+  - "https://steenbergfarm.com/"
+  - "https://steenbergfarm.com/our-story/"
+  - "https://steenbergfarm.com/wine-tasting/"
+  - "https://steenbergfarm.com/hotel/"
+  - "https://sahistory.org.za/place/steenberg-farmstead-tokai-road-constantia"
+  - "https://constantiawineroute.com/our-winefarms/"
+  - "https://constantiawineroute.com/steenberg-vineyards/"
+  - "https://constantiawineroute.com/our-history/"
+notes: |
+  The oldest farm of the valley, three years older than Groot Constantia and never a part of it. Catharina Ras of Lübeck, who came to
+  the Cape in 1662 at the age of 22, took it up in 1682; the farm calls her the first woman on record to own land at the Cape. Christina
+  Diemer, the widow of a later owner, owned 66 slaves and had 30,000 vines by 1735, and sheltered travellers on the way to Simon's Bay.
+  The Louw family owned it from 1842 to 1990. Then it was made over with a hotel in the old farm buildings, new vineyards and a golf course of
+  18 holes drawn by Peter Matkovich. The buildings became a national monument in 1983.
+  One tastes in a modern room beside the cellar, next to the restaurant Bistro Sixteen82; Tryn is the hotel's restaurant.
+  The suburb of Steenberg has an item of its own.
