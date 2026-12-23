@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: te-toki-a-tapiri-war-canoe
+ids: {wikidata: Q114430076}
+statements:
+  name: Te Toki a Tāpiri
+  alias: [Te Toki-a-Tapiri, Te Toki-a-Tāpiri]
+  held_at: {value: auckland-war-memorial-museum, from: "1885", source: "https://camd.org.au/awmm-iwi-team-up-to-re-lash-waka-taua/", note: "in the Māori Court"}
+  iconic: true
+  maker:
+    - {value: Te Waaka Perohuka, role: creator, source: "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum", note: "the carving; the blog Timespanner names him among several carvers"}
+    - {value: Waaka Tarakau, role: builder, source: "https://timespanner.blogspot.com/2011/11/te-toki-tapiri.html", note: "a chief of Ngāti Matawhaiti, the canoe's chief builder"}
+  work_type: war canoe
+  picture: "Auckland War Memorial Museum, Maori canoe, 2016-01-21.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://camd.org.au/awmm-iwi-team-up-to-re-lash-waka-taua/"
+  - "https://timespanner.blogspot.com/2011/11/te-toki-tapiri.html"
+  - "https://www.aucklandmuseum.com/visit/galleries/ground-floor/te-marae-atea-maori-court"
+  - "https://www.aucklandmuseum.com/visit/visit-plan-your-visit"
+  - "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum"
+  - "https://de.wikipedia.org/wiki/Auckland_War_Memorial_Museum"
+  - "https://www.wikidata.org/wiki/Q114430076"
+unmodelled:
+  - fact: "The carvers of Te Toki a Tāpiri are told in two ways: Te Waaka Perohuka and Raharuhi Rukupō by Wikipedia, Te Waaka Perohuka with Timoti Rangitotohuihura, Wiremu Te Keteiwi and others by the blog Timespanner"
+    class: attributed-maker
+    missing: "rival makers of a work, apart from one known for certain"
+  - fact: "Te Toki a Tāpiri dates from 1830, by the English and the German article on the museum, or from about 1835, by an old text the blog Timespanner prints"
+    class: work-date
+    missing: "a work's time and place of making: construction is a place's field, and a work has none"
+notes: |
+  A war canoe, by the museum the last great one that was used in battle, carved from a giant tōtara. The blog Timespanner gives its length as eighty-four feet.
+  It cannot be seen in December 2026: the Māori Court is closed until further notice.
+  Tarakau, a man of Wairoa, gave it to Perohuka. In 1853 Perohuka gave it to the northern chief Tāmati Waka Nene and his brother Patuone, and it was later sold to Ngāti Te Ata. The government had it seized in 1863, when war came to the
+  Waikato, though its owners had kept the peace. It was restored in 1869, and Ngāti Whātua Ōrākei looked after it until it came to the museum.
+  In 2024 the lashings were made anew, with 2,000 metres of cord made by weavers of five tribes.

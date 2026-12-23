@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-zealand-maritime-museum
+ids: {wikidata: Q7942457}
+statements:
+  name: New Zealand Maritime Museum
+  alias:
+    - Hui Te Ananui a Tangaroa
+    - {value: Voyager New Zealand Maritime Museum, from: "2009", until: "2014", source: "https://en.wikipedia.org/wiki/New_Zealand_Maritime_Museum"}
+    - {value: New Zealand National Maritime Museum, from: "1996", until: "2009", source: "https://en.wikipedia.org/wiki/New_Zealand_Maritime_Museum"}
+    - {value: "Hobson Wharf: Auckland Maritime Museum", from: "1993", until: "1996", source: "https://en.wikipedia.org/wiki/New_Zealand_Maritime_Museum"}
+  shape: point
+  location: {lat: -36.84217, lon: 174.76374}
+  placed_in: New Zealand > Auckland
+  within: {value: viaduct-harbour, source: "https://de.wikipedia.org/wiki/New_Zealand_Maritime_Museum", note: "on Hobson Wharf"}
+  construction:
+    - {until: "2009", source: "https://en.wikipedia.org/wiki/New_Zealand_Maritime_Museum", note: "the extension at the north end, for the yacht Black Magic; another line of the article has 2010"}
+    - {from: "1992", until: "1993", source: "https://en.wikipedia.org/wiki/New_Zealand_Maritime_Museum", note: "the museum on Hobson Wharf"}
+    - {until: "1920", source: "https://en.wikipedia.org/wiki/New_Zealand_Maritime_Museum", note: "the Launchman's Building, now part of the entrance"}
+  use:
+    - {value: museum, from: "1993-08", source: "https://www.maritimemuseum.co.nz/about"}
+    - {value: offices of small boating companies, from: "1920", until: "", source: "https://en.wikipedia.org/wiki/New_Zealand_Maritime_Museum", note: "the Launchman's Building"}
+  stood: {from: "1993", source: "https://www.maritimemuseum.co.nz/about", note: "opened in August"}
+  founded: {from: "1981", source: "https://en.wikipedia.org/wiki/New_Zealand_Maritime_Museum", note: "as a trust, in November"}
+  access: {value: open, source: "https://www.maritimemuseum.co.nz/visit/admission", note: "every day 10:00-17:00, last entry 16:00, closed on Christmas Day; free for people of Auckland, others pay 24 dollars, a senior or student 19, a child of 5 to 14 years 12, a family 58; with an hour's sail on the Ted Ashby 63 and 30 (page of December 2026)"}
+  visible: something
+  website: "https://www.maritimemuseum.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/New_Zealand_Maritime_Museum"
+  picture: "New Zealand Maritime Museum.jpg"
+kinds:
+  science-and-nature-museums: {}
+  history-museums: {}
+sources:
+  - "https://www.maritimemuseum.co.nz/"
+  - "https://www.maritimemuseum.co.nz/about"
+  - "https://www.maritimemuseum.co.nz/visit"
+  - "https://www.maritimemuseum.co.nz/visit/admission"
+  - "https://www.maritimemuseum.co.nz/sailings/ted-ashby"
+  - "https://en.wikipedia.org/wiki/New_Zealand_Maritime_Museum"
+  - "https://de.wikipedia.org/wiki/New_Zealand_Maritime_Museum"
+  - "https://www.wikidata.org/wiki/Q7942457"
+unmodelled: []
+notes: |
+  The country's story by sea, from the canoes of the Pacific voyagers to racing yachts. NZL 32, the Black Magic that won the America's Cup of 1995, hangs in a hall of its own, and KZ1, the big boat of the 1988 cup, stands outside the door.
+  The museum's own old vessels lie at its marina, and the scow Ted Ashby takes visitors out on the harbour for an hour.
+  The Māori name, a gift of Sir Hugh Kāwharu, means the dwelling of Tangaroa, god of the sea.

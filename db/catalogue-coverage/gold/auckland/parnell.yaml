@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parnell
+ids: {wikidata: Q3365637}
+statements:
+  name: Parnell
+  alias: [Parnell Village, Panēra]
+  shape: area
+  location: {lat: -36.8572, lon: 174.7816}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1841", source: "https://en.wikipedia.org/wiki/Parnell,_New_Zealand", note: "offered for sale as the Village of Parnell on 4 September"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/parnell", note: "a quarter of the city, a short walk from the centre"}
+  visible: something
+  website: "https://www.parnell.net.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parnell,_New_Zealand"
+  picture: "Parnell Village in March 2025.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.aucklandnz.com/explore/parnell"
+  - "https://www.parnell.net.nz/"
+  - "https://www.parnell.net.nz/discover/heritage-and-history/"
+  - "https://www.parnell.net.nz/discover/must-see-do/"
+  - "https://en.wikipedia.org/wiki/Parnell,_New_Zealand"
+  - "https://www.wikidata.org/wiki/Q3365637"
+unmodelled:
+  - fact: "The novelist Hugh Walpole was probably born in the Old Deanery in St Stephens Avenue, Parnell, where his father lived as dean of the cathedral"
+    class: person-tie
+    missing: "who lived or lies in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The oldest suburb of Auckland, on a ridge between the harbour and the Domain: one long sloping street of Victorian shops, with galleries, boutiques and places to eat, and large old houses on leafy streets behind.
+  The Anglican clergy of the young town lived here, and Kinder House, Ewelme Cottage, St Stephen's Chapel and St Mary's Church are still there to see.
+  Parnell Village, a cluster of restored villas with shops and galleries on cobbled lanes, is owed to Les Harvey, who bought the run-down houses and saved them from tower blocks; the shops and cafés came in the 1970s.
+  Before the town came, Taurarua Pā stood on the point above the harbour. Ngāti Whātua took it in the 1740s.

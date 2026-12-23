@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: holy-trinity-cathedral
+ids: {wikidata: Q5015939}
+statements:
+  name: Holy Trinity Cathedral
+  alias: [Cathedral of the Holy Trinity]
+  shape: point
+  location: {lat: -36.85945, lon: 174.78358}
+  address: "446 Parnell Road, Parnell"
+  placed_in: New Zealand > Auckland
+  within: {value: parnell, source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Auckland"}
+  construction:
+    - {until: "2016-08-21", source: "https://www.holy-trinity.org.nz/bishopselwynchapel", note: "the glass-walled Bishop Selwyn Chapel behind the altar"}
+    - {until: "1995", source: "https://www.holy-trinity.org.nz/cathedralnave", note: "the nave"}
+    - {from: "1957", until: "1973", source: "https://www.holy-trinity.org.nz/cathedralchancel", note: "the brick chancel"}
+  maker:
+    - {value: Richard Toy, role: architect, source: "https://www.holy-trinity.org.nz/cathedralnave", note: "the nave"}
+    - {value: John Sinclair, role: architect, source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Auckland", note: "the visitor centre; he also led the building of the nave"}
+    - {value: John Baker, role: artist, source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Auckland", note: "the five windows of the Marsden Chapel"}
+    - {value: Malcolm McKenzie, role: designer, source: "https://www.holy-trinity.org.nz/cathedralchancel", note: "the high altar"}
+    - {value: Fearon Hay, role: architect, source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Auckland", note: "the Bishop Selwyn Chapel"}
+    - {value: Nigel Brown, role: artist, source: "https://www.holy-trinity.org.nz/cathedralnave", note: "the Great Window over the entrance"}
+    - {value: Shane Cotton, role: artist, source: "https://www.holy-trinity.org.nz/cathedralnave", note: "windows on the west side"}
+    - {value: Robert Ellis, role: artist, source: "https://www.holy-trinity.org.nz/cathedralnave", note: "windows on the east side"}
+    - {value: Ann Robinson, role: artist, source: "https://www.holy-trinity.org.nz/cathedralnave", note: "the glass font"}
+    - {value: Carl Edwards, role: artist, source: "https://www.holy-trinity.org.nz/cathedralchancel", note: "the round window of the chancel"}
+    - {value: Neil Dawson, role: artist, source: "https://www.holy-trinity.org.nz/bishopselwynchapel", note: "the leaning gold cross in the garden"}
+  use:
+    - {value: Anglican cathedral of Auckland, from: "1973", source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Auckland"}
+  stood: {from: "1973", source: "https://www.holy-trinity.org.nz/cathedralchancel", note: "the chancel, which served as the cathedral until the nave was built"}
+  access: {value: open, source: "https://www.holy-trinity.org.nz/discover", note: "Monday to Thursday and Saturday 10:00-15:00, Sunday 12:00-15:00; free, a gift is asked for; may close for services and events (page of December 2026)"}
+  season_rule: {value: "Closed to visitors from Christmas Day 2026, open again on 18 January 2027", source: "https://www.holy-trinity.org.nz/discover", note: "the summer holiday"}
+  visible: something
+  dedicated_to: Q37090
+  website: "https://www.holy-trinity.org.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Auckland"
+  picture: "Anglican Cathedral, Parnell.JPG"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://www.holy-trinity.org.nz/"
+  - "https://www.holy-trinity.org.nz/discover"
+  - "https://www.holy-trinity.org.nz/worship"
+  - "https://www.holy-trinity.org.nz/venues"
+  - "https://www.holy-trinity.org.nz/cathedralchancel"
+  - "https://www.holy-trinity.org.nz/cathedralnave"
+  - "https://www.holy-trinity.org.nz/bishopselwynchapel"
+  - "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Auckland"
+  - "https://www.wikidata.org/wiki/Q5015939"
+unmodelled: []
+notes: |
+  Auckland's Anglican cathedral is three churches in one: a tall chancel of brick in Gothic style, a wide square nave with a timber ceiling like a great house, and a chapel with walls of glass. Bishop Selwyn bought the ground in 1843, and the last part opened in 2016.
+  The windows are the thing to see. Eighteen by Shane Cotton and Robert Ellis run along the nave and tell the Bible with Māori and Pacific forms, and the Great Window shows Christ among the plants and birds of New Zealand.
+  The old wooden cathedral, St Mary's, stands beside it. No page read names the architect of the chancel.
+  The fountain in front, Terry Stringer's Mountain Fountain of 1981, stood in Aotea Square until 2008 and came here in 2010. The whole was consecrated on 28 October 2017.
+  Services are held on Sunday at 8:00, 10:00 and 17:00; from 27 December 2026 to 14 February 2027 there is only the one at 10:00. No page read says how to dress.

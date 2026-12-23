@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alberton
+ids: {wikidata: Q76853346}
+statements:
+  name: Alberton
+  shape: point
+  location: {lat: -36.89002, lon: 174.72463}
+  address: "100 Mt Albert Road, Mount Albert"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {from: "1910", until: "1920", source: "https://www.heritage.org.nz/list-details/26/Alberton", note: "rooms over the kitchen, and other additions"}
+    - {from: "1870", until: "1880", source: "https://www.heritage.org.nz/list-details/26/Alberton", note: "the east wing with the ballroom, the towers and the porch"}
+    - {until: "1863", source: "https://www.heritage.org.nz/list-details/26/Alberton", note: "the first farmhouse, by the List about that year"}
+  maker: {value: Matthew Henderson, role: architect, source: "https://en.wikipedia.org/wiki/Alberton_(New_Zealand)", note: "the rebuilding of the 1870s"}
+  use:
+    - {value: historic house museum, from: "1973-12-08", source: "https://en.wikipedia.org/wiki/Alberton_(New_Zealand)"}
+    - {value: home of the Kerr Taylor family, from: "1863", until: "1972", source: "https://en.wikipedia.org/wiki/Alberton_(New_Zealand)"}
+  stood: {from: "1863", source: "https://en.wikipedia.org/wiki/Alberton_(New_Zealand)"}
+  access: {value: open, source: "https://www.visitheritage.co.nz/visit/auckland/alberton", note: "Wednesday to Sunday 10:30-16:30, last entry 15:45, closed on public holidays except 6 February; 10 dollars for an adult, free up to 17 years; the garden is free (page of December 2026)"}
+  season_rule: {value: "Closed from 25 December 2026, open again on 6 January 2027", source: "https://www.visitheritage.co.nz/visit/auckland/alberton", note: "the summer holiday"}
+  visible: something
+  website: "https://www.visitheritage.co.nz/visit/auckland/alberton"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Alberton_(New_Zealand)"
+  picture: "Alberton in Auckland.jpg"
+kinds:
+  historic-houses: {}
+sources:
+  - "https://www.visitheritage.co.nz/visit/auckland/alberton"
+  - "https://www.heritage.org.nz/list-details/26/Alberton"
+  - "https://en.wikipedia.org/wiki/Alberton_(New_Zealand)"
+  - "https://www.wikidata.org/wiki/Q76853346"
+unmodelled:
+  - fact: "Sophia Taylor, who spoke for the vote for women, lived at Alberton until she died in 1930"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A wooden farmhouse that grew into a mansion with verandahs and corner towers whose curved roofs recall India, where Allan Kerr Taylor's family came from. He gave balls here: more than 250 guests came to the first county ball in the country, on 20 September 1877.
+  His widow Sophia ran the estate after his death in 1890 and took part in the campaign for women's right to vote.
+  The youngest daughter, Muriel, lived in the house all her life and left it to the Historic Places Trust, so that it would not be taken for a research station next door. She died in 1972.

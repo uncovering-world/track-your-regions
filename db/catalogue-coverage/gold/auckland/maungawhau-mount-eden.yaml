@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maungawhau-mount-eden
+ids: {wikidata: Q19875408}
+statements:
+  name: Maungawhau / Mount Eden
+  alias: [Mount Eden, Mt Eden, Maungawhau]
+  shape: area
+  location: {lat: -36.87817, lon: 174.76453}
+  placed_in: New Zealand > Auckland
+  part_of: {value: auckland-volcanic-field, role: member, source: "https://maunga.nz/maunga/maungawhau"}
+  construction:
+    - {until: "2023-06", source: "https://maunga.nz/maunga/maungawhau", note: "the boardwalk carried on round the crater rim to the summit"}
+    - {until: "2020-08", source: "https://maunga.nz/maunga/maungawhau", note: "the first part of the boardwalk"}
+    - {until: "1929", source: "https://en.wikipedia.org/wiki/Maungawhau_/_Mount_Eden", note: "a second underground reservoir"}
+    - {until: "1926", source: "https://en.wikipedia.org/wiki/Maungawhau_/_Mount_Eden", note: "the tea kiosk, now café and visitor centre"}
+    - {until: "1912", source: "https://en.wikipedia.org/wiki/Maungawhau_/_Mount_Eden", note: "the first reservoir built anew"}
+  use:
+    - {value: visitor centre and café, from: "2019", source: "https://en.wikipedia.org/wiki/Maungawhau_/_Mount_Eden", note: "in the tea kiosk"}
+    - {value: radio station of the Post Office, from: "195X", until: "", source: "https://en.wikipedia.org/wiki/Maungawhau_/_Mount_Eden"}
+    - {value: water reservoirs, from: "188X", source: "https://en.wikipedia.org/wiki/Maungawhau_/_Mount_Eden", note: "under the northern side; the German article has the first in 1877"}
+    - {value: quarry, until: "1928", source: "https://de.wikipedia.org/wiki/Maungawhau_/_Mount_Eden", note: "the last of several, for scoria and basalt; prisoners cut stone here early in the 20th century"}
+    - {value: "Māori fortified settlement (pā)", from: "1200?", until: "", source: "https://maunga.nz/maunga/maungawhau", note: "built around that year; the German article has the hill left in 1700"}
+  access: {value: open, source: "https://maunga.nz/maunga/maungawhau", note: "the summit is reached on foot: its road is closed to private cars, except with a code for people who cannot walk up; the gates open 7:00-20:30 in summer and 7:00-19:00 in winter (page of December 2026)"}
+  visible: something
+  website: "https://maunga.nz/maunga/maungawhau"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maungawhau_/_Mount_Eden"
+  picture: "Mount Eden.jpg"
+  outline: {osm: way/261494115}
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+  archaeology: {type: site}
+sources:
+  - "https://maunga.nz/maunga/maungawhau"
+  - "https://en.wikipedia.org/wiki/Maungawhau_/_Mount_Eden"
+  - "https://de.wikipedia.org/wiki/Maungawhau_/_Mount_Eden"
+  - "https://www.wikidata.org/wiki/Q19875408"
+unmodelled:
+  - fact: "Huakaiwaka, the ancestor from whom the Waiohua tribes take their name, settled Maungawhau in the 17th century, and it was their seat until his grandson Kiwi Tāmaki moved it to Maungakiekie"
+    class: person-tie
+    missing: "who lived or lies in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The highest of Auckland's volcanoes, 196 metres, with the city's best-known view: the towers, both harbours and the other cones. The crater is a grass bowl 50 metres deep. It is sacred to Māori as the food bowl of Mataaho, god of volcanoes, and a boardwalk leads round its rim.
+  The hill was a great Māori stronghold. The boardwalk was built so that visitors do not tread on its terraces and storage pits.
+  The summit road was closed to private cars in January 2016, the first on Auckland's volcanoes; the English article says 2011, which by the German one is the year the buses were shut out.
+  A wall of the old quarry on the south-western side was to be made safe in the middle of 2026, with the summit open all the while.

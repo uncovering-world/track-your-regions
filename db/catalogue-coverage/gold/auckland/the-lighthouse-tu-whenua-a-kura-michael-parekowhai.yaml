@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-lighthouse-tu-whenua-a-kura-michael-parekowhai
+ids: {wikidata: Q120334842}
+statements:
+  name: The Lighthouse
+  alias: [Tū Whenua-a-Kura, "The Lighthouse: Tū Whenua-a-Kura"]
+  shape: point
+  location: {lat: -36.84015, lon: 174.76877}
+  address: "Queens Wharf, 89 Quay Street"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "2017-02", source: "https://en.wikipedia.org/wiki/Michael_Parekōwhai"}
+  maker: {value: Michael Parekōwhai, role: artist, source: "https://www.aucklandnz.com/explore/the-lighthouse-michael-parekowhai"}
+  stood: {from: "2017-02", source: "https://en.wikipedia.org/wiki/Michael_Parekōwhai", note: "a footnote of the article names the council's news of 10 February 2017, that it lights up this Saturday; Wikidata has the year"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/the-lighthouse-michael-parekowhai", note: "at any hour, free to look at; the inside is seen through the windows and from the stairs (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/the-lighthouse-michael-parekowhai"
+  picture: "The Lighthouse by Michael Parekōwhai.jpg"
+kinds:
+  public-art: {type: installation}
+sources:
+  - "https://www.aucklandnz.com/explore/the-lighthouse-michael-parekowhai"
+  - "https://www.aucklandlive.co.nz/the-lighthouse"
+  - "https://en.wikipedia.org/wiki/Michael_Parekōwhai"
+  - "https://www.wikidata.org/wiki/Q120334842"
+unmodelled: []
+notes: |
+  It is not a lighthouse but a house, an ordinary family home of the 1950s in full size, on a wooden jetty at Queens Wharf. Look in at the windows: the rooms are full of neon stars, and a figure of Captain Cook sits by the fireplace, deep in thought.
+  That figure has a title of its own, The English Channel. The hearth stands for ahi kā, home fires that burn and a house warm with people.
+  It is also seen from the ferries to Waiheke and Devonport.

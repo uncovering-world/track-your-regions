@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: western-springs
+ids: {wikidata: Q114282465}
+statements:
+  name: Western Springs Park
+  alias: [Western Springs, Western Springs Lakeside Park, Western Springs Reserve, Western Springs Lakeside Te Wai Ōrea, Te Wai Ōrea, Waiorea]
+  shape: area
+  location: {lat: -36.8659, lon: 174.7227}
+  address: "99 Motions Road, Western Springs"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "2001", source: "https://en.wikipedia.org/wiki/Western_Springs_Reserve", note: "the garden in memory of those who died of AIDS"}
+    - {until: "1989", source: "https://en.wikipedia.org/wiki/Western_Springs_Reserve", note: "the Fukuoka Garden, a gift of Auckland's sister city in Japan; it joined the park in 2017"}
+    - {from: "1875", until: "1877", source: "https://en.wikipedia.org/wiki/Western_Springs,_New_Zealand", note: "the earth dam that made the lake"}
+  use:
+    - {value: public park, from: "1977", source: "https://en.wikipedia.org/wiki/Western_Springs_Reserve", note: "looked after by the city's parks department from 1961"}
+    - {value: camp of the United States troops, from: "194X", until: "194X", source: "https://en.wikipedia.org/wiki/Western_Springs_Reserve", note: "on the camping ground, in the Second World War"}
+    - {value: camping ground, from: "193X", until: "", source: "https://en.wikipedia.org/wiki/Western_Springs_Reserve", note: "the side along Motions Road"}
+    - {value: "source of the town's drinking water", from: "1877", until: "1928", source: "https://en.wikipedia.org/wiki/Western_Springs_Reserve"}
+  stood: {from: "1977", source: "https://en.wikipedia.org/wiki/Western_Springs_Reserve", note: "opened as a park"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/western-springs-park", note: "at any hour (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/western-springs-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Western_Springs_Reserve"
+  picture: "Western Springs Lake from W part of Western Springs Reserve.jpg"
+  outline: {osm: way/37789725}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.aucklandnz.com/explore/western-springs-park"
+  - "https://en.wikipedia.org/wiki/Western_Springs_Reserve"
+  - "https://en.wikipedia.org/wiki/Western_Springs,_New_Zealand"
+  - "https://www.wikidata.org/wiki/Q114282465"
+unmodelled: []
+notes: |
+  A lake with swans, ducks, geese, pūkeko and native eels, with a path of 1.75 kilometres round it, between the zoo and the Museum of Transport and Technology. The water comes up by itself through the lava, and once supplied the town.
+  The Māori name, Te Wai Ōrea, means the waters of eels.
+  Please do not feed the birds: bread feeds them badly and spreads disease.
+  In the grove a stone bears the names of 50 people who died of AIDS in New Zealand. The Pasifika Festival, one of the city's best-loved, is held in the park.

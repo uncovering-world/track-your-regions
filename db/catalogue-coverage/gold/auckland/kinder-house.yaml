@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kinder-house
+ids: {wikidata: Q79302158}
+statements:
+  name: Kinder House
+  alias: ["The Headmaster's House"]
+  shape: point
+  location: {lat: -36.86184, lon: 174.78248}
+  address: "2 Ayr Street, Parnell"
+  placed_in: New Zealand > Auckland
+  within: {value: parnell, source: "https://www.kinder.org.nz/"}
+  construction:
+    - {until: "1857", source: "https://www.kinder.org.nz/", note: "another line of the page has 1857/8"}
+  maker:
+    - {value: Frederick Thatcher, role: architect, source: "https://www.kinder.org.nz/"}
+    - {value: Benjamin Strange, role: builder, source: "https://www.kinder.org.nz/", note: "the master mason"}
+  use:
+    - {value: house museum and gallery, from: "1982", source: "https://en.wikipedia.org/wiki/Kinder_House"}
+    - {value: "house of the headmaster of the Church of England Grammar School", from: "1857", until: "", source: "https://www.kinder.org.nz/"}
+    - {value: private house, until: "197X", source: "https://www.kinder.org.nz/", note: "after the church sold it"}
+  stood: {from: "1857", source: "https://www.kinder.org.nz/", note: "the same page also writes 1857/8"}
+  access: {value: open, source: "https://www.kinder.org.nz/", note: "Wednesday to Sunday 12:00-15:00, closed over Christmas, New Year and Easter; free, a gift is asked for (page read in December 2026, undated and in part some years old)"}
+  visible: something
+  website: "https://www.kinder.org.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kinder_House"
+  picture: "John Kinder house, Parnell, Auckland.jpg"
+kinds:
+  historic-houses: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://www.kinder.org.nz/"
+  - "https://www.heritage.org.nz/list-details/110/Kinder-House"
+  - "https://en.wikipedia.org/wiki/Kinder_House"
+  - "https://www.wikidata.org/wiki/Q79302158"
+unmodelled:
+  - fact: "John Kinder, painter and photographer, lived at Kinder House as headmaster of the grammar school"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A stone house of two storeys, built of dark volcanic rock from Mount Eden, for the headmaster of a church school that stood across the road. Bishop Selwyn had it built.
+  John Kinder (1819-1903), its first headmaster, painted and photographed the young colony, and his watercolours and photographs hang on the ground floor. Volunteers show visitors round.
+  The house is sometimes let for weddings and meetings and is then shut to visitors.

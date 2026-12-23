@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maori-guided-tour-of-tamaki-makaurau
+statements:
+  name: Māori-guided tour of Tāmaki Makaurau
+  shape: none
+  is_class: true
+  placed_in: {value: New Zealand > Auckland, source: "https://www.aucklandnz.com/inspire/tour-auckland-with-the-treasures-of-tamaki"}
+  access: {value: open, source: "https://www.aucklandnz.com/treasures/te-manu-taupua", note: "to be booked with a guide, such as Te Manu Taupua at 67 Kitemoana Street, Ōrākei; no page that could be read gives a price (page of December 2026)"}
+  website: "https://www.aucklandnz.com/inspire/tour-auckland-with-the-treasures-of-tamaki"
+  picture: {rule: "a Māori guide with visitors on one of Auckland's volcanoes", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.aucklandnz.com/inspire/tour-auckland-with-the-treasures-of-tamaki"
+  - "https://www.aucklandnz.com/treasures/te-manu-taupua"
+unmodelled:
+  - fact: "Māori guides lead visitors over the volcanoes, along the harbour and to meeting grounds around Auckland, each on routes of their own"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A walk or a drive with a Māori guide who tells the story of the place, over a volcano, along the harbour and to a marae, the meeting ground of a tribe. Tāmaki Makaurau is the Māori name of Auckland.
+  Te Manu Taupua is led by direct descendants of Auckland's founding chief, of Ngāti Whātua. Te Ihu o Mataoho Tours, of the people of Ihumātao, go out near the airport by the Manukau Harbour.

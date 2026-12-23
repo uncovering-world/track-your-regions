@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: maori-portraits-by-gottfried-lindauer-and-c-f-goldie
+statements:
+  name: Māori portraits by Gottfried Lindauer and C. F. Goldie
+  held_at: {value: auckland-art-gallery-toi-o-tamaki, from: "1915", source: "https://en.wikipedia.org/wiki/Auckland_Art_Gallery", note: "the year of the great gift of Lindauers"}
+  iconic: true
+  maker:
+    - {value: Gottfried Lindauer, role: artist, source: "https://www.aucklandartgallery.com/visit/exhibitions/nga-taonga-tuturu-treasured-maori-portraits"}
+    - {value: Charles Frederick Goldie, role: artist, source: "https://en.wikipedia.org/wiki/C._F._Goldie"}
+  work_type: paintings
+  picture: "Pare Watene by Gottfried Lindauer 1878.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://www.aucklandartgallery.com/visit/exhibitions/nga-taonga-tuturu-treasured-maori-portraits"
+  - "https://www.aucklandartgallery.com/explore/stories-and-voices/your-guide-to-auckland-art-gallery-in-30-minutes-or-1-hour"
+  - "https://en.wikipedia.org/wiki/Auckland_Art_Gallery"
+  - "https://de.wikipedia.org/wiki/Auckland_Art_Gallery"
+  - "https://en.wikipedia.org/wiki/Gottfried_Lindauer"
+  - "https://en.wikipedia.org/wiki/C._F._Goldie"
+unmodelled:
+  - fact: "Lindauer and Goldie painted their Māori portraits in the late 19th and the early 20th century"
+    class: work-date
+    missing: "a work's time and place of making: construction is a place's field, and a work has none"
+notes: |
+  Oil portraits of Māori chiefs, elders and women, which their descendants honour as ancestors.
+  Lindauer (1839-1926) came from Plzeň in Bohemia. Henry Partridge, an Auckland businessman, gave his collection of Lindauers to the city in 1915, on condition that its people raise 10,000 pounds for the relief of Belgium; they did so within weeks.
+  Goldie (1870-1947) was born in Auckland.
+  Portraits by Lindauer hang on level 1 until 2 July 2028, together with carvings, in the exhibition Ngā Taonga Tūturu. The gallery's page on it names no Goldie, so whether one is on the wall now is not known.

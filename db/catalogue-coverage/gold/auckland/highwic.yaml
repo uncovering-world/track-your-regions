@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: highwic
+ids: {wikidata: Q5760046}
+statements:
+  name: Highwic
+  shape: point
+  location: {lat: -36.8718, lon: 174.775}
+  address: "40 Gillies Avenue, main entrance on Mortimer Pass"
+  placed_in: New Zealand > Auckland
+  within: {value: newmarket, source: "https://www.visitheritage.co.nz/visit/auckland/highwic"}
+  construction:
+    - {until: "1916", source: "https://www.heritage.org.nz/list-details/18/Highwic", note: "a bathroom annexe"}
+    - {until: "1885", source: "https://www.heritage.org.nz/list-details/18/Highwic", note: "the south wing, and the garden laid out"}
+    - {until: "1873", source: "https://www.heritage.org.nz/list-details/18/Highwic", note: "a new entrance and the west wing"}
+    - {until: "1862", source: "https://www.visitheritage.co.nz/visit/auckland/highwic", note: "the first house; the Heritage List has 1863 in its table"}
+  use:
+    - {value: historic house museum, from: "1981", source: "https://en.wikipedia.org/wiki/Highwic"}
+    - {value: home of the Buckland family, from: "1862", until: "1978", source: "https://en.wikipedia.org/wiki/Highwic"}
+  stood: {from: "1862", source: "https://www.visitheritage.co.nz/visit/auckland/highwic"}
+  access: {value: open, source: "https://www.visitheritage.co.nz/visit/auckland/highwic", note: "Wednesday to Sunday 10:30-16:30, last entry 15:45, closed on public holidays except 6 February; 10 dollars for an adult, free up to 17 years; the garden is free (page of December 2026)"}
+  season_rule: {value: "Closed from 25 December 2026, open again on 6 January 2027", source: "https://www.visitheritage.co.nz/visit/auckland/highwic", note: "the summer holiday"}
+  visible: something
+  website: "https://www.visitheritage.co.nz/visit/auckland/highwic"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Highwic"
+  picture: "Highwic from N.jpg"
+kinds:
+  historic-houses: {}
+sources:
+  - "https://www.visitheritage.co.nz/visit/auckland/highwic"
+  - "https://www.heritage.org.nz/list-details/18/Highwic"
+  - "https://en.wikipedia.org/wiki/Highwic"
+  - "https://www.wikidata.org/wiki/Q5760046"
+unmodelled:
+  - fact: "Alfred Buckland, by the 1880s held to be the largest private landowner of Auckland Province, lived at Highwic from 1862 with two wives, one after the other, and 21 children"
+    class: person-tie
+    missing: "who lived or lies in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+  - fact: "The architect of Highwic is not known for certain: Richard Keals or Reader Wood, by the English article"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones, apart from a maker known for certain"
+notes: |
+  A steep-gabled wooden mansion in a garden next to the shops of Newmarket, one of the finest houses in the country of the style called Carpenter Gothic. The design came from an American pattern book by A. J. Downing.
+  Alfred Buckland, an auctioneer and landowner, lived here with two wives, one after the other, and 21 children, and the house grew with the family. There is a room for the boys, a kitchen with its coal range, and stables.
+  The family kept it until 1978. The Historic Places Trust and the city then bought it together, to save the ground from being divided up.
+  A guided tour is given on the last Thursday of the month; on other days visitors walk round by themselves.

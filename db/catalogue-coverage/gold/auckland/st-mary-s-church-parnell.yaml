@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-mary-s-church-parnell
+ids: {wikidata: Q7594248}
+statements:
+  name: "St Mary's Church"
+  alias: ["St Mary's-in-Holy Trinity", "St Mary's Cathedral Church", "St Mary's Cathedral"]
+  shape: point
+  location: {lat: -36.86004, lon: 174.78332}
+  placed_in: New Zealand > Auckland
+  part_of: {value: holy-trinity-cathedral, role: feature, source: "https://www.holy-trinity.org.nz/stmaryschurch", note: "in the precinct of the cathedral, beside its nave"}
+  construction:
+    - {from: "1886", until: "1898", source: "https://www.holy-trinity.org.nz/stmaryschurch", note: "in use from 1888, when the quire and a part of the nave stood; built on the other side of the road; the article has it finished in 1897"}
+  maker:
+    - {value: Benjamin Mountfort, role: architect, source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Auckland"}
+    - {value: Claudia Pond Eyley, role: artist, source: "https://www.holy-trinity.org.nz/stmaryschurch", note: "the Women's Windows"}
+  use:
+    - {value: church of the cathedral precinct, from: "1973", source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Auckland"}
+    - {value: Anglican cathedral of Auckland, from: "1888", until: "1973", source: "https://www.holy-trinity.org.nz/stmaryschurch"}
+  stood: {from: "1982-03-06", source: "https://www.holy-trinity.org.nz/stmaryschurch", note: "at this spot: the whole church was moved across the road"}
+  access: {value: open, source: "https://www.holy-trinity.org.nz/discover", note: "with the cathedral: Monday to Thursday and Saturday 10:00-15:00, Sunday 12:00-15:00, free (page of December 2026)"}
+  season_rule: {value: "Closed to visitors with the cathedral from Christmas Day 2026, open again on 18 January 2027", source: "https://www.holy-trinity.org.nz/discover", note: "the summer holiday"}
+  visible: something
+  website: "https://www.holy-trinity.org.nz/stmaryschurch"
+  wikipedia_url: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Auckland"
+  picture: "St Mary's-in-Holy Trinity, Parnell.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://www.holy-trinity.org.nz/stmaryschurch"
+  - "https://www.holy-trinity.org.nz/discover"
+  - "https://www.heritage.org.nz/list-details/21/St-Marys-Church"
+  - "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Auckland"
+  - "https://www.wikidata.org/wiki/Q7594248"
+unmodelled: []
+notes: |
+  A great Gothic church all of wood, native kauri, more than 50 metres long; by the article the largest of its kind in the world. Mountfort first drew it in brick and stone, which cost too much.
+  In 1982 it was jacked up on its foundations and moved whole across Parnell Road in one day, to stand beside the new cathedral.
+  The windows over the door, by Claudia Pond Eyley, honour women of the church and of the campaign for the vote. Sir Edmund Hillary's funeral was held here, and his banner of the Order of the Garter hangs from the roof. No page read says how to dress.

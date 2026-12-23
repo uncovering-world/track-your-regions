@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: domain-wintergardens
+ids: {wikidata: Q14544954}
+statements:
+  name: Domain Wintergardens
+  alias: [Auckland Domain Wintergardens, Wintergardens]
+  shape: point
+  location: {lat: -36.86025, lon: 174.77409}
+  address: "20 Park Road, Grafton"
+  placed_in: New Zealand > Auckland
+  part_of: {value: auckland-domain, role: feature, source: "https://www.parnell.net.nz/discover/parks-and-walks/"}
+  construction:
+    - {from: "1929", until: "1930", source: "https://www.heritage.org.nz/list-details/124/Domain-Wintergardens", note: "the Fernery, in an old scoria quarry; the German article has it opened in 1931"}
+    - {from: "1927", until: "1928", source: "https://www.heritage.org.nz/list-details/124/Domain-Wintergardens", note: "the Tropical House, the pergola and the courtyard"}
+    - {from: "1916", until: "1921", source: "https://www.heritage.org.nz/list-details/124/Domain-Wintergardens", note: "the Temperate House, opened on 12 October 1921"}
+  maker:
+    - {value: Gummer and Ford, role: architect, source: "https://www.heritage.org.nz/list-details/124/Domain-Wintergardens"}
+    - {value: William Gummer, role: architect, source: "https://www.heritage.org.nz/list-details/124/Domain-Wintergardens", note: "the partnership dates only from 1923, after the first house"}
+    - {value: Fletcher Construction Company, role: builder, source: "https://www.heritage.org.nz/list-details/124/Domain-Wintergardens", note: "the second stage, by the article"}
+    - {value: Williamson Construction Company, role: builder, source: "https://www.heritage.org.nz/list-details/124/Domain-Wintergardens", note: "named there as the main contractor"}
+    - {value: Frederick Wilson, role: builder, source: "https://www.heritage.org.nz/list-details/124/Domain-Wintergardens"}
+  stood: {from: "1921", source: "https://en.wikipedia.org/wiki/Domain_Wintergardens", note: "the first glasshouse; the whole was opened on 2 May 1928"}
+  access: {value: open, source: "https://www.gardens.org.nz/visit/auckland-domain-wintergardens", note: "free; every day 9:00-17:00 from November to March and 9:00-16:30 from April to October (page of September 2026)"}
+  season_rule: {value: "Every day, to 17:00 from 1 November to 31 March and to 16:30 from 1 April to 31 October", source: "https://www.gardens.org.nz/visit/auckland-domain-wintergardens"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Domain_Wintergardens"
+  picture: "Auckland winter garten tropic house.JPG"
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://www.heritage.org.nz/list-details/124/Domain-Wintergardens"
+  - "https://www.heritage.org.nz/news/stories/auckland-wintergardens-re-opened"
+  - "https://en.wikipedia.org/wiki/Domain_Wintergardens"
+  - "https://de.wikipedia.org/wiki/Winter_Garden_(Auckland)"
+  - "https://www.parnell.net.nz/discover/heritage-and-history/"
+  - "https://www.parnell.net.nz/discover/parks-and-walks/"
+  - "https://www.gardens.org.nz/visit/auckland-domain-wintergardens"
+  - "https://en.wikivoyage.org/wiki/Auckland"
+  - "https://www.wikidata.org/wiki/Q14544954"
+unmodelled: []
+notes: |
+  Two barrel-vaulted glasshouses facing each other over a courtyard with a pool and marble statues. One is unheated and its flowers change with the seasons; the other is kept at 28 degrees on average, for
+  tropical plants. The courtyard also gives on to the fernery.
+  The first was paid for with the profit of the exhibition held in the Domain in 1913 and 1914. Local businessmen gave marble statues in the 1920s and 1930s, by the New Zealand Gardens Trust; by the article many came only in 1945. The pool was remodelled in 1954.
+  The fernery fell into neglect and was shut in the 1940s, by the German article, and opened again in 1994. The glasshouses were strengthened and given clear glass again between 2021 and 2023.

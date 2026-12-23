@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aviation-display-hall
+ids: {wikidata: Q136554502}
+statements:
+  name: MOTAT Aviation Hall
+  alias: [Aviation Display Hall, MOTAT Aviation Display Hall, MOTAT 2, MOTAT Taiwhanga Rererangi, Sir Keith Park Memorial Aviation Collection]
+  shape: point
+  location: {lat: -36.859983, lon: 174.715083}
+  address: "98 Motions Road, Western Springs"
+  placed_in: New Zealand > Auckland
+  part_of: {value: motat, role: section, source: "https://www.motat.nz/visit/prices/", note: "the museum's second site, with a door of its own and the same ticket"}
+  construction:
+    - {until: "2011", source: "https://www.motat.nz/exhibitions/aviation-hall/", note: "on a former landfill; by the article it extended the building of 1977, by the German one it opened on 9 September"}
+    - {until: "1977", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology", note: "the Sir Keith Park Memorial aviation pavilion, opened by the aviator Jean Batten"}
+  maker: {value: Studio Pacific Architecture, role: architect, source: "https://www.motat.nz/exhibitions/aviation-hall/"}
+  use:
+    - {value: aviation museum, from: "1977", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology"}
+  stood: {from: "1977", source: "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology", note: "the pavilion that the hall of 2011 was built on to"}
+  access: {value: open, source: "https://www.motat.nz/visit/prices/", note: "every day 10:00-16:00, closed on Christmas Day; on the ticket of the Museum of Transport and Technology, 19 dollars for an adult and 10 for a child of 5 to 15 (page of December 2026)"}
+  visible: something
+  website: "https://www.motat.nz/exhibitions/aviation-hall/"
+  picture: "MOTAT Aviation Hall, Auckland, New Zealand.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://www.motat.nz/exhibitions/aviation-hall/"
+  - "https://www.motat.nz/visit/opening-hours/"
+  - "https://www.motat.nz/visit/prices/"
+  - "https://en.wikipedia.org/wiki/Museum_of_Transport_and_Technology"
+  - "https://de.wikipedia.org/wiki/Museum_of_Transport_and_Technology"
+  - "https://www.wikidata.org/wiki/Q136554502"
+unmodelled: []
+notes: |
+  The aircraft of the Museum of Transport and Technology, among them a Lancaster bomber and the flying boat Aranui. The hall is a sight in itself: timber frames reach 42 metres with nothing to hold them up in the middle, by the
+  museum the widest timber span in the country.
+  The aircraft were shown here before this hall was built, in a pavilion named after Sir Keith Park.
+  The museum tells visitors with a car to begin here, where the car park is, and to ride the old tram to the other site.

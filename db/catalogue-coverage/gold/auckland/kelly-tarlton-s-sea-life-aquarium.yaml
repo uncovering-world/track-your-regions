@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kelly-tarlton-s-sea-life-aquarium
+ids: {wikidata: Q28897}
+statements:
+  name: "SEA LIFE Kelly Tarlton's Aquarium"
+  alias:
+    - "Kelly Tarlton's Sea Life Aquarium"
+    - "Kelly Tarlton's"
+    - {value: "Kelly Tarlton's Underwater World", until: "2012-09-29", source: "https://en.wikipedia.org/wiki/Kelly_Tarlton's_Sea_Life_Aquarium"}
+  shape: point
+  location: {lat: -36.84583, lon: 174.81722}
+  address: "23 Tamaki Drive, Ōrākei"
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "2012-09-29", source: "https://en.wikipedia.org/wiki/Kelly_Tarlton's_Sea_Life_Aquarium", note: "new halls and a new way round"}
+    - {until: "2004-12", source: "https://en.wikipedia.org/wiki/Kelly_Tarlton's_Sea_Life_Aquarium", note: "the open tank for stingrays, now for turtles"}
+    - {until: "1994", source: "https://en.wikipedia.org/wiki/Kelly_Tarlton's_Sea_Life_Aquarium", note: "the Antarctic part, with the penguins"}
+    - {until: "1985", source: "https://en.wikipedia.org/wiki/Kelly_Tarlton's_Sea_Life_Aquarium", note: "ten months of work, in old sewage tanks"}
+  maker: {value: Kelly Tarlton, role: designer, source: "https://www.visitsealife.com/auckland/plan-your-day/information/about-kelly-tarlton/"}
+  use:
+    - {value: aquarium, from: "1985-01-25", source: "https://en.wikipedia.org/wiki/Kelly_Tarlton's_Sea_Life_Aquarium"}
+    - {value: sewage storage tanks, until: "196X", source: "https://en.wikipedia.org/wiki/Kelly_Tarlton's_Sea_Life_Aquarium"}
+  stood: {from: "1985", source: "https://en.wikipedia.org/wiki/Kelly_Tarlton's_Sea_Life_Aquarium", note: "opened on 25 January"}
+  access: {value: open, source: "https://www.visitsealife.com/auckland/tickets-passes/price-table/", note: "every day 9:30-17:00, last entry 16:00; from 34 to 49 dollars for an adult and from 24 to 39 for a child of 2 to 15, by the day and whether bought ahead (pages of December 2026)"}
+  visible: something
+  website: "https://www.visitsealife.com/auckland/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kelly_Tarlton's_Sea_Life_Aquarium"
+  picture: "Kelly Tarltons Entrance.JPG"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.visitsealife.com/auckland/"
+  - "https://www.visitsealife.com/auckland/plan-your-day/before-you-visit/opening-hours/"
+  - "https://www.visitsealife.com/auckland/plan-your-day/information/about-kelly-tarlton/"
+  - "https://www.visitsealife.com/auckland/tickets-passes/price-table/"
+  - "https://www.aucklandnz.com/explore/sea-life-kelly-tarltons-auckland"
+  - "https://en.wikipedia.org/wiki/Kelly_Tarlton's_Sea_Life_Aquarium"
+  - "https://de.wikipedia.org/wiki/Kelly_Tarlton’s_Sea_Life_Aquarium"
+  - "https://www.wikidata.org/wiki/Q28897"
+unmodelled: []
+notes: |
+  An aquarium under the seaside road, in tanks where the city once kept its sewage. A clear tunnel 110 metres long runs through them, among sharks and shoals of fish.
+  Kelly Tarlton (1937-1985), a diver and marine archaeologist, thought of it and bent the acrylic sheets in an oven he built himself. He died seven weeks after the opening.
+  King and gentoo penguins live in a cold hall beside a copy of Captain Scott's hut in the Antarctic. Hurt sea turtles are nursed here.
