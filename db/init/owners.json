@@ -1086,6 +1086,18 @@
    "when": "a run of Famous people's markers, a dry run included: one row per call to Jev about what one person did where one inscription says their life was"
   },
   {
+   "table": "article_items",
+   "writer": "services/sync/places/articleItems.ts",
+   "reader": "services/sync/places/articleItems.ts",
+   "when": "a run of Public art or Monuments and memorials, a dry run included: one row per linked article an edition of Wikipedia was asked about"
+  },
+  {
+   "table": "article_openings",
+   "writer": "services/sync/places/articleOpenings.ts",
+   "reader": "services/sync/places/articleOpenings.ts",
+   "when": "a run of Public art or Monuments and memorials, a dry run included: one row per article Wikipedia answered about, as each edition is read"
+  },
+  {
    "table": "commons_credits",
    "writer": "services/sync/commonsCredits.ts",
    "reader": "services/sync/commonsCredits.ts",

@@ -79,6 +79,23 @@ export interface AiUsageLogRow {
   created_at: Date | null;
 }
 
+/** The table `article_items`. */
+export interface ArticleItemsRow {
+  wiki: string;
+  title: string;
+  item: string | null;
+  read_at: Date;
+}
+
+/** The table `article_openings`. */
+export interface ArticleOpeningsRow {
+  wiki: string;
+  title: string;
+  revid: string | null;
+  wikitext: string | null;
+  read_at: Date;
+}
+
 /** The table `attributions`. */
 export interface AttributionsRow {
   pov_id: number;
@@ -2158,6 +2175,8 @@ export const RELATION_SCHEMAS = {
   ai_learned_rules: "workbench",
   ai_settings: "workbench",
   ai_usage_log: "workbench",
+  article_items: "workbench",
+  article_openings: "workbench",
   attributions: "public",
   commons_credits: "workbench",
   countries: "public",
