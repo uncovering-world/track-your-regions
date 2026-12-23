@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { HostBusy, jobsAtWork, startWhenHostIsFree, type HostHold, type HostWait, type StartOptions } from './heavyJobs.js';
+import { databasesAtWork, HostBusy, jobsAtWork, startWhenHostIsFree, type HostHold, type HostWait, type StartOptions } from './heavyJobs.js';
 import { openRunLog } from './runInputs.js';
 import { holdCopiesForReading, swapWhenNoRunReads, type RunsWait } from './swapGuard.js';
 
@@ -100,6 +100,17 @@ describe('a heavy job and the runs (#3285)', () => {
     } finally {
       await hold.release();
     }
+  });
+
+  it('is seen from any database of the server while it works, and no longer once it has ended (#3459)', async () => {
+    const { rows: [here] } = await pool.query<{ name: string }>('SELECT current_database() AS name');
+    const hold = await startWhenHostIsFree(LAYER, startOptions().options);
+    try {
+      expect(await databasesAtWork()).toContain(here!.name);
+    } finally {
+      await hold.release();
+    }
+    await expect.poll(databasesAtWork).not.toContain(here!.name);
   });
 
   it('starts no build while a pass holds the copies between two of its kinds', async () => {

@@ -10,6 +10,7 @@ import { hostname } from 'node:os';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { claimNextBuild, closeOrphanedBuilds } from './ledger.js';
 import { runBuild } from './buildRun.js';
+import { copiesStanding } from './databaseCopies.js';
 import { queueDueCopies } from './scheduledCopies.js';
 import { askDueDumps } from './newestOnHost.js';
 
@@ -28,9 +29,9 @@ const SCHEDULE_EVERY_MS = 10 * 60 * 1000;
 /** How often the worker looks for a dump whose newest file on the host it last learnt a day ago (`newestOnHost.ts`). */
 const NEWEST_EVERY_MS = 10 * 60 * 1000;
 
-/** Run the oldest queued build, if any; answers whether there was one. */
+/** Run the oldest queued build, if any; answers whether there was one. A scheduled one waits in the queue while a copy of the database stands (#3459). */
 export async function runNextBuild(stop: AbortSignal): Promise<boolean> {
-  const claimed = await claimNextBuild(WORKER_RUNNER);
+  const claimed = await claimNextBuild(WORKER_RUNNER, (await copiesStanding()).length > 0);
   if (!claimed) return false;
   console.log(`[Dumps] Worker took build ${claimed.id} of ${claimed.dump}`);
   await runBuild(claimed, stop);

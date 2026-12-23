@@ -519,6 +519,11 @@ these hold:
 - the copy is older than its interval, counted from its swap;
 - no self-queued build of it that failed or was cancelled started within the interval.
 
+While a copy of the whole database stands for trying a changed rule (`copiesStanding` in
+`databaseCopies.ts`, ADR-0308), nothing is queued and a scheduled row already queued is not taken.
+A keeping or rederiving build an admin asks for is refused then, since the copy would hold the
+replaced blocks on the disk.
+
 A copy built with another copy as input is also due when it needs a rebuild: that copy moved,
 or a part of it is missing (`followsInputs` on its keeper, `followerStale` in `copyDue`). It then needs no newer dump of its own and no wait for
 its interval. Readership folds each month with the edition redirects in place. Once the

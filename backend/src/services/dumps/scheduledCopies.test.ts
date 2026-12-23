@@ -25,6 +25,8 @@ const schedule = vi.hoisted(() => ({
 vi.mock('./copySchedule.js', () => schedule);
 const layer = vi.hoisted(() => ({ queueScheduledUpdate: vi.fn(async () => 9) }));
 vi.mock('./osm/layerSchedule.js', () => layer);
+const copies = vi.hoisted(() => ({ copiesStanding: vi.fn(async (): Promise<string[]> => []) }));
+vi.mock('./databaseCopies.js', () => copies);
 vi.mock('./ledger.js', () => ({ BuildAlreadyRunning: class BuildAlreadyRunning extends Error {} }));
 
 const { queueDueCopies } = await import('./scheduledCopies.js');
@@ -37,6 +39,14 @@ describe('the builds the schedules make due (ADR-0195)', () => {
     ]);
     expect(schedule.queueScheduledBuild).toHaveBeenCalledWith('enwiki-page', 'local', expect.any(Date));
     expect(schedule.copyFacts).not.toHaveBeenCalledWith('enwiki-page-props', expect.anything(), expect.anything());
+  });
+
+  it('queues none while a copy of the database stands, so that the build is still due once it is dropped (#3459)', async () => {
+    copies.copiesStanding.mockResolvedValueOnce(['track_regions_base']);
+    schedule.queueScheduledBuild.mockClear();
+    expect(await queueDueCopies(new AbortController().signal)).toEqual([]);
+    expect(schedule.queueScheduledBuild).not.toHaveBeenCalled();
+    expect(await queueDueCopies(new AbortController().signal)).toHaveLength(3);
   });
 
   it('takes a build an admin queued meanwhile as no error, and goes on to the next copy', async () => {

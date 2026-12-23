@@ -114,6 +114,20 @@ export async function jobsAtWork(client: PoolClient): Promise<JobAtWork[]> {
   });
 }
 
+/**
+ * The databases of this server where a heavy job is at work. A lock belongs to one database, so a run
+ * on a branch's copy never meets the stand's jobs by `jobsAtWork`, though both share the host.
+ */
+export async function databasesAtWork(): Promise<string[]> {
+  const { rows } = await pool.query<{ datname: string }>(
+    `SELECT DISTINCT d.datname FROM pg_locks l JOIN pg_database d ON d.oid = l.database
+      WHERE l.locktype = 'advisory' AND l.objsubid = 2 AND l.granted AND l.classid::bigint IN ($1, $2)
+      ORDER BY 1`,
+    [BUILD_AT_WORK, COMPUTATION_AT_WORK],
+  );
+  return rows.map(row => row.datname);
+}
+
 /** What a run waiting for heavy jobs says on its card, a build named by its copy's title. */
 export function busyWords(jobs: readonly JobAtWork[]): string {
   const named = jobs.map(job => `${job.name} (${job.kind === 'build' ? 'a build' : 'a geometry computation'})`);

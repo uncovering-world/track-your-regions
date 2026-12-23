@@ -23,6 +23,7 @@ import { withRecordedChecksum } from './recordedChecksums.js';
 import { cutSample, SAMPLE_JSON_BYTES, sampleFile, sampleIn } from './samples.js';
 import { StepTimes } from './stepTimes.js';
 import { waitWords, type RunsWait } from './swapGuard.js';
+import { refuseWhileCopiesStand } from './databaseCopies.js';
 import { startWaitWords, startWhenHostIsFree, type HostHold } from './heavyJobs.js';
 import { buildFloor } from './hostMemory.js';
 
@@ -253,6 +254,8 @@ export async function runBuild(claimed: ClaimedBuild, stop: AbortSignal, pauses:
     const descriptor = dumpNamed(claimed.dump);
     if (!descriptor) throw new Error(`No dump named ${claimed.dump}`);
     const { kind, only } = claimed.request;
+    const swapsIn = kind === 'keep' || kind === 'rederive';
+    if (swapsIn) await refuseWhileCopiesStand();
     // No build works beside a sync run or short of memory (#3285); a cancel ends the wait.
     // A verify reads and checksums the file and loads nothing into the database, so it waits for neither.
     if (kind !== 'verify') {
@@ -263,6 +266,8 @@ export async function runBuild(claimed: ClaimedBuild, stop: AbortSignal, pauses:
         onWait: wait => { progress.message = wait ? startWaitWords(wait, true) : opening; },
       });
       holds.set(progress, hold);
+      // A copy may have been made while the build waited; from here on its making sees the build at work.
+      if (swapsIn) await refuseWhileCopiesStand();
     }
     if (kind === 'rederive') {
       const said = await rederive(claimed, descriptor, progress, controller.signal, notes, onPhase);

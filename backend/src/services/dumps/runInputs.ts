@@ -18,6 +18,7 @@ import { HostBusy, jobsAtWork } from './heavyJobs.js';
 import { keeperOf } from './keepers.js';
 import { newestRecordedCopies } from './recordedChecksums.js';
 import { underReadLock } from './swapGuard.js';
+import { entitiesAreHeld } from './wikidata/subsetTables.js';
 
 /**
  * Each kept copy a run reads, by its dump date, and after a `#` its revision
@@ -42,6 +43,25 @@ export async function copiesInPlace(): Promise<Record<string, string>> {
     if (kept) copies[dump.key] = kept.revision ? `${kept.dumpDate}#${kept.revision}` : kept.dumpDate;
   }
   return copies;
+}
+
+/**
+ * The copies a run reads that are not held, or not whole, by their keepers' titles (#3459). A crash
+ * of the database empties an unlogged copy, and some steps read a missing one as an answer: with no
+ * readership an art museum in for what the world reads is turned away. The articles about houses are
+ * left out: their one reader refuses to run without them (`lifeHomes/service.ts`).
+ */
+export async function copiesMissing(): Promise<string[]> {
+  const missing: string[] = [];
+  for (const { key } of DUMPS) {
+    const keeper = keeperOf(key);
+    if (!keeper || keeper.readByRuns === false || key === 'wikipedia-articles') continue;
+    const kept = await keeper.latest();
+    // The subset's record is logged and outlives its emptied tables (`entitiesAreHeld`).
+    const held = kept !== null && kept.readable !== false && (key !== 'wikidata-entities' || await entitiesAreHeld());
+    if (!held) missing.push(keeper.title);
+  }
+  return missing;
 }
 
 /**

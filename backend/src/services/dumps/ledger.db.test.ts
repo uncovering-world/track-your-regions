@@ -154,6 +154,15 @@ describe('the dump build ledger (ADR-0106)', () => {
     expect((await claimNextBuild('worker:fixture'))?.id).toBe(id);
   });
 
+  it('leaves a scheduled build in the queue where asked, and takes one an admin queued after it (#3459)', async () => {
+    const scheduled = await enqueueBuild('osm-planet', 'local', { kind: 'keep', scheduled: true }, null);
+    const own = await enqueueBuild('enwiki-page', 'stream', { kind: 'verify' }, null);
+    expect((await claimNextBuild('worker:fixture', true))?.id).toBe(own);
+    expect(await claimNextBuild('worker:fixture', true)).toBeNull();
+    expect(await row(scheduled)).toMatchObject({ status: 'queued' });
+    expect((await claimNextBuild('worker:fixture'))?.id).toBe(scheduled);
+  });
+
   it('refuses a status or a mode the ledger does not know', async () => {
     const id = await enqueueBuild('enwiki-page-props', 'stream', { kind: 'verify' }, null);
     await expect(pool.query("UPDATE dump_builds SET status = 'half' WHERE id = $1", [id])).rejects.toThrow(/check constraint/);

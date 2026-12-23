@@ -11,9 +11,22 @@ vi.mock('./scheduledCopies.js', () => schedule);
 const newest = vi.hoisted(() => ({ askDueDumps: vi.fn(async () => undefined) }));
 vi.mock('./newestOnHost.js', () => newest);
 vi.mock('./buildRun.js', () => ({ runBuild: vi.fn() }));
-vi.mock('./ledger.js', () => ({ claimNextBuild: vi.fn(), closeOrphanedBuilds: vi.fn() }));
+const ledger = vi.hoisted(() => ({ claimNextBuild: vi.fn(async () => null), closeOrphanedBuilds: vi.fn() }));
+vi.mock('./ledger.js', () => ledger);
+const copies = vi.hoisted(() => ({ copiesStanding: vi.fn(async (): Promise<string[]> => []) }));
+vi.mock('./databaseCopies.js', () => copies);
 
-const { newestLoop, queueWhatIsDue } = await import('./dumpWorker.js');
+const { newestLoop, queueWhatIsDue, runNextBuild, WORKER_RUNNER } = await import('./dumpWorker.js');
+
+describe('runNextBuild', () => {
+  it('leaves the scheduled builds in the queue while a copy of the database stands (#3459)', async () => {
+    const { signal } = new AbortController();
+    copies.copiesStanding.mockResolvedValueOnce(['track_regions_copy_3365']);
+    await runNextBuild(signal);
+    await runNextBuild(signal);
+    expect(ledger.claimNextBuild.mock.calls).toEqual([[WORKER_RUNNER, true], [WORKER_RUNNER, false]]);
+  });
+});
 
 describe('queueWhatIsDue', () => {
   it('queues the builds the schedules make due, and says each', async () => {

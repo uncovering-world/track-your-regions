@@ -7,6 +7,7 @@
  * the slot and none is queued beside it.
  */
 
+import { copiesStanding } from './databaseCopies.js';
 import { dumpsDir } from './localCopies.js';
 import { DUMPS } from './catalog.js';
 import { copyDue, copyFacts, queueScheduledBuild } from './copySchedule.js';
@@ -14,8 +15,9 @@ import { BuildAlreadyRunning } from './ledger.js';
 import { keeperOf } from './keepers.js';
 import { queueScheduledUpdate } from './osm/layerSchedule.js';
 
-/** Queue the builds a schedule makes due; answers each one queued, by dump and build id. */
+/** Queue the builds a schedule makes due; answers each one queued, by dump and build id. None while a copy of the database stands (#3459): what is due then is due at the next look. */
 export async function queueDueCopies(stop: AbortSignal, now = new Date()): Promise<Array<{ dump: string; id: number }>> {
+  if ((await copiesStanding()).length > 0) return [];
   const queued: Array<{ dump: string; id: number }> = [];
   const tryQueue = async (dump: string, queue: () => Promise<number | null>) => {
     try {
