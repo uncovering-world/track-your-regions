@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: isla-de-las-munecas
+ids: {wikidata: Q15401946}
+statements:
+  name: Isla de las Muñecas
+  alias: [Island of the Dolls]
+  shape: area
+  location: {lat: 19.27221, lon: -99.08879}
+  placed_in: Mexico > Mexico City > Xochimilco
+  within: {value: xochimilco-canals-and-chinampas, source: "https://es.wikipedia.org/wiki/Isla_de_las_muñecas", note: "a chinampa in the lagoon of Teshuilo, in the canals"}
+  access: {value: open, source: "https://escapadas.mexicodesconocido.com.mx/actividades/isla-de-las-munecas/", note: "every day, by boat only; 70 pesos a person beside the hire of the boat (September 2025)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Island_of_the_Dolls"
+  picture: "Xochimilco Dolls' Island.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Island_of_the_Dolls"
+  - "https://es.wikipedia.org/wiki/Isla_de_las_muñecas"
+  - "https://escapadas.mexicodesconocido.com.mx/actividades/isla-de-las-munecas/"
+  - "https://mexicocity.cdmx.gob.mx/venues/lago-de-xochimilco-embarcadero-de-cuemanco/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/isla-de-las-munecas/"
+unmodelled:
+  - fact: "Julián Santana Barrera lived on the Isla de las Muñecas in Xochimilco from the 1950s until he died there on 17 April 2001"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Julián Santana Barrera began to hang dolls on the Isla de las Muñecas in Xochimilco in 1955"
+    class: first-date
+    missing: "since when a place has been what visitors come for"
+notes: |
+  A chinampa of about a hectare whose trees and walls are hung with old dolls, more than 2,500 by México Desconocido,
+  over a thousand by the Spanish article. Julián Santana Barrera hung them, by the tale to calm the spirit of a girl
+  who had drowned in the canal; no record of the girl has been found. His remains lie there under a cross of black
+  iron, and the hut he slept in is shown with his favourite doll, Agustina. His family keeps the place.
+  **Which island is meant.** The dolls' fame has made copies of it at other points of Xochimilco; the one of this file
+  is the first, on the canal of Cuemanco. A boat takes about four hours there and back from Cuemanco, so a shorter
+  ride that promises "the dolls" shows a copy: a judgement. The Spanish article gives the way as an hour and a half.
+  The pages disagree on when visitors were first let in: since 1987 (Spanish article) or after his death in 2001
+  (English article). They differ on the record too: the English one has a Guinness title of 2022, the Spanish one says
+  no official record was made.
+  The city's page writes the island under San Lorenzo Tlacoyucan, which does not fit a place in the canals.
+  The survey left it without a kind. Both articles call the hut a small museum, and people pay to see one man's
+  collection of dolls, so it is a specialty museum here: a judgement.

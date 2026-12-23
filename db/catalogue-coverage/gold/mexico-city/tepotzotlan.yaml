@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tepotzotlan
+ids: {wikidata: Q1905161}
+statements:
+  name: Tepotzotlán
+  alias: [San Pedro Tepotzotlán]
+  shape: area
+  location: {lat: 19.71611, lon: -99.22361}
+  placed_in: Mexico > State of Mexico > Tepotzotlán
+  founded: {from: "1535", source: "https://es.wikipedia.org/wiki/Tepotzotlán", note: "the Spanish infobox; the English one has 1525, when friars built a hermitage over the old town. People lived here long before"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Tepotzotlán", note: "an hour's drive from Mexico City; buses run from the Terminal del Norte"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tepotzotlán"
+  picture: "Plaza de la cruz en Tepotzotlán 01.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tepotzotlán"
+  - "https://es.wikipedia.org/wiki/Tepotzotlán"
+  - "https://en.wikivoyage.org/wiki/Tepotzotlán"
+  - "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro"
+unmodelled: []
+notes: |
+  A town with cobbled lanes and arcades round the old Jesuit college, 40 km north-west of Mexico City, or 43.5 by the
+  Spanish article. Wikivoyage's "northeast" is a slip. At weekends stalls with food and crafts fill the centre; in
+  December pastorelas, plays of the Nativity, are given. It is a Pueblo Mágico.
+  The World Heritage property met here, the Camino Real de Tierra Adentro, takes in the former college of San
+  Francisco Javier, not the town; so the museum in the college states the membership, and the town does not.
+  The Arcos del Sitio, an aqueduct up to 61 m high which the Jesuits began and which was finished in the 19th century,
+  stands outside the town and has no file.
+  Wikivoyage sends travellers to the Tasqueña terminal for a bus to "Tepotzotlan Caseta"; that terminal serves the
+  south, and Tepoztlán in Morelos is a different town: a mix-up of the names is likely, a judgement.

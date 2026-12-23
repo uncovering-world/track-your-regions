@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-to-tepoztlan
+statements:
+  name: Day trip to Tepoztlán
+  shape: line
+  placed_in: {value: Mexico > Morelos, source: "https://en.wikipedia.org/wiki/Tepoztlán"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Tepoztlan", note: "a bus every 30 minutes from the southern terminal by the Tasqueña station, about an hour and a half"}
+  picture: "Pirámide del Tepozteco, Morelos.JPG"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Mexico_City"
+  - "https://en.wikivoyage.org/wiki/Tepoztlan"
+  - "https://en.wikipedia.org/wiki/Tepoztlán"
+  - "https://es.wikipedia.org/wiki/El_Tepozteco"
+  - "https://en.wikipedia.org/wiki/Cuernavaca_Cathedral"
+unmodelled: []
+notes: |
+  A town 80 km from Mexico City (Wikivoyage), with a small pyramid on the mountain above it, El Tepozteco. The climb
+  of stone steps takes about an hour by one page of Wikivoyage and up to two by another, 20 minutes to three hours by
+  the English article; entry to the pyramid cost 210 pesos in 2026. The town is known for its ice cream too.
+  The former Dominican convent, built from 1555 to 1580 and now a museum, is part of the World Heritage property of
+  the monasteries on the slopes of Popocatépetl; the English article gives 1993 in one place and 1994 in another. The
+  town itself is not listed. It was named a Pueblo Mágico in 2002, lost the title in 2009 and had it back in 2010.
+  It is not Tepotzotlán, north of Mexico City, which has a file.
+  The town has no file here, so none states a membership. The line is not drawn. The picture is of the pyramid. No
+  Wikidata item.

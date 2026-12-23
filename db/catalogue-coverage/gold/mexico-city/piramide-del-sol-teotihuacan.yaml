@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piramide-del-sol-teotihuacan
+ids: {wikidata: Q29238}
+statements:
+  name: Pyramid of the Sun
+  alias: [Pirámide del Sol]
+  shape: area
+  location: {lat: 19.6925, lon: -98.8438}
+  placed_in: Mexico > State of Mexico > Teotihuacán
+  part_of: {value: teotihuacan, role: feature, source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Sun"}
+  construction:
+    - {until: "0200~", source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Sun", note: "the infobox and the text: the first of two stages, about AD 200, brought it to nearly its size. The Spanish article puts the start in AD 1-150, and the English article of Teotihuacan the end by AD 100"}
+    - {until: "0250~", source: "https://es.wikipedia.org/wiki/Teotihuacán", note: "the platform set against its front, at the end of the Miccaotli phase, 150-250"}
+    - {from: "1905", until: "1910", source: "https://es.wikipedia.org/wiki/Teotihuacán", note: "Leopoldo Batres's restoration, which gave it the form seen today"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Sun", note: "the temple on its top and the painted plaster are gone; no page read says since when"}
+  maker: {value: Leopoldo Batres, role: builder, source: "https://es.wikipedia.org/wiki/Teotihuacán", note: "the restoration of 1905-1910, which gave it the form seen today"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Teotihuacan", note: "seen from its foot with the site's ticket; shut to climbers in September 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_the_Sun"
+  stood: {from: "0200~", source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Sun"}
+  picture: "2020-02-11 Teotihuacan la Avenida de los Muertos y la Pirámide del Sol.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyramid_of_the_Sun"
+  - "https://es.wikipedia.org/wiki/Pirámide_del_Sol"
+  - "https://en.wikipedia.org/wiki/Teotihuacan"
+  - "https://es.wikipedia.org/wiki/Teotihuacán"
+  - "https://en.wikivoyage.org/wiki/Teotihuacan"
+  - "https://www.inah.gob.mx/images/boletines/2026/106/Boletin_106.pdf"
+unmodelled:
+  - fact: "The stairs and the top of the Pyramid of the Sun at Teotihuacan were shut to visitors in September 2026, while its foot was open"
+    class: part-state
+    missing: "which part of a place lets people in, and when, when it differs from the whole"
+notes: |
+  The largest building of Teotihuacan, on the east side of the Avenue of the Dead. A mound of earth faced with small
+  pieces of lava stone, in five steps. Nobody knows which god it served; the name is the Aztecs'.
+  Its height is 63 m, 65, 65.5, 71 or 75 on the pages read, and its base is 220 by 230 m or 225 across. The stairs once
+  had 260 steps and now have 238 (Spanish article).
+  A pit at the foot of the stairs, found in 1971, leads to a cave under the centre, now held to be dug by people.
+  Climbing stopped with the pandemic of COVID-19. INAH forbade the ascent again for the equinox days of March 2026.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trajinera-ride-in-xochimilco
+ids: {wikidata: Q6151543}
+statements:
+  name: Trajinera ride in Xochimilco
+  alias: [Paseo en trajinera]
+  shape: none
+  placed_in: Mexico > Mexico City > Xochimilco
+  held_at:
+    - {value: xochimilco-canals-and-chinampas, source: "https://es.wikipedia.org/wiki/Trajinera"}
+    - {value: parque-ecologico-de-xochimilco, source: "https://foodandpleasure.com/trajineras-en-el-parque-ecologico-de-xochimilco/", note: "on Saturdays and Sundays 10:00-17:00, on the park's own waters: 300 pesos for one hour, for up to 16 people (January 2025)"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Xochimilco", note: "750 pesos an hour for a whole boat of up to 18 people in 2026, for one hour at least, in cash; the Nativitas landing works Monday to Friday 8:00-19:00, Saturday and Sunday 8:00-21:00"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Trajinera"
+  picture: "Trajinera de Xochimilco - Ciudad de México.jpg"
+kinds:
+  tours-and-cruises: {}
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Trajinera"
+  - "https://es.wikipedia.org/wiki/Trajinera"
+  - "https://en.wikipedia.org/wiki/Xochimilco"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Xochimilco"
+  - "https://www.infobae.com/mexico/2024/08/01/nuevas-tarifas-esto-cuesta-un-viaje-de-una-hora-en-trajinera-de-xochimilco-tras-aumento-de-precio/"
+  - "https://mexicocity.cdmx.gob.mx/venues/canales-de-xochimilco-trajineras/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/venues/lago-de-xochimilco-embarcadero-de-cuemanco/?lang=en"
+  - "https://foodandpleasure.com/trajineras-en-el-parque-ecologico-de-xochimilco/"
+unmodelled:
+  - fact: "The landings of Xochimilco have worked for tourists since the 1930s"
+    class: first-date
+    missing: "since when an activity or a custom has been done"
+notes: |
+  A flat-bottomed wooden boat with a painted arch, often with a woman's name on it, a roof and a long table. The
+  boatman pushes it along with a pole. Such boats once carried goods to the city.
+  Other boats sell food and drink, and mariachis come alongside to play for a fee: 300 pesos a song on the borough's
+  list of 30 July 2024, which also raised the hour from 600 to 750 pesos. The same list has a shared boat at 50 pesos
+  one way and 100 there and back. The city's own page still says 500 pesos an hour.
+  Sundays are the most popular day. From Cuemanco the longer routes run: the lagoon of Tlilac in an hour and a half,
+  the Isla de las Muñecas in four hours, the Apatlaco canal in five.

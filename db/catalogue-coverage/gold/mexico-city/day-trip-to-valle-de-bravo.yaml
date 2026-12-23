@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-to-valle-de-bravo
+statements:
+  name: Day trip to Valle de Bravo
+  shape: line
+  placed_in: {value: Mexico > State of Mexico, source: "https://en.wikipedia.org/wiki/Valle_de_Bravo"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Valle_de_Bravo", note: "a bus roughly every hour from the western terminal at the Observatorio station"}
+  picture: "Lago de Valle de Bravo.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Mexico_City"
+  - "https://en.wikivoyage.org/wiki/Valle_de_Bravo"
+  - "https://en.wikipedia.org/wiki/Valle_de_Bravo"
+unmodelled: []
+notes: |
+  A town on a lake at the foot of hills, for boat trips, sailing and paragliding. The lake was made by a dam built
+  from 1938 to 1947. The waterfall Velo de Novia is 35 m high. Monarch butterflies winter at Piedra Herrada, 25 km
+  east of the town: all winter by the English article, late December to February by Wikivoyage. The pages put it 140
+  km from Mexico City (Wikivoyage's page on the city), about 150 (its page on the town) or 156 (English article). It
+  has been a Pueblo Mágico since 2005, and is not a World Heritage property by any page read.
+  The town has no file here, so none states a membership. The line is not drawn. The picture is of the lake. No
+  Wikidata item.

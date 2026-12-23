@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: xochimilco-canals-and-chinampas
+ids: {wikidata: Q643026}
+statements:
+  name: Canals and chinampas of Xochimilco
+  alias: [Canales de Xochimilco, Lake Xochimilco, Lago de Xochimilco, Floating gardens of Xochimilco]
+  shape: area
+  location: {value: {lat: 19.285, lon: -99.102}, source: "https://en.wikipedia.org/wiki/Lake_Xochimilco", note: "the lake's point; Wikidata's, 19.24758, -99.09822, is the borough's and lies on the hills south of the water"}
+  placed_in: Mexico > Mexico City > Xochimilco
+  part_of: {value: historic-centre-of-mexico-city-and-xochimilco, role: component, source: "https://es.wikipedia.org/wiki/Xochimilco", note: "listed together with the Historic Centre on 11 December 1987"}
+  access: {value: open, source: "https://escapadas.mexicodesconocido.com.mx/atractivos/xochimilco-barrio-magico-de-la-ciudad-de-mexico/", note: "by hired boat, from landings open every day of the year"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lake_Xochimilco"
+  picture: "Paisaje del canal y chinampas en Xochimilco.JPG"
+kinds:
+  cultural-landscapes: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Xochimilco"
+  - "https://es.wikipedia.org/wiki/Xochimilco"
+  - "https://en.wikipedia.org/wiki/Lake_Xochimilco"
+  - "https://es.wikipedia.org/wiki/Lago_de_Xochimilco"
+  - "https://escapadas.mexicodesconocido.com.mx/atractivos/xochimilco-barrio-magico-de-la-ciudad-de-mexico/"
+  - "https://mexicocity.cdmx.gob.mx/venues/canales-de-xochimilco-trajineras/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/venues/lago-de-xochimilco-embarcadero-de-cuemanco/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Xochimilco"
+unmodelled:
+  - fact: "The farming on chinampas in Xochimilco began about 1,000 years ago"
+    class: first-date
+    missing: "since when a landscape has been worked in its way: founded is for a town or an institution"
+notes: |
+  What is left of the lake on which Mexico City was built: canals between chinampas, plots of lake mud heaped on rafts
+  of branches and held by ahuejote trees. The Spanish article on the lake says stakes and reed mats. About 5,000 are
+  left in their first form, and most of those still farmed grow ornamental plants (English article on Xochimilco). The
+  city's page gives the canals about 184 km, the English article 170 km, once miswritten as km2.
+  The springs that fed the lake were piped to the city; treated waste water has filled the canals since, and it is not
+  fit to drink. The lake is the axolotl's last home in the wild; Wikivoyage says none has been seen for years. Water
+  lilies and carp, brought in by people, crowd it out. Three listed grounds of the World Heritage property lie in the
+  south of the city. The area was marked out in 2006 and takes in the old centre of Xochimilco and the chinampas of
+  Tláhuac and Míxquic as well (Spanish article).
+  Traditional rides keep to the canals by the town; the longer, "ecological" ones, from Cuemanco for one, go out among
+  the chinampas. From the Metro station Tasqueña the light rail runs to Xochimilco, its last stop.
+  The Wikidata item is the borough's, which carries the number of the World Heritage part, 412-002; the lake has one of
+  its own, Q376095.
+  The ride and the Isla de las Muñecas have files of their own.

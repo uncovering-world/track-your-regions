@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-del-sitio-teotihuacan
+ids: {wikidata: Q61455554}
+statements:
+  name: Museo de la Cultura Teotihuacana
+  alias: [Museo de Sitio de Teotihuacán, Teotihuacan site museum]
+  shape: point
+  location: {value: {lat: 19.6903, lon: -98.844}, source: "https://en.wikivoyage.org/wiki/Teotihuacan", note: "next to gate 5; Wikidata's point, 19.68292, -98.84957, is 1 km away by gate 1, where another museum stands"}
+  placed_in: Mexico > State of Mexico > Teotihuacán
+  part_of: {value: teotihuacan, role: feature, source: "https://www.inah.gob.mx/museos/241-museo-de-la-cultura-teotihuacana", note: "the site's museum, at the same price; it stands inside the fence"}
+  closure: {until: "2026-04-22", source: "https://www.inah.gob.mx/images/boletines/2026/166/Boletin_166.pdf", note: "with the whole site, after the shooting of 20 April"}
+  access: {value: open, source: "https://www.inah.gob.mx/museos/241-museo-de-la-cultura-teotihuacana", note: "every day 9:00-16:30; 210 pesos, 105 for Mexicans and foreigners who live in Mexico"}
+  visible: something
+  address: "Carretera Ecatepec-Pirámides km 22+600"
+  website: "https://www.inah.gob.mx/museos/241-museo-de-la-cultura-teotihuacana"
+  stood: true
+  picture: "Teotihuacán, Wiki Loves Pyramids 2015 050.jpg"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://www.inah.gob.mx/museos/241-museo-de-la-cultura-teotihuacana"
+  - "https://en.wikivoyage.org/wiki/Teotihuacan"
+  - "https://inah.gob.mx/images/boletines/2026/238/Boletin_238.pdf"
+  - "https://www.inah.gob.mx/images/boletines/2026/106/Boletin_106.pdf"
+  - "https://www.inah.gob.mx/images/boletines/2026/166/Boletin_166.pdf"
+unmodelled: []
+notes: |
+  What was dug up at Teotihuacan, shown where it was found, with a model of the whole site. The modern building is
+  half sunk in the ground among plants, so that it looks like one more mound not yet dug.
+  Its renewal, the first in 40 years, was shown on 8 June 2026. It is shut on the days of the equinox crowds, in 2026
+  on 21 and 22 March.
+  Two more museums belong to the site: the Museo de los Murales Teotihuacanos, outside gate 3, and the Museo de la
+  Grandeza Teotihuacana, inside gate 1. Neither has a file.
+  No page read gives the day it was opened; Wikidata has 13 September 1994 with no other source. It has no article in
+  English or Spanish.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: templo-de-san-francisco-javier-tepotzotlan
+ids: {wikidata: Q16638480}
+statements:
+  name: Church of San Francisco Javier
+  alias: [Templo de San Francisco Javier]
+  shape: point
+  location: {lat: 19.71297, lon: -99.22219}
+  placed_in: Mexico > State of Mexico > Tepotzotlán
+  part_of: {value: museo-nacional-del-virreinato-tepotzotlan, role: feature, source: "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)", note: "entered from the museum's first cloister"}
+  construction:
+    - {from: "1670", until: "1682", source: "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)", note: "the infobox; the Spanish article on the museum has it finished in 1683"}
+    - {from: "1760", until: "1762", source: "https://en.wikipedia.org/wiki/Museo_Nacional_del_Virreinato", note: "the main front, over the 17th-century one"}
+  maker:
+    - {value: Ildefonso de Iniesta Bejarano y Durán, role: architect, source: "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)", note: "the front and the tower; the articles on the museum have the front as attributed to him"}
+    - {value: Miguel Cabrera, role: artist, source: "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)", note: "murals and canvases, and the altarpieces with Higinio de Chávez"}
+    - {value: Higinio de Chávez, role: artist, source: "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)", note: "sculptor of the altarpieces"}
+    - {value: José de Ibarra, role: artist, source: "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)", note: "the paintings of the reliquary"}
+  dedicated_to: {value: Q163900, source: "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)", note: "Saint Francis Xavier"}
+  not_in_worship: {from: "1958", source: "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)", note: "open to worship until that year; its infobox still calls it a parish church"}
+  access: {value: open, source: "https://www.inah.gob.mx/images/boletines/2025/685/Boletin%20685.pdf", note: "with the museum; its days, Tuesday to Sunday 9:00-18:00, and price are on https://www.inah.gob.mx/museos/267-museo-nacional-del-virreinato"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)"
+  stood: {from: "1682", source: "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)"}
+  picture: "Museo Nacional del Virreinato 3.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)"
+  - "https://en.wikipedia.org/wiki/Museo_Nacional_del_Virreinato"
+  - "https://es.wikipedia.org/wiki/Museo_Nacional_del_Virreinato"
+  - "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro"
+  - "https://www.inah.gob.mx/museos/267-museo-nacional-del-virreinato"
+  - "https://www.inah.gob.mx/images/boletines/2025/685/Boletin%20685.pdf"
+unmodelled:
+  - fact: "The church of San Francisco Javier in Tepotzotlán is attributed to the architects Diego de la Sierra and José Durán"
+    class: attributed-maker
+    missing: "a maker given by attribution"
+notes: |
+  One of the summits of the Churrigueresque, the most ornate baroque of Mexico. Ten altarpieces of cedar covered in
+  gold leaf line the walls, carved in the middle of the 18th century, and the front of grey stone is crowded with
+  Jesuit saints. Beside the nave are a copy of the Holy House of Loreto, the small domed room behind it and the
+  reliquary of San José.
+  Since 19 December 2025 a lift joins the cloister to the church; before, there were 15 steps down.
+  The Spanish article gives it the number 1351-038 of the Camino Real de Tierra Adentro. The list in the English
+  article has the college as 1351-001 and the Sanctuary of Plateros as 1351-038; the museum's file states that
+  membership.

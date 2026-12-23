@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teotihuacan
+ids: {whc: "414", wikidata: Q172613}
+statements:
+  name: Teotihuacan
+  alias: [Teotihuacán, Pre-Hispanic City of Teotihuacan, Ciudad prehispánica de Teotihuacán]
+  shape: area
+  location: {lat: 19.6925, lon: -98.84389}
+  placed_in:
+    - {value: Mexico > State of Mexico > Teotihuacán, source: "https://es.wikipedia.org/wiki/Teotihuacán"}
+    - {value: Mexico > State of Mexico > San Martín de las Pirámides, source: "https://es.wikipedia.org/wiki/Teotihuacán"}
+  founded: {from: "-0100~", source: "https://en.wikipedia.org/wiki/Teotihuacan", note: "the city; the first villages on the ground are from 600 BC"}
+  ruined: {from: "0550~", source: "https://en.wikipedia.org/wiki/Teotihuacan", note: "the great monuments were sacked and burnt about 550"}
+  closure: {from: "2026-04-20", until: "2026-04-22", source: "https://www.inah.gob.mx/images/boletines/2026/166/Boletin_166.pdf", note: "after a shooting from the Pyramid of the Moon. The day it shut is in https://inah.gob.mx/images/boletines/2026/165/Boletin_165.pdf, the shooting in https://en.wikipedia.org/wiki/Pyramid_of_the_Moon"}
+  access: {value: open, source: "https://www.inah.gob.mx/zonas/23-zona-arqueologica-de-teotihuacan", note: "every day 8:00-17:00, last entry 16:30; 210 pesos, 105 for Mexicans and foreigners who live in Mexico. Bags are searched at the five gates since April 2026 (https://www.inah.gob.mx/images/boletines/2026/170/Boletin_170.pdf)"}
+  visible: something
+  address: "Carretera Ecatepec-Pirámides km 22+600"
+  website: "https://www.inah.gob.mx/zonas/23-zona-arqueologica-de-teotihuacan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Teotihuacan"
+  use: {value: city, from: "-0100~", until: "0750~", source: "https://en.wikipedia.org/wiki/Teotihuacan"}
+  stood: {from: "-0100~", source: "https://en.wikipedia.org/wiki/Teotihuacan"}
+  picture: "ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1987", source: "https://en.wikipedia.org/wiki/Teotihuacan"}
+    criterion: [i, ii, iii, iv, vi]
+    area_ha: {value: 3381.71, source: "https://en.wikipedia.org/wiki/Teotihuacan", note: "the infobox; the part shown to visitors is 264 ha by https://www.adn40.mx/mexico/2026-07-31/el-pueblo-magico-del-edomex-a-media-hora-de-ecatepec-por-la-carretera-que-lleva-su-nombre-ahi-estan-las-piramides-y-esto-cuesta-entrar-en-agosto-2026/"}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Teotihuacan"
+  - "https://es.wikipedia.org/wiki/Teotihuacán"
+  - "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon"
+  - "https://www.inah.gob.mx/zonas/23-zona-arqueologica-de-teotihuacan"
+  - "https://en.wikivoyage.org/wiki/Teotihuacan"
+  - "https://www.inah.gob.mx/images/boletines/2026/106/Boletin_106.pdf"
+  - "https://inah.gob.mx/images/boletines/2026/165/Boletin_165.pdf"
+  - "https://www.inah.gob.mx/images/boletines/2026/166/Boletin_166.pdf"
+  - "https://www.inah.gob.mx/images/boletines/2026/170/Boletin_170.pdf"
+  - "https://inah.gob.mx/images/boletines/2026/238/Boletin_238.pdf"
+  - "https://www.adn40.mx/mexico/2026-07-31/el-pueblo-magico-del-edomex-a-media-hora-de-ecatepec-por-la-carretera-que-lleva-su-nombre-ahi-estan-las-piramides-y-esto-cuesta-entrar-en-agosto-2026/"
+unmodelled: []
+notes: |
+  The largest city of the Americas in its day, with about 100,000 people. Its builders' own name for it is not known;
+  the Aztecs, who found it in ruins, gave it this one, "the place where the gods were made". The Avenue of the Dead
+  joins its great monuments: the Pyramids of the Sun and the Moon and the Temple of Quetzalcóatl.
+  The dates are the English article's: major building until about AD 250. The Spanish article has an area of
+  ceremonies from about 100 BC, the decline between 600 and 650, and in another place the collapse in the middle of
+  the 8th century. **In 2026.** On 20 April a man shot at visitors from the Pyramid of the Moon, killed a Canadian
+  tourist and then himself; 13 people were hurt. The site opened again on the 22nd. On 8 June INAH showed works of 37
+  million pesos: new ticket offices, signs, and three museums renewed. Gates 1, 2 and 3 are on the west side with car
+  parks; 5 is by the site museum. Sundays are free for those who live in Mexico. What may be climbed is told in the
+  files of the two pyramids. No strike that shut the site was found for 2026. Buses leave the Terminal del Norte about
+  every half hour and take about an hour. The painted houses of Tepantitla, Tetitla and Atetelco lie outside the
+  fence. The English article leaves out criterion v, which the Spanish one has. No page read gives a buffer zone. The
+  avenue, the temples, the palace and the site museum state their membership from their side: one ticket serves all.
+  The Museo de la Grandeza Teotihuacana by gate 1, in a building of 1962, had opened again by 8 June 2026 after 20
+  years shut.
