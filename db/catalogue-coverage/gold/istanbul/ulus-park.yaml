@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ulus-park
+ids: {wikidata: Q6030900}
+statements:
+  name: Ulus Park
+  alias: [Ulus Parkı]
+  shape: area
+  location: {lat: 41.06406, lon: 29.03183}
+  outline: {osm: way/48962874}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  use:
+    - {value: public park, source: "https://tr.wikipedia.org/wiki/Ulus_Parkı", note: "with restaurants in it; no page read says since when"}
+  access: {value: open, source: "https://visit.istanbul/ulus-park", note: "free, every day from early in the morning until late at night (page of 2026)"}
+  visible: something
+  address: "Ahmet Adnan Saygun Caddesi, Ulus, Beşiktaş"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Ulus_Parkı"
+  stood: true
+  picture: "Istanbul Bogazici Ulus view 3690-3699.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+  viewpoints: {}
+sources:
+  - "https://tr.wikipedia.org/wiki/Ulus_Parkı"
+  - "https://visit.istanbul/ulus-park"
+unmodelled: []
+notes: |
+  A park high on the hill of Ulus, which people go to for the view: the Fatih Sultan Mehmet Bridge to the left, the
+  Bosphorus Bridge to the right, the Asian shore in front, and Topkapı Palace and Üsküdar beyond. It has walking paths,
+  playgrounds, picnic grounds and a few private restaurants.
+  The picture is the view from the park.
+  When it was laid out, how large it is and by whom it was designed no page read says.

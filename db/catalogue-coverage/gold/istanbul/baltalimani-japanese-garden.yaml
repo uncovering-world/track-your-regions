@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baltalimani-japanese-garden
+ids: {wikidata: Q97387997}
+statements:
+  name: Baltalimanı Japanese Garden
+  alias: [Baltalimanı Japon Bahçesi, Japon Bahçesi]
+  shape: point
+  location: {lat: 41.0971, lon: 29.05222}
+  outline: {osm: way/175773495}
+  placed_in: Turkey > Istanbul > Sarıyer
+  construction:
+    - {until: "2003-11", source: "https://tr.wikipedia.org/wiki/Baltalimanı_Japon_Bahçesi"}
+    - {until: "2010-07", source: "https://tr.wikipedia.org/wiki/Baltalimanı_Japon_Bahçesi", note: "the tea room"}
+  maker:
+    - {value: Shimonoseki Gardening Club, role: designer, source: "https://www.cornucopia.net/guide/listings/sights/baltalimani-japon-bahcesi", note: "it built the garden as well"}
+  use:
+    - {value: public garden, from: "2003-11", source: "https://tr.wikipedia.org/wiki/Baltalimanı_Japon_Bahçesi"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus", note: "free, daily 08:00-19:00 in summer and 08:00-17:00 in winter (entry of June 2026)"}
+  visible: something
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Baltalimanı_Japon_Bahçesi"
+  stood: {from: "2003-11", source: "https://tr.wikipedia.org/wiki/Baltalimanı_Japon_Bahçesi"}
+  picture: "JaponBahçesi2.jpg"
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://tr.wikipedia.org/wiki/Baltalimanı_Japon_Bahçesi"
+  - "https://www.cornucopia.net/guide/listings/sights/baltalimani-japon-bahcesi"
+  - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"
+unmodelled: []
+notes: |
+  A small Japanese garden by the shore road between Rumeli Hisarı and Emirgan, paid for in the main by Shimonoseki,
+  Istanbul's sister city since 1972. A pond lies in the middle, with a stone garden, a tea room and 37 cherry trees
+  round it, and people come for the blossom in spring. Its gate is copied from that of the Chofu Garden in Shimonoseki,
+  and most of the materials came from Japan. Cornucopia gives it 7,000 m2.
+  It was renewed in 2010 and again in 2015 with help from Japan. The city had planned a hundred gardens in the styles of
+  its sister cities, and dropped the plan by 2003 (Cornucopia).

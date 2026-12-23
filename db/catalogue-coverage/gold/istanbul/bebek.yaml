@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bebek
+ids: {wikidata: Q813531}
+statements:
+  name: Bebek
+  alias: [Hallai, Skallai]
+  shape: area
+  location: {lat: 41.07556, lon: 29.04417}
+  outline: {osm: relation/9343684}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  access: {value: open, source: "https://istanbulclues.com/istanbul-bebek-area-bosphorus/", note: "a bay, a park and cafés by the water; a favourite walk leads to it along the shore from Ortaköy (page of January 2025)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bebek,_Beşiktaş"
+  picture: "A Curve In Bebek.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bebek,_Beşiktaş"
+  - "https://tr.wikipedia.org/wiki/Bebek,_Beşiktaş"
+  - "https://istanbulclues.com/istanbul-bebek-area-bosphorus/"
+  - "https://de.wikipedia.org/wiki/Bebek"
+unmodelled:
+  - fact: "The poet Abdülhak Hamit Tarhan was born in Bebek in 1852; Sakıp Sabancı, Sadberk Koç and, from 1933, the dentist Alfred Kantorowicz lived there, and the writer Aras Ören grew up there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A bay of the Bosphorus full of yachts, between Arnavutköy and Rumeli Hisarı, and one of the dearest quarters of the
+  city. People come on foot from Ortaköy for coffee by the water, for its sweet shops and for Bebek Park.
+  The palace on the shore is the Egyptian consulate, built for the mother of the last khedive in 1899-1901 (English
+  article; istanbulclues gives 1902). The small mosque beside the pier is by the architect Kemaleddin, of 1912. The
+  Kavafyan house, of 1751, is among the oldest wooden houses in the city.
+  Boğaziçi University stands on the hill.
+  It was a fishing village; Ahmed III and his grand vizier made it fashionable in the early 18th century, and steamers
+  in the 19th made it a place to live all the year. The name means baby in Turkish, and perhaps comes from a Bebek
+  Çelebi whom Mehmed II put in charge of it.

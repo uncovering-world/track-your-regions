@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arnavutkoy
+ids: {wikidata: Q1095321}
+statements:
+  name: Arnavutköy
+  alias: [Mega Revma, Asomato, Anáplus]
+  shape: area
+  location: {lat: 41.06806, lon: 29.04306}
+  outline: {osm: relation/9338586}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Arnavutköy", note: "the shore road and lanes; buses all day, and a ferry now and then"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arnavutköy"
+  picture: "Arnavutkoy-SA400006.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Arnavutköy"
+  - "https://tr.wikipedia.org/wiki/Arnavutköy,_Beşiktaş"
+unmodelled: []
+notes: |
+  A village on the Bosphorus between Ortaköy and Bebek, known for its row of wooden houses on the water and for its fish
+  restaurants. The houses are of the late 19th and early 20th century, many with Art Nouveau ornament. Anglers stand
+  along the shore road. At the cape Akıntıburnu the current once ran so hard that small boats were towed round it, hence
+  the old Greek name, the great current.
+  The name means Albanian village: Mehmed II brought Albanians in 1468 to pave the city's streets. In 1912 most who
+  lived here were Greeks.
+  A small strawberry, the Ottoman one, was grown here, and a few fields are left. Robert College, an American school,
+  stands above it.
+  Since the 1980s the coast road runs in front of the houses, on piles over the water.
+  Another Arnavutköy, a district of its own, is not this place, though Wikidata gives this item that district's website.

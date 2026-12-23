@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: emirgan-park
+ids: {wikidata: Q5185642}
+statements:
+  name: Emirgan Park
+  alias: [Emirgan Korusu, Emirgân Korusu, Emirgan Parkı, Emirgan Grove]
+  shape: area
+  location: {lat: 41.10833, lon: 29.0525}
+  outline: {osm: way/569310851}
+  placed_in: Turkey > Istanbul > Sarıyer
+  construction:
+    - {from: "1871", until: "1878", source: "https://en.wikipedia.org/wiki/Emirgan_Park", note: "the Yellow Pavilion, for Ismail Pasha, khedive of Egypt, who built the Pink and the White one too and had the wood made a garden"}
+    - {from: "196X", until: "196X", source: "https://en.wikipedia.org/wiki/Emirgan_Park", note: "the tulip garden"}
+  use:
+    - {value: private estate, from: "15XX", until: "1940", source: "https://en.wikipedia.org/wiki/Emirgan_Park", note: "granted to Feridun Bey in the middle of the 16th century, to the Persian Emir Gûne Han in the 17th, and held by the khedive and his heirs until the 1930s"}
+    - {value: public park, from: "1943", source: "https://tr.wikipedia.org/wiki/Emirgân_Korusu", note: "taken over by the city in 1940; the English article has it given in the 1940s, under the mayor Lütfi Kırdar"}
+    - {value: restaurants, from: "198X", source: "https://en.wikipedia.org/wiki/Emirgan_Park", note: "in the three pavilions, restored in 1979-1983 by the Touring and Automobile Club"}
+  access: {value: open, source: "https://visit.istanbul/emirgan-grove", note: "paths, ponds, playgrounds and picnic grounds (page of 2026); free, by https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Emirgan_Park"
+  stood: {from: "1943", source: "https://tr.wikipedia.org/wiki/Emirgân_Korusu", note: "as a park anyone may enter"}
+  picture: "Emirgan 04325.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Emirgan_Park"
+  - "https://de.wikipedia.org/wiki/Emirgan-Park"
+  - "https://visit.istanbul/emirgan-grove"
+  - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"
+  - "https://tr.wikipedia.org/wiki/Emirgân_Korusu"
+unmodelled:
+  - fact: "Ismail Pasha, the deposed khedive of Egypt, lived in exile at Emirgan Park until his death"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A walled park of 47 hectares on a hill above the Bosphorus, best known for its tulips: the festival has been held in
+  it every April since 2005, by the English article. Three wooden pavilions, named after their colours, serve food; two
+  ponds, a waterfall and more than 120 kinds of plants fill the slopes.
+  The court architect Sarkis Balyan did the ornaments of the Yellow Pavilion, a hunting lodge and guest house; who
+  designed the pavilions no page read says.
+  The name is that of Emir Gûne Han, who gave up his castle to Murad IV without a fight and was given the land.
+  The khedive's large wooden yalı stood on the shore, and this was its back garden.

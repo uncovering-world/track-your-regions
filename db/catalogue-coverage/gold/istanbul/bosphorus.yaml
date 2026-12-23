@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bosphorus
+ids: {wikidata: Q35958}
+statements:
+  name: Bosphorus
+  alias: [Bosporus, Bosporus Strait, Bosphorus Strait, İstanbul Boğazı, Karadeniz Boğazı, Strait of Constantinople, Thracian Bosporus, Βόσπορος]
+  shape: area
+  location: {lat: 41.11944, lon: 29.07528}
+  outline: {osm: relation/8926171}
+  placed_in:
+    - Turkey > Istanbul > Beşiktaş
+    - Turkey > Istanbul > Beykoz
+    - Turkey > Istanbul > Beyoğlu
+    - Turkey > Istanbul > Fatih
+    - Turkey > Istanbul > Kadıköy
+    - Turkey > Istanbul > Sarıyer
+    - Turkey > Istanbul > Üsküdar
+  access: {value: open, source: "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/", note: "by cruise boat and public ferry (page of April 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bosporus"
+  picture: "Istanbul and Bosporus big.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bosporus"
+  - "https://tr.wikipedia.org/wiki/İstanbul_Boğazı"
+  - "https://de.wikipedia.org/wiki/Bosporus"
+  - "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/"
+unmodelled: []
+notes: |
+  The strait between the Black Sea and the Sea of Marmara, with Europe on one shore and Asia on the other, and Istanbul
+  on both. By the English article it is the narrowest strait in the world that ships of all nations use. Palaces,
+  fortresses, wooden yalıs and old villages line it; most who see it take a boat, which has a file of its own.
+  It is 30 or 31 km long, 700 m wide where it is narrowest and 110 m deep off Bebek, by the body of that article; its
+  infobox gives 750 m and 124 m. It ends at the lighthouses of Rumeli and Anadolu Feneri in the north, and between
+  Ahırkapı and Kadıköy in the south. Fresher water runs south at the surface, and salt water north beneath it.
+  Three bridges cross it, and the rail tunnel Marmaray and a road tunnel run under it.
+  The name means the ford of the cow: Io, whom Zeus had turned into one, swam across it. How and when the strait was
+  formed is disputed.
+  Boğaziçi, a name the survey gives, is not the water but the settled shores on both sides.

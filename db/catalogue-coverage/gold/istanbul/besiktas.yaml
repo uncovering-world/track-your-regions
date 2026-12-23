@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: besiktas
+ids: {wikidata: Q459495}
+statements:
+  name: Beşiktaş
+  alias: [Beşiktaş Çarşı, Çarşı, Köyiçi, Sinanpaşa]
+  shape: area
+  location: {lat: 41.0425, lon: 29.00722}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  access: {value: open, source: "https://istanbulclues.com/istanbul-besiktas-district/", note: "streets, shops and a fish market; ferries come from Üsküdar and Kadıköy (page of December 2023)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beşiktaş"
+  picture: "Kara Kartal Anıtı 2026-10-29 15.21.01 1793276509.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beşiktaş"
+  - "https://tr.wikipedia.org/wiki/Sinanpaşa,_Beşiktaş"
+  - "https://de.wikipedia.org/wiki/Beşiktaş"
+  - "https://istanbulclues.com/istanbul-besiktas-district/"
+  - "https://tr.wikipedia.org/wiki/Beşiktaş"
+unmodelled:
+  - fact: "The admiral Barbaros Hayreddin had his waterside house in Beşiktaş and lies in the tomb Sinan built there for him, who died in 1546"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Zübeyde Hanım, the mother of Mustafa Kemal Atatürk, lived in the old quarter of Beşiktaş"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Mustafa Kemal Atatürk stayed in his mother's house in Akaretler, Beşiktaş, before the War of Independence"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The market quarter by the ferry pier, called Çarşı or Köyiçi, with its fish market, meyhanes, cafés and dessert shops.
+  It is the home ground of the football club Beşiktaş, whose supporters meet at the fish market on match days, and whose
+  group is called Çarşı as well. The monument to Barbaros Hayreddin, his tomb, the Sinan Pasha Mosque and the Naval
+  Museum stand by the pier.
+  The admiral moored his fleet in the bay. In the 17th century the bay was filled in for a garden of the sultans, whose
+  palaces then made the quarter grow.
+  The name is read as cradle stone, after a relic of Bethlehem kept in a church, or as five stones, after the pillars
+  for mooring ships.
+  In Byzantine times the place was Diplokionion, the double column (English article);
+  modern historians doubt it (Turkish article).
+  Wikidata's item is the whole district, which runs up the shore past Bebek and inland to Levent; Q6092189 is the
+  quarter, which is the municipal neighbourhood Sinanpaşa today, by the Turkish article. This file is of the quarter,
+  and the point is the English article's, by the pier.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cengelkoy
+ids: {wikidata: Q2921300}
+statements:
+  name: Çengelköy
+  alias: [Sophianai, Protos Diskos]
+  shape: area
+  location: {lat: 41.051, lon: 29.0515}
+  outline: {osm: relation/9463376}
+  placed_in: Turkey > Istanbul > Üsküdar
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus", note: "restaurants by the pier; bus 15 and ferries"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Çengelköy"
+  picture: "Çengelköy.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Çengelköy"
+  - "https://tr.wikipedia.org/wiki/Çengelköy"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+unmodelled: []
+notes: |
+  A former fishing village on the Asian shore between Beylerbeyi and Kuleli, where people come to eat by the pier with
+  the Bosphorus in front.
+  It was famous for its small cucumbers, which are grown elsewhere now. The Sadullah Pasha and the Abdullah Ağa yalı
+  stand on the water, and cannot be entered (Wikivoyage, of the first).
+  The Greek church of Saint George is seldom open; most who lived here until the 1960s were Greeks (Turkish article).
+  On the hill the Vahdettin Pavilion is a residence of the president. In 2013 its wooden house of about 1900 was
+  replaced by a copy in concrete, and the ground is guarded.
+  Its Byzantine name came from the palace Justin II built nearby for Sophia. The name may mean hook village; other
+  stories trace it to an admiral or to crabs.
+  The article's and Wikidata's point lies inland of the village; the point is that of the pier, by Wikivoyage.

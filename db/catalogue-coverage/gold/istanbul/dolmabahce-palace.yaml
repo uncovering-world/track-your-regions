@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dolmabahce-palace
+ids: {wikidata: Q274141}
+statements:
+  name: Dolmabahçe Palace
+  alias: [Dolmabahçe Sarayı]
+  shape: area
+  location: {lat: 41.03944, lon: 29.00167}
+  outline: {osm: way/24826707}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  construction:
+    - {from: "1843", until: "1856", source: "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi", note: "by its keeper, the National Palaces; the English article ends the building in 1853 and the Turkish one gives 1855 and 1856"}
+  maker:
+    - {value: Garabet Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Dolmabahçe_Palace", note: "also written Karabet; the infobox names him alone"}
+    - {value: Nigoğayos Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Dolmabahçe_Palace", note: "his son, also Nigoğos or Nikoğos"}
+    - {value: Ohannes Serveryan, role: architect, source: "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi", note: "one of the four court master builders named; the English article's Evanis Kalfa"}
+    - {value: James William Smith, role: builder, source: "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi", note: "the fourth of the court master builders named"}
+  use:
+    - {value: royal residence, from: "1856", until: "1924", source: "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi", note: "six sultans, from Abdülmecid I to Mehmed VI, and then the last caliph, Abdülmecid, from 1922; Abdülhamid II left it for Yıldız, by the Turkish article after 236 days"}
+    - {value: presidential residence, from: "1927", until: "1949", source: "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi", note: "Atatürk's on his stays in Istanbul until 1938, then İsmet İnönü's"}
+    - {value: state guest house, until: "", source: "https://tr.wikipedia.org/wiki/Dolmabahçe_Sarayı", note: "after the single-party years: Gronchi, Faisal of Iraq, Sukarno and de Gaulle"}
+    - {value: museum, from: "1984", source: "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi", note: "with its own furniture. The Turkish article has the public let in one day a week from 1952, and an official opening on 10 July 1964"}
+  closure:
+    - {from: "1971-01-14", until: "1979-06-25", source: "https://tr.wikipedia.org/wiki/Dolmabahçe_Sarayı"}
+    - {from: "1979-10-12", until: "1979-12~", source: "https://tr.wikipedia.org/wiki/Dolmabahçe_Sarayı", note: "opened again about two months later"}
+    - {from: "1981-06-16", until: "1981-07", source: "https://tr.wikipedia.org/wiki/Dolmabahçe_Sarayı", note: "opened again a month later"}
+  access: {value: open, source: "https://istanbulclues.com/dolmabahce-palace-entrance-fee/", note: "ticket offices 09:00-17:00; 2,000 TL for foreigners in December 2026, one ticket for the Selamlık, the Harem and the Painting Museum, with an audio guide. Museum Pass Istanbul is not taken, and no photographs are allowed indoors"}
+  season_rule: {value: "every day but Monday; shut on 1 January and on the first day of Ramazan Bayramı and Kurban Bayramı", source: "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi"}
+  visible: something
+  address: "Vişnezade Mahallesi Dolmabahçe Caddesi, Beşiktaş"
+  website: "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dolmabahçe_Palace"
+  stood: {from: "1856", source: "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi", note: "opened on 7 June 1856, by the Turkish article"}
+  picture: "Palacio de Dolmabahçe, Estambul, Turquía, 2024-09-29, DD 24.jpg"
+kinds:
+  palaces-and-residences: {}
+  famous-peoples-places: {type: place-of-death}
+sources:
+  - "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi"
+  - "https://en.wikipedia.org/wiki/Dolmabahçe_Palace"
+  - "https://tr.wikipedia.org/wiki/Dolmabahçe_Sarayı"
+  - "https://istanbulclues.com/dolmabahce-palace-entrance-fee/"
+unmodelled:
+  - fact: "Mustafa Kemal Atatürk died in Dolmabahçe Palace on 10 November 1938, and his room is among the highlights of a visit"
+    class: person-tie
+    missing: "a person's tie to a place, and its day"
+  - fact: "The National Palaces Painting Museum, in the former Crown Prince's residence of Dolmabahçe Palace, opened in 2014 and again after a renovation in January 2021"
+    class: part-state
+    missing: "the use and the closure of one building of a palace that has no file of its own"
+notes: |
+  The palace the sultans built in the taste of Europe when Topkapı had come to seem old, along some 600 m of the
+  Bosphorus shore. By the English article it is the largest palace in Turkey, with 285 rooms. The Selamlık, for affairs
+  of state, and the Harem stand on either side of the Ceremonial Hall, whose chandelier weighs 4.5 tonnes. Long told as
+  a gift of Queen Victoria, it was paid for by the sultan, as a receipt found in 2006 shows. The staircase with crystal
+  balusters is the other sight guides name.
+  The name means filled garden: the bay here was filled in for a garden of the sultans, by its keeper from the 17th
+  century, and wooden pavilions called the Beşiktaş Waterfront Palace stood in it until Abdülmecid I had them pulled
+  down.
+  Hacı Said Ağa and then Esseyyid Ali Şahin Bey oversaw the works. Séchan worked on the decoration (Turkish article).
+  When Mehmed V came back to the palace it was restored, with Mihran Mesrobyan as the chief architect.

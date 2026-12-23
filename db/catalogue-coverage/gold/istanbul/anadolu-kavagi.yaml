@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: anadolu-kavagi
+ids: {wikidata: Q483717}
+statements:
+  name: Anadolu Kavağı
+  alias: [Anadolukavağı, Hieron]
+  shape: area
+  location: {lat: 41.17444, lon: 29.08944}
+  placed_in: Turkey > Istanbul > Beykoz
+  access: {value: open, source: "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/", note: "the long cruise from Eminönü stops here for about three hours, from about 12:25 to 15:00 (page of April 2026). Boats cross from Sarıyer too, and bus 15A comes from Kavacık, by the Turkish article"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Anadolukavağı"
+  picture: "Istanbul PB096519raw (4118526087).jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Anadolu_Kavağı"
+  - "https://tr.wikipedia.org/wiki/Anadolu_Kavağı"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+  - "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/"
+  - "https://en.wikipedia.org/wiki/Anadolukavağı"
+unmodelled:
+  - fact: "Marshal Fevzi Çakmak was born in Anadolu Kavağı"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The last village on the Asian shore that the ferries reach, where the long Bosphorus cruise turns round. People eat
+  fish by the pier and climb to Yoros Castle on the hill for the view of the Black Sea. Some 1,262 people live here (end
+  of 2024).
+  Fishing was the main living once, and ships sheltered here from storms. After the Second World War the army closed the
+  ground to the north, and for long the village was hard to reach by land.
+  The Ali Reis Mosque by the pier is of 1593; a tree fell on it in a storm in 2019, and it has been restored
+  (Wikivoyage).

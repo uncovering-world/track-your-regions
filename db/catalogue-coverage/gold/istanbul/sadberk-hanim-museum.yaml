@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sadberk-hanim-museum
+ids: {wikidata: Q3300324}
+statements:
+  name: Sadberk Hanım Museum
+  alias: [Sadberk Hanım Müzesi]
+  shape: point
+  location: {value: {lat: 41.16301, lon: 29.04817}, source: "https://www.openstreetmap.org/way/1112132469"}
+  outline: {osm: way/1112132469}
+  placed_in: Turkey > Istanbul > Sarıyer
+  construction:
+    - {from: "18XX", until: "18XX", source: "https://en.wikipedia.org/wiki/Sadberk_Hanım_Museum", note: "the Azaryan Yalısı, a wooden house of the Azarian family"}
+    - {from: "1978", until: "1980", source: "https://en.wikipedia.org/wiki/Sadberk_Hanım_Museum", note: "turned into a museum"}
+    - {until: "1988", source: "https://en.wikipedia.org/wiki/Sadberk_Hanım_Museum", note: "the house next to it built anew in concrete behind a front copied from the old one, the Sevgi Gönül wing; the work took two years and it opened on 24 October 1988"}
+  maker:
+    - {value: Sedat Hakkı Eldem, role: architect, source: "https://en.wikipedia.org/wiki/Sadberk_Hanım_Museum", note: "the conversion of 1978-1980"}
+    - {value: İbrahim Yalçın, role: architect, source: "https://en.wikipedia.org/wiki/Sadberk_Hanım_Museum", note: "the Sevgi Gönül wing"}
+  use:
+    - {value: residence, until: "1978", source: "https://en.wikipedia.org/wiki/Sadberk_Hanım_Museum", note: "of the Azarian family, and from 1950 a summer house of the Koç family"}
+    - {value: museum, from: "1980-10-14", source: "https://en.wikipedia.org/wiki/Sadberk_Hanım_Museum"}
+  access: {value: open, source: "https://www.sadberkhanimmuzesi.org.tr/en/visit", note: "10:00-17:00; 450 TL (December 2026). No ramp and no lift"}
+  season_rule: {value: "every day but Wednesday; shut on 1 January and on the first day of the religious holidays", source: "https://www.sadberkhanimmuzesi.org.tr/en/visit"}
+  visible: something
+  address: "Piyasa Caddesi No: 25, Büyükdere, 34453 Sarıyer"
+  website: "https://www.sadberkhanimmuzesi.org.tr/"
+  founded: {from: "1974", source: "https://tr.wikipedia.org/wiki/Sadberk_Hanım_Müzesi", note: "by the Vehbi Koç Foundation"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sadberk_Hanım_Museum"
+  stood: {from: "18XX", source: "https://en.wikipedia.org/wiki/Sadberk_Hanım_Museum", note: "the Azaryan Yalısı"}
+  picture: "Sadberkhanımmüzesi1.jpg"
+kinds:
+  art-museums: {}
+  archaeology: {type: museum}
+sources:
+  - "https://en.wikipedia.org/wiki/Sadberk_Hanım_Museum"
+  - "https://tr.wikipedia.org/wiki/Sadberk_Hanım_Müzesi"
+  - "https://www.sadberkhanimmuzesi.org.tr/en/visit"
+  - "https://istanbulclues.com/sadberk-hanim-museum/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"
+  - "https://visit.istanbul/sadberk-hanim-museum"
+  - "https://www.openstreetmap.org/way/1112132469"
+unmodelled:
+  - fact: "The family of Vehbi and Sadberk Koç spent its summers in the Azaryan Yalısı from 1950 to 1978"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Two wooden-fronted waterside houses at Büyükdere with some 20,000 objects. The Azaryan Yalısı has Ottoman dress,
+  embroidery and İznik tiles, begun with what Sadberk Koç had collected; the wing beside it has the archaeology of
+  Anatolia from 6000 BC to the end of Byzantium, with the Hüseyin Kocabaş collection bought in 1983. It was the first
+  private museum in Turkey, founded in her memory by the foundation of her husband, Vehbi Koç.
+  To see the inside of a yalı is worth the visit by itself (Wikivoyage). The crossed mouldings on its front gave it the
+  name Vidalı Yalı.
+  The museum is meant to move one day to a warehouse on the Golden Horn, in the Tersane Istanbul project (English
+  article).

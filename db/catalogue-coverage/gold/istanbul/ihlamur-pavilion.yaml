@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ihlamur-pavilion
+ids: {wikidata: Q2330055}
+statements:
+  name: Ihlamur Pavilion
+  alias: [Ihlamur Kasrı, Ihlamur Kasırları, Ihlamur Palace, Linden Palace, Linden Pavilion, Nüzhetiye]
+  shape: area
+  location: {lat: 41.05083, lon: 29.00167}
+  outline: {osm: way/24805007}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  construction:
+    - {from: "1849", until: "1855", source: "https://www.millisaraylar.gov.tr/Lokasyon/7/Ihlamur-Kasri", note: "two houses for Sultan Abdülmecid I, in place of a plain vineyard lodge"}
+  maker:
+    - {value: Nigoğayos Balyan, role: architect, source: "https://tr.wikipedia.org/wiki/Ihlamur_Kasrı", note: "Nigoğos in that article"}
+  use:
+    - {value: royal pavilion, from: "1855", until: "", source: "https://www.millisaraylar.gov.tr/Lokasyon/7/Ihlamur-Kasri", note: "for the sultans' days out, and for guests of state"}
+    - {value: museum, from: "1951~", until: "1966", source: "https://www.millisaraylar.gov.tr/Lokasyon/7/Ihlamur-Kasri", note: "the city's Museum of the Tanzimat"}
+    - {value: museum, from: "1985", source: "https://www.millisaraylar.gov.tr/Lokasyon/7/Ihlamur-Kasri", note: "a palace museum, with its own furniture"}
+  access: {value: open, source: "https://www.millisaraylar.gov.tr/Lokasyon/7/Ihlamur-Kasri", note: "ticket office 09:00-17:00; 280 TL for foreigners in December 2026, the garden alone 60 TL"}
+  season_rule: {value: "every day but Monday; shut on 1 January and on the first day of Ramazan Bayramı and Kurban Bayramı", source: "https://www.millisaraylar.gov.tr/Lokasyon/7/Ihlamur-Kasri"}
+  visible: something
+  address: "Türkali Mah. Hakkı Yeten Cad. No:1, Beşiktaş"
+  website: "https://www.millisaraylar.gov.tr/Lokasyon/7/Ihlamur-Kasri"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ihlamur_Pavilion"
+  stood: {from: "1855", source: "https://www.millisaraylar.gov.tr/Lokasyon/7/Ihlamur-Kasri"}
+  picture: "Ihlamur Palace Ceremonial House 01.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://www.millisaraylar.gov.tr/Lokasyon/7/Ihlamur-Kasri"
+  - "https://tr.wikipedia.org/wiki/Ihlamur_Kasrı"
+  - "https://en.wikipedia.org/wiki/Ihlamur_Pavilion"
+  - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"
+unmodelled: []
+notes: |
+  Two small stone houses in a garden behind high walls, in a valley between Beşiktaş, Yıldız and Nişantaşı that was
+  named after its lindens. The Merasim Köşkü, with a baroque stair on its front, was for the sultan and his ceremonies;
+  the plainer Maiyet Köşkü for his suite and sometimes his harem. They were for a day's rest. Abdülmecid received the
+  poet Lamartine in the lodge that stood here before, in 1846, and the kings of Bulgaria and Serbia were guests in 1910.
+  Stones in the valley mark the shots of Selim III and Mahmud II, who came here to shoot with their archers.
+  Wikivoyage has the entry free; the National Palaces' own page asks a ticket.

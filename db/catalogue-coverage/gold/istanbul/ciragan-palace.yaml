@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ciragan-palace
+ids: {wikidata: Q273225}
+statements:
+  name: Çırağan Palace
+  alias: [Çırağan Sarayı, Çırağan Palace Kempinski]
+  shape: point
+  location: {value: {lat: 41.04336, lon: 29.01537}, source: "https://www.openstreetmap.org/way/498861861"}
+  outline: {osm: way/498861861}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  construction:
+    - {until: "1805", source: "https://de.wikipedia.org/wiki/Çırağan-Palast", note: "a palace for Selim III"}
+    - {from: "1834", until: "", source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı", note: "a new palace, for Mahmud II"}
+    - {from: "1863", until: "1871", source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı", note: "for Sultan Abdülaziz; the English article has it built in 1863-1867, with work on the inside until 1872"}
+    - {from: "1987", until: "1992", source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı", note: "the burnt shell built up again, and a new hotel house beside it, opened in 1990"}
+  maker:
+    - {value: Krikor Balyan, role: architect, source: "https://de.wikipedia.org/wiki/Çırağan-Palast", note: "the palace of 1805"}
+    - {value: Garabet Balyan, role: architect, source: "https://de.wikipedia.org/wiki/Çırağan-Palast", note: "the palace of Mahmud II"}
+    - {value: Nigoğayos Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Çırağan_Palace", note: "the design"}
+    - {value: Sarkis Balyan, role: builder, source: "https://en.wikipedia.org/wiki/Çırağan_Palace", note: "with Hagop; the Turkish article has him as the contractor with Kirkor Narsisyan"}
+    - {value: Hagop Balyan, role: builder, source: "https://en.wikipedia.org/wiki/Çırağan_Palace"}
+    - {value: Kirkor Narsisyan, role: builder, source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı"}
+    - {value: Kumagai Gumi, role: builder, source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı", note: "the rebuilding from 1987"}
+    - {value: Yüksel İnşaat, role: builder, source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı", note: "the rebuilding from 1987"}
+  use:
+    - {value: royal residence, from: "1805", until: "1904-08-29", source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı", note: "in three palaces one after another; the last was Abdülaziz's until March 1876, then the house where the deposed Murad V was held until he died; he lived in the Harem building, a school today"}
+    - {value: parliament, from: "1909-11-14", until: "1910-01-19", source: "https://en.wikipedia.org/wiki/Çırağan_Palace"}
+    - {value: barracks, from: "1918~", until: "", source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı", note: "a French engineer unit in the ruins during the occupation of Istanbul after the First World War"}
+    - {value: football ground, from: "1930", until: "", source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı", note: "the garden, as Şeref Stadyumu, of Beşiktaş"}
+    - {value: store of building material, from: "1946", until: "", source: "https://de.wikipedia.org/wiki/Çırağan-Palast", note: "the city's, in the ruin and its park, handed to it in that year"}
+    - {value: hotel, from: "1990", source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı", note: "in the new house; the palace itself opened in 1992, by both articles, and on 15 January 1991 by https://cabistanbul.com/post/ciragan-kempinski-hotel"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-ortakoy-neighborhood/", note: "a hotel, open to its guests alone, but one may have a coffee in its courtyard (page of January 2025); its restaurants take reservations"}
+  visible: something
+  address: "Çırağan Caddesi 32, 34349 Beşiktaş"
+  website: "https://www.kempinski.com/en/ciragan-palace"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Çırağan_Palace"
+  stood:
+    - {from: "1805", until: "1834~", reason: demolished, source: "https://de.wikipedia.org/wiki/Çırağan-Palast"}
+    - {from: "183X", until: "1857", reason: demolished, source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı"}
+    - {from: "1871", until: "1910-01-19", reason: destroyed, source: "https://tr.wikipedia.org/wiki/Çırağan_Sarayı", note: "burnt out in five hours; the outer walls stayed"}
+    - {from: "1992", source: "https://en.wikipedia.org/wiki/Çırağan_Palace", note: "the palace restored"}
+  picture: "Istanbul asv2020-02 img59 Çırağan Palace.jpg"
+kinds:
+  palaces-and-residences: {}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Çırağan_Palace"
+  - "https://tr.wikipedia.org/wiki/Çırağan_Sarayı"
+  - "https://de.wikipedia.org/wiki/Çırağan-Palast"
+  - "https://istanbulclues.com/istanbul-ortakoy-neighborhood/"
+  - "https://cabistanbul.com/post/ciragan-kempinski-hotel"
+  - "https://visit.istanbul/ciragan-palace"
+  - "https://www.openstreetmap.org/way/498861861"
+unmodelled:
+  - fact: "Sultan Murad V was held at Çırağan Palace after he was deposed in 1876, and died there on 29 August 1904"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A marble palace on the shore between Beşiktaş and Ortaköy, today the grand part of a hotel: the outer walls are
+  Abdülaziz's, the inside is of the rebuilding after 1987. A bridge over the street joins it to Yıldız Park behind. The
+  hotel has 317 rooms and suites, 11 of them in the old palace, and the restaurant Tuğra is in the palace (Cab Istanbul,
+  October 2026).
+  It replaced earlier palaces of the name on the same ground, which the articles date differently: a yalı of the time of
+  Ahmed III, whose torchlit parties gave the name, a palace of 1805 by Krikor Balyan (German article), and one Mahmud II
+  began in 1834. The Turkish article has Abdülmecid pull that one down in 1857.
+  The city's guide visit.istanbul is wrong on its building: it gives 1853-1856 and an architect, Charles de Bonnechose,
+  whom none of the three articles names.

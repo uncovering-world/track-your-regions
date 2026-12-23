@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bosphorus-bridge
+ids: {wikidata: Q4484}
+statements:
+  name: Bosphorus Bridge
+  alias: [15 July Martyrs Bridge, 15 Temmuz Şehitler Köprüsü, Boğaziçi Köprüsü, Boğaz Köprüsü, First Bridge, Birinci Köprü, First Bosphorus Bridge]
+  shape: line
+  location: {lat: 41.04528, lon: 29.03444}
+  line: {osm: way/4476153}
+  length_km: {value: 1.56, source: "https://en.wikipedia.org/wiki/Bosphorus_Bridge"}
+  placed_in:
+    - Turkey > Istanbul > Beşiktaş
+    - Turkey > Istanbul > Üsküdar
+  construction:
+    - {from: "1970-02-20", until: "1973-10-30", source: "https://tr.wikipedia.org/wiki/15_Temmuz_Şehitler_Köprüsü"}
+  maker:
+    - {value: Gilbert Roberts, role: designer, source: "https://en.wikipedia.org/wiki/Bosphorus_Bridge", note: "of the British firm Freeman Fox & Partners"}
+    - {value: William Brown, role: designer, source: "https://en.wikipedia.org/wiki/Bosphorus_Bridge", note: "of the same firm"}
+    - {value: Michael Parsons, role: designer, source: "https://en.wikipedia.org/wiki/Bosphorus_Bridge", note: "of the same firm"}
+    - {value: Hochtief, role: builder, source: "https://en.wikipedia.org/wiki/Bosphorus_Bridge"}
+    - {value: Cleveland Bridge & Engineering Company, role: builder, source: "https://en.wikipedia.org/wiki/Bosphorus_Bridge"}
+    - {value: Enka, role: builder, source: "https://en.wikipedia.org/wiki/Bosphorus_Bridge"}
+  use:
+    - {value: road bridge, from: "1973-10-30", source: "https://en.wikipedia.org/wiki/Bosphorus_Bridge", note: "for a toll, since 1 January 2023 both ways"}
+  access: {value: restricted, source: "https://en.wikipedia.org/wiki/Bosphorus_Bridge", note: "by car or bus; nobody may walk over it, as people could in its first years. The city's marathon crosses it once a year"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bosphorus_Bridge"
+  stood: {from: "1973-10-30", source: "https://en.wikipedia.org/wiki/Bosphorus_Bridge"}
+  picture: "Bosphorus Bridge1.JPG"
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Bosphorus_Bridge"
+  - "https://tr.wikipedia.org/wiki/15_Temmuz_Şehitler_Köprüsü"
+  - "https://de.wikipedia.org/wiki/Brücke_der_Märtyrer_des_15._Juli"
+unmodelled: []
+notes: |
+  The first bridge between Europe and Asia over the Bosphorus, from Ortaköy to Beylerbeyi, opened a day after the
+  republic turned fifty. The span between its towers is 1,074 m, the towers are 165 m high, and the road hangs 64 m
+  above the water. When it was finished only three bridges in the world, all American, had a longer span.
+  Coloured lamps have lit it at night since 2007.
+  Soldiers held it in the attempted coup of 15 July 2016, and the government named it after those who died there; people
+  go on saying the first bridge or the Bosphorus bridge.
+  Darius I had his army cross the strait on a bridge of boats, by Herodotus.
