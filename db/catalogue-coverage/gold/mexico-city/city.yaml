@@ -1,0 +1,68 @@
+complete: true
+# The fields Mexico City's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+fields:
+  name: 1
+  stood: 1
+  founded: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1
+notes: |
+  Every line of the survey has a file; none is skipped. Eight subjects are added: the World Heritage properties of the
+  historic centre with Xochimilco and of the university's central campus, the Camino Real de Tierra Adentro, the old
+  basilica of Guadalupe, the Arena Coliseo, the convent in the Desierto de los Leones, Barragán's chapel at Tlalpan,
+  and Rivera's murals at the education ministry. The Fuente de Cibeles is a copy, so its original in Madrid has a file
+  in the folder world. The outlines and lines are read from OpenStreetMap's planet data of December 2026. The Bosque
+  de Chapultepec, the Autódromo, the campus property, the UNAM's botanical garden, the Anahuacalli, La Lagunilla, the
+  volcano Teuhtli, the old towns of Coyoacán and Tlalpan, and Tepotzotlán and Mixquic have none, since the map draws
+  no ground of theirs. The outline of the Centro Histórico is the protected zone of 1980, wider than the quarter
+  guides walk. The six day trips state no line: each guide has a way of its own. Dishes, drinks, customs and festivals
+  are at no point.
+  What was shut late in 2026, by the pages read in December: the ways up the Ajusco since the storm of 28 November,
+  the stairs of the Pyramid of the Sun in September, the upper bodies of the Pyramid of the Moon, the site museum of
+  the Polyforum, and in part Cuicuilco, where works began in spring. A place wholly shut says so in its access, and a
+  part shut is a gap of the class part-state.
