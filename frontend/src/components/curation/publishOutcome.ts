@@ -2,8 +2,7 @@
  * What an answer to a held card did, in one line above the queue.
  *
  * The card steps aside at the press (#2718), so this is the only place a publication's
- * skipped claim, its failed re-placement — or a
- * refusal's "and four things are still waiting" — can be said at all.
+ * skipped claim — or a refusal's "and four things are still waiting" — can be said at all.
  *
  * Its own module because two screens read it: the gated card writes it, and
  * `ReviewQueue.tsx` says the same sentence after an admission override that
@@ -15,7 +14,6 @@ import {
   type PublishResult,
 } from '../../api/curation';
 import { plural } from '../../utils/plural';
-import { worldViewList } from '../../utils/worldViewList';
 import { fieldLabel } from './fieldMeaning';
 import { placeInSentence } from '@tyr/shared/commemorates';
 
@@ -55,11 +53,9 @@ function partOutcomes(data: PublishResult): string[] {
 /**
  * One answer sent as two requests — a kind section's held rows by name, then
  * its unread contents (#1599) — reported as the one answer it was: the held
- * half from the first response, the contents from the second, and a failed
- * re-placement from either, since each can move the place.
+ * half from the first response, the contents from the second.
  */
 export function mergedPublishResult(held: PublishResult, contents: PublishResult): PublishResult {
-  const failedWorldViews = [...(held.placementFailedWorldViews ?? []), ...(contents.placementFailedWorldViews ?? [])];
   return {
     ...contents,
     appliedFields: held.appliedFields,
@@ -68,20 +64,10 @@ export function mergedPublishResult(held: PublishResult, contents: PublishResult
     partsNotFound: held.partsNotFound,
     fromSyncLogId: held.fromSyncLogId,
     heldLeftOpen: held.heldLeftOpen,
-    ...(held.placementFailed || contents.placementFailed
-      ? { placementFailed: true as const, placementFailedWorldViews: failedWorldViews.length > 0 ? failedWorldViews : undefined }
-      : { placementFailed: undefined, placementFailedWorldViews: undefined }),
   };
 }
 
-/**
- * What the publication did, in one sentence, plus a second when it went wrong
- * halfway.
- *
- * `placementFailed` is the one the response carries that nothing would otherwise
- * say: a publication that landed while re-placing the object failed is a success
- * with stale regions — which must not read as an unqualified one.
- */
+/** What the publication did, in one sentence. */
 export function publishOutcomeFor(
   item: { name: string }, data?: PublishResult,
 ): string | undefined {
@@ -112,24 +98,7 @@ export function publishOutcomeFor(
   // fields and the table does not draw all of them.
   if (data.heldLeftOpen > 0) parts.push('the rest of the card is still waiting');
 
-  const outcome = `${placeInSentence(item.name, 'start')}: ${parts.join('; ')}.`;
-  if (!data.placementFailed) return outcome;
-  // Named, and addressed to someone who cannot fix it. Re-assigning regions is
-  // admin-only end to end, and this page's ordinary reader is a region- or
-  // kind-scoped curator — so the actionable step is to hand an admin the
-  // object and the world views, which means the sentence has to contain them.
-  // Ids come along with the names because that is what an admin works from.
-  // Bent by what the same sentence just printed, and keyed on a *named* world view
-  // rather than on the array's length: `worldViewList` joins several — one failure per
-  // world view is its ordinary shape — and the two shapes that name none are `[]` and
-  // the single `{id: null}` the server sends when listing the world views is itself what
-  // failed, which renders "every world view — they could not even be listed". Counting
-  // that one as length 1 put "that world view" under a plural sentence, in the line
-  // written to be handed to an admin word for word.
-  const failed = data.placementFailedWorldViews;
-  const failedOne = failed?.length === 1 && failed[0].id !== null;
-  return `${outcome} Its regions were not recomputed in ${worldViewList(data.placementFailedWorldViews)} — only an admin can `
-    + `run a re-assignment, so tell one this object and ${failedOne ? 'that world view' : 'those world views'}.`;
+  return `${placeInSentence(item.name, 'start')}: ${parts.join('; ')}.`;
 }
 
 

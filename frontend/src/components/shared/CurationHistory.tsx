@@ -34,7 +34,6 @@ import {
 } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
-import { worldViewList } from '../../utils/worldViewList';
 import { leadingNameOf } from '../../utils/displayName';
 import { LoadingSpinner } from './LoadingSpinner';
 import { CurationActTable, type ActEntry } from './CurationActTable';
@@ -144,11 +143,7 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
   // Every take-back here is an answer of the curate dialog's (#2718): it re-reads the place,
   // its list and the queue, where a pair or a candidate is asked about again, and each names
   // what else it touched. The history itself is read afresh after each.
-  // What a saved answer did beyond itself, as a re-placement that failed: said under the history.
-  const [notice, setNotice] = useState<string | null>(null);
-  const answer = useReviewAnswer({
-    placeId: experienceId, regionId, scope: 'history', waitsForQueue: false, onDone: (message) => setNotice(message ?? null),
-  });
+  const answer = useReviewAnswer({ placeId: experienceId, regionId, scope: 'history', waitsForQueue: false });
   const historyRead = () => queryClient.invalidateQueries({ queryKey: queryKeys.experience.curationLogAll });
 
   // The folded place is a place again, back in every list and on the map with the kinds it
@@ -180,18 +175,12 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
   // The place stands as its sources say again, its group's parts gone, and is asked again in the queue.
   const takeBackSeries = (answerLogId: number) => answer.press({
     send: () => takeBackSeriesAnswer(experienceId, answerLogId),
-    outcome: (data) => (data.placementFailed
-      ? `It could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
-      : undefined),
     onSaved: () => { historyRead(); invalidateExperiences(queryClient, { experienceId }); },
   });
 
   // The place is back in the kind, on its lists and its map, as the card's put-back puts it.
   const takeBackKept = (membershipId: number, keptOutLogId: number) => answer.press({
     send: () => takeBackKeepOut(experienceId, membershipId, keptOutLogId),
-    outcome: (data) => (data.placementFailed
-      ? `It could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
-      : undefined),
     onSaved: () => { historyRead(); invalidateExperiences(queryClient, { experienceId }); },
   });
 
@@ -224,7 +213,6 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
 
       <Collapse in={open}>
         <AnswerRefusal reason={answer.refusal} />
-        {notice && <Alert severity="warning" sx={{ py: 0 }} onClose={() => setNotice(null)}>{notice}</Alert>}
         <Box sx={{ maxHeight: 240, overflowY: 'auto' }}>
           {logQuery.isLoading && (
             <LoadingSpinner size={20} padding="8px 0" />

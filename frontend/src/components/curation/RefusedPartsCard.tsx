@@ -31,7 +31,6 @@ import { creatorsBrief } from '../../utils/creatorList';
 import { madeWords } from '../shared/periodWords';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl, wikipediaWords } from '../../utils/wikidataLinks';
-import { worldViewList } from '../../utils/worldViewList';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import type { UnseenReason } from '../shared/PointCorrection';
 import { GatedRow, ItemHeader } from './queueCard';
@@ -110,12 +109,7 @@ export function askedAgainOutcome(
     works > 0 ? plural(works, 'work') : null,
   ].filter(Boolean).join(' and ');
   const counted = whatFollows(stillOffered, points > 0);
-  // Where the re-placement failed: named for an admin through the helper every
-  // other placement line uses, since a curator cannot re-assign anything.
-  const stale = data?.placementFailed
-    ? ` ${placeInSentence(objectName, 'start')} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)} — tell an admin.`
-    : '';
-  return `${parts || 'Nothing'} under ${placeInSentence(objectName)} is asked about again.${counted}${stale}`;
+  return `${parts || 'Nothing'} under ${placeInSentence(objectName)} is asked about again.${counted}`;
 }
 
 /**

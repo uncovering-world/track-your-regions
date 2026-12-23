@@ -27,7 +27,6 @@ import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { formatCoordinates } from '../../utils/coordinateParser';
 import { describeMove, distanceLabel, moveLabel } from '../../utils/moveDescription';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
-import { worldViewList } from '../../utils/worldViewList';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { LocationPicker } from '../shared/LocationPicker';
 import { AnswerChoice, NotSure, saveLabel } from '../shared/ReasonPick';
@@ -189,9 +188,6 @@ export function BorderAskCard({ item, onDone, onSkip }: { item: ReviewQueueItem;
     answering.press({
       send: () => answerBorderAsk(item.id, answer.body),
       said: answer.said,
-      outcome: (data) => (data.placementFailed
-        ? `${placeInSentence(item.name, 'start')} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
-        : undefined),
       // Answered elsewhere, or its point or the border moved: the queue is read again.
       onRefused: (error) => {
         if (error instanceof ApiError && error.status === 409) invalidateExperiences(queryClient, { experienceId: item.id });

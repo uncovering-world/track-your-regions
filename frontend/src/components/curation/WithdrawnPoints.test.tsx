@@ -250,32 +250,7 @@ describe('WithdrawnCard', () => {
     expect(mockedState.mock.calls[0][2]).not.toHaveProperty('gone');
   });
 
-  // The wiring, not the wording: `placementNotice` is pinned three ways above, and none of
-  // that reaches the page unless the reply is read. This is the line that came apart once
-  // — lost against `MissingCard`'s idiom, the one endpoint with nothing after its
-  // `client.release()` — and `onDone` is the page's `refresh`, whose first argument *is*
-  // the notice, so the two spellings differ by a rendered alert against silence. Paired
-  // with the success case, since a notice-always spelling satisfies one of the two.
-  it('hands the page the placement failure, so a point in no region is reported', async () => {
-    const onDone = vi.fn();
-    mockedState.mockResolvedValue({
-      recordId: 9101,
-      experienceId: 1592,
-      sourceMembership: 'present',
-      gone: false,
-      offeredToReaders: true,
-      placementFailed: true,
-      placementFailedWorldViews: [{ id: 4, name: 'Base layer' }],
-    });
-    renderCard({}, onDone);
-
-    fireEvent.click(screen.getByRole('button', { name: /false alarm/i }));
-
-    await waitFor(() => expect(onDone).toHaveBeenCalled());
-    expect(onDone.mock.calls[0][0]).toContain('Base layer (world view 4)');
-  });
-
-  it('says nothing to the page when the verdict and the placement both landed', async () => {
+  it('says nothing to the page when the verdict landed', async () => {
     const onDone = vi.fn();
     renderCard({}, onDone);
 

@@ -30,7 +30,6 @@ import { queryKeys } from '../../api/queryKeys';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { distanceLabel } from '../../utils/moveDescription';
-import { placementNotice } from '../../utils/placementNotice';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl, wikipediaTitleWords } from '../../utils/wikidataLinks';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
@@ -292,7 +291,7 @@ export function SourcesCard({ item, onDone }: {
       field: field.field, membershipId: picks[field.field] ?? null,
     }))),
     said,
-    outcome: data => placementNotice(item, data) ?? outcomeOf(item.name, data.changed),
+    outcome: data => outcomeOf(item.name, data.changed),
   });
   const keepPoint = (membershipId: number) => {
     const picks = { ...chosen, location: membershipId };

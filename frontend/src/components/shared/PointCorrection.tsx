@@ -34,7 +34,6 @@ import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { correctPlace, type PlaceCorrected } from '../../api/curation';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
-import { placementNotice } from '../../utils/placementNotice';
 import { describeMove, moveLabel } from '../../utils/moveDescription';
 import { tidyLabel } from '@tyr/shared/labels';
 import { LocationPicker } from './LocationPicker';
@@ -135,8 +134,6 @@ export function correctionOutcome(place: PlaceToCorrect, correction: Correction,
     sentences.push(`Readers still do not see this place; ${REMEDY[place.unseen]}.`);
   }
   sentences.push(`The source will no longer overwrite ${claimedFields(correction)}.`);
-  const placement = placementNotice({ name: place.objectName }, reply);
-  if (placement) sentences.push(placement);
   return sentences.join(' ');
 }
 

@@ -61,7 +61,7 @@ describe('answerNoticeFor', () => {
       + '1 place left as it stands (someone else answered first).');
   });
 
-  it('groups refusals by reason, counts what was out of scope and names stale placements', () => {
+  it('groups refusals by reason, and counts what was out of scope', () => {
     const line = answerNoticeFor(result({
       answered: [answered({ did: { published: 1 } })],
       refused: [
@@ -69,13 +69,10 @@ describe('answerNoticeFor', () => {
         { kind: 'waiting', id: 6, name: 'B', error: 'Someone else answered this first' },
       ],
       outOfScope: 2,
-      placementFailed: [{ id: 1, name: 'Chartres Cathedral', worldViews: [{ id: 5, name: 'Administrative' }] }],
     }));
     expect(line).toBe('1 object published. '
       + '2 objects refused — A, B. Each: “Someone else answered this first”. '
-      + '2 objects outside your scope, left alone. '
-      + '1 object answered but could not be re-placed into its regions — Chartres Cathedral in '
-      + 'Administrative (world view 5). Tell an admin.');
+      + '2 objects outside your scope, left alone.');
   });
 
   it('says nothing was answered only when nothing at all came back', () => {

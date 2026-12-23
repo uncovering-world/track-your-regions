@@ -14,7 +14,7 @@
 import { CURATION_REASON_WORDS, REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import type { CrowdingAnswer, CrowdingAnswered, CrowdingAnswerRow, CrowdingGroupPlace } from '../../../api/crowding';
 import { plural } from '../../../utils/plural';
-import { namedWithRest, outOfScopeClause, refusalClauses, stalePlacementClause } from '../../../utils/noticeClauses';
+import { namedWithRest, outOfScopeClause, refusalClauses } from '../../../utils/noticeClauses';
 import { nounOf, type RuleWords } from './rowWords';
 import { placeInSentence } from '@tyr/shared/commemorates';
 
@@ -198,8 +198,8 @@ const DID: Record<CrowdingAnswer, string> = {
 
 /**
  * The report of an Apply, as lines: what was answered, by answer, naming the
- * places; then what the server refused and why, what landed outside the
- * curator's scope, and what published but could not be re-placed.
+ * places; then what the server refused and why, and what landed outside the
+ * curator's scope.
  */
 export function outcomeLines(result: CrowdingAnswered): string[] {
   const lines: string[] = [];
@@ -212,7 +212,6 @@ export function outcomeLines(result: CrowdingAnswered): string[] {
   }
   lines.push(...refusalClauses(result.refused.map(row => ({ name: row.name ?? `membership ${row.membershipId}`, error: row.error }))));
   lines.push(...outOfScopeClause(result.outOfScope));
-  lines.push(...stalePlacementClause(result.placementFailed));
   if (lines.length === 0) lines.push('Nothing changed.');
   return lines;
 }

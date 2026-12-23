@@ -486,26 +486,4 @@ describe('ReviewQueue', () => {
     // photographer, so without this line the name simply stops being there.
     expect(await screen.findByText(/picture credit dropped with it/)).toBeInTheDocument();
   });
-
-  it('says where an accepted coordinate left the regions behind', async () => {
-    mockedAccept.mockResolvedValue({
-      experienceId: 88,
-      applied: ['location'],
-      released: [],
-      releasedCredit: false,
-      placementFailed: true,
-      placementFailedWorldViews: [{ id: 4, name: 'Wikivoyage' }],
-      fromSyncLogId: 41,
-    });
-    mockedFetch
-      .mockResolvedValueOnce({ missing: [], conflicts: [CONFLICT], limit: 25 })
-      .mockResolvedValue({ missing: [], conflicts: [], limit: 25 });
-    renderQueue();
-
-    fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
-
-    // The place moved and its regions did not follow, which only an admin can fix.
-    expect(await screen.findByText(/coordinates applied now/)).toBeInTheDocument();
-    expect(screen.getByText(/Wikivoyage \(world view 4\)/)).toBeInTheDocument();
-  });
 });

@@ -14482,9 +14482,8 @@ failed is a success with stale regions. Read off a batch of forty, each of them 
 by opening forty histories, which is the work this endpoint exists to avoid. The same reasoning wraps every statement from the first object onwards — the loop's body and the
 closing held-count query — while the selection that runs before any of it deliberately stays
 unwrapped, because nothing has committed yet and "I could not read the source" is then the honest
-answer. Past that point the report describes publications that already exist, and the world-view
-names in it reach a person here and nowhere else, so a throw from the closing query would answer
-500 and discard them.
+answer. Past that point the report describes publications that already exist, so a throw from the
+closing query would answer 500 and discard it.
 That count is therefore `null` rather than absent or `0` when it fails, and the panel says it
 could not be counted — `0` would be a claim about the source that nothing checked.
 
@@ -15094,12 +15093,12 @@ What the card does that is not a free choice:
   card. A test pins the cast, and the card keeps one `Number(...)` as a floor under it.
 
 What the publication did is reported in the page's own notice, because the refetch takes the card
-away: which fields landed, how many parts and works became visible, and `placementFailed`, which turns
-the sentence from a success into a success with stale regions. `POST /:id/admission`'s `published`
+away: which fields landed, and how many parts and works became visible. It does not read the answer's
+`placementFailed`: the commit has placed the object already (§ Region assignment). `POST /:id/admission`'s `published`
 is reported the same way, so "put it back" says whether the row is now visible rather than leaving
 the curator to look for a second button.
 
-**A placement failure names its world views, because its reader cannot act on it.** Re-assignment is
+**A placement failure names its world views in the answer, and no screen shows them.** Re-assignment is
 admin-only end to end (`requireAdmin` on the whole admin router; `AdminDashboard` redirects everyone
 else), while this page's ordinary reader is a region- or source-scoped curator — so the response
 carries `placementFailedWorldViews` beside the flag, one entry per world view that failed, each with

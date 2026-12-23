@@ -50,7 +50,6 @@ import { setPartRecordState } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatDateTime } from '../../utils/dateFormat';
 import { claimLabel } from '../../utils/placeClaims';
-import { placementNotice } from '../../utils/placementNotice';
 import { ItemHeader } from './queueCard';
 import { useReviewAnswer, type ReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
@@ -185,11 +184,6 @@ function PointVerdict({ item, point, answer, settles, onDone }: {
       // possible, or one mis-click removes a part from the product for good.
       expected: { membership: 'present', gone: false, flagged: true },
     }),
-    // The reply is read, not discarded: a verdict can commit while re-placing the
-    // object fails, and then it is on the map (or off it) with the regions disagreeing
-    // — a state a curator can report to an admin and nobody can guess from a card
-    // that simply closed. `publishOutcomeFor` does the same for a publication.
-    outcome: data => placementNotice(item, data),
   });
 
   return (
@@ -441,7 +435,6 @@ function AnsweredVerdict({ item, point, answer, onDone }: {
         flagged: point.missingSince !== null,
       },
     }),
-    outcome: data => placementNotice(item, data),
   });
 
   const standing = TAKE_BACK.filter(v => v.holds(point));
