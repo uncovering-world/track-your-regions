@@ -474,8 +474,8 @@ by hand.
   their saved ranges, and the files already whole are read from disk. The
   host's three connections and its User-Agent policy hold as for any read.
   The attempts are counted from the build's last progress, not from its start
-  (`movedOn`, #2440). A cut that comes after a cut of another file, or with
-  more of the same file on disk, starts the count again. A read with no local
+  (`movedOn`, #2440). A cut in a file not cut before, or with
+  more of that file on disk than any earlier cut left, starts the count again. A read with no local
   copy keeps nothing of a file, so more bytes streamed count as no progress. So a build fails only
   when the network cuts it four times with nothing gained between. Readership
   reads twelve files of about 5 GB, and counted from its start it ran out of
@@ -858,7 +858,7 @@ given that table), indexes the copies and swaps the four in alone (`swapIn`'s
 `only`), recording the build under the dump date and counts of the one whose
 entities it read (`latestSubsetCounts`). It first asks the database's disk
 for what the live derived tables take (`derivedTablesSize`,
-`assertRoomForCopies`). A failure or a cancel drops its copies alone
+`assertRoomFor`). A failure or a cancel drops its copies alone
 (`dropDerivedNextTables`): the entities copy, the record and the spool a cut
 keeping build left stay, and the next build of that file still picks up
 after it. A re-derive is enough for a change to the SQL that derives, and
@@ -1360,9 +1360,15 @@ links, its redirects and its Wikidata item (`articleOfLine`, `indexLine.ts`).
   its article's item while the files are read (`house_title_staging`), since the person may stand in any
   file. With the last file the titles the articles name are looked up, and the staging is emptied.
 
-The thirty editions are about 170 GB in files of up to 700 MB. A file's local copy is deleted once
-the file is read. The build reads the newest run that has finished every edition it needs. One the
-network cut goes on from the file it was at (`house_article_parts`), with the run it began with, though a
+The thirty editions are about 170 GB in files of up to 700 MB. A build reads three files of an
+edition at once (`FILES_AT_ONCE`, `inLanes`), over the host's three connections together. One file at a time
+left the connections idle while bzip2 unpacked it: on the mini-PC a core unpacks some 10 MB of a file a second,
+about as much as the three connections bring. A file's local copy is deleted once the file is read, so
+three lie on the disk at most. The staging tables take up to 4 GB of the database's disk (`STAGING_BYTES`),
+by estimate, with the titles of English Wikipedia. A build does not start where a disk lacks what it writes there
+and the headroom of 20 GB (`checkRoom`): the tables on the database's, the copies on that of `DUMPS_DIR`, both on
+one where the two share it. The build reads the newest run that has finished every edition it needs. One the
+network cut goes on from the files it was at (`house_article_parts`), with the run it began with, though a
 newer one is out by then (`runsToTry`). An edition is swapped in as it is finished, and is not read
 again for four weeks (`SAME_BUILD_DAYS`), unless more than a tenth of its places were not looked for in it
 then (`editionStands`): Wikidata gains such houses daily, and a few wait for a later build. Until then the

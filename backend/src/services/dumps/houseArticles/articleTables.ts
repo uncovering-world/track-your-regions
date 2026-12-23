@@ -99,6 +99,14 @@ export async function filesRead(fileNames: readonly string[], lookedFor: readonl
   return new Set(read);
 }
 
+/** What the staging tables take of the disk. */
+export async function stagedBytes(): Promise<number> {
+  const { rows: [{ bytes }] } = await pool.query<{ bytes: string }>(
+    'SELECT sum(pg_total_relation_size(name::regclass)) AS bytes FROM unnest($1::text[]) AS name', [STAGING],
+  );
+  return Number(bytes);
+}
+
 /** An edition read whole. */
 export interface ReadEdition {
   wiki: HouseEdition;

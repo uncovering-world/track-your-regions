@@ -19,7 +19,7 @@ import { basename, join } from 'node:path';
 import type { DumpFile } from '../catalog.js';
 import { isDamagedRead, PIECE_BYTES, readDump, type ReadOptions } from '../read.js';
 import { sampleOf } from '../samples.js';
-import { assertRoomForCopies, assertRoomToWrite } from './diskRoom.js';
+import { assertRoomFor, assertRoomToWrite } from './diskRoom.js';
 import { ENTITY_SHAPE } from './entityShape.js';
 import { IdSet } from './idSets.js';
 import { WRITE_VERSION } from './lineWork.js';
@@ -277,7 +277,7 @@ export async function rederiveSubset({ buildId, signal, onPhase, onNote, onWaitF
   if (!await entitiesAreHeld()) {
     throw new Error('The subset\'s entities are empty, as a crash of the database leaves them: build it from the dump again');
   }
-  for (const note of await assertRoomForCopies(await derivedTablesSize())) onNote?.(note);
+  for (const note of await assertRoomFor('Deriving the tables again', await derivedTablesSize())) onNote?.(note);
   try {
     await createDerivedNextTables();
     onPhase('Carrying the labels of the entities the kept items name...');

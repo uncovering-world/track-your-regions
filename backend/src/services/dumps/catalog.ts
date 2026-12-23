@@ -705,7 +705,7 @@ const DUMP_WORDS: Record<DumpKey, Pick<DumpDescriptor, 'about' | 'how' | 'inputO
   },
   'wikipedia-articles': {
     about: 'The text of every Wikipedia article. Of the houses that may have been a famous person\'s, the first of each article is kept, with the people it links.',
-    how: 'The weekly search index of 30 Wikipedias, about 170 GB, a file at a time. Each file is deleted once it is read. No checksum is published: the host\'s size and a clean end of the bzip2 stream verify each one.',
+    how: 'The weekly search index of 30 Wikipedias, about 170 GB, three files at a time. Each file is deleted once it is read. No checksum is published: the host\'s size and a clean end of the bzip2 stream verify each one.',
   },
   'osm-planet': {
     about: 'The whole OpenStreetMap map, released weekly. The OpenStreetMap layer is cut from it.',

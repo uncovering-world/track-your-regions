@@ -80,7 +80,6 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/services/dumps/osm/layerBuild.ts': { breaches: 6, slice: '#2447' },
   'src/services/dumps/read.ts': { breaches: 2, slice: '#2447' },
   'src/services/dumps/readership/readershipMonth.ts': { breaches: 1, slice: '#2447' },
-  'src/services/dumps/wikidata/diskRoom.ts': { breaches: 1, slice: '#2447' },
   'src/services/dumps/wikidata/redirectBuild.ts': { breaches: 3, slice: '#2447' },
   'src/services/dumps/wikidata/subsetBuild.ts': { breaches: 7, slice: '#2447' },
   'src/services/dumps/wikidata/subsetTables.ts': { breaches: 1, slice: '#2447' },
