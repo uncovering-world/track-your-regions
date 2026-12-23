@@ -443,6 +443,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   count beside its tick, never a tick of its own. A museum that has its own door and ticket is a place of its
   own, even when it shares an island or an inscription with others. It is `part_of` that ensemble with the
   role `component`: the Neues Museum on Museum Island.
+  An inscribed property's monuments behind one gate and one ticket are features all the same: the mosque, the
+  minar and the tomb of Iltutmish in Delhi's Qutb complex.
 
   A museum beside or under a sight, with its own door and ticket, is no component of the sight: a tick on the
   site museum of Cusco's Coricancha is no tick on the temple. It is `within` the quarter or the city, and the
@@ -608,6 +610,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   Cairo's Heliopolis, laid out in 1905.
   - A quarter is founded when it is laid out, or first subdivided under its name: Sydney's Paddington in October
     1839.
+  - A nature reserve is founded in the year the ground was protected, and states no `stood`: Delhi's Ridge in 1914.
   - It is one date with no end. A first mention, a first settlement, a land grant and a change of rank are no
     founding, and go to the notes.
   - A founding told by tradition carries `?`, and its note says so. A legend with no year is prose.
@@ -667,6 +670,14 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - Who was made to work at a place, held in it or driven out of it is told in its notes, in plain words with the
     law and the year, where a page tells it: the 66 slaves of Steenberg in 1735, and the 1500 people moved from Luyolo
     at Simon's Town in 1965, two years before the town was declared white. It is checked as every other claim is.
+  - An event that people remember in two ways is told from both sides, and a crime by its name: the rising of 1857
+    round Delhi's Mutiny Memorial, a tower of the besiegers to which India added a tablet for those they fought. What
+    one quarter's file tells of such a day, the files of the other quarters it reached tell too.
+  - `access` states what holds on the day of writing. Where an exhibition or a festival replaces the ordinary ticket for
+    a time, the note gives the last day of that and the ordinary price: seven monuments of Delhi let visitors in only on
+    the pass of the India Biennale until 21 March 2027.
+  - A place of worship says in `access` who may enter, when and how dressed. Where no page read says whether people of
+    other faiths may, the notes say so.
   - A use is one a page tells of, not one the name suggests. An Inca royal estate is a use, as historians give
     it to Machu Picchu; the purpose in a modern name is not: the Temple of the Condor states no use.
   - A church shown by ticket is a church. It has the use `museum` only where a page says it is one.
@@ -701,6 +712,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     placed only where a page gives the thing that name, and it takes no item of the family.
     A page that says only where a word is used places no dish: the article on the poulet bicyclette, a breed of
     chicken, gives the name to four countries, and Bobo-Dioulasso's grilled chicken is placed in Burkina Faso alone.
+    The city itself is a place of the dish only where a page gives it a way of its own, as Delhi's golgappa filled with
+    potato and black chickpeas. Biryani, which Delhi sells and no page calls Delhi's, is `held_at` its houses, with a gap
+    of the class `belongs-elsewhere`.
+  - An origin that two houses claim is told as each one's claim, with the state of the dispute: butter chicken, over
+    which two restaurant firms went to the Delhi High Court.
   - A dish on two cities' lists has a file in each, with one Wikidata item: döner in Berlin and in Istanbul. Each file
     tells the city's own houses, hours and way of making it. The two agree on the countries, on `is_class` and on
     `season`, which the comparison holds to one row of the catalogue: months only one city's guide gives go to
@@ -714,6 +730,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A festival has the shape `none` and a `season` of `held:` wide enough for every year: the Infiorata
     of Genzano, at Corpus Domini, is `held:05/06~`. When its date moves, `occurrence` holds the latest
     edition a primary page gives, one edition and no more.
+    A feast by a calendar of sun and moon keeps to a month or two, so it has its season: Diwali is `held:10/11`. One by
+    a calendar of the moon alone goes round the whole year, and is a gap of the class `moving-season`: the Eid at
+    Delhi's Jama Masjid.
+  - A feast of a whole country on a city's list is written as that city keeps it: its grounds, its latest edition there,
+    how a visitor joins. That an edition took place is taken from a page written after its day.
   - A route has the shape `line`, given by OpenStreetMap, and its stops.
     A stop of a trip or a drive that has a file states its `part_of` the route, with the role `member`. What a
     walk only passes is no stop: the beaches between Bondi and Coogee are named in the walk's notes.
