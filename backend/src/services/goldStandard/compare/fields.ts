@@ -13,7 +13,7 @@
  * value under it goes to review too.
  */
 import { endsAgree } from '../edtf.js';
-import { statementsOf } from '../fileSchema.js';
+import { isDataset, isWhole, statementsOf } from '../fileSchema.js';
 import type { GoldField } from '../registry.js';
 import type { GoldSubject } from '../validate.js';
 import { foldName, metresBetween, NEAR_METRES } from './align.js';
@@ -27,15 +27,19 @@ export interface GoldStatement { value?: unknown; rule?: string; role?: string; 
 /** A gold statement in its whole form, a withdrawn one left out; a relation's value resolved to a subject key. */
 export function goldStatements(written: unknown, field: GoldField, subject: GoldSubject): GoldStatement[] {
   return statementsOf(written).flatMap((statement): GoldStatement[] => {
-    const whole = typeof statement === 'object' && statement !== null && !Array.isArray(statement) && !('lat' in statement) && !('osm' in statement)
-      ? statement as GoldStatement & { withdrawn?: true }
-      : { value: statement };
-    if ('withdrawn' in whole && whole.withdrawn) return [];
+    const whole = isWhole(statement) ? statement : { value: statement };
+    if (whole.withdrawn) return [];
     const resolved = (field.datatype === 'place' || field.datatype === 'work') && typeof whole.value === 'string' && !whole.value.includes('/')
       ? `${subject.city}/${whole.value}` : whole.value;
     return [{ value: resolved, rule: whole.rule, role: whole.role, from: whole.from, until: whole.until }];
   });
 }
+
+/**
+ * The share of common ground (`commonGround.ts`) from which a shape of another source and the catalogue's outline are
+ * one ground: two sources never draw a park alike, and half of the ground of both together is more than a neighbour shares.
+ */
+export const ONE_GROUND = 0.5;
 
 /** Whether two values of `field` are one. */
 export function valuesAgree(field: GoldField, gold: unknown, catalogue: unknown): boolean {
@@ -43,6 +47,9 @@ export function valuesAgree(field: GoldField, gold: unknown, catalogue: unknown)
   if (field.datatype === 'geometry' && field.domain?.geometry?.includes('POINT')) {
     const [a, b] = [gold as Point | undefined, catalogue as Point | undefined];
     return Boolean(a && b && typeof a.lat === 'number' && typeof b.lat === 'number') && metresBetween(a as Point, b as Point) <= NEAR_METRES;
+  }
+  if (field.datatype === 'geometry' && isDataset(gold)) {
+    return ((catalogue as { common_ground?: number } | undefined)?.common_ground ?? 0) >= ONE_GROUND;
   }
   if (field.datatype === 'geometry') {
     const refs = (value: unknown): string[] => [(value as { osm?: string | string[] } | undefined)?.osm ?? []].flat();

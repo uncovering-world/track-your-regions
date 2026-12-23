@@ -168,8 +168,8 @@ describe('validateGold', () => {
 
   it('refuses a file that is no <slug>.yaml, and a skipped slug that is no survey line', () => {
     const problems = problemsWith({ 'Neues_Museum.yaml': BERLIN['currywurst.yaml'] ?? '', 'notes.yml': 'x: 1\n' }).join('\n');
-    expect(problems).toMatch(/berlin\/Neues_Museum\.yaml: a gold folder holds <slug>\.yaml files only/);
-    expect(problems).toMatch(/berlin\/notes\.yml: a gold folder holds <slug>\.yaml files only/);
+    expect(problems).toMatch(/berlin\/Neues_Museum\.yaml: a gold folder holds <slug>\.yaml files and shapes\/ only/);
+    expect(problems).toMatch(/berlin\/notes\.yml: a gold folder holds <slug>\.yaml files and shapes\/ only/);
     const typo = problemsWith({ 'city.yaml': `complete: false\n${DECLARED}skipped: [{slug: pergamon-alter, reason: "closed"}]\n` });
     expect(typo.join('\n')).toMatch(/pergamon-alter is skipped, but it is no line of expectations\/berlin\.jsonl/);
   });
@@ -278,6 +278,69 @@ describe('a city\'s declared fields (ADR-0270 decisions 2 and 3)', () => {
     const problems = validateGold(dir, retired, coverage).problems.join('\n');
     expect(problems).toMatch(/bust-of-nefertiti\.yaml: statements: iconic is retired: renamed to famous/);
     expect(problems).toMatch(/berlin\/city\.yaml: iconic is declared, and the field table retired it: renamed to famous/);
+  });
+});
+
+describe('a ground of another source than OpenStreetMap', () => {
+  const SQUARE = [[[13.39, 52.51], [13.41, 52.51], [13.41, 52.52], [13.39, 52.51]]];
+  const kept = (geometry: object, properties: object = {}): string => JSON.stringify({ type: 'Feature', properties, geometry });
+  const withDataset = (value: string): string => (BERLIN['museum-island.yaml'] ?? '').replace(/outline: .*/, `outline: ${value}`);
+  const NAMED = withDataset('{dataset: "https://daten.berlin.de/datensaetze/ortsteile", feature: Museumsinsel, licence: CC BY 4.0}');
+
+  function readWith(island: string, shapes: Record<string, string>) {
+    write({ ...BERLIN, 'museum-island.yaml': island });
+    mkdirSync(join(dir, 'berlin', 'shapes'));
+    for (const [name, text] of Object.entries(shapes)) writeFileSync(join(dir, 'berlin', 'shapes', name), text);
+    return validateGold(dir, registry, coverage);
+  }
+
+  it('takes one named with its feature and licence, and gives the subject the shape kept of it', () => {
+    const { subjects, problems } = readWith(NAMED, { 'museum-island.geojson': kept({ type: 'Polygon', coordinates: SQUARE }) });
+    expect(problems).toEqual([]);
+    expect(subjects.get('berlin/museum-island')?.shape?.type).toBe('Polygon');
+  });
+
+  it('refuses a dataset under an open licence whose shape is not in the folder', () => {
+    expect(problemsWith({ 'museum-island.yaml': NAMED })).toEqual(['berlin/museum-island.yaml: names a dataset under an open licence, and keeps no shape of it in shapes/']);
+  });
+
+  it('refuses one with no licence, no feature or no page', () => {
+    for (const bad of ['{dataset: "https://daten.berlin.de/x", feature: Museumsinsel}', '{dataset: "https://daten.berlin.de/x", licence: CC0}',
+      '{dataset: Ortsteile, feature: Museumsinsel, licence: CC0}']) {
+      expect(problemsWith({ 'museum-island.yaml': withDataset(bad) }).join('\n'), bad).toMatch(/museum-island\.yaml: statements\.outline/);
+    }
+  });
+
+  it('refuses a kept shape no file names a dataset for: another subject\'s, an OpenStreetMap object\'s, a line where an outline is named', () => {
+    const polygon = kept({ type: 'Polygon', coordinates: SQUARE });
+    expect(readWith(NAMED, { 'neues-museum.geojson': polygon }).problems.join('\n')).toMatch(/shapes\/neues-museum\.geojson: the outline of berlin\/neues-museum\.yaml names no one dataset/);
+    rmSync(join(dir, 'berlin'), { recursive: true });
+    expect(readWith(withDataset('{osm: way/4}'), { 'museum-island.geojson': polygon }).problems.join('\n')).toMatch(/names no one dataset/);
+    rmSync(join(dir, 'berlin'), { recursive: true });
+    expect(readWith(NAMED, { 'museum-island.geojson': kept({ type: 'LineString', coordinates: SQUARE[0]! }) }).problems.join('\n')).toMatch(/the line of berlin\/museum-island\.yaml/);
+  });
+
+  it('refuses a licence it does not know, however open it sounds', () => {
+    for (const licence of ['CC BY-NC 4.0', 'CC BY-ND 4.0', 'Not stated', 'open']) {
+      expect(problemsWith({ 'museum-island.yaml': NAMED.replace('CC BY 4.0', licence) }).join('\n'), licence).toMatch(/licence/);
+    }
+  });
+
+  it.each(['not stated', 'non-commercial'])('takes the address of a dataset whose licence is %s, and refuses to keep its shape', (licence) => {
+    const silent = NAMED.replace('CC BY 4.0', licence);
+    expect(problemsWith({ 'museum-island.yaml': silent })).toEqual([]);
+    expect(readWith(silent, { 'museum-island.geojson': kept({ type: 'Polygon', coordinates: SQUARE }) }).problems.join('\n')).toContain(`the dataset's licence is "${licence}", so its shape is not kept`);
+  });
+
+  it('refuses a shape file that is no polygon or line of the world, or says itself what its statement says', () => {
+    const open = [[[13.39, 52.51], [13.41, 52.51], [13.41, 52.52], [13.4, 52.52]]];
+    const projected = [[[391000, 5820000], [392000, 5820000], [392000, 5821000], [391000, 5820000]]];
+    for (const bad of ['not json', kept({ type: 'Point', coordinates: [13.4, 52.5] }), kept({ type: 'Polygon', coordinates: open }),
+      kept({ type: 'Polygon', coordinates: projected }), kept({ type: 'Polygon', coordinates: SQUARE }, { licence: 'CC0' })]) {
+      expect(readWith(NAMED, { 'museum-island.geojson': bad }).problems[0], bad).toMatch(/^berlin\/shapes\/museum-island\.geojson: /);
+      rmSync(join(dir, 'berlin'), { recursive: true });
+    }
+    expect(readWith(NAMED, { 'Museum Island.json': '{}' }).problems.join('\n')).toMatch(/holds <slug>\.geojson files only/);
   });
 });
 

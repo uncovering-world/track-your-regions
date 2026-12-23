@@ -1542,23 +1542,62 @@
       ]
     },
     "__schema33": {
-      "type": "object",
-      "properties": {
-        "osm": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/__schema34"
-            },
-            {
-              "$ref": "#/$defs/__schema35"
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "osm": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema34"
+                },
+                {
+                  "$ref": "#/$defs/__schema35"
+                }
+              ]
             }
-          ]
+          },
+          "required": [
+            "osm"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dataset": {
+              "type": "string",
+              "format": "uri"
+            },
+            "feature": {
+              "type": "string",
+              "minLength": 1
+            },
+            "licence": {
+              "type": "string",
+              "enum": [
+                "CC0",
+                "Public Domain",
+                "CC BY",
+                "CC BY 3.0 AU",
+                "CC BY 3.0 IGO",
+                "CC BY 4.0",
+                "Datenlizenz Deutschland Zero 2.0",
+                "INEGI, Términos de Libre Uso",
+                "Licence Ouverte 2.0",
+                "not stated",
+                "non-commercial"
+              ]
+            }
+          },
+          "required": [
+            "dataset",
+            "feature",
+            "licence"
+          ],
+          "additionalProperties": false
         }
-      },
-      "required": [
-        "osm"
-      ],
-      "additionalProperties": false
+      ]
     },
     "__schema34": {
       "type": "string"

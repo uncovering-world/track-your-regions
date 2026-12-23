@@ -1,6 +1,7 @@
 /**
  * Reads the gold folder whole and returns every problem in it (#3176): each
- * file against its schema, then what only the files together can say: a
+ * file against its schema, each kept shape against the dataset its file names,
+ * then what only the files together can say: a
  * reference that resolves to a subject of the right sort, a cycle of parts, a
  * slug or a Wikidata item used twice, a file whose item is not its survey
  * line's, a survey line named twice or missing from a complete city, a relation
@@ -11,7 +12,7 @@
  * a field its city has not declared (ADR-0270 decisions 2 and 3).
  *
  * Layout (`docs/tech/gold-standard.md`): `gold/<city>/<slug>.yaml`, one file per
- * subject, the city's `city.yaml`, `gold/world/` for what no reference city
+ * subject, the shapes kept of other sources in `shapes/`, the city's `city.yaml`, `gold/world/` for what no reference city
  * holds, and the classes of what the model could not hold, `gold/gap-classes.yaml`. A city's folder is named by its survey region's slug.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -23,13 +24,18 @@ import {
   type GapClass, type GoldFile, type GoldKinds,
 } from './fileSchema.js';
 import type { GoldRegistry } from './registry.js';
+import { SHAPES, checkShapesKept, readShapes, type KeptShape } from './shapes.js';
 
 export const WORLD = 'world';
 const CITY_FILE = 'city.yaml';
 const GAP_CLASSES_FILE = 'gap-classes.yaml';
 
-/** A gold subject as read: its key (`city/slug`), its file and what it states. */
-export interface GoldSubject { key: string; city: string; slug: string; file: string; data: GoldFile }
+/** A gold subject as read: its key (`city/slug`), its file, what it states and the shape kept beside it. */
+export interface GoldSubject {
+  key: string; city: string; slug: string; file: string; data: GoldFile;
+  /** the shape of the dataset its outline or line names, where the licence lets it stand here */
+  shape?: KeptShape;
+}
 
 export interface GoldRead {
   subjects: Map<string, GoldSubject>;
@@ -92,8 +98,8 @@ function readFolder(
   // eslint-disable-next-line security/detect-non-literal-fs-filename -- a folder of the repository's gold folder
   const entries = readdirSync(dir).sort();
   const files = entries.filter((name) => name.endsWith('.yaml') && SLUG.test(name.slice(0, -'.yaml'.length)));
-  for (const name of entries.filter((entry) => !files.includes(entry))) {
-    read.problems.push(`${city}/${name}: a gold folder holds <slug>.yaml files only, a slug of lowercase letters, digits and hyphens`);
+  for (const name of entries.filter((entry) => entry !== SHAPES && !files.includes(entry))) {
+    read.problems.push(`${city}/${name}: a gold folder holds <slug>.yaml files and ${SHAPES}/ only, a slug of lowercase letters, digits and hyphens`);
   }
   if (city !== WORLD) readCityFile(dir, city, files, read.problems, cities);
   for (const name of files.filter((file) => file !== CITY_FILE)) {
@@ -103,6 +109,7 @@ function readFolder(
     if (parsed.success) read.subjects.set(`${city}/${slug}`, { key: `${city}/${slug}`, city, slug, file: label, data: parsed.data });
     else issues(label, parsed.error, read.problems, retired);
   }
+  readShapes(goldDir, city, read.subjects, read.problems);
 }
 
 function readCityFile(dir: string, city: string, files: string[], problems: string[], cities: Map<string, City>): void {
@@ -128,6 +135,7 @@ export function validateGold(goldDir: string, registry: GoldRegistry, coverage: 
     readFolder(goldDir, city, schema, read, cities, registry.retired);
   }
   const { subjects, problems } = read;
+  checkShapesKept(subjects, problems);
   checkReferences(subjects, registry, problems);
   checkCycles(subjects, problems);
   checkIdentifiers(subjects, problems);
