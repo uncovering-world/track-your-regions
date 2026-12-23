@@ -207,7 +207,8 @@ $$;
 -- beyond: Maijishan stands where Wikidata puts it, 304 m from the list's point; Trelleborg in Denmark,
 -- whose record carries the item of the Trelleborg in Sweden, where the list does, 119 km away. The
 -- coordinate is then stood on the part's own outline (part_stands_at(), tested_beside(), ADR-0244),
--- and on_outline says it was. A field a curator's answer keeps is the place's own, and so is one that
+-- and on_outline says it was. One of a source a curator chose is not: the answer names whose point is
+-- right, and the outline would give the place back to the other source's. A field a curator's answer keeps is the place's own, and so is one that
 -- waits (keeps_field()); a name or a coordinate no source gives always stays, another is empty.
 -- No row where no record counts: the place keeps what it shows.
 CREATE OR REPLACE FUNCTION shown_reading(place integer, brought source_records DEFAULT NULL)
@@ -249,6 +250,7 @@ LANGUAGE sql STABLE AS $$
            (array_agg(r.wikipedia_url ORDER BY coalesce('wikipediaUrl' = ANY (r.chosen), false) DESC, r.source_id <> 1, r.priority, r.record_id)
               FILTER (WHERE r.wikipedia_url IS NOT NULL))[1] AS article,
            array_agg(r.location ORDER BY r.location_rank, r.priority, r.record_id) FILTER (WHERE r.location IS NOT NULL) AS points,
+           min(r.location_rank) FILTER (WHERE r.location IS NOT NULL) AS point_rank,
            bool_or('subtitle' = ANY (r.waiting)) AS subtitle_waits,
            bool_or('imageUrl' = ANY (r.waiting)) AS picture_waits,
            bool_or('wikipediaUrl' = ANY (r.waiting)) AS article_waits
@@ -258,8 +260,8 @@ LANGUAGE sql STABLE AS $$
          CASE WHEN keeps_field('subtitle', kept, b.subtitle, b.subtitle_waits) THEN nullif(e.subtitle, '') ELSE b.subtitle END,
          CASE WHEN held.picture THEN nullif(e.image_url, '') ELSE b.picture ->> 'url' END,
          nullif(CASE WHEN held.picture THEN e.metadata -> 'imageCredit' ELSE b.picture -> 'credit' END, 'null'::jsonb),
-         CASE WHEN 'location' = ANY (kept) THEN e.location ELSE coalesce(stood.point, e.location) END,
-         stood.stands AND NOT 'location' = ANY (kept),
+         CASE WHEN 'location' = ANY (kept) THEN e.location ELSE coalesce(stood.point, b.points[1], e.location) END,
+         coalesce(stood.stands, false) AND NOT 'location' = ANY (kept),
          CASE WHEN keeps_field('wikipediaUrl', kept, b.article, b.article_waits) THEN nullif(e.metadata ->> 'wikipediaUrl', '')
               ELSE b.article END
     FROM best b
@@ -267,7 +269,7 @@ LANGUAGE sql STABLE AS $$
    CROSS JOIN kept_as_held(place, brought) kept
    CROSS JOIN LATERAL (SELECT keeps_field('imageUrl', kept, b.picture ->> 'url', b.picture_waits) AS picture) held
    LEFT JOIN listed ON true
-   CROSS JOIN LATERAL part_stands_at(place, b.points[1], tested_beside(b.points, listed.point)) stood
+   LEFT JOIN LATERAL part_stands_at(place, b.points[1], tested_beside(b.points, listed.point)) stood ON b.point_rank IS DISTINCT FROM 0
 $$;
 
 -- Class (b): each place of places shows what shown_reading() makes of its records (ADR-0287

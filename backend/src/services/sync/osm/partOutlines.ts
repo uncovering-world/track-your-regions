@@ -382,7 +382,9 @@ export const PART_OUTLINES_HELD_SQL = `
  * `(whole_id, part_id, ref, why, metres, here, on_outline)`, `why` being `far`,
  * with both points. Binarowa's church, tagged with its site's number and its
  * item, lies 907 m from the list's point. A part a curator placed is the
- * curator's, and a part standing on its outline holds no point to ask about.
+ * curator's, as is one whose point's source a curator chose while that source
+ * counts (`counted_views()`, as `shown_reading()` asks), and a part standing on its
+ * outline holds no point to ask about.
  */
 export const PART_POINTS_HELD_SQL = `
   SELECT DISTINCT ON (r.experience_id) r.whole_id, r.experience_id AS part_id,
@@ -392,6 +394,10 @@ export const PART_POINTS_HELD_SQL = `
     JOIN experiences part ON part.id = r.experience_id
    CROSS JOIN LATERAL part_stands_at(part.id, part.location, NULL) stood
    WHERE ${partRecordSql('r')} AND stood.far AND NOT ${claimedSql('part', 'location')}
+     AND 'location' <> ALL (kept_as_held(part.id))
+     AND NOT EXISTS (
+       SELECT 1 FROM experience_view_choices c JOIN counted_views(part.id) v ON v.record_id = c.chosen_membership_id
+        WHERE c.experience_id = part.id AND c.field = 'location')
      AND part.merged_into_id IS NULL AND NOT part.gone
    ORDER BY r.experience_id, r.whole_id`;
 
