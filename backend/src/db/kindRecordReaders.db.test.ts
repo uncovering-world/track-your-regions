@@ -1,6 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
-import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import { suggestKind } from '../controllers/experience/kindSuggestionController.js';
 import {
   getExperience, getExperienceRegionCounts, getExperiencesByRegion,
@@ -121,7 +120,6 @@ beforeEach(async () => {
 
   await place(SITE, 'Ancient Thebes with its Necropolis', 'UNESCO World Heritage Sites', String(SITE), 32.6390, 25.6995);
   await place(TEMPLE, 'Temple of Karnak', 'Archaeology', TEMPLE_ITEM, 32.6573, 25.7188);
-  await assignRegionsForExperiences(PLACES, WORLD_VIEW);
 
   await pool.query(
     `INSERT INTO coverage_regions (slug, name, country, country_code, centre, radius_km, surveyed)

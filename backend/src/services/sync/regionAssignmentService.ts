@@ -103,9 +103,6 @@ export async function regionsHoldingPoints(
   return answers.flat();
 }
 
-/** The places a run or a curator has just moved, and their parts; the refresh adds the wholes they are parts of. */
-const THESE_PLACED = madeOfSql('$2::int[]');
-
 /**
  * Step 1: where each place's ground lies in this world view
  * (`refresh_place_shape_regions()`), every place, else the source's places
@@ -314,58 +311,4 @@ export async function getExperienceCountsByRegion(
     regionName: row.region_name,
     count: parseInt(row.count),
   }));
-}
-
-// =============================================================================
-// Incremental Assignment
-// =============================================================================
-
-/**
- * Place a handful of places whose ground just moved: a run's moved places, a
- * curator's published coordinate.
- *
- * The full rebuild above answers "every place has moved" — the case where
- * region *geometry* changed. After a sync almost nothing has moved, and doing
- * the full rebuild would re-test every place of the world view for the sake of
- * a few and hold every automatic row of it for seconds rather than
- * milliseconds. The places given and their parts are placed again, and
- * `refresh_place_regions()` rewrites their rows with the wholes they are
- * parts of, in one transaction, so the brief absence between clearing and
- * reinserting is never observable. Answers how many place rows the refresh
- * wrote or removed.
- */
-export async function assignRegionsForExperiences(
-  experienceIds: number[],
-  worldViewId: number,
-): Promise<number> {
-  if (experienceIds.length === 0) return 0;
-
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-    // Every view's tree first, as the full run takes it (`rebuild`, #2833).
-    await shareViewTrees(client);
-    const params = [worldViewId, experienceIds];
-    await client.query(`SELECT refresh_place_shape_regions(${THESE_PLACED}, $1)`, params);
-    const refreshed = await client.query<{ written: number }>(
-      `SELECT refresh_place_regions(${THESE_PLACED}, $1) AS written`, params,
-    );
-    await client.query('COMMIT');
-    return refreshed.rows[0]?.written ?? 0;
-  } catch (err) {
-    await client.query('ROLLBACK').catch(() => {});
-    throw err;
-  } finally {
-    client.release();
-  }
-}
-
-/** World views assignment can actually place anything in. */
-export async function worldViewsWithGeometry(): Promise<number[]> {
-  // Wikivoyage has no geometry, so running assignment there would clear rows
-  // and rebuild nothing. Asking the data rather than naming ids keeps that
-  // true as world views come and go.
-  const result = await pool.query(
-    `SELECT DISTINCT world_view_id FROM regions WHERE geom IS NOT NULL ORDER BY 1`);
-  return result.rows.map(r => r.world_view_id as number);
 }

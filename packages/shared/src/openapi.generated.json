@@ -56523,14 +56523,11 @@
             ]
           },
           "status": {
-            "description": "`partial` is terminal like `complete`: the run finished and placing what it moved did not.",
             "type": "string",
             "enum": [
               "fetching",
               "processing",
-              "assigning",
               "complete",
-              "partial",
               "failed",
               "cancelled"
             ]

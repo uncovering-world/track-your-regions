@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { assignExperiencesToRegions } from '../services/sync/regionAssignmentService.js';
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
-import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import { assignExperienceToRegion } from '../controllers/experience/curationRegionController.js';
 import { unplacedAssertions } from '../controllers/admin/dataAssertions/unplacedAssertions.js';
 
@@ -145,8 +145,6 @@ async function countriesOf(id: number): Promise<string[]> {
   return result.rows.map(row => row.key);
 }
 
-const placeAgain = (ids: number[]) => assignRegionsForExperiences(ids, view);
-
 /** Whether the check of what no region holds lists the place. */
 async function heldByNoRegion(id: number): Promise<boolean> {
   const check = unplacedAssertions.find(a => a.id === 'held-by-no-region')!;
@@ -180,7 +178,6 @@ afterAll(async () => {
 describe('a record with ground placed by its ground alone (ADR-0252)', () => {
   it('stands Victoria Falls, with only a point on the Zambian bank, in its pin\'s leaf alone, and reads Zambia', async () => {
     await place(PLACE.victoriaFalls, 'Mosi-oa-Tunya / Victoria Falls', [25.857, -17.924]);
-    await placeAgain([PLACE.victoriaFalls]);
     expect(await placedIn(PLACE.victoriaFalls)).toEqual(['Southern']);
     expect(await countriesOf(PLACE.victoriaFalls)).toEqual(['ZM']);
   });
@@ -188,7 +185,6 @@ describe('a record with ground placed by its ground alone (ADR-0252)', () => {
   it('places Iguazu, whose outline crosses the border, in both countries\' leaves by its outline', async () => {
     await place(PLACE.iguazu, 'Iguazu National Park', [-54.3, -25.7]);
     await outline(PLACE.iguazu, -54.5, -25.9, -54.1, -25.4);
-    await placeAgain([PLACE.iguazu]);
     expect(await placedIn(PLACE.iguazu)).toEqual(['Misiones', 'Paraná']);
     expect(await countriesOf(PLACE.iguazu)).toEqual(['AR', 'BR']);
   });
@@ -197,7 +193,6 @@ describe('a record with ground placed by its ground alone (ADR-0252)', () => {
     // 0.002° of a 0.4° box reaches into Paraná: half a per cent.
     await place(PLACE.sliver, 'A park on the line', [-54.3, -25.7]);
     await outline(PLACE.sliver, -54.5, -25.998, -54.1, -25.598);
-    await placeAgain([PLACE.sliver]);
     expect(await placedIn(PLACE.sliver)).toEqual(['Misiones']);
   });
 
@@ -206,7 +201,6 @@ describe('a record with ground placed by its ground alone (ADR-0252)', () => {
     // the 1 % of the whole a land outline needs, and 0.5 % of that land on Hovedstaden's.
     await place(PLACE.seaPark, 'A sea park along Skåne\'s coast', null);
     await outline(PLACE.seaPark, 12.59999, 54.0, 12.802, 55.9);
-    await placeAgain([PLACE.seaPark]);
     expect(await placedIn(PLACE.seaPark)).toEqual(['Skåne']);
     expect(await countriesOf(PLACE.seaPark)).toEqual(['SE']);
     expect(await heldByNoRegion(PLACE.seaPark)).toBe(false);
@@ -218,7 +212,6 @@ describe('a record with ground placed by its ground alone (ADR-0252)', () => {
     // beside Hamburg's islands is in Niedersachsen alone.
     await place(PLACE.seaParkDk, 'A sea park along Hovedstaden\'s coast', null);
     await outline(PLACE.seaParkDk, 12.58, 54.0, 12.802, 55.9);
-    await placeAgain([PLACE.seaParkDk]);
     expect(await placedIn(PLACE.seaParkDk)).toEqual(['Hovedstaden']);
   });
 
@@ -227,7 +220,6 @@ describe('a record with ground placed by its ground alone (ADR-0252)', () => {
     // the other 0.0003° (19 m) short of Skåne, whose leaf is its nearest by far.
     await place(PLACE.bridge, 'A bridge over the Øresund', null);
     await line(PLACE.bridge, [12.5995, 55.75], [12.7997, 55.75]);
-    await placeAgain([PLACE.bridge]);
     expect(await placedIn(PLACE.bridge)).toEqual(['Hovedstaden', 'Skåne']);
     expect(await countriesOf(PLACE.bridge)).toEqual(['DK', 'SE']);
   });
@@ -236,24 +228,21 @@ describe('a record with ground placed by its ground alone (ADR-0252)', () => {
 describe('what ground does not place, a curator places by a region (ADR-0252 decisions 4 and 5)', () => {
   it('places a pin in the strait, as near Denmark as Sweden, nowhere, and the check lists it', async () => {
     await place(PLACE.strait, 'Oresund Connection', [12.7, 55.75]);
-    await placeAgain([PLACE.strait]);
     expect(await placedIn(PLACE.strait)).toEqual([]);
     expect(await heldByNoRegion(PLACE.strait)).toBe(true);
   });
 
   it('places a pin far nearer one shore than the other in that shore\'s leaf, and the check is silent', async () => {
     await place(PLACE.nearSkane, 'A lighthouse off Skåne', [12.78, 55.75]);
-    await placeAgain([PLACE.nearSkane]);
     expect(await placedIn(PLACE.nearSkane)).toEqual(['Skåne']);
     expect(await heldByNoRegion(PLACE.nearSkane)).toBe(false);
   });
 
   it('answers the strait pin with a curator\'s region, which a new placement keeps, and reads its country', async () => {
     await place(PLACE.strait, 'Oresund Connection', [12.7, 55.75]);
-    await placeAgain([PLACE.strait]);
     await assignExperienceToRegion({ params: { id: PLACE.strait }, body: { regionId: leaves.Hovedstaden, reasonCode: 'missing-from-rule' }, caller });
+    await assignExperiencesToRegions(view);
     expect(await heldByNoRegion(PLACE.strait)).toBe(false);
-    await placeAgain([PLACE.strait]);
     expect(await placedIn(PLACE.strait)).toEqual(['Hovedstaden']);
     expect(await countriesOf(PLACE.strait)).toEqual(['DK']);
   });
@@ -263,7 +252,6 @@ describe('what ground does not place, a curator places by a region (ADR-0252 dec
     // coast at 17° S is 10.6 km, and no other leaf lies within 37.5 km.
     await place(PLACE.reef, 'A reef off Queensland', null);
     await outline(PLACE.reef, 146.1, -17.4, 146.6, -16.6);
-    await placeAgain([PLACE.reef]);
     expect(await placedIn(PLACE.reef)).toEqual(['Queensland']);
     expect(await countriesOf(PLACE.reef)).toEqual(['AU']);
     expect(await heldByNoRegion(PLACE.reef)).toBe(false);
@@ -272,7 +260,6 @@ describe('what ground does not place, a curator places by a region (ADR-0252 dec
   it('places an outline in a hole of the layer in the leaf around it, as College Green in Dublin', async () => {
     await place(PLACE.collegeGreen, 'College Green', null);
     await outline(PLACE.collegeGreen, -6.262, 53.3435, -6.258, 53.3445);
-    await placeAgain([PLACE.collegeGreen]);
     expect(await placedIn(PLACE.collegeGreen)).toEqual(['Dublin']);
     expect(await countriesOf(PLACE.collegeGreen)).toEqual(['IE']);
   });
@@ -281,7 +268,6 @@ describe('what ground does not place, a curator places by a region (ADR-0252 dec
     // 0.08° of water either side: 5.0 km to Hovedstaden and to Skåne.
     await place(PLACE.straitOutline, 'A shoal in the Øresund', null);
     await outline(PLACE.straitOutline, 12.68, 55.7, 12.72, 55.8);
-    await placeAgain([PLACE.straitOutline]);
     expect(await placedIn(PLACE.straitOutline)).toEqual([]);
     expect(await heldByNoRegion(PLACE.straitOutline)).toBe(true);
   });
@@ -290,17 +276,15 @@ describe('what ground does not place, a curator places by a region (ADR-0252 dec
     // The North Sea, over 500 km from Hovedstaden, the nearest leaf of the fixture.
     await place(PLACE.openSea, 'A bank in the North Sea', null);
     await outline(PLACE.openSea, 3.0, 55.0, 3.2, 55.2);
-    await placeAgain([PLACE.openSea]);
     expect(await placedIn(PLACE.openSea)).toEqual([]);
     expect(await heldByNoRegion(PLACE.openSea)).toBe(true);
   });
 
   it('places a record with no ground nowhere until a curator places it by a region, which a new placement keeps', async () => {
     await place(PLACE.nshima, 'Nshima', null);
-    await placeAgain([PLACE.nshima]);
     expect(await placedIn(PLACE.nshima)).toEqual([]);
     await assignExperienceToRegion({ params: { id: PLACE.nshima }, body: { regionId: leaves.Southern, reasonCode: 'missing-from-rule' }, caller });
-    await placeAgain([PLACE.nshima]);
+    await assignExperiencesToRegions(view);
     expect(await placedIn(PLACE.nshima)).toEqual(['Southern']);
     expect(await countriesOf(PLACE.nshima)).toEqual(['ZM']);
   });

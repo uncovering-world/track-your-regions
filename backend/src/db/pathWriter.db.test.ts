@@ -2,7 +2,6 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
 import { linedItems, writeLines } from './pathWriter.js';
-import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 
 /**
  * A place's line read from the OpenStreetMap layer (ADR-0212), against
@@ -140,18 +139,7 @@ describe("a bridge's line from the OpenStreetMap layer (ADR-0212)", () => {
     });
   });
 
-  it('places the bridge in every leaf its line crosses, as the Øresund Bridge is in Denmark and Sweden', async () => {
-    await assignRegionsForExperiences([BRIDGE], WORLD_VIEW);
-    expect(await regions()).toEqual([ROOT, LEAF_A]);
-
-    await layer(BRIDGE);
-    await written();
-    await assignRegionsForExperiences([BRIDGE], WORLD_VIEW);
-
-    expect(await regions()).toEqual([ROOT, LEAF_A, LEAF_B]);
-  });
-
-  it('places a bridge by its line as the line is written, and by its point as the line goes (#3351)', async () => {
+  it('places a bridge in every leaf its line crosses, as the Øresund Bridge is in Denmark and Sweden, and by its point as the line goes (#3351)', async () => {
     await layer(BRIDGE);
     await written();
     expect(await regions()).toEqual([ROOT, LEAF_A, LEAF_B]);

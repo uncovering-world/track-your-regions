@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { BorderAsk } from '../../api/responses/borderAsk.js';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
-import { assignRegionsForExperiences } from '../../services/sync/regionAssignmentService.js';
+import { assignExperiencesToRegions } from '../../services/sync/regionAssignmentService.js';
 import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { borderAnswerBodySchema, correctPlaceBodySchema, reviewQueueQuerySchema } from '../../types/index.js';
 import { answerBorderAsk } from './borderAskAnswers.js';
@@ -125,8 +125,6 @@ async function place(id: number, name: string, at: [number, number], rough: 'sha
   );
 }
 
-const placeAgain = (ids: number[]) => assignRegionsForExperiences(ids, view);
-
 /** The place's own line or outline, read from OpenStreetMap onto its first kind record, as a run writes it; the place's copy follows by trigger. */
 async function ground(id: number, role: 'line' | 'outline', wkt: string): Promise<void> {
   await pool.query(
@@ -195,7 +193,6 @@ beforeEach(async () => {
   await place(PLACE.drobeta, 'Drobeta', [22.6666667, 44.6166667], 'shared');
   await place(PLACE.castel, "Castel Sant'Angelo", [12.4663, 41.9031]);
   await place(PLACE.marmore, 'Cascata delle Marmore', [12.7073, 42.5524]);
-  await placeAgain([PLACE.darresham, PLACE.drobeta, PLACE.castel, PLACE.marmore]);
 });
 
 afterAll(async () => {
@@ -236,12 +233,10 @@ describe('which places are asked which side of a border they are on', () => {
 
   it('asks Glienicke Bridge by its point, and no more once its own line places it on both banks', async () => {
     await place(PLACE.glienicke, 'Glienicke Bridge', [13.0915, 52.4133]);
-    await placeAgain([PLACE.glienicke]);
     expect(await card(PLACE.glienicke)).toMatchObject({
       leaf: { name: 'Berlin' }, near: [{ name: 'Brandenburg', metres: 48 }],
     });
     await ground(PLACE.glienicke, 'line', 'MULTILINESTRING((13.0887 52.4138, 13.0933 52.4128))');
-    await placeAgain([PLACE.glienicke]);
     // Still a point, drawn with its line, and placed by that line in both leaves.
     const shape = await pool.query('SELECT shape, path IS NOT NULL AS lined FROM experiences WHERE id = $1', [PLACE.glienicke]);
     expect(shape.rows).toEqual([{ shape: 'point', lined: true }]);
@@ -253,7 +248,6 @@ describe('which places are asked which side of a border they are on', () => {
   it('asks the Sacrow church by its point, whose outline lies 4 km off and places nothing', async () => {
     await place(PLACE.sacrow, 'Church of the Redeemer, Sacrow', [13.0899, 52.4300]);
     await ground(PLACE.sacrow, 'outline', 'MULTIPOLYGON(((13.03 52.40, 13.04 52.40, 13.04 52.41, 13.03 52.41, 13.03 52.40)))');
-    await placeAgain([PLACE.sacrow]);
     const shape = await pool.query('SELECT shape, boundary IS NOT NULL AS outlined FROM experiences WHERE id = $1', [PLACE.sacrow]);
     expect(shape.rows).toEqual([{ shape: 'point', outlined: true }]);
     expect(await placedIn(PLACE.sacrow)).toEqual(['Brandenburg']);
@@ -265,7 +259,6 @@ describe('which places are asked which side of a border they are on', () => {
   it('does not ask a footbridge whose line lies only across the border from its point: both place it', async () => {
     await place(PLACE.footbridge, 'Footbridge given off', [13.0938, 52.42]);
     await ground(PLACE.footbridge, 'line', 'MULTILINESTRING((13.086 52.42, 13.089 52.42))');
-    await placeAgain([PLACE.footbridge]);
     expect(await placedIn(PLACE.footbridge)).toEqual(['Berlin', 'Brandenburg']);
     expect(await borderLeaves(PLACE.footbridge)).toBe(0);
     expect(await card(PLACE.footbridge)).toBeUndefined();
@@ -279,7 +272,6 @@ describe('which places are asked which side of a border they are on', () => {
 
   it('does not ask a place folded into another', async () => {
     await place(PLACE.folded, 'Darresham Chapel, again', [45.4522222, 38.99]);
-    await placeAgain([PLACE.folded]);
     expect(await card(PLACE.folded)).toBeDefined();
     await pool.query('UPDATE experiences SET merged_into_id = $2 WHERE id = $1', [PLACE.folded, PLACE.darresham]);
     expect(await card(PLACE.folded)).toBeUndefined();
@@ -304,7 +296,7 @@ describe('which places are asked which side of a border they are on', () => {
     )).rows[0].id;
     await leaf(root, LEAVES[0], UID_FROM + 50, second);
     await leaf(root, LEAVES[1], UID_FROM + 51, second);
-    await assignRegionsForExperiences([PLACE.darresham], second);
+    await assignExperiencesToRegions(second);
     const inSecond = await pool.query(
       `SELECT 1 FROM experience_border_leaves bl JOIN regions r ON r.id = bl.region_id
         WHERE bl.experience_id = $1 AND r.world_view_id = $2`, [PLACE.darresham, second],
@@ -372,7 +364,7 @@ describe('the three answers', () => {
     await answer(PLACE.marmore, { answer: 'stands', regionId: leaves.Terni });
     await pool.query('UPDATE regions SET geom = ST_Multi(ST_MakeEnvelope(12.6, 42.45, 12.709, 42.65, 4326)) WHERE id = $1', [leaves.Terni]);
     await pool.query('UPDATE regions SET geom = ST_Multi(ST_MakeEnvelope(12.709, 42.45, 12.9, 42.65, 4326)) WHERE id = $1', [leaves.Rieti]);
-    await placeAgain([PLACE.marmore]);
+    await assignExperiencesToRegions(view);
     expect(await card(PLACE.marmore)).toMatchObject({ near: [{ name: 'Rieti', metres: 140 }] });
     // Put back for the other cases.
     await pool.query('UPDATE regions SET geom = ST_Multi(ST_MakeEnvelope(12.6, 42.45, 12.71, 42.65, 4326)) WHERE id = $1', [leaves.Terni]);

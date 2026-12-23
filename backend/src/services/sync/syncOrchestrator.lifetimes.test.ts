@@ -17,16 +17,10 @@ vi.mock('./syncUtils.js', () => ({
   createSyncLog: vi.fn().mockResolvedValue(42),
   updateSyncLog: vi.fn().mockResolvedValue(undefined),
   writeSyncLogProgress: vi.fn().mockResolvedValue(true),
-  annotateClosedSyncLog: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock('./changeRecorder.js', () => ({
   recordSyncChanges: vi.fn().mockResolvedValue(undefined),
-}));
-
-vi.mock('./regionAssignmentService.js', () => ({
-  assignRegionsForExperiences: vi.fn().mockResolvedValue(3),
-  worldViewsWithGeometry: vi.fn().mockResolvedValue([5]),
 }));
 
 vi.mock('./pinQuestion.js', async (importOriginal) => ({

@@ -26,10 +26,7 @@ export interface SyncProgress {
    * ends with its own count, a sync with what happens next.
    */
   kind: 'sync' | 'repair' | 'components';
-  // 'partial' is terminal like 'complete': the run finished, but placing what
-  // it moved did not, so the log row says partial and this must agree — a
-  // poller reading 'complete' here would report success over it.
-  status: 'fetching' | 'processing' | 'assigning' | 'complete' | 'partial' | 'failed' | 'cancelled';
+  status: 'fetching' | 'processing' | 'complete' | 'failed' | 'cancelled';
   statusMessage: string;
   progress: number;
   total: number;
@@ -130,9 +127,9 @@ export interface SyncProgress {
    */
   continues?: boolean;
   /**
-   * The places the run created or moved: set once the run has placed them,
-   * for the steps after the run, which read their outlines from the
-   * OpenStreetMap layer (#3293). Absent on a preview, which moves nothing.
+   * The places the run created or moved: set as the run ends, for the steps
+   * after the run, which read their outlines from the OpenStreetMap layer
+   * (#3293). Empty on a preview, which moves nothing.
    */
   moved?: number[];
 }
@@ -568,14 +565,12 @@ export interface ProcessedExperience {
 /**
  * Has this run stopped?
  *
- * One predicate rather than a list repeated at each call site. The list had
- * four copies when `'partial'` was added, and only the one beside the change
- * learned about it — the others would have read a finished run as still
- * running, blocking a retry with 409 and spinning a poller against nothing.
+ * One predicate rather than a list repeated at each call site: a copy that
+ * missed a status would read a finished run as still running, blocking a retry
+ * with 409 and spinning a poller against nothing.
  */
 export function isTerminalSyncStatus(status: string): boolean {
-  return status === 'complete' || status === 'partial'
-    || status === 'failed' || status === 'cancelled';
+  return status === 'complete' || status === 'failed' || status === 'cancelled';
 }
 
 /**

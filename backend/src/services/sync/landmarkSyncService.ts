@@ -424,10 +424,8 @@ type CastRun = { syncLogId: number | null; sourceId: number };
 /**
  * A work cast more than once (ADR-0232 decision 4): its casts' places and
  * records (`writeCasts`), each cast's place at the coordinate its statement
- * gives and its record holding that view, a cast no longer read ended. A cast
- * that is new or moved is placed again, and the work with it, since a whole is
- * placed by its leaves; a cast that left changes the work's leaves, which its
- * regions follow. Answers the casts this write gave a place.
+ * gives and its record holding that view, a cast no longer read ended. Answers
+ * the casts this write gave a place.
  */
 async function writeWorkOfCasts(
   workId: number, casts: readonly LandmarkCast[], run: CastRun, onLocationsChanged: (placeId: number) => void,
@@ -435,7 +433,6 @@ async function writeWorkOfCasts(
   const written = await writeCasts(workId, casts, run);
   if (!written) return [];
   for (const cast of written.standing.filter(standing => standing.moved)) onLocationsChanged(cast.placeId);
-  if (written.standing.some(standing => standing.moved) || written.left.length > 0) onLocationsChanged(workId);
   return written.standing.filter(cast => cast.created)
     .map(cast => ({ experienceId: cast.placeId, externalId: cast.key, name: cast.name }));
 }

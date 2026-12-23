@@ -5,16 +5,16 @@
  * cancellation, the order of a run's phases, error handling, and runningSyncs
  * cleanup. Each phase's writes live beside it — the item outcome
  * (`itemOutcome.ts`), missing detection (`missingDetection.ts`), the admission
- * step (`admissionStep.ts`), the run log (`runLog.ts`) and placement
- * (`placement.ts`) — and each sync service provides domain-specific callbacks
- * via `SyncServiceConfig` (`syncContract.ts`).
+ * step (`admissionStep.ts`) and the run log (`runLog.ts`) — and each sync
+ * service provides domain-specific callbacks via `SyncServiceConfig`
+ * (`syncContract.ts`). Nothing here places what an item moved: the item's own
+ * commit does (`settle_place_ground()`), or the item fails.
  */
 
 import { createSyncLog, updateSyncLog } from './syncUtils.js';
 import { openWhenHostIsFree } from './runStartWait.js';
 import { startProgressWriter } from './syncProgressWriter.js';
 import type { ChangeRecord } from './changeRecorder.js';
-import { finishPlacement, enterAssigningPhase, terminalStatus } from './placement.js';
 import { countAdmitted, filePutBackTypes, markRefused } from './admission.js';
 import { recordHandOvers } from './handOvers.js';
 import {
@@ -155,13 +155,11 @@ async function processItemsLoop<T>(
     progress.statusMessage = `Processed ${items.length}/${items.length}, tidying up...`;
   } finally {
     // The loop is the only thing that has a current object, so it is the
-    // loop that drops it — on both exits, since a cancelled run still enters
-    // the placement phase for what it moved, with the finished item's name
-    // still set (the throw fires before the next item's is assigned). The
-    // panel shows the name whenever it is non-empty, and nothing after this
-    // point handles one object: left set, the last object's name sat under
-    // the bar through the tidying up and the whole placement phase, as if
-    // the run were still on it.
+    // loop that drops it — on both exits, since a cancel throws before the
+    // next item's name is assigned. The panel shows the name whenever it is
+    // non-empty, and nothing after this point handles one object: left set,
+    // the last object's name would sit under the bar through the tidying up,
+    // as if the run were still on it.
     progress.currentItem = '';
   }
 }
@@ -288,15 +286,18 @@ async function runSource<T>(
   // Taken up in place rather than replaced, so the pass's sources stay on it.
   const progress = pass ? Object.assign(pass.progress, initSyncProgress(dryRun)) : initSyncProgress(dryRun);
   runningSyncs.set(sourceId, progress);
-  // Experiences whose geometry moved, so their region assignment is stale.
+  // The places whose ground the run moved, whose outlines are read after it (#3293).
   const movedExperiences = new Set<number>();
   // The row follows the memory from here to the close (#1131), so a restart
   // leaves a row that says how far the run got.
   const progressWriter = startProgressWriter(progress, { logPrefix });
   const errorDetails: ErrorDetail[] = [];
   const changes: ChangeRecord[] = [];
-  // The verdict the run reached, applied once placement has also finished.
-  let finishedStatus: RunVerdict | undefined;
+  // The verdict the run reached, applied in the `finally`. `failed` until a
+  // path says otherwise: if one is ever added that forgets, a run reported as
+  // failed is recoverable, while one left non-terminal spins a poller forever
+  // and answers retries with 409.
+  let finishedStatus: RunVerdict = 'failed';
   // The failure path also records the changeset, so it has to know whether the
   // success path already did — a throw from updateSyncLog would otherwise
   // insert every row twice.
@@ -434,12 +435,11 @@ async function runSource<T>(
     const finalStatus = computeFinalStatus(progress, skipped);
     // Everything that is not `failed` is a run that reached `complete`: the
     // log row's `partial` is not a progress state (`computeFinalStatus` names
-    // the three things called `partial`).
+    // the two things called `partial`).
     //
-    // Not 'complete' yet either way: placement runs in the `finally` below and
-    // is part of finishing the run, so declaring the run over here would let a
-    // poller see `running: false` while it is still going — and read a status
-    // the placement may be about to downgrade.
+    // Not 'complete' yet either way: the row is still open, so declaring the
+    // run over here would let a poller see `running: false` over a row that
+    // reads `running`.
     finishedStatus = finalStatus === 'failed' ? 'failed' : 'complete';
     progress.liveRequests = liveRequestsOfRun();
     progress.statusMessage = completionMessage(progress, finalStatus, skipped);
@@ -469,34 +469,14 @@ async function runSource<T>(
     await progressWriter.close();
     logLiveRequests(logPrefix);
 
-    // The run is not over, but it is no longer processing items: placement is
-    // its own phase, and a window of its own on a first run, where the whole
-    // source lands in `movedExperiences` and every world view gets its own
-    // transaction (seconds per world view, #851). Naming the phase
-    // keeps `isSyncStillRunning` true — the poller must keep polling — while
-    // giving `cancelSync` something to refuse and the panel something truthful
-    // to show. Without it the panel offers a Cancel that nothing reads, beside
-    // a completion message and a full bar.
-    enterAssigningPhase(progress, movedExperiences, dryRun, finishedStatus);
-
-    // Placed on the way out, not on the success path. A cancel is a button, and
-    // a run stopped halfway has already moved the points it got to — leaving
-    // those unplaced would put real objects in the wrong region, or nowhere,
-    // until someone noticed. The set holds what was actually written, so
-    // placing it is right however the run ended. It reports rather than throws,
-    // so it cannot displace the failure that brought us here.
-    const placed = await finishPlacement(config, progress, errorDetails, movedExperiences, {
-      dryRun, finishedStatus, logPrefix,
-    });
+    // On every way out: what a cancelled or failed run wrote stands, and the
+    // steps after the run read those places' outlines (`afterRun.ts`).
+    progress.moved = [...movedExperiences];
 
     // Only now is the run over, so only now may a poller see it that way. Both
-    // paths set `finishedStatus` before anything that can reject — the success
-    // path at the end of the try, the failure path as the catch's first
-    // statement — so it is always one of the three terminal values here. The
-    // default is `failed` rather than the run's own status: if a path is ever
-    // added that forgets, a run reported as failed is recoverable, while one
-    // left non-terminal spins a poller forever and answers retries with 409.
-    progress.status = terminalStatus(placed, finishedStatus);
+    // paths set the verdict before anything that can reject: the success path
+    // at the end of the try, the failure path as the catch's first statement.
+    progress.status = finishedStatus;
 
     releaseLater(sourceId, progress, pass);
   }
@@ -539,9 +519,9 @@ export function getSyncStatus(sourceId: number): SyncProgress | null {
  * places (#1770), a step that reads the flag and stops on it alone, or while
  * the steps one Start Sync runs after the run go (`continues`, #1805), which
  * read it between their requests and between the runs they pair. Past the
- * last item nothing else reads it — detection, changeset recording, log
- * closure and placement never look at it — so accepting there would report a
- * cancellation that does not happen and let the run finish as a success.
+ * last item nothing else reads it — detection, changeset recording and log
+ * closure never look at it — so accepting there would report a cancellation
+ * that does not happen and let the run finish as a success.
  *
  * Exported because the admin panel disables its button on exactly this rule.
  * Derived twice, the two would drift, and the drift shows up as a button

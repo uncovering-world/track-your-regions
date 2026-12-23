@@ -156,14 +156,15 @@ export interface SyncRunContext {
   dryRun: boolean;
   syncLogId: number | null;
   /**
-   * Register that an experience's locations were just written, so the run can
-   * place it before it ends.
+   * Register that a place's ground was just written, so the steps after the
+   * run read its outline from the OpenStreetMap layer (`SyncProgress.moved`,
+   * #3293). Its regions are its commit's (`settle_place_ground()`).
    *
    * Called at the write, not carried back on the result. A service can throw
    * *after* moving a point — the museum one does, since treasures are upserted
    * afterwards — and a returned field is lost when it does. The point has
-   * already moved on disk by then, so the object would keep a stale assignment
-   * naming the region it left, with nothing to signal it.
+   * already moved on disk by then, so the object would keep the outline of
+   * where it stood until the layer's next build.
    */
   onLocationsChanged: (experienceId: number) => void;
   /**

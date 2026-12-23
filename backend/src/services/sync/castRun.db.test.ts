@@ -47,8 +47,8 @@ function runOf(item: WikidataLandmark): SyncServiceConfig<WikidataLandmark> {
 }
 
 /**
- * One run over the item: its closing line as its log row keeps it (placement
- * relabels the run's progress after it), the row's created count and its
+ * One run over the item: its closing line as its log row keeps it, the row's
+ * created count and its
  * created changeset rows.
  */
 async function run(item: WikidataLandmark): Promise<{ line: string | null; created: number | null; rows: string[] }> {

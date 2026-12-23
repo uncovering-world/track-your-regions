@@ -709,7 +709,7 @@
    "does": "writes where each place's ground lies in one world view (its coordinate, outline, line, nearest leaf, or a record of shape none's kind records' points), each leaf with the regions above it",
    "called_by": [
     "db/init/19-derived-at-commit.sql (settle_place_ground: the places a transaction moved, at its commit)",
-    "backend/src/services/sync/regionAssignmentService.ts (placement: a run's moved places, the admin panel's Region Assignment)"
+    "backend/src/services/sync/regionAssignmentService.ts (the admin panel's Region Assignment)"
    ]
   },
   {
@@ -724,7 +724,7 @@
    "does": "rewrites the automatic experience_regions rows of the places given and every whole above them from where their ground lies, reading no geometry",
    "called_by": [
     "db/init/19-derived-at-commit.sql (settle_place_ground, after refresh_place_shape_regions)",
-    "backend/src/services/sync/regionAssignmentService.ts (placement, after refresh_place_shape_regions)",
+    "backend/src/services/sync/regionAssignmentService.ts (the admin panel's Region Assignment, after refresh_place_shape_regions)",
     "backend/src/controllers/experience/curationRegionController.ts (a curator withdrawing a manual row)",
     "backend/src/controllers/experience/placeMerge.ts (a merge moving a manual row)"
    ]

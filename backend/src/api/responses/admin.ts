@@ -118,8 +118,7 @@ export const SyncStatus = z.strictObject({
   cancellable: z.boolean().optional().describe('Whether a Cancel press would be acted on: the server\'s rule, not a copy.'),
   kind: z.enum(['sync', 'repair', 'components']).optional()
     .describe('A sync, a picture repair, or a search for the items of World Heritage components (#1272), started from the same card.'),
-  status: z.enum(['fetching', 'processing', 'assigning', 'complete', 'partial', 'failed', 'cancelled']).optional()
-    .describe('`partial` is terminal like `complete`: the run finished and placing what it moved did not.'),
+  status: z.enum(['fetching', 'processing', 'complete', 'failed', 'cancelled']).optional(),
   statusMessage: z.string().optional(),
   progress: z.number().int().optional(),
   total: z.number().int().optional(),

@@ -7,7 +7,6 @@ import { createRegion, deleteRegion, updateRegion } from '../controllers/worldVi
 import { addDivisionsToRegion } from '../controllers/worldView/regionMemberMutations.js';
 import { deleteWorldView } from '../controllers/worldView/worldViewCrud.js';
 import { regionVisitStates } from './regionVisits.js';
-import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 
 /**
  * A region's period, and an end that closes it (#2891, ADR-0219 decision 6,
@@ -138,7 +137,6 @@ describe('a region closed as an entity', () => {
       "INSERT INTO experiences (id, name, location) VALUES ($1, 'Gandzasar (fixture)', ST_SetSRID(ST_MakePoint(46.9, 39.8), 4326))",
       [MONASTERY],
     );
-    await assignRegionsForExperiences([MONASTERY], CAUCASUS);
     const placedIn = async () => (await pool.query<{ region_id: number }>(
       'SELECT region_id FROM experience_regions WHERE experience_id = $1 ORDER BY region_id', [MONASTERY],
     )).rows.map((row) => row.region_id);

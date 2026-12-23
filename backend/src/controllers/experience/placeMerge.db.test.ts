@@ -4,7 +4,7 @@ import { mergePlaces, undoMerge } from './placeMerge.js';
 import { joinPlacesClaimingOneItem } from './equalItemMerges.js';
 import { getExperience } from './experienceQueryController.js';
 import { getCurationLog } from './curationLogController.js';
-import { assignRegionsForExperiences } from '../../services/sync/regionAssignmentService.js';
+import { assignExperiencesToRegions } from '../../services/sync/regionAssignmentService.js';
 import { placesApartFromSql } from '../../db/keptApart.js';
 import { admissionAnsweredSql } from '../../db/membership.js';
 
@@ -306,15 +306,14 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
     // A world view of the fixture's: boxes under one root, not the rione's
     // boundary. Both places stand at the Pantheon, in Piazza della Rotonda,
     // in Pigna; neither stands in Arco della Ciambella, behind it (ADR-0232
-    // decision 5: a place is placed by its ground). The placement every merge
-    // and undo runs after it commits writes the same rows the spec starts from.
+    // decision 5: a place is placed by its ground). The commit of every
+    // merge and undo writes the same rows the spec starts from.
     let manualId = 0;
     const rowsIn = async (regionId: number) => (await pool.query<{ id: number; experience_id: number; assignment_type: string }>(
       `SELECT id, experience_id, assignment_type FROM experience_regions
         WHERE region_id = $1 AND experience_id = ANY($2) ORDER BY experience_id`,
       [regionId, [WORSHIP, SITE]],
     )).rows;
-    const placeBoth = () => assignRegionsForExperiences([WORSHIP, SITE], ROME);
     /** The curator's word on the folded place in a region, over the row its ground gave it there. */
     const assignSite = async (regionId: number) => {
       const manual = await pool.query<{ id: number }>(
@@ -336,7 +335,7 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
            ($3, $4, 'Piazza della Rotonda', $1, true, ST_Multi(ST_MakeEnvelope(12.4762, 41.8980, 12.4775, 41.8992, 4326)))`,
         [PIGNA, CIAMBELLA, ROTONDA, ROME],
       );
-      await placeBoth();
+      await assignExperiencesToRegions(ROME);
     });
 
     it('moves the manual row, its id kept, and moves it back', async () => {
@@ -344,11 +343,11 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
       expect(await rowsIn(CIAMBELLA)).toEqual([]);
       await assignSite(CIAMBELLA);
 
-      // The merge re-places both places once it commits, and placing them
-      // again keeps the curator's row on the survivor.
+      // The merge places both places at its commit, and a rebuild of the view
+      // keeps the curator's row on the survivor.
       const merged = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
       expect(await rowsIn(CIAMBELLA)).toEqual([{ id: manualId, experience_id: WORSHIP, assignment_type: 'manual' }]);
-      await placeBoth();
+      await assignExperiencesToRegions(ROME);
       expect(await rowsIn(CIAMBELLA)).toEqual([{ id: manualId, experience_id: WORSHIP, assignment_type: 'manual' }]);
 
       await undoMerge(merged.result!.mergeId, curatorId);

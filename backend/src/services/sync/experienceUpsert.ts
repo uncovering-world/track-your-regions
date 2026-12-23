@@ -250,7 +250,7 @@ export interface UpsertOutcome {
    * Whether the place's ground may have moved: the place is new, its coordinate
    * changed, or the coordinate the run's record reports did, which places a
    * record of shape none (ADR-0232 decision 5). The run names such a place for
-   * placement (`onLocationsChanged`); false on a preview, which writes nothing.
+   * the read of its outline (`onLocationsChanged`); false on a preview, which writes nothing.
    */
   groundMoved: boolean;
 }

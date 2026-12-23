@@ -13,7 +13,7 @@ import { catalogueAssertions } from '../controllers/admin/dataAssertions/catalog
 import { getExperience, getExperiencesByRegion, searchExperiences } from '../controllers/experience/experienceQueryController.js';
 import { queryComponentItems } from '../controllers/experience/reviewQueueComponentItems.js';
 import { getWorldPoints } from '../controllers/experience/worldPointsController.js';
-import { assignExperiencesToRegions, assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
+import { assignExperiencesToRegions } from '../services/sync/regionAssignmentService.js';
 import {
   experienceLocationsQuerySchema, experienceSearchQuerySchema, experiencesByRegionQuerySchema, regionLocationsQuerySchema,
   worldPointsQuerySchema,
@@ -191,12 +191,11 @@ describe('a whole is read through its parts (ADR-0100)', () => {
   });
 
   it('places the site wherever one of its parts stands', async () => {
-    await assignRegionsForExperiences([SITE], KARNAK_WORLD_VIEW);
     expect((await pool.query('SELECT 1 FROM experience_regions WHERE experience_id = $1 AND region_id = $2',
       [SITE, KARNAK_REGION])).rowCount).toBe(1);
   });
 
-  it('places the part again too when the site is placed again', async () => {
+  it('places a part that holds a kind of its own, beside its site', async () => {
     // A part with a kind of its own has a list row, read through its own
     // regions: the Temple of Karnak as a place of worship.
     await pool.query(
@@ -204,15 +203,8 @@ describe('a whole is read through its parts (ADR-0100)', () => {
        SELECT $1, s.kind_id, s.id, '${KARNAK_ITEM}', 'auto', NOW() FROM experience_sources s WHERE s.name = 'Places of worship'`,
       [KARNAK],
     );
-    await assignRegionsForExperiences([SITE], KARNAK_WORLD_VIEW);
     expect((await pool.query('SELECT 1 FROM experience_regions WHERE experience_id = $1 AND region_id = $2',
       [KARNAK, KARNAK_REGION])).rowCount).toBe(1);
-  });
-
-  it('places the site again when only its part is placed again', async () => {
-    await assignRegionsForExperiences([KARNAK], KARNAK_WORLD_VIEW);
-    expect((await pool.query('SELECT 1 FROM experience_regions WHERE experience_id = $1 AND region_id = $2',
-      [SITE, KARNAK_REGION])).rowCount).toBe(1);
   });
 
   it("clears a part's stale placement when the site's source is placed again", async () => {
@@ -311,7 +303,6 @@ describe('a whole is read through its parts (ADR-0100)', () => {
   });
 
   it('lists no part with no kind of its own in a region, though it holds its rows: its site is the one listed (#1424)', async () => {
-    await assignRegionsForExperiences([SITE], KARNAK_WORLD_VIEW);
     // A part is placed like any place (ADR-0197); no list offers it as one.
     expect((await pool.query('SELECT 1 FROM experience_regions WHERE experience_id = $1 AND region_id = $2',
       [KARNAK, KARNAK_REGION])).rowCount).toBe(1);

@@ -7,7 +7,7 @@
  * `.changeset`, `.held` and `.sweep` siblings — each install their own `vi.mock`
  * of the five modules a run talks to (`publishController.fixtures.ts` works the
  * same way); this module reads those mocks back, so one reset serves them all.
- * Three further `syncOrchestrator*.test.ts` files (`.placement`, `.withdrawal`,
+ * Two further `syncOrchestrator*.test.ts` files (`.withdrawal`,
  * `.refusedContents`) mock the same modules but keep builders of their own.
  */
 

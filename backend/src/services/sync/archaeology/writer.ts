@@ -179,9 +179,8 @@ export function rememberRun(facts: {
 /**
  * Once every item is written: the outline of each refused site this run
  * judged, on its record while another kind admits its place, and none on a
- * refused record whose place no other kind admits (ADR-0236). A place whose
- * shown outline changed is placed again, as a re-traced outline places an
- * admitted site (ADR-0207). A preview writes nothing.
+ * refused record whose place no other kind admits (ADR-0236). A preview writes
+ * nothing.
  */
 export async function writeRefusedSites(_progress: SyncProgress, context: SyncRunContext): Promise<void> {
   if (context.dryRun) return;
@@ -371,7 +370,7 @@ async function processSite(
     admittedFor: null,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
 
-  // A re-traced outline places the site as a moved coordinate does (ADR-0207).
+  // A re-traced outline moves the site's pin as a moved coordinate does.
   const outlineMoved = changeSet.changedFields.some(field => field.field === 'boundary');
   if (!context.dryRun && (groundMoved || outlineMoved)) context.onLocationsChanged(experienceId);
 

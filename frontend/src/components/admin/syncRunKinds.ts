@@ -22,11 +22,8 @@ export const RUN_WORDS: Record<RunKind, RunWords> = {
   sync: {
     subject: 'The sync',
     running: (dryRun) => (dryRun ? 'Previewing...' : 'Syncing...'),
-    // A sync's sentence says nothing about how region assignment turned out:
-    // the run only reports itself finished once placement has run, so the
-    // source's status chip already carries that verdict.
-    finished: () => 'Sync completed. Region assignment runs as part of the run, so there is normally '
-      + 'nothing further to do — check the status chip if it reports Partial.',
+    finished: () => 'Sync completed. Every place it wrote is in its regions already. '
+      + 'Check the status chip if it reports Partial.',
   },
   repair: {
     subject: 'The picture repair',

@@ -590,9 +590,9 @@ describe('public art in the place pass', () => {
     expect(params.locationIsAnchor).toBeUndefined();
     expect([params.lat, params.lon]).toEqual([35.6610104, 139.7296602]);
     expect(writeCasts).toHaveBeenCalledWith(7, casts, { syncLogId: 9, sourceId: 3 });
-    // A cast placed anew is placed, and the work with it, since a whole is
-    // placed by its leaves; Ottawa's, which did not move, is not.
-    expect(vi.mocked(context.onLocationsChanged).mock.calls.flat().sort()).toEqual([7, 71, 72]);
+    // The casts whose ground moved, for the read of their outlines: not
+    // Ottawa's, nor the work, which stands where its casts do.
+    expect(vi.mocked(context.onLocationsChanged).mock.calls.flat().sort()).toEqual([71, 72]);
     // No stored point is reported: a cast is a place at its coordinate.
     expect(outcome.contents).toBeUndefined();
     // The casts given a place this run, which the run counts as created (#2790).
@@ -602,7 +602,7 @@ describe('public art in the place pass', () => {
     ]);
   });
 
-  it('places the work again when a cast left it, though none moved', async () => {
+  it('names no ground moved when a cast left the work and none moved', async () => {
     const cast = { key: 'Q1130434$zurich', name: 'Heimplatz', lat: 47.3700, lon: 8.5480 };
     vi.mocked(writeCasts).mockResolvedValue({ standing: [{ ...cast, placeId: 80, created: false, moved: false }], left: [81] });
     const config = await configOf();
@@ -614,12 +614,12 @@ describe('public art in the place pass', () => {
       qid: 'Q1130434', label: 'The Gates of Hell', lat: 48.855, lon: 2.316, casts: [cast],
     }), progress(), context);
 
-    expect(vi.mocked(context.onLocationsChanged).mock.calls.flat()).toEqual([7]);
+    expect(context.onLocationsChanged).not.toHaveBeenCalled();
     // Its place stood before this run: nothing created.
     expect(outcome.castsCreated).toBeUndefined();
   });
 
-  it('places a work standing in one place again only where its ground moved', async () => {
+  it('names the ground of a work standing in one place only where it moved', async () => {
     const config = await configOf();
     await config.fetchItems(progress(), []);
     const context: SyncRunContext = {

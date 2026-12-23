@@ -28,16 +28,10 @@ vi.mock('./syncUtils.js', () => ({
   createSyncLog: vi.fn().mockResolvedValue(42),
   updateSyncLog: vi.fn().mockResolvedValue(undefined),
   writeSyncLogProgress: vi.fn().mockResolvedValue(true),
-  annotateClosedSyncLog: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock('./changeRecorder.js', () => ({
   recordSyncChanges: vi.fn().mockResolvedValue(undefined),
-}));
-
-vi.mock('./regionAssignmentService.js', () => ({
-  assignRegionsForExperiences: vi.fn().mockResolvedValue(3),
-  worldViewsWithGeometry: vi.fn().mockResolvedValue([5]),
 }));
 
 vi.mock('./pinQuestion.js', async (importOriginal) => ({
@@ -209,8 +203,7 @@ describe('a run that saw too little to say what left', () => {
 
   it('still ends the run complete rather than failed, and says why in the sentence', async () => {
     // The catalogue is correct and the changeset landed; what is unrecorded is
-    // the source's departures. `partial` on the row, `complete` for the poller —
-    // the same split placement's partial makes.
+    // the source's departures. `partial` on the row, `complete` for the poller.
     await orchestrateSync(shortRun(), 1);
 
     const status = getSyncStatus(TEST_SOURCE_ID);
