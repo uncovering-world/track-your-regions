@@ -11,6 +11,7 @@
  * Catalogue Checks rules do.
  */
 
+import type { PoolClient } from 'pg';
 import { pool } from '../../../db/index.js';
 import type { AdmissionWhy } from '@tyr/shared/admission';
 import {
@@ -539,23 +540,29 @@ export function calibrationRow({ refused_why, ...row }: CalibrationStatementRow)
   return refused_why ? { ...row, refused_for: whyLine(refused_why) } : row;
 }
 
-/** Read everything the report is built from, for every region or for `regionSlugs`. */
-export async function readCoverageFacts(regionSlugs?: string[]): Promise<CoverageFacts> {
+/** What the report's facts are read through: the pool, or one client in a snapshot of its own. */
+export type CoverageDb = Pick<PoolClient, 'query'>;
+
+/**
+ * Read everything the report is built from, for every region or for `regionSlugs`. The class reach is
+ * read off the copy of Wikidata through its own door, whatever `db` is.
+ */
+export async function readCoverageFacts(regionSlugs?: string[], db: CoverageDb = pool): Promise<CoverageFacts> {
   const only = regionSlugs ?? null;
   // The places that hold an entry are read off the copy of Wikidata, where there is one.
-  const claims = await pool.query<{ present: boolean }>(`SELECT to_regclass('workbench.wikidata_claims') IS NOT NULL AS present`);
+  const claims = await db.query<{ present: boolean }>(`SELECT to_regclass('workbench.wikidata_claims') IS NOT NULL AS present`);
   const calibrationStatement = claims.rows[0]?.present ? CALIBRATION_SQL : CALIBRATION_WITHOUT_CLAIMS_SQL;
   const [kinds, regions, expectations, matches, nearby, judgements, unnamed, calibration, calibrationSources] = await Promise.all([
-    pool.query<KindRow>(KINDS_SQL, [PLACE_KIND_SOURCES]),
-    pool.query<RegionRow>(REGIONS_SQL, [only]),
-    pool.query<ExpectationRow>(EXPECTATIONS_SQL, [only]),
-    pool.query<MatchRow>(MATCHES_SQL, [only]),
-    pool.query<NearbyRow>(NEARBY_SQL, [only, SAME_SPOT_METRES]),
-    pool.query<JudgementRow>(JUDGEMENTS_SQL, [only]),
-    pool.query<UnnamedRow>(UNNAMED_SQL, [only]),
+    db.query<KindRow>(KINDS_SQL, [PLACE_KIND_SOURCES]),
+    db.query<RegionRow>(REGIONS_SQL, [only]),
+    db.query<ExpectationRow>(EXPECTATIONS_SQL, [only]),
+    db.query<MatchRow>(MATCHES_SQL, [only]),
+    db.query<NearbyRow>(NEARBY_SQL, [only, SAME_SPOT_METRES]),
+    db.query<JudgementRow>(JUDGEMENTS_SQL, [only]),
+    db.query<UnnamedRow>(UNNAMED_SQL, [only]),
     // A kind's list is the whole world's, so a region never narrows it.
-    pool.query<CalibrationStatementRow>(calibrationStatement),
-    pool.query<CalibrationSourceRow>(CALIBRATION_SOURCES_SQL),
+    db.query<CalibrationStatementRow>(calibrationStatement),
+    db.query<CalibrationSourceRow>(CALIBRATION_SOURCES_SQL),
   ]);
   // A top's class reach is read once the tops are known, off the subset's copy of the kinds' trees.
   const classReach = await readClassReach(calibration.rows.map(row => row.wikidata_id));

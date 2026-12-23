@@ -375,6 +375,8 @@ describe('a live kind against its own calibration list (#1864)', () => {
       ['moray', 'under_line', null],
       ['unknown-count', 'absent', null],
     ]);
+    // Named for whoever compares two states, and only counted in the report's text (#3459).
+    expect(own('archaeology')?.waiting.map(top => top.standing)).toEqual(['admitted']);
   });
 
   it('tells an absent top under the kind\'s editions line from one its classes do not reach, by the list\'s own sitelinks', () => {

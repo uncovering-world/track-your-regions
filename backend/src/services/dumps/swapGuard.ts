@@ -80,6 +80,19 @@ export async function unlock(client: PoolClient, shared: boolean): Promise<boole
 }
 
 /**
+ * Whether a pass, a run's after-steps or a swap holds the copies in this database now. A run's log row
+ * closes before its after-steps begin, so the row alone does not say that the catalogue is at rest.
+ */
+export async function copiesAreHeld(client: Pick<PoolClient, 'query'>): Promise<boolean> {
+  const { rows } = await client.query<{ held: boolean }>(
+    `SELECT EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND objsubid = 1 AND granted AND classid = 0 AND objid::bigint = $1
+                       AND database = (SELECT oid FROM pg_database WHERE datname = current_database())) AS held`,
+    [SWAP_LOCK],
+  );
+  return rows[0]!.held;
+}
+
+/**
  * Hold the lock shared on a client of its own until the answer is called: what
  * a pass does for as long as it runs, so no swap lands between its kinds. A
  * swap under way is waited for first.

@@ -3,6 +3,8 @@ import { pool } from '../../../db/index.js';
 import type { CoverageExpectation, CoverageFiles } from '../../../services/catalogueCoverage/files.js';
 import { replaceCoverage } from '../../../services/catalogueCoverage/load.js';
 import { coverageReport, type CoverageReport } from './report.js';
+import { readLoadedLists } from './listQueries.js';
+import { readOffered } from './offeredQueries.js';
 
 /**
  * The coverage report against PostgreSQL: one expectation for each way an
@@ -486,5 +488,49 @@ describe('the coverage report on a real database', () => {
     expect(unnamed(NORTH.slug)).toEqual([[QID.north, 46]]);
     expect(unnamed(FAR_EAST.slug)).toEqual([[QID.acrossTheLine, 32]]);
     expect(unnamed(POLE.slug)).toEqual([[QID.byThePole, 1]]);
+  });
+});
+
+describe('what the loaded lists ask, for a comparison of two states (#3459)', () => {
+  it('is another question once an entry names another item, and the same one once its note is another', async () => {
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const first = await readLoadedLists(client);
+      const [key] = Object.keys(first.surveys);
+      const [region, slug] = key!.split('/');
+      const { kind, slug: topSlug } = first.tops[0]!;
+      await client.query("UPDATE coverage_expectations SET note = note || ' again', sitelinks = 1 WHERE region_slug = $1 AND slug = $2", [region, slug]);
+      await client.query("UPDATE coverage_calibration_entries SET note = note || ' again' WHERE kind_slug = $1 AND slug = $2", [kind, topSlug]);
+      const noted = await readLoadedLists(client);
+      expect(noted.surveys).toEqual(first.surveys);
+      expect(noted.tops.map(top => top.asks)).toEqual(first.tops.map(top => top.asks));
+      await client.query("UPDATE coverage_expectations SET wikidata_id = 'Q424242' WHERE region_slug = $1 AND slug = $2", [region, slug]);
+      await client.query("UPDATE coverage_calibration_entries SET wikidata_id = 'Q424242' WHERE kind_slug = $1 AND slug = $2", [kind, topSlug]);
+      const edited = await readLoadedLists(client);
+      expect(Object.keys(edited.surveys).filter(one => edited.surveys[one] !== first.surveys[one])).toEqual([key]);
+      expect(edited.tops.filter((top, at) => top.asks !== first.tops[at]!.asks).map(top => top.slug)).toEqual([topSlug]);
+    } finally {
+      await client.query('ROLLBACK');
+      client.release();
+    }
+  });
+});
+
+describe('the rows a reader is offered, for a comparison of two states (#3459)', () => {
+  it('hold what a kind or a venue shows, each once, and say whether a list names it', async () => {
+    const client = await pool.connect();
+    try {
+      const offered = await readOffered(client);
+      const ofFixture = (ids: string[]) => offered.filter(row => ids.includes(row.key.slice(row.key.indexOf(':') + 1)));
+      const { offered: shown, unnamed, pending, refused, lost, crowded } = QID;
+      expect(ofFixture([shown, unnamed]).map(row => [row.name, row.listed]).sort()).toEqual([[`Place ${PLACES.offered}`, true], [`Place ${PLACES.unnamed}`, false]]);
+      expect(ofFixture([pending, refused, lost, crowded])).toEqual([]);
+      expect(ofFixture([WORKS.shown, WORKS.hidden]).map(row => [row.key, row.kind])).toEqual([[`work:${WORKS.shown}`, 'Works']]);
+      const keys = offered.map(row => `${row.kind} ${row.key}`);
+      expect(new Set(keys).size).toBe(keys.length);
+    } finally {
+      client.release();
+    }
   });
 });

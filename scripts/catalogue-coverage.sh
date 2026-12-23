@@ -7,6 +7,13 @@
 #   scripts/catalogue-coverage.sh report [--region <slug>]... [--json]
 #       print what the catalogue holds of what is expected, which proposed kind
 #       the surveys ask for most, and what each live kind lacks
+#   scripts/catalogue-coverage.sh state <file> [--database <name>]
+#       keep what the catalogue holds of the surveys, the calibration lists and
+#       the gold standard in a file, before a change of a rule and after it
+#       (#3459); --database names another one than the active, a branch's copy
+#   scripts/catalogue-coverage.sh diff <before> <after> [--whole] [--other-data]
+#       print what two such files differ in, as Markdown. Refused over other lists or another copy of
+#       Wikidata; --other-data compares what both ask alike
 #   scripts/catalogue-coverage.sh lookup wikivoyage <Title>... [--save <dir>]
 #   scripts/catalogue-coverage.sh lookup search <phrase>...
 #   scripts/catalogue-coverage.sh lookup facts <lat> <lon> <Qid>...
@@ -27,12 +34,15 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=scripts/lib/db-env.sh
 source "$SCRIPT_DIR/lib/db-env.sh"
-load_env
-DB_NAME="$(get_active_db)"
-export DB_HOST DB_PORT DB_USER DB_PASSWORD DB_NAME
+# diff reads two files and no database.
+if [[ "${1:-}" != "diff" ]]; then
+    load_env
+    DB_NAME="$(get_active_db)"
+    export DB_HOST DB_PORT DB_USER DB_PASSWORD DB_NAME
+fi
 
 usage() {
-    echo "Usage: scripts/catalogue-coverage.sh load [--dir <path>] | report [--region <slug>]... [--json] | lookup wikivoyage|search|facts|statements|unesco ..." >&2
+    echo "Usage: scripts/catalogue-coverage.sh load [--dir <path>] | report [--region <slug>]... [--json] | state <file> [--database <name>] | diff <before> <after> [--whole] [--other-data] | lookup wikivoyage|search|facts|statements|unesco ..." >&2
 }
 
 case "${1:-}" in
@@ -43,6 +53,16 @@ case "${1:-}" in
     report)
         shift
         exec npm --prefix "$PROJECT_ROOT/backend" run --silent catalogue:coverage -- "$@"
+        ;;
+    state)
+        [[ $# -eq 2 || ( $# -eq 4 && "$3" == "--database" ) ]] || { usage; exit 2; }
+        if [[ $# -eq 4 ]]; then export DB_NAME="$4"; fi
+        exec npm --prefix "$PROJECT_ROOT/backend" run --silent catalogue:coverage:compare -- state "$(realpath -m "$2")"
+        ;;
+    diff)
+        [[ $# -ge 3 ]] || { usage; exit 2; }
+        for flag in "${@:4}"; do [[ "$flag" == "--whole" || "$flag" == "--other-data" ]] || { usage; exit 2; }; done
+        exec npm --prefix "$PROJECT_ROOT/backend" run --silent catalogue:coverage:compare -- diff "$(realpath -m "$2")" "$(realpath -m "$3")" "${@:4}"
         ;;
     lookup)
         shift
