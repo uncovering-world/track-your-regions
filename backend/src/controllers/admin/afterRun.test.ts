@@ -138,7 +138,7 @@ describe('the steps after a run', () => {
     const only = ended(101);
     runningSyncs.set(3, only);
 
-    await expect(afterRun(3, [3], accept)).resolves.toBeUndefined();
+    await expect(afterRun(3, [3], accept)).resolves.toEqual(['the steps after the run, whose copies could not be held']);
 
     expect(joinPlacesClaimingOneItem).not.toHaveBeenCalled();
     expect(drainPairing).not.toHaveBeenCalled();
@@ -276,6 +276,15 @@ describe('the steps after a run', () => {
 
     expect(run.status).toBe('complete');
     expect(run.statusMessage).toBe('Sync completed: 402; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities; asked whether 2 places are groups of places; the World Heritage list\'s answers failed; the server log has the cause');
+  });
+
+  it('names a join, a pairing or a series answer that failed inside its own step among the failures it answers (#3459)', async () => {
+    runningSyncs.set(4, ended(402));
+    vi.mocked(joinPlacesClaimingOneItem).mockResolvedValueOnce({ merged: [], refused: [], failed: true });
+    vi.mocked(answerSeriesFromTheList).mockImplementationOnce(async (onFailure) => { onFailure?.(); return 0; });
+    vi.mocked(drainPairing).mockResolvedValueOnce(null);
+
+    expect(await afterRun(4, [4], accept)).toEqual(['the joining of places claiming one item', 'the pairing of near places', 'the World Heritage list\'s series answers']);
   });
 
   it('pairs the changed places when the search fails', async () => {

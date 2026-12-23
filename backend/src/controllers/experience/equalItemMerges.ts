@@ -53,6 +53,8 @@ import { mergePlaces } from './placeMerge.js';
 export interface EqualItemJoins {
   merged: Array<{ qid: string; survivorId: number; foldedId: number; mergeId: number; name: string }>;
   refused: Array<{ qid: string; placeIds: number[]; name: string; error: string }>;
+  /** Set where a read or a merge threw: what it left undone is no refusal, and the log has the cause. */
+  failed?: true;
 }
 
 /**
@@ -150,6 +152,7 @@ export async function joinPlacesClaimingOneItem(only?: readonly string[]): Promi
     items = await sharedItems(only);
   } catch (error) {
     console.error('[merge] reading the items two places claim failed:', error);
+    report.failed = true;
     return report;
   }
   for (const item of items) {
@@ -194,6 +197,7 @@ async function mergeOnePair(
     // and the ones before it are committed: the join goes on and the report
     // says which pair failed, rather than losing what it already did.
     console.error('[merge] places %d and %d sharing %s could not be merged:', survivorId, foldedId, qid, error);
+    report.failed = true;
     outcome = { refusal: { status: 500, error: 'The merge failed and changed nothing' } };
   }
   if (outcome.refusal) {
