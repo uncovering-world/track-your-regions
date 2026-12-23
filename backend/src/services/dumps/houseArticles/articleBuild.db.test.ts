@@ -102,13 +102,17 @@ async function clear(): Promise<void> {
   await pool.query("DELETE FROM dump_builds WHERE dump = 'wikipedia-articles'");
 }
 
+/** What the last build said it was doing. */
+let phases: string[] = [];
+
 async function build() {
   read.length = 0;
+  phases = [];
   const { rows: [{ id: buildId }] } = await pool.query<{ id: number }>(
     "INSERT INTO dump_builds (dump, mode, status) VALUES ('wikipedia-articles', 'local', 'running') RETURNING id",
   );
   try {
-    return await buildArticles(partsOf('enwiki')[0], { buildId, signal: new AbortController().signal, onPhase: () => undefined });
+    return await buildArticles(partsOf('enwiki')[0], { buildId, signal: new AbortController().signal, onPhase: phase => { phases.push(phase); } });
   } finally {
     // As its runner closes it: one build of a dump runs at a time.
     await pool.query("UPDATE dump_builds SET status = 'failed' WHERE id = $1", [buildId]);
@@ -165,6 +169,14 @@ describe('buildArticles (ADR-0300)', () => {
       house_articles: true, house_article_links: true, house_article_editions: true,
       house_article_parts: false, house_article_staging: false, house_title_staging: false,
     });
+  });
+
+  it('says which Wikipedia of those it reads it is at', async () => {
+    await build();
+    const reading = phases.filter(phase => phase.startsWith('Reading the search index'));
+    expect(reading).toHaveLength(HOUSE_EDITIONS.length);
+    expect(reading[0]).toMatch(new RegExp(`^Reading the search index of ${HOUSE_EDITIONS[0]}, Wikipedia 1 of ${HOUSE_EDITIONS.length}: `));
+    expect(reading.at(-1)).toContain(`, Wikipedia ${HOUSE_EDITIONS.length} of ${HOUSE_EDITIONS.length}: `);
   });
 
   it('goes on after a cut from the file it was at, and keeps nothing of that file twice', async () => {
