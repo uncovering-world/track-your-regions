@@ -116,14 +116,23 @@ describe('which markers become places (ADR-0277)', () => {
 
   it('takes no marker beside the person\'s house, and keeps one of somebody else besides (ADR-0293)', () => {
     const [plaque, shared] = [marker(1), marker(2, { people: [KAFKA, SUTTNER] })];
-    const house = { lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
+    const house = { placeId: 7, lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
     const choice = chooseMarkers([plaque, shared], readingsOf([plaque, shared]), new Map([['node/1', 'admitted']]), { houses: [house] });
     expect(refs(choice)).toEqual(['node/2']);
     expect(refs(chooseMarkers([plaque], readingsOf([plaque]), none, { houses: [{ ...house, lon: 14.43 }] }))).toEqual(['node/1']);
   });
 
+  it('keeps a marker beside the person\'s house where a curator said the two are two places, and beside no other', () => {
+    const one = marker(1);
+    const house = { placeId: 7, lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
+    const chosen = (houses: Array<typeof house>) =>
+      refs(chooseMarkers([one], readingsOf([one]), new Map([['node/1', 'admitted']]), { houses, apart: new Map([['node/1', [7]]]) }));
+    expect(chosen([house])).toEqual(['node/1']);
+    expect(chosen([house, { ...house, placeId: 8 }])).toEqual([]);
+  });
+
   it('puts no new marker beside a house a curator refused, and keeps one already offered', () => {
-    const refused = { lon: 14.42, lat: 50.087, people: ['Q905'], admitted: false };
+    const refused = { placeId: 7, lon: 14.42, lat: 50.087, people: ['Q905'], admitted: false };
     const one = marker(1);
     expect(refs(chooseMarkers([one], readingsOf([one]), none, { houses: [refused] }))).toEqual([]);
     expect(refs(chooseMarkers([one], readingsOf([one]), new Map([['node/1', 'admitted']]), { houses: [refused] }))).toEqual(['node/1']);
@@ -161,7 +170,7 @@ describe('markers a photo speaks for (ADR-0294)', () => {
   });
 
   it('takes none beside the person\'s house, as with one of its own words (ADR-0293)', () => {
-    const house = { lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
+    const house = { placeId: 7, lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
     expect(refs(chooseMarkers([silent(1)], new Map(), none, { photos: new Map([['node/1', word()]]), houses: [house] }))).toEqual([]);
   });
 

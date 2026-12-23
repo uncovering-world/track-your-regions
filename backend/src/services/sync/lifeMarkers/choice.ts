@@ -70,10 +70,16 @@ export interface Choice {
 }
 
 /** What a chosen marker, or one that stands, keeps its neighbours out by: where it is, and whose. */
-interface Placed { lon: number; lat: number }
+interface Placed {
+  lon: number;
+  lat: number;
+  /** The place it is, of a house of the kind. */
+  placeId?: number;
+}
 
 /** A house of the kind, as it keeps markers out. */
 export interface PlacedHouse extends Placed {
+  placeId: number;
   people: readonly string[];
   /** Offered now; false for one a curator refused. */
   admitted: boolean;
@@ -83,6 +89,8 @@ export interface PlacedHouse extends Placed {
 export interface Beside {
   photos?: PhotoWords;
   houses?: readonly PlacedHouse[];
+  /** By a marker's ref, the places a curator said it is not: such a house keeps it out of nothing. */
+  apart?: ReadonlyMap<string, readonly number[]>;
 }
 
 const TYPE_ORDER = ['node', 'way', 'relation'];
@@ -117,9 +125,9 @@ class PlacesByPerson {
     this.places.set(person, [...(this.places.get(person) ?? []), at]);
   }
 
-  near(person: string, at: Placed): boolean {
+  near(person: string, at: Placed, apartFrom: readonly number[]): boolean {
     return (this.places.get(person) ?? [])
-      .some(place => distanceMeters(place.lon, place.lat, at.lon, at.lat) <= ONE_PLACE_METERS);
+      .some(place => !(place.placeId !== undefined && apartFrom.includes(place.placeId)) && distanceMeters(place.lon, place.lat, at.lon, at.lat) <= ONE_PLACE_METERS);
   }
 }
 
@@ -178,7 +186,7 @@ function sortByReading(
  */
 export function chooseMarkers(
   markers: readonly LifeMarker[], readings: ReadonlyMap<string, PairReading>, held: ReadonlyMap<string, Held>,
-  { photos = new Map(), houses = [] }: Beside = {},
+  { photos = new Map(), houses = [], apart = new Map() }: Beside = {},
 ): Choice {
   const { candidates, ...known } = sortByReading(markers, readings, held, photos);
   const placed = new PlacesByPerson();
@@ -194,7 +202,9 @@ export function chooseMarkers(
     const { marker, lives } = candidate;
     // Kept where it is the first of any one of its people here: the others' names stay on it.
     const offered = held.get(marker.ref) === 'admitted';
-    if (lives.every(({ person }) => placed.near(person.wikidata, marker) || (!offered && refused.near(person.wikidata, marker)))) continue;
+    const apartFrom = apart.get(marker.ref) ?? [];
+    if (lives.every(({ person }) => placed.near(person.wikidata, marker, apartFrom)
+      || (!offered && refused.near(person.wikidata, marker, apartFrom)))) continue;
     for (const { person } of lives) placed.add(person.wikidata, marker);
     chosen.push(candidate);
   }

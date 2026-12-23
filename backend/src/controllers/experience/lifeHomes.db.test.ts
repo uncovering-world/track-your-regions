@@ -13,6 +13,7 @@ import { editExperienceBodySchema } from '../../types/index.js';
 import { getExperience } from './experienceQueryController.js';
 import { joinMarkers } from './lifeHouseJoin.js';
 import { keepOutUnderLock } from './keepOutController.js';
+import { mergePlaces, undoMerge } from './placeMerge.js';
 import { answerTimeProposalUnderLock, queryTimeProposals } from './timeProposals.js';
 
 /**
@@ -151,6 +152,7 @@ async function clearPlaces(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ids]);
   await pool.query('TRUNCATE life_home_articles, life_home_links, life_home_readings, life_home_act_readings, life_marker_readings, life_act_readings');
 }
+  await pool.query('DELETE FROM experience_separations WHERE original_id = ANY($1::int[]) OR separated_id = ANY($1::int[])', [ids]);
 
 /** The closing line of the run a source just made. */
 async function lineOf(sourceId: number, status = 'success'): Promise<string> {
@@ -435,6 +437,61 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
       item: 'Q990033495', label: 'Hemingway Guest House', words: 'house in Cuba', lat: 23.0685, lon: -82.2958,
       titles: { enwiki: 'Hemingway Guest House' }, opening: 'The house where Ernest Hemingway lived in 1940.',
     };
+  /** The plaque beside the Casa Azul and the place Monuments & memorials holds the house by, once `say` has set them apart. */
+  async function afterACuratorSaidTwo(say: (plaque: number, house: number) => Promise<void>) {
+    const { experienceId } = await upsertExperienceRecord(monument());
+    await runMarkers();
+    const plaque = await placeOf(plaqueRef(KAHLO_PLAQUE));
+    await say(plaque, experienceId);
+    await runHomes();
+    const once = await kindHolds();
+    expect(once[CASA_AZUL]).toEqual({ place: experienceId, admission: 'admitted' });
+    expect(once[plaqueRef(KAHLO_PLAQUE)]).toEqual({ place: plaque, admission: 'admitted' });
+    // The markers' run would put the plaque behind the house, and then choose none beside it.
+    await runMarkers();
+    await runHomes();
+    expect(await kindHolds()).toEqual(once);
+  }
+
+  it('leaves two places a curator answered are two', () => afterACuratorSaidTwo(async (plaque, house) => {
+    await pool.query(
+      `INSERT INTO experience_merge_proposals (place_a, place_b, distance_m, name_similarity, reach_m, answer, answered_by, answered_at)
+       VALUES (LEAST($1::int, $2::int), GREATEST($1::int, $2::int), 45, 0.5, 150, 'two', $3, now())
+       ON CONFLICT (place_a, place_b) DO UPDATE SET answer = 'two', answered_by = EXCLUDED.answered_by, answered_at = now()`, [plaque, house, adminId],
+    );
+  }));
+
+  it('leaves two places a curator answered are two, once that curator is deleted', () => afterACuratorSaidTwo(async (plaque, house) => {
+    // What deleting the account leaves: `answered_by` is ON DELETE SET NULL.
+    await pool.query(
+      `INSERT INTO experience_merge_proposals (place_a, place_b, distance_m, name_similarity, reach_m, answer, answered_at)
+       VALUES (LEAST($1::int, $2::int), GREATEST($1::int, $2::int), 45, 0.5, 150, 'two', now())
+       ON CONFLICT (place_a, place_b) DO UPDATE SET answer = 'two', answered_by = NULL, answered_at = now()`, [plaque, house],
+    );
+  }));
+
+  it('leaves two places whose merge a curator undid', () => afterACuratorSaidTwo(async (plaque, house) => {
+    const { result } = await mergePlaces({ survivorId: house, foldedId: plaque, mergedBy: adminId, reason: 'curator' });
+    expect((await undoMerge(result!.mergeId, adminId)).refusal).toBeUndefined();
+  }));
+
+  it('leaves two places a curator separated', () => afterACuratorSaidTwo(async (plaque, house) => {
+    await pool.query("INSERT INTO experience_separations (original_id, separated_id, separated_by, moved) VALUES ($1, $2, $3, '{}')", [house, plaque, adminId]);
+  }));
+
+  it('joins two places only the catalogue answered are two', async () => {
+    const { experienceId } = await upsertExperienceRecord(monument());
+    await runMarkers();
+    const plaque = await placeOf(plaqueRef(KAHLO_PLAQUE));
+    await pool.query(
+      `INSERT INTO experience_merge_proposals (place_a, place_b, distance_m, name_similarity, reach_m, answer, answered_at, answered_by_catalogue)
+       VALUES (LEAST($1::int, $2::int), GREATEST($1::int, $2::int), 45, 0.5, 150, 'two', now(), true)
+       ON CONFLICT (place_a, place_b) DO UPDATE SET answer = 'two', answered_by = NULL, answered_at = now(), answered_by_catalogue = true`, [plaque, experienceId],
+    );
+    await runHomes();
+    expect(await kindHolds()).not.toHaveProperty([plaqueRef(KAHLO_PLAQUE)]);
+  });
+
     await runMarkers();
     const plaque = await placeOf(plaqueRef(HEMINGWAY_PLAQUE));
     await visit(plaque);

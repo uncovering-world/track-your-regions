@@ -6741,6 +6741,10 @@ one place, so the curator's word on it stands whichever source finds it next.
 
 **What the kind is for.** The two things a traveller into archaeology browses together: the
 excavation they stand in — Pompeii, Saqqara, Mycenae — and the museum that shows what came out of
+Two places a curator set apart stay two on every one of these ways (`apartFrom`, ADR-0299 decision 5): the pair answered *two
+places*, one separated from the other, or a merge of the two undone. The markers' run then chooses the marker
+as if that house were not there. An answer the catalogue gave alone does not hold them apart.
+
 it — the British Museum, the Egyptian Museum, Naples, the Museo Nacional de Antropología. They had
 no list until this kind. The art test (ADR-0024) rightly expelled the institutions whose famous
 holdings are archaeological rather than art — the British Museum by name, in `EDITORIAL_OUT` — so a

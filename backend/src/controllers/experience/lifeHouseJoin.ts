@@ -18,6 +18,9 @@
  * - **The house has its place:** the marker's visits are written on it too, and
  *   the marker is offered no more. A place holds one record of a kind, so the
  *   two are not folded.
+ *
+ * Two places a curator set apart stay two, whichever of these would join them
+ * (`apartFrom`, ADR-0299 decision 5).
  */
 
 import type { PoolClient } from 'pg';
@@ -87,13 +90,16 @@ const becomeHouse = (marker: LifePlace, house: House): Promise<void> => inTransa
   if (locked) await giveRecordToSource(client, locked.get(marker.placeId)!.lock, recordOf(marker), recordOfHouse(house));
 });
 
-/** One marker joined with its house; false where the house has no place yet that the marker could join. */
-async function joinOne(house: House, marker: LifePlace): Promise<boolean> {
+/** What came of one marker and one house: `waiting` where the house has no place yet that the marker could join. */
+type Joining = 'joined' | 'waiting' | 'apart';
+
+async function joinOne(house: House, marker: LifePlace): Promise<Joining> {
   const place = await placeOfHouse(pool, house.externalId);
   if (place === null) {
     await becomeHouse(marker, house);
-    return true;
+    return 'joined';
   }
+  if (marker.apartFrom.includes(place.id)) return 'apart';
   if (!place.inKind) {
     const { refusal } = await mergePlaces({
       survivorId: place.id, foldedId: marker.placeId, mergedBy: null, reason: 'equal_wikidata_item',
@@ -101,11 +107,11 @@ async function joinOne(house: House, marker: LifePlace): Promise<boolean> {
       within: (client, _mergeId, { survivor }) => giveRecordToSource(client, survivor, recordOf(marker), recordOfHouse(house)),
     });
     // A site shown by its parts takes no place in: the house joins it by its item first, and the marker then stands behind it.
-    return !refusal;
+    return refusal ? 'waiting' : 'joined';
   }
   // A curator's own word on the marker stands beside the house.
   if (marker.admitted && !marker.pinned) await standBehind(marker, place.id);
-  return true;
+  return 'joined';
 }
 
 /** Every marker that is one of the houses, joined with it: with one house, though the person has two within reach. */
@@ -114,7 +120,9 @@ export const joinMarkers: JoinMarkers = async (houses, markers) => {
   const waiting = new Set<LifePlace>();
   for (const house of houses) {
     for (const marker of markersOfHouse(house, markers.filter(one => !joined.has(one)))) {
-      (await joinOne(house, marker) ? joined : waiting).add(marker);
+      const came = await joinOne(house, marker);
+      if (came === 'joined') joined.add(marker);
+      if (came === 'waiting') waiting.add(marker);
     }
   }
   return { left: markers.filter(marker => !joined.has(marker)), waiting: [...waiting].filter(marker => !joined.has(marker)) };
