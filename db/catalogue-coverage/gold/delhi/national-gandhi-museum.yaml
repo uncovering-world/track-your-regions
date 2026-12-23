@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-gandhi-museum
+ids: {wikidata: Q2991098}
+statements:
+  name: National Gandhi Museum
+  alias: [Gandhi Memorial Museum, "राष्ट्रीय गाँधी संग्रहालय"]
+  shape: point
+  location: {lat: 28.63891, lon: 77.24591}
+  placed_in: India > Delhi
+  founded: {from: "1948~", source: "https://en.wikipedia.org/wiki/National_Gandhi_Museum", note: "first in Mumbai, shortly after Gandhi's death"}
+  stood: true
+  use:
+    - {value: museum, from: "1961-01-30", source: "https://en.wikipedia.org/wiki/National_Gandhi_Museum", note: "opened here by President Rajendra Prasad on the 13th anniversary of Gandhi's death; the collection had come in 1959"}
+  access: {value: open, source: "https://www.gandhimuseum.org/museum/", note: "10:00 to 17:00; free, last entry 16:30, closed on Mondays (https://audiala.com/en/india/new-delhi/national-gandhi-museum/); the city's tourism site has 17:30 (https://delhitourism.gov.in/entertainment/gandhi_museum.html). It keeps open on public holidays, by the English article all but Holi and Diwali"}
+  visible: something
+  website: "https://www.gandhimuseum.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Gandhi_Museum"
+  picture: "Entrance of National Gandhi Museum, Raj Ghat, New Delhi.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Gandhi_Museum"
+  - "https://www.gandhimuseum.org/"
+  - "https://www.gandhimuseum.org/museum/"
+  - "https://audiala.com/en/india/new-delhi/national-gandhi-museum/"
+  - "https://delhitourism.gov.in/entertainment/gandhi_museum.html"
+unmodelled: []
+notes: |
+  Across the road from Raj Ghat, where Gandhi was cremated: his walking stick, the shawl and dhoti he wore when he was shot, one of the bullets, and a library.
+  Gandhi has three places in Delhi. He was shot at Birla House, now Gandhi Smriti, in the south of New Delhi; his memorial is Raj Ghat; this
+  is a museum of his life.
+  The English article's point lies far outside Delhi; Wikidata's is given.

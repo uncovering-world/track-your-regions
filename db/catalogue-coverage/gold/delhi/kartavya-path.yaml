@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kartavya-path
+ids: {wikidata: Q2504164}
+statements:
+  name: Kartavya Path
+  alias: [Rajpath, Kingsway, "King's Way", "कर्तव्य पथ"]
+  shape: line
+  location: {lat: 28.61339, lon: 77.2184}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/Lutyens'_Delhi", note: "as Kingsway"}
+  stood: true
+  construction:
+    - {from: "2021-02-04", until: "2022-09-08", source: "https://en.wikipedia.org/wiki/Rajpath", note: "the rebuilding, from the start of the Central Vista works to the reopening: lawns with walkways, canals, underpasses, stalls and lights"}
+  maker:
+    - {value: Edwin Lutyens, role: designer, source: "https://en.wikipedia.org/wiki/Rajpath"}
+    - {value: Bimal Patel, role: architect, source: "https://en.wikipedia.org/wiki/Central_Vista_Redevelopment_Project", note: "of HCP Design, the rebuilding of 2021-22"}
+  access: {value: open, source: "https://chalbanjare.com/blog/delhi/india-gate-delhi-timings-nearby-attractions", note: "the avenue and its lawns, free; parts may be shut off, above all in January (guide of 4 December 2026). For the parade's rehearsals it was closed to traffic from 10:15 to 12:30 on 17, 19, 20 and 21 January 2026 (https://www.indiatvnews.com/delhi/independence-day-parade-2026-traffic-restrictions-road-closures-and-diversions-on-kartavya-path-2026-01-16-1026225)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rajpath"
+  picture: "Old and new government buildings of Central Vista, New Delhi.jpg"
+  line: [{osm: way/278577245}, {osm: way/359757123}, {osm: way/359770129}, {osm: way/359770132}, {osm: way/359770135}, {osm: way/537797267}, {osm: way/1307222666}, {osm: way/1307222669}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Rajpath"
+  - "https://en.wikipedia.org/wiki/Lutyens'_Delhi"
+  - "https://en.wikipedia.org/wiki/Delhi_Republic_Day_parade"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/Central"
+  - "https://chalbanjare.com/blog/delhi/india-gate-delhi-timings-nearby-attractions"
+  - "https://www.indiatvnews.com/delhi/independence-day-parade-2026-traffic-restrictions-road-closures-and-diversions-on-kartavya-path-2026-01-16-1026225"
+  - "https://en.wikipedia.org/wiki/Central_Vista_Redevelopment_Project"
+unmodelled: []
+notes: |
+  The ceremonial avenue between lawns, from the President's house on Raisina Hill through Vijay Chowk to India Gate. The British named it Kingsway, for George V;
+  after independence it was the Rajpath, and since September 2022 it is Kartavya Path, the Path of Duty. The Republic Day parade goes down it on
+  26 January.
+  The article on it dates no building of the avenue itself: it says that work on New Delhi began in 1911, that the square at its upper end, Vijay Chowk, came first and that the
+  First World War stopped it.
+  New office blocks, the Kartavya Bhavans, are rising on both sides of it.

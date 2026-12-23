@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kathak-kendra
+ids: {wikidata: Q6973669}
+statements:
+  name: Kathak Kendra
+  alias: [National Institute of Kathak Dance]
+  shape: point
+  location: {value: {lat: 28.59614, lon: 77.17907}, source: "https://www.openstreetmap.org/way/359604296", note: "inside OpenStreetMap's outline of the building; no page read gives its coordinates"}
+  placed_in: India > Delhi
+  founded: {from: "1964", source: "https://www.kathakkendra.in/story", note: "it grew out of a Kathak wing of 1955 by the English article"}
+  stood: true
+  access: {value: open, source: "https://www.kathakkendra.in/campus-tour", note: "the school invites people to see the campus and its performances but prints no hours; ask before coming. Its festival of March 2025 was open to all (https://www.kathakkendra.in/kathakmahotsav2025)"}
+  visible: something
+  address: "2 San Martin Marg, Chanakyapuri, New Delhi"
+  website: "https://www.kathakkendra.in/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Institute_of_Kathak_Dance"
+  picture: {rule: "dancers of the school on its own stage, or the building on San Martin Marg", note: "Commons had only pictures of officials at the opening of its hall in 2016, in December 2026"}
+kinds:
+  entertainment-venues: {}
+  traditional-arts-schools: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Institute_of_Kathak_Dance"
+  - "https://www.kathakkendra.in/"
+  - "https://www.kathakkendra.in/story"
+  - "https://www.kathakkendra.in/campus-tour"
+  - "https://www.kathakkendra.in/contact-us"
+  - "https://www.kathakkendra.in/kathakmahotsav2025"
+  - "https://www.openstreetmap.org/way/359604296"
+unmodelled: []
+notes: |
+  The national school of Kathak, one of the classical dances of India; since 1969 it has belonged to the Sangeet Natak Akademi. Shambhu Maharaj
+  taught here, and his nephew Birju Maharaj, who led the school until 1998, carried the dance from small gatherings to the big stage. It also teaches singing and the drums
+  that go with it.
+  Performances and talks are given in its own hall, the Swami Vivekananda Sabhagar. The page of coming events was empty in December 2026.
+  It is not at Mandi House, where the English article on Bahawalpur House still places a part of it. No page read says when it moved or gives a point on the map, so the file has none.

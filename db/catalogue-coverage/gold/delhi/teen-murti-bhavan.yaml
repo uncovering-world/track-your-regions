@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teen-murti-bhavan
+ids: {wikidata: Q3595320}
+statements:
+  name: "Prime Ministers' Museum (Teen Murti Bhavan)"
+  alias: [Teen Murti Bhavan, Teen Murti House, Pradhanmantri Sangrahalaya, "Prime Ministers' Museum and Library", Nehru Memorial Museum, Flagstaff House, "तीन मूर्ति भवन"]
+  shape: point
+  location: {lat: 28.6026, lon: 77.1988}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/Lutyens'_Delhi", note: "as Flagstaff House"}
+  stood: {from: "1930", source: "https://en.wikipedia.org/wiki/Teen_Murti_Bhavan"}
+  construction:
+    - {from: "1929", until: "1930", source: "https://en.wikipedia.org/wiki/Prime_Ministers'_Museum_and_Library", note: "the house"}
+    - {until: "1974-01", source: "https://en.wikipedia.org/wiki/Prime_Ministers'_Museum_and_Library", note: "the library"}
+    - {until: "1989", source: "https://en.wikipedia.org/wiki/Prime_Ministers'_Museum_and_Library", note: "the annexe of the library"}
+    - {until: "2022", source: "https://en.wikipedia.org/wiki/Prime_Ministers'_Museum_and_Library", note: "Building II, the new museum beside it"}
+  maker:
+    - {value: Robert Tor Russell, role: architect, source: "https://en.wikipedia.org/wiki/Teen_Murti_Bhavan", note: "the house"}
+    - {value: Sikka Associates, role: architect, source: "https://en.wikipedia.org/wiki/Prime_Ministers'_Museum_and_Library", note: "Building II"}
+  use:
+    - {value: "residence of the Commander-in-Chief", from: "1930", until: "1947", source: "https://en.wikipedia.org/wiki/Teen_Murti_Bhavan"}
+    - {value: "residence of the Prime Minister", until: "1964-05-27", source: "https://en.wikipedia.org/wiki/Teen_Murti_Bhavan"}
+    - {value: "museum of Jawaharlal Nehru", from: "1964-11-14", until: "2022", source: "https://en.wikipedia.org/wiki/Prime_Ministers'_Museum_and_Library"}
+    - {value: "museum of India's prime ministers", from: "2022-04-14", source: "https://en.wikipedia.org/wiki/Prime_Ministers'_Museum_and_Library"}
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/pradhanmantri-sangrahalaya", note: "10:00 to 18:00, 100 rupees, with extras for the shows (undated); closed on Mondays and gazetted holidays, and to 17:00 from November to February by Maps of India in May 2022 (https://mapsofindia.com/my-india/politics/pradhanmantri-sangrhalaya-in-delhi-the-journey-of-independent-india). For foreigners it was 750 rupees at the opening (https://www.telanganatoday.com/pm-modi-buys-ticket-before-inaugurating-pradhanmantri-sangrahalaya, 14 April 2022). As of June 2025 it was 50 rupees on weekdays, 100 at weekends and 200 for foreigners (https://audiala.com/en/india/new-delhi/prime-ministers-museum-library)"}
+  visible: something
+  website: {value: "https://pmsangrahalaya.gov.in/", source: "https://en.wikipedia.org/wiki/Prime_Ministers'_Museum_and_Library", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Teen_Murti_Bhavan"
+  picture: "Teen murti bhawan 22.jpg"
+kinds:
+  history-museums: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/Teen_Murti_Bhavan"
+  - "https://en.wikipedia.org/wiki/Prime_Ministers'_Museum_and_Library"
+  - "https://en.wikipedia.org/wiki/Lutyens'_Delhi"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/pradhanmantri-sangrahalaya"
+  - "https://mapsofindia.com/my-india/politics/pradhanmantri-sangrhalaya-in-delhi-the-journey-of-independent-india"
+  - "https://www.telanganatoday.com/pm-modi-buys-ticket-before-inaugurating-pradhanmantri-sangrahalaya"
+  - "https://audiala.com/en/india/new-delhi/prime-ministers-museum-library"
+unmodelled:
+  - fact: "Jawaharlal Nehru lived at Teen Murti Bhavan for 16 years and died there on 27 May 1964"
+    class: person-tie
+    missing: "who lived and died at a place, and when"
+notes: |
+  The house of white stone and stucco that the British built for their commander-in-chief, and where Jawaharlal Nehru, the first Prime Minister, lived and died. It became his museum on
+  14 November 1964. In April 2022 the government widened it to all the prime ministers and changed its name, which the Congress party criticised; a new building was
+  opened beside the old one, with 43 galleries by Maps of India.
+  The three soldiers of the name, by Leonard Jennings, were set up in 1922 on the crossing in front, for the horsemen of Jodhpur, Hyderabad and Mysore who fought in the
+  First World War.
+  On the same ground are a hunting lodge of Feroz Shah Tughlaq, Kushak Mahal, and the Nehru Planetarium with its own ticket counter. In 2022 one ticket for museum, planetarium
+  and light show was sold too, at 200 rupees online.
+  The survey's second item, Q619713, is the museum and library as an institution.

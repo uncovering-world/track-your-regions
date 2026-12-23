@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cathedral-church-of-the-redemption
+ids: {wikidata: Q5052220}
+statements:
+  name: Cathedral Church of the Redemption
+  alias: [Viceroy Church, "कैथेड्रल चर्च ऑफ द रिडेम्प्शन"]
+  shape: area
+  location: {lat: 28.61804, lon: 77.20198}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/Lutyens'_Delhi"}
+  stood: {from: "1931", source: "https://en.wikipedia.org/wiki/Cathedral_Church_of_the_Redemption"}
+  construction:
+    - {from: "1927-02-23", until: "1931-01-18", source: "https://ramaarya.blog/2022/06/06/new-delhi-cathedral-church-of-the-redemption/", note: "from Lord Irwin's foundation stone to the opening; the English article has the same years and, by another line, a start on 18 January 1936; Wikivoyage has 1927 to 1935"}
+  maker:
+    - {value: Henry Medd, role: architect, source: "https://en.wikipedia.org/wiki/Cathedral_Church_of_the_Redemption"}
+  use:
+    - {value: cathedral, from: "1931-01-18", source: "https://ramaarya.blog/2022/06/06/new-delhi-cathedral-church-of-the-redemption/", note: "Anglican, today of the Church of North India"}
+  access: {value: open, source: "https://audiala.com/en/india/new-delhi/cathedral-church-of-the-redemption", note: "free, Monday to Saturday 9:00 to 17:00, on Sundays for services from 8:00; hats off, shoulders and knees covered. Services are in English, Hindi and Tamil"}
+  visible: something
+  address: "Church Lane, New Delhi"
+  website: {value: "http://www.theredemptionchurch.org/home.php", source: "https://en.wikivoyage.org/wiki/New_Delhi/Central", note: "marked a dead link there in October 2026 and not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cathedral_Church_of_the_Redemption"
+  picture: "Cathedral Church of the Redemption - New Delhi.jpg"
+  outline: {osm: way/80926767}
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Cathedral_Church_of_the_Redemption"
+  - "https://en.wikipedia.org/wiki/Lutyens'_Delhi"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/Central"
+  - "https://ramaarya.blog/2022/06/06/new-delhi-cathedral-church-of-the-redemption/"
+  - "https://audiala.com/en/india/new-delhi/cathedral-church-of-the-redemption"
+unmodelled: []
+notes: |
+  The church of the viceroys, close to their palace, built so as to stay cool in the Delhi summer. Henry Medd won the work in a competition in 1925. The name comes from
+  Palladio's Redentore in Venice.
+  King George V gave a silver cross for the high altar, and the pipe organ cost 70 per cent of what the building itself did, by the blog of a visitor of 2022.
+  No page read bars visitors who are not Christian.

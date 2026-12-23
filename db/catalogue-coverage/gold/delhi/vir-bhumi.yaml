@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vir-bhumi
+ids: {}
+statements:
+  name: Vir Bhumi
+  alias: [Veer Bhumi, "वीर भूमि"]
+  shape: area
+  location: {lat: 28.64279, lon: 77.25033}
+  placed_in: India > Delhi
+  stood: true
+  commemorates: {value: Q4593, source: "https://en.wikipedia.org/wiki/Rajiv_Gandhi", note: "Rajiv Gandhi, Prime Minister of India"}
+  access: {value: open, source: "https://thepatriot.in/?p=63297", note: "party workers are there almost always, and others come (January 2025); no page read gives its hours or a price"}
+  visible: something
+  picture: "Vir bhumi by ashish.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Rajiv_Gandhi"
+  - "https://en.wikipedia.org/wiki/Assassination_of_Rajiv_Gandhi"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://thepatriot.in/?p=63297"
+unmodelled:
+  - fact: "Rajiv Gandhi was cremated on the ground of Vir Bhumi on 24 May 1991"
+    class: person-tie
+    missing: "a person's cremation at a place, with its date"
+notes: |
+  The memorial of Rajiv Gandhi, Prime Minister from 1984 to 1989, by the Yamuna near those of his mother Indira Gandhi and his grandfather Jawaharlal Nehru. He was killed by a
+  bomb in Tamil Nadu on 21 May 1991 and cremated here three days later. The name means land of the brave. The weekly The Patriot counts 15 acres, with lotuses carved in rock
+  and 46 replicas on his life.
+  The picture, of 2009, shows the gate.

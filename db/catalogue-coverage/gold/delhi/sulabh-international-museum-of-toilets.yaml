@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sulabh-international-museum-of-toilets
+ids: {wikidata: Q18953525}
+statements:
+  name: Sulabh International Museum of Toilets
+  alias: [Toilet Museum, Museum of Toilets]
+  shape: point
+  location: {lat: 28.5966, lon: 77.0808}
+  placed_in: India > Delhi
+  stood: true
+  use:
+    - {value: museum, from: "1992", source: "https://www.sulabhtoiletmuseum.org/"}
+  access: {value: open, source: "https://www.sulabhtoiletmuseum.org/schedule-a-visit", note: "free, with a guided tour, every day but national holidays; 11:00 to 16:30 from 14 December 2026 until further notice, otherwise to 17:00. On the ground floor, with two wheelchairs to borrow"}
+  visible: something
+  address: "Sulabh Bhawan, RZ-83, Dabri-Palam Road, Mahavir Enclave, New Delhi"
+  website: "https://www.sulabhtoiletmuseum.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sulabh_International_Museum_of_Toilets"
+  picture: {rule: "the room of the museum with its historic toilets, or the entrance of the museum, not one of Sulabh's public toilets", note: "no picture of the museum was found on Commons in December 2026"}
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sulabh_International_Museum_of_Toilets"
+  - "https://www.sulabhtoiletmuseum.org/"
+  - "https://www.sulabhtoiletmuseum.org/about"
+  - "https://www.sulabhtoiletmuseum.org/schedule-a-visit"
+  - "https://delhitourism.gov.in/entertainment/sulabh_international_museum_of_toilets.html"
+unmodelled: []
+notes: |
+  The history of the toilet from 3000 BC to the 20th century, with things from 50 countries: privies, chamber pots, painted Victorian seats, a commode shaped like a treasure chest and a
+  copy of what is said to have been the toilet of Louis XIV. Behind the jokes is a cause. Bindeshwar Pathak founded it, and the Sulabh movement for sanitation that runs it.
+  A second gallery, Toilet Tales, and a memorial centre to Pathak, opened on 2 April 2025, are on the same campus.
+  The museum's own answers to visitors still print older hours, from 10:00, and the city's tourism site has it closed on Sundays; the notice of December 2026 is followed.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shakti-sthal
+ids: {wikidata: Q109421881}
+statements:
+  name: Shakti Sthal
+  alias: ["शक्ति स्थल"]
+  shape: area
+  location: {lat: 28.64408, lon: 77.24897}
+  placed_in: India > Delhi
+  stood: true
+  commemorates: {value: Q1149, source: "https://en.wikipedia.org/wiki/Shakti_Sthal", note: "Indira Gandhi, Prime Minister of India"}
+  access: {value: open, source: "https://thepatriot.in/?p=63297", note: "visited on her birthday and other days (January 2025); no page read gives its hours or a price"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shakti_Sthal"
+  picture: "The President of India, Smt. Pratibha Patil performing parikrama at Shakti Sthal the Samadhi of Late Prime Minister, Indira Gandhi, in Delhi on July 26, 2007.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Shakti_Sthal"
+  - "https://hi.wikipedia.org/wiki/शक्ति_स्थल"
+  - "https://en.wikipedia.org/wiki/Assassination_of_Indira_Gandhi"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://thepatriot.in/?p=63297"
+unmodelled:
+  - fact: "Indira Gandhi was cremated on the ground of Shakti Sthal on 3 November 1984"
+    class: person-tie
+    missing: "a person's cremation at a place, with its date"
+notes: |
+  The memorial of Indira Gandhi near Raj Ghat, where she was cremated on 3 November 1984, three days after two of her guards shot her at her house. A large single rock of iron
+  ore from Sundergarh in Odisha marks it; the article reads it as her title, the iron lady of India. The name means place of strength. The weekly The Patriot gives the grounds
+  45 acres and the stone more than 25 tonnes.
+  The house itself is a museum, the Indira Gandhi Memorial Museum on Safdarjung Road.
+  The picture is of 2007.

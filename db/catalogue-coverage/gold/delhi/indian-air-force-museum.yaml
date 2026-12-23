@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: indian-air-force-museum
+ids: {wikidata: Q15228644}
+statements:
+  name: Indian Air Force Museum
+  alias: ["Air Force Museum, Palam", "Indian Air Force Museum, Palam"]
+  shape: area
+  location: {lat: 28.57389, lon: 77.11694}
+  placed_in: India > Delhi
+  stood: true
+  use:
+    - {value: museum, from: "1967", source: "https://en.wikipedia.org/wiki/Indian_Air_Force_Museum,_Palam"}
+  access: {value: open, source: "https://delhitourism.gov.in/entertainment/air_force_museum.html", note: "10:00 to 17:00, closed on Mondays and Tuesdays (undated); LBB has 30 rupees on one page (https://lbb.in/delhi/museums-in-delhi/) and free entry on another; no page read says what is asked at the gate, and the museum stands at an air force station"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Indian_Air_Force_Museum,_Palam"
+  picture: "Entrance to Air Force Museum, Palam, New Delhi.JPG"
+  outline: {osm: way/1421584049}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Indian_Air_Force_Museum,_Palam"
+  - "https://delhitourism.gov.in/entertainment/air_force_museum.html"
+  - "https://lbb.in/delhi/museums-in-delhi/"
+unmodelled:
+  - fact: "The large transport aircraft of the Indian Air Force Museum at Palam are shown only on Air Force Day, 8 October"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  The history of the Indian Air Force since 1932, at Palam Air Force Station by the airport: a gallery of photographs, uniforms and weapons, a hangar of small aircraft, and larger ones in
+  the open with war trophies, radar and captured vehicles.
+  A move is planned but not made by any page read: a foundation stone was laid for a new museum near the domestic terminal on 1 December 2006, and bids to build it were asked for in
+  October 2020.
+  No page of 2026 was found that says the museum is open. The picture was taken in 2013.

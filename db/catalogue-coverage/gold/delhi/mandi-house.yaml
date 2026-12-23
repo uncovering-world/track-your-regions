@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mandi-house
+ids: {wikidata: Q16894564}
+statements:
+  name: Mandi House
+  shape: area
+  location: {lat: 28.6242, lon: 77.2327}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: "https://en.wikipedia.org/wiki/Mandi_House"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Mandi_House", note: "streets round a crossing with a metro station of the same name; the stages are entered with a show"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mandi_House"
+  picture: "Shri Ram Centre for Art and Culture, Delhi.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mandi_House"
+  - "https://en.wikipedia.org/wiki/Shri_Ram_Centre_for_Performing_Arts"
+  - "https://thepatriot.in/show-reel/mandi-house-where-delhis-theatre-legacy-comes-alive-67635"
+unmodelled: []
+notes: |
+  Delhi's quarter of stages, named after the house Raja Joginder Sen of Mandi built in the 1940s, pulled down in the 1970s. Offices took its ground, Doordarshan, the state television, among them.
+  Round the crossing are Kamani Auditorium, Triveni Kala Sangam and the National School of Drama, which have files of their own, the Little Theatre Group's hall of 327 seats, begun in
+  1954, and the Shri Ram Centre, a brutalist block by Shiv Nath Prasad, built from 1966 to 1969 and opened in 1971. The weekly The Patriot calls the quarter the heart of
+  Indian theatre.
+  Triveni, with its free galleries and café, is the one to enter without a show.
+  Wikidata's item is the vanished house, not the quarter. The picture, of 2013, shows the Shri Ram Centre.

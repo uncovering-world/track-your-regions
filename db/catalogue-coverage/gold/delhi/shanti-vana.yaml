@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shanti-vana
+ids: {}
+statements:
+  name: Shanti Vana
+  alias: [Shantivan, Shanti Van, "शांति वन"]
+  shape: area
+  location: {lat: 28.64947, lon: 77.24817}
+  placed_in: India > Delhi
+  stood: {from: "1964", source: "https://thepatriot.in/delhi-ncr/shanti-van-delhis-quiet-refuge-that-still-echoes-nehrus-ideals-78421"}
+  maker:
+    - {value: Rana Man Singh, role: designer, source: "https://www.tribuneindia.com/news/musings/the-architect-of-nehrus-shanti-van/", note: "the landscape"}
+  commemorates: {value: Q1047, source: "https://thepatriot.in/delhi-ncr/shanti-van-delhis-quiet-refuge-that-still-echoes-nehrus-ideals-78421", note: "Jawaharlal Nehru, first Prime Minister of India"}
+  access: {value: open, source: "https://thepatriot.in/delhi-ncr/shanti-van-delhis-quiet-refuge-that-still-echoes-nehrus-ideals-78421", note: "people of the quarter walk in it each morning (14 November 2025); no page read gives its hours or a price"}
+  visible: something
+  picture: "The President of India, K. R. Narayanan and the first lady at Shanti Van, the samadhi of Jawaharlal Nehru (3).jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://thepatriot.in/delhi-ncr/shanti-van-delhis-quiet-refuge-that-still-echoes-nehrus-ideals-78421"
+  - "https://www.tribuneindia.com/news/musings/the-architect-of-nehrus-shanti-van/"
+  - "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Jawaharlal_Nehru"
+  - "https://en.wikipedia.org/wiki/Raj_Ghat_and_associated_memorials"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+unmodelled:
+  - fact: "Jawaharlal Nehru was cremated on the ground of Shanti Vana on 28 May 1964, the day after his death"
+    class: person-tie
+    missing: "a person's cremation at a place, with its date"
+notes: |
+  The memorial of Jawaharlal Nehru, Prime Minister from 1947 until his death in 1964, on the ground north of Raj Ghat where he was cremated by Hindu rites, against his express
+  wish by the English article. The name means forest of peace: nearly 53 acres of lawns, neem and peepal trees round a plain platform of black stone. On 14 November and 27 May, the
+  days of his birth and his death, prayers of several faiths are held.
+  The picture is of 1997.

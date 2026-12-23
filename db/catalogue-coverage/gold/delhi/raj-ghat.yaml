@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: raj-ghat
+ids: {wikidata: Q1210083}
+statements:
+  name: Raj Ghat
+  alias: [Rajghat, Gandhi Samadhi, "राजघाट", "राजघाट समाधि परिसर"]
+  shape: area
+  location: {lat: 28.64055, lon: 77.24943}
+  placed_in: India > Delhi
+  stood: true
+  maker:
+    - {value: Vanu G. Bhuta, role: architect, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/raj-ghat"}
+    - {value: Alick Percy-Lancaster, role: designer, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/raj-ghat", note: "the grounds and planting"}
+  commemorates: {value: Q1001, source: "https://en.wikipedia.org/wiki/Raj_Ghat_and_associated_memorials", note: "Mahatma Gandhi"}
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/raj-ghat", note: "7:00 to 18:00 (undated); Wikivoyage has 9:30 to 17:30 (https://en.wikivoyage.org/wiki/Delhi/Old_Delhi), and warns of closures and checks round the national holidays and 30 January"}
+  visible: something
+  website: "https://rajghat.gov.in/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Raj_Ghat_and_associated_memorials"
+  picture: "Gandhi Memorial.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Raj_Ghat_and_associated_memorials"
+  - "https://hi.wikipedia.org/wiki/राजघाट_समाधि_परिसर"
+  - "https://en.wikipedia.org/wiki/Assassination_of_Mahatma_Gandhi"
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/raj-ghat"
+  - "https://thepatriot.in/?p=63297"
+  - "https://rajghat.gov.in/"
+unmodelled:
+  - fact: "Mahatma Gandhi was cremated on 31 January 1948 on the ground of Raj Ghat"
+    class: person-tie
+    missing: "a person's cremation at a place, with its date"
+notes: |
+  Where Mahatma Gandhi was cremated on 31 January 1948, the day after he was shot at Birla House, now Gandhi Smriti. A black marble platform with his last words, He Ram, and an
+  eternal flame lie in a walled garden near the Yamuna. Prayers are held on Fridays.
+  The item and its article take in the memorials strung along the river north of it as well. They are apart, and each remembers one person: Shanti Vana Jawaharlal Nehru, Shakti Sthal
+  Indira Gandhi, Vir Bhumi her son Rajiv Gandhi, Vijay Ghat Lal Bahadur Shastri, Sadaiv Atal Atal Bihari Vajpayee. The weekly The Patriot found in January 2025 that few visit
+  the others, and that a visit to Raj Ghat takes about 20 minutes.
+  The memorial's own site showed only that it was coming soon in December 2026.

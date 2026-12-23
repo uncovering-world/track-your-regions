@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sangeet-natak-akademi
+ids: {wikidata: Q1606713}
+statements:
+  name: Sangeet Natak Akademi
+  alias: [National Academy of Music Dance and Drama, Rabindra Bhavan, "संगीत नाटक अकादमी"]
+  shape: point
+  location: {value: {lat: 28.62438, lon: 77.23103}, source: "https://www.openstreetmap.org/way/656933878", note: "inside OpenStreetMap's outline of Rabindra Bhavan, the house it shares; no page read gives its coordinates"}
+  placed_in: India > Delhi
+  within: {value: mandi-house, source: judgement, note: "Rabindra Bhavan stands on Firoze Shah Road at the Mandi House crossing"}
+  founded: {from: "1952-05-31", source: "https://en.wikipedia.org/wiki/Sangeet_Natak_Akademi", note: "opened on 28 January 1953"}
+  stood: true
+  use: {value: museum, from: "1964", source: "https://sangeetnatak.gov.in/museum", note: "the gallery of instruments"}
+  access: {value: open, source: "https://sangeetnatak.gov.in/museum", note: "the gallery of instruments and masks, Monday to Friday 9:30 to 17:30 (page without a date)"}
+  visible: something
+  address: "Rabindra Bhavan, Firoze Shah Road, New Delhi"
+  website: "https://sangeetnatak.gov.in/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sangeet_Natak_Akademi"
+  picture: "Rabindra Bhawan, Delhi.jpg"
+kinds:
+  entertainment-venues: {}
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sangeet_Natak_Akademi"
+  - "https://sangeetnatak.gov.in/"
+  - "https://sangeetnatak.gov.in/contact-us"
+  - "https://sangeetnatak.gov.in/museum"
+  - "https://www.openstreetmap.org/way/656933878"
+unmodelled: []
+notes: |
+  India's national academy of music, dance and drama. What a visitor finds here is its collection: instruments from all over the country, sorted in the four classes India has used
+  since ancient times, strings, winds, solid pieces that are struck, and drums, with masks and puppets. The violinist Yehudi Menuhin opened the gallery of instruments in 1964.
+  The academy is an office more than a stage; it was a venue of the India Biennale in the winter of 2026-27. The Kathak Kendra belongs to it.
+  No page read gives a point on the map, so the file has none, and none says that the gallery was open in December 2026.

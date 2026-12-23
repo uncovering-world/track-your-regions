@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beating-retreat
+ids: {}
+statements:
+  name: Beating Retreat ceremony
+  alias: [Beating the Retreat, "बीटिंग द रिट्रीट"]
+  shape: none
+  placed_in: {value: India > Delhi, source: "https://en.wikipedia.org/wiki/Beating_retreat"}
+  held_at:
+    - {value: kartavya-path, source: "https://en.wikipedia.org/wiki/Beating_retreat", note: "at Vijay Chowk, the square at its upper end"}
+    - {value: secretariat-building, source: "https://en.wikipedia.org/wiki/Beating_retreat", note: "the North and South Blocks flank the square"}
+  season: {value: "held:01-29/01-29", source: "https://en.wikipedia.org/wiki/Beating_retreat"}
+  season_rule: {value: "Every year on the evening of 29 January, the third day after Republic Day", source: "https://en.wikipedia.org/wiki/Beating_retreat"}
+  occurrence: {from: "2027-01-29", until: "2027-01-29", source: "https://www.newkerala.com/news/a/no-smoke-lights-rooftop-movement-during-beating-retreat-864.htm", note: "announced; the rehearsals are on 27 and 28 January"}
+  access: {value: restricted, source: "https://www.outlooktraveller.com/destinations/india/republic-day-2026-ticket-booking-dates-prices-and-where-to-watch-the-parade-live", note: "by ticket, with a photo ID; the last prices a page gives are 20 rupees for the full dress rehearsal on 28 January and 100 for the ceremony on the 29th, those of 2025"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beating_retreat"
+  picture: "The Band performing at the ‘Beating Retreat’ ceremony, at Vijay Chowk, in New Delhi on January 29, 2018.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beating_retreat"
+  - "https://en.wikipedia.org/wiki/Delhi_Republic_Day_parade"
+  - "https://www.newkerala.com/news/a/no-smoke-lights-rooftop-movement-during-beating-retreat-864.htm"
+  - "https://www.outlooktraveller.com/destinations/india/republic-day-2026-ticket-booking-dates-prices-and-where-to-watch-the-parade-live"
+unmodelled:
+  - fact: "The Beating Retreat has been held in New Delhi since 1955"
+    class: first-date
+    missing: "the year a yearly ceremony was first held; occurrence holds the days of one edition"
+notes: |
+  The close of the Republic Day festival: the massed bands of the army, the navy and the air force march in the evening before the President, and at the end
+  the flag is lowered. Bands of the armed police forces and of the Delhi Police have joined since 2016.
+  For 2027 the Home Ministry ordered the lights along Kartavya Path and at India Gate out on 27, 28 and 29 January, and nobody may stand on the lawns of the North and South Blocks.
+  Q-items of the general custom exist, and none was found for the ceremony of New Delhi. The English article is on the custom in many countries, with a part on India.

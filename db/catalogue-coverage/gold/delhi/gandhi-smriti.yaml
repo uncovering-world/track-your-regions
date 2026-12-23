@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gandhi-smriti
+ids: {wikidata: Q1381516}
+statements:
+  name: Gandhi Smriti
+  alias: [Birla House, Birla Bhavan, Eternal Gandhi Multimedia Museum, "गाँधी स्मृति"]
+  shape: point
+  location: {lat: 28.60186, lon: 77.21436}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: judgement, note: "a house of the bungalow zone, on Tees January Marg"}
+  stood: {from: "1928", source: "https://en.wikipedia.org/wiki/Gandhi_Smriti"}
+  construction:
+    - {from: "1928", until: "1928", source: "https://en.wikipedia.org/wiki/Gandhi_Smriti", note: "the house of twelve bedrooms, for Ghanshyamdas Birla"}
+  use:
+    - {value: house of the Birla family, from: "1928", until: "1971", source: "https://en.wikipedia.org/wiki/Gandhi_Smriti"}
+    - {value: memorial and museum, from: "1973-08-15", source: "https://gandhismriti.gov.in/about-us/gandhi-smriti"}
+  commemorates: {value: Q1001, source: "https://gandhismriti.gov.in/about-us/gandhi-smriti", note: "Mahatma Gandhi"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Gandhi_Smriti", note: "free, closed on Mondays and national holidays; 10:00 to 17:00 by the city's tourism site (https://delhitourism.gov.in/entertainment/gandhi_smriti.html, undated)"}
+  visible: something
+  website: "https://gandhismriti.gov.in/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gandhi_Smriti"
+  picture: "Birla HouseGandhi Smriti, New Delhi.jpg"
+kinds:
+  historical-sites: {}
+  history-museums: {}
+  famous-peoples-places: {type: place-of-death}
+sources:
+  - "https://en.wikipedia.org/wiki/Gandhi_Smriti"
+  - "https://en.wikipedia.org/wiki/Assassination_of_Mahatma_Gandhi"
+  - "https://gandhismriti.gov.in/"
+  - "https://gandhismriti.gov.in/about-us/gandhi-smriti"
+  - "https://delhitourism.gov.in/entertainment/gandhi_smriti.html"
+unmodelled:
+  - fact: "Mahatma Gandhi lived at Birla House, now Gandhi Smriti, from 9 September 1947 and was killed in its garden on 30 January 1948"
+    class: person-tie
+    missing: "who lived and died at a place, and when"
+notes: |
+  The house where Mahatma Gandhi spent his last 144 days. Soon after five in the afternoon of 30 January 1948, on his way to the evening prayer on the lawn, he was shot three
+  times by Nathuram Godse, a Hindu nationalist. A Martyr's Column stands on the spot; his room is kept as it was. From the top of the gate Jawaharlal Nehru told the
+  crowd that the light had gone out of their lives.
+  The government bought the house in 1971 and opened it on 15 August 1973; a multimedia museum was added in 2005. The statue of Gandhi with two children at the entrance is by
+  Ram Sutar.
+  He was cremated the next day at Raj Ghat, which is another place.
