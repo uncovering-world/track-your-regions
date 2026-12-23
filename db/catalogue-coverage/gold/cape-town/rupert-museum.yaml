@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rupert-museum
+ids: {wikidata: Q20617340}
+statements:
+  name: Rupert Museum
+  shape: point
+  location: {value: {lat: -33.9418, lon: 18.8498}, source: "https://en.wikivoyage.org/wiki/Stellenbosch", note: "the item gives no point"}
+  address: "Stellentia Road, Stellenbosch"
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: stellenbosch, source: "https://af.wikipedia.org/wiki/Rupert_Museum", note: "at the western end of Dorp Street"}
+  founded: {from: "2005-02", source: "https://af.wikipedia.org/wiki/Rupert_Museum", note: "the month it opened to the public"}
+  construction: {until: "2005-02", source: "https://af.wikipedia.org/wiki/Rupert_Museum", note: "designed for the collection"}
+  stood: {from: "2005", source: "https://af.wikipedia.org/wiki/Rupert_Museum"}
+  use: {value: art museum, from: "2005-02", source: "https://af.wikipedia.org/wiki/Rupert_Museum"}
+  access: {value: open, source: "https://rupertmuseum.org/contact/", note: "Tuesday to Friday 10:00-17:00, Saturday and Sunday 10:00-16:00, free; closed 25-28 December 2026 and 1-3 January 2027 (page of December 2026)"}
+  visible: something
+  website: "https://rupertmuseum.org/"
+  wikipedia_url: "https://af.wikipedia.org/wiki/Rupert_Museum"
+  picture: {rule: "a picture of the museum's building or of one of its halls", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q20617340"
+  - "https://af.wikipedia.org/wiki/Rupert_Museum"
+  - "https://en.wikivoyage.org/wiki/Stellenbosch"
+  - "https://rupertmuseum.org/"
+  - "https://rupertmuseum.org/contact/"
+  - "https://rupertmuseum.org/exhibition/the-story-of-the-johannesburg-station-panels-by-jh-pierneef/"
+unmodelled: []
+notes: |
+  South African art of the 20th century, with some from abroad, in a building made for it at the western end of Dorp Street. It began in the 1940s as the
+  private collection of Anton Rupert and his wife Huberte, and holds works of over 400 artists, among them Irma Stern, Maggie Laubser and Anton van Wouw.
+  Its best known works are the 32 panels that J. H. Pierneef painted between 1929 and 1932 for the railway station of Johannesburg, wide views of the
+  country and four of trees.
+  They have been on long loan from the Transnet Foundation since 2002, and hang until 31 January 2027 high on the wall, about as they did in the station.
+  The museum has a café.

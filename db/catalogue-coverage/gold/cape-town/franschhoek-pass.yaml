@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: franschhoek-pass
+ids: {wikidata: Q5492432}
+statements:
+  name: Franschhoek Pass
+  alias: [Franschhoekpas, Olifantspad]
+  shape: line
+  location: {value: {lat: -33.9162, lon: 19.1584}, source: "https://www.wikidata.org/wiki/Q5492432", note: "on the road above the town; the Afrikaans article's point, -33.90225, 19.15604, is some 1.5 km to the north"}
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  construction:
+    - {from: "1960", until: "", source: "https://museum.co.za/mountain-pass/", note: "changed and tarred; the English article has the tar in 1963"}
+    - {until: "1933", source: "https://museum.co.za/mountain-pass/", note: "the pass of today"}
+    - {from: "1823", until: "1825", source: "https://en.wikipedia.org/wiki/Franschhoek_Pass", note: "Lord Charles Somerset's road, built by 150 soldiers of the Royal African Corps by https://museum.co.za/mountain-pass/"}
+    - {until: "1819", source: "https://en.wikipedia.org/wiki/Franschhoek_Pass", note: "the first road over the mountain, by S. J. Cats; it is a hiking path today"}
+  maker:
+    - {value: Major Holloway, role: builder, source: "https://en.wikipedia.org/wiki/Franschhoek_Pass", note: "of the road of 1825"}
+    - {value: S. J. Cats, role: builder, source: "https://museum.co.za/mountain-pass/", note: "of the road of 1819"}
+    - {value: W. F. Hertzog, role: designer, source: "https://af.wikipedia.org/wiki/Franschhoekpas", note: "a surveyor, who planned the road of 1819"}
+  stood: {from: "1825", source: "https://en.wikipedia.org/wiki/Franschhoek_Pass", note: "Somerset's road, rebuilt in 1933 and following it in several places, by https://af.wikipedia.org/wiki/Franschhoekpas"}
+  use: {value: public road, from: "1825", source: "https://en.wikipedia.org/wiki/Franschhoek_Pass"}
+  access: {value: restricted, source: "https://www.westerncape.gov.za/infrastructure/article/franschhoek-pass-open-restrictions-11-december-2026-4-january-2027", note: "under repair after floods: open from 11 December 2026 to 4 January 2027 with two stretches where cars wait their turn, and from 5 January 2027 shut every day 08:00-16:00; the works are to end in July 2027"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Franschhoek_Pass"
+  picture: "Franschhoek - panoramio.jpg"
+  line: [{osm: way/4938033}, {osm: way/75640211}, {osm: way/75640212}, {osm: way/4938009}, {osm: way/4938005}, {osm: way/4937993}, {osm: way/477870210}, {osm: way/675394084}, {osm: way/675394083}, {osm: way/477870211}, {osm: way/675394081}, {osm: way/675394086}, {osm: way/4937985}]
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5492432"
+  - "https://en.wikipedia.org/wiki/Franschhoek_Pass"
+  - "https://af.wikipedia.org/wiki/Franschhoekpas"
+  - "https://museum.co.za/mountain-pass/"
+  - "https://en.wikivoyage.org/wiki/Franschhoek"
+  - "https://www.westerncape.gov.za/infrastructure/article/franschhoek-pass-open-restrictions-11-december-2026-4-january-2027"
+unmodelled: []
+notes: |
+  The mountain road from Franschhoek towards Villiersdorp, driven for the view back over the whole valley. The top is at 733 metres by the Afrikaans
+  article.
+  The first to cross here were elephants, which came to the valley to have their calves. Carts could follow only from 1819, on the narrow road of S. J.
+  Cats, and with heavy loads from 1825.
+  Somerset's soldiers built a stone bridge at Jan Joubertsgat, so called after a man who died there. It is of 1823 and is the oldest bridge of the
+  country still in use.
+  The gate of the Mont Rochelle nature reserve, with its walks, is on the pass.
+  The R45 is tarred, with tight bends and a sheer edge; look out for fast motorcycles and for baboons.
+  No page read gives the length of the road.

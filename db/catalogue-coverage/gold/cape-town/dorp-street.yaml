@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dorp-street
+ids: {wikidata: Q116703678}
+statements:
+  name: Dorp Street
+  alias: [Dorpstraat]
+  shape: line
+  location: {value: {lat: -33.93964, lon: 18.85622}, source: "https://www.openstreetmap.org/way/640266363", note: "on OpenStreetMap's drawing of the street; no page read gives its coordinates"}
+  length_km: {value: 1.5, source: "https://af.wikipedia.org/wiki/Dorpstraat", note: "from the Rupert Museum and the station in the west to the theological seminary in the east"}
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: stellenbosch, source: "https://af.wikipedia.org/wiki/Dorpstraat"}
+  stood: {from: "1685", source: "https://af.wikipedia.org/wiki/Dorpstraat", note: "the year the first plots were measured out along it; before the town it was a stretch of the wagon road to the Cape"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Stellenbosch", note: "a public street; the guide advises not to walk in the town at night"}
+  visible: something
+  wikipedia_url: "https://af.wikipedia.org/wiki/Dorpstraat"
+  picture: "Oak trees, Dorp Street, Stellenbosch.jpg"
+  line: [{osm: way/486039901}, {osm: way/486040031}, {osm: way/640266357}, {osm: way/640266361}, {osm: way/640266362}, {osm: way/640266363}, {osm: way/640266364}, {osm: way/640266365}, {osm: way/640266367}, {osm: way/704476776}, {osm: way/745971876}, {osm: way/745971877}, {osm: way/745971878}, {osm: way/745971879}, {osm: way/745971881}, {osm: way/745971882}, {osm: way/745971883}, {osm: way/746000273}, {osm: way/822199073}, {osm: way/1581965838}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.wikidata.org/wiki/Q116703678"
+  - "https://af.wikipedia.org/wiki/Dorpstraat"
+  - "https://en.wikivoyage.org/wiki/Stellenbosch"
+  - "https://wineroute.co.za/about-us/swr-quick-facts/"
+  - "https://www.openstreetmap.org/way/640266363"
+unmodelled: []
+notes: |
+  The street of white houses, gables and old oaks along the river side of Stellenbosch, with water running in small furrows beside it. The wine routes
+  call its row of old buildings one of the longest in any major town of southern Africa.
+  By their numbers from the west one passes Libertas Parva, of about 1783, on the corner of Strand Road; the Krige houses at 25 to 33, of about the same
+  time; Vredelust at 63, built in 1814; Oom Samie's shop at 84; La Gratitude at 95; Voorgelegen at 116; the old Gymnasium at 120; the small Lutheran
+  church of 1854 by Carl Otto Hager, which shows the university's art; and the seminary at 171.
+  The oaks between the railway and Pastorie Street were declared a natural monument in 1968.
+  Neither the item nor the article gives a point.

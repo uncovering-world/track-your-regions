@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moederkerk
+ids: {wikidata: Q1553299}
+statements:
+  name: Moederkerk
+  alias: [Mother Church, NG gemeente Stellenbosch, Dutch Reformed Church of Stellenbosch]
+  shape: point
+  location: {lat: -33.93768, lon: 18.8643}
+  address: "Drostdy Street, Stellenbosch"
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: stellenbosch, source: "https://moederkerk.co.za/wie-is-ons/geskiedenis/"}
+  founded: {from: "1686-10-13", source: "https://en.wikipedia.org/wiki/Moederkerk,_Stellenbosch", note: "the congregation, by its first service"}
+  construction:
+    - {from: "1862", until: "1865", source: "https://de.wikipedia.org/wiki/Moederkerk_(Stellenbosch)", note: "made much larger, in the Gothic style and with the tower; it was inaugurated on 31 October 1863, by https://af.wikipedia.org/wiki/NG_gemeente_Stellenbosch"}
+    - {until: "1814", source: "https://moederkerk.co.za/wie-is-ons/geskiedenis/", note: "three of its arms made longer, and a classical gable put on the front"}
+    - {until: "1807", source: "https://moederkerk.co.za/wie-is-ons/geskiedenis/", note: "the consistory, at the east gable"}
+    - {from: "1719", until: "1723", source: "https://moederkerk.co.za/wie-is-ons/geskiedenis/", note: "the first church on this ground, in the form of a cross"}
+  maker:
+    - {value: Carl Otto Hager, role: architect, source: "https://moederkerk.co.za/wie-is-ons/geskiedenis/", note: "of the church of 1863 and its pulpit"}
+    - {value: Jan Sanders, role: builder, source: "https://nl.wikipedia.org/wiki/Moederkerk_(Stellenbosch)", note: "of the church of 1723"}
+    - {value: Leo Theron, role: artist, source: "https://moederkerk.co.za/wie-is-ons/geskiedenis/", note: "of stained glass"}
+  stood: {from: "1723", source: "https://moederkerk.co.za/wie-is-ons/geskiedenis/", note: "on this ground, with the works of 1814 and 1863; the congregation's first church, of 1687, stood lower down Church Street and burnt in 1710"}
+  use: {value: parish church, from: "1723", source: "https://moederkerk.co.za/wie-is-ons/geskiedenis/", note: "of the Dutch Reformed Church"}
+  access: {value: open, source: "https://moederkerk.co.za/", note: "for the service in Afrikaans on Sunday at 09:30, and on 25 December 2026 at 09:00 (page of December 2026). Its own history says that three museum corners inside are set up for viewing; no page read gives hours for them"}
+  visible: something
+  website: "https://moederkerk.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moederkerk,_Stellenbosch"
+  picture: "StellenboschMoederKerk.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://www.wikidata.org/wiki/Q1553299"
+  - "https://en.wikipedia.org/wiki/Moederkerk,_Stellenbosch"
+  - "https://af.wikipedia.org/wiki/NG_gemeente_Stellenbosch"
+  - "https://de.wikipedia.org/wiki/Moederkerk_(Stellenbosch)"
+  - "https://nl.wikipedia.org/wiki/Moederkerk_(Stellenbosch)"
+  - "https://moederkerk.co.za/"
+  - "https://moederkerk.co.za/wie-is-ons/geskiedenis/"
+  - "https://moederkerk.co.za/hoe-werk-dit/eredienste/"
+unmodelled: []
+notes: |
+  A white church with a tall thin spire at the end of Church Street, the mother church of the second oldest Dutch Reformed congregation in South Africa,
+  after the one of Cape Town.
+  When fire took the first church and much of the town in 1710, the congregation held its services in a wine cellar for twelve years, and then built
+  above the houses, out of reach of wind and fire. The church of today grew out of that one: in 1863 Carl Otto Hager, an architect from Dresden, turned
+  it into a Gothic building with a tower.
+  Inside, more than 500 people lie buried under the floor, from before 1801. The pulpit is of 1863 and the organ of 1953, in the mahogany case of the
+  organ before it.
+  Outside runs a stone wall of 1735, or 1734 by the Dutch article, the oldest thing on the ground that has never been changed. The silver for Communion,
+  made in Amsterdam and given by Martin Melck, is in the Village Museum.

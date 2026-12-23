@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haute-cabriere
+ids: {wikidata: Q5682956}
+statements:
+  name: Haute Cabrière
+  alias: [Haute Cabriere, Cabrière]
+  shape: area
+  location: {value: {lat: -33.91431, lon: 19.13586}, source: "https://www.openstreetmap.org/node/12603614801", note: "OpenStreetMap's node of the farm on Lambrechts Road; Wikidata's point, -33.91222, 19.11806, is in the town, 1.6 km west"}
+  address: "Lambrechts Road, Franschhoek"
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: [{value: cape-winelands, source: "https://en.wikivoyage.org/wiki/Cape_Winelands"}, {value: franschhoek, source: "https://www.openstreetmap.org/way/853245392", note: "by its point, inside OpenStreetMap's outline"}]
+  founded: {from: "1694", source: "https://cabriere.co.za/about-us/", note: "the farm, by the Huguenot Pierre Jourdan"}
+  stood: {from: "1694", source: "https://cabriere.co.za/about-us/", note: "the farm on this ground; no page read dates its buildings"}
+  use: {value: wine farm, from: "1982", source: "https://cabriere.co.za/about-us/", note: "of the Von Arnim family, who bought it in that year"}
+  access: {value: open, source: "https://cabriere.co.za/wine-tasting/", note: "tasting Monday to Saturday 10:00-17:00, Sunday 10:00-16:00, the last an hour before the end, without booking; most tastings R95 to R150. A tour of the cellar every day at 12:00 (page read in December 2026)"}
+  visible: something
+  website: "https://cabriere.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Haute_Cabrière"
+  picture: "Cave Haute Cabrière à Franschhoek.jpg"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5682956"
+  - "https://en.wikipedia.org/wiki/Haute_Cabrière"
+  - "https://cabriere.co.za/"
+  - "https://cabriere.co.za/about-us/"
+  - "https://cabriere.co.za/wine-tasting/"
+  - "https://cabriere.co.za/contact/"
+  - "https://winetram.co.za/hop-on-hop-off/"
+  - "https://en.wikivoyage.org/wiki/Cape_Winelands"
+  - "https://www.openstreetmap.org/node/12603614801"
+  - "https://www.openstreetmap.org/way/853245392"
+unmodelled: []
+notes: |
+  A family winery at Franschhoek, whose tasting room lies underground. It has specialised in Pinot Noir and Chardonnay, the grapes of Burgundy and
+  Champagne.
+  Achim von Arnim was one of the first in South Africa to make Cap Classique, a sparkling wine that ferments in the bottle as Champagne does, and named
+  it Pierre Jourdan after the first owner.
+  His son Takuan makes the wine now; the father's own art is shown in the cellar, the restaurant and the tasting room.
+  The red line of the wine tram stops here. The restaurant has opened again in its first home on the farm (page read in December 2026). Cellar and restaurant were made over in 2019.

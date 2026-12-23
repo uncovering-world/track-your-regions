@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paarl
+ids: {wikidata: Q1018144}
+statements:
+  name: Paarl
+  alias: [Die Paarl, Die Pêrel]
+  shape: area
+  location: {lat: -33.72417, lon: 18.95583}
+  placed_in: South Africa > Western Cape > Cape Winelands > Drakenstein
+  within: {value: cape-winelands, source: "https://en.wikipedia.org/wiki/Paarl"}
+  founded: {from: "1690", source: "https://sahistory.org.za/place/paarl", note: "the village; the first farms were given out in 1687"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Paarl", note: "a town; its sights lie far apart along the main street and on the mountain"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Paarl"
+  picture: "Paarl view.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1018144"
+  - "https://en.wikipedia.org/wiki/Paarl"
+  - "https://af.wikipedia.org/wiki/Paarl"
+  - "https://de.wikipedia.org/wiki/Paarl"
+  - "https://en.wikivoyage.org/wiki/Paarl"
+  - "https://sahistory.org.za/place/paarl"
+unmodelled:
+  - fact: "Paarl is a district of the Wine of Origin scheme"
+    class: product-label
+    missing: "a protected designation of a wine's origin, and when it was granted"
+notes: |
+  The largest town of the Winelands, about 60 km from Cape Town, stretched along the Berg River under three bare domes of granite. They shine after rain
+  like pearls, and in 1657 Abraham Gabbema of the Dutch company named the mountain after them. The Khoikhoi, who lived here before, called it Tortoise
+  Mountain.
+  To see: the old houses along some 2 km of the main street, Cape Dutch, Victorian and Art Deco; the thatched church, the Strooidakkerk; the Paarl
+  Museum; and the drive up the mountain. The Afrikaans Language Monument, Paarl Rock and the cellars of KWV have files of their own.
+  In 1875 a society founded here, the Genootskap van Regte Afrikaners, set out to make Afrikaans a written language. Its newspaper, the first in
+  Afrikaans, came out from 15 January 1876. The house where it began is now the Afrikaans Language Museum, in Pastorie Avenue.
+  Paarl is the seat of the municipality of Drakenstein. The prison from which Nelson Mandela walked free lies to the south, on the road to Franschhoek.

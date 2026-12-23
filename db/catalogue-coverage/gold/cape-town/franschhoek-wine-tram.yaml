@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: franschhoek-wine-tram
+ids: {wikidata: Q131751038}
+statements:
+  name: Franschhoek Wine Tram
+  alias: [Tramway de Franschhoek]
+  shape: line
+  location: {value: {lat: -33.90543, lon: 19.114123}, source: "https://winetram.co.za/faq/", note: "the Franschhoek Terminal, where three of the lines begin; the item's point is some 850 m to the west"}
+  address: "Franschhoek Terminal, corner of Main Road and Cabriere Street, Franschhoek"
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: franschhoek, source: "https://www.openstreetmap.org/way/853245392", note: "by its point, inside OpenStreetMap's outline"}
+  use:
+    - {value: tourist tram, from: "2012", source: "https://winetram.co.za/our-story/"}
+    - {value: railway, from: "1904", until: "", source: "https://winetram.co.za/our-story/", note: "the branch line from Paarl, for the farmers' fruit and wine; trains stopped in the 1990s"}
+  access: {value: open, source: "https://winetram.co.za/hop-on-hop-off/", note: "by ticket for one line on one day, booked ahead, because each departure has only so many seats: R370, children of 3 to 17 R90; departures from 08:45 to 13:00. Tastings are paid at each farm, R60 to R260. Every day except 24, 25 and 31 December and 1 January; from the middle of May to the middle of September only some lines run on weekdays, by https://winetram.co.za/faq/ (pages of December 2026)"}
+  visible: something
+  website: "https://winetram.co.za/"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Tramway_de_Franschhoek"
+  picture: "Franschhoek Wine Tram, Western Cape, South Africa (20497383812).jpg"
+  line: [{osm: way/509558727}, {osm: way/1308507719}, {osm: way/1308507720}]
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q131751038"
+  - "https://fr.wikipedia.org/wiki/Tramway_de_Franschhoek"
+  - "https://en.wikipedia.org/wiki/Franschhoek"
+  - "https://winetram.co.za/"
+  - "https://winetram.co.za/our-story/"
+  - "https://winetram.co.za/hop-on-hop-off/"
+  - "https://winetram.co.za/faq/"
+  - "https://www.openstreetmap.org/way/853245392"
+unmodelled:
+  - fact: "The Franschhoek Wine Tram has carried visitors between the wine farms since 2012, on a railway of 1904 that had lain unused for more than a decade"
+    class: first-date
+    missing: "the date a line began; a line that is no building states no stood"
+notes: |
+  A day among the wine farms of Franschhoek without a car: one rides a tram and open buses round a line of seven to nine farms, gets off where one likes
+  and goes on with a later one.
+  Some farms are reached only by the bus.
+  There are five lines, each with farms of its own. Red, blue and pink start at the Franschhoek Terminal. Orange and navy go from the Groot Drakenstein
+  Terminal, where the R310 meets the R45, and a shuttle runs between the two. The red line stops at Haute Cabrière and the orange one at Boschendal. A
+  green line is still on some of the company's pages; its own answers say that it was given up.
+  One picks a line and an hour when booking and keeps to them. The company advises an early departure and three or four farms in the day, and a table for
+  lunch booked with the farm itself.
+  The first tram had one deck. The double-deckers, since 2017, are modelled on those of Blackpool of about 1923.

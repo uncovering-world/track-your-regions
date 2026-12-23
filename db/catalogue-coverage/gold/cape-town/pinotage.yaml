@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pinotage
+ids: {wikidata: Q1504214}
+statements:
+  name: Pinotage
+  alias: [Perold's Hermitage x Pinot]
+  shape: none
+  placed_in: {value: South Africa, source: "https://en.wikipedia.org/wiki/Pinotage", note: "the country's own grape; small plantings elsewhere"}
+  held_at: {value: kwv, source: "https://kwv.co.za/experience-kwv/experience-emporium/", note: "poured in its tasting of wines with pies"}
+  website: {value: "https://pinotage.co.za/", source: "https://en.wikipedia.org/wiki/Pinotage", note: "of the Pinotage Association"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pinotage"
+  picture: "Stellenbosch Pinotage.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1504214"
+  - "https://en.wikipedia.org/wiki/Pinotage"
+  - "https://af.wikipedia.org/wiki/Pinotage"
+  - "https://de.wikipedia.org/wiki/Pinotage"
+  - "https://pinotage.co.za/"
+  - "https://pinotage.co.za/about/heritage/"
+  - "https://kwv.co.za/experience-kwv/experience-emporium/"
+unmodelled:
+  - fact: "Pinotage was bred at Stellenbosch in 1924, and the first wine of it was made in 1941"
+    class: first-date
+    missing: "the years a grape was bred and a drink was first made"
+  - fact: "Pinotage is grown and drunk all over South Africa's wine country, and a traveller in Cape Town expects to taste it"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in South Africa it is not listed in Cape Town"
+notes: |
+  A dark red wine with a taste of smoke, brambles and earth, at times of banana, from a grape that was made in South Africa.
+  Abraham Izak Perold, the first professor of viticulture at Stellenbosch, crossed Pinot noir with Cinsaut on 17 November 1924. Cinsaut was called
+  Hermitage in the country, and the name is put together from the two. He sowed four seeds in his garden and left them behind when he went to KWV; a
+  young lecturer, Charlie Niehaus, saved the seedlings when the garden was being cleared.
+  The first wine was made at Elsenburg in 1941. A Pinotage of the farm Bellevue won the wine show of 1959, and was the first to be sold under the grape's
+  name, in 1961.
+  Not everybody likes it: British wine experts who came in 1976 spoke of rusty nails. Beyers Truter of the farm Kanonkop won it a good name in the years
+  round 1990.
+  A wine of Pinotage carries the name of its area by the same Wine of Origin rules as any other.

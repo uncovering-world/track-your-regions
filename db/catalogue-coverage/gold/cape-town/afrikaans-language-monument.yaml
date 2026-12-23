@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: afrikaans-language-monument
+ids: {wikidata: Q385577}
+statements:
+  name: Afrikaans Language Monument
+  alias: [Afrikaanse Taalmonument, Taalmonument]
+  shape: point
+  location: {lat: -33.76556, lon: 18.9425}
+  address: {value: "Gabbema Doordriftstraat, Paarlberg, Paarl", source: "https://taalmuseum.co.za/aanwysings-taalmonument-en-museum/"}
+  placed_in: South Africa > Western Cape > Cape Winelands > Drakenstein
+  within: {value: paarl-rock, source: "https://af.wikipedia.org/wiki/Paarlberg", note: "on the southern slope of Paarl Mountain"}
+  construction: {from: "1972", until: "1974-12-20", source: "https://taalmuseum.co.za/wp-content/uploads/2025/09/Taalmonument-Bouers-1975-uitstalling-2020.pdf", note: "from the contract, given out on 27 June 1972"}
+  maker:
+    - {value: Jan van Wijk, role: architect, source: "https://af.wikipedia.org/wiki/Afrikaanse_Taalmonument"}
+    - {value: A.T.M. Konstruksiemaatskappy, role: builder, source: "https://taalmuseum.co.za/wp-content/uploads/2025/09/Taalmonument-Bouers-1975-uitstalling-2020.pdf"}
+  stood: {from: "1974-12-20", source: "https://taalmuseum.co.za/wp-content/uploads/2025/09/Taalmonument-Bouers-1975-uitstalling-2020.pdf", note: "completed; opened on 10 October 1975"}
+  commemorates: [Q14196, Q1465079]
+  access: {value: open, source: "https://taalmuseum.co.za/besoekers-inligting-taalmonument/", note: "every day but 25 December and 1 January, 08:00-20:00 from November to March and 08:00-17:00 from April to October, last entry half an hour before. R40; visitors from abroad R60; children, and students and pensioners of South Africa, R10 (page of December 2026)"}
+  visible: something
+  website: "https://taalmuseum.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Afrikaans_Language_Monument"
+  picture: "Taalmonument 2.JPG"
+kinds:
+  monuments-and-memorials: {type: monument}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q385577"
+  - "https://en.wikipedia.org/wiki/Afrikaans_Language_Monument"
+  - "https://af.wikipedia.org/wiki/Afrikaanse_Taalmonument"
+  - "https://de.wikipedia.org/wiki/Afrikaanse_Taalmonument"
+  - "https://af.wikipedia.org/wiki/Paarlberg"
+  - "https://nl.wikipedia.org/wiki/Paarlberg"
+  - "https://en.wikivoyage.org/wiki/Paarl"
+  - "https://taalmuseum.co.za/"
+  - "https://taalmuseum.co.za/besoekers-inligting-taalmonument/"
+  - "https://taalmuseum.co.za/oor-ons/"
+  - "https://taalmuseum.co.za/wp-content/uploads/2025/09/Taalmonument-Bouers-1975-uitstalling-2020.pdf"
+  - "https://taalmuseum.co.za/aanwysings-taalmonument-en-museum/"
+unmodelled: []
+notes: |
+  Tall tapering shapes on the hill above Paarl, in honour of a language. The highest, 57 metres, is Afrikaans itself.
+  The others, among them two columns, domes and a wall, stand for what went into it from Europe, from Africa and from the Malay world, and for the
+  Republic declared in 1961. On a large plaque are words of the poets N. P. van Wyk Louw and C. J. Langenhoven: the first calls the language a bridge
+  between Europe and Africa.
+  It was opened fifty years after Afrikaans became an official language beside English, in place of Dutch, and a hundred years after the society that
+  fought for it was founded in Paarl. It was built under apartheid, and the Dutch article on the mountain calls that society's movement a root of the
+  ideas of apartheid. Today the monument tells of a language made by Africans, people from South-East Asia and Europeans together, and calls itself a
+  sign of hope for all the languages of Africa.
+  One walks among the shapes, looks out to Table Mountain, and picnics in the garden; there are picnics at full moon, a bistro, and free leaflets in 22
+  languages. The Afrikaans Language Museum, in the town, has a ticket of its own.

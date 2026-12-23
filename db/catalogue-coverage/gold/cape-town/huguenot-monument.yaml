@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: huguenot-monument
+ids: {wikidata: Q615709}
+statements:
+  name: Huguenot Monument
+  alias: [Hugenotemonument]
+  shape: point
+  location: {lat: -33.9149, lon: 19.12346}
+  address: "Lambrechts Street, Franschhoek"
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: franschhoek, source: "https://en.wikipedia.org/wiki/Franschhoek", note: "at the end of the town"}
+  construction: {until: "1943", source: "https://museum.co.za/monument/", note: "the museum's date; 1945 by https://en.wikipedia.org/wiki/Huguenot_Monument"}
+  maker:
+    - {value: J. C. Jongens, role: architect, source: "https://museum.co.za/monument/"}
+    - {value: Coert Steynberg, role: artist, source: "https://museum.co.za/monument/", note: "the figure of the woman"}
+  stood: {from: "1943", source: "https://museum.co.za/monument/", note: "completed, by the museum; 1945 by https://en.wikipedia.org/wiki/Huguenot_Monument. It was unveiled on 17 April 1948, or 18 April by one page of the museum"}
+  commemorates: [Q101935]
+  access: {value: open, source: "https://museum.co.za/", note: "with the ticket of the Huguenot Memorial Museum beside it, R100, students and children R50, bought in its Annex: Monday to Saturday 09:00-17:00, and on Sunday from October to April; closed on 1 January, Good Friday and 25 December (page read in December 2026)"}
+  visible: something
+  website: "https://museum.co.za/monument/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Huguenot_Monument"
+  picture: "Franschhoek Huguenot Monument 02.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://www.wikidata.org/wiki/Q615709"
+  - "https://en.wikipedia.org/wiki/Huguenot_Monument"
+  - "https://af.wikipedia.org/wiki/Hugenotemonument"
+  - "https://fr.wikipedia.org/wiki/Mémorial_aux_Huguenots_de_Franschhoek"
+  - "https://nl.wikipedia.org/wiki/Hugenotenmonument"
+  - "https://en.wikipedia.org/wiki/Franschhoek"
+  - "https://museum.co.za/"
+  - "https://museum.co.za/monument/"
+  - "https://museum.co.za/village-develops/"
+  - "https://hugenoot.org.za/"
+unmodelled: []
+notes: |
+  Three high white arches, a pool and a half circle of columns under the mountains at the end of Franschhoek. It stands for the French Protestants who
+  fled to the Cape from 1688 on, and for the freedom of belief they found there.
+  What the parts mean: the arches are the Trinity, with the sun of righteousness and a cross above. The woman stands on the globe with a bible in one
+  hand and a broken chain in the other, and throws off a cloak, which is oppression. Her dress has the lily of France. At the globe's southern tip are a
+  bible, a harp, corn, a vine and a spinning wheel: faith, art, farming and trade. The still water is the peace they came to.
+  It was meant for 1938, 250 years after their coming, but that year went to the centenary of the Voortrekkers, and then came the war. It is of Paarl
+  granite. The Dutch Reformed minister A. J. van der Merwe unveiled it.
+  The Khoisan, who lived in the valley before them, have a display in the museum's Annex.

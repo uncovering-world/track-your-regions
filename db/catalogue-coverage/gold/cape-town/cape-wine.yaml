@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-wine
+ids: {wikidata: Q2143129}
+statements:
+  name: Cape wine
+  alias: [South African wine, Suid-Afrikaanse wyn]
+  shape: none
+  placed_in: {value: South Africa, source: "https://en.wikipedia.org/wiki/South_African_wine", note: "nearly all of it comes from the Western Cape"}
+  held_at:
+    - {value: cape-winelands, source: "https://en.wikivoyage.org/wiki/Cape_Winelands", note: "on the farms round Stellenbosch, Franschhoek and Paarl"}
+    - {value: constantia-wine-route, source: "https://en.wikipedia.org/wiki/South_African_wine", note: "the oldest wine area, inside Cape Town"}
+  website: {value: "https://www.wosa.co.za/", source: "https://af.wikipedia.org/wiki/Suid-Afrikaanse_wyn", note: "of the exporters' association, Wines of South Africa"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/South_African_wine"
+  picture: "Raats Chenin Blanc 2007.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2143129"
+  - "https://en.wikipedia.org/wiki/South_African_wine"
+  - "https://af.wikipedia.org/wiki/Suid-Afrikaanse_wyn"
+  - "https://en.wikivoyage.org/wiki/Cape_Winelands"
+  - "https://www.wosa.co.za/The-Industry/History/Three-Centuries-of-Cape-Wine/"
+  - "https://www.wosa.co.za/The-Industry/Wines-of-Origin/Wine-of-Origin-Scheme/"
+  - "https://wineroute.co.za/about-us/swr-quick-facts/"
+  - "https://www.wosa.co.za/The-Industry/History/Three-Centuries-of-Cape-Wine/Research-Notes-by-Professor-DJ-Van-Zyl/"
+unmodelled:
+  - fact: "The first wine at the Cape was pressed on 2 February 1659, from vines planted in 1655"
+    class: first-date
+    missing: "the years a drink was first made"
+  - fact: "Under the Wine of Origin scheme, law since 1973, a wine may bear the name of an area only if all its grapes grew there"
+    class: product-label
+    missing: "a protected designation of a wine's origin, and when it was granted"
+  - fact: "Cape wine is the wine of a whole country, and a traveller in Cape Town expects to drink it"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in South Africa it is not listed in Cape Town"
+notes: |
+  The wine of the south-western corner of Africa, where the summers are dry and the sea wind cools the vines. Whites of Chenin blanc and reds of
+  Pinotage, the country's own grape, are what to ask for first.
+  The label tells the place: the words Wine of Origin, or W.O., with the name of an area mean that all the grapes come from there. The areas go from
+  large to small: a region, such as the Coastal Region; a district, such as Stellenbosch, Paarl or Franschhoek; a ward, such as Constantia; and a single
+  farm or vineyard.
+  Jan van Riebeeck, the first governor, planted vines in 1655 and noted the first wine on 2 February 1659. Simon van der Stel made good wine at
+  Constantia, and the French Huguenots, who came late in the 1680s, brought their skill.
+  Until 1834 slaves did much of the work on the wine farms: they planted and pruned the vines, brought in the harvest and pressed the grapes. Later farm workers got a
+  part of their pay in wine, a custom given up only in the last decades of the 20th century.
+  Phylloxera, an insect that kills vines, and then a glut in the early 20th century brought hard times. Under apartheid other countries boycotted the
+  wine, and it came back to the world's tables in the 1990s.
+  The Wikidata item and the articles are on the wine of all South Africa.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oom-samie-se-winkel
+ids: {wikidata: Q5773209}
+statements:
+  name: Oom Samie se Winkel
+  alias: [Uncle Samie's Shop, "Oom Samie's", S J Volsteedt Algemene Handelaar]
+  shape: point
+  location: {lat: -33.93954, lon: 18.85581}
+  address: "84 Dorp Street, Stellenbosch"
+  placed_in: South Africa > Western Cape > Cape Winelands > Stellenbosch
+  within: {value: dorp-street, source: "https://oomsamiesewinkel.co.za/"}
+  founded: {from: "1904-05-19", source: "https://oomsamiesewinkel.co.za/about-us/", note: "the day the Volsteedt family bought the plot for their son Samuel; a shop stood on it already"}
+  stood: true
+  use: {value: general dealer, from: "1904", source: "https://oomsamiesewinkel.co.za/about-us/", note: "under Oom Samie's name; there was a shop before him"}
+  access: {value: open, source: "https://oomsamiesewinkel.co.za/contact/", note: "Monday to Friday 08:30-17:00, Saturday 09:00-17:00, Sundays and public holidays 09:00-16:00; closed on 25 December 2026 and 1 January 2027, by https://www.visitstellenbosch.org/festive-season-operating-hours/"}
+  visible: something
+  website: "https://oomsamiesewinkel.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Oom_Samie_se_Winkel"
+  picture: "Oom Samie se winkel 02 (3556639892).jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5773209"
+  - "https://en.wikipedia.org/wiki/Oom_Samie_se_Winkel"
+  - "https://af.wikipedia.org/wiki/Oom_Samie_se_winkel"
+  - "https://oomsamiesewinkel.co.za/"
+  - "https://oomsamiesewinkel.co.za/about-us/"
+  - "https://oomsamiesewinkel.co.za/contact/"
+  - "https://en.wikivoyage.org/wiki/Stellenbosch"
+  - "https://www.visitstellenbosch.org/festive-season-operating-hours/"
+unmodelled:
+  - fact: "Samuel Volsteedt, known as Oom Samie, lived and worked at 84 Dorp Street in Stellenbosch from 1904 until his death in 1944"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A general dealer's shop on Dorp Street that has kept the look of a hundred years ago, crammed with brooms, tea, spices, jam, sweets, curios and old things.
+  Samuel Volsteedt was born in 1879 and had a weak back, so his family bought him a shop instead of sending him to the farm. He never married; when he died in
+  1944 his nephew took over, and the name stayed. Traditional goods of the Cape are still sold, such as bokkoms, which are dried fish, sour fig jam and rooibos tea.
+  No page read says when the house was built. The shop's site has his second name as Hannes, the English article as Hannes or Johannes.

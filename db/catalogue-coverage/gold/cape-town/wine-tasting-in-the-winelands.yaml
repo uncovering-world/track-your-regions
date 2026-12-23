@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wine-tasting-in-the-winelands
+statements:
+  name: Wine tasting in the Winelands
+  shape: none
+  placed_in:
+    - {value: South Africa > Western Cape > Cape Winelands > Stellenbosch, source: "https://www.visitstellenbosch.org/wine/"}
+    - {value: South Africa > Western Cape > Cape Winelands > Drakenstein, source: "https://en.wikivoyage.org/wiki/Paarl"}
+  held_at:
+    - {value: spier, source: "https://www.spier.co.za/visit/wine-tasting/"}
+    - {value: rustenberg, source: "https://www.rustenberg.co.za/buy-our-wine/tasting-room/"}
+    - {value: rust-en-vrede, source: "https://rustenvrede.com/tasting-room/"}
+    - {value: boschendal, source: "https://boschendal.com/experiences/wine-tasting/"}
+    - {value: haute-cabriere, source: "https://cabriere.co.za/wine-tasting/"}
+    - {value: la-motte, source: "https://la-motte.com/on-the-estate/proelokaal"}
+    - {value: fairview, source: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese"}
+    - {value: kwv, source: "https://kwv.co.za/experience-kwv/experience-emporium/"}
+  access: {value: open, source: "https://winetram.co.za/faq/", note: "most tastings cost R60 to R260 a person (page of December 2026); hours and booking differ from farm to farm"}
+  visible: something
+  website: "https://www.visitstellenbosch.org/wine/"
+  picture: "Wine tasting at Warwick Wine Estate, Stellenbosch, Western Cape, South Africa (20512767871).jpg"
+kinds:
+  food-experiences: {}
+sources:
+  - "https://www.visitstellenbosch.org/wine/"
+  - "https://winetram.co.za/faq/"
+  - "https://vinehopper.co.za/"
+  - "https://www.winetractor.co.za/key-facts/"
+  - "https://en.wikivoyage.org/wiki/Cape_Winelands"
+  - "https://en.wikivoyage.org/wiki/Paarl"
+  - "https://www.spier.co.za/visit/wine-tasting/"
+  - "https://www.rustenberg.co.za/buy-our-wine/tasting-room/"
+  - "https://rustenvrede.com/tasting-room/"
+  - "https://boschendal.com/experiences/wine-tasting/"
+  - "https://cabriere.co.za/wine-tasting/"
+  - "https://la-motte.com/on-the-estate/proelokaal"
+  - "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese"
+  - "https://kwv.co.za/experience-kwv/experience-emporium/"
+unmodelled:
+  - fact: "Wine is tasted at some 130 members of the Stellenbosch wine route alone, and at many more farms round Franschhoek and Paarl"
+    class: one-of-many-places
+    missing: "an open set of places where a thing is done, most of them without a file"
+notes: |
+  Going from farm to farm among the mountains, with a few small glasses at each: the light wines come first, the full reds after them, the sweet ones
+  last. Nobody has to finish a glass, and there is a vessel to spit into.
+  Three or four farms fill a day, with an hour or more at each. Come to the last one at least an hour before it closes. Many farms offer cheese or
+  chocolate with the wine, a picnic, a restaurant or a walk through the cellar. The grapes are picked from January to March.
+  Somebody has to stay sober to drive, or one goes without a car: by the wine tram at Franschhoek; by the Vine Hopper from Stellenbosch, a bus on three
+  routes since 2003; or on a trailer behind a tractor, between ten farms on the slopes of the Helderberg, since February 2024.
+  Stellenbosch opened the first wine route of the country in 1971.
+  No Wikidata item of the activity was found.
