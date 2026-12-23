@@ -30,6 +30,7 @@ import { findUnescoComponentItems } from '../../services/sync/componentItemJob.j
 import { isTerminalSyncStatus, runningSyncs } from '../../services/sync/types.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
+import { settleHeldItems } from '../experience/heldItemStep.js';
 import { answerSureReadings } from '../experience/sureReadings.js';
 
 /** The copies the search reads, whose build it waits out. */
@@ -63,7 +64,7 @@ export async function searchComponentsOfNewCopy(): Promise<void> {
     try {
       await findUnescoComponentItems(
         null, undefined, acceptExactCandidates,
-        asksJev ? readOpenCandidates : undefined, asksJev ? answerSureReadings : undefined,
+        asksJev ? readOpenCandidates : undefined, asksJev ? answerSureReadings : undefined, settleHeldItems,
       );
     } finally {
       await updateSetting(SEARCHED_COPY, copy.dumpDate);

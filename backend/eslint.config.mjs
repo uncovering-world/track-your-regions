@@ -335,11 +335,13 @@ const VIEW_CHOICE_WRITE_RULES = spelledWriteRules('experience_view_choices', VIE
 
 /**
  * A candidate Wikidata item for a World Heritage component (#1272): proposed
- * by the finder (`services/sync/componentItemFinder.ts`), answered by the
- * curator's writer (`componentItemAnswers.ts`) under the site's lock.
+ * by the finder (`services/sync/componentItemFinder.ts`) or, for the item a
+ * component holds by its own number, as it is refused
+ * (`services/sync/heldItems.ts`, ADR-0301); answered by the curator's writer
+ * (`componentItemAnswers.ts`) under the site's lock.
  */
 const COMPONENT_ITEM_PROPOSAL_WRITE = 'experience_component_item_proposals is written by its writer modules only '
-  + '(ADR-0077): the finder in src/services/sync/componentItemFinder.ts proposes, and a curator answers through '
+  + '(ADR-0077): the finder in src/services/sync/componentItemFinder.ts and src/services/sync/heldItems.ts propose, and a curator answers through '
   + 'src/controllers/experience/componentItemAnswers.ts, taking the site\'s LockedExperience token.';
 const COMPONENT_ITEM_PROPOSAL_WRITE_RULES = spelledWriteRules('experience_component_item_proposals', COMPONENT_ITEM_PROPOSAL_WRITE);
 
@@ -987,7 +989,8 @@ export default [
     },
   },
   {
-    files: ['src/controllers/experience/componentItemAnswers.ts', 'src/services/sync/componentItemFinder.ts'],
+    files: ['src/controllers/experience/componentItemAnswers.ts', 'src/services/sync/componentItemFinder.ts',
+      'src/services/sync/heldItems.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(COMPONENT_ITEM_PROPOSAL_WRITE_RULES),
     },

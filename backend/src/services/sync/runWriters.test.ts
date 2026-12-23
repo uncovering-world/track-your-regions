@@ -56,7 +56,8 @@ const OUTSIDE: Record<string, string> = {
   'componentLineWriter.ts:writeComponentLines': 'moves the parts whose record `writePlan` moved (ADR-0287)',
 
   'componentLineWriter.ts:writeLineItems': 'the item that states a component\'s number, never over a curator\'s claim nor one refused for the component (ADR-0088, ADR-0301)',
-  'controllers/admin/afterRun.ts:afterRun': 'joins the places that claim one item, never two a curator keeps apart (ADR-0046 decisions 2 and 4)',
+  'controllers/admin/afterRun.ts:afterRun': 'joins the places that claim one item, never two a curator keeps apart (ADR-0046 decisions 2 and 4), and parts a record from a part whose item is another place, moving what it brought (ADR-0301)',
+  'controllers/admin/afterRun.ts:settleItems': 'takes the item that is another place off its part, with the record it brought, on the catalogue\'s own answer, never over a curator\'s (ADR-0301)',
   'pictureRepair.ts:putPicture': 'an operator\'s act, which writes instead of asking (ADR-0043 decision 4), and never a picture a curator declined (ADR-0038)',
   'pictureRepair.ts:clearUnshowablePicture': 'an operator\'s act: a picture the product may not show goes at once (ADR-0043 decision 4)',
 
@@ -73,7 +74,7 @@ const OUTSIDE: Record<string, string> = {
 
   'lifetimeWrites.ts:settleRoles': 'keeps every kind\'s standing as it was once one was decided (ADR-0273)',
   'spotStanding.ts:openTheSpot': 'a place whose spot is offered is open, whatever another kind\'s end says (ADR-0293)',
-  'componentItemJob.ts:runComponentItemSearch': 'the catalogue\'s own answer to a candidate, never over a curator\'s (ADR-0141, ADR-0264, ADR-0271)',
+  'componentItemJob.ts:runComponentItemSearch': 'the catalogue\'s own answer to a candidate, never over a curator\'s (ADR-0141, ADR-0264, ADR-0271), and parts a record from a part whose item is another place, moving what it brought (ADR-0301), in the step before it (`settleFirst`)',
   'landmarkSyncService.ts:writeWorkInOnePlace': CASTS,
   'landmarkSyncService.ts:writeWorkOfCasts': CASTS,
 

@@ -4,15 +4,22 @@
  * source's own card (#1356), so an admin presses one button and reads one
  * closing line.
  *
- * 1. The places claiming one Wikidata item are joined (ADR-0046 decision 2,
+ * 1. For the World Heritage source, the items its components hold by their own
+ *    number are checked (ADR-0301, `heldItemStep.ts`): Jev reads the ones
+ *    standing apart from their component, where AI Settings leaves it on, and
+ *    the ones that are another place are refused and taken off, with a kind's
+ *    record that had joined the component by one. Before the joins, which would
+ *    put a place of that item together with the component.
+ * 2. The places claiming one Wikidata item are joined (ADR-0046 decision 2,
  *    `equalItemMerges.ts`): a run finds the place an item names before it
  *    creates one (ADR-0143), and what it can still leave is an item recorded
  *    on a place that exists.
- * 2. For the World Heritage source, the items of the components this run left
- *    without one: the component records it created, searched by the same
+ * 3. For the World Heritage source, the items of the components this run left
+ *    without one: the component records it created, and the ones it or step 1
+ *    took an item off, searched by the same
  *    finder the card's *Find component items* runs over every component
  *    (`componentItemJob.ts`), then the exact candidates nothing contradicts
- *    accepted (ADR-0141). A run that created no itemless component skips the
+ *    accepted (ADR-0141). A run that left no such component skips the
  *    search, which is the ordinary run: the list changes yearly, and a full
  *    search costs eight minutes and three hundred requests to Wikidata, so
  *    that stays the card's own action for after a rule changes, or a new
@@ -20,7 +27,7 @@
  *    AI Settings (`jevComponentRunsOn`, #3138), Jev then reads the searched
  *    components' open candidates and the ones it is sure of are recorded
  *    (ADR-0264), as the card's pass does.
- * 3. The outlines of the places the runs created or moved, and of the parts
+ * 4. The outlines of the places the runs created or moved, and of the parts
  *    the search's answers gave an item, read from the
  *    OpenStreetMap layer in place (#3293, `placesOutlines.ts`): each World
  *    Heritage site's and square's among them, and every part's of the serial
@@ -32,21 +39,21 @@
  *    not cut for is read live (`liveOutlines.ts`, ADR-0278).
  *    After the search, whose items tier 4 reads, and before the pairing,
  *    since a part may move onto its outline. No layer held, nothing is read.
- * 4. The places whose pairing inputs the run changed — created, renamed,
+ * 5. The places whose pairing inputs the run changed — created, renamed,
  *    moved, admitted, refused — are paired again with near places of similar
  *    names (#1950, `drainPairing`), with every other place marked since.
- * 5. Unless an admin turned it off in AI Settings (`jevComponentRunsOn`), Jev
+ * 6. Unless an admin turned it off in AI Settings (`jevComponentRunsOn`), Jev
  *    reads every open near pair it has no kept judgement of (#3370,
  *    `readOpenPairs`), as the pair's card asks it, so that a card is opened
  *    with its judgement on hand. It only reads: no pair is answered by it.
  *    Then, under the same switch, the pairs Jev is sure are two places standing
  *    apart are answered *two places*, naming no curator, the ones read before
  *    among them (`answerSurePairs`, ADR-0291).
- * 6. What a reader is shown in a crowded city is measured again (ADR-0172,
+ * 7. What a reader is shown in a crowded city is measured again (ADR-0172,
  *    `refreshCrowding`): every place's fame from the run's signals, then the
  *    places ten better-known neighbours of their type crowd out, beside the
  *    ones a curator keeps in the list or the shadow (ADR-0180).
- * 7. For a pass of the Wikidata place kinds, the series check asks which
+ * 8. For a pass of the Wikidata place kinds, the series check asks which
  *    places may be a group of places (#2126, `askSeriesQuestions`), after the
  *    joins and the pairing, which fold places it would otherwise ask about. It
  *    reads the local Wikidata subset, so it waits for it as the search does.
@@ -80,7 +87,7 @@ import { pool } from '../../db/index.js';
 import { Operation } from '../../services/operationProgress.js';
 import { FINDER_STEPS } from '../../services/sync/componentItemFinder.js';
 import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
-import { runComponentItemSearch, type AcceptExact, type ReadOpen } from '../../services/sync/componentItemJob.js';
+import { HELD_ITEMS_STEP, heldSentence, runComponentItemSearch, type AcceptExact, type ReadOpen } from '../../services/sync/componentItemJob.js';
 import { jevComponentRunsOn } from '../../services/ai/aiSettingsService.js';
 import { crowdingSentence, refreshCrowding } from '../../services/sync/crowding.js';
 import { liveDoor } from '../../services/sync/osm/liveOutlines.js';
@@ -90,6 +97,7 @@ import { PLACE_KIND_SOURCES } from '../../services/sync/passes.js';
 import { askSeriesQuestions, seriesSentence } from '../../services/sync/seriesCandidates.js';
 import { isTerminalSyncStatus, runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { joinPlacesClaimingOneItem } from '../experience/equalItemMerges.js';
+import { settleHeldItems } from '../experience/heldItemStep.js';
 import type { PairReadings } from '../experience/mergeProposalSuggestionController.js';
 import type { PairAnswers } from '../experience/sureNearPairs.js';
 import { answerSeriesFromTheList } from '../experience/seriesListAnswers.js';
@@ -110,19 +118,25 @@ export function realRunsOf(pass: readonly number[]): Array<{ sourceId: number; p
 
 /**
  * The records of World Heritage components the run created that no item
- * records and no curator has claimed one for: what the finder is asked about
- * as the run's own step.
+ * records and no curator has claimed one for, and of the parts an item was
+ * taken off: `released`, and the ones among the run's `moved` places whose
+ * number its log says it did not believe (ADR-0298). What the finder is asked
+ * about as the run's own step.
  */
-async function newItemlessComponents(logId: number): Promise<number[]> {
+async function itemlessComponents(logId: number, released: readonly number[], moved: readonly number[]): Promise<number[]> {
   const result = await pool.query<{ id: number }>(
     `SELECT rec.id
        FROM ${MEMBERSHIPS} rec
        JOIN experience_sync_logs run ON run.id = $1
-      WHERE ${componentRecordSql('rec')} AND rec.created_at >= run.started_at
+      WHERE ${componentRecordSql('rec')}
+        AND (rec.created_at >= run.started_at OR rec.experience_id = ANY($2::int[])
+             OR (rec.experience_id = ANY($3::int[]) AND EXISTS (
+                   SELECT 1 FROM jsonb_to_recordset(COALESCE(run.component_items -> 'notBelieved', '[]'::jsonb)) AS n(ref text)
+                    WHERE lower(n.ref) = lower(rec.external_id))))
         AND rec.wikidata_items[1] IS NULL AND rec.missing_since IS NULL
         AND NOT ${claimedSql('rec', 'wikidata_items')}
       ORDER BY rec.id`,
-    [logId],
+    [logId, released, moved],
   );
   return result.rows.map(row => row.id);
 }
@@ -140,17 +154,33 @@ export interface JevSteps {
 }
 
 /**
- * The World Heritage step: the finder on the component records this run
- * created without an item, or nothing where it created none, then Jev's
+ * The check of the items the components hold by their own number (ADR-0301).
+ * Answers its clause; the places it changed are added to `confirmed`, whose
+ * outlines the run reads, and the parts it took an item off to `released`.
+ */
+async function settleItems(
+  shown: SyncProgress, operation: Operation, logId: number, asksJev: boolean, confirmed: number[], released: number[],
+): Promise<string | null> {
+  shown.statusMessage = HELD_ITEMS_STEP;
+  const settled = await settleHeldItems({ logId, asksJev, isCancelled: () => shown.cancel });
+  confirmed.push(...settled.places);
+  released.push(...settled.released);
+  const sentence = heldSentence(settled);
+  if (sentence !== null) operation.note(sentence);
+  return sentence;
+}
+
+/**
+ * The World Heritage step: the finder on the component records this run left
+ * without an item (`itemlessComponents`), or nothing where there is none, then Jev's
  * readings where AI Settings leaves them on. Answers the closing clause, or
  * null where there is nothing to say.
  */
-async function searchNewComponents(
-  shown: SyncProgress, operation: Operation, logId: number, accept: AcceptExact, jev: JevSteps | undefined, confirmed: number[],
+async function searchItemless(
+  shown: SyncProgress, operation: Operation, records: readonly number[], accept: AcceptExact, jev: JevSteps | undefined, confirmed: number[],
 ): Promise<string | null> {
-  const records = await newItemlessComponents(logId);
   if (records.length === 0) {
-    operation.note('No new component without an item: the search is not needed');
+    operation.note('No component this run left without an item: the search is not needed');
     return null;
   }
   if (shown.cancel) {
@@ -159,7 +189,7 @@ async function searchNewComponents(
   }
   if (!(await heldSubset())) {
     operation.note('The local Wikidata subset is not built: the search waits for it');
-    const components = `${records.length} new component${records.length === 1 ? '' : 's'}`;
+    const components = `${records.length} component${records.length === 1 ? '' : 's'}`;
     return `${components} left without an item, since the local Wikidata subset is not built: build it under Public Dumps, then Find component items`;
   }
   shown.statusMessage = `Looking for the items of ${records.length} components this run left without one...`;
@@ -372,6 +402,8 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
   const moved = runs.flatMap(run => run.progress.moved ?? []);
   // The parts the search's answers gave an item, whose fourth tier reads it.
   const confirmed: number[] = [];
+  // The parts an item was taken off, which are searched for their own.
+  const released: number[] = [];
   const operation = new Operation(LOG_PREFIX, steps);
   for (const run of runs) run.progress.continues = true;
   shown.operation = operation;
@@ -397,9 +429,19 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
       operation.finish(said.join('; '));
       return;
     }
-    await run('the joining of places claiming one item', async () => { await joinPlacesClaimingOneItem(); return null; });
     if (searches) {
-      await run('the search for the new components\' items', () => searchNewComponents(shown, operation, shown.logId!, accept, jev, confirmed));
+      const asksJev = jev !== undefined && await jevComponentRunsOn();
+      await run('the check of the items held by a component\'s number',
+        () => settleItems(shown, operation, shown.logId!, asksJev, confirmed, released));
+    }
+    await run('the joining of places claiming one item', async () => {
+      if (shown.cancel) return 'the joining of places claiming one item waits for the next run';
+      await joinPlacesClaimingOneItem();
+      return null;
+    });
+    if (searches) {
+      await run('the search for the new components\' items', async () =>
+        searchItemless(shown, operation, await itemlessComponents(shown.logId!, released, moved), accept, jev, confirmed));
     }
     const outlined = [...new Set([...moved, ...confirmed])].sort((a, b) => a - b);
     await run('the reading of the places\' outlines and lines', () => readMovedOutlines(shown, operation, before + 1, outlined));

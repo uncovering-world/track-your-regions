@@ -1,8 +1,8 @@
 /**
  * What a part of a World Heritage site holds by a number that is not believed,
- * taken back by the run (#1944, ADR-0298). Trewavas held the item of the
- * Wendron Mining District, because Wikidata gives that item Trewavas' number,
- * and showed its picture and subtitle.
+ * or by one on an item refused for it, taken back (#1944, ADR-0298, ADR-0301).
+ * Trewavas held the item of the Wendron Mining District, because Wikidata gives
+ * that item Trewavas' number, and showed its picture and subtitle.
  *
  * Only what the number gave goes: the item, where the part's record holds
  * exactly the one that states the number, then the picture with its credit,
@@ -16,9 +16,10 @@
  *   the catalogue recorded as one, with everything the part shows;
  * - a field a curator claimed on the part;
  * - what a kind brought to a part that holds one, which the part goes on showing
- *   by the order of its sources, and the kind's record itself:
- *   Roccia dell'Elefante keeps Archaeology's record of Su Crucifissu Mannu,
- *   which joined it by the wrong item, and the run does not separate the two;
+ *   by the order of its sources, and the kind's record itself: Archaeology's
+ *   record of Su Crucifissu Mannu, which joined Roccia dell'Elefante by the
+ *   wrong item, is given a place of its own by the step that follows the run
+ *   (`heldItemStep.ts`, ADR-0301);
  * - everything the part shows, where another of its records in another site
  *   still holds an item or a curator's choice, whose content it is.
  *

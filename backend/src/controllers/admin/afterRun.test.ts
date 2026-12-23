@@ -9,7 +9,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 const copies = vi.hoisted(() => ({ release: vi.fn(async () => undefined) }));
 vi.mock('../../services/dumps/swapGuard.js', () => ({ holdCopiesForReading: vi.fn(async () => copies.release) }));
-vi.mock('../../services/sync/componentItemJob.js', () => ({
+vi.mock('../../services/sync/componentItemJob.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../services/sync/componentItemJob.js')>()),
   runComponentItemSearch: vi.fn(async () => ({ sentence: '2 of 3 components without an item have a candidate', candidates: 2, queries: 7 })),
 }));
 vi.mock('../../services/sync/mergeProposalFinder.js', async (importOriginal) => ({
@@ -27,6 +28,9 @@ vi.mock('../../services/sync/crowding.js', async (importOriginal) => ({
 vi.mock('../../services/sync/seriesCandidates.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/sync/seriesCandidates.js')>()),
   askSeriesQuestions: vi.fn(async () => ({ asked: 2, withdrawn: 0 })),
+}));
+vi.mock('../experience/heldItemStep.js', () => ({
+  settleHeldItems: vi.fn(async () => ({ read: 0, left: 0, kept: 0, refused: 0, separated: 0, released: [], places: [] })),
 }));
 vi.mock('../experience/seriesListAnswers.js', () => ({
   answerSeriesFromTheList: vi.fn(async () => 1),
@@ -50,6 +54,7 @@ import { readPlacesOutlines } from '../../services/sync/osm/placesOutlines.js';
 import { askSeriesQuestions } from '../../services/sync/seriesCandidates.js';
 import { runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { joinPlacesClaimingOneItem } from '../experience/equalItemMerges.js';
+import { settleHeldItems } from '../experience/heldItemStep.js';
 import { answerSeriesFromTheList } from '../experience/seriesListAnswers.js';
 import { afterRun } from './afterRun.js';
 
@@ -152,6 +157,20 @@ describe('the steps after a run', () => {
     expect(run.statusMessage).toBe('Cancelled.; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities; asked whether 2 places are groups of places, and answered that 1 place is a group of places from the World Heritage list');
   });
 
+  it('joins nothing after a Cancel pressed in the step before, and says so (ADR-0301)', async () => {
+    const only = ended(503);
+    runningSyncs.set(1, only);
+    vi.mocked(settleHeldItems).mockImplementationOnce(async () => {
+      only.cancel = true;
+      return { read: 0, left: 0, kept: 0, refused: 0, separated: 0, released: [], places: [] };
+    });
+
+    await afterRun(1, [1], accept);
+
+    expect(joinPlacesClaimingOneItem).not.toHaveBeenCalled();
+    expect(only.statusMessage).toContain('; the joining of places claiming one item waits for the next run');
+  });
+
   it('leaves the marks to the next drain when a Cancel reaches the pairing, and says so', async () => {
     const first = ended(501);
     const second = ended(502);
@@ -179,15 +198,36 @@ describe('the steps after a run', () => {
     expect(answerSeriesFromTheList).not.toHaveBeenCalled();
   });
 
+  it("checks the items held by a component's number first, and searches the parts one was taken off (ADR-0301)", async () => {
+    const run = { ...ended(204), moved: [2914] };
+    runningSyncs.set(1, run);
+    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 773 }] });
+    vi.mocked(settleHeldItems).mockResolvedValueOnce({
+      read: 900, left: 504, kept: 0, refused: 14, separated: 4, released: [728, 5194], places: [728, 30001, 5194],
+    });
+
+    await afterRun(1, [1], accept, jev);
+
+    expect(settleHeldItems).toHaveBeenLastCalledWith({ logId: 204, asksJev: true, isCancelled: expect.any(Function) });
+    expect(vi.mocked(settleHeldItems).mock.invocationCallOrder.at(-1))
+      .toBeLessThan(vi.mocked(joinPlacesClaimingOneItem).mock.invocationCallOrder.at(-1)!);
+    expect(mockedQuery.mock.calls[0][1]).toEqual([204, [728, 5194], [2914]]);
+    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, expect.objectContaining({ recordIds: [773] }), accept, jev.read, jev.answerRead);
+    expect(readPlacesOutlines).toHaveBeenCalledWith([728, 2914, 5194, 30001], expect.anything());
+    expect(run.statusMessage).toContain("Sync completed: 204; Jev read 900 items held by a component's number, 504 left for the next pass, "
+      + '14 refused as another place, 4 places of another kind separated from a component, 2 components left without that item; ');
+  });
+
   it('asks Jev nothing after the run where AI Settings turned it off, and still accepts the exact candidates (#3138)', async () => {
     const run = ended(203);
     runningSyncs.set(1, run);
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5001 }] });
-    jevSwitch.on.mockResolvedValueOnce(false);
+    jevSwitch.on.mockResolvedValueOnce(false).mockResolvedValueOnce(false);
 
     await afterRun(1, [1], accept, jev);
 
     expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, expect.objectContaining({ recordIds: [5001] }), accept, undefined, undefined);
+    expect(settleHeldItems).toHaveBeenLastCalledWith(expect.objectContaining({ asksJev: false }));
   });
 
   it('skips the search when the run left no new component without an item', async () => {
@@ -259,7 +299,7 @@ describe('the steps after a run', () => {
     expect(runComponentItemSearch).not.toHaveBeenCalled();
     expect(drainPairing).toHaveBeenCalledTimes(1);
     expect(run.status).toBe('complete');
-    expect(run.statusMessage).toBe('Sync completed: 403; 2 new components left without an item, since the local Wikidata subset is not built: build it under Public Dumps, then Find component items; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities');
+    expect(run.statusMessage).toBe('Sync completed: 403; 2 components left without an item, since the local Wikidata subset is not built: build it under Public Dumps, then Find component items; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities');
   });
 });
 

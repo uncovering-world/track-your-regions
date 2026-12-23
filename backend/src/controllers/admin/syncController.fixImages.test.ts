@@ -28,6 +28,7 @@ import { pool } from '../../db/index.js';
 import { findUnescoComponentItems } from '../../services/sync/componentItemJob.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
+import { settleHeldItems } from '../experience/heldItemStep.js';
 import { answerSureReadings } from '../experience/sureReadings.js';
 import { fixUnescoImages, runningSyncs } from '../../services/sync/index.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
@@ -134,7 +135,7 @@ describe('findComponentItems', () => {
     await answerRoute(findItemsRoute, request(1) as never, res as never);
 
     // With the catalogue's own answer to the exact candidates (ADR-0141).
-    expect(mockedSearch).toHaveBeenCalledWith(7, undefined, acceptExactCandidates, readOpenCandidates, answerSureReadings);
+    expect(mockedSearch).toHaveBeenCalledWith(7, undefined, acceptExactCandidates, readOpenCandidates, answerSureReadings, settleHeldItems);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ started: true }));
   });
 
@@ -147,7 +148,7 @@ describe('findComponentItems', () => {
     await answerRoute(findItemsRoute, { ...request(1), query: { experienceId: '1234' } } as never, res as never);
 
     expect(mockedSearch).toHaveBeenCalledWith(
-      7, { id: 1234, name: 'Frontiers of the Roman Empire – Dacia' }, acceptExactCandidates, readOpenCandidates, answerSureReadings,
+      7, { id: 1234, name: 'Frontiers of the Roman Empire – Dacia' }, acceptExactCandidates, readOpenCandidates, answerSureReadings, settleHeldItems,
     );
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ started: true }));
   });
@@ -165,7 +166,7 @@ describe('findComponentItems', () => {
     expect(sql).toContain('m.kind_id IS NOT NULL');
     expect(values).toEqual([1, null, '1718']);
     expect(mockedSearch).toHaveBeenCalledWith(
-      7, { id: 321, name: 'Frontiers of the Roman Empire – Dacia' }, acceptExactCandidates, readOpenCandidates, answerSureReadings,
+      7, { id: 321, name: 'Frontiers of the Roman Empire – Dacia' }, acceptExactCandidates, readOpenCandidates, answerSureReadings, settleHeldItems,
     );
   });
 
@@ -188,7 +189,7 @@ describe('findComponentItems', () => {
     const [, values] = mockedQuery.mock.calls[1] as [string, unknown[]];
     expect(values).toEqual([1, null, '1481']);
     expect(mockedSearch).toHaveBeenCalledWith(
-      7, { id: 1718, name: 'The Ahwar of Southern Iraq' }, acceptExactCandidates, readOpenCandidates, answerSureReadings,
+      7, { id: 1718, name: 'The Ahwar of Southern Iraq' }, acceptExactCandidates, readOpenCandidates, answerSureReadings, settleHeldItems,
     );
   });
 

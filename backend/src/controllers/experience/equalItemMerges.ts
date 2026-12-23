@@ -22,7 +22,9 @@
  * neither a curator's word that a whole is an item nor a cast group's claim
  * of its work's item (ADR-0253) makes it join. It leaves out two places a
  * curator said are not one (`db/keptApart.ts`), and the merge asks that again
- * under its locks.
+ * under its locks. Nor does a component claim an item refused for it
+ * (`itemRefusedSql`), which it may hold until the next step takes it off: the
+ * Danish Trelleborg is not joined with the place of the Swedish fort.
  *
  * Each such item is joined into one place, one place at a time. The place
  * some kind offers, with the lowest id, keeps its id and its address: the
@@ -38,6 +40,7 @@
  */
 
 import { pool } from '../../db/index.js';
+import { itemRefusedSql } from '../../db/componentItemRefusal.js';
 import { curatorKeepsApartSql } from '../../db/keptApart.js';
 import { placeHoldsKindSql, placeJoinsByItemSql, placeOfferedSql } from '../../db/membership.js';
 import { mergePlaces } from './placeMerge.js';
@@ -80,6 +83,8 @@ function sharedItemsSql(onlyParam: string): string {
                 AND (${onlyParam}::text[] IS NULL OR pi.value = ANY(${onlyParam}::text[]))
                 -- ADR-0203, ADR-0218 decision 13: a serial object is never merged.
                 AND ${placeJoinsByItemSql('e')}
+                -- An item refused for a component is not a reason to join it with the item's place (ADR-0301).
+                AND NOT ${itemRefusedSql('e.id', 'pi.value')}
            ) held
           GROUP BY held.qid
          HAVING count(*) > 1

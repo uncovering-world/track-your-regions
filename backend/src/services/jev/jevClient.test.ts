@@ -184,6 +184,18 @@ describe('several questions in one call (#1272)', () => {
         .toEqual([['h1'], ['h2'], ['h3']]);
     });
 
+    it('counts instructions given as fields by all they hold, and sends them as they are (ADR-0301)', async () => {
+      answeringEach();
+      const { askJevChoices, callsFor } = await import('./jevClient.js');
+      const fields = (note: string) => ({
+        instructions: { question: 'Is the item this component?', component: { name: 'Trelleborg', note } }, criteria: { same: 'it is', other: 'another' },
+      });
+      expect(callsFor({}, { h1: fields('x'.repeat(70_000)), h2: fields('x'.repeat(70_000)) }).map(Object.keys)).toEqual([['h1'], ['h2']]);
+
+      await askJevChoices({ site: 'Viking-Age Ring Fortresses' }, { h1: fields('') });
+      expect(JSON.stringify(JSON.parse(fetchMock.mock.calls[0][1].body))).toContain(JSON.stringify(fields('').instructions));
+    });
+
     it('asks nothing after a call that fails, and fails, so nothing is stored and the next opening asks again', async () => {
       answeringEach();
       fetchMock.mockImplementationOnce(async () => new Response('{}', { status: 200 }))

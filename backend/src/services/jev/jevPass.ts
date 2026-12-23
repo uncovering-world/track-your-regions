@@ -1,11 +1,14 @@
 /**
- * What the passes that ask Jev about every open question of a review card share
- * (#1408, #3370): the cap on one pass's questions, the walk over the cards, and
- * how an ask's cost is split over its questions. A pass asks what the card asks,
- * card by card, so that a card opened after it finds its readings on hand.
+ * What the passes that ask Jev many questions in turn share (#1408, #3370): the
+ * cap on one pass's questions, the walk over them, and how an ask's cost is
+ * split over its questions (`sharedOut`, a single card's ask too).
  *
- * Two passes use it: a component's candidate items (`readOpenCandidates`) and
- * the pairs of near places (`readOpenPairs`).
+ * The walk (`askCardsInTurn`) is that of a component's candidate items
+ * (`readOpenCandidates`) and of the pairs of near places (`readOpenPairs`),
+ * which ask what their review card asks, card by card, so that a card opened
+ * after the pass finds its readings on hand; and of the items the components
+ * hold by their own number (`settleHeldItems`), which are on no card and are
+ * asked some of one site at a time.
  */
 
 /**
