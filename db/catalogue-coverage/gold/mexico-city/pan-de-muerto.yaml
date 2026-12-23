@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pan-de-muerto
+ids: {wikidata: Q2720163}
+statements:
+  name: Pan de muerto
+  alias: [Bread of the dead]
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Pan_de_muerto"}
+    - {value: Mexico > Mexico City > Tláhuac, source: "https://en.wikipedia.org/wiki/Pan_de_muerto", note: "San Andrés Mixquic's despeinadas, with sprinkles and sesame"}
+    - {value: Mexico > State of Mexico, source: "https://en.wikipedia.org/wiki/Pan_de_muerto", note: "muertes, of sweet and plain dough with cinnamon"}
+    - {value: Mexico > Michoacán, source: "https://en.wikipedia.org/wiki/Pan_de_muerto", note: "the shiny pan de hule"}
+    - {value: Mexico > Puebla, source: "https://en.wikipedia.org/wiki/Pan_de_muerto", note: "with pink sugar; in human shape in the Mixteca"}
+    - {value: Mexico > Oaxaca, source: "https://es.wikipedia.org/wiki/Pan_de_muerto", note: "an egg bread with a small sugar figure set in it"}
+    - {value: Mexico > Hidalgo, source: "https://es.wikipedia.org/wiki/Pan_de_muerto", note: "in human shape, with red sugar"}
+    - {value: Mexico > Tlaxcala, source: "https://es.wikipedia.org/wiki/Pan_de_muerto", note: "called hojaldra, with pulque in the dough"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Pan_de_muerto", note: "baked and sold among Mexicans there"}
+    - {value: Mexico > Morelos, source: "https://es.wikipedia.org/wiki/Pan_de_muerto", note: "the bakers of Tepoztlán"}
+    - {value: Mexico > Guerrero, source: "https://es.wikipedia.org/wiki/Pan_de_muerto", note: "the bakers of Teloloapan"}
+  held_at:
+    - {value: san-andres-mixquic, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlahuac-la-ancestral-sazon-chinampera/?lang=es", note: "baked with wood"}
+    - {value: roma, source: "https://grupoanimal.mx/gastronomia/donde-comer/ruta-pan-de-muerto-cdmx-2026", note: "at bakeries on Coahuila Street (2026)"}
+    - {value: polanco, source: "https://grupoanimal.mx/gastronomia/donde-comer/ruta-pan-de-muerto-cdmx-2026", note: "Ladurée, at Virgilio and Julio Verne (2026)"}
+    - {value: colonia-juarez, source: "https://grupoanimal.mx/gastronomia/donde-comer/lugares-comprar-pan-de-muerto-cdmx-2026", note: "Tosco at Londres 49 (2026)"}
+    - {value: condesa, source: "https://grupoanimal.mx/gastronomia/donde-comer/ruta-pan-de-muerto-cdmx-2026", note: "Elena 147 and a bakery at Tamaulipas 149 (2026)"}
+    - {value: santa-maria-la-ribera, source: "https://grupoanimal.mx/gastronomia/donde-comer/ruta-pan-de-muerto-cdmx-2026", note: "at Santa María la Ribera 138 (2026)"}
+    - {value: centro-historico, source: "https://grupoanimal.mx/gastronomia/donde-comer/lugares-comprar-pan-de-muerto-cdmx-2026", note: "the NH Collection hotel at Palma 42 (2026)"}
+    - {value: coyoacan, source: "https://grupoanimal.mx/gastronomia/donde-comer/lugares-comprar-pan-de-muerto-cdmx-2026", note: "Café Ruta de la Seda, Aurora 1 bis (2026)"}
+  season: {value: "held:10/11-02", source: "https://en.wikipedia.org/wiki/Pan_de_muerto", note: "the weeks before the Day of the Dead; the bakeries of the city had it by 12 October in 2026 (https://grupoanimal.mx/gastronomia/donde-comer/ruta-pan-de-muerto-cdmx-2026)"}
+  access: {value: open, source: "https://grupoanimal.mx/gastronomia/donde-comer/ruta-pan-de-muerto-cdmx-2026", note: "a plain one 45 to 95 pesos at the bakeries it names, in October 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pan_de_muerto"
+  picture: "Miquiztlaxcalli.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pan_de_muerto"
+  - "https://es.wikipedia.org/wiki/Pan_de_muerto"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlahuac-la-ancestral-sazon-chinampera/?lang=es"
+  - "https://grupoanimal.mx/gastronomia/donde-comer/ruta-pan-de-muerto-cdmx-2026"
+  - "https://grupoanimal.mx/gastronomia/donde-comer/lugares-comprar-pan-de-muerto-cdmx-2026"
+unmodelled:
+  - fact: "Pan de muerto is sold by bakeries, cafés and markets all over Mexico City in October"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A soft round bun scented with orange blossom, orange peel or anise, with two bones of dough laid crosswise on top, a
+  knob for the skull, and sugar over all. One lies on every family's offering for the dead, and the living eat the rest
+  with chocolate. Bakers of the city now fill it with cream or cover it with chocolate.
+  Both articles trace it to the pan de ánimas, the soul bread that Castile, Aragon, Portugal and Sicily laid on graves.
+  The government's own page prefers a butterfly-shaped tortilla of the Aztecs, and a tale of a maiden's heart is told
+  too; the articles call the tale untrue. The countries of the soul bread are not placed: it is another bread.
+  Rosetta and El Cardenal are bakers too; the page of October 2026 names El Cardenal's in Nápoles, not the house on Palma.

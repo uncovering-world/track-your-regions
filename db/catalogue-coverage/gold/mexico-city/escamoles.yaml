@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: escamoles
+ids: {wikidata: Q614320}
+statements:
+  name: Escamoles
+  alias: [Mexican caviar, Azcamolli]
+  shape: none
+  placed_in:
+    - {value: Mexico > Mexico City, source: "https://en.wikipedia.org/wiki/Escamol", note: "\"most commonly consumed in Mexico City and surrounding areas\""}
+    - {value: Mexico > Hidalgo, source: "https://es.wikipedia.org/wiki/Escamol"}
+    - {value: Mexico > Guanajuato, source: "https://es.wikipedia.org/wiki/Escamol", note: "above all in San Luis de la Paz"}
+    - {value: Mexico > Puebla, source: "https://es.wikipedia.org/wiki/Escamol"}
+    - {value: Mexico > Tlaxcala, source: "https://es.wikipedia.org/wiki/Escamol"}
+  held_at:
+    - {value: mercado-de-san-juan, source: "https://mexiconewsdaily.com/lifestyle/food/escamoles/", note: "La Cocina de San Juan"}
+    - {value: el-cardenal, source: "https://mexiconewsdaily.com/lifestyle/food/escamoles/"}
+    - {value: maximo-bistrot, source: "https://mexiconewsdaily.com/lifestyle/food/escamoles/"}
+    - {value: san-angel-inn, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/alvaro-obregon-elegancia-culinaria-y-la-sazon-del-mercado/?lang=es", note: "with epazote"}
+    - {value: los-danzantes, source: "https://foodandpleasure.com/en-donde-comer-escamoles/"}
+    - {value: coyoacan, source: "https://foodandpleasure.com/en-donde-comer-escamoles/", note: "a mezcal house at Parque Centenario 9A"}
+    - {value: centro-historico, source: "https://mexiconewsdaily.com/lifestyle/food/escamoles/", note: "Limosneros"}
+    - {value: centro-de-tlalpan, source: "https://foodandpleasure.com/en-donde-comer-escamoles/", note: "a house of Oaxacan cooking at Guadalupe Victoria 15"}
+  season: {value: "held:03/04", source: "https://es.wikipedia.org/wiki/Escamol", note: "the harvest; from April to June by https://foodandpleasure.com/en-donde-comer-escamoles/"}
+  access: {value: open, source: "https://mexiconewsdaily.com/lifestyle/food/escamoles/", note: "1,500 to 2,500 pesos a kilo in April 2025"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Escamol"
+  picture: "Escamoles con epazote y guacamole.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Escamol"
+  - "https://es.wikipedia.org/wiki/Escamol"
+  - "https://mexiconewsdaily.com/lifestyle/food/escamoles/"
+  - "https://foodandpleasure.com/en-donde-comer-escamoles/"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/alvaro-obregon-elegancia-culinaria-y-la-sazon-del-mercado/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlahuac-la-ancestral-sazon-chinampera/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlalpan-platillos-centenarios-con-aroma-a-lena/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/miguel-hidalgo-el-maridaje-de-la-alta-cocina-y-la-comida-urbana/?lang=es"
+  - "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/"
+unmodelled:
+  - fact: "Escamoles are on the card of many restaurants of Mexican cooking in Mexico City in their season"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Escamoles are gathered in Lent, whose dates move with Easter"
+    class: moving-season
+    missing: "a season tied to a feast that moves; season holds months and days that do not"
+notes: |
+  The larvae and pupae of an ant that nests at the foot of magueys and cactus: white grains, buttery and a little nutty,
+  fried in butter with epazote and rolled in a tortilla. The Aztecs ate them. They are dear because the ants bite hard
+  and breed once a year.
+  Other insects one meets on the city's plates: chapulines, which are grasshoppers, on tlayudas in Tláhuac; chinicuiles,
+  the red worms of the maguey, at Arroyo in Tlalpan; and the chicatana ant in the sauce of Pujol's baby corn. The Mercado
+  de San Juan sells escamoles, chapulines and chicatanas, and one of its kitchens fries scorpions and spiders for tacos.

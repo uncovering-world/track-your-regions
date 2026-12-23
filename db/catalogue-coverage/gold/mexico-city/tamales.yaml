@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tamales
+ids: {wikidata: Q1147853}
+statements:
+  name: Tamales
+  alias: [Tamal, Tamale]
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Tamale"}
+    - {value: Mexico > Mexico City, source: "https://es.wikipedia.org/wiki/Tamal", note: "in a maize husk, with green or red salsa, pork, chicken, cheese and chilli strips, or sweet"}
+    - {value: Mexico > Michoacán, source: "https://es.wikipedia.org/wiki/Tamal", note: "corundas, and uchepos of young maize"}
+    - {value: Mexico > Oaxaca, source: "https://es.wikipedia.org/wiki/Tamal", note: "in banana leaf"}
+    - {value: Mexico > Chiapas, source: "https://es.wikipedia.org/wiki/Tamal", note: "in banana leaf; with the herb chipilín in the north"}
+    - {value: Mexico > Tabasco, source: "https://es.wikipedia.org/wiki/Tamal", note: "with chipilín"}
+    - {value: Mexico > Yucatán, source: "https://es.wikipedia.org/wiki/Tamal", note: "in banana leaf, with pork or cochinita pibil"}
+    - {value: Mexico > Jalisco, source: "https://es.wikipedia.org/wiki/Tamal", note: "in Guadalajara"}
+    - {value: Mexico > Sinaloa, source: "https://es.wikipedia.org/wiki/Tamal", note: "tontos, and the barbones of Escuinapa, with shrimp"}
+    - {value: Mexico > Sonora, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Mexico > San Luis Potosí, source: "https://es.wikipedia.org/wiki/Tamal", note: "the zacahuil of the Huasteca"}
+    - {value: Mexico > Tamaulipas, source: "https://es.wikipedia.org/wiki/Tamal", note: "the zacahuil of the Huasteca"}
+    - {value: Mexico > Veracruz, source: "https://es.wikipedia.org/wiki/Tamal", note: "the zacahuil of the Huasteca"}
+    - {value: Mexico > Hidalgo, source: "https://es.wikipedia.org/wiki/Tamal", note: "the zacahuil of the Huasteca"}
+    - {value: Mexico > Querétaro, source: "https://es.wikipedia.org/wiki/Tamal", note: "the zacahuil of the Huasteca"}
+    - {value: Guatemala, source: "https://es.wikipedia.org/wiki/Tamal", note: "red, black and sweet ones, at Christmas and on Saturdays"}
+    - {value: Belize, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Honduras, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: El Salvador, source: "https://en.wikipedia.org/wiki/Tamale"}
+    - {value: Nicaragua, source: "https://es.wikipedia.org/wiki/Tamal", note: "the nacatamal is the national dish"}
+    - {value: Costa Rica, source: "https://en.wikipedia.org/wiki/Tamale", note: "at Christmas"}
+    - {value: Panama, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Cuba, source: "https://es.wikipedia.org/wiki/Tamal", note: "of fresh young maize"}
+    - {value: Colombia, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Peru, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Bolivia, source: "https://es.wikipedia.org/wiki/Tamal", note: "above all in Tupiza"}
+    - {value: Argentina, source: "https://es.wikipedia.org/wiki/Tamal", note: "in the northwest"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Tamale", note: "the hot tamale of the Mississippi Delta, and the tamales of Louisiana and the Southwest"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Tamale", note: "of ground rice"}
+    - {value: Guam, source: "https://en.wikipedia.org/wiki/Tamale"}
+  held_at:
+    - {value: mercado-de-la-merced, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es"}
+    - {value: mercado-de-xochimilco, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/xochimilco-manjares-lacustres/?lang=es", note: "with chard or beans"}
+    - {value: san-andres-mixquic, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlahuac-la-ancestral-sazon-chinampera/?lang=es", note: "at the Day of the Dead"}
+    - {value: plaza-hidalgo-coyoacan, source: "https://mexicocity.cdmx.gob.mx/venues/hidalgo-square-and-garden/?lang=en", note: "a tamale fair"}
+    - {value: desierto-de-los-leones, source: "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/", note: "green, red, with mole or sweet"}
+    - {value: cafe-de-tacuba, source: "https://www.mexicodesconocido.com.mx/cafe-de-tacuba.html"}
+    - {value: nicos, source: "https://escapadas.mexicodesconocido.com.mx/restaurantes/nicos/", note: "a bean tamal beside the chicken in almond mole"}
+    - {value: quintonil, source: "https://quintonil.com/", note: "of ayocote beans and cacahuazintle maize, on the menu read in December 2026"}
+  season_rule: {value: "all year, mostly for breakfast or supper; above all on 2 February, Candlemas", source: "https://es.wikipedia.org/wiki/Tamal"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Tamal", note: "at stands, in restaurants and from a steamer on a pedal tricycle"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tamale"
+  picture: "TamalesObreraDF.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tamale"
+  - "https://es.wikipedia.org/wiki/Tamal"
+  - "https://es.wikipedia.org/wiki/Coyoacán"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/xochimilco-manjares-lacustres/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlahuac-la-ancestral-sazon-chinampera/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/venues/hidalgo-square-and-garden/?lang=en"
+  - "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/"
+  - "https://www.mexicodesconocido.com.mx/cafe-de-tacuba.html"
+  - "https://escapadas.mexicodesconocido.com.mx/restaurantes/nicos/"
+  - "https://quintonil.com/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City"
+unmodelled:
+  - fact: "Tamales are sold at street stands, from tricycles and in restaurants all over Mexico City"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Tamales were eaten in Mesoamerica, Mexico among it, as early as 8000 to 5000 BC; the oldest picture of them is of about AD 100 by the English article, 100 BC by the Spanish one"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A parcel of maize dough beaten with lard, filled, wrapped in a husk or a leaf and steamed; the wrapping is not eaten.
+  The city smells of them in the morning, when people buy one with a cup of atole, a hot maize drink, on their way to
+  work, or have it put in a roll as a guajolota. More than 500 kinds are counted in Mexico.
+  On 2 February, Candlemas, whoever found the figure of the Child in the cake of the Three Kings treats the others to
+  tamales. The city holds tamale fairs in the week before that day, one of them in Coyoacán, and in early November.
+  Countries whose own page section calls the dish a tamal are placed. Its kin with other names are not: the hallaca of
+  Venezuela, the pasteles of Puerto Rico and the Dominican Republic, the pastelle of Trinidad and Tobago, the ayaka of
+  Curaçao, Bonaire and Aruba, and the duckunoo of Jamaica.

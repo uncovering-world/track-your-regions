@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chilaquiles
+ids: {wikidata: Q2963582}
+statements:
+  name: Chilaquiles
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Chilaquiles"}
+    - {value: Mexico > Jalisco, source: "https://en.wikipedia.org/wiki/Chilaquiles", note: "Guadalajara's, simmered until they are thick"}
+    - {value: Mexico > Oaxaca, source: "https://es.wikipedia.org/wiki/Chilaquiles", note: "in guajillo sauce, or with chorizo"}
+    - {value: Mexico > Guanajuato, source: "https://es.wikipedia.org/wiki/Chilaquiles", note: "with a fried egg, it seems from there"}
+    - {value: Mexico > Sinaloa, source: "https://en.wikipedia.org/wiki/Chilaquiles", note: "with cream"}
+    - {value: Mexico > Tamaulipas, source: "https://en.wikipedia.org/wiki/Chilaquiles", note: "in red tomato sauce"}
+    - {value: Mexico > San Luis Potosí, source: "https://en.wikipedia.org/wiki/Chilaquiles", note: "with cecina, dried beef"}
+    - {value: Honduras, source: "https://es.wikipedia.org/wiki/Chilaquiles", note: "with cumin, bay leaf, minced meat and egg"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Chilaquiles", note: "in Mexican and Tex-Mex kitchens; recipes were printed in California in 1898"}
+  held_at:
+    - {value: zona-rosa, source: "https://en.wikivoyage.org/wiki/Mexico_City/Zona_Rosa"}
+    - {value: san-angel, source: "https://foodandpleasure.com/plaza-san-jacinto/", note: "Saks, on the Plaza San Jacinto"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City", note: "a breakfast dish"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chilaquiles"
+  picture: "Chilaquiles Rojos.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chilaquiles"
+  - "https://es.wikipedia.org/wiki/Chilaquiles"
+  - "https://en.wikivoyage.org/wiki/Mexico_City"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Zona_Rosa"
+  - "https://foodandpleasure.com/plaza-san-jacinto/"
+unmodelled:
+  - fact: "Chilaquiles are a breakfast of all Mexico that a traveller in Mexico City expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Mexico it is not listed in Mexico City, and placing it in Mexico City would claim it as Mexico City's"
+  - fact: "Chilaquiles are on the breakfast card of cafés and restaurants all over Mexico City"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The first written recipe for chilaquiles is in the Arte nuevo de cocina y repostería of 1821"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Yesterday's tortillas cut up, fried and turned in a green or red salsa until they begin to soften, with cream, fresh
+  cheese and onion on top, and chicken or an egg if one likes. By a report of 2020 no breakfast is asked for more in
+  Mexico, and they are held to cure a hangover. One says "verdes", "rojos", or "campechanos" for both.
+  The word is Nahuatl, by one reading "put into chilli". Whether the dish is older than the Spaniards is not known.
+  Mexico City's own turn on them is the torta de chilaquiles, a roll filled with them, which began at a street stall.

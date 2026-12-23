@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pulque-in-a-pulqueria
+ids: {wikidata: Q511700}
+statements:
+  name: Pulque (in a pulquería)
+  alias: [Pulque, Octli]
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > Mexico City, source: "https://es.wikipedia.org/wiki/Pulque", note: "among the states known for growing and drinking it"}
+    - {value: Mexico > Hidalgo, source: "https://en.wikipedia.org/wiki/Pulque", note: "where most of the maguey grows"}
+    - {value: Mexico > Tlaxcala, source: "https://en.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > State of Mexico, source: "https://es.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > Guanajuato, source: "https://es.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > Guerrero, source: "https://es.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > Michoacán, source: "https://es.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > Morelos, source: "https://es.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > Oaxaca, source: "https://es.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > Puebla, source: "https://es.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > Zacatecas, source: "https://es.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > San Luis Potosí, source: "https://es.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > Jalisco, source: "https://es.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > Querétaro, source: "https://es.wikipedia.org/wiki/Pulque"}
+    - {value: Mexico > Veracruz, source: "https://es.wikipedia.org/wiki/Pulque"}
+  held_at:
+    - {value: las-duelistas, source: "https://www.mexicodesconocido.com.mx/pulqueria-las-duelistas.html"}
+    - {value: centro-historico, source: "https://interesante.com/donde-tomar-la-mejor-bebida-de-los-dioses-pulquerias-en-cdmx/", note: "Las Duelistas and La Burra Blanca del 56 (page of August 2026)"}
+    - {value: roma, source: "https://interesante.com/donde-tomar-la-mejor-bebida-de-los-dioses-pulquerias-en-cdmx/", note: "Los Insurgentes, at Insurgentes Sur 226, and La Nuclear (page of August 2026)"}
+    - {value: plaza-garibaldi, source: "https://en.wikipedia.org/wiki/Plaza_Garibaldi", note: "La Hermosa Hortensia"}
+    - {value: xochimilco-canals-and-chinampas, source: "https://en.wikivoyage.org/wiki/Mexico_City/Xochimilco", note: "sold round the boats"}
+    - {value: desierto-de-los-leones, source: "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones"}
+    - {value: parque-tezozomoc, source: "https://www.infobae.com/mexico/2026/11/10/azcapotzalco-tendra-festival-del-pulque-y-su-famoso-antijito-las-petroleras-con-mas-de-20-conciertos-gratuitos/", note: "a festival, announced for 13-15 November 2026"}
+    - {value: calle-de-donceles, source: "https://interesante.com/donde-tomar-la-mejor-bebida-de-los-dioses-pulquerias-en-cdmx/", note: "La Burra Blanca, Donceles 83, on the mezzanine"}
+  access: {value: open, source: "https://interesante.com/donde-tomar-la-mejor-bebida-de-los-dioses-pulquerias-en-cdmx/", note: "the ten houses it lists open their doors at times from 9:00 to 17:00 and shut between 18:00 and 2:00 (August 2026); mostly for cash, by https://matadornetwork.com/es/pulquerias-en-la-ciudad-de-mexico/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pulque"
+  picture: "Pulquería La Antigua Roma.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pulque"
+  - "https://es.wikipedia.org/wiki/Pulque"
+  - "https://en.wikipedia.org/wiki/Pulqueria"
+  - "https://en.wikipedia.org/wiki/Plaza_Garibaldi"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones"
+  - "https://www.mexicodesconocido.com.mx/pulqueria-las-duelistas.html"
+  - "https://matadornetwork.com/es/pulquerias-en-la-ciudad-de-mexico/"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/milpa-alta-el-santuario-del-mole-y-su-herencia-agricola/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/magdalena-contreras-el-banquete-rustico-del-rio-vivo-y-las-cocinas-de-montana/?lang=es"
+  - "https://www.infobae.com/mexico/2026/11/10/azcapotzalco-tendra-festival-del-pulque-y-su-famoso-antijito-las-petroleras-con-mas-de-20-conciertos-gratuitos/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Xochimilco"
+  - "https://interesante.com/donde-tomar-la-mejor-bebida-de-los-dioses-pulquerias-en-cdmx/"
+unmodelled:
+  - fact: "Pulque is drunk in pulquerías of Mexico City with no file: La Pirata in Escandón, La Hija de los Apaches in Doctores and El Templo de Diana in Xochimilco among them"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Pulque was drunk in Mexico by about AD 200, the age of the first stone carvings of it; for at least 2,000 years by another line of the English article, since the 4th century BC by the Spanish one, which also tells of vessels of 1200-900 BC with traces of it"
+    class: first-date
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+notes: |
+  The fermented sap of the maguey: white, thick and sour, with 2 to 7 percent of alcohol by the English article, 4 to
+  6 or 5 to 12 by the Spanish one. It was sacred before the Conquest, when few might drink it. In a pulquería it comes
+  plain or as a curado, mixed with fruit, oats, nuts or celery. It does not keep, so little of it leaves the highlands
+  of central Mexico.
+  Around 1900 Mexico City had about a thousand pulquerías, with fanciful names and painted walls. Beer drove them
+  out, and the story its brewers spread that pulque was started with dung. The English article has their owners count some
+  hundred left in Mexico; the young have come back to them.
+  On the city's own land the sap is still scraped in Milpa Alta, where a tourist bus goes to see it, and the hills of La
+  Magdalena Contreras bring curados to the table. Azcapotzalco announced a free pulque festival in the Parque
+  Tezozómoc for 13-15 November 2026.
+  Parts of the United States drink it too by the Spanish article, which tells no more of it: not placed.
+  On 2 October 2024 the city declared the making of pulque part of its living heritage. About 80 pulquerías are left
+  of almost 2,000 in the 1990s, by a page of August 2026.

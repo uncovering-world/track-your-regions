@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: contramar
+ids: {wikidata: Q130719430}
+statements:
+  name: Contramar
+  shape: point
+  location: {lat: 19.41958, lon: -99.16717}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: roma, source: "https://en.wikipedia.org/wiki/Contramar", note: "in Roma Norte"}
+  founded: {from: "1998-08-14", source: "https://en.wikipedia.org/wiki/Contramar", note: "by Gabriela Cámara; https://es.wikipedia.org/wiki/Contramar names Federico Rigoletti and José Luis Navarro as the founders and has her take it over a couple of years later"}
+  maker: {value: Carlos Pellicer López, role: artist, source: "https://en.wikipedia.org/wiki/Contramar", note: "the fish painted on the walls"}
+  use:
+    - {value: shop, until: "1998~", source: "https://en.wikipedia.org/wiki/Contramar", note: "a store of refrigeration parts; https://es.wikipedia.org/wiki/Contramar has a house of building materials that was closing down"}
+    - {value: restaurant, from: "1998-08-14", source: "https://en.wikipedia.org/wiki/Contramar"}
+  access: {value: open, source: "https://contramar.com.mx/", note: "Monday to Friday 12:00-20:00, Saturday and Sunday 11:00-20:00 (page read in December 2026); booking advised"}
+  visible: something
+  address: "Durango 200, Roma Norte, 06700"
+  website: "https://contramar.com.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Contramar"
+  stood: true
+  picture: "Contramar (2025) 2.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Contramar"
+  - "https://es.wikipedia.org/wiki/Contramar"
+  - "https://contramar.com.mx/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/cuauhtemoc-el-corazon-gastronomico-de-la-capital/?lang=es"
+unmodelled: []
+notes: |
+  The seafood house near the Fuente de Cibeles where the city goes for a long lunch, fullest on Fridays. It was meant to
+  feel like eating under a palm roof on the beach: the ceiling was hung with straw mats, and Carlos Pellicer López
+  painted fish on the walls. The kitchen is open to the room.
+  Two dishes made its name and are copied abroad: the tostada of raw tuna with chipotle mayonnaise, and the pescado a
+  la talla, a red snapper split in half, one side under a green parsley sauce and the other under red adobo. The city's
+  food guide of 2026 names the tostadas.
+  The Michelin Guide gave it a Bib Gourmand in 2025 by the English article; the Spanish one has 2025 in one place and
+  2024 in another. The Netflix film A Tale of Two Kitchens (2019) is about it and its sister Cala in San Francisco.
+  Entremar in Polanco was opened to shorten the wait for a table.

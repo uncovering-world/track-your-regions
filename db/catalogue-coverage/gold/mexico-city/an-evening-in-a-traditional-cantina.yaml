@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: an-evening-in-a-traditional-cantina
+ids: {wikidata: Q1206714}
+statements:
+  name: An evening in a traditional cantina
+  alias: [Cantina]
+  shape: none
+  placed_in: {value: Mexico, source: "https://en.wikipedia.org/wiki/Cantina"}
+  held_at:
+    - {value: bar-la-opera, source: "https://foodandpleasure.com/cantinas-centro-historico-cdmx/"}
+    - {value: salon-tenampa, source: "https://foodandpleasure.com/cantinas-centro-historico-cdmx/"}
+    - {value: centro-historico, source: "https://foodandpleasure.com/cantinas-centro-historico-cdmx/", note: "La Peninsular, Bar Mancera, Río de la Plata, Salón España, La Faena, El Gallo de Oro and Tío Pepe (January 2022)"}
+    - {value: roma, source: "https://mexiconewsdaily.com/mexico-living/mexico-citys-best-cantinas/", note: "Salón Covadonga at Puebla 121, since 1940"}
+    - {value: condesa, source: "https://mexiconewsdaily.com/mexico-living/mexico-citys-best-cantinas/", note: "Montejo, and El Centenario, since 1948"}
+    - {value: coyoacan, source: "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan", note: "La Coyoacana, Higuera 14"}
+    - {value: narvarte, source: "https://en.wikivoyage.org/wiki/Mexico_City/Del_Valle", note: "La Valenciana, Avenida Universidad 48"}
+    - {value: centro-de-tlalpan, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlalpan-platillos-centenarios-con-aroma-a-lena/?lang=es", note: "La Tlalpeña"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City", note: "usually past midnight, some from midday; women are let in today, by https://mexiconewsdaily.com/mexico-living/mexico-citys-best-cantinas/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cantina"
+  picture: "CantinaFaena20231005 ohs04.jpg"
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cantina"
+  - "https://es.wikipedia.org/wiki/Cantina"
+  - "https://foodandpleasure.com/cantinas-centro-historico-cdmx/"
+  - "https://mexiconewsdaily.com/mexico-living/mexico-citys-best-cantinas/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Del_Valle"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/azcapotzalco-el-reino-chintololo-sus-cafeterias-y-la-colosal-petrolera/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlalpan-platillos-centenarios-con-aroma-a-lena/?lang=es"
+unmodelled:
+  - fact: "The cantina is a habit of all Mexico, and a traveller in Mexico City expects to spend an evening in one"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country or a wider region that a city's travellers expect"
+  - fact: "Cantinas of Mexico City with no file: El Dux de Venecia in Azcapotzalco, and La Victoria near Plaza Garibaldi, among others"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+  - fact: "Cantinas began in Mexico in the middle of the 19th century"
+    class: first-date
+    missing: "since when an activity or a custom has been done"
+notes: |
+  You pay for the drinks, and the botanas, small dishes to go with them, are usually free; the rules and the least one
+  must spend differ from house to house. People play dominoes, trios pass through and the
+  room sings along. It is loud.
+  A cantina was for men. Tío Pepe still has the sign that bars women, minors and vendors, no longer obeyed; La Ópera let
+  women in from the start, by Mexico News Daily.
+  Which house is the oldest depends on the page: Tío Pepe opened in 1869 by Food and Pleasure and in 1890 by Mexico
+  News Daily, El Gallo de Oro in 1874. La Faena, a hall of bullfighter mannequins and huge paintings, stands in walls
+  of 1753. The word is used in most of Latin America for any tavern, in Spain for the bar of a station, in Angola for
+  a corner shop or bar, and in the United States for a tavern in the Mexican style: other things, not placed.

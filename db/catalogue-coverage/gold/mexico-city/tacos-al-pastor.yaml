@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tacos-al-pastor
+ids: {wikidata: Q2386967}
+statements:
+  name: Tacos al pastor
+  alias: [Al pastor, Tacos de trompo, Tacos de adobada]
+  shape: none
+  placed_in:
+    - {value: Mexico > Mexico City, source: "https://es.wikipedia.org/wiki/Taco_al_pastor", note: "\"originario de la Ciudad de México\"; adobo and the maize tortilla were added here (https://en.wikipedia.org/wiki/Al_pastor)"}
+    - {value: Mexico > Puebla, source: "https://en.wikipedia.org/wiki/Al_pastor", note: "where the meat on the spit began, and tacos árabes are still made"}
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Al_pastor", note: "on the card of taquerías all over the country"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Al_pastor", note: "a street food there too"}
+  held_at:
+    - {value: centro-historico, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/cuauhtemoc-el-corazon-gastronomico-de-la-capital/?lang=es", note: "Salón Corona"}
+    - {value: narvarte, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/benito-juarez-consentida-del-taco-de-pastor-los-mariscos-y-un-deleite-yucateco/?lang=es", note: "El Vilsito, a car workshop by day, and El Paisa"}
+    - {value: condesa, source: "https://mexiconewsdaily.com/lifestyle/food/state-by-plate-mexico-city-tacos-al-pastor/", note: "El Tizoncito"}
+    - {value: roma, source: "https://grupoanimal.mx/gastronomia/recetas/taquerias-cdmx-guia-michelin-2026", note: "Los Parados, Monterrey 333 (May 2026)"}
+  access: {value: open, source: "https://mexiconewsdaily.com/lifestyle/food/state-by-plate-mexico-city-tacos-al-pastor/", note: "best late at night, eaten standing"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Al_pastor"
+  picture: "Trompo de tacos al pastor.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Al_pastor"
+  - "https://es.wikipedia.org/wiki/Taco_al_pastor"
+  - "https://es.wikipedia.org/wiki/Taco"
+  - "https://mexiconewsdaily.com/lifestyle/food/state-by-plate-mexico-city-tacos-al-pastor/"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/cuauhtemoc-el-corazon-gastronomico-de-la-capital/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/benito-juarez-consentida-del-taco-de-pastor-los-mariscos-y-un-deleite-yucateco/?lang=es"
+  - "https://grupoanimal.mx/gastronomia/recetas/taquerias-cdmx-guia-michelin-2026"
+unmodelled:
+  - fact: "Guillermo Buendía and Amelia González of El Huequito, open since 1959, and Concepción Cervantes y Eguiluz of El Tizoncito, which says it made the first in 1966, both claim to have invented the taco al pastor in Mexico City"
+    class: attributed-maker
+    missing: "two rival makers of a dish; maker holds one known for certain"
+  - fact: "Tacos al pastor took their present form in Mexico City in the late 1950s or early 1960s"
+    class: first-date
+    missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"
+  - fact: "Tacos al pastor are sold by taquerías all over Mexico City besides Salón Corona, El Vilsito and El Tizoncito"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Thin pork in a red adobo of chillies and achiote, stacked on an upright spit, the trompo, and shaved off on to a small
+  maize tortilla with onion, coriander and a slip of pineapple from the top of the spit.
+  Lebanese who came to Mexico in the late 19th and early 20th century brought their shawarma. In Puebla it became the
+  taco árabe, in a wheat bread; in the capital, the taco al pastor. The English article gives the origin to Puebla, the
+  Spanish one to Mexico City, and the Spanish article on tacos knows both stories. City lore gives the taco to El
+  Huequito in the centre and the pineapple to El Tizoncito in Condesa (Mexico News Daily).
+  The name is older than the spit: meat roasted al pastor on a stake over embers is in a cookbook of 1845.
+  In the north it goes by taco de trompo or de adobada. Shawarma mexici, a chicken version sold in the Middle East since
+  the early 2000s, is another dish, and its countries are not named.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: limantour
+ids: {wikidata: Q110127142}
+statements:
+  name: Licorería Limantour
+  alias: [Limantour]
+  shape: point
+  location: {lat: 19.4181, lon: -99.15936}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: roma, source: "https://limantour.tv/"}
+  founded: {from: "2011", source: "https://limantour.tv/"}
+  use: {value: bar, from: "2011", source: "https://limantour.tv/"}
+  access: {value: open, source: "https://limantour.tv/", note: "Monday to Thursday 18:00-24:00, Friday and Saturday 15:00-2:00, Sunday 15:00-24:00 (page read in December 2026)"}
+  visible: something
+  address: "Av. Álvaro Obregón 106, Roma Norte"
+  website: "https://limantour.tv/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Licorería_Limantour"
+  stood: true
+  picture: "Licorería Limantour.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Licorería_Limantour"
+  - "https://limantour.tv/"
+  - "https://mexiconewsdaily.com/news/licoreria-limantour-named-no-10-in-the-world/"
+  - "https://mexiconewsdaily.com/news/11-north-america-best-bars-mexico/"
+  - "https://grupoanimal.mx/gastronomia/tendencias-gourmet/bar-mexicano-worlds-50-best-bars-2026"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/miguel-hidalgo-el-maridaje-de-la-alta-cocina-y-la-comida-urbana/?lang=es"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Polanco"
+unmodelled: []
+notes: |
+  A cocktail bar in the middle of Roma; Mexico News Daily calls it, without saying who does, the birthplace of cocktail
+  culture in Mexico. Its bartenders work with tequila, mezcal, chillies and other Mexican flavours, and the bar keeps a
+  long shelf of agave spirits.
+  It came onto the list of the World's 50 Best Bars at number 47 in 2013 and reached number 10 in 2019. In 2026 it was
+  63rd on the longer list, and 20th among the bars of North America.
+  A second house stands at Oscar Wilde 9 in Polanco, where a table is easier to get (Wikivoyage) and where the city's
+  food guide sends one for the Margarita al Pastor.

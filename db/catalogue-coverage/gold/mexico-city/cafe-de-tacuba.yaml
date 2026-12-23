@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-de-tacuba
+ids: {wikidata: Q5739201}
+statements:
+  name: Café de Tacuba
+  shape: point
+  location: {lat: 19.4358, lon: -99.1376}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within:
+    - {value: calle-tacuba, source: "https://mexicocity.cdmx.gob.mx/venues/cafe-de-tacuba/?lang=en"}
+    - {value: centro-historico, source: "https://es.wikipedia.org/wiki/Café_de_Tacuba"}
+  founded: {from: "1912", source: "https://es.wikipedia.org/wiki/Café_de_Tacuba", note: "by Dionisio Mollinedo, who came from Tabasco"}
+  maker: {value: Carlos González, role: artist, source: "https://es.wikipedia.org/wiki/Café_de_Tacuba", note: "two paintings of 1946"}
+  use:
+    - {value: residence, until: "", source: "https://mexicocity.cdmx.gob.mx/venues/cafe-de-tacuba/?lang=en", note: "a mansion of the 17th century"}
+    - {value: hospital, until: "", source: "https://mexicocity.cdmx.gob.mx/venues/cafe-de-tacuba/?lang=en", note: "the back part, of the Hospital del Divino Salvador for women"}
+    - {value: dairy, from: "1900~", until: "1912~", source: "https://es.wikipedia.org/wiki/Café_de_Tacuba"}
+    - {value: restaurant, from: "1912", source: "https://es.wikipedia.org/wiki/Café_de_Tacuba"}
+  closure: {from: "1999-04-13", until: "1999-07-27", source: "https://es.wikipedia.org/wiki/Café_de_Tacuba", note: "after a fire in the main room"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/cafe-de-tacuba/?lang=en", note: "daily 8:00-23:00 (page read in December 2026); musicians from Wednesday to Sunday"}
+  visible: something
+  address: "Tacuba 28, Centro"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Café_de_Tacuba"
+  stood: {from: "16XX", source: "https://es.wikipedia.org/wiki/Café_de_Tacuba"}
+  picture: "Cafe de Tacuba 02.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Café_de_Tacuba"
+  - "https://mexicocity.cdmx.gob.mx/venues/cafe-de-tacuba/?lang=en"
+  - "https://www.mexicodesconocido.com.mx/cafe-de-tacuba.html"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "Diego Rivera and Guadalupe Marín held their wedding feast in the Café de Tacuba in 1922, and Manlio Fabio Altamirano, governor-elect of Veracruz, was shot dead at one of its tables on 25 June 1936"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The composer Agustín Lara was a regular guest of the Café de Tacuba in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A dining room with Puebla tiles and stained glass that has served Mexican dishes since 1912: tamales, enchiladas,
+  pozole, mole, and chocolate with sweet bread. The house was a mansion of the 17th century, and its back part belonged
+  to the Hospital del Divino Salvador, a hospital for women. Wikivoyage has it a former convent, and open until 23:30.
+  Look at the walls: a girl in a red dress, a portrait of the mine owner José de la Borda, a Virgin of the Rosary by
+  José Rodríguez Carnero, a copy of Miguel Cabrera's Sor Juana, and two paintings of 1946 by Carlos González of how
+  mole and chocolate were discovered. The film The Children of Sánchez (1978) was shot here in part, and the rock band
+  Café Tacvba took its name from the house.
+  It has no site that is still its own: the two addresses that guides give led elsewhere in December 2026.

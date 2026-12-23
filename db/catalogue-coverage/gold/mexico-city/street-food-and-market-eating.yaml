@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: street-food-and-market-eating
+ids: {}
+statements:
+  name: Street-food and market eating
+  shape: none
+  placed_in: {value: Mexico > Mexico City, source: "https://en.wikipedia.org/wiki/Antojito"}
+  held_at:
+    - {value: centro-historico, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro", note: "Los Cocuyos at Bolívar 59, for tacos until 5:00 (January 2024)"}
+    - {value: alameda-central, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro", note: "stands along its edges"}
+    - {value: mercado-de-la-merced, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es"}
+    - {value: mercado-de-sonora, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es", note: "sopes, pambazos, gorditas and pozole"}
+    - {value: mercado-de-san-juan, source: "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/", note: "edible insects, game, tuna tostadas, ham rolls with wine"}
+    - {value: mercado-de-coyoacan, source: "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/", note: "tostadas at 70 to 90 pesos (June 2026); Monday to Friday 7:00-18:00, Saturday and Sunday 9:00-19:00"}
+    - {value: coyoacan, source: "https://en.wikipedia.org/wiki/Antojito", note: "the Mercado de Antojitos"}
+    - {value: mercado-de-xochimilco, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/xochimilco-manjares-lacustres/?lang=es"}
+    - {value: central-de-abasto, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/iztapalapa-la-matriz-de-los-sabores-el-oceano-de-asfalto-y-la-cocina-de-los-ocho-barrios/?lang=es"}
+    - {value: desierto-de-los-leones, source: "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/"}
+    - {value: narvarte, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/benito-juarez-consentida-del-taco-de-pastor-los-mariscos-y-un-deleite-yucateco/?lang=es", note: "for tacos"}
+    - {value: calle-madero, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro", note: "stands along it"}
+    - {value: mercado-roma, source: "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/", note: "more than 50 stalls (June 2026)"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Antojito", note: "stalls above all in the morning, and from the evening late into the night"}
+  picture: "Street taco stall in Mexico City.jpg"
+kinds:
+  food-experiences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Antojito"
+  - "https://en.wikivoyage.org/wiki/Mexico_City"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Azcapotzalco"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/xochimilco-manjares-lacustres/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/iztapalapa-la-matriz-de-los-sabores-el-oceano-de-asfalto-y-la-cocina-de-los-ocho-barrios/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/benito-juarez-consentida-del-taco-de-pastor-los-mariscos-y-un-deleite-yucateco/?lang=es"
+  - "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/"
+  - "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/"
+unmodelled:
+  - fact: "People eat at stalls in the streets and markets all over Mexico City, the Mercado de Jamaica, San Pedro de los Pinos and Arcos de Belén among them"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+notes: |
+  Antojitos, little cravings, are what is eaten at a cart in the street or a stall in a market: tacos, quesadillas,
+  tlacoyos, tamales, tostadas, esquites, fruit. Most of it is made of maize. The main meal of the day comes in
+  mid-afternoon, so the stalls are busiest before it and after it; in Mexico City, unlike elsewhere, some serve then
+  too. The markets keep to the morning and the afternoon.
+  Forbes once named Mexico City among the ten best cities of the world for eating in the street. Each dish has a file of
+  its own. Guided food tours are sold too, those of Azcapotzalco among
+  them; none has a file.
+  No Wikidata item.

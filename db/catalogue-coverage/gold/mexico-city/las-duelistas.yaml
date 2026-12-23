@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: las-duelistas
+ids: {}
+statements:
+  name: Pulquería Las Duelistas
+  alias: [Las Duelistas]
+  shape: point
+  location: {value: {lat: 19.430464, lon: -99.142737}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro"}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://www.mexicodesconocido.com.mx/pulqueria-las-duelistas.html"}
+  founded: {from: "1902-10", source: "https://www.mexicodesconocido.com.mx/pulqueria-las-duelistas.html"}
+  maker: {value: Guillermo Carreño, role: artist, source: "https://www.mexicodesconocido.com.mx/pulqueria-las-duelistas.html", note: "the Aztec figures on the walls and the ceiling, after about 1998"}
+  use: {value: pulqueria, from: "1902-10", source: "https://www.mexicodesconocido.com.mx/pulqueria-las-duelistas.html"}
+  access: {value: open, source: "https://interesante.com/donde-tomar-la-mejor-bebida-de-los-dioses-pulquerias-en-cdmx/", note: "Monday to Saturday 10:00-21:00, shut on Sunday (page of August 2026, changed in November)"}
+  visible: something
+  address: "Aranda 28, Centro"
+  stood: {from: "1902", source: "https://www.mexicodesconocido.com.mx/pulqueria-las-duelistas.html"}
+  picture: "Pulqueria Duelistas.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.mexicodesconocido.com.mx/pulqueria-las-duelistas.html"
+  - "https://matadornetwork.com/es/pulquerias-en-la-ciudad-de-mexico/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+  - "https://interesante.com/donde-tomar-la-mejor-bebida-de-los-dioses-pulquerias-en-cdmx/"
+unmodelled: []
+notes: |
+  The pulquería to begin with. Pulque, the fermented sap of the maguey, comes here from Nanacamilpa in Tlaxcala and is
+  drunk plain or as a curado, mixed with oats, celery, guava, pine nuts or mandarin. A cooked snack comes with it, and
+  there is a jukebox. Most of the drinkers are young.
+  It has been a pulquería since the first day and has had four owners. The present one, Arturo Garrido, saved it around
+  1998 and had the street painter Guillermo Carreño, a regular, cover walls and ceiling with Aztec figures, after the
+  model of La Rosita in Coyoacán, which Frida Kahlo, Diego Rivera and their pupils had painted.
+  No Wikidata item.

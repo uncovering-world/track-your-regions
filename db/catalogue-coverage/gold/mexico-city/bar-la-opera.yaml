@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bar-la-opera
+ids: {}
+statements:
+  name: Bar La Ópera
+  alias: [La Ópera]
+  shape: point
+  location: {value: {lat: 19.434910, lon: -99.138922}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Centro"}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://mexicocity.cdmx.gob.mx/venues/la-opera/?lang=es"}
+  founded: {from: "1876", source: "https://www.laoperabar.com/", note: "as the pastry shop of two French sisters named Boulangeot, where the Torre Latinoamericana stands now; on Avenida 5 de Mayo since 1895"}
+  use:
+    - {value: cantina, from: "1895", until: "1980", source: "https://www.laoperabar.com/", note: "the start; the end is from https://mexiconewsdaily.com/mexico-living/mexico-citys-best-cantinas/, which has it open in 1906"}
+    - {value: restaurant, from: "1980", source: "https://mexiconewsdaily.com/mexico-living/mexico-citys-best-cantinas/", note: "with a bar"}
+  access: {value: open, source: "https://www.laoperabar.com/", note: "Monday to Saturday 13:00-24:00, Sunday 13:00-18:00 (page read in December 2026)"}
+  visible: something
+  address: "Av. 5 de Mayo 10, corner of Filomeno Mata, Centro, 06000"
+  website: "https://www.laoperabar.com/"
+  stood: true
+  picture: "La Opera Bar.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.laoperabar.com/"
+  - "https://mexicocity.cdmx.gob.mx/venues/la-opera/?lang=es"
+  - "https://www.mexicodesconocido.com.mx/cantinas-de-la-cdmx-la-opera.html"
+  - "https://foodandpleasure.com/bar-la-opera/"
+  - "https://mexiconewsdaily.com/mexico-living/mexico-citys-best-cantinas/"
+  - "https://es.wikipedia.org/wiki/Gastronomía_de_la_Ciudad_de_México"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "Porfirio Díaz, Octavio Paz, Carlos Fuentes and Gabriel García Márquez were guests of the Bar La Ópera in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+notes: |
+  The most splendid of the old cantinas: booths of carved walnut with red velvet, bevelled mirrors, a ceiling with gold
+  leaf, and behind the counter a great bar brought from New Orleans. Families eat here now. The dishes are snails in
+  chipotle, tongue in the style of Veracruz and octopus in the style of Galicia.
+  Everybody looks up for the bullet hole. That Pancho Villa fired it is a story: the city's page gives it as popular
+  tradition and ties it to the entry of the División del Norte in 1914, Food and Pleasure calls it a legend, while the
+  house's own page and México Desconocido tell it as a fact. Mexico News Daily has the shot fired at Villa.
+  Women had a corner of their own here when cantinas were shut to them, by Food and Pleasure; by Mexico News Daily they
+  sat with the men from the beginning.
+  No Wikidata item.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tacos-de-canasta
+ids: {wikidata: Q102393836}
+statements:
+  name: Tacos de canasta
+  alias: [Tacos sudados, Basket tacos]
+  shape: none
+  placed_in:
+    - {value: Mexico > Tlaxcala, source: "https://en.wikipedia.org/wiki/Tacos_de_canasta", note: "from San Vicente Xiloxochitla, called the capital of the taco de canasta"}
+    - {value: Mexico > Mexico City, source: "https://en.wikipedia.org/wiki/Tacos_de_canasta", note: "tacos have been sold here from baskets since the time of Porfirio Díaz or before"}
+    - {value: Mexico > Chiapas, source: "https://es.wikipedia.org/wiki/Tacos_de_canasta", note: "Comitán's own, the paquitos sudados"}
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Tacos_de_canasta", note: "eaten all over the centre of the country"}
+  held_at: {value: calle-madero, source: "https://grupoanimal.mx/gastronomia/recetas/taquerias-cdmx-guia-michelin-2026", note: "Los Especiales at Madero 71 (2026)"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Tacos_de_canasta", note: "from bicycles and stalls, from about 10:00 to 17:00; about 10 pesos each"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tacos_de_canasta"
+  picture: "Tacos de canasta Coyoacán.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tacos_de_canasta"
+  - "https://es.wikipedia.org/wiki/Tacos_de_canasta"
+  - "https://es.wikipedia.org/wiki/Taco"
+  - "https://grupoanimal.mx/gastronomia/recetas/taquerias-cdmx-guia-michelin-2026"
+unmodelled:
+  - fact: "Tacos de canasta are sold from bicycles all over Mexico City, besides Los Especiales on Calle Madero"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The taco de canasta as it is known today was first made in San Vicente Xiloxochitla, Tlaxcala, in the 1950s"
+    class: first-date
+    missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"
+notes: |
+  Soft tacos that steam in their own basket: filled in the morning with potato, beans, pork crackling or meat in adobo,
+  bathed in hot fat, wrapped in cloth and sold warm for hours from the back of a bicycle. Green salsa, guacamole or
+  pickled chillies go on top. They are the cheap breakfast of students, workmen and clerks, eaten standing.
+  Half to four fifths of the families of San Vicente Xiloxochitla, 10 km from the city of Tlaxcala, live by them, and
+  many sellers travel to Mexico City every day, or stay there for the week. The village holds a fair on the first
+  Sunday of December since 2007. Marven, a seller known as Lady Tacos de Canasta, became famous at the pride parade of
+  2016.
+  The tacos al vapor of Los Mochis and the tacos tuxpeños of Jalisco and Colima are kin with names of their own; their
+  states are not placed.

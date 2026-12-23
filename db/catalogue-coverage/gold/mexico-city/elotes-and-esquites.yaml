@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: elotes-and-esquites
+ids: {wikidata: Q5243850}
+statements:
+  name: Elotes and esquites
+  alias: [Elotes, Esquites, Elote en vaso]
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Esquites"}
+    - {value: Mexico > Mexico City, source: "https://en.wikipedia.org/wiki/Esquites", note: "at times topped with chapulines, grasshoppers"}
+    - {value: Mexico > Veracruz, source: "https://es.wikipedia.org/wiki/Esquites", note: "Orizaba is given as the origin in the box of this article"}
+    - {value: Mexico > Aguascalientes, source: "https://es.wikipedia.org/wiki/Esquites", note: "as chascas, with mayonnaise, and bacon or mushrooms if wished"}
+    - {value: Mexico > Michoacán, source: "https://es.wikipedia.org/wiki/Esquites", note: "as vasolote"}
+    - {value: Mexico > San Luis Potosí, source: "https://es.wikipedia.org/wiki/Esquites", note: "as trolelote, with margarine and the cheese of the region"}
+    - {value: Mexico > Tamaulipas, source: "https://es.wikipedia.org/wiki/Esquites", note: "as trolelote"}
+    - {value: Mexico > Sinaloa, source: "https://es.wikipedia.org/wiki/Esquites", note: "boiled in salt water, with mayonnaise, cheese, lime and chilli"}
+    - {value: Mexico > Sonora, source: "https://es.wikipedia.org/wiki/Esquites", note: "as cóctel de elote"}
+    - {value: Mexico > Baja California, source: "https://es.wikipedia.org/wiki/Esquites", note: "as cóctel de elote"}
+    - {value: Venezuela, source: "https://es.wikipedia.org/wiki/Esquites", note: "as desgranado de jojoto, with cream and cheese, bacon, or four cheeses"}
+    - {value: El Salvador, source: "https://en.wikipedia.org/wiki/Corn_on_the_cob", note: "the cob, sweet or salty"}
+    - {value: Honduras, source: "https://es.wikipedia.org/wiki/Elote", note: "the cob"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Corn_on_the_cob", note: "the cob, in the border states; esquites in the Southwest"}
+    - {value: Mexico > Hidalgo, source: "https://es.wikipedia.org/wiki/Elote", note: "fried with garlic, onion, green chilli and epazote"}
+  held_at:
+    - {value: plaza-hidalgo-coyoacan, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/coyoacan-aroma-a-cafe-y-antojitos-tradicionales/?lang=es", note: "esquites, on the main squares of the centre of Coyoacán"}
+    - {value: jardin-centenario-coyoacan, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/coyoacan-aroma-a-cafe-y-antojitos-tradicionales/?lang=es", note: "the same"}
+    - {value: coyoacan, source: "https://en.wikipedia.org/wiki/Coyoacán", note: "both, from vendors"}
+    - {value: xochimilco-canals-and-chinampas, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/xochimilco-manjares-lacustres/?lang=es", note: "both, from small boats"}
+    - {value: trajinera-ride-in-xochimilco, source: "https://www.infobae.com/mexico/2024/08/01/nuevas-tarifas-esto-cuesta-un-viaje-de-una-hora-en-trajinera-de-xochimilco-tras-aumento-de-precio/", note: "45 pesos in August 2024"}
+    - {value: desierto-de-los-leones, source: "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/"}
+    - {value: los-danzantes, source: "https://en.wikipedia.org/wiki/Los_Danzantes", note: "esquites with shrimp"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Esquites", note: "from carts and stalls, mostly at night, at fairs and on squares"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Esquites"
+  picture: "Elotes y esquites en la Alameda de la Ciudad de México 01.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Esquites"
+  - "https://es.wikipedia.org/wiki/Esquites"
+  - "https://en.wikipedia.org/wiki/Corn_on_the_cob"
+  - "https://es.wikipedia.org/wiki/Elote"
+  - "https://en.wikipedia.org/wiki/Coyoacán"
+  - "https://en.wikipedia.org/wiki/Xochimilco"
+  - "https://en.wikipedia.org/wiki/Los_Danzantes"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/coyoacan-aroma-a-cafe-y-antojitos-tradicionales/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/xochimilco-manjares-lacustres/?lang=es"
+  - "https://escapadas.mexicodesconocido.com.mx/atractivos/xochimilco-barrio-magico-de-la-ciudad-de-mexico/"
+  - "https://www.infobae.com/mexico/2024/08/01/nuevas-tarifas-esto-cuesta-un-viaje-de-una-hora-en-trajinera-de-xochimilco-tras-aumento-de-precio/"
+  - "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/"
+  - "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/"
+unmodelled:
+  - fact: "Elotes and esquites are sold from carts all over Mexico City, among them the night stalls of the Mercado de Jamaica"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Young maize from the pot or the charcoal, two ways. An elote is the whole cob on a stick; esquites are its grains in a
+  cup, boiled with salt and the herb epazote. On either go lime, chilli powder, mayonnaise and grated cheese. The stalls
+  of the Mercado de Jamaica add bone marrow at night.
+  The name comes from the Nahuatl for toasted maize, which the Mexica ate at a feast, as Sahagún wrote. A legend of
+  Xochimilco credits the deity Tlazocihuapilli with the dish. The English article adds a tale of the emperor
+  Maximilian's table, which has him and Charlotte invent it by accident.
+  The item is that of the esquites alone; the cob as the whole world eats it is a wider thing. Peru's choclo con queso
+  is another dish and is not placed.

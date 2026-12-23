@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: barbacoa
+ids: {wikidata: Q2838998}
+statements:
+  name: Barbacoa
+  alias: [Asado en barbacoa]
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Barbacoa"}
+    - {value: Mexico > Hidalgo, source: "https://es.wikipedia.org/wiki/Barbacoa_(México)", note: "the state's own dish, with the valley of the Mezquital and Actopan"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Barbacoa", note: "of beef heads, in Texas and the Southwest"}
+  held_at:
+    - {value: desierto-de-los-leones, source: "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/", note: "in tacos, at the stalls by the entrance"}
+    - {value: mercado-de-coyoacan, source: "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/", note: "El Borrego de Oro"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/", note: "the market of Coyoacán opens at 7:00 from Monday to Friday and at 9:00 at weekends"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Barbacoa"
+  picture: "Barbacoa (en Hidalgo).JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Barbacoa"
+  - "https://es.wikipedia.org/wiki/Barbacoa_(México)"
+  - "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/"
+  - "https://www.infobae.com/mexico/2026/06/07/los-mercados-de-cdmx-con-comida-de-autor-que-cuestan-menos-que-un-restaurante-la-guia-por-alcaldia/"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/cuajimalpa-sabores-del-bosque/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlalpan-platillos-centenarios-con-aroma-a-lena/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/alvaro-obregon-elegancia-culinaria-y-la-sazon-del-mercado/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/cuauhtemoc-el-corazon-gastronomico-de-la-capital/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/benito-juarez-consentida-del-taco-de-pastor-los-mariscos-y-un-deleite-yucateco/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/magdalena-contreras-el-banquete-rustico-del-rio-vivo-y-las-cocinas-de-montana/?lang=es"
+unmodelled:
+  - fact: "Barbacoa is a dish of central Mexico and above all of Hidalgo that a traveller in Mexico City expects at the weekend"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Mexico it is not listed in Mexico City, and placing it in Mexico City would claim it as Mexico City's"
+  - fact: "Barbacoa is sold at markets and Sunday stalls all over Mexico City, and at the restaurant Arroyo in Tlalpan"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Hernán Cortés wrote of meat cooked in an earth oven in Mexico in his second letter, of 1520"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Meat wrapped in maguey leaves and left overnight in a pit with embers, until it falls off the bone. In central Mexico
+  it is lamb, eaten in tacos with onion, coriander and salsa borracha, which has pulque in it. Few cook it at home: one
+  buys it at a market or at a Sunday stall.
+  In the city people go for it to Arroyo, a vast restaurant on Insurgentes Sur in Tlalpan, to the Mercado Martínez de la
+  Torre in Guerrero, the Mercado de Portales, and the roadside houses of Cuajimalpa and Magdalena Contreras.
+  Birria of Jalisco, cochinita pibil of Yucatán and ximbó of Hidalgo are kin with names of their own, and their states
+  are not placed for them. The earth ovens of the Andes, Chile, Brazil and New Zealand are other dishes, and so is the
+  balbacua of the Philippines. The English barbecue takes its name from this word.

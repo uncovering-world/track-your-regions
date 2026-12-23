@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-el-jarocho
+ids: {wikidata: Q28155512}
+statements:
+  name: Café El Jarocho
+  alias: [El Jarocho]
+  shape: point
+  location: {lat: 19.35119, lon: -99.16179}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: coyoacan, source: "https://en.wikipedia.org/wiki/Café_El_Jarocho"}
+  founded: {from: "1953", source: "https://en.wikipedia.org/wiki/Café_El_Jarocho", note: "by Bertha Paredes and Gil Romero, who had a grocery on Aguayo Street before"}
+  use: {value: cafe, from: "1953", source: "https://en.wikipedia.org/wiki/Café_El_Jarocho"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/coyoacan-aroma-a-cafe-y-antojitos-tradicionales/?lang=es", note: "named in the city's food guide of 2026. Sunday to Thursday 6:30-1:00, Friday and Saturday 6:30-2:00 by https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan, a line without a date"}
+  visible: something
+  address: "Cuauhtémoc 134, corner of Ignacio Allende, Coyoacán"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Café_El_Jarocho"
+  stood: {from: "1953", source: "https://en.wikipedia.org/wiki/Café_El_Jarocho"}
+  picture: "Café El Jarocho (4018465974).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  shops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Café_El_Jarocho"
+  - "https://es.wikipedia.org/wiki/Coyoacán"
+  - "https://www.sopitas.com/?p=1606731"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/coyoacan-aroma-a-cafe-y-antojitos-tradicionales/?lang=es"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled: []
+notes: |
+  Coyoacán's coffee counter. There are no tables: one queues, longest at weekends, and drinks on the benches along the
+  kerb or while walking round the squares. People take a cappuccino, coffee with milk or café de olla, with a doughnut
+  or a torta in Bertha Paredes's own sauce. The beans are from Veracruz and are
+  roasted and sold by the kilo.
+  The pages differ on 1953: the English article has the first coffee shop opened that year at Cuauhtémoc and Allende,
+  Sopitas the grocery on Aguayo Street.
+  This file is of the first house. The family has others, nine in all by the English article and more than ten by
+  Sopitas (page of February 2026), most of them in the borough.

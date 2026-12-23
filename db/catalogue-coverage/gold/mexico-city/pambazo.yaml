@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pambazo
+ids: {wikidata: Q5673771}
+statements:
+  name: Pambazo
+  shape: none
+  placed_in:
+    - {value: Mexico > Mexico City, source: "https://es.wikipedia.org/wiki/Pambazo", note: "with potato and chorizo, dipped in guajillo sauce and fried"}
+    - {value: Mexico > Veracruz, source: "https://es.wikipedia.org/wiki/Pambazo", note: "Orizaba's and Xalapa's own, in a white floury bread, not dipped"}
+    - {value: Mexico > State of Mexico, source: "https://en.wikipedia.org/wiki/Pambazo", note: "Malinalco, Tequixquiac and Amecameca, in a bread with bran"}
+    - {value: Mexico > Puebla, source: "https://en.wikipedia.org/wiki/Pambazo", note: "with avocado and pápalo"}
+    - {value: Mexico, source: "https://es.wikipedia.org/wiki/Pambazo", note: "at markets, fairs and stalls all over the country"}
+  held_at: {value: mercado-de-sonora, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es", note: "dipped in guajillo sauce"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es", note: "at street stalls and markets"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pambazo"
+  picture: "Torta enchilada, Pambazo estilo CDMX.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pambazo"
+  - "https://es.wikipedia.org/wiki/Pambazo"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/venustiano-carranza-la-casa-del-huarache-y-la-dieta-popular/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/gustavo-a-madero-delicias-sacras-sazon-de-barrio-y-un-tianguis-colosal/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/tlahuac-la-ancestral-sazon-chinampera/?lang=es"
+  - "https://mexicocity.cdmx.gob.mx/7-ways-to-celebrate-el-grito-in-the-mexican-capital/"
+unmodelled:
+  - fact: "Pambazos are sold at street stalls and markets all over Mexico City, besides the Mercado de Sonora"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A roll without a crust, filled with potato and chorizo, dipped in a red sauce of guajillo chilli, fried and topped with
+  lettuce, cream and fresh cheese. The streets are full of them on the night of the Grito in September.
+  The name comes from pan basso, the "low" bread of the poor in the time of the viceroys, which had bakeries of its own.
+  In Veracruz they tell that it was made for the empress Carlota in the shape of the Pico de Orizaba; the Spanish
+  article calls that a legend without proof.

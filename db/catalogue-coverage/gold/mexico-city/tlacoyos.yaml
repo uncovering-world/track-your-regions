@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tlacoyos
+ids: {wikidata: Q3501262}
+statements:
+  name: Tlacoyos
+  alias: [Clacoyos, Tlayoyos]
+  shape: none
+  placed_in:
+    - {value: Mexico > Mexico City, source: "https://es.wikipedia.org/wiki/Gastronomía_de_la_Ciudad_de_México", note: "from old Tlatelolco"}
+    - {value: Mexico > Puebla, source: "https://en.wikipedia.org/wiki/Tlacoyo", note: "smaller, and shaped as a triangle"}
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Tlacoyo", note: "typical of the centre of the country"}
+  held_at:
+    - {value: xochimilco-canals-and-chinampas, source: "https://escapadas.mexicodesconocido.com.mx/atractivos/xochimilco-barrio-magico-de-la-ciudad-de-mexico/", note: "from boats that come alongside"}
+    - {value: trajinera-ride-in-xochimilco, source: "https://www.infobae.com/mexico/2024/08/01/nuevas-tarifas-esto-cuesta-un-viaje-de-una-hora-en-trajinera-de-xochimilco-tras-aumento-de-precio/", note: "an order of snacks 130 pesos in August 2024"}
+    - {value: desierto-de-los-leones, source: "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/", note: "at the stalls by the entrance"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Tlacoyo", note: "at street stalls and markets"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tlacoyo"
+  picture: "Mercado de Xochimilco - Tlacoyos.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tlacoyo"
+  - "https://es.wikipedia.org/wiki/Tlacoyo"
+  - "https://es.wikipedia.org/wiki/Gastronomía_de_la_Ciudad_de_México"
+  - "https://en.wikipedia.org/wiki/Xochimilco"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/gustavo-a-madero-delicias-sacras-sazon-de-barrio-y-un-tianguis-colosal/?lang=es"
+  - "https://escapadas.mexicodesconocido.com.mx/atractivos/xochimilco-barrio-magico-de-la-ciudad-de-mexico/"
+  - "https://www.infobae.com/mexico/2024/08/01/nuevas-tarifas-esto-cuesta-un-viaje-de-una-hora-en-trajinera-de-xochimilco-tras-aumento-de-precio/"
+  - "https://foodandpleasure.com/plan-insuperable-en-el-desierto-de-los-leones/"
+unmodelled:
+  - fact: "Tlacoyos are sold by street sellers and markets all over Mexico City"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Tlacoyos were made in Mexico before the Conquest"
+    class: first-date
+    missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"
+notes: |
+  An oval of maize dough, mostly blue, stuffed with beans, broad beans or cheese and toasted on a griddle. It was made
+  before the Spaniards came. In the old way it takes nothing but fresh salsa on top; stalls of the capital add cactus,
+  onion and cheese. Eat it hot: there is no fat in the dough, and cold it turns hard. Sellers keep them in a covered
+  basket.
+  Santiago Tepalcatlalpan in Xochimilco has a maize and tortilla fair in May where they are made.
+  The tayuyo of Guatemala is a like food with a name of its own, and its country is not placed.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maximo-bistrot
+ids: {wikidata: Q134275558}
+statements:
+  name: Máximo Bistrot
+  alias: [Máximo]
+  shape: point
+  location: {lat: 19.41889, lon: -99.15806}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: roma, source: "https://en.wikipedia.org/wiki/Máximo_(restaurant)"}
+  founded: {from: "2011-11-30", source: "https://en.wikipedia.org/wiki/Máximo_(restaurant)", note: "by the chef Eduardo García, called Lalo, and Gabriela López, on Tonalá Street"}
+  construction: {until: "2020", source: "https://en.wikipedia.org/wiki/Máximo_(restaurant)", note: "the building on Avenida Álvaro Obregón fitted out for the restaurant"}
+  maker: {value: Charles de Lisle, role: designer, source: "https://en.wikipedia.org/wiki/Máximo_(restaurant)", note: "his office, for the interior, the furniture and the tableware"}
+  use:
+    - {value: "garage and pool hall", until: "2020~", source: "https://en.wikipedia.org/wiki/Máximo_(restaurant)", note: "a car repair shop and a pool hall, in the building before the restaurant; no page read gives their years"}
+    - {value: restaurant, from: "2020-07-02", source: "https://en.wikipedia.org/wiki/Máximo_(restaurant)"}
+  access: {value: open, source: "https://www.maximobistrot.com.mx/", note: "Monday to Saturday 13:00-23:00 (page read in December 2026); booking needed, by https://en.wikipedia.org/wiki/Máximo_(restaurant)"}
+  visible: something
+  address: "Av. Álvaro Obregón 65 Bis, Roma Norte, 06700"
+  website: "https://www.maximobistrot.com.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Máximo_(restaurant)"
+  stood: true
+  picture: "Máximo Bistrot (2025).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Máximo_(restaurant)"
+  - "https://es.wikipedia.org/wiki/Máximo_(restaurante)"
+  - "https://www.maximobistrot.com.mx/"
+  - "https://elceo.com/actualidad/guia-michelin-mexico-2026-lista-de-los-restaurantes-que-se-sumaron-al-festival-culinario/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+  - "https://mexicocity.cdmx.gob.mx/e/delicias-chilangas/cuauhtemoc-el-corazon-gastronomico-de-la-capital/?lang=es"
+unmodelled: []
+notes: |
+  Mexican produce of the season cooked with the methods of France, by a chef who was twice deported from the United
+  States and had cooked at Pujol. It began in a small room on Tonalá Street with four employees and moved on 2 July
+  2020 to a hall with an arched warehouse roof on the same quarter's avenue, where it calls itself only Máximo; guides
+  still use the old name. There is a daily menu and a tasting menu.
+  In April 2013, in the old house, the daughter of the head of the federal consumer office was told to wait for a
+  table, and his inspectors came the same day to shut the restaurant. The outcry cost him his post. The seals were off by
+  3 May.
+  It had its first Michelin star in 2025 and is on the list of 2026 (El CEO).
