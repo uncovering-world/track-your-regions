@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: delhi-ridge
+ids: {wikidata: Q5253810}
+statements:
+  name: Delhi Ridge
+  alias: [The Ridge, Aravalli Ridge, "दिल्ली रिज"]
+  shape: area
+  location: {lat: 28.616, lon: 77.169}
+  placed_in: India > Delhi
+  founded: {from: "1914", source: "https://en.wikipedia.org/wiki/Delhi_Ridge", note: "the Central Ridge as a forest reserve; 7,777 hectares of the whole since 1993"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/explore_the_city/delhi_ridge.html", note: "every day, best from 10:00 to 16:00 (page undated); the parks and monuments on it have hours of their own"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/explore_the_city/delhi_ridge.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Delhi_Ridge"
+  picture: "Malcha forest, New Delhi 07.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Delhi_Ridge"
+  - "https://delhitourism.gov.in/dt/explore_the_city/delhi_ridge.html"
+  - "https://dailypioneer.com/news/ebook-maps-243-heritage-structures-across-delhi-ridge"
+unmodelled: []
+notes: |
+  The last spur of the Aravalli hills, about 35 kilometres of low quartzite ridge that runs through the city from Tughlaqabad
+  to Wazirabad on the Yamuna, under dry forest. It shields Delhi from the hot wind of Rajasthan, and more than a hundred kinds
+  of birds live on it.
+  It is kept in four parts. The Northern Ridge by the university, under 87 hectares, has the memorials of 1857 and the usual
+  name Kamla Nehru Ridge. The Central Ridge, 864 hectares, holds Buddha Jayanti Park and Bhuli Bhatiyari ka Mahal; the picture
+  shows its forest at Malcha. The South-Central, 633 hectares, is that of Sanjay Van and Mehrauli. The Southern, 6,200
+  hectares, takes in the Asola Bhatti sanctuary. This file means the whole.
+  Parts have been a forest reserve since 1914, and 7,777 hectares since 1993; building and rubbish have eaten into it all the
+  same.
+  In October 2026 the Delhi Development Authority and INTACH put out an electronic book with maps of eight walks and 243 old structures on the Ridge, and codes
+  to scan at the spots.

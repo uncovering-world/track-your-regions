@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kamla-nehru-ridge
+statements:
+  name: Kamla Nehru Ridge
+  alias: [Northern Ridge, Kamala Nehru Ridge, North Ridge]
+  shape: area
+  location: {value: {lat: 28.68111, lon: 77.21583}, source: "https://en.wikipedia.org/wiki/Delhi_Ridge"}
+  placed_in: India > Delhi
+  part_of: {value: delhi-ridge, role: section, source: "https://en.wikipedia.org/wiki/Delhi_Ridge"}
+  construction: {until: "1828~", source: "https://en.wikipedia.org/wiki/Flagstaff_Tower", note: "the Flagstaff Tower, a signal post"}
+  access: {value: open, source: "https://so.city/delhi/article/built-by-the-british-as-a-signal-tower-have-you-noticed-the-flagstaff-tower-on-kamla-nehru-ridge", note: "from sunrise to sunset; a gate is opposite the Vice Chancellor's office of the university (guide of 2017)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Delhi_Ridge"
+  picture: "Flagstaff Tower in Delhi 01.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Delhi_Ridge"
+  - "https://en.wikipedia.org/wiki/Flagstaff_Tower"
+  - "https://so.city/delhi/article/built-by-the-british-as-a-signal-tower-have-you-noticed-the-flagstaff-tower-on-kamla-nehru-ridge"
+  - "https://dailypioneer.com/india/dda-to-organise-heritage-walk-at-northern-ridge"
+  - "https://en.wikipedia.org/wiki/Nicholson_Cemetery,_Delhi"
+unmodelled:
+  - fact: "The Flagstaff Tower on the Kamla Nehru Ridge in Delhi is kept locked, and one sees it from outside"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  The northern end of the Delhi Ridge, a wooded hill beside the university where people walk in the morning. In the summer of
+  1857 it was the front line of the siege of Delhi. The Flagstaff Tower, round and castle-like, was a signal post of about
+  1828; on 11 May 1857 British families fled to it as Indian soldiers risen against the East India Company killed Europeans
+  and Christians in the city and the lines. In June the British took the hill after heavy fighting, and held it until they
+  stormed the city in September. India remembers the rising as its first war of independence.
+  On the hill stand also the Mutiny Memorial and Ashoka's pillar, each with a file of its own, Pir Ghaib, an old stepwell and
+  the Chauburja mosque. A pond is called Khooni Jheel, the bloody lake, for the dead said to lie in it.
+  The city's development authority looks after it. Guides advise not to walk here alone. No Wikidata item was found for this
+  part of the Ridge.

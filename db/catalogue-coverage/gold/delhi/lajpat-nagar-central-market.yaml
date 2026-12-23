@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lajpat-nagar-central-market
+statements:
+  name: Lajpat Nagar Central Market
+  alias: [Lajpat Nagar Market, Central Market, लाजपत नगर]
+  shape: area
+  location: {value: {lat: 28.56915, lon: 77.23844}, source: "https://en.wikivoyage.org/wiki/Delhi/South_East"}
+  placed_in: India > Delhi
+  stood: true
+  access: {value: open, source: "https://lbb.in/delhi/lbb-market-guide", note: "10:00 to 21:00, closed on Monday (guide of 2025)"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/lajpat_nagar.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lajpat_Nagar"
+  address: "Lajpat Nagar II, New Delhi"
+  picture: "Lajpat Nagar marketplace in 2006.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lajpat_Nagar"
+  - "https://delhitourism.gov.in/shopping/lajpat_nagar.html"
+  - "https://lbb.in/delhi/lbb-market-guide"
+  - "https://en.wikivoyage.org/wiki/Delhi/South_East"
+unmodelled: []
+notes: |
+  A crowded market of southern Delhi for salwar suits, saris, curtains and bed linen, shoes and bags, in showrooms and from
+  stalls on the pavement. Lucknow's white embroidery is sold here, and artists paint hands with henna while one waits. One
+  bargains.
+  The quarter was laid out in the 1950s for Hindus and Sikhs who had fled Pakistan. Many Afghans live in it now, and their
+  bakeries and restaurants are a reason of their own to come. The metro station Lajpat Nagar is on the pink and the violet
+  line.
+  Wikidata has an item for the neighbourhood only.

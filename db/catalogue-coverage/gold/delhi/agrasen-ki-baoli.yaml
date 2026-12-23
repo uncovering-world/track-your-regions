@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: agrasen-ki-baoli
+ids: {wikidata: Q4693773}
+statements:
+  name: Agrasen ki Baoli
+  alias: [Ugrasen ki Baoli, "अग्रसेन की बावली"]
+  shape: point
+  location: {lat: 28.62608, lon: 77.22501}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: judgement, note: "a side street by Connaught Place; it is older than the quarter round it"}
+  stood: {from: "13XX?", source: "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli", note: "believed to be of the 14th century, and probably repaired in it or the 15th; no record says when it was built. The box of the English article has 1506, against its own text"}
+  use: {value: stepwell, from: "13XX?", until: "", source: "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli", note: "it has dried up"}
+  access: {value: open, source: "https://indiabiennale.culture.gov.in/venues", note: "a venue of the India Biennale from 4 December 2026 to 21 March 2027, every day 7:00 to 21:00. Otherwise every day 9:00 to 17:30 (https://delhitourism.gov.in/dt/unexplored_delhi/agrasen_ki_baoli.html, undated)"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Agrasen_Ki_Baoli"
+  address: "Hailey Road, New Delhi"
+  picture: "Ugrasen ki Baoli in Delhi 01.jpg"
+kinds:
+  historic-waterworks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Agrasen_Ki_Baoli"
+  - "https://hi.wikipedia.org/wiki/अग्रसेन_की_बावली"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli"
+  - "https://delhitourism.gov.in/dt/unexplored_delhi/agrasen_ki_baoli.html"
+  - "https://indiabiennale.culture.gov.in/venues"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+  - "https://thepatriot.in/reports/delhi-entry-at-mirza-najaf-khans-tomb-and-agrasen-ki-baoli-may-be-ticketed-soon-63503/amp"
+unmodelled:
+  - fact: "By September 2026 visitors' movement was restricted at structures of Agrasen ki Baoli in New Delhi for repairs"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+  - fact: "Agrasen ki Baoli is held by tradition to have been built by King Agrasen, forefather of the Agrawal community"
+    class: attributed-maker
+    missing: "a maker held by attribution, apart from one known for certain"
+notes: |
+  A stepwell in a side street a short walk from Connaught Place: one long flight goes down between three storeys of arched
+  niches, 60 metres long and 15 wide. The count of steps differs, 103, about 105 or 108.
+  Who built it is not known. The name is that of King Agrasen, forefather of the Agrawal merchants, and it is believed that
+  they built it in his honour; another story puts it back in the age of the Mahabharata. Its style is of the Tughlaq and Lodi
+  sultans. A small mosque stands at its western side.
+  It has the name of a haunted place, from a tale of black water that drew people to their death; there is no water now. Films
+  were shot on the steps, PK among them.
+  In September 2026 The Pioneer wrote that visitors' movement was restricted here during repairs, without saying at which
+  part; no page read tells whether one may go down to the bottom today. A paid ticket was in preparation in January 2025, and
+  the Biennale has one of its own.

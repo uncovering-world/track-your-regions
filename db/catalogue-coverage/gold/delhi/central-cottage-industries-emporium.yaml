@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-cottage-industries-emporium
+ids: {wikidata: Q132852620}
+statements:
+  name: Central Cottage Industries Emporium
+  alias: [Cottage Emporium, The Cottage, CCIE]
+  shape: point
+  location: {lat: 28.62583, lon: 77.22}
+  placed_in: India > Delhi
+  within: {value: lutyens-delhi, source: judgement, note: "on Janpath, a main street of the quarter"}
+  founded: {from: "1948", source: "https://en.wikipedia.org/wiki/Central_Cottage_Industries_Emporium", note: "by the Ministry of Industry and Commerce, in old American barracks on Janpath"}
+  stood: true
+  use: {value: craft shop, source: "https://delhitourism.gov.in/shopping/janpath.html"}
+  access: {value: open, source: "https://delhitourism.gov.in/shopping/janpath.html", note: "every day 10:00 to 19:00 (page undated)"}
+  visible: something
+  website: {value: "https://www.cottageemporium.in/", source: "https://en.wikipedia.org/wiki/Central_Cottage_Industries_Emporium", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Central_Cottage_Industries_Emporium"
+  address: "Jawahar Vyapar Bhawan, Janpath, New Delhi"
+  picture: "Central Cottage Industries Emporium exterior.jpg"
+kinds:
+  shops: {}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Central_Cottage_Industries_Emporium"
+  - "https://delhitourism.gov.in/shopping/janpath.html"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/North"
+unmodelled: []
+notes: |
+  The state's own store of Indian crafts, several floors of cloth, clothes, silver, tea and furnishings from all over the
+  country. One pays somewhat more than in a bazaar and is spared the bargaining. Its sign is the horse of Bankura. It was set
+  up in 1948, lost money, and in 1952 passed to the Indian Cooperative Union under Kamaladevi Chattopadhyay, together with a
+  venture that gave sewing work to women who had fled from Punjab. Elizabeth II came in 1961 and Jacqueline Kennedy in 1962. Today it
+  is in the Jawahar Vyapar Bhawan, across Janpath from the Tibetan Market; no page read says when that building was finished.

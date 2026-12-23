@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paharganj
+ids: {wikidata: Q3270707}
+statements:
+  name: Paharganj
+  alias: [Main Bazaar, Paharganj Main Bazaar, Shahganj, पहाड़गंज]
+  shape: area
+  location: {lat: 28.64138, lon: 77.21408}
+  placed_in: India > Delhi
+  access: {value: open, source: "https://delhitourism.gov.in/shopping/paharganj.html", note: "public streets; the Main Bazaar starts across the road from the New Delhi railway station and runs for about a kilometre"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/paharganj.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Paharganj"
+  picture: "Main Bazaar, Paharganj, Delhi, India.jpg"
+kinds:
+  neighbourhoods: {}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Paharganj"
+  - "https://delhitourism.gov.in/shopping/paharganj.html"
+unmodelled: []
+notes: |
+  The backpackers' quarter beside the New Delhi railway station: cheap hotels, cafes with food of many countries and one long
+  crowded street of shops. It sells clothes, bags, incense, jewellery, carved figures and books, new and second-hand, and one
+  bargains. Outside the walls of Shahjahanabad, it was the city's chief grain market in the 18th century, called Shahganj, the
+  king's market. The station came in 1926. There were heavy riots here in 1947.
+  After the Partition shops were allotted to refugees, and in the 1970s the overland
+  travellers known as hippies made it a stop.
+  The article warns of scams, drug dealing and sexual assaults. The first of the bombs of 29 October 2005 went off in the
+  Main Bazaar.
+  The Salaam Baalak Trust, which shelters street children, has led a walk here with guides who once lived on the street; no
+  page of 2026 on it was read. No page read gives a closed day.

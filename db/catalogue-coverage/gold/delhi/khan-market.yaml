@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khan-market
+ids: {wikidata: Q6400083}
+statements:
+  name: Khan Market
+  alias: [ख़ान मार्किट]
+  shape: area
+  location: {lat: 28.60028, lon: 77.22681}
+  placed_in: India > Delhi
+  stood: {from: "1951", source: "https://en.wikipedia.org/wiki/Khan_Market"}
+  use: {value: market, from: "1951", source: "https://en.wikipedia.org/wiki/Khan_Market", note: "with flats above the shops, most of which became shops from the 1980s"}
+  access: {value: open, source: "https://www.triphippies.com/khan-market-delhi/", note: "10:00 to 23:00, closed on Sunday (guide of July 2026). Delhi Tourism has it open every day to about midnight (https://delhitourism.gov.in/dt/delhi_delicacies/khan_market.html, undated); restaurants keep later hours than shops"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/khan_market.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khan_Market"
+  picture: "Middle lane, Khan Market, New Delhi.jpg"
+  outline: {osm: way/80442501}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khan_Market"
+  - "https://delhitourism.gov.in/shopping/khan_market.html"
+  - "https://delhitourism.gov.in/dt/delhi_delicacies/khan_market.html"
+  - "https://www.triphippies.com/khan-market-delhi/"
+  - "https://lbb.in/delhi/lbb-market-guide"
+  - "https://dailypioneer.com/delhi/ndmc-begins-major-upgrade-for-khan-market"
+unmodelled: []
+notes: |
+  A small, dear market in two storeys round a U, with bookshops, clothes, silver, spectacles, food shops and many cafes: a
+  favourite of diplomats and foreigners who live in the city.
+  The state built it in 1951 with 154 shops and 74 flats, so that people who had fled the North-West Frontier Province could
+  earn a living. By the article it is named after Khan Abdul Jabbar Khan, that province's chief minister, who had helped many
+  of them get away; Delhi Tourism names his brother, Abdul Ghaffar Khan.
+  A survey of 2019 put its rents 20th in the world among shopping streets. In January 2026 the city council began to lay
+  granite in the Middle Lane, to be done by April; no page read says that it is finished. The metro station Khan Market is on
+  the violet line.

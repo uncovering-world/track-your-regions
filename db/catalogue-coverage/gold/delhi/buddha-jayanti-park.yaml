@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: buddha-jayanti-park
+ids: {wikidata: Q4984155}
+statements:
+  name: Buddha Jayanti Park
+  alias: [Buddha Jayanti Smarak Park, Buddha Garden]
+  shape: area
+  location: {value: {lat: 28.61597, lon: 77.17705}, source: "https://www.openstreetmap.org/way/80678169", note: "inside OpenStreetMap's outline of the park; the point given before it lay 200 m east of it"}
+  placed_in: India > Delhi
+  within: {value: delhi-ridge, source: "https://en.wikipedia.org/wiki/Delhi_Ridge", note: "on the Central Ridge"}
+  stood: {from: "196X", source: "https://en.wikipedia.org/wiki/Delhi_Ridge", note: "the tree of its founding was planted on 25 October 1964; made for 2,500 years since the Buddha"}
+  maker:
+    - {value: M. M. Rana, role: architect, source: "https://en.wikipedia.org/wiki/Delhi_Ridge"}
+  commemorates: [Q9441]
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/buddha-jayanti-park", note: "6:00 to 20:30 (page undated, no closed day named)"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/buddha-jayanti-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Delhi_Ridge"
+  address: "Vande Mataram Marg, New Delhi"
+  picture: "The Buddha's statue in the Buddha Jayanti Park.jpg"
+  outline: {osm: way/80678169}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Delhi_Ridge"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/buddha-jayanti-park"
+  - "https://delhitourism.gov.in/entertainment/buddha_jayanati_park.html"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/North"
+  - "https://www.openstreetmap.org/way/80678169"
+unmodelled: []
+notes: |
+  A quiet landscaped park in the forest of the Central Ridge, with winding paths, streams and flowering trees. It marks 2,500
+  years since the Buddha: his birth by India's tourism office, his enlightenment by the article.
+  Its tree is a daughter of the Bodhi tree of Sri Lanka, itself grown from the one at Bodh Gaya. Sirimavo Bandaranaike gave
+  the sapling, and Prime Minister Lal Bahadur Shastri planted it on 25 October 1964. A gilded Buddha on an island is the gift
+  of the Tibetans in thanks for their welcome in India; the Dalai Lama dedicated it in October 1993.
+  Buddha Jayanti, on the full moon of May, is celebrated here.

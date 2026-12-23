@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: talkatora-gardens
+ids: {wikidata: Q7679719}
+statements:
+  name: Talkatora Gardens
+  alias: [Talkatora Garden, "तालकटोरा उद्यान"]
+  shape: area
+  location: {lat: 28.62417, lon: 77.19333}
+  placed_in: India > Delhi
+  stood: true
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/delhi/delhi/talkatora-garden", note: "6:00 to 20:00 (page undated), every day by the Hindi article"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/talkatora-garden"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Talkatora_Gardens"
+  address: "Mother Teresa Crescent, New Delhi"
+  picture: "Talkatora garden new delhi 17.jpg"
+  outline: {osm: way/553845693}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Talkatora_Gardens"
+  - "https://hi.wikipedia.org/wiki/तालकटोरा_उद्यान,_दिल्ली"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/talkatora-garden"
+unmodelled: []
+notes: |
+  A terraced garden with a line of fountains on the slope of the Ridge, fullest in spring when the beds flower. Here lay a
+  Mughal tank in a hollow shaped like a bowl, tal and katora in Hindi, which gave the name. The water is long gone; a wall
+  that dammed it still stands at the north-western edge, with an eight-sided domed pavilion at each end.
+  On 28 March 1737 the Marathas under Bajirao fought the Mughals near it. Accounts differ on who won: India's tourism office
+  says the Mughals, Wikivoyage and the Hindi article the Marathas.
+  Most people know the name from the indoor stadium beside it. No page read dates the garden of today.

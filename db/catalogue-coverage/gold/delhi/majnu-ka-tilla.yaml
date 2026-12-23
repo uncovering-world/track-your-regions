@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: majnu-ka-tilla
+ids: {wikidata: Q6737971}
+statements:
+  name: Majnu-ka-Tilla
+  alias: [Majnu ka Tila, New Aruna Nagar, Little Tibet, Samyeling, "मजनू का टीला"]
+  shape: area
+  location: {lat: 28.70137, lon: 77.22816}
+  placed_in: India > Delhi
+  founded: {from: "1960", source: "https://en.wikipedia.org/wiki/Majnu_Ka_Tilla", note: "the year the government allotted the land to refugees from Tibet; the same article's first lines have about 1950"}
+  access: {value: open, source: "https://thepatriot.in/community/little-tibet-faces-uncertain-future-as-high-court-order-threatens-businesses-82862", note: "public lanes. By March 2026 several businesses had shut after a court order of December 2025. The shops are closed on Monday (https://delhitourism.gov.in/shopping/tibetan_market.html, undated)"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/tibetan_market.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Majnu_Ka_Tilla"
+  picture: "New Aruna-Nagar Tibetan settlement, Delhi.jpg"
+kinds:
+  neighbourhoods: {}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Majnu_Ka_Tilla"
+  - "https://delhitourism.gov.in/shopping/tibetan_market.html"
+  - "https://thepatriot.in/community/little-tibet-faces-uncertain-future-as-high-court-order-threatens-businesses-82862"
+  - "https://thepatriot.in/reports/photostory/majnu-ka-tila-a-tibetan-world-in-delhi-31970"
+  - "https://thepatriot.in/delhi-ncr/markets-under-water-families-surviving-on-biscuits-delhi-reels-as-yamuna-floods-homes-75268"
+  - "https://www.outlookindia.com/national/pakistani-hindu-refugees-majnu-ka-tila-eviction-dda-high-court-caa-floodplain-citizenship-crisis-delhi-2025"
+  - "https://www.livelaw.in/high-court/delhi-high-court/delhi-pakistani-hindu-refugee-camp-demolition-majnu-ka-tila-no-right-to-occupy-293935"
+  - "https://en.wikivoyage.org/wiki/Delhi/North"
+  - "https://www.tribuneindia.com/news/delhi/despite-hc-safety-violation-order-business-as-usual-at-majnu-ka-tila/"
+unmodelled: []
+notes: |
+  Delhi's Tibetan colony, a knot of narrow lanes by the Yamuna with a temple court in the middle, prayer wheels, guest houses
+  and small restaurants for momos and noodle soup. Shops sell incense, statues, silver and warm clothes, the last above all in
+  winter. Students from the university come here, and buses leave for Dharamsala.
+  People who had fled Tibet settled here from 1959-60. The name is older: a ferryman called Majnu, the love-mad, met Guru
+  Nanak on this mound in 1505, and a Sikh temple of 1783 nearby keeps the memory.
+  Its standing has been in doubt more than once. A notice of 2006 announced its removal for a road and the river bank, and a
+  court stopped that by 2012. On 24 December 2025 the High Court told the city to act within about three months
+  against businesses in buildings without approved plans or fire safety; the date set was 30 March 2026. By mid-March several
+  had shut and no demolition had begun; no later page was found. The camp whose removal the court
+  allowed in May 2025 is another one, of Hindus from Pakistan, a short way off.
+  The river floods the lanes in some monsoons, last in September 2025.

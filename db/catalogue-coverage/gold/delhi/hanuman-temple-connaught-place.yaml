@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hanuman-temple-connaught-place
+ids: {wikidata: Q12459599}
+statements:
+  name: Hanuman Temple
+  alias: [Pracheen Hanuman Mandir, "हनुमान मंदिर, कनॉट प्लेस"]
+  shape: point
+  location: {lat: 28.63, lon: 77.215}
+  placed_in: India > Delhi
+  within: {value: connaught-place, source: "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place", note: "on Baba Kharak Singh Marg, about 250 metres south-west of the circles"}
+  stood: {from: "1724", source: "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place", note: "the present temple; some accounts give one before it to Man Singh I of Amber, who lived in Akbar's reign"}
+  construction: {until: "1724", source: "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place", note: "rebuilt for Jai Singh II of Amber, about the time of the Jantar Mantar; the Hindi article has Man Singh I build it and Jai Singh enlarge it"}
+  dedicated_to: [Q188618]
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place", note: "fullest on Tuesday and Saturday, the days of Hanuman's worship; no page read gives its hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place"
+  picture: "Ancient Hanuman Mandir - Baba Kharak Singh Marg - New Delhi 2014-05-14 3546.JPG"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place"
+  - "https://hi.wikipedia.org/wiki/हनुमान_मंदिर,_कनॉट_प्लेस"
+  - "https://www.tribuneindia.com/news/delhi/ndmc-plans-upgrade-of-hanuman-mandir-vatika-near-connaught-place/"
+unmodelled: []
+notes: |
+  A busy temple of Hanuman as a child, older than the city round it: when Connaught Place was laid out, it was one of three
+  buildings spared. Tradition counts it among five temples of Delhi from the days of the Mahabharata.
+  Its spire ends in a crescent moon and not in the usual sign of Om or a sun. By the legend a Mughal emperor gave the crescent
+  to the poet Tulsidas, who had pleased him with a miracle, and for its sake no Muslim ruler harmed the temple.
+  Silver-plated doors carry scenes of the Ramayana. The figure faces south, so that only one of its eyes is seen. By the Hindi
+  article a chant has gone on here day and night since 1 August 1964. Outside, stalls sell bangles, and women have their hands
+  painted with henna.
+  Hanuman's birthday, on the full moon of Chaitra in March or April, brings processions. In July 2026 the city council planned
+  a cafeteria and a place for fire offerings in the grounds. No page read says who may enter; nothing read bars anyone.

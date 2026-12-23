@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nehru-park
+ids: {wikidata: Q12436133}
+statements:
+  name: Nehru Park
+  alias: [नेहरू पार्क]
+  shape: area
+  location: {lat: 28.59089, lon: 77.19314}
+  placed_in: India > Delhi
+  stood: {from: "1969", source: "https://en.wikipedia.org/wiki/Nehru_Park,_Delhi"}
+  construction: {from: "1965", until: "1969", source: "https://en.wikipedia.org/wiki/Nehru_Park,_Delhi", note: "from the foundation stone, laid by Prime Minister Lal Bahadur Shastri; the Hindi article has the stone laid in 1969"}
+  commemorates: [Q1047]
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Nehru_Park,_Delhi", note: "a public park; no page read gives its hours or a closed day"}
+  visible: something
+  website: "https://delhitourism.gov.in/entertainment/nehru_park.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nehru_Park,_Delhi"
+  address: "Vinay Marg, Chanakyapuri, New Delhi"
+  picture: "Lenin nehru park viplove.jpg"
+  outline: {osm: way/1238152531}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Nehru_Park,_Delhi"
+  - "https://hi.wikipedia.org/wiki/नेहरू_पार्क_दिल्ली"
+  - "https://delhitourism.gov.in/entertainment/nehru_park.html"
+  - "https://www.millenniumpost.in/delhi/ndmc-to-host-music-in-the-park-651425"
+  - "https://www.millenniumpost.in/delhi/music-in-the-park-draws-large-crowds-at-nehru-park-ndmc-651949"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/South"
+unmodelled: []
+notes: |
+  A broad green park among the embassies of Chanakyapuri, beside the Ashok hotel, 80 acres by the article and 85 by Delhi
+  Tourism. People run and picnic here and come for yoga in the morning, and roses flower in the middle in December.
+  By a pond stands a statue of Lenin, the park's odd guest, unveiled on 1 November 1987 for 70 years of the October Revolution
+  by the Soviet premier Nikolai Ryzhkov and Rajiv Gandhi. Left-wing parties gather at it on 22 April, his birthday. There is
+  also an old temple of Shiva, and a pool for members only.
+  Music in the Park is the city council's series of open-air classical concerts: in 2026 on 14 and 15 March at 18:30, free, by
+  the gate on Niti Marg.

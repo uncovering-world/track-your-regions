@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yamuna-ghat
+statements:
+  name: Yamuna Ghat
+  shape: area
+  location: {value: {lat: 28.66445, lon: 77.23904}, source: "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"}
+  placed_in: India > Delhi
+  stood: true
+  season_rule: {value: "The gulls come at the end of October and leave in March; they are best seen at sunrise", source: "https://www.outlookindia.com/national/the-seagulls-are-here-delhis-winter-guests-arrive-news-2231", note: "November to March by https://www.downtoearth.org.in/wildlife-biodiversity/winter-brings-winged-visitors-from-faraway-lands-to-the-yamuna-in-delhi, of January 2026"}
+  access: {value: open, source: "https://www.downtoearth.org.in/wildlife-biodiversity/winter-brings-winged-visitors-from-faraway-lands-to-the-yamuna-in-delhi", note: "an open river bank, where visitors came in crowds in January 2026; no page read gives hours. Next to it is the city's great cremation ground, where mourners are not a sight"}
+  visible: something
+  picture: "Seagulls at Yamuna 1.jpg"
+kinds:
+  wildlife-encounters:
+    season: {value: "held:11/03", source: "https://www.downtoearth.org.in/wildlife-biodiversity/winter-brings-winged-visitors-from-faraway-lands-to-the-yamuna-in-delhi", note: "of the gulls; from the end of October by Outlook in 2007"}
+  places-of-worship: {type: holy site}
+sources:
+  - "https://en.wikivoyage.org/wiki/Delhi/Old_Delhi"
+  - "https://en.wikipedia.org/wiki/Nigambodh_Ghat"
+  - "https://www.outlookindia.com/national/the-seagulls-are-here-delhis-winter-guests-arrive-news-2231"
+  - "https://www.outlookindia.com/national/migratory-birds-arrive-at-delhis-yamuna-ghat-news-1846"
+  - "https://www.downtoearth.org.in/wildlife-biodiversity/winter-brings-winged-visitors-from-faraway-lands-to-the-yamuna-in-delhi"
+  - "https://thepatriot.in/delhi-ncr/markets-under-water-families-surviving-on-biscuits-delhi-reels-as-yamuna-floods-homes-75268"
+  - "https://www.tribuneindia.com/news/delhi/feeding-boat-activity-pose-threat-to-migratory-gulls-winter-visit-at-yamuna-in-delhi/"
+  - "https://thepatriot.in/environment/delhis-yamuna-pollution-zero-oxygen-dying-fish-and-disappearing-migratory-birds-93328"
+unmodelled: []
+notes: |
+  Steps down to the Yamuna behind the Red Fort. In winter thousands of gulls from Siberia, Central Asia and Tibet wheel over the water here at dawn,
+  and people feed them from the bank and from dinghies; photographers come for it. Hindus bathe and pray at the river, which
+  they hold sacred.
+  Which steps are meant differs from page to page. Wikivoyage lists Yamuna Ghat and gives the point used here. The magazines
+  name Nigambodh Ghat, about 200 metres to the west, the oldest burning ground of Delhi, with some 50 to 60 cremations a day;
+  Outlook uses both names for the birds. It is one stretch of bank.
+  The river is badly polluted: Outlook wrote in 2007 of raw sewage, froth and stench. In the monsoon it can rise over its
+  banks, as in early September 2025.
+  Many feed the birds fried snacks. In December 2026 The Tribune reported a warning that snacks and boats harm them, and Patriot
+  that fewer migrant birds had come. No kind of the register holds river steps: the file is under wildlife for the gulls and
+  among the holy sites for the bathing and the prayers. No Wikidata item for a Yamuna Ghat was found.

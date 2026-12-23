@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ashokan-pillar-on-the-ridge
+ids: {wikidata: Q138498894}
+statements:
+  name: Ashokan Pillar on the Ridge
+  alias: [Delhi-Meerut pillar, Ashoka Pillar]
+  shape: point
+  location: {lat: 28.67389, lon: 77.21167}
+  placed_in: India > Delhi
+  within: {value: kamla-nehru-ridge, source: "https://en.wikipedia.org/wiki/Delhi_Ridge"}
+  stood:
+    - {from: "1887", source: "https://en.wikipedia.org/wiki/Ashokan_Edicts_in_Delhi", note: "put together again from its pieces; in 1867 by Wikivoyage"}
+    - {from: "1370~", until: "171X", reason: destroyed, source: "https://en.wikipedia.org/wiki/Ashokan_Edicts_in_Delhi", note: "set up here by Sultan Firoz Shah Tughlaq, who reigned from 1351 to 1388, and broken by an explosion in the reign of Farrukhsiyar, 1713 to 1719"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Delhi/North", note: "it stands by the road, opposite the Hindu Rao Hospital; no page read gives hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ashokan_Edicts_in_Delhi"
+  picture: "Ashokan Pillar 006.jpg"
+kinds:
+  monuments-and-memorials: {type: column}
+sources:
+  - "https://en.wikipedia.org/wiki/Ashokan_Edicts_in_Delhi"
+  - "https://en.wikipedia.org/wiki/Delhi_Ridge"
+  - "https://en.wikivoyage.org/wiki/Delhi/North"
+  - "https://dailypioneer.com/india/dda-to-organise-heritage-walk-at-northern-ridge"
+unmodelled: []
+notes: |
+  A sandstone shaft of the 3rd century BC, 10 metres high as it stands, with edicts in which the emperor Ashoka asks his
+  people for kindness and right conduct, in Brahmi letters and the Prakrit tongue. It first stood near Meerut. Firoz Shah
+  Tughlaq had it brought in the 14th century on a cart of 42 wheels and by barge down the Yamuna, and set it up by his hunting
+  palace on this hill.
+  An explosion broke it into five pieces early in the 18th century. They went to the Asiatic Society in Calcutta and came back
+  in 1866.
+  Delhi's other pillar of Ashoka, the one from Topra, stands in Feroz Shah Kotla.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dilli-haat
+ids: {wikidata: Q3595641}
+statements:
+  name: Dilli Haat
+  alias: [Dilli Haat INA, दिल्ली हाट]
+  shape: area
+  location: {lat: 28.57316, lon: 77.20851}
+  placed_in: India > Delhi
+  stood: {from: "1994-03", source: "https://en.wikipedia.org/wiki/Dilli_Haat"}
+  use: {value: craft market, from: "1994-03", source: "https://en.wikipedia.org/wiki/Dilli_Haat"}
+  access: {value: open, source: "https://delhitourism.gov.in/tourist_place/dilli_haat_INA.html", note: "every day 11:00 to 20:00; 30 rupees, 20 for a child, 100 for a foreigner (page undated)"}
+  visible: something
+  website: "https://delhitourism.gov.in/tourist_place/dilli_haat_INA.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dilli_Haat"
+  picture: "Buying and selling at Dilli Haat's Nature Bazaar.jpg"
+  outline: {osm: way/44315454}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dilli_Haat"
+  - "https://delhitourism.gov.in/tourist_place/dilli_haat_INA.html"
+  - "https://delhitourism.gov.in/tourist_place/dilli_haat_janakpuri.html"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/dilli-haat"
+  - "https://www.millenniumpost.in/delhi/reviving-dilli-haat-610926"
+  - "https://www.tribuneindia.com/news/delhi/several-stalls-gutted-in-fire-at-dilli-haat"
+unmodelled: []
+notes: |
+  A craft market with an entrance fee, laid out like a village fair, where weavers and craftspeople from all over India sell
+  their own work. Most stalls change hands every 15 days, so no two visits show the same goods. Food stalls cook the dishes of
+  the different states, and there is music and dance.
+  This is the first of three, opposite the INA market in South Delhi, by the metro station of that name. The others are in
+  Pitampura, open since April 2008, and in Janakpuri, since 13 July 2014 by Delhi Tourism and August 2013 by the article.
+  The ground has been open to wheelchairs since about 2003. A fire on the night of 30 April 2025 burnt 25 to 30 stalls and
+  hurt nobody by the first reports. The rebuilding was ordered in May of that year, to take 45 days.

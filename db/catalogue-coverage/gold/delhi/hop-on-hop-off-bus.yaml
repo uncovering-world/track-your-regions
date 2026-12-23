@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hop-on-hop-off-bus
+statements:
+  name: Hop-on hop-off bus
+  alias: [HOHO, HOHO Delhi]
+  shape: none
+  placed_in: {value: India > Delhi, source: "https://dailypioneer.com/news/ac-electric-buses-to-connect-21-heritage-and-spiritual-sites-across-4-tourism-circuits"}
+  closure: {from: "2020", until: "", source: "https://www.outlooktraveller.com/News/delhi-to-launch-purple-electric-buses-for-evening-city-tours-covering-key-landmarks", note: "discontinued in the pandemic; no page read tells of a restart"}
+  website: {value: "http://www.hohodelhi.com", source: "https://en.wikivoyage.org/wiki/Delhi", note: "not opened"}
+  picture: "HoHo - Delhi Tourism Bus, Sri Laxminarayan temple, New Delhi, India (2011).jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://dailypioneer.com/news/ac-electric-buses-to-connect-21-heritage-and-spiritual-sites-across-4-tourism-circuits"
+  - "https://www.outlooktraveller.com/News/dtc-allocates-sole-double-decker-bus-to-tourism-department-for-sightseeing-service"
+  - "https://www.outlooktraveller.com/News/delhis-new-heritage-ride-what-tourists-must-know-about-the-double-decker-bus-launch-in-2026"
+  - "https://www.thedailyjagran.com/india/dekho-meri-dilli-double-decker-tourist-bus-service-flagged-off-by-chief-minister-rekha-gupta-10301050"
+  - "https://www.millenniumpost.in/delhi/delhi-tourism-unveils-double-decker-bus-tour-650998"
+  - "https://delhitourism.gov.in/index.html"
+  - "https://en.wikivoyage.org/wiki/Delhi"
+  - "https://www.outlooktraveller.com/News/delhi-to-launch-purple-electric-buses-for-evening-city-tours-covering-key-landmarks"
+unmodelled:
+  - fact: "The hop-on hop-off bus of Delhi called at a set of the city's monuments, museums and markets"
+    class: one-of-many-places
+    missing: "the open set of stops of a line, which held_at would have to name whole"
+notes: |
+  Delhi Tourism ran a sightseeing bus that one left at a sight and boarded again later. It was discontinued in 2020, and in
+  October 2025 officials doubted that it could work in the city's traffic. A tender of August 2026 still counts such services
+  among those of its fleet. Wikivoyage has it as it was: a bus every 45 minutes, a ticket of 600 rupees good for two days, a
+  guide on board and none on Monday. The city's own page on it came up empty in December 2026.
+  What started in 2026 is another bus. Dekho Meri Dilli, an electric double-decker, was sent off on 27 February 2026 on
+  a guided round from Dilli Haat INA past the National Museum, the National Gallery of Modern Art, the Prime Ministers' museum
+  and the National War Memorial. It was announced at 500 rupees, 300 for a child, and Delhi Tourism's page offered it in
+  summer for 300 and 200; tickets are sold online and at the counter. On Saturdays it went to the Change of Guard at
+  Rashtrapati Bhavan for 200 rupees, by the news of March 2026. That is a tour one stays on for.
+  Two more electric buses, for four rounds of 21 temples, churches, shrines and monuments, were out to tender in August 2026.
+  The picture is of 2011. No Wikidata item was found.

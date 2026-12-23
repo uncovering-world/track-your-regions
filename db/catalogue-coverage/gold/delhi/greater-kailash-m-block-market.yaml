@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: greater-kailash-m-block-market
+statements:
+  name: Greater Kailash M-Block Market
+  alias: [GK-1 M-Block Market, M Block Market]
+  shape: area
+  location: {value: {lat: 28.55016, lon: 77.23534}, source: "https://www.openstreetmap.org/way/275997663", note: "inside OpenStreetMap's outline of the market; no page read gives its coordinates"}
+  placed_in: India > Delhi
+  stood: true
+  access: {value: open, source: "https://delhitourism.gov.in/shopping/greater_kailash.html", note: "the markets of Greater Kailash are closed on Tuesday (page undated; so says also the guide of 2025, https://lbb.in/delhi/lbb-market-guide, for the second M-Block market, where shops shut at about 19:00 and restaurants late)"}
+  visible: something
+  website: "https://delhitourism.gov.in/shopping/greater_kailash.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Greater_Kailash"
+  address: "M Block, Greater Kailash I, New Delhi"
+  picture: {rule: "The shop fronts of M-Block in Greater Kailash I", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/275997663}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Greater_Kailash"
+  - "https://delhitourism.gov.in/shopping/greater_kailash.html"
+  - "https://lbb.in/delhi/lbb-market-guide"
+  - "https://www.openstreetmap.org/way/275997663"
+unmodelled: []
+notes: |
+  A neighbourhood market of the well-to-do south: designer clothes, block-printed cotton, home goods, cafes and bars.
+  There are two markets of this name. The one meant here is in Greater Kailash I, or GK-1, whose M and N Block markets the
+  article calls among the most popular with residents and tourists. The other, in GK-II, has more restaurants, and shops for
+  bathroom fittings. Guides mix them: the one of 2025 describes GK-II under the address of GK-1.
+  No page read dates the market or gives its point. Wikidata has an item for the neighbourhood only.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-park-connaught-place
+ids: {wikidata: Q118893906}
+statements:
+  name: Central Park, Connaught Place
+  alias: [Central Park]
+  shape: area
+  location: {lat: 28.63321, lon: 77.21918}
+  placed_in: India > Delhi
+  within: {value: connaught-place, source: "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi"}
+  stood: {from: "1933", source: "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi", note: "the centre of the circles, finished in that year"}
+  closure: {from: "2001", until: "2006-12-14", source: "https://www.oneindia.com/2006/12/12/a-much-improved-central-park-in-cp-re-opens-to-public-thursday-1165925357.html", note: "dug up for the metro station below, and laid out anew over it"}
+  construction: {from: "2005", until: "2006", source: "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi", note: "laid out again over the metro station"}
+  access: {value: open, source: "https://www.indiatvnews.com/delhi/delhi-s-central-park-in-connaught-place-to-remain-shut-on-oct-16-17-ahead-of-cjp-s-tiranga-march-2026-10-15-1057095", note: "a public park, which the city council shuts at short notice when a protest is called there, as on 16 and 17 October 2026; no page read gives its daily hours"}
+  visible: something
+  website: "https://delhitourism.gov.in/entertainment/central_park.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi"
+  picture: "Central Park Connaught Place New Delhi.jpg"
+  outline: {osm: way/164675825}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi"
+  - "https://delhitourism.gov.in/entertainment/central_park.html"
+  - "https://www.oneindia.com/2006/12/12/a-much-improved-central-park-in-cp-re-opens-to-public-thursday-1165925357.html"
+  - "https://www.indiatvnews.com/delhi/delhi-s-central-park-in-connaught-place-to-remain-shut-on-oct-16-17-ahead-of-cjp-s-tiranga-march-2026-10-15-1057095"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/North"
+unmodelled: []
+notes: |
+  The round lawn in the middle of Connaught Place, on the roof of the Rajiv Chowk metro station. It has four ponds, one with a
+  cascade, fountains and an open-air theatre: 350 seats by Delhi Tourism, about 500 by the news of its opening. Concerts and
+  festivals are held here, and so are protests.
+  A national flag of 90 by 60 feet flies from a pole 207 feet high since 7 March 2014. The article calls it the largest in
+  India on that day and the second largest now.
+  One of the bombs of 13 September 2008 went
+  off here.

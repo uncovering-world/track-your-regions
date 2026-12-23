@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-rose-garden
+statements:
+  name: National Rose Garden
+  alias: [Indo-Africa Friendship Rose Garden, National Indo-Africa Friendship Rose Garden]
+  shape: area
+  location: {value: {lat: 28.58797, lon: 77.18495}, source: "https://en.wikivoyage.org/wiki/New_Delhi/South"}
+  placed_in: India > Delhi
+  stood: true
+  season_rule: {value: "The roses are in full bloom from November to January", source: "https://delhitourism.gov.in/dt/explore_the_city/national_rose_garden.html"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/explore_the_city/national_rose_garden.html", note: "every day 9:00 to 22:00; 6:00 to 18:00 by https://www.incredibleindia.gov.in/en/delhi/delhi/national-rose-garden, both undated, and 6:00 to 20:00 by Wikivoyage in July 2026, so daylight is the safe time"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/delhi/delhi/national-rose-garden"
+  picture: {rule: "Rose beds in flower in the garden in Chanakyapuri", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/81352211}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://delhitourism.gov.in/dt/explore_the_city/national_rose_garden.html"
+  - "https://www.incredibleindia.gov.in/en/delhi/delhi/national-rose-garden"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/South"
+unmodelled: []
+notes: |
+  A garden of roses in Chanakyapuri, with lawns and fountains and over 60 sorts, green and black ones among them. It is a sign of friendship between India and Africa, hence its longer name.
+  A younger garden of the same sort, named for the friendship of the BRICS states, is about 150 metres away by Wikivoyage's
+  points. No page read says when it opened. No Wikidata item was found; the item called National Rose Garden is one in
+  Canberra.

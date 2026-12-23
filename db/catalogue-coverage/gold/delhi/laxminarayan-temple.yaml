@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: laxminarayan-temple
+ids: {wikidata: Q2426584}
+statements:
+  name: Laxminarayan Temple
+  alias: [Birla Mandir, Lakshmi Narayan Temple, Birla Temple, "लक्ष्मी नारायण मंदिर"]
+  shape: area
+  location: {lat: 28.63278, lon: 77.19889}
+  placed_in: India > Delhi
+  stood: {from: "1939", source: "https://en.wikipedia.org/wiki/Laxminarayan_Temple"}
+  construction: {from: "1933", until: "1939", source: "https://en.wikipedia.org/wiki/Laxminarayan_Temple", note: "for the industrialist Baldeo Das Birla and his son Jugal Kishore; the Hindi article has 1938"}
+  maker:
+    - {value: Sris Chandra Chatterjee, role: architect, source: "https://en.wikipedia.org/wiki/Laxminarayan_Temple"}
+  dedicated_to: [Q6479899]
+  access: {value: open, source: "https://delhitourism.gov.in/tourist_place/birla_mandir.html", note: "every day 4:30 to 13:30 and 14:30 to 21:00, free. Phones and cameras are not allowed in the temple (page undated); people of every faith may worship here, by the undated page of Delhi Tourism's city tour"}
+  visible: something
+  website: "https://delhitourism.gov.in/tourist_place/birla_mandir.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Laxminarayan_Temple"
+  address: "Mandir Marg, near Gole Market, New Delhi"
+  picture: "Laxminarayan Temple in New Delhi 03-2016.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Laxminarayan_Temple"
+  - "https://hi.wikipedia.org/wiki/लक्ष्मी_नारायण_मंदिर,_दिल्ली"
+  - "https://delhitourism.gov.in/tourist_place/birla_mandir.html"
+  - "https://delhitourism.gov.in/tour_packages/city_sight.html"
+  - "https://www.mapsofindia.com/delhi/places-of-interest/religious-places/birla-temple.html"
+unmodelled: []
+notes: |
+  A temple of Vishnu and Lakshmi with tall curved towers of red sandstone, the first great Hindu temple put up in Delhi in the
+  colonial years. Mahatma Gandhi opened it, and he had set a condition: people of every caste must be let in, those then
+  called untouchable among them. The Hindi article alone tells of an older temple of 1622, restored in 1793 and enlarged by the Birlas.
+  The highest tower rises about 49 metres. More than a hundred craftsmen from Benares carved the figures, and painters from
+  Jaipur did the walls. In the grounds of 3 hectares are shrines of Shiva, Ganesha, Hanuman and the Buddha, a hall for
+  Krishna, a garden and a made waterfall.
+  The best times are the morning and the evening service. The great feasts here are Janmashtami and Diwali. It is the first of
+  the temples the Birla family built in many cities of India. The nearest metro station is RK Ashram Marg.

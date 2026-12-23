@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: heritage-walk
+statements:
+  name: Guided heritage walk
+  alias: [Heritage walk, INTACH heritage walk]
+  shape: none
+  is_class: true
+  placed_in: {value: India > Delhi, source: "https://www.newkerala.com/news/a/dda-organise-12-heritage-walks-partnersip-intach-217.htm"}
+  held_at:
+    - {value: mehrauli-archaeological-park, source: "https://www.newkerala.com/news/a/dda-organise-12-heritage-walks-partnersip-intach-217.htm"}
+    - {value: kamla-nehru-ridge, source: "https://www.newkerala.com/news/a/dda-organise-12-heritage-walks-partnersip-intach-217.htm"}
+    - {value: tughlaqabad-fort, source: "https://www.newkerala.com/news/a/dda-organise-12-heritage-walks-partnersip-intach-217.htm"}
+    - {value: sanjay-van, source: "https://www.newkerala.com/news/a/dda-organise-12-heritage-walks-partnersip-intach-217.htm"}
+    - {value: sultan-ghari, source: "https://www.newkerala.com/news/a/dda-organise-12-heritage-walks-partnersip-intach-217.htm"}
+    - {value: deer-park, source: "https://www.newkerala.com/news/a/dda-organise-12-heritage-walks-partnersip-intach-217.htm", note: "with Hauz Khas"}
+  access: {value: open, source: "https://www.newkerala.com/news/a/dda-organise-12-heritage-walks-partnersip-intach-217.htm", note: "by booking on the site of the Delhi Development Authority: two walks a month from October 2026 for six months, 500 rupees and tax, 40 people at most"}
+  website: {value: "https://delhiwalks.in/", source: "https://delhiwalks.in/"}
+  picture: {rule: "A guide with a group at one of Delhi's old monuments", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.newkerala.com/news/a/dda-organise-12-heritage-walks-partnersip-intach-217.htm"
+  - "https://www.newkerala.com/news/a/dda-intach-organise-northern-ridge-heritage-walk-dec-215.htm"
+  - "https://dailypioneer.com/india/dda-to-organise-heritage-walk-at-northern-ridge"
+  - "https://www.uniindia.com/national/heritage-delhi-tughlaqabad-fort/276124"
+  - "https://delhiwalks.in/"
+  - "https://www.indiacitywalks.com/"
+  - "https://www.outlooktraveller.com/experiences/places-of-interest/7-unusual-walks-to-take-around-delhi"
+unmodelled:
+  - fact: "Heritage walks of Delhi are led by several societies and firms, at places of their own choice from Mehrauli to Old Delhi"
+    class: one-of-many-places
+    missing: "an open set of places where a thing is offered; held_at names the six of one programme"
+notes: |
+  Two hours or so on foot with somebody who knows the stones: much of old Delhi stands unlabelled, and a guide makes sense of
+  it.
+  The programme of this winter is that of the Delhi Development Authority with INTACH, the national heritage trust: twelve
+  walks in six months at six places. It began at Mehrauli on 24 October 2026, went on to Sanjay Van, and was announced for the
+  Northern Ridge on 12 December and for Tughlaqabad on the 19th.
+  Private guides lead more. Delhi Walks and India City Walks belong to one company, City Explorers; Delhi Walks had dates in November and December 2026 from 3,000
+  rupees; India City Walks takes enquiries by e-mail. Outlook Traveller in August 2024 named also Delhinama and DelhiByFoot.
+  The walk through Chandni Chowk is in the file old-delhi-walk. No Wikidata item was found.

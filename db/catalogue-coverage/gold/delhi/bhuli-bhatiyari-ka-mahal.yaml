@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bhuli-bhatiyari-ka-mahal
+statements:
+  name: Bhuli Bhatiyari ka Mahal
+  alias: [Bhuli Bhatyari ka Mahal, Bhuli Bhatiyari Palace]
+  shape: point
+  location: {value: {lat: 28.64183, lon: 77.19817}, source: "https://en.wikivoyage.org/wiki/New_Delhi/North"}
+  placed_in: India > Delhi
+  within: {value: delhi-ridge, source: "https://delhitourism.gov.in/dt/unexplored_delhi/bhuli_bhatiyari_ka_mahal.html", note: "in the forest of the Central Ridge"}
+  stood: {from: "1370~", source: "https://delhitourism.gov.in/dt/unexplored_delhi/bhuli_bhatiyari_ka_mahal.html", note: "a year inside the reign of Firoz Shah Tughlaq, 1351 to 1388"}
+  construction: {from: "1351", until: "1388", source: "https://delhitourism.gov.in/dt/unexplored_delhi/bhuli_bhatiyari_ka_mahal.html", note: "for the sultan Firoz Shah Tughlaq: the bounds of his reign (https://en.wikipedia.org/wiki/Ashokan_Edicts_in_Delhi), not dates"}
+  ruined: {source: "https://delhitourism.gov.in/dt/unexplored_delhi/bhuli_bhatiyari_ka_mahal.html", note: "a gate, a doorway and a walled court are left"}
+  use: {value: royal hunting lodge, from: "1370~", until: "", source: "https://delhitourism.gov.in/dt/unexplored_delhi/bhuli_bhatiyari_ka_mahal.html"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/unexplored_delhi/bhuli_bhatiyari_ka_mahal.html", note: "every day 7:00 to 17:00, so not after dark (page undated); under repair in May 2025"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/unexplored_delhi/bhuli_bhatiyari_ka_mahal.html"
+  picture: "Bhuli Bhatyari Ka Mahal 01.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://delhitourism.gov.in/dt/unexplored_delhi/bhuli_bhatiyari_ka_mahal.html"
+  - "https://en.wikivoyage.org/wiki/New_Delhi/North"
+  - "https://thepatriot.in/reports/delhi-20-forgotten-monuments-get-a-much-needed-facelift-69783"
+  - "https://en.wikipedia.org/wiki/Ashokan_Edicts_in_Delhi"
+unmodelled: []
+notes: |
+  The shell of a hunting lodge of the 14th century in the thicket of the Ridge, near the Jhandewalan metro station: a gate of
+  rough stone, a doorway of stepped arches and one large empty court. It is lonely, and is known more for being called one of
+  the most haunted places in Delhi than for its walls.
+  The name is explained in more than one way. One has a woman who looked after it, Bu-Ali Bhatti; another a Sufi, Bu Ali
+  Bakhtiyar, who stayed there.
+  In May 2025 it was among 20 monuments the city was repairing; no page read says when that ended. No Wikidata item was found.
