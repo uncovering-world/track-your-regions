@@ -492,15 +492,32 @@ async function learnItems(items: readonly string[], english: boolean, { stores, 
 }
 
 /**
+ * The items of the agreed articles of another edition, or null where that
+ * edition gave no answer that could be read: a question of a few titles, which
+ * must not end the run of the whole kind. A cancelled run stops here.
+ */
+async function itemsOnEdition(edition: Edition, links: string[], { wiki, reader }: Pass): Promise<Map<string, { item: string }> | null> {
+  try {
+    return await wiki.articleItems(links, edition.host);
+  } catch (error) {
+    if (reader.isCancelled?.()) throw error;
+    console.warn(`[Commemorates] the items of ${links.length} agreed articles on ${edition.wiki} were not read, so their places stay unread: ${error instanceof Error ? error.message : String(error)}`);
+    return null;
+  }
+}
+
+/**
  * The agreed articles of one edition written onto their places: each resolved
  * to its item on that edition, typed, and given the item's English article
- * (the agreed English title itself on English Wikipedia).
+ * (the agreed English title itself on English Wikipedia). Answers whether the
+ * edition said what the articles are about; where it did not, nothing is written.
  */
-async function writeAgreed(edition: Edition, titleOf: ReadonlyMap<string, string>, agreed: ReadonlyMap<string, string>, pass: Pass): Promise<void> {
+async function writeAgreed(edition: Edition, titleOf: ReadonlyMap<string, string>, agreed: ReadonlyMap<string, string>, pass: Pass): Promise<boolean> {
   const { stores, wiki, readings } = pass;
   const english = edition.wiki === ENGLISH.wiki;
   const links = [...new Set(agreed.values())];
-  const resolved = english ? await wiki.articleItems(links) : await wiki.articleItems(links, edition.host);
+  const resolved = english ? await wiki.articleItems(links) : await itemsOnEdition(edition, links, pass);
+  if (!resolved) return false;
   await learnItems([...new Set([...resolved.values()].map(({ item }) => item))], english, pass);
   for (const [qid, title] of titleOf) {
     const link = agreed.get(title);
@@ -515,12 +532,14 @@ async function writeAgreed(edition: Edition, titleOf: ReadonlyMap<string, string
     delete reading.religious;
     readings.set(qid, reading);
   }
+  return true;
 }
 
 /**
  * The leads of one edition, by the place each is the article of, read and
- * written: the places whose lead a failed fetch or call, or a model's
- * unreadable answer, left unread are answered, and those whose lead the models
+ * written: the places whose lead a failed fetch or call, a model's
+ * unreadable answer, or an edition that did not say what the agreed article is
+ * about, left unread are answered, and those whose lead the models
  * read differently are added to the pass's `split`.
  */
 async function readEdition(edition: Edition, titleOf: ReadonlyMap<string, string>, pass: Pass): Promise<Set<string>> {
@@ -534,7 +553,7 @@ async function readEdition(edition: Edition, titleOf: ReadonlyMap<string, string
   });
   pass.asked += asked.length;
   const { agreed, unread, split } = await agreedLinks(asked, pass.reader, edition.wiki);
-  if (agreed.size) await writeAgreed(edition, titleOf, agreed, pass);
+  if (agreed.size && !(await writeAgreed(edition, titleOf, agreed, pass))) for (const title of agreed.keys()) unread.add(title);
   for (const [qid, title] of titleOf) if (split.has(title)) pass.split.add(qid);
   // A lead whose fetch failed is unread as one whose call failed is; a lead a host refused is none.
   const failed = leads.failed ?? new Set<string>();
