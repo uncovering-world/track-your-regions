@@ -45,7 +45,8 @@ async function referrersOf(groups: string[]): Promise<Map<string, string[]>> {
   if (!groups.length) return out;
   const result = await pool.query<{ subject: string; value_item: string }>(
     `SELECT ref.subject, ref.value_item FROM wikidata_claims ref
-      WHERE ${NAMES_AS_CAST} AND ref.value_item = ANY($1::text[]) AND ref.rank >= 0 AND ${BEST('ref')}`,
+      WHERE ${NAMES_AS_CAST} AND ref.value_item = ANY($1::text[]) AND ref.rank >= 0 AND ${BEST('ref')}
+      ORDER BY ref.value_item, ref.subject`,
     [groups],
   );
   for (const row of result.rows) out.set(row.value_item, [...(out.get(row.value_item) ?? []), row.subject]);
@@ -125,7 +126,8 @@ export async function subsetCastGroupIds(castGroup: string, minSitelinks: number
           OR EXISTS (SELECT 1 FROM wikidata_claims ref
                        JOIN wikidata_claims at ON at.subject = ref.subject AND at.property = 'P625' AND at.value ? 'latitude'
                          AND at.rank >= 0 AND ${BEST('at')}
-                      WHERE ${NAMES_AS_CAST} AND ref.value_item = c.subject AND ref.rank >= 0 AND ${BEST('ref')}))`,
+                      WHERE ${NAMES_AS_CAST} AND ref.value_item = c.subject AND ref.rank >= 0 AND ${BEST('ref')}))
+      ORDER BY c.subject`,
     [castGroup, minSitelinks],
   );
   return result.rows.map(row => row.subject);

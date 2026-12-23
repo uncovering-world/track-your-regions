@@ -56,7 +56,8 @@ const MARKS_SQL = `
        WHERE d.subject = p.subject AND d.property = 'P1435' AND d.value_item = ANY($3::text[])
          AND d.qualifiers ? 'P217' AND ${STANDING('d')}
     ) d ON true
-   WHERE p.property = 'P361' AND p.value_item = ANY($2::text[]) AND p.rank >= 0 AND ${BEST('p')}`;
+   WHERE p.property = 'P361' AND p.value_item = ANY($2::text[]) AND p.rank >= 0 AND ${BEST('p')}
+  ORDER BY item, whc, codes, officials`;
 
 /** Each item's coordinates on the Earth at their best rank. */
 const POINTS_SQL = `

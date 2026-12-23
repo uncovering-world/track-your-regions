@@ -100,7 +100,8 @@ export async function subsetNamesOf(qids: string[]): Promise<Map<string, string[
     `SELECT id, label AS name FROM wikidata_labels WHERE id = ANY($1::text[]) AND label IS NOT NULL
      UNION
      SELECT id, regexp_replace(title, '\\s+\\([^()]*\\)$', '') FROM wikidata_sitelinks
-      WHERE id = ANY($1::text[]) AND site LIKE '%wiki' AND site <> ALL($2::text[])`,
+      WHERE id = ANY($1::text[]) AND site LIKE '%wiki' AND site <> ALL($2::text[])
+      ORDER BY id, name`,
     [qids, NOT_WIKIPEDIA],
   );
   for (const row of result.rows) {

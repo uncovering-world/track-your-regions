@@ -104,7 +104,8 @@ export async function subsetWorkPool(
   const result = await pool.query<{ subject: string }>(
     `SELECT DISTINCT c.subject FROM wikidata_claims c JOIN wikidata_entities e ON e.id = c.subject
       WHERE c.property = 'P31' AND c.value_item = ANY($1::text[]) AND c.rank >= 0 AND ${BEST('c')}
-        AND e.sitelink_count >= $2`,
+        AND e.sitelink_count >= $2
+      ORDER BY c.subject`,
     [classes, minSitelinks],
   );
   const kept = await entitiesOf(result.rows.map(row => row.subject));
@@ -276,7 +277,8 @@ async function partCandidates(qids: string[]): Promise<Map<string, Set<string>>>
   }
   const reverse = await pool.query<{ subject: string; value_item: string }>(
     `SELECT c.subject, c.value_item FROM wikidata_claims c
-      WHERE c.property = 'P361' AND c.value_item = ANY($1::text[]) AND ${STANDING('c')} AND ${BEST('c')}`,
+      WHERE c.property = 'P361' AND c.value_item = ANY($1::text[]) AND ${STANDING('c')} AND ${BEST('c')}
+      ORDER BY c.value_item, c.subject`,
     [qids],
   );
   for (const row of reverse.rows) candidates.get(row.value_item)?.add(row.subject);
@@ -294,7 +296,8 @@ export async function subsetVenueHoldings(venues: string[], floor: number): Prom
     `SELECT DISTINCT c.subject AS work, c.value_item AS venue, c.property, e.sitelink_count AS sitelinks
        FROM wikidata_claims c JOIN wikidata_entities e ON e.id = c.subject
       WHERE c.property IN ('P195', 'P276') AND c.value_item = ANY($1::text[]) AND ${STANDING('c')}
-        AND e.sitelink_count >= $2`,
+        AND e.sitelink_count >= $2
+      ORDER BY venue, work, c.property`,
     [venues, floor],
   );
   return result.rows;

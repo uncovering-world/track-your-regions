@@ -29,13 +29,18 @@ export interface Kept {
   entity: CompactEntity;
 }
 
+/** The kept entities among `ids`, in the order asked for: a caller that lists them lists them so. */
 export async function entitiesOf(ids: string[]): Promise<Map<string, Kept>> {
   if (!ids.length) return new Map();
   const result = await pool.query<{ id: string; sitelink_count: number; entity: CompactEntity }>(
     'SELECT id, sitelink_count, entity FROM wikidata_entities WHERE id = ANY($1::text[])',
     [ids],
   );
-  return new Map(result.rows.map(row => [row.id, { sitelinks: row.sitelink_count, entity: row.entity }]));
+  const kept = new Map(result.rows.map(row => [row.id, { sitelinks: row.sitelink_count, entity: row.entity }]));
+  return new Map(ids.flatMap((id): Array<[string, Kept]> => {
+    const held = kept.get(id);
+    return held ? [[id, held]] : [];
+  }));
 }
 
 export interface Terms {
