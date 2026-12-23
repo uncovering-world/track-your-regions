@@ -1,30 +1,41 @@
 /**
- * The question Jev is asked of a house's Wikipedia article and one person it
- * names (ADR-0293 decision 3), in the words the 120 places of the ADR were
- * measured on. Any change of `INSTRUCTIONS`, `CRITERIA` or how the text is
- * sent moves `HOME_QUESTION_VERSION`, and every article is asked again.
+ * The question Jev is asked of a house's Wikipedia article (ADR-0293 decision
+ * 3, ADR-0299): of each person it names, whether the place was part of their own life. One
+ * call holds the text once and a yes/no question a person, in the words the 162
+ * places of #3427 were measured on. Any change of `INSTRUCTIONS`, `CRITERIA`
+ * or how the text is sent moves `HOME_QUESTION_VERSION`, and every article is
+ * asked again; so is `HOME_ADMITS_AT` measured again.
  *
- * The article is text anybody can edit, so it is the question's state and
- * never its instructions or its options.
+ * The article is text anybody can edit, and a person's name is Wikidata's, so
+ * both are the question's state and never its instructions or its options.
  */
 
 import { createHash } from 'node:crypto';
-import type { JevChoiceQuestion } from './jevClient.js';
+import type { JevChoiceAsked } from './jevClient.js';
 
 /** The version of the question an answer is kept under. */
-export const HOME_QUESTION_VERSION = 1;
+export const HOME_QUESTION_VERSION = 2;
 
-const INSTRUCTIONS = 'This is the opening of an encyclopedia article about a house, a museum or a site. Decide what the text says the person did at this very place. Read it in its own language.';
+/**
+ * How sure a yes has to be to make the place part of a life. Measured on the 162
+ * places read by hand (#3427): from 0.4 to 0.5 the most homes and surveyed places come
+ * in with no more wrong ones, at 0.6 a surveyed place is lost, and at 0.7 a home read by hand.
+ */
+export const HOME_ADMITS_AT = 0.5;
+
+const instructionsFor = (key: string): string =>
+  `By the text, was ${key} born, or did ${key} live, study, work or die, in this very building or on this site?`;
 
 const CRITERIA = {
-  life: 'The place was part of the person\'s own life for a time: they were born, lived, spent childhood, studied, worked, created a work or died in this building or on this site.',
-  made: 'The person only built, designed, commissioned, bought, owned, founded or restored the place, or collected what it shows. Nothing says they lived or worked in it.',
-  about: 'The place is about the person or named after them, or shows their works, and the text does not say that they lived, worked, were born or died in this building or on this site. A museum in another building than theirs is this too.',
-  none: 'The text names the person for something else, or they were here only for a visit.',
+  yes: 'It was part of their own life for a time.',
+  no: 'They only built, owned or visited it, it is a museum about them elsewhere, or the text says so of somebody else.',
 } as const;
 
-/** Part of their life, made or owned by them, about them elsewhere, or none of these. */
-export type HomeReading = keyof typeof CRITERIA;
+/** Whether the place was part of the person's life. */
+export type HomeReading = 'life' | 'none';
+
+/** An answer as it is kept. */
+export const homeReadingOf = (choice: string): HomeReading => (choice === 'yes' ? 'life' : 'none');
 
 /** The most of an article's opening, and of its whole text, that is sent, in characters. */
 export const OPENING_CHARS = 1500;
@@ -44,7 +55,20 @@ export interface ReadArticle {
 export const articleKey = ({ place, text }: ReadArticle): string =>
   createHash('sha256').update(`${place}\n${text}`).digest('hex');
 
-/** What the article says `name` did at the place, as Jev is asked it. */
-export function homeQuestion(name: string, { place, text }: ReadArticle): JevChoiceQuestion {
-  return { state: { person: name, place, text }, instructions: INSTRUCTIONS, criteria: { ...CRITERIA } };
+/** What one call asks of an article: its text once, and a question for each person, keyed as they stand. */
+export interface HomeAsk {
+  state: Record<string, unknown>;
+  questions: Record<string, JevChoiceAsked>;
+}
+
+/** The key a person of a call is asked and answered under. */
+export const personKey = (at: number): string => `p${at}`;
+
+/** Whether the place was part of the life of each of `names`, as Jev is asked it. */
+export function homeQuestions(names: readonly string[], { place, text }: ReadArticle): HomeAsk {
+  const keys = names.map((_name, at) => personKey(at));
+  return {
+    state: { place, text, people: Object.fromEntries(keys.map((key, at) => [key, names[at]])) },
+    questions: Object.fromEntries(keys.map(key => [key, { instructions: instructionsFor(key), criteria: { ...CRITERIA } }])),
+  };
 }

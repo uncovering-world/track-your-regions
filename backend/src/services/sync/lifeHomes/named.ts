@@ -12,11 +12,13 @@
  *   written, word after word: a lone "I" or "G" stands in half of all articles.
  *   A name of one word is nobody's where it only stands in a longer name.
  * - **Anybody else is a linked title** the text holds whole, or by its longest
- *   word cut by two letters, as the articles of the ADR were read.
+ *   word cut by two letters, as the articles of the ADR were read. A relative is
+ *   not asked about: somebody the text holds by a surname alone, where it names a
+ *   listed person of that surname, or another one with their first name. Finca
+ *   Vigía's article links a dozen Hemingways and names Ernest.
  */
 
 import type { ListedPerson } from '../../famousPeople/people.js';
-import type { LinkedPerson } from './articleStore.js';
 import type { NamesByLanguage } from './statements.js';
 import { plain, wordsOf } from './words.js';
 
@@ -165,15 +167,42 @@ function onlyInside(text: ReadText, name: string, others: readonly string[]): bo
     longer.some(rest => rest.some(one => isWord(one, text.words[at - 1]) || isWord(one, text.words[at + 1]))));
 }
 
+/** Somebody a text links: who they are, and the title it links them by, in the language of the text. */
+export interface LinkedByTitle { wikidata: string; name: string; title: string }
+
+/** A title as a name is written: without its bracket, and "Толстой, Алексей Николаевич" the first name first. */
+function nameOfTitle(title: string): string {
+  const [surname, ...rest] = title.replace(/ \([^()]*\)$/, '').split(', ');
+  return [...rest, surname].join(' ');
+}
+
+/** A name's surname by its stem; none where it ends in a number or in one or two letters, "Umberto II". */
+const surnameOf = (name: string): string[] =>
+  wordsOf(name).slice(-1).filter(word => [...word].length > 2 && !/^[ivx]+$/.test(word)).map(stemOf);
+
+const surnamesOf = ({ name, title }: LinkedByTitle): string[] => [name, nameOfTitle(title)].flatMap(surnameOf);
+
+/** The linked people but the relatives of somebody the text names. */
+function withoutRelatives(text: ReadText, listed: readonly ListedPerson[], linked: readonly LinkedByTitle[]): LinkedByTitle[] {
+  const inFull = (person: LinkedByTitle) => [person.name, nameOfTitle(person.title)].some((name) => {
+    const looked = lookedFor(name);
+    return looked !== null && whereHeld(text, looked) !== null;
+  });
+  const isListed = new Set(listed.map(({ wikidata }) => wikidata));
+  const named = linked.filter(person => isListed.has(person.wikidata) || inFull(person));
+  const taken = new Set([...named.flatMap(surnamesOf), ...listed.flatMap(({ name }) => surnameOf(name))]);
+  return linked.filter(person => named.includes(person) || !surnamesOf(person).some(surname => taken.has(surname)));
+}
+
 /** Whom an article is asked about, the listed first, each in the order the text names them. */
 export function askedAbout(
-  text: string, listed: readonly ListedPerson[], linked: ReadonlyArray<NonNullable<LinkedPerson>>,
+  text: string, listed: readonly ListedPerson[], linked: readonly LinkedByTitle[],
 ): Array<{ wikidata: string; name: string }> {
+  const read = readText(text);
   const byItem = new Map<string, { wikidata: string; name: string }>();
-  for (const { wikidata, name } of [...listed, ...linked]) {
+  for (const { wikidata, name } of [...listed, ...withoutRelatives(read, listed, linked)]) {
     if (!byItem.has(wikidata)) byItem.set(wikidata, { wikidata, name });
   }
   const people = [...byItem.values()];
-  const read = readText(text);
   return people.filter(({ name }) => !onlyInside(read, name, people.map(person => person.name))).slice(0, PEOPLE_AN_ARTICLE);
 }

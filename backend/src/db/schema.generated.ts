@@ -2961,7 +2961,7 @@ export const CHECK_VALUES = {
     acts: ["born", "lived", "studied", "worked", "died"],
   },
   life_home_readings: {
-    reading: ["life", "made", "about", "none"],
+    reading: ["life", "none"],
   },
   life_marker_readings: {
     reading: ["life", "passed", "honour"],

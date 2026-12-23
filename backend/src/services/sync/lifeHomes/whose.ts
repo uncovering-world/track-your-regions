@@ -103,12 +103,12 @@ class Whose {
       const text = textOf(article);
       if (text === '') continue;
       const titles = linking.has(place.item) ? titlesNamed(text, article.links ?? []) : [];
-      const linked = titles.map(title => this.people.get(article.wiki)?.get(title));
-      if (linking.has(place.item) && (article.links === null || linked.includes(undefined))) {
+      const linked = titles.map(title => ({ title, person: this.people.get(article.wiki)?.get(title) }));
+      if (linking.has(place.item) && (article.links === null || linked.some(({ person }) => person === undefined))) {
         unread.push(place.item);
         continue;
       }
-      const people = askedAbout(text, this.listedIn(article.wiki, text), linked.filter(person => person !== null && person !== undefined))
+      const people = askedAbout(text, this.listedIn(article.wiki, text), linked.flatMap(({ title, person }) => (person ? [{ ...person, title }] : [])))
         .filter(person => askable(place, person));
       asked.push({ place, article: { place: article.title, text }, people });
     }
@@ -131,6 +131,18 @@ async function answered(
   return why;
 }
 
+/** What a run shows while it asks: how many answers it has, from how many articles, and about what they cost, from the first call on. */
+function asking(what: string, onPhase: (message: string) => void): Pick<HomeReadOptions, 'onCalls' | 'onAsked'> {
+  let planned = '';
+  return {
+    onCalls: ({ calls, aboutUsd }) => {
+      planned = `, from ${calls} article${calls === 1 ? '' : 's'} for about $${aboutUsd.toFixed(2)}`;
+      onPhase(`Reading what ${what} of each person${planned}`);
+    },
+    onAsked: (asked, of) => onPhase(`Reading what ${what} of each person: ${asked} of ${of} answers${planned}`),
+  };
+}
+
 /** Whose home every place's article says it was. */
 export async function whoseHomes(places: readonly HomePlace[], options: WhoseOptions): Promise<WhoseHomes> {
   const { reader, listed, jev, onPhase } = options;
@@ -144,7 +156,7 @@ export async function whoseHomes(places: readonly HomePlace[], options: WhoseOpt
   const openings = await whose.asked(withArticle, ({ opening }) => opening);
   for (const item of openings.unread) read.set(item, 'unread');
   const why = await answered(openings.asked, {
-    ...jev, onAsked: (n, of) => onPhase(`Reading what the openings say of each person: ${n} of ${of}`),
+    ...jev, ...asking('the openings say', onPhase),
   }, read);
 
   // Nobody: the opening admits no one, or names no one at all.
@@ -156,7 +168,7 @@ export async function whoseHomes(places: readonly HomePlace[], options: WhoseOpt
     listed.has(person.wikidata) || (wikisOf(place) >= KNOWN_HOUSE_WIKIS && namedAfter(person.name, Object.values(place.titles))));
   for (const item of texts.unread) read.set(item, 'unread');
   const furtherWhy = await answered(texts.asked, {
-    ...jev, onAsked: (n, of) => onPhase(`Reading what the articles say further of each person: ${n} of ${of}`),
+    ...jev, ...asking('the articles say further', onPhase),
   }, read);
   if (jev.isCancelled?.()) throw new Error('Sync cancelled');
   return { read, articles: articles.size, why: why ?? furtherWhy };

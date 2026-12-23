@@ -1,8 +1,9 @@
 /**
  * How a run of Famous people's places asks Jev about a text and a person it
  * names, whatever the question: a marker's inscription (`sync/lifeMarkers/`) or
- * a house's article (`sync/lifeHomes/`), one ask per person and text, a dozen
- * at once.
+ * a house's article (`sync/lifeHomes/`), a dozen calls at once. A call asks of
+ * one pair, or of every pair its question asks together: an article's text is
+ * then sent and paid for once, whoever it names (ADR-0299).
  *
  * - **An answer is kept** and asked again only when the text, the
  *   question's version or the model changes. An unsure one comes out
@@ -44,9 +45,9 @@ export interface AskOptions {
   onAsked?: (asked: number, of: number) => void;
 }
 
-/** What came of one call: the reading, null for an answer outside its options, and how the call is kept. */
+/** What came of one call: a reading per pair asked, in their order, null for an answer outside its options, and how the call is kept. */
 export interface Answered<R> {
-  reading: R | null;
+  readings: ReadonlyArray<R | null>;
   keep: () => Promise<void>;
 }
 
@@ -56,8 +57,12 @@ export interface PairQuestion<P extends AskedPerson, R> {
   keyOf: (pair: P) => string;
   /** The answers already kept about these people, by `keyOf`. */
   kept: (people: readonly string[]) => Promise<ReadonlyMap<string, R>>;
-  /** One call; it throws where the call failed. */
-  ask: (pair: P) => Promise<Answered<R>>;
+  /** What the pairs of one call share; each pair is a call of its own without it. */
+  togetherBy?: (pair: P) => string;
+  /** One call about the pairs it is given; it throws where the call failed. */
+  ask: (pairs: readonly P[]) => Promise<Answered<R>>;
+  /** Told the calls the run is about to make, before the first. */
+  onCalls?: (calls: ReadonlyArray<readonly P[]>) => void;
 }
 
 /** What the workers of one run share. */
@@ -80,23 +85,36 @@ function noteFailure(error: unknown, pair: AskedPerson, asking: Asking<unknown>)
   console.error('[jev] no reading about %s:', pair.person, error);
 }
 
-/** One pair asked and its answer kept; a call that fails leaves the pair unread. */
-async function askOne<P extends AskedPerson, R>(pair: P, question: PairQuestion<P, R>, asking: Asking<R>): Promise<void> {
+/** One call made and its answer kept; one that fails leaves its pairs unread. */
+async function askOne<P extends AskedPerson, R>(pairs: readonly P[], question: PairQuestion<P, R>, asking: Asking<R>): Promise<void> {
   let answered: Answered<R>;
   try {
-    answered = await question.ask(pair);
+    answered = await question.ask(pairs);
   } catch (error) {
-    noteFailure(error, pair, asking);
+    noteFailure(error, pairs[0], asking);
     return;
   }
-  if (answered.reading === null) {
-    noteFailure('an answer outside its options', pair, asking);
-  } else {
-    asking.failuresInARow = 0;
-    asking.byPair.set(question.keyOf(pair), answered.reading);
+  const refused = pairs.find((_pair, at) => answered.readings[at] === null);
+  if (refused) noteFailure('an answer outside its options', refused, asking);
+  else asking.failuresInARow = 0;
+  for (const [at, pair] of pairs.entries()) {
+    const reading = answered.readings[at];
+    if (reading !== null) asking.byPair.set(question.keyOf(pair), reading);
   }
   // Kept either way, for what the call cost.
   await answered.keep();
+}
+
+/** The pairs as they are asked: together where the question says so, else each alone. */
+function callsOf<P extends AskedPerson, R>(pairs: readonly P[], { togetherBy, keyOf }: PairQuestion<P, R>): P[][] {
+  const calls = new Map<string, P[]>();
+  for (const pair of pairs) {
+    const key = (togetherBy ?? keyOf)(pair);
+    const call = calls.get(key);
+    if (call) call.push(pair);
+    else calls.set(key, [pair]);
+  }
+  return [...calls.values()];
 }
 
 /**
@@ -116,15 +134,20 @@ export async function askPairs<P extends AskedPerson, R>(
   if (!jevConfigured()) return { byPair, why: 'not-configured' };
 
   const asking: Asking<R> = { byPair, why: null, stopped: false, failuresInARow: 0 };
+  const calls = callsOf(left, question);
+  question.onCalls?.(calls);
   let next = 0;
+  let asked = 0;
   const work = async () => {
-    while (next < left.length && !asking.stopped && !options.isCancelled?.()) {
-      await askOne(left[next++], question, asking);
-      options.onAsked?.(next, left.length);
+    while (next < calls.length && !asking.stopped && !options.isCancelled?.()) {
+      const pairs = calls[next++];
+      await askOne(pairs, question, asking);
+      asked += pairs.length;
+      options.onAsked?.(asked, left.length);
     }
   };
   // Every worker settles before a failure of the store is passed on, so no answer paid for is left unkept.
-  const settled = await Promise.allSettled(Array.from({ length: Math.min(CONCURRENT_ASKS, left.length) }, work));
+  const settled = await Promise.allSettled(Array.from({ length: Math.min(CONCURRENT_ASKS, calls.length) }, work));
   const failed = settled.find(result => result.status === 'rejected');
   if (failed) throw failed.reason;
   return { byPair, why: asking.why };

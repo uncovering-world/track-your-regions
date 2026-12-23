@@ -165,10 +165,10 @@ CREATE TABLE IF NOT EXISTS workbench.life_home_links (
     CONSTRAINT life_home_links_named CHECK ((person IS NULL) = (name IS NULL))
 );
 
--- What Jev read in one place's article about one person: the place was part of their life (life), was
--- only made or owned by them (made), is about them or named after them (about), or none of these
--- (none). One row per call, found and asked again by the rule of life_marker_readings, by the text the
--- answer was read in. Writer and reader: services/sync/lifeHomes/readingStore.ts, for the run of
+-- What Jev read in one place's article about one person: the place was part of their life (life) or
+-- not (none). One row per person asked about, since a call asks of everybody an article names and each
+-- row holds its share of what the call cost. Found and asked again by the rule of life_marker_readings,
+-- by the text the answer was read in. Writer and reader: services/sync/lifeHomes/readingStore.ts, for the run of
 -- source 15; services/jev/jevSpend.ts sums what the calls cost.
 CREATE TABLE IF NOT EXISTS workbench.life_home_readings (
     id            integer GENERATED ALWAYS AS IDENTITY CONSTRAINT life_home_readings_pkey PRIMARY KEY,
@@ -183,13 +183,15 @@ CREATE TABLE IF NOT EXISTS workbench.life_home_readings (
     question      smallint NOT NULL CONSTRAINT life_home_readings_question_check CHECK (question > 0),
     model         varchar(40) NOT NULL,
     -- NULL for an answer the client refused, which was paid for and says nothing: asked again
-    reading       varchar(8) CONSTRAINT life_home_readings_reading_check CHECK (reading IN ('life', 'made', 'about', 'none')),
+    reading       varchar(8) CONSTRAINT life_home_readings_reading_check CHECK (reading IN ('life', 'none')),
     confidence    numeric(4, 3) NOT NULL
         CONSTRAINT life_home_readings_confidence_check CHECK (confidence >= 0 AND confidence <= 1),
     probabilities jsonb NOT NULL,
     input_tokens  integer NOT NULL CONSTRAINT life_home_readings_input_tokens_check CHECK (input_tokens >= 0),
     asked_at      timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE workbench.life_home_readings DROP CONSTRAINT IF EXISTS life_home_readings_reading_check;
+ALTER TABLE workbench.life_home_readings ADD CONSTRAINT life_home_readings_reading_check CHECK (reading IN ('life', 'none'));
 CREATE INDEX IF NOT EXISTS life_home_readings_person ON workbench.life_home_readings (person, asked_at DESC);
 
 -- What Jev read a person did at the house, for a pair life_home_readings holds as life: which of the
