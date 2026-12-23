@@ -93,12 +93,10 @@ describe("the layer's outlines read again, cutting nothing (#3293)", () => {
     const said = await readOutlinesAgain(options());
 
     expect(said).toMatch(/^[\d,]+ World Heritage sites and squares hold an outline, and [\d,]+ outlines changed\./);
-    expect(said.endsWith('places were placed by their outlines')).toBe(true);
     expect(await outline()).toEqual([{ object_refs: [`way/${AREA}`], read_at: AT }]);
     expect(phases).toEqual([
       'Reading the outlines of the World Heritage sites and the squares...',
       'Reading the outlines of the parts of serial World Heritage sites...',
-      'Placing the places their outlines decide...',
     ]);
   });
 

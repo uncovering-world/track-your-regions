@@ -1,6 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../../db/index.js';
-import { placedByLines } from '../../../db/pathWriter.js';
 import { STREET_HIGHWAYS, STREET_REACH_M } from '../../dumps/osm/layerStreets.js';
 import { streetLinedItems, writeStreetLines } from './streetLines.js';
 
@@ -169,14 +168,13 @@ describe("a street's line from the layer (ADR-0240)", () => {
     expect(await streetLinedItems()).not.toContain(ITEM(SQUARE));
   });
 
-  it('gives the place its line: its coordinate gives way, its pin stands on the line, and the build places it', async () => {
+  it('gives the place its line: its coordinate gives way, its pin stands on the line', async () => {
     await writeStreetLines(AT, CUT);
     const held = await pool.query<{ shape: string; located: boolean; pinned: boolean; framed: boolean }>(
       `SELECT shape, location IS NOT NULL AS located, ST_DWithin(pin::geography, path::geography, 1) AS pinned, extent IS NOT NULL AS framed
          FROM experiences WHERE id = $1`, [RAMBLA],
     );
     expect(held.rows).toEqual([{ shape: 'line', located: false, pinned: true, framed: true }]);
-    expect(await placedByLines()).toEqual(expect.arrayContaining([RAMBLA, NEVSKY, SHAMBLES, STRADUN]));
   });
 
   it('answers a change only once, and takes a line away with its objects or its admission', async () => {

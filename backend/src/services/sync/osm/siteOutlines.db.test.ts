@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../../db/index.js';
-import { placedByOutlines, surfacedItems, writeSiteOutlines } from './siteOutlines.js';
+import { surfacedItems, writeSiteOutlines } from './siteOutlines.js';
 
 /**
  * A World Heritage site's and a square's own outline, read from the
@@ -31,15 +31,11 @@ const PIAZZA = 9857;
 const ZONED = 9858;
 const ROLAND = 9859;
 const PLACES = [SITE, GROUPED, SQUARE, WAITING, REFUSED, GRAND_PLACE, GARDEN, PIAZZA, ZONED, ROLAND];
-const WORLD_VIEW = 9850;
-const REGION = 985001;
 const AT = new Date('2026-11-30T00:00:00Z');
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM osm_objects WHERE osm_id BETWEEN 98500001 AND 98509999');
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
-  await pool.query('DELETE FROM regions WHERE world_view_id = $1', [WORLD_VIEW]);
-  await pool.query('DELETE FROM world_views WHERE id = $1', [WORLD_VIEW]);
 }
 
 async function place(
@@ -153,19 +149,16 @@ describe("a site's and a square's outline from the layer (ADR-0232 decision 2)",
       .toEqual(['relation/98500005', 'way/98500007']);
   });
 
-  it('answers a change only once, takes an outline away with its objects, and names every place holding one for placement', async () => {
+  it('answers a change only once, and takes an outline away with its objects', async () => {
     await writeSiteOutlines(AT);
     expect((await writeSiteOutlines(AT)).changed.filter(id => PLACES.includes(id))).toEqual([]);
-    // Unchanged, and placed again all the same: a build stopped before placing them leaves them to the next.
-    expect((await placedByOutlines()).filter(id => PLACES.includes(id))).toEqual([SITE, SQUARE]);
 
     await pool.query('DELETE FROM osm_objects WHERE osm_id IN (98500001, 98500002)');
     expect((await writeSiteOutlines(AT)).changed.filter(id => PLACES.includes(id))).toEqual([SITE]);
     expect((await outlines()).map(row => row.experience_id)).toEqual([SQUARE]);
-    expect((await placedByOutlines()).filter(id => PLACES.includes(id))).toEqual([SQUARE]);
   });
 
-  it("names a place that loses the list's outline and falls back to another source's, though it holds no layer outline", async () => {
+  it("answers a place that loses the list's outline and falls back to another source's", async () => {
     // Mount Carmel's shape: the list's caves shown ahead of Archaeology's park.
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
@@ -187,20 +180,6 @@ describe("a site's and a square's outline from the layer (ADR-0232 decision 2)",
          JOIN source_records r ON r.id = g.record_id WHERE e.id = $1`, [SITE],
     );
     expect(shown.rows).toEqual([{ source_id: 5 }]);
-    // Named though it holds no layer outline and no outline placed it yet.
-    expect(await placedByOutlines()).toContain(SITE);
-
-    // Archaeology's outline gone too, the caves' regions still its own: named until a build places it.
-    await pool.query(`INSERT INTO world_views (id, name, is_default, tile_version) VALUES ($1, 'Outline fixture', false, 0)`, [WORLD_VIEW]);
-    await pool.query(`INSERT INTO regions (id, world_view_id, name) VALUES ($1, $2, 'Outline fixture region')`, [REGION, WORLD_VIEW]);
-    await pool.query(`INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'area')`, [SITE, REGION]);
-    await pool.query(`DELETE FROM record_geometries WHERE experience_id = $1`, [SITE]);
-    expect((await pool.query('SELECT boundary FROM experiences WHERE id = $1', [SITE])).rows).toEqual([{ boundary: null }]);
-    expect(await placedByOutlines()).toContain(SITE);
-
-    // An outline that touched no leaf placed it in its nearest leaf alone: named all the same.
-    await pool.query(`UPDATE experience_shape_regions SET basis = 'nearest' WHERE experience_id = $1`, [SITE]);
-    expect(await placedByOutlines()).toContain(SITE);
   });
 });
 

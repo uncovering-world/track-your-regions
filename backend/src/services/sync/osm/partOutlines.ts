@@ -71,7 +71,7 @@
  *
  * The views are written by `db/recordGeometryWriter.ts`; whether a part then
  * gives up its coordinate for its outline is `place_ground()`'s, and its
- * regions follow from it as every place's do (`placedByOutlines`).
+ * regions follow from it in the same commit (`settle_place_ground()`, #3351).
  */
 
 import { inTransaction, pool } from '../../../db/index.js';

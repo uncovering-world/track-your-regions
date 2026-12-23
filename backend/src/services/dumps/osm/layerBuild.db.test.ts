@@ -76,21 +76,6 @@ vi.mock('./layerStreets.js', async (importOriginal) => ({
   ...await importOriginal<typeof import('./layerStreets.js')>(),
   streetItems: vi.fn(async () => streets),
 }));
-/** Whether placement fails, as a stopped worker leaves it, and the places each placement was asked for. */
-let placementFails = false;
-const placed: number[][] = [];
-vi.mock('../../sync/regionAssignmentService.js', async (importOriginal) => {
-  const real = await importOriginal<typeof import('../../sync/regionAssignmentService.js')>();
-  return {
-    ...real,
-    assignRegionsForExperiences: vi.fn(async (ids: number[], worldView: number) => {
-      if (placementFails) throw new Error('the worker stopped');
-      placed.push(ids);
-      return real.assignRegionsForExperiences(ids, worldView);
-    }),
-    worldViewsWithGeometry: vi.fn(async () => [1]),
-  };
-});
 vi.mock('./layerShapes.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('./layerShapes.js')>();
   return {
@@ -204,8 +189,6 @@ beforeEach(async () => {
   drawnItems = { named: [], listed: [], lined: [], surfaced: [], streetLined: [], parts: [] };
   streets = [];
   refillFails = false;
-  placementFails = false;
-  placed.length = 0;
   await clear();
   buildId = await newBuild();
 });
@@ -504,8 +487,7 @@ describe('buildLayer (#1437)', () => {
     const result = await build();
 
     expect(drawnItemsFile).toBe('Q1000009\n');
-    expect(result.summary).toMatch(/\. 1 bridges, tunnels and dams hold a line, and 1 lines changed\. \d+ streets and promenades hold a line, and 0 of their lines changed\. \d+ places were placed by their lines\. /);
-    expect(placed.flat()).toContain(BRIDGE);
+    expect(result.summary).toMatch(/\. 1 bridges, tunnels and dams hold a line, and 1 lines changed\. \d+ streets and promenades hold a line, and 0 of their lines changed\. /);
     expect(await rows(`SELECT object_refs, read_at FROM record_geometries WHERE experience_id = ${BRIDGE} AND role = 'line'`)).toEqual([
       { object_refs: ['way/40'], read_at: new Date('2026-10-22T00:00:00Z') },
     ]);
@@ -528,8 +510,7 @@ describe('buildLayer (#1437)', () => {
     const result = await build();
 
     expect(drawnItemsFile).toBe('Q1000011\n');
-    expect(result.summary).toMatch(/\. 1 streets and promenades hold a line, and 1 of their lines changed\. \d+ places were placed by their lines\. /);
-    expect(placed.flat()).toContain(STREET);
+    expect(result.summary).toMatch(/\. 1 streets and promenades hold a line, and 1 of their lines changed\. /);
     expect(await rows(
       `SELECT object_refs, read_at, ST_AsText(geom) AS line FROM record_geometries WHERE experience_id = ${STREET} AND role = 'line'`,
     )).toEqual([{ object_refs: ['relation/44'], read_at: new Date('2026-10-22T00:00:00Z'), line: 'MULTILINESTRING((15 55.6,15.01 55.6,15.02 55.6))' }]);
@@ -570,8 +551,7 @@ describe('buildLayer (#1437)', () => {
     const result = await build();
 
     expect(drawnItemsFile).toBe('Q1000010\n');
-    expect(result.summary).toMatch(/\. 3 World Heritage sites and squares hold an outline, and 3 outlines changed\. 0 parts of serial sites hold an outline, and 0 of them changed\. \d+ places were placed by their outlines$/);
-    expect(placed.flat()).toEqual(expect.arrayContaining([SITE, GROUPED, SQUARE]));
+    expect(result.summary).toMatch(/\. 3 World Heritage sites and squares hold an outline, and 3 outlines changed\. 0 parts of serial sites hold an outline, and 0 of them changed$/);
     expect(await rows(
       `SELECT experience_id, object_refs, tag_read FROM record_geometries WHERE experience_id = ANY('{${SITE},${GROUPED},${SQUARE}}') ORDER BY experience_id`,
     )).toEqual([
@@ -591,9 +571,18 @@ describe('buildLayer (#1437)', () => {
     expect(administrativeFile).toBe('admin_level\nboundary=administrative,cadastral\n');
   });
 
-  it('places on the next build a line a build wrote and could not place, though the line no longer changes (ADR-0212)', async () => {
+  it('writes no line whose placement fails, and the next build writes and places it (#2807, #3351)', async () => {
     drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [], streetLined: [], parts: [] };
     rowsLoaded = [STONEHENGE, ['W', 40, '{"highway":"motorway","wikidata":"Q1000009"}', 'Q1000009', 'LINESTRING(12.0 55.6, 12.1 55.6)']];
+    await pool.query(`INSERT INTO world_views (id, name, is_default) VALUES ($1, 'Line fixture', false)`, [WORLD_VIEW]);
+    const leaves = (await pool.query<{ id: number }>(
+      `INSERT INTO regions (world_view_id, name, is_leaf, geom) VALUES
+         ($1, 'Near shore', true, ST_Multi(ST_MakeEnvelope(11.5, 55.0, 12.06, 56.0, 4326))),
+         ($1, 'Far shore', true, ST_Multi(ST_MakeEnvelope(12.06, 55.0, 12.5, 56.0, 4326))) RETURNING id`, [WORLD_VIEW],
+    )).rows.map(row => row.id);
+    const placedIn = async () => (await pool.query<{ region_id: number }>(
+      'SELECT region_id FROM experience_regions WHERE experience_id = $1 AND region_id = ANY($2) ORDER BY 1', [BRIDGE, leaves],
+    )).rows.map(row => row.region_id);
     await pool.query(
       `INSERT INTO experiences (id, name, location)
        VALUES ($1, 'A crossing (layer fixture)', ST_SetSRID(ST_MakePoint(12.05, 55.6), 4326))`, [BRIDGE],
@@ -602,22 +591,26 @@ describe('buildLayer (#1437)', () => {
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
        SELECT $1, s.kind_id, s.id, 'Q1000009', 'auto', NOW() FROM experience_sources s WHERE s.id = 8`, [BRIDGE],
     );
-    placementFails = true;
+    expect(await placedIn()).toEqual([leaves[0]]);
 
-    const stopped = await build();
+    await pool.query(`ALTER TABLE experience_regions ADD CONSTRAINT layer_fixture_refuses CHECK (region_id <> ${leaves[1]}) NOT VALID`);
+    try {
+      const stopped = await build();
+      expect(stopped.summary).not.toMatch(/bridges, tunnels and dams hold a line/);
+      expect(notes.join('\n')).toMatch(/the lines of the bridges, tunnels and dams were not read from this layer, and their places keep the last build's: .*layer_fixture_refuses/);
+    } finally {
+      await pool.query('ALTER TABLE experience_regions DROP CONSTRAINT layer_fixture_refuses');
+    }
+    // Neither the line nor its regions: the two never part.
+    expect(await rows(`SELECT 1 FROM record_geometries WHERE experience_id = ${BRIDGE}`)).toEqual([]);
+    expect(await placedIn()).toEqual([leaves[0]]);
 
-    // The summary says what did not happen, and the note why.
-    expect(stopped.summary).toMatch(/\. 1 bridges, tunnels and dams hold a line, and 1 lines changed\. 0 streets and promenades hold a line, and 0 of their lines changed\. The places their lines decide were not placed again\. /);
-    expect(notes).toContain('the places their lines decide were not placed again, and the next build places them: the worker stopped');
-    expect(placed).toEqual([]);
-
-    placementFails = false;
     await pool.query("UPDATE dump_builds SET status = 'success' WHERE id = $1", [buildId]);
     buildId = await newBuild();
     const next = await build();
 
-    expect(next.summary).toMatch(/\. 1 bridges, tunnels and dams hold a line, and 0 lines changed\. 0 streets and promenades hold a line, and 0 of their lines changed\. \d+ places were placed by their lines\. /);
-    expect(placed.flat()).toContain(BRIDGE);
+    expect(next.summary).toMatch(/\. 1 bridges, tunnels and dams hold a line, and 1 lines changed\. /);
+    expect(await placedIn()).toEqual(leaves);
   });
 
   it('reads the objects the catalogue names from the places as they are stored', async () => {
