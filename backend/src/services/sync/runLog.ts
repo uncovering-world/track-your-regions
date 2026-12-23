@@ -270,7 +270,7 @@ const studiedSentence = (studied: number): string =>
 /**
  * What a run of Famous people's markers knows nothing of (ADR-0277), for its
  * closing line: the markers with no inscription, how many of them a photo speaks
- * for and how many Commons did not answer about (ADR-0294), how many are out as
+ * for and of how many the photos were not read (ADR-0294), how many are out as
  * places of study, and, where Jev did not read an inscription, how many places
  * stand as they were and how many markers wait, and how often it did not read
  * what a person did at a marker it wrote.
@@ -278,8 +278,9 @@ const studiedSentence = (studied: number): string =>
 export function lifeMarkersSentence(tally: LifeMarkersTally | undefined): string {
   if (!tally) return '';
   const silent = `. Markers without an inscription on OpenStreetMap: ${tally.fromPhotos} told by a photo on Commons, ${tally.silent} by nothing`;
-  const photos = tally.photosStanding + tally.photosWaiting === 0 ? '' : ', and Commons did not answer about '
-    + `${tally.photosStanding} left as they are and ${tally.photosWaiting} the next run asks about`;
+  const photos = tally.photosStanding + tally.photosWaiting === 0 ? ''
+    : `, and ${tally.photosStanding + tally.photosWaiting} whose photos a run does not ask Commons for: `
+      + `${tally.photosStanding} on places left as they are, ${tally.photosWaiting} left out`;
   const studied = studiedSentence(tally.studied);
   const unread = tally.why === null ? '' : `. Inscriptions left unread, as ${UNREAD_AS[tally.why]}: `
     + `${tally.standing} on places left as they are, ${tally.waiting} on new markers the next run reads`;

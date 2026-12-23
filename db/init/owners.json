@@ -1075,9 +1075,9 @@
   },
   {
    "table": "life_marker_photos",
-   "writer": "services/sync/lifeMarkers/photoStore.ts",
+   "writer": "nothing",
    "reader": "services/sync/lifeMarkers/photoStore.ts",
-   "when": "a run of Famous people's markers, a dry run included: one row per marker with no words, as Commons answers about the photos beside it"
+   "when": "never: no run asks Commons for the photos beside a marker (ADR-0300 decision 6), and the rows kept from before are read"
   },
   {
    "table": "life_act_readings",

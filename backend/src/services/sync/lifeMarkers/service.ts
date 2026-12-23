@@ -9,8 +9,8 @@
  * A run computes the whole membership again: the listed people
  * (`famousPeople/people.ts`), the markers of the OpenStreetMap layer that name
  * them (`candidates.ts`), what each inscription says (`reading.ts`), what the
- * photos of Commons say beside a marker the map gives no words of (`photos.ts`,
- * `photoLives.ts`, ADR-0294), one marker per person within 150 m (`choice.ts`),
+ * photos kept of Commons say beside a marker the map gives no words of
+ * (`photoStore.ts`, `photoLives.ts`, ADR-0294), one marker per person within 150 m (`choice.ts`),
  * and what each person did there, for its name, its type and its card
  * (`acts.ts`). A place where the person only studied is none (`studies.ts`).
  * What it does not choose leaves by the ordinary sweep (ADR-0024), except a held
@@ -50,8 +50,7 @@ import { placesOfSource, type JoinMarkers } from './houses.js';
 import { heldLifePlace, livesAfter, madeOf } from './lifePlace.js';
 import { namesOfPeople } from './personNames.js';
 import { photoWord } from './photoLives.js';
-import { photosBeside } from './photos.js';
-import { databasePhotos } from './photoStore.js';
+import { photosKept } from './photoStore.js';
 import { pictureOf } from './picture.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
 import { readPairs, type ReadOptions } from './reading.js';
@@ -85,17 +84,12 @@ export async function markersOfTheLayer(): Promise<{ markers: LifeMarker[]; curr
 
 /**
  * What the photos beside each marker with no words say of its people. A marker
- * Commons did not answer about is missing, and so is one that names somebody the
+ * whose photos were not read is missing, and so is one that names somebody the
  * kept copies hold no name of, where nothing was found: neither is a no.
  */
-async function photoWordsOf(markers: readonly LifeMarker[], progress: SyncProgress): Promise<PhotoWords> {
+async function photoWordsOf(markers: readonly LifeMarker[]): Promise<PhotoWords> {
   const silent = markers.filter(({ inscription }) => inscription === null);
-  const beside = await photosBeside(silent, {
-    store: databasePhotos,
-    isCancelled: () => progress.cancel,
-    onAsked: (asked, of) => { progress.statusMessage = `Asking Commons for photos beside the markers without words: ${asked} of ${of}`; },
-    onWait: (wait) => { progress.statusMessage = `Commons is busy (${wait.reason}), asking again in ${Math.round(wait.backoffMs / 1000)} s`; },
-  });
+  const beside = await photosKept(silent);
   const names = await namesOfPeople(silent.flatMap(({ people }) => people));
   return new Map(silent.flatMap(({ ref, people }) => {
     const photos = beside.get(ref);
@@ -164,7 +158,7 @@ async function studiesAmong(state: RunState, chosen: readonly ChosenMarker[], pr
 async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers: JoinMarkers): Promise<FetchResult<ChosenMarker>> {
   progress.statusMessage = 'Reading the markers of famous people from the OpenStreetMap layer...';
   const { markers, currentTo } = await markersOfTheLayer();
-  const photos = await photoWordsOf(markers, progress);
+  const photos = await photoWordsOf(markers);
   if (progress.cancel) throw new Error('Sync cancelled');
   const houses = await placesOfSource(LIFE_HOMES_SOURCE_ID);
   const places = await placesOfSource(LIFE_MARKERS_SOURCE_ID);

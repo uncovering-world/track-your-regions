@@ -15,7 +15,7 @@
  * - **Of several photos of one person the acts are joined**, and the picture is
  *   the nearest of those that name the most of the marker's people.
  *
- * Pure: `photos.ts` brings the photos and `personNames.ts` the names.
+ * Pure: `photoStore.ts` brings the photos and `personNames.ts` the names.
  */
 
 import { LIFE_ACTS, type LifeAct } from '@tyr/shared/commemorates';

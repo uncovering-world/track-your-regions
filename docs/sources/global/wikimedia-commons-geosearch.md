@@ -87,9 +87,9 @@ nearest first, at most twelve, each with its distance and extmetadata credit —
 the curator asks, under `userAgent()`. The pick is the point's edit. Nothing of it is written by a run,
 and nothing is proposed in the review queue (`docs/tech/experiences.md`, the point's edit).
 
-**Read by a run for the markers without words (#3349, 2026-12-23, ADR-0294).** The run of Famous people's
-markers (`experience_sources` id 14) asks for the files within 60 m of a marker whose inscription the map does not hold, 200 at most, with
-the categories each shows. The files bring no place of their own. They say what a place OpenStreetMap already ties to a
+**Read for the markers without words (#3349, ADR-0294), and by no run now (ADR-0300 decision 6).** For Famous people's
+markers (`experience_sources` id 14) the files within 60 m of a marker whose inscription the map does not hold were asked for, 200 at most, with
+the categories each shows. A run asks for none and reads the answers kept from before. The files bring no place of their own. They say what a place OpenStreetMap already ties to a
 person was in their life, where a photo names the person in full and is filed by what they did there.
 
 | Measured on 2026-12-22 | |
@@ -102,4 +102,4 @@ person was in their life, where a photo names the person in full and is filed by
 
 Read on Commons: the categories are "Here-lived plaques" and its like, by country and town, and London's blue
 plaques by their own sentence, "Noël Coward lived here (blue plaque), Belgravia". The dump of
-2026-12-01 publishes no table of categories, so they are asked live.
+2026-12-01 publishes no table that says which files a category holds.

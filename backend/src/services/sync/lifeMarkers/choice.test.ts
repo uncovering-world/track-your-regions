@@ -156,7 +156,7 @@ describe('markers a photo speaks for (ADR-0294)', () => {
     expect(chooseMarkers([pictured], new Map(), none, { photos: new Map([['node/1', word()]]) }).chosen[0].imageUrl).toContain('Haus.jpg');
   });
 
-  it('leaves a held one Commons did not answer about standing, and a new one waiting', () => {
+  it('leaves a held one whose photos were not read standing, and a new one out', () => {
     const choice = chooseMarkers([silent(1), silent(2)], new Map(), new Map([['node/1', 'admitted']]), { photos: new Map() });
     expect(choice).toMatchObject({ chosen: [], standing: [silent(1)], photosWaiting: 1, silent: 0, waiting: 0 });
   });
