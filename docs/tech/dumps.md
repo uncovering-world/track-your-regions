@@ -1375,7 +1375,9 @@ then (`editionStands`): Wikidata gains such houses daily, and a few wait for a l
 card says that a newer dump is out and the copy is recent enough (`servesUntil`), and a build finds nothing
 to read. An edition whose files lack more than a tenth of its places fails the build and
 leaves what was kept (`refuseThinEdition`). The copy counts as whole once every edition is there
-(`latestArticles`), and its date is its oldest edition's. After a build that was stopped the card says that
+(`latestArticles`), and its date is its oldest edition's. The editions kept outlive a crash of the database: their
+tables are logged, unlike those of the other copies. A crash empties the staging tables with the record of the files
+read into them, so the edition being read is read again. After a build that was stopped the card says that
 part of the copy is missing (`partMissing`).
 
 No schedule starts this build, and it takes none: an admin starts it from the panel. A run of

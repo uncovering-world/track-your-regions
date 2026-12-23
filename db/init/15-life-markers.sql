@@ -126,11 +126,11 @@ SELECT 15, 'Famous people''s houses',
 SELECT setval('experience_sources_id_seq', GREATEST((SELECT MAX(id) FROM experience_sources), 1));
 
 -- The Wikipedia articles of the places that may have been somebody's home, cut from Wikimedia's weekly
--- search indexes (#3426, ADR-0300). UNLOGGED for the reason every copy of a dump is: each row is made
--- again from it, and the record of the editions goes with the rows in a crash, so the next build
--- reads again what is gone. Writer: services/dumps/houseArticles/articleTables.ts. Reader:
+-- search indexes (#3426, ADR-0300). Logged, with the links and the record of the editions, unlike the other
+-- copies of dumps: ten thousand short texts cost the log little, a build reads for hours to find them, and a crash
+-- of the database empties what is unlogged. Writer: services/dumps/houseArticles/articleTables.ts. Reader:
 -- services/sync/lifeHomes/articleStore.ts.
-CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_articles (
+CREATE TABLE IF NOT EXISTS workbench.house_articles (
     -- the place's item: Finca Vigía's
     item     varchar(16) NOT NULL CONSTRAINT house_articles_pkey PRIMARY KEY
         CONSTRAINT house_articles_item_check CHECK (item ~ '^Q[1-9][0-9]*$'),
@@ -150,7 +150,7 @@ CREATE INDEX IF NOT EXISTS house_articles_wiki ON workbench.house_articles (wiki
 -- article it leads to. A title of a page with no item, or of no page, has no row.
 -- Writer: services/dumps/houseArticles/articleTables.ts. Readers: services/sync/lifeHomes/articleStore.ts
 -- and services/dumps/wikidata/askedItems.ts, whose items the Wikidata copy keeps.
-CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_article_links (
+CREATE TABLE IF NOT EXISTS workbench.house_article_links (
     wiki  varchar(40) NOT NULL,
     title text NOT NULL,
     item  varchar(16) NOT NULL CONSTRAINT house_article_links_item_check CHECK (item ~ '^Q[1-9][0-9]*$'),
@@ -160,7 +160,7 @@ CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_article_links (
 -- Each edition kept: the run its articles are of, and every place that was looked for in it, found or
 -- not, so a build knows whether a place that joined the candidates since has to be looked for.
 -- Writer and reader: services/dumps/houseArticles/articleTables.ts.
-CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_article_editions (
+CREATE TABLE IF NOT EXISTS workbench.house_article_editions (
     wiki       varchar(40) NOT NULL CONSTRAINT house_article_editions_pkey PRIMARY KEY,
     dump_date  date NOT NULL,
     build_id   integer NOT NULL REFERENCES workbench.dump_builds(id),
@@ -170,7 +170,8 @@ CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_article_editions (
 );
 
 -- The files read so far of the one edition being read, and what they held: a build the network cut
--- goes on after them. Emptied once the edition is kept. Writer and reader: services/dumps/houseArticles/articleTables.ts.
+-- goes on after them. Emptied once the edition is kept. UNLOGGED as the two staging tables are: a crash empties
+-- all three together, so no file counts as read whose rows are gone. Writer and reader: services/dumps/houseArticles/articleTables.ts.
 CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_article_parts (
     file_name  text NOT NULL CONSTRAINT house_article_parts_pkey PRIMARY KEY,
     looked_for text[] NOT NULL,
