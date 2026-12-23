@@ -664,6 +664,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
 - **Uses, makers and access are stated whole.**
   - A place's earlier uses are written beside its current one: Palazzo Chigi's embassies and ministries
     before the government.
+  - Who was made to work at a place, held in it or driven out of it is told in its notes, in plain words with the
+    law and the year, where a page tells it: the 66 slaves of Steenberg in 1735, and the 1500 people moved from Luyolo
+    at Simon's Town in 1965, two years before the town was declared white. It is checked as every other claim is.
   - A use is one a page tells of, not one the name suggests. An Inca royal estate is a use, as historians give
     it to Machu Picchu; the purpose in a modern name is not: the Temple of the Condor states no use.
   - A church shown by ticket is a church. It has the use `museum` only where a page says it is one.
@@ -719,6 +722,18 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     `length_km` says in its note what was measured: one way, or a loop. A walk shut along a stretch is
     `restricted` where one has to turn back, as the National Pass at Wentworth Falls, and `open` where most of it
     can be walked, the shut stretch a gap of the class `part-state`.
+- **A person or a book gets no file.** The model holds neither as a record: a place's statement names them
+  (`concepts.md`, the row of #1676). A survey line of the form `person` or `title` is skipped in `city.yaml` with that
+  reason: Nelson Mandela and his Long Walk to Freedom in Cape Town. What ties the person to a place stands in the
+  place's file, as a gap of the class `person-tie` that names the event and its day: his speech from the balcony of
+  the City Hall on 11 February 1990.
+- **A wine estate is an `area`**, the ground a traveller moves about on, under `wineries-and-vineyards`. It is a
+  historic house too only where a visitor enters the manor.
+  - Its `founded` is the year of the grant, the title or the split that made a farm of this name, and `stood` starts in
+    the same year. The manor, the cellar and a rebuilding after a fire are each a `construction` with a note.
+    A fire that took the manor splits no `stood`, which is the estate's: Groot Constantia's of 1925.
+  - A wine route or a wine valley is an `area`, and a farm on it is `within` it: Steenberg in the Constantia valley.
+    The protected origin of its wine is a gap of the class `product-label`.
 - **A recurrence is a season rule, not a gap.** `season_rule` is text, so it holds what months cannot: a
   day of the week, an hour of each day, a day fixed by a moveable feast. The Porta Portese market is held
   every Sunday morning, the noon cannon fires every day, and abbacchio is eaten above all at Easter.
