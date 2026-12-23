@@ -92,6 +92,7 @@ const BASIS_WORDS: Record<Candidate['basis'], string> = {
   near: 'near the point, of the site’s kind',
   numbered: 'carries this component’s number under another inscription',
   toponym: 'near the point, of the site’s kind, and named for a place in the component’s name',
+  own_number: 'carries this component’s own World Heritage number',
 };
 
 /** How far off the candidate stands, in metres or kilometres; or that it states no coordinate. */

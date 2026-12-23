@@ -2,10 +2,11 @@
  * How a World Heritage run's components resolved to their Wikidata items
  * (#1269), in the run's details: how many resolved, the references more than
  * one item carries (left without one, since picking would be guessing), the
- * components whose number Wikidata gives to another part of their site (left
- * without one too, and named beside the item that states the number), and the
- * sites with components left without an item — Frontiers of the Roman Empire –
- * Dacia's 277 components carry no item on Wikidata at all.
+ * components whose number Wikidata gives to another part of their site, and
+ * the ones whose number is on an item refused for them (left without one too,
+ * and named beside the item that states the number), and the sites with
+ * components left without an item — Frontiers of the Roman Empire – Dacia's
+ * 277 components carry no item on Wikidata at all.
  */
 
 import { Box, Link, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
@@ -20,12 +21,13 @@ const itemLink = (item: string, label: string = item) => (
   </Link>
 );
 
-/** The components whose number Wikidata gives to another part of the site, each beside the item that states it. */
-function NumbersOfOtherParts({ numbers }: { numbers: NonNullable<ComponentItems['notBelieved']> }) {
+/** Components left without the item that states their number, for the reason `why`, each beside that item. */
+function NumbersNotBelieved({ numbers, why }: { numbers: NonNullable<ComponentItems['notBelieved']>; why: (one: boolean) => string }) {
+  if (numbers.length === 0) return null;
   return (
     <Box sx={{ mb: 1 }}>
       <Typography variant="body2">
-        {plural(numbers.length, 'component')} left without an item, because Wikidata gives their number to another part of the site:
+        {plural(numbers.length, 'component')} left without an item, because {why(numbers.length === 1)}:
       </Typography>
       <Table size="small" sx={{ width: 'auto' }}>
         <TableHead>
@@ -50,6 +52,7 @@ function NumbersOfOtherParts({ numbers }: { numbers: NonNullable<ComponentItems[
 }
 
 export function ComponentItemsSummary({ items }: { items: ComponentItems }) {
+  const notBelieved = items.notBelieved ?? [];
   return (
     <Box sx={{ mb: 3 }}>
       <Typography variant="subtitle2" color="text.secondary">Components and their Wikidata items</Typography>
@@ -74,7 +77,14 @@ export function ComponentItemsSummary({ items }: { items: ComponentItems }) {
           ))}
         </Box>
       )}
-      {items.notBelieved && items.notBelieved.length > 0 && <NumbersOfOtherParts numbers={items.notBelieved} />}
+      <NumbersNotBelieved
+        numbers={notBelieved.filter(one => !one.refused)}
+        why={one => `Wikidata gives ${one ? 'its' : 'their'} number to another part of the site`}
+      />
+      <NumbersNotBelieved
+        numbers={notBelieved.filter(one => one.refused)}
+        why={one => `the item with ${one ? 'its' : 'their'} number on Wikidata was refused for ${one ? 'it' : 'them'} or taken back`}
+      />
       {items.unresolvedSites.length > 0 && (
         <Box>
           <Typography variant="body2">Sites with components left without an item:</Typography>

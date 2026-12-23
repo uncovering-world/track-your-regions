@@ -774,14 +774,17 @@ function candidateLine(entry: Record<string, unknown>, verb: string): string {
 /**
  * A curator's answer to the candidate Wikidata items of a site's components
  * (#1272), a line per candidate: "Bologa: Castra of Bologa (Q12345) confirmed",
- * "Buciumi: Buciumi (Q67890) not it".
+ * "Buciumi: Buciumi (Q67890) not it"; with how sure Jev was, where the
+ * catalogue took an item off a component on its reading (ADR-0301).
  */
 function formatComponentItemsAnswered(d: Record<string, unknown>): string | null {
   const accepted = Array.isArray(d.accepted) ? d.accepted as Record<string, unknown>[] : [];
   const refused = Array.isArray(d.refused) ? d.refused as Record<string, unknown>[] : [];
   const lines = [
     ...accepted.map(entry => candidateLine(entry, 'confirmed')),
-    ...refused.map(entry => candidateLine(entry, 'not it')),
+    ...refused.map(entry => candidateLine(
+      entry, typeof entry.confidence === 'number' ? `not it, Jev sure at ${entry.confidence.toFixed(2)}` : 'not it',
+    )),
   ];
   return lines.length > 0 ? lines.join('\n') : null;
 }
@@ -1334,7 +1337,8 @@ export function catalogueMerge(entry: { action: string; details?: unknown }): bo
  * (ADR-0271), its *two places* to a near pair Jev was sure of (ADR-0291), its own *part of* read off
  * Wikidata's statement (ADR-0150), a run that refused a place it had let in
  * (#2650), a run that let in a place gone at a date its source gives
- * (ADR-0228), and a group of places (ADR-0260) or two places (ADR-0272) the
+ * (ADR-0228), a kind's record taken off a part it joined by an item that is
+ * another place (ADR-0301), and a group of places (ADR-0260) or two places (ADR-0272) the
  * World Heritage list answered.
  */
 export function catalogueActor(entry: { action: string; details?: unknown }): string | null {
@@ -1349,6 +1353,7 @@ export function catalogueActor(entry: { action: string; details?: unknown }): st
     && details?.catalogue === ON_JEVS_READING) {
     return "The catalogue, on Jev's reading";
   }
+  if (entry.action === 'separated' && details?.catalogue === 'other-place') return 'The catalogue, as the item is another place';
   if (entry.action === 'merge_proposal_answered' && details?.catalogue === 'wikidata') return 'The catalogue — Wikidata';
   if ((entry.action === 'series_question_answered' || entry.action === 'merge_proposal_answered')
     && details?.catalogue === WORLD_HERITAGE_LIST) {
