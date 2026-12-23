@@ -258,15 +258,26 @@ export const PART_WORDS_LOCK = 2118;
  * it committed. Shared keys never wait for each other, so placements still run
  * side by side; a placement waits only while a region edit, a rare admin act,
  * is open, and an edit only for the placements open when it starts.
+ *
+ * Every write that moves a place places it at its commit (#3351), and a write
+ * of a part or a record refreshes regions in its statement, so any writer may
+ * come to a region key. `share_view_trees()` (`db/init/09-placement.sql`) puts
+ * the trees before the first one: `lock_place_regions()` and
+ * `refresh_whole_leaves()` call it, and it shares none for a transaction that
+ * holds a tree alone, the edit itself. An object lock may be held before the
+ * trees, since an edit asks a place only for the key share `OBJECT_LOCK`
+ * allows; so every lock of a place's row is that one, never `FOR UPDATE`.
+ * The crowding recount's key (2201) is the innermost: `recount_crowding()`
+ * places what the transaction moved before it takes that key.
  */
 export const VIEW_TREE_LOCK = 2833;
 
 /**
  * The near-places pairing's key (#2842): `pg_advisory_xact_lock(PAIRING_LOCK, 0)`.
  *
- * The drain (`drainPairing`, `mergeProposalFinder.ts`) takes it exclusive as
- * the first statement of each batch transaction, and every writer that could
- * close a cycle with a batch takes it shared as the first statement of its
+ * The drain (`drainPairing`, `mergeProposalFinder.ts`) takes it exclusive at
+ * the start of each batch transaction, and every writer that could close a
+ * cycle with a batch takes it shared at the start of its
  * own (`holdPairingShared`, `db/experienceWriter.ts`). A batch writes the
  * pairs of its places, the parts Wikidata's statements name or what lies
  * within what, whose triggers take the places' region keys and mark places,
@@ -309,13 +320,11 @@ export const VIEW_TREE_LOCK = 2833;
  * with its marks kept and is redone by the next drain, and a curator's write
  * answers an error the curator can give again.
  *
- * After the view trees: a writer that shares every view's tree
- * (`VIEW_TREE_LOCK`, above) — a merge and its undo — shares the trees first
- * and this key after them, so the trees stay the outermost lock on every path.
- * The drain never takes a tree's key and a region edit never takes this one,
- * so a writer holding one and waiting on the other could meet another writer
- * that took them the other way round only through a waiting drain and a
- * waiting edit; one order on every path rules that out.
+ * After the view trees: whoever takes this key, shared or alone, shares every
+ * view's tree first (`VIEW_TREE_LOCK`, above), since its writes come to region
+ * keys and so to the trees. A holder of this key that asked for the trees
+ * later would wait for a waiting edit, the edit for a writer that holds the
+ * trees, and that writer for this key; one order on every path rules that out.
  *
  * A batch holds it for one batch only (`PAIRING_BATCH`), never across the
  * drain, so a curator's answer waits at most one batch. One drain at a time

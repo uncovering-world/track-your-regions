@@ -618,6 +618,23 @@ the shape through `settle_place_shapes()`, which fires it. An outline is the pla
 `hasPinSql` and `shownByPartsSql` (`backend/src/db/readerPredicates.ts`); crowding, the near-place
 searches and the distance checks measure the pin, through its GiST index `idx_experiences_pin`.
 
+**A write that moves a place places it at its commit** (`db/init/19-derived-at-commit.sql`, #3351,
+[ADR-0283](../decisions/0283-the-target-models-ideas-are-taken-where-one-thing-has-several-writers-and-its-storage-is-not.md) decision 2.3).
+A new place, a changed coordinate, outline, line or pin, and a place folded into another each mark the
+place in `place_ground_marks`. The first deferred trigger of the commit runs `settle_place_ground()`:
+where the ground of every place marked lies, in every world view with geometry, and from there the
+regions each is listed in. However often a transaction moves a place before that, it is placed once.
+
+- No writer calls it. One that reads the regions before its commit may ask for it early, and the commit
+  then places only what moved after that.
+- A placement that fails fails the commit, so an outline and the regions it gives are written together
+  or not at all.
+- Every view's tree is shared before the first region key (`share_view_trees()`), inside the two
+  functions that take those keys, so a writer and a region edit never wait for each other in a cycle
+  (`backend/src/db/locks.ts`). The key of the crowding recount comes after the region keys:
+  `recount_crowding()` places what the transaction moved before it takes its own.
+- A change of a region's own geometry marks no place: Region Assignment places every place of the view.
+
 ## Tile cache busting
 
 Martin caches tile responses in memory. When geometry changes, stale tiles must be invalidated.

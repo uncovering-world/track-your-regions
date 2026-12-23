@@ -89,11 +89,9 @@ beforeEach(async () => {
      SELECT $1, s.kind_id, s.id, 'Q9893001', 'auto', NOW() FROM experience_sources s WHERE s.name = 'Monuments & memorials'`,
     [ARCH],
   );
-  // Placement writes today's site, in its part and in the city above it.
-  await pool.query(
-    `INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'auto'), ($1, $3, 'auto')`,
-    [ARCH, south, city],
-  );
+  // Its commit placed it at today's site, in its part and in the city above it.
+  expect((await pool.query('SELECT region_id FROM experience_regions WHERE experience_id = $1 AND region_id = ANY($2) ORDER BY 1', [ARCH, [city, centre, south]]))
+    .rows.map(row => row.region_id)).toEqual([city, south]);
   await inTransaction(async (client) => {
     const locked = await lockExperience(client, ARCH);
     await writePlacePeriods(client, locked!.lock, 'stood', [{ from: on(1998, 12, 12), ended: false, until: null, ending: null, what: null }],

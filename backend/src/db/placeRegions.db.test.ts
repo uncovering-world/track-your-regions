@@ -314,9 +314,6 @@ describe("a place's regions (ADR-0197)", () => {
 
   it('refreshes the whole a part relation committed while a placement of its part waited for the key', async () => {
     await place(FRONTIER, 'A frontier (place regions fixture)', 10.1, 50.0);
-    // The museum's coordinate has moved into B and is not placed there yet: a
-    // moved coordinate refreshes nothing until placement places it.
-    await moveTo(MUSEUM, 11.0, 50.0);
     const relating = await pool.connect();
     const placing = await pool.connect();
     try {
@@ -325,32 +322,29 @@ describe("a place's regions (ADR-0197)", () => {
       await relating.query('BEGIN');
       await relating.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')`,
         [FRONTIER, MUSEUM]);
-      expect(await rows(FRONTIER)).toEqual([]);
 
-      // Meanwhile the museum is placed in B. Its placement reaches the museum
-      // alone, since the relation is not committed, and waits for the key.
-      await placing.query('BEGIN');
+      // Meanwhile the museum moves into B, and waits for the relation, which
+      // holds the museum. The move places it at its commit (#3351).
       let placed = false;
-      const placement = placing.query('SELECT refresh_place_shape_regions(ARRAY[$1::int], $2)', [MUSEUM, WORLD_VIEW])
-        .then(() => placing.query('SELECT refresh_place_regions(ARRAY[$1::int])', [MUSEUM]))
-        .then(() => { placed = true; });
+      const placement = placing.query(
+        'UPDATE experiences SET location = ST_SetSRID(ST_MakePoint(11.0, 50.0), 4326) WHERE id = $1', [MUSEUM],
+      ).then(() => { placed = true; });
       await new Promise(resolve => setTimeout(resolve, 300));
       expect(placed).toBe(false);
 
-      // Once the relation commits, the refresh reads its reach again and
+      // Once the relation commits, the placement reads its reach and
       // rewrites the frontier from the museum's new placement too.
       await relating.query('COMMIT');
       await placement;
-      await placing.query('COMMIT');
     } finally {
       await relating.query('ROLLBACK').catch(() => {});
-      await placing.query('ROLLBACK').catch(() => {});
       relating.release();
       placing.release();
     }
 
     expect(await rows(MUSEUM)).toEqual(offered(ROOT, LEAF_B));
-    expect(await rows(FRONTIER)).toEqual(offered(ROOT, LEAF_B));
+    // Its own point stands in A, for a curator alone: readers find it by its part.
+    expect(await rows(FRONTIER)).toEqual([[ROOT, 'offered', 'auto'], [LEAF_A, 'scope', 'auto'], [LEAF_B, 'offered', 'auto']]);
   });
 
   it('follows a place whose coordinate moves, and the whole it is a part of, once placement places it', async () => {

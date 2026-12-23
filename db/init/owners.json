@@ -652,6 +652,27 @@
    "function": "shown_follows_source_order",
    "kind": "adr-held derivation",
    "adr": "ADR-0287 d7"
+  },
+  {
+   "trigger": "trg_place_marks_ground_new",
+   "table": "experiences",
+   "function": "mark_place_ground",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_place_marks_ground",
+   "table": "experiences",
+   "function": "mark_place_ground",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_place_ground_settles",
+   "table": "place_ground_marks",
+   "function": "place_ground_settles",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
   }
  ],
  "entry_points": [
@@ -666,6 +687,7 @@
    "function": "refresh_place_shape_regions",
    "does": "writes where each place's ground lies in one world view (its coordinate, outline, line, nearest leaf, or a record of shape none's kind records' points), each leaf with the regions above it",
    "called_by": [
+    "db/init/19-derived-at-commit.sql (settle_place_ground: the places a transaction moved, at its commit)",
     "backend/src/services/sync/regionAssignmentService.ts (placement: a run's moved places, a curator's re-place, the admin panel's Region Assignment)"
    ]
   },
@@ -680,6 +702,7 @@
    "function": "refresh_place_regions",
    "does": "rewrites the automatic experience_regions rows of the places given and every whole above them from where their ground lies, reading no geometry",
    "called_by": [
+    "db/init/19-derived-at-commit.sql (settle_place_ground, after refresh_place_shape_regions)",
     "backend/src/services/sync/regionAssignmentService.ts (placement, after refresh_place_shape_regions)",
     "backend/src/controllers/experience/curationRegionController.ts (a curator withdrawing a manual row)",
     "backend/src/controllers/experience/placeMerge.ts (a merge moving a manual row)"
@@ -1002,7 +1025,7 @@
    "table": "experience_shape_regions",
    "writer": "refresh_place_shape_regions",
    "reader": "refresh_place_regions",
-   "when": "placement, for the places whose ground moved or for every place of a world view; the named rows by refresh_place_named_regions, when a hand placement is written, moved or answered, and by a placement of every place"
+   "when": "at the commit of a write that moved a place, for every place it marked (settle_place_ground), and in a placement of every place of a world view; the named rows by refresh_place_named_regions, when a hand placement is written, moved or answered, and by a placement of every place"
   },
   {
    "table": "experience_border_leaves",
@@ -1150,6 +1173,12 @@
    "writer": "services/dumps/houseArticles/articleTables.ts",
    "reader": "services/dumps/houseArticles/articleTables.ts",
    "when": "a build of the wikipedia-articles copy, as each file is read: every article's and redirect's title with its item; emptied as the edition is kept"
+  },
+  {
+   "table": "place_ground_marks",
+   "writer": "mark_place_ground",
+   "reader": "settle_place_ground",
+   "when": "a write moves a place (its coordinate, outline, line or pin) or folds it into another; the same transaction's commit places every place marked and takes its rows out, so no reader ever finds one"
   }
  ],
  "column_writers": [

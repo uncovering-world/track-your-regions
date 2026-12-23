@@ -88,6 +88,9 @@ beforeEach(async () => {
      SELECT $1, s.kind_id, s.id, 'Q9764001', 'auto', NOW() FROM experience_sources s WHERE s.id = $2`,
     [EXPERIENCE_ID, source.rows[0].id],
   );
+  // Its commit placed it in the square; a boundary moved since leaves it as this.
+  await pool.query('DELETE FROM experience_shape_regions WHERE experience_id = $1', [EXPERIENCE_ID]);
+  await pool.query('DELETE FROM experience_regions WHERE experience_id = $1', [EXPERIENCE_ID]);
   await pool.query(
     `INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'point')`,
     [EXPERIENCE_ID, STALE_ID],

@@ -88,9 +88,7 @@ async function holdViewTree(tx: RegionTx, views: string, params: unknown[]): Pro
  * holds from before its first region lock to its commit (#2833).
  */
 export async function shareViewTrees(client: Pick<PoolClient, 'query'>): Promise<void> {
-  await client.query(
-    `SELECT count(pg_advisory_xact_lock_shared(${VIEW_TREE_LOCK}, v.id)) FROM (SELECT id FROM world_views ORDER BY id) v`,
-  );
+  await client.query('SELECT share_view_trees()');
 }
 
 /** Hold the tree of world view `worldViewId` alone, before a region row of it is locked (`holdViewTree`). */

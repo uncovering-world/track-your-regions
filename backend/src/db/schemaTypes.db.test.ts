@@ -32,6 +32,7 @@ const SAMPLES: Record<string, string> = {
   text: "'a'::text",
   name: "'a'::name",
   uuid: 'gen_random_uuid()',
+  xid8: 'pg_current_xact_id()',
   daterange: "'[2020-01-01,2020-02-01)'::daterange",
   timestamptz: 'now()',
   timestamp: "now()::timestamp",

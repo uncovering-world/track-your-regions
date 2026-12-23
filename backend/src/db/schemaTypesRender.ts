@@ -75,6 +75,8 @@ export const SCALAR_TYPES: Record<string, string> = {
   text: 'string',
   name: 'string',
   uuid: 'string',
+  // A transaction's id, 64 bits wide: read back as text, like an int8.
+  xid8: 'string',
   daterange: 'string',
   timestamptz: 'Date',
   timestamp: 'Date',

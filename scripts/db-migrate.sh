@@ -494,8 +494,8 @@ error_sqlstate() {
 # a transaction that reads and writes the tables a domain file re-creates the
 # triggers of, so a retry alone can meet the next batch in the same cycle. The
 # file holds no lock while it waits, and a writer that takes the key shared
-# holds none a domain file asks for when it does (a merge holds only its view
-# trees, having read world_views), so none of them waits on the file in a
+# holds none a domain file asks for when it does (only the view trees, having
+# read world_views), so none of them waits on the file in a
 # cycle. Per file, not across the run: a batch waits one file at most. That
 # file can itself wait on a table a session outside the key holds, as
 # 09-placement.sql waits out a placement rebuild that writes experience_regions

@@ -100,8 +100,6 @@ async function seed(
      VALUES ($1, $2, $3, $4, 'auto', NOW()) RETURNING id`,
     [id, source.kindId, source.id, source.scheme === 'wikidata' ? `Q${id}001` : `${id}`],
   )).rows[0].id;
-  await pool.query(
-    `INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'manual')`, [id, region.id]);
   await inTransaction(async (client) => {
     const locked = await lockExperience(client, id);
     await writePlacePeriods(client, locked!.lock, 'stood', periods, { sourceId: source.id, decidedBy: null });

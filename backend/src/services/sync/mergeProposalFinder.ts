@@ -917,6 +917,7 @@ async function pairRound(
   for (const step of steps) {
     for (let at = 0; at < round.places.length; at += batch) {
       await client.query('BEGIN');
+      await client.query('SELECT share_view_trees()');
       await client.query('SELECT pg_advisory_xact_lock($1, 0)', [PAIRING_LOCK]);
       await step(round.places.slice(at, at + batch));
       await client.query('COMMIT');
