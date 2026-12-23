@@ -491,6 +491,20 @@ describe('a component number that is not believed', () => {
     expect(resolution.notBelieved).toEqual([]);
   });
 
+  it('resolves an item refused for the line to none and says so, and the line that was not refused to it', () => {
+    const facts = indexWorldHeritageFacts([
+      stating('1448rev-002', 'Q64787575', DAURSKY, 'Point(116.0 50.19722)'),
+    ] as never);
+    const refusing = (refused: string[]) => resolveComponents(facts, '1448', [{ ...daursky, refused }]);
+
+    expect(refusing(['Q64787575'])).toMatchObject({ resolved: 0, items: [{ item: null }] });
+    expect(refusing(['Q64787575']).notBelieved).toEqual([
+      { ref: '1448rev-002', name: DAURSKY, item: 'Q64787575', label: DAURSKY, refused: true },
+    ]);
+    // A no to another item says nothing of this one: Wikidata has since put the number right.
+    expect(refusing(['Q64787655'])).toMatchObject({ resolved: 1, notBelieved: [] });
+  });
+
   it('reads every point an item states, and none on another globe', () => {
     const two = indexWorldHeritageFacts([
       stating('1448rev-003', 'Q64787655', 'Mongol Daguur SPNA', 'Point(115.0675 49.82944)|Point(114.6411 49.5464)'),
@@ -525,8 +539,8 @@ describe("a component's picture and description", () => {
   it("gives a resolved component its item's picture, description and article (#1963), and an item that states none takes them away", () => {
     const resolution = resolveComponents(index, '1363', refs('1363-002', '1363-061', '1363-099'));
     expect(componentContents(index, '1363', resolvedComponents(resolution))).toEqual([
-      { ref: '1363-002', image: RIESI, description: 'prehistoric pile dwelling in Switzerland', article: 'https://en.wikipedia.org/wiki/Riesi' },
-      { ref: '1363-061', image: null, description: null, article: null },
+      { ref: '1363-002', item: 'Q2108011', image: RIESI, description: 'prehistoric pile dwelling in Switzerland', article: 'https://en.wikipedia.org/wiki/Riesi' },
+      { ref: '1363-061', item: 'Q2108010', image: null, description: null, article: null },
     ]);
   });
 
@@ -535,7 +549,7 @@ describe("a component's picture and description", () => {
       binding('291-004', 'Q681861', `${COMMONS}Loreto.jpg`, 'Jesuit reduction in Misiones'),
     ] as never);
     expect(componentContents(guarani, '275', resolvedComponents(resolveComponents(guarani, '275', refs('291-004'))))).toEqual([
-      { ref: '291-004', image: `${COMMONS}Loreto.jpg`, description: 'Jesuit reduction in Misiones', article: null },
+      { ref: '291-004', item: 'Q681861', image: `${COMMONS}Loreto.jpg`, description: 'Jesuit reduction in Misiones', article: null },
     ]);
   });
 

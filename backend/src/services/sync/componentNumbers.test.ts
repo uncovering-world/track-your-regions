@@ -87,6 +87,17 @@ describe('a number the site\'s own list gives to another part', () => {
     ])).toEqual([]);
   });
 
+  it('refuses an item for the line it was refused for alone, and doubts no other line for it: Trelleborg', () => {
+    const lines = [
+      line('Aggersborg', [9.255, 56.9956], { label: 'Aggersborg', at: [9.2553, 56.9954] }),
+      // The church of another place, 30 km from its line: believed while nothing contradicts the site's numbers.
+      line('Fyrkat', [9.7703, 56.6233], { label: 'Hobro', at: [9.8, 56.9] }),
+      { ...line('Trelleborg', [11.2653, 55.3942], { label: 'Trelleborg', at: [13.1475, 55.3764] }), refused: true },
+    ];
+    expect(refused(lines)).toEqual(['Trelleborg']);
+    expect(refused(lines.map(one => ({ ...one, refused: false })))).toEqual([]);
+  });
+
   it('takes the nearest of the points an item states', () => {
     const twoPoints = (own: At): NumberedLine => ({
       name: 'Trewavas', lon: -5.3647, lat: 50.0939,

@@ -335,8 +335,10 @@ export const ComponentItems = z.strictObject({
   notBelieved: z.array(z.strictObject({
     site: z.string(), ref: z.string(), name: z.string().nullable().describe('The component as the list names it.'),
     item: z.string(), label: z.string().nullable().describe("The item's English label."),
+    refused: z.literal(true).optional()
+      .describe('Set where the item was refused for the component, by a curator or by the catalogue, or taken back from it (ADR-0301), whatever the list says.'),
   })).optional()
-    .describe("Components whose number Wikidata gives to an item the site's own list says is another part (ADR-0298): resolved to none. Absent from a run made before the rule."),
+    .describe("Components whose number Wikidata gives to an item that is not theirs: the site's own list says it is another part (ADR-0298), or it was refused for the component (ADR-0301). Resolved to none. Absent from a run made before the rule."),
   unresolvedSites: z.array(z.strictObject({
     site: z.string(), name: z.string(), resolved: z.number().int(), total: z.number().int(),
   })).describe('The sites with a component left without an item, most left first, at most fifty.'),

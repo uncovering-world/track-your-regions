@@ -25579,9 +25579,10 @@
               "part_of",
               "near",
               "numbered",
-              "toponym"
+              "toponym",
+              "own_number"
             ],
-            "description": "The rule that found it: the item says it is part of the site, lies near the component and is of its kind, carries the component's number under another inscription, or lies near the component, is of its kind and its label holds a place name of the component's."
+            "description": "The rule that found it: the item says it is part of the site, lies near the component and is of its kind, carries the component's number under another inscription, or lies near the component, is of its kind and its label holds a place name of the component's; or, for own_number, the component held it by its own World Heritage number until the catalogue refused it (ADR-0301), which a curator took back."
           },
           "itemLatitude": {
             "description": "Where the item stands, nearest the component; null on a proposal that kept none.",
@@ -25808,7 +25809,7 @@
             "description": "Component references more than one Wikidata item carries: resolved to none."
           },
           "notBelieved": {
-            "description": "Components whose number Wikidata gives to an item the site's own list says is another part (ADR-0298): resolved to none. Absent from a run made before the rule.",
+            "description": "Components whose number Wikidata gives to an item that is not theirs: the site's own list says it is another part (ADR-0298), or it was refused for the component (ADR-0301). Resolved to none. Absent from a run made before the rule.",
             "type": "array",
             "items": {
               "type": "object",
@@ -25835,6 +25836,11 @@
                     "string",
                     "null"
                   ]
+                },
+                "refused": {
+                  "description": "Set where the item was refused for the component, by a curator or by the catalogue, or taken back from it (ADR-0301), whatever the list says.",
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
