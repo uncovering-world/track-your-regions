@@ -46,16 +46,15 @@ function repoText(path) {
 }
 
 /**
- * Whether a changed path is one of the modules a measurement reads (#3224).
- * The closure is walked only when a changed path could be in it at all.
+ * The changed paths that owe a `local` entry: its own `files`, and the modules
+ * it measures (#3224). A closure is walked only when a changed path could be in
+ * it at all.
  */
-function reachesAny(reaches, changed, read) {
+export function pathsOwing({ files = [], reaches = [] }, changed, read = repoText) {
   const candidates = changed.filter((path) => /\.(?:[cm]?[jt]sx?|css|json)$/.test(path));
-  if (!candidates.length) return false;
-  return reaches.some((spec) => {
-    const closure = importClosure({ ...spec, read });
-    return candidates.some((path) => closure.has(path));
-  });
+  const closures = candidates.length ? reaches.map((spec) => importClosure({ ...spec, read })) : [];
+  return changed.filter((path) =>
+    files.some((file) => path === file || (file.endsWith('/') && path.startsWith(file))) || closures.some((closure) => closure.has(path)));
 }
 
 /**
@@ -75,8 +74,7 @@ export function stackVerdicts(decision, read = repoText) {
       const due = (gate.local ?? []).filter((entry) =>
         decision.everything
         || entry.reads.some((id) => decision.inputs.has(id))
-        || (entry.files ?? []).some((file) => changed.some((path) => path === file || (file.endsWith('/') && path.startsWith(file))))
-        || (entry.reaches !== undefined && reachesAny(entry.reaches, changed, read)));
+        || pathsOwing(entry, changed, read).length > 0);
       // A measurement another owed one includes is not owed beside it:
       // perf:local runs the latency probe as its last step.
       const covered = new Set(due.map((entry) => entry.covers).filter(Boolean));

@@ -218,10 +218,15 @@ describe('what the runner says it did', () => {
     const hotHandler = 'backend/src/controllers/experience/worldPointsController.ts';
     const entry = 'frontend/src/main.tsx';
     expect(owed([hotHandler])).toEqual(['npm run perf:api']);
-    expect(owed(['db/migrations/060-x.sql'])).toEqual(['npm run perf:api']);
+    // A migration may rewrite rows, so it owes the comparison with the lists too (ADR-0308).
+    expect(owed(['db/migrations/060-x.sql'])).toEqual(['./scripts/rule-copy.sh', 'npm run perf:api']);
     expect(owed([entry])).toEqual(['npm run perf:local']);
-    // perf:local runs the probe as its last step, so it is not owed beside it.
-    expect(owed(['packages/shared/src/pictures.ts'])).toEqual(['npm run perf:local']);
+    // perf:local runs the probe as its last step, so it is not owed beside it. A run
+    // reads the shared rule of pictures, so the lists are compared too (ADR-0308).
+    expect(owed(['packages/shared/src/pictures.ts'])).toEqual(['./scripts/rule-copy.sh', 'npm run perf:local']);
+    // A question to a model holds the line its reading is taken by; the client that asks it holds none.
+    expect(owed(['backend/src/services/jev/homeQuestion.ts'])).toEqual(['./scripts/rule-copy.sh']);
+    expect(owed(['backend/src/services/jev/jevClient.ts'])).toEqual([]);
     expect(owed([entry, hotHandler])).toEqual(['npm run perf:local']);
     // What a route file wires around a probed handler — its rate limiter, the
     // query schema it parses — owes the probe, though the controller imports
@@ -242,7 +247,7 @@ describe('what the runner says it did', () => {
     expect(owed(['scripts/perf-local.sh'])).toEqual(['npm run perf:local']);
     // A change only every gate can answer for owes everything once.
     expect(stackVerdicts(decide({ paths: null })).filter((gate) => gate.verdict === 'run here')
-      .map((gate) => gate.command.join(' '))).toEqual(['npm run perf:local']);
+      .map((gate) => gate.command.join(' '))).toEqual(['./scripts/rule-copy.sh', 'npm run perf:local']);
     const listed = capture(decide({ paths: [entry] }), 'stack', { spawn: fakeSpawn() });
     expect(listed.printed).toContain("where CI's lane weighs a fixture");
   });

@@ -38,8 +38,13 @@ tie. No line where there is no issue. -->
 
 ### What it did to the lists
 
-<!-- Where the order of the missing kinds moved: npm run kinds:rank -- --since origin/main. Remove it elsewhere. -->
+<!-- Where a rule of the catalogue changed (/lists-compare), or the order of the missing kinds moved
+(npm run kinds:rank -- --since origin/main). Remove it elsewhere: scripts/pr-description.mjs says when it is owed. -->
 
+- **Compared:** <!-- the command, both commits and the state's date; or "no row moves", and what shows it -->
+- **Lost:** <!-- each entry by name, with a word: meant and why, or a defect and who owns it -->
+- **Gained:** <!-- by name, the best known first -->
+- **Outside the lists:** <!-- how many places came, went or changed, and a few read by eye -->
 - **Kinds that moved:** <!-- each, with its old place and its new one -->
 - **Their issues:** <!-- what /coverage-check kinds corrected, filed or put to the maintainer -->
 
