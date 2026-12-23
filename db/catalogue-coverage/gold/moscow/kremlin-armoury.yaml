@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kremlin-armoury
+ids: {wikidata: Q1304121}
+statements:
+  name: Kremlin Armoury
+  alias: [Оружейная палата, Armoury Chamber, Kremlin Armory]
+  shape: point
+  location: {lat: 55.74958, lon: 37.61341}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-kremlin, role: feature, source: "https://kreml.ru/ru/museums/oruzeinaia-palata/istoriia-1", note: "a house of its own within the Grand Kremlin Palace, inside the walls, with a ticket of its own"}
+  founded: {from: "1806", source: "https://kreml.ru/ru/museums/oruzeinaia-palata/istoriia-1", note: "the decree of Alexander I, of 10 March, that made the old treasury a museum. As a store of the tsars' arms it is of the 16th century"}
+  stood: {from: "1851", source: "https://kreml.ru/ru/museums/oruzeinaia-palata/arxitektura-3", note: "the present house. The museum's first one stood at the Trinity Gate, made into barracks later and pulled down in 1959 for the Palace of Congresses"}
+  construction: {from: "1844", until: "1851", source: "https://kreml.ru/ru/museums/oruzeinaia-palata/arxitektura-3", note: "on the ground of the old Carriage Yard, in one group with the Grand Kremlin Palace; the Russian article begins the building in 1849"}
+  maker: {value: Konstantin Thon, role: architect, source: "https://kreml.ru/ru/museums/oruzeinaia-palata/istoriia-1"}
+  use: {value: museum, from: "1852", source: "https://kreml.ru/ru/museums/oruzeinaia-palata/istoriia-1", note: "the year the collection was moved in from the first house, where it was opened in 1816 by this page and in 1813-1814 by the Russian article. That article has it open to nobles and merchants at first and to all since 1918, when things from seized estates, churches and monasteries were added"}
+  access: {value: open, source: "https://kreml.ru/ru/tickets", note: "a ticket of its own, 1,400 roubles, for one of four sessions a day, at 10:00, 12:00, 14:30 and 16:30; the way in is by the Borovitskaya Gate. It lets one walk on the grounds and Cathedral Square too, but not into the churches; no pictures may be taken inside (https://kreml.ru/ru/services/frequent-questions)"}
+  season_rule: {value: "every day but Thursday; shut on 31 December, open from 12:00 on 1 January 2027", source: "https://kreml.ru/ru"}
+  visible: something
+  address: "Moscow Kremlin"
+  website: "https://kreml.ru/ru/museums/oruzeinaia-palata"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kremlin_Armoury"
+  picture: "Armoury-flickr.jpg"
+kinds:
+  art-museums: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kremlin_Armoury"
+  - "https://ru.wikipedia.org/wiki/Оружейная_палата"
+  - "https://kreml.ru/ru"
+  - "https://kreml.ru/ru/tickets"
+  - "https://kreml.ru/ru/services/frequent-questions"
+  - "https://kreml.ru/ru/museums/oruzeinaia-palata/istoriia-1"
+  - "https://kreml.ru/ru/museums/oruzeinaia-palata/arxitektura-3"
+unmodelled: []
+notes: |
+  The treasury of the tsars, shown in nine halls: the crown called the Cap of Monomakh and other regalia, ivory and silver
+  thrones, coronation dresses, arms and armour, carriages, embassy gifts, and ten imperial Easter eggs of Fabergé in hall 2.
+  Its first house was by Ivan Yegotov.
+  In 1930 more than 318 things were taken from the display by a body called Antikvariat to be sold, by the Russian article.
+  The Diamond Fund, on the ground floor of the same house, is another museum with its own ticket desk.
+  The coordinates of the Russian article fall north-east of the house; those of Wikidata are used.

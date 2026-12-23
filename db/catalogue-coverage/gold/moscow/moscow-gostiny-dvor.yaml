@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-gostiny-dvor
+ids: {wikidata: Q4441034}
+statements:
+  name: Moscow Gostiny Dvor
+  alias: [Старый Гостиный двор, Гостиный двор, Old Merchant Court, Gostiny Dvor]
+  shape: point
+  location: {lat: 55.75361, lon: 37.62556}
+  placed_in: Russia > Moscow
+  within: {value: kitay-gorod, source: "https://en.wikipedia.org/wiki/Moscow_Gostiny_Dvor", note: "the whole block between Ilyinka and Varvarka"}
+  stood:
+    - {from: "159X", until: "1789~", reason: demolished, source: "https://en.wikipedia.org/wiki/Moscow_Gostiny_Dvor", note: "the brick court; a part of it had fallen in July 1786, by the Russian article, which dates the first stone court to 1641"}
+    - {from: "1805", source: "https://en.wikipedia.org/wiki/Moscow_Gostiny_Dvor"}
+  construction:
+    - {until: "159X", source: "https://en.wikipedia.org/wiki/Moscow_Gostiny_Dvor", note: "of brick"}
+    - {from: "1638", until: "1641", source: "https://en.wikipedia.org/wiki/Moscow_Gostiny_Dvor", note: "much changed"}
+    - {from: "1661", until: "1665", source: "https://ru.wikipedia.org/wiki/Старый_Гостиный_двор", note: "enlarged towards Varvarka"}
+    - {from: "1789", until: "1805", source: "https://ru.wikipedia.org/wiki/Варварка", note: "the present house; the infobox of its own Russian article begins in 1790, the year the old rooms and the ground were sold"}
+    - {from: "1812", until: "1830", source: "https://ru.wikipedia.org/wiki/Старый_Гостиный_двор", note: "after the fire of 1812"}
+    - {from: "1903", until: "1905", source: "https://ru.wikipedia.org/wiki/Варварка", note: "enlarged; by its own Russian article the middle part, on Khrustalny Lane, was rebuilt, https://ru.wikipedia.org/wiki/Старый_Гостиный_двор"}
+    - {from: "1996", until: "2000", source: "https://ru.wikipedia.org/wiki/Варварка", note: "attics added and the yard of 12,000 square metres roofed with glass; this page has 1995-2000"}
+  maker:
+    - {value: Giacomo Quarenghi, role: architect, source: "https://en.wikipedia.org/wiki/Moscow_Gostiny_Dvor", note: "the design of the present house"}
+    - {value: Semyon Karin, role: architect, source: "https://ru.wikipedia.org/wiki/Старый_Гостиный_двор", note: "built it with Selekhov, off Quarenghi's plan where the slope asked for it"}
+    - {value: Ivan Selekhov, role: architect, source: "https://ru.wikipedia.org/wiki/Старый_Гостиный_двор"}
+    - {value: Ivan Yegotov, role: architect, source: "https://ru.wikipedia.org/wiki/Варварка", note: "built it with Karin and Selekhov"}
+    - {value: Joseph Bové, role: architect, source: "https://en.wikipedia.org/wiki/Moscow_Gostiny_Dvor", note: "the work after the fire, finished in 1830"}
+    - {value: Karl Gippius, role: architect, source: "https://ru.wikipedia.org/wiki/Старый_Гостиный_двор", note: "the design of the works begun in 1903"}
+  use:
+    - {value: "merchants' shops and stores", from: "159X", until: "", source: "https://en.wikipedia.org/wiki/Moscow_Gostiny_Dvor"}
+    - {value: offices, from: "1923", until: "", source: "https://en.wikipedia.org/wiki/Moscow_Gostiny_Dvor", note: "a shelter from bombs in the war, by the Russian article"}
+    - {value: "hall for exhibitions, fairs and balls", from: "2000", source: "https://ru.wikipedia.org/wiki/Старый_Гостиный_двор"}
+  access: {value: open, source: "https://xn--b1abdpfxffsdl4i.xn--80adxhks/", note: "by ticket of what is on in the roofed yard, by a page that says it is not the hall's own: a New Year show for children from 20 December 2026 to 13 January 2027, a book fair in January. No page read gives hours outside events"}
+  visible: something
+  address: "ulitsa Ilyinka 4; ulitsa Varvarka 3"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Gostiny_Dvor"
+  picture: "Гостиный двор, Москва.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Gostiny_Dvor"
+  - "https://ru.wikipedia.org/wiki/Старый_Гостиный_двор"
+  - "https://ru.wikipedia.org/wiki/Варварка"
+  - "https://xn--b1abdpfxffsdl4i.xn--80adxhks/"
+  - "https://travel2moscow.com/walking/ulitsa-varvarka-peshkom-marshrut/"
+unmodelled: []
+notes: |
+  A trading court the size of a city block, with Corinthian columns and arcades on every side and a yard under glass.
+  Merchants had a walled court here by the 1520s, when Sigismund von Herberstein wrote of it.
+  Diggers of the 1990s found a hoard of 95,000 silver coins under it, shown now in the Museum of the Archaeology of Moscow.
+  Whether anyone may cross the yard on a day without an event is not told by any page read.
+  No website of its own was found. The one the Russian article names says that it is not official, and the address the English one
+  gives holds a site on birthday discounts.

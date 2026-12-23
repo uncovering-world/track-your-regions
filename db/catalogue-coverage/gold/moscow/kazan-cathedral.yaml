@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kazan-cathedral
+ids: {wikidata: Q1140402}
+statements:
+  name: Kazan Cathedral
+  alias: [Казанский собор, Cathedral of Our Lady of Kazan]
+  shape: point
+  location: {lat: 55.75541, lon: 37.61925}
+  placed_in: Russia > Moscow
+  within: {value: red-square, source: "https://en.wikipedia.org/wiki/Red_Square", note: "at the north corner, where Nikolskaya Street begins"}
+  stood:
+    - {from: "1625-10", until: "1632", reason: destroyed, source: "https://en.wikipedia.org/wiki/Kazan_Cathedral,_Moscow", note: "the wooden church, burnt; the month and a fire in 1630 are of the Russian article, https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)"}
+    - {from: "1636-10", until: "1936", reason: demolished, source: "https://en.wikipedia.org/wiki/Kazan_Cathedral,_Moscow", note: "the brick church; its bell tower went first, in 1929, by the Russian article, https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)"}
+    - {from: "1993-11-04", source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "built again and consecrated by Patriarch Alexy II"}
+  construction:
+    - {until: "1625", source: "https://en.wikipedia.org/wiki/Kazan_Cathedral,_Moscow", note: "of wood, with Prince Pozharsky's money"}
+    - {until: "1636", source: "https://en.wikipedia.org/wiki/Kazan_Cathedral,_Moscow", note: "of brick, by order of Tsar Michael"}
+    - {from: "1801", until: "1805", source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "the tent-roofed bell tower taken down, and four years later a new one of two tiers built over the west porch"}
+    - {from: "1865", until: "1865", source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "a third tier of the bell tower and new fronts"}
+    - {from: "1925", until: "1930~", source: "https://travel2moscow.com/temples/kazanskiy-sobor-na-krasnoy-ploschadi/", note: "the old look given back to the outside; the English article has 1929-1932, and by the Russian one the work was never finished"}
+    - {from: "1990", until: "1993", source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "on the old foundations, in the forms of the 17th century"}
+  maker:
+    - {value: Nikolay Kozlovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "the fronts of 1865"}
+    - {value: Pyotr Baranovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "the restoration begun in 1925; his measurements served the rebuilding"}
+    - {value: Oleg Zhurin, role: architect, source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "the building of 1990-1993"}
+    - {value: Gennady Mokeev, role: architect, source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "the design of 1990-1993, with Zhurin"}
+  use:
+    - {value: church, from: "1625-10", until: "", source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "a parish still held it in 1925; no page read dates the last service"}
+    - {value: "store of marble for the metro", until: "1936", source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "just before it was pulled down"}
+    - {value: church, from: "1993-11-04", source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)"}
+  not_in_worship: {until: "1936", source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "it was a store by then; no page read says since when"}
+  dedicated_to: {value: Q540173, source: "https://en.wikipedia.org/wiki/Kazan_Cathedral,_Moscow", note: "the icon of Our Lady of Kazan"}
+  commemorates: {value: Q4303874, source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "the victory of 1612 at Moscow, which Pozharsky laid to the icon"}
+  access: {value: open, source: "https://travel2moscow.com/temples/kazanskiy-sobor-na-krasnoy-ploschadi/", note: "free, every day 8:00-20:00, during services too; no shorts and shoulders covered. Photographs may be taken, a flash is not welcome"}
+  visible: something
+  address: "ulitsa Nikolskaya 3"
+  website: {value: "http://www.kazanski-sobor.ru/", source: "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)", note: "it was not opened: its certificate is of another name"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kazan_Cathedral,_Moscow"
+  picture: "Kazan Cathedral in Red Square.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Kazan_Cathedral,_Moscow"
+  - "https://ru.wikipedia.org/wiki/Казанский_собор_(Москва)"
+  - "https://en.wikipedia.org/wiki/Red_Square"
+  - "https://travel2moscow.com/temples/kazanskiy-sobor-na-krasnoy-ploschadi/"
+unmodelled:
+  - fact: "The brick Kazan Cathedral of 1636 is given to Abrosim Maksimov, and by another account to Semyon Glebov and Naum Petrov"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The archpriests Ivan Neronov and, after him, Avvakum served in the Kazan Cathedral in the middle of the 17th century, and were arrested in it for refusing the reform of Patriarch Nikon"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  The first church of Moscow to be built again whole after the Soviet demolitions, by the English article.
+  Between 1936 and 1990 the ground held a pavilion for the Third International by Boris Iofan, then a summer café with a fountain.
+  A copy of the Kazan icon was brought here on 4 November 2023; Patriarch Kirill holds it for the one that was with Pozharsky's
+  army.
+  The liturgy is at 8:30 on weekdays and at 10:00 on Sundays, by the city guide.

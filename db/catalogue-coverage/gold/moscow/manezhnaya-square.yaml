@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manezhnaya-square
+ids: {wikidata: Q2253418}
+statements:
+  name: Manezhnaya Square
+  alias: [Манежная площадь, Manege Square]
+  shape: area
+  location: {lat: 55.75583, lon: 37.61472}
+  placed_in: Russia > Moscow
+  stood: {from: "1798", source: "https://en.wikipedia.org/wiki/Manezhnaya_Square,_Moscow", note: "as Moiseyevskaya Square, on the ground of a convent pulled down"}
+  construction:
+    - {from: "1932", until: "1938", source: "https://ru.wikipedia.org/wiki/Манежная_площадь_(Москва)", note: "made its present size by pulling down the quarter round it"}
+    - {from: "1993", until: "1997", source: "https://ru.wikipedia.org/wiki/Манежная_площадь_(Москва)", note: "shut to traffic; the mall under it, the fountains and the glass cupola"}
+  maker: {value: Zurab Tsereteli, role: artist, source: "https://en.wikipedia.org/wiki/Manezhnaya_Square,_Moscow", note: "the fountains and figures of the 1990s"}
+  use:
+    - {value: "square with traffic, and ground for meetings", from: "1938", until: "1993", source: "https://ru.wikipedia.org/wiki/Манежная_площадь_(Москва)"}
+    - {value: "square for people on foot, over a mall", from: "1997", source: "https://en.wikipedia.org/wiki/Manezhnaya_Square,_Moscow"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Manezhnaya_Square,_Moscow"}
+  visible: something
+  address: "Manezhnaya ploshchad"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manezhnaya_Square,_Moscow"
+  picture: "Вид на Исторический музей в сторону Красной площади.jpg"
+  outline: {osm: relation/1362334}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Manezhnaya_Square,_Moscow"
+  - "https://ru.wikipedia.org/wiki/Манежная_площадь_(Москва)"
+  - "https://travel2moscow.com/capital/puteshestvie-v-rozhdestvo-2026-2027/"
+unmodelled: []
+notes: |
+  The open ground between the Manege, the Historical Museum and the Hotel Moskva, before the Iberian Gate. St George stands on
+  the glass cupola, which is a clock of the northern half of the world; Marshal Zhukov rides before the museum since 1995.
+  The square was given the name of the Manege in 1931, was the Square of the 50th Anniversary of October from 1967 to 1990, and
+  then took its name back.
+  The mall Okhotny Ryad lies under it, about 300 m long. Meetings of up to 300,000 people were held here in 1990.
+  In December 2026 it holds a Christmas town of the city's festival, from 11 December to 10 January, free to enter.

@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-kremlin
+ids: {wikidata: [Q133274, Q4304009]}
+statements:
+  name: Moscow Kremlin
+  alias: [Московский Кремль, Kremlin, Moscow Kremlin Museums]
+  shape: area
+  location: {lat: 55.75167, lon: 37.61778}
+  placed_in: Russia > Moscow
+  part_of: {value: kremlin-and-red-square, role: component, source: "https://en.wikipedia.org/wiki/Kremlin", note: "with Red Square the World Heritage property 545"}
+  stood:
+    - {from: "1156", until: "1238", reason: destroyed, source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the earth and timber fort of Yuri Dolgoruky, taken and destroyed by the Tatars; the English article gives 1237"}
+    - {from: "1264~", source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "by this year it was the seat of the princes of Moscow again; no page dates the fort built after 1238. The walls that stand are of 1485-1516"}
+  construction:
+    - {from: "1156", until: "", source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the fort of Yuri Dolgoruky"}
+    - {until: "1339", source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "walls and towers of oak, under Ivan Kalita"}
+    - {from: "1366", until: "1368", source: "https://en.wikipedia.org/wiki/Kremlin", note: "walls of white limestone, under Dmitry Donskoy"}
+    - {from: "1485", until: "1516", source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/basni", note: "the brick walls and towers that stand, in the line of the white ones and over a larger ground; the English article ends them in 1495"}
+    - {from: "16XX", until: "16XX", source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/basni", note: "the tent roofs of the towers"}
+    - {from: "1702", until: "1736", source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/ploshhadi", note: "the Arsenal"}
+    - {from: "1776", until: "1787", source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/ploshhadi", note: "the Senate"}
+    - {from: "178X", until: "", source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "a stretch of the south wall and three of its towers built again; it had been taken down in 1771-1773 for a palace by Vasily Bazhenov that was given up"}
+    - {from: "1815", until: "1836", source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the walls, towers and Arsenal that the French blew up in 1812 built again"}
+    - {from: "1959", until: "1961", source: "https://en.wikipedia.org/wiki/Kremlin", note: "the Palace of Congresses, now the State Kremlin Palace; the Russian article begins it in 1958"}
+  maker:
+    - {value: Anton Fryazin, role: architect, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/basni", note: "the walls and towers of 1485-1516"}
+    - {value: Marco Ruffo, role: architect, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/basni", note: "the walls and towers of 1485-1516; the page calls him Marco Fryazin"}
+    - {value: Pietro Antonio Solari, role: architect, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/basni", note: "the walls and towers of 1485-1516"}
+    - {value: Aloisio da Carcano, role: architect, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/basni", note: "the walls and towers of 1485-1516; the page calls him Aleviz Fryazin the Old"}
+    - {value: Matvey Kazakov, role: architect, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/ploshhadi", note: "the Senate"}
+    - {value: Joseph Bové, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "some of the towers rebuilt after 1812"}
+    - {value: Alexey Bakarev, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the Arsenal rebuilt in 1815-1828"}
+    - {value: Ivan Mironovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the Arsenal rebuilt in 1815-1828"}
+    - {value: Ivan Tamansky, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the Arsenal rebuilt in 1815-1828"}
+    - {value: Yevgraf Tyurin, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the Arsenal rebuilt in 1815-1828"}
+    - {value: Mikhail Posokhin, role: architect, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/ploshhadi", note: "led the design of the Palace of Congresses"}
+    - {value: Ashot Mndoyants, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the Palace of Congresses, with Posokhin"}
+    - {value: Yevgeny Stamo, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the Palace of Congresses, with Posokhin"}
+    - {value: Pavel Shteller, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the Palace of Congresses, with Posokhin"}
+    - {value: Nikolai Shchepetilnikov, role: architect, source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the Palace of Congresses, with Posokhin"}
+  use:
+    - {value: "seat of the princes, grand princes and tsars of Moscow", from: "1264", until: "17XX", source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "until the capital went to St Petersburg; emperors were still crowned here"}
+    - {value: "seat of the Soviet government", from: "1918-03", until: "1991-12", source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "its leaders lived here too"}
+    - {value: "museum, in a part of it", from: "1955", source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the cathedrals, the squares between them and the Armoury; the English article has the Kremlin Museums set up in 1961"}
+    - {value: "official residence of the president of Russia", from: "1991", source: "https://ru.wikipedia.org/wiki/Московский_Кремль"}
+  closure: {from: "1918", until: "1955", source: "https://ru.wikipedia.org/wiki/Московский_Кремль", note: "the government shut it to the people of the city when it moved in; the museums' page says shut from 1918 to 1953 in one place and since the early 1930s in another, and has the gates open again in June or July 1955"}
+  access: {value: open, source: "https://kreml.ru/ru/tickets", note: "by ticket, through the Kutafya Tower. 1,100 roubles for the grounds, Cathedral Square and its museums, 10:00-17:00 from 1 October to 14 May and 9:30-18:00 from 15 May to 30 September; 1,400 for a session at the Armoury, which goes in by the Borovitskaya Gate. The desks are in the Alexander Garden. The way in may be slowed or narrowed from 20 December 2026 to 10 January 2027 by children's New Year shows (https://kreml.ru/ru)"}
+  season_rule: {value: "every day but Thursday; shut on 31 December, Cathedral Square and the Armoury open from 12:00 on 1 January 2027", source: "https://kreml.ru/ru"}
+  visible: something
+  address: "Moscow Kremlin"
+  website: "https://kreml.ru/ru"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kremlin"
+  picture: "Moscow 05-2012 Kremlin 22.jpg"
+  outline: {osm: relation/1360641}
+kinds:
+  castles-and-fortresses: {}
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kremlin"
+  - "https://ru.wikipedia.org/wiki/Московский_Кремль"
+  - "https://kreml.ru/ru"
+  - "https://kreml.ru/ru/tickets"
+  - "https://kreml.ru/ru/services/frequent-questions"
+  - "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/istoriia"
+  - "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/basni"
+  - "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/arxitektura-2/ploshhadi"
+  - "https://kreml.ru/ru/museums/arxeologiceskii-muzei"
+unmodelled:
+  - fact: "The Senate, where the president has his study, stands inside the walls of the Moscow Kremlin but is no part of what the tickets of the museums open"
+    class: part-state
+    missing: "the rule of access of one part of a place that is otherwise open by ticket"
+  - fact: "The Archaeological Museum of the Chudov Monastery and the walk called Kremlin Garden Square, both in the Moscow Kremlin, are shut in December 2026, the walk for repair of its archaeological windows"
+    class: part-state
+    missing: "the closure of a part of a place that has no file of its own"
+  - fact: "Lenin had his study and flat in the Senate of the Moscow Kremlin from 1918 to 1922, and Stalin after him until 1953"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+  - fact: "Grand Duke Sergei Alexandrovich was killed in the Moscow Kremlin in 1905, near the Nikolskaya Tower, and buried in its Chudov Monastery"
+    class: person-tie
+    missing: "a tie of a person to a place by an event, with its date"
+notes: |
+  The walled hill the city grew from: 2,235 m of brick wall with 20 towers round some 27.5 hectares, 27.7 by the English article.
+  The gate of Red Square, the graves at the wall and the Tomb of the Unknown Soldier are outside it.
+  What the traveller sees inside is Cathedral Square, the Tsar Bell and Tsar Cannon, and by other tickets the Armoury and the
+  Diamond Fund. The Grand Kremlin Palace is not open to people who come alone.
+  In the Soviet years 28 of 54 buildings were pulled down, by the articles: the Chudov and Ascension monasteries in 1929-1930,
+  the Church of the Saviour in the Wood in 1933. The military school put up on the ground of the monasteries was itself taken
+  down in 2014-2016.
+  Stars took the place of the double eagles on four towers in 1935, and ruby ones were set on five in 1937.
+  Shells hit the walls and towers in the fighting of the autumn of 1917.

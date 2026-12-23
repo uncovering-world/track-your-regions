@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zaryadye-park
+ids: {wikidata: Q19908995}
+statements:
+  name: Zaryadye Park
+  alias: [Парк Зарядье]
+  shape: area
+  location: {lat: 55.751, lon: 37.629}
+  placed_in: Russia > Moscow
+  within: {value: kitay-gorod, source: "https://en.wikipedia.org/wiki/Kitay-gorod", note: "the quarter of Zaryadye was its part by the river"}
+  stood: {from: "2017-09-09", source: "https://en.wikipedia.org/wiki/Zaryadye_Park"}
+  construction:
+    - {from: "2014", until: "2017", source: "https://ru.wikipedia.org/wiki/Зарядье_(парк)", note: "on the ground of the Rossiya hotel"}
+    - {until: "2018", source: "https://ru.wikipedia.org/wiki/Зарядье_(парк)", note: "the concert hall, opened on 8 September 2018, and the ice cave, on 17 May"}
+  maker:
+    - {value: Diller Scofidio + Renfro, role: architect, source: "https://ru.wikipedia.org/wiki/Зарядье_(парк)", note: "head of the group that won the competition of 2013"}
+    - {value: Hargreaves Associates, role: designer, source: "https://ru.wikipedia.org/wiki/Зарядье_(парк)", note: "the landscape"}
+    - {value: Citymakers, role: designer, source: "https://ru.wikipedia.org/wiki/Зарядье_(парк)", note: "town planners from Moscow"}
+    - {value: Alexander Ponomarev, role: artist, source: "https://ru.wikipedia.org/wiki/Зарядье_(парк)", note: "the ice cave"}
+    - {value: Alexey Kozyr, role: architect, source: "https://ru.wikipedia.org/wiki/Зарядье_(парк)", note: "the ice cave"}
+  use: {value: public park, from: "2017-09-09", source: "https://en.wikipedia.org/wiki/Zaryadye_Park"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/zaryade/", note: "free, day and night, with the Floating Bridge. The pavilions are by ticket each, on Monday from noon: 1,200 roubles for the flight over Russia, 700 for the media hall, 600 for the ice cave, in August 2026"}
+  visible: something
+  address: "ulitsa Varvarka 6 str. 1"
+  website: {value: "https://www.zaryadyepark.ru", source: "https://travelbelka.ru/ekskursii/mesta/zaryade/", note: "it did not answer in December 2026 and was not read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zaryadye_Park"
+  picture: "Парк Зарядье в Москве. Фото 18.jpg"
+  outline: {osm: relation/1555621}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Zaryadye_Park"
+  - "https://ru.wikipedia.org/wiki/Зарядье_(парк)"
+  - "https://en.wikipedia.org/wiki/Kitay-gorod"
+  - "https://travelbelka.ru/ekskursii/mesta/zaryade/"
+unmodelled: []
+notes: |
+  A park of four landscapes, forest, steppe, tundra and flood meadow, by the river next to Red Square. The Floating Bridge hangs out 70 m
+  over the embankment and back, and shows the Kremlin and St Basil's.
+  The quarter that stood here was pulled down from 1947 for a skyscraper that was never built; the Rossiya hotel took the ground in 1967
+  and was gone by 2007.
+  In the ice cave it is -4 to -9 degrees, and a visit is of six minutes. An underground museum and a concert hall are in the park.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stolovaya-no-57
+statements:
+  name: Stolovaya No. 57
+  alias: [Столовая № 57, Canteen No. 57]
+  shape: point
+  location: {value: {lat: 55.75472, lon: 37.6215}, source: "https://gum.ru/cafe/stolovaya-57/", note: "the point is that of GUM; the canteen is on the 3rd floor, 3rd line"}
+  placed_in: Russia > Moscow
+  within: {value: gum, source: "https://gum.ru/cafe/stolovaya-57/", note: "3rd floor, 3rd line"}
+  founded: {from: "1957?", source: "https://msk1.ru/text/gorod/2024/05/13/73537982/", note: "as canteen combine no. 57, for the World Festival of Youth and Students, by a Moscow news page; the store's own page gives no year"}
+  stood: {from: "1893-12-02", source: "https://gum.ru/history/", note: "as the building of GUM"}
+  use: {value: canteen, source: "https://gum.ru/cafe/stolovaya-57/"}
+  access: {value: open, source: "https://gum.ru/cafe/stolovaya-57/", note: "in GUM, which is open every day 10:00-22:00; a reporter waited 20 minutes in the queue in May 2024 and paid 690 roubles for a dinner"}
+  visible: something
+  address: "Krasnaya ploshchad 3"
+  website: "https://gum.ru/cafe/stolovaya-57/"
+  picture: {rule: "The counter with its trays and dishes, or the sign over the way in", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://gum.ru/cafe/stolovaya-57/"
+  - "https://gum.ru/history/"
+  - "https://msk1.ru/text/gorod/2024/05/13/73537982/"
+unmodelled: []
+notes: |
+  A canteen in the Soviet manner inside GUM: cutlets, herring under a fur coat, borsch, dumplings and stewed fruit, and posters
+  on the walls that tell everyone to clear up after eating. The store warns of a long queue, and says that foreigners love it.
+  No Wikidata item.

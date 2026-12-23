@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: red-square
+ids: {wikidata: Q41116}
+statements:
+  name: Red Square
+  alias: [Красная площадь, Krasnaya ploshchad]
+  shape: area
+  location: {lat: 55.75417, lon: 37.62}
+  placed_in: Russia > Moscow
+  part_of: {value: kremlin-and-red-square, role: component, source: "https://en.wikipedia.org/wiki/Red_Square", note: "with the Kremlin the World Heritage property 545"}
+  stood: {from: "1493", source: "https://en.wikipedia.org/wiki/Red_Square", note: "the first decree of Ivan III to clear the ground before the wall, followed by one of 1495. The Russian article says that later study laid both to ground west of the Neglinnaya and south of the river, and finds the square, as Torg, in a record of 1434"}
+  construction:
+    - {from: "1786", until: "1786", source: "https://en.wikipedia.org/wiki/Red_Square", note: "the Lobnoye Mesto, the stand from which the tsars' decrees were read, built anew in stone"}
+    - {from: "1804", until: "1804", source: "https://ru.wikipedia.org/wiki/Красная_площадь", note: "paved with stone for the first time"}
+    - {from: "1813", until: "", source: "https://en.wikipedia.org/wiki/Red_Square", note: "after the fire of 1812: the moat along the Kremlin wall filled in and planted with trees, and the row of shops beside it pulled down. The Russian article begins the works three years after the fire and adds new paving"}
+    - {from: "1930", until: "1930", source: "https://ru.wikipedia.org/wiki/Красная_площадь", note: "the setts of dark stone laid, before the granite mausoleum was opened"}
+    - {from: "1972", until: "1974", source: "https://ru.wikipedia.org/wiki/Красная_площадь", note: "the setts taken up, sorted and laid again on a bed of concrete"}
+  maker:
+    - {value: Matvey Kazakov, role: architect, source: "https://en.wikipedia.org/wiki/Red_Square", note: "the Lobnoye Mesto of 1786"}
+    - {value: Joseph Bové, role: architect, source: "https://ru.wikipedia.org/wiki/Красная_площадь", note: "the works after the fire of 1812"}
+  access: {value: open, source: "https://travel2moscow.com/attractions/krasnaya-ploschad/", note: "free, day and night. Shut for parades and state ceremonies, and last year from 18:00 on 31 December to 10:00 on 1 January; for this New Year's night the city had not yet said. On days of fairs and feasts there is a check at the ways in (https://travelbelka.ru/ekskursii/mesta/krasnaya-ploschad/). A skating rink stands on it since 28 November 2026, by ticket (https://msk1.ru/text/gorod/2026/11/29/76798986/)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Red_Square"
+  picture: "Redsquarenight.jpg"
+  outline: {osm: relation/1577673}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Red_Square"
+  - "https://ru.wikipedia.org/wiki/Красная_площадь"
+  - "https://travel2moscow.com/attractions/krasnaya-ploschad/"
+  - "https://travel2moscow.com/capital/novogodnyaya-noch-2027-v-moskve/"
+  - "https://travel2moscow.com/capital/gum-yarmarka-na-krasnoy-ploshchadi-2026-2027/"
+  - "https://travelbelka.ru/ekskursii/mesta/krasnaya-ploschad/"
+  - "https://msk1.ru/text/gorod/2026/11/29/76798986/"
+unmodelled: []
+notes: |
+  The square along the east wall of the Kremlin, 330 m long and 70 to 75 m wide. The wall with Lenin's Mausoleum and the graves
+  is on one long side and GUM on the other; the Historical Museum closes the north end and St Basil's Cathedral the south.
+  It was a market, called Torg, then Troitskaya for a small church, and Pozhar. That name is for burnt ground by the English
+  article; by the Russian one it meant an empty place of trade and had nothing to do with fire. "Red Square" is first written in
+  1661. By both articles the word for red then also meant beautiful.
+  The Lobnoye Mesto, before St Basil's, is first told of in 1549.
+  Stone rows of shops were built on it in 1596-1598. Trams crossed it from 1909 to August 1930. It has been for walkers alone
+  since 1963.
+  The Kazan Cathedral and the Iberian Gate were pulled down in the 1930s and built again in the 1990s, and the monument to Minin
+  and Pozharsky was moved to the front of St Basil's.
+  Parades on 9 May shut it, with rehearsals before them. This winter a skating rink and the fair of GUM take up a part of it; the
+  fair is free, from 29 November 2026 to 28 February 2027.

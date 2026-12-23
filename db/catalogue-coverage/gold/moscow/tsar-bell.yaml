@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: tsar-bell
+ids: {wikidata: Q147875}
+statements:
+  name: Tsar Bell
+  alias: [Царь-колокол]
+  held_at: {value: moscow-kremlin, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-kolokol", note: "on a stone pedestal east of the Ivan the Great Bell Tower since 1836; for a century before that it lay in its casting pit on the same square"}
+  iconic: true
+  work_type: bell
+  maker:
+    - {value: Ivan Motorin, role: creator, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-kolokol", note: "the founder who began it; he died in August 1735"}
+    - {value: Mikhail Motorin, role: creator, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-kolokol", note: "his son, who cast it"}
+    - {value: Fyodor Medvedev, role: artist, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-kolokol", note: "the sculptor of the reliefs; the Russian article gives his first name"}
+  depicts: [Q7731, Q160165]
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tsar_Bell"
+  picture: "00 4841 Tsar Bell - Moscow Kremlin.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tsar_Bell"
+  - "https://ru.wikipedia.org/wiki/Царь-колокол"
+  - "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-kolokol"
+  - "https://kreml.ru/ru/guide"
+  - "https://kreml.ru/ru/services/frequent-questions"
+unmodelled:
+  - fact: "The Tsar Bell was cast in November 1735, after a first melt that failed at the end of 1734"
+    class: work-date
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+notes: |
+  The largest bell in the world by the museum's page, almost 202 tonnes, 6.14 m high and 6.6 m across, ordered by the Empress
+  Anna; it has never rung. In the fire of May 1737 (9 June by the new calendar) it cracked in its pit and a piece of 11.5 tonnes
+  broke off, which stands beside it.
+  Auguste de Montferrand raised it in 1836, at the second try, in 42.5 minutes, and designed the orb on top.
+  The carvers of its ornament named by the page are Kobelev, Galkin, Kokhtev and Serebryakov, and the moulder Lukovnikov.
+  Two earlier great bells hung here: one of 1600, and one that broke in the fire of 1701.
+  Seen in the open on the ticket to the museums on Cathedral Square, or on an Armoury ticket after that visit, every day but
+  Thursday.

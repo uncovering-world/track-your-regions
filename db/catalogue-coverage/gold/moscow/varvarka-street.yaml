@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: varvarka-street
+ids: {wikidata: Q4471600}
+statements:
+  name: Varvarka Street
+  alias: [Варварка, улица Варварка, ulitsa Varvarka]
+  shape: line
+  location: {lat: 55.75278, lon: 37.62806}
+  placed_in: Russia > Moscow
+  within: {value: kitay-gorod, source: "https://en.wikipedia.org/wiki/Kitay-gorod", note: "one of its three main streets"}
+  stood: {from: "13XX", source: "https://ru.wikipedia.org/wiki/Варварка", note: "no page dates its laying out; it is first met at the end of the century, as All Saints' Street, by which Dmitry Donskoy came home from Kulikovo in 1380"}
+  access: {value: open, source: "https://travel2moscow.com/walking/ulitsa-varvarka-peshkom-marshrut/"}
+  visible: something
+  address: "ulitsa Varvarka"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Варварка"
+  picture: "VarvarkaStreet.jpg"
+  length_km: {value: 0.55, source: "https://ru.wikipedia.org/wiki/Варварка"}
+  line: [{osm: way/30777123}, {osm: way/49226265}, {osm: way/49226266}, {osm: way/161280383}, {osm: way/531520512}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://ru.wikipedia.org/wiki/Варварка"
+  - "https://en.wikipedia.org/wiki/Kitay-gorod"
+  - "https://travel2moscow.com/walking/ulitsa-varvarka-peshkom-marshrut/"
+unmodelled: []
+notes: |
+  550 m from Red Square to the Varvarka Gate square, with five churches in a row on the side of Zaryadye Park, the chambers of the
+  Romanov boyars and the Old English Court, and Gostiny Dvor over the way. An hour and a half on foot, by the city guide.
+  The name, first met in 1434, is from the church of St Barbara at its upper end, which was built in its present form in
+  1796-1801, or by 1804 in the article's own list of houses.
+  It was Razin Street from 1933 to 1990. The houses of its south side, but for the monuments, went in the 1960s for the Rossiya
+  hotel.

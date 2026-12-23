@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: church-of-the-deposition-of-the-robe
+ids: {wikidata: Q1419595}
+statements:
+  name: Church of the Deposition of the Robe
+  alias: [Церковь Ризоположения, Церковь Ризположения]
+  shape: point
+  location: {lat: 55.75081, lon: 37.61636}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-kremlin, role: feature, source: "https://kreml.ru/ru/tickets", note: "one of the museums on Cathedral Square, inside the walls and on their ticket"}
+  within: {value: cathedral-square, source: "https://ru.wikipedia.org/wiki/Соборная_площадь_(Москва)", note: "the article counts it with the square's buildings"}
+  stood:
+    - {from: "1451~", until: "147X", reason: destroyed, source: "https://kreml.ru/ru/museums/cerkov-rizpolozeniia/istoriia-7", note: "the first church, tied to the relief of Moscow on 2 July 1451, though historians do not agree on its year; burnt with the metropolitan's court in the 1470s, in 1472 by the Russian article"}
+    - {from: "1485", source: "https://kreml.ru/ru/museums/cerkov-rizpolozeniia/istoriia-7", note: "consecrated in August 1486, by the Russian article"}
+  construction:
+    - {until: "1451~", source: "https://kreml.ru/ru/museums/cerkov-rizpolozeniia/istoriia-7", note: "the first church, for Metropolitan Jonah; the Russian article gives 1450"}
+    - {from: "1484", until: "1485", source: "https://kreml.ru/ru/museums/cerkov-rizpolozeniia/istoriia-7", note: "the present church, for Metropolitan Geronty, by masters of Pskov"}
+  use:
+    - {value: "house church of the metropolitans, then of the patriarchs", from: "1485", until: "165X", source: "https://kreml.ru/ru/museums/cerkov-rizpolozeniia/istoriia-7", note: "until Patriarch Nikon moved to his new palace in the middle of the 17th century; the Russian article has the church given to the tsar after 1635-1636"}
+    - {value: "house church of the tsar's palace", from: "165X", until: "1918", source: "https://kreml.ru/ru/museums/cerkov-rizpolozeniia/istoriia-7", note: "the women of the tsar's family went through its gallery to the Dormition Cathedral"}
+    - {value: museum, from: "1965", source: "https://kreml.ru/ru/museums/cerkov-rizpolozeniia/istoriia-7", note: "opened to visitors later than the other churches of the Kremlin, after long repairs"}
+    - {value: "church, on its feast", from: "1993", source: "https://ru.wikipedia.org/wiki/Церковь_Ризоположения_(Московский_Кремль)", note: "the patriarch serves here once a year, on 15 July. The museum's page prints 1933, https://kreml.ru/ru/museums/cerkov-rizpolozeniia/istoriia-7, a slip for 1993"}
+  not_in_worship: {from: "1918", until: "1993", source: "https://ru.wikipedia.org/wiki/Церковь_Ризоположения_(Московский_Кремль)", note: "the year it was shut is the museum's, https://kreml.ru/ru/museums/cerkov-rizpolozeniia/istoriia-7"}
+  access: {value: open, source: "https://kreml.ru/ru/tickets", note: "with the one ticket to the museums on Cathedral Square and the grounds, 1,100 roubles; 10:00-17:00 from 1 October to 14 May, 9:30-18:00 from 15 May to 30 September. A holder of an Armoury ticket can add this church alone for 300 roubles (https://kreml.ru/ru/services/frequent-questions)"}
+  season_rule: {value: "every day but Thursday", source: "https://kreml.ru/ru/tickets"}
+  visible: something
+  address: "Moscow Kremlin, Sobornaya ploshchad"
+  website: "https://kreml.ru/ru/museums/cerkov-rizpolozeniia"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_the_Deposition_of_the_Robe"
+  picture: "Церковь Ризоположения. (1).jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_the_Deposition_of_the_Robe"
+  - "https://ru.wikipedia.org/wiki/Церковь_Ризоположения_(Московский_Кремль)"
+  - "https://ru.wikipedia.org/wiki/Соборная_площадь_(Москва)"
+  - "https://kreml.ru/ru/tickets"
+  - "https://kreml.ru/ru/services/frequent-questions"
+  - "https://kreml.ru/ru/museums/cerkov-rizpolozeniia/istoriia-7"
+  - "https://kreml.ru/ru/museums/cerkov-rizpolozeniia/ekspoziciia-1"
+  - "https://kreml.ru/ru/guide"
+unmodelled: []
+notes: |
+  A small church beside the Dormition Cathedral, named for the feast of the laying of the robe of the Mother of God at
+  Blachernae. No Wikidata item of that feast was found, so its dedication is told here.
+  The masters of Pskov had been called to Moscow to say why the cathedral of 1474 fell.
+  The iconostasis is of 1627, ordered by Patriarch Filaret after the fire of 1626.
+  Its covered gallery holds the exhibition of Russian wooden sculpture, on the same ticket.
+  Amateur photographs are allowed without flash. No page of the museums read states a rule of dress.

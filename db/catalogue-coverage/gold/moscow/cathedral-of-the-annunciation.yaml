@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cathedral-of-the-annunciation
+ids: {wikidata: Q1160154}
+statements:
+  name: Cathedral of the Annunciation
+  alias: [Благовещенский собор, Annunciation Cathedral]
+  shape: point
+  location: {lat: 55.75, lon: 37.61667}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-kremlin, role: feature, source: "https://kreml.ru/ru/tickets", note: "one of the museums on Cathedral Square, inside the walls and on their ticket"}
+  within: {value: cathedral-square, source: "https://ru.wikipedia.org/wiki/Благовещенский_собор_(Московский_Кремль)", note: "its address in the infobox"}
+  stood:
+    - {from: "13XX", until: "1416", reason: demolished, source: "https://ru.wikipedia.org/wiki/Благовещенский_собор_(Московский_Кремль)", note: "the first and smaller stone church, of an unknown year between the 1360s and 1393 by the museum, https://kreml.ru/ru/museums/blagoveshhenskii-sobor/istoriia-5"}
+    - {from: "1416-07-18", until: "1483", reason: demolished, source: "https://kreml.ru/ru/museums/blagoveshhenskii-sobor/istoriia-5", note: "the second stone church, on the undercroft of the first"}
+    - {from: "1489-08-09", source: "https://ru.wikipedia.org/wiki/Благовещенский_собор_(Московский_Кремль)", note: "consecrated by Metropolitan Geronty"}
+  construction:
+    - {until: "1393", source: "https://kreml.ru/ru/museums/blagoveshhenskii-sobor/istoriia-5", note: "the first stone church, begun in the mid-1360s at the earliest; its undercroft is still below the cathedral"}
+    - {until: "1416-07-18", source: "https://kreml.ru/ru/museums/blagoveshhenskii-sobor/istoriia-5", note: "the second church, larger, on the same undercroft"}
+    - {from: "1484", until: "1489", source: "https://kreml.ru/ru/museums/blagoveshhenskii-sobor/istoriia-5", note: "the present brick cathedral, for Ivan III, by masters of Pskov"}
+    - {from: "156X", until: "156X", source: "https://kreml.ru/ru/museums/blagoveshhenskii-sobor/istoriia-5", note: "four corner chapels and two more domes for Ivan the Terrible, nine domes in all"}
+    - {from: "1836", until: "", source: "https://ru.wikipedia.org/wiki/Благовещенский_собор_(Московский_Кремль)", note: "a sacristy at the south-west corner and an arcade on the south porch"}
+  maker: {value: Ivan Mironovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Благовещенский_собор_(Московский_Кремль)", note: "the sacristy and the arcade of 1836"}
+  use:
+    - {value: "house church of the grand princes and tsars", from: "1489-08-09", until: "16XX", source: "https://ru.wikipedia.org/wiki/Благовещенский_собор_(Московский_Кремль)", note: "until the Cathedral of the Saviour in the palace was built under Mikhail Fyodorovich, as the article has it"}
+    - {value: church, until: "1918", source: "https://ru.wikipedia.org/wiki/Благовещенский_собор_(Московский_Кремль)"}
+    - {value: museum, from: "1918", source: "https://kreml.ru/ru/museums/blagoveshhenskii-sobor/istoriia-5", note: "the year museums were set up in the Kremlin; the page gives no day on which this one opened, and the Russian article has the cathedral made a museum in 1955"}
+    - {value: "church, on its feast", from: "1993", source: "https://kreml.ru/ru/museums/blagoveshhenskii-sobor/istoriia-5", note: "the patriarch serves here on the Annunciation, 7 April"}
+  not_in_worship: {from: "1918", until: "1993", source: "https://ru.wikipedia.org/wiki/Благовещенский_собор_(Московский_Кремль)"}
+  dedicated_to: {value: Q154326, source: "https://kreml.ru/ru/museums/blagoveshhenskii-sobor/istoriia-5"}
+  access: {value: open, source: "https://kreml.ru/ru/tickets", note: "with the one ticket to the museums on Cathedral Square and the grounds, 1,100 roubles; 10:00-17:00 from 1 October to 14 May, 9:30-18:00 from 15 May to 30 September. A holder of an Armoury ticket can add this church and the exhibition below it for 300 roubles (https://kreml.ru/ru/services/frequent-questions)"}
+  season_rule: {value: "every day but Thursday", source: "https://kreml.ru/ru/tickets"}
+  visible: something
+  address: "Moscow Kremlin, Sobornaya ploshchad"
+  website: "https://kreml.ru/ru/museums/blagoveshhenskii-sobor"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cathedral_of_the_Annunciation,_Moscow"
+  picture: "The Cathedral of the Annunciation.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Cathedral_of_the_Annunciation,_Moscow"
+  - "https://ru.wikipedia.org/wiki/Благовещенский_собор_(Московский_Кремль)"
+  - "https://kreml.ru/ru/tickets"
+  - "https://kreml.ru/ru/services/frequent-questions"
+  - "https://kreml.ru/ru/museums/blagoveshhenskii-sobor/istoriia-5"
+  - "https://kreml.ru/ru/guide"
+unmodelled:
+  - fact: "The Cathedral of the Annunciation of 1484-1489 is the work of the Pskov masters Krivtsov and Myshkin by the Russian article, while the museums' page says only masters of Pskov"
+    class: attributed-maker
+    missing: "a maker that one page names and the keeper of the building does not"
+notes: |
+  The private church of Moscow's rulers; its head priest was by custom the tsar's confessor.
+  In 1405 the first church was painted by Theophanes the Greek, Prokhor of Gorodets and Andrei Rublev, by the chronicle. Those
+  walls went with the church, and the icons of Rublev burnt in the fire of 1547.
+  A wooden church of 1291 is a tale of the 19th century that no source confirms, by the museum's page.
+  The undercroft of the first church holds the exhibition of the Kremlin's hoards and antiquities, on the same ticket.
+  Amateur photographs are allowed without flash. No page of the museums read states a rule of dress.
+  The English article says that the French used it as a barracks in 1812 and that it was repaired in 1815-1820.

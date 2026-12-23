@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alexander-garden
+ids: {wikidata: Q1472498}
+statements:
+  name: Alexander Garden
+  alias: [Александровский сад, Kremlin Gardens]
+  shape: area
+  location: {lat: 55.75239, lon: 37.61385}
+  placed_in: Russia > Moscow
+  stood: {from: "1821", source: "https://ru.wikipedia.org/wiki/Александровский_сад_(Москва)", note: "the Upper Garden opened; the Middle one followed in 1822 and the Lower one in 1823"}
+  construction:
+    - {from: "1819", until: "1823", source: "https://ru.wikipedia.org/wiki/Александровский_сад_(Москва)", note: "three gardens on the bed of the river Neglinnaya, which was put underground"}
+    - {from: "1996", until: "1996", source: "https://ru.wikipedia.org/wiki/Александровский_сад_(Москва)", note: "the fountains along Manezhnaya Square"}
+  maker:
+    - {value: Joseph Bové, role: architect, source: "https://en.wikipedia.org/wiki/Alexander_Garden", note: "the gardens and the grotto"}
+    - {value: Eugène Pascal, role: architect, source: "https://ru.wikipedia.org/wiki/Александровский_сад_(Москва)", note: "the iron gates of the main way in, with emblems of the victory in the war of 1812"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/aleksandrovskiy-sad/", note: "free, all year, with no gate to pay at. The ticket desks of the Kremlin stand in the Middle Garden: 9:30-16:30 from 1 October to 14 May, 9:00-17:00 in the rest of the year, shut on Thursday"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Alexander_Garden"
+  picture: "Alexander Garden Gates.JPG"
+  outline: {osm: relation/1362325}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Alexander_Garden"
+  - "https://ru.wikipedia.org/wiki/Александровский_сад_(Москва)"
+  - "https://travelbelka.ru/ekskursii/mesta/aleksandrovskiy-sad/"
+  - "https://travel2moscow.com/monuments/pamyatnik-na-mogile-neizvestnogo-soldata/"
+unmodelled: []
+notes: |
+  A park of 10 hectares along the outside of the west wall of the Kremlin, 350 m of it the Upper Garden with the Tomb of the
+  Unknown Soldier, the row of the hero cities and a grotto made as a ruin. The English article has the grotto built only in 1841,
+  the Russian one in 1820.
+  It was the Kremlin Gardens until it was renamed after the coronation of Alexander II in 1856; neither article says for which
+  Alexander.
+  The Lower Garden was shut to visitors in 2017, by the Russian article; no page read tells of it since.
+  The obelisk of the 300 years of the Romanovs, by Sergei Vlasyev, was put up in 1913 by the Russian article and on 10 July 1914
+  by the English one. In 1918 the names of the tsars were cut away for those of socialist thinkers. It was moved to the grotto in
+  1966 to make room for the tomb, and in 2013 it was given its first look again.
+  A statue of Robespierre was set up here on 3 November 1918 and is lost. One of Patriarch Hermogenes was added in May
+  2013, and one of Alexander I, by Salavat Shcherbakov, on 20 November 2014.

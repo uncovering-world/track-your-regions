@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: state-historical-museum
+ids: {wikidata: Q1140429}
+statements:
+  name: State Historical Museum
+  alias: [Государственный исторический музей, Исторический музей, ГИМ, Imperial Russian Historical Museum, Императорский Российский исторический музей]
+  founded: {from: "1872-02", source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "the decree of Alexander II. The article tells that sources differ on the day: 3, 8, 9 (21 by the new calendar) or 14"}
+  shape: point
+  location: {lat: 55.755, lon: 37.61806}
+  placed_in: Russia > Moscow
+  within: {value: red-square, source: "https://en.wikipedia.org/wiki/Red_Square", note: "its north side"}
+  stood: {from: "1883", source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей"}
+  construction:
+    - {from: "1875", until: "1883", source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "the first stone laid by Alexander II on 1 September 1875; no work from 1879 to 1881 for want of money. The English article ends it in 1881"}
+    - {from: "1879", until: "189X", source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "the decoration of the halls, eleven of them ready in 1883"}
+    - {from: "1889", until: "1889", source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "a block across the yards, with a lecture hall of 500 seats"}
+    - {from: "1910", until: "1914", source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "the lecture hall taken out, and a library and archive opened in its place"}
+    - {from: "1936", until: "1937", source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "the ground-floor halls given a plain look"}
+    - {from: "1986", until: "2002", source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "great restoration, with the eagles back on the towers on 30 July 1997; the lion and the unicorn came back in December 2003"}
+  maker:
+    - {value: Vladimir Sherwood, role: architect, source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "taken off the work in 1879"}
+    - {value: Anatoly Semyonov, role: architect, source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "a military engineer, for the technical side, and for the inside after Sherwood"}
+    - {value: Alexander Popov, role: architect, source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "the decoration of the halls until 1887, with Semyonov"}
+    - {value: Nikolay Nikitin, role: architect, source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "the decoration of the halls in the 1890s"}
+    - {value: Pyotr Boytsov, role: architect, source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "the decoration of the halls in the 1890s"}
+    - {value: Ilya Bondarenko, role: architect, source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "the library of 1914"}
+    - {value: Andrey Burov, role: architect, source: "https://ru.wikipedia.org/wiki/Государственный_исторический_музей", note: "the ground-floor halls of 1936-1937"}
+  use: {value: museum, from: "1883", source: "https://en.wikipedia.org/wiki/State_Historical_Museum", note: "eleven halls at first; all forty since the spring of 2007"}
+  access: {value: open, source: "https://shm.ru/visit/tickets/gim/", note: "by ticket: 800 roubles for citizens of Russia and the Eurasian Economic Union, 2,500 for others, 400 and 1,250 for children of 7 to 17. 10:00-19:00 on Sunday, Monday and Wednesday, to 21:00 from Thursday to Saturday; the last way in an hour before closing. The lift is under repair in December 2026, and until it works the main display cannot be visited in a wheelchair (https://shm.ru/museum/gim/)"}
+  season_rule: {value: "every day but Tuesday; shut on 1 January, and open every day from 2 to 10 January", source: "https://shm.ru/visit/kontakty-i-rezhim-raboty/"}
+  visible: something
+  address: "Krasnaya ploshchad 1"
+  website: "https://shm.ru"
+  wikipedia_url: "https://en.wikipedia.org/wiki/State_Historical_Museum"
+  picture: "Moscow July 2011-1a.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/State_Historical_Museum"
+  - "https://ru.wikipedia.org/wiki/Государственный_исторический_музей"
+  - "https://en.wikipedia.org/wiki/Red_Square"
+  - "https://shm.ru/museum/gim/"
+  - "https://shm.ru/visit/tickets/gim/"
+  - "https://shm.ru/visit/kontakty-i-rezhim-raboty/"
+  - "https://shm.ru/shows/poseshchenie-muzeya-v-novogodnie-kanikuly/"
+unmodelled: []
+notes: |
+  The red house of towers that shuts the north side of Red Square, and the national museum of Russian history in it.
+  The old Main Pharmacy, a stone house of 1700, was pulled down for it; the first university of Russia opened there in 1755.
+  The painted halls were plastered over in Soviet times; the restoration begun in 1986 made good the losses of 1936-1937.
+  On 31 December 2026 it is open 10:00-17:00. St Basil's Cathedral, the Museum of the War of 1812 and the Romanov chambers are its
+  branches, each with a ticket and hours of its own.

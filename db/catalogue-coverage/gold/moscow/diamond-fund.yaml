@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diamond-fund
+ids: {wikidata: Q2628618}
+statements:
+  name: Diamond Fund
+  alias: [Алмазный фонд, Diamond Fund of Russia]
+  shape: point
+  location: {lat: 55.74944, lon: 37.61361}
+  placed_in: Russia > Moscow
+  part_of: {value: moscow-kremlin, role: feature, source: "https://www.gokhran.ru/ru/diamond-fund/index.phtml", note: "an exhibition on the ground of the Kremlin, run by Gokhran, the state store of precious things, and not by the Kremlin Museums"}
+  within: {value: kremlin-armoury, source: "https://www.gokhran.ru/ru/diamond-fund/history.phtml", note: "in the house of the Armoury"}
+  founded: {from: "1967-11-02", source: "https://www.gokhran.ru/ru/diamond-fund/history.phtml", note: "opened for the 50th year of the Soviet state as a show of one year, and then made lasting. The English article has the fund itself, as a store, set up in 1922"}
+  stood: {from: "1851", source: "https://ru.wikipedia.org/wiki/Оружейная_палата", note: "as the house of the Armoury"}
+  use: {value: museum, from: "1967-11-02", source: "https://www.gokhran.ru/ru/diamond-fund/history.phtml"}
+  access: {value: open, source: "https://www.gokhran.ru/ru/diamond-fund/index.phtml", note: "a session every 20 minutes from 10:00 to 17:20, none from 13:00 to 14:00; by the Borovitskaya Gate. 1,000 roubles, 200 for pensioners and pupils, free under 7 (https://www.gokhran.ru/ru/diamond-fund/visitors/tickets/index.phtml); the ticket bears the visitor's name and is sold on an identity paper, at desks 4 and 5 in the Alexander Garden"}
+  season_rule: {value: "every day but Thursday", source: "https://www.gokhran.ru/ru/diamond-fund/index.phtml"}
+  visible: something
+  address: "Moscow Kremlin, Armoury building"
+  website: "https://www.gokhran.ru/ru/diamond-fund/index.phtml"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Diamond_Fund"
+  picture: "Diamond Fund in Kremlin 01 by shakko.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Diamond_Fund"
+  - "https://ru.wikipedia.org/wiki/Алмазный_фонд"
+  - "https://ru.wikipedia.org/wiki/Оружейная_палата"
+  - "https://www.gokhran.ru/ru/diamond-fund/index.phtml"
+  - "https://www.gokhran.ru/ru/diamond-fund/history.phtml"
+  - "https://www.gokhran.ru/ru/diamond-fund/visitors/tickets/index.phtml"
+  - "https://www.gokhran.ru/ru/diamond-fund/visitors/services/index.phtml"
+  - "https://www.gokhran.ru/ru/diamond-fund/visitors/rules/index.phtml"
+unmodelled: []
+notes: |
+  The crown jewels of the emperors, the Great Imperial Crown of 1762 first, with the Orlov and Shah diamonds, orders, and
+  nuggets of gold and platinum.
+  The collection goes back to an order of Peter I of 1719 to keep the state's jewels apart. It lay in St Petersburg until the
+  First World War, when it was brought to the Kremlin.
+  An Armoury ticket does not cover it, nor does the ticket to Cathedral Square.
+  Audio guides are in English and other languages.

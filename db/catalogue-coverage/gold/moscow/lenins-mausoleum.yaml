@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lenins-mausoleum
+ids: {wikidata: Q191414}
+statements:
+  name: Lenin's Mausoleum
+  alias: [Мавзолей Ленина, Mavzoley Lenina, Lenin's Tomb]
+  shape: point
+  location: {lat: 55.75361, lon: 37.61972}
+  placed_in: Russia > Moscow
+  within: {value: red-square, source: "https://en.wikipedia.org/wiki/Red_Square", note: "before the east wall of the Kremlin, outside it"}
+  stood: {from: "1924-01-27", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "the day of the funeral, in a first small house of wood; two later ones took its place on the same ground"}
+  construction:
+    - {from: "1924-01", until: "1924-01-27", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "the first, of wood"}
+    - {from: "1924-03", until: "1924-05", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "the second, of wood, larger"}
+    - {from: "1929", until: "1930-10", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "the one that stands, of granite, labradorite and porphyry, in 16 months; from July 1929 by the English article on the necropolis, and complete on 10 November 1930 by the infobox of the English article"}
+    - {until: "1939", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "the central stand for speakers, in the first half of the year"}
+    - {from: "1983", until: "1984", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "an annex behind, with a covered escalator up to the stand. By the English article the escalator has been removed; by the Russian one the annex with it is still to be taken down"}
+  maker:
+    - {value: Alexey Shchusev, role: architect, source: "https://en.wikipedia.org/wiki/Lenin's_Mausoleum", note: "all three"}
+    - {value: Isidor Frantsuz, role: architect, source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "with Shchusev in the infobox"}
+    - {value: Konstantin Melnikov, role: designer, source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "the first glass sarcophagus"}
+    - {value: Boris Yakovlev, role: artist, source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "the sarcophagus of 1945, with Shchusev"}
+    - {value: N. A. Mytin, role: designer, source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "the engineer of the sarcophagus of 1973"}
+    - {value: Nikolai Tomsky, role: artist, source: "https://en.wikipedia.org/wiki/Lenin's_Mausoleum", note: "the sarcophagus of 1973"}
+  use: {value: mausoleum, from: "1924-01-27", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "the tomb of Lenin, his body on show since 1 August 1924. Stalin's lay beside it from 1953 to the night of 31 October 1961. The roof served leaders as the stand for parades"}
+  closure:
+    - {from: "1924-03-26", until: "1924-08-01", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "for the second embalming, while the second house was built"}
+    - {from: "1941-07-03", until: "1945-09-16", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "the body was taken to Tyumen on the first day, in October 1941 by the English article, and brought back in March 1945"}
+    - {from: "1960", until: "1960-08-15", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "after a visitor broke the glass and harmed the body on 14 June; the article calls it a month"}
+    - {from: "2012", until: "2013-05-15", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "from the autumn, for repair of the foundation; the English article opens it again on 30 April 2013"}
+    - {from: "2017-02-16", until: "2017-04-16", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ленина", note: "for work on the body"}
+    - {from: "2025-02-18", until: "2025-04-15", source: "https://msk1.ru/text/gorod/2025/04/15/75342227/", note: "for work on the body; the end is the day of the page that says it is open again"}
+    - {from: "2026-04-23", until: "2026-05-17", source: "https://expert.ru/news/mavzoley-lenina-zakroyut-dlya-posetiteley-s-23-aprelya-po-17-maya/", note: "for the parade and the feasts of May"}
+  commemorates: {value: Q1394, source: "https://en.wikipedia.org/wiki/Lenin's_Mausoleum"}
+  access: {value: open, source: "https://travel2moscow.com/attractions/mavzoley-lenina/", note: "free, 10:00-13:00, by the check at the Nikolskaya Tower and a queue, of an hour and a half to two hours on Saturdays and feasts. No pictures inside; bags and telephones are not taken in. Shut on state feasts: on 4 November 2026 (https://msk1.ru/text/gorod/2026/10/30/76735059/)"}
+  season_rule: {value: "Tuesday, Wednesday, Thursday, Saturday and Sunday", source: "https://travel2moscow.com/attractions/mavzoley-lenina/", note: "https://www.sputnik8.com/ru/moscow/pages/mavzoley-lenina-chasy-raboty has the same for 2026, and https://msk1.ru/text/gorod/2025/04/15/75342227/ for 2025. Two pages have it shut on Sunday too: https://travelbelka.ru/ekskursii/mesta/krasnaya-ploschad/ of August 2026 and the undated answers of the Kremlin Museums, https://kreml.ru/ru/services/frequent-questions. The Russian article gives Tuesday to Thursday and Saturday for 2017. A reporter was let in on Sunday, 3 August 2025 (https://msk1.ru/text/gorod/2025/08/07/75808863/). The Federal Guard Service's own page did not answer. It is shut besides for about two months every year and a half, for work on the body; the Russian article has this twice a year"}
+  visible: something
+  address: "Krasnaya ploshchad 9"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lenin's_Mausoleum"
+  picture: "Mauzoleumlenina (cropped).jpeg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lenin's_Mausoleum"
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Ленина"
+  - "https://en.wikipedia.org/wiki/Red_Square"
+  - "https://en.wikipedia.org/wiki/Kremlin_Wall_Necropolis"
+  - "https://travel2moscow.com/attractions/mavzoley-lenina/"
+  - "https://www.sputnik8.com/ru/moscow/pages/mavzoley-lenina-chasy-raboty"
+  - "https://travelbelka.ru/ekskursii/mesta/krasnaya-ploschad/"
+  - "https://kreml.ru/ru/services/frequent-questions"
+  - "https://msk1.ru/text/gorod/2025/04/15/75342227/"
+  - "https://msk1.ru/text/gorod/2025/08/07/75808863/"
+  - "https://msk1.ru/text/gorod/2026/10/30/76735059/"
+  - "https://msk1.ru/text/gorod/2026/11/03/76743520/"
+  - "https://expert.ru/news/mavzoley-lenina-zakroyut-dlya-posetiteley-s-23-aprelya-po-17-maya/"
+unmodelled: []
+notes: |
+  A stepped tomb of dark stone, 12 m high, at the middle of the Kremlin wall. The visit is short and in silence, round the
+  sarcophagus and out past the graves at the wall.
+  In the war it was covered from the air; the body lay in Tyumen for three years and nine months.
+  The guard of honour, Post No. 1, stood at the door until 6 October 1993, and has stood at the Tomb of the Unknown Soldier since
+  12 December 1997.
+  Whether to bury Lenin and close the tomb has been argued since 1989.
+  Repairs under a contract of May 2025, to be done by 19 June 2027, are in rooms no visitor sees, and in November 2026 the
+  ministry sought a designer for the repair of the sarcophagus. It stayed open.
+  It is in the charge of the Kremlin's commandant and not of the Kremlin Museums, whose ticket it does not need.
