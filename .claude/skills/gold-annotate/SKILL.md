@@ -21,7 +21,7 @@ Read, whole, before writing a line:
 
 ## Ground rules
 
-- **Do not open the catalogue.** No query of the database, no reading of the app or its API, until every file of the city is written and `gold:check` passes. A gold shaped by what the catalogue holds measures nothing (ADR-0270 decision 4). Step 7 is the one exception, and it reads the catalogue only to find errors in the gold.
+- **Do not open the catalogue.** No query of the database, no reading of the app or its API, until every file of the city is written and `gold:check` passes but for the line step 8 answers. A gold shaped by what the catalogue holds measures nothing (ADR-0270 decision 4). After that two steps read it: step 7, only to find errors in the gold, and step 8, for the line of `gold:check` that it alone can answer.
 - **Wikidata identifies a subject; it never selects one, and it never sources a relation.** A file names its Wikidata item, its World Heritage reference and its OpenStreetMap object where they exist. A relation (`part_of`, `within`, `held_at`, `replica_of`, `copy_of`, `replaced_by`, `found_at`) is sourced by a museum's or a site's own page, UNESCO's list of components, a guide, or your judgement with its note; `gold:check` refuses one sourced by Wikidata alone.
 - **Never guess an identifier.** A Wikidata item is found by search or read from the subject's Wikipedia article and checked against its label, its coordinates and its `P31`: an item can be a class or another thing of the same name, so print the label of every id of a block beside its file's name and read the list (Sentō Imperial Palace's survey line named the class of retired emperors' palaces, not Kyoto's). Read items with `./scripts/catalogue-coverage.sh lookup` or their `/wiki/Q…` pages; Wikidata's `Special:` paths are closed to agents. A subject with none is written without one. An item's coordinates are a claim as well: IMAX Sydney's lie 460 m off, at the Powerhouse Museum, so a point is held against the outline or the address before it is taken.
 - **Every name, date and figure comes from a page read for this file**, notes included. A remembered fact is no source, and "no page says" is a claim too: search the saved page for it before writing it. Kyoto's re-read found several such notes false, the makers and dates standing on the pages they named.
@@ -108,7 +108,7 @@ A city declares in `city.yaml` the fields it is annotated in (§ A city's declar
 
 ### 6. Check the gold before it is read against anything
 
-- `npm run gold:check` passes.
+- `npm run gold:check` passes, save the one line that the city's differences were not read with the other cities', which step 8 answers.
 - Have every file re-read against its sources by a reader who did not write it: a helper, one or two blocks at a time, given the saved pages and the faults found so far. A sample is not enough: of the 28 files of Cusco's first sample 15 had a certain fault, and so had some 16 of the 58 outside it. The reader writes down each fault with the page's words and the corrected value, finds those words on the saved page again, then corrects the files of the block and leaves to you what is doubtful: two of the claims made on Sydney's restaurants were on no page. You read the change and settle what was left. Each statement holds, each relation's source says what the file says, and each date is in the form § A statement gives. Look for each fault's pattern in the other files too.
 - List the hosts the files' `sources` name: each has its line in `docs/sources/site-access.md`, none of them refused, and each was read: a source with no saved page was not. Compare each Wikipedia address with the title the saved article opens with: a redirect's name (Dolo (bière)) and the article it leads to (Bière de mil) are one page, and one source. Kyoto's temples carried their website as a source though no page of it was opened.
 - `npm run gold:gaps`: every class the city added has a definition that holds for its facts.
@@ -123,7 +123,11 @@ npm run gold:compare -- --city <city> > <city>.md
 
 Read each disagreement as a lead to an error in the gold. Re-read the gold's sources for it: correct the gold, with its source, where the gold was wrong, and leave it where the gold was right. A catalogue defect is not this skill's work: it is named in the pull request for the sessions that own it, never fixed here (ADR-0270 decision 3).
 
-### 8. Open the pull request
+### 8. Read the city with the others
+
+Run `/gold-review`. It sorts the city's differences with those of every other city by their cause, files or updates the issues that own them, and keeps the reading, in a commit of its own (`data: Read <city>'s differences with the other cities'`). `gold:check` refuses the complete city until then.
+
+### 9. Open the pull request
 
 Commit block by block, each commit one block or one field pass (`data: Write <city>'s <block> in the gold standard`), signed off. Run the gates (`/commit`), then `/pr-create`. The description says:
 - the subjects written, by block, and the survey lines skipped with their reasons;
