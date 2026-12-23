@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kitfo
+ids: {wikidata: Q2671154}
+statements:
+  name: Kitfo
+  alias: [Ketfo, ክትፎ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Kitfo", note: "first a dish of the Gurage people"}
+    - {value: Eritrea, source: "https://fr.wikipedia.org/wiki/Ketfo", note: "Ethiopian and Eritrean by this article; the Italian one on gored gored has it very common in both countries"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kitfo"
+  picture: {value: "Ethiopian Kitfo.JPG", note: "in Ethiopia in October 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kitfo"
+  - "https://fr.wikipedia.org/wiki/Ketfo"
+  - "https://de.wikipedia.org/wiki/Kitfo"
+  - "https://it.wikipedia.org/wiki/Kitfo"
+  - "https://it.wikipedia.org/wiki/Gored_gored"
+  - "https://am.wikipedia.org/wiki/ክትፎ"
+  - "https://en.wikivoyage.org/wiki/Ethiopia"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC7391523/"
+  - "https://addisfortune.news/a-culinary-relicaddiss-fading-raw-meat-delights"
+  - "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/barsandnightlife/tobia-teje-house-122501"
+unmodelled:
+  - fact: "Kitfo is a dish of all Ethiopia and Eritrea, first of the Gurage, which a traveller in Addis Ababa expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+  - fact: "Kitfo is served at restaurants all over Addis Ababa, the Yohannes Kitfo Bet and Kategna among them"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, none of which has a file"
+notes: |
+  Raw beef chopped very fine and stirred with melted spiced butter and mitmita, a hot chilli powder. It comes with ayib, a mild fresh cheese, and with greens. The Gurage, whose dish it was first, eat it with kocho, a thick bread of the ensete plant; elsewhere it comes with injera. It is eaten at feasts, at Meskel among them.
+  Three ways to order it: tire is raw, leb leb lightly warmed, and it may be asked for fully cooked. Wikivoyage's guide says that raw is how people there prefer it, "but there's a risk of getting parasites". A review of studies in Ethiopia, by veterinary scientists of Ambo and Ghent universities, says that people catch the beef tapeworm from raw or undercooked beef; the worm grows 4 to 12 metres long and may stay for years.
+  Kitfo is minced and dressed with butter; gored gored is cut in cubes, and tere siga comes plain.
+  The Tobia Teje House, a tej bar, is praised for its kitfo by an undated guide.

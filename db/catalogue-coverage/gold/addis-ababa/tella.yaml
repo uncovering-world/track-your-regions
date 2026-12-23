@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tella
+ids: {wikidata: Q1919628}
+statements:
+  name: Tella
+  alias: [Talla, Tela, Suwa, Siwa, Farso, ጠላ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Tella", note: "a beer of the Amhara Region by the article"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Siwa_(beer)", note: "as suwa"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tella"
+  picture: {value: "Lalibella-Tella.jpg", note: "in Lalibela in January 2014"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tella"
+  - "https://en.wikipedia.org/wiki/Siwa_(beer)"
+  - "https://de.wikipedia.org/wiki/Tella_(Getränk)"
+  - "https://de.wikipedia.org/wiki/Tej"
+  - "https://fr.wikipedia.org/wiki/Tella_(boisson)"
+  - "https://am.wikipedia.org/wiki/ጠላ"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC7803167/"
+  - "https://addisfortune.news/brewing-trouble-as-tella-bars-go-dry"
+unmodelled:
+  - fact: "Tella is a beer of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to taste there"
+    class: belongs-elsewhere
+    missing: "a drink of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+  - fact: "Tella is sold in tella houses in many quarters of Addis Ababa"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, none of which has a file"
+notes: |
+  A home-made beer of barley, teff, wheat, maize or sorghum, fermented with gesho leaves in a clay jar that has been smoked over wood, whence its smoky taste. It is the drink of holidays at home and is sold in tella bets, most of them rooms in ordinary houses.
+  The English article gives 2 to 4% of alcohol and the German one 5 to 6% once it is filtered; a review by a biologist of Bule Hora University has 8.1 to 14.59%. So do not count on its being weak.
+  The city has been closing such houses. Addis Fortune wrote on 13 July 2025 that 11 licensed houses of tella and areki had been shut in recent weeks, which officials put down to crime; owners could open again if they sold food instead. No later page was found. It is not tej, which is made of honey.

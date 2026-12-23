@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tibs
+ids: {wikidata: Q124322932}
+statements:
+  name: Tibs
+  alias: [Tebs, Tibbs, Tibsi, Qulwa, ጥብስ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Ethiopian_cuisine"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Eritrean_cuisine", note: "as qulwa or tibsi, with onions and berbere"}
+  held_at:
+    - {value: yod-abyssinia, source: "https://commons.wikimedia.org/wiki/File:Tibs_in_Yod_Abyssinia.jpg", note: "photographed there in October 2014"}
+  picture: {value: "Tibs in Yod Abyssinia.jpg", note: "in October 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ethiopian_cuisine"
+  - "https://en.wikipedia.org/wiki/Eritrean_cuisine"
+  - "https://en.wikivoyage.org/wiki/Ethiopia"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.thereporterethiopia.com/47572/"
+  - "https://commons.wikimedia.org/wiki/File:Tibs_in_Yod_Abyssinia.jpg"
+unmodelled:
+  - fact: "Tibs is a dish of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+  - fact: "Tibs is served by the butchers' restaurants all over Addis Ababa, Yilma among them"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, of which held_at names only the one with a file"
+notes: |
+  Pieces of beef, mutton or goat fried with onions and peppers, mild or hot. It is fried and not stewed, so it is not wat. Chikina tibs comes in a sauce with berbere, onions, peppers and tomato; zil-zil tibs is deep-fried in a crust and has a sharp sauce beside it.
+  At a butcher's restaurant it is the cooked choice beside raw beef; Wikivoyage's guide, in an entry last edited in 2017, has Yilma, which serves only the two, as the best house for Ethiopian beef.
+  Remedius Prutky, a European who came in the middle of the 18th century, wrote that grilled meat of this name was served to pay a guest a particular compliment.

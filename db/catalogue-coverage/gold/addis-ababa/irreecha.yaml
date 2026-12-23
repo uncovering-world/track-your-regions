@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: irreecha
+ids: {wikidata: Q6073581}
+statements:
+  name: Irreecha
+  alias: [Irreechaa, Irreessa]
+  shape: none
+  placed_in:
+    - {value: Ethiopia > Addis Ababa, source: "https://www.thereporterethiopia.com/53150/", note: "at Hora Finfinne"}
+    - {value: Ethiopia > Oromia > Bishoftu, source: "https://www.thereporterethiopia.com/53150/", note: "at Hora Arsedi, the day after"}
+  held_at:
+    - {value: lake-hora, source: "https://fr.allafrica.com/stories/202610050224.html", note: "at the lake as Hora Arsedi, the day after the capital's"}
+  season: {value: "held:09-23/10-07~", source: "https://en.wikipedia.org/wiki/Irreechaa", note: "Bishoftu's Sunday and the capital's Saturday before it"}
+  season_rule: {value: "The Sunday of the last week of September or of the first week of October, at Bishoftu; Hora Finfinne in Addis Ababa is on the Saturday before", source: "https://en.wikipedia.org/wiki/Irreechaa", note: "the Saturday by the editions of 2025 and 2026"}
+  occurrence: {from: "2026-10-03", until: "2026-10-04", source: "https://fr.allafrica.com/stories/202610050224.html", note: "the 3rd at Hora Finfinne in Addis Ababa, the 4th at Lake Hora in Bishoftu"}
+  access: {value: open, source: "https://www.fanamc.com/english/international-visitors-find-unity-culture-and-african-possibility-at-irreecha-festival/", note: "foreigners joined in 2026, some in Oromo dress. Roads round the centre were closed to cars from 10:00 on the day before until the end (police, 2 October 2026). No page read names a ticket"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Irreechaa"
+  picture: {value: "Irreecha Festival.jpg", note: "at Hora Finfinne in October 2019"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Irreechaa"
+  - "https://www.thereporterethiopia.com/53150/"
+  - "https://www.ena.et/web/eng/w/eng_9664878"
+  - "https://www.ena.et/web/eng/w/eng_9665316"
+  - "https://www.ena.et/web/eng/w/eng_7459302"
+  - "https://www.ena.et/web/eng/w/eng_7460360"
+  - "https://fr.allafrica.com/stories/202610050224.html"
+  - "https://www.fanamc.com/english/irreecha-hora-finfinne-concludes-in-addis-ababa-with-celebration-of-unity-and-cultural-heritage/"
+  - "https://www.fanamc.com/english/international-visitors-find-unity-culture-and-african-possibility-at-irreecha-festival/"
+  - "https://www.fanamc.com/english/addis-ababa-announces-temporary-road-closures-ahead-of-irreecha-hora-finfinne/"
+  - "https://www.africanews.com/2026/10/04/ethiopias-oromo-celebrate-irreecha-and-call-for-peace-as-federal-forces-enter-mekelle/"
+  - "https://www.hrw.org/report/2017/09/19/fuel-fire/security-force-response-2016-irreecha-cultural-festival"
+  - "https://www.hrw.org/news/2016/10/08/qa-recent-events-and-deaths-irreecha-festival-ethiopia"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security"
+unmodelled: []
+notes: |
+  The thanksgiving of the Oromo at the end of the rains. People in festive dress walk to the water behind their elders, dip bunches of fresh grass and yellow flowers in it, sprinkle themselves and one another, and thank Waaqa, God; the rest of the day is song and dance.
+  It has two days: Saturday at Hora Finfinne in the heart of the capital, Sunday at Hora Arsedi, the crater lake of Bishoftu, where people set out before sunrise. Other waters of Oromia have it too. Only the lake has a file; Hora Finfinne has none. On 3 October 2026 the state's media wrote of hundreds of thousands in Addis Ababa, and in one report, like Africanews, of tens of thousands; the day ended in peace. The British government's advice names the feast among the days of large crowds.
+  On 2 October 2016, at Bishoftu, people chanted against the government from the stage, and security forces used tear gas and fired. Human Rights Watch writes that "scores of people, possibly hundreds, died" in the stampede this set off: some fell into a deep open trench, others drowned in the lake, and witnesses said that others were shot. The government's toll was 52 at first and 55 at last; the Oromo Federalist Congress, an opposition party, said 678. "Neither figure has been substantiated or explained", the report says. By it the government expressed regret, blamed "anti-peace forces" and exonerated the security forces.
+  UNESCO's Representative List has the Gadaa system of the Oromo, since 2016, and Irreecha as a part of it (The Reporter).

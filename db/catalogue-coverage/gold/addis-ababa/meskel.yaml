@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: meskel
+ids: {wikidata: Q1642232}
+statements:
+  name: Meskel
+  alias: [Mesqel, Meskal, Finding of the True Cross, መስቀል]
+  shape: none
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://en.wikipedia.org/wiki/Meskel", note: "a feast of the whole country, and of Eritrea; its greatest bonfire is the capital's"}
+  held_at:
+    - {value: meskel-square, source: "https://www.africanews.com/2026/09/27/ethiopians-celebrate-meskel-and-call-for-peace-amid-renewed-fighting/", from: "2026-09-26", until: "2026-09-26", note: "the bonfire on the eve, as in other years"}
+  season: {value: "held:09-26/09-28", source: "https://en.wikipedia.org/wiki/Meskel", note: "the bonfire on the evening before, and the day; a day later in the autumn before a leap year"}
+  season_rule: {value: "17 Meskerem of the Ethiopian calendar: 27 September, or 28 September when the Ethiopian year began on 12 September; the bonfire is on the evening before", source: "https://en.wikipedia.org/wiki/Meskel", note: "this article has 28 September \"in leap years\"; the year that begins on 12 September is the one before a leap year, by the articles on the calendar (English) and on the New Year (French)"}
+  occurrence: {from: "2026-09-26", until: "2026-09-26", source: "https://www.africanews.com/2026/09/27/ethiopians-celebrate-meskel-and-call-for-peace-amid-renewed-fighting/", note: "the evening of the bonfire, a Saturday"}
+  access: {value: open, source: "https://www.africanews.com/2026/09/27/ethiopians-celebrate-meskel-and-call-for-peace-amid-renewed-fighting/", note: "in the open square; tourists were there in 2026. Work stops at about two in the afternoon of the eve (French article), and the day itself is a public holiday: a hotel's guide has the National Museum shut on the major ones. No page read names a ticket or a place kept for visitors"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Meskel"
+  picture: {value: "Meskel Celebration.jpg", note: "the bonfire on Meskel Square on 26 September 2016"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Meskel"
+  - "https://fr.wikipedia.org/wiki/Mesqel"
+  - "https://it.wikipedia.org/wiki/Piazza_Meskel"
+  - "https://de.wikipedia.org/wiki/Meskel"
+  - "https://am.wikipedia.org/wiki/መስቀል"
+  - "https://en.wikipedia.org/wiki/Ethiopian_calendar"
+  - "https://fr.wikipedia.org/wiki/Enqoutatash"
+  - "https://en.wikipedia.org/wiki/Kitfo"
+  - "https://en.wikipedia.org/wiki/Public_holidays_in_Ethiopia"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security"
+  - "https://www.ramadaaddis.com/blogs/national-museum-of-ethiopia.html"
+  - "https://www.africanews.com/2026/09/27/ethiopians-celebrate-meskel-and-call-for-peace-amid-renewed-fighting/"
+unmodelled: []
+notes: |
+  The feast of the finding of the True Cross. The tale is that Helena, the Roman empress, was told in a dream to light a fire, and that its smoke showed her where the cross lay buried.
+  So a fire is the heart of it: the Demera, a tall cone of poles dressed with grass and yellow flowers. On the evening of the 26th priests in robes and choirs sing and dance before it on Meskel Square, and the patriarch of the Ethiopian Orthodox Church lights it. Some read the year to come in the way it falls. Afterwards people mark their foreheads with its ash. Smaller fires burn in front of churches and houses, and bundles of wood for them are sold in the town. The square has a half amphitheatre of steps on its south side. The British government's advice names the feast among the days of large crowds, and the square among the places of the city where reported crime has grown.
+  In 2026 thousands came, and many prayed for peace, as fighting had begun again in the north of the country.
+  By tradition a piece of the cross itself lies in Ethiopia, at Amba Geshen. The scholar Ullendorff thinks that the feast took the place of an older one and was made Christian about the reign of Amda Seyon, in the fourteenth century.
+  Many people go home to their villages for the feast, and kitfo is one of its dishes. UNESCO put it on its Representative List of the Intangible Cultural Heritage of Humanity in 2013.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fasika
+ids: {wikidata: Q5436807}
+statements:
+  name: Fasika
+  alias: [Tensae, Ethiopian Easter, ፋሲካ, ትንሣኤ]
+  shape: none
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://www.africanews.com/2026/04/11/in-ethiopia-fuel-prices-overshadow-this-years-easter-celebrations", note: "a feast of the whole country, and of Eritrea"}
+  season: {value: "held:04/05~", source: "https://en.wikipedia.org/wiki/Fasika", note: "a Sunday that moves with the eastern reckoning of Easter; it was 12 April in 2026. The two months are the reach of that reckoning, which no page read spells out"}
+  season_rule: {value: "Easter by the eastern reckoning, in most years later than the western one, in some on the same day", source: "https://en.wikipedia.org/wiki/Fasika"}
+  occurrence: {from: "2026-04-11", until: "2026-04-12", source: "https://www.ena.et/web/eng/w/eng_8641709", note: "from the vigil on Saturday evening; Good Friday was 10 April"}
+  access: {value: open, source: "https://www.ena.et/web/eng/w/eng_8641709", note: "the churches, where people stand in white; no page read says whether visitors of another faith may come in that night, so ask first. The feast itself is at home. Good Friday and Easter are public holidays: a hotel's guide has the National Museum shut on the major ones"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fasika"
+  picture: {value: "Easter In Addis 01.jpg", note: "worshippers in white before the gate of a church, on 3 May 2024; none of the vigil itself was found on Commons"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fasika"
+  - "https://en.wikipedia.org/wiki/Public_holidays_in_Ethiopia"
+  - "https://www.ramadaaddis.com/blogs/national-museum-of-ethiopia.html"
+  - "https://en.wikipedia.org/wiki/Ethiopian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.africanews.com/2026/04/11/in-ethiopia-fuel-prices-overshadow-this-years-easter-celebrations"
+  - "https://www.ena.et/web/eng/w/eng_8641709"
+  - "https://www.ena.et/web/eng/w/eng_8636234"
+  - "https://addisfortune.news/butchers-bet-on-easter-boom-as-costs-cut-deep-into-profit"
+unmodelled:
+  - fact: "Fasika is kept in the churches and homes of all Addis Ababa"
+    class: one-of-many-places
+    missing: "a feast kept at an open set of places; no page read ties it to a church that has a file"
+notes: |
+  Easter, a greater feast than Christmas. On Good Friday, Siklet, the churches are full from early morning of people who bow to the ground again and again. The vigil begins on Saturday evening, by candlelight; the resurrection is proclaimed at midnight, and at about three people go home to break the fast with chicken, and then with lamb.
+  Before it come 55 days without meat, milk or butter. One who eats out then finds many butchers' restaurants shut for the two months, while a house such as 2000 Habesha has a fasting menu; the butchers open again at Easter with freshly whitened walls (Addis Fortune, April 2025). The Orthodox fast on Wednesdays and Fridays of the year as well.
+  In 2026 the feast was subdued, as fuel was short and a sheep cost almost twice what it had the year before.

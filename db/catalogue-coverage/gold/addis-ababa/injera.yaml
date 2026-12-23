@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: injera
+ids: {wikidata: Q935807}
+statements:
+  name: Injera
+  alias: [Enjera, Taita, እንጀራ, ጣይታ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Injera", note: "a staple there"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Injera", note: "as taita, its name in Tigrinya"}
+  held_at:
+    - {value: 2000-habesha, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "on its buffet"}
+    - {value: yod-abyssinia, source: "https://roadsandkingdoms.com/2016/everymans-drink-descended-ancient-royal-libations/", note: "residents send a visitor there for it, by an article of April 2016"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Injera"
+  picture: {value: "Injera from ivory teff.jpg", note: "in May 2019; its page on Commons does not say where"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Injera"
+  - "https://de.wikipedia.org/wiki/Injera"
+  - "https://fr.wikipedia.org/wiki/Injera"
+  - "https://it.wikipedia.org/wiki/Injera"
+  - "https://am.wikipedia.org/wiki/እንጀራ"
+  - "https://en.wikipedia.org/wiki/Wat_(food)"
+  - "https://en.wikipedia.org/wiki/Ethiopian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://roadsandkingdoms.com/2016/everymans-drink-descended-ancient-royal-libations/"
+unmodelled:
+  - fact: "Injera is the everyday bread of Ethiopia and Eritrea, which a traveller in Addis Ababa expects to eat there"
+    class: belongs-elsewhere
+    missing: "a bread of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+  - fact: "Injera is served in most ordinary Ethiopian restaurants of Addis Ababa"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Injera is first recorded after the fourteenth century, in a book of the court of Zera Yaqob among others; the spongy kind of today is from the 1770s"
+    class: first-date
+    missing: "when a food was first recorded; construction is a building's period, and a dish has no field for it"
+notes: |
+  A large, thin, soft flatbread, sour from two or three days of fermenting, smooth below and full of small holes, its "eyes", above. It is made of teff, a small grain of the highlands; barley, sorghum, maize, wheat or rice may be mixed in or take its place.
+  It is plate and fork at once: the stews are set out on it, one tears off a piece with the right hand and takes up the food with it, and two or three people may share one.
+  By the English article it came from the Amhara highlands, about Gondar and Shewa. Records name it only after the fourteenth century, a book of the court of Zera Yaqob among them; it was then baked on both sides, and the spongy kind of today began in the 1770s. Teff had become the staple by about 1750.
+  The canjeero or laxoox of Somalia and Djibouti is injera by the French and the Italian articles and a bread related to it by the German one; those countries are not placed.

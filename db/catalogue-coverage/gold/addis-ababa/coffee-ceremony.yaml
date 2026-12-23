@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coffee-ceremony
+ids: {wikidata: Q716770}
+statements:
+  name: Ethiopian coffee ceremony
+  alias: [Coffee ceremony, Jebena buna, ቡና ማፍላት]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Coffee_ceremony_of_Ethiopia_and_Eritrea"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Coffee_ceremony_of_Ethiopia_and_Eritrea"}
+  held_at:
+    - {value: yod-abyssinia, source: "https://shebamiles.ethiopianairlines.com/partners/dining/yod-abyssinia-traditional-restaurant", note: "made for the guests"}
+  access: {value: open, source: "https://shebamiles.ethiopianairlines.com/partners/dining/yod-abyssinia-traditional-restaurant", note: "at a restaurant, to any guest; in a home one is invited, which is an honour by Wikivoyage's guide to the country"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coffee_ceremony_of_Ethiopia_and_Eritrea"
+  picture: {value: "Coffee ceremony in Ethiopia - Addis Ababa.jpg", note: "in November 2018"}
+kinds:
+  local-customs: {}
+  food-experiences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coffee_ceremony_of_Ethiopia_and_Eritrea"
+  - "https://fr.wikipedia.org/wiki/Cérémonie_du_café"
+  - "https://it.wikipedia.org/wiki/Cerimonia_del_caffè"
+  - "https://en.wikipedia.org/wiki/Ethiopian_cuisine"
+  - "https://en.wikipedia.org/wiki/Eritrean_cuisine"
+  - "https://en.wikivoyage.org/wiki/Ethiopia"
+  - "https://shebamiles.ethiopianairlines.com/partners/dining/yod-abyssinia-traditional-restaurant"
+  - "https://addisfortune.news/coffee-festival-wants-parliament-unesco-to-certify-a-living-ritual"
+  - "https://sprudge.com/ethiopia-seeks-unesco-intangible-cultural-heritage-status-for-the-coffee-ceremony-804425.html"
+unmodelled:
+  - fact: "The coffee ceremony is a custom of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to take part in there"
+    class: belongs-elsewhere
+    missing: "a custom of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+  - fact: "The coffee ceremony is held in homes and restaurants all over Addis Ababa, Kategna among them"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of places, of which held_at names only those with a file"
+notes: |
+  The woman of the house makes it, for family, neighbours and guests. She strews cut grass and small yellow flowers on the floor, roasts green beans in a pan over the fire and carries the smoke round for all to smell, pounds them, and boils the coffee in a jebena, a clay pot. She pours from about a foot above into small cups without handles, not stopping until all are full.
+  The same grounds are brewed three times: abol, tona and baraka, "to be blessed"; in Tigrinya the first two are awel and kale'i. A guest stays for three cups at least, so allow time for it. Incense may burn, and popcorn, peanuts or himbasha bread go round.
+  It is a custom of Ethiopia and Eritrea alike. The Italian article counts it among the influences of Arab culture there; Sprudge, a coffee magazine, has it go back to the ninth century.
+  UNESCO's list does not have it. In February 2026 a festival of the ceremony was held at the Adwa Victory Memorial, and its organisers were at work on a bid, to be handed in within two years.

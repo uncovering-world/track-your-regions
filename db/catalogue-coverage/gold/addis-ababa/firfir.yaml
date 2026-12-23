@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: firfir
+ids: {wikidata: Q2482440}
+statements:
+  name: Firfir
+  alias: [Fir-fir, Fit-fit, Fetfet, ፍርፍር, ፍትፍት]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Fit-fit"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Fit-fit", note: "with what is left of the meat stew, and raw chilli and yoghurt beside it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fit-fit"
+  picture: {value: "Taita fit-fit.jpg", note: "in the way of Eritrea"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fit-fit"
+  - "https://fr.wikipedia.org/wiki/Fit-fit"
+  - "https://it.wikipedia.org/wiki/Fit-fit"
+  - "https://am.wikipedia.org/wiki/ፍትፍት"
+  - "https://addisfortune.news/sugary-terms-of-endearment"
+unmodelled:
+  - fact: "Firfir is a breakfast of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+notes: |
+  Torn flatbread stirred into a sauce of spiced butter, onion and berbere, eaten for breakfast. It is made of injera, often with the wat, the stew, left from the day before, or of kitta, an unleavened bread, and is then called chechebsa. Injera firfir is eaten with the hand on another piece of injera, chechebsa with a spoon.
+  Fit-fit and firfir are two names of one dish in the English and Amharic articles; the Italian one keeps firfir for the kind with berbere.

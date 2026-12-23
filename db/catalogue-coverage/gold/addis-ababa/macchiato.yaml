@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: macchiato
+statements:
+  name: Ethiopian macchiato
+  alias: [Macchiato]
+  shape: none
+  placed_in:
+    - {value: Ethiopia > Addis Ababa, source: "https://sprudge.com/the-sprudge-guide-to-coffee-in-addis-ababa-269581.html", note: "\"arguably the quintessential Addis Ababa coffee drink\""}
+    - {value: Ethiopia, source: "https://en.wikivoyage.org/wiki/Ethiopia", note: "called the country's popular form of coffee"}
+  held_at:
+    - {value: tomoca, source: "https://en.wikipedia.org/wiki/Tomoca_Coffee", note: "the company is closely associated with it"}
+  picture: {value: "Ethiopian Macchiato.JPG", note: "in Addis Ababa in February 2006"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://sprudge.com/the-sprudge-guide-to-coffee-in-addis-ababa-269581.html"
+  - "https://en.wikipedia.org/wiki/Tomoca_Coffee"
+  - "https://en.wikivoyage.org/wiki/Ethiopia"
+  - "https://addisfortune.news/addis-abeba-pours-a-new-story-in-every-cup-where-tradition-meets-global-influence"
+  - "https://roadsandkingdoms.com/2016/sugar-ok-milk-pollutant-coffee-debate"
+unmodelled:
+  - fact: "A macchiato is poured at cafes all over Addis Ababa, Mamokacha among them"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A small strong espresso with a little steamed milk. A barista may ask whether it is to be strong, light or normal, and none of the three has a fixed measure. At Tomoca one drinks it standing, dark roast unless another is asked for. For fasting days there is a tsom macchiato, with creamer in place of milk.
+  Addis Fortune, a weekly of the city, calls it "one of the most enduring legacies of the Italian occupation era" (31 May 2026). Sprudge's guide of March 2025 says that it became popular in that occupation, of the late 1930s and early 1940s, "though some say it made its way to Ethiopia as early as 1900".
+  Wikidata's Q731543 is the Italian caffè macchiato, a wider thing, and is not taken; no item of the Ethiopian one was found.

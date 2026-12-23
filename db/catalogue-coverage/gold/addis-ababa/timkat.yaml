@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: timkat
+ids: {wikidata: Q1133754}
+statements:
+  name: Timkat
+  alias: [Timket, Timqet, Ethiopian Epiphany, ጥምቀት]
+  shape: none
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://www.ena.et/web/eng/w/eng_8145101", note: "a feast of the whole country, and of Eritrea; the city's main ground for it is Jan Meda"}
+  held_at:
+    - {value: jan-meda, source: "https://www.ena.et/web/eng/w/eng_5811544", note: "for over a century, by this page of January 2025; there in 2026 too"}
+  season: {value: "held:01-18/01-21", source: "https://en.wikipedia.org/wiki/Timkat", note: "19 January with the eve and the day after, and a day later in a leap year"}
+  season_rule: {value: "11 Terr of the Ethiopian calendar: 19 January, or 20 January in a leap year; the eve, Ketera, is 10 Terr", source: "https://en.wikipedia.org/wiki/Timkat", note: "the eve by the Amharic article"}
+  occurrence: {from: "2026-01-19", until: "2026-01-19", source: "https://www.ena.et/web/eng/w/eng_8145101", note: "the main day, the second of three"}
+  access: {value: open, source: "https://www.ena.et/web/eng/w/eng_5811544", note: "in the open field, and foreign visitors come every year; no page read names a ticket or a place kept for them. A public holiday: a hotel's guide has the National Museum shut on the major ones"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Timkat"
+  picture: {value: "01 - priests carring Tabots.jpg", note: "at Jan Meda on 19 January 2015"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.ena.et/web/eng/w/eng_8145101"
+  - "https://www.ena.et/web/eng/w/eng_8148685"
+  - "https://www.ena.et/web/eng/w/eng_5811544"
+  - "https://en.wikipedia.org/wiki/Timkat"
+  - "https://fr.wikipedia.org/wiki/Timqet"
+  - "https://de.wikipedia.org/wiki/Timkat"
+  - "https://it.wikipedia.org/wiki/Timkat"
+  - "https://am.wikipedia.org/wiki/ጥምቀት"
+  - "https://en.wikipedia.org/wiki/Public_holidays_in_Ethiopia"
+  - "https://fr.allafrica.com/stories/202601200366.html"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security"
+  - "https://www.ramadaaddis.com/blogs/national-museum-of-ethiopia.html"
+unmodelled:
+  - fact: "Timkat is kept at more than 80 grounds of Addis Ababa, Jan Meda the first of them"
+    class: one-of-many-places
+    missing: "a feast kept at an open set of places, of which held_at names only the one with a file"
+notes: |
+  The feast of the baptism of Jesus in the Jordan, and the great open-air day of the Ethiopian Orthodox year.
+  On the eve priests in bright robes carry the tabots, the churches' copies of the Ark of the Covenant, wrapped in cloth on their heads, to a water, with drums, umbrellas and singing crowds. The arks stay in tents through the night. The liturgy is said at about two in the morning; at dawn the water is blessed and sprinkled over the people, and some go into it. Towards noon of the 19th the arks go home in procession with song and dance. On the third day only those of St Michael's churches do.
+  In Addis Ababa one goes to Jan Meda, a wide open field: on the eve for the procession that brings the arks, at dawn for the blessing of the water, towards noon to walk with an ark on its way home. People come in white, with the netela, a thin shawl, over it. The British government's advice names the feast among the days of large crowds.
+  The tabots are seen on few other days, and always covered.
+  UNESCO put the feast on its Representative List of the Intangible Cultural Heritage of Humanity in 2019. Gondar has the other famous Timkat.
+  By the rule the next is on 19 January 2027.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shiro
+ids: {wikidata: Q2488715}
+statements:
+  name: Shiro
+  alias: [Shiro wat, Shiro wot, Tsebhi shiro, ሽሮ, ሽሮ ወጥ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Shiro_(food)", note: "from the north of the country"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Shiro_(food)", note: "from the south of the country; as tsebhi shiro in Tigrinya"}
+  held_at:
+    - {value: yod-abyssinia, source: "https://roadsandkingdoms.com/2016/everymans-drink-descended-ancient-royal-libations/", note: "praised there by an article of April 2016"}
+    - {value: 2000-habesha, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "on its buffet"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shiro_(food)"
+  picture: {value: "Shiro wet.jpg", note: "in Ethiopia in October 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shiro_(food)"
+  - "https://fr.wikipedia.org/wiki/Shiro"
+  - "https://it.wikipedia.org/wiki/Scirò"
+  - "https://am.wikipedia.org/wiki/ሽሮ_ወጥ"
+  - "https://de.wikipedia.org/wiki/Wot_(Gericht)"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://roadsandkingdoms.com/2016/everymans-drink-descended-ancient-royal-libations/"
+  - "https://addisfortune.news/sugary-terms-of-endearment"
+unmodelled:
+  - fact: "Shiro is a dish of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+notes: |
+  A smooth stew of ground chickpeas or broad beans with onion, garlic and berbere, one kind of wat, the name of all the stews, and served on injera. Tegabino shiro comes to the table still bubbling in a small clay pot.
+  Made with oil it has nothing of an animal in it, and so it is eaten on the days of the fast and suits a vegan. Two kinds do not: one with spiced butter, and bozena shiro, with meat. Ask which it is.
+  A columnist of Addis Fortune wrote in October 2021 that it is what people of lower income eat.

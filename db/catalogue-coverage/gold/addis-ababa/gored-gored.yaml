@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gored-gored
+ids: {wikidata: Q2060624}
+statements:
+  name: Gored gored
+  alias: [Gurguddaa, ጎረድ ጎረድ]
+  shape: none
+  placed_in:
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Gored_gored"}
+    - {value: Eritrea, source: "https://it.wikipedia.org/wiki/Gored_gored", note: "typical of both countries by the Italian article"}
+  held_at:
+    - {value: 2000-habesha, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "for the brave, as the guide has it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gored_gored"
+  picture: {value: "Gored gored plate, July 2019.jpg", note: "at a restaurant in Atlanta"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gored_gored"
+  - "https://fr.wikipedia.org/wiki/Gored_gored"
+  - "https://de.wikipedia.org/wiki/Gored_Gored"
+  - "https://it.wikipedia.org/wiki/Gored_gored"
+  - "https://am.wikipedia.org/wiki/ጎረድ_ጎረድ"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC7391523/"
+  - "https://www.thereporterethiopia.com/47572/"
+unmodelled:
+  - fact: "Gored gored is a dish of all Ethiopia and Eritrea, which a traveller in Addis Ababa expects to find there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Addis Ababa"
+notes: |
+  Raw beef in cubes, with the fat left on, served with mitmita, a hot powder, or awaze, a hot paste, and injera. The English article has the meat unmarinated; the Amharic one has it turned in melted spiced butter just before it is served.
+  It is not kitfo, which is minced, nor tere siga, the plain raw meat that is cut at the table. The French article adds that it may be asked for warmed or barely seared, leb leb.
+  A review of studies in Ethiopia, by veterinary scientists of Ambo and Ghent universities, says that people catch the beef tapeworm from raw or undercooked beef.

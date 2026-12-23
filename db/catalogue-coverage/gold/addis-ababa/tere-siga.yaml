@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tere-siga
+ids: {wikidata: Q56392804}
+statements:
+  name: Tere siga
+  alias: [Tire siga, Tresega, Qurt siga, Qurt, Kurt]
+  shape: none
+  placed_in: {value: Ethiopia, source: "https://id.wikipedia.org/wiki/Tere_siga"}
+  wikipedia_url: "https://id.wikipedia.org/wiki/Tere_siga"
+  picture: {value: "Tere siga - raw beef dish, Ethiopia 2014.jpg", note: "in Ethiopia in May 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Tere_siga"
+  - "https://www.thereporterethiopia.com/47572/"
+  - "https://www.thereporterethiopia.com/3644/"
+  - "https://www.thereporterethiopia.com/39408/"
+  - "https://addisfortune.news/the-glory-of-modern-day-caremes-qurt-siga-eateries/"
+  - "https://addisfortune.news/a-culinary-relicaddiss-fading-raw-meat-delights"
+  - "https://addisfortune.news/butchers-bet-on-easter-boom-as-costs-cut-deep-into-profit"
+  - "https://addisfortune.news/sugary-terms-of-endearment"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC7391523/"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+unmodelled:
+  - fact: "Tere siga is a dish of all Ethiopia, which a traveller in Addis Ababa expects to find there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Ethiopia it is not listed in Addis Ababa"
+  - fact: "Tere siga is served at the butchers' restaurants all over Addis Ababa, Yilma among them"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, none of which has a file"
+notes: |
+  Plain raw beef, in strips or on the rib, dipped in awaze, a hot paste, or in mustard. Butchers' restaurants, siga bets or qurt bets, sell it, often by the kilo, and tej or beer is drunk with it. Gored gored is cut in cubes and seasoned; kitfo is minced and dressed with butter.
+  Once it was meat for holidays and weddings; The Reporter wrote in November 2025 that in the capital it is now an everyday show of wealth, with rows of such houses in Bole, CMC, Sar Bet and Fiyel Bet. A narrow alley of Piassa, Doro Maneqia, had 13 of them in September 2023; the homes and streets of Doro Maneqia were pulled down early in 2024. Many butchers shut for the two months of the fast before Easter.
+  The tale goes that an army hiding from its enemies ate its meat raw so that no smoke would betray it. Addis Fortune, which tells it as "urban folklore", adds that there is no precise account of when the custom began.
+  A review of studies in Ethiopia, by veterinary scientists of Ambo and Ghent universities, says that people catch the beef tapeworm from raw or undercooked beef; those who often ate raw beef had some ten times the odds of telling of one. The mustard is believed to weaken the worms, a columnist writes. In August 2016, during an outbreak of acute watery diarrhoea, the Ministry of Health told people to avoid raw meat.
