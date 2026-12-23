@@ -33,7 +33,7 @@ const lineName = async () => (await pool.query<{ name: string }>(
 )).rows[0].name;
 
 /** Set the name the line's record holds, as an earlier run left it. */
-const storedName = (name: string) => pool.query(
+const storedName = (name: string | null) => pool.query(
   'UPDATE source_records SET reported_name = $3 WHERE source_id = 10 AND whole_id = $1 AND external_id = $2', [CHURCHES, REF, name],
 );
 
@@ -90,6 +90,14 @@ describe("a component's name under a gated source (#1353)", () => {
     expect(result.delta.changed[0].fields).toEqual([expect.objectContaining({ field: 'name', held: true })]);
   });
 
+  it('writes the first name of a line that also moved, and holds the move alone', async () => {
+    await storedName(null);
+    const result = await writeComponentLines(CHURCHES, [{ ...LINE, lat: LINE.lat + 0.1, name: 'Church of All Saints, Blizne' }, BINAROWA], run);
+
+    expect(await lineName()).toBe('Church of All Saints, Blizne');
+    expect(result.delta.changed[0].fields).toEqual([expect.objectContaining({ field: 'location', held: true })]);
+  });
+
   it('holds a name the source replaced', async () => {
     const result = await write('All Saints, Blizne');
 
@@ -119,6 +127,14 @@ describe("a component's name rewritten only in its typesetting (#1834)", () => {
     const result = await write("St Ma ry's Church");
     expect(await lineName()).toBe("St Mary's Church");
     expect(result.delta.changed[0].fields).toEqual([expect.objectContaining({ field: 'name', held: true })]);
+  });
+
+  it('takes a name rewritten only in its letter case or dash, which the run does not report', async () => {
+    await storedName('Church Of All Saints - Blizne');
+    const result = await write('Church of All Saints – Blizne');
+
+    expect(await lineName()).toBe('Church of All Saints – Blizne');
+    expect(result.delta.changed).toEqual([]);
   });
 
   it("takes the World Heritage list's name mended on the same line, and holds the defect written back (#1965)", async () => {

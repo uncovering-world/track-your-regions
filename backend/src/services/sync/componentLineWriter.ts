@@ -65,7 +65,8 @@ import {
 } from '../../db/membership.js';
 import { followTheirRecords, partsBehindSql } from '../../db/partFieldsWriter.js';
 import { shortMovePassesSql } from '../../db/shortMove.js';
-import { lineChanges } from './contentsChangeSet.js';
+import type { FieldChange } from './changeSet.js';
+import { heldIn, lineChanges } from './contentsChangeSet.js';
 import {
   HELD_START_COLUMNS, HELD_START_JOIN, startOfNewLine, startToWrite, writeStarts, type HeldStart, type StartToWrite,
 } from './componentListingStarts.js';
@@ -261,8 +262,8 @@ function lineRoughSql(rec: string, l: string, site: string, standing: string): s
 
 /**
  * What each paired record is to hold, as rows of the record, its old and new
- * view and whether the gate holds the name or the coordinate (the module note
- * says when), and `differs`, whether any of it is not what the record holds.
+ * view and what the gate is asked with (`changesOf`), and `differs`, whether
+ * any of it is not what the record holds.
  * `$1` the site, `$2` the pairs, `$3` the run's source, `$4` the count of the
  * list's lines.
  */
@@ -303,12 +304,9 @@ const PAIRED_VIEWS = `WITH p AS (
             judged.rough_now, judged.curated_fields AS claims, judged.reported_name AS old_name,
             ST_X(judged.reported_location) AS old_lon, ST_Y(judged.reported_location) AS old_lat,
             judged.source_membership = 'former' AS relists, judged.missing_since IS NOT NULL AS returned,
-            judged.name_pass,
-            (judged.gated AND judged.renamed AND judged.name_pass IS NULL
-             AND NOT ${claimedSql('judged', 'name')}) AS name_held,
+            judged.gated, judged.name_pass,
             (judged.gated AND judged.moved
-             AND NOT ${claimedSql('judged', 'location')}
-             AND NOT ${shortMovePassesSql('judged.part_id', 'judged.reported_location', 'judged.at')}) AS location_held,
+             AND ${shortMovePassesSql('judged.part_id', 'judged.reported_location', 'judged.at')}) AS short_move,
             judged.renamed, judged.moved,
             (judged.external_id IS DISTINCT FROM judged.ref
              OR judged.listing_ordinal IS DISTINCT FROM judged.ordinal
@@ -335,8 +333,10 @@ interface PairedView {
   relists: boolean;
   returned: boolean;
   name_pass: 'qualifier' | 'typography' | null;
-  name_held: boolean;
-  location_held: boolean;
+  /** A reader sees the part's line under a source that holds its changes. */
+  gated: boolean;
+  /** The line moved so little that the gate lets it (ADR-0140). */
+  short_move: boolean;
   renamed: boolean;
   moved: boolean;
   differs: boolean;
@@ -448,6 +448,24 @@ export async function writeComponentLines(
   }
 }
 
+/**
+ * What the run would change of a paired line, through the gate: a held name or
+ * coordinate stays on the record until a curator answers, and a claim on the
+ * part keeps the part's and lets the record take the list's.
+ */
+function changesOf(view: PairedView): FieldChange[] {
+  if (!view.renamed && !view.moved) return [];
+  return lineChanges(
+    // A record that held no name or no position has no change of it to
+    // report: its first is written, whatever else of the line moved.
+    { name: view.old_name ?? view.name, lon: Number(view.old_lon ?? view.lon), lat: Number(view.old_lat ?? view.lat) },
+    { name: view.name, lon: Number(view.lon), lat: Number(view.lat) },
+    view.claims ?? [],
+    view.gated,
+    { name: view.name_pass ?? undefined, location: view.short_move ? 'short-move' : undefined },
+  );
+}
+
 async function writePlan(
   client: PoolClient, site: LockedExperience, plan: Plan, run: { sourceId: number; syncLogId: number | null },
   arrival: LineArrival,
@@ -468,7 +486,9 @@ async function writePlan(
   }
 
   // The paired records take the list's view, but for what the gate holds; what they take is accepted (ADR-0287).
-  const rewrite = plan.views.filter(view => view.differs);
+  const gated = plan.views.map(view => ({ view, changes: changesOf(view) }));
+  const rewrite = gated.filter(({ view }) => view.differs).map(({ view, changes }) =>
+    ({ ...view, name_held: heldIn(changes, 'name'), location_held: heldIn(changes, 'location') }));
   if (rewrite.length > 0) {
     await client.query(
       `WITH v AS (
@@ -527,21 +547,9 @@ async function writePlan(
   // What the run rewrote of a line it kept, or the gate held, or a curator's
   // claim kept: a held field is a proposal the card finds through the site's
   // pointer (ADR-0037), set in this transaction with the hold.
-  const changed = await proposeHeldParts(client, site.id, run, plan.views
-    .filter(view => (view.renamed || view.moved) && !view.returned)
-    .map(view => ({
-      item: named(view.old_name, view.ref),
-      // A record that held no position has no move to report: its first
-      // position is measured from itself, never from (0, 0).
-      fields: lineChanges(
-        { name: view.old_name, lon: Number(view.old_lon ?? view.lon), lat: Number(view.old_lat ?? view.lat) },
-        { name: view.name, lon: Number(view.lon), lat: Number(view.lat) },
-        view.claims ?? [],
-        { name: view.name_held, location: view.location_held },
-        view.name_pass ?? undefined,
-      ),
-    }))
-    .filter(entry => entry.fields.length > 0));
+  const changed = await proposeHeldParts(client, site.id, run, gated
+    .filter(({ view, changes }) => !view.returned && changes.length > 0)
+    .map(({ view, changes }) => ({ item: named(view.old_name, view.ref), fields: changes })));
   return {
     delta: {
       added: plan.fresh.map(line => named(line.name, line.ref)),
