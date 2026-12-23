@@ -5215,7 +5215,36 @@ export const MadeDateSpan = {
 } as const;
 
 /**
- * When the work was made, as precisely as its source states it (#2651).
+ * A decade, century or millennium stated by one of its years.
+ */
+export type MadeDateUntilSpan = typeof MadeDateUntilSpan[keyof typeof MadeDateUntilSpan] | null;
+
+
+export const MadeDateUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * The last date, only where the source dates the work to a range: the Last Supper, 1494 to 1498.
+ */
+export type MadeDateUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: MadeDateUntilSpan;
+  circa: boolean;
+};
+
+/**
+ * When the work was made, as precisely as its source states it (#2651): one date, or the first date of a range and its last (#3354). A range says neither how long the making took nor how sure the date is.
  */
 export interface MadeDate {
   /**
@@ -5229,6 +5258,8 @@ export interface MadeDate {
   /** A decade, century or millennium stated by one of its years. */
   span: MadeDateSpan;
   circa: boolean;
+  /** The last date, only where the source dates the work to a range: the Last Supper, 1494 to 1498. */
+  until?: MadeDateUntil;
 }
 
 /**

@@ -30,7 +30,7 @@ import { extractQid, isQid } from '../wikidataUtils.js';
 import {
   doorOf, failIfTruncated, HINT_PREFIX, inWikipediaEditions, values, type Door, type SparqlFn,
 } from '../wikidataQueries.js';
-import { parsePool, POOL_DETAILS, type PoolWork } from './queries.js';
+import { INCEPTION_COLUMNS, parsePool, POOL_DETAILS, type PoolWork } from './queries.js';
 import { readsSubset } from '../subset/reader.js';
 import { subsetVenueHoldings, subsetWorksByIds } from '../subset/museum.js';
 
@@ -174,7 +174,7 @@ export async function fetchWorksByIds(
 /** The pool's row and the classes of each object, as the query service answers them, untyped. */
 async function liveWorksByIds(sparql: SparqlFn, asked: string[]): Promise<Map<string, WorkDetails>> {
   const rows = await sparql(`
-    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel ?inception ?inceptionPrecision ?inceptionCirca ?inceptionEarliest ?inceptionEarliestPrecision ?cls ?clsLabel WHERE {
+    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel ${INCEPTION_COLUMNS} ?cls ?clsLabel WHERE {
       VALUES ?w { ${values(asked)} }
       ?w wikibase:sitelinks ?sl .
       OPTIONAL { ?w wdt:P31 ?cls }${POOL_DETAILS}

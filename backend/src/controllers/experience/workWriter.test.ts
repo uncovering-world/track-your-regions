@@ -66,8 +66,8 @@ describe('a work write', () => {
   it('writes a correction only through a link of the venue', async () => {
     const { client, queries } = fakeClient();
     await correctWork(client, RIJKSMUSEUM, NIGHT_WATCH, { name: 'The Night Watch', credit: null, curatedFields: ['name'] });
-    expect(queries[0].sql).toContain('et.experience_id = $11');
-    expect(queries[0].params[10]).toBe(5);
+    expect(queries[0].sql).toContain('et.experience_id = $6');
+    expect(queries[0].params[5]).toBe(5);
   });
 });
 
@@ -75,14 +75,14 @@ describe('a held work\'s fields', () => {
   it('are written as data through a link of the venue, the credit merged into metadata', async () => {
     const { client, queries } = fakeClient();
     await writeHeldWorkFields(client, RIJKSMUSEUM, NIGHT_WATCH, [
-      { field: 'made', value: { year: 1642, month: null, day: null, span: null, circa: false } },
+      { field: 'made', value: { year: 1639, month: null, day: null, span: null, circa: false, until: { year: 1642, month: null, day: null, span: null, circa: false } } },
       { field: 'metadata.imageCredit', value: { author: 'Rembrandt' } },
     ]);
-    // The made date is five columns, written together.
-    expect(queries[0].sql).toContain('made_year = $3, made_month = $4, made_day = $5, made_span = $6, made_circa = $7');
-    expect(queries[0].sql).toContain("jsonb_build_object('imageCredit', $8::jsonb)");
+    // The made date is its first date and its last, written together.
+    expect(queries[0].sql).toContain('made_year = $3, made_month = $4, made_day = $5, made_span = $6, made_circa = $7, made_until_year = $8, made_until_month = $9');
+    expect(queries[0].sql).toContain("jsonb_build_object('imageCredit', $13::jsonb)");
     expect(queries[0].sql).toContain('et.experience_id = $2');
-    expect(queries[0].params).toEqual([NIGHT_WATCH, 5, 1642, null, null, null, false, JSON.stringify({ author: 'Rembrandt' })]);
+    expect(queries[0].params).toEqual([NIGHT_WATCH, 5, 1639, null, null, null, false, 1642, null, null, null, false, JSON.stringify({ author: 'Rembrandt' })]);
   });
 
   it('drop the credit key rather than write a null', async () => {

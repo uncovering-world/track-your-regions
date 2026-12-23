@@ -66,3 +66,60 @@ export function spanWords(date: SpannedDate): string | null {
   if (date.month === null) return yearWords(date.year);
   return null;
 }
+
+/** A work's made date: one date, or the first and the last its source dates it to (`MadeDate`, `@tyr/shared/lifetime`). */
+export interface MadeDateSaid extends SpannedDate {
+  circa: boolean;
+  until?: SpannedDate & { circa: boolean };
+}
+
+type End = Omit<MadeDateSaid, 'until'>;
+type DayWords = (date: SpannedDate) => string;
+
+/** What a date's words are made of: two ends of one unit and one era share its words, "1494–1498", "12th–13th century". */
+const unitOf = (date: SpannedDate): string => {
+  if (readsAbout(date)) return 'year';
+  return date.span ?? (date.month === null ? 'year' : 'day');
+};
+
+const isAbout = (end: End): boolean => end.circa || readsAbout(end);
+
+/** An end's own words, its "about" left out. */
+const endWords = (end: End, dayWords: DayWords): string =>
+  (readsAbout(end) ? yearWords(end.year) : spanWords(end) ?? dayWords(end));
+
+/** Two ends of one unit and one era under one unit word and one era: "1494–1498", "AD 742–756", "150–125 BC". */
+function sharedWords(first: End, last: End, dayWords: DayWords): string {
+  const [from, until] = [endWords(first, dayWords), endWords(last, dayWords)];
+  // The shared word stands once: "BC" and "century" at the end, "AD" at the start.
+  if (last.year > 0 && unitOf(last) === 'year') return `${from}–${until.replace('AD ', '')}`;
+  return unitOf(last) === 'decade' ? `${from}–${until}` : `${from.split(' ')[0]}–${until}`;
+}
+
+/** Two ends that share no word: "20 BC – AD 37", "1494 – 16th century". A span after a BC date names its era. */
+function apartWords(first: End, last: End, dayWords: DayWords): [string, string] {
+  const era = first.year < 0 && last.year > 0 && last.span !== null && !readsAbout(last) ? ' AD' : '';
+  return [endWords(first, dayWords), `${endWords(last, dayWords)}${era}`];
+}
+
+/**
+ * When a work was made, as every surface says it (#2651, #3354, ADR-0306):
+ * "1503", "16th century", "about 100 BC", or the range its source dates it to,
+ * "1494–1498", "150–125 BC". A range says neither how long the making took nor
+ * how sure the date is. "About" is said once where both ends are approximate,
+ * "about 1599–1600", and of its own end where one is, "1494 – about 1498",
+ * "from about 1494 to 1498". Ends that read alike are said once. A month or a
+ * day is worded by the caller (`dayWords`).
+ */
+export function madeDateWords(made: MadeDateSaid, dayWords: DayWords): string {
+  const last = made.until;
+  const about = isAbout(made);
+  if (!last || endWords(made, dayWords) === endWords(last, dayWords)) return `${about ? 'about ' : ''}${endWords(made, dayWords)}`;
+  if (about === isAbout(last) && unitOf(made) !== 'day' && unitOf(made) === unitOf(last) && made.year < 0 === last.year < 0) {
+    return `${about ? 'about ' : ''}${sharedWords(made, last, dayWords)}`;
+  }
+  const [from, until] = apartWords(made, last, dayWords);
+  if (about && !isAbout(last)) return `from about ${from} to ${until}`;
+  if (about) return `about ${from} – ${until}`;
+  return `${from} – ${isAbout(last) ? 'about ' : ''}${until}`;
+}

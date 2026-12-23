@@ -96,7 +96,8 @@ export function findReason(
   const found = classes.find((cls) => FIND_CLASSES[cls]);
   if (found) return FIND_CLASSES[found];
   if (facts?.discoveryPlace) return `found at ${facts.discoveryPlace.label}`;
-  if (work.made !== null && work.made.year < ANCIENT_CUTOFF_YEAR) return 'made before AD 500';
+  // A range is before the cut only where its last date is: the Iron Crown, 4th to 10th century, is no find by its date.
+  if (work.made !== null && (work.made.until ?? work.made).year < ANCIENT_CUTOFF_YEAR) return 'made before AD 500';
   return null;
 }
 
@@ -105,12 +106,14 @@ export function findReason(
  * archaeology (ADR-0229): a sculpture, a statue or a relief, undated or made
  * before 1500. The Chimera of Arezzo carries no date and no find spot, and the
  * National Archaeological Museum of Florence is where a traveller goes to see
- * it; the Coatlicue reads about 1487 in Mexico City's museum of anthropology.
+ * it, as the Coatlicue is in Mexico City's museum of anthropology.
  * Bernini's David (1624) at the Galleria Borghese and Duchamp's Fountain (1917)
  * at the Israel Museum are no such thing, wherever they stand. `sculpture` is
  * the closure of the art roots, sculpture and statue, as the pool walked it
  * (`WorksCollection.rootClasses`); where the work is kept is the caller's
- * (`VenueSideOptions.keptAt`).
+ * (`VenueSideOptions.keptAt`). A range that crosses 1500 is kept, since the work
+ * may have been made before it, as an undated one may: the Coatlicue is dated
+ * 1487 to 1520.
  */
 export function keptInAnArchaeologyMuseum(
   work: PoolWork,
@@ -125,7 +128,7 @@ export function keptInAnArchaeologyMuseum(
 }
 
 /**
- * The last year a made date can mean, read as its card words it
+ * The last year a made date, or the first of a range, can mean, read as its card words it
  * (`dateCoreWords`), so a span is before the cut only when all of it is:
  * Wikidata holds the 15th century as `+1500` to the century, which reads
  * "15th century", the 1400s, and ends in 1499; the 1500s decade ends in 1509

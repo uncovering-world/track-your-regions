@@ -356,30 +356,58 @@ function isJulian(value: CompactValue): boolean {
 }
 
 /**
- * The bound an inception is read from, of two earliest dates its statement
- * carries (`P1319`): one to the year or finer before a coarser one, which says
- * no year (`dateOfStatement`), then the earlier. The 1500s bounded from the
+ * The bound an inception is read from, of two dates its statement gives one
+ * qualifier (`P1319`, `P1326`): one to the year or finer before a coarser one,
+ * which says no year (`dateOfStatement`), then the `outer` of two, the earlier
+ * of its first dates and the later of its last. The 1500s bounded from the
  * 1500s and from 1503 are read from 1503, whichever the source lists first.
  */
-export function earlierBound(a: StatedTime | null, b: StatedTime | null): StatedTime | null {
+function boundOf(a: StatedTime | null, b: StatedTime | null, outer: 'earlier' | 'later'): StatedTime | null {
   if (!a || !b) return a ?? b;
   const aYear = a.precision >= 9;
   if (aYear !== b.precision >= 9) return aYear ? a : b;
-  return b.year < a.year ? b : a;
+  const further = outer === 'earlier' ? a.year - b.year : b.year - a.year;
+  return further > 0 ? b : a;
 }
+
+/** The earlier of two first dates of one time (`P1319`, `boundOf`). */
+export const earlierBound = (a: StatedTime | null, b: StatedTime | null): StatedTime | null => boundOf(a, b, 'earlier');
+
+/** The dates an inception's statement bounds its time by, each null where it states none. */
+export interface InceptionBounds {
+  /** Its earliest date (`P1319`). */
+  earliest: StatedTime | null;
+  /** Its latest date (`P1326`). */
+  latest: StatedTime | null;
+  /** Its start time (`P580`). */
+  start: StatedTime | null;
+  /** Its end time (`P582`). */
+  end: StatedTime | null;
+}
+
+/** The bounds two rows of one inception give, chosen across them (`boundOf`). */
+export const boundsOfBoth = (a: InceptionBounds, b: InceptionBounds): InceptionBounds => ({
+  earliest: earlierBound(a.earliest, b.earliest),
+  latest: boundOf(a.latest, b.latest, 'later'),
+  start: earlierBound(a.start, b.start),
+  end: boundOf(a.end, b.end, 'later'),
+});
+
+/** The bound a statement's qualifier gives, chosen of all its values, or null where it states none. */
+const boundIn = (statement: CompactStatement, property: 'P1319' | 'P1326' | 'P580' | 'P582', outer: 'earlier' | 'later'): StatedTime | null =>
+  timesOf(statement.qualifiers?.[property] ?? []).reduce<StatedTime | null>((bound, time) => boundOf(bound, time, outer), null);
 
 /** The earliest date a statement bounds its time by (`P1319`, `earlierBound`), or null where it states none. */
-export function earliestOf(statement: CompactStatement): StatedTime | null {
-  return timesOf(statement.qualifiers?.P1319 ?? []).reduce<StatedTime | null>(earlierBound, null);
-}
+export const earliestOf = (statement: CompactStatement): StatedTime | null => boundIn(statement, 'P1319', 'earlier');
 
 /** An inception's time as a date reads it (`StatedDate`, `../statedDate.ts`), or null where it gives none. */
-export function statedDateOf(statement: CompactStatement): Pick<DatedStatement, 'time' | 'julian' | 'circa' | 'earliest'> | null {
+export function statedDateOf(statement: CompactStatement): (Pick<DatedStatement, 'time' | 'julian' | 'circa'> & InceptionBounds) | null {
   const time = timeOf(statement.value);
   if (!time) return null;
   return {
     time, julian: isJulian(statement.value), circa: (statement.qualifiers?.P1480 ?? []).includes(CIRCA),
-    earliest: earliestOf(statement),
+    earliest: earliestOf(statement), latest: boundIn(statement, 'P1326', 'later'),
+    start: boundIn(statement, 'P580', 'earlier'), end: boundIn(statement, 'P582', 'later'),
   };
 }
 

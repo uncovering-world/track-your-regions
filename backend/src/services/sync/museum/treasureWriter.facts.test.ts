@@ -27,9 +27,11 @@ import { pool } from '../../../db/index.js';
 import { retirePassAfterNewContent } from '../curationDecay.js';
 import { upsertVenueTreasures } from './treasureWriter.js';
 import type { TreasureCredits } from './treasureWriter.js';
+import type { MadeDate } from '@tyr/shared/lifetime';
+import { MADE_COLUMNS } from '../../../db/workColumns.js';
 import type { ProcessedContent } from '../types.js';
 import type { ImageCredit } from '../imageCredit.js';
-import { scriptedCatalogue } from './treasureWriter.fixtures.js';
+import { madeRow, scriptedCatalogue } from './treasureWriter.fixtures.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const mockedRetire = retirePassAfterNewContent as unknown as ReturnType<typeof vi.fn>;
@@ -88,8 +90,9 @@ function splitTopLevel(values: string): string[] {
   return out;
 }
 
-/** The five columns the upsert binds for the made date. */
-const madeWritten = (): unknown[] => ['made_year', 'made_month', 'made_day', 'made_span', 'made_circa'].map(written);
+/** What the upsert binds for the made date: its first date's five columns, then its last's. */
+const madeWritten = (): unknown[][] => [MADE_COLUMNS.slice(0, 5).map(written), MADE_COLUMNS.slice(5).map(written)];
+const NO_DATE = [null, null, null, null, false];
 
 describe('what a run stores about where a find was dug up', () => {
   beforeEach(() => {
@@ -175,7 +178,7 @@ describe('what a run stores about where a find was dug up', () => {
 
   const STORED_ROSETTA = {
     external_id: 'Q48584', name: 'Rosetta Stone', artists: [],
-    made_year: null, made_month: null, made_day: null, made_span: null, made_circa: false,
+    ...madeRow(null),
     image_url: null, curated_fields: [],
     found_at_item: 'Q3077898', found_at_label: 'Fort Julien',
   };
@@ -226,6 +229,9 @@ describe('what a run stores about where a find was dug up', () => {
 });
 
 describe("what a run stores about when a work was made", () => {
+  const BEGUN: MadeDate = { year: 1494, month: null, day: null, span: null, circa: false };
+  const SUPPER: MadeDate = { ...BEGUN, until: { ...BEGUN, year: 1498 } };
+
   beforeEach(() => {
     resetQueries();
     mockedRetire.mockReset();
@@ -234,7 +240,7 @@ describe("what a run stores about when a work was made", () => {
   it('writes a date stated to the year as that year', async () => {
     scriptWorks('new');
     await upsertMuseumTreasures(EXPERIENCE_ID, [artwork()]);
-    expect(madeWritten()).toEqual([1503, null, null, null, false]);
+    expect(madeWritten()).toEqual([[1503, null, null, null, false], NO_DATE]);
   });
 
   it('writes a work dated to its century as the century, never a year', async () => {
@@ -242,7 +248,7 @@ describe("what a run stores about when a work was made", () => {
     await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({
       made: { year: 1550, month: null, day: null, span: 'century', circa: false },
     })]);
-    expect(madeWritten()).toEqual([1550, null, null, 'century', false]);
+    expect(madeWritten()).toEqual([[1550, null, null, 'century', false], NO_DATE]);
   });
 
   it('writes a statue carved about 100 BC as about 100 BC', async () => {
@@ -250,21 +256,79 @@ describe("what a run stores about when a work was made", () => {
     await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({
       externalId: 'Q900960', name: 'Statue Carved About 100 BC', made: { year: -100, month: null, day: null, span: null, circa: true },
     })]);
-    expect(madeWritten()).toEqual([-100, null, null, null, true]);
+    expect(madeWritten()).toEqual([[-100, null, null, null, true], NO_DATE]);
+  });
+
+  it('writes the Last Supper from 1494 to 1498, both ends', async () => {
+    scriptWorks('new');
+    await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({ externalId: 'Q128910', name: 'The Last Supper', made: SUPPER })]);
+    expect(madeWritten()).toEqual([[1494, null, null, null, false], [1498, null, null, null, false]]);
+  });
+
+  it('reports a work whose range alone changed, and one whose range is as held not at all', async () => {
+    const heldAs = async (made: MadeDate) => {
+      catalogue.holds([{ external_id: 'Q12418', name: 'Mona Lisa', artists: [], ...madeRow(made), image_url: null, curated_fields: [] }]);
+      catalogue.writes({ id: 900, name: 'Mona Lisa' });
+      const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({ made: SUPPER, artists: [], imageUrl: null })]);
+      return delta.changed[0]?.fields.filter((f) => f.field === 'made') ?? [];
+    };
+    expect(await heldAs(BEGUN)).toEqual([expect.objectContaining({ old: BEGUN, new: SUPPER })]);
+    expect(await heldAs(SUPPER)).toEqual([]);
   });
 
   it('writes nothing for a work nobody dates', async () => {
     scriptWorks('new');
     await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({ made: null })]);
-    expect(madeWritten()).toEqual([null, null, null, null, false]);
+    expect(madeWritten()).toEqual([NO_DATE, NO_DATE]);
   });
 
-  it('keeps all five columns under one claim, made', async () => {
+  describe('a range that adds a last date to the one readers see (ADR-0306 decision 9)', () => {
+    const at = (year: number, rest: Partial<MadeDate> = {}): MadeDate => ({ year, month: null, day: null, span: null, circa: false, ...rest });
+    /** How the run files the date of a work readers see under a gated source, and whether the write keeps the work's own. */
+    const filed = async (shown: MadeDate, read: MadeDate, stored: Record<string, unknown> = {}) => {
+      resetQueries();
+      catalogue.holds([{ external_id: 'Q12418', name: 'Mona Lisa', artists: [], ...madeRow(shown), image_url: null, curated_fields: [], held: true, ...stored }]);
+      catalogue.writes({ id: 900, name: 'Mona Lisa' });
+      const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({ made: read, artists: [], imageUrl: null })]);
+      const field = delta.changed[0]?.fields.find((f) => f.field === 'made');
+      const kept = (treasureCall()[1] as unknown[]).some((param) => Array.isArray(param) && param.includes('made'));
+      if (!field) return 'no change';
+      const flags = [field.held && 'asked', field.curatedConflict && 'claimed', field.passedTheGate].filter(Boolean).join();
+      return `${flags}, ${kept ? 'kept' : 'written'}`;
+    };
+
+    it.each<[string, MadeDate, MadeDate]>([
+      ['the Mona Lisa, about 1503', at(1503, { circa: true }), at(1503, { until: at(1506) })],
+      ['the Last Supper, the 1490s', at(1490, { span: 'decade' }), SUPPER],
+      ['Sunflowers, 1888, inside its range', at(1888), at(1887, { until: at(1889) })],
+      ['the Discobolus, about 450 BC, at the end of its range', at(-450, { span: 'decade' }), at(-460, { until: at(-450) })],
+    ])('is written unasked, and says why: %s', async (_name, shown, read) => {
+      expect(await filed(shown, read)).toBe('first-date, written');
+      expect(await filed(read, read)).toBe('no change');
+    });
+
+    it.each<[string, MadeDate, MadeDate]>([
+      ['the Dance of Life, 2000 and 1899 to 1900', at(2000), at(1899, { until: at(1900) })],
+      ['a date before the range', at(1490), SUPPER],
+      ['a range in place of a range', at(1495, { until: at(1498) }), SUPPER],
+      ['a range that shrinks to one date', SUPPER, at(1494)],
+      ['another single date', at(1494, { circa: true }), at(1494)],
+    ])('is asked as before: %s', async (_name, shown, read) => {
+      expect(await filed(shown, read)).toBe('asked, kept');
+    });
+
+    it("keeps a curator's date, claimed or answered on a card", async () => {
+      expect(await filed(at(1494), SUPPER, { curated_fields: ['made'] })).toBe('claimed, kept');
+      expect(await filed(at(1494), SUPPER, { made_answered: true })).toBe('asked, kept');
+    });
+  });
+
+  it('keeps its first date and its last under one claim, made', async () => {
     scriptWorks('already linked');
     await upsertMuseumTreasures(EXPERIENCE_ID, [artwork()]);
     const sql = String(treasureCall()[0]);
     const onUpdate = sql.slice(sql.indexOf('DO UPDATE SET'));
-    for (const column of ['made_year', 'made_month', 'made_day', 'made_span', 'made_circa']) {
+    for (const column of MADE_COLUMNS) {
       expect(onUpdate).toMatch(new RegExp(`${column} = CASE WHEN \\('made' = ANY\\(\\$\\d+::text\\[\\]\\)\\) THEN treasures\\.${column} ELSE EXCLUDED\\.${column} END`));
     }
   });

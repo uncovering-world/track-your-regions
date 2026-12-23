@@ -11,9 +11,12 @@
 
 -- A work, global by its Wikidata item (external_id), passed by a curator once for every place that
 -- holds it (curation_state, ADR-0025 decision 2). When it was made is a date as precisely as its
--- source states it (the made_* block, the shape of a period's end in 05-time.sql): the Mona Lisa
--- 1503, a work of the 16th century as 1550 'century', the Lion man about 38,000 BC; no year, a work
--- nobody dates. Where a find was dug up is its own place of discovery (P189): the Rosetta Stone at
+-- source states it (the made_* block, the shape of a period's end in 05-time.sql): the Rosetta Stone
+-- 196 BC, a work of the 16th century as 1550 'century', the Lion man about 38,000 BC; no year, a work
+-- nobody dates. Where its source dates it to a range, made_* is the first date and made_until_* the
+-- last (#3354, ADR-0306): the Last Supper 1494 and 1498, the Venus de Milo 150 and 125 BC. The range
+-- says neither how long the making took nor how sure the date is, and a work of one date holds no
+-- made_until_year. Where a find was dug up is its own place of discovery (P189): the Rosetta Stone at
 -- Fort Julien. metadata holds the picture's credit and nothing else (ADR-0225 decision 7). Writer:
 -- services/sync/museum/treasureWriter.ts, the works runs' upsert; a curator's correction and the
 -- publish of a held field through controllers/experience/workWriter.ts, under the place's lock.
@@ -35,6 +38,11 @@ CREATE TABLE IF NOT EXISTS treasures (
     made_day smallint,
     made_span varchar(10) CONSTRAINT treasures_made_span_check CHECK (made_span IN ('decade', 'century', 'millennium')),
     made_circa boolean NOT NULL DEFAULT false,
+    made_until_year integer,
+    made_until_month smallint,
+    made_until_day smallint,
+    made_until_span varchar(10) CONSTRAINT treasures_made_until_span_check CHECK (made_until_span IN ('decade', 'century', 'millennium')),
+    made_until_circa boolean NOT NULL DEFAULT false,
     -- the place of discovery's item and its label: 'Q1065445', 'Fort Julien'
     found_at_item varchar(20) CONSTRAINT treasures_found_at_item_check CHECK (found_at_item ~ '^Q[1-9][0-9]*$'),
     found_at_label varchar(500),
@@ -59,6 +67,12 @@ CREATE TABLE IF NOT EXISTS treasures (
     CONSTRAINT treasures_made_ok CHECK (approx_date_ok(made_year, made_month, made_day, made_span::text, made_circa)
         -- EARLIEST_MADE_YEAR of @tyr/shared/lifetime: the Lomekwi stone tools, 3.3 million years old.
         AND (made_year IS NULL OR made_year >= -3300000)),
+    -- The last date stands only beside a first, and never before it, as period_ok() holds a period's ends.
+    CONSTRAINT treasures_made_until_ok CHECK (
+        approx_date_ok(made_until_year, made_until_month, made_until_day, made_until_span::text, made_until_circa)
+        AND (made_until_year IS NULL OR (made_year IS NOT NULL
+            AND date_first(made_year, made_month, made_day, made_span::text)
+                <= date_last(made_until_year, made_until_month, made_until_day, made_until_span::text)))),
     CONSTRAINT treasures_found_at_label CHECK (found_at_item IS NULL OR found_at_label IS NOT NULL),
     CONSTRAINT treasures_found_at_label_has_item CHECK (found_at_label IS NULL OR found_at_item IS NOT NULL),
     CONSTRAINT treasures_metadata_is_credit CHECK (

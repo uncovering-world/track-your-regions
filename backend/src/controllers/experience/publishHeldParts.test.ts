@@ -229,7 +229,7 @@ describe('publishing the held fields of an object\'s parts', () => {
     const write = only(queries, 'UPDATE treasures SET name');
     // The work, then the venue whose token the write spends (experience 5).
     expect(write.params).toEqual([
-      3122, 5, 'St. John on Patmos (Berlin)', ['Hieronymus Bosch', 'Workshop of Bosch'], 1505, null, null, null, false,
+      3122, 5, 'St. John on Patmos (Berlin)', ['Hieronymus Bosch', 'Workshop of Bosch'], 1505, null, null, null, false, null, null, null, null, false,
     ]);
   });
 

@@ -265,7 +265,7 @@ describe('editWork', () => {
 
   it('dates a work as precisely as the curator knows, and never as a span or about', async () => {
     // The Borghese Gladiator is stored about 100 BC; a curator who knows the year
-    // sets the year, which is no longer "about": the five columns go as one claim.
+    // sets the year, which is no longer "about": the date goes whole, as one claim.
     foundAndPermitted();
     const { client, queries } = makeClient();
     mockedConnect.mockResolvedValueOnce(client);
@@ -274,8 +274,8 @@ describe('editWork', () => {
 
     const write = only(queries, 'UPDATE treasures');
     expect(write.params[4]).toBe(true);
-    expect(write.params[5]).toBe(-100);
-    expect(write.params.slice(11, 15)).toEqual([null, null, null, false]);
+    // The held range's last date, had it one, would go with it: a date sent alone is one date.
+    expect(write.params.slice(10)).toEqual([-100, null, null, null, false, null, null, null, null, false]);
     expect(write.params[6]).toEqual(['made']);
     const details = JSON.parse(String(only(queries, 'experience_curation_log').params[4]));
     expect(details.made).toEqual({

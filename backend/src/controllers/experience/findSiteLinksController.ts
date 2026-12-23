@@ -37,7 +37,7 @@ import { likeParam } from './reviewQueueKeys.js';
 import type { ImageCredit, LinkedPlace } from '../../api/responses/experiences.js';
 import { creditOf } from './experienceAnswerRows.js';
 import { madeJsonSql } from '../../db/workColumns.js';
-import type { PlaceDate } from '@tyr/shared/lifetime';
+import type { MadeDate } from '@tyr/shared/lifetime';
 
 /**
  * The caller may curate the place `id`, which exists; throws otherwise. The
@@ -57,7 +57,7 @@ interface FindSiteLinkRow {
   image_credit: ImageCredit | null;
   name: string;
   treasure_type: string;
-  made: PlaceDate | null;
+  made: MadeDate | null;
   state: 'proposed' | 'confirmed';
   origin: 'coordinate' | 'curator';
   distance_m: number | null;

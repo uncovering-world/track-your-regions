@@ -33,7 +33,7 @@ import {
 } from '../../../db/membership.js';
 import { MADE_COLUMNS, madeOfRow, madeParams } from '../../../db/workColumns.js';
 import type { CheckValue } from '../../../db/schema.generated.js';
-import type { PlaceDate } from '@tyr/shared/lifetime';
+import type { MadeDate } from '@tyr/shared/lifetime';
 
 /**
  * The hold, as one SQL expression over the stored row: a gated source may not
@@ -271,7 +271,7 @@ function withTidyNames(offered: ProcessedContent): ProcessedContent {
 interface StoredWork {
   name: string | null;
   artists: string[];
-  made: PlaceDate | null;
+  made: MadeDate | null;
   imageUrl: string | null;
   imageCredit: ImageCredit | null;
   /** Where the row says the object was dug up, for the entry `findSpotChange` builds. */
@@ -279,6 +279,8 @@ interface StoredWork {
   curatedFields: string[];
   /** A reader sees it, and the run's source holds its changes (`HELD_WORK`). */
   held: boolean;
+  /** A curator answered a date proposed for it, at whichever venue (`experience_held_decisions`). */
+  madeAnswered: boolean;
 }
 
 /**
@@ -297,7 +299,7 @@ function rewriteOf(
 ): { change: ContentItemChange | null; kept: string[] } {
   const fields = workChanges(was, {
     name: artwork.name, artists: artwork.artists, made: artwork.made, imageUrl: artwork.imageUrl,
-  }, was.curatedFields, was.held);
+  }, was.curatedFields, was.held, was.madeAnswered);
   const kept = keptOfWork(fields, was.curatedFields);
   const credit = creditChange(fields, was.imageCredit, patch);
   if (credit) fields.push(credit);
@@ -315,7 +317,8 @@ function rewriteOf(
 async function lockStoredWork(client: PoolClient, externalId: string, sourceId: number): Promise<StoredWork | null> {
   const { rows: [row] } = await client.query(
     `SELECT name, artists, ${MADE_COLUMNS.join(', ')}, image_url, curated_fields,
-            metadata->'imageCredit' AS image_credit, found_at_item, found_at_label, ${HELD_WORK} AS held
+            metadata->'imageCredit' AS image_credit, found_at_item, found_at_label, ${HELD_WORK} AS held,
+            EXISTS (SELECT 1 FROM experience_held_decisions d WHERE d.treasure_id = treasures.id AND d.field = 'made') AS made_answered
        FROM treasures WHERE external_id = $1 FOR UPDATE`,
     [externalId, sourceId],
   );
@@ -324,7 +327,7 @@ async function lockStoredWork(client: PoolClient, externalId: string, sourceId: 
     name: row.name, artists: row.artists ?? [], made: madeOfRow(row),
     imageUrl: row.image_url, imageCredit: row.image_credit ?? null,
     findSpot: row.found_at_item ? { qid: row.found_at_item, label: row.found_at_label ?? row.found_at_item } : null,
-    curatedFields: row.curated_fields ?? [], held: Boolean(row.held),
+    curatedFields: row.curated_fields ?? [], held: Boolean(row.held), madeAnswered: Boolean(row.made_answered),
   };
 }
 
@@ -520,6 +523,9 @@ export async function upsertVenueTreasures(
 /** Whether the work keeps `column` as it has it (`keptOfWork`, bound as `$13`). */
 const KEPT = (column: string): string => `('${column}' = ANY($13::text[]))`;
 
+/** The columns of a range's last date, bound after the rest. */
+const MADE_UNTIL = MADE_COLUMNS.filter((column) => column.startsWith('made_until'));
+
 /** Every column of a work a curator can be asked about. */
 const ASKED_ABOUT = ['name', 'artists', 'made', 'image_url'];
 
@@ -554,12 +560,12 @@ async function writeWork(
         external_id, name, treasure_type, artists, made_year,
         image_url, sitelinks_count, is_iconic, metadata, curation_state, created_at, updated_at,
         wikipedia_url, made_month, made_day, made_span, made_circa,
-        found_at_item, found_at_label
+        found_at_item, found_at_label, ${MADE_UNTIL.join(', ')}
       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb,
         CASE WHEN ${workArrivesHeldSql('$17::int', '$12', '$18::int', '$26::boolean')} THEN 'pending' ELSE 'auto' END,
         NOW(), NOW(),
         $14, $19, $20, $21, $22,
-        $24, $25)
+        $24, $25, $27, $28, $29, $30, $31)
       ON CONFLICT (external_id) DO UPDATE SET
         -- Four of these are things a curator can be right about, and stay the
         -- work's own where the gate held the run's value or a curator claimed
@@ -569,7 +575,7 @@ async function writeWork(
         name = CASE WHEN ${KEPT('name')} THEN treasures.name ELSE EXCLUDED.name END,
         treasure_type = EXCLUDED.treasure_type,
         artists = CASE WHEN ${KEPT('artists')} THEN treasures.artists ELSE EXCLUDED.artists END,
-        -- When it was made, five columns that move together as one claim.
+        -- When it was made, its first date and its last, columns that move together as one claim.
         ${MADE_COLUMNS.map((column) => `${column} = CASE WHEN ${KEPT('made')} THEN treasures.${column} ELSE EXCLUDED.${column} END`).join(',\n        ')},
         image_url = CASE WHEN ${KEPT('image_url')} THEN treasures.image_url ELSE EXCLUDED.image_url END,
         sitelinks_count = EXCLUDED.sitelinks_count,
@@ -637,6 +643,7 @@ async function writeWork(
         artwork.findSpot?.qid ?? null,
         artwork.findSpot?.label ?? null,
         firstWorks,
+        ...made.slice(-MADE_UNTIL.length),
       ]
     );
     return { ...stored, change };

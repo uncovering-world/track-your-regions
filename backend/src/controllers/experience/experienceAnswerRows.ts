@@ -10,7 +10,7 @@
  * parse holds.
  */
 
-import type { PlaceDate } from '@tyr/shared/lifetime';
+import type { MadeDate } from '@tyr/shared/lifetime';
 import { commonsFilePage } from '@tyr/shared/pictures';
 import type {
   Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
@@ -495,7 +495,7 @@ export interface TreasureRow {
   artists: string[];
   artists_curated: boolean;
   /** When it was made, as `madeJsonSql` builds it. */
-  made: PlaceDate | null;
+  made: MadeDate | null;
   curated_fields: string[];
   venue_count: number;
   venues: WorkVenue[] | null;
@@ -548,7 +548,7 @@ export interface SiteFindRow {
   external_id: string;
   name: string;
   treasure_type: string;
-  made: PlaceDate | null;
+  made: MadeDate | null;
   image_url: string | null;
   is_iconic: boolean;
   sitelinks_count: number;

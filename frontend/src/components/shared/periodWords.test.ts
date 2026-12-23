@@ -74,7 +74,7 @@ describe('periodDateWords', () => {
 
 describe('madeWords', () => {
   it('says when a work was made as precisely as its source states it, never more (#2651)', () => {
-    // The Mona Lisa, 1503; a bronze dated to its century; the Borghese Gladiator, about 100 BC.
+    // The Rosetta Stone's kind of date, a year; a bronze dated to its century; the Borghese Gladiator, about 100 BC.
     expect(madeWords(on(1503))).toBe('1503');
     expect(madeWords(on(1550, { span: 'century' }))).toBe('16th century');
     expect(madeWords(on(-100, { circa: true }))).toBe('about 100 BC');
@@ -82,8 +82,15 @@ describe('madeWords', () => {
     expect(madeWords(null)).toBeNull();
   });
 
+  it('says a range by its two ends, and a day in one as a place\'s day (#3354)', () => {
+    expect(madeWords({ ...on(1494), until: on(1498) })).toBe('1494–1498');
+    expect(madeWords({ ...on(-150), until: on(-125) })).toBe('150–125 BC');
+    expect(madeWords({ ...on(1830, { month: 10 }), until: on(1831) }))
+      .toBe(`${formatApproximateDate({ year: 1830, month: 10, day: null })} – 1831`);
+  });
+
   it('reads the named works as a guidebook writes them, claiming no more than the source', () => {
-    // The Mona Lisa: 1503, stated to the decade on Wikidata.
+    // 1503, stated to the decade.
     expect(madeWords(on(1503, { span: 'decade' }))).toBe('about 1503');
     // The Discobolus: 450 BC, stated to the decade; "450s BC" would run backwards.
     expect(madeWords(on(-450, { span: 'decade' }))).toBe('about 450 BC');

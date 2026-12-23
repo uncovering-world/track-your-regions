@@ -6,7 +6,7 @@ import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { PlaceTypeOf, TypedKindSlug } from '@tyr/shared/placeTypes';
 import type { Commemorates, Depicts } from '@tyr/shared/commemorates';
 import type { Maker } from '@tyr/shared/makers';
-import type { PlaceDate } from '@tyr/shared/lifetime';
+import type { MadeDate } from '@tyr/shared/lifetime';
 import type { Operation } from '../operationProgress.js';
 import type { LiveRequests } from '../liveRequests.js';
 import type { FieldChange } from './changeSet.js';
@@ -349,7 +349,7 @@ export interface ProcessedContent {
   /** Every maker the source names, in no asserted order. Empty where none is recorded (#720). */
   artists: string[];
   /** When it was made, as precisely as the source states it (`treasures.made_*`, #2651); null where none is stated. */
-  made: PlaceDate | null;
+  made: MadeDate | null;
   imageUrl: string | null;
   sitelinksCount: number;
   /**
