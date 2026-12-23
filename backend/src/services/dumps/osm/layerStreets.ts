@@ -21,6 +21,7 @@ import { SURROUNDINGS_CUT } from '../../sync/places/surroundingsCut.js';
 import { subsetIdsOfClasses, subsetPlacedPoolOfIds } from '../../sync/subset/publicArt.js';
 import { subsetNamesOf, subsetWikipediaEditions } from '../../sync/subset/kit.js';
 import { SQUARES_KIND } from '../../sync/squares/kind.js';
+import { areaNear, type Reach } from './layerArea.js';
 
 /** One street item: its point and its names. */
 export interface StreetItem {
@@ -60,8 +61,6 @@ export const STREET_CELL = 0.01;
  */
 export const STREET_WAYS_CUT = { strategy: 'smart', filter: ['w/highway', 'w/place', 'r/highway', 'r/place'] } as const;
 
-const METRES_PER_DEGREE = 111_000;
-
 /**
  * The candidates Squares & streets' surroundings tier judges, from the
  * subset: every item of the kind's classes with a point and at least the
@@ -87,37 +86,9 @@ export async function streetItems(): Promise<StreetItem[]> {
     .sort((a, b) => a.qid.localeCompare(b.qid));
 }
 
-/** The cells within the reach of each item's point, by row: the row's index, then its cells' indexes, in `STREET_CELL` degrees. */
-function cellsByRow(items: readonly StreetItem[]): Map<number, Set<number>> {
-  const rows = new Map<number, Set<number>>();
-  const dLat = STREET_REACH_M / METRES_PER_DEGREE;
-  for (const { lat, lon } of items) {
-    const dLon = dLat / Math.max(0.05, Math.cos((lat * Math.PI) / 180));
-    for (let j = Math.floor((lat - dLat) / STREET_CELL); j <= Math.floor((lat + dLat) / STREET_CELL); j++) {
-      const row = rows.get(j) ?? new Set<number>();
-      for (let i = Math.floor((lon - dLon) / STREET_CELL); i <= Math.floor((lon + dLon) / STREET_CELL); i++) row.add(i);
-      rows.set(j, row);
-    }
-  }
-  return rows;
-}
-
-/** The rectangles of row `j`: one for each run of cells that touch, as a polygon's one ring. */
-function rowRectangles(j: number, cells: readonly number[]): number[][][][] {
-  const at = (index: number) => Math.round(index * STREET_CELL * 1e5) / 1e5;
-  const rectangle = (first: number, last: number) => {
-    const west = at(first), east = at(last + 1), south = at(j), north = at(j + 1);
-    return [[[west, south], [east, south], [east, north], [west, north], [west, south]]];
-  };
-  const out: number[][][][] = [];
-  let first = cells[0];
-  for (let k = 1; k < cells.length; k++) {
-    if (cells[k] === cells[k - 1] + 1) continue;
-    out.push(rectangle(first, cells[k - 1]));
-    first = cells[k];
-  }
-  out.push(rectangle(first, cells[cells.length - 1]));
-  return out;
+/** The ground around each item's point that its lines are looked for in. */
+export function streetReach(items: readonly StreetItem[]): Reach[] {
+  return items.map(({ lat, lon }) => ({ lat, lon, reachM: STREET_REACH_M }));
 }
 
 /**
@@ -127,11 +98,7 @@ function rowRectangles(j: number, cells: readonly number[]): number[][][][] {
  * `osmium extract -p` reads it; null where there is no item.
  */
 export function streetArea(items: readonly StreetItem[]): object | null {
-  const rows = cellsByRow(items);
-  if (rows.size === 0) return null;
-  const polygons = [...rows.keys()].sort((a, b) => a - b)
-    .flatMap(j => rowRectangles(j, [...rows.get(j)!].sort((a, b) => a - b)));
-  return { type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: polygons } };
+  return areaNear(streetReach(items), STREET_CELL);
 }
 
 /**

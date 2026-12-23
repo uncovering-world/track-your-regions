@@ -1512,7 +1512,10 @@ command line.
      whose members lies in them, which `complete_ways` would leave out and osm2pgsql would then
      build a part of the square from (checked with osmium and osm2pgsql 2.1.1, #2751). On 2026-11-10 a
      single-pass extract (`-s simple`) read the 124 GB planet in 11 minutes for
-     8,577 points; `smart` reads it three times. The names are never written as
+     8,577 points; `smart` reads it three times. The same extract takes the ground around the markers of famous
+     people (step 10), so the planet is not read again for them: where there are markers, the polygon is the cells of
+     both, and the streets' cells are cut out of what it wrote (`nearCut`), so a marker adds no way to the street
+     lines. The names are never written as
      `tags-filter` expressions: tags-filter tries every expression on every
      way, and 33,208 names read 80 GB in 40 minutes before it was stopped.
    - **The match.** The flex style reads the items once (`streetsFile`,
@@ -1817,6 +1820,27 @@ command line.
    leaves it, which would take every outline away. A cancel stops it between
    two of its steps; a statement under way runs to its end, and what a step
    wrote stands.
+
+10. **The addresses of famous people's markers** (`layerMarkers.ts`, [ADR-0309](../decisions/0309-a-markers-address-is-read-by-the-layers-build-from-the-house-it-hangs-on.md)).
+   The build reads the address of each marker that names a listed person into
+   `workbench.life_marker_addresses`: the plaque that says Pushkin lived there hangs at 53 Галерная улица.
+   - **The markers** are those `readLifeMarkers` finds in the layer in place before the cut, so a marker new in
+     this build has its address from the next one. With no layer, or no such marker, the step does nothing.
+     Where no street or square is looked for, there is no extract to share, and the planet is not read for the
+     markers alone: the build says so in a note.
+   - **The cut.** What lies within 150 m of a marker (`CUT_REACH_M`) is cut out of the extract of step 4, since an
+     extract takes a street by its nodes and a straight one has none for a hundred metres. Once the new layer is
+     in, `osmium export` writes the cut as one GeoJSON feature a line, and the build keeps in memory the buildings,
+     the points with a house number and the named streets within 75 m of a marker (`MARKER_REACH_M`). None of them
+     enters `osm_objects`, and the cut goes with the build's directory.
+   - **The rule** (`services/sync/lifeMarkers/address.ts`) is in
+     [experiences.md](experiences.md#famous-peoples-places-lifemarkersts), **The address of a marker**.
+   - **The write** replaces the table whole in one transaction. A marker the map gives no address of has a row of
+     NULLs. A failure in any of this is a note on the build: the layer stays, and so do the addresses held. A cut
+     that holds nothing near any marker is such a failure.
+   - **The summary** says how many markers got a number, the name of their house, a street alone, and nothing.
+   - The rule and the reach are not in the layer's digest, as the outlines' reader is not: a change to them applies
+     at the next build and asks for no update.
 
 **The schedule** (`layerSchedule.ts`, ADR-0134 decision 6). The dump worker
 brings the layer forward by itself. Between builds, at most every ten minutes

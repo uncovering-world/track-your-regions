@@ -35,7 +35,9 @@
  *    (`services/sync/osm/partOutlines.ts`, ADR-0242), among them the areas
  *    it kept whole for a part's item (`parts`), moves a part onto the
  *    object that names it by its reference and its item, and places every
- *    place an outline decides.
+ *    place an outline decides;
+ * 8. reads the address of each marker of a listed person from the houses and
+ *    streets around it, cut beside the street lines (`layerMarkers.ts`, ADR-0309).
  *
  * An object the catalogue names may since have been deleted from OSM or
  * redrawn under another id. `osmium getid` then exits 1 and names it; the
@@ -67,7 +69,11 @@ import { readPartOutlines } from '../../sync/osm/partOutlines.js';
 import { layerHeld } from '../../sync/osm/placesOutlines.js';
 import { writeSiteOutlines } from '../../sync/osm/siteOutlines.js';
 import { writeStreetLines } from '../../sync/osm/streetLines.js';
-import { STREET_HIGHWAYS, STREET_REACH_M, STREET_WAYS_CUT, streetArea, streetItems, streetsFile } from './layerStreets.js';
+import { areaNear, extractArea } from './layerArea.js';
+import { addressesFrom, cutAroundMarkers, markerReach, markersToAddress, type MarkerPoint } from './layerMarkers.js';
+import {
+  STREET_CELL, STREET_HIGHWAYS, STREET_REACH_M, STREET_WAYS_CUT, streetArea, type StreetItem, streetItems, streetReach, streetsFile,
+} from './layerStreets.js';
 import { heldSiteRelations, SITE_MEMBERS_FILE, SITE_RELATIONS_FILTER, siteMembersFile, siteMembersOf } from './layerSites.js';
 import { dropImportProperties, dropNextTable, indexNextTable, MIDDLE_PREFIX, nextStreetLines, nextTableCount, NEXT_TABLE, swapIn } from './layerTables.js';
 import { bringForward, CURRENT_PLANET, dailyState, dropCurrent, firstDiffAfter, readCurrent, type BroughtForward } from './planetCurrent.js';
@@ -135,19 +141,43 @@ interface Cut {
   siteMembers: number;
   /** How many of Squares & streets' candidates the cut looked for the lines of (ADR-0194). */
   streets: number;
+  /** The listed people's markers of the layer in place (ADR-0309), and the cut of what stands around them, null where there is none or it failed. */
+  markers: MarkerPoint[];
+  aroundMarkers: string | null;
 }
 
 /** One part of the cut, run side by side with the others; `osmium getid`'s answer is the one read after. */
 type CutPart = (each: AbortSignal) => Promise<ToolResult | null>;
 
-/** The cut of the street lines (ADR-0194): the planet's ways within the polygon around the items' points, whole, then its highway and place ways and relations. */
-function streetWaysCut(planet: string, polygon: string, work: string): CutPart {
-  const near = join(work, 'near-streets.osm.pbf');
-  return async (each) => {
-    // `STREET_WAYS_CUT.strategy` (`smart`): a street matched by name keeps its whole line past the cells, and a multipolygon every ring.
-    await runTool(OSMIUM, ['extract', '-p', polygon, '-s', STREET_WAYS_CUT.strategy, planet, '-o', near, OSMIUM_OUTPUT, '--overwrite'], { signal: each });
-    await runTool(OSMIUM, ['tags-filter', near, ...STREET_WAYS_CUT.filter, '-o', join(work, STREET_WAYS), OSMIUM_OUTPUT, '--overwrite'], { signal: each });
-    await rm(near, { force: true });
+/**
+ * The cut near points: the street lines (ADR-0194), the planet's ways within
+ * the polygon around the items' points, whole, then its highway and place ways
+ * and relations; and what stands around the listed people's markers (ADR-0309).
+ *
+ * An extract reads the planet three times, so one serves both: it takes the
+ * cells of either, and each part is cut out of what it wrote. The street lines
+ * are cut from their own polygon again, so the markers' cells add no way to
+ * them: a namesake that passes a marker beyond the streets' cells would
+ * otherwise be loaded as a street's line. There is always a street here: the
+ * planet is never read for the markers alone. One polygon after the other rather
+ * than two extracts of the planet at once, which would hold osmium's record of
+ * every node twice over while the other cuts run.
+ */
+function nearCut(
+  planet: string, near: { streets: readonly StreetItem[]; markers: readonly MarkerPoint[] }, work: string,
+  options: Pick<LayerBuildOptions, 'onNote'> & { onMarkersCut: (cut: string | null) => void },
+): CutPart {
+  return async (signal) => {
+    const by = { strategy: STREET_WAYS_CUT.strategy, signal };
+    let from = planet;
+    if (near.markers.length > 0) {
+      from = await extractArea(planet, areaNear([...streetReach(near.streets), ...markerReach(near.markers)], STREET_CELL)!, join(work, 'near-both'), by);
+      options.onMarkersCut(await cutAroundMarkers(from, near.markers, work, { signal, onNote: options.onNote }));
+    }
+    const nearStreets = await extractArea(from, streetArea(near.streets)!, join(work, 'near-streets'), by);
+    if (from !== planet) await rm(from, { force: true });
+    await runTool(OSMIUM, ['tags-filter', nearStreets, ...STREET_WAYS_CUT.filter, '-o', join(work, STREET_WAYS), OSMIUM_OUTPUT, '--overwrite'], { signal });
+    await rm(nearStreets, { force: true });
     return null;
   };
 }
@@ -189,13 +219,12 @@ async function listSiteMembers(cut: string, work: string, options: LayerBuildOpt
  * (`osmium tags-filter`), the objects the catalogue names and the site
  * relations of World Heritage sites the layer in place holds (`osmium getid
  * -r`, with what they are drawn from, at every level) and the highway and place ways and
- * relations near a street item's point (`osmium extract -s smart` of
- * `streetArea`, which reads the planet three times, then a `tags-filter` of
- * that small cut),
- * merged into one file. The parts run side by side, so their reads overlap
- * rather than add up (10.8 and 6 minutes one after the other on the first
- * build for the first two). The site relations' members are then listed
- * from the merged cut for the style (`listSiteMembers`).
+ * relations near a street item's point (`nearCut`), merged into one file. What
+ * stands around the markers is cut beside them and stays a file of its own. The
+ * parts run side by side, so their reads overlap rather than add up (10.8 and 6
+ * minutes one after the other on the first build for the first two). The site
+ * relations' members are then listed from the merged cut for the style
+ * (`listSiteMembers`).
  */
 async function cutLayer(planet: string, work: string, options: LayerBuildOptions): Promise<Cut> {
   const { signal } = options;
@@ -207,7 +236,7 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
   const getids = [...named, ...sites];
   const items = await drawnItems();
   const streets = await streetItems();
-  const area = streetArea(streets);
+  const markers = await markersToAddress(streets.length, options);
   await writeFile(selection, selectionFile());
   await writeFile(join(work, 'drawn.txt'), drawnFile());
   const drawn = [...new Set([...items.named, ...items.listed, ...items.lined, ...items.surfaced, ...items.streetLined])];
@@ -218,14 +247,14 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
   await writeFile(join(work, STREETS_FILE), streetsFile(streets));
 
   const selected = join(work, 'selected.osm.pbf');
-  const alone = getids.length === 0 && area === null;
+  const alone = getids.length === 0 && streets.length === 0;
   // Read by osm2pgsql itself where nothing is merged into it.
   const tagsFilter = ['tags-filter', planet, '-e', selection, '-o', selected, alone ? OSM2PGSQL_INPUT : OSMIUM_OUTPUT, '--overwrite'];
   if (alone) {
     options.onPhase('Cutting the selected objects from the planet...');
     await runTool(OSMIUM, tagsFilter, { signal });
     const members = await listSiteMembers(selected, work, options);
-    return { cut: selected, pins, items, pinned: 0, gone: 0, siteRelations: 0, siteMembers: members, streets: 0 };
+    return { cut: selected, pins, items, pinned: 0, gone: 0, siteRelations: 0, siteMembers: members, streets: 0, markers, aroundMarkers: null };
   }
 
   const linked = join(work, 'linked.osm.pbf');
@@ -234,7 +263,8 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
     'the selected objects',
     ...(named.length ? [`the ${named.length.toLocaleString('en')} objects the catalogue names`] : []),
     ...(sites.size ? [`the ${sites.size.toLocaleString('en')} site relations of World Heritage sites with their members`] : []),
-    ...(area ? [`the ways near ${streets.length.toLocaleString('en')} streets and squares`] : []),
+    ...(streets.length ? [`the ways near ${streets.length.toLocaleString('en')} streets and squares`] : []),
+    ...(markers.length ? [`what stands around ${markers.length.toLocaleString('en')} markers of famous people`] : []),
   ];
   options.onPhase(`Cutting ${said.join(', ')} from the planet...`);
   const parts: CutPart[] = [async (each) => { await runTool(OSMIUM, tagsFilter, { signal: each }); return null; }];
@@ -243,17 +273,14 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
   if (getids.length) {
     parts.push((each) => runTool(OSMIUM, ['getid', ...PINNED_CUT, '--verbose-ids', planet, '-i', pins, '-o', linked, OSMIUM_OUTPUT, '--overwrite'], { signal: each, exitCodes: [0, 1] }));
   }
-  if (area) {
-    const polygon = join(work, 'near-streets.geojson');
-    await writeFile(polygon, JSON.stringify(area));
-    parts.push(streetWaysCut(planet, polygon, work));
-  }
+  let aroundMarkers: string | null = null;
+  if (streets.length) parts.push(nearCut(planet, { streets, markers }, work, { onNote: options.onNote, onMarkersCut: (around) => { aroundMarkers = around; } }));
   const [, found] = await sideBySide(signal, parts);
   const gone = getids.length ? goneCount(found!, sites, options) : 0;
-  const merged = [selected, ...(getids.length ? [linked] : []), ...(area ? [join(work, STREET_WAYS)] : [])];
+  const merged = [selected, ...(getids.length ? [linked] : []), ...(streets.length ? [join(work, STREET_WAYS)] : [])];
   await runTool(OSMIUM, ['merge', ...merged, '-o', cut, OSM2PGSQL_INPUT, '--overwrite'], { signal });
   const members = await listSiteMembers(cut, work, options);
-  return { cut, pins, items, pinned: named.length, gone, siteRelations: sites.size, siteMembers: members, streets: streets.length };
+  return { cut, pins, items, pinned: named.length, gone, siteRelations: sites.size, siteMembers: members, streets: streets.length, markers, aroundMarkers };
 }
 
 /** Load the cut through the flex style into the `_next` copy. */
@@ -446,7 +473,7 @@ async function cutAndSwap(
   try {
     const planet = await planetOf(options.dumpsDir, work);
     const current = planet.state.timestamp;
-    const { cut, pins, items, pinned, gone, siteRelations, siteMembers, streets } = await cutLayer(planet.path, work, options);
+    const { cut, pins, items, pinned, gone, siteRelations, siteMembers, streets, markers, aroundMarkers } = await cutLayer(planet.path, work, options);
     // Read beside the load: the style on disk is the one osm2pgsql reads.
     const rules = await currentLayerRules();
     options.onPhase('Loading the layer into the database...');
@@ -465,6 +492,7 @@ async function cutAndSwap(
     const shapesSaid = await regionShapesFrom(items, options);
     const linesSaid = await linesFrom(current, options);
     const { said: outlinesSaid } = await outlinesFrom(current, options);
+    const addressesSaid = aroundMarkers === null ? '' : await addressesFrom(aroundMarkers, markers, options);
     const goneSaid = gone > 0 ? ` (${gone.toLocaleString('en')} of them no longer in the planet)` : '';
     return {
       bytes: planet.held?.bytes ?? planet.bytes, lines: 0, checksumActual: planet.held?.checksumActual ?? null,
@@ -473,7 +501,7 @@ async function cutAndSwap(
         + `with the ${pinned.toLocaleString('en')} objects the catalogue names cut in whatever their tags${goneSaid}, `
         + `the ${siteRelations.toLocaleString('en')} site relations of World Heritage sites the layer held cut with every level of their members, `
         + `${siteMembers.toLocaleString('en')} members of such relations listed, `
-        + `and ${lined.lines.toLocaleString('en')} lines of ${lined.items.toLocaleString('en')} of the ${streets.toLocaleString('en')} streets and squares looked for${shapesSaid}${linesSaid}${outlinesSaid}`,
+        + `and ${lined.lines.toLocaleString('en')} lines of ${lined.items.toLocaleString('en')} of the ${streets.toLocaleString('en')} streets and squares looked for${shapesSaid}${linesSaid}${outlinesSaid}${addressesSaid}`,
     };
   } catch (error) {
     await dropNextTable().catch(() => undefined);
