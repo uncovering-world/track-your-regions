@@ -118,8 +118,8 @@ type OnStep = (index: number, sentence: string, total: number) => void;
  * number means the same on every run.
  */
 const STEP = {
-  parts: 1, partNames: 2, classes: 3, catalogueKinds: 4, near: 5, settlements: 6,
-  nearNames: 7, places: 8, placeSettlements: 9, numbered: 10, numberedNames: 11, codes: 12, evidence: 13,
+  numbers: 1, parts: 2, partNames: 3, classes: 4, catalogueKinds: 5, near: 6, settlements: 7,
+  nearNames: 8, places: 9, placeSettlements: 10, numberedNames: 11, codes: 12, evidence: 13,
 } as const;
 export const FINDER_STEPS = Object.keys(STEP).length;
 
@@ -261,6 +261,21 @@ function carriersByReference(numbers: readonly CandidateItem[]): Map<string, str
   return out;
 }
 
+/** A component's own reference as `carriersByReference` keys it. */
+const carrierKey = (externalRef: string): string => listRef(externalRef).toLowerCase();
+
+/**
+ * Whether the item is the only one that states the component's own number.
+ * The World Heritage run gives a component that item, and one it left without
+ * it does not believe the number (ADR-0298): offered here, it would come back
+ * with its number as the proof. Where several items state the number the run
+ * chooses none, and each stays a candidate, with the others on its card.
+ */
+function aloneStatesTheNumber(candidate: CandidateItem, point: PointRow, carriers: ReadonlyMap<string, readonly string[]>): boolean {
+  const stating = carriers.get(carrierKey(point.externalRef));
+  return stating?.length === 1 && stating[0] === candidate.item;
+}
+
 /**
  * Each proposal with what its item states of itself, which Jev's question
  * reads, and the other items that carry its component's own reference, which
@@ -273,7 +288,7 @@ async function withEvidence(
   proposals: ComponentMatch[], carriers: ReadonlyMap<string, readonly string[]>, refOf: ReadonlyMap<number, string>,
   hooks: QueryHooks, onStep: OnStep | undefined,
 ): Promise<ComponentMatch[]> {
-  const keyOf = (m: ComponentMatch) => listRef(refOf.get(m.recordId) ?? '').toLowerCase();
+  const keyOf = (m: ComponentMatch) => carrierKey(refOf.get(m.recordId) ?? '');
   const items = [...new Set(proposals.map(m => m.item))];
   onStep?.(STEP.evidence, `Reading what ${items.length} candidate items state of themselves`, items.length);
   const rivals = [...new Set(proposals.flatMap(m => carriers.get(keyOf(m)) ?? []))];
@@ -548,11 +563,16 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
     ...c, labels: [...(labels.get(c.item)?.all ?? []), ...(c.officialNames ?? [])], englishLabel: labels.get(c.item)?.english ?? null,
   }));
 
+  onStep?.(STEP.numbers, 'Reading the items that state a component\'s World Heritage number', 1);
+  const numbers = await componentNumbers(counted);
+  const carriers = carriersByReference(numbers);
+
   const siteItems = [...new Set(points.flatMap(p => p.siteItems))];
   onStep?.(STEP.parts, `Reading the parts ${siteItems.length} site items name`, siteItems.length);
   const parts = await partsOfSites(siteItems, counted);
   const partsNear = new Map(points.map(p => [
-    p.recordId, reachable(p, p.siteItems.flatMap(item => parts.get(item) ?? []).filter(c => !claimsAnotherSite(c, p)), SAME_NAME_RADIUS_M),
+    p.recordId, reachable(p, p.siteItems.flatMap(item => parts.get(item) ?? [])
+      .filter(c => !claimsAnotherSite(c, p) && !aloneStatesTheNumber(c, p, carriers)), SAME_NAME_RADIUS_M),
   ]));
   await readLabels(STEP.partNames, partsNear.values());
   const matches: ComponentMatch[] = [];
@@ -594,9 +614,8 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
     byTownAlone);
   matches.push(...chosen);
 
-  // The third door, beside the others' answers rather than instead of them (#1394).
-  onStep?.(STEP.numbered, 'Reading the items that carry a component\'s number under another inscription', 1);
-  const numbers = await componentNumbers(counted);
+  // The third door, beside the others' answers rather than instead of them (#1394):
+  // the items that carry a component's number under another inscription.
   const byKey = byComponentKey(numbers);
   const numberedOf = new Map(points.map(p => [p.recordId, reachable(p, numberedFor(p, byKey), SAME_NAME_RADIUS_M)]));
   await readLabels(STEP.numberedNames, numberedOf.values());
@@ -605,7 +624,7 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
   }
 
   const proposals = await withEvidence(
-    await coded(onePerItem(matches), points, counted, onStep), carriersByReference(numbers),
+    await coded(onePerItem(matches), points, counted, onStep), carriers,
     new Map(points.map(p => [p.recordId, p.externalRef])), counted, onStep);
   // Every question the pass asks has an answer, so the pass answers for every
   // component it read: what an earlier pass proposed and this one does not

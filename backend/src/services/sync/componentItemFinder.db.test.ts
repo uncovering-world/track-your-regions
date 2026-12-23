@@ -262,6 +262,23 @@ describe('findComponentItems', () => {
     ]);
   });
 
+  it("never offers a component the one item that states its own number, which the run gave it or did not believe (ADR-0298)", async () => {
+    // Mairea's part of the site is named like it and stands on it, so nothing but its number keeps it back.
+    vi.mocked(queries.componentNumbers).mockImplementationOnce(async () => [
+      { item: MAIREA_ITEM, labels: [], coords: [], references: ['9840BIS-001'] },
+    ]);
+    await run();
+    expect((await proposals()).filter(p => p.record_id === points.mairea)).toEqual([]);
+
+    // Another item stating the number leaves the choice to a curator, with the other named on the card.
+    vi.mocked(queries.componentNumbers).mockImplementationOnce(async () => [
+      { item: MAIREA_ITEM, labels: [], coords: [], references: ['9840bis-001'] },
+      { item: 'Q98492', labels: [], coords: [], references: ['9840bis-001'] },
+    ]);
+    await run();
+    expect((await proposals()).filter(p => p.record_id === points.mairea).map(p => p.wikidata_item)).toEqual([MAIREA_ITEM]);
+  });
+
   it("proposes a part its World Heritage designation names, by the component name that statement states, as Raigad Fort's (#1944)", async () => {
     // Its labels name it otherwise; its designation statement names the site as its parent and the component "Bologa".
     vi.mocked(queries.partsOfSites).mockImplementationOnce(async () => new Map([[SITE_ITEM, [
