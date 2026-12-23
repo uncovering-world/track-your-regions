@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calzada-de-los-muertos-teotihuacan
+ids: {wikidata: Q4166757}
+statements:
+  name: Avenue of the Dead
+  alias: [Calzada de los Muertos, Avenida de los Muertos, Miccaotli]
+  shape: line
+  length_km: {value: 2, source: "https://es.wikipedia.org/wiki/Teotihuacán", note: "from the plaza of the Pyramid of the Moon to the south; both articles give 2 km in one place and 4 in another"}
+  placed_in:
+    - {value: Mexico > State of Mexico > Teotihuacán, source: "https://es.wikipedia.org/wiki/Teotihuacán"}
+    - {value: Mexico > State of Mexico > San Martín de las Pirámides, source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon", note: "its north end, at the pyramid"}
+  part_of: {value: teotihuacan, role: feature, source: "https://en.wikipedia.org/wiki/Teotihuacan"}
+  construction:
+    - {from: "0001~", until: "0150~", source: "https://es.wikipedia.org/wiki/Teotihuacán", note: "the Tzacualli phase, when the axis was laid out"}
+    - {from: "0450", until: "0650", source: "https://es.wikipedia.org/wiki/Teotihuacán", note: "the Xolalpan phase: the avenue as it is seen today"}
+  access: {value: open, source: "https://www.inah.gob.mx/zonas/23-zona-arqueologica-de-teotihuacan", note: "with the site's ticket, every day 8:00-17:00"}
+  visible: something
+  stood: {from: "0150~", source: "https://es.wikipedia.org/wiki/Teotihuacán"}
+  picture: "Avenue of the Dead at Teotihuacan, view from Pirámide de la Luna 20150720 12 10 55.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Teotihuacan"
+  - "https://es.wikipedia.org/wiki/Teotihuacán"
+  - "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon"
+  - "https://www.inah.gob.mx/zonas/23-zona-arqueologica-de-teotihuacan"
+  - "https://en.wikivoyage.org/wiki/Teotihuacan"
+unmodelled: []
+notes: |
+  The main street of Teotihuacan, 40 to 45 m wide, from the plaza of the Pyramid of the Moon past the Pyramid of the
+  Sun to the Ciudadela with the Temple of Quetzalcóatl. It is turned 15 degrees and a half east of north, and the
+  city's grid follows it. The Aztecs took the platforms along it for tombs, hence the name; they carried temples. INAH
+  cleared it from 1960 to 1965 under Jorge Acosta. Wikivoyage has two to three hours for the main sights, with little
+  shade and no transport inside.
+  It has no article of its own in English or Spanish.

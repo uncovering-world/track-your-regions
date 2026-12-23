@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piramide-de-la-luna-teotihuacan
+ids: {wikidata: Q29240}
+statements:
+  name: Pyramid of the Moon
+  alias: [Pirámide de la Luna]
+  shape: area
+  location: {lat: 19.6996, lon: -98.844}
+  placed_in: {value: Mexico > State of Mexico > San Martín de las Pirámides, source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon", note: "the text; its infobox says Teotihuacán"}
+  part_of: {value: teotihuacan, role: feature, source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon"}
+  construction:
+    - {until: "0100~", source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon", note: "the first of seven buildings, each over the last; the second and the third, undated, were small enlargements. The Spanish article has the start between the 2nd century BC and the 1st AD"}
+    - {until: "0250~", source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon", note: "the fourth, a great enlargement"}
+    - {until: "0300~", source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon", note: "the fifth, dated by its burial"}
+    - {until: "0350~", source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon", note: "the sixth"}
+    - {until: "0400~", source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon", note: "the seventh, the one seen today; the infobox ends in 450"}
+  ruined: {source: "https://es.wikipedia.org/wiki/Pirámide_de_la_Luna", note: "the temple on its top is gone; no page read says since when"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Teotihuacan", note: "with the site's ticket; in September 2026 it could be climbed to the first platform, about halfway up"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon"
+  stood: {from: "0100~", source: "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon"}
+  picture: "Pirámide de la Luna, 2020.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon"
+  - "https://es.wikipedia.org/wiki/Pirámide_de_la_Luna"
+  - "https://en.wikivoyage.org/wiki/Teotihuacan"
+  - "https://inah.gob.mx/images/boletines/2025/233/Boletin%20233.pdf"
+  - "https://www.inah.gob.mx/images/boletines/2026/166/Boletin_166.pdf"
+  - "https://www.unotv.com/estados/estado-de-mexico/teotihuacan-abre-de-nuevo-mas-policias-pero-sin-detectores-de-metal/"
+  - "https://www.mexicodesconocido.com.mx/subir-piramide-luna-teotihuacan.html"
+unmodelled:
+  - fact: "Above the first body the Pyramid of the Moon at Teotihuacan has been shut to visitors since climbing was allowed again on 19 May 2025"
+    class: part-state
+    missing: "which part of a place lets people in, and when, when it differs from the whole"
+notes: |
+  The second pyramid of Teotihuacan, at the north end of the Avenue of the Dead, with the hill Cerro Gordo behind it.
+  It is 43 m high on a base of about 147 by 130 m. Digs from 1998 found burials of people, jaguars, pumas and wolves,
+  laid down as it grew.
+  By the English article rites for the Great Goddess were held on its platform; the Spanish one names Chalchiuhtlicue,
+  and México Desconocido says that nobody knows for sure. So no dedication is stated.
+  **The climb in 2026.** The first body was opened again on 19 May 2025. On 20 April 2026 a man shot at visitors from
+  the pyramid. INAH's notice of the 21st kept it shut "until further notice", but its director said on the 22nd that
+  it was not closed, and a reporter climbed it that day. Wikivoyage of September 2026 has the climb open.
+  México Desconocido dates it to 200-450.

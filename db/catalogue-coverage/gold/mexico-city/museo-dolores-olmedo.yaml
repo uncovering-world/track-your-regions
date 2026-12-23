@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-dolores-olmedo
+ids: {wikidata: Q1744258}
+statements:
+  name: Museo Dolores Olmedo
+  alias: [Museo Dolores Olmedo Patiño, Dolores Olmedo Museum]
+  shape: point
+  location: {lat: 19.266, lon: -99.12602}
+  placed_in: Mexico > Mexico City > Xochimilco
+  founded: {from: "1994-09-17", source: "https://museodoloresolmedo.org.mx/el-museo/"}
+  construction:
+    - {from: "15XX", until: "15XX", source: "https://es.wikipedia.org/wiki/Museo_Dolores_Olmedo", note: "the estate of La Noria"}
+    - {from: "16XX", until: "16XX", source: "https://es.wikipedia.org/wiki/Museo_Dolores_Olmedo", note: "large parts added"}
+    - {from: "17XX", until: "17XX", source: "https://es.wikipedia.org/wiki/Museo_Dolores_Olmedo", note: "large parts added"}
+    - {from: "19XX", until: "19XX", source: "https://es.wikipedia.org/wiki/Museo_Dolores_Olmedo", note: "large parts added"}
+  use:
+    - {value: ranch, from: "15XX", until: "", source: "https://es.wikipedia.org/wiki/Museo_Dolores_Olmedo", note: "Rancho de San Juan La Noria"}
+    - {value: residence, from: "1962", until: "1994", source: "https://mexicocity.cdmx.gob.mx/venues/dolores-olmedo-museum/?lang=en", note: "Dolores Olmedo's home"}
+    - {value: museum, from: "1994-09-17", source: "https://museodoloresolmedo.org.mx/el-museo/"}
+  closure: {from: "2020", until: "2026-05-30", source: "https://es.wikipedia.org/wiki/Museo_Dolores_Olmedo", note: "first for the pandemic, then for restoration, by https://grupoanimal.mx/estilo-de-vida/museo-dolores-olmedo-reapertura"}
+  access: {value: open, source: "https://museodoloresolmedo.org.mx/visita-el-museo/", note: "Tuesday to Sunday 10:00-18:00, last entry 17:30; 432 pesos, less for residents, students and neighbours (read in December 2026)"}
+  visible: something
+  address: "Av. México 5843, La Noria, 16030"
+  website: "https://museodoloresolmedo.org.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Dolores_Olmedo"
+  stood: {from: "15XX", source: "https://es.wikipedia.org/wiki/Museo_Dolores_Olmedo"}
+  picture: "Museo Dolores Olmedo, Xochimilco, Ciudad de México - Entrada.jpg"
+kinds:
+  art-museums: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_Dolores_Olmedo"
+  - "https://es.wikipedia.org/wiki/Museo_Dolores_Olmedo"
+  - "https://museodoloresolmedo.org.mx/el-museo/"
+  - "https://museodoloresolmedo.org.mx/visita-el-museo/"
+  - "https://museodoloresolmedo.org.mx/"
+  - "https://mexicocity.cdmx.gob.mx/venues/dolores-olmedo-museum/?lang=en"
+  - "https://grupoanimal.mx/estilo-de-vida/museo-dolores-olmedo-reapertura"
+  - "https://foodandpleasure.com/reapertura-museo-dolores-olmedo/"
+unmodelled:
+  - fact: "Dolores Olmedo, businesswoman and collector, lived in the Museo Dolores Olmedo's estate of La Noria from 1962 until 1994"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The estate of the collector Dolores Olmedo, a friend and patron of Diego Rivera, with the largest gathering of works
+  by Rivera and Frida Kahlo: 139 of his by the Spanish article, 145 by the English one, and 25 of hers. There are
+  Mesoamerican figures and works by Angelina Beloff, Rivera's first wife, too. Peacocks and xoloitzcuintle dogs walk
+  in the gardens.
+  **It is open again, and where it was.** It shut in 2020, and there were plans to move the collection to the Aztlán
+  park; neighbours protested, and it reopened in La Noria on 30 May 2026. Rooms where Olmedo kept her own ivory and
+  china are now shown as well.
+  The museum's page calls the architecture 16th-century; the Spanish article dates the building once to the 17th and
+  once to the 16th.
+  Famous people's places is added to the survey's kind: the visit is of her home as well as of the pictures.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-de-xochimilco
+statements:
+  name: Mercado de Xochimilco
+  shape: point
+  location: {value: {lat: 19.262256, lon: -99.104183}, source: "https://en.wikivoyage.org/wiki/Mexico_City/Xochimilco"}
+  placed_in: Mexico > Mexico City > Xochimilco
+  construction: {until: "1957", source: "https://commons.wikimedia.org/wiki/File:Placa_inaugural_del_Mercado_de_Xochimilco.jpg", note: "the plaque in the picture; the city's page has \"the 1950s\" for both buildings"}
+  use: {value: market, from: "1957-10-14", source: "https://commons.wikimedia.org/wiki/File:Placa_inaugural_del_Mercado_de_Xochimilco.jpg", note: "the plaque: this market was put into service on 14 October 1957"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/mercado-xochimilco/?lang=en", note: "daily 8:00-20:00"}
+  visible: something
+  address: "Av. Nuevo León s/n, Santa Crucita, 16070"
+  stood: {from: "1957", source: "https://commons.wikimedia.org/wiki/File:Placa_inaugural_del_Mercado_de_Xochimilco.jpg"}
+  picture: "Mercado de xochimilco.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://mexicocity.cdmx.gob.mx/venues/mercado-xochimilco/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Xochimilco"
+  - "https://commons.wikimedia.org/wiki/File:Placa_inaugural_del_Mercado_de_Xochimilco.jpg"
+unmodelled: []
+notes: |
+  The market of the old centre of Xochimilco, in two large halls, the second of them called the "new" market. About
+  450 traders sell inside and out: produce, dried chillies, floral displays, clothes for baptisms, and cooked food at
+  low prices. The viceroy Antonio de Mendoza allowed a market here in 1550, and it was held in the open for centuries.
+  It is not the plant market of Cuemanco, on the ring road by the Parque Ecológico. No Wikidata item.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hot-air-balloon-flight-over-teotihuacan
+statements:
+  name: Hot-air balloon flight over Teotihuacan
+  shape: none
+  placed_in:
+    - {value: Mexico > State of Mexico > Teotihuacán, source: "https://www.adn40.mx/mexico/2026-02-03/cambios-en-las-reglas-volar-globo-aerostatico-teotihuacan/"}
+    - {value: Mexico > State of Mexico > San Martín de las Pirámides, source: "https://www.adn40.mx/mexico/2026-02-03/cambios-en-las-reglas-volar-globo-aerostatico-teotihuacan/", note: "the balloons take off in the two towns, outside the site"}
+  held_at: {value: teotihuacan, source: "https://en.wikivoyage.org/wiki/Teotihuacan", note: "over the pyramids"}
+  access: {value: open, source: "https://www.adn40.mx/mexico/2026-04-04/afac-suspende-empresas-globos-aerostaticos-en-teotihuacan/", note: "at first light; 1,790 to more than 2,500 pesos a person (April 2026)"}
+  picture: "Globos en Teotihuacán Nov 2021 - 4.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Teotihuacan"
+  - "https://www.adn40.mx/mexico/globo-aerostatico-teotihuacan-se-desploma-cerca-la-piramide-del-sol-reportan-muertos-y-heridos/"
+  - "https://www.adn40.mx/mexico/2026-02-03/cambios-en-las-reglas-volar-globo-aerostatico-teotihuacan/"
+  - "https://www.adn40.mx/mexico/2026-04-04/afac-suspende-empresas-globos-aerostaticos-en-teotihuacan/"
+  - "https://www.infobae.com/mexico/2026/03/16/globo-aerostatico-choca-con-cables-electricos-en-teotihuacan-y-deja-dos-turistas-lesionados/"
+  - "https://www.unotv.com/nacional/afac-revisa-globos-aerostaticos-en-teotihuacan-y-suspende-3-establecimientos-por-irregularidades/"
+unmodelled: []
+notes: |
+  A flight at sunrise that shows the pyramids from above. Many firms sell it, some with a van from Mexico City.
+  **Safety and rules.** On 1 April 2023 a balloon caught fire in the air near the Pyramid of the Sun; two people died
+  and a girl was hurt. The federal minister of tourism then asked for the firms' permits to be looked at again. No
+  page read tells of a new rule made at that time. Twelve people were hurt on 23 May 2025.
+  In February 2026 it was announced that the federal civil aviation agency, AFAC, would keep a standing commission in
+  the two towns from March, to control the take-offs with staff there every day. On 16 March 2026 a balloon hit power
+  cables and two British passengers were burnt. On 29 March AFAC checked 23 of the 46 balloons at work, and three
+  firms were suspended: Volar en Globo, Sky Ballons and Nuevo Ciclo. No page read says whether they fly again.
+  No page read says when the flights began. No Wikidata item.

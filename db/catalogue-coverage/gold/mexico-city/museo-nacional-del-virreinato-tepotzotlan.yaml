@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-nacional-del-virreinato-tepotzotlan
+ids: {wikidata: Q6940569}
+statements:
+  name: Museo Nacional del Virreinato
+  alias: [Museo del Virreinato, National Museum of the Viceroyalty of New Spain, Colegio de San Francisco Javier]
+  shape: area
+  location: {lat: 19.71338, lon: -99.22151}
+  placed_in: Mexico > State of Mexico > Tepotzotlán
+  within: {value: tepotzotlan, source: "https://en.wikipedia.org/wiki/Tepotzotlán"}
+  part_of: {value: camino-real-de-tierra-adentro, role: component, source: "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro", note: "1351-001, the old college of San Francisco Javier"}
+  construction: {from: "1580", until: "1767", source: "https://www.inah.gob.mx/museos/267-museo-nacional-del-virreinato", note: "in several stages"}
+  use:
+    - {value: jesuit college, from: "1585~", until: "1767", source: "https://en.wikipedia.org/wiki/Museo_Nacional_del_Virreinato", note: "founded in the mid-1580s"}
+    - {value: priests' college and house of correction, from: "1775~", until: "", source: "https://en.wikipedia.org/wiki/Museo_Nacional_del_Virreinato", note: "after eight years abandoned; about 1774 by the Spanish article on the church"}
+    - {value: jesuit college, from: "1870", until: "1914", source: "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)", note: "given back to them"}
+    - {value: museum, from: "1964", source: "https://es.wikipedia.org/wiki/Museo_Nacional_del_Virreinato"}
+  access: {value: open, source: "https://www.inah.gob.mx/museos/267-museo-nacional-del-virreinato", note: "Tuesday to Sunday 9:00-18:00; 210 pesos, 105 for Mexicans and foreigners who live in Mexico"}
+  visible: something
+  address: "Plaza Hidalgo 99, San Martín, 54600 Tepotzotlán"
+  website: "https://www.inah.gob.mx/museos/267-museo-nacional-del-virreinato"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Nacional_del_Virreinato"
+  stood: true
+  picture: "Templo de San Francisco Javier y Museo Nacional del Virreinato desde un dron 01.png"
+kinds:
+  history-museums: {}
+  art-museums: {}
+  historic-colleges: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_Nacional_del_Virreinato"
+  - "https://es.wikipedia.org/wiki/Museo_Nacional_del_Virreinato"
+  - "https://en.wikipedia.org/wiki/Tepotzotlán"
+  - "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro"
+  - "https://www.inah.gob.mx/museos/267-museo-nacional-del-virreinato"
+  - "https://en.wikivoyage.org/wiki/Tepotzotlán"
+  - "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Javier_(Tepotzotlán)"
+unmodelled:
+  - fact: "Carlos de Sigüenza y Góngora, Francisco Javier Clavijero, Francisco Javier Alegre and Eusebio Francisco Kino studied at the Jesuit college in Tepotzotlán that now holds the Museo Nacional del Virreinato"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it"
+notes: |
+  The museum of the three centuries of New Spain, in the college where the Jesuits trained their priests. Cloisters,
+  the kitchen, the library and a private chapel can be seen, with church silver, paintings and carvings; behind lies a
+  garden of three hectares with the original Salto del Agua fountain of the Chapultepec aqueduct. The great sight is
+  the church of San Francisco Javier, which has a file of its own.
+  After the Jesuits were driven out in 1767 the house trained and corrected priests. It became the nation's in 1859
+  and a national monument in 1933; it was restored from 1961 and opened as a museum in 1964.
+  The church of San Pedro Apóstol, in the same block, is the parish's and still holds services; it is not the museum.
+  Wikivoyage says that half a day is needed at the least. The English article's "built by the Aztecs" is a slip: the
+  college is the Jesuits' work. Historic colleges is added to the survey's kinds: the place taught priests and native
+  boys for almost two centuries.

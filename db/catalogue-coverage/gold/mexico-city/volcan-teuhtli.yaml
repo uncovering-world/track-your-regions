@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: volcan-teuhtli
+ids: {wikidata: Q8538282}
+statements:
+  name: Teuhtli Volcano
+  alias: [Volcán Teuhtli, Teuhtli, Teuctzin]
+  shape: area
+  location: {lat: 19.2236, lon: -99.0297}
+  placed_in:
+    - {value: Mexico > Mexico City > Milpa Alta, source: "https://es.wikipedia.org/wiki/Teuhtli"}
+    - {value: Mexico > Mexico City > Tláhuac, source: "https://es.wikipedia.org/wiki/Teuhtli"}
+    - {value: Mexico > Mexico City > Xochimilco, source: "https://es.wikipedia.org/wiki/Teuhtli", note: "the three boroughs meet on it"}
+  access: {value: open, source: "https://escapadas.mexicodesconocido.com.mx/volcan-teuhtli-un-tesoro-geologico-en-la-cdmx/", note: "on foot by marked paths to the crater; the shortest, from Milpa Alta, takes about 30 minutes (August 2022)"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Teuhtli"
+  picture: "El Teuhtli.JPG"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Teuhtli"
+  - "https://mexicocity.cdmx.gob.mx/venues/teuhtli-volcano/?lang=en"
+  - "https://escapadas.mexicodesconocido.com.mx/volcan-teuhtli-un-tesoro-geologico-en-la-cdmx/"
+  - "https://www.mexicodesconocido.com.mx/volcan-tehutli-milpa-alta-que-hacer.html"
+unmodelled: []
+notes: |
+  An extinct shield volcano of 2,710 m, far wider than it is high, between the chinampa villages and the valley of
+  Milpa Alta. It last erupted more than 10,000 years ago. The name is Nahuatl for "venerable lord".
+  The most traditional way up is from Villa Milpa Alta, to the south. The Santa Cruz quarter of that town climbs it on
+  3 May, the day of the Holy Cross, and a mass is said. There is a cross at the top, and the view reaches the towers
+  of Santa Fe. Two long caves, old lava tubes, are visited with a local group.
+  Seven places lie on its slopes: San Antonio Tecómitl, San Juan Ixtayopan, San Pedro Atocpan, Santiago Tulyehualco,
+  San Gregorio Atlapulco, San Luis Tlaxialtemalco and Villa Milpa Alta.
+  In the legend Teuhtli is a warrior who loved Iztaccíhuatl, as Popocatépetl did.
+  No page of 2026 on the climb was found.

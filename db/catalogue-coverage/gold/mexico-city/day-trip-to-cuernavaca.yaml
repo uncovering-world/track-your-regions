@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-to-cuernavaca
+statements:
+  name: Day trip to Cuernavaca
+  shape: line
+  placed_in: {value: Mexico > Morelos, source: "https://en.wikipedia.org/wiki/Cuernavaca"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cuernavaca", note: "a bus about every 20 minutes from the Terminal de Autobuses del Sur, some 75 minutes without traffic"}
+  picture: "Palacio de Cortés Cuernavaca.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Mexico_City"
+  - "https://en.wikivoyage.org/wiki/Cuernavaca"
+  - "https://en.wikipedia.org/wiki/Cuernavaca"
+  - "https://en.wikipedia.org/wiki/Cuernavaca_Cathedral"
+unmodelled: []
+notes: |
+  The capital of Morelos, called the City of Eternal Spring for its weather, 80 km from Mexico City by Wikivoyage's
+  page on the capital, 84 by its page on the town. The sights are the palace of Hernán Cortés, now the regional
+  museum, open Tuesday to Sunday 9:00-18:00; the cathedral, a fortress-like monastery of the 16th century; and the
+  Borda garden.
+  The cathedral and its monastery are part of the World Heritage property of the monasteries on the slopes of
+  Popocatépetl, listed in 1994; the town is not listed.
+  The toll road fills up on Friday out of Mexico City and on Sunday afternoon back, when the way can take more than
+  two hours. The town has no file here, so none states a membership. The line is not drawn. The picture is of the
+  palace of Cortés. No Wikidata item.

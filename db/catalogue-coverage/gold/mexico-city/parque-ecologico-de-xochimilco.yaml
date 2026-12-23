@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-ecologico-de-xochimilco
+ids: {wikidata: Q6062140}
+statements:
+  name: Parque Ecológico de Xochimilco
+  alias: [Xochimilco Ecological Park, PEX, Parque Cuemanco]
+  shape: area
+  location: {lat: 19.29547, lon: -99.09316}
+  placed_in: Mexico > Mexico City > Xochimilco
+  within: {value: xochimilco-canals-and-chinampas, source: "https://es.wikipedia.org/wiki/Parque_Ecológico_Xochimilco", note: "laid out on chinampas already listed; its lake is joined to the canals by a landing"}
+  founded: {from: "1993", source: "https://es.wikipedia.org/wiki/Parque_Ecológico_Xochimilco"}
+  maker: {value: Mario Schjetnan, role: designer, source: "https://es.wikipedia.org/wiki/Parque_Ecológico_Xochimilco", note: "with his office, the Grupo de Diseño Urbano; again for the renewal of 2019"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Parque_Ecológico_Xochimilco", note: "Tuesday to Sunday 6:00-18:00; free (https://foodandpleasure.com/trajineras-en-el-parque-ecologico-de-xochimilco/, January 2025)"}
+  visible: something
+  address: "Periférico Oriente 1, Ciénega Grande"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Xochimilco_Ecological_Park_and_Plant_Market"
+  stood: {from: "1993", source: "https://es.wikipedia.org/wiki/Parque_Ecológico_Xochimilco", note: "opened to the public"}
+  picture: "Vista aérea del Parque Ecológico de Xochimilco 01.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://es.wikipedia.org/wiki/Parque_Ecológico_Xochimilco"
+  - "https://en.wikipedia.org/wiki/Xochimilco_Ecological_Park_and_Plant_Market"
+  - "https://foodandpleasure.com/trajineras-en-el-parque-ecologico-de-xochimilco/"
+  - "https://www.mexicodesconocido.com.mx/lanzate-a-conocer-el-parque-ecologico-de-xochimilco.html"
+  - "https://mexicocity.cdmx.gob.mx/venues/xochimilco-ecological-park/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Xochimilco"
+unmodelled: []
+notes: |
+  Lakes, wetland and chinampas on the ring road, given back their water by a rescue plan and opened to the public in
+  1993 after five years of work. Bikes and pedal boats are for hire, and trajineras at weekends; the Museo Chinampa
+  Xóchitl tells of the old lake. White pelicans and ducks spend the winter on the Huetzalin lake, best seen from
+  December to April. Pets are not let in. The English article has an entrance fee of twenty pesos; a page of January
+  2025 has it free. It was renewed from 2019. The Spanish article has it reopened in March 2020, while México
+  Desconocido, in July 2021, has the second stage finished that year.
+  Its size runs from 145 to 215 ha on the pages read; the Spanish article has 148, the city's page 165, Wikivoyage
+  189. The plant market of Cuemanco, 13 ha by the main entrance, stands on the park's land and is said to be the
+  largest of its kind in Latin America.
+  The Spanish article and México Desconocido give 11 November 1987 as the day it was listed; the property was listed
+  on 11 December, and the park did not exist yet.

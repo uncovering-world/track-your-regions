@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: templo-de-quetzalcoatl-teotihuacan
+ids: {wikidata: Q7698758}
+statements:
+  name: Temple of the Feathered Serpent
+  alias: [Templo de Quetzalcóatl, Temple of Quetzalcoatl, Feathered Serpent Pyramid, Pirámide de la Serpiente Emplumada]
+  shape: area
+  location: {lat: 19.6818, lon: -98.8461}
+  placed_in: Mexico > State of Mexico > Teotihuacán
+  part_of: {value: teotihuacan, role: feature, source: "https://en.wikipedia.org/wiki/Temple_of_the_Feathered_Serpent,_Teotihuacan", note: "inside the walled court of the Ciudadela"}
+  construction:
+    - {from: "0150~", until: "0200~", source: "https://en.wikipedia.org/wiki/Temple_of_the_Feathered_Serpent,_Teotihuacan", note: "the pyramid, dated with the burials under it"}
+    - {from: "03XX", until: "03XX", source: "https://en.wikipedia.org/wiki/Temple_of_the_Feathered_Serpent,_Teotihuacan", note: "the platform set against its west front; the Spanish article puts it in 700-750"}
+  ruined: {source: "https://es.wikipedia.org/wiki/Pirámide_de_la_Serpiente_Emplumada", note: "the carvings of its open sides were destroyed on purpose when the platform was built, 700-750; the English article of Teotihuacan has the temple desecrated about 300"}
+  dedicated_to: {value: Q2736568, source: "https://es.wikipedia.org/wiki/Pirámide_de_la_Serpiente_Emplumada", note: "the Feathered Serpent, whom the Aztecs later called Quetzalcóatl"}
+  access: {value: open, source: "https://www.inah.gob.mx/zonas/23-zona-arqueologica-de-teotihuacan", note: "with the site's ticket, every day 8:00-17:00; gate 1 is across from it (https://en.wikivoyage.org/wiki/Teotihuacan)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Temple_of_the_Feathered_Serpent,_Teotihuacan"
+  stood: {from: "0200~", source: "https://en.wikipedia.org/wiki/Temple_of_the_Feathered_Serpent,_Teotihuacan"}
+  picture: "ASb146-Teotihuacan-Templo Del Quetzalcoatl.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Temple_of_the_Feathered_Serpent,_Teotihuacan"
+  - "https://es.wikipedia.org/wiki/Pirámide_de_la_Serpiente_Emplumada"
+  - "https://en.wikipedia.org/wiki/Teotihuacan"
+  - "https://es.wikipedia.org/wiki/Teotihuacán"
+  - "https://www.inah.gob.mx/zonas/23-zona-arqueologica-de-teotihuacan"
+  - "https://en.wikivoyage.org/wiki/Teotihuacan"
+unmodelled: []
+notes: |
+  The third pyramid of Teotihuacan. Heads of the feathered serpent stand out from its west front, in turn with those
+  of another creature, which some call Tlaloc and others a war serpent. The rest is bare: a platform built against the
+  front hid it, and that saved it. Under the pyramid more than 200 people were found, killed and laid down when it was
+  built, many of them dressed as warriors. A long tunnel below it, found in 2003, led to chambers with offerings.
+  The Spanish article credits the find of the building to Manuel Gamio's digs in 1918, and the article of the city
+  says 1920. The English article counts six steps, the Spanish seven.
+  The survey's other name, La Ciudadela, is the walled court round the temple, not the temple, so it is not copied.
+  The serpent it shows was called Quetzalcóatl by the Aztecs much later.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-to-puebla
+statements:
+  name: Day trip to Puebla and Cholula
+  shape: line
+  placed_in: {value: Mexico > Puebla, source: "https://en.wikivoyage.org/wiki/Cholula", note: "both towns, 15 km apart"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Puebla", note: "a bus about every half hour from the TAPO terminal, some two hours, up to one more in heavy traffic"}
+  picture: "Catedral de Puebla, México, 2013-10-11, DD 17.JPG"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Mexico_City"
+  - "https://en.wikivoyage.org/wiki/Puebla"
+  - "https://en.wikivoyage.org/wiki/Cholula"
+  - "https://en.wikipedia.org/wiki/Puebla_(city)"
+  - "https://en.wikipedia.org/wiki/Great_Pyramid_of_Cholula"
+unmodelled: []
+notes: |
+  A Spanish colonial city founded in 1531, whose old centre has been on the World Heritage List since 1987, and beside
+  it Cholula with the largest pyramid in the world by volume. In Puebla the walk takes in the main square, the
+  cathedral, the gold-covered Capilla del Rosario and the Biblioteca Palafoxiana; the forts recall the battle of 5 May
+  1862 against the French. The pyramid of Cholula looks like a hill with a church on top.
+  The city is 100 km from Mexico City by the English article, a little over 110 by Wikivoyage's page on Puebla and 140
+  by its page on Mexico City. From Puebla's bus station a bus takes 40 minutes to Cholula. The tourist train between
+  the two stopped in 2021.
+  Neither stop has a file here, so none states a membership. The line is not drawn. The picture is of Puebla's
+  cathedral. No Wikidata item.

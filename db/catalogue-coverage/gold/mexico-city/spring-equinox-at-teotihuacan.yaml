@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spring-equinox-at-teotihuacan
+ids: {wikidata: Q7580766}
+statements:
+  name: Spring equinox at Teotihuacan
+  alias: [Equinoccio de primavera en Teotihuacán]
+  shape: none
+  placed_in:
+    - {value: Mexico > State of Mexico > Teotihuacán, source: "judgement", note: "the site lies in two municipalities"}
+    - {value: Mexico > State of Mexico > San Martín de las Pirámides, source: "judgement", note: "the crowd gathers in the squares of both pyramids"}
+  held_at:
+    - {value: teotihuacan, source: "https://en.wikipedia.org/wiki/Spring_equinox_in_Teotihuacán"}
+    - {value: piramide-del-sol-teotihuacan, source: "https://www.unotv.com/estados/estado-de-mexico/multitudes-reciben-la-primavera-con-rituales-en-teotihuacan/", note: "at its foot"}
+    - {value: piramide-de-la-luna-teotihuacan, source: "https://www.inah.gob.mx/images/boletines/2026/106/Boletin_106.pdf", note: "in its square"}
+    - {value: calzada-de-los-muertos-teotihuacan, source: "https://en.wikipedia.org/wiki/Spring_equinox_in_Teotihuacán"}
+  season: {value: "held:03-20/03-22~", source: "https://en.wikipedia.org/wiki/Spring_equinox_in_Teotihuacán", note: "about the 20th and 21st of March, and the weekend by them"}
+  season_rule: {value: "The day of the March equinox and the weekend by it", source: "https://www.inah.gob.mx/images/boletines/2026/106/Boletin_106.pdf", note: "in 2026 the equinox fell on Friday 20 March at 8:46 and the crowds were planned for on the 21st and 22nd"}
+  occurrence: {from: "2026-03-20", until: "2026-03-22", source: "https://www.inah.gob.mx/images/boletines/2026/122/Boletin_122.pdf"}
+  access: {value: open, source: "https://www.inah.gob.mx/images/boletines/2026/106/Boletin_106.pdf", note: "with the site's ticket, 210 pesos, 105 for Mexicans and foreigners who live in Mexico. In 2026 the site opened at 7:00 on the 21st and at 8:00 on the 22nd, by all five gates"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Spring_equinox_in_Teotihuacán"
+  picture: "PlazaPyramidSunEquinox.JPG"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Spring_equinox_in_Teotihuacán"
+  - "https://es.wikipedia.org/wiki/Equinoccio_de_primavera_en_Teotihuacán"
+  - "https://www.inah.gob.mx/images/boletines/2026/106/Boletin_106.pdf"
+  - "https://www.inah.gob.mx/images/boletines/2026/122/Boletin_122.pdf"
+  - "https://www.unotv.com/estados/estado-de-mexico/multitudes-reciben-la-primavera-con-rituales-en-teotihuacan/"
+  - "https://es.wikipedia.org/wiki/Teotihuacán"
+unmodelled:
+  - fact: "Crowds keep the spring equinox at other old sites of Mexico too, such as Chichén Itzá and Malinalco, as well as at Teotihuacan"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+notes: |
+  People dressed in white, many with something red, come to greet the spring sun with raised arms, chants and incense.
+  From 20 to 22 March 2026 the site counted 38,103 visitors. The Wikipedia articles on the feast have more than a
+  million in 2010, the Spanish one on Teotihuacan 70,358. **The rules of 2026.** Nobody was let up the Pyramid of the
+  Sun, and nothing might be done on any platform: people were asked to stay in the squares of the Moon and the Sun.
+  Bags, drums, loudspeakers, pets and drones were barred, and the museums of the Cultura Teotihuacana and of the
+  Murales Teotihuacanos were shut on the 21st and 22nd. The articles still tell of the rite at the top of the Pyramid
+  of the Sun, the custom of earlier years.
+  The equinox falls on 20 or 21 March, so the day moves by the sky and not by the calendar.

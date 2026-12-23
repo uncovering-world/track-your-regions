@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-to-san-miguel-de-allende
+statements:
+  name: Trip to San Miguel de Allende
+  shape: line
+  placed_in: {value: Mexico > Guanajuato, source: "https://en.wikipedia.org/wiki/San_Miguel_de_Allende"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/San_Miguel_de_Allende", note: "a direct bus from the northern terminal, 3 hours 50 minutes each way"}
+  picture: "TowardsJardinParishAllende.JPG"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Mexico_City"
+  - "https://en.wikivoyage.org/wiki/San_Miguel_de_Allende"
+  - "https://en.wikipedia.org/wiki/San_Miguel_de_Allende"
+  - "https://es.wikipedia.org/wiki/San_Miguel_de_Allende"
+  - "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro"
+unmodelled: []
+notes: |
+  A baroque town in the hills of Guanajuato with cobbled lanes and a parish church whose two tall neo-Gothic towers
+  can be seen from most of the town. It is far for one day: 270 km or 290 (Wikivoyage's two pages), 274 or 288
+  (English article), 315 (Spanish article), and the bus alone takes almost eight hours there and back, so a night
+  there is the usual sense of it: a judgement. The old town and the sanctuary of Atotonilco, 14 km north (12 by
+  Wikivoyage), have been a World Heritage property since July 2008. The town was a Pueblo Mágico from 2002 to 2008.
+  Its old hospital of San Juan de Dios and the sanctuary are also parts of the Camino Real de Tierra Adentro. The town
+  has no file here, so none states a membership. The line is not drawn. The picture is of the street to the parish
+  church. No Wikidata item.

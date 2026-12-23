@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-to-taxco
+statements:
+  name: Day trip to Taxco
+  shape: line
+  placed_in: {value: Mexico > Guerrero, source: "https://en.wikipedia.org/wiki/Taxco"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Taxco", note: "a bus usually every half hour from the Autobuses del Sur terminal; the last one back leaves at 20:00"}
+  picture: "Taxco Santa Prisca.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Mexico_City"
+  - "https://en.wikivoyage.org/wiki/Taxco"
+  - "https://en.wikipedia.org/wiki/Taxco"
+  - "https://es.wikipedia.org/wiki/Taxco_de_Alarcón"
+unmodelled: []
+notes: |
+  A white silver town on a steep hillside, 170 km south-west of Mexico City by the English article, 180 by Wikivoyage.
+  Its landmark is the pink baroque church of Santa Prisca, finished in 1758. Workshops and shops sell silver, a craft
+  that William Spratling brought back to life from the 1920s. Under a hotel an old mine is shown.
+  It has been a Pueblo Mágico since 2002, and is not a World Heritage property by any page read.
+  No page read gives the time of the ride. The town has no file here, so none states a membership. The line is not
+  drawn. The picture is of Santa Prisca. No Wikidata item.

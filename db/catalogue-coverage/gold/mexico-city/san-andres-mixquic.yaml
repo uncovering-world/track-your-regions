@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-andres-mixquic
+ids: {wikidata: Q937097}
+statements:
+  name: San Andrés Mixquic
+  alias: [San Andrés Míxquic, Mixquic]
+  shape: area
+  location: {lat: 19.22491, lon: -98.96429}
+  placed_in: Mexico > Mexico City > Tláhuac
+  founded: {from: "10XX", source: "https://en.wikipedia.org/wiki/San_Andrés_Mixquic", note: "\"founded by the 11th century\" on an island in Lake Chalco"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/san-andres-mixquic/?lang=en", note: "just under 40 minutes by taxi from the Metro station Tláhuac; buses run from there too (https://www.cronica.com.mx/metropoli/2026/10/28/dia-de-muertos-en-mixquic-2026-como-llegar-actividades-fechas-y-horarios/)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/San_Andrés_Mixquic"
+  picture: "Plaza Juárez calle 20 de Noviembre Mixquic, Ciudad de México (33042373035).jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/San_Andrés_Mixquic"
+  - "https://es.wikipedia.org/wiki/San_Andrés_Míxquic"
+  - "https://mexicocity.cdmx.gob.mx/venues/san-andres-mixquic/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/san-andres-mixquic-regional-museum/?lang=en"
+  - "https://www.cronica.com.mx/metropoli/2026/10/28/dia-de-muertos-en-mixquic-2026-como-llegar-actividades-fechas-y-horarios/"
+unmodelled:
+  - fact: "The churchyard of San Andrés Mixquic is shut to most visitors after about 10 p.m. on 2 November, the night of the Alumbrada"
+    class: part-state
+    missing: "the access of one part of a village, at one hour of the year"
+notes: |
+  A village on what was an island in Lake Chalco, known for its Day of the Dead. People come to the churchyard round
+  the church of San Andrés Apóstol, where families sit by the graves with candles and incense on the night of 2
+  November, the Alumbrada. In 2026 the days ran from Thursday 29 October, when the graves were cleaned, to Monday 2
+  November, when the village put out its lamps at 19:00.
+  **The church and the former convent.** The friars Jorge de Ávila and Jerónimo de San Esteban began them in 1536 and
+  1537 on the old sacred ground, and finished in 1563. Another section of the Spanish article has Franciscans begin
+  the work and Augustinians carry it on in 1537. The church fell, and only its bell tower stayed. A new one with three
+  naves was begun in 1620 and finished after 1810 (Spanish article); the English article dates it to 1600. In the old
+  cloister court stand a Chac Mool, two rings of a ball court and a figure called Miquiztli, of life and death.
+  They have no file of their own.
+  The small Museo Andrés Quintana Roo shows 279 pieces found here and is free, Tuesday to Sunday 10:00-18:00.
+  The lake was drained; the village still farms, and a few chinampas are left. Its chinampa land lies within the
+  marked-out World Heritage area (Spanish article). The city named it a Barrio Mágico in 2011.

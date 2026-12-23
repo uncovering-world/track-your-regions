@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-de-quetzalpapalotl
+ids: {wikidata: Q28155501}
+statements:
+  name: Palace of Quetzalpapálotl
+  alias: [Palacio de Quetzalpapálotl]
+  shape: point
+  location: {lat: 19.69782, lon: -98.8455}
+  placed_in: Mexico > State of Mexico > Teotihuacán
+  part_of: {value: teotihuacan, role: feature, source: "https://en.wikipedia.org/wiki/Quetzalpapálotl"}
+  construction:
+    - {from: "0250~", until: "0300~", source: "https://en.wikipedia.org/wiki/Quetzalpapálotl", note: "the older buildings under it"}
+    - {from: "0450~", until: "0500~", source: "https://en.wikipedia.org/wiki/Quetzalpapálotl"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Quetzalpapálotl", note: "\"ruins\"; at a date no page read gives"}
+  access: {value: open, source: "https://www.inah.gob.mx/zonas/23-zona-arqueologica-de-teotihuacan", note: "with the site's ticket, every day 8:00-17:00; by gate 3 (https://en.wikivoyage.org/wiki/Teotihuacan)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Quetzalpapálotl"
+  stood: {from: "0500~", source: "https://en.wikipedia.org/wiki/Quetzalpapálotl"}
+  picture: "Wiki Loves Pyramids, Wikimania15, ArmAg (16).JPG"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Quetzalpapálotl"
+  - "https://es.wikipedia.org/wiki/Quetzalpapálotl"
+  - "https://en.wikipedia.org/wiki/Teotihuacan"
+  - "https://www.inah.gob.mx/zonas/23-zona-arqueologica-de-teotihuacan"
+  - "https://en.wikivoyage.org/wiki/Teotihuacan"
+unmodelled: []
+notes: |
+  A courtyard of carved pillars south-west of the Pyramid of the Moon, thought to have been the home of a high priest.
+  The birds on the pillars gave it its name, "precious feather" and "butterfly" in Nahuatl. In the same block are the
+  Palace of the Jaguars, with murals of plumed cats that hold shells, and below it the older Temple of the Feathered
+  Conches.
+  Jorge Acosta found it in 1962, in INAH's digs of 1960 to 1965. INAH renewed it from 2009 to 2011.
