@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-universitario-arte-contemporaneo-muac
+ids: {wikidata: Q6033782}
+statements:
+  name: Museo Universitario Arte Contemporáneo
+  alias: [MUAC, University Museum of Contemporary Art, Museo Universitario de Arte Contemporáneo]
+  shape: point
+  location: {lat: 19.31442, lon: -99.18538}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: ciudad-universitaria-unam, source: "https://en.wikipedia.org/wiki/Museo_Universitario_Arte_Contemporáneo", note: "in the cultural centre in the south, outside the listed ground"}
+  construction: {from: "2006", until: "2008", source: "https://es.wikipedia.org/wiki/Museo_Universitario_Arte_Contemporáneo"}
+  maker: {value: Teodoro González de León, role: architect, source: "https://es.wikipedia.org/wiki/Museo_Universitario_Arte_Contemporáneo"}
+  stood: {from: "2008", source: "https://es.wikipedia.org/wiki/Museo_Universitario_Arte_Contemporáneo"}
+  use: {value: museum, from: "2008-11-26", source: "https://es.wikipedia.org/wiki/Museo_Universitario_Arte_Contemporáneo", note: "27 November by the infobox of the same article"}
+  access: {value: open, source: "https://muac.unam.mx/", note: "Tuesday, Wednesday and Friday 10:00-18:00, Thursday 10:00-20:00, Saturday 11:00-20:00, Sunday 11:00-18:00, shut on Mondays (page read in December 2026)"}
+  visible: something
+  address: "Insurgentes Sur 3000, Ciudad Universitaria"
+  website: "https://muac.unam.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Universitario_Arte_Contemporáneo"
+  picture: "Exterior del Museo Universitario Arte Contemporáneo 02.jpg"
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_Universitario_Arte_Contemporáneo"
+  - "https://es.wikipedia.org/wiki/Museo_Universitario_Arte_Contemporáneo"
+  - "https://muac.unam.mx/"
+  - "https://mexicocity.cdmx.gob.mx/venues/contemporary-art-university-museum-muac/?lang=en"
+unmodelled: []
+notes: |
+  The university's museum of Mexican art made since 1952, the year the campus was opened, with exhibitions from
+  abroad. The front is a glass wall leaning at 45 degrees over a sheet of water; before it on the plaza stands La
+  Espiga, a steel sculpture 18 metres high by Rufino Tamayo. Daylight falls into the halls. The concert, dance and
+  theatre halls of the cultural centre stand round it. Metrobús Centro Cultural Universitario is the stop.

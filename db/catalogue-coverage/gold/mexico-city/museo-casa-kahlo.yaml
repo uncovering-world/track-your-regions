@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-casa-kahlo
+ids: {}
+statements:
+  name: Museo Casa Kahlo
+  alias: [Casa Roja, Casa Kahlo Museum, The Red House]
+  shape: point
+  location: {lat: 19.352516, lon: -99.163099}
+  placed_in: Mexico > Mexico City > Coyoacán
+  stood: true
+  use:
+    - {value: residence, from: "193X", source: "https://mexicocity.cdmx.gob.mx/venues/museo-casa-kahlo/?lang=en", note: "bought by Guillermo Kahlo and Matilde Calderón in the 1930s; for much of the century the home of their daughter Cristina", until: ""}
+    - {value: museum, from: "2025-09-27", source: "https://mexicocity.cdmx.gob.mx/venues/museo-casa-kahlo/?lang=en"}
+  access: {value: open, source: "https://museocasakahlo.org/", note: "Wednesday to Monday 9:00-19:00, shut on Tuesdays; guided rounds every 10 minutes between 9:00 and 16:50, visits without a guide 17:00-18:00 (page of August 2026)"}
+  visible: something
+  address: "Aguayo 54, Del Carmen"
+  website: "https://museocasakahlo.org/"
+  picture: {rule: "the crimson house at Aguayo 54 from the street", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+  history-museums: {}
+sources:
+  - "https://mexicocity.cdmx.gob.mx/venues/museo-casa-kahlo/?lang=en"
+  - "https://museocasakahlo.org/"
+  - "https://www.mexicodesconocido.com.mx/museo-casa-kahlo.html"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled:
+  - fact: "Cristina Kahlo, Frida's younger sister, lived in the Casa Roja on Calle Aguayo in Coyoacán for much of the 20th century"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Frida Kahlo used the Casa Roja on Calle Aguayo in Coyoacán, her parents' and then her sister's house, as a refuge at various times of her life"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The red house of the Kahlo family, near the Casa Azul and another museum: it tells of Frida as daughter and sister.
+  In it are the studio and darkroom of her father, the photographer Guillermo Kahlo, early works, letters, toys and
+  clothes, and on the kitchen wall El mesón de los gorriones, a mural she painted. Mara Romeo Kahlo, Frida's
+  great-niece, gave the house; the Kahlo Foundation and Cristina's family run it. The Rockwell Group did the
+  restoration with Mexican specialists.
+  No page read gives the year the house was built, and none was found on Wikidata.

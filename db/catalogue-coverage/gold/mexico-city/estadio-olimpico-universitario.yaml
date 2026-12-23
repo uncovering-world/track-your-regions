@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estadio-olimpico-universitario
+ids: {wikidata: Q767558}
+statements:
+  name: Estadio Olímpico Universitario
+  alias: [University Olympic Stadium, Estadio de Ciudad Universitaria, Estadio México 68]
+  shape: area
+  location: {lat: 19.33193, lon: -99.19211}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: central-university-city-campus-of-the-unam, source: "https://es.wikipedia.org/wiki/Estadio_Olímpico_Universitario", note: "part of the first university circuit, listed in 2007"}
+  construction:
+    - {from: "1950-08-07", until: "1952-11-20", source: "https://es.wikipedia.org/wiki/Estadio_Olímpico_Universitario"}
+    - {until: "1968", source: "https://es.wikipedia.org/wiki/Estadio_Olímpico_Universitario", note: "altered for the Olympic Games: an upper stand and the cauldron"}
+  maker:
+    - {value: Augusto Pérez Palacios, role: architect, source: "https://es.wikipedia.org/wiki/Estadio_Olímpico_Universitario"}
+    - {value: Raúl Salinas Moro, role: architect, source: "https://es.wikipedia.org/wiki/Estadio_Olímpico_Universitario"}
+    - {value: Jorge Bravo Jiménez, role: architect, source: "https://es.wikipedia.org/wiki/Estadio_Olímpico_Universitario"}
+    - {value: Diego Rivera, role: artist, source: "https://es.wikipedia.org/wiki/Estadio_Olímpico_Universitario", note: "the relief on the east side, left unfinished"}
+  stood: {from: "1952-11-20", source: "https://es.wikipedia.org/wiki/Estadio_Olímpico_Universitario"}
+  use: {value: stadium, from: "1952-11-20", source: "https://es.wikipedia.org/wiki/Estadio_Olímpico_Universitario"}
+  access: {value: open, source: "https://pumas.mx/", note: "on match days; the page read in December 2026 has the next home match on 11 January 2027"}
+  visible: something
+  address: "Av. de los Insurgentes Sur s/n, Ciudad Universitaria, 04510"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Estadio_Olímpico_Universitario"
+  picture: "Estadio Olímpico Universitario - 2026 - 04.jpg"
+kinds:
+  sports-venues: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Estadio_Olímpico_Universitario"
+  - "https://es.wikipedia.org/wiki/Estadio_Olímpico_Universitario"
+  - "https://pumas.mx/"
+  - "https://mexicocity.cdmx.gob.mx/venues/university-olympic-stadium-estadio-olimpico-universitario/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled: []
+notes: |
+  The main stadium of the Olympic Games of October 1968: the opening, the closing and the athletics were held in it,
+  and it has its name from them. It lies in a hollow of the lava. On its east side is Diego Rivera's mural La
+  universidad, la familia y el deporte en México; he meant to cover the whole outside, but died before. The Pumas, the
+  men and the women of Universidad Nacional, play their home football matches there, and the Pumas CU play American
+  football. The club Cruz Azul was a guest in 2025. It holds 72,000 by the Spanish article and the city's page, 69,000
+  by the English one. The Pan American Games of 1955 and four matches of the World Cup of 1986 were held in it too.
+  Metrobús Dr. Gálvez and Ciudad Universitaria are the nearest stops.
+  On 26 May 1985 eleven people were crushed to death in its tunnel 29.

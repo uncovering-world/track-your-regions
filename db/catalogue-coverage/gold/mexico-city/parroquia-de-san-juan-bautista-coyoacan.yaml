@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parroquia-de-san-juan-bautista-coyoacan
+ids: {wikidata: Q5910431}
+statements:
+  name: Parroquia de San Juan Bautista
+  alias: [Church of San Juan Bautista, Iglesia de San Juan Bautista, San Juan Bautista Parish and Former Convent]
+  shape: point
+  location: {lat: 19.34892, lon: -99.16236}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: coyoacan, source: "https://en.wikipedia.org/wiki/Coyoacán"}
+  construction:
+    - {from: "1522", until: "1552", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_Bautista_(Coyoacán)", note: "church, friary and orchard; from 1520 by the English article of Coyoacán. The city's page has the work go on into the 17th century"}
+    - {from: "1804", until: "1804", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_Bautista_(Coyoacán)", note: "rebuilt"}
+    - {from: "1926", until: "1947", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_Bautista_(Coyoacán)", note: "altered; the parish proposed masonry in place of the wooden roof"}
+  stood: {from: "1552", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_Bautista_(Coyoacán)"}
+  use: {value: church, from: "1552", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_Bautista_(Coyoacán)"}
+  dedicated_to: {value: Q40662, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_Bautista_(Coyoacán)"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan", note: "daily 7:30-19:30 (entry edited in February 2026); a parish church with services"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_Bautista_(Coyoacán)"
+  picture: "Convento San Juan Bautista.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_Bautista_(Coyoacán)"
+  - "https://en.wikipedia.org/wiki/Coyoacán"
+  - "https://mexicocity.cdmx.gob.mx/venues/san-juan-bautista-church-monastery/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled: []
+notes: |
+  One of the oldest churches of Mexico, on the south side of the Plaza Hidalgo, beside its former friary. Its yard
+  once took in both squares. The Spanish article gives the building to the Franciscans, on the site of an older
+  shrine; the city's page says they stayed only briefly and that the Dominicans had the house before 1528. Franciscans
+  run the parish today. The church has seven chapels; that of the Rosary has a baroque altarpiece of the end
+  of the 17th century. Before the
+  façade in 1934 men of the Red Shirts fired on the faithful, and María de la Luz Camacho was killed. The
+  earthquake of 19 September 2017 threw down the cross on the bell tower and cracked the inside.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: viveros-de-coyoacan
+ids: {wikidata: Q2751011}
+statements:
+  name: Viveros de Coyoacán
+  alias: [Vivero Coyoacán, Viveros de Coyoacán National Park]
+  shape: area
+  location: {lat: 19.35417, lon: -99.17222}
+  placed_in: Mexico > Mexico City > Coyoacán
+  founded: {from: "1907", source: "https://es.wikipedia.org/wiki/Vivero_Coyoacán", note: "with the backing of President Díaz; Miguel Ángel de Quevedo had given the first hectare for a nursery in 1901, and the state bought the rest between 1911 and 1934"}
+  stood: {from: "193X", source: "https://es.wikipedia.org/wiki/Vivero_Coyoacán", note: "opened to the public in the 1930s"}
+  closure: {from: "2026-05-13", until: "2026-05-14~", source: "https://www.cronica.com.mx/metropoli/2026/05/13/cierre-temporal-de-parque-nacional-viveros-de-coyoacan-es-debido-a-afectaciones-por-las-fuertes-lluvias-semarnat/", note: "after the heavy rain of 11 and 12 May 2026; the reopening was foreseen for the 14th"}
+  use:
+    - {value: tree nursery, from: "1901", source: "https://es.wikipedia.org/wiki/Vivero_Coyoacán"}
+    - {value: forestry school, from: "1934", until: "", source: "https://en.wikipedia.org/wiki/Viveros_de_Coyoacán"}
+    - {value: public park, from: "193X", source: "https://es.wikipedia.org/wiki/Vivero_Coyoacán"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/viveros-de-coyoacan/?lang=en", note: "daily 6:00-18:00, at metro Viveros-Derechos Humanos (page read in December 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Viveros_de_Coyoacán"
+  picture: "CirclePathViverosCoyoacanDF.JPG"
+kinds:
+  parks-and-gardens: {type: park}
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Viveros_de_Coyoacán"
+  - "https://es.wikipedia.org/wiki/Vivero_Coyoacán"
+  - "https://mexicocity.cdmx.gob.mx/venues/viveros-de-coyoacan/?lang=en"
+  - "https://www.cronica.com.mx/metropoli/2026/05/13/cierre-temporal-de-parque-nacional-viveros-de-coyoacan-es-debido-a-afectaciones-por-las-fuertes-lluvias-semarnat/"
+unmodelled: []
+notes: |
+  A tree nursery that is also a park, 39 hectares at the west edge of the borough, on land of the rancho Panzacola.
+  People run and walk on its paths; the English article counts 2,500 to 3,000 visitors a day. Trees grown in it stand
+  along the city's streets and in its parks. In 1938 President Cárdenas declared the town of Coyoacán with the nursery
+  a national park, El Histórico Coyoacán; the federal ministry SEMARNAT runs it. Commercial greenhouses, which can be
+  visited, and government offices share the ground.

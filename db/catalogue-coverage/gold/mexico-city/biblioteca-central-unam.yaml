@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: biblioteca-central-unam
+ids: {wikidata: Q5061367}
+statements:
+  name: Biblioteca Central de la UNAM
+  alias: [UNAM Central Library, Biblioteca Central, Central Library UNAM]
+  shape: point
+  location: {lat: 19.33348, lon: -99.1871}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: central-university-city-campus-of-the-unam, source: "https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)", note: "listed with the central campus"}
+  construction: {from: "1950", until: "1956", source: "https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)", note: "designed from 1948"}
+  maker:
+    - {value: Juan O'Gorman, role: architect, source: "https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)"}
+    - {value: Gustavo María Saavedra, role: architect, source: "https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)"}
+    - {value: Juan Martínez de Velasco, role: architect, source: "https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)"}
+  stood: {from: "1956", source: "https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)"}
+  use: {value: library, from: "1956-04-05", source: "https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)"}
+  access: {value: open, source: "https://unamglobal.unam.mx/global_tv/devela-el-rector-lomeli-placa-conmemorativa-por-el-70-aniversario-de-la-biblioteca-central/", note: "some 4,000 users a day (November 2026); open to everybody Monday to Sunday 8:30-21:30 by https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)"}
+  visible: something
+  address: "Circuito Interior s/n, Ciudad Universitaria, 04510"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Central_Library_(UNAM)"
+  picture: "UNAM main library building with base pavilion.jpg"
+kinds:
+  universities-and-libraries: {}
+  architecture: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Biblioteca_Central_(UNAM)"
+  - "https://mexicocity.cdmx.gob.mx/venues/biblioteca-central/?lang=en"
+  - "https://unamglobal.unam.mx/global_tv/devela-el-rector-lomeli-placa-conmemorativa-por-el-70-aniversario-de-la-biblioteca-central/"
+  - "https://unamglobal.unam.mx/global_tv/biblioteca-central-la-historia-de-mexico-plasmada-en-muros/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+  - "https://en.wikipedia.org/wiki/Central_Library_(UNAM)"
+unmodelled: []
+notes: |
+  The book tower of the campus, ten storeys without windows, covered on all four sides by O'Gorman's mosaic, which has
+  its own file, juan-o-gorman-representacion-historica-de-la-cultura-mosaic-mural. The rain god Tláloc recurs on the
+  base and the fountain wall of volcanic stone. The city's page names Carlos Lazo, who ran the building of the campus,
+  beside O'Gorman; the Spanish article names Saavedra and Martínez de Velasco as its architects with him.
+  It was remodelled in 1981-1983, in 2000 and in 2003. The old books go back to the 15th century.

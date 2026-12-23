@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cineteca-nacional
+ids: {wikidata: Q1092492}
+statements:
+  name: Cineteca Nacional
+  alias: [Cineteca Nacional de México, Cineteca Nacional del Siglo XXI]
+  shape: point
+  location: {lat: 19.36113, lon: -99.1646}
+  placed_in: Mexico > Mexico City > Benito Juárez
+  founded: {from: "1974-01-17", source: "https://es.wikipedia.org/wiki/Cineteca_Nacional", note: "opened in its first house, on Calzada de Tlalpan and Río Churubusco"}
+  construction:
+    - {from: "1982", until: "1984-01-27", source: "https://es.wikipedia.org/wiki/Cineteca_Nacional", note: "the house in Xoco, in the Plaza de los Compositores, which had four cinemas already"}
+    - {from: "1992", until: "1994", source: "https://es.wikipedia.org/wiki/Cineteca_Nacional", note: "new vaults for the films"}
+    - {from: "2011", until: "2012-11-28", source: "https://es.wikipedia.org/wiki/Cineteca_Nacional", note: "new buildings, more halls, an open-air screen and more vaults"}
+  maker:
+    - {value: Manuel Rocha, role: architect, source: "https://es.wikipedia.org/wiki/Cineteca_Nacional", note: "the house of 1984; Manuel Rocha Díaz on Wikivoyage"}
+    - {value: Michel Rojkind, role: architect, source: "https://es.wikipedia.org/wiki/Cineteca_Nacional", note: "the enlargement of 2012, with Rojkind Arquitectos"}
+  stood: {from: "1984-01-27", source: "https://es.wikipedia.org/wiki/Cineteca_Nacional"}
+  use: {value: cinema and film archive, from: "1984-01-27", source: "https://es.wikipedia.org/wiki/Cineteca_Nacional"}
+  closure: {from: "2012-01-16", until: "2012-11-28", source: "https://es.wikipedia.org/wiki/Cineteca_Nacional", note: "the halls, for the enlargement; films were shown elsewhere in the city"}
+  access: {value: open, source: "https://www.cinetecanacional.net/docs/app/terminosCondicionesWeb.html", note: "Monday to Friday from 13:30, Saturday and Sunday from 11:30, until 21:00 (page read in December 2026)"}
+  visible: something
+  address: "Av. México-Coyoacán 389, Xoco, 03330"
+  website: "https://www.cinetecanacional.net/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Cineteca_Nacional"
+  picture: "Cineteca Nacional 01.jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Cineteca_Nacional"
+  - "https://www.cinetecanacional.net/"
+  - "https://www.cinetecanacional.net/quienesSomos.php"
+  - "https://www.cinetecanacional.net/docs/app/terminosCondicionesWeb.html"
+  - "https://mexicocity.cdmx.gob.mx/venues/cineteca-nacional/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled: []
+notes: |
+  The national film archive, where the city goes to see films from everywhere: ten halls and an open-air screen, with
+  cafés, a bookshop and a gallery. Foreign films run with Spanish subtitles. More than a million people come each
+  year.
+  Its first house was another, by the Estudios Churubusco; it burnt for 16 hours on 24 March 1982, and thousands of
+  films were lost with it. People think of it as in Coyoacán, but Xoco is in the borough of Benito Juárez; metro
+  Coyoacán is some 11 minutes away on foot. Two other houses bear the name, the Cineteca Nacional Chapultepec and the
+  Cineteca Nacional de las Artes, both open; this file is of the one in Xoco.

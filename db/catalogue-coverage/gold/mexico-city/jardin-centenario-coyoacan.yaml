@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jardin-centenario-coyoacan
+ids: {}
+statements:
+  name: Jardín Centenario
+  alias: [Jardín del Centenario, Plaza del Centenario]
+  shape: area
+  location: {lat: 19.3493, lon: -99.16365}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: coyoacan, source: "https://en.wikipedia.org/wiki/Coyoacán"}
+  construction:
+    - {from: "15XX", until: "15XX", source: "https://en.wikipedia.org/wiki/Coyoacán", note: "the arches at the west end, once the entrance of the churchyard"}
+    - {until: "1980", source: "https://es.wikipedia.org/wiki/Coyoacán", note: "laid out anew with the Plaza Hidalgo: the streets across were shut to traffic, and gardens, fountains and sculptures set up"}
+  stood: {from: "1910", source: "https://mexicocity.cdmx.gob.mx/venues/jardin-centenario/?lang=en", note: "opened under its present name for the centenary of Independence; before that it was the atrium of San Juan Bautista"}
+  closure: {from: "2008-03", until: "2009", source: "https://en.wikipedia.org/wiki/Coyoacán", note: "for the renovation of both squares"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan", note: "a public square"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coyoacán"
+  picture: "PathJardinCentenarioDF.JPG"
+kinds:
+  squares-and-streets: {type: square}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Coyoacán"
+  - "https://es.wikipedia.org/wiki/Coyoacán"
+  - "https://mexicocity.cdmx.gob.mx/venues/jardin-centenario/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled: []
+notes: |
+  The western of the two squares in the middle of Coyoacán, a little smaller than the Plaza Hidalgo, from which Calle
+  Carrillo Puerto divides it. In its centre is the Fuente de los Coyotes, which has a file of its own. Cafés and
+  restaurants line the south side, and a crafts market stands on the north. The arches at the west end, at the head of
+  Avenida Francisco Sosa, are the 16th-century entrance to the churchyard, carved in a style part European and part
+  indigenous.
+  The two squares cover 24,000 square metres together and were renovated in 2008 and 2009.

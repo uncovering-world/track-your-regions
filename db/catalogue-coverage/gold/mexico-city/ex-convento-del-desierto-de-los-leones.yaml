@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {}
+statements:
+  name: Ex Convento del Desierto de los Leones
+  alias: [Convento del Desierto de los Leones, Desierto de los Leones Monastery]
+  shape: point
+  location: {value: {lat: 19.31303, lon: -99.31043}, source: "https://www.wikidata.org/wiki/Q135431607", note: "the point of the museum inside it"}
+  placed_in: Mexico > Mexico City > Cuajimalpa
+  within: {value: desierto-de-los-leones, source: "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones"}
+  construction:
+    - {from: "1605-11-23", until: "1611", source: "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones", note: "the first convent; its first stone was laid on 23 January 1606 by the English article"}
+    - {until: "1814", source: "https://en.wikipedia.org/wiki/Desierto_de_los_Leones_National_Park", note: "the present convent, beside the first. The Spanish article has the first one fall down in 1705, of the damp and an earthquake, and gives the rebuilding no year; the English one has it pulled down in 1722"}
+  maker:
+    - {value: Andrés de San Miguel, role: architect, source: "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones", note: "the first convent; a friar of the order"}
+    - {value: José Miguel de Rivera Sarabia, role: architect, source: "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones", note: "the present convent"}
+  stood: {from: "17XX", source: "https://www.mexicodesconocido.com.mx/exconvento-del-desierto-de-los-leones-un-santuario-abandonado-en-medio-del-bosque.html", note: "rebuilt after an earthquake at the start of the 18th century; done only in 1814 by the English article, after the friars had left by the Spanish one"}
+  use:
+    - {value: friary, from: "1611", until: "1801", source: "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones", note: "of the Discalced Carmelites; until 1810 by the English article, 1814 by México Desconocido"}
+    - {value: barracks, until: "", source: "https://en.wikipedia.org/wiki/Desierto_de_los_Leones_National_Park", note: "of the national artillery in 1845, by México Desconocido"}
+    - {value: museum, source: "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones", note: "a site museum and rooms for exhibitions"}
+  not_in_worship: {from: "1801", source: "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones", note: "when the friars left; 1810 or 1814 by the other pages"}
+  access: {value: open, source: "https://matadornetwork.com/read/2026-national-parks-desierto-de-los-leones-mexico", note: "the cloisters, the gardens and the cellar (December 2025), often shut on Mondays; Tuesday to Sunday 9:00-17:00 by https://www.mexicodesconocido.com.mx/exconvento-del-desierto-de-los-leones-un-santuario-abandonado-en-medio-del-bosque.html"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Desierto_de_los_Leones_National_Park"
+  picture: "Antiguo covento del desierto de los leones.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Desierto_de_los_Leones_National_Park"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_de_los_Leones"
+  - "https://www.wikidata.org/wiki/Q135431607"
+  - "https://matadornetwork.com/read/2026-national-parks-desierto-de-los-leones-mexico"
+  - "https://www.mexicodesconocido.com.mx/exconvento-del-desierto-de-los-leones-un-santuario-abandonado-en-medio-del-bosque.html"
+  - "https://www.infobae.com/mexico/2026/12/18/cuajimalpa-prepara-un-domingo-de-inflables-y-musica-navidena-con-actividades-gratuitas-para-toda-la-familia/"
+unmodelled: []
+notes: |
+  What most people go to the Desierto de los Leones for: a baroque house of the Discalced Carmelites in the middle of
+  a mountain wood, 2,700 metres up. Here a desert is a lonely place, where the friars lived in silence. One walks the
+  cloisters and walled gardens, the low pitch-dark cellar, and the Capilla de los Secretos, whose curved walls carry a
+  whisper. Eight of the friars' ten hermitages are left in the wood round it.
+  It has been a national monument since 1937, by the English article. After the soldiers it stood empty, and false
+  coins are said to have been made in it. On some evenings actors tell its legends, and concerts are held: one was
+  announced for 20 December 2026.
+  The survey has the park alone. Wikidata has no item for the convent, only one for the museum inside it, Q135431607,
+  the Museo Bicentenario.

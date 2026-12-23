@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-de-coyoacan
+ids: {}
+statements:
+  name: Mercado de Coyoacán
+  alias: [Coyoacán Market, Mercado No. 89 Coyoacán]
+  shape: point
+  location: {lat: 19.35281, lon: -99.16149}
+  placed_in: Mexico > Mexico City > Coyoacán
+  construction: {until: "1956", source: "https://en.wikipedia.org/wiki/Coyoacán"}
+  maker:
+    - {value: Pedro Ramírez Vázquez, role: architect, source: "https://en.wikipedia.org/wiki/Coyoacán"}
+    - {value: Félix Candela, role: architect, source: "https://foodandpleasure.com/mercado-de-coyoacan/", note: "named beside Ramírez Vázquez by this page only"}
+  stood: {from: "1956", source: "https://en.wikipedia.org/wiki/Coyoacán"}
+  use: {value: market, from: "1956", source: "https://foodandpleasure.com/mercado-de-coyoacan/"}
+  access: {value: open, source: "https://foodandpleasure.com/mercado-de-coyoacan/", note: "a public market (July 2026); daily 7:00-17:00 by https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"}
+  visible: something
+  address: "Ignacio Allende s/n, Del Carmen"
+  picture: "CheeseCounterCoyoacan.JPG"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coyoacán"
+  - "https://foodandpleasure.com/mercado-de-coyoacan/"
+  - "https://mexicocity.cdmx.gob.mx/venues/coyoacan-market/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled: []
+notes: |
+  The covered market opposite the Jardín Allende, two streets from the Casa Azul, in the Functionalist style on the
+  site of stables and corrals. People queue for its tostadas, with tinga, ceviche, prawns or octopus; La Chaparrita
+  and Tostadas de Coyoacán are the stalls named. The aisles also sell fruit, meat, crafts, toys, clothes and plants.
+  Wikivoyage says Frida Kahlo shopped there; it opened two years after her death, so that can only have been an older
+  market.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-san-jacinto-san-angel
+ids: {}
+statements:
+  name: Plaza San Jacinto
+  alias: [Plaza de San Jacinto]
+  shape: area
+  location: {lat: 19.34492, lon: -99.19233}
+  placed_in: "Mexico > Mexico City > Álvaro Obregón"
+  within: {value: san-angel, source: "https://en.wikipedia.org/wiki/San_Ángel"}
+  stood: true
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/San_Angel", note: "a public square, two blocks from the Plaza del Carmen (entry edited in June 2026)"}
+  visible: something
+  picture: "SanAngelArtMktSnJacinto.JPG"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/San_Ángel"
+  - "https://es.wikipedia.org/wiki/San_Ángel_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/plaza-san-jacinto/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/San_Angel"
+  - "https://foodandpleasure.com/plaza-san-jacinto/"
+unmodelled: []
+notes: |
+  The square of San Ángel with trees and an art market on Saturdays; the Bazar Sábado is in a house beside it. The
+  church of San Jacinto, a foundation of the Dominicans, stands behind it: a chapel of about 1535, dedicated to the
+  saint in 1596, with a friary finished in 1602. The Casa del Risco, a mansion on the square of the 17th century by
+  the English article, is a museum; Isidro Fabela bought it in 1933 and gave it to the nation with his collection. On
+  12 September 1847, by the Spanish article, 71 men of the San Patricio Battalion, Irishmen and Germans who fought for
+  Mexico, were put to death in the square. A plaque honours the battalion.

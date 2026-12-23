@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fuente-de-los-coyotes
+ids: {}
+statements:
+  name: Fuente de los Coyotes
+  alias: [Coyote Fountain, Fountain of the Coyotes]
+  shape: point
+  location: {lat: 19.349204, lon: -99.163573}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: jardin-centenario-coyoacan, source: "https://en.wikipedia.org/wiki/Coyoacán", note: "in the centre of the square"}
+  construction: {until: "1980", source: "https://es.wikipedia.org/wiki/Coyoacán", note: "unveiled when the two squares were opened anew"}
+  maker: {value: Gabriel Ponzanelli, role: artist, source: "https://es.wikipedia.org/wiki/Coyoacán"}
+  stood: {from: "1980", source: "https://es.wikipedia.org/wiki/Coyoacán"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/jardin-centenario/?lang=en", note: "in a public square"}
+  visible: something
+  picture: "Fuente de los Coyotes.jpg"
+kinds:
+  public-art: {type: fountain}
+sources:
+  - "https://en.wikipedia.org/wiki/Coyoacán"
+  - "https://es.wikipedia.org/wiki/Coyoacán"
+  - "https://mexicocity.cdmx.gob.mx/venues/jardin-centenario/?lang=en"
+unmodelled: []
+notes: |
+  Two bronze coyotes in the spray of a basin, for the name of Coyoacán, the place of coyotes, or of those who have
+  coyotes. The city's page calls the fountain a symbol for the whole community. Ponzanelli also made three bronzes in
+  the Parque Frida Kahlo. The point is that of the picture on Commons.

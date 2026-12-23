@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jardin-botanico-unam
+ids: {wikidata: Q5926672}
+statements:
+  name: Jardín Botánico del Instituto de Biología de la UNAM
+  alias: [UNAM Botanical Garden, Jardín Botánico de la UNAM, IB-UNAM Botanical Garden]
+  shape: area
+  location: {lat: 19.3196, lon: -99.1935}
+  placed_in: Mexico > Mexico City > Coyoacán
+  within: {value: ciudad-universitaria-unam, source: "https://mexicocity.cdmx.gob.mx/venues/unam-botanical-garden/?lang=en", note: "inside the northern edge of the lava reserve"}
+  founded: {from: "1959", source: "https://es.wikipedia.org/wiki/Jardín_Botánico_del_Instituto_de_Biología_(UNAM)", note: "by the botanists Faustino Miranda and Manuel Ruiz Oronoz, with Efrén del Pozo"}
+  stood: {from: "1959", source: "https://es.wikipedia.org/wiki/Jardín_Botánico_del_Instituto_de_Biología_(UNAM)"}
+  access: {value: open, source: "https://www.ib.unam.mx/ib/jb/", note: "Monday to Friday 9:00-17:00, Saturday 9:00-15:00; shut in the university's holidays (page read in December 2026)"}
+  visible: something
+  address: "Circuito Zona Deportiva 53, Ciudad Universitaria, 04510"
+  website: "https://www.ib.unam.mx/ib/jb/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Jardín_Botánico_del_Instituto_de_Biología_(UNAM)"
+  picture: "Zona árida del Jardín Botánico de UNAM.jpg"
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://es.wikipedia.org/wiki/Jardín_Botánico_del_Instituto_de_Biología_(UNAM)"
+  - "https://www.ib.unam.mx/ib/jb/"
+  - "https://mexicocity.cdmx.gob.mx/venues/unam-botanical-garden/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+unmodelled: []
+notes: |
+  A garden of Mexican plants on the lava, with more than 1,600 species from the country's deserts, forests and jungles
+  and a large collection of cacti. About a third of Mexico's endangered plants grow in it, and visitors may adopt one
+  at its small centre. Admission is free. It is the second oldest botanical garden of the country by the city's page.
+  The point is that of the entrance on Wikivoyage; the item's point lies some 800 metres off to the south.

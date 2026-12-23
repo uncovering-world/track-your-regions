@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ciudad-universitaria-unam
+ids: {wikidata: Q130025}
+statements:
+  name: Ciudad Universitaria
+  alias: [CU, University City, Ciudad Universitaria de la UNAM]
+  shape: area
+  location: {lat: 19.319, lon: -99.184}
+  placed_in: Mexico > Mexico City > Coyoacán
+  construction:
+    - {from: "1950-06-05", until: "1954", source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the first campus: first stone of the science tower to the first classes in March 1954"}
+    - {from: "1976", until: "1981", source: "https://es.wikipedia.org/wiki/Espacio_Escultórico", note: "the cultural centre in the south"}
+  maker:
+    - {value: Mario Pani, role: architect, source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the master plan"}
+    - {value: Enrique del Moral, role: architect, source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the master plan"}
+    - {value: Mauricio Campos, role: architect, source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the master plan, with Pani and del Moral"}
+  stood: {from: "1952-11-20", source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the day the central field, Las Islas, was opened"}
+  use: {value: university, from: "1954-03", source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)"}
+  closure:
+    - {from: "1968-09-18", until: "1968-10-01", source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "held by the army"}
+    - {from: "1999-04-20", until: "2000-02-06", source: "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)", note: "the students' strike"}
+  access: {value: open, source: "https://foodandpleasure.com/espacio-escultorico-de-la-unam/", note: "the grounds; a visitor's page of January 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ciudad_Universitaria,_Mexico_City"
+  picture: "Biblioteca and Torre des Humanidades I from Las Islas, Ciudad Universitaria, Mexico City.jpg"
+kinds:
+  universities-and-libraries: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ciudad_Universitaria,_Mexico_City"
+  - "https://es.wikipedia.org/wiki/Ciudad_Universitaria_(Universidad_Nacional_Autónoma_de_México)"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Coyoacan"
+  - "https://foodandpleasure.com/espacio-escultorico-de-la-unam/"
+  - "https://es.wikipedia.org/wiki/Espacio_Escultórico"
+unmodelled: []
+notes: |
+  The campus of the National Autonomous University of Mexico on the lava of the Pedregal, a town of its own of 730
+  hectares by the Spanish article and 1,000 by the English one. In the north, round the lawns called Las Islas, stand
+  the Central Library with O'Gorman's mosaic, the rectorate with Siqueiros's murals and, across Avenida Insurgentes,
+  the Olympic Stadium. In the south, some way off, is the university's cultural centre with the MUAC, and near it
+  Universum and the Espacio Escultórico, by the lava reserve of 237.3 hectares. Families come on Sundays. The free
+  Pumabús runs 13 routes across it from the metro stations.
+  Only the first campus, 176.5 hectares or a quarter of the ground, is World Heritage, so that has a file of its own,
+  central-university-city-campus-of-the-unam, which stands within this one. The Spanish article has the campus
+  dedicated on 20 November 1953 in one place, and Las Islas opened on 20 November 1952 in another; the articles of the
+  stadium have 1952.

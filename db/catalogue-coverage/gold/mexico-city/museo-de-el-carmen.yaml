@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-el-carmen
+ids: {wikidata: Q6033996}
+statements:
+  name: Museo de El Carmen
+  alias: [Convento del Carmen, El Carmen complex, Ex Convento del Carmen, Colegio de San Ángel Mártir]
+  shape: point
+  location: {lat: 19.34504, lon: -99.18971}
+  placed_in: "Mexico > Mexico City > Álvaro Obregón"
+  within: {value: san-angel, source: "https://en.wikipedia.org/wiki/San_Ángel"}
+  founded: {from: "1613", source: "https://es.wikipedia.org/wiki/Museo_de_El_Carmen", note: "as a college of the Discalced Carmelites"}
+  construction:
+    - {from: "1615-06-29", until: "1617", source: "https://es.wikipedia.org/wiki/Museo_de_El_Carmen", note: "the college; far enough on in 1617 for the students to move in"}
+    - {from: "1624", until: "1626", source: "https://es.wikipedia.org/wiki/Museo_de_El_Carmen", note: "the church; the main works were done by 1628"}
+  maker: {value: Andrés de San Miguel, role: architect, source: "https://es.wikipedia.org/wiki/Museo_de_El_Carmen", note: "a friar of the order"}
+  stood: {from: "1617", source: "https://es.wikipedia.org/wiki/Museo_de_El_Carmen"}
+  use:
+    - {value: friary and college, from: "1617", until: "1861-01", source: "https://es.wikipedia.org/wiki/Museo_de_El_Carmen", note: "the English article has the college closed in 1858"}
+    - {value: prison and barracks, until: "", source: "https://es.wikipedia.org/wiki/San_Ángel_(Ciudad_de_México)", note: "a part of it, after the Reform laws"}
+    - {value: museum, from: "1929-10-09", source: "https://es.wikipedia.org/wiki/Museo_de_El_Carmen", note: "founded in 1938 by the city's page; the present museum opened in 1955 by the English article of San Ángel"}
+  dedicated_to: {value: Q537686, source: "https://en.wikipedia.org/wiki/San_Ángel", note: "Saint Angelus, San Ángel Mártir"}
+  not_in_worship: {from: "1861-01", source: "https://es.wikipedia.org/wiki/Museo_de_El_Carmen", note: "the friary, when the orders were turned out"}
+  access: {value: open, source: "https://www.inah.gob.mx/images/boletines/2026/133/Boletin%20133.pdf", note: "Tuesday to Sunday 10:00-17:00 (March 2026); an exhibition of altars of the dead runs until 31 January 2027, by https://foodandpleasure.com/ofrendas-dia-muertos-san-angel-2026/"}
+  visible: something
+  address: "Av. Revolución 4 y 6, San Ángel, 01000"
+  wikipedia_url: "https://en.wikipedia.org/wiki/El_Carmen_complex"
+  picture: "El Carmen Church San Angel.jpg"
+kinds:
+  history-museums: {}
+  places-of-worship: {type: monastery}
+  art-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_de_El_Carmen"
+  - "https://en.wikipedia.org/wiki/El_Carmen_complex"
+  - "https://en.wikipedia.org/wiki/San_Ángel"
+  - "https://es.wikipedia.org/wiki/San_Ángel_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/museo-carmen-temple-and-convent/?lang=en"
+  - "https://www.inah.gob.mx/images/boletines/2026/133/Boletin%20133.pdf"
+  - "https://foodandpleasure.com/ofrendas-dia-muertos-san-angel-2026/"
+unmodelled: []
+notes: |
+  The college of the Discalced Carmelites from which San Ángel has its name, now a museum of the order and of colonial
+  religious art. In the crypt twelve natural mummies are on view, which soldiers looking for treasure found in 1917 or
+  1918. Cloister, sacristy with a painted and gilded ceiling, domestic chapel with a gilded altarpiece and the house
+  of the aqueduct are on the way round. The church has three domes of glazed tile. Its huge orchard reached into what
+  is now Chimalistac. Parts of the building were pulled down in 1891 for the railway to Tizapán, and in 1952 Avenida
+  Revolución cut away much of the churchyard. The state's institute INAH has kept the house since 1939.

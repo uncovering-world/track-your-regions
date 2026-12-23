@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pedregal
+ids: {wikidata: Q978328}
+statements:
+  name: Jardines del Pedregal
+  alias: [El Pedregal, Pedregal, Jardines del Pedregal de San Ángel]
+  shape: area
+  location: {lat: 19.32058, lon: -99.20929}
+  placed_in:
+    - "Mexico > Mexico City > Álvaro Obregón"
+    - Mexico > Mexico City > Coyoacán
+    - Mexico > Mexico City > Tlalpan
+  founded: {from: "1945", source: "https://es.wikipedia.org/wiki/Jardines_del_Pedregal", note: "laid out as a residential quarter from that year on; the plan was published in June 1949"}
+  maker:
+    - {value: Luis Barragán, role: architect, source: "https://es.wikipedia.org/wiki/Jardines_del_Pedregal", note: "the layout and the model gardens"}
+    - {value: Max Cetto, role: architect, source: "https://es.wikipedia.org/wiki/Jardines_del_Pedregal", note: "the first house, Agua 130, of 1949, and the model houses"}
+    - {value: Carlos Contreras, role: architect, source: "https://es.wikipedia.org/wiki/Jardines_del_Pedregal", note: "the draft plan of 1949, for Barragán"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Tlalpan", note: "its streets; the houses are private homes"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jardines_del_Pedregal"
+  picture: "Iglesia, Jardines del Pedregal - panoramio.jpg"
+kinds:
+  neighbourhoods: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jardines_del_Pedregal"
+  - "https://es.wikipedia.org/wiki/Jardines_del_Pedregal"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Tlalpan"
+unmodelled: []
+notes: |
+  A quarter of villas on the lava of the volcano Xitle, of some 510 hectares, planned by Luis Barragán so that the
+  rock and its plants stayed between the houses. Diego Rivera had set out the rules for it in 1945, and the painter
+  Dr. Atl advised. Barragán had Mathias Goeritz make a sculpture, an animal, for its entrance on Avenida de las
+  Fuentes. Of some 800 houses of the first plan 60 are left, by the Spanish article, and no law protects them; the
+  English one says some are listed as national patrimony. The
+  Casa Prieto López is the best known.
+  The name Pedregal, the stony ground, also stands for the whole lava field, on which the University City was built
+  too and of which the university keeps a piece as a reserve. This file is of the quarter.

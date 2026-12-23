@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-cultural-helenico
+ids: {}
+statements:
+  name: Centro Cultural Helénico
+  alias: [Teatro Helénico]
+  shape: point
+  location: {lat: 19.353064, lon: -99.190075}
+  placed_in: "Mexico > Mexico City > Álvaro Obregón"
+  maker: {value: Eduardo Luna Traill, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/instituto-cultural-helenico/?lang=en", note: "the Teatro Helénico"}
+  founded: {from: "1990-03-15", source: "https://helenico.gob.mx/", note: "by an agreement of the state's culture council with the Instituto Cultural Helénico"}
+  stood: true
+  use:
+    - {value: residence, until: "", source: "https://helenico.gob.mx/", note: "of the collector Nicolás González Jáuregui"}
+    - {value: theatre, from: "1990-03-15", source: "https://helenico.gob.mx/"}
+  access: {value: open, source: "https://helenico.gob.mx/", note: "for its plays, with runs announced into March 2027. Box office Monday to Friday 15:00-20:00, Saturday 11:00-13:00 and 15:00-19:00, Sunday 11:00-13:00 and 15:00-18:00 (page read in December 2026)"}
+  visible: something
+  address: "Av. Revolución 1500, Guadalupe Inn, 01020"
+  website: "https://helenico.gob.mx/"
+  picture: {rule: "the Teatro Helénico or the Gothic chapel at Avenida Revolución 1500, from outside or within", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://helenico.gob.mx/"
+  - "https://mexicocity.cdmx.gob.mx/venues/instituto-cultural-helenico/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/San_Angel"
+unmodelled: []
+notes: |
+  A state arts centre with three stages: the Teatro Helénico with 397 seats, the Foro La Gruta, a black box, and the
+  small Foro Alternativo. It shares its ground with the Instituto Cultural Helénico, which Pablo de Ballester, an
+  Orthodox bishop, founded in 1973 and which owns the buildings, and with a bookshop and café, El Péndulo. Metrobús
+  Altavista is the nearest stop.
+  The Gothic chapel on the ground is of the 14th century, from a monastery at Ávila in Spain. William Randolph Hearst
+  had it taken to the United States, González Jáuregui bought it, and it was put up again stone by stone with a
+  Romanesque cloister, under the architect Luis Ortiz Macedo. No page read gives the year.
