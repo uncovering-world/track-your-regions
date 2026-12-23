@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: caviar
+ids: {wikidata: Q186385}
+statements:
+  name: Caviar
+  alias: [Ikra, Black caviar, Чёрная икра, Икра]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://ru.wikipedia.org/wiki/Чёрная_икра", note: "of the sturgeons of the Caspian Sea and the Volga; since 2014 only farmed caviar may be sold in its shops"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Caviar", note: "of the southern Caspian, home of the costliest, Almas"}
+    - {value: China, source: "https://en.wikipedia.org/wiki/Caviar", note: "makes more than any other country"}
+    - {value: Italy, source: "https://en.wikipedia.org/wiki/Caviar", note: "at Calvisano near Brescia, from farmed sturgeon"}
+    - {value: France, source: "https://en.wikipedia.org/wiki/Caviar", note: "in a small way, by the Gironde"}
+    - {value: Spain, source: "https://en.wikipedia.org/wiki/Caviar", note: "at Loja, from an organic farm"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Caviar", note: "in the Ararat Valley, from farmed sturgeon"}
+    - {value: Israel, source: "https://en.wikipedia.org/wiki/Caviar", note: "at Kibbutz Dan"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Caviar", note: "a supplier of Europe in the early 20th century; farmed today, most of it in northern California"}
+    - {value: Canada, source: "https://en.wikipedia.org/wiki/Caviar", note: "a supplier of Europe in the early 20th century"}
+    - {value: Uruguay, source: "https://en.wikipedia.org/wiki/Caviar", note: "a producer and exporter"}
+    - {value: Madagascar, source: "https://en.wikipedia.org/wiki/Caviar", note: "at Lake Mantasoa, since 2018"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Caviar", note: "in a small way, since 2019"}
+    - {value: Kazakhstan, source: "https://en.wikipedia.org/wiki/Caviar", note: "under a state brand, Zhaik Balyk, launched in 2010"}
+    - {value: Turkmenistan, source: "https://ru.wikipedia.org/wiki/Чёрная_икра", note: "earlier one of the five chief exporters, of wild sturgeon"}
+    - {value: Azerbaijan, source: "https://ru.wikipedia.org/wiki/Чёрная_икра", note: "earlier one of the five chief exporters, of wild sturgeon"}
+    - {value: Bulgaria, source: "https://ru.wikipedia.org/wiki/Чёрная_икра", note: "farmed"}
+    - {value: Romania, source: "https://ru.wikipedia.org/wiki/Чёрная_икра", note: "farmed, in a small way"}
+    - {value: Moldova, source: "https://ru.wikipedia.org/wiki/Чёрная_икра", note: "farmed in Transnistria"}
+    - {value: Saudi Arabia, source: "https://ru.wikipedia.org/wiki/Чёрная_икра", note: "farmed near Dammam, up to six tonnes a year"}
+    - {value: United Kingdom, source: "https://ru.wikipedia.org/wiki/Чёрная_икра", note: "Exmoor Caviar, one of the largest farms"}
+  held_at:
+    - {value: gum, source: "https://msk1.ru/text/gorod/2025/01/16/74989517/", note: "in Gastronome No. 1: 500 g of sturgeon caviar for 60,000 roubles, 250 g of beluga for more than 82,000 (January 2025)"}
+    - {value: cafe-pushkin, source: "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf", note: "30 g with blini: sturgeon 9,850 roubles, beluga 21,950, salmon roe 1,890 (menu of September 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Caviar"
+  picture: "Caviar spoons.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Caviar"
+  - "https://ru.wikipedia.org/wiki/Чёрная_икра"
+  - "https://msk1.ru/text/gorod/2025/01/16/74989517/"
+  - "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf"
+unmodelled:
+  - fact: "Caviar is eaten all over Russia, and a traveller in Moscow expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Caviar is on the menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Black caviar is first written of in the 3rd century BC, by Diphilus of Siphnos"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  The salted roe of sturgeon, eaten on blini or bread with butter. Ikra, the Russian word, is roe of any fish, and the red kind, of salmon, costs far less.
+  Black caviar was banned from sale in Russia in 2007. The countries round the Caspian agreed to stop the fishing of its sturgeons, which had fallen almost fortyfold between 1991 and 2005.
+  What is sold legally now comes from farms, one of them in the Pushkin district of Moscow Oblast, and since 2024 the packages carry the state's "Chestny Znak" mark. A traveller may take up to 250 g out of the country
+  (the Russian article, for 2024).

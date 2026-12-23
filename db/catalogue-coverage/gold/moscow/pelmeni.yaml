@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pelmeni
+ids: {wikidata: Q2679937}
+statements:
+  name: Pelmeni
+  alias: [Pelmeny, Пельмени]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Pelmeni", note: "a national dish by the article; its homes are the Urals and Siberia, where it was frozen outdoors for the winter"}
+  held_at:
+    - {value: stolovaya-no-57, source: "https://gum.ru/cafe/stolovaya-57/", note: "made in the canteen"}
+    - {value: cafe-pushkin, source: "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf", note: "with salmon and trout, with several meats or with mushrooms, 980-1,490 roubles (menu of September 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pelmeni"
+  picture: "Pelmeni Russian.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pelmeni"
+  - "https://ru.wikipedia.org/wiki/Пельмени"
+  - "https://gum.ru/cafe/stolovaya-57/"
+  - "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf"
+unmodelled:
+  - fact: "Pelmeni is eaten all over Russia, and a traveller in Moscow expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Pelmeni is on the menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Pelmeni gave people of Kungur their surnames in the census book of 1679"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Small dumplings of thin unleavened dough round raw minced meat, boiled, and eaten with sour cream, butter or vinegar.
+  The name comes from Komi or Udmurt words for "ear bread". The Russian article calls the dish one of the Komi-Permyaks, the Udmurts, the
+  Siberian Tatars and the Urals; where it began is disputed, and one view derives it from Chinese jiaozi, brought by the Mongols.
+  It became known in all of Russia in the 19th century, as Siberian pelmeni.
+  The Tatar kind is served in a clear soup, and the Russian Far East eats pelmeni with soy sauce.

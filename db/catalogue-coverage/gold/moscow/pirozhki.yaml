@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pirozhki
+ids: {wikidata: Q11838743}
+statements:
+  name: Pirozhki
+  alias: [Piroshki, Russian hand pies, Пирожки]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "its home; sold on street corners, and small ones are served with soup"}
+    - {value: Belarus, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as pirazhki"}
+    - {value: Ukraine, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as pyrizhky"}
+    - {value: Latvia, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as speķa pīrāgi, crescents filled with smoked fatback and onion"}
+    - {value: Estonia, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as pirukad, small, usually of puff pastry"}
+    - {value: Finland, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as lihapiirakka, of doughnut dough with minced meat and rice"}
+    - {value: Serbia, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as piroška, a cylinder filled with meat or cottage cheese"}
+    - {value: Croatia, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as piroška, a kind of uštipci"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as piroski, fried, brought by the Pontic Greeks"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "a fast food, with spiced mashed potato or meat"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "with mashed potato or minced beef"}
+    - {value: Kazakhstan, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "a fast food of the streets"}
+    - {value: Kyrgyzstan, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "a fast food of the streets"}
+    - {value: Tajikistan, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "a fast food of the streets"}
+    - {value: Turkmenistan, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "a fast food of the streets"}
+    - {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "a fast food of the streets"}
+    - {value: Mongolia, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "a fast food, also made at home all over the country"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as pirashki, most often with pastry cream"}
+    - {value: Japan, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as piroshiki, fried in breadcrumbs, with minced meat, egg and bean noodles"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as bierock or runza, brought by the Volga Germans"}
+    - {value: Canada, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as bierock or runza, brought by the Volga Germans"}
+    - {value: Argentina, source: "https://en.wikipedia.org/wiki/Pirozhki", note: "as pirok or bierock, brought by the Volga Germans"}
+  held_at:
+    - {value: stolovaya-no-57, source: "https://gum.ru/cafe/stolovaya-57/", note: "made in the canteen"}
+    - {value: cafe-pushkin, source: "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf", note: "small, with meat, cabbage, mushrooms, lamb, potato, apple or lingonberry, 280-470 roubles (menu of September 2026)"}
+    - {value: vysokopetrovsky-monastery, source: "https://travelbelka.ru/ekskursii/mesta/vysoko-petrovskiy-monastyr/", note: "baked in the monastery, with several fillings"}
+    - {value: danilov-monastery, source: "https://travelbelka.ru/ekskursii/mesta/danilov-monastyr/", note: "in its café, 8:00-19:00"}
+    - {value: novospassky-monastery, source: "https://travelbelka.ru/ekskursii/mesta/novospasskiy-monastyr/", note: "in the shops by its refectory"}
+    - {value: intercession-convent, source: "https://travelbelka.ru/ekskursii/mesta/pokrovskiy-monastyr/", note: "in its refectory"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pirozhki"
+  picture: "Piroshki.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pirozhki"
+  - "https://ru.wikipedia.org/wiki/Пирожок"
+  - "https://gum.ru/cafe/stolovaya-57/"
+  - "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf"
+  - "https://travelbelka.ru/ekskursii/mesta/vysoko-petrovskiy-monastyr/"
+  - "https://travelbelka.ru/ekskursii/mesta/danilov-monastyr/"
+  - "https://travelbelka.ru/ekskursii/mesta/novospasskiy-monastyr/"
+  - "https://travelbelka.ru/ekskursii/mesta/pokrovskiy-monastyr/"
+unmodelled:
+  - fact: "Pirozhki is eaten all over Russia, and a traveller in Moscow expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Pirozhki is on the menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Hand-sized buns, shaped like a boat and closed round their filling, baked or fried. Meat, potato, mushrooms, egg with spring onion, or cabbage go into them, and
+  for a sweet one apple, cherry, jam or curd cheese. The word means small pies, from pir, a feast.
+  They are not Polish pierogi, which are dumplings. The infobox adds a Macedonian cuisine, of which the text says nothing.

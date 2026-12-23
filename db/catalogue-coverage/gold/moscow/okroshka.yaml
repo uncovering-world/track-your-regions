@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: okroshka
+ids: {wikidata: Q611164}
+statements:
+  name: Okroshka
+  alias: [Окрошка]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Okroshka", note: "a cold soup of kvass that probably comes from the Volga region"}
+  season_rule: {value: "Made in spring and summer", source: "https://ru.wikipedia.org/wiki/Окрошка"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Okroshka"
+  picture: "Готовая окрошка.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Okroshka"
+  - "https://ru.wikipedia.org/wiki/Окрошка"
+unmodelled:
+  - fact: "Okroshka is eaten all over Russia, and a traveller in Moscow expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Okroshka is on the summer menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Okroshka of meat is described in Lyovshin's \"Russkaya povarnya\" of 1816"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  A cold soup: chopped cucumber, spring onion, dill, boiled egg, potato and meat or sausage in kvass, with sour cream and mustard. The name comes from the
+  word for crumbling.
+  It grew from peasants' dishes of radish and onion with kvass. Until the beginning of the 19th century it was a snack, the kvass served apart in jugs.
+  Kefir, whey, ayran or carbonated water take the place of the kvass in versions of Soviet times, and in the Urals sauerkraut goes into it.

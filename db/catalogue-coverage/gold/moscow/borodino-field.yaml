@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: borodino-field
+ids: {wikidata: Q4094585}
+statements:
+  name: Borodino battlefield
+  alias: [Borodino Field, Borodino Museum-Reserve, Бородинское поле, Бородинский военно-исторический музей-заповедник]
+  shape: area
+  location: {lat: 55.51917, lon: 35.82139}
+  placed_in: Russia > Moscow Oblast > Mozhaysk
+  construction:
+    - {from: "1820", source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "the Church of the Saviour, the first memorial raised on the field, by the widow of General Tuchkov where he is thought to have fallen"}
+    - {from: "1839", source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "the main monument on Raevsky's battery, and the Spaso-Borodinsky convent opened at the Bagration flèches"}
+    - {from: "1912", source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "for the centenary: 35 monuments of the regiments by this article, 32 by that on the field and 33 by the guide travelbelka; and the lodge by Raevsky's battery rebuilt, in which the museum is"}
+    - {from: "1971", source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "the tank set up as a monument to the 5th Army"}
+    - {from: "1995", source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "the monument Grateful Russia to its Defenders, by the convent, made anew"}
+    - {from: "1987", source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "the main monument made anew; it had been destroyed in 1932"}
+  maker:
+    - {value: Antonio Adamini, role: architect, source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "the main monument"}
+    - {value: V. V. Voeikov, role: architect, source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "the museum's building"}
+    - {value: A. A. Benois, role: architect, source: "https://ru.wikipedia.org/wiki/Бородинское_поле", note: "of the monuments of 1912; the article calls him an academician"}
+    - {value: N. D. Prokofyev, role: architect, source: "https://ru.wikipedia.org/wiki/Бородинское_поле", note: "of the monuments of 1912; the article calls him an academician"}
+    - {value: M. M. Strakhovskaya, role: artist, source: "https://ru.wikipedia.org/wiki/Бородинское_поле", note: "sculptor, of the monuments of 1912"}
+    - {value: B. A. Alberti, role: architect, source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "the monument to the 1st and 19th Jaeger regiments, of 1912"}
+  use:
+    - {value: battlefield, from: "1812-09-07", until: "1812-09-07", source: "https://ru.wikipedia.org/wiki/Бородинское_поле"}
+    - {value: battlefield, from: "1941-10-12", until: "1941-10-18", source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "the article on the field says 13 to 17 October; it was freed on 21 January 1942"}
+    - {value: slaughterhouse, from: "1941", until: "1942", source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "of the German army, in the museum's building, burnt when it withdrew"}
+    - {value: museum, from: "1903-02-24", source: "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник", note: "the Museum of 1812, at first in a room of the station; the article counts the museum from 1839, when relics were shown in the tsar's palace at Borodino. Taken away in October 1941, and open again on the field since 15 October 1944"}
+  commemorates:
+    - {value: Q179250, source: "https://ru.wikipedia.org/wiki/Бородинское_поле", note: "the battle of 7 September 1812 between Kutuzov's army and Napoleon's"}
+    - {value: Q189266, source: "https://ru.wikipedia.org/wiki/Бородинское_поле", note: "the fighting of October 1941, when the 32nd Rifle Division held the field; ten monuments of it were added in 1953"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/borodinskoe-pole/", note: "the field and its monuments are open and free. The main exhibition 300 roubles, under 16 free: 9:00-17:00 from November to March, in summer to 20:00; the guide also gives daily 10:00-18:00 from 1 October. Shut on the last Wednesday of a month. The exhibitions in the convent are shut on Monday, those of the palace on Monday and Tuesday (August 2026)"}
+  visible: something
+  picture: "Borodino's museum principal.jpg"
+  outline: {osm: relation/3538570}
+kinds:
+  historical-sites: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Бородинское_поле"
+  - "https://ru.wikipedia.org/wiki/Бородинский_военно-исторический_музей-заповедник"
+  - "https://en.wikipedia.org/wiki/Battle_of_Borodino"
+  - "https://travelbelka.ru/ekskursii/mesta/borodinskoe-pole/"
+  - "https://www.wikidata.org/wiki/Q4094585"
+unmodelled:
+  - fact: "General Pyotr Bagration, mortally wounded at Borodino, has lain at the foot of the main monument since July 1839"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The main monument of Borodino Field is a copy of 1987 of Antonio Adamini's, which was destroyed in 1932"
+    class: lost-original
+    missing: "the original of a copy that no longer exists: replica_of names a place that stands"
+notes: |
+  The wide field where Kutuzov's army met Napoleon's on 7 September 1812. By the English article some 250,000 men fought and at least 68,000 were killed or wounded: some 28,000 of Napoleon's army by the count of its inspector Denniée, and 44,000 Russians with the missing.
+  The field covers 109.7 square kilometres, with some 300 monuments, earthworks and graves.
+  Most who come for an hour see only the small museum by Raevsky's battery. The flèches, the convent, the Shevardino redoubt and the palace lie kilometres apart, and a car is the way between them; from
+  spring to autumn an electric cart goes round from Friday to Sunday.
+  A state reserve since 1961. It was fought over twice. Pillboxes, trenches and mass graves of October 1941 stand among the monuments of 1812, and a tank T-34 below the battery.
+  Much of what looks old is made anew: the main monument was destroyed in 1932 and Bagration's vault wrecked, the tsar's palace, a hospital in the 1920s, was destroyed in 1941 and stands rebuilt with a show of its own, and the Shevardino redoubt and one of the flèches were raised again for 1912. One of the monuments of 1912 is to the dead of Napoleon's army.
+  A re-enactment of the battle, the Day of Borodino, is held every year; tickets cost more on that day.
+  West of Moscow, beyond Mozhaisk. Trains go from Belorussky station to Borodino, from where it is about 6 km on foot to the museum, or to Mozhaisk, where buses go on. By car one leaves the Minsk highway at kilometre 96, 102 or 108 for Mozhaisk, and Borodino is 12 km on.
+  The museum's own site, www.borodino.ru, did not answer the reader; the hours are a guide's. The panorama in Moscow is another place.

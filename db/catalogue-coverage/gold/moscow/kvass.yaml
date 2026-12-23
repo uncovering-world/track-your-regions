@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kvass
+ids: {wikidata: Q173773}
+statements:
+  name: Kvass
+  alias: [Kvas, Bread drink, Квас]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Kvass", note: "a drink of every table for centuries, once sold from barrels in the street"}
+    - {value: Belarus, source: "https://en.wikipedia.org/wiki/Kvass", note: "made by several breweries"}
+    - {value: Ukraine, source: "https://en.wikipedia.org/wiki/Kvass", note: "also of dried pears and apples, or of beetroot"}
+    - {value: Poland, source: "https://en.wikipedia.org/wiki/Kvass", note: "as kwas chlebowy, popular above all in the east"}
+    - {value: Lithuania, source: "https://en.wikipedia.org/wiki/Kvass", note: "as gira; restaurants make their own"}
+    - {value: Latvia, source: "https://en.wikipedia.org/wiki/Kvass", note: "as kvass or dzersis"}
+    - {value: Estonia, source: "https://en.wikipedia.org/wiki/Kvass", note: "as kali"}
+    - {value: Finland, source: "https://en.wikipedia.org/wiki/Kvass", note: "as kalja, in the east of rye loaves browned in the oven"}
+    - {value: China, source: "https://en.wikipedia.org/wiki/Kvass", note: "as kavas in Xinjiang, and made since 1900 by a firm of Harbin, whose works moved to Tianjin in 2011"}
+    - {value: Kazakhstan, source: "https://en.wikipedia.org/wiki/Kvass", note: "popular there"}
+    - {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Kvass", note: "popular there"}
+  held_at:
+    - {value: museum-of-soviet-arcade-machines, source: "https://15kop.ru/about", note: "from a Soviet vending machine"}
+    - {value: savvino-storozhevsky-monastery, source: "https://travelbelka.ru/ekskursii/mesta/savvino-storozhevskiy/", note: "from the barrel, at the bakery in the Provision Tower"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kvass"
+  picture: "Mint bread kvas.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kvass"
+  - "https://ru.wikipedia.org/wiki/Квас"
+  - "https://15kop.ru/about"
+  - "https://travelbelka.ru/ekskursii/mesta/savvino-storozhevskiy/"
+unmodelled:
+  - fact: "Kvass is drunk all over Russia, and a traveller in Moscow expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Kvass is sold in shops, canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Kvass is first written of in the Primary Chronicle, at the baptism of Vladimir the Great in 988"
+    class: first-date
+    missing: "a drink's first recorded date; a drink has no field for when it was first made or named"
+notes: |
+  The Russian article dates its first mention to 996, when Prince Vladimir had food, mead and kvass given out to the people.
+  A cloudy, sweet and sour drink of rye bread or rye flour, fermented, with about one per cent of alcohol. It is also the base of okroshka.
+  By the 15th century more than 500 kinds were known in Rus. In Moscow most of the sellers stood at Okhotny Ryad in summer, and at the end of the 19th century
+  its people were fond of a kvass of boiled pears (the Russian article). The city ordered the supply of kvass to be put in order in 1996.
+  The English article only says that it is known in Armenia, Georgia and Moldova, and Sweden's bröddricka is told in the past, so the four are not placed.

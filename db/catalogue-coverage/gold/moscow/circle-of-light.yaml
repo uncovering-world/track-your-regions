@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: circle-of-light
+ids: {wikidata: Q18219743}
+statements:
+  name: Circle of Light
+  alias: [Moscow International Festival Circle of Light, Lightfest, Круг света]
+  shape: none
+  placed_in: Russia > Moscow
+  held_at:
+    - {value: bolshoi-theatre, source: "https://www.mos.ru/news/item/62249073/", note: "its front and those of the Maly and the Youth Theatre on Theatre Square, as screens (2019)"}
+    - {value: polytechnic-museum, source: "https://www.mos.ru/news/item/62249073/", note: "2019"}
+    - {value: kolomenskoye, source: "https://www.mos.ru/news/item/62249073/", note: "2019"}
+    - {value: museum-of-the-great-patriotic-war, source: "https://www.mos.ru/news/item/62249073/", note: "2019"}
+  season: {value: "held:09/10", source: "https://ru.wikipedia.org/wiki/Круг_света", note: "until 2019"}
+  occurrence: {from: "2019-09-20", until: "2019-09-24", source: "https://www.mos.ru/news/item/62249073/", note: "the ninth, the last of the autumn festivals; the page is of the days before it, and the Russian article tells of it as held"}
+  closure: {from: "2020", source: "https://ru.wikipedia.org/wiki/Круг_света", note: "shut for an indefinite time in the pandemic; one planned for October 2022 was called off"}
+  access: {value: none, source: "https://ru.wikipedia.org/wiki/Круг_света", note: "not held in autumn since 2019; it was free"}
+  website: "https://lightfest.ru/about/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Круг_света"
+  picture: "2016-09-24-ivanru-2.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Круг_света"
+  - "https://www.mos.ru/news/item/62249073/"
+  - "https://www.m24.ru/galleries/09052025/795793"
+  - "https://lightfest.ru/news/"
+  - "https://lightfest.ru/about/"
+unmodelled:
+  - fact: "Circle of Light was first held in 2011"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Circle of Light also played on the Rowing Canal, on Academician Sakharov Avenue and in Ostankino Park"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+notes: |
+  A festival of light: films and patterns thrown on the fronts of Moscow's buildings, with lasers, fountains, fire and fireworks over the Rowing Canal. In September 2018 it drew 4 million people in
+  five days, by its own count.
+  The name came back in May 2025 for the 80 years of the victory, with shows until 11 May from 21:00 to 23:00 on Theatre Square, at the Belorussky station and on the Polytechnic Museum, not as a festival of its own in autumn.
+  A search of the web on 23 December 2026 found no edition held after 2019, and the festival's news ends with that May.
+  There is no English article. The picture is of the fireworks at the university in 2016.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-city-day
+ids: {wikidata: Q4158202}
+statements:
+  name: Moscow City Day
+  alias: [Moscow Day, City Day, День города Москвы]
+  shape: none
+  placed_in: Russia > Moscow
+  held_at:
+    - {value: luzhniki-stadium, source: "https://msk1.ru/text/gorod/2026/09/06/76627377/", note: "the Day of Moscow Sport with an evening concert, in its grounds (2026)"}
+    - {value: kolomenskoye, source: "https://msk1.ru/text/gorod/2026/09/06/76627377/", note: "a concert (2026)"}
+    - {value: poklonnaya-hill, source: "https://aif.ru/moscow/-simvol-splochyonnosti-i-edinstva-kak-moskva-otmetila-den-goroda", note: "two concerts (2026)"}
+    - {value: tverskaya-street, source: "https://ru.wikipedia.org/wiki/День_города_Москвы", note: "one of the usual places of the feast"}
+    - {value: red-square, source: "https://ru.wikipedia.org/wiki/День_города_Москвы", note: "one of the usual places of the feast"}
+    - {value: zaryadye-park, source: "https://aif.ru/moscow/-simvol-splochyonnosti-i-edinstva-kak-moskva-otmetila-den-goroda", note: "the opening in its concert hall and a concert in the park (2026)"}
+    - {value: vdnkh, source: "https://aif.ru/moscow/-simvol-splochyonnosti-i-edinstva-kak-moskva-otmetila-den-goroda", note: "a show, and the grounds dressed for the feast (2026)"}
+    - {value: manezhnaya-square, source: "https://en.wikipedia.org/wiki/Moscow_City_Day", note: "one of the usual places of the evening concerts"}
+    - {value: patriarch-ponds, source: "https://en.wikipedia.org/wiki/Moscow_City_Day", note: "a concert on the water"}
+    - {value: tsaritsyno, source: "https://en.wikipedia.org/wiki/Moscow_City_Day", note: "classical music"}
+    - {value: sokolniki-park, source: "https://en.wikipedia.org/wiki/Moscow_City_Day", note: "classical music"}
+    - {value: sparrow-hills, source: "https://ru.wikipedia.org/wiki/День_города_Москвы", note: "one of the usual places of the feast"}
+  season: {value: "held:09/09", source: "https://ru.wikipedia.org/wiki/День_города_Москвы"}
+  season_rule: {value: "The first or the second Saturday of September, and the Sunday after it", source: "https://ru.wikipedia.org/wiki/День_города_Москвы", note: "so chosen since 2016 that it does not fall on a day of mourning"}
+  occurrence: {from: "2026-09-05", until: "2026-09-06", source: "https://msk1.ru/text/gorod/2026/09/06/76627377/", note: "the 879th birthday of the city; the page is of the first day's evening, and aif.ru tells of it on 9 September"}
+  access: {value: open, source: "https://msk1.ru/text/gorod/2026/09/06/76627377/", note: "in 2026 visitors were searched at the gates of Luzhniki"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_City_Day"
+  picture: "Moscow 09-13 img02 Moscow Day.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/День_города_Москвы"
+  - "https://en.wikipedia.org/wiki/Moscow_City_Day"
+  - "https://msk1.ru/text/gorod/2026/09/06/76627377/"
+  - "https://msk1.ru/text/gorod/2026/09/01/76618023/"
+  - "https://aif.ru/moscow/-simvol-splochyonnosti-i-edinstva-kak-moskva-otmetila-den-goroda"
+unmodelled:
+  - fact: "Moscow's birthday was first kept on 1 January 1847, for its 700 years"
+    class: first-date
+    missing: "the year a recurring feast was first held; occurrence holds the days of one edition"
+  - fact: "Moscow City Day is kept with concerts, fairs and shows in all the districts of the city"
+    class: one-of-many-places
+    missing: "the other places of a feast, which held_at would have to name whole"
+notes: |
+  The city's birthday, counted from 1147, when a chronicle first names it: concerts, sport and shows in the squares and parks over a weekend.
+  It was kept in 1847 and on 7 September 1947, for the 800 years, and came back in 1986. The English article has it every year since then; by the Russian one it was kept until 1991, and every year again since
+  1997, the 850th birthday, when Jean-Michel Jarre played before the university. In 2004 it was called off after the taking of the school in Beslan.
+  There have been no fireworks since September 2022, for safety (msk1.ru, 2026). The picture is of Tverskaya Street in 2013.

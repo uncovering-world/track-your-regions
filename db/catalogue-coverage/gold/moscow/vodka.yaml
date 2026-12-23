@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vodka
+ids: {wikidata: Q374}
+statements:
+  name: Vodka
+  alias: [Водка]
+  shape: none
+  placed_in:
+    - {value: Russia > Moscow, source: "https://en.wikipedia.org/wiki/Vodka", note: "the \"bread wine\" it grew from was long made in the Grand Principality of Moscow and nowhere else"}
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Vodka", note: "one of its two homes; a state monopoly from 1474"}
+    - {value: Poland, source: "https://en.wikipedia.org/wiki/Vodka", note: "the other home; the word is written there first, in 1405"}
+    - {value: Sweden, source: "https://en.wikipedia.org/wiki/Vodka", note: "its brännvin has been called vodka since the 1960s"}
+    - {value: Finland, source: "https://en.wikipedia.org/wiki/Vodka", note: "one of the traditional producers"}
+    - {value: Estonia, source: "https://en.wikipedia.org/wiki/Vodka", note: "one of the traditional producers, also with berries, cherry or apple"}
+    - {value: Lithuania, source: "https://en.wikipedia.org/wiki/Vodka", note: "one of the traditional producers"}
+    - {value: Ukraine, source: "https://ru.wikipedia.org/wiki/Водка", note: "of grain"}
+    - {value: Belarus, source: "https://ru.wikipedia.org/wiki/Водка", note: "of grain or of potatoes"}
+    - {value: Germany, source: "https://ru.wikipedia.org/wiki/Водка", note: "of potatoes"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Vodka", note: "mostly of grain spirit; also of grapes"}
+  held_at:
+    - {value: izmailovo-kremlin, source: "https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-kreml/", note: "in the Museum of the History of Vodka: 100 roubles for 10 ml, 350 for 50 ml; the ticket 400 (August 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vodka"
+  picture: "Russian Standard and Zelyonaya Marka.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Vodka"
+  - "https://ru.wikipedia.org/wiki/Водка"
+  - "https://travelbelka.ru/ekskursii/mesta/izmaylovskiy-kreml/"
+unmodelled:
+  - fact: "Vodka is sold in shops, bars and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The word vodka is first written in 1405, in court papers of Sandomierz in Poland"
+    class: first-date
+    missing: "a drink's first recorded date; a drink has no field for when it was first made or named"
+notes: |
+  A clear spirit of grain or potatoes, drunk cold and neat, and in Russia with something to eat.
+  Which country made it first is disputed. By the English article Genoese envoys brought aqua vitae to Moscow in 1386 and showed it to Dmitry Donskoy.
+  The Russian article calls two stories myths: that Dmitri Mendeleev fixed the strength of 40 per cent, and that Poland and the Soviet Union went to court over the name.
+  Iceland, Latvia and Norway, the rest of the "vodka belt", are named only for drinking it, so they are not placed.
+  The word of 1405 did not yet mean the drink: a small body of water by the Russian article, while the English one has it for medicines and cosmetics.
+  The Museum of the History of Vodka was in Saint Petersburg until October 2006, and the Kristall distillery of Moscow has an exhibition hall of its own (the Russian article).

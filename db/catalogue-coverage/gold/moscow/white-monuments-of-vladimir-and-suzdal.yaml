@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: white-monuments-of-vladimir-and-suzdal
+ids: {wikidata: Q838264, whc: "633"}
+statements:
+  name: White Monuments of Vladimir and Suzdal
+  alias: [Белокаменные памятники Владимира и Суздаля]
+  shape: none
+  placed_in: Russia > Vladimir Oblast
+  part_of: {value: golden-ring, role: member, source: "https://en.wikipedia.org/wiki/Golden_Ring_of_Russia", note: "Vladimir and Suzdal are two of the route's eight towns, and these are their sights"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/White_Monuments_of_Vladimir_and_Suzdal"
+  picture: "White Monuments of Vladimir and Suzdal Montage.png"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1992", source: "https://ru.wikipedia.org/wiki/Белокаменные_памятники_Владимира_и_Суздаля"}
+    criterion: [i, ii, iv]
+sources:
+  - "https://tonkosti.ru/Как_добраться_до_Владимира"
+  - "https://en.wikipedia.org/wiki/White_Monuments_of_Vladimir_and_Suzdal"
+  - "https://ru.wikipedia.org/wiki/Белокаменные_памятники_Владимира_и_Суздаля"
+  - "https://en.wikipedia.org/wiki/Golden_Ring_of_Russia"
+  - "https://travel2moscow.com/walking/vladimir-za-odin-den-zimoy/"
+  - "https://travel2moscow.com/transport/kak-doehat-iz-moskvy-v-suzdal/"
+  - "https://vladmuseum.ru/ru/posetitelyam/times/index_rezim.php"
+  - "https://www.wikidata.org/wiki/Q838264"
+unmodelled:
+  - fact: "The Golden Gate in Vladimir is shut inside for restoration in December 2026, while its outside can be seen"
+    class: part-state
+    missing: "the closure of one part of a place that has no file of its own"
+  - fact: "The southern aisle of the Assumption Cathedral in Vladimir has been shut to visitors since 24 November 2026, for restoration"
+    class: part-state
+    missing: "the closure of one part of a place that has no file of its own"
+notes: |
+  The World Heritage property 633: eight monuments, most of them white-stone churches of the 12th and 13th centuries. A traveller meets it at its parts, so its shape is none.
+  In Vladimir the Assumption Cathedral (1158 to 1160 and 1186 to 1189), with wall paintings by Andrei Rublev and Daniil Chyorny of 1408; the Cathedral of St Demetrius (1194 to 1197), with more than a
+  thousand carved stones on its walls outside, which lost its galleries and stair towers to a mistaken restoration of the 1840s; and the Golden Gate (1158 to 1164), whose vaults and gate church are of 1795 to 1810.
+  In and near Bogolyubovo what is left of Prince Andrei's castle, begun in 1158, a stair tower, rebuilt as a belfry in the 18th century, and a passage, and the foot of its church, which fell in 1722; and the Church of the Intercession on the Nerl (1165 to 1166).
+  In Suzdal the kremlin, of which the earth ramparts are left since its wooden walls burnt in 1719, with the Cathedral of the Nativity of the 1220s, old up to its belt of small arches, and the Monastery of St Euthymius, founded in 1352. At Kideksha the Church of Sts Boris and Gleb (1152 to 1157), which lost its vaults in the 1660s.
+  No page read gives the area of the property or of its buffer zone.
+  In December 2026 the Golden Gate is shut inside for restoration, and the southern aisle of the Assumption Cathedral has been shut to visitors since 24 November; the outsides can be seen.
+  The Assumption Cathedral opens 11:00 to 17:00 every day, 400 roubles, and both cathedrals together 600; St Demetrius is shut on Wednesday.
+  Vladimir is 180 km north-east of Moscow (tonkosti.ru), Suzdal 35 km beyond it. The Lastochka trains, mostly from Vostochny station, take from 1 hour 41 minutes to 1 hour 54 minutes to Vladimir; the cathedrals are ten minutes on foot from the station.
+  No railway goes to Suzdal: a bus from the station square takes about 50 minutes. Both towns in one winter day are too much.

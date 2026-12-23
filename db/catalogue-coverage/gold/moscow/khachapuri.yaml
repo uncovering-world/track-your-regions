@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khachapuri
+ids: {wikidata: Q279575}
+statements:
+  name: Khachapuri
+  alias: [Georgian cheese bread, Хачапури, ხაჭაპური]
+  shape: none
+  placed_in:
+    - {value: Georgia, source: "https://en.wikipedia.org/wiki/Khachapuri", note: "its national dish, in a kind of each region: the round Imeretian, the boat of Adjara with an egg, the Megrelian with cheese on top"}
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Khachapuri", note: "a street food, as all over the former Soviet Union: about 175,000 were sold at the Olympic Games of Sochi in 2014"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Khachapuri", note: "sold in the street and in school canteens"}
+    - {value: Israel, source: "https://en.wikipedia.org/wiki/Khachapuri", note: "a brunch dish, brought by the Jews of Georgia"}
+  held_at:
+    - {value: red-square, source: "https://travel2moscow.com/capital/gum-yarmarka-na-krasnoy-ploshchadi-2026-2027/", note: "Megrelian khachapuri at the winter fair by GUM, until 28 February 2027"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khachapuri"
+  picture: "Old Tbilisi, Georgian khachapuri, Georgia.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khachapuri"
+  - "https://ru.wikipedia.org/wiki/Хачапури"
+  - "https://travel2moscow.com/capital/gum-yarmarka-na-krasnoy-ploshchadi-2026-2027/"
+unmodelled:
+  - fact: "Khachapuri is a dish of Georgia that a traveller in Moscow expects to eat in its Georgian restaurants"
+    class: belongs-elsewhere
+    missing: "a dish of another country at home in a city: its country is placed, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Khachapuri is served by Georgian restaurants all over Moscow, most of them without a file"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Georgia took out a patent on khachapuri and other dishes of its cuisine in September 2011"
+    class: product-label
+    missing: "a protected name of a food, and when it was granted"
+notes: |
+  Bread filled or topped with cheese, eaten hot and torn by hand. The Adjarian kind is an open boat with a raw egg and butter, stirred into the cheese.
+  The English article gives further kinds: achma, layered like lasagne, from Abkhazia, and Ossetian, Svan, Gurian and Rachian ones.
+  Georgia put the tradition of khachapuri on its list of intangible heritage on 22 January 2019. Darra Goldstein, who wrote a book on the Georgian table, puts its beginning perhaps in the 12th century. The "khachapuri index", the price of making one, measures inflation in Georgia's cities.

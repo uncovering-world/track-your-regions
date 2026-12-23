@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-year-in-moscow
+statements:
+  name: New Year in Moscow
+  alias: [Journey into Christmas, Journey to Christmas, Christmas in Moscow, Новый год в Москве, Путешествие в Рождество]
+  shape: none
+  placed_in: Russia > Moscow
+  held_at:
+    - {value: red-square, source: "https://travel2moscow.com/capital/gum-yarmarka-na-krasnoy-ploshchadi-2026-2027/", note: "the fair by GUM and its ice rink, until 28 February 2027"}
+    - {value: manezhnaya-square, source: "https://travel2moscow.com/capital/puteshestvie-v-rozhdestvo-2026-2027/", note: "a fair, a stage and a carousel, the most richly dressed of the grounds"}
+    - {value: bolshoi-theatre, source: "https://travel2moscow.com/capital/puteshestvie-v-rozhdestvo-2026-2027/", note: "the garden before it, dressed for The Nutcracker"}
+    - {value: nikolskaya-street, source: "https://travel2moscow.com/capital/puteshestvie-v-rozhdestvo-2026-2027/", note: "dressed for the season"}
+    - {value: arbat-street, source: "https://travel2moscow.com/capital/puteshestvie-v-rozhdestvo-2026-2027/", note: "dressed for the season"}
+    - {value: new-arbat-avenue, source: "https://travel2moscow.com/capital/puteshestvie-v-rozhdestvo-2026-2027/", note: "a tunnel of lit arches"}
+    - {value: boulevard-ring, source: "https://travel2moscow.com/capital/puteshestvie-v-rozhdestvo-2026-2027/", note: "the winter club on Tverskoy Boulevard"}
+    - {value: tverskaya-street, source: "https://aif.ru/moscow/rozhdestvo-v-moskve-2026-gid-po-prazdniku-yarmarkam-i-razvlecheniyam", note: "lights and tunnels of light"}
+    - {value: vdnkh, source: "https://travel2moscow.com/capital/novogodnyaya-noch-2027-v-moskve/", note: "a concert and figure skating on its rink in the New Year's night"}
+    - {value: gorky-park, source: "https://travel2moscow.com/capital/novogodnyaya-noch-2027-v-moskve/", note: "its rink is open in the New Year's night"}
+    - {value: luzhniki-stadium, source: "https://travel2moscow.com/capital/novogodnyaya-noch-2027-v-moskve/", note: "a run of 5 km that starts at midnight"}
+    - {value: poklonnaya-hill, source: "https://travel2moscow.com/capital/novogodnyaya-noch-2027-v-moskve/", note: "the largest of the lit New Year balls"}
+  season: {value: "held:12/01", source: "https://travel2moscow.com/capital/puteshestvie-v-rozhdestvo-2026-2027/"}
+  season_rule: {value: "New Year is kept in the night from 31 December to 1 January, Christmas on 7 January; the city's festival runs from the middle of December to the end of the holidays", source: "https://aif.ru/moscow/rozhdestvo-v-moskve-2026-gid-po-prazdniku-yarmarkam-i-razvlecheniyam"}
+  occurrence: {from: "2025-12-12", until: "2026-01-11", source: "https://aif.ru/moscow/rozhdestvo-v-moskve-2026-gid-po-prazdniku-yarmarkam-i-razvlecheniyam", note: "the city's festival Journey into Christmas, on 35 grounds; the page is of its days. The one of 2026 is on now, from 11 December to 10 January 2027"}
+  access: {value: open, source: "https://travel2moscow.com/capital/puteshestvie-v-rozhdestvo-2026-2027/", note: "the streets and the festival are free; on the last New Year's night Red Square was shut from 18:00 on 31 December to 10:00, but for the ice rink"}
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Путешествие_в_Рождество"
+  picture: "Journey into Christmas-2017 (Moscow) 14.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://travel2moscow.com/capital/puteshestvie-v-rozhdestvo-2026-2027/"
+  - "https://travel2moscow.com/capital/novogodnyaya-noch-2027-v-moskve/"
+  - "https://aif.ru/moscow/rozhdestvo-v-moskve-2026-gid-po-prazdniku-yarmarkam-i-razvlecheniyam"
+  - "https://www.mos.ru/news/item/163674073/"
+  - "https://ru.wikipedia.org/wiki/Путешествие_в_Рождество"
+  - "https://ru.wikipedia.org/wiki/Новый_год_в_России"
+  - "https://travel2moscow.com/capital/gum-yarmarka-na-krasnoy-ploshchadi-2026-2027/"
+unmodelled:
+  - fact: "Peter the Great moved the New Year to 1 January from the year 1700, and ordered fires on Red Square"
+    class: first-date
+    missing: "the year a recurring feast was first held; occurrence holds the days of one edition"
+  - fact: "New Year is kept on dozens of grounds of the city's festival, in 19 parks and in homes all over Moscow"
+    class: one-of-many-places
+    missing: "the other places of a feast, which held_at would have to name whole"
+notes: |
+  The chief feast of the Russian winter: fir trees, lit arches, fairs with toys, gingerbread and hot food, skating, and Grandfather Frost with the Snow Maiden. About twenty places of the centre
+  are dressed from the middle of November.
+  In the night to 1 January 2027 nineteen parks have a programme from 22:00 to 3:00. There have been no city fireworks on it since the mayor called them off in December 2022.
+  In December 2026 nothing had been said yet of the metro and of Red Square for that night.
+  The city's festival, Journey into Christmas, has been held since the winter of 2013; the Wikipedia article given is of it. Q28666928 is the festival too, not New Year in Moscow, so it is not given here.
+  The picture is of that festival in 2017.

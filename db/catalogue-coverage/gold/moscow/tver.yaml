@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tver
+ids: {wikidata: Q2288}
+statements:
+  name: Tver
+  alias: [Тверь, Kalinin]
+  shape: area
+  location: {lat: 56.85783, lon: 35.92193}
+  placed_in: Russia > Tver Oblast > Tver
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tver"
+  picture: "Площадь Михаила Тверского.jpg"
+  outline: {osm: relation/930950}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tver"
+  - "https://ru.wikipedia.org/wiki/Тверь"
+  - "https://travel2moscow.com/walking/chto-posmotret-v-tveri-za-odin-den/"
+  - "https://travelbelka.ru/vyhodnye-v-tveri-ugasayushhee-arhitekturnoe-sokrovishhe-i-chyortov-most/"
+  - "https://tonkosti.ru/Как_добраться_до_Твери"
+  - "https://www.wikidata.org/wiki/Q2288"
+unmodelled:
+  - fact: "Tver counts its age from 1135, the year of a document that names a guest from Tver; historians hold that for a later insertion and put the town in the 13th century"
+    class: first-date
+    missing: "the year a town is first named, which is no founding"
+notes: |
+  A city on the Volga where the Tvertsa and the Tmaka run into it, once the capital of a principality that vied with Moscow for the rule of Russia, and lost. It was called Kalinin from 1931 to 1990.
+  Little is older than the fire of 1763. The centre was laid out anew on three streets fanning out from one square, with two-storey houses in a row along the Volga embankment. Pyotr Nikitin, Kazakov and others drew the plan. The church of the White Trinity of 1564 is the oldest building.
+  Trekhsvyatskaya Street, for walkers since 1992, leads through the centre. What was the edge of the city holds the Morozov mill town of the 19th century, brick and run down, with the barrack "Paris" of 1910 to 1913 by V. K. Tersky.
+  The Travel Palace, where Catherine the Great stopped between Moscow and St Petersburg, holds the picture gallery of the region; it is shut on Monday, and on Tuesday takes only booked tours.
+  Matvei Kazakov built it in the 1760s, by both articles; travel2moscow.com says that it was Pyotr Nikitin, and that there are no grounds for Kazakov. Carlo Rossi rebuilt it from 1809 for a sister of Alexander I. The cathedral beside it is new: the old one was blown up in the 1930s, and this was consecrated in 2024.
+  The Old Volga Bridge of 1900 leads to the other bank. A house of the merchants Arefyev there shows the life of the town in the 19th century, from Wednesday to Sunday. By the river stands the monument of 1955 to Afanasy Nikitin, a merchant of Tver who went to India in the 15th century.
+  The city was taken by the German army in October 1941 and freed that December, with over 7,700 buildings destroyed.
+  Tver was taken into the national route of the Golden Ring on 19 July 2026 (the Russian article).
+  180 km north-west of Moscow. The Lastochka from Leningradsky station takes 1 hour 40 minutes, about 900 roubles; a suburban train two and a half hours or more. The station is some 4 km from the embankment.

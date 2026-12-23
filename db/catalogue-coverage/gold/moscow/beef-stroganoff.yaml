@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beef-stroganoff
+ids: {wikidata: Q849058}
+statements:
+  name: Beef Stroganoff
+  alias: [Beef Stroganov, Бефстроганов]
+  shape: none
+  placed_in:
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Beef_Stroganoff", note: "its home: first printed in 1871, in the cookery book of Elena Molokhovets"}
+    - {value: Brazil, source: "https://en.wikipedia.org/wiki/Beef_Stroganoff", note: "as estrogonofe, with tomato paste, sometimes of chicken, on rice with straw potatoes"}
+    - {value: Japan, source: "https://en.wikipedia.org/wiki/Beef_Stroganoff", note: "on white rice, at home often from sauce cubes and with soy sauce"}
+    - {value: Sweden, source: "https://en.wikipedia.org/wiki/Beef_Stroganoff", note: "as korv Stroganoff, with sausage in place of beef"}
+    - {value: Finland, source: "https://en.wikipedia.org/wiki/Beef_Stroganoff", note: "as makkarastroganoff, with sausage and sometimes pickles"}
+    - {value: United Kingdom, source: "https://en.wikipedia.org/wiki/Beef_Stroganoff", note: "with white wine or brandy and smoked paprika, on rice, tagliatelle or potatoes"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Beef_Stroganoff", note: "with egg noodles"}
+    - {value: Latvia, source: "https://ru.wikipedia.org/wiki/Бефстроганов", note: "as Kurzemes strogonovs, of pork, with pickled cucumbers and smoked fat"}
+  held_at:
+    - {value: cafe-pushkin, source: "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf", note: "in sour cream, 1,980 roubles (menu of September 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beef_Stroganoff"
+  picture: "Moscow (8351271825).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beef_Stroganoff"
+  - "https://ru.wikipedia.org/wiki/Бефстроганов"
+  - "https://cafe-pushkin.ru/wp-content/uploads/2026/09/apteka-russkoe.pdf"
+unmodelled:
+  - fact: "Beef Stroganoff is eaten all over Russia, and a traveller in Moscow expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Russia it is not listed in Moscow, and nothing says that a visitor to Moscow looks for it"
+  - fact: "Beef Stroganoff is on the menus of canteens and restaurants all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Beef Stroganoff was first printed in 1871, in the book of Elena Molokhovets"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Beef Stroganoff is ascribed to André Dupont, the French cook of Count Alexander Stroganov"
+    class: attributed-maker
+    missing: "a maker held as probable: maker states him as known"
+notes: |
+  Pieces of beef in a sauce of mustard and sour cream; thin potato straws are held in Russia for its traditional side dish.
+  It is named after the counts Stroganov, but after which is disputed. The Russian article names Alexander Grigoryevich Stroganov (1795-1891): by its main version his cook Dupont made the dish, and by another it was thought out for the open table that the count kept in Odessa; the English article names Pavel or Alexander Stroganov, and scholars who see in it a refined older Russian dish.
+  Larousse Gastronomique gives a French recipe with paprika and white wine, and hotels in China served it before the Second World War; neither country is placed, since no page tells of it as a dish of theirs.
+  The picture was taken in Moscow in 2012.

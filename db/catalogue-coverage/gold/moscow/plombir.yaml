@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plombir
+ids: {wikidata: Q56411177}
+statements:
+  name: Plombir ice cream
+  alias: [Plombir, Пломбир]
+  shape: none
+  placed_in:
+    - {value: Russia > Moscow, source: "https://en.wikipedia.org/wiki/Plombir", note: "first made in Moscow, on 4 November 1937, on American machines"}
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Plombir", note: "made to a state standard"}
+  held_at:
+    - {value: gum, source: "https://travelbelka.ru/ekskursii/mesta/gum/", note: "from its own kiosks, in a wafer cup, 150 roubles, cash only (August 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Plombir"
+  picture: "Plombir in der Waffel.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Plombir"
+  - "https://ru.wikipedia.org/wiki/Пломбир"
+  - "https://travelbelka.ru/ekskursii/mesta/gum/"
+unmodelled:
+  - fact: "Plombir is sold in shops and kiosks all over Moscow"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Plombir was first made on 4 November 1937"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Rich ice cream of cream, sugar, egg yolk and vanilla. The kiosks of GUM sell it beside crème brûlée and flavours with chocolate crumbs or berries, and the queue is part of it.
+  The name is that of plombières, a French ice cream with candied fruit; the Russian article dates its first mention to 1815. Anastas Mikoyan, people's commissar of the food industry,
+  was sent to the United States in 1936 and brought back the recipes and the machines. The Russian article finds it widespread in the whole former Soviet Union,
+  without naming a country; ice cream works opened after Moscow in Leningrad and Kharkov, and in 1940 in Kyiv.
+  By the state standard GOST 31457-2012 it holds 12 to 20 per cent of fat.
