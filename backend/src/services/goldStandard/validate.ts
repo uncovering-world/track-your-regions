@@ -193,17 +193,27 @@ function checkCycles(subjects: Map<string, GoldSubject>, problems: string[]): vo
   }
 }
 
-/** One Wikidata item, World Heritage reference or OpenStreetMap object identifies one gold subject. */
+/** Whether two subjects are one thing met in two cities: döner in Berlin and in Istanbul, which stands nowhere. */
+function metInTwoCities(one: GoldSubject, other: GoldSubject): boolean {
+  const standsNowhere = (subject: GoldSubject): boolean => statementValue((subject.data.statements as Record<string, unknown>).shape) === 'none';
+  return one.city !== other.city && standsNowhere(one) && standsNowhere(other);
+}
+
+/**
+ * One Wikidata item, World Heritage reference or OpenStreetMap object identifies one gold subject. A dish, a drink
+ * or a custom that stands nowhere may have a file in each city that has it on its list.
+ */
 function checkIdentifiers(subjects: Map<string, GoldSubject>, problems: string[]): void {
-  const seen = new Map<string, string>();
+  const seen = new Map<string, GoldSubject[]>();
   for (const subject of subjects.values()) {
     for (const [scheme, values] of Object.entries(subject.data.ids ?? {})) {
       for (const value of [values].flat()) {
         if (typeof value !== 'string') continue;
         const id = `${scheme}:${value}`;
-        const first = seen.get(id);
-        if (first) problems.push(`${subject.file}: ${id} already identifies ${first}`);
-        else seen.set(id, subject.file);
+        const holders = seen.get(id) ?? [];
+        const taken = holders.find((holder) => !metInTwoCities(holder, subject));
+        if (taken) problems.push(`${subject.file}: ${id} already identifies ${taken.file}`);
+        seen.set(id, [...holders, subject]);
       }
     }
   }

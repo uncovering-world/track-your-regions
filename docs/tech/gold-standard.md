@@ -217,7 +217,8 @@ database. `backend/src/services/goldStandard/validate.ts` reports every problem 
 - a date outside the subset, or a period that ends before it starts;
 - a relation naming no gold file, or a work where a place stands;
 - a cycle of parts;
-- a Wikidata item, World Heritage reference or OpenStreetMap object identifying two subjects;
+- a Wikidata item, World Heritage reference or OpenStreetMap object identifying two subjects, save a dish, a drink
+  or a custom of shape `none` with a file in each of two cities;
 - a survey line named twice or missing from its city, or a file whose Wikidata item is not its survey
   line's (the line is corrected, with its source, where the line holds the wrong item);
 - a file that is no `<slug>.yaml`, or a skipped slug that is no survey line;
@@ -670,6 +671,10 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     placed only where a page gives the thing that name, and it takes no item of the family.
     A page that says only where a word is used places no dish: the article on the poulet bicyclette, a breed of
     chicken, gives the name to four countries, and Bobo-Dioulasso's grilled chicken is placed in Burkina Faso alone.
+  - A dish on two cities' lists has a file in each, with one Wikidata item: döner in Berlin and in Istanbul. Each file
+    tells the city's own houses, hours and way of making it. The two agree on the countries, on `is_class` and on
+    `season`, which the comparison holds to one row of the catalogue: months only one city's guide gives go to
+    the note of `season_rule`.
   - A dish, a custom, a class or a festival is `held_at` each place with a file where a page says it is sold, kept or given
     today: a house, a market, a quarter. Those with no file are a gap of the class `one-of-many-places`.
   - A festival has the shape `none` and a `season` of `held:` wide enough for every year: the Infiorata
