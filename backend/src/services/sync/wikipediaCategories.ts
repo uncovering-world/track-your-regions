@@ -259,7 +259,7 @@ export async function askWikipediaOnce(
   } catch (error) {
     if (options.isCancelled?.() || error instanceof RobotsRefusal) throw error;
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`${LOG_PREFIX} ${what} could not be read: ${message}`);
+    throw new Error(`${LOG_PREFIX} ${what} could not be read: ${message}`, { cause: error });
   }
 }
 

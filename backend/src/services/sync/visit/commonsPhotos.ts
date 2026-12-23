@@ -15,8 +15,7 @@
  * taken elsewhere, which is no witness that people go there.
  *
  * The question is the category and the point together, so an answer can be
- * kept in the run's cache like any other (`withCache`, kind `photos`): what a
- * place's photographs say changes as fast as people upload, which is weeks.
+ * kept in the run's cache like any other (`withCache`, kind `photos`).
  */
 
 import { z } from 'zod/v4';
@@ -24,6 +23,7 @@ import { pagesAnswerSchema, type PageOf } from '../../actionApiAnswer.js';
 import {
   askWikipediaOnce, nextContinuation, pagesOf, CATEGORY_WAIT_BUDGET_MS, type CategoryOptions,
 } from '../wikipediaCategories.js';
+import { LiveRequestsSpent, assertMayAskLive } from '../../liveRequests.js';
 import { WaitBudget } from '../sourceRetry.js';
 import type { CacheDescriptor } from '../wikidataCache.js';
 import type { SparqlBinding } from '../wikidataUtils.js';
@@ -102,6 +102,7 @@ export function commonsPhotoDoor(options: CategoryOptions): PhotoSend {
         action: 'query', generator: 'categorymembers', gcmtitle: `Category:${category}`, gcmtype: 'file',
         gcmlimit: 'max', prop: 'coordinates', colimit: 'max', format: 'json', formatversion: '2', ...cont,
       };
+      assertMayAskLive();
       await options.pause?.();
       const answer = await askWikipediaOnce(params, { ...options, endpoint: COMMONS_API }, budget, what, filesAnswerSchema);
       asks += 1;
@@ -114,13 +115,24 @@ export function commonsPhotoDoor(options: CategoryOptions): PhotoSend {
 
 /**
  * Whether each place's photographs witness it, through the door `send`, one
- * place at a time: `PHOTOS_NEEDED` of its category's files taken there.
+ * place at a time: `PHOTOS_NEEDED` of its category's files taken there. A
+ * place Commons was not asked about, the run having spent its requests
+ * (ADR-0303), is left out: what a cache holds of the others still answers.
+ * `counted` is told each answer as it comes.
  */
-export async function photographed(send: PhotoSend, places: readonly PhotoPlace[]): Promise<Map<string, boolean>> {
+export async function photographed(
+  send: PhotoSend, places: readonly PhotoPlace[], counted: (qid: string, yes: boolean) => void = () => {},
+): Promise<Map<string, boolean>> {
   const out = new Map<string, boolean>();
   for (const place of places) {
-    const [row] = await send(photoQuestion(place), { kind: 'photos', label: `photographs of Category:${place.category}` });
-    out.set(place.qid, Number(row?.near?.value ?? 0) >= PHOTOS_NEEDED);
+    try {
+      const [row] = await send(photoQuestion(place), { kind: 'photos', label: `photographs of Category:${place.category}` });
+      const yes = Number(row?.near?.value ?? 0) >= PHOTOS_NEEDED;
+      out.set(place.qid, yes);
+      counted(place.qid, yes);
+    } catch (error) {
+      if (!(error instanceof LiveRequestsSpent || (error instanceof Error && error.cause instanceof LiveRequestsSpent))) throw error;
+    }
   }
   return out;
 }

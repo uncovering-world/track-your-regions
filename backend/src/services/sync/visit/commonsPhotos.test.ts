@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { countingLiveRequests } from '../../liveRequests.js';
 import { WaitBudget } from '../sourceRetry.js';
 import type { SparqlBinding } from '../wikidataUtils.js';
 import { commonsPhotoDoor, metresBetween, photographed, photoQuestion } from './commonsPhotos.js';
@@ -65,6 +66,24 @@ describe('the photographs witness', () => {
       { qid: 'Q43332', category: 'Pompeii', lat: 40.751, lon: 14.4869 }, { qid: 'Q1', category: 'Nowhere', lat: 0, lon: 0 }]);
     expect(witness).toEqual(new Map([['Q2540426', true], ['Q639934', false], ['Q43332', false], ['Q1', false]]));
     expect(JSON.parse(questions[0])).toEqual({ category: 'Roman Baths (Bath)', lat: 51.3809, lon: -2.3595 });
+  });
+
+  it('leaves out a place the run had no request left for, and answers the rest from what is kept', async () => {
+    const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ query: { pages: [] } }), { status: 200 }));
+    const pause = vi.fn(async () => {});
+    const door = commonsPhotoDoor({ userAgent: 'test', fetchImpl: fetchImpl as unknown as typeof fetch, pause });
+    const kept = (question: string) => (JSON.parse(question).category === 'Pompeii'
+      ? Promise.resolve([{ near: { value: '40' } }]) : door(question));
+    const places = ['Rungholt', 'Sybaris', 'Pompeii'].map((category, i) => ({ qid: `Q${i + 1}`, category, lat: 40, lon: 14 }));
+    const witness = await countingLiveRequests(() => photographed(kept, places), 1);
+    expect(witness).toEqual(new Map([['Q1', false], ['Q3', true]]));
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    // Nor does it wait its turn for a request it may not send.
+    expect(pause).toHaveBeenCalledTimes(1);
+  });
+
+  it('fails where Commons fails, which is no answer about the place', async () => {
+    await expect(photographed(async () => { throw new Error('Commons is down'); }, [BATHS])).rejects.toThrow('Commons is down');
   });
 
   it('measures on the sphere', () => {

@@ -30,6 +30,8 @@ interface RunTally {
   byHost: Map<string, number>;
   /** How many of them the run's share was spent on. */
   spent: number;
+  /** How many of the share the reading now under way leaves for a later one (`leavingLiveRequests`). */
+  left: () => number;
   /** Whether something was left unasked because the run had sent its share. */
   stopped: boolean;
 }
@@ -54,7 +56,23 @@ export class LiveRequestsSpent extends Error {
 
 /** Run `work` as one run: what it asks outside is counted together, and apart from any other run's. */
 export function countingLiveRequests<T>(work: () => Promise<T>, share = LIVE_REQUESTS_PER_RUN): Promise<T> {
-  return running.run({ share, byHost: new Map(), spent: 0, stopped: false }, work);
+  return running.run({ share, byHost: new Map(), spent: 0, left: () => 0, stopped: false }, work);
+}
+
+/**
+ * Do `work` with some of the run's share left for what reads after it: asked
+ * anew before each request, since how many are needed may grow as it reads.
+ */
+export async function leavingLiveRequests<T>(left: () => number, work: () => Promise<T>): Promise<T> {
+  const tally = running.getStore();
+  if (!tally) return work();
+  const before = tally.left;
+  tally.left = left;
+  try {
+    return await work();
+  } finally {
+    tally.left = before;
+  }
 }
 
 /** Count one request that is about to leave. */
@@ -68,18 +86,21 @@ export function countLiveRequest(url: string | URL): void {
 /** Whether the run has a request of its share left; a no is remembered, for the run says it stopped. */
 export function mayAskLive(): boolean {
   const tally = running.getStore();
-  if (!tally || tally.spent < tally.share) return true;
+  if (!tally || tally.spent < tally.share - tally.left()) return true;
   tally.stopped = true;
   return false;
+}
+
+/** Refuse where the run has no request of its share left, before it waits its turn to send one. */
+export function assertMayAskLive(): void {
+  if (!mayAskLive()) throw new LiveRequestsSpent(running.getStore()!.share);
 }
 
 /** Spend one request of the run's share on `url`, counted as any other; refuses where none is left. */
 export function spendLiveRequest(url: string | URL): void {
   const tally = running.getStore();
-  if (tally) {
-    if (!mayAskLive()) throw new LiveRequestsSpent(tally.share);
-    tally.spent += 1;
-  }
+  assertMayAskLive();
+  if (tally) tally.spent += 1;
   countLiveRequest(url);
 }
 

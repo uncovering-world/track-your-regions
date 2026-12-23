@@ -171,7 +171,8 @@ and is switched off in June 2027, and its hostname does not move over.
     come from the weekly search indexes (dumps.wikimedia.org below, ADR-0300)
   - Commons: `sync/imageCredit.ts` (`extmetadata`, 50 titles a call; a run asks through
     `sync/commonsCredits.ts`, about the pictures it has no answer for and at most 250 answers older than
-    90 days, [ADR-0303](../decisions/0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md)), `sync/visit/commonsPhotos.ts`,
+    90 days, [ADR-0303](../decisions/0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md)), `sync/visit/commonsPhotos.ts`
+    (one category a place, each answer kept two years, what a run's fifty requests leave out read by the next),
     `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `worldViewImport/geoshapeCache.ts`
     (a Commons `.map` file), `services/pictureFetch.ts` and `sync/lifeMarkers/photos.ts` (the files within
     60 m of a marker without words and their categories, through `askWikipediaOnce`: one marker an ask,

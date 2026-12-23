@@ -69,9 +69,10 @@ export const DEFAULT_TTL_MS: Record<CacheKind, number> = {
   // the OSM half without dropping Wikidata's, and see its size beside it.
   osm: 24 * 60 * 60 * 1000,
   // How many of a place's Commons photographs were taken there (#1768): a
-  // witness of whether visitors go to it. People upload over weeks, not days,
-  // and a week keeps a repeated dry run from asking Commons again.
-  photos: 7 * 24 * 60 * 60 * 1000,
+  // witness of whether visitors go to it. A place photographed once stays so.
+  // A run asks Commons fifty times at most (ADR-0303) and Places of worship
+  // needs about 750 answers, so they outlive the fifteen monthly runs that takes.
+  photos: 2 * 365 * 24 * 60 * 60 * 1000,
 };
 
 /**
@@ -154,7 +155,7 @@ export async function setCacheTtl(
  * asked of the QLever mirror and kept for a day (#581, ADR-0059 decision 4).
  * Every one of the four also keeps what the visit witnesses of the places it
  * offers read (#1770): their statements, the map and the Commons photographs
- * (`photos`, kept a week). The map's answers are in the same store because it
+ * (`photos`, kept two years). The map's answers are in the same store because it
  * is the same question about a cache — whose run asked, what was asked, when
  * it stops being worth keeping — and the key is the source and the query text,
  * which is as true of a SPARQL question put to a mirror of the OSM planet as

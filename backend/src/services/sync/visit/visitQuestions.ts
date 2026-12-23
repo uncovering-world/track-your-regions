@@ -48,6 +48,7 @@ import { pool } from '../../../db/index.js';
 import { MEMBERSHIPS, admissionPinnedSql, membershipOfferedSql, membershipStandsTodaySql } from '../../../db/membership.js';
 import { usedByAGuide } from '../../dumps/wikivoyage/usageTables.js';
 import { jevConfigured } from '../../jev/jevClient.js';
+import { leavingLiveRequests } from '../../liveRequests.js';
 import { OSM_BATCH, OsmDoorFailedError, readOsmObjects, type OsmDoor } from '../osm/readOsmObjects.js';
 import { qleverOsmDoor } from '../osm/qleverOsm.js';
 import { freshLayerInPlace, localOsmReader } from '../osm/localOsm.js';
@@ -56,6 +57,7 @@ import type { KeepWkt, OsmObject } from '../osm/types.js';
 import { subsetOnlyDoor, wikidataReaderOf } from '../subset/reader.js';
 import type { SyncProgress, VisitQuestionTally } from '../types.js';
 import { withCache } from '../wikidataCache.js';
+import { enwikiTitleOf } from '../wikipediaCategories.js';
 import { chunk, type SparqlFn } from '../wikidataQueries.js';
 import {
   delay, sparqlQuery, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, waitMessage, WaitBudget, WIKIDATA_USER_AGENT,
@@ -63,7 +65,7 @@ import {
 import { commonsPhotoDoor, photographed, type PhotoPlace, type PhotoSend } from './commonsPhotos.js';
 import { readVisit, type Reading } from './readVisit.js';
 import { fetchVisitFacts } from './visitFacts.js';
-import { VISIT_QUESTION_KEY, articleLeads, type VisitAsked, type VisitReading } from './visitReading.js';
+import { LEADS_AT_ONCE, VISIT_QUESTION_KEY, articleLeads, type VisitAsked, type VisitReading } from './visitReading.js';
 import {
   ASKS_THE_END, answeredStandsSql, askedSql, keptAsAWholeSql, newestReadingSql, onWorldHeritageListSql,
 } from './visitSuggestions.js';
@@ -182,7 +184,12 @@ export async function offeredPlaces(sourceId: number): Promise<OfferedPlace[]> {
  *
  * The map door answers for the items it could read: one it left out (a batch
  * the mirror did not answer) is `unread`, since the witness it might have
- * given is not known, and the caller asks nothing of it.
+ * given is not known, and the caller asks nothing of it. So is a place whose
+ * photographs decide and were not asked for.
+ *
+ * The photographs leave the run the requests that the leads of the places
+ * still short will take (`doors.leads`): a place counted and never read by Jev
+ * would raise no question.
  */
 export async function witnessesOfPlaces(
   places: readonly OfferedPlace[], doors: VisitQuestionDoors,
@@ -206,7 +213,18 @@ export async function witnessesOfPlaces(
     deciding.delete(place.qid);
     photoPlaces.push({ qid: place.qid, category, lat: place.lat, lon: place.lon });
   }
-  for (const [qid, yes] of await photographed(doors.photos, photoPlaces)) answers.get(qid)!.photos = yes;
+  const toRead = new Set(doors.leads ? places.filter((place) => !place.stored && enwikiTitleOf(place.asked.article)).map((place) => place.qid) : []);
+  const byPhotos = new Set(photoPlaces.map((place) => place.qid));
+  let leadsOwed = short().filter((qid) => toRead.has(qid) && !unread.has(qid) && !byPhotos.has(qid)).length;
+  const photos = await leavingLiveRequests(
+    () => Math.ceil(leadsOwed / LEADS_AT_ONCE),
+    () => photographed(doors.photos, photoPlaces, (qid, yes) => { if (!yes && toRead.has(qid)) leadsOwed += 1; }),
+  );
+  for (const { qid } of photoPlaces) {
+    const yes = photos.get(qid);
+    if (yes === undefined) unread.add(qid);
+    else answers.get(qid)!.photos = yes;
+  }
   return { witnesses: new Map(qids.map((qid) => [qid, witnessesOf(answers.get(qid)!)])), unread };
 }
 
@@ -237,8 +255,8 @@ export interface VisitQuestion {
  * every place short of two, and the questions where both say a visitor finds
  * nothing there, or Jev reads the place gone. Writes no question; the readings Jev gave are recorded as
  * every reading is (`readVisit`), so a later run or card does not pay twice.
- * A place whose map the mirror did not answer, or whose article's lead
- * Wikipedia did not give, is counted `unread` and neither read by Jev nor
+ * A place whose map the mirror did not answer, whose photographs were not
+ * asked for, or whose article's lead Wikipedia did not give, is counted `unread` and neither read by Jev nor
  * asked: the next run reads it, since it raised no question.
  */
 export async function visitQuestionsOf(
