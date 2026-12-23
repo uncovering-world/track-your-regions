@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: warkworth
+ids: {wikidata: Q590475}
+statements:
+  name: Warkworth
+  alias:
+    - {value: Puhinui, lang: mi, source: "https://en.wikipedia.org/wiki/Warkworth,_New_Zealand", note: "big plume, for the waterfalls in the town"}
+    - {value: "Brown's Mill", until: "1854", source: "https://en.wikipedia.org/wiki/Warkworth,_New_Zealand"}
+    - {value: Upper Mahurangi, until: "187X", source: "https://en.wikipedia.org/wiki/Warkworth,_New_Zealand"}
+  shape: area
+  location: {lat: -36.4, lon: 174.66667}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1853", source: "https://en.wikipedia.org/wiki/Warkworth,_New_Zealand", note: "John Anderson Brown bought the land; he had had a sawmill here since 1844, and he named the town after his English home in 1854"}
+  construction:
+    - {until: "1884", source: "https://en.wikipedia.org/wiki/Warkworth,_New_Zealand", note: "Wilson's cement works, in ruins since; the first to make Portland cement in the Southern Hemisphere"}
+    - {until: "1899", source: "https://en.wikipedia.org/wiki/Warkworth,_New_Zealand", note: "the bridge, built by the cement company"}
+    - {until: "1911", source: "https://en.wikipedia.org/wiki/Warkworth,_New_Zealand", note: "the town hall, extended in 1936"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/puhinui-warkworth", note: "64 km north of Auckland by the article; the motorway has ended just north of the town since July 2023, and buses run from the Hibiscus Coast station. In December 2026 road works narrow Mansel Drive and Falls Road to one lane, by https://www.localmatters.co.nz/environment/road-works-continue/"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/puhinui-warkworth"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Warkworth,_New_Zealand"
+  picture: "Queen Street, Warkworth, looking towards real estate agencies.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Warkworth,_New_Zealand"
+  - "https://www.aucklandnz.com/explore/puhinui-warkworth"
+  - "https://www.localmatters.co.nz/environment/road-works-continue/"
+  - "https://de.wikipedia.org/wiki/Warkworth_(Neuseeland)"
+  - "https://www.localmatters.co.nz/entertainment-news/community-celebrates-warkworth-town-hall-restoration/"
+  - "https://www.wikidata.org/wiki/Q590475"
+unmodelled:
+  - fact: "The botanist Lucy Moore came of a pioneer family of Warkworth, and a park by the river has her name"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  An old river town with cafés and shops along the Mahurangi, and the last big stop before the beaches of the Matakana coast. Some 7,000 people live in it.
+  It lived from timber and ships, then from lime and cement. The cement works closed in 1929, and American soldiers used the empty buildings to practise demolition in the Second World War; the ruins can still be seen, and the flooded quarry beside them is a deep place to swim. The restored scow Jane Gifford takes people out on the river.
+  Steamers from Auckland came up the river until 1937. The oldest building left is Bridge House Lodge, on the site of Brown's home beside the bridge.
+  The town hall, a listed building of the first rank, was opened again on 25 February 2017 after a restoration paid for in part by the townspeople.
+  In spring, when the yellow kōwhai trees drop their flowers, the town keeps a festival with horse carriages, markets and bands.

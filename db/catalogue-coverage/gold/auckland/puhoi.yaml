@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: puhoi
+ids: {wikidata: Q2117632}
+statements:
+  name: Puhoi
+  alias:
+    - {value: "Pūhoi", lang: mi, source: "https://www.aucklandnz.com/explore/puhoi", note: "slow water, for the river"}
+    - {value: Okahu, lang: mi, source: "https://en.wikipedia.org/wiki/Puhoi", note: "the main Māori name for the ground of the village"}
+    - {value: Bohemian Settlement, source: "https://en.wikipedia.org/wiki/Puhoi"}
+  shape: area
+  location: {lat: -36.512, lon: 174.661}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1863-06-29", source: "https://en.wikipedia.org/wiki/Puhoi", note: "the first settlers from Staab in Bohemia, led by Captain Martin Krippner"}
+  construction:
+    - {until: "1881-08-10", source: "https://puhoiheritagemuseum.co.nz/our-historic-village/", note: "the church of Saints Peter and Paul"}
+    - {until: "1900", source: "https://puhoiheritagemuseum.co.nz/our-historic-village/", note: "the village hall"}
+    - {until: "1913", source: "https://en.wikipedia.org/wiki/Puhoi", note: "the road board's office, now the library"}
+    - {until: "1923", source: "https://puhoiheritagemuseum.co.nz/our-historic-village/", note: "the Catholic school, now the museum"}
+  maker: {value: James Wrigley, role: architect, source: "https://puhoiheritagemuseum.co.nz/our-historic-village/", note: "the church"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/puhoi", note: "some 35 minutes by car from the city. The museum is open daily 11:00-15:00 but for Christmas Day and Good Friday, by https://puhoiheritagemuseum.co.nz/home/; a market is held on the last Sunday of the month"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/puhoi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Puhoi"
+  picture: "Aerial of Puhoi from N.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.aucklandnz.com/explore/puhoi"
+  - "https://en.wikipedia.org/wiki/Puhoi"
+  - "https://puhoiheritagemuseum.co.nz/our-historic-village/"
+  - "https://puhoiheritagemuseum.co.nz/home/"
+  - "https://mi.wikipedia.org/wiki/Puhoi"
+  - "https://de.wikipedia.org/wiki/Puhoi"
+  - "https://www.wikidata.org/wiki/Q2117632"
+unmodelled: []
+notes: |
+  A village on a quiet river, founded by Catholic farmers from Bohemia, now in the Czech Republic. They spoke German, and the hotel was first licensed in 1879 as the German Hotel; people still come for a beer on its lawn.
+  Māori brought the first of them up the river in canoes. The land was thick forest, and the settlers got through thanks to the help of the chief Te Hemara Tauhia, whom a stone of 1988 remembers with them.
+  The church has an altar painting of 1885, copied by an artist of Pilsen from one at home.
+  The library is one of the smallest in the country. The flood of 1924 destroyed its books, and the mark of the water is on the wall; it was damaged again in 2023 and opened once more in April 2025.
+  Since 1976 the heart of the village has been a protected historic zone. The films Sylvia and Bridge to Terabithia were shot here in part.
+  One can hire a kayak and paddle down the river to the sea at Wenderholm.

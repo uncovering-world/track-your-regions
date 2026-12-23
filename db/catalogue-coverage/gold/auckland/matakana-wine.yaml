@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matakana-wine
+statements:
+  name: Matakana wine
+  shape: none
+  placed_in: {value: New Zealand > Auckland, source: "https://en.wikipedia.org/wiki/Auckland_wine_region"}
+  held_at:
+    - {value: heron-s-flight, source: "https://www.heronsflight.co.nz/visit-us"}
+    - {value: sculptureum, source: "https://www.aucklandnz.com/explore/sculptureum", note: "wine of its own, grown there"}
+    - {value: matakana, source: "https://www.aucklandnz.com/explore/matakana-coast", note: "the wine bar The Vintry pours the region's wines"}
+  website: "https://www.matakanacoast.co.nz/listings/vineyards-cellar-doors"
+  picture: "Acension wines, Matakana 29-03-2012 4-52-52 p.m.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Auckland_wine_region"
+  - "https://www.heronsflight.co.nz/visit-us"
+  - "https://www.aucklandnz.com/explore/matakana-coast"
+  - "https://www.matakanacoast.co.nz/listings/vineyards-cellar-doors"
+  - "https://www.matakanacoast.co.nz/meet-the-locals/robin-ransom-a-grape-discovery"
+  - "https://en.wikipedia.org/wiki/New_Zealand_wine"
+  - "https://www.localmatters.co.nz/mahurangi-news/catholic-church-confirms-its-purchase-of-ascension-winery/"
+  - "https://www.aucklandnz.com/explore/sculptureum"
+  - "https://www.matakanacoast.co.nz/blog/top-10-places-to-visit"
+unmodelled:
+  - fact: "Wine has been made at Matakana since the 1960s"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+  - fact: "Matakana is a protected geographical indication for wine, within the larger one of Auckland"
+    class: product-label
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+  - fact: "Matakana wine is poured at many cellar doors, among them Brick Bay, Matakana Estate and Runner Duck, of which the gold has files for two"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Small lots from family vineyards in the hills between Warkworth and Matakana, on slopes that face north to the sun. The region is known for trying out grapes that are rare elsewhere in New Zealand.
+  The coast's tourist office counts 28 kinds, 11 white and 17 red, on some 65 hectares: French ones, but also Sangiovese, Dolcetto, Nebbiolo, Albariño and Austrian ones. The article gives the same 65 hectares for the harvest of 2017 and 21 estates and growers.
+  Rain near harvest makes every year different. The wine bar in the village stays open after most cellar doors close.
+  The picture shows the vines of Ascension, a former winery, which the Catholic church bought in 2024 and has opened since as Holy Name church, by a local paper.
+  No Wikidata item of the wine was found; there is one of the Matakana Wine Trail, a signposted road.

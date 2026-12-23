@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: devonport
+ids: {wikidata: Q1206994}
+statements:
+  name: Devonport
+  alias:
+    - {value: Flagstaff, until: "1859", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand", note: "for the signal mast on Mount Victoria; called Devonport by 1859"}
+  shape: area
+  location: {lat: -36.83167, lon: 174.79628}
+  placed_in: New Zealand > Auckland
+  founded: {from: "185X", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand", note: "divided into town sections and farms in the early 1850s; the signal master and his family had lived here since 1841"}
+  construction:
+    - {until: "189X", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand", note: "the Esplanade Hotel by the wharf"}
+    - {until: "1929", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand", note: "Victoria Wharf"}
+    - {until: "193X", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand", note: "the Victoria Theatre, remade in Art Deco style"}
+    - {until: "1888-02-16", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand", note: "Calliope Dock of the naval base, then the largest in the Southern Hemisphere"}
+    - {until: "1912", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand", note: "the Victoria Theatre, a cinema"}
+  use:
+    - {value: suburb, from: "185X", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand"}
+    - {value: naval base, from: "1841", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand", note: "on the shore west of the centre; still the main one of the country"}
+    - {value: "Māori settlement", from: "13XX", until: "1863", source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand", note: "since the middle of the 14th century; the last people left when the government went to war in the Waikato"}
+  access: {value: open, source: "https://www.aucklandnz.com/inspire/spotlight-on-devonport", note: "12 minutes by ferry from the city; most sights are within a walk of the wharf"}
+  visible: something
+  website: "https://www.aucklandnz.com/inspire/spotlight-on-devonport"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand"
+  picture: "Devonport and Waitemata Harbour.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Devonport,_New_Zealand"
+  - "https://www.aucklandnz.com/inspire/spotlight-on-devonport"
+  - "https://de.wikipedia.org/wiki/Devonport_(Neuseeland)"
+  - "https://www.aucklandnz.com/explore/devonport"
+  - "https://en.wikivoyage.org/wiki/Auckland/North_Harbour"
+  - "https://www.wikidata.org/wiki/Q1206994"
+unmodelled:
+  - fact: "Isabel Peacocke, a writer of novels, was born in Devonport in 1881"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  An old seaside suburb across the harbour from the city, with wooden villas, cafés, bookshops and galleries along Victoria Road. People come over by ferry for a day or for dinner.
+  Two green volcanoes to climb stand in it, Mount Victoria and North Head, and a third, Mount Cambria, was dug away for its stone. Cheltenham Beach is a walk across the peninsula.
+  It is one of the oldest settlements of the colony, a borough of its own from 1886 to 1989. The naval base was set up in 1841, and the country's navy still has its home here.
+  The cinema on Victoria Road is said to be the oldest in the Southern Hemisphere that has never closed for good.
+  In 1981 the borough declared itself free of nuclear weapons, the first council in the country to do so.

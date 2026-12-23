@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: takarunga-mount-victoria
+ids: {wikidata: Q1950774}
+statements:
+  name: Takarunga / Mount Victoria
+  alias: [Mount Victoria, Mt Victoria, {value: Takarunga, lang: mi, source: "https://maunga.nz/maunga/takarunga/", note: "the hill standing above"}, {value: Flagstaff Hill, until: "", source: "https://maunga.nz/maunga/takarunga/", note: "an early name, for the signal station"}]
+  shape: area
+  location: {lat: -36.8266, lon: 174.799}
+  address: "16 Kerr Street, Devonport"
+  placed_in: New Zealand > Auckland
+  within: {value: devonport, source: "https://maunga.nz/maunga/takarunga/"}
+  part_of: {value: auckland-volcanic-field, role: member, source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand"}
+  construction:
+    - {until: "1885", source: "https://maunga.nz/maunga/takarunga/", note: "the gun fort"}
+    - {until: "1841", source: "https://maunga.nz/maunga/takarunga/", note: "the signal station on the summit"}
+  use:
+    - {value: public reserve, from: "1880", source: "https://maunga.nz/maunga/takarunga/"}
+    - {value: gun fort, from: "1885", until: "", source: "https://en.wikipedia.org/wiki/Mount_Victoria_(Auckland)", note: "until after the Second World War"}
+    - {value: signal station of the port, from: "1841", until: "", source: "https://maunga.nz/maunga/takarunga/"}
+    - {value: "Māori fortified settlement (pā)", until: "", source: "https://maunga.nz/maunga/takarunga/", note: "its terraces and storage pits can still be seen"}
+  access: {value: open, source: "https://maunga.nz/maunga/takarunga/", note: "gates 07:00-20:30 in summer and 07:00-19:00 in winter. One walks up: the summit road has been closed to private cars since March 2018, except with a code for people who cannot walk so far"}
+  visible: something
+  website: "https://maunga.nz/maunga/takarunga/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mount_Victoria_(Auckland)"
+  picture: "Mount Victoria North Shore Sailing.jpg"
+  outline: {osm: relation/14243696}
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+  archaeology: {}
+sources:
+  - "https://maunga.nz/maunga/takarunga/"
+  - "https://en.wikipedia.org/wiki/Devonport,_New_Zealand"
+  - "https://en.wikipedia.org/wiki/Mount_Victoria_(Auckland)"
+  - "https://de.wikipedia.org/wiki/Mount_Victoria_(Auckland)"
+  - "https://www.aucklandnz.com/explore/takarunga-mount-victoria"
+  - "https://www.aucklandnz.com/inspire/spotlight-on-devonport"
+  - "https://www.wikidata.org/wiki/Q1950774"
+unmodelled:
+  - fact: "In the 18th century Kiwi Tāmaki, paramount chief of Waiohua, lived on the hill in the seasons for catching birds"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The green volcano behind Devonport's main street, a short climb from the ferry to a view all round: the city's towers across the water, the harbour and the islands of the gulf.
+  Painted mushrooms stand on the top. They are the air vents of a water tank under the grass, by the hill's own authority; the German article takes them for vents of the old gun tunnels. Students painted them as toadstools in the 1980s for a joke, by the German article; people liked them so much that the council keeps them painted.
+  One of the few guns in the world that sank out of sight after each shot is still here. An old bunker is the home of the Devonport Folk Music Club, and the signalman's house is a centre where writers come to work, named after Michael King.
+  Signals from the summit guided ships into the port from 1841. Lava from the hill makes the black rocks along the waterfront.
+  The French seafarer Dumont d'Urville climbed it in 1827. When it erupted is not known, by its own article; the one on Devonport has 34,800 years ago.
+  Its height is 66 metres by the hill's own authority, 81 by the article on Devonport and 87 by the German one.

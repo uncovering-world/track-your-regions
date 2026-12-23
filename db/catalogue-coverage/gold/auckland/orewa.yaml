@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: orewa
+ids: {wikidata: Q576540}
+statements:
+  name: Orewa
+  alias: ["Ōrewa", Orewa Beach]
+  shape: area
+  location: {lat: -36.58155, lon: 174.68995}
+  placed_in: New Zealand > Auckland
+  founded: {from: "195X", source: "https://en.wikipedia.org/wiki/Orewa", note: "divided up for houses, with the town centre laid out in 1953; an attempt after 1918 had failed"}
+  construction:
+    - {until: "1856", source: "https://en.wikipedia.org/wiki/Orewa", note: "Orewa House"}
+    - {until: "2004", source: "https://en.wikipedia.org/wiki/Orewa", note: "the Nautilus, a block of flats of twelve storeys"}
+    - {from: "2024-10", until: "2026-07", source: "https://www.localmatters.co.nz/hibiscus-news/long-awaited-21-6m-orewa-seawall-opens-to-public/", note: "the sea wall of 600 metres with a path along it"}
+    - {until: "1991", source: "https://en.wikipedia.org/wiki/Orewa", note: "the bronze statue of Sir Edmund Hillary, in place of a concrete one of 1983"}
+  maker: {value: Chen Wei Ming, role: artist, source: "https://en.wikipedia.org/wiki/Orewa", note: "the bronze statue of Sir Edmund Hillary, 1991"}
+  use:
+    - {value: seaside town, from: "195X", source: "https://en.wikipedia.org/wiki/Orewa"}
+    - {value: camping and holiday place, from: "192X", until: "195X", source: "https://en.wikipedia.org/wiki/Orewa"}
+    - {value: "Māori settlement with two forts (pā)", until: "185X", source: "https://en.wikipedia.org/wiki/Orewa", note: "since at least the 13th century; Kawerau people lived here until the middle of the 19th"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/orewa", note: "lifeguards on duty 11:00-19:00 on 24 and 25 December 2026 and 11:00-18:00 on the two days after; keep away from the river mouth, where the water gets deep at once and pulls. The town is 30 to 40 minutes from the city by car, by https://www.aucklandnz.com/explore/orewa"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/orewa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Orewa"
+  picture: "Orewa shops.JPG"
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Orewa"
+  - "https://www.localmatters.co.nz/hibiscus-news/long-awaited-21-6m-orewa-seawall-opens-to-public/"
+  - "https://safeswim.org.nz/locations/orewa"
+  - "https://www.aucklandnz.com/explore/orewa"
+  - "https://www.aucklandnz.com/explore/orewa-beach"
+  - "https://www.aucklandnz.com/explore/te-ara-tahuna-estuary-cycleway-and-walkway"
+  - "https://de.wikipedia.org/wiki/Orewa"
+  - "https://www.wikidata.org/wiki/Q576540"
+unmodelled:
+  - fact: "Sir Edmund Hillary spent the summers of the 1930s at his family's hut in Orewa"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A seaside town along three kilometres of flat sand, with cafés just across the road from the beach. Families come here for a day or stay at the holiday park.
+  Behind the town a flat path of 7.6 km, Te Ara Tahuna, goes round the estuary for walkers and cyclists, past Māori carvings.
+  Sir Edmund Hillary, the first on Everest with Tenzing Norgay, spent summers at his family's hut here, and the square with his statue bears his name. The Norfolk pines on the shore were planted thanks to his father, by the city's tourist office.
+  The first settlers from Europe who stayed came in the 1840s and 1850s. The place drew campers from the 1920s and grew fast after the Harbour Bridge was opened. A speech of 2004 on relations with Māori, given here by the politician Don Brash, is known by the name of the town.

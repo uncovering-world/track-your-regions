@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: highfield-garden-reserve
+statements:
+  name: {value: Highfield Garden Reserve, source: "https://www.highfielddonkeys.nz/history"}
+  alias: [Highfield Donkey Sanctuary, Donkeys at Highfield, Highfield Donkeys]
+  shape: area
+  location: {value: {lat: -36.43031, lon: 174.73856}, source: "https://www.aucklandnz.com/explore/donkeys-at-highfield"}
+  address: "483 Mahurangi East Road, Algies Bay"
+  placed_in: New Zealand > Auckland
+  stood: {from: "1985", source: "https://www.highfielddonkeys.nz/history", note: "Alison Roberts gave the lower part to the people of New Zealand with its name; the government had bought the upper part in 1981"}
+  use:
+    - {value: public reserve, from: "1985", source: "https://www.highfielddonkeys.nz/history"}
+    - {value: "flower and orchard land with donkeys", from: "1969", until: "1985", source: "https://www.highfielddonkeys.nz/history", note: "the first donkeys came in 1969, the land had been bought in 1966"}
+  access: {value: open, source: "https://www.highfielddonkeys.nz/visit", note: "at any hour, free. A donkey may be given one small handful a day of chopped apple, carrot or silverbeet, nothing else; dogs on a lead"}
+  visible: something
+  website: "https://www.highfielddonkeys.nz/"
+  picture: {rule: "the donkeys in their paddock at Highfield, best with the sea behind", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/174287660}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.highfielddonkeys.nz/history"
+  - "https://www.aucklandnz.com/explore/donkeys-at-highfield"
+  - "https://www.highfielddonkeys.nz/visit"
+  - "https://www.highfielddonkeys.nz/"
+  - "https://www.localmatters.co.nz/health/crowds-gather-for-donkey-day-fun/"
+unmodelled: []
+notes: |
+  Paddocks and bush above the sea at Algies Bay, where seven friendly donkeys live, and children come to feed them. All their names begin with T, in honour of Ted Roberts, whose idea they were.
+  Ted and his wife Alison brought the first one, Tilly, in November 1969. The donkeys have had their home here ever since, and volunteers look after them.
+  Short walks lead past an old garden, an orchard and ponds to lookouts over the islands of Kawau Bay.
+  Santa comes to a fun day in late November, with donkey rides and old games; in 2026 it was held on the 28th.
+  No Wikidata item of it was found.

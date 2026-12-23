@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gibbs-farm
+ids: {wikidata: Q3105337}
+statements:
+  name: Gibbs Farm
+  alias: [The Farm, Gibbs Farm Sculpture Park]
+  shape: area
+  location: {lat: -36.523, lon: 174.44}
+  address: "2421 Kaipara Coast Highway"
+  placed_in: New Zealand > Auckland
+  founded: {from: "1991", source: "https://en.wikipedia.org/wiki/Gibbs_Farm", note: "the year Alan Gibbs bought the land"}
+  stood: {from: "1991", source: "https://en.wikipedia.org/wiki/Alan_Gibbs", note: "when Gibbs began to lay out the sculpture park"}
+  construction:
+    - {from: "1997", until: "1997", source: "https://en.wikipedia.org/wiki/Gibbs_Farm", note: "Electrum"}
+    - {from: "1999", until: "2001", source: "https://de.wikipedia.org/wiki/Gibbs_Farm", note: "Te Tuhirangi Contour, a steel wall 252 metres long"}
+    - {from: "2009", until: "2009", source: "https://de.wikipedia.org/wiki/Gibbs_Farm", note: "Dismemberment, Site 1"}
+  maker:
+    - {value: Eric Orr, role: artist, source: "https://en.wikipedia.org/wiki/Gibbs_Farm", note: "Electrum"}
+    - {value: Richard Serra, role: artist, source: "https://de.wikipedia.org/wiki/Gibbs_Farm", note: "Te Tuhirangi Contour"}
+    - {value: Anish Kapoor, role: artist, source: "https://de.wikipedia.org/wiki/Gibbs_Farm", note: "Dismemberment, Site 1"}
+  use:
+    - {value: private sculpture park, from: "1991", source: "https://en.wikipedia.org/wiki/Gibbs_Farm"}
+  access: {value: restricted, source: "https://www.gibbsfarm.org.nz/visit", note: "private, and in 2026 taking no bookings of its own: one gets in only on a day held for a charity, and the page named none to come when read in December 2026. Never at weekends, on holidays or from May to August. On a visiting day 10:00-14:00; allow three to four hours on foot"}
+  visible: something
+  website: "https://www.gibbsfarm.org.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gibbs_Farm"
+  picture: "Venet sculpture at Gibbs Farm.jpg"
+  outline: {osm: way/787522134}
+kinds:
+  public-art: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gibbs_Farm"
+  - "https://www.gibbsfarm.org.nz/visit"
+  - "https://www.gibbsfarm.org.nz/"
+  - "https://www.gibbsfarm.org.nz/site"
+  - "https://www.gibbsfarm.org.nz/artwork"
+  - "https://de.wikipedia.org/wiki/Gibbs_Farm"
+  - "https://www.wikidata.org/wiki/Q3105337"
+  - "https://en.wikipedia.org/wiki/Alan_Gibbs"
+unmodelled: []
+notes: |
+  Huge sculptures on the green hills of a private farm above Kaipara Harbour, 47 km north of the city. Most of the artists made their work for the spot where it stands.
+  There are 30 works on some 400 hectares, among them the largest that Richard Serra and Anish Kapoor have made, by the farm's own page. Electrum by Eric Orr is a machine 11.6 metres high that throws lightning, the biggest Tesla coil in the world by the article.
+  Giraffes and emus live between the sculptures. Some works stand in a private part that visitors do not enter.
+  Its owner is the businessman Alan Gibbs. Both articles still tell of an open day once a month, which the farm's own page no longer does.

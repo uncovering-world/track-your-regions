@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: goat-island-marine-discovery-centre
+statements:
+  name: Goat Island Marine Discovery Centre
+  alias: [Te Hāwere-a-Maki Goat Island Marine Discovery Centre]
+  shape: point
+  location: {value: {lat: -36.26941, lon: 174.79796}, source: "https://www.goatislandmarine.co.nz/opening-hours-2/"}
+  address: "160 Goat Island Road, Leigh"
+  placed_in: New Zealand > Auckland
+  stood: {from: "2010", source: "https://en.wikipedia.org/wiki/Leigh_Marine_Laboratory", note: "the laboratory's new buildings, the visitors' centre among them, were opened then; the centre itself gives 2012 for its own opening"}
+  construction:
+    - {from: "2009", until: "2010", source: "https://en.wikipedia.org/wiki/Leigh_Marine_Laboratory"}
+  founded: {from: "2012", source: "https://www.goatislandmarine.co.nz/history/", note: "when it opened; by https://en.wikipedia.org/wiki/Leigh_Marine_Laboratory an educational centre for visitors was among the laboratory's new buildings of 2010"}
+  use:
+    - {value: visitor centre with aquaria, from: "2012", source: "https://www.goatislandmarine.co.nz/history/"}
+  season_rule: {value: "Every day from December to April, but not on 24 to 26 December, 1 January and Waitangi Day; from May to November at weekends, on public holidays and in the school holidays", source: "https://www.goatislandmarine.co.nz/opening-hours-2/"}
+  access: {value: open, source: "https://www.goatislandmarine.co.nz/opening-hours-2/", note: "10:00-16:00; 10 New Zealand dollars for an adult, 6 for a child from 4 to 15, 8 for a senior or student, 25 for a family. One leaves the car above the beach and walks down, across the sand and up the other side, 7 minutes (page of December 2026)"}
+  visible: something
+  website: "https://www.goatislandmarine.co.nz/"
+  picture: "Leigh Marine Visitors Centre.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://www.goatislandmarine.co.nz/opening-hours-2/"
+  - "https://www.goatislandmarine.co.nz/history/"
+  - "https://www.goatislandmarine.co.nz/"
+  - "https://en.wikipedia.org/wiki/Leigh_Marine_Laboratory"
+  - "https://www.goatislandmarine.co.nz/faqs/"
+  - "https://www.aucklandnz.com/explore/goat-island-marine-discovery-centre"
+  - "https://www.matakanacoast.co.nz/listing/goat-island-marine-discovery-centre"
+unmodelled: []
+notes: |
+  The University of Auckland's small centre on the life of the marine reserve below it. One hears shrimps snapping and sea urchins munching in a sound corridor, looks through microscopes, and may hold a live sea urchin or starfish at the tanks behind the house.
+  It belongs to the marine laboratory on the cliff, where scientists have worked since 1964. A gift of 4.5 million dollars from the Edith Winstone Blackwell Foundation in 2008 went into the 10 million that the rebuilding cost.
+  The centre says that it will soon take the name Te Hāwere-a-Maki Goat Island Marine Discovery Centre. No Wikidata item of it was found.
+  It hires out no snorkels and sells neither coffee nor hot food.

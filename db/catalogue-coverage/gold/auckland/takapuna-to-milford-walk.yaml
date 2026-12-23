@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: takapuna-to-milford-walk
+statements:
+  name: {value: Takapuna to Milford Walk, source: "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/", note: "the page has Takapuna – Milford Walk"}
+  alias: [Milford to Takapuna Walk, {value: Lava trail, source: "https://www.aucklandnz.com/explore/takapuna"}]
+  shape: line
+  placed_in: New Zealand > Auckland
+  part_of: {value: north-shore-coastal-walk-te-araroa-north-shore-section, role: section, source: "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/milford-to-takapuna-walk", note: "free; about 45 minutes one way, and easy for most. It crosses private land by the owners' goodwill, and the path over the rocks is not a made one, by https://www.teararoa.org.nz/sections/north-shore-coastal-walk/. No page read says whether any part was shut in December 2026"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/milford-to-takapuna-walk"
+  picture: "ThornesBay.2.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/"
+  - "https://www.aucklandnz.com/explore/takapuna"
+  - "https://www.aucklandnz.com/explore/milford-to-takapuna-walk"
+  - "https://en.wikipedia.org/wiki/Lake_Pupuke"
+  - "https://en.wikipedia.org/wiki/Takapuna"
+unmodelled: []
+notes: |
+  A short walk over black lava rocks between two of the city's best swimming beaches, past small coves. One can swim on the way at Thorne Bay, where there is a seat like a giant's armchair in stone.
+  At the Takapuna end the lava of the volcano that is now Lake Pupuke ran into a forest of kauri and set around the trees. The holes and stumps that are left can be seen at low tide beside the boat ramp; the sea laid them bare about 7,000 years ago, by the article on Takapuna. There is no other forest kept in lava like this in New Zealand, by the article on the lake.
+  The way back can be made through the streets behind the beach. It is a piece of the coastal walk from Long Bay to Devonport.
+  No page read gives its length in kilometres or says when it was laid out. No Wikidata item of it was found.

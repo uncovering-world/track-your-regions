@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: takapuna-sunday-market
+statements:
+  name: {value: Takapuna Sunday Market, source: "https://www.aucklandnz.com/explore/takapuna-sunday-market"}
+  alias: [Takapuna Market]
+  shape: point
+  location: {value: {lat: -36.78611, lon: 174.77172}, source: "https://www.aucklandnz.com/explore/takapuna-sunday-market"}
+  address: "17 Anzac Street, Takapuna"
+  placed_in: New Zealand > Auckland
+  use:
+    - {value: weekly market, source: "https://www.aucklandnz.com/explore/takapuna-sunday-market", note: "for over 30 years, by the page; it gives no first year"}
+  season_rule: {value: "every Sunday", source: "https://www.aucklandnz.com/explore/takapuna-sunday-market"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/takapuna-sunday-market", note: "08:00-13:00 by the text of the page, 07:00-12:00 by its table of hours, so come between eight and noon. Some sellers take only cash"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/takapuna-sunday-market"
+  picture: {rule: "the stalls on a Sunday morning, with fruit and vegetables or old things and people buying", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.aucklandnz.com/explore/takapuna-sunday-market"
+  - "https://www.aucklandnz.com/inspire/auckland-farmers-markets-weekend-itineraries"
+unmodelled: []
+notes: |
+  A Sunday market for early risers, held for over 30 years: fruit and vegetables, bread and flowers, hot food, and old things and clothes to dig through.
+  People buy a picnic here and take it to Takapuna Beach.
+  No page read gives the year it began. No Wikidata item of it was found.

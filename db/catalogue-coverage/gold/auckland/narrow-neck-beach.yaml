@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: narrow-neck-beach
+ids: {wikidata: Q32293863}
+statements:
+  name: Narrow Neck Beach
+  shape: area
+  location: {lat: -36.81283, lon: 174.80269}
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://safeswim.org.nz/locations/narrow-neck", note: "no lifeguards, and there may be currents"}
+  visible: something
+  website: "https://safeswim.org.nz/locations/narrow-neck"
+  picture: "Narrow Neck Beach (Unsplash).jpg"
+  outline: {osm: way/24203721}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://safeswim.org.nz/locations/narrow-neck"
+  - "https://en.wikipedia.org/wiki/Narrow_Neck,_New_Zealand"
+  - "https://en.wikipedia.org/wiki/Fort_Takapuna"
+  - "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/"
+  - "https://www.wikidata.org/wiki/Q32293863"
+unmodelled: []
+notes: |
+  A town beach north of Devonport, good for a picnic and for ball games on the sand at low tide, with Rangitoto Island in full view.
+  The name tells how the land was: only a thin strip beside the beach joined Devonport to the rest of the shore. The swamp on the other side was filled in late in the 19th century and became a racecourse, now a golf course.
+  On the cliff at the southern end is Fort Takapuna of 1886 to 1889, with gun posts that the coastal walk to Devonport passes. Māori and Cook Island soldiers trained there in the First World War, and the navy still has a part of it. The part with the old fort has been a public reserve since 2000.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pakiri-beach
+ids: {wikidata: Q7125494}
+statements:
+  name: Pakiri Beach
+  alias: ["Pākiri Beach", "Ngā One Haea o Pākiri"]
+  shape: area
+  location: {value: {lat: -36.24432, lon: 174.7286}, source: "https://www.openstreetmap.org/way/916808121", note: "on the beach; the item's point stands inland"}
+  placed_in: New Zealand > Auckland
+  length_km: {value: 14, source: "https://en.wikipedia.org/wiki/Pākiri", note: "more than 9 km by https://www.matakanacoast.co.nz/walking-hiking"}
+  use:
+    - {value: "regional park, on part of it", from: "2005", source: "https://en.wikipedia.org/wiki/Pākiri", note: "the year the regional council bought two blocks, 178 hectares with three kilometres of the beach"}
+    - {value: "kauri sawmill at the river's mouth", from: "186X", until: "", source: "https://en.wikipedia.org/wiki/Pākiri"}
+    - {value: "Ngāti Wai fort (pā) at the mouth of the river", until: "", source: "https://en.wikipedia.org/wiki/Pākiri"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/pakiri-beach", note: "lifeguards on duty 10:00-18:00 from 24 to 27 December 2026; rip currents are common, above all beside the Poutawa Stream, and waves may dump on an outgoing tide. The coast's tourist office advises against swimming, as the current is very strong, and asks one to leave pets at home, by https://www.matakanacoast.co.nz/walking-hiking. A holiday park takes campers"}
+  visible: something
+  website: "https://safeswim.org.nz/locations/pakiri-beach"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pākiri"
+  picture: "Pakiri Beach.jpg"
+  outline: {osm: way/916808121}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.openstreetmap.org/way/916808121"
+  - "https://en.wikipedia.org/wiki/Pākiri"
+  - "https://safeswim.org.nz/locations/pakiri-beach"
+  - "https://www.matakanacoast.co.nz/walking-hiking"
+  - "https://www.localmatters.co.nz/environment/shock-end-to-sandmining/"
+  - "https://en.wikivoyage.org/wiki/Leigh_(New_Zealand)"
+  - "https://www.wikidata.org/wiki/Q7125494"
+unmodelled: []
+notes: |
+  A long wild beach of white sand north of Leigh, with dunes behind it and few people on it. One can cross the river on the beach and walk north for hours, or look for small sea animals among the rocks at the southern end; horse riders come here too.
+  On a clear day one sees Little Barrier Island and the heads of Whangārei. Gannets and dotterels are about, and the fairy tern, tara iti, one of the rarest birds of the country.
+  Its old name, Ngā One Haea o Pākiri, is given as the gleaming white sands of Pākiri. The people of the land are Ngāti Manuhiri.
+  Sand was dredged off this coast from the 1950s. In August 2025 the last firm gave up its case in court after an agreement with the Manuhiri Kaitiaki Charitable Trust, by a local paper.

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: north-shore-coastal-walk-te-araroa-north-shore-section
+statements:
+  name: {value: North Shore Coastal Walk, source: "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/"}
+  shape: line
+  length_km: {value: 23.5, source: "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/", note: "from Long Bay to Devonport"}
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/", note: "free, at any tide, by the signed way over the cliff tops and through streets; after bad weather parts may be shut, and one goes round by the streets. The way along the shore can be cut off by the sea, and the council advises against it: rocks fall from the cliffs. No page read says whether any part was shut in December 2026"}
+  visible: something
+  website: "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/"
+  picture: "Murrays Bay Beach and walkway.jpg"
+  line: {osm: relation/9599093}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/"
+  - "https://en.wikivoyage.org/wiki/Auckland/North_Harbour"
+unmodelled: []
+notes: |
+  A walk from bay to bay along the city's northern shore, with Rangitoto Island in view across the water. It goes from Long Bay through Browns Bay, Rothesay Bay, Murrays Bay, Mairangi Bay, Campbells Bay, Castor Bay, Milford, Takapuna and Narrow Neck to the ferry at Devonport.
+  It is hilly, on steps, steep paths and pavements: 716 metres of climbing on the whole section of 31.4 km, which starts further north at Okura and takes 6 to 7 hours. It can be walked in parts.
+  There is no way round the point from Castor Bay to Milford at any tide; one climbs over the hill and crosses Wairau Creek by a footbridge.
+  It is a section of Te Araroa, the trail down the whole length of New Zealand, whose walkers take the ferry from Devonport to go on. No Wikidata item of the section was found.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cheltenham-beach
+ids: {wikidata: Q32158757}
+statements:
+  name: Cheltenham Beach
+  shape: area
+  location: {lat: -36.82225, lon: 174.80829}
+  placed_in: New Zealand > Auckland
+  within: {value: devonport, source: "https://en.wikipedia.org/wiki/Devonport,_New_Zealand"}
+  access: {value: open, source: "https://safeswim.org.nz/locations/cheltenham", note: "no lifeguards. The sea goes out far, so come at high tide to swim. About 20 minutes on foot from the ferry, by https://www.aucklandnz.com/explore/cheltenham-beach"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/cheltenham-beach"
+  picture: "Cheltenham Beach from North Head (from higher level).jpg"
+  outline: {osm: way/23616398}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Devonport,_New_Zealand"
+  - "https://safeswim.org.nz/locations/cheltenham"
+  - "https://www.aucklandnz.com/explore/cheltenham-beach"
+  - "https://www.aucklandnz.com/inspire/spotlight-on-devonport"
+  - "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/"
+  - "https://www.wikidata.org/wiki/Q32158757"
+unmodelled: []
+notes: |
+  A calm beach of golden sand on the far side of Devonport from the ferry, under the green hill of North Head, with a view of Rangitoto Island.
+  At high tide there is often a raft to swim to and jump from. At low tide people walk and play ball on the wet sand.
+  It has a playground and a lawn, and is quieter than other beaches of the city. Its name is that of the English town.
+  A path from the southern end leads up North Head.

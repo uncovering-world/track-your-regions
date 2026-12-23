@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: long-bay-regional-park
+ids: {wikidata: Q32247823}
+statements:
+  name: Long Bay Regional Park
+  alias:
+    - {value: "Te Oneroa o Kahu", lang: mi, source: "https://www.aucklandnz.com/inspire/a-guide-to-aucklands-regional-parks", note: "the long beach of Kahu, an ancestress of the local people"}
+    - Long Bay
+  shape: area
+  location: {lat: -36.67682, lon: 174.7457}
+  address: "2000 Beach Road, Long Bay"
+  placed_in: New Zealand > Auckland
+  founded: {from: "1965", source: "https://en.wikipedia.org/wiki/Long_Bay,_New_Zealand", note: "the Vaughan family sold the land to the regional authority, which laid out the park in the early 1970s"}
+  construction:
+    - {until: "1863", source: "https://en.wikipedia.org/wiki/Long_Bay_Regional_Park", note: "the Vaughan family's house"}
+  use:
+    - {value: regional park, from: "1965", source: "https://en.wikipedia.org/wiki/Long_Bay_Regional_Park", note: "the year the land was sold for it; laid out in the early 1970s, by https://en.wikipedia.org/wiki/Long_Bay,_New_Zealand"}
+    - {value: farm, from: "1862", until: "1965", source: "https://en.wikipedia.org/wiki/Long_Bay,_New_Zealand"}
+    - {value: "Māori settlement with a fort (pā)", until: "185X", source: "https://en.wikipedia.org/wiki/Long_Bay,_New_Zealand", note: "of Ngāti Kahu; one of the three most densely settled parts of the North Shore"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/long-bay-regional-park", note: "06:00-21:00; buses run from the city, and in summer the car park fills early. Lifeguards on duty 11:00-18:00 from 24 to 27 December 2026, and the whole shore is a marine reserve, where nothing may be taken, not even shells, by https://safeswim.org.nz/locations/long-bay"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/long-bay-regional-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Long_Bay_Regional_Park"
+  picture: "Looking south over Long Bay.jpg"
+  outline: {osm: relation/10703494}
+kinds:
+  national-parks-and-reserves: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.aucklandnz.com/inspire/a-guide-to-aucklands-regional-parks"
+  - "https://en.wikipedia.org/wiki/Long_Bay_Regional_Park"
+  - "https://en.wikipedia.org/wiki/Long_Bay,_New_Zealand"
+  - "https://www.aucklandnz.com/explore/long-bay-regional-park"
+  - "https://safeswim.org.nz/locations/long-bay"
+  - "https://www.teararoa.org.nz/sections/north-shore-coastal-walk/"
+  - "https://www.wikidata.org/wiki/Q32247823"
+unmodelled: []
+notes: |
+  A long sandy beach with dunes, lawns and a big playground, at the northern end of the city's shore suburbs. It is one of the regional parks that most people visit.
+  A track of 3.4 km goes north over the cliffs to the Okura River, with views of the gulf; quieter bays lie below it. At low tide one can look into rock pools.
+  A gun post was built on the coast north of the park in the Second World War.
+  The Vaughan family farmed here for a hundred years, and their house still stands in the park.
+  The coastal walk to Devonport starts at the southern end.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maungauika-north-head
+ids: {wikidata: Q1544338}
+statements:
+  name: Maungauika / North Head
+  alias: [North Head, {value: Maungauika, lang: mi, source: "https://maunga.nz/maunga/maungauika/", note: "the mountain of Uika, an ancestor of 800 years ago; the official name since 2014, by the English article"}, {value: Fort Cautley, from: "1885", until: "", source: "https://maunga.nz/maunga/maungauika/", note: "no longer in use"}]
+  shape: area
+  location: {lat: -36.82775, lon: 174.81205}
+  address: "18 Takarunga Road, Devonport"
+  placed_in: New Zealand > Auckland
+  within: {value: devonport, source: "https://en.wikipedia.org/wiki/North_Head_(New_Zealand)"}
+  part_of: {value: auckland-volcanic-field, role: member, source: "https://maunga.nz/maunga/maungauika/"}
+  construction:
+    - {from: "193X", source: "https://en.wikipedia.org/wiki/North_Head_(New_Zealand)", note: "part of the fort was brought up to date, and more was built in the Second World War"}
+    - {from: "1888", until: "1914", source: "https://maunga.nz/maunga/maungauika/", note: "many of the tunnels, dug by prisoners who lived on the hill"}
+    - {until: "1885", source: "https://maunga.nz/maunga/maungauika/", note: "the first fort"}
+  use:
+    - {value: public reserve with old forts to explore, from: "1996", source: "https://de.wikipedia.org/wiki/North_Head_(Neuseeland)", note: "after the navy's school had left the summit"}
+    - {value: coastal fort and military ground, from: "1885", until: "1996", source: "https://en.wikipedia.org/wiki/North_Head_(New_Zealand)", note: "coastal defence was given up in 1950 by the German article, which has the end in 1996"}
+    - {value: public reserve, from: "1878", until: "1885", source: "https://en.wikipedia.org/wiki/North_Head_(New_Zealand)"}
+    - {value: "pilot station, the port's first", until: "", source: "https://en.wikipedia.org/wiki/North_Head_(New_Zealand)"}
+    - {value: "Māori settlement with gardens", until: "", source: "https://maunga.nz/maunga/maungauika/", note: "at the foot of the hill, seen by visitors in the 1850s; no trace of a fort is known"}
+  access: {value: open, source: "https://maunga.nz/maunga/maungauika/", note: "on foot 06:00-22:00, by car 06:00-20:00. Parts of the tunnels are being strengthened"}
+  visible: something
+  website: "https://maunga.nz/maunga/maungauika/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/North_Head_(New_Zealand)"
+  picture: "North Head, New Zealand in 2009.jpg"
+  outline: {osm: way/23616377}
+kinds:
+  viewpoints: {}
+  castles-and-fortresses: {}
+sources:
+  - "https://maunga.nz/maunga/maungauika/"
+  - "https://en.wikipedia.org/wiki/North_Head_(New_Zealand)"
+  - "https://de.wikipedia.org/wiki/North_Head_(Neuseeland)"
+  - "https://www.aucklandnz.com/explore/maungauika-north-head"
+  - "https://www.aucklandnz.com/inspire/spotlight-on-devonport"
+  - "https://www.wikidata.org/wiki/Q1544338"
+  - "https://en.wikipedia.org/wiki/Devonport,_New_Zealand"
+unmodelled: []
+notes: |
+  A green volcano at the mouth of the harbour, riddled with tunnels and gun posts that one may walk through. From the top one sees the ships pass below, the city and the islands of the gulf.
+  The first fort was built in 1885 in fear of a Russian attack. Three batteries of guns covered the sea lanes, and none was ever fired in anger. One of the great guns that sank out of sight after each shot is still in place: the scrap dealer who bought it could not get it apart and away. The place is on the national heritage list in the first category.
+  In the years around 1990 people told of hidden chambers with old aeroplanes in them. The hill was searched and nothing new was found.
+  The volcano rose over 50,000 years ago by the hill's own authority, about 87,500 by the article on Devonport and 116,000 to 128,000 by the German one. It was probably an island until sand joined it to the shore. Its height is told in three ways: 50 metres in the English article, 65 in the German one and 87 on the tourist office's page.
+  It is one of the fourteen ancestral mountains given back to the city's tribes in 2014.

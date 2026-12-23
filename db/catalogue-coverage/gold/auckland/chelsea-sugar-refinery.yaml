@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chelsea-sugar-refinery
+ids: {wikidata: Q1069147}
+statements:
+  name: Chelsea Sugar Refinery
+  alias: [Chelsea Sugar Factory, Chelsea Sugar]
+  shape: area
+  location: {lat: -36.8212, lon: 174.7233}
+  address: "100 Colonial Road, Birkenhead"
+  placed_in: New Zealand > Auckland
+  stood: {from: "1884", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "at work by September 1884"}
+  founded: {from: "1883-06", source: "https://en.wikipedia.org/wiki/Chelsea_Sugar_Refinery", note: "the New Zealand Sugar Company was formed"}
+  construction:
+    - {from: "1883", until: "1884", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the works, two dams, the wharves and the village"}
+    - {until: "1887", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the eight-sided tower on the cistern house"}
+    - {until: "1901", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the third dam; the raw sugar store grew in this year and in 1903"}
+    - {until: "1908", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the manager's house"}
+    - {until: "1909", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "four brick buildings, each of two houses, for workers, in place of the village"}
+    - {until: "1917", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the fourth dam"}
+    - {until: "1963", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "a new store for bulk sugar; the main chimney had come down in 1961"}
+    - {until: "1972", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the big warehouse"}
+    - {until: "1982", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "a large rebuilding, with a silo"}
+  maker: {value: Boylan and Lundon, role: designer, source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the earthworks and other works of 1883 and 1884"}
+  use:
+    - {value: sugar refinery, from: "1884", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "still working"}
+    - {value: public park, from: "2008", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the land round the works; people had been let in before"}
+    - {value: village of the workers, from: "1884", until: "1909", source: "https://www.heritage.org.nz/list-details/7792/Listing"}
+    - {value: farms, until: "1883", source: "https://www.heritage.org.nz/list-details/7792/Listing"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/sugar-at-chelsea-bay", note: "the café by the water, 08:00-15:00, at weekends until 16:00, and the park round the works. The refinery itself is a working factory. Tours of an hour and a visitor centre began in October 2018, by https://en.wikivoyage.org/wiki/Auckland/North_Harbour; no page that could be read says whether they still run"}
+  visible: something
+  website: "https://www.chelsea.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chelsea_Sugar_Refinery"
+  picture: "Chelsea Sugar Refinery from Birkenhead Point.jpg"
+  outline: {osm: way/71868174}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://www.heritage.org.nz/list-details/7792/Listing"
+  - "https://en.wikipedia.org/wiki/Chelsea_Sugar_Refinery"
+  - "https://www.aucklandnz.com/explore/sugar-at-chelsea-bay"
+  - "https://en.wikivoyage.org/wiki/Auckland/North_Harbour"
+  - "https://de.wikipedia.org/wiki/Chelsea_Sugar_Refinery"
+  - "https://www.aucklandnz.com/inspire/the-best-coastal-walks-in-auckland"
+  - "https://www.wikidata.org/wiki/Q1069147"
+unmodelled:
+  - fact: "James K. Baxter, a poet, cleaned at the refinery for three weeks in 1969 and wrote a ballad against it"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+  - fact: "The refinery was probably designed by James Muir, an engineer of the Colonial Sugar Refining Company, by the national heritage list"
+    class: attributed-maker
+    missing: "a maker held by attribution, apart from a maker known for certain"
+notes: |
+  The big works on the harbour that has made New Zealand's sugar since 1884, day and night. It is the only sugar refinery ever built in the country, and ships still bring raw sugar to its own wharf.
+  A park with old trees and the ponds of the works lies around it, public since 2008, and a path leads through it. At the water is a café with a playground, known for its cakes and high tea.
+  The bricks were made from clay dug on the spot, one and a half million of them. The company built a village for its workers with a school and a church; it was damp, and was condemned in 1905 and gone by 1909.
+  The first customs officer named the place after Chelsea in England, his home.
+  The poet James K. Baxter cleaned here for three weeks in 1969 and wrote an angry ballad about it.

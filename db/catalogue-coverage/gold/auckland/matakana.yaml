@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matakana
+ids: {wikidata: Q6786009}
+statements:
+  name: Matakana
+  alias:
+    - Matakana Village
+    - {value: Upper Matakana, until: "", source: "https://en.wikipedia.org/wiki/Matakana", note: "in its first years; Lower Matakana is now Sandspit"}
+  shape: area
+  location: {lat: -36.34977, lon: 174.71436}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {from: "200X", until: "200X", source: "https://www.matakanavillage.co.nz/about", note: "the block of shops and cinemas on the river; the timber yard was bought for it in 2002, and no page read says when it was finished"}
+    - {until: "1879", source: "https://en.wikipedia.org/wiki/Matakana", note: "the wharf on the river, round which the village grew"}
+    - {until: "1919-12", source: "https://en.wikipedia.org/wiki/Matakana", note: "the war memorial, unveiled on 23 April 1920 and moved some 50 metres in 2006"}
+    - {until: "1914", source: "https://en.wikipedia.org/wiki/Matakana", note: "St Leonard's church"}
+  maker:
+    - {value: Noel Lane, role: architect, source: "https://www.matakanavillage.co.nz/about", note: "the block of shops and cinemas"}
+    - {value: Garth Falconer, role: designer, source: "https://www.matakanacoast.co.nz/meet-the-locals/the-didsburys-bringing-people-together", note: "the grounds of the same block"}
+    - {value: William Henry Feldon, role: artist, source: "https://en.wikipedia.org/wiki/Matakana", note: "the war memorial"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/matakana-village", note: "about 45 minutes by car from the city; Saturday, the market's day, brings the most traffic, by https://www.aucklandnz.com/explore/matakana-coast"}
+  visible: something
+  website: "https://www.matakanavillage.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Matakana"
+  picture: "Matakana War Memorial 2015.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Matakana"
+  - "https://www.matakanavillage.co.nz/about"
+  - "https://www.aucklandnz.com/explore/matakana-village"
+  - "https://www.aucklandnz.com/explore/matakana-coast"
+  - "https://mi.wikipedia.org/wiki/Matakana"
+  - "https://www.wikidata.org/wiki/Q6786009"
+  - "https://www.matakanacoast.co.nz/meet-the-locals/the-didsburys-bringing-people-together"
+unmodelled: []
+notes: |
+  A village on a small river among vineyards, where Aucklanders come at weekends to eat, shop and taste wine. Some 600 people live in it.
+  It began with timber: kauri was cut here from the 1840s until most of it was gone in the 1880s. A mill was set up in 1851, and more settlers came after 1853; no page read says that the village was laid out in a given year. The river was the way in and out until 1930.
+  In 2002 Richard and Christine Didsbury bought the old timber yard to make the place worth a stop. The market came first, then the square of shops with a cinema whose Paradiso hall has a ceiling of 10,000 paper roses.
+  The Diamond Jubilee Park was opened in 1897 where horses had been raced; the Presbyterian church of 1892 has been moved to the Matakana Country Park.

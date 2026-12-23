@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: heron-s-flight
+statements:
+  name: Heron's Flight
+  alias: ["Heron's Flight Vineyard and Winery"]
+  shape: area
+  location: {value: {lat: -36.376, lon: 174.70676}, source: "https://www.heronsflight.co.nz/visit-us"}
+  address: "49 Sharp Road, Matakana"
+  placed_in: New Zealand > Auckland
+  founded: {from: "1987", source: "https://www.heronsflight.co.nz/our-story", note: "when the first vines were planted; 1988 by https://en.wikipedia.org/wiki/Auckland_wine_region"}
+  stood: {from: "1987", source: "https://www.heronsflight.co.nz/our-story", note: "the estate on this ground"}
+  use:
+    - {value: vineyard, from: "1987", source: "https://www.heronsflight.co.nz/our-story"}
+  access: {value: open, source: "https://www.heronsflight.co.nz/general-information", note: "tastings every day 11:00-17:00, no booking for fewer than ten people; 15 New Zealand dollars for the lighter wines, 20 for the two finer Sangiovese; a tutored tasting for ten or more is 35 each and must be booked (page of December 2026)"}
+  visible: something
+  website: "https://www.heronsflight.co.nz/"
+  picture: {rule: "its vines or its tasting room", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://www.heronsflight.co.nz/visit-us"
+  - "https://www.heronsflight.co.nz/our-story"
+  - "https://www.heronsflight.co.nz/general-information"
+  - "https://en.wikipedia.org/wiki/Auckland_wine_region"
+  - "https://www.aucklandnz.com/explore/herons-flight"
+  - "https://www.matakanacoast.co.nz/listing/herons-flight-vineyard-winery-cellar-door"
+unmodelled: []
+notes: |
+  The oldest cellar door of Matakana, small and run by a family, which makes Italian wines: Sangiovese and Dolcetto, and nothing else.
+  David Hoskins and Mary Evans planted French grapes first and won a gold medal with their first Cabernet Sauvignon, then pulled the vines out for the Italian ones. The herons of the name had settled on the new posts of the vineyard.
+  There is a small deli in the tasting room, from which one puts together one's own platter. Children and dogs are welcome.
+  No Wikidata item of it was found.

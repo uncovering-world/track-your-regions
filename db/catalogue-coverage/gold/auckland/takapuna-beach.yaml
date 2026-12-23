@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: takapuna-beach
+ids: {wikidata: Q49324941}
+statements:
+  name: Takapuna Beach
+  shape: area
+  location: {lat: -36.7895, lon: 174.77697}
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://safeswim.org.nz/locations/takapuna", note: "swim between the flags at the northern end when they are up; the page showed no lifeguard on duty when read in December 2026. A bus runs from the city, 10 to 15 minutes away by car, by https://www.aucklandnz.com/explore/takapuna-beach"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/takapuna-beach"
+  picture: "Aerial view of Takapuna Beach from its N end.jpg"
+  outline: {osm: way/25468841}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://safeswim.org.nz/locations/takapuna"
+  - "https://www.aucklandnz.com/explore/takapuna-beach"
+  - "https://en.wikipedia.org/wiki/Takapuna"
+  - "https://www.aucklandnz.com/explore/takapuna"
+  - "https://en.wikipedia.org/wiki/Lake_Pupuke"
+  - "https://www.wikidata.org/wiki/Q49324941"
+unmodelled: []
+notes: |
+  The North Shore's favourite beach: a long curve of soft sand with old pōhutukawa trees for shade and Rangitoto Island straight ahead. Cafés and shops are just behind it.
+  It has drawn holidaymakers since the early 20th century, when it took over from Lake Pupuke, the older resort. Behind the sand is a playground like a castle.
+  At the northern end lies Te Uru Tapu, a grove of pōhutukawa sacred to Māori, who once laid their dead in the trees. The way through it was closed in 2018 because branches fall, so one looks from outside.
+  Two rocks at the southern end are Ngā Mahanga, the Twins: in the story of Lake Pupuke, the giants' children turned to stone.
+  The walk over the lava to Milford starts here, and the Sunday market is a few streets away.

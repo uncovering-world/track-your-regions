@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sculptureum
+ids: {wikidata: Q122691785}
+statements:
+  name: Sculptureum
+  shape: area
+  location: {lat: -36.3432, lon: 174.7378}
+  address: "40 Omaha Flats Road, Matakana"
+  placed_in: New Zealand > Auckland
+  stood: {from: "2017", source: "https://www.sculptureum.nz/our-story", note: "the year it was opened to the public; no page says when the galleries were built"}
+  founded: {from: "2017", source: "https://www.sculptureum.nz/our-story", note: "by Anthony and Sandra Grant"}
+  use:
+    - {value: art galleries and sculpture gardens, from: "2017", source: "https://www.sculptureum.nz/our-story"}
+  season_rule: {value: "every day but Christmas Day", source: "https://www.sculptureum.nz/faqs"}
+  access: {value: open, source: "https://www.sculptureum.nz/faqs", note: "10:00-16:00, last entry 14:30; two to three hours are advised, and the paths are flat. The page gives no price (page of December 2026)"}
+  visible: something
+  website: "https://www.sculptureum.nz/"
+  picture: "Elephant Sculpture at the Sculptureum.jpg"
+  outline: {osm: way/946191014}
+kinds:
+  art-museums: {}
+  public-art: {}
+sources:
+  - "https://www.sculptureum.nz/our-story"
+  - "https://www.sculptureum.nz/faqs"
+  - "https://www.sculptureum.nz/experience"
+  - "https://www.sculptureum.nz/plan-your-day"
+  - "https://www.matakanacoast.co.nz/listing/sculptureum"
+  - "https://www.aucklandnz.com/explore/sculptureum"
+  - "https://www.localmatters.co.nz/business/sculptureum-carves-new-future/"
+  - "https://www.wikidata.org/wiki/Q122691785"
+unmodelled: []
+notes: |
+  A private collection shown for fun: three gardens with sculptures, among them giant pink snails and a bronze elephant, and six galleries. There is a portrait of Marlon Brando in chewing gum, and works by Rodin, Chagall, Picasso and Warhol; the city's tourist page counts more than 800 works.
+  Birds, tortoises and turtles live in the gardens. The path through them is 1.4 km long.
+  The owners, Anthony and Sandra Grant, put it on the market in January 2026, looking for a buyer or a partner. It was open in December 2026.
+  The restaurant Rothko can be visited without a ticket; it is best booked. It and the outdoor bars pour wine grown on the estate. One room holds a glass work two metres high by Dale Chihuly.

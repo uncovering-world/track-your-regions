@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: glass-bottom-boat-at-goat-island
+statements:
+  name: Glass Bottom Boat at Goat Island
+  alias: [Goat Island NZ Glass Bottom Boat, The Glass Bottom Boat]
+  shape: none
+  placed_in: New Zealand > Auckland
+  held_at:
+    - {value: goat-island-marine-reserve, source: "https://www.glassbottomboat.co.nz/goat-island-boat-tour", note: "boarding is from the sand of the beach"}
+  season: {value: "open:09/06", source: "https://www.aucklandnz.com/explore/goat-island-nz-glass-bottom-boat-tour"}
+  access: {value: open, source: "https://www.glassbottomboat.co.nz/goat-island-boat-tour", note: "45 minutes, several trips a day when wind and sea allow; one may book on the beach, but better before. The page gives no price; an undated guide has 25 dollars for an adult and 13 for a child, https://en.wikivoyage.org/wiki/Leigh_(New_Zealand); on public holidays 15 % is added (pages of December 2026)"}
+  website: "https://www.glassbottomboat.co.nz/"
+  picture: "Goat Island Marine Reserve.JPG"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.glassbottomboat.co.nz/goat-island-boat-tour"
+  - "https://www.aucklandnz.com/explore/goat-island-nz-glass-bottom-boat-tour"
+  - "https://www.glassbottomboat.co.nz/our-story"
+  - "https://www.glassbottomboat.co.nz/visitor-information"
+  - "https://www.glassbottomboat.co.nz/copy-of-history-of-goat-island"
+  - "https://www.localmatters.co.nz/news/goat-island-decision-overturned/"
+  - "https://en.wikivoyage.org/wiki/Leigh_(New_Zealand)"
+unmodelled: []
+notes: |
+  The marine reserve for those who would rather stay dry: the boat Aquador, with viewing panels in the floor and 49 seats, goes round Goat Island over the kelp and the reef while a guide explains. Snapper, blue maomao and rays are the usual company, dolphins or orca a rare one.
+  It sails right off the beach. One walks over sand and steps aboard with the crew's help, and nobody lands on the island.
+  The operating company is Kiwa Explorers. It posts at 8 in the morning whether the boat goes that day: worth a look before the drive from the city.
+  In 2018 a court set aside a ban by the maritime authority, which had feared for swimmers in the channel.

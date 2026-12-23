@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ti-point-reptile-park
+statements:
+  name: Ti Point Reptile Park
+  shape: area
+  location: {value: {lat: -36.30639, lon: 174.79117}, source: "https://www.aucklandnz.com/explore/ti-point-reptile-park"}
+  address: "27 Ti Point Road, Leigh"
+  placed_in: New Zealand > Auckland
+  stood: {from: "1968", source: "https://www.reptilepark.co.nz/about-us", note: "as a park of reptiles; a zoo was there before"}
+  founded: {from: "1968", source: "https://www.reptilepark.co.nz/about-us", note: "by Ivan Borich; 1972 by https://en.wikipedia.org/wiki/Ti_Point"}
+  use:
+    - {value: reptile park, from: "1968", source: "https://www.reptilepark.co.nz/about-us"}
+    - {value: zoo, until: "1968", source: "https://www.reptilepark.co.nz/about-us"}
+  season_rule: {value: "Wednesday to Sunday and on public holidays; every day from 26 December to 10 January; closed on Christmas Day and on the morning of Anzac Day", source: "https://www.reptilepark.co.nz/ticket-pricing-info"}
+  access: {value: open, source: "https://www.reptilepark.co.nz/ticket-pricing-info", note: "10:00-17:00, last entry 16:00; 23 New Zealand dollars, a child under 16 pays 13, under 5 nothing, a student or senior 18, a family 65 (page of December 2026)"}
+  visible: something
+  website: "https://www.reptilepark.co.nz/"
+  picture: {rule: "the path through the bush with its enclosures, or an animal kept there", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.aucklandnz.com/explore/ti-point-reptile-park"
+  - "https://www.reptilepark.co.nz/about-us"
+  - "https://www.reptilepark.co.nz/ticket-pricing-info"
+  - "https://www.reptilepark.co.nz/contact-find-us"
+  - "https://www.matakanacoast.co.nz/listing/ti-point-reptile-park"
+  - "https://www.localmatters.co.nz/mahurangi-news/reptile-park-break-in/"
+  - "https://en.wikipedia.org/wiki/Ti_Point"
+unmodelled: []
+notes: |
+  A small private zoo of reptiles, on a path that loops through native bush with the sea below. It keeps alligators, tortoises, iguanas, monitor lizards and tarantulas, and tuatara, which the coast's tourist office calls New Zealand's own living fossil.
+  By the same office there are over 40 species, the largest such collection in the country. Two of the animals, a tortoise and an iguana, were stolen in March 2024 and brought back the month after. A few monkeys and a cockatoo are left from the zoo it once was, by the article on Ti Point.
+  Some tourist pages still say that it is open every day; go by the park's own. In heavy rain it is no fun.
+  No Wikidata item of it was found.
