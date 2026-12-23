@@ -57,7 +57,7 @@ const OUTSIDE: Record<string, string> = {
   'museum/treasureWriter.ts:upsertVenueTreasures': REPEATS,
 
   'componentLineWriter.ts:writeLineItems': 'owed by #3428: reads a curator\'s claim on the item, and not a refusal of it',
-  'controllers/admin/afterRun.ts:afterRun': 'joins the places that claim one item (ADR-0046 decision 2); a curator\'s *two places* is owed by #3428',
+  'controllers/admin/afterRun.ts:afterRun': 'joins the places that claim one item, never two a curator keeps apart (ADR-0046 decisions 2 and 4)',
   'pictureRepair.ts:writeFoundPicture': 'an operator\'s act, which writes instead of asking (ADR-0043 decision 4); a declined picture is owed by #3428',
   'pictureRepair.ts:clearUnshowablePicture': 'an operator\'s act: a picture the product may not show goes at once (ADR-0043 decision 4)',
 

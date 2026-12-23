@@ -4422,9 +4422,11 @@ path needs.
   88 to several; 734 of the one-item sites have one point, and 188 of those share the item with
   another kind's place — Chartres Cathedral, Cologne Cathedral, Shulgan-Tash Cave. A run finds
   such a place before it creates one (`lockIdentifiedPlace`, ADR-0143), and what two places still
-  claim is joined once the run is over (`joinPlacesClaimingOneItem`); a pair a curator took apart
-  — an undone merge between its places — is never joined again, and the registry goes on listing
-  its item for the curator's word. 52 serial sites share an item
+  claim is joined once the run is over (`joinPlacesClaimingOneItem`). Two places a curator said are
+  not one are never joined (#3428, `db/keptApart.ts`): by undoing their merge, by answering *two
+  places* to their near pair, or by separating one from the other. The merge asks again under its
+  locks, the word holds through places since folded into either, and the registry goes on listing
+  the item for the curator. The catalogue's own *two places* is no such word. 52 serial sites share an item
   with another kind's place and wait for identity per location.
 - **The portal's own photographs are not read** (`main_image_url`, `main_image_author`, `main_image_copyright`), and the reasons are the World Heritage Centre's terms, quoted in [ADR-0043](../decisions/0043-a-picture-we-show-is-one-we-may-show.md): they may not be copied or in-lined, and the photographs are third parties' property. 1260 of the 1272 rows carried one until 2026-09-01 ([#557](https://github.com/uncovering-world/track-your-regions/issues/557)). See § Pictures below for where a picture comes from instead. Nothing is downloaded: the `/data/images` machinery exists and holds none of them
 
@@ -6769,7 +6771,8 @@ house gives the place its record and its name:
   (`standDownRecord`). Its history says so, as the run's act that names the house. The visits stay on the house
   where a curator puts the marker back.
 
-Two places a curator set apart stay two on every one of these ways (`apartFrom`, ADR-0299 decision 5): the pair answered *two
+Two places a curator set apart stay two on every one of these ways (`apartFrom`, read by the rule of
+`db/keptApart.ts`, ADR-0299 decision 5): the pair answered *two
 places*, one separated from the other, or a merge of the two undone. The markers' run then chooses the marker
 as if that house were not there. An answer the catalogue gave alone does not hold them apart.
 
