@@ -57,6 +57,7 @@ import { tidyLabel } from '@tyr/shared/labels';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { claimedSql } from '../../db/claims.js';
 import { holdPairingShared, lockExperience, lockPartsAndRegionKeys, type LockedExperience } from '../../db/experienceWriter.js';
+import { itemRefusedSql } from '../../db/componentItemRefusal.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { reopenDropped } from '../../db/listingWriter.js';
 import {
@@ -671,7 +672,9 @@ export function lineOfRecordSql(rec: string, line: string): string {
  * never passed (`resolvedComponents`): the run does not know the item, and the
  * record keeps the one it holds. A curator's item, which the component-items
  * card's confirmation writes and its take-back clears (#1317), is never
- * overridden. Answers how many records changed.
+ * overridden, and neither is a refusal: an item refused for a component or taken
+ * back from it (`componentItemRefusal.ts`) is not written, read here under the
+ * lock. Answers how many records changed.
  */
 export async function writeLineItems(siteId: number, items: readonly ComponentItem[]): Promise<number> {
   if (items.length === 0) return 0;
@@ -691,7 +694,8 @@ export async function writeLineItems(siteId: number, items: readonly ComponentIt
         WHERE rec.source_id = ${COMPONENT_SOURCE_ID} AND rec.whole_id = $1
           AND ${lineOfRecordSql('rec', 'r')}
           AND NOT ${claimedSql('rec', 'wikidata_items')}
-          AND rec.wikidata_items IS DISTINCT FROM ARRAY[r.item]`,
+          AND rec.wikidata_items IS DISTINCT FROM ARRAY[r.item]
+          AND NOT ${itemRefusedSql('rec.experience_id', 'r.item')}`,
       [siteId, items.map(one => one.ref), items.map(one => one.item), items.map(one => one.ordinal ?? null)],
     );
     await client.query('COMMIT');

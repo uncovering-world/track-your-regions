@@ -1406,6 +1406,8 @@ export type ComponentItemsNotBelievedItem = {
      * @nullable
      */
   label: string | null;
+  /** Set where the item was refused for the component, by a curator or by the catalogue, or taken back from it (ADR-0301), whatever the list says. */
+  refused?: true;
 };
 
 export type ComponentItemsUnresolvedSitesItem = {
@@ -1446,7 +1448,7 @@ export interface ComponentItems {
   failedSites: number;
   /** Component references more than one Wikidata item carries: resolved to none. */
   ambiguous: ComponentItemsAmbiguousItem[];
-  /** Components whose number Wikidata gives to an item the site's own list says is another part (ADR-0298): resolved to none. Absent from a run made before the rule. */
+  /** Components whose number Wikidata gives to an item that is not theirs: the site's own list says it is another part (ADR-0298), or it was refused for the component (ADR-0301). Resolved to none. Absent from a run made before the rule. */
   notBelieved?: ComponentItemsNotBelievedItem[];
   /** The sites with a component left without an item, most left first, at most fifty. */
   unresolvedSites: ComponentItemsUnresolvedSitesItem[];

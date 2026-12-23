@@ -39,6 +39,7 @@
 import type { PoolClient } from 'pg';
 import { jsonEquals } from '@tyr/shared/equality';
 import { pool, rollbackQuietly } from '../../db/index.js';
+import { itemRefusedSql } from '../../db/componentItemRefusal.js';
 import { kindReadingOfItemSql } from '../../db/acceptedReadings.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import {
@@ -60,6 +61,8 @@ export interface ComponentContent {
   ref: string;
   /** The line's position in the list, where the list gives its reference to several lines (`lineOfRecordSql`). */
   ordinal?: number;
+  /** The item the content is read off: one refused for the component meanwhile gives it nothing (`componentItemRefusal.ts`). */
+  item?: string;
   imageUrl: string | null;
   /** The credit fetched for `imageUrl` this run, or null where none was fetched. */
   imageCredit: ImageCredit | null;
@@ -221,8 +224,8 @@ export async function writeComponentContents(
     }
     const compared = await client.query<ContentRow>(
       `WITH incoming AS (
-         SELECT * FROM unnest($2::text[], $3::text[], $4::text[], $5::text[], $7::text[], $8::int[])
-                    AS i(ref, image_url, credit, subtitle, article, ordinal)
+         SELECT * FROM unnest($2::text[], $3::text[], $4::text[], $5::text[], $7::text[], $8::int[], $9::text[])
+                    AS i(ref, image_url, credit, subtitle, article, ordinal, item)
        ),
        -- The credit a place already holds for each offered file. A credit is
        -- the file's, not the place's, and the run asks Commons only about files
@@ -272,6 +275,7 @@ export async function writeComponentContents(
                     'accepted_subtitle', i.subtitle, 'accepted_wikipedia_url', i.article) ELSE '{}'::jsonb END)) s) shown ON true
         WHERE rec.whole_id = $1 AND rec.source_id = ${COMPONENT_SOURCE_ID} AND ${partRecordSql('rec')}
           AND rec.missing_since IS NULL
+          AND NOT ${itemRefusedSql('rec.experience_id', 'i.item')}
           AND EXISTS (SELECT 1 FROM experience_parts poc
                        WHERE poc.part_id = part.id AND poc.whole_id = rec.whole_id AND poc.reason = 'component')
           -- A part whose item a curator chose (#1272, #1944) shows what that
@@ -291,6 +295,7 @@ export async function writeComponentContents(
         run.sourceId,
         offered.map(one => one.articleUrl),
         offered.map(one => one.ordinal ?? null),
+        offered.map(one => one.item ?? null),
       ],
     );
     const decided = compared.rows.map(row => {

@@ -345,7 +345,7 @@ export const ComponentItemProposal = z.strictObject({
   exact: z.boolean().describe('The same name, folded, at the same spot: what a batch accept takes, save the ones `openCandidates` leaves to the card (taken back, warned about, or competing with another).'),
   takenBack: z.boolean().describe('A curator confirmed it and took it back (#1336): open again, and no batch confirms it — only a click on it does.'),
   basis: z.enum(CHECK_VALUES.experience_component_item_proposals.basis)
-    .describe('The rule that found it: the item says it is part of the site, lies near the component and is of its kind, carries the component\'s number under another inscription, or lies near the component, is of its kind and its label holds a place name of the component\'s.'),
+    .describe('The rule that found it: the item says it is part of the site, lies near the component and is of its kind, carries the component\'s number under another inscription, or lies near the component, is of its kind and its label holds a place name of the component\'s; or, for own_number, the component held it by its own World Heritage number until the catalogue refused it (ADR-0301), which a curator took back.'),
   itemLatitude: z.number().nullable().describe('Where the item stands, nearest the component; null on a proposal that kept none.'),
   itemLongitude: z.number().nullable(),
   registerCode: z.string().nullable().describe('The item\'s national register code, the register named first ("LMI CJ-I-s-A-07208"); null where it carries none the finder reads (#1340).'),

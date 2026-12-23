@@ -8,7 +8,7 @@
  * records the item on the line's record, site by site (`resolveComponents`,
  * `writeLineItems`), and keeps a count for its own log: how many components of
  * each site resolved, which references more than one item carries, and which
- * lines hold the number of another part (`componentNumbers.ts`), read where
+ * lines' number is on an item that is not theirs (`componentNumbers.ts`), read where
  * an admin reads the run. What a part holds by such a number is taken back
  * first (`releaseNumberItems`). What the item says about the component — its
  * picture, its description and its article — becomes its part's own
@@ -16,6 +16,8 @@
  */
 
 import { pool } from '../../db/index.js';
+import { refusedItemsSql } from '../../db/componentItemRefusal.js';
+import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import type { ImageCredit } from './imageCredit.js';
 import { readLines, writeLineItems } from './componentLineWriter.js';
@@ -85,6 +87,28 @@ export async function componentPicturesToCredit(
 }
 
 /**
+ * The site's lines, each with the items refused for its component
+ * (`componentItemRefusal.ts`): a refusal is about one line, and the list gives
+ * some references to two, so a line's record is found by its position too.
+ */
+async function withRefusals<L extends { ref: string; ordinal: number }>(
+  siteId: number, lines: readonly L[],
+): Promise<Array<L & { refused?: string[] }>> {
+  const { rows } = await pool.query<{ ref: string; ordinal: number | null; items: string[] }>(
+    `SELECT lower(rec.external_id) AS ref, rec.listing_ordinal AS ordinal, ${refusedItemsSql('rec.experience_id')} AS items
+       FROM ${MEMBERSHIPS} rec WHERE rec.whole_id = $1 AND ${componentRecordSql('rec')}`,
+    [siteId],
+  );
+  const refusing = rows.filter(row => row.items.length > 0);
+  return lines.map(line => {
+    const refused = refusing
+      .filter(row => row.ref === line.ref.toLowerCase() && (row.ordinal === null || row.ordinal === line.ordinal))
+      .flatMap(row => row.items);
+    return refused.length > 0 ? { ...line, refused } : line;
+  });
+}
+
+/**
  * Resolve a site's components to their Wikidata items and record them on the
  * lines' records (#1269), counting what resolved for the run's log, then write
  * what each item says about its component — picture, credit, subtitle, article —
@@ -104,7 +128,8 @@ export async function resolveSiteComponents(
 ): Promise<ComponentsRecorded> {
   const lines = readLines(processed.locations.map(({ name, externalRef: ref, lon, lat }) => ({ name, ref, lon, lat })));
   if (lines.length === 0) return { changed: [], released: [] };
-  return recordResolution(facts, record, resolveComponents(facts, String(record.id_no), lines), experienceId, report, run, credits);
+  const resolution = resolveComponents(facts, String(record.id_no), await withRefusals(experienceId, lines));
+  return recordResolution(facts, record, resolution, experienceId, report, run, credits);
 }
 
 /**
@@ -170,6 +195,7 @@ async function recordResolution(
     const written = await writeComponentContents(experienceId, componentContents(facts, site, described).map(one => ({
       ref: one.ref,
       ordinal: one.ordinal,
+      item: one.item,
       imageUrl: one.image,
       imageCredit: (one.image && credits.get(one.image)) || null,
       subtitle: one.description,
@@ -186,7 +212,8 @@ async function recordResolution(
   report.total += resolution.points;
   report.resolved += resolution.resolved;
   report.ambiguous.push(...resolution.ambiguous.map(one => ({ site, ...one })));
-  report.notBelieved?.push(...resolution.notBelieved.map(({ ref, name, item, label }) => ({ site, ref, name, item, label })));
+  report.notBelieved?.push(...resolution.notBelieved.map(({ ref, name, item, label, refused }) => (
+    { site, ref, name, item, label, ...(refused ? { refused } : {}) })));
   if (resolution.resolved < resolution.points) {
     report.unresolvedSites.push({
       site, name: record.name_en || `Site ${site}`, resolved: resolution.resolved, total: resolution.points,

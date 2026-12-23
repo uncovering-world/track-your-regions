@@ -55,7 +55,7 @@ const VIEW = 'a record\'s own view of an outline, which no gate holds: the place
 const OUTSIDE: Record<string, string> = {
   'componentLineWriter.ts:writeComponentLines': 'moves the parts whose record `writePlan` moved (ADR-0287)',
 
-  'componentLineWriter.ts:writeLineItems': 'owed by #3428: reads a curator\'s claim on the item, and not a refusal of it',
+  'componentLineWriter.ts:writeLineItems': 'the item that states a component\'s number, never over a curator\'s claim nor one refused for the component (ADR-0088, ADR-0301)',
   'controllers/admin/afterRun.ts:afterRun': 'joins the places that claim one item, never two a curator keeps apart (ADR-0046 decisions 2 and 4)',
   'pictureRepair.ts:putPicture': 'an operator\'s act, which writes instead of asking (ADR-0043 decision 4), and never a picture a curator declined (ADR-0038)',
   'pictureRepair.ts:clearUnshowablePicture': 'an operator\'s act: a picture the product may not show goes at once (ADR-0043 decision 4)',

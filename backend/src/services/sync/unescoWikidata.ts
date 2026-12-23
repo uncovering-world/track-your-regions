@@ -560,6 +560,8 @@ export interface ListedComponent {
   lat: number;
   /** The line's position in the list, which its record holds (`listing_ordinal`). */
   ordinal?: number;
+  /** The items refused for the line's component, or taken back from it (`componentItemRefusal.ts`). */
+  refused?: readonly string[];
 }
 
 /**
@@ -574,12 +576,14 @@ export interface LineKey {
   ordinal?: number;
 }
 
-/** A line whose number one item states, and the site's own list says it describes another part (`componentNumbers.ts`). */
+/** A line whose number one item states and does not give it: the site's own list says it is another part, or it was refused for the line (`componentNumbers.ts`). */
 export interface NumberNotBelieved extends LineKey {
   name: string | null;
   item: string;
   /** The item's English label, or null where it has none. */
   label: string | null;
+  /** Set where the item was refused for the line, or taken back from it. */
+  refused?: true;
 }
 
 /** How a site's components resolved to their Wikidata items (#1269). */
@@ -592,7 +596,7 @@ export interface ComponentResolution {
   resolved: number;
   /** References more than one item carries: resolved to none, and named. */
   ambiguous: Array<{ ref: string; items: string[] }>;
-  /** Lines whose number names another part's item: resolved to none, and named (#1944). */
+  /** Lines whose number is on an item that is not theirs: resolved to none, and named (#1944). */
   notBelieved: NumberNotBelieved[];
 }
 
@@ -627,7 +631,8 @@ function itemsByNumber(index: WorldHeritageIndex, site: string, refs: readonly s
  * but one that is only deprecated: the item becomes the point's identity, which
  * #1250 merges on, and Wikidata keeps a deprecated value as wrong (ADR-0088
  * decision 1). One item resolves it, unless the site's own list says the item
- * is another of its parts (`numbersNotBelieved`, ADR-0298); none leaves it
+ * is another of its parts, or the item was refused for the line
+ * (`numbersNotBelieved`, ADR-0298, ADR-0301); none leaves it
  * without one; more than one is ambiguous, resolved to none and reported,
  * since choosing would be guessing which place is meant. `lines` is the whole
  * list of the site, since each line is judged against the others. Only from an
@@ -641,18 +646,22 @@ export function resolveComponents(index: WorldHeritageIndex, site: string, lines
     const found = [...(byRef.get(keys[i])?.values() ?? [])].sort((a, b) => (a.item < b.item ? -1 : 1));
     const shared = keys.filter(key => key === keys[i]).length > 1;
     const key: LineKey = { ref: line.ref, ...(shared && line.ordinal !== undefined ? { ordinal: line.ordinal } : {}) };
-    return { line, key, found, one: found.length === 1 ? found[0] : null };
+    const one = found.length === 1 ? found[0] : null;
+    return { line, key, found, one, refused: one !== null && (line.refused?.includes(one.item) ?? false) };
   });
-  const refused = numbersNotBelieved(stated.map(({ line, one }) => ({ name: line.name, lon: line.lon, lat: line.lat, item: one })));
-  const items = stated.map(({ key, one }, i) => ({ ...key, item: one && !refused.has(i) ? one.item : null }));
+  const without = numbersNotBelieved(stated.map(({ line, one, refused }) => ({
+    name: line.name, lon: line.lon, lat: line.lat, item: one, refused,
+  })));
+  const items = stated.map(({ key, one }, i) => ({ ...key, item: one && !without.has(i) ? one.item : null }));
   const several = new Map(stated.filter(({ found }) => found.length > 1).map(({ key, found }) => [key.ref, found.map(one => one.item)]));
   return {
     items,
     points: lines.length,
     resolved: items.filter(one => one.item !== null).length,
     ambiguous: [...several].map(([ref, carriers]) => ({ ref, items: carriers })),
-    notBelieved: stated.flatMap(({ line, key, one }, i) =>
-      (one && refused.has(i) ? [{ ...key, name: line.name, item: one.item, label: one.label }] : [])),
+    notBelieved: stated.flatMap(({ line, key, one, refused }, i) =>
+      (one && without.has(i)
+        ? [{ ...key, name: line.name, item: one.item, label: one.label, ...(refused ? { refused } : {}) }] : [])),
   };
 }
 
@@ -692,8 +701,8 @@ export interface ResolvedComponent extends LineKey {
  * inscription: Weiße Stadt is `1239bis-005` on the list and `1239-005` on its
  * item) says the run does not know the item, never that the part has none, so
  * the run records no item for it and proposes nothing about its part. A number
- * the site's own list contradicts says more, and is released
- * (`componentItemRelease.ts`).
+ * the site's own list contradicts, or whose item was refused for the line, says
+ * more, and is released (`componentItemRelease.ts`).
  */
 export function resolvedComponents(resolution: ComponentResolution): ResolvedComponent[] {
   return resolution.items.filter((one): one is ResolvedComponent => one.item !== null);
@@ -701,6 +710,8 @@ export function resolvedComponents(resolution: ComponentResolution): ResolvedCom
 
 /** What a resolved component's item says about it: its picture and its description (#1270). */
 export interface ComponentContent extends LineKey {
+  /** The item it is read off. */
+  item: string;
   /** The item's picture, a Commons file, or null where it states none. */
   image: string | null;
   description: string | null;
@@ -732,6 +743,7 @@ export function componentContents(
     const candidate = byItem.get(item);
     return {
       ...line,
+      item,
       image: candidate?.image ?? null,
       description: candidate?.description ?? null,
       article: candidate?.article ?? index.otherArticles?.get(item) ?? null,

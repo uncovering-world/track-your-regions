@@ -1,6 +1,7 @@
 /**
- * Which World Heritage numbers Wikidata gives to another part of the same site
- * (#1944, ADR-0298). Some sites are numbered on Wikidata after another list
+ * Which World Heritage numbers do not give their line the item that states
+ * them (#1944): the ones Wikidata gives to another part of the same site
+ * (ADR-0298), and the ones whose item was refused for the line (ADR-0301). Some sites are numbered on Wikidata after another list
  * than UNESCO's: Trewavas is 1215-004 of the Cornwall and West Devon Mining
  * Landscape, and the item that states 1215-004 describes the Wendron Mining
  * District. The site's own list shows it, since another of its lines is named
@@ -20,6 +21,12 @@
  * is common, and over every site it would mostly refuse right ones (ADR-0298).
  * An item that states no name, or no point, is not judged by it, so one that
  * states neither keeps its number.
+ *
+ * An item refused for a line, by a curator or by the catalogue, or taken back
+ * from it is not given to it by its number, whatever the list says of it. That is an answer about
+ * the one line and no sign of a shifted list, so it puts no other line of the
+ * site in doubt: Trelleborg's item is the ring fort of a town of the same name
+ * in Sweden, and the other Viking fortresses hold their own.
  */
 
 import { distanceMeters } from '@tyr/shared/moves';
@@ -31,6 +38,8 @@ export interface NumberedLine {
   lon: number;
   lat: number;
   item: { label: string | null; points: ReadonlyArray<{ lon: number; lat: number }> } | null;
+  /** The item was refused for this line, or taken back from it. */
+  refused?: boolean;
 }
 
 /** How much more of the item's name another line has to share than the line under its number (`nameMatch`'s *shared*). */
@@ -74,6 +83,6 @@ function rivalsOf(own: number, lines: readonly NumberedLine[], names: ReadonlyAr
 export function numbersNotBelieved(lines: readonly NumberedLine[]): Set<number> {
   const names = lines.map((line) => nameWords(line.name));
   const rivals = lines.map((_, i) => rivalsOf(i, lines, names));
-  if (!rivals.some((one) => one.contradicted)) return new Set();
-  return new Set(rivals.flatMap((one, i) => (one.doubtful ? [i] : [])));
+  const inDoubt = rivals.some((one) => one.contradicted);
+  return new Set(lines.flatMap((line, i) => (line.refused || (inDoubt && rivals[i].doubtful) ? [i] : [])));
 }

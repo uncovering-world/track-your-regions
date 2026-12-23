@@ -1,9 +1,11 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pool } from '../../db/index.js';
 import { claimedSql } from '../../db/claims.js';
+import { itemRefusedSql } from '../../db/componentItemRefusal.js';
 import { writeComponentLines, writeLineItems } from '../../services/sync/componentLineWriter.js';
 import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { answerComponentItemsUnderLock, openCandidates } from './componentItemController.js';
+import { setPartItemUnderLock } from './partItemController.js';
 import { takeBackCatalogueRefusalUnderLock, takeBackPointItem, takeBackRecordItemUnderLock } from './pointItemTakeBackController.js';
 
 // The outline read an answer asks for runs after the response (#3293); here, which places it asks.
@@ -169,6 +171,30 @@ describe('a confirmed component item taken back (#1317)', () => {
 
     expect(outcome.result).toMatchObject({ cleared: ['description', 'metadata.wikipediaUrl'] });
     expect(await stored(bologa)).toMatchObject({ wikidata_item: null, part_claims: ['image_url'], image_url: mine, description: null });
+  });
+
+  it('keeps the item off the component until a curator says yes again, on the card or on the part (ADR-0301)', async () => {
+    const refused = async () => (await pool.query<{ refused: boolean }>(
+      `SELECT ${itemRefusedSql('$1::int', '$2::text')} AS refused`, [bologaPart, BOLOGA_FORT],
+    )).rows[0].refused;
+    const takeBack = () => takeBackRecordItemUnderLock(bologa, SITE, curatorId, null, BOLOGA_FORT);
+    await confirm();
+    expect(await refused()).toBe(false);
+    // The yes that was taken back is no later word.
+    await takeBack();
+    expect(await refused()).toBe(true);
+    await confirm();
+    expect(await refused()).toBe(false);
+    // Nor is a yes older than the no, as one given for the part's record in another site.
+    await pool.query(`UPDATE experience_component_item_proposals SET answered_at = answered_at - interval '1 day' WHERE id = $1`, [fort]);
+    expect(await refused()).toBe(true);
+    await takeBack();
+    expect(await refused()).toBe(true);
+    const named = { partId: bologaPart, recordId: bologa, answerer: SITE };
+    await setPartItemUnderLock(named, curatorId, null, { item: BOLOGA_FORT, shown: null }, CONTENT);
+    expect(await refused()).toBe(false);
+    await takeBack();
+    expect(await refused()).toBe(true);
   });
 
   it('refuses a component holding a different item than the history showed, writing nothing', async () => {
