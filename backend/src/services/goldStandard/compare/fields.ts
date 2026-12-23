@@ -41,6 +41,26 @@ export function goldStatements(written: unknown, field: GoldField, subject: Gold
  */
 export const ONE_GROUND = 0.5;
 
+/**
+ * An address as the page it opens: with or without its scheme, `www.`, the last slash of its path and its
+ * percent-encoding, one page. An escaped percent sign and what follows `?` or `#` stay as written: they choose the page.
+ */
+function onePage(address: string): string {
+  let plain = address;
+  try {
+    plain = decodeURI(address.replaceAll('%25', '%2525'));
+  } catch {
+    // an address no reader can decode is compared as written
+  }
+  return plain.replace(/^https?:\/\/(www\.)?/i, '').replace(/^([^?#]*)\/(?=[?#]|$)/, '$1');
+}
+
+/** Whether two texts of `field` are one: an address by its page, a name folded, a code as it stands. */
+function textsAgree(field: GoldField, gold: string, catalogue: string): boolean {
+  if (field.datatype === 'url') return onePage(gold) === onePage(catalogue);
+  return field.datatype === 'text' || field.datatype === 'region' ? foldName(gold) === foldName(catalogue) : gold === catalogue;
+}
+
 /** Whether two values of `field` are one. */
 export function valuesAgree(field: GoldField, gold: unknown, catalogue: unknown): boolean {
   if (field.datatype === 'none') return true;
@@ -58,7 +78,7 @@ export function valuesAgree(field: GoldField, gold: unknown, catalogue: unknown)
   }
   if (field.datatype === 'number') return Math.abs(Number(gold) - Number(catalogue)) <= Math.max(0.01, Math.abs(Number(gold)) * 0.01);
   if (typeof gold === 'string' && typeof catalogue === 'string') {
-    return field.datatype === 'text' || field.datatype === 'region' ? foldName(gold) === foldName(catalogue) : gold === catalogue;
+    return textsAgree(field, gold, catalogue);
   }
   return gold === catalogue;
 }

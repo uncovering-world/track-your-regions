@@ -328,6 +328,18 @@ describe('compareField', () => {
     expect(compareField(picture, [], [{ value: 'C.jpg' }])?.outcome).toBe('review');
   });
 
+  it.each([
+    ['https://www.neuesmuseum.example/en/', 'http://neuesmuseum.example/en', 'agree'],
+    ['https://en.wikipedia.org/wiki/Hagia_Eirene_(İstanbul)', 'https://en.wikipedia.org/wiki/Hagia_Eirene_(%C4%B0stanbul)', 'agree'],
+    ['https://neuesmuseum.example/en/', 'https://neuesmuseum.example/de/', 'review'],
+    ['https://neuesmuseum.example/100%', 'https://neuesmuseum.example/100%', 'agree'],
+    ['https://neuesmuseum.example/a%2Fb', 'https://neuesmuseum.example/a%252Fb', 'review'],
+    ['https://neuesmuseum.example/?page=exhibit/', 'https://neuesmuseum.example/?page=exhibit', 'review'],
+    ['https://neuesmuseum.example/en/?page=exhibit', 'https://neuesmuseum.example/en?page=exhibit', 'agree'],
+  ])('holds %s and %s to the page each opens: %s', (gold, catalogue, outcome) => {
+    expect(compareField(registry.fields.website!, [{ value: gold }], [{ value: catalogue }])?.outcome).toBe(outcome);
+  });
+
   it('holds an outline to one of its OpenStreetMap objects, and one of another source to the ground the two share', () => {
     const outline = registry.fields.outline!;
     const dataset = { dataset: 'https://daten.berlin.de/datensaetze/ortsteile', feature: 'Museumsinsel', licence: 'CC BY 4.0' };
