@@ -52,16 +52,18 @@ export const curatorKeepsApartSql = (ids: string): string => `EXISTS (
    WHERE other.place <> one.place)`;
 
 /**
- * Whether the catalogue's own join of two places on one item is refused: a
- * curator keeps the two apart. Read under the locks the caller holds on both,
- * since the join read its pairs before them. A curator's own merge never is.
+ * Whether a curator keeps two places apart, asked under the locks the caller
+ * holds on both: a run chose what it joins before it took them, and a curator
+ * may have answered since.
  */
+export async function curatorKeepsApart(client: Pick<PoolClient, 'query'>, first: number, second: number): Promise<boolean> {
+  const { rows } = await client.query<{ apart: boolean }>(`SELECT ${curatorKeepsApartSql('$1::int[]')} AS apart`, [[first, second]]);
+  return rows[0].apart;
+}
+
+/** Whether the catalogue's own join of two places on one item is refused (`curatorKeepsApart`). A curator's own merge never is. */
 export async function joinKeptApart(
   client: Pick<PoolClient, 'query'>, reason: string, first: number, second: number,
 ): Promise<boolean> {
-  if (reason !== 'equal_wikidata_item') return false;
-  const { rows } = await client.query<{ apart: boolean }>(
-    `SELECT ${curatorKeepsApartSql('$1::int[]')} AS apart`, [[first, second]],
-  );
-  return rows[0].apart;
+  return reason === 'equal_wikidata_item' && curatorKeepsApart(client, first, second);
 }

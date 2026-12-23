@@ -493,13 +493,32 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     expect(await kindHolds()).toEqual(once);
   }
 
-  it('leaves two places a curator answered are two', () => afterACuratorSaidTwo(async (plaque, house) => {
+  const answerTwo = async (plaque: number, house: number): Promise<void> => {
     await pool.query(
       `INSERT INTO experience_merge_proposals (place_a, place_b, distance_m, name_similarity, reach_m, answer, answered_by, answered_at)
        VALUES (LEAST($1::int, $2::int), GREATEST($1::int, $2::int), 45, 0.5, 150, 'two', $3, now())
        ON CONFLICT (place_a, place_b) DO UPDATE SET answer = 'two', answered_by = EXCLUDED.answered_by, answered_at = now()`, [plaque, house, adminId],
     );
-  }));
+  };
+
+  it('leaves two places a curator answered are two', () => afterACuratorSaidTwo(answerTwo));
+
+  it('leaves two places a curator answers are two after the run has read them', async () => {
+    const { experienceId } = await upsertExperienceRecord(monument());
+    await runMarkers();
+    const plaque = await placeOf(plaqueRef(KAHLO_PLAQUE));
+    await visit(plaque);
+    await syncLifeHomes(null, {}, async (houses, markers, logId) => {
+      // Read before the answer, as every marker of the run is.
+      expect(markers.every(({ apartFrom }) => apartFrom.length === 0)).toBe(true);
+      await answerTwo(plaque, experienceId);
+      return joinMarkers(houses, markers, logId);
+    });
+    const once = await kindHolds();
+    expect(once[CASA_AZUL]).toEqual({ place: experienceId, admission: 'admitted' });
+    expect(once[plaqueRef(KAHLO_PLAQUE)]).toEqual({ place: plaque, admission: 'admitted' });
+    expect(await visited()).toEqual([plaque]);
+  });
 
   it('leaves two places a curator answered are two, once that curator is deleted', () => afterACuratorSaidTwo(async (plaque, house) => {
     // What deleting the account leaves: `answered_by` is ON DELETE SET NULL.
