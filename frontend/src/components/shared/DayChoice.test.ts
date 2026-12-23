@@ -32,11 +32,10 @@ describe('chosenDay', () => {
 /**
  * The components that ask a curator for a day in a form of their own, `PeriodDialog` aside, each with
  * why it is not that one form (ADR-0302). A component goes from the list when its fact moves; a new
- * dated fact is drawn by `DatedFactRows`.
+ * dated fact is corrected through `useDatedFact`.
  */
 const DAYS_ASKED_APART: Readonly<Record<string, string>> = {
   'components/shared/PlaceDatesSection.tsx': 'Owed by #3353: when and how a place, or its time in a kind, ended',
-  'components/shared/FoundingEdit.tsx': 'Owed by #3353: when an institution was founded',
   'components/shared/KindStarts.tsx': 'Owed by #3353: when a place became what a kind offers it as',
   'components/curation/parts/PartListing.tsx': "Owed by #3353: a part's listing",
   'components/shared/PastPositionsRows.tsx': 'A past position is a point on the map with its days (#2893)',

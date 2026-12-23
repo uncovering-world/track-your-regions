@@ -19,7 +19,6 @@ import { OBJECT_LOCK } from '../../db/locks.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceTimeRoutes } from '../../routes/experienceTimeRoutes.js';
 import { answerStandingUnderLock } from './standingController.js';
-import { answerFoundingUnderLock } from './placeFounding.js';
 
 const postStanding = routeAt(experienceTimeRoutes, '/:id/standing', 'post');
 
@@ -179,21 +178,6 @@ describe('setExperienceStanding', () => {
     expect(parse({ answer: 'gone', reasonCode: 'missing-from-rule', kindId: 2147483648 })).toBe(false);
   });
 
-  it('takes a founding only with a founded answer, with the founding the curator saw, and never a kind\'s (#3174)', () => {
-    const parse = (body: object) => postStanding.body!.safeParse(body).success;
-    const saw = { gone: false, founded: { year: 1930, month: null, day: null, span: null, circa: false } };
-    const day = { year: 1830, month: null, day: null };
-    expect(parse({ answer: 'founded', founded: day, reasonCode: 'place-history', expected: saw })).toBe(true);
-    // Null takes the founding off; the founding seen may be none.
-    expect(parse({ answer: 'founded', founded: null, reasonCode: 'place-history', expected: saw })).toBe(true);
-    expect(parse({ answer: 'founded', founded: day, reasonCode: 'place-history', expected: { gone: false, founded: null } })).toBe(true);
-    expect(parse({ answer: 'founded', reasonCode: 'place-history', expected: saw })).toBe(false);
-    expect(parse({ answer: 'founded', founded: day, reasonCode: 'place-history', expected: { gone: false } })).toBe(false);
-    expect(parse({ answer: 'gone', founded: day, reasonCode: 'missing-from-rule', expected: saw })).toBe(false);
-    expect(parse({ answer: 'founded', founded: day, reasonCode: 'place-history', kindId: 2, expected: saw })).toBe(false);
-    expect(parse({ answer: 'founded', founded: { year: 3000, month: null, day: null }, reasonCode: 'place-history', expected: saw })).toBe(false);
-  });
-
   it('takes a start only with a began answer, on a kind, with the start the curator saw (#3133)', () => {
     const parse = (body: object) => postStanding.body!.safeParse(body).success;
     const saw = { gone: false, began: null };
@@ -206,54 +190,5 @@ describe('setExperienceStanding', () => {
     expect(parse({ answer: 'began', kindId: 6, reasonCode: 'place-history', expected: saw })).toBe(false);
     expect(parse({ answer: 'stands', began: day, kindId: 6, reasonCode: 'place-history', expected: saw })).toBe(false);
     expect(parse({ answer: 'began', began: { year: 3000, month: null, day: null }, kindId: 6, reasonCode: 'place-history', expected: saw })).toBe(false);
-  });
-
-  it('writes a founding as the curator\'s, claims it, settles the held view and logs it as an edit (#3174)', async () => {
-    // The Gemäldegalerie, its founding read as 1930: the curator gives 1830, from the place's history.
-    const FOUNDED_ROW = { ...STOOD_ROW, says: 'founded', from_year: 1930 };
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5, source_id: 2 }] });
-    const { client, queries } = makeClient(false, false, [FOUNDED_ROW]);
-    mockedConnect.mockResolvedValue(client);
-
-    await answerRoute(postStanding, { user: ADMIN, params: { id: '5' }, body: {
-      answer: 'founded', founded: { year: 1830, month: null, day: null }, reasonCode: 'place-history', note: 'Opened in the Altes Museum',
-      expected: { gone: false, founded: { year: 1930, month: null, day: null, span: null, circa: false } },
-    } } as never, { json: vi.fn(), status: vi.fn().mockReturnThis() } as never);
-
-    const write = queries.findIndex(q => q.sql.includes('INSERT INTO place_periods'));
-    const [placeId, rows, sourceId, decidedBy] = queries[write].params;
-    expect([placeId, sourceId, decidedBy]).toEqual([5, 11, ADMIN.id]);
-    expect(JSON.parse(rows as string)).toEqual([expect.objectContaining({ says: 'founded', ordinal: 1, from_year: 1830, ended: false })]);
-    expect(queries.some(q => /UPDATE experiences[\s\S]*curated_fields = \(CASE WHEN 'founded' = ANY/.test(q.sql))).toBe(true);
-    const settled = queries.find(q => q.sql.includes('UPDATE record_period_questions q SET refused_at'));
-    expect(settled?.params).toEqual([5, ADMIN.id, 'founded', null]);
-    expect(logOf(queries)?.params[2]).toBe('edited');
-    expect(logOf(queries)?.params[8]).toBe('place-history');
-    expect(JSON.parse(logOf(queries)?.params[4] as string)).toEqual({
-      founded: {
-        old: { year: 1930, month: null, day: null, span: null, circa: false },
-        new: { year: 1830, month: null, day: null, span: null, circa: false },
-      },
-      note: 'Opened in the Altes Museum',
-    });
-  });
-
-  it('refuses a founding that changes nothing, or one another curator changed first (#3174)', async () => {
-    const FOUNDED_ROW = { ...STOOD_ROW, says: 'founded', from_year: 1830 };
-    const saw = (year: number) => ({ founded: { year, month: null, day: null, span: null, circa: false } });
-    for (const [given, seen, error] of [
-      [{ year: 1830, month: null, day: null }, saw(1830), 'Already answered'],
-      [null, saw(1930), 'Someone else changed the founding first'],
-    ] as const) {
-      const { client, queries } = makeClient(false, false, [FOUNDED_ROW]);
-      mockedConnect.mockResolvedValue(client);
-      const outcome = await answerFoundingUnderLock(5, ADMIN.id, null, { founded: given, reasonCode: 'place-history', expected: seen });
-      expect(outcome.refusal).toMatchObject({ status: 409, error: expect.stringContaining(error) });
-      expect(queries.some(q => q.sql.includes('INSERT INTO place_periods') || q.sql.includes('experience_curation_log'))).toBe(false);
-      expect(queries.at(-1)?.sql).toBe('ROLLBACK');
-    }
-    // A founding asks a correction's reasons, never a gone answer's.
-    expect((await answerFoundingUnderLock(5, ADMIN.id, null, { founded: null, reasonCode: 'missing-from-rule', expected: saw(1830) })).refusal)
-      .toEqual({ status: 400, error: 'Choose a reason this answer offers' });
   });
 });

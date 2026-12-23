@@ -11,7 +11,8 @@ import type { PoolClient } from 'pg';
 import type { CurationLogAction } from '@tyr/shared/curationLog';
 import type { DatedFact, DatedFactAct } from '@tyr/shared/datedFacts';
 import {
-  keyOfUse, latestDayOnEarth, periodsFault, PLACE_RUINED, PLACE_SECULAR, PLACE_USED, PLACES_OF_WORSHIP_KIND_ID, startOrder, type PlaceCondition,
+  keyOfUse, latestDayOnEarth, periodsFault, PLACE_FOUNDED, PLACE_RUINED, PLACE_SECULAR, PLACE_USED, PLACES_OF_WORSHIP_KIND_ID, startOrder,
+  type PlaceCondition,
 } from '@tyr/shared/lifetime';
 import { usesOfKinds } from '@tyr/shared/placeTypes';
 import type { LockedExperience } from '../../db/experienceWriter.js';
@@ -21,7 +22,9 @@ import {
 } from '../../db/placePeriodsWriter.js';
 import { MOST_USES } from '../../types/index.js';
 import { settleOtherUses } from './heldPeriods.js';
-import { sourceNameOf, whoseWord } from './kindStart.js';
+import { ART_MUSEUMS_KIND_ID } from '../../services/sync/places/kindStarts.js';
+import { loggedDate, sourceNameOf, whoseWord } from './kindStart.js';
+import { writeFounding } from './placeFounding.js';
 
 /** Why an act writes nothing, as the curator reads it. */
 export interface DatedFactRefusal { status: 400 | 409; error: string }
@@ -29,25 +32,28 @@ export interface DatedFactRefusal { status: 400 | 409; error: string }
 /** The act as the place's history names it: the period before, absent on an add, and after, absent on a removal. */
 export interface DatedFactMove { act: DatedFactAct; was?: SourcedPeriod; now?: SourcedPeriod }
 
+/** What an act writes: the list as it leaves it, the period before and after, and who acts. */
+export interface DatedFactWrite { periods: readonly SourcedPeriod[]; move: DatedFactMove; curatorId: number }
+
 type Client = Pick<PoolClient, 'query'>;
 
 export interface DatedFactRule {
-  /** "ruin", "span not in worship", "use": what a refusal calls one period. */
+  /** "ruin", "span not in worship", "use", "founding": what a refusal calls one period. */
   one: string;
   action: Extract<CurationLogAction, 'ruin_changed' | 'worship_changed' | 'edited'>;
   /** Whose word the list is, as its rows name it. */
   whose(client: Client, held: HeldPeriods | undefined): Promise<string | null>;
   /** What a period may be named on a place offered in these kinds; none where a period has no name. */
   choices(kindIds: readonly number[]): readonly { value: string; label: string }[];
-  /** Whether a period may be added on a place offered in these kinds. */
-  addable(kindIds: readonly number[]): boolean;
+  /** Whether a period may be added on a place offered in these kinds, with these fields its curators claimed. */
+  addable(kindIds: readonly number[], claims: readonly string[]): boolean;
   /** Why the period sent may not be one of this place's, or null. */
   barred(move: DatedFactMove, kindIds: readonly number[]): DatedFactRefusal | null;
   /**
    * Write the list as the curator's, with what moves with it, and what of
    * that the log names; or why it was not written.
    */
-  write(client: PoolClient, lock: LockedExperience, periods: readonly SourcedPeriod[], curatorId: number):
+  write(client: PoolClient, lock: LockedExperience, act: DatedFactWrite):
   Promise<{ refusal: DatedFactRefusal } | { moved: Record<string, unknown> }>;
   /** The act as the log's `details` keep it, the note aside. */
   logged(move: DatedFactMove): Record<string, unknown>;
@@ -70,10 +76,8 @@ function conditionFaultWords(fault: string, one: string): string {
 }
 
 /** The days of a condition's period as its history keeps them, to their precision. */
-function loggedDays(period: SourcedPeriod | undefined) {
-  const day = (d: SourcedDate | null | undefined) => (d ? { year: d.year, month: d.month, day: d.day, span: d.span, circa: d.circa } : null);
-  return { from: day(period?.from), until: day(period?.until) };
-}
+const loggedDays = (period: SourcedPeriod | undefined) =>
+  ({ from: loggedDate(period?.from ?? null), until: loggedDate(period?.until ?? null) });
 
 /**
  * A condition of the place (ADR-0267, ADR-0274): never an end, held within the
@@ -90,7 +94,7 @@ const condition = (says: PlaceCondition, { one, action }: Pick<DatedFactRule, 'o
   choices: () => [],
   addable: () => true,
   barred: () => null,
-  async write(client, lock, periods, curatorId) {
+  async write(client, lock, { periods, curatorId }) {
     const written = await writeConditions(client, lock, says, periods, { sourceId: CURATOR_SOURCE_ID, decidedBy: curatorId });
     if ('fault' in written) return refusal(400, conditionFaultWords(written.fault, one));
     if (written.bridged) await refuseAskedStanding(client, lock, curatorId);
@@ -134,7 +138,7 @@ export const DATED_FACT_RULES: Readonly<Record<DatedFact, DatedFactRule>> = {
     barred: ({ was, now }, kindIds) => (now && now.what !== was?.what && !usesOfKinds(kindIds).some(({ value }) => value === now.what)
       ? { status: 400, error: 'That is not a type of any kind this place is in. Nothing was saved. Choose one from the list' }
       : null),
-    async write(client, lock, periods, curatorId) {
+    async write(client, lock, { periods, curatorId }) {
       const uses = [...periods].sort(startOrder);
       if (uses.length > MOST_USES) return refusal(400, `A place holds at most ${MOST_USES} uses. Take one off first`);
       if (periodsFault(PLACE_USED, uses, latestDayOnEarth(new Date()))) {
@@ -146,5 +150,20 @@ export const DATED_FACT_RULES: Readonly<Record<DatedFact, DatedFactRule>> = {
       return { moved: {} };
     },
     logged: ({ was, now }) => ({ use: { old: loggedUse(was), new: loggedUse(now) } }),
+  },
+  /**
+   * The founding of the institution the place is (#3174, `placeFounding.ts`):
+   * offered to an art museum, since a bridge is not founded, and wherever a
+   * curator took one off, or one mis-click would hold for good.
+   */
+  founded: {
+    one: 'founding',
+    action: 'edited',
+    whose: whoseWord,
+    choices: () => [],
+    addable: (kindIds, claims) => kindIds.includes(ART_MUSEUMS_KIND_ID) || claims.includes(PLACE_FOUNDED),
+    barred: () => null,
+    write: (client, lock, { move, curatorId }) => writeFounding(client, lock, move, curatorId),
+    logged: ({ was, now }) => ({ [PLACE_FOUNDED]: { old: loggedDate(was?.from ?? null), new: loggedDate(now?.from ?? null) } }),
   },
 };

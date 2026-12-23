@@ -2,11 +2,11 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { PLACE_RUINED } from '@tyr/shared/lifetime';
 import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import { setPlaceStanding, writeConditions, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import { setPlaceStanding, writeConditions, writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import { writeLifetime } from '../../services/sync/lifetimeWrites.js';
-import { answerFoundingUnderLock } from './placeFounding.js';
-import { getExperienceStanding } from './standingController.js';
+import type { DatedFactChange } from '../../types/index.js';
+import { changeDatedFact, getDatedFacts } from './datedFactsController.js';
 
 /**
  * A curator's founding outlives the next run (#3174, ADR-0217 decision 3),
@@ -31,6 +31,17 @@ let runSource = 0;
 const year = (y: number): SourcedDate => ({ year: y, month: null, day: null, span: null, circa: false, property: 'P571', statement: null });
 const open = (from: SourcedDate): SourcedPeriod => ({ from, ended: false, until: null, ending: null, what: null });
 const shown = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false });
+
+const caller = () => ({ id: userId, role: 'admin' }) as Express.User;
+const since = <Day>(from: Day) => ({ from, ended: false, until: null });
+/** The curator's word on a founding, against the one their form showed: the year they give, or none to take it off. */
+const setFounding = (id: number, now: number | null, saw: number, reasonCode: DatedFactChange['reasonCode'] = 'place-history') => {
+  const act = { fact: 'founded' as const, seen: since(shown(saw)), reasonCode };
+  return changeDatedFact({
+    params: { id }, caller: caller(),
+    body: now === null ? { ...act, act: 'remove' } : { ...act, act: 'change', period: since({ year: now, month: null, day: null }) },
+  });
+};
 
 /** The run reads the place's item: founded in one year and standing from it, or from its building's own, through the gate on a place readers see. */
 async function runReads(id: number, from: number, stoodFrom = from): Promise<void> {
@@ -106,10 +117,7 @@ describe("a curator's founding is the curator's, and the next run keeps it (#317
       { says: 'stood', from_year: 1930, source_id: runSource, decided_by: null },
     ]);
 
-    const outcome = await answerFoundingUnderLock(GALLERY, userId, null, {
-      founded: { year: 1830, month: null, day: null }, reasonCode: 'place-history', expected: { founded: shown(1930) },
-    });
-    expect(outcome).toEqual({ result: { experienceId: GALLERY, gone: false } });
+    expect(await setFounding(GALLERY, 1830, 1930)).toEqual({ experienceId: GALLERY });
     // The founding is the curator's; the standing it started moves with it and stays the run's: "Founded 1830", no "since 1930".
     const corrected = [
       { says: 'founded', from_year: 1830, source_id: CURATOR_SOURCE_ID, decided_by: userId },
@@ -131,9 +139,7 @@ describe("a curator's founding is the curator's, and the next run keeps it (#317
 
   it('leaves a building\'s own start where it is: the Uffizi stands from 1560 whichever year its gallery was founded', async () => {
     await runReads(UFFIZI, 1765, 1560);
-    await answerFoundingUnderLock(UFFIZI, userId, null, {
-      founded: { year: 1581, month: null, day: null }, reasonCode: 'place-history', expected: { founded: shown(1765) },
-    });
+    await setFounding(UFFIZI, 1581, 1765);
     const kept = [
       { says: 'founded', from_year: 1581, source_id: CURATOR_SOURCE_ID, decided_by: userId },
       { says: 'stood', from_year: 1560, source_id: runSource, decided_by: null },
@@ -151,9 +157,7 @@ describe("a curator's founding is the curator's, and the next run keeps it (#317
       const ruin: SourcedPeriod = { from: year(1850), ended: true, until: year(1900), ending: null, what: null };
       expect(await writeConditions(client, locked!.lock, PLACE_RUINED, [ruin], { sourceId: CURATOR_SOURCE_ID, decidedBy: userId })).toEqual({ bridged: false });
     });
-    await answerFoundingUnderLock(GALLERY, userId, null, {
-      founded: { year: 1930, month: null, day: null }, reasonCode: 'place-history', expected: { founded: shown(1830) },
-    });
+    await setFounding(GALLERY, 1930, 1830);
     const kept = [
       { says: 'founded', from_year: 1930, source_id: CURATOR_SOURCE_ID, decided_by: userId },
       { says: 'stood', from_year: 1830, source_id: runSource, decided_by: null },
@@ -172,9 +176,7 @@ describe("a curator's founding is the curator's, and the next run keeps it (#317
       const locked = await lockExperience(client, GALLERY);
       expect(await setPlaceStanding(client, locked!.lock, { gone: false }, userId)).toBeNull();
     });
-    await answerFoundingUnderLock(GALLERY, userId, null, {
-      founded: { year: 1830, month: null, day: null }, reasonCode: 'place-history', expected: { founded: shown(1930) },
-    });
+    await setFounding(GALLERY, 1830, 1930);
     expect((await lists(GALLERY))[1]).toEqual({ says: 'stood', from_year: 1930, source_id: CURATOR_SOURCE_ID, decided_by: userId });
     const { rows: [log] } = await pool.query<{ details: Record<string, unknown> }>(
       'SELECT details FROM experience_curation_log WHERE experience_id = $1', [GALLERY]);
@@ -183,25 +185,50 @@ describe("a curator's founding is the curator's, and the next run keeps it (#317
 
   it('takes a founding off, and the next run that reads it again puts none back and asks nothing', async () => {
     await runReads(UFFIZI, 1560);
-    const outcome = await answerFoundingUnderLock(UFFIZI, userId, null, {
-      founded: null, reasonCode: 'place-history', expected: { founded: shown(1560) },
-    });
-    expect(outcome.result).toEqual({ experienceId: UFFIZI, gone: false });
+    await setFounding(UFFIZI, null, 1560);
     expect(await lists(UFFIZI)).toEqual([{ says: 'stood', from_year: 1560, source_id: runSource, decided_by: null }]);
     const { rows: [place] } = await pool.query<{ claims: string[] }>('SELECT curated_fields AS claims FROM experiences WHERE id = $1', [UFFIZI]);
     expect(place.claims).toEqual(['founded']);
-    // The dialog is told the founding is the curator's, so it offers one back on a place outside Art Museums.
-    const caller = { id: userId, role: 'admin' } as Express.User;
-    expect(await getExperienceStanding({ params: { id: UFFIZI }, caller })).toMatchObject({ founded: null, foundingByCurator: true });
 
     await runReads(UFFIZI, 1560);
     expect(await lists(UFFIZI)).toEqual([{ says: 'stood', from_year: 1560, source_id: runSource, decided_by: null }]);
     expect(await standingAsked(UFFIZI)).toBe(false);
   });
 
+  it("settles a source's asked founding with the curator's, changed and taken off alike", async () => {
+    for (const now of [1830, null]) {
+      await pool.query("UPDATE experiences SET curated_fields = '{}'::varchar[] WHERE id = $1", [GALLERY]);
+      await inTransaction(async (client) => {
+        const locked = await lockExperience(client, GALLERY);
+        await writePlacePeriods(client, locked!.lock, 'founded', [open(year(1930))], { sourceId: runSource, decidedBy: null });
+      });
+      await pool.query(
+        `INSERT INTO record_period_questions (record_id, of_membership, says, asked_at)
+         SELECT id, false, 'founded', NOW() FROM source_records WHERE experience_id = $1
+         ON CONFLICT (record_id, of_membership, says) DO UPDATE SET asked_at = NOW(), refused_at = NULL, refused_by = NULL`, [GALLERY]);
+      expect(await asked(GALLERY, 'founded')).toBe(true);
+      await setFounding(GALLERY, now, 1930);
+      expect(await asked(GALLERY, 'founded')).toBe(false);
+    }
+  });
+
+  it('offers a founding on an art museum that holds none, and one a curator took off back on a place outside Art Museums', async () => {
+    const offered = async () => (await getDatedFacts({ params: { id: UFFIZI }, caller: caller() })).facts.find(({ fact }) => fact === 'founded');
+    expect(await offered()).toMatchObject({ periods: [], addable: true });
+    await runReads(UFFIZI, 1560);
+    expect(await offered()).toMatchObject({ periods: [{ from: { year: 1560 }, ended: false, until: null }], addable: false });
+    await setFounding(UFFIZI, null, 1560);
+    await pool.query(
+      `UPDATE source_records r SET kind_id = s.kind_id, source_id = s.id FROM experience_sources s
+        WHERE r.experience_id = $1 AND s.name = 'Archaeology'`, [UFFIZI]);
+    expect(await offered()).toMatchObject({ periods: [], addable: true });
+    await pool.query("UPDATE experiences SET curated_fields = '{}'::varchar[] WHERE id = $1", [UFFIZI]);
+    expect(await offered()).toMatchObject({ periods: [], addable: false });
+  });
+
   it('fills the founding again once the claim is gone: the claim is what keeps it off', async () => {
     await runReads(UFFIZI, 1560);
-    await answerFoundingUnderLock(UFFIZI, userId, null, { founded: null, reasonCode: 'other', expected: { founded: shown(1560) } });
+    await setFounding(UFFIZI, null, 1560, 'other');
     await pool.query("UPDATE experiences SET curated_fields = '{}'::varchar[] WHERE id = $1", [UFFIZI]);
     await runReads(UFFIZI, 1560);
     expect((await lists(UFFIZI))[0]).toEqual({ says: 'founded', from_year: 1560, source_id: runSource, decided_by: null });

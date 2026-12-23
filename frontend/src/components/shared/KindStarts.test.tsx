@@ -25,7 +25,7 @@ const on = (year: number) => ({ year, month: null, day: null, span: null, circa:
 function standing(since: number | null, built: number): PlaceStanding {
   return {
     gone: false, periods: [{ from: on(built), ended: false, until: null, ending: null }], kinds: [],
-    source: 'UNESCO World Heritage Sites', item: null, byCurator: false, founded: null, foundingByCurator: false,
+    source: 'UNESCO World Heritage Sites', item: null, byCurator: false,
     starts: [{
       kindId: MONUMENTS, kindName: 'Monuments & memorials', type: 'memorial', since: since === null ? null : on(since),
       source: since === null ? null : 'Curators', canAnswer: true,
