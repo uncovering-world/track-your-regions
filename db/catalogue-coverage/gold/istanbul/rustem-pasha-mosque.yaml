@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rustem-pasha-mosque
+ids: {wikidata: Q1137511}
+statements:
+  name: Rüstem Pasha Mosque
+  alias: [Rüstem Paşa Camii, Rustem Pasha Mosque]
+  shape: point
+  location: {lat: 41.01759, lon: 28.96875}
+  outline: {osm: way/175518494}
+  placed_in: Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1561", until: "1563", source: "https://en.wikipedia.org/wiki/Rüstem_Pasha_Mosque", note: "years of both infoboxes; the Turkish text thinks it finished between 1562 and 1564"}
+  maker: {value: Mimar Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Rüstem_Pasha_Mosque"}
+  use:
+    - {value: mosque, from: "1563", source: "https://en.wikipedia.org/wiki/Rüstem_Pasha_Mosque"}
+    - {value: film store, until: "", source: "https://en.wikipedia.org/wiki/Rüstem_Pasha_Mosque", note: "some time before the last restoration; undated on the page"}
+  closure: {from: "2016", until: "2020-11-20", source: "https://www.vgm.gov.tr/news/the-rustempasa-mosque-was-opened-to-worship-after-restoration", note: "restored and its foundations strengthened; reopened with a Friday prayer. The English article has it reopened in 2021"}
+  access: {value: open, source: "https://istanbulclues.com/rustem-pasha-mosque/", note: "09:00-18:00 as of 2025, summer and winter; shut from about half an hour before each call to prayer until after the prayer, about an hour in all. Free, as most of the city's mosques are by the same guide's list; modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  address: "Hasırcılar Caddesi 62"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rüstem_Pasha_Mosque"
+  stood: {from: "1563", source: "https://en.wikipedia.org/wiki/Rüstem_Pasha_Mosque"}
+  picture: "Rüstem Pasha Mosque in 2024 5321.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Rüstem_Pasha_Mosque"
+  - "https://tr.wikipedia.org/wiki/Rüstem_Paşa_Camii"
+  - "https://www.vgm.gov.tr/news/the-rustempasa-mosque-was-opened-to-worship-after-restoration"
+  - "https://istanbulclues.com/rustem-pasha-mosque/"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+unmodelled: []
+notes: |
+  A small mosque in the market streets of Eminönü near the Spice Bazaar, its walls and its porch covered with İznik
+  tiles of many designs. It stands on a platform over shops. Built for the grand vizier Rüstem Pasha, husband of
+  Mihrimah Sultan, who died in 1561: the sultan authorised the works in 1562, by the English article, whose text calls
+  the dating of the mosque difficult. An older small mosque stood on the ground. He is not buried here: his tomb is at
+  the Şehzade Mosque.

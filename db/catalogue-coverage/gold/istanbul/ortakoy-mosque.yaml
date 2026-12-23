@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ortakoy-mosque
+ids: {wikidata: Q176380}
+statements:
+  name: Ortaköy Mosque
+  alias: [Büyük Mecidiye Camii, Büyük Mecidiye Mosque, Ortaköy Camii, Grand Mecidiye Mosque]
+  shape: point
+  location: {lat: 41.04733, lon: 29.02681}
+  outline: {osm: way/498861735}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  within: {value: ortakoy, source: "https://en.wikipedia.org/wiki/Ortaköy_Mosque", note: "on the waterfront of the quarter"}
+  construction:
+    - {from: "1853", until: "1856?", source: "https://en.wikipedia.org/wiki/Ortaköy_Mosque", note: "finished about 1854 or 1856, since scholars differ; 1853 is the Turkish article's year"}
+    - {from: "1909", until: "1909", source: "https://tr.wikipedia.org/wiki/Büyük_Mecidiye_Camii", note: "repaired after the earthquake of 1894; its fluted minarets, which had fallen, were built again without the fluting"}
+    - {from: "196X", until: "1969", source: "https://en.wikipedia.org/wiki/Ortaköy_Mosque", note: "the foundations strengthened and the dome built anew in concrete"}
+  maker:
+    - {value: Garabet Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Ortaköy_Mosque", note: "with his son; the Turkish article names the son alone"}
+    - {value: Nigoğayos Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Ortaköy_Mosque"}
+  use:
+    - {value: mosque, from: "1856?", source: "https://en.wikipedia.org/wiki/Ortaköy_Mosque"}
+  closure:
+    - {from: "196X", until: "1969", source: "https://tr.wikipedia.org/wiki/Büyük_Mecidiye_Camii", note: "shut to worship while the dome was rebuilt"}
+    - {from: "2011", until: "2014-06-06", source: "https://tr.wikipedia.org/wiki/Büyük_Mecidiye_Camii", note: "restored by the Directorate General of Foundations and opened again to worship and visits"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-ortakoy-mosque/", note: "09:00-18:00 as of 2025, summer and winter; shut from about half an hour before each call to prayer until after the prayer. Free; modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ortaköy_Mosque"
+  stood: {from: "1856?", source: "https://en.wikipedia.org/wiki/Ortaköy_Mosque"}
+  picture: "Istanbul asv2020-02 img60 Ortaköy Mosque.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Ortaköy_Mosque"
+  - "https://tr.wikipedia.org/wiki/Büyük_Mecidiye_Camii"
+  - "https://visit.istanbul/ortakoy-mosque"
+  - "https://istanbulclues.com/istanbul-ortakoy-mosque/"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"
+unmodelled: []
+notes: |
+  The small, ornate mosque at the water's edge on the pier square of Ortaköy, photographed with the Bosphorus Bridge
+  behind it. Sultan Abdülmecid I had it built, and some of the calligraphy inside is his own hand. The architects,
+  Armenian father and son, also built the Dolmabahçe Palace.
+  A small mosque of 1720 stood on the ground before, ruined in the Patrona Halil uprising of 1731.
+  Repaired in 1862 and 1866 as well, and restored after a fire in 1984, a minor one by the English article and a great
+  one by the Turkish.

@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: istanbul-archaeology-museums
+ids: {wikidata: Q636978}
+statements:
+  name: Istanbul Archaeology Museums
+  alias: [İstanbul Arkeoloji Müzeleri, Istanbul Archaeological Museums, İstanbul Arkeoloji Müzesi, Müze-i Hümayun, Imperial Museum, Asar-ı Atika Müzesi]
+  shape: area
+  location: {lat: 41.01167, lon: 28.98139}
+  outline: {osm: way/335374188}
+  placed_in: Turkey > Istanbul > Fatih
+  founded: {from: "1869", source: "https://en.wikipedia.org/wiki/Istanbul_Archaeology_Museums", note: "as the Imperial Museum, in Hagia Irene"}
+  construction:
+    - {from: "1472", until: "1472", source: "https://en.wikipedia.org/wiki/Tiled_Kiosk", note: "the Tiled Kiosk, a pavilion of Topkapı Palace for Mehmed II; the year is on the tiles over its door"}
+    - {from: "17XX", until: "17XX", source: "https://en.wikipedia.org/wiki/Tiled_Kiosk", note: "the portico of the Tiled Kiosk rebuilt"}
+    - {from: "1883", until: "1883", source: "https://muze.gov.tr/muze-detay?SectionId=IAR01&DistId=IAR", note: "the building of the Ancient Orient, put up as the school of fine arts"}
+    - {from: "1881", until: "1891-06-13", source: "https://en.wikipedia.org/wiki/Istanbul_Archaeology_Museums", note: "the main building; its end is the day it opened"}
+    - {from: "1903", until: "1907", source: "https://tr.wikipedia.org/wiki/İstanbul_Arkeoloji_Müzeleri", note: "the north wing in 1903 and the south wing in 1907"}
+    - {from: "1969", until: "1983", source: "https://tr.wikipedia.org/wiki/İstanbul_Arkeoloji_Müzeleri", note: "the annexe at the south-east"}
+  maker: {value: Alexandre Vallaury, role: architect, source: "https://muze.gov.tr/muze-detay?SectionId=IAR01&DistId=IAR", note: "the main building and the school that is now the Museum of the Ancient Orient"}
+  use:
+    - {value: pleasure pavilion of the palace, from: "1472", until: "", source: "https://en.wikipedia.org/wiki/Tiled_Kiosk", note: "the Tiled Kiosk"}
+    - {value: museum, from: "1891-06-13", source: "https://en.wikipedia.org/wiki/Istanbul_Archaeology_Museums", note: "the main building; the infobox prints 13 July"}
+    - {value: museum, from: "1875", until: "1891", source: "https://en.wikipedia.org/wiki/Tiled_Kiosk", note: "the Imperial Museum in the Tiled Kiosk; the ministry's page has the kiosk opened to visitors in 1880"}
+    - {value: school of fine arts, from: "1883", until: "1917", source: "https://muze.gov.tr/muze-detay?SectionId=IAR01&DistId=IAR", note: "the building of the Ancient Orient"}
+    - {value: museum, from: "1935", source: "https://en.wikipedia.org/wiki/Istanbul_Archaeology_Museums", note: "the Museum of the Ancient Orient in the former school"}
+    - {value: museum, from: "1953", source: "https://en.wikipedia.org/wiki/Tiled_Kiosk", note: "the Tiled Kiosk, for Turkish and Islamic art; later joined to these museums"}
+  access: {value: open, source: "https://muze.gov.tr/muze-detay?SectionId=IAR01&DistId=IAR", note: "every day 09:00-18:30, ticket office to 17:30, EUR 15 for the three buildings. The official table for 1 October 2026 to 1 April 2027 keeps those hours. The main entrance is on Gülhane Square since 2026"}
+  season_rule: {value: "Open every day of the week", source: "https://muze.gov.tr/muze-detay?SectionId=IAR01&DistId=IAR"}
+  visible: something
+  address: "Alemdar Caddesi, Osman Hamdi Bey Yokuşu, Gülhane"
+  website: "https://muze.gov.tr/muze-detay?SectionId=IAR01&DistId=IAR"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Archaeology_Museums"
+  stood: {from: "1891", source: "https://en.wikipedia.org/wiki/Istanbul_Archaeology_Museums"}
+  picture: "Istanbularcheology.jpg"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Archaeology_Museums"
+  - "https://tr.wikipedia.org/wiki/İstanbul_Arkeoloji_Müzeleri"
+  - "https://en.wikipedia.org/wiki/Tiled_Kiosk"
+  - "https://tr.wikipedia.org/wiki/Çinili_Köşk"
+  - "https://muze.gov.tr/muze-detay?SectionId=IAR01&DistId=IAR"
+  - "https://muze.gen.tr/muze-detay/arkeoloji"
+  - "https://www.aa.com.tr/en/culture/istanbul-archaeological-museums-renewed-after-extensive-restoration/4061097"
+  - "https://tr.euronews.com/kultur/2026/09/20/istanbul-arkeoloji-muzelerinde-donusum-54-bin-cini-restore-edildi"
+  - "https://istanbulclues.com/istanbul-archaeological-museum-entrance-fee/"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled:
+  - fact: "The main building of the Istanbul Archaeology Museums was restored in stages from 2011 and reopened to visitors in 2021"
+    class: part-state
+    missing: "the closure of one building of a museum of three, which has no file of its own"
+  - fact: "The Museum of the Ancient Orient, one of the three buildings of the Istanbul Archaeology Museums, was shut for restoration from January 2023 and reopened on 6 July 2026"
+    class: part-state
+    missing: "the closure of one building of a museum of three, which has no file of its own"
+  - fact: "The Tiled Kiosk of the Istanbul Archaeology Museums was shut for restoration from January 2023; its galleries were shown renewed in the summer of 2026"
+    class: part-state
+    missing: "the closure of one building of a museum of three, which has no file of its own"
+  - fact: "The architect of the Tiled Kiosk is not known: it is ascribed to an unknown Persian, and some sources name Atik Sinan"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  Three buildings round one yard below the first court of Topkapı Palace: the main, neoclassical one with the
+  sarcophagi of Sidon, the Museum of the Ancient Orient and the Tiled Kiosk with its tiles and ceramics. About a
+  million objects. Osman Hamdi Bey, director from 1881, had the main building made for the finds of Sidon; the
+  ministry calls the museums Turkey's first. They hold tablets of the peace treaty between Egypt and the Hittites, and
+  the Alexander Sarcophagus, which has a file.
+  What was open at the end of 2026: the agency Anadolu and Euronews, both of September 2026, tell of all three
+  buildings renewed; the day the Tiled Kiosk opened again is on no page read, only that a figure of Osman Hamdi Bey
+  was shown to its visitors from 14 July. muze.gen.tr still has both small museums shut, and lists halls 1 and 16-20,
+  the upper floor and others of the main building as closed: ask at the door.
+  Other years on the pages: the infobox opens the main building on 13 July 1891 and the text on 13 June, as do the
+  Turkish article and muze.gen.tr; Istanbul Clues builds it in 1897-1901. The survey's "Museum of the Ancient Orient"
+  and "Tiled Kiosk" are parts, so they are no aliases. `stood` is the main building's.

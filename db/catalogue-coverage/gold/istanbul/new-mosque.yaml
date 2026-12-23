@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-mosque
+ids: {wikidata: Q911720}
+statements:
+  name: New Mosque
+  alias: [Yeni Cami, Yeni Camii, Valide Sultan Mosque, Valide Sultan Camii, New Valide Sultan Mosque, Yeni Valide Sultan Camii]
+  shape: point
+  location: {lat: 41.01688, lon: 28.97214}
+  outline: {osm: relation/7574356}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: eminonu, source: "https://en.wikipedia.org/wiki/Eminönü", note: "it overlooks the main square of the quarter"}
+  construction:
+    - {from: "1597", until: "1603", source: "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul", note: "begun for Safiye Sultan and given up at Mehmed III's death; the first stone is of April 1598 by the Turkish article"}
+    - {from: "1660", until: "1663", source: "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul", note: "taken up again for Turhan Sultan after the great fire and finished in 1663; inaugurated in 1665. The Tombs Museum has Turhan's tomb of 1663"}
+    - {from: "1724", until: "1725", source: "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul", note: "a library for Ahmed III beside the tomb"}
+    - {from: "1816", until: "1816", source: "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul", note: "a small house at the corner of the court, south of the mosque"}
+  maker:
+    - {value: Davud Ağa, role: architect, source: "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul", note: "the first design; he died in 1599 by this article, in 1598 by another page"}
+    - {value: Dalgıç Ahmed Ağa, role: architect, source: "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul", note: "from Davud Ağa's death to 1603"}
+    - {value: Mustafa Ağa, role: architect, source: "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul", note: "the completion from 1660"}
+  use:
+    - {value: mosque, from: "1665", source: "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul"}
+  closure: {from: "2016", until: "2023-01-06", source: "https://tr.wikipedia.org/wiki/Yeni_Cami", note: "restored by the Directorate General of Foundations and opened to worship again, by Türkiye Gazetesi after the Friday prayer of 6 January; no page read says whether some of it stayed open meanwhile"}
+  access: {value: open, source: "https://istanbulclues.com/new-valide-mosque/", note: "09:00-18:30 as of April 2025, outside prayers: shut from about half an hour before each until about half an hour after the call. Free, as most of the city's mosques are by the same guide's list; modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  commemorates: {value: Q621548, source: "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul", note: "Turhan Sultan, who had it finished and lies in its tomb"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul"
+  stood: {from: "1663", source: "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul"}
+  picture: "New Mosque in 2025 (54504109092) (cropped).jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul"
+  - "https://tr.wikipedia.org/wiki/Yeni_Cami"
+  - "https://de.wikipedia.org/wiki/Yeni_Cami_(Istanbul)"
+  - "https://istanbulclues.com/new-valide-mosque/"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://www.islamveihsan.com/restore-edilen-eminonu-yeni-cami-ibadete-acildi.html"
+  - "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+  - "https://www.turkiyegazetesi.com.tr/gundem/restore-edilen-yeni-camii-ibadete-aciliyor-erdogandan-onemli-aciklamalar-940021"
+  - "https://en.wikipedia.org/wiki/Eminönü"
+unmodelled:
+  - fact: "The tomb of Turhan Sultan at the New Mosque keeps its own hours, 08:30-17:00 and shut on Mondays by the table for 1 October 2026 to 1 April 2027"
+    class: part-state
+    missing: "the hours and closing days of one building of a complex that has no file of its own"
+notes: |
+  The mosque by the Galata Bridge at Eminönü, not the Yeni Valide Mosque of Üsküdar, which has its own file. Two queen
+  mothers built it: Safiye Sultan from 1597 and Turhan Sultan from 1660. In between it stood unfinished and fell into
+  ruin, and the fire of 1660 damaged it; Murad IV gave up a start in 1637 for the cost. The Spice Bazaar was built as
+  its market and has its own file. The tomb holds Turhan, her son Mehmed IV and five later sultans.

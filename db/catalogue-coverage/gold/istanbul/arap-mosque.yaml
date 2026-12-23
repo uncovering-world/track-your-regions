@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arap-mosque
+ids: {wikidata: Q642478}
+statements:
+  name: Arap Mosque
+  alias: [Arap Camii, Arab Mosque, Galata Camii, San Domenico, San Paolo]
+  shape: point
+  location: {lat: 41.02444, lon: 28.97083}
+  outline: {osm: way/175518809}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://www.openstreetmap.org/relation/1765892", note: "by its point, inside OpenStreetMap's outline"}
+  construction:
+    - {from: "1323", until: "1325", source: "https://en.wikipedia.org/wiki/Arap_Mosque", note: "the Dominicans' church, near or above a chapel of Saint Paul of 1233; the start is the infobox's alone"}
+    - {from: "1734", until: "1735", source: "https://en.wikipedia.org/wiki/Arap_Mosque", note: "repaired for Saliha Sultan after the fire of 1731, its windows and portal changed from Gothic to Ottoman"}
+    - {from: "1868", until: "1868", source: "https://en.wikipedia.org/wiki/Arap_Mosque", note: "the ablution fountain in the court, for Adile Sultan"}
+    - {from: "1913", until: "1919", source: "https://en.wikipedia.org/wiki/Arap_Mosque", note: "rebuilt in part by Giridli Hasan Bey, no page says in what role: the wooden roof and galleries of today, and the building made lower"}
+  use:
+    - {value: church, from: "1325", until: "1475?", source: "https://en.wikipedia.org/wiki/Arap_Mosque", note: "Roman Catholic, of the Dominicans; in Genoese hands after 1453"}
+    - {value: mosque, from: "1475?", source: "https://en.wikipedia.org/wiki/Arap_Mosque", note: "made one between 1475 and 1478 for Mehmed II; the Turkish article gives 1475 in one place and says after 1453 in another"}
+  dedicated_to:
+    - {value: Q44091, source: "https://en.wikipedia.org/wiki/Arap_Mosque", note: "Saint Dominic, officially, as a church, from 1325 until it became a mosque"}
+    - {value: Q9200, source: "https://en.wikipedia.org/wiki/Arap_Mosque", note: "Saint Paul: the chapel of 1233, whose name the people kept for the church until it became a mosque"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-best-mosques/", note: "free; most mosques of the page's list let visitors in from about 08:30, to about 17:00 in winter and 19:30 in summer, with a pause round each prayer and longer round Friday noon. Modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  address: "Galata Mahkemesi Sokak"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arap_Mosque"
+  stood: {from: "1325", source: "https://en.wikipedia.org/wiki/Arap_Mosque"}
+  picture: "Istanbul asv2021-10 img03 Arap Mosque.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Arap_Mosque"
+  - "https://tr.wikipedia.org/wiki/Arap_Camii"
+  - "https://visit.istanbul/arap-mosque"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://www.openstreetmap.org/relation/1765892"
+unmodelled: []
+notes: |
+  A Gothic church of the Dominicans, the only one of its time left in Istanbul, that has been a mosque since the
+  1470s; its square bell tower with a pointed cap is the minaret. On the same ground stood a Byzantine church of the
+  6th century, of which a piece of wall survives, then the chapel of Saint Paul from 1233.
+  It got its name from Muslims of Andalusia, settled here by Bayezid II at the end of the 15th century.
+  A later tradition, told on the city's own page and on a board outside, has an Arab army found it as a mosque in 717
+  or 715; the English article calls this an Ottoman-era legend.
+  Genoese tombstones found under its floor in 1913-1919 went to the Archaeology Museum. The last restoration ended in
+  2013; no page read says that it was shut.

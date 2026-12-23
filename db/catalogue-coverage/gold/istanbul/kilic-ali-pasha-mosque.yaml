@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kilic-ali-pasha-mosque
+ids: {wikidata: Q862848}
+statements:
+  name: Kılıç Ali Pasha Mosque
+  alias: [Kılıç Ali Paşa Camii, Kilic Ali Pasha Mosque, Kılıç Ali Pasha Complex]
+  shape: point
+  location: {lat: 41.02637, lon: 28.98093}
+  outline: {osm: way/165574748}
+  placed_in: Turkey > Istanbul > Beyoğlu
+  within: {value: beyoglu, source: "https://www.openstreetmap.org/relation/1765892", note: "by its point, inside OpenStreetMap's outline"}
+  construction:
+    - {from: "1578", until: "1580", source: "https://en.wikipedia.org/wiki/Kılıç_Ali_Pasha_Complex", note: "the mosque; two inscriptions in it date it AH 988, which is 1580"}
+    - {from: "1580", until: "1587", source: "https://en.wikipedia.org/wiki/Kılıç_Ali_Pasha_Complex", note: "the rest of the complex: the bath was finished in 1583, the tomb in 1587 by the Tombs Museum"}
+  maker: {value: Mimar Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Kılıç_Ali_Pasha_Complex", note: "the mosque, the bath and the tomb; the madrasa may not be his, since it is not in the list of his works"}
+  use:
+    - {value: mosque, from: "1580", source: "https://en.wikipedia.org/wiki/Kılıç_Ali_Pasha_Complex"}
+    - {value: public bath, from: "1583", source: "https://en.wikipedia.org/wiki/Kılıç_Ali_Pasha_Complex", note: "the hamam to the right of the mosque"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-best-mosques/", note: "free; most mosques of the page's list let visitors in from about 08:30, to about 17:00 in winter and 19:30 in summer, with a pause round each prayer and longer round Friday noon. Modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  commemorates: {value: Q465269, source: "https://en.wikipedia.org/wiki/Kılıç_Ali_Pasha_Complex", note: "Kılıç Ali Pasha, grand admiral, who built it and lies in the tomb in its graveyard"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kılıç_Ali_Pasha_Complex"
+  stood: {from: "1580", source: "https://en.wikipedia.org/wiki/Kılıç_Ali_Pasha_Complex"}
+  picture: "Kılıç Ali Pasha Complex.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kılıç_Ali_Pasha_Complex"
+  - "https://tr.wikipedia.org/wiki/Kılıç_Ali_Paşa_Camii"
+  - "https://visit.istanbul/kilic-ali-pasha-mosque"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+  - "https://www.openstreetmap.org/relation/1765892"
+unmodelled:
+  - fact: "Whether Sinan designed the madrasa of the Kılıç Ali Pasha Mosque is in doubt: it is missing from the official list of his works"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  The grand admiral's mosque at Tophane, a small Hagia Sophia in plan, by Sinan, who was then in his 90s by the
+  English article. It was raised on ground won from the sea, because an admiral, the story goes, should build there;
+  today the water before it is filled in and it faces the cruise terminal of Galataport. In the story of the English
+  article the one who says so is the grand vizier Rüstem Pasha, who had been dead since 1561; in the Turkish one it is
+  Murad III.
+  A Turkish researcher claimed from the foundation's papers that Cervantes worked on the building as a slave. The
+  mosque, the tomb and the bath were restored in 2011 and the rest by 2015, by the Turkish article; no page read says
+  that the mosque was shut. The tomb is not on the official list of tombs open this winter.

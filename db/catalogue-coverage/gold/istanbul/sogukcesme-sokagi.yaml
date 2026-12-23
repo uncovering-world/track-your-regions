@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sogukcesme-sokagi
+ids: {wikidata: Q3300856}
+statements:
+  name: Soğukçeşme Sokağı
+  alias: [Soğukçeşme Street, Street of the Cold Fountain, Cold Fountain Street]
+  shape: point
+  location: {lat: 41.0093, lon: 28.9802}
+  line: [{osm: way/109156259}, {osm: way/1465114535}]
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://en.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "in the neighbourhood, by the article"}
+  construction:
+    - {from: "1800", until: "1800", source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "the marble fountain that gives the street its name, of Selim III's time"}
+    - {from: "1985", until: "1986", source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "all the buildings between Hagia Sophia and the palace wall pulled down and built anew in concrete clad with wood, the gaps between them filled with houses of the same look"}
+    - {from: "1994", until: "1994", source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "a four-storey mansion on the slope rebuilt from old photographs and opened as a hotel"}
+  maker:
+    - {value: Mustafa Pehlivanoğlu, role: architect, source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "1985-86: the cistern and the fourth guest house onward"}
+    - {value: Hüseyin Başçetinçelik, role: architect, source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "1985-86: the library, with Hatice Karakaya"}
+    - {value: Hatice Karakaya, role: architect, source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "1985-86: the library"}
+    - {value: Alpaslan Koyunlu, role: architect, source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "1985-86: the first guest house"}
+    - {value: Han Tümertekin, role: architect, source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "1985-86: the second guest house, with Reşit Soley"}
+    - {value: Reşit Soley, role: architect, source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "1985-86: the second guest house"}
+    - {value: Ülkü Altınoluk, role: architect, source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "1985-86: the third guest house"}
+  use:
+    - {value: housing, until: "1985", source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "families tied to Hagia Sophia and the palace, later others of the middle class"}
+    - {value: hotel, from: "1986", source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "nine of the houses, now the Hagia Sofia Mansions by the English article"}
+    - {value: library, from: "1986", source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "one house, the İstanbul Kitaplığı of the Çelik Gülersoy Foundation"}
+    - {value: car repair shop, until: "1985", source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "the Roman cistern, half filled with earth"}
+    - {value: restaurant, from: "1987", source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı", note: "the cistern, cleared in 1985-1987"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "a car-free public street"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Soğukçeşme_Sokağı"
+  stood: {from: "17XX", source: "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı"}
+  picture: "Sogukcesme Sokagi Istanbul 2007 002.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Soğukçeşme_Sokağı"
+  - "https://tr.wikipedia.org/wiki/Soğukçeşme_Sokağı"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+unmodelled:
+  - fact: "Fahri Korutürk, sixth president of Turkey, was born in 1903 in a house on Soğukçeşme Sokağı"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+  - fact: "The wooden Ottoman houses of Soğukçeşme Sokağı are copies of 1985-1986 in concrete clad with wood; the houses they imitate were pulled down for them"
+    class: lost-original
+    missing: "the original of a copy that no longer exists: replica_of names a place that stands"
+notes: |
+  A short street between Hagia Sophia and the wall of Topkapı Palace, going down to the gate of Gülhane Park, with
+  houses on one side. Old in it: the palace wall, the cistern, the fountain of 1800, the gates of Hagia Sophia's
+  precinct, and, by the Turkish article, three ruined wooden houses on the slope. New: the pastel houses with bay
+  windows, put up in 1985-1986 on the initiative of Çelik Gülersoy. The English article calls that a restoration and
+  yet says that the wood is only a veneer on concrete; the Turkish says plainly that all were pulled down. The street
+  is thought to have taken shape in the 18th century: the oldest deed is of 7 July 1784. Wikivoyage's fountain of
+  1728, that of Ahmed III, is another one, by the palace gate.

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eyup-sultan-mosque
+ids: {wikidata: Q956677}
+statements:
+  name: Eyüp Sultan Mosque
+  alias: [Eyüp Sultan Camii, Eyüp Mosque, Eyup Sultan Mosque]
+  shape: point
+  location: {lat: 41.04795, lon: 28.93379}
+  outline: {osm: way/261821356}
+  placed_in: Turkey > Istanbul > Eyüpsultan
+  within: {value: eyup, source: "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque", note: "the shrine the quarter is named after"}
+  construction:
+    - {from: "1458", until: "1459?", source: "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque", note: "the tomb and the first mosque, for Mehmed II; 1459 is the year of islamveihsan.com"}
+    - {from: "1723", until: "1733?", source: "https://de.wikipedia.org/wiki/Eyüp-Sultan-Moschee", note: "the two minarets built anew and higher for Ahmed III; 1733 is the Turkish article's year"}
+    - {from: "1798", until: "1800", source: "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque", note: "the mosque of today, for Selim III; opened on 24 October 1800 by the German article, finished on 7 July by the Turkish"}
+    - {from: "1822", until: "1823?", source: "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque", note: "the minaret towards the Golden Horn rebuilt for Mahmud II after lightning; the Turkish article has both years"}
+  maker: {value: Uzun Hüseyin Ağa, role: architect, source: "https://de.wikipedia.org/wiki/Eyüp-Sultan-Moschee", note: "chief architect of the rebuilding of 1798-1800"}
+  use:
+    - {value: mosque, from: "1458", until: "1798", source: "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque"}
+    - {value: mosque, from: "1800", source: "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque"}
+    - {value: museum, source: "https://tr.wikipedia.org/wiki/Eyüp_Sultan_Camii", note: "the Eyüpsultan Türbe Hamamı Müzesi, in the bath of the complex, which the English article has still in use"}
+    - {value: place of pilgrimage, from: "1458", source: "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque", note: "to the tomb"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-best-mosques/", note: "free; most mosques of the page's list let visitors in from about 08:30, to about 17:00 in winter and 19:30 in summer, with a pause round each prayer and longer round Friday noon. Modest clothes, a headscarf for women, shoes off. The tomb is open every day, 07:30-20:00, by the table for 1 October 2026 to 1 April 2027"}
+  visible: something
+  commemorates: {value: Q334813, source: "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque", note: "Abu Ayyub al-Ansari, companion and standard-bearer of Muhammad, said to be buried in its tomb"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque"
+  stood:
+    - {from: "1458", until: "1798", reason: demolished, source: "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque", note: "pulled down in ruin, save the minarets"}
+    - {from: "1800", source: "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque"}
+  picture: "İstanbul 5999.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Eyüp_Sultan_Mosque"
+  - "https://tr.wikipedia.org/wiki/Eyüp_Sultan_Camii"
+  - "https://de.wikipedia.org/wiki/Eyüp-Sultan-Moschee"
+  - "https://visit.istanbul/eyup-sultan-mosque"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Golden_Horn"
+  - "https://www.islamveihsan.com/eyup-sultan-turbesi-her-cuma-acik.html"
+  - "https://www.turkiyegazetesi.com.tr/ramazan-etkinlikler/eyup-sultan-hasreti-bitti-280377"
+  - "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled:
+  - fact: "The tomb of Abu Ayyub al-Ansari at the Eyüp Sultan Mosque was under restoration from April 2011 to June 2015 and could be visited meanwhile only in part, in Ramadan and on Fridays"
+    class: part-state
+    missing: "the closure of one building of a complex that has no file of its own"
+notes: |
+  Istanbul's great Muslim place of pilgrimage: the mosque beside the tomb held to be that of Abu Ayyub al-Ansari, who
+  is believed to have died before the walls in the first Arab siege, in the 670s. The grave was found after the
+  conquest, by the tradition through Akşemseddin, the sultan's teacher. New sultans were girded with the Sword of
+  Osman in the inner court. Boys come here in their festive dress before circumcision, and many break the fast here in
+  Ramadan. The tomb also holds things believed to have been Muhammad's.
+  The earthquake of 1766 damaged the first mosque badly by the German article. The tomb's walls carry İznik tiles of
+  several ages; a man broke some of them with a hammer in 2022, and they were mended in August. visit.istanbul puts
+  the tomb of Mehmed II here: that is at the Fatih Mosque. Sokollu Mehmed Pasha's tomb stands close by. The hill
+  cemetery behind has its own file.

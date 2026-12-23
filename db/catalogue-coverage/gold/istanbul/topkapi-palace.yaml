@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: topkapi-palace
+ids: {wikidata: Q170495}
+statements:
+  name: Topkapı Palace
+  alias: [Topkapı Sarayı, Topkapi Palace Museum, Topkapı Sarayı Müzesi, Seraglio, New Palace, Yeni Saray, Saray-ı Cedîd-i Âmire, Cannon Gate Palace]
+  shape: area
+  location: {lat: 41.013, lon: 28.984}
+  outline: {osm: way/335415778}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: historic-areas-of-istanbul, source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the infobox makes the palace a part of the World Heritage property 356"}
+  construction:
+    - {from: "1460", until: "1478", source: "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi", note: "the palace of Mehmed II, by its keeper"}
+    - {from: "1520", until: "1560", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "greatly enlarged under Süleyman I, whose chief architect was Alaüddin; the second court took its last form about 1525-1529"}
+    - {from: "1574", until: "", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "Sinan rebuilt the kitchens after the fire of 1574 and enlarged the Harem and the baths; the Privy Chamber of Murad III is his design"}
+    - {from: "1587", until: "1587", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the dormitory of the Halberdiers with Tresses enlarged by Davud Ağa, and the vestibule of the Harem built"}
+    - {from: "1635", until: "1639", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "for Murad IV: the dormitory of the Expeditionary Force in 1635, the Yerevan Kiosk in 1635-36, the Baghdad Kiosk in 1638-39"}
+    - {from: "1640", until: "1640", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the Circumcision Room"}
+    - {from: "1666", until: "1668", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the Harem's apartments of the queen mother rebuilt after the fire of 24 July 1665"}
+    - {from: "1719", until: "1719", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the library of Ahmed III"}
+    - {from: "1727", until: "1727", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the Imperial Mint in the first court"}
+    - {from: "1752", until: "1752", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the Terrace Kiosk of the 16th century rebuilt for Mahmud I"}
+    - {until: "1754", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the kiosk of Osman III in the Harem"}
+    - {from: "1856", until: "", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the Audience Chamber rebuilt under Abdülmecid I after a fire in that year"}
+    - {until: "1858", source: "https://www.hurriyetdailynews.com/restored-sections-of-topkapi-palace-open-to-visitors-182596", note: "the Mecidiye Kiosk, the last great addition; the English article has it built in 1840"}
+  maker:
+    - {value: Alaüddin, role: architect, source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "also called Acem Ali: chief architect of the enlargement under Süleyman I"}
+    - {value: Mimar Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the kitchens after 1574 and the Privy Chamber of Murad III"}
+    - {value: Davud Ağa, role: architect, source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the halberdiers' dormitory, 1587"}
+    - {value: Hasan Ağa, role: architect, source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the Yerevan and Baghdad kiosks"}
+    - {value: Mimar Beşir Ağa, role: architect, source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the library of Ahmed III"}
+    - {value: Sarkis Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "the Mecidiye Kiosk"}
+  use:
+    - {value: royal residence, from: "1478", until: "1853", source: "https://en.wikipedia.org/wiki/Topkapı_Palace", note: "years of the infobox; the seat of government too. The article's text moves the court to Dolmabahçe in 1856"}
+    - {value: lodging of ranked officers, from: "1853", until: "1924", source: "https://en.wikipedia.org/wiki/Topkapı_Palace"}
+    - {value: museum, from: "1924-10-09", source: "https://tr.wikipedia.org/wiki/Topkapı_Sarayı", note: "opened to visitors on 9 October; the decree is of 3 April 1924"}
+  access: {value: open, source: "https://istanbulclues.com/topkapi-palace-museum-in-istanbul/", note: "09:00-17:30, ticket offices to 17:00; 2,750 TL for foreigners in December 2026, one ticket for the palace, the Harem, Hagia Irene and the five museums of the Mint, and no cheaper one without the Harem. Tickets are bought at the far end of the first court, which is free to enter; Museum Pass Istanbul is taken"}
+  season_rule: {value: "every day but Tuesday; shut on 1 January and on the first day of Ramazan Bayramı", source: "https://istanbulclues.com/topkapi-palace-museum-in-istanbul/"}
+  visible: something
+  address: "Cankurtaran Mah. Babı Hümayun Cad. No: 1 Sultanahmet/Fatih"
+  website: "https://www.millisaraylar.gov.tr/Lokasyon/2/topkapi-sarayi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Topkapı_Palace"
+  stood: {from: "1478", source: "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi"}
+  picture: "Topkapi Palace Seen From Harem.JPG"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Topkapı_Palace"
+  - "https://tr.wikipedia.org/wiki/Topkapı_Sarayı"
+  - "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi"
+  - "https://istanbulclues.com/topkapi-palace-museum-in-istanbul/"
+  - "https://istanbulclues.com/sultans-hidden-life-harem-of-topkapi-palace/"
+  - "https://www.hurriyetdailynews.com/restored-sections-of-topkapi-palace-open-to-visitors-182596"
+  - "https://www.millisaraylar.gov.tr/Kurumsal/HaberDetay/55/Topkapi-Sarayinda-Buyuk-Acilis"
+unmodelled:
+  - fact: "The Imperial Treasury of Topkapı Palace, in the Conqueror's Pavilion, was closed from 2014, with the Seferli and Treasury dormitories, and has been open again since April 2023"
+    class: part-state
+    missing: "the closure of one room of a palace that has no file of its own"
+  - fact: "The Mecidiye Kiosk of Topkapı Palace has been open to visitors only since April 2023, by its keeper; the Turkish article lists it among the parts opened in 1924"
+    class: part-state
+    missing: "since when one building of a palace can be entered, where it has no file of its own"
+  - fact: "The former Imperial Mint in the first court of Topkapı Palace, long shut to visitors, has held five museums since 25 October 2026"
+    class: part-state
+    missing: "the opening of one building of a palace that has no file of its own"
+notes: |
+  The palace of the Ottoman sultans on the point between the Golden Horn and the Sea of Marmara, on the Byzantine
+  acropolis. By the English article building began in 1459, and its infobox ends the first works in 1465; the National
+  Palaces, who keep it, give 1460-1478, the year on the Imperial Gate, and that is stated. The infobox lists Mehmed II
+  among the architects; he ordered the palace, so he is no maker. Four courts follow one another. The first is free to
+  walk in and holds Hagia Irene, which has a file; the ticket is checked at the Gate of Salutation. The second has the
+  council hall, the kitchens, the Clock Museum (in the stables since November 2025) and the door of the Harem; the
+  third the Treasury with the Spoonmaker's Diamond and the Privy Chamber with the sacred relics, both files; the
+  fourth the Yerevan and Baghdad kiosks. The Harem has a file.
+  Size: 700,000 m2 at first by the National Palaces, about 350,000 today without Gülhane Park; the Turkish article
+  says 80,000. The Tiled Kiosk of the Archaeology Museums was one of its pavilions.
+  The survey's "Topkapı Palace Museum and Harem" names a ticket. The palace is not in Topkapı, a quarter by the land
+  walls. Ministry of Culture until 6 September 2019, then the National Palaces.

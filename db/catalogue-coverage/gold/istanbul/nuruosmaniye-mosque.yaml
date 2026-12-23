@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nuruosmaniye-mosque
+ids: {wikidata: Q1430090}
+statements:
+  name: Nuruosmaniye Mosque
+  alias: [Nuruosmaniye Camii, Nur-u Osmani]
+  shape: point
+  location: {lat: 41.01028, lon: 28.97028}
+  outline: {osm: relation/18161438}
+  placed_in: Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1748", until: "1755", source: "https://en.wikipedia.org/wiki/Nuruosmaniye_Mosque", note: "begun for Mahmud I and finished under Osman III"}
+  use:
+    - {value: mosque, from: "1755", source: "https://en.wikipedia.org/wiki/Nuruosmaniye_Mosque"}
+    - {value: exhibition space, from: "2018", until: "2018", source: "https://en.wikipedia.org/wiki/Nuruosmaniye_Mosque", note: "the cistern beneath, for the Yeditepe Biennial"}
+    - {value: carpet shop, from: "2003", source: "https://tr.wikipedia.org/wiki/Nuruosmaniye_Camii", note: "the former drinking-water kiosk by the west gate"}
+    - {value: boarding school for the Qur'an, source: "https://tr.wikipedia.org/wiki/Nuruosmaniye_Camii", note: "in the madrasa and the soup kitchen"}
+    - {value: library, from: "1755", source: "https://en.wikipedia.org/wiki/Nuruosmaniye_Mosque"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-best-mosques/", note: "free; most mosques of the page's list let visitors in from about 08:30, to about 17:00 in winter and 19:30 in summer, with a pause round each prayer and longer round Friday noon. Modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  address: "Vezirhan Caddesi 33"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nuruosmaniye_Mosque"
+  stood: {from: "1755", source: "https://en.wikipedia.org/wiki/Nuruosmaniye_Mosque"}
+  picture: "Nuruosmaniye Camii.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Nuruosmaniye_Mosque"
+  - "https://tr.wikipedia.org/wiki/Nuruosmaniye_Camii"
+  - "https://visit.istanbul/nuruosmaniye-mosque"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://www.hurriyetdailynews.com/still-active-cistern-beneath-istanbul-mosque-55541"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled:
+  - fact: "Who designed the Nuruosmaniye Mosque the pages tell in two ways: Simeon Kalfa by the English article, and Mustafa Ağa with Simeon as his assistant by the Turkish one and the city's page"
+    class: attributed-maker
+    missing: "two rival makers, and whose word each is"
+  - fact: "Whether visitors can enter the cistern beneath the Nuruosmaniye Mosque today is on no page read: it was cleared in the restoration of 2010-2012 and used for an exhibition in 2018"
+    class: part-state
+    missing: "the access of one part of a building that has no file of its own"
+notes: |
+  The first great mosque of the Ottoman Baroque, at the gate of the Grand Bazaar, with a rounded court found in no
+  other Ottoman mosque by the Turkish article, and 174 windows. It took the place of a small mosque of Fatma Hatun
+  that was falling down. The complex has a madrasa, a soup kitchen, a library and a tomb where Şehsuvar Sultan, mother
+  of Osman III, lies: she died in 1756. The official list of open tombs for this winter does not name it.
+  In the restoration, begun in 2010 and ended in 2012, the mosque itself was done first and opened to worship, by
+  Hürriyet Daily News; no page says when it was shut. It has been on Turkey's tentative World Heritage list since
+  2016.

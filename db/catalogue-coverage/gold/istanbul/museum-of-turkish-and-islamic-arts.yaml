@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-turkish-and-islamic-arts
+ids: {wikidata: Q525939}
+statements:
+  name: Museum of Turkish and Islamic Arts
+  alias: [Turkish and Islamic Arts Museum, Turkish and Islamic Art Museum, Türk ve İslam Eserleri Müzesi, TİEM, Evkaf-ı İslâmiye Müzesi, Museum of Islamic Endowments, Islamic Foundations Museum]
+  shape: point
+  location: {lat: 41.0063, lon: 28.97456}
+  placed_in: Turkey > Istanbul > Fatih
+  founded: {from: "1914", source: "https://en.wikipedia.org/wiki/Turkish_and_Islamic_Arts_Museum", note: "opened as the Museum of Islamic Endowments in the soup kitchen of the Süleymaniye complex, where it stayed until 1983"}
+  construction:
+    - {from: "1481", until: "1512", source: "https://en.wikipedia.org/wiki/Ibrahim_Pasha_Palace", note: "the palace: its date is not certainly known, and the historian Solakzade puts it under Bayezid II; the museum's article says 1524"}
+  use:
+    - {value: grand vizier's palace, from: "1523", until: "1536", source: "https://en.wikipedia.org/wiki/Ibrahim_Pasha_Palace", note: "İbrahim Pasha's years as grand vizier, to his execution; other grand viziers lived there after him"}
+    - {value: barracks, until: "", source: "https://en.wikipedia.org/wiki/Ibrahim_Pasha_Palace", note: "one of its later uses, undated on the page"}
+    - {value: embassy, until: "", source: "https://en.wikipedia.org/wiki/Ibrahim_Pasha_Palace", note: "undated on the page"}
+    - {value: revenue office, until: "", source: "https://en.wikipedia.org/wiki/Ibrahim_Pasha_Palace", note: "undated on the page"}
+    - {value: house of the military band, until: "", source: "https://en.wikipedia.org/wiki/Ibrahim_Pasha_Palace", note: "undated on the page"}
+    - {value: sewing workshop, until: "", source: "https://en.wikipedia.org/wiki/Ibrahim_Pasha_Palace", note: "undated on the page"}
+    - {value: prison, until: "", source: "https://en.wikipedia.org/wiki/Ibrahim_Pasha_Palace", note: "undated on the page"}
+    - {value: archive of the Ministry of Justice, from: "1983", until: "2012", source: "https://en.wikipedia.org/wiki/Ibrahim_Pasha_Palace", note: "in a part of the palace, since given to the museum"}
+    - {value: museum, from: "1983", source: "https://en.wikipedia.org/wiki/Turkish_and_Islamic_Arts_Museum"}
+  closure:
+    - {from: "2012", until: "2014", source: "https://muze.gov.tr/muze-detay?SectionId=TIE01&DistId=TIE", note: "restored, and reopened with a new exhibition on the hundredth anniversary"}
+    - {from: "2015-01", until: "2015-04", source: "https://en.wikipedia.org/wiki/Turkish_and_Islamic_Arts_Museum", note: "the article's own dates for a renovation, against the museum page's 2012-2014"}
+  access: {value: open, source: "https://muze.gov.tr/muze-detay?SectionId=TIE01&DistId=TIE", note: "every day 09:00-18:30, ticket office to 17:30, EUR 17; the official table for 1 October 2026 to 1 April 2027 keeps those hours"}
+  season_rule: {value: "Open every day of the week", source: "https://muze.gov.tr/muze-detay?SectionId=TIE01&DistId=TIE"}
+  visible: something
+  address: "Binbirdirek Mahallesi, At Meydanı Sokak No: 12, Sultanahmet"
+  website: "https://muze.gov.tr/muze-detay?SectionId=TIE01&DistId=TIE"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Turkish_and_Islamic_Arts_Museum"
+  stood: {from: "15XX", source: "https://en.wikipedia.org/wiki/Ibrahim_Pasha_Palace"}
+  picture: "Turkish and Islamic Museum 1432 (cropped).jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Turkish_and_Islamic_Arts_Museum"
+  - "https://tr.wikipedia.org/wiki/Türk_ve_İslam_Eserleri_Müzesi"
+  - "https://en.wikipedia.org/wiki/Ibrahim_Pasha_Palace"
+  - "https://tr.wikipedia.org/wiki/İbrahim_Paşa_Sarayı"
+  - "https://muze.gov.tr/muze-detay?SectionId=TIE01&DistId=TIE"
+  - "https://muze.gen.tr/muze-detay/tiem"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+  - "https://istanbulclues.com/turkish-islamic-arts-museum-entrance-fee/"
+unmodelled: []
+notes: |
+  Carpets, manuscripts and Qur'ans, metalwork, ceramics and wood of the Islamic world, with a floor of rooms and tents
+  of everyday Turkish life. The house is the palace of İbrahim Pasha, first called the Hippodrome Palace, on the west
+  side of the old race course opposite the Blue Mosque; its terrace looks over the square.
+  How old the palace is, the pages disagree: the Turkish and English articles of the palace give the historian
+  Solakzade's reign of Bayezid II and a repair of 1521; the museum's article 1524; the ministry has Süleyman I order
+  it in 1520 and give it to İbrahim, his son-in-law on that page and his sister's husband in the Turkish article;
+  muze.gen.tr the late 15th century. So `stood` says only the 16th.
+  The palace was to be pulled down for a court house in 1938; its harem and ambassador's hall were, and what stands
+  was kept by a decision of 1946; it was repaired in 1966-1983 before the museum moved in. The survey's "İbrahim Paşa Palace" names the building and is no alias of the museum.

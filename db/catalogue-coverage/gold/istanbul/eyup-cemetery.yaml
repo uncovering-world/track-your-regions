@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eyup-cemetery
+ids: {wikidata: Q6002600}
+statements:
+  name: Eyüp Cemetery
+  alias: [Eyüpsultan Mezarlığı, Eyüp Mezarlığı, Eyüp Sultan Cemetery]
+  shape: area
+  location: {lat: 41.05219, lon: 28.93329}
+  outline: {osm: way/35391586}
+  placed_in: Turkey > Istanbul > Eyüpsultan
+  within: {value: eyup, source: "https://en.wikipedia.org/wiki/Eyüp_Cemetery", note: "on the slopes above the mosque"}
+  use:
+    - {value: cemetery, from: "14XX", source: "https://en.wikipedia.org/wiki/Eyüp_Cemetery", note: "Muslim, from the years after the conquest and still in use; Byzantine burial grounds lay here before"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Eyüp_Cemetery", note: "a trail climbs through it to the café on the hill; no page read gives hours. A cable car opened in 2005 passes over it, by the Turkish article"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eyüp_Cemetery"
+  stood: {from: "14XX", source: "https://en.wikipedia.org/wiki/Eyüp_Cemetery"}
+  picture: "4713 Istanbul - Cimitero - Foto G. Dall'Orto 30-5-2006.jpg"
+kinds:
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Eyüp_Cemetery"
+  - "https://tr.wikipedia.org/wiki/Eyüpsultan_Mezarlığı"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Golden_Horn"
+unmodelled: []
+notes: |
+  The Muslim cemetery that climbs from the shore of the Golden Horn behind the Eyüp Sultan Mosque to the hill of
+  Pierre Loti, one of the city's oldest and largest by the English article. People wished to lie near Abu Ayyub
+  al-Ansari. It grew over the burial grounds of Kosmidion, a Byzantine suburb of monasteries and healing.
+  The carved headstones tell who the dead were. Among those who lie here are the marshal Fevzi Çakmak and the poets
+  Ahmet Haşim and Necip Fazıl Kısakürek. The executioners had a burial ground apart, with blank stones: by the Turkish
+  article it is gone, and single stones are left among new graves. Road works round the Golden Horn destroyed many
+  graves.
+  The Directorate General of Foundations runs it.

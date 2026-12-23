@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: spoonmakers-diamond
+ids: {wikidata: Q1841554}
+statements:
+  name: Spoonmaker's Diamond
+  alias: [Kaşıkçı Elması]
+  held_at: {value: topkapi-palace, source: "https://en.wikipedia.org/wiki/Spoonmaker's_Diamond", note: "in the third room of the Imperial Treasury, in the Conqueror's Pavilion; no page knows when it came"}
+  work_type: gemstone
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Spoonmaker's_Diamond"
+  picture: "Spoonmaker's Diamond5, Topkapi Palace, Istanbul 2023.jpg"
+kinds:
+  notable-works: {}
+  natural-history-specimens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Spoonmaker's_Diamond"
+  - "https://tr.wikipedia.org/wiki/Kaşıkçı_Elması"
+  - "https://istanbulclues.com/topkapi-palace-museum-in-istanbul/"
+unmodelled: []
+notes: |
+  A pear-shaped diamond of 86 carats (17.2 g), set in silver within a double row of 49 brilliants; the English article
+  calls it the most valuable single exhibit of the palace. How it came there is not known, and both articles say so.
+  The stories: a poor man found it on a rubbish heap in Istanbul in the 17th century and gave it to a spoonmaker for
+  three spoons; it was Napoleon's mother's; it was Ali Pasha of Tepelena's and was taken with his goods when he was
+  killed. The museum's records name a ring stone of this name owned by Mehmed IV, which was much smaller. So neither a
+  place of finding nor a maker is stated. The Turkish article thinks the name comes from the spoon shape of the cut.
+  It is on display again since the Treasury reopened in April 2023 after being shut from 2014, by the page checked in
+  December 2026: seen with the palace's ticket, never on a Tuesday, and among the palace's longest queues.

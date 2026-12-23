@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beyazit-mosque
+ids: {wikidata: Q853064}
+statements:
+  name: Beyazıt Mosque
+  alias: [Bayezid II Mosque, Beyazıt Camii, Bayezid Camii, Beyazid Mosque, Bayezid Mosque, Pigeon Mosque]
+  shape: point
+  location: {lat: 41.01028, lon: 28.96528}
+  outline: {osm: relation/12342892}
+  placed_in: Turkey > Istanbul > Fatih
+  construction:
+    - {from: "1501", until: "1506", source: "https://tr.wikipedia.org/wiki/Bayezid_Camii", note: "by the inscription on its great door; the English article's text has 1500-1505 and its infobox these years"}
+    - {from: "1506", until: "1507", source: "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul", note: "the madrasa, finished in 1507, and the bath, some time before that; the start is the end of the mosque's works"}
+    - {from: "1509", until: "", source: "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul", note: "the dome partly rebuilt after the earthquake of 1509"}
+    - {from: "1512", until: "1520", source: "https://tr.wikipedia.org/wiki/Bayezid_Camii", note: "the tomb of Bayezid II, built by his son Selim I: the years of his reign"}
+    - {from: "1573", until: "1574", source: "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul", note: "repairs by Sinan, who built an arch inside to strengthen it by the Turkish article"}
+    - {from: "1580", until: "1580", source: "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul", note: "the row of shops below the garden"}
+  maker:
+    - {value: Mimar Sinan, role: architect, source: "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul", note: "the repairs of 1573-74 and the shops of 1580"}
+    - {value: Yusuf ibn Papas, role: builder, source: "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul", note: "finished the madrasa"}
+  use:
+    - {value: mosque, from: "1506", source: "https://tr.wikipedia.org/wiki/Bayezid_Camii"}
+    - {value: library, from: "1882", source: "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul", note: "the State Library, in the former soup kitchen"}
+    - {value: museum, from: "2015", source: "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul", note: "the Museum of Turkish Hamam Culture, in the bath of the complex"}
+    - {value: museum, source: "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul", note: "the Museum of Turkish Calligraphy Art, in the madrasa; closed to the public for more than ten years by the article, and under restoration in 2022"}
+  closure: {from: "2012-08", until: "2020-05", source: "https://tr.wikipedia.org/wiki/Bayezid_Camii", note: "restored; since May 2020 it serves at full capacity again, which leaves open that a part was in use meanwhile"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-best-mosques/", note: "free; most mosques of the page's list let visitors in from about 08:30, to about 17:00 in winter and 19:30 in summer, with a pause round each prayer and longer round Friday noon. Modest clothes, a headscarf for women, shoes off"}
+  visible: something
+  commemorates: {value: Q165983, source: "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul", note: "Bayezid II, who built it and lies in the tomb behind it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul"
+  stood: {from: "1506", source: "https://tr.wikipedia.org/wiki/Bayezid_Camii"}
+  picture: "BeyazıtCami1.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul"
+  - "https://tr.wikipedia.org/wiki/Bayezid_Camii"
+  - "https://istanbulclues.com/istanbul-best-mosques/"
+  - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
+unmodelled:
+  - fact: "The architect of the Beyazıt Mosque is not known for certain: Yakubşah, Hayreddin and Kemaleddin have each been named"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The Museum of Turkish Calligraphy Art in the madrasa of the Beyazıt Mosque has been closed to the public for more than ten years"
+    class: part-state
+    missing: "the closure of one building of a complex that has no file of its own"
+  - fact: "The tomb of Bayezid II behind the Beyazıt Mosque keeps its own hours, 08:30-17:00 and shut on Mondays by the table for 1 October 2026 to 1 April 2027"
+    class: part-state
+    missing: "the hours and closing days of one building of a complex that has no file of its own"
+notes: |
+  Bayezid II's mosque on Beyazıt Square, between the Grand Bazaar and the gate of the university. The English article
+  calls its complex the oldest imperial one in Istanbul kept more or less in its first form: the older one, the Fatih
+  Mosque's, was rebuilt. Travellers of the 19th century called it the Pigeon Mosque for the birds fed there. Its
+  infobox names Hayreddin as the architect where its text says that he is not known. The minarets burned in 1683 and
+  1754 and one was struck by lightning in 1743; repairs followed the earthquake of 1766.
+  In the garden lie Bayezid II, his daughter Selçuk Hatun and the grand vizier Mustafa Reşid Pasha.

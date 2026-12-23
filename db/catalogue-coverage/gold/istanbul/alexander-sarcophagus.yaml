@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: alexander-sarcophagus
+ids: {wikidata: Q636751}
+statements:
+  name: Alexander Sarcophagus
+  alias: [İskender Lahdi, Sarcophagus of Alexander]
+  held_at: {value: istanbul-archaeology-museums, source: "https://en.wikipedia.org/wiki/Alexander_Sarcophagus", note: "in the main building, which was made for it and the other sarcophagi of Sidon"}
+  found_at_item: {value: Q122538656, source: "https://en.wikipedia.org/wiki/Alexander_Sarcophagus", note: "the Royal necropolis of Ayaa near Sidon, in Lebanon, dug by Osman Hamdi Bey and Yervant Voskan in 1887"}
+  work_type: sarcophagus
+  depicts: [Q8409, Q201526, Q307688]
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Alexander_Sarcophagus"
+  picture: "Alexander Sarcophagus, Istanbul Archaeological Museums 2024 (1).jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Alexander_Sarcophagus"
+  - "https://tr.wikipedia.org/wiki/İskender_Lahdi"
+  - "https://muze.gov.tr/muze-detay?SectionId=IAR01&DistId=IAR"
+  - "https://istanbulclues.com/istanbul-archaeological-museum-entrance-fee/"
+unmodelled:
+  - fact: "The Alexander Sarcophagus was made in the late 4th century BC, most likely after 332 BC"
+    class: work-date
+    missing: "a work's time of making, known only by its bounds: construction is a place's field, and a work has none"
+  - fact: "The makers of the Alexander Sarcophagus are not known: one scholar tells the hands of six Ionian sculptors, another ascribes it to a workshop of Rhodes"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  Not Alexander's own coffin: it is named for the king on its long side, on horseback with a lion skin on his head,
+  fighting the Persians, by most at the battle of Issus. The other long side has Macedonians and Persians hunting
+  lions together. It was most likely made for Abdalonymus, king of Sidon by Alexander's choice; one scholar argues for
+  the Persian noble Mazaeus. Pentelic marble in the form of a Greek temple, with traces of its paint. The Turkish
+  article gives 2.12 x 3.18 x 1.67 m and 25 tons, and chamber 3 of the necropolis.
+  The dig is of 1887 in both articles and of 1887-1888 on the museum's page.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: joshuas-hill
+ids: {wikidata: Q4150019}
+statements:
+  name: Joshua's Hill
+  alias: [Yuşa Tepesi, Hazreti Yuşa Tepesi, Yuşâ Tepesi, Giant's Grave, Bed of Hercules]
+  shape: area
+  location: {lat: 41.16255, lon: 29.08525}
+  placed_in: Turkey > Istanbul > Beykoz
+  construction:
+    - {from: "1755", until: "1755", source: "https://en.wikipedia.org/wiki/Joshua's_Hill", note: "the mosque beside the grave, and by the Turkish article the wall round the grave, for the grand vizier Yirmisekizzade Mehmed Said Pasha"}
+    - {from: "1863", until: "1863", source: "https://en.wikipedia.org/wiki/Joshua's_Hill", note: "the mosque restored after a fire, under Abdülaziz"}
+  use:
+    - {value: temple, until: "", source: "https://en.wikipedia.org/wiki/Joshua's_Hill", note: "of Zeus"}
+    - {value: church, until: "1509", source: "https://en.wikipedia.org/wiki/Joshua's_Hill", note: "of the archangel Michael, in place of the temple, until an earthquake destroyed it"}
+    - {value: mosque, from: "1755", source: "https://en.wikipedia.org/wiki/Joshua's_Hill"}
+    - {value: place of pilgrimage, source: "https://en.wikipedia.org/wiki/Joshua's_Hill", note: "Muslim today"}
+  access: {value: open, source: "https://www.islamveihsan.com/yusa-tepesi-ve-hz-yusa-turbesi-nerede.html", note: "the grave every day, 09:00-18:00; the page is undated. Parking and toilets have been paid for since February 2026 or shortly before. Buses 15T, 15TY and 135G"}
+  visible: something
+  commemorates: {value: Q7734, source: "https://en.wikipedia.org/wiki/Joshua's_Hill", note: "Joshua, the successor of Moses, whose grave some believe it to be"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Joshua's_Hill"
+  stood: {from: "1755", source: "https://en.wikipedia.org/wiki/Joshua's_Hill", note: "the mosque; the hill was holy long before"}
+  picture: "Могила святого Юши.jpg"
+kinds:
+  viewpoints: {}
+  places-of-worship: {type: shrine}
+sources:
+  - "https://en.wikipedia.org/wiki/Joshua's_Hill"
+  - "https://tr.wikipedia.org/wiki/Yuşâ_Tepesi"
+  - "https://visit.istanbul/joshuas-hill"
+  - "https://www.islamveihsan.com/yusa-tepesi-ve-hz-yusa-turbesi-nerede.html"
+  - "https://www.haber7.com/guncel/haber/3606304-yusa-tepesinde-ucret-tartismasi-maneviyata-maddiyat-karistirilmasin"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+unmodelled: []
+notes: |
+  A wooded hill over the upper Bosphorus on the Asian shore, by Anadolu Kavağı, with a view of the strait and the
+  Black Sea. On top lies a grave 17 metres long and 2 wide behind a grille, which Europeans called the Giant's Grave.
+  Muslims come to pray at it for healing and hold it to be Joshua's. Jews and Christians know Joshua too, and no page
+  read says that they come here as pilgrims. A Turkish religious site says that the belief rests on a vision of Yahya
+  Efendi and that nobody can be certain: graves of Joshua are shown near Nablus and Aleppo as well, and others in
+  Jordan, Iraq and Gaziantep.
+  The height is 202 m by the English article, 201 by the Turkish and about 180 by visit.istanbul. A temple of Zeus
+  stood here once, then a church of the archangel Michael, which an earthquake destroyed in 1509.

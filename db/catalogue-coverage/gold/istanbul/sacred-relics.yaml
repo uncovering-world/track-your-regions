@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: sacred-relics
+ids: {wikidata: Q1334583}
+statements:
+  name: Sacred Relics
+  alias: [Holy Relics, Sacred Trust, Islamic Sacred Relics, Kutsal Emanetler, Mukaddes Emanetler, Emanat-i Mübareke]
+  held_at: {value: topkapi-palace, from: "1517", source: "https://www.hurriyetdailynews.com/sacred-relics-chamber-prepared-for-ramadan-206295", note: "in the Privy Chamber of the third court; brought to Istanbul after Selim I's Egyptian campaign in 1517, and added to until the late 19th century by the English article"}
+  work_type: relics
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sacred_Relics_(Topkapı_Palace)"
+  picture: "Inside Topkapi Palace (2842054281).jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sacred_Relics_(Topkapı_Palace)"
+  - "https://tr.wikipedia.org/wiki/Kutsal_Emanetler"
+  - "https://istanbulclues.com/topkapi-palace-museum-in-istanbul/"
+  - "https://www.hurriyetdailynews.com/sacred-relics-chamber-prepared-for-ramadan-206295"
+  - "https://www.hurriyetdailynews.com/topkapi-palace-increases-number-of-works-191422"
+  - "https://www.hurriyetdailynews.com/restored-sections-of-topkapi-palace-open-to-visitors-182596"
+unmodelled: []
+notes: |
+  Things held to have belonged to Muhammad, his family and companions, and to earlier prophets: his mantle (the
+  Hırka-i Saadet), his banner, a piece of a tooth, hairs of his beard, his seal, a letter, swords and a bow; the staff
+  of Moses, the sword of David, the cooking pot of Abraham; keys and a gutter of the Kaaba; by the Turkish article an
+  arm bone of John the Baptist. Whose they were is held by belief. The Qur'an is recited there without a pause, by the
+  English article. In the sultans' day the court visited the mantle on the fifteenth day of Ramadan.
+  The rooms had been shut for several years when they reopened, renewed, on 20 April 2023, with 300 pieces shown in
+  place of 60; the room where the mantle is kept was opened to the public for the first time then. The survey's
+  "Hırka-i Saadet Dairesi" names those rooms and not the relics. A single file for the whole set, as the survey asks.
+  They are seen with the palace's ticket, 09:00-17:30 and never on a Tuesday, by a page of December 2026; women may be
+  asked to cover their hair, and men in shorts their knees.
