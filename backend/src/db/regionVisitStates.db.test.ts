@@ -2,7 +2,6 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
 import { regionVisitStates } from './regionVisits.js';
-import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import { getVisitedIds, markVisited } from '../controllers/experience/experienceVisitController.js';
 import { addRegionTrip, addTrip } from '../controllers/experience/tripController.js';
 import {
@@ -209,7 +208,6 @@ beforeEach(async () => {
   // The crossing stands on the Armenian bank; its line reaches over the Debed into Georgia.
   await place(BAGRATASHEN, 'Bagratashen–Sadakhlo crossing (visit states fixture)', [44.81, 41.25]);
   await line(BAGRATASHEN, [[44.81, 41.22], [44.81, 41.36]]);
-  for (const view of [ADMIN, OTHER]) await assignRegionsForExperiences(PLACES, view);
 });
 
 afterAll(async () => {
@@ -274,7 +272,6 @@ describe("a region's visited state, read (ADR-0219 decision 9)", () => {
 
     // A Swedish place visited beside it counts Sweden, and Denmark still reads nothing of its own.
     await pool.query('UPDATE experiences SET location = ST_SetSRID(ST_MakePoint(13.0, 55.6), 4326) WHERE id = $1', [LAVENDER]);
-    await assignRegionsForExperiences([LAVENDER], ADMIN);
     await tickPlace(LAVENDER);
     expect(await states(ADMIN)).toEqual({ Skåne: 'counted', Sweden: 'counted', Europe: 'counted' });
   });

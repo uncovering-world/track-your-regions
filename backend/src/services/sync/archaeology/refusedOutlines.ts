@@ -80,8 +80,8 @@ const REFUSED = (r: string) => `${r}.source_id = $1 AND ${kindRecordSql(r)} AND 
  * keeps the outline its item writer just wrote. `pool` is handed in, so the
  * collection that builds the outlines imports no connection. Each statement
  * commits on its own, so the places whose shown outline may have changed are
- * handed to `onChanged` as each one commits, for placement: a later statement
- * that throws cannot lose them. Answers them too, every one, in id order.
+ * handed to `onChanged` as each one commits: a later statement that throws
+ * cannot lose them. Answers them too, every one, in id order.
  */
 export async function writeRefusedOutlines(
   pool: Pick<Pool, 'query'>,

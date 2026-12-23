@@ -6,7 +6,7 @@ import {
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
 import { recordIds, setListed } from '../testSupport/listings.js';
-import { assignExperiencesToRegions, assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
+import { assignExperiencesToRegions } from '../services/sync/regionAssignmentService.js';
 import { getExperienceRegionCounts, getExperiencesByRegion } from '../controllers/experience/experienceQueryController.js';
 import { getRegionExperienceLocations } from '../controllers/experience/experienceLocationController.js';
 import { unplacedAssertions } from '../controllers/admin/dataAssertions/unplacedAssertions.js';
@@ -172,7 +172,6 @@ beforeEach(async () => {
   await place(PART_B, 'A temple in B (place regions fixture)', 11.0, 50.0);
   await components([[PART_A, 'auto'], [PART_B, 'pending']]);
 
-  await assignRegionsForExperiences([MUSEUM, SITE], WORLD_VIEW);
 
   // The step's own check, so a scenario that starts wrong says so here.
   expect(await rows(MUSEUM)).toEqual(offered(ROOT, LEAF_A));
@@ -347,13 +346,12 @@ describe("a place's regions (ADR-0197)", () => {
     expect(await rows(FRONTIER)).toEqual([[ROOT, 'offered', 'auto'], [LEAF_A, 'scope', 'auto'], [LEAF_B, 'offered', 'auto']]);
   });
 
-  it('follows a place whose coordinate moves, and the whole it is a part of, once placement places it', async () => {
+  it('follows a place whose coordinate moves, and the whole it is a part of', async () => {
     // The read temple is found to stand in B, as a run or a curator would move
     // it: its point stays where it was, so on a placement that read points the
     // site and the temple would stay in A.
     await moveTo(PART_A, 10.9, 50.1);
     await moveTo(MUSEUM, 11.1, 50.1);
-    await assignRegionsForExperiences([PART_A, MUSEUM], WORLD_VIEW);
 
     expect(await rows(PART_A)).toEqual(offered(ROOT, LEAF_B));
     expect(await rows(SITE)).toEqual(offered(ROOT, LEAF_B));
@@ -404,14 +402,12 @@ describe("a place's regions (ADR-0197)", () => {
   it("places a place a merge folded into another nowhere, and its whole without it", async () => {
     // What a merge does to the place (ADR-0086): folded into the survivor.
     await pool.query('UPDATE experiences SET merged_into_id = $1 WHERE id = $2', [MUSEUM, PART_A]);
-    await assignRegionsForExperiences([PART_A], WORLD_VIEW);
 
     expect(await rows(PART_A)).toEqual([]);
     expect(await rows(SITE)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
 
     // And its undo.
     await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = $1', [PART_A]);
-    await assignRegionsForExperiences([PART_A], WORLD_VIEW);
     expect(await rows(PART_A)).toEqual(offered(ROOT, LEAF_A));
     expect(await rows(SITE)).toEqual([...offered(ROOT, LEAF_A), [LEAF_B, 'scope', 'auto']]);
   });
@@ -651,7 +647,6 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
   it('puts a point no region holds in its nearest leaf, as the Island of Gorée is in Dakar', async () => {
     // 3.6 km off A's western edge; B is 75 km away.
     await shownPlace(ISLAND, 'An island off A (place regions fixture)', 9.45, 50.0);
-    await assignRegionsForExperiences([ISLAND], WORLD_VIEW);
 
     expect(await rows(ISLAND)).toEqual(offered(ROOT, LEAF_A));
     expect(await listed(LEAF_A)).toContain(ISLAND);
@@ -660,7 +655,6 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
   it('leaves a point nearly as near two leaves in neither, as the Øresund Bridge waits for its line', async () => {
     // 2.2 km north of the corner A and B share.
     await shownPlace(BRIDGE, 'A bridge between A and B (place regions fixture)', 10.5, 50.52);
-    await assignRegionsForExperiences([BRIDGE], WORLD_VIEW);
 
     expect(await rows(BRIDGE)).toEqual([]);
   });
@@ -668,7 +662,6 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
   it('puts a place in every leaf holding a share of its outline, as the Theban Necropolis is in Luxor and Qina', async () => {
     await shownPlace(OUTLINED, 'A necropolis across A and B (place regions fixture)', 10.4, 50.0);
     await outline(OUTLINED, 10.3, 49.9, 10.7, 50.1);
-    await assignRegionsForExperiences([OUTLINED], WORLD_VIEW);
 
     expect(await rows(OUTLINED)).toEqual(offered(ROOT, LEAF_A, LEAF_B));
   });
@@ -676,7 +669,6 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
   it("places nothing by an outline away from the place's point, as the Pergamon Altar's in Izmir", async () => {
     await shownPlace(ALTAR, 'An altar in A (place regions fixture)', 9.8, 50.0);
     await outline(ALTAR, 10.8, 49.9, 10.9, 50.1);
-    await assignRegionsForExperiences([ALTAR], WORLD_VIEW);
 
     expect(await rows(ALTAR)).toEqual(offered(ROOT, LEAF_A));
   });
@@ -687,7 +679,6 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
       [SITE],
     );
     await unlisted(PART_A);
-    await assignRegionsForExperiences([SITE], WORLD_VIEW);
 
     // The unread temple's region stays the curators'.
     expect(await rows(SITE)).toEqual([...offered(ROOT, LEAF_A), [LEAF_B, 'scope', 'auto']]);
@@ -710,7 +701,6 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
          FROM ${MEMBERSHIPS} r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL`,
       [BRIDGE],
     );
-    await assignRegionsForExperiences([BRIDGE], WORLD_VIEW);
 
     expect(await rows(BRIDGE)).toEqual(offered(ROOT, LEAF_A, LEAF_B));
   });
@@ -723,7 +713,6 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
     );
     // An outline of a hectare or more is the place's own: it holds no coordinate, and its pin is on the outline.
     expect(ground.rows[0]).toEqual({ shape: 'area', located: false, pinned: true });
-    await assignRegionsForExperiences([OUTLINED], WORLD_VIEW);
 
     expect(await rows(OUTLINED)).toEqual(offered(ROOT, LEAF_B));
   });
@@ -737,7 +726,6 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
        SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), ST_SetSRID(ST_MakePoint(11.0, 50.0), 4326)
          FROM experience_sources s WHERE s.name = 'Archaeology'`, [TWICE, `Q${TWICE}001`],
     );
-    await assignRegionsForExperiences([TWICE], WORLD_VIEW);
 
     expect(await rows(TWICE)).toEqual(offered(ROOT, LEAF_A));
   });
@@ -751,7 +739,6 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
       `INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator'), ($1, $3, 'curator')`,
       [WORK, CAST_A, CAST_B],
     );
-    await assignRegionsForExperiences([WORK], WORLD_VIEW);
 
     expect(await rows(CAST_A)).toEqual(offered(ROOT, LEAF_A));
     expect(await rows(CAST_B)).toEqual(offered(ROOT, LEAF_B));

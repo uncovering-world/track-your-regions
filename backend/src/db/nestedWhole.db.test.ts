@@ -2,7 +2,6 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { recordIds, setListed } from '../testSupport/listings.js';
 import { MEMBERSHIPS } from './membership.js';
-import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import { getExperiencesByRegion } from '../controllers/experience/experienceQueryController.js';
 import { getExperienceLocations, getRegionExperienceLocations } from '../controllers/experience/experienceLocationController.js';
 import { markVisited, unmarkVisited } from '../controllers/experience/experienceVisitController.js';
@@ -113,9 +112,6 @@ beforeEach(async () => {
   // The spring group's ponds are its list's components, as Oshino Hakkai's are Fujisan's.
   await parts(SPRINGS, [POND_A, POND_B], 'component');
   await parts(MOUNTAIN, [SPRINGS]);
-
-  // Placing the mountain places its leaves, two levels down, by their coordinates.
-  await assignRegionsForExperiences([MOUNTAIN], WORLD_VIEW);
 });
 
 afterAll(async () => {
@@ -176,7 +172,6 @@ describe('a nested whole is shown and placed by its leaves (ADR-0211)', () => {
     await pool.query(
       `UPDATE experiences SET shape = 'area', location = ST_SetSRID(ST_MakePoint(10.2, 50.0), 4326) WHERE id = $1`, [SPRINGS],
     );
-    await assignRegionsForExperiences([MOUNTAIN, SPRINGS], WORLD_VIEW);
 
     expect(await batch()).toEqual({
       [MOUNTAIN]: [[POND_A, false], [POND_B, false]],

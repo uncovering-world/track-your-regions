@@ -293,18 +293,13 @@ export const SyncStatusKind = {
   components: 'components',
 } as const;
 
-/**
- * `partial` is terminal like `complete`: the run finished and placing what it moved did not.
- */
 export type SyncStatusStatus = typeof SyncStatusStatus[keyof typeof SyncStatusStatus];
 
 
 export const SyncStatusStatus = {
   fetching: 'fetching',
   processing: 'processing',
-  assigning: 'assigning',
   complete: 'complete',
-  partial: 'partial',
   failed: 'failed',
   cancelled: 'cancelled',
 } as const;
@@ -462,7 +457,6 @@ export interface SyncStatus {
   cancellable?: boolean;
   /** A sync, a picture repair, or a search for the items of World Heritage components (#1272), started from the same card. */
   kind?: SyncStatusKind;
-  /** `partial` is terminal like `complete`: the run finished and placing what it moved did not. */
   status?: SyncStatusStatus;
   statusMessage?: string;
   /**

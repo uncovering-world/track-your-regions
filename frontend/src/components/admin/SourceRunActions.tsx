@@ -24,7 +24,6 @@ function cancelLabel(status: SyncStatus | null): string {
   // Read from the run's log row: another server holds it, and the flag a
   // cancel sets lives in that server's memory (#1131).
   if (status?.progressAt) return 'Running on another server';
-  if (status?.status === 'assigning') return 'Assigning regions…';
   // Refused but still running: the item loop is over and the run is closing up.
   if (status?.cancellable === false) return 'Finishing…';
   return 'Cancel';
@@ -194,10 +193,9 @@ export function SourceRunActions({ source, run, running, runningStatus, offers =
           <Button
             startIcon={<StopIcon />}
             onClick={run.cancel}
-            // The server's own answer, not a copy of its rule: through the
-            // assigning phase and past the last item it refuses a cancel,
-            // because placement is already past the point the flag is read,
-            // and a press left enabled would be a silent no-op.
+            // The server's own answer, not a copy of its rule: past the last
+            // item nothing reads the flag, so it refuses a cancel, and a press
+            // left enabled would be a silent no-op.
             disabled={run.isCancelling || runningStatus?.cancellable === false}
             color="warning"
           >

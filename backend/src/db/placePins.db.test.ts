@@ -2,7 +2,6 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
 import { recordIds, setListed } from '../testSupport/listings.js';
-import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import {
   getExperienceLocations, getRegionExperienceLocations,
 } from '../controllers/experience/experienceLocationController.js';
@@ -137,7 +136,6 @@ beforeEach(async () => {
   await kindRecord(MUSEUM, 2, [-3.6921, 40.4138]);
   await kindRecord(MUSEUM, 5, [-3.6920, 40.4138]);
 
-  await assignRegionsForExperiences([SEVILLE, CATHEDRAL, MUSEUM], WORLD_VIEW);
 });
 
 afterAll(async () => {

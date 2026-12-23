@@ -778,8 +778,8 @@ export async function getSources(): Promise<ExperienceSources> {
   // No `assignment_needed` flag any more, and no `last_assignment_at` either.
   //
   // The flag meant "a sync happened after the last full re-assignment", which
-  // stopped being a question a sync can leave open: the run places what moved
-  // before it finishes. Kept as a computed field it would have been permanently
+  // stopped being a question a sync can leave open: each write places what it
+  // moved. Kept as a computed field it would have been permanently
   // true — a full rebuild is now only for changed region geometry, so nothing a
   // sync does could ever satisfy it.
   //

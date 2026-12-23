@@ -3,9 +3,9 @@
  * with — on a run that finished and on one that failed or was cancelled.
  *
  * The orchestrator decides *when* each of these happens, because the order is
- * the contract: the changeset is recorded before the row is closed, the
- * verdict is set before anything that can reject, and placement runs after
- * both (`placement.ts`). This module holds *what* each step writes.
+ * the contract: the changeset is recorded before the row is closed, and the
+ * verdict is set before anything that can reject. This module holds *what*
+ * each step writes.
  */
 
 import { updateSyncLog, type SyncLogStats } from './syncUtils.js';
@@ -43,27 +43,22 @@ export async function recordChangesetOrMark(
 /**
  * The status a finished run's log row carries.
  *
- * Three different things are called `partial`, and only one of them is a
- * progress state:
+ * Two different things are called `partial`. Either goes to the log row and
+ * stops there; the run itself still reached `complete`, which is why the
+ * orchestrator maps everything that is not `failed` onto it:
  *
- * - this function's, some items errored. It goes to the log row and stops
- *   there; the run itself still reached `complete`, which is why the
- *   orchestrator maps everything that is not `failed` onto it.
- * - this function's again, a guard left the catalogue as it was with no item
+ * - some items errored.
+ * - a guard left the catalogue as it was with no item
  *   having errored at all: the collector saw too little of the contents it
  *   holds to say what left (the withdrawal reason, ADR-0044), or the admission
  *   sweep refused a run that admitted nothing or under half what the last one
  *   did, so the places the kind's rule would delist stayed admitted (ADR-0024,
  *   #751). The "Withdrawals skipped" or "Admission sweep skipped" line on the
- *   run card is what tells this one from the other two at the chip. A
+ *   run card is what tells this one from the other at the chip. A
  *   model the provider no longer serves (#3086) is the same kind: no item
  *   errored, and a step read nothing, which the closing line names.
- * - placement's — the run finished but placing what it moved did not. That one
- *   *is* a progress state, assigned later by `terminalStatus`.
  *
- * All three surface as a run of status `partial` and the same chip, so
- * the distinction lives only here. Worth keeping straight: a reader who
- * assumes one meaning finds the others' code inexplicable.
+ * Both surface as the same chip, so the distinction lives only here.
  */
 export function computeFinalStatus(
   progress: SyncProgress,

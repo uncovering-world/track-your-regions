@@ -74,22 +74,21 @@
  *   withdraw, reject, take a rejection back) are under the rule: each takes
  *   the place's object lock, then its region keys, then its rows
  *   (`standingIn`). The object lock holds off another curator's act and the
- *   keys a run's placement (`refresh_place_regions()`), so the standing a row
+ *   keys another writer's placement (`refresh_place_regions()`), so the standing a row
  *   records as `before` is the one its write replaces (#863).
- * - `assignRegionsForExperiences` — placement — takes no object lock and
- *   reaches no point row: it shares every view's tree first
- *   (`VIEW_TREE_LOCK` below), then takes the places' keys
+ * - `assignExperiencesToRegions` — the admin's full rebuild of a world view —
+ *   takes no object lock and reaches no point row: it shares every view's tree
+ *   first (`VIEW_TREE_LOCK` below), then takes every place's keys
  *   (`refresh_place_shape_regions()` calls `lock_place_regions()`), then
  *   writes where their ground lies (`experience_shape_regions`, which only
  *   placement writes, ADR-0207) and their `experience_regions` rows
- *   (`refresh_place_regions()`). Its reach into `experiences` is a key share,
+ *   (`refresh_place_regions()`), in one transaction (#1152), seconds on the
+ *   largest world view. Its reach into `experiences` is a key share,
  *   compatible with the mode below.
- * - `assignExperiencesToRegions` — the admin's full rebuild of a world view —
- *   shares the trees and runs the same two statements over every place in one
- *   transaction (#1152),
- *   under every place's keys until it commits, seconds on the largest world
- *   view. So it and a run's placement of the same objects wait for each other
- *   in one direction only.
+ * - `settle_place_ground()` runs the same two statements at the commit of any
+ *   write that moved a place (#3351, `db/init/19-derived-at-commit.sql`), over
+ *   the places it moved, after that writer's object locks. So it and the
+ *   rebuild wait for each other in one direction only.
  * - `refresh_place_regions()` writes a place's rows of `experience_regions`,
  *   and those of the wholes it is a part of, from inside the writers above: placement
  *   calls it last, and the triggers that follow a record's gate and a part
@@ -246,7 +245,7 @@ export const PART_WORDS_LOCK = 2118;
  *   `holdWorldViewTree` where a handler locks rows itself;
  * - **a writer of a hand placement shares every view's key**, in id order
  *   (`shareViewTrees`), before any lock of its own: its regions, its places
- *   and a place's region keys. So does the placement run
+ *   and a place's region keys. So does the full rebuild
  *   (`regionAssignmentService.ts`), which writes the same rows for every place.
  *
  * The key is the outermost lock on both sides. A placement writes rows that

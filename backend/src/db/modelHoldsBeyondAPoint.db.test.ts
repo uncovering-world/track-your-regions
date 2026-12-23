@@ -4,7 +4,6 @@ import { inTransaction, pool } from './index.js';
 import { lockExperience } from './experienceWriter.js';
 import { writeRecordViews, type ViewRole } from './recordGeometryWriter.js';
 import { writePlacePeriods, type SourcedDate, type SourcedPeriod } from './placePeriodsWriter.js';
-import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import { assignExperienceToRegion } from '../controllers/experience/curationRegionController.js';
 import { readRegionList } from '../controllers/experience/experienceQueryController.js';
 import { addPart, takeOutPart } from '../controllers/experience/partRecordController.js';
@@ -290,7 +289,6 @@ beforeAll(async () => {
   for (const island of Object.values(ISLAND)) await place(island, 'Museum Island', museumsKind, null);
   await place(MARKET, 'Town Hall and Roland on the Marketplace of Bremen', await seeded('Monuments & memorials'), [8.8072, 53.0758]);
 
-  await assignRegionsForExperiences([GION, YASAKA, SAVIOUR], ADMIN);
   await assignExperienceToRegion({
     params: { id: THIEBOUDIENNE }, body: { regionId: V.SENEGAL, reasonCode: 'missing-from-rule' }, caller,
   });

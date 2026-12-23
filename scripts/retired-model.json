@@ -620,6 +620,16 @@
         "unplaced_experience_ids"
       ],
       "issue": 3351
+    },
+    {
+      "id": "placing-after-the-commit",
+      "what": "the step that placed the places a run or a curator had moved, after the write had committed; a write places what it moves at its commit (settle_place_ground), and assignExperiencesToRegions rebuilds a world view",
+      "names": [
+        "assignRegionsForExperiences",
+        "placeMovedExperiences",
+        "PLACEMENT_FAILED_MARKER"
+      ],
+      "issue": 3351
     }
   ],
   "allow": [

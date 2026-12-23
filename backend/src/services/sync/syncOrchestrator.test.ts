@@ -24,16 +24,10 @@ vi.mock('./syncUtils.js', () => ({
   createSyncLog: vi.fn().mockResolvedValue(42),
   updateSyncLog: vi.fn().mockResolvedValue(undefined),
   writeSyncLogProgress: vi.fn().mockResolvedValue(true),
-  annotateClosedSyncLog: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock('./changeRecorder.js', () => ({
   recordSyncChanges: vi.fn().mockResolvedValue(undefined),
-}));
-
-vi.mock('./regionAssignmentService.js', () => ({
-  assignRegionsForExperiences: vi.fn().mockResolvedValue(3),
-  worldViewsWithGeometry: vi.fn().mockResolvedValue([5]),
 }));
 
 vi.mock('./pinQuestion.js', async (importOriginal) => ({
@@ -67,9 +61,9 @@ vi.mock('./missingDetection.js', () => ({
 import { orchestrateSync, getSyncStatus, cancelSync, isCancellable } from './syncOrchestrator.js';
 import { runningSyncs, type SyncProgress } from './types.js';
 import { mayAskLive, spendLiveRequest } from '../liveRequests.js';
-import { annotateClosedSyncLog, createSyncLog, updateSyncLog } from './syncUtils.js';
+import { createSyncLog, updateSyncLog } from './syncUtils.js';
+import { recordSyncChanges } from './changeRecorder.js';
 import { restoreAdmission } from './admission.js';
-import { assignRegionsForExperiences } from './regionAssignmentService.js';
 import {
   TEST_SOURCE_ID, processed, makeProgress, makeConfig, resetOrchestratorMocks,
   restoreOrchestratorTimers,
@@ -305,17 +299,13 @@ describe('cancelSync', () => {
 });
 
 describe('registering a location write', () => {
-  beforeEach(() => {
-    (assignRegionsForExperiences as ReturnType<typeof vi.fn>).mockReset().mockResolvedValue(3);
-    (annotateClosedSyncLog as ReturnType<typeof vi.fn>).mockReset().mockResolvedValue(undefined);
-    runningSyncs.delete(TEST_SOURCE_ID);
-  });
+  beforeEach(() => { runningSyncs.delete(TEST_SOURCE_ID); });
 
   it('keeps what an item wrote even when that item then throws', async () => {
     // The museum service upserts treasures *after* moving the point, and that
     // can throw. Carried back on the result, the id would be lost with the
-    // throw while the point had already moved on disk — leaving a stale `auto`
-    // row naming the region it left, and nothing to signal it.
+    // throw while the point had already moved on disk, and its outline would
+    // not be read again after the run.
     const config = makeConfig({
       processItem: vi.fn().mockImplementation(async (_item, _progress, ctx) => {
         ctx.onLocationsChanged(11);
@@ -325,7 +315,21 @@ describe('registering a location write', () => {
 
     await orchestrateSync(config, null);
 
-    expect(assignRegionsForExperiences).toHaveBeenCalledWith([11], 5);
+    expect(runningSyncs.get(TEST_SOURCE_ID)?.moved).toEqual([11]);
+  });
+
+  it('keeps what a cancelled run had already moved', async () => {
+    const config = makeConfig({
+      processItem: vi.fn().mockImplementation(async (_item, progress, ctx) => {
+        ctx.onLocationsChanged(11);
+        progress.cancel = true;
+        return { outcome: 'updated', experienceId: 11 };
+      }),
+    });
+
+    await expect(orchestrateSync(config, null)).rejects.toThrow();
+
+    expect(runningSyncs.get(TEST_SOURCE_ID)).toMatchObject({ status: 'cancelled', moved: [11] });
   });
 
   it('leaves the places it moved on its entry, for the steps after the run to read their outlines (#3293)', async () => {
@@ -345,7 +349,7 @@ describe('registering a location write', () => {
   it('leaves no moved places on a preview, which moves nothing', async () => {
     await orchestrateSync(makeConfig(), null, { dryRun: true });
 
-    expect(runningSyncs.get(TEST_SOURCE_ID)?.moved).toBeUndefined();
+    expect(runningSyncs.get(TEST_SOURCE_ID)?.moved).toEqual([]);
   });
 });
 
@@ -363,9 +367,8 @@ describe('isCancellable', () => {
 
   it('refuses once the last item is done', () => {
     // Nothing reads `progress.cancel` past this point — detection, changeset
-    // recording, log closure and placement all ignore it — so accepting would
-    // report a cancellation that does not happen and let the run finish as a
-    // success.
+    // recording and log closure all ignore it — so accepting would report a
+    // cancellation that does not happen and let the run finish as a success.
     expect(isCancellable(at('processing', 10, 10))).toBe(false);
   });
 
@@ -377,13 +380,44 @@ describe('isCancellable', () => {
     expect(isCancellable({ ...at('processing', 10, 10), continues: true })).toBe(true);
   });
 
-  it('refuses while regions are being assigned', () => {
-    expect(isCancellable(at('assigning', 10, 10))).toBe(false);
-  });
-
   it('refuses a run that has already ended', () => {
-    for (const status of ['complete', 'partial', 'failed', 'cancelled'] as const) {
+    for (const status of ['complete', 'failed', 'cancelled'] as const) {
       expect(isCancellable(at(status, 10, 10))).toBe(false);
     }
+  });
+});
+
+describe('what the card names once the items are done', () => {
+  beforeEach(() => { runningSyncs.delete(TEST_SOURCE_ID); });
+
+  it('names the tidying up after the last item, and no object', async () => {
+    // `Processing N/N: <name>` is what the loop leaves above the bar, and the
+    // completion line is written only after missing detection, the admission
+    // sweep, the changeset and the log close (#850).
+    let after: { line?: string; item?: string } = {};
+    vi.mocked(recordSyncChanges).mockImplementationOnce(async () => {
+      const status = getSyncStatus(TEST_SOURCE_ID);
+      after = { line: status?.statusMessage, item: status?.currentItem };
+    });
+
+    await orchestrateSync(makeConfig(), null);
+
+    expect(after.line).toMatch(/^Processed (\d+)\/\1, tidying up\.\.\.$/);
+    expect(after.item).toBe('');
+  });
+
+  it('drops the object name on a cancelled run too', async () => {
+    // A cancel throws at the top of the next iteration, before that item's
+    // name is assigned, so the finished item's name would survive.
+    const config = makeConfig({
+      processItem: vi.fn().mockImplementation(async (_item, progress) => {
+        progress.cancel = true;
+        return { outcome: 'updated', experienceId: 11 };
+      }),
+    });
+
+    await expect(orchestrateSync(config, null)).rejects.toThrow();
+
+    expect(getSyncStatus(TEST_SOURCE_ID)?.currentItem).toBe('');
   });
 });

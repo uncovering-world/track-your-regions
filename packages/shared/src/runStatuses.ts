@@ -59,10 +59,8 @@ export type RunStatusMove<S extends string> = readonly [from: S, to: S];
  * database-lane spec walks every pair against this list.
  *
  * - A sync log is opened `running` and closed with how the run ended. A closed
- *   verdict may still be corrected — placement downgrades `success` to
- *   `partial` after the log is written, and a failure between the log and the
- *   source's mirror of it closes the run `failed` over the verdict already
- *   written — but a closed run never becomes `running` again: the startup
+ *   verdict may still be corrected — a failure after the log is written closes
+ *   the run `failed` over the verdict already written — but a closed run never becomes `running` again: the startup
  *   sweep would take it for a run a restart interrupted.
  * - An import run is `running` while the source is fetched, `matching` once
  *   its regions are written, and `reviewing` when matching is done; the startup

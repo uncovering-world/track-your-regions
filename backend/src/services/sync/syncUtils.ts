@@ -231,33 +231,6 @@ export async function closeOrphanedSyncLogs(): Promise<{ closed: number }> {
   return { closed: result.rowCount ?? 0 };
 }
 
-/**
- * Note on an already-closed run that a follow-up step failed.
- *
- * Deliberately narrow. `updateSyncLog` is a full rewrite — it sets every stat
- * column, `detection_skipped_reason` and `withdrawal_skipped_reason`
- * unconditionally — so calling it again to change two fields would clobber the
- * eleven it is not being asked about. Three of those genuinely differ between
- * the caller's view and what the run wrote: `total_fetched` is the source's
- * item count rather than the processed one, `detection_skipped_reason` is
- * produced by `detectMissing`, and `withdrawal_skipped_reason` by the
- * collector's floor inside `fetchItems` (ADR-0044) — neither of which a later
- * caller has any way to recompute.
- *
- * Touches only `status` and `error_details`; the source's last run is read
- * from the log, so both admin surfaces see the new status.
- */
-export async function annotateClosedSyncLog(
-  logId: number,
-  status: ClosedSyncStatus,
-  errorDetails: unknown[],
-): Promise<void> {
-  await pool.query(
-    'UPDATE experience_sync_logs SET status = $2, error_details = $3 WHERE id = $1',
-    [logId, status, JSON.stringify(errorDetails)],
-  );
-}
-
 /** How a World Heritage run's components resolved to Wikidata items (#1269): the shape the run's details answer. */
 export type ComponentItemsReport = ComponentItems;
 

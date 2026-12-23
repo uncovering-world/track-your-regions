@@ -198,12 +198,9 @@ export function AssignmentPanel() {
         it lies just off a coast, and every region above those gets it from the tree; a larger
         region is tested directly only for a coordinate no smaller region holds — so St Peter's is
         listed under Vatican City and Europe, not under Italy. A serial site is also listed wherever
-        its parts are. A sync already places whatever moved during the run, so this is for the two
-        cases it cannot settle by itself. The ordinary one is that regions changed — their
+        its parts are. A sync places whatever it moves, so this is for when regions changed — their
         boundaries, or where they sit in the tree — and every place has to be tested against them
-        again. The other is that the placement at the
-        end of a run failed — the run then reports itself Partial and says so, and this is what it is
-        asking for. Either way it rebuilds this world view's automatic assignments in one go:
+        again. It rebuilds this world view's automatic assignments in one go:
         regions keep their assignments until it finishes, and a stop or a restart leaves them as
         they were.
       </Typography>

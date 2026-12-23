@@ -29,7 +29,7 @@ vi.mock('../../db/index.js', () => ({
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import {
-  assignExperiencesToRegions, assignRegionsForExperiences, cancelAssignment, getAssignmentStatus,
+  assignExperiencesToRegions, cancelAssignment, getAssignmentStatus,
   regionsHoldingPoints,
 } from './regionAssignmentService.js';
 import { madeOfSql } from '../../db/placeWholes.js';
@@ -57,33 +57,6 @@ function fakeClient(answer: (sql: string) => void = () => {}) {
 
 /** The statement's first words, enough to tell the rebuild's steps apart. */
 const head = (sql: string) => sql.trim().split(/\s+/).slice(0, 2).join(' ');
-
-describe('assignRegionsForExperiences', () => {
-  beforeEach(() => mockedConnect.mockReset());
-
-  it('places the places given and their parts, then writes their rows, in one transaction', async () => {
-    // A serial site moved by a run is placed with its parts (ADR-0100); the
-    // refresh adds the wholes they are parts of.
-    const { client, calls } = fakeClient();
-    mockedConnect.mockResolvedValue(client);
-
-    await assignRegionsForExperiences([42], 1);
-
-    expect(calls).toHaveLength(5);
-    expect([calls[0].sql, calls[4].sql]).toEqual(['BEGIN', 'COMMIT']);
-    // Every view's tree before the places' keys, as a region edit orders them (#2833).
-    expect(calls[1].sql).toMatch(/^SELECT share_view_trees\(\)$/);
-    expect(calls[2].sql).toBe(`SELECT refresh_place_shape_regions(${madeOfSql('$2::int[]')}, $1)`);
-    expect(calls[3].sql).toContain(`SELECT refresh_place_regions(${madeOfSql('$2::int[]')}, $1)`);
-    expect(calls[2].params).toEqual([1, [42]]);
-    expect(calls[3].params).toEqual([1, [42]]);
-  });
-
-  it('asks nothing for no places', async () => {
-    expect(await assignRegionsForExperiences([], 1)).toBe(0);
-    expect(mockedConnect).not.toHaveBeenCalled();
-  });
-});
 
 describe('assignExperiencesToRegions', () => {
   beforeEach(() => {

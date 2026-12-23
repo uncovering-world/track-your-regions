@@ -80,7 +80,7 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/components/WorldViewEditor/components/dialogs/CustomSubdivisionDialog/useSubdivisionGroupsSync.ts': { breaches: 1, slice: '#2445' },
   'src/components/WorldViewEditor/components/dialogs/SplitDivisionDialog.tsx': { breaches: 1, slice: '#2445' },
   'src/components/admin/AISettingsPanel.tsx': { breaches: 2, slice: '#2445' },
-  'src/components/admin/AssignmentPanel.tsx': { breaches: 9, slice: '#2445' },
+  'src/components/admin/AssignmentPanel.tsx': { breaches: 8, slice: '#2445' },
   'src/components/admin/CVSettingsPanel.tsx': { breaches: 1, slice: '#2445' },
   'src/components/admin/CatalogueChecksPanel.tsx': { breaches: 3, slice: '#2445' },
   'src/components/admin/ClusterPaintEditor.tsx': { breaches: 1, slice: '#2445' },
@@ -114,7 +114,6 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/components/admin/WorldViewImportReview.tsx': { breaches: 2, slice: '#2445' },
   'src/components/admin/curationGateNotice.ts': { breaches: 1, slice: '#2445' },
   'src/components/admin/importSources/BaseLayerSource.tsx': { breaches: 3, slice: '#2445' },
-  'src/components/admin/syncRunKinds.ts': { breaches: 1, slice: '#2445' },
   'src/components/admin/useCvMatchPipeline.ts': { breaches: 6, slice: '#2445' },
   'src/components/admin/useTreeMutations.ts': { breaches: 2, slice: '#2445' },
 };
