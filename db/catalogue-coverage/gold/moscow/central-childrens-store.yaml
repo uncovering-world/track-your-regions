@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-childrens-store
+ids: {wikidata: Q1201561}
+statements:
+  name: "Central Children's Store"
+  alias: ["Central Children's Store on Lubyanka", Detsky Mir, "Children's World", ЦДМ, Центральный детский магазин на Лубянке, Детский мир]
+  shape: point
+  location: {lat: 55.75992, lon: 37.62562}
+  placed_in: Russia > Moscow
+  stood: {from: "1957", source: "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)"}
+  construction:
+    - {from: "1953", until: "1957", source: "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)", note: "on the ground, and partly the footings, of the Lubyansky Passage"}
+    - {from: "2012", until: "2014-12", source: "https://en.wikipedia.org/wiki/Central_Children's_Store_on_Lubyanka", note: "the inside was made anew behind the kept walls, with a hall of seven storeys where the old one had three, by the Russian article"}
+  maker:
+    - {value: Alexei Dushkin, role: architect, source: "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)", note: "the house of 1957, with the three below"}
+    - {value: G. G. Akvilev, role: architect, source: "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)"}
+    - {value: Yu. V. Vdovin, role: architect, source: "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)"}
+    - {value: I. M. Potrubach, role: architect, source: "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)"}
+    - {value: L. M. Glier, role: designer, source: "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)", note: "the engineer"}
+    - {value: Pavel Andreev, role: architect, source: "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)", note: "the rebuilding of 2012-2014"}
+  use: {value: "department store for children's goods", from: "1957-06-06", source: "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)", note: "Detsky Mir until 2008; shops, a cinema and cafes under the new name since 2015"}
+  closure:
+    - {from: "2008-07-01", until: "2015-03-31", source: "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)", note: "for the rebuilding"}
+    - {from: "2021-05-21", until: "2021-05-25", source: "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)", note: "by a court, for breaking the rules of the epidemic"}
+  access: {value: open, source: "https://cdm-moscow.ru/", note: "free, every day 10:00-23:00 by its own page in December 2026; on 31 December 10:00-20:00, on 1 January 12:00-23:00. The Museum of Childhood and the roof deck behind it are 399 RUB on one ticket, by a guide of 2026"}
+  visible: something
+  address: "Teatralny proezd 5, building 1"
+  website: "https://cdm-moscow.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Central_Children's_Store_on_Lubyanka"
+  picture: "Lubyanka CDM exterior after renewal 2015.jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Central_Children's_Store_on_Lubyanka"
+  - "https://ru.wikipedia.org/wiki/Детский_мир_(Лубянская_площадь)"
+  - "https://cdm-moscow.ru/"
+  - "https://travel2moscow.com/attractions/detskiy-mir-na-lubyanke-cdm/"
+unmodelled: []
+notes: |
+  The Soviet Union's great toy shop, on Lubyanka Square across from the headquarters of the KGB. It was the largest children's store in the country
+  and the first building there with escalators, by the Russian article.
+  Muscovites still say Detsky Mir, but that name belongs to a chain of shops which left the house.
+  One comes for the main hall, which is free: stained glass of more than 1,000 square metres after Ivan Bilibin's drawings to the
+  fairy tales, a clock by the Raketa works with a pendulum of 13 m, and a rocket of LEGO 18.5 m high. The works call the clock the largest mechanical one in the
+  world.
+  Of Dushkin's inside the marble stairs and eight bronze lamps are left. The museum shows Soviet toys that were once sold here.
+  On 24 August 2025 a gas cylinder blew up in the store; one person was killed and three were hurt.

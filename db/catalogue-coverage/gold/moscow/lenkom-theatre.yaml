@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lenkom-theatre
+ids: {wikidata: Q2396186}
+statements:
+  name: Lenkom Theatre
+  alias: [Lenkom, "Lenin's Komsomol Moscow Theatre", "Mark Zakharov Lenkom", Ленком, Ленком Марка Захарова]
+  shape: point
+  location: {lat: 55.76772, lon: 37.60697}
+  placed_in: Russia > Moscow
+  founded: {from: "1927-10-01", source: "https://ru.wikipedia.org/wiki/Ленком_Марка_Захарова", note: "as the Theatre of Working Youth, TRAM, elsewhere in the city; Lenkom is short for Lenin's Komsomol, the name of 1938"}
+  stood: {from: "1909", source: "https://ru.wikipedia.org/wiki/Ленком_Марка_Захарова"}
+  construction:
+    - {from: "1907", until: "1909", source: "https://en.wikipedia.org/wiki/Lenkom_Theatre", note: "for the Merchants' Club"}
+    - {from: "1913", until: "1914", source: "https://ru.wikipedia.org/wiki/Ленком_Марка_Захарова", note: "a wing added"}
+  maker:
+    - {value: Illarion Ivanov-Schitz, role: architect, source: "https://en.wikipedia.org/wiki/Lenkom_Theatre"}
+    - {value: Vyacheslav Oltarzhevsky, role: architect, source: "https://ru.wikipedia.org/wiki/Ленком_Марка_Захарова", note: "his assistant"}
+    - {value: Vladimir Adamovich, role: architect, source: "https://ru.wikipedia.org/wiki/Ленком_Марка_Захарова", note: "the wing, with Mayat"}
+    - {value: Vladimir Mayat, role: architect, source: "https://ru.wikipedia.org/wiki/Ленком_Марка_Захарова"}
+  use:
+    - {value: "Merchants' Club", from: "1909", until: "1917", source: "https://ru.wikipedia.org/wiki/Ленком_Марка_Захарова", note: "with a hospital of 300 beds in the First World War"}
+    - {value: "House of Anarchy", from: "1917", source: "https://en.wikipedia.org/wiki/Lenkom_Theatre", until: "", note: "the anarchists' club"}
+    - {value: "Sverdlov Communist University", until: "1923", source: "https://ru.wikipedia.org/wiki/Ленком_Марка_Захарова", note: "first a school for party work; Lenin spoke here to the congress of the Komsomol in October 1920"}
+    - {value: cinema, from: "1923", source: "https://ru.wikipedia.org/wiki/Ленком_Марка_Захарова", until: ""}
+    - {value: drama theatre, from: "1932-10", source: "https://ru.wikipedia.org/wiki/Ленком_Марка_Захарова"}
+  access: {value: open, source: "https://lenkom.ru/", note: "by ticket; plays on most evenings in December 2026. A tour of one hour is sold too, for those from the age of 12"}
+  visible: something
+  address: "Malaya Dmitrovka 6"
+  website: "https://lenkom.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lenkom_Theatre"
+  picture: "Moscow Lenkom Theater asv2019-09.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lenkom_Theatre"
+  - "https://ru.wikipedia.org/wiki/Ленком_Марка_Захарова"
+  - "https://lenkom.ru/"
+  - "https://lenkom.ru/shows/excursion"
+unmodelled:
+  - fact: "Mark Zakharov led the Lenkom Theatre in Moscow from 1973 until his death in 2019"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  The theatre of Mark Zakharov, who led it from 1973 to 2019 and whose name it has borne since 21 November 2019. His company had Oleg Yankovsky,
+  Alexander Abdulov, Yevgeny Leonov and Inna Churikova. Juno and Avos, by Andrei Voznesensky, is of his time.
+  Behind the columns between two towers the house has had many lives: a club for merchants, an anarchists' club, a party school, a cinema.
+  From October 1941 to 1943 the company played in Uzbekistan.
+  Vladimir Pankov has been its artistic director since January 2025. Mark Varshaver, who ran the house from 1986, left on 11 December 2026. Plays are in Russian.

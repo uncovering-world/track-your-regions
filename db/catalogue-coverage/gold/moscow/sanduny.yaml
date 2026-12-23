@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanduny
+ids: {wikidata: Q1988060}
+statements:
+  name: Sanduny
+  alias: [Sanduny Baths, Sandunovskie Baths, Sandunovskiye Bani, Сандуны, Сандуновские бани]
+  shape: point
+  location: {lat: 55.76387, lon: 37.62057}
+  placed_in: Russia > Moscow
+  founded: {from: "1808-09-08", source: "https://msk.sanduny.ru/o-sandunah", note: "the baths; the house of today is later"}
+  stood: {from: "1896-02-14", source: "https://ru.wikipedia.org/wiki/Сандуновские_бани", note: "opened that day in the place of the old baths"}
+  construction: {from: "1894", until: "1896", source: "https://ru.wikipedia.org/wiki/Сандуновские_бани"}
+  maker:
+    - {value: Boris Freidenberg, role: architect, source: "https://ru.wikipedia.org/wiki/Сандуновские_бани", note: "he left the work half done and Moscow with it"}
+    - {value: Sergey Kalugin, role: architect, source: "https://ru.wikipedia.org/wiki/Сандуновские_бани", note: "finished it, with Vladimir Chagin"}
+    - {value: Vladimir Chagin, role: architect, source: "https://ru.wikipedia.org/wiki/Сандуновские_бани"}
+  use: {value: public baths, from: "1896-02-14", source: "https://ru.wikipedia.org/wiki/Сандуновские_бани", note: "at first with a hotel, a restaurant and shops in the same block"}
+  access: {value: open, source: "https://travel2moscow.com/building/sandunovskie-bani-razryady-ceny/", note: "in October 2026 four halls for men and one for women, each on a ticket of its own, for two hours: men 3,500-6,000 RUB, women 3,500 RUB on a weekday before evening and 4,000 RUB else; 5,000 RUB for three hours in the men's hall Comfort Plus. Most open at 8:00 and shut at 22:00 or 23:00; two of the men's are shut on Mondays. Private rooms from 17,000 RUB for two hours. Tours go on Tuesday evenings, booked through travel firms, by the baths' own page"}
+  visible: something
+  address: "Neglinnaya ulitsa 14"
+  website: "https://msk.sanduny.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sanduny"
+  picture: "Sanduny Bath in Moscow.jpg"
+kinds:
+  baths-and-spas: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sanduny"
+  - "https://ru.wikipedia.org/wiki/Сандуновские_бани"
+  - "https://msk.sanduny.ru/o-sandunah"
+  - "https://msk.sanduny.ru/o-sandunah/ekskursii"
+  - "https://travel2moscow.com/building/sandunovskie-bani-razryady-ceny/"
+unmodelled:
+  - fact: "Anton Chekhov and his wife rented a flat at Neglinnaya 14 in Moscow, by the Sanduny baths, from May to November 1902"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  Moscow's most famous steam baths, at work since 1808, in a palace of 1896 that mixes Baroque, Rococo, Gothic and Classical forms.
+  The actor Sila Sandunov and his wife, the singer Elizaveta Uranova, set them up on ground bought with the diamonds that Catherine the Great gave the bride.
+  The palace is the work of a later heiress, Vera Firsanova, and her husband Alexei Ganetsky, who had gone to see baths from Turkey to Ireland.
+  The house on Neglinnaya Street itself, with a Moorish court, now belongs to a bank's offices; the baths are behind.
+  A great repair of 1944 changed the inside, by the Russian article; in 1992-1996 the baths were rebuilt and restored, the upper men's hall above all, by their
+  own page.
+  Men and women bathe apart. The upper men's hall has a pool among columns, which Eisenstein filmed for Battleship Potemkin. Feodor Chaliapin called it the
+  "Tsar Bath".
+  They lit themselves from a power house of their own, whose current was borrowed for the coronation of Nicholas II in 1896.

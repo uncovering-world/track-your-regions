@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hermitage-garden
+ids: {wikidata: Q3889320}
+statements:
+  name: Hermitage Garden
+  alias: [Moscow Hermitage Garden, New Hermitage, Сад Эрмитаж, Сад «Эрмитаж»]
+  shape: area
+  location: {lat: 55.77078, lon: 37.6103}
+  placed_in: Russia > Moscow
+  stood: {from: "1894-06-30", source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the day it opened, 18 June by the old calendar; set up from 1892. The English article gives the dedication as 18 June 1895"}
+  construction:
+    - {from: "1892", until: "1894", source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the garden, with the winter theatre, which opened on 28 December 1894"}
+    - {from: "1907", source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "several stone buildings"}
+    - {from: "1909", source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the Mirror Theatre, today's Novaya Opera"}
+    - {until: "1910", source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the Shchukin Stage, the stage house of a winter theatre that was never finished"}
+    - {from: "194X", source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the winter theatre was given a colonnade with an open court"}
+    - {until: "1997", source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the Mirror Theatre rebuilt for the Novaya Opera, which opened that year"}
+  maker:
+    - {value: A. U. Belevich, role: architect, source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the plan of the garden, with two open stages"}
+    - {value: V. P. Zagorsky, role: architect, source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the winter theatre, today the Hermitage"}
+    - {value: A. N. Novikov, role: architect, source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the Mirror Theatre"}
+    - {value: B. M. Nilus, role: architect, source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the stone buildings of 1907"}
+    - {value: M. V. Posokhin, role: architect, source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the colonnade of the 1940s, with Mndoyants"}
+    - {value: A. A. Mndoyants, role: architect, source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»"}
+    - {value: V. Kotelnikov, role: architect, source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»", note: "the Novaya Opera, with the three below"}
+    - {value: A. Bakalyagin, role: architect, source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»"}
+    - {value: Ye. Chernichkina, role: architect, source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»"}
+    - {value: I. Geleta, role: architect, source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»"}
+  use: {value: "public garden with theatres", from: "1894-06-30", source: "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/sad-ermitazh/", note: "free, day and night, all year; in the cold season with an open-air ice rink, on which one pays"}
+  visible: something
+  address: "Karetny Ryad 3"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Hermitage_Garden"
+  picture: "Hermitage Garden Hermitage Theater Moscow.jpg"
+  outline: {osm: relation/6741551}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Hermitage_Garden"
+  - "https://ru.wikipedia.org/wiki/Сад_«Эрмитаж»"
+  - "https://travelbelka.ru/ekskursii/mesta/sad-ermitazh/"
+  - "https://travel2moscow.com/parks/sad-ermitazh-moskva-progulka/"
+unmodelled:
+  - fact: "the Hermitage Theatre's old house in Moscow's Hermitage Garden is shut for rebuilding, and the company plays at Novy Arbat 11"
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+notes: |
+  A small old pleasure garden of short walks, fountains and lamps, with three theatres in it: the Novaya Opera, the Sfera and the Hermitage.
+  The theatre manager Yakov Shchukin set it up and paid for it.
+  Moscow's name for it has nothing to do with the museum in Saint Petersburg.
+  Here the Moscow Art Theatre opened on 26 October 1898 and played its first four seasons, with the first nights of Chekhov's
+  The Seagull and Uncle Vanya. Chaliapin sang here, Rachmaninoff conducted, and Houdini showed his tricks in 1903.
+  The first public show of the Lumières' cinema in Moscow was held here on 7 June 1896.
+  The bases of the oldest lamps bear the founder's initials in Russian. Among the statues are busts of Victor Hugo and Dante, both put up in 2000.
+  The tall Shchukin Stage, used as a store for scenery in Soviet times, burnt in a night club's fire on 7 February 2008. It was pulled down from November 2022.
+  In summer there are films and concerts on the open stage, and a jazz festival held since 1998.

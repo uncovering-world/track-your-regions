@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotel-metropol
+ids: {wikidata: Q2034313}
+statements:
+  name: Hotel Metropol
+  alias: [Metropol Hotel, Hotel Metropol Moscow, Second House of Soviets, Метрополь, Гостиница «Метрополь»]
+  shape: point
+  location: {lat: 55.75833, lon: 37.62139}
+  placed_in: Russia > Moscow
+  within: {value: kitay-gorod, source: "https://en.wikipedia.org/wiki/Kitay-gorod"}
+  stood: {from: "1905", source: "https://en.wikipedia.org/wiki/Hotel_Metropol_Moscow", note: "opened on 20 February by the notice the Russian article quotes, in January by the hotel's own page; the English article also says that it was completed in 1907"}
+  construction:
+    - {from: "1899-05-27", until: "1901-12", source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "nearly done when a fire that began in the night of 15 December 1901 burnt out the upper floors"}
+    - {from: "1902-05", until: "1905", source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "built again in concrete, by the English article"}
+    - {from: "1986", until: "1991", source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "restored by a Finnish firm, with floors of concrete in place of the wooden ones, new piles under the footings and a second dome over the glass one"}
+  maker:
+    - {value: Lev Kekushev, role: architect, source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "his plan won the contest of 1899; Shutsman, Shevyakov and Voeikov were his assistants in it"}
+    - {value: S. S. Shutsman, role: architect, source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)"}
+    - {value: V. V. Voeikov, role: architect, source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)"}
+    - {value: William Walcot, role: architect, source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "the fronts to the square and to Teatralny Proezd are after his design, which had come fourth"}
+    - {value: Nikolai Shevyakov, role: architect, source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "Kekushev's assistant, who led the works from 1900"}
+    - {value: Pavel Visnevsky, role: architect, source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "led the works after the fire"}
+    - {value: S. P. Galenzovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "the restaurant hall"}
+    - {value: M. M. Peretyatkovich, role: architect, source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "some of the rooms, and the ironwork of the balconies"}
+    - {value: Kari Mekkälä, role: architect, source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "the works of 1986-1991"}
+    - {value: P. Vulsky, role: architect, source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "some of the rooms after the fire"}
+    - {value: A. E. Erichson, role: architect, source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "changed part of the restaurant hall in 1910"}
+    - {value: P. K. Vaulin, role: artist, source: "https://metropol-moscow.ru/history/", note: "the tile vases on the front"}
+    - {value: Vladimir Shukhov, role: designer, source: "https://metropol-moscow.ru/history/", note: "the glass dome"}
+    - {value: Mikhail Vrubel, role: artist, source: "https://en.wikipedia.org/wiki/Hotel_Metropol_Moscow", note: "The Princess of Dreams, the great tile picture on the front"}
+    - {value: Alexander Golovin, role: artist, source: "https://en.wikipedia.org/wiki/Hotel_Metropol_Moscow", note: "smaller tile pictures"}
+    - {value: Sergei Chekhonin, role: artist, source: "https://metropol-moscow.ru/history/", note: "tile pictures"}
+    - {value: Nikolai Andreyev, role: artist, source: "https://en.wikipedia.org/wiki/Hotel_Metropol_Moscow", note: "the plaster frieze, The Seasons"}
+  use:
+    - {value: hotel, from: "1905", until: "1918", source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "a cinema of two halls opened in the house in 1906, and there was one here until 1982"}
+    - {value: "seat and flats of the Soviet government", from: "1918", until: "1929", source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "the Second House of Soviets; the Central Executive Committee met in the restaurant until 1919. Some families kept their flats until the middle of the 1960s, by the hotel's own page"}
+    - {value: hotel, from: "1929", source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "Intourist's at first; part of the house had been let as a hotel since the late 1920s. The English article says the 1930s"}
+  closure: {from: "1986", until: "1991-12-05", source: "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)", note: "for the restoration"}
+  access: {value: open, source: "https://metropol-moscow.ru/", note: "a working hotel in December 2026, with the restaurant Savva, the bar Shalyapin, and breakfasts and brunches in the great hall under the glass dome"}
+  visible: something
+  address: "Teatralny proezd 2"
+  website: "https://metropol-moscow.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Metropol_Moscow"
+  picture: "Moscow Hotel Metropol asv2018-08.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hotel_Metropol_Moscow"
+  - "https://ru.wikipedia.org/wiki/Метрополь_(гостиница,_Москва)"
+  - "https://metropol-moscow.ru/"
+  - "https://metropol-moscow.ru/history/"
+  - "https://en.wikipedia.org/wiki/Kitay-gorod"
+unmodelled:
+  - fact: "Georgy Chicherin and Nikolai Bukharin lived in the Hotel Metropol in Moscow when it was the Second House of Soviets, and Lyudmila Petrushevskaya was born there in 1938"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+  - fact: "Alexander Vertinsky lived in the Hotel Metropol in Moscow for about three years from 1943, and Osip Mandelstam in the spring of 1918"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  Moscow's great Art Nouveau hotel, across the square from the Bolshoi, and the largest in the city from before 1917, by the English article.
+  Look up from the square: high on the front is Vrubel's Princess of Dreams in tiles. Round the house ran a line of Nietzsche's, "The old story again:
+  when you have built a house you find you have learnt something"; part of it is left, and beside it a Soviet line of Lenin's on the dictatorship of the
+  proletariat, which is whole.
+  In November 1917 cadets held the house for six days against the Bolsheviks, who brought up guns by the Bolshoi.
+  An older hotel stood here, the Chelyshi, which had borne the name Metropol since the 1880s.
+  Savva Mamontov had wanted a palace of the arts here, with an opera house for 3,000 people. He was arrested in 1899, and acquitted in 1900 but ruined; the
+  insurance company that took over built a hotel with a restaurant.
+  In the Second World War the American and British correspondents lived here. Amor Towles set his novel A Gentleman in Moscow in the hotel.
+  Alexander Klyachin has owned it since 2012, and in 2022 it had 365 rooms, no two of them alike.

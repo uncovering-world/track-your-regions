@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ice-skating
+statements:
+  name: Ice skating in Moscow
+  alias: [Ice rinks of Moscow, Катки Москвы, Катание на коньках]
+  shape: none
+  is_class: true
+  placed_in: {value: Russia > Moscow, source: "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/"}
+  held_at:
+    - {value: red-square, source: "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/", note: "the rink of the GUM store"}
+    - {value: vdnkh, source: "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/"}
+    - {value: gorky-park, source: "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/"}
+    - {value: luzhniki-stadium, source: "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/", note: "in the grounds"}
+    - {value: sokolniki-park, source: "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/"}
+    - {value: hermitage-garden, source: "https://travelbelka.ru/ekskursii/mesta/sad-ermitazh/"}
+    - {value: kolomenskoye, source: "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/"}
+  season: {value: "open:11-24/02-28~", source: "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/", note: "in the winter of 2026-2027, from the opening at VDNKh to the last day of the GUM rink; Gorky Park opened on 4 December, the GUM rink on 29 November 2026. No page read gives the last day of the others"}
+  season_rule: {value: "From the end of November to the end of February on artificial ice; rinks of natural ice once the frost holds", source: "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/"}
+  access: {value: open, source: "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/", note: "by ticket for a session, in December 2026: GUM 900 RUB, at weekends 1,000 RUB, with the first four morning sessions of a weekday free except from 26 December to 10 January; VDNKh 500-1,000 RUB; Gorky Park 600-1,300 RUB, and 1,200-1,500 RUB from 31 December to 10 January, with skates for 800 RUB. Some city rinks are free"}
+  picture: "2026-11-29. ВДНХ DSC 1160.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/"
+  - "https://travelbelka.ru/ekskursii/mesta/sad-ermitazh/"
+unmodelled:
+  - fact: "about 150 rinks work in Moscow in winter, from VDNKh to courtyards"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  In winter a visitor can skate among the city's great sights. Skates are for hire at the big rinks.
+  The rink on Red Square is the one for the view, before the windows of GUM: a session is one hour, from 9:00, and the last begins at 22:30.
+  The largest is at VDNKh, with more than 20,000 square metres of ice last winter along the main avenue of pavilions. In Gorky Park one skates on the paths themselves and along the river,
+  2.3 km of them, round a fir tree 30 m high.
+  Tickets are sold on the rinks' own sites, and the GUM rink warns of false ones. At Gorky Park there is no ticket window.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: solovetsky-stone
+ids: {wikidata: Q4427945}
+statements:
+  name: Solovetsky Stone
+  alias: [Solovki Stone, Соловецкий камень]
+  shape: point
+  location: {lat: 55.75911, lon: 37.62761}
+  placed_in: Russia > Moscow
+  stood: {from: "1990-10-30", source: "https://en.wikipedia.org/wiki/Solovetsky_Stone", note: "unveiled that day; it had been mounted on the 26th, by the Russian article"}
+  maker:
+    - {value: Mikhail Butorin, role: creator, source: "https://ru.wikipedia.org/wiki/Соловецкий_камень_(Москва)", note: "of the society Sovest in Arkhangelsk; the idea of a stone from the islands was his, and he went to look for it"}
+    - {value: S. I. Smirnov, role: artist, source: "https://ru.wikipedia.org/wiki/Соловецкий_камень_(Москва)", note: "artist and architect"}
+    - {value: V. E. Korsi, role: designer, source: "https://ru.wikipedia.org/wiki/Соловецкий_камень_(Москва)", note: "the engineer"}
+  commemorates: {value: Q2991155, source: "https://en.wikipedia.org/wiki/Solovetsky_Stone", note: "its victims in the Soviet Union"}
+  access: {value: open, source: "https://moskvichmag.ru/lyudi/rovno-35-let-nazad-na-lubyanskoj-ploshhadi-byl-ustanovlen-solovetskij-kamen/", note: "in the garden on Lubyanka Square, by the Polytechnic Museum. Round 29 and 30 October the police have held people back: in 2023 they cordoned off the square and let three at a time come to the stone, by the Russian article"}
+  visible: something
+  address: "Lubyanskaya ploshchad"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Solovetsky_Stone"
+  picture: "Loubianka square memorial.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Solovetsky_Stone"
+  - "https://ru.wikipedia.org/wiki/Соловецкий_камень_(Москва)"
+  - "https://moskvichmag.ru/lyudi/rovno-35-let-nazad-na-lubyanskoj-ploshhadi-byl-ustanovlen-solovetskij-kamen/"
+  - "https://expert.ru/news/glava-spch-obyasnil-predlozhenie-o-perenose-solovetskogo-kamnya-s-lubyanki"
+unmodelled: []
+notes: |
+  A boulder 0.95 m high, brought from the Solovetsky Islands in the White Sea, where the first camp for political prisoners was, and set across the square from
+  the headquarters of the KGB. The society Memorial put it up; the state had that society shut by a court in 2021, the magazine Moskvich writes.
+  The words on it, as the magazine gives them: "This stone from the ground of the Solovetsky camp of special purpose was brought by the society
+  Memorial and set up in memory of the millions of victims of the totalitarian regime. 30 October 1990, the day of the political prisoner in the USSR."
+  It was meant at first as the foundation stone of a larger memorial.
+  The Day of Remembrance is kept on 30 October. On the day before, from 2007, people read out here the names of those who were shot. In 2018 the city hall
+  tried to move the reading to the Wall of Sorrow and gave way after an outcry; since 2020 it has not been allowed at the stone, with the epidemic given as
+  the reason. Alexei Navalny has been mourned here since 16 February 2024.
+  On 30 October 2026 Valery Fadeev, head of the president's council on human rights, proposed, as he had in December 2024, that the stone be moved to the Wall
+  of Sorrow; in his words it is "used for politicking". No page read tells of a decision by December 2026.

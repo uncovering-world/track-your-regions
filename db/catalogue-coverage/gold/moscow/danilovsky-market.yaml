@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: danilovsky-market
+ids: {wikidata: Q20113579}
+statements:
+  name: Danilovsky Market
+  alias: [Danilovsky Rynok, Даниловский рынок]
+  shape: point
+  location: {lat: 55.71214, lon: 37.6206}
+  placed_in: Russia > Moscow
+  founded: {from: "1963-05-18", source: "https://ru.wikipedia.org/wiki/Даниловский_рынок", note: "the city's order for a collective farms' market; trade on the spot is thought to go back to the 13th or 14th century"}
+  stood: {from: "1986", source: "https://ru.wikipedia.org/wiki/Даниловский_рынок"}
+  construction:
+    - {until: "1986", source: "https://ru.wikipedia.org/wiki/Даниловский_рынок", note: "drawn from the 1970s on"}
+    - {from: "2016", until: "2017", source: "https://ru.wikipedia.org/wiki/Даниловский_рынок", note: "remade inside, with the look of the building kept"}
+  maker:
+    - {value: Felix Novikov, role: architect, source: "https://ru.wikipedia.org/wiki/Даниловский_рынок"}
+    - {value: Gavriil Akulov, role: architect, source: "https://ru.wikipedia.org/wiki/Даниловский_рынок"}
+    - {value: Viktor Shablya, role: designer, source: "https://ru.wikipedia.org/wiki/Даниловский_рынок", note: "the engineer of the roof"}
+  use: {value: covered market, from: "1986", source: "https://ru.wikipedia.org/wiki/Даниловский_рынок", note: "with cafes and events since the works of 2016-2017"}
+  access: {value: open, source: "https://danilovskymarket.ru/ru/news/rezhim-raboty-rynka-v-prazdniki", note: "every day 8:00-21:00. For the New Year of 2027: to 19:00 on 31 December, shut on 1 and 2 January, 10:00-21:00 from the 3rd to the 10th"}
+  visible: something
+  address: "Mytnaya ulitsa 74"
+  website: "https://danilovskymarket.ru/"
+  picture: "Moscow, Danilovsky Market, April 2025 07.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Даниловский_рынок"
+  - "https://danilovskymarket.ru/ru/about"
+  - "https://danilovskymarket.ru/ru/news/rezhim-raboty-rynka-v-prazdniki"
+unmodelled: []
+notes: |
+  A round farmers' market under a concrete dome 72 m across, a daisy of fourteen petals with sails round the edge. The dome is in places no more than 4 cm
+  thick, with a small glazed dome in the middle. Its engineer also made the like roof of the Druzhba sports hall at Luzhniki.
+  Farm goods are sold in the middle and there are about 40 places to eat, by its own page. It went into private hands in 2015.
+  The market has its name from the Danilov Monastery near by, founded in 1282. The metro stop is Tulskaya.

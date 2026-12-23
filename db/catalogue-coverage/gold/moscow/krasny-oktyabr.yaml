@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: krasny-oktyabr
+ids: {wikidata: Q249717}
+statements:
+  name: Krasny Oktyabr
+  alias: [Red October, Красный Октябрь]
+  shape: area
+  location: {lat: 55.74059, lon: 37.60924}
+  placed_in: Russia > Moscow
+  founded: {from: "1889", source: "https://ru.wikipedia.org/wiki/Красный_Октябрь_(кондитерская_фабрика)", note: "the firm Einem bought the ground on the embankment and began to build its factory; another article has the building begun in 1885"}
+  construction:
+    - {from: "1889", until: "1914", source: "https://ru.wikipedia.org/wiki/Красный_Октябрь_(кондитерская_фабрика)", note: "23 buildings of the sweets factory; the article of the embankment dates the production blocks at Nos. 4, 6 and 8 to 1911"}
+    - {from: "193X", until: "193X", source: "https://ru.wikipedia.org/wiki/Красный_Октябрь_(кондитерская_фабрика)", note: "the late 1930s: a great rebuilding of the factory"}
+    - {from: "196X", until: "196X", source: "https://ru.wikipedia.org/wiki/Красный_Октябрь_(кондитерская_фабрика)", note: "more room was needed, and some of the blocks were raised"}
+  maker:
+    - {value: A. V. Flodin, role: architect, source: "https://ru.wikipedia.org/wiki/Красный_Октябрь_(кондитерская_фабрика)", note: "one of the first workshops"}
+    - {value: A. M. Kalmykov, role: architect, source: "https://ru.wikipedia.org/wiki/Красный_Октябрь_(кондитерская_фабрика)", note: "several of the later ones and tenement houses"}
+    - {value: P. P. Zykov, role: architect, source: "https://ru.wikipedia.org/wiki/Берсеневская_набережная", note: "the workers' hostel at No. 12, 1898, with Kuchinsky"}
+    - {value: S. D. Kuchinsky, role: architect, source: "https://ru.wikipedia.org/wiki/Берсеневская_набережная", note: "the same house, 1901"}
+  use:
+    - {value: sweets factory, from: "189X", until: "2007", source: "https://ru.wikipedia.org/wiki/Красный_Октябрь_(кондитерская_фабрика)", note: "the firm Einem till 1917, Krasny Oktyabr since 1922; the work moved to Malaya Krasnoselskaya Street"}
+    - {value: "art centre ARTStrelka", from: "2004-09-18", until: "2009", source: "https://ru.wikipedia.org/wiki/Красный_Октябрь_(кондитерская_фабрика)", note: "in the former garages of the factory"}
+    - {value: "quarter of offices, bars and studios", from: "2007", source: "https://redok.ru/"}
+  access: {value: open, source: "https://redok.ru/", note: "yards between brick blocks let to offices, shops and restaurants, all year. The owner's page of December 2026 has no event on its list"}
+  visible: something
+  address: "Bersenevskaya naberezhnaya 6"
+  website: "https://redok.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Krasny_Oktyabr_(confectionery_brand)"
+  picture: "Buildings of Red October confectionery on Bersenevskaya embankment.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Krasny_Oktyabr_(confectionery_brand)"
+  - "https://ru.wikipedia.org/wiki/Красный_Октябрь_(кондитерская_фабрика)"
+  - "https://ru.wikipedia.org/wiki/Берсеневская_набережная"
+  - "https://ru.wikipedia.org/wiki/Стрелка_(институт)"
+  - "https://redok.ru/"
+  - "https://msk1.ru/text/realty/2026/07/27/76554666/"
+unmodelled: []
+notes: |
+  The red-brick chocolate factory at the tip of the island across from Christ the Saviour. It became the city's quarter of galleries,
+  clubs and design studios when the footbridge reached it in 2004 and the sweets went in 2007; the English article tells of it as Moscow's answer to New York's
+  Tribeca.
+  The Strelka Institute for media, architecture and design opened here on 25 May 2010, in a house designed by Oleg Shapiro and Dmitry Likin of Wowhaus.
+  It is about to change. The owner, Guta Development, plans six hectares of costly flats, a hotel and a park, and in July 2026 said that the mayor
+  had agreed to the plan in April. New red houses and a tower of 16 storeys are drawn, and the chief old block is to stay. No page read says that
+  the building had begun by December 2026.
+  The chocolate of the name is made elsewhere.

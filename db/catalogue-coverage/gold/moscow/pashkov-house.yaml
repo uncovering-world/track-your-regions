@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pashkov-house
+ids: {wikidata: Q949402}
+statements:
+  name: Pashkov House
+  alias: [Пашков дом, Дом Пашкова]
+  shape: point
+  location: {lat: 55.74956, lon: 37.60797}
+  placed_in: Russia > Moscow
+  stood: {from: "1786", source: "https://en.wikipedia.org/wiki/Pashkov_House", note: "burnt in Napoleon's invasion and restored"}
+  construction:
+    - {from: "1784", until: "1786", source: "https://en.wikipedia.org/wiki/Pashkov_House"}
+    - {from: "1815", until: "1818", source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "after the fire of 1812: the belvedere on the roof built again, with Ionic columns in place of the Corinthian, and roofs over the two galleries, which had been open"}
+    - {from: "1841", source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "remade for a school of the nobility"}
+    - {from: "1914", source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "the Ivanov Hall beside the house, for his painting The Appearance of Christ to the People"}
+    - {from: "1934", source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "the white stone stair down the hill to Mokhovaya Street"}
+  maker:
+    - {value: A. V. Nikitin, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "the remaking of 1841, with I. I. Sviyazev"}
+    - {value: I. I. Sviyazev, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_Пашкова"}
+    - {value: N. L. Shevyakov, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "the Ivanov Hall of 1914"}
+    - {value: V. I. Dolganov, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "the stair of 1934"}
+  use:
+    - {value: town house, from: "1786", until: "1839", source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "of the Pashkov family"}
+    - {value: "school for sons of the nobility, then a grammar school", from: "1843", until: "1861", source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "the house had been bought for the university in 1839; the grammar school was there from 1852"}
+    - {value: "Rumyantsev Museum", from: "1861", until: "1921", source: "https://en.wikipedia.org/wiki/Pashkov_House", note: "Moscow's first public museum"}
+    - {value: library, from: "1921", source: "https://en.wikipedia.org/wiki/Pashkov_House", note: "of the Russian State Library, once the Lenin Library; not in use from 1988 to 2007, while it was under repair, and the reading rooms of manuscripts, music and maps opened in April 2009, by the Russian article"}
+  access: {value: restricted, source: "https://travelbelka.ru/ekskursii/mesta/dom-pashkova/", note: "by a guided tour or with the library's reader's card, which is free to anybody from the age of 14 with a passport; nobody is let in just to look. In August 2026 a tour was 1,500 RUB, on Sundays 1,000 RUB, a tour by night 3,000 RUB; no children under seven. The gate is behind, at Starovagankovsky Lane 14. The front is seen from the street"}
+  visible: something
+  address: "Vozdvizhenka 3/5, building 1"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pashkov_House"
+  picture: "Moscow Pashkov House 2024-08-10 3382.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pashkov_House"
+  - "https://ru.wikipedia.org/wiki/Дом_Пашкова"
+  - "https://travelbelka.ru/ekskursii/mesta/dom-pashkova/"
+unmodelled:
+  - fact: "the design of the Pashkov House in Moscow is given to Vasily Bazhenov by tradition and by its manner; no paper names him"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "the belvedere of the Pashkov House in Moscow was put back in 1815-1818 apparently by Joseph Bové"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  A white palace on a hill across from the Kremlin, built for Pyotr Pashkov, a retired officer of the Guards whose father had been
+  batman to Peter the Great. It was the first secular building in the city from whose windows one looked at the Kremlin's towers and not up at them, by the
+  Russian article.
+  The front that all photograph is really the garden's. The carriages came in from the lane behind.
+  On its terrace, in Bulgakov's The Master and Margarita, Woland and Azazello look down over Moscow at sunset.
+  Emperor Paul had the statue taken off its dome. The garden in front lost its lower part and its fence in the late 1930s.
+  Of the first inside next to nothing is left. The hill under it is one of the places where people have looked for the lost library
+  of Ivan the Terrible.

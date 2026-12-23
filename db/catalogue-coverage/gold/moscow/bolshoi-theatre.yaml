@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bolshoi-theatre
+ids: {wikidata: Q138908}
+statements:
+  name: Bolshoi Theatre
+  alias: [Bolshoi, Bolshoy Theatre, Большой театр]
+  shape: point
+  location: {lat: 55.76028, lon: 37.61861}
+  placed_in: Russia > Moscow
+  founded: {from: "1776-03-28", source: "https://en.wikipedia.org/wiki/Bolshoi_Theatre", note: "the company; the house of today is later"}
+  stood:
+    - {from: "1825-01-18", until: "1853-03-23", source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "burnt down to its outer walls and the columns of the porch"}
+    - {from: "1856-08-20", source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "opened again, by the old calendar"}
+  construction:
+    - {from: "1821", until: "1824", source: "https://en.wikipedia.org/wiki/Bolshoi_Theatre", note: "part of the footings and a wall of the burnt Petrovsky Theatre went into it; the Russian article has the building begun in July 1820"}
+    - {from: "1843", source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "a great rebuilding: new capitals on the porch, the side boxes and the stage"}
+    - {from: "1853", until: "1856", source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "built anew inside the old walls, higher and with richer fronts"}
+    - {from: "1886", until: "1893", source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "the back of the house"}
+    - {from: "196X", until: "1975", source: "https://ru.wikipedia.org/wiki/Большой_театр", note: "a rebuilding that the article's table of dates names and does not describe"}
+    - {from: "1995", until: "2002", source: "https://ru.wikipedia.org/wiki/Большой_театр", note: "the New Stage, a house of its own to the left, at Bolshaya Dmitrovka 4; opened on 29 November 2002"}
+    - {from: "2005-07-01", until: "2011-10-28", source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "only the front and the two side walls were kept standing, over a new pit more than 30 m deep; the hall went from 2,155 seats to 1,740"}
+  maker:
+    - {value: Joseph Bové, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "the house of 1825"}
+    - {value: Andrei Mikhailov, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "the design that Bové reworked"}
+    - {value: A. S. Nikitin, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "1843"}
+    - {value: Alberto Cavos, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "the house as rebuilt in 1853-1856"}
+    - {value: Peter Klodt, role: artist, source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "Apollo's bronze chariot over the porch"}
+    - {value: E. K. Gernet, role: architect, source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "1886-1893"}
+    - {value: Fyodor Fedorovsky, role: artist, source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "the golden curtain of 1955"}
+  use: {value: opera and ballet theatre, from: "1825-01-18", source: "https://en.wikipedia.org/wiki/Bolshoi_Theatre"}
+  closure:
+    - {from: "1941-04-15", until: "1943-09-26", source: "https://ru.wikipedia.org/wiki/Большой_театр", note: "for repair, then the war: the company went to Kuibyshev, and a bomb hit the house on 28 October 1941"}
+    - {from: "2005-07-01", until: "2011-10-28", source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "rebuilt; the company played on the New Stage"}
+  access: {value: open, source: "https://travel2moscow.com/theaters/bolshoy-teatr-v-moskve/", note: "by ticket, made out in one's name and checked with the passport; 300-50,000 RUB by a guide of May 2026, and 200-22,500 RUB for the opera A Life for the Tsar on 9 and 10 December 2026, by msk1.ru. Tours of the old house on Thursdays at 11:00 and 11:30, 2,800 RUB"}
+  visible: something
+  address: "Teatralnaya ploshchad 1"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bolshoi_Theatre"
+  picture: "Moscow - 2025 - Facade of Big Theatre (1).jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bolshoi_Theatre"
+  - "https://ru.wikipedia.org/wiki/Здание_Большого_театра"
+  - "https://ru.wikipedia.org/wiki/Большой_театр"
+  - "https://travel2moscow.com/theaters/bolshoy-teatr-v-moskve/"
+  - "https://msk1.ru/text/culture/2026/11/26/76793078/"
+  - "https://msk1.ru/text/culture/2025/04/15/75341348/"
+  - "https://www.bfm.ru/special/pmef-2026/spage/608732"
+unmodelled:
+  - fact: "the Chamber Stage of the Bolshoi Theatre, at Nikolskaya 17 in Moscow, is shut for rebuilding"
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+notes: |
+  Russia's most famous house of opera and ballet. Its porch of eight columns under Apollo's chariot is on the 100-rouble note.
+  The company goes back to 1776, when Prince Pyotr Urusov was given leave to hold plays and balls; the showman Michael Maddox ran it with him. Its first
+  stage, on Znamenka, burnt in February 1780. The Petrovsky Theatre on this spot, by Christian Rosberg, opened on 30 December 1780 and burnt in 1805, and the
+  next, by Carlo Rossi on Arbat Square, went in the fire of 1812.
+  Tchaikovsky's Swan Lake was first danced at the Bolshoi, on 4 March 1877.
+  There are two houses to know apart on a ticket: the Historic Stage, with 1,740 seats, and the New Stage beside it, open since 29 November 2002.
+  A third, the Chamber Stage of Boris Pokrovsky, joined in 2018. Its building on Nikolskaya Street was found unsafe. In April 2025 a contract was offered
+  to rebuild it in nearly three years, and in June 2026 the works were spoken of as going on.
+  No page read names the architects of the rebuilding of 2005-2011. It cost 35.4 billion roubles by the state auditors. Valery Gergiev has led the theatre since
+  December 2023.
+  The theatre's own site did not answer when this was written.
+  The house has sunk from early on: new footings were put under it in 1894-1898, the wall of the hall was made firm in 1921-1923, and
+  stairs and rooms were laid out anew in 1928, by the Russian article on the building.

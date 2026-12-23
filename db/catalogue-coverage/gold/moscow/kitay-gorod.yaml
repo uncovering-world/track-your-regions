@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kitay-gorod
+ids: {wikidata: Q1412002}
+statements:
+  name: Kitay-gorod
+  alias: [Kitai-gorod, Китай-город, Great Possad, Великий посад]
+  shape: area
+  location: {lat: 55.75583, lon: 37.62389}
+  placed_in: Russia > Moscow
+  founded: {from: "1538", source: "https://ru.wikipedia.org/wiki/Китай-город", note: "the year its wall was finished and joined to the Kremlin's; traders and craftsmen had lived on the ground long before, and in 1394 a ditch was dug round them. The English article has the wall built in 1536-1539"}
+  construction:
+    - {from: "1535-05-16", until: "1538", source: "https://ru.wikipedia.org/wiki/Китай-город", note: "the wall, 2,567 m long, with 12 towers; 13 by the English article"}
+    - {from: "1995", until: "199X", source: "https://en.wikipedia.org/wiki/Kitay-gorod", note: "parts of the wall built up again, with a new tower; the Russian article names the Resurrection Gate too, and puts the works in the late 1990s"}
+  maker: {value: Petrok Maly, role: architect, source: "https://en.wikipedia.org/wiki/Kitay-gorod", note: "the wall; an Italian"}
+  use: {value: "trading quarter, now of offices and shops", source: "https://en.wikipedia.org/wiki/Kitay-gorod"}
+  access: {value: open, source: "https://ru.wikipedia.org/wiki/Китай-город", note: "streets. In 2011 a fence was begun round the offices of the president's administration"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kitay-gorod"
+  picture: "Ilyinka Street (img1).jpg"
+  outline: {osm: relation/4045505}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kitay-gorod"
+  - "https://ru.wikipedia.org/wiki/Китай-город"
+unmodelled: []
+notes: |
+  The old trading quarter between Red Square, Lubyanka and the river, with three main streets, Nikolskaya, Ilyinka and Varvarka, and Zaryadye below
+  them. In the 19th century the wholesale traders, the banks and the exchange were here, and people called it the City of Moscow.
+  The printing yard and the Slavic Greek Latin Academy stood on Nikolskaya.
+  The wall was pulled down in 1934, but for pieces by Revolution Square and along Kitaygorodsky Proyezd.
+  In Soviet times the quarter filled with offices of the party and the state, seven of its 18 parish churches were pulled down, and Zaryadye went
+  in three rounds, all but a few churches and old houses kept as monuments; a park is there now.
+  The name most likely comes from an old word for bundles of poles used in building the wall, by the Russian article, and not from Kitay, China.
+  The metro station of the name lies outside the wall; since it was so named in 1990 people call the blocks of the White City by it
+  Kitay-gorod too. The station inside the quarter is Ploshchad Revolyutsii.

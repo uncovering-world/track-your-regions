@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-arbat-avenue
+ids: {wikidata: Q2545285}
+statements:
+  name: New Arbat Avenue
+  alias: [Novy Arbat, New Arbat, New Arbat Street, Новый Арбат, Kalinin Prospekt, Проспект Калинина]
+  shape: line
+  location: {lat: 55.75222, lon: 37.59111}
+  placed_in: Russia > Moscow
+  stood: {from: "1957", source: "https://ru.wikipedia.org/wiki/Новый_Арбат", note: "the part from the Garden Ring to the bridge; the main part, cut through the old lanes, is of 1962-1968"}
+  construction:
+    - {from: "1957", until: "1957", source: "https://ru.wikipedia.org/wiki/Новый_Арбат", note: "the part from the Garden Ring to the Novoarbatsky Bridge"}
+    - {from: "1962", until: "1968", source: "https://en.wikipedia.org/wiki/New_Arbat_Avenue", note: "the avenue inside the Garden Ring with its two rows of towers"}
+    - {from: "2016", until: "2016", source: "https://ru.wikipedia.org/wiki/Новый_Арбат", note: "laid out anew under the programme My Street"}
+  maker:
+    - {value: Mikhail Posokhin, role: architect, source: "https://ru.wikipedia.org/wiki/Новый_Арбат", note: "head of the group that drew the part of 1962-1968; those down to Zaitseva were in it"}
+    - {value: Ashot Mndoyants, role: architect, source: "https://ru.wikipedia.org/wiki/Новый_Арбат"}
+    - {value: Gleb Makarevich, role: architect, source: "https://ru.wikipedia.org/wiki/Новый_Арбат"}
+    - {value: Boris Tkhor, role: architect, source: "https://ru.wikipedia.org/wiki/Новый_Арбат"}
+    - {value: Sh. A. Airapetov, role: architect, source: "https://ru.wikipedia.org/wiki/Новый_Арбат"}
+    - {value: I. A. Pokrovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Новый_Арбат"}
+    - {value: Yu. V. Popova, role: architect, source: "https://ru.wikipedia.org/wiki/Новый_Арбат"}
+    - {value: A. V. Zaitseva, role: architect, source: "https://ru.wikipedia.org/wiki/Новый_Арбат"}
+    - {value: Topotek 1, role: designer, source: "https://ru.wikipedia.org/wiki/Новый_Арбат", note: "the street of 2016, with the two below"}
+    - {value: Tsimailo Lyashenko and Partners, role: architect, source: "https://ru.wikipedia.org/wiki/Новый_Арбат"}
+    - {value: KB Strelka, role: designer, source: "https://ru.wikipedia.org/wiki/Новый_Арбат"}
+  use: {value: "main road with shops, offices and flats", from: "1968", source: "https://en.wikipedia.org/wiki/New_Arbat_Avenue"}
+  access: {value: open, source: "https://travel2moscow.com/walking/arbat/", note: "a street with heavy traffic and wide pavements. The ground beside the old Comecon tower was being fenced for a new skyscraper in March 2026 (msk1.ru)"}
+  visible: something
+  address: "ulitsa Novy Arbat"
+  wikipedia_url: "https://en.wikipedia.org/wiki/New_Arbat_Avenue"
+  picture: "Москва. Пересечение Нового Арбата и Садового кольца.jpg"
+  length_km: {value: 1.7, source: "https://ru.wikipedia.org/wiki/Новый_Арбат"}
+  line: [{osm: way/22321878}, {osm: way/25150992}, {osm: way/30504272}, {osm: way/30504290}, {osm: way/30794567}, {osm: way/156291466}, {osm: way/156291476}, {osm: way/299923909}, {osm: way/299923911}, {osm: way/299923912}, {osm: way/299923913}, {osm: way/750536306}, {osm: way/1240839582}, {osm: way/1347791057}, {osm: way/1347791058}, {osm: way/1529412750}, {osm: way/1529412751}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/New_Arbat_Avenue"
+  - "https://ru.wikipedia.org/wiki/Новый_Арбат"
+  - "https://travel2moscow.com/walking/arbat/"
+  - "https://msk1.ru/text/gorod/2026/03/25/76329318/"
+  - "https://msk1.ru/text/gorod/2026/05/12/76416842/"
+unmodelled: []
+notes: |
+  The eight-lane avenue that was driven through the lanes of the Arbat, first drawn in the city's plan of 1935. Four office blocks like open books stand on
+  the south side on one glazed podium 850 m long, and five narrow towers of flats on the north, clad in dark and light grey in 2020. The dog's square,
+  Sobachya Ploshchadka, and several lanes went off the map for it.
+  The writer Yuri Nagibin called it "the denture of Moscow", and the name stuck. A Paris centre of architectural studies gave its authors
+  a grand prix in 1966.
+  It was a part of Kalinin Prospekt from 1963 to 1990, by the Russian article; the English one gives 1968-1994, and the change of name
+  was confirmed in 1994.
+  Three people were killed in the tunnel under it in the putsch of August 1991.
+  The House of Books, the city's largest bookshop by the English article, and the cinema Oktyabr with its mosaic stand between the towers of flats, and the
+  little church of St Simeon Stylites near the Arbat end. The cinema is of 1965, by the English article, or 1967, by msk1.ru. A project of 2026 would turn it
+  into a glass building of 15 storeys, with the mosaic to be kept.
+  The Comecon tower, declared unsafe, was to be pulled down in 2024 and is now to be rebuilt.
+  The building of the Comecon at the river end, No. 36, is of 1963-1970 by the Russian article and 1965-1970 by the English one, by
+  Posokhin, Mndoyants and V. A. Svirsky.

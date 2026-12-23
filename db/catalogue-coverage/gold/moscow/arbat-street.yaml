@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arbat-street
+ids: {wikidata: Q269373}
+statements:
+  name: Arbat Street
+  alias: [Arbat, Old Arbat, Арбат, Старый Арбат, улица Арбат]
+  shape: line
+  location: {lat: 55.74917, lon: 37.59056}
+  placed_in: Russia > Moscow
+  stood: {from: "14XX", source: "https://en.wikipedia.org/wiki/Arbat_Street", note: "in being since at least the 15th century, by the English article. The Russian one has the name Orbat first met in 1475, for the ground about it, the street on this line first told of in 1565, and its present ends fixed at the end of the 16th century"}
+  construction:
+    - {from: "1812", until: "181X", source: "https://en.wikipedia.org/wiki/Arbat_Street", note: "built up again after the fire of 1812, which destroyed almost all of it"}
+    - {from: "1982", until: "1986", source: "https://ru.wikipedia.org/wiki/Арбат", note: "made a street for people on foot, with paving in place of asphalt, lamps and benches; the project ran from 1974 to 1986, and another passage has the works from summer 1981 to autumn 1983"}
+  maker:
+    - {value: Mikhail Posokhin, role: architect, source: "https://ru.wikipedia.org/wiki/Арбат", note: "of the street for people on foot, with the five below"}
+    - {value: Alexei Gutnov, role: architect, source: "https://ru.wikipedia.org/wiki/Арбат"}
+    - {value: Zoya Kharitonova, role: architect, source: "https://ru.wikipedia.org/wiki/Арбат"}
+    - {value: T. V. Malyavkina, role: architect, source: "https://ru.wikipedia.org/wiki/Арбат"}
+    - {value: O. A. Baevsky, role: architect, source: "https://ru.wikipedia.org/wiki/Арбат"}
+    - {value: V. A. Filatov, role: architect, source: "https://ru.wikipedia.org/wiki/Арбат"}
+  use:
+    - {value: "main street with traffic", until: "1982", source: "https://ru.wikipedia.org/wiki/Арбат", note: "with a horse tram from the 1880s, an electric tram from 1908 to 1934 and a trolleybus from 1934 to 1982; the English article has the electric tram from 1904"}
+    - {value: "pedestrian street with shops", from: "1986", source: "https://en.wikipedia.org/wiki/Arbat_Street"}
+  access: {value: open, source: "https://travel2moscow.com/walking/arbat/", note: "a street for people on foot. For New Year 2027 it is decked out, and the big scales that weigh a person in tangerines were put up again in late November 2026; in the last days of the December before, people queued for about an hour for them (msk1.ru, 25 November 2026)"}
+  visible: something
+  address: "ulitsa Arbat"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arbat_Street"
+  picture: "Arbat Street in MSK.jpg"
+  length_km: {value: 1.2, source: "https://ru.wikipedia.org/wiki/Арбат", note: "the article's text; its table has 1.3"}
+  line: [{osm: way/18876101}, {osm: way/88190782}, {osm: way/534176963}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Arbat_Street"
+  - "https://ru.wikipedia.org/wiki/Арбат"
+  - "https://travel2moscow.com/walking/arbat/"
+  - "https://msk1.ru/text/gorod/2026/11/25/76788208/"
+unmodelled:
+  - fact: "The philosopher Alexei Losev lived and worked at No. 33 Arbat Street from 1941 to 1988"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+  - fact: "Bulat Okudzhava, the poet called the singer of the Arbat, spent his childhood in a communal flat on Arbat Street"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+  - fact: "Andrei Bely, the poet, lived with his parents in a house on Arbat Street"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+  - fact: "Anatoly Rybakov, author of the novel Children of the Arbat, lived on Arbat Street from 1919 to 1933"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  A street of 1.2 km by the Russian article, about one by the English, from the square of the Arbat Gates on the Boulevard Ring
+  to Smolenskaya Square on the Garden Ring. It was the start of the road to Mozhaysk and Smolensk. Craftsmen and the tsar's musketeers
+  lived here, then nobles, then artists and academics; about a dozen of the tall Art Nouveau houses are still to be seen.
+  Tsar Alexei had it renamed Smolenskaya in 1658, and the name did not take. People say Old Arbat to tell it from New Arbat,
+  the wide avenue of the 1960s beside it.
+  Much of it burnt in 1736 too, and it was then decided to widen it.
+  The origin of the name is not known; the theory most spread takes it from an Arabic word for suburb.
+  Bronze statues stand on it: Pushkin and Natalie in front of the house where he lived, Okudzhava, and a fountain with the
+  Princess Turandot. The wall of the fans of Viktor Tsoi is round the corner of No. 37.
+  Most of the Arbat's churches were demolished in the Soviet years.

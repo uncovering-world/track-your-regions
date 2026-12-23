@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-conservatory
+ids: {wikidata: Q215539}
+statements:
+  name: Moscow Conservatory
+  alias: [Tchaikovsky Conservatory, Great Hall of the Conservatory, Московская консерватория, Консерватория имени Чайковского]
+  shape: point
+  location: {lat: 55.75607, lon: 37.60433}
+  placed_in: Russia > Moscow
+  founded: {from: "1866-09-01", source: "https://en.wikipedia.org/wiki/Moscow_Conservatory", note: "by the old calendar; in another house, now gone"}
+  stood: {from: "1898", source: "https://ru.wikipedia.org/wiki/Московская_государственная_консерватория_имени_П._И._Чайковского", note: "when classes and the Small Hall began; the Great Hall was opened on 20 April 1901"}
+  construction:
+    - {from: "1895", until: "1901", source: "https://ru.wikipedia.org/wiki/Большой_зал_Московской_консерватории", note: "on the place of Princess Dashkova's house, which the school had used since 1871"}
+    - {from: "1932", until: "1933", source: "https://ru.wikipedia.org/wiki/Московская_государственная_консерватория_имени_П._И._Чайковского", note: "made one storey higher"}
+  maker:
+    - {value: Vasily Zagorsky, role: architect, source: "https://ru.wikipedia.org/wiki/Московская_государственная_консерватория_имени_П._И._Чайковского"}
+    - {value: Ilya Bondarenko, role: architect, source: "https://ru.wikipedia.org/wiki/Московская_государственная_консерватория_имени_П._И._Чайковского", note: "the storey of 1932-1933"}
+    - {value: Aristide Cavaillé-Coll, role: builder, source: "https://ru.wikipedia.org/wiki/Большой_зал_Московской_консерватории", note: "the organ of the Great Hall, set up in 1901"}
+    - {value: N. K. Bodarevsky, role: artist, source: "https://ru.wikipedia.org/wiki/Большой_зал_Московской_консерватории", note: "the portraits of composers in the Great Hall; four of them were replaced in 1953"}
+  use:
+    - {value: school of music, from: "1898", source: "https://ru.wikipedia.org/wiki/Московская_государственная_консерватория_имени_П._И._Чайковского", note: "for a year, in 1931-1932, named after Felix Kon; Tchaikovsky's name since 7 May 1940"}
+    - {value: concert halls, from: "1898-10-25", source: "https://ru.wikipedia.org/wiki/Московская_государственная_консерватория_имени_П._И._Чайковского", note: "the Small Hall, by the old calendar; films were shown in the Great Hall in the 1920s and 1930s"}
+  access: {value: open, source: "https://travel2moscow.com/theaters/moskovskaya-konservatoriya-koncerty/", note: "by ticket to a concert, mostly 300-3,000 RUB and up to 6,000 RUB for the New Year programmes. In December 2026 the Great Hall plays nearly every evening, and three times on 31 December. The box office is open until 21:00"}
+  visible: something
+  address: "Bolshaya Nikitskaya 13/6"
+  website: "https://www.mosconsv.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Conservatory"
+  picture: "Moscow 05-2017 img41 Conservatory.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Conservatory"
+  - "https://ru.wikipedia.org/wiki/Московская_государственная_консерватория_имени_П._И._Чайковского"
+  - "https://ru.wikipedia.org/wiki/Большой_зал_Московской_консерватории"
+  - "https://travel2moscow.com/theaters/moskovskaya-konservatoriya-koncerty/"
+  - "https://www.mosconsv.ru/"
+unmodelled:
+  - fact: "Pyotr Tchaikovsky taught theory and harmony at the Moscow Conservatory from its opening in 1866"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  Russia's second oldest conservatory, set up by the pianist Nikolai Rubinstein with Prince Nikolai Trubetskoy, and the city's first address for classical music.
+  Visitors come for its concert halls. In the Great Hall portraits of composers hang along the walls, and an organ by Aristide Cavaillé-Coll plays again since
+  December 2016.
+  Vera Mukhina's statue of Tchaikovsky, of 1954, is before the door. The first competition of his name was opened here on 18 March 1958.
+  A great restoration was begun in 2010, to give the halls back the look of 1898-1901; the Great Hall was done in 2011, by the English article.
+  The stained glass of Saint Cecilia was lost in the Second World War and made anew in 2010.
+  The smaller halls are the Small Hall, the Rachmaninov Hall next door and a room of 78 seats, where students' concerts cost 300 RUB.

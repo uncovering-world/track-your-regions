@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eliseyev-grocery
+ids: {wikidata: Q844095}
+statements:
+  name: Eliseyev Grocery
+  alias: [Eliseevsky, "Yeliseyev's Store", Gastronom No. 1, Елисеевский магазин, Елисеевский]
+  shape: point
+  location: {lat: 55.76415, lon: 37.60698}
+  placed_in: Russia > Moscow
+  within: {value: tverskaya-street, source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)"}
+  stood: {from: "178X", source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)", note: "a town house built at the end of the 1780s, in 1787-1790 by the city guide, or in the 1790s by the Russian article's table; the shop is a remaking of it"}
+  construction:
+    - {from: "178X", source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)", note: "the house, for Yekaterina Kozitskaya"}
+    - {from: "1874", source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)", note: "the portico and columns were taken off and the front made almost wholly new"}
+    - {from: "1898", until: "1901", source: "https://travel2moscow.com/building/eliseevskiy-magazin-zakryt-chto-dalshe/", note: "remade as Eliseyev's shop"}
+  maker:
+    - {value: Matvei Kazakov, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)", note: "the house of the 1780s"}
+    - {value: August Weber, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)", note: "the front of 1874"}
+    - {value: Gavriil Baranovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)", note: "the shop"}
+    - {value: Vasily Voeikov, role: designer, source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)", note: "the rooms of the shop, with Baranovsky"}
+    - {value: Mikhail Peretyatkovich, role: designer, source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)", note: "the rooms of the shop, with Baranovsky"}
+  use:
+    - {value: town house, from: "178X", until: "1898", source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)", note: "in the 1820s Princess Zinaida Volkonskaya's salon, later a boarding school and flats"}
+    - {value: "food shop", from: "1901", until: "2021-04-11", source: "https://travel2moscow.com/building/eliseevskiy-magazin-zakryt-chto-dalshe/", note: "Eliseyev's until 1917, then Gastronom No. 1"}
+    - {value: flats, from: "1918", source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)", until: "", note: "in part of the house"}
+    - {value: museum, from: "1940", source: "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)", note: "in one flat of the house: that of the writer Nikolai Ostrovsky, who spent his last year there"}
+  closure: {from: "2021-04-11", source: "https://travel2moscow.com/building/eliseevskiy-magazin-zakryt-chto-dalshe/", note: "the shop. The firm R4S bought the rooms in 2023 and promised a food hall; by a guide of 2 November 2026 no day is set"}
+  access: {value: none, source: "https://travel2moscow.com/building/eliseevskiy-magazin-zakryt-chto-dalshe/", note: "no trade and no tours. The hall is opened only for events, as for the Cosmoscow fund's exhibition and auction in April 2026. The front is seen from the street"}
+  visible: something
+  address: "Tverskaya ulitsa 14"
+  picture: "Тверская 14 (cropped).jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Дом_№_14_по_Тверской_улице_(Москва)"
+  - "https://travel2moscow.com/building/eliseevskiy-magazin-zakryt-chto-dalshe/"
+unmodelled:
+  - fact: "Nikolai Ostrovsky lived in the house of the Eliseyev shop in Moscow in 1935-1936, and Zinaida Volkonskaya from 1824 to 1829"
+    class: person-tie
+    missing: "a tie of a place to a person who lived or worked in it"
+notes: |
+  The most splendid food shop of old Moscow, shut since 2021. Behind the windows is a hall of great chandeliers, fanciful
+  walls and a stucco ceiling, seen today only when somebody hires it.
+  Grigory Eliseyev, a merchant of Saint Petersburg, bought the house in 1898 and hid the works behind boards, so that nobody could look in.
+  Muscovites went on calling it Eliseyevsky when it was Gastronom No. 1. Its director Yuri Sokolov was arrested in 1982 and shot in 1984 by a court's
+  sentence, for theft. Some of the old rooms were restored in 2003, when it was made a self-service shop, and the front in 2016.
+  Some guides and maps still have the shop open round the clock. The museum of Ostrovsky, now called Integration, has the same address.
+  Pushkin came to Volkonskaya's evenings in the 1820s.
