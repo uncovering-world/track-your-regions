@@ -454,6 +454,21 @@ describe("a source's reading is accepted (ADR-0287)", () => {
     expect(await accepted(WORSHIP, ITEM[COLOGNE])).toEqual(NOTHING);
   });
 
+  it('by a picture repair, but never the photo a curator declined; another from its item is written (#3428)', async () => {
+    await place(COLOGNE, [[HERITAGE, COLOGNE_SITE, 'auto'], [WORSHIP, ITEM[COLOGNE], 'auto']]);
+    await pool.query('UPDATE experiences SET image_url = NULL WHERE id = $1', [COLOGNE]);
+    await pool.query(
+      `INSERT INTO experience_held_decisions (experience_id, field, answer, value) VALUES ($1, 'imageUrl', 'refused', to_jsonb($2::text))`,
+      [COLOGNE, file('repair')],
+    );
+    const shown = async () => (await pool.query('SELECT image_url FROM experiences WHERE id = $1', [COLOGNE])).rows[0].image_url;
+    const dom = { id: COLOGNE, external_id: ITEM[COLOGNE] };
+    expect(await writeFoundPicture(dom, file('repair'), undefined)).toBe('declined');
+    expect(await shown()).toBeNull();
+    expect(await writeFoundPicture(dom, file('another'), undefined)).toBe('written');
+    expect(await shown()).toBe(file('another'));
+  });
+
   describe('for a component of a serial site, by its own hold', () => {
     const KARNAK: ComponentLine = { ref: '93450-001', name: 'Temple of Karnak', lon: 32.6573, lat: 25.7188 };
     const LUXOR: ComponentLine = { ref: '93450-002', name: 'Luxor Temple', lon: 32.6391, lat: 25.6995 };

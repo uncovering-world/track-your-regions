@@ -7,7 +7,9 @@
  * comes from; what a picture and its credit do to a row does not.
  */
 
-import { pool } from '../../db/index.js';
+import type { PoolClient } from 'pg';
+import { inTransaction, pool } from '../../db/index.js';
+import { lockExperience } from '../../db/experienceWriter.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import type { ImageCredit } from './imageCredit.js';
 import { claimedSql } from '../../db/claims.js';
@@ -16,13 +18,14 @@ import { MEMBERSHIPS, kindRecordSql, partRecordSql } from '../../db/membership.j
 /**
  * What became of one picture a repair tried to put on a row.
  *
- * Three answers rather than a boolean, because the two "not written" cases mean
+ * Four answers rather than a boolean, because the "not written" cases mean
  * different things to the report: `kept` is a row whose picture a curator owns,
- * and `refused` is a file the product may not show — which a repair has to
+ * `declined` is a photo a curator turned down for this row, where another may
+ * still be written, and `refused` is a file the product may not show — which a repair has to
  * treat exactly as it treats a site Wikidata states no picture for, or the row
  * is re-selected on every run, re-written and counted fixed again, for good.
  */
-export type PictureWrite = 'written' | 'kept' | 'refused';
+export type PictureWrite = 'written' | 'kept' | 'declined' | 'refused';
 
 /**
  * Write one row's picture and its credit, unless a curator owns the picture.
@@ -39,6 +42,11 @@ export type PictureWrite = 'written' | 'kept' | 'refused';
  * the clause, the next click puts the source's picture back over that decision.
  * `curated_fields` is `NOT NULL`, so the test answers false on an unclaimed
  * row rather than NULL.
+ *
+ * Nor is a photo a curator declined written (#3428): a run held it, and the answer
+ * (`experience_held_decisions`) is about this very file, so the next click must
+ * not publish what they turned down. Read once the place is locked, since a
+ * decline is written under that lock.
  *
  * The credit goes in the same statement, so no moment exists in which the card
  * shows a photograph nobody is named for — and the credit that was there goes
@@ -66,7 +74,29 @@ export async function writeFoundPicture(
   credit: ImageCredit | undefined,
 ): Promise<PictureWrite> {
   if (!isCommonsPictureUrl(imageUrl)) return 'refused';
-  const written = await pool.query(
+  return inTransaction(async (client) => {
+    if (!await lockExperience(client, place.id)) return 'kept';
+    if (await declinedPicture(client, place.id, imageUrl)) return 'declined';
+    return await putPicture(client, place, imageUrl, credit) ? 'written' : 'kept';
+  });
+}
+
+/** Whether a curator declined this very picture for the place. */
+async function declinedPicture(client: PoolClient, placeId: number, imageUrl: string): Promise<boolean> {
+  const { rows } = await client.query(
+    `SELECT 1 FROM experience_held_decisions
+      WHERE experience_id = $1 AND record_id IS NULL AND treasure_id IS NULL
+        AND field = 'imageUrl' AND answer = 'refused' AND value = to_jsonb($2::text)`,
+    [placeId, imageUrl],
+  );
+  return rows.length > 0;
+}
+
+/** The picture and its credit on the place and on the records of its item, unless a curator owns the picture. */
+async function putPicture(
+  client: PoolClient, place: { id: number; external_id: string }, imageUrl: string, credit: ImageCredit | undefined,
+): Promise<boolean> {
+  const written = await client.query(
     `WITH placed AS (
        UPDATE experiences
           SET image_url = $1,
@@ -85,7 +115,7 @@ export async function writeFoundPicture(
      SELECT id FROM placed`,
     [imageUrl, JSON.stringify(credit ? { imageCredit: credit } : {}), place.id, place.external_id],
   );
-  return (written.rowCount ?? 0) > 0 ? 'written' : 'kept';
+  return (written.rowCount ?? 0) > 0;
 }
 
 /**

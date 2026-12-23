@@ -61,13 +61,13 @@
  *   when it began. Outside the order's statement, then, but not outside the
  *   token: `insertCuratedExperience` hands back the token for that row lock,
  *   and the point insert that follows spends it like every other point write.
- * - Missing detection's mark (`flagMissingExperiences`), the picture repair
- *   (`writeFoundPicture`, `clearUnshowablePicture`) and the lines read from
+ * - Missing detection's mark (`flagMissingExperiences`), the picture repair's
+ *   removal (`clearUnshowablePicture`) and the lines read from
  *   the OpenStreetMap layer (`writeLines`, `pathWriter.ts`) each write
  *   `experiences` in one statement on the pool, with no `BEGIN`. The
  *   statement's own row locks last only as long as it does — which is why none
  *   takes `lockExperience`'s token. The lines' statement locks its rows in id
- *   order. The picture repair's writes the place's records too, their accepted
+ *   order. The removal writes the place's records too, their accepted
  *   picture (ADR-0287): it takes the place's row first and its records after,
  *   which is this order, so it waits for an object's lock and never holds a
  *   record that lock's holder is waiting for.
