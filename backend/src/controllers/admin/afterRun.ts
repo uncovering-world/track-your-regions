@@ -238,13 +238,16 @@ async function readMovedOutlines(
  * similar names (#1950). One drain for the pass, whatever number of runs it
  * held, since the marks are the places', not a run's.
  */
-async function pairNearPlaces(shown: SyncProgress, operation: Operation, index: number): Promise<string> {
+async function pairNearPlaces(shown: SyncProgress, operation: Operation, index: number, failures: string[]): Promise<string> {
   operation.step(index, 'Pairing the changed places with near places of similar names', 1);
   // The flag a Cancel sets while the steps go (`isCancellable`): the marks stay,
   // and the next drain pairs them.
   if (shown.cancel) return 'the pairing was cancelled; the next one pairs the places this run changed';
   shown.statusMessage = 'Pairing the changed places with near places of similar names...';
-  const sentence = pairingSentence(await drainPairing());
+  const drain = await drainPairing();
+  // A drain logs its own failure and answers null, and its sentence says so.
+  if (drain === null) failures.push('the pairing of near places');
+  const sentence = pairingSentence(drain);
   operation.advance();
   return sentence;
 }
@@ -331,7 +334,7 @@ async function recountCrowding(shown: SyncProgress, operation: Operation, index:
  * The series check over every place, after a pass of the place kinds: the
  * places it asks about anew, and the open questions it no longer asks.
  */
-async function askSeries(shown: SyncProgress, operation: Operation, index: number): Promise<string | null> {
+async function askSeries(shown: SyncProgress, operation: Operation, index: number, failures: string[]): Promise<string | null> {
   operation.step(index, 'Asking which places may be groups of places', 1);
   if (shown.cancel) return 'the series check waits for the next run';
   if (!(await heldSubset())) {
@@ -345,11 +348,12 @@ async function askSeries(shown: SyncProgress, operation: Operation, index: numbe
   let answered = 0;
   let failed = false;
   try {
-    answered = await answerSeriesFromTheList();
+    answered = await answerSeriesFromTheList(() => { failed = true; });
   } catch (error) {
     console.error('%s the World Heritage list\'s series answers failed:', LOG_PREFIX, error);
     failed = true;
   }
+  if (failed) failures.push('the World Heritage list\'s series answers');
   const sentence = seriesSentence({ ...asked, answered });
   operation.advance();
   return failed ? `${sentence}; the World Heritage list's answers failed; the server log has the cause` : sentence;
@@ -357,13 +361,14 @@ async function askSeries(shown: SyncProgress, operation: Operation, index: numbe
 
 /**
  * One step, answering its clause; a step that fails answers a clause naming
- * it, so that the steps after it still run.
+ * it, so that the steps after it still run, and stands in `failed` by its name.
  */
-async function guarded(name: string, logId: SyncProgress['logId'], step: () => Promise<string | null>): Promise<string | null> {
+async function guarded(name: string, logId: SyncProgress['logId'], failed: string[], step: () => Promise<string | null>): Promise<string | null> {
   try {
     return await step();
   } catch (error) {
     console.error('%s %s after run %s failed:', LOG_PREFIX, name, logId, error);
+    failed.push(name);
     return `${name} failed; the server log has the cause`;
   }
 }
@@ -384,14 +389,17 @@ function keepClosingLine({ logId, statusMessage }: SyncProgress): void {
  * Run the after-steps for the pass `pass` started from `startedId`, on the
  * entry the card is still following, and release every entry of the pass when
  * they end. `accept` is the catalogue's own answer to the exact candidates
- * (ADR-0141), the controller's, since it is a curator-side write.
+ * (ADR-0141), the controller's, since it is a curator-side write. Answers the
+ * steps that failed, by name: the panel's card says them, and a run on a copy
+ * ends badly by them (`scripts/runOnCopy.ts`).
  */
-export async function afterRun(startedId: number, pass: readonly number[], accept: AcceptExact, jev?: JevSteps): Promise<void> {
+export async function afterRun(startedId: number, pass: readonly number[], accept: AcceptExact, jev?: JevSteps): Promise<string[]> {
   // Every entry read before the first step: a step has no time limit, and
   // meanwhile the writers' release timers run out and, every entry being
   // closed, a new start may replace one.
   const runs = realRunsOf(pass);
-  if (runs.length === 0) return;
+  if (runs.length === 0) return [];
+  const failures: string[] = [];
   // The pass's last run: on a pass of several sources the first source's run
   // ends minutes before the pass does, and its card has stopped asking about
   // it by then, while the last run's entry is the one the card still reads
@@ -422,7 +430,7 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
   shown.status = 'processing';
   const said: string[] = [];
   const run = async (name: string, step: () => Promise<string | null>) => {
-    const sentence = await guarded(name, shown.logId, step);
+    const sentence = await guarded(name, shown.logId, failures, step);
     if (sentence !== null) said.push(sentence);
   };
   // The steps read the copies built from dumps after the run's row has closed:
@@ -439,7 +447,7 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
     if (!releaseCopies) {
       said.push('the steps after the run did not run: the copies built from dumps could not be held');
       operation.finish(said.join('; '));
-      return;
+      return ['the steps after the run, whose copies could not be held'];
     }
     if (searches) {
       const asksJev = jev !== undefined && await jevComponentRunsOn();
@@ -448,7 +456,7 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
     }
     await run('the joining of places claiming one item', async () => {
       if (shown.cancel) return 'the joining of places claiming one item waits for the next run';
-      await joinPlacesClaimingOneItem();
+      if ((await joinPlacesClaimingOneItem()).failed) throw new Error('Some places claiming one item could not be read or joined');
       return null;
     });
     if (searches) {
@@ -457,14 +465,15 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
     }
     const outlined = [...new Set([...moved, ...confirmed])].sort((a, b) => a - b);
     await run('the reading of the places\' outlines and lines', () => readMovedOutlines(shown, operation, before + 1, outlined));
-    await run('the pairing of near places', () => pairNearPlaces(shown, operation, paired));
+    await run('the pairing of near places', () => pairNearPlaces(shown, operation, paired, failures));
     if (jev) {
       await run('the reading of near pairs with Jev', () => readNearPairs(shown, operation, paired + 1, jev.readPairs));
       await run('the answering of near pairs on Jev\'s reading', () => answerNearPairs(shown, operation, answered, jev.answerPairs));
     }
     await run('the display of crowded cities', () => recountCrowding(shown, operation, answered + 1));
-    if (asksSeries) await run('the series check', () => askSeries(shown, operation, answered + 2));
+    if (asksSeries) await run('the series check', () => askSeries(shown, operation, answered + 2, failures));
     operation.finish(said.join('; '));
+    return failures;
   } finally {
     await releaseCopies?.();
     // The run's own verdict stands; the steps only add to its line.

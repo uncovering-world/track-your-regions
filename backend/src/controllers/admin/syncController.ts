@@ -7,7 +7,7 @@
 import { changeFieldsSql, hasChangeFieldSql } from '../../db/changeFields.js';
 import { operationAnswer } from '../../services/operationProgress.js';
 import { SUBSET_READY_SOURCES, wikidataReaderOf, type WikidataReader } from '../../services/sync/subset/reader.js';
-import { afterRun } from './afterRun.js';
+import { runSource, sourceToRun } from './sourceRun.js';
 import type { z } from 'zod/v4';
 import type {
   AssignmentCancelled,
@@ -28,7 +28,7 @@ import type {
   WikidataCacheCleared,
   WikidataCacheTtlSet,
 } from '../../api/responses/admin.js';
-import type { ExperienceSourcesRow, WorldViewsRow } from '../../db/schema.generated.js';
+import type { WorldViewsRow } from '../../db/schema.generated.js';
 import {
   experienceSourceOf,
   syncChangeOf,
@@ -38,7 +38,7 @@ import {
   type SyncChangeRow,
   type SyncLogRow,
 } from './syncAnswerRows.js';
-import { isTerminalSyncStatus, type SyncRunOptions } from '../../services/sync/types.js';
+import { isTerminalSyncStatus } from '../../services/sync/types.js';
 import { heldRunStatusOf, idleStatusOf, rowRunStatusOf, type LastLiveRun } from './syncStatusAnswer.js';
 import { CHANGESET_LOST_MARKER, stoppedByRestartSql } from '../../services/sync/syncLogMarkers.js';
 import { lastLiveRunSql, readLatestSyncLog } from '../../services/sync/syncUtils.js';
@@ -46,20 +46,15 @@ import { findUnescoComponentItems } from '../../services/sync/componentItemJob.j
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
 import { settleHeldItems } from '../experience/heldItemStep.js';
 import { answerSureReadings } from '../experience/sureReadings.js';
-import { answerSurePairs } from '../experience/sureNearPairs.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
-import { readOpenPairs } from '../experience/mergeProposalSuggestionController.js';
 import { actorIdSql, actorNameSql } from '../../db/actorName.js';
 import { pool } from '../../db/index.js';
 import { kindRecordSql } from '../../db/membership.js';
 import { readComponentSearchSite } from './componentSearchSite.js';
 import { waitingCountsBySource } from '../experience/waitingCounts.js';
 import {
-  syncUnescoSites,
   fixMuseumImages,
   fixUnescoImages,
-  syncPlacePass,
-  syncLifeHomes, syncLifeMarkers,
   fixWorshipImages,
   fixArchaeologyImages,
   runningSyncs,
@@ -78,14 +73,12 @@ import type {
   findComponentItemsQuerySchema, regionAssignmentStatusQuerySchema, reorderSourcesBodySchema, sourceIdParamSchema, startRegionAssignmentBodySchema,
   startSyncBodySchema, syncChangesQuerySchema, syncLogsQuerySchema,
 } from '../../types/index.js';
-import { joinMarkers } from '../experience/lifeHouseJoin.js';
 import {
   cacheSummary, cachedKindsFor, clearCache, setCacheTtl, CACHED_KINDS_BY_SOURCE, type CacheKind,
 } from '../../services/sync/wikidataCache.js';
 import { latestSubset } from '../../services/dumps/wikidata/subsetTables.js';
 import { buildsWaitingFor } from '../../services/dumps/runInputs.js';
 import { passOf } from '../../services/sync/passes.js';
-import { passIsRunning } from '../../services/sync/syncPass.js';
 
 const UNESCO_SOURCE_ID = 1;
 const MUSEUM_SOURCE_ID = 2;
@@ -118,59 +111,11 @@ const COMPONENT_ITEM_SEARCHES: Record<number, (triggeredBy: number | null, site?
   ),
 };
 
-/** Registry mapping source IDs to their sync functions */
-const syncRegistry: Record<
-  number,
-  (triggeredBy: number | null, options: SyncRunOptions) => Promise<void>
-> = {
-  1: syncUnescoSites,
-  // The place pass (ADR-0132, #1820): a start of any of them runs them all.
-  // Art Museums is its last source, for the one gather of works (#1821).
-  2: syncPlacePass,
-  3: syncPlacePass,
-  6: syncPlacePass,
-  4: syncPlacePass,
-  5: syncPlacePass,
-  7: syncPlacePass,
-  8: syncPlacePass,
-  9: syncPlacePass,
-  13: syncPlacePass,
-  // Famous people's markers (ADR-0277): read from the OpenStreetMap layer, so a run of its own.
-  14: (triggeredBy, options) => syncLifeMarkers(triggeredBy, options, joinMarkers),
-  // Famous people's houses (ADR-0293): the one source that reads articles, so a run of its own too.
-  15: (triggeredBy, options) => syncLifeHomes(triggeredBy, options, joinMarkers),
-};
-
 /**
  * Start sync for a source
  * POST /api/admin/sync/sources/:sourceId/start
  */
 type SourceParams = z.output<typeof sourceIdParamSchema>;
-
-/**
- * Refuse a start of a pass one of whose sources it would run wrongly. The pass
- * runs every source of it, so one switched off would run anyway. And the
- * gather reads its places through the first source's Wikidata reader while
- * the rest of each run reads through its own (#1820): a pass whose sources
- * read different copies would mix two dates of Wikidata in one run.
- */
-function refuseAPassItCannotRun(
-  pass: readonly number[],
-  members: Pick<ExperienceSourcesRow, 'id' | 'name' | 'is_active' | 'wikidata_reader'>[],
-): void {
-  if (pass.length < 2) return;
-  const off = members.filter((row) => !row.is_active).map((row) => row.name);
-  if (off.length) {
-    throw badRequest(`${off.join(' and ')} runs in one pass with this source and is not active`);
-  }
-  if (new Set(members.map((row) => row.wikidata_reader)).size > 1) {
-    const readers = members.map((row) => `${row.name}: ${row.wikidata_reader === 'subset' ? 'local subset' : 'live service'}`);
-    throw badRequest(
-      `The sources of this pass read different copies of Wikidata (${readers.join(', ')}). `
-      + 'Switch them to the same one: the pass reads its places through the first and the rest of each run through its own.',
-    );
-  }
-}
 
 export async function startSync(
   { params: { sourceId }, body, caller }: {
@@ -178,26 +123,7 @@ export async function startSync(
   },
 ): Promise<SyncStarted> {
 
-  // The source and every source it runs with in one pass (ADR-0132).
-  const pass = passOf(sourceId);
-  const members = await pool.query<Pick<ExperienceSourcesRow, 'id' | 'name' | 'is_active' | 'wikidata_reader'>>(
-    'SELECT id, name, is_active, wikidata_reader FROM experience_sources WHERE id = ANY($1::int[])',
-    [[...pass]]
-  );
-  const source = members.rows.find((row) => row.id === sourceId);
-  if (!source) throw notFound('Source not found');
-  if (!source.is_active) throw badRequest('Source is not active');
-  refuseAPassItCannotRun(pass, members.rows);
-
-  // A source that shares a gather starts its whole pass, so the start is
-  // refused while any source of the pass is running.
-  if (passIsRunning(pass)) {
-    throw createError(
-      pass.length > 1 ? 'Sync already in progress for this source or one it runs with' : 'Sync already in progress for this source',
-      409,
-    );
-  }
-
+  const { name, pass } = await sourceToRun(sourceId);
   const triggeredBy = caller.id;
 
   const dryRun = body.dryRun === true;
@@ -211,32 +137,12 @@ export async function startSync(
   // A dry run of some of the pass's kinds alone (#2424), named by their sources.
   const alone = aloneOf(body.alone, dryRun, pass);
 
-  // Start sync based on source type
-  const syncFn = syncRegistry[sourceId];
-  if (!syncFn) throw badRequest(`Sync not implemented for source: ${source.name}`);
-
-  syncFn(triggeredBy, { dryRun, refreshCache, askAboutPins, ...(alone ? { alone } : {}) })
-    .catch((err) => {
-      console.error('[Sync Controller] Sync error for source %s:', sourceId, err);
-    })
-    // The steps a current catalogue still needs once the items are written
-    // (#1805, `afterRun.ts`): the join of the places claiming one item, the
-    // items of the components this run left without one, the near-places
-    // pairing, Jev's reading of the open pairs and the catalogue's answer to the
-    // ones Jev is sure of — reported as steps of the run on its card. Here
-    // rather than inside the run, since each is a curation write the sync layer
-    // sits below; however the run ended. The run's progress is still the source's
-    // entry: nothing else starts before this callback runs, and a pass holds
-    // every one of its sources' entries until its last run ends
-    // (`runSyncPass`).
-    .then(() => afterRun(sourceId, pass, acceptExactCandidates, {
-      read: readOpenCandidates, answerRead: answerSureReadings, readPairs: readOpenPairs, answerPairs: answerSurePairs,
-    }));
+  void runSource(sourceId, triggeredBy, { dryRun, refreshCache, askAboutPins, ...(alone ? { alone } : {}) });
 
   return {
     started: true,
     sourceId,
-    sourceName: source.name,
+    sourceName: name,
     dryRun,
     refreshCache,
     askAboutPins,

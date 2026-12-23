@@ -90,9 +90,9 @@ async function answerable(): Promise<ListRead[]> {
  * Answer every open question the list answers (above), each under its own
  * locks and transaction. Answers how many it answered; one refused, or changed since it was
  * read, is left for a curator, or for the next run, and one that fails is
- * logged and leaves the others to be answered.
+ * logged, told to `onFailure`, and leaves the others to be answered.
  */
-export async function answerSeriesFromTheList(): Promise<number> {
+export async function answerSeriesFromTheList(onFailure?: () => void): Promise<number> {
   let answered = 0;
   for (const read of await answerable()) {
     try {
@@ -104,6 +104,7 @@ export async function answerSeriesFromTheList(): Promise<number> {
       answered += 1;
     } catch (error) {
       console.error('[Series check] The World Heritage list\'s answer to experience %d failed:', read.experience_id, error);
+      onFailure?.();
     }
   }
   return answered;
