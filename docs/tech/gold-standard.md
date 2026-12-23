@@ -28,11 +28,17 @@ db/catalogue-coverage/gold/
 ```
 
 The coverage reader and its load never read this folder (`readCoverageFiles` reads `expectations/` and
-`calibration/`). A gold file names its survey line, and the survey lines are not changed, save for two corrections:
+`calibration/`). A gold file names its survey line, and the survey lines are not changed, save for three corrections:
 
 - a line's Wikidata item, point or kind that is wrong, set right with its source in the line's `note`;
 - an alias that names another thing, dropped: a firm that offers the activity, one house's dish, or a wider
-  or smaller place, as Roma Norte is only the northern half of Mexico City's Roma.
+  or smaller place, as Roma Norte is only the northern half of Mexico City's Roma;
+- a `note` that a page proves wrong, or that is silent on the subject having shut for good: the Imperia Tower, in
+  Moscow's line of observation decks, has none.
+
+A new gold file's notes tell of the place, never of what its survey line holds or lacks, since a correction of the line
+would make them false. Notes of earlier cities that name a line, as `bali/kuta` does, are true of the line as it stands
+and are changed together with it.
 
 ### The field table
 
@@ -554,10 +560,17 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
 - **A day of a lunisolar calendar is written as its year.** Japan counted months by the moon until 1873, so
   "the 13th day of the 2nd month of Kanbun 7" is `1667`, and the note keeps the Japanese date. A Gregorian
   day is written only where the page gives its own conversion.
+- **A day of the Julian calendar is written as the page prints it, and is never converted by hand.** Where a page
+  gives both days, the Gregorian one is written from 15 October 1582 on and the Julian one before it, and the note
+  gives the other: Moscow's monument to Minin and Pozharsky is `1818-03-04`, 20 February by the Julian calendar, and St
+  Basil's Cathedral is `1561-06-29`. A page that prints one day and names no calendar is followed as it is, and
+  the notes of `city.yaml` say that such days can be of either calendar.
 - **A place built in phases states each phase as a construction period of its own.** The Quirinal Palace
   has eight, from Mascherino's wing of 1583–1585 to Fuga's end of the Manica Lunga in 1730–1732. A phase
   whose end no source gives ends `''`. A restoration that rebuilt nothing is no phase, and neither is a
-  demolition. Building that went on for centuries is never a reason to leave `construction` out: it is
+  demolition. Neither is a repair: the footings put under Moscow's Bolshoi in 1894–1898 are told in its notes, and
+  their engineers are no makers. What was built anew is a phase, as at the Bolshoi in 2005–2011, when three
+  walls alone were kept. A year worked out from "three years later" is not written. Building that went on for centuries is never a reason to leave `construction` out: it is
   strict, so an empty one would count a right catalogue value as an error.
 - **A temple's or a shrine's precinct takes the phases of its present main buildings**, one entry per dated
   rebuilding, as the page's list of the precinct's buildings dates them. Tō-ji's Kondō of 1603 and its pagoda
@@ -688,6 +701,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     building is a phase: Richard Paulick and the Berlin State Opera's rebuilding of 1951–1955. The article on
     the building often names them where the article on the institution in it does not.
   - A house built for its use states that use too, from the day it opened: an opera house, a museum.
+  - A museum in somebody's home is of the kind `historic-houses` too where its rooms are shown as they were lived in.
+    Where a page says that nothing in them is of its time, it is not.
+  - A museum that has shut for good keeps its file, with an open `closure` and the `access` `none`. The museum that
+    follows it in the same house is another place, told in the notes: Moscow's Museum of Memory, after the Gulag
+    History Museum.
   - Patrons, assistants and those who only oversaw the works are not makers. An infobox's "architect" is
     often one of them, so the text decides: Hassan Bey Nur al-Din, who oversaw the building of Cairo's
     Gezirah Palace, stands in its notes.
@@ -735,6 +753,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     Delhi's Jama Masjid.
   - A feast of a whole country on a city's list is written as that city keeps it: its grounds, its latest edition there,
     how a visitor joins. That an edition took place is taken from a page written after its day.
+    A festival no longer held keeps its last edition as `occurrence`, with an open `closure` and the `access` `none`:
+    Moscow's Circle of Light, last held in 2019.
   - A route has the shape `line`, given by OpenStreetMap, and its stops.
     A stop of a trip or a drive that has a file states its `part_of` the route, with the role `member`. What a
     walk only passes is no stop: the beaches between Bondi and Coogee are named in the walk's notes.
