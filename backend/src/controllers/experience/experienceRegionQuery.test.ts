@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { membershipAdmittedSql } from '../../db/membership.js';
+import { membershipAdmittedSql, placeShownInKindSql } from '../../db/membership.js';
 import { placedInReaderRegionsSql } from '../../db/readerPredicates.js';
 import { buildRegionQueries, notRejectedInSql } from './experienceRegionQuery.js';
 
@@ -217,5 +217,38 @@ describe('whether the caller may curate each row (#613)', () => {
       const { query } = buildRegionQueries({ ...base, showRejected: false, includeChildren, userId: 3 });
       expect(query).not.toContain('can_curate');
     }
+  });
+});
+
+describe('one kind\'s list (#3410)', () => {
+  const kind = { regionId: 7, showRejected: false, limit: 5000, offset: 0, kindId: 1 };
+  const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
+
+  it('asks the kind in the list and its count, before the limit, bound last in each', () => {
+    for (const includeChildren of [true, false]) {
+      const plain = buildRegionQueries({ ...kind, includeChildren });
+      expect(plain.params).toEqual([7, 5000, 0, 1]);
+      expect(plain.countParams).toEqual([7, 1]);
+      expect(collapse(plain.query)).toContain(collapse(placeShownInKindSql('e', '$4')));
+      expect(collapse(plain.countQuery)).toContain(collapse(placeShownInKindSql('e', '$2')));
+      expect(plain.query.indexOf('km.kind_id = $4')).toBeLessThan(plain.query.indexOf('LIMIT $2'));
+    }
+  });
+
+  it('binds after the reader and the year, whose places keep theirs', () => {
+    const { query, countQuery, params, countParams } = buildRegionQueries({
+      ...kind, includeChildren: true, userId: 3, year: 1980,
+    });
+    expect(params).toEqual([7, 5000, 0, 3, 1980, 1]);
+    expect(countParams).toEqual([7, 1980, 1]);
+    expect(query).toContain('km.kind_id = $6');
+    expect(countQuery).toContain('km.kind_id = $3');
+  });
+
+  it('asks no kind of a list of every kind', () => {
+    const { query, countQuery, params, countParams } = buildRegionQueries({ ...kind, kindId: undefined, includeChildren: true });
+    expect(params).toEqual([7, 5000, 0]);
+    expect(countParams).toEqual([7]);
+    expect(query + countQuery).not.toMatch(/km\.kind_id = \$/);
   });
 });

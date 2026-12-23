@@ -23,6 +23,8 @@ const pastYearSchema = z.number().int().min(FIRST_VISIT_YEAR).refine(
 export const pastRegionListBodySchema = z.object({
   year: pastYearSchema,
   includeChildren: z.boolean().default(true),
+  kindId: bodyRowIdSchema.optional()
+    .describe('One kind\'s places, their count and its sections; every kind\'s where absent.'),
   limit: z.number().int().min(1).max(WHOLE_REGION_LIMIT).default(100),
   offset: z.number().int().min(0).default(0),
 });

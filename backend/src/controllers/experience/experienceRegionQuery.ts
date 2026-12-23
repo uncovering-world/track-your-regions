@@ -24,7 +24,7 @@ import {
 // A region's count is of places (ADR-0046 decision 8, #822): the cards it
 // offers, each once, whatever kinds they belong to.
 import { countedPlacesSql } from './experienceCounts.js';
-import { membershipAdmittedSql, placeKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql, type ShownSql } from '../../db/membership.js';
+import { membershipAdmittedSql, placeKindsSql, placeShownInKindSql, placeShownSql, rowKindJoinSql, rowKindSelectSql, type ShownSql } from '../../db/membership.js';
 import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
@@ -166,16 +166,26 @@ export function rowColumnsSql(
  * The parameters of a region read's two statements, and the days a past one
  * reads them as of. Identical in both branches: `regionId, limit, offset`, the
  * reader's id fourth when there is one (what `isNewSql`'s `$4` is written
- * against), and a past read's year last; the count binds the region, and the
- * year after it.
+ * against), then a past read's year, and the kind last where the read names
+ * one; the count binds the region, and the same two after it.
  */
-function regionQueryParams({ regionId, limit, offset, userId, year }: {
-  regionId: number; limit: number; offset: number; userId?: number; year?: number;
-}): { params: (number | string)[]; countParams: (number | string)[]; listDays?: ReadDays; countDays?: ReadDays } {
+function regionQueryParams({ regionId, limit, offset, userId, year, kindId }: {
+  regionId: number; limit: number; offset: number; userId?: number; year?: number; kindId?: number;
+}): {
+  params: (number | string)[]; countParams: (number | string)[];
+  listDays?: ReadDays; countDays?: ReadDays; listKind?: string; countKind?: string;
+} {
   const params: (number | string)[] = userId ? [regionId, limit, offset, userId] : [regionId, limit, offset];
-  if (year === undefined) return { params, countParams: [regionId] };
-  const listDays = yearDaysSql(`$${params.length + 1}`);
-  return { params: [...params, year], countParams: [regionId, year], listDays, countDays: yearDaysSql('$2') };
+  const countParams: (number | string)[] = [regionId];
+  /** Binds the value in both statements, and answers its two placeholders. */
+  const bind = (value: number): [string, string] => [`$${params.push(value)}`, `$${countParams.push(value)}`];
+  const [listYear, countYear] = year === undefined ? [] : bind(year);
+  const [listKind, countKind] = kindId === undefined ? [] : bind(kindId);
+  return {
+    params, countParams, listKind, countKind,
+    listDays: listYear === undefined ? undefined : yearDaysSql(listYear),
+    countDays: countYear === undefined ? undefined : yearDaysSql(countYear),
+  };
 }
 
 /**
@@ -215,8 +225,8 @@ const regionPlacementsSql = (days: ReadDays | undefined): string =>
  *
  * Both branches bind `regionId, limit, offset` in that order, and the reader's
  * id fourth when there is one; the `is_new` fragment is written against `$4`
- * for that reason. A read as of a past `year` (ADR-0217 decision 6) binds it
- * last, and its count binds the region and the year (`countParams`).
+ * for that reason. A read as of a past `year` (ADR-0217 decision 6) and a read
+ * of one kind bind theirs after those (`regionQueryParams`).
  */
 export function buildRegionQueries(opts: {
   regionId: number;
@@ -229,8 +239,10 @@ export function buildRegionQueries(opts: {
   curateAs?: 'admin' | 'curator';
   /** The year the list is read as of, a traveller's own; today's catalogue where absent. */
   year?: number;
+  /** The one kind whose places are read, as Discover's list opens one (#3410); every kind's where absent. */
+  kindId?: number;
 }): { query: string; countQuery: string; params: (number | string)[]; countParams: (number | string)[] } {
-  const { regionId, includeChildren, showRejected, limit, offset, userId, curateAs, year } = opts;
+  const { regionId, includeChildren, showRejected, limit, offset, userId, curateAs, year, kindId } = opts;
   // Per row, whether the caller may curate the place itself (#613): the rule
   // the server's own check applies on every write, computed here only so the
   // UI offers nothing a write would refuse. The caller is `$4` in both branches.
@@ -264,9 +276,15 @@ export function buildRegionQueries(opts: {
   // As of a past year, the same of that year (`placeShownOnDaySql`): what
   // stood and was listed then. The list binds the year after its other
   // parameters, its count after the region.
-  const { params, countParams, listDays, countDays } = regionQueryParams({ regionId, limit, offset, userId, year });
-  const lifecycleFilter = ` AND ${shownPlaceSql(listDays)}`;
-  const countedPredicate = shownPlaceSql(countDays);
+  //
+  // One kind's list asks the kind here, before the limit: the limit then cuts
+  // that kind alone, and Europe's World Heritage Sites end at their own last
+  // name rather than where 5,000 places of every kind end (#3410).
+  const {
+    params, countParams, listDays, countDays, listKind, countKind,
+  } = regionQueryParams({ regionId, limit, offset, userId, year, kindId });
+  const lifecycleFilter = ` AND ${shownPlaceSql(listDays, listKind)}`;
+  const countedPredicate = shownPlaceSql(countDays, countKind);
   const shownSql = shownMembershipsSql(listDays);
   // What puts an object in this region: a point a reader may see, as its row
   // says (#521, ADR-0197) — `readerRegionMembershipSql` says why a row alone
@@ -374,9 +392,14 @@ export function buildRegionQueries(opts: {
   return { query, countQuery, params, countParams };
 }
 
-/** A place a region's list holds: today's (`placeShownSql`), or as of the past `days` (`placeShownOnDaySql`). */
-function shownPlaceSql(days?: ReadDays): string {
-  return days ? placeShownOnDaySql('e', days) : placeShownSql();
+/**
+ * A place a region's list holds: today's (`placeShownSql`), or as of the past
+ * `days` (`placeShownOnDaySql`), and shown in the kind `kind` names where the
+ * list is one kind's.
+ */
+function shownPlaceSql(days?: ReadDays, kind?: string): string {
+  const shown = days ? placeShownOnDaySql('e', days) : placeShownSql();
+  return kind === undefined ? shown : `(${shown} AND ${placeShownInKindSql('e', kind, shownMembershipsSql(days))})`;
 }
 
 /** The memberships a list as of the past `days` shows (`shownOnDaySql`); none names today's. */

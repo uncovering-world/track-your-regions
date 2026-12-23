@@ -109,7 +109,7 @@ export type SectionRead = { section: 'no-longer'; year?: number } | { section: '
  * there or listed then (`noLongerOnDaySql`), or what was not yet listed
  * (`notYetListedSql`), or not yet in this region, whose parts joined a listed
  * site later (`notYetListedThereSql`, #2662), with its mark (`not_yet`). The
- * year binds last.
+ * year binds after those, and `kindId`, where one kind's section is asked for, last.
  */
 export function noLongerQuery(opts: {
   regionId: number;
@@ -117,14 +117,16 @@ export function noLongerQuery(opts: {
   userId?: number;
   curateAs?: 'admin' | 'curator';
   read?: SectionRead;
+  kindId?: number;
 }): { query: string; params: number[] } {
-  const { regionId, includeChildren, userId, curateAs, read = { section: 'no-longer' } } = opts;
+  const { regionId, includeChildren, userId, curateAs, read = { section: 'no-longer' }, kindId } = opts;
   let canCurateSelect = '';
   if (curateAs === 'admin') canCurateSelect = ', TRUE AS can_curate';
   else if (curateAs === 'curator' && userId) canCurateSelect = `, ${canCurateExperienceSql('$2')} AS can_curate`;
   const params = canCurateSelect.includes('$2') && userId ? [regionId, userId] : [regionId];
   const days = read.year === undefined ? undefined : yearDaysSql(`$${params.length + 1}`);
   if (read.year !== undefined) params.push(read.year);
+  const ofKind = kindId === undefined ? '' : `AND sm.kind_id = $${params.push(kindId)}`;
   const regions = includeChildren ? 'SELECT id FROM descendant_regions' : 'SELECT $1::int';
   const descendants = includeChildren
     ? `WITH RECURSIVE descendant_regions AS (
@@ -147,6 +149,7 @@ export function noLongerQuery(opts: {
          WHERE er.region_id IN (${regions}) AND ${readerRegionMembershipSql('er')}
            AND ${sectionSql(read.section, days)}
            AND ${notRejectedInSql(regions, 'se')}
+           ${ofKind}
       ) section
       JOIN ${MEMBERSHIPS} m ON m.id = section.id
       JOIN experiences e ON e.id = m.experience_id

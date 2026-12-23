@@ -13354,6 +13354,17 @@
           },
           {
             "in": "query",
+            "name": "kindId",
+            "schema": {
+              "description": "One kind's places, their count and its section; every kind's where absent.",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "description": "One kind's places, their count and its section; every kind's where absent."
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 100,
@@ -33439,7 +33450,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "How many places the list holds: what stands and is listed today, never a section's."
+            "description": "How many places the list holds, of the kind asked for where one is: what stands and is listed today, never a section's."
           },
           "noLonger": {
             "type": "array",
@@ -43781,6 +43792,12 @@
           "includeChildren": {
             "default": true,
             "type": "boolean"
+          },
+          "kindId": {
+            "description": "One kind's places, their count and its sections; every kind's where absent.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
           },
           "limit": {
             "default": 100,

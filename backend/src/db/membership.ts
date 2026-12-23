@@ -964,3 +964,15 @@ export function placeOfferedInKindSql(experience: string, kindExpr: string): str
         WHERE ${INNER}.experience_id = ${experience}.id AND ${INNER}.kind_id = ${kindExpr}
           AND ${membershipOfferedSql(INNER)})`;
 }
+
+/**
+ * The place is shown in this kind: the kinds a region list's row carries
+ * (`placeKindsSql`, `shownOnly`), asked of one of them, so a list read in one
+ * kind holds exactly the rows the whole list shows under it. `shownSql` is what
+ * a read as of a past date shows (`ShownSql`).
+ */
+export function placeShownInKindSql(experience: string, kindExpr: string, shownSql: ShownSql = membershipShownSql): string {
+  return `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ${INNER}
+        WHERE ${INNER}.experience_id = ${experience}.id AND ${INNER}.kind_id = ${kindExpr}
+          AND ${shownSql(INNER)})`;
+}

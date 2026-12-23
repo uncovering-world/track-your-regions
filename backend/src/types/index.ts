@@ -6,6 +6,7 @@
 import { z } from 'zod/v4';
 import { IDENTIFIER_SCHEMES, IDENTIFIER_WORDS, SOURCE_ID_SHAPES, isIdentifier } from '@tyr/shared/identifiers';
 import { MAPS_APPS, MAX_READING_LANGUAGES, READING_LANGUAGE } from '@tyr/shared/preferences';
+import { booleanStringSchema } from './booleanString.js';
 import { bodyRowIdSchema, rowIdSchema } from './rowId.js';
 import { VIEW_FIELDS } from '../db/sourceViews.js';
 import { parseBbox } from '../db/bboxEnvelopes.js';
@@ -14,7 +15,6 @@ import { CONTENT_KINDS } from '../services/sync/types.js';
 import { foldLabel, tidyLabel } from '@tyr/shared/labels';
 import { SPENDING_LIMIT_MAX_USD } from '@tyr/shared/spendingLimits';
 import { CV_PIPELINE_SETTING, JEV_COMPONENT_RUNS_SETTING, MODEL_SETTING_KEYS } from '@tyr/shared/aiSettings';
-import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import { CURATION_LOG_ACTIONS, GONE_REASON_CODES, REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { admissionWhyBodySchema } from './admissionWhyBody.js';
 import { safeImageUrlSchema, safeUrlSchema } from './urlSchemas.js';
@@ -40,6 +40,8 @@ export * from './closureSchemas.js';
 // A curator's word on where a place stood before (#2893).
 export * from './pastPositionSchemas.js';
 export * from './conditionSchemas.js';
+// What the reads of a region's list, and of its tail, accept.
+export * from './regionListSchemas.js';
 // A learned rule's words, wherever a request sends them (#2926).
 export * from './learnedRuleSchemas.js';
 import {
@@ -57,7 +59,6 @@ export const regionIdSchema = rowIdSchema;
 // preview, the full shape by default, since the cutting tools store what they
 // cut from it (#1010).
 export const detailLevelSchema = z.enum(['low', 'medium', 'high']).default('high');
-export const booleanStringSchema = z.enum(['true', 'false']).default('false');
 export const limitSchema = z.coerce.number().int().min(1).max(1000).default(100);
 export const offsetSchema = z.coerce.number().int().min(0).default(0);
 
@@ -312,24 +313,6 @@ export const worldPointsQuerySchema = z.object({
       { message: 'bbox must be four numbers: west,south,east,north' })
     .meta({ pattern: BBOX_PATTERN.source }).optional(),
   detail: z.enum(POINTS_DETAILS).default('overview'),
-});
-
-export const experiencesByRegionQuerySchema = z.object({
-  includeChildren: booleanStringSchema.default('true'),
-  // The whole region, at most: neither surface that reads a region paginates,
-  // so a ceiling below the largest region truncated the list instead of paging
-  // it — and because the rows are ordered by name, the loss was a tail of the
-  // alphabet.
-  limit: z.coerce.number().int().min(1).max(WHOLE_REGION_LIMIT).default(100),
-  offset: z.coerce.number().int().min(0).default(0),
-});
-
-export const regionTailQuerySchema = z.object({
-  includeChildren: booleanStringSchema.default('true'),
-  // One kind's tail, or every kind's where absent.
-  kindId: rowIdSchema.optional(),
-  limit: z.coerce.number().int().min(1).max(WHOLE_REGION_LIMIT).default(100),
-  offset: z.coerce.number().int().min(0).default(0),
 });
 
 export const experienceRegionCountsQuerySchema = z.object({

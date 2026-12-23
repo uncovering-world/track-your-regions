@@ -472,7 +472,7 @@ export type NoLongerExperience = z.infer<typeof NoLongerExperience>;
 export const ExperiencesByRegionResponse = z.strictObject({
   region: z.strictObject({ id: z.number().int(), name: z.string(), world_view_name: z.string() }),
   experiences: z.array(Experience),
-  total: z.number().int().describe("How many places the list holds: what stands and is listed today, never a section's."),
+  total: z.number().int().describe("How many places the list holds, of the kind asked for where one is: what stands and is listed today, never a section's."),
   noLonger: z.array(NoLongerExperience).describe(
     "The places of each kind's section (ADR-0217 decision 7): what no longer stands in the region, and what a list kept"
     + ' outside the catalogue no longer names, one row per kind, by kind and then name. Empty for almost every region.',

@@ -301,7 +301,7 @@ export async function getExperiencesByRegion(
   // Today's read has no section of what is not yet listed: what a list will
   // name after today is not known.
   const { list } = await readRegionList({
-    regionId, includeChildren: q.includeChildren !== 'false', limit, offset, caller,
+    regionId, includeChildren: q.includeChildren !== 'false', limit, offset, caller, kindId: q.kindId,
   });
   return list;
 }
@@ -312,14 +312,19 @@ export async function getExperiencesByRegion(
  * region list and the traveller's own read of it as of a year
  * (`pastListController.ts`). Today's has no section of what is not yet
  * listed, and answers it empty.
+ *
+ * With `kindId`, one kind's: its places, their count and its sections. A place's
+ * row is the same either way. The tail's counts stay every kind's, a few rows
+ * the caller picks its kind from.
  */
-export async function readRegionList({ regionId, includeChildren, limit, offset, caller, year }: {
+export async function readRegionList({ regionId, includeChildren, limit, offset, caller, year, kindId }: {
   regionId: number;
   includeChildren: boolean;
   limit: number;
   offset: number;
   caller: Express.User | undefined;
   year?: number;
+  kindId?: number;
 }): Promise<{ list: ExperiencesByRegionResponse; notYet: NotYetExperience[] }> {
 
   // Determine if the user is a curator with scope for this region
@@ -331,12 +336,12 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
 
   const curateAs = userRole === 'admin' || userRole === 'curator' ? userRole : undefined;
   const { query, countQuery, params, countParams } = buildRegionQueries({
-    regionId, includeChildren, showRejected, limit, offset, userId, curateAs, year,
+    regionId, includeChildren, showRejected, limit, offset, userId, curateAs, year, kindId,
   });
-  const section = noLongerQuery({ regionId, includeChildren, userId, curateAs, read: { section: 'no-longer', year } });
+  const section = noLongerQuery({ regionId, includeChildren, userId, curateAs, read: { section: 'no-longer', year }, kindId });
   const notYetSection = year === undefined
     ? undefined
-    : noLongerQuery({ regionId, includeChildren, userId, curateAs, read: { section: 'not-yet', year } });
+    : noLongerQuery({ regionId, includeChildren, userId, curateAs, read: { section: 'not-yet', year }, kindId });
 
   const result = await pool.query(query, params);
   // Counted rather than measured: `result.rows.length` is the size of the
