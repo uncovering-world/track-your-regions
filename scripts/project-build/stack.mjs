@@ -169,7 +169,8 @@ export function buildTarget(env, root) {
   if (continent !== null && !/^[A-Za-z][A-Za-z ]{0,40}$/.test(continent)) throw new Error(`BUILD_GADM_CONTINENT is ${continent}: a continent's name, e.g. Oceania.`);
   return {
     root, project, database, password, stateDir, dataDir, gate, dumpsFrom, continent,
-    dbPort: port(env, 'BUILD_DB_PORT', 55532),
+    // Below Linux's range for outgoing connections, as in scripts/test-stack.sh.
+    dbPort: port(env, 'BUILD_DB_PORT', 15532),
     backendPort: port(env, 'BUILD_BACKEND_PORT', 5401),
   };
 }

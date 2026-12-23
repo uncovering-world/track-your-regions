@@ -12,7 +12,9 @@ cd "$PROJECT_ROOT"
 PROJECT="${TEST_COMPOSE_PROJECT:-tyr-test}"
 STACK_NAME="${TEST_STACK_NAME:-$PROJECT}"
 DB_NAME="${TEST_DB_NAME:-track_regions_test}"
-DB_PORT="${TEST_DB_PORT:-55432}"
+# Below 32768, where Linux's range for outgoing connections starts: a port
+# inside it can be taken by any connection the machine opens before the stack is up.
+DB_PORT="${TEST_DB_PORT:-15432}"
 BACKEND_PORT="${TEST_BACKEND_PORT:-5301}"
 FRONTEND_PORT="${TEST_FRONTEND_PORT:-5174}"
 MARTIN_PORT="${TEST_MARTIN_PORT:-5300}"
@@ -544,7 +546,7 @@ Environment overrides:
   TEST_COMPOSE_PROJECT (default: tyr-test)
   TEST_STACK_NAME      (default: value of TEST_COMPOSE_PROJECT)
   TEST_DB_NAME         (default: track_regions_test)
-  TEST_DB_PORT         (default: 55432)
+  TEST_DB_PORT         (default: 15432)
   TEST_BACKEND_PORT    (default: 5301)
   TEST_FRONTEND_PORT   (default: 5174)
   TEST_MARTIN_PORT     (default: 5300)

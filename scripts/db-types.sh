@@ -36,7 +36,8 @@ case "$PROJECT" in
 esac
 STACK_NAME="$PROJECT"
 DB_NAME="track_regions_types_test"
-DB_PORT="${DB_TYPES_DB_PORT:-55433}"
+# Below Linux's range for outgoing connections, as in scripts/test-stack.sh.
+DB_PORT="${DB_TYPES_DB_PORT:-15433}"
 READINESS_ATTEMPTS=60
 
 compose() {
