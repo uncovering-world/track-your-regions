@@ -77,6 +77,12 @@ vi.mock('../../api/closures', () => ({
   changePlaceSeason: vi.fn(),
 }));
 
+// Nor has it stood anywhere else before: unanswered, the read fails on the network and draws its own alert.
+vi.mock('../../api/pastPositions', () => ({
+  fetchPastPositions: vi.fn(async () => ({ positions: [], today: null })),
+  changePastPosition: vi.fn(),
+}));
+
 // The parts and their answers have their own test (PlaceParts.test.tsx); here a place holds none.
 vi.mock('../../api/parts', () => ({
   fetchPlaceParts: vi.fn(async (experienceId: number) => ({
