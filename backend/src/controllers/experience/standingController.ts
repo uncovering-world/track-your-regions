@@ -23,10 +23,10 @@ import type { ExperienceStandingResult } from '../../api/responses/curation.js';
 import type { PlaceStanding } from '../../api/responses/periods.js';
 import { CURATOR_SOURCE_ID, KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
+import { notFound, Refusal } from '../../middleware/errorHandler.js';
 import { loggedRegion } from '../../middleware/auth.js';
 import { standingReasons, type idParamSchema, type placeStandingBodySchema } from '../../types/index.js';
-import { answeredSourceId, answersKind, resolveExperienceScope } from './experienceScope.js';
+import { answersKind, resolveExperienceScope } from './experienceScope.js';
 import { sourcedDay } from './kindListingController.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import {
@@ -34,7 +34,7 @@ import {
   type PeriodEnd, type SourcedPeriod, type StandingAnswer, type StandingFault,
 } from '../../db/placePeriodsWriter.js';
 import { placeStandingsOf, writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
-import { answerKindStartUnderLock, kindStartsOf } from './kindStart.js';
+import { placeScope } from './pastPositionsController.js';
 import { decidedByCurator } from '../../services/sync/standingByRole.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { AnswerRefusal } from './lifecycleController.js';
@@ -63,39 +63,15 @@ export async function setExperienceStanding(
     params: z.output<typeof idParamSchema>; body: z.output<typeof placeStandingBodySchema>; caller: Express.User;
   },
 ): Promise<ExperienceStandingResult> {
-  // Whether a place stands is the place's as a whole, as a listing verdict naming no kind is; a kind's is its source's.
-  const membershipId = body.kindId == null ? undefined : await membershipInKind(experienceId, body.kindId);
-  if (membershipId === null) throw notFound('The place is not offered in that kind');
-  const sourceId = await answeredSourceId(experienceId, membershipId, 'named');
-  if (sourceId === null) throw notFound('Experience not found');
-  // A kind's membership taken from the place since it was read: never the place's scope instead.
-  if (membershipId !== undefined && sourceId === 'place') throw notFound('The place is not offered in that kind');
-  const { permitted, logRegionId } = await resolveExperienceScope(caller.id, caller.role, experienceId, sourceId);
-  if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
-
+  const { logRegionId } = await placeScope(experienceId, caller, body.kindId);
   const regionId = await loggedRegion(caller, experienceId, body.regionId, logRegionId);
   const { answer, until, ending, reasonCode, note, kindId, expected } = body;
-  const outcome = answer === 'began'
-    // A start is a kind's own (#3133), written by its own writer.
-    ? await answerKindStartUnderLock(experienceId, caller.id, regionId, {
-      kindId: kindId!, began: body.began ?? null, reasonCode, note, expected: { began: expected.began ?? null },
-    })
-    : await answerStandingUnderLock(experienceId, caller.id, regionId, {
-      answer, until, ending, reasonCode, note, kindId, expected: { gone: expected.gone },
-    });
+  const outcome = await answerStandingUnderLock(experienceId, caller.id, regionId, { answer, until, ending, reasonCode, note, kindId, expected });
   if (outcome.refusal) {
     const { status, ...payload } = outcome.refusal;
     throw new Refusal(status, payload);
   }
   return outcome.result!;
-}
-
-/** The place's membership in a kind, by its id; null where the place holds none there. */
-async function membershipInKind(experienceId: number, kindId: number): Promise<number | null> {
-  const { rows: [row] } = await pool.query<{ id: number }>(
-    `SELECT m.id FROM ${MEMBERSHIPS} m WHERE m.experience_id = $1 AND m.kind_id = $2`, [experienceId, kindId],
-  );
-  return row?.id ?? null;
 }
 
 /**
@@ -369,10 +345,7 @@ async function kindStandingsOf(client: PoolClient, experienceId: number, caller:
 export async function getExperienceStanding(
   { params: { id: experienceId }, caller }: { params: z.output<typeof idParamSchema>; caller: Express.User },
 ): Promise<PlaceStanding> {
-  const sourceId = await answeredSourceId(experienceId, undefined, 'named');
-  if (sourceId === null) throw notFound('Experience not found');
-  const { permitted } = await resolveExperienceScope(caller.id, caller.role, experienceId, sourceId);
-  if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
+  await placeScope(experienceId, caller);
   const client = await pool.connect();
   try {
     const held = (await heldPeriodsOf(client, experienceId))[PLACE_STOOD];
@@ -393,7 +366,6 @@ export async function getExperienceStanding(
       source: held && held.sourceId !== CURATOR_SOURCE_ID ? place.source : null,
       item: held && held.sourceId !== CURATOR_SOURCE_ID ? place.item : null,
       byCurator: decidedByCurator(held),
-      starts: await kindStartsOf(client, experienceId, caller, held?.periods ?? []),
     };
   } finally {
     client.release();

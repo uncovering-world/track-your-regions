@@ -3,16 +3,18 @@
  * (#3353, ADR-0302), whatever draws it: the fact as the one read of them all
  * gives it, the form that adds or changes a period (`PeriodDialog`), the act
  * that takes one off, and what a refusal says. `DatedFactRows` draws the facts
- * held from one day until another, and `FoundingEdit` a founding.
+ * held from one day until another, `FoundingEdit` a founding and `KindStarts`
+ * when the place became what its kinds offer it as.
  */
 
-import { useState, type ReactElement } from 'react';
+import { useState, type ReactElement, type ReactNode } from 'react';
 import { Alert } from '@mui/material';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { DatedFact, DatedFactReason } from '@tyr/shared/datedFacts';
 import { changeDatedFact, fetchDatedFacts, type DatedFactChangeBody, type HeldDatedFact, type Period } from '../../api/datedFacts';
 import { queryKeys } from '../../api/queryKeys';
 import { ApiError } from '../../api/fetchUtils';
+import type { PickedDay } from './DayChoice';
 import type { PickedReason } from './ReasonPick';
 import { PeriodDialog, type SaidPeriod } from './PeriodDialog';
 
@@ -35,25 +37,28 @@ export function useDatedFacts(experienceId: number) {
 }
 
 interface DatedFactEdit {
-  /** The fact as it was last read; none until it is read. */
-  held: HeldDatedFact | undefined;
+  /** The fact as it was last read, once for each kind on a fact of a kind; none until it is read. */
+  held: HeldDatedFact[];
   /** Whether the read failed (`useDatedFacts`): only an open form and a refusal are drawn then. */
   unread: boolean;
   /** Whether an act is on its way: its answer closes the form, and would close a new one, so none is opened meanwhile. */
   busy: boolean;
   /** Open the form on a period of the fact, or to add one. */
-  open: (period: Period | null) => void;
-  remove: (period: Period, why: PickedReason<DatedFactReason>) => void;
+  open: (held: HeldDatedFact, period: Period | null) => void;
+  remove: (held: HeldDatedFact, period: Period, why: PickedReason<DatedFactReason>) => void;
   /** Why the last act was refused, where no form is open to say it. */
   refused: ReactElement | null;
   form: ReactElement | null;
 }
 
-export function useDatedFact(fact: DatedFact, { experienceId, name, regionId, onAnswered }: DatedFactProps): DatedFactEdit {
+/** `effect` is what the form shows of the day chosen (`PeriodDialog`). */
+export function useDatedFact(
+  fact: DatedFact, { experienceId, name, regionId, onAnswered }: DatedFactProps, effect?: (held: HeldDatedFact, from: PickedDay | null) => ReactNode,
+): DatedFactEdit {
   const queryClient = useQueryClient();
   const { read, unread } = useDatedFacts(experienceId);
-  // The period the form is on, null while it adds one; undefined while it is closed.
-  const [editing, setEditing] = useState<Period | null>();
+  // The fact the form is on and the period it changes, null while it adds one; null while it is closed.
+  const [editing, setEditing] = useState<{ held: HeldDatedFact; period: Period | null } | null>(null);
 
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: queryKeys.curation.datedFacts(experienceId) });
@@ -64,42 +69,44 @@ export function useDatedFact(fact: DatedFact, { experienceId, name, regionId, on
     mutationFn: (body: DatedFactChangeBody) => changeDatedFact(experienceId, body),
     onSuccess: () => {
       refresh();
-      setEditing(undefined);
+      setEditing(null);
       onAnswered();
     },
     // A refusal can mean the list changed meanwhile: read it again. A 409 names a period no longer there,
     // so the form closes and the curator chooses from the list read again; a 400 keeps what they typed.
     onError: (error) => {
       refresh();
-      if (error instanceof ApiError && error.status === 409) setEditing(undefined);
+      if (error instanceof ApiError && error.status === 409) setEditing(null);
     },
   });
 
-  const said = (why: PickedReason<DatedFactReason>) =>
-    ({ fact, reasonCode: why.reasonCode, ...(why.note ? { note: why.note } : {}), ...(regionId ? { regionId } : {}) });
-  const remove: DatedFactEdit['remove'] = (seen, why) => change.mutate({ act: 'remove', seen, ...said(why) });
-  const save = (period: SaidPeriod | null, why: PickedReason<DatedFactReason>) => {
-    if (editing && !period) return remove(editing, why);
-    if (period) change.mutate(editing ? { act: 'change', seen: editing, period, ...said(why) } : { act: 'add', period, ...said(why) });
+  const said = ({ of }: HeldDatedFact, why: PickedReason<DatedFactReason>) => ({
+    fact, ...(of ? { of: { kindId: of.kindId } } : {}),
+    reasonCode: why.reasonCode, ...(why.note ? { note: why.note } : {}), ...(regionId ? { regionId } : {}),
+  });
+  const remove: DatedFactEdit['remove'] = (held, seen, why) => change.mutate({ act: 'remove', seen, ...said(held, why) });
+  const save = (held: HeldDatedFact, seen: Period | null, period: SaidPeriod | null, why: PickedReason<DatedFactReason>) => {
+    if (seen && !period) return remove(held, seen, why);
+    if (period) change.mutate(seen ? { act: 'change', seen, period, ...said(held, why) } : { act: 'add', period, ...said(held, why) });
   };
 
-  const held = read.data?.facts.find((one) => one.fact === fact);
   return {
-    held,
+    held: read.data?.facts.filter((one) => one.fact === fact) ?? [],
     unread,
     busy: change.isPending,
-    open: (period) => {
+    open: (held, period) => {
       change.reset();
-      setEditing(period);
+      setEditing({ held, period });
     },
     remove,
-    refused: change.isError && editing === undefined
+    refused: change.isError && !editing
       ? <Alert severity="error" sx={{ mt: 1, flexBasis: '100%' }}>Could not change it: {change.error.message}</Alert> : null,
-    form: held && editing !== undefined ? (
+    form: editing && (
       <PeriodDialog
-        held={held} name={name} editing={editing} busy={change.isPending} error={change.error}
-        onSave={save} onClose={() => setEditing(undefined)}
+        held={editing.held} name={name} editing={editing.period} busy={change.isPending} error={change.error}
+        effect={effect && ((from) => effect(editing.held, from))}
+        onSave={(period, why) => save(editing.held, editing.period, period, why)} onClose={() => setEditing(null)}
       />
-    ) : null,
+    ),
   };
 }

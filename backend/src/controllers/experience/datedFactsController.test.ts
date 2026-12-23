@@ -1,7 +1,7 @@
 /**
  * The one path of a curator's correction of a dated fact (#3353, ADR-0302),
  * over its facts: a ruin (#3135), a span not in worship (#3254), a use
- * (#3133) and a founding (#3174). A period added by hand joins the others, one dated or ended
+ * (#3133), a founding (#3174) and a start in a kind (#3133). A period added by hand joins the others, one dated or ended
  * replaces itself and nothing else, one taken off leaves the rest, and one no
  * longer there is said so. The period an act is on is found by what the form
  * opened on. A span not in worship is added only on a place in Places of
@@ -173,7 +173,7 @@ describe('an act on a use (#3133)', () => {
   });
 });
 
-describe('an act on a founding (#3174)', () => {
+describe('an act on a founding (#3174), and on a start in a kind alike (#3133)', () => {
   /** The Gemäldegalerie, its founding read from a source as about 1830. */
   const FOUNDED: SourcedPeriod = { from: { ...on(1830), circa: true, property: 'P571', statement: 'Q165631$a' }, ended: false, until: null, ending: null, what: null };
 
@@ -191,6 +191,7 @@ describe('an act on a founding (#3174)', () => {
 
 describe('the body of an act', () => {
   const seen = seenAs(URAKAMI);
+  const memorial = { act: 'add', fact: 'began', of: { kindId: 6 }, period: said(1966, null), reasonCode: 'place-history' };
   const mosque = { ...seen, what: 'mosque' };
   it.each<[boolean, string, object]>([
     [true, 'a use with its name', { act: 'add', fact: 'used', period: said(786, 1236, 'mosque'), reasonCode: 'place-history' }],
@@ -204,12 +205,19 @@ describe('the body of an act', () => {
     [false, "another fact's reason", { act: 'remove', fact: 'ruined', seen, reasonCode: 'services-held' }],
     [false, 'a ruin with a name', { act: 'add', fact: 'ruined', period: said(1945, 1959, 'mosque'), reasonCode: 'other' }],
     [false, 'a ruin ended on a day not known', { act: 'add', fact: 'ruined', period: { ...said(1945, null), ended: true }, reasonCode: 'other' }],
+    [false, 'a ruin in a kind', { act: 'remove', fact: 'ruined', of: { kindId: 6 }, seen, reasonCode: 'other' }],
     [true, 'a founding', { act: 'add', fact: 'founded', period: said(1830, null), reasonCode: 'source-page' }],
+    [false, "a founding in a kind: it is the place's", { act: 'add', fact: 'founded', of: { kindId: 2 }, period: said(1830, null), reasonCode: 'source-page' }],
     [false, 'a founding on no day', { act: 'add', fact: 'founded', period: said(null, null), reasonCode: 'other' }],
     [false, 'a founding that ended', { act: 'add', fact: 'founded', period: said(1830, 1945), reasonCode: 'other' }],
     [false, 'a founding still ahead', { act: 'add', fact: 'founded', period: said(3000, null), reasonCode: 'other' }],
     [false, 'a founding against no founding seen', { act: 'remove', fact: 'founded', reasonCode: 'other' }],
     [false, "a gone answer's reason on a founding", { act: 'remove', fact: 'founded', seen, reasonCode: 'missing-from-rule' }],
+    [true, 'a start in a kind', memorial],
+    [true, 'a start taken off, as since it was built', { act: 'remove', fact: 'began', of: { kindId: 6 }, seen, reasonCode: 'source-page' }],
+    [false, "a start set by a taken-off start's reason", { ...memorial, reasonCode: 'source-page' }],
+    [false, 'a start that names no kind', { ...memorial, of: undefined }],
+    [false, 'a start still ahead', { ...memorial, period: said(3000, null) }],
   ])('%s: %s', (taken, _name, body) => {
     expect(datedFactChangeBodySchema.safeParse(body).success).toBe(taken);
   });

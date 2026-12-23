@@ -10,7 +10,7 @@
 import type { z } from 'zod/v4';
 import type { ClosuresChanged, PlacePastPositions } from '../../api/responses/periods.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { CURATOR_SOURCE_ID } from '../../db/membership.js';
+import { CURATOR_SOURCE_ID, MEMBERSHIPS } from '../../db/membership.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { loggedRegion } from '../../middleware/auth.js';
 import type { idParamSchema, pastPositionChangeBodySchema } from '../../types/index.js';
@@ -27,10 +27,26 @@ import { PAST_POSITION_REFUSED } from './heldPeriods.js';
 
 type PastPositionChange = z.output<typeof pastPositionChangeBodySchema>;
 
-/** The scope check every act here makes, and a dated fact's (`datedFactsController.ts`): where and how a place stood is the place's as a whole. */
-export async function placeScope(experienceId: number, caller: Express.User): Promise<{ logRegionId: number | null }> {
-  const sourceId = await answeredSourceId(experienceId, undefined, 'named');
+/** The place's membership in a kind, by its id; null where the place holds none there. */
+async function membershipInKind(experienceId: number, kindId: number): Promise<number | null> {
+  const { rows: [row] } = await pool.query<{ id: number }>(
+    `SELECT m.id FROM ${MEMBERSHIPS} m WHERE m.experience_id = $1 AND m.kind_id = $2`, [experienceId, kindId],
+  );
+  return row?.id ?? null;
+}
+
+/**
+ * The scope check every act here makes, a dated fact's (`datedFactsController.ts`) and a standing's
+ * (`standingController.ts`): where, how and whether a place stood is the place's as a whole, and what
+ * names a kind is that kind's source's.
+ */
+export async function placeScope(experienceId: number, caller: Express.User, kindId?: number | null): Promise<{ logRegionId: number | null }> {
+  const membershipId = kindId == null ? undefined : await membershipInKind(experienceId, kindId);
+  if (membershipId === null) throw notFound('The place is not offered in that kind');
+  const sourceId = await answeredSourceId(experienceId, membershipId, 'named');
   if (sourceId === null) throw notFound('Experience not found');
+  // A kind's membership taken from the place since it was read: never the place's scope instead.
+  if (membershipId !== undefined && sourceId === 'place') throw notFound('The place is not offered in that kind');
   const { permitted, logRegionId } = await resolveExperienceScope(caller.id, caller.role, experienceId, sourceId);
   if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
   return { logRegionId };

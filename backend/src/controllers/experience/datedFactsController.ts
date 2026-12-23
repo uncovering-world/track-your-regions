@@ -17,17 +17,19 @@ import { samePeriod } from '@tyr/shared/lifetime';
 import { DATED_FACTS, type DatedFact } from '@tyr/shared/datedFacts';
 import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
-import type { ClosuresChanged, PlaceDatedFacts } from '../../api/responses/periods.js';
+import type { ClosuresChanged, HeldDatedFact, PlaceDatedFacts } from '../../api/responses/periods.js';
 import { inTransaction, pool } from '../../db/index.js';
-import { notFound, Refusal } from '../../middleware/errorHandler.js';
+import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { loggedRegion } from '../../middleware/auth.js';
 import type { DatedFactChange, idParamSchema } from '../../types/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import { heldPeriodsOf, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import type { SourcedDate, SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { membershipOfferedSql, MEMBERSHIPS } from '../../db/membership.js';
 import { statedByCurator } from '../../db/statedBy.js';
 import { DATED_FACT_RULES, type DatedFactMove, type DatedFactRefusal } from './datedFacts.js';
+import { answersKind, resolveExperienceScope } from './experienceScope.js';
+import { factKindsOf, type FactKind } from './kindStart.js';
 import { sourcedDay } from './kindListingController.js';
 import { placeScope } from './pastPositionsController.js';
 
@@ -42,33 +44,59 @@ async function kindsOf(client: Pick<PoolClient, 'query'>, experienceId: number):
 
 /**
  * The place's periods of every dated fact, whose word each list is, and what
- * may be added to it.
+ * may be added to it; a fact of a kind once for each kind of the place that
+ * takes one.
  * GET /api/experiences/:id/dated-facts
  */
 export async function getDatedFacts(
   { params: { id: experienceId }, caller }: { params: z.output<typeof idParamSchema>; caller: Express.User },
 ): Promise<PlaceDatedFacts> {
   await placeScope(experienceId, caller);
-  const held = await heldPeriodsOf(pool, experienceId);
   const kindIds = await kindsOf(pool, experienceId);
   const { rows: [place] } = await pool.query<{ claims: string[] }>('SELECT curated_fields AS claims FROM experiences WHERE id = $1', [experienceId]);
-  return {
-    facts: await Promise.all((Object.keys(DATED_FACT_RULES) as DatedFact[]).map(async (fact) => {
-      const rule = DATED_FACT_RULES[fact];
-      const periods = held[fact]?.periods ?? [];
-      return {
-        fact,
-        periods: periods.map(({ from, ended, until, ending, what }) => ({ from, ended, until, ending, ...(what ? { what } : {}) })),
-        source: await rule.whose(pool, held[fact]),
-        addable: rule.addable(kindIds, place?.claims ?? []) && !holdsItsOne(fact, periods),
-        choices: [...rule.choices(kindIds)],
-      };
-    })),
+  const listed = async (fact: DatedFact, kind: FactKind | null): Promise<HeldDatedFact> => {
+    const rule = DATED_FACT_RULES[fact];
+    const held = await rule.held(pool, experienceId, kind);
+    const periods = held?.periods ?? [];
+    return {
+      fact,
+      ...(kind ? { of: await shownKind(experienceId, caller, kind) } : {}),
+      periods: periods.map(({ from, ended, until, ending, what }) => ({ from, ended, until, ending, ...(what ? { what } : {}) })),
+      source: await rule.whose(pool, held),
+      addable: rule.addable(kindIds, place?.claims ?? []) && !holdsItsOne(fact, periods),
+      choices: [...rule.choices(kindIds)],
+    };
   };
+  const facts = await Promise.all((Object.keys(DATED_FACT_RULES) as DatedFact[]).map(async (fact) => {
+    const { kinds } = DATED_FACT_RULES[fact];
+    const of = kinds ? await factKindsOf(pool, experienceId, kinds.ids) : [null];
+    return Promise.all(of.map((kind) => listed(fact, kind)));
+  }));
+  return { facts: facts.flat() };
 }
 
-/** Whether the list takes no other period: a fact of one day, a founding, holds one. */
+/** The kind a fact is of, as the read names it, with whether the caller answers for its source. */
+async function shownKind(experienceId: number, caller: Express.User, { kindId, kindName, type, sourceId }: FactKind) {
+  const { permitted } = await resolveExperienceScope(caller.id, caller.role, experienceId, sourceId);
+  return { kindId, kindName, type, canAnswer: permitted };
+}
+
+/** Whether the list takes no other period: a fact of one day, a founding or a start, holds one. */
 const holdsItsOne = (fact: DatedFact, periods: readonly unknown[]): boolean => DATED_FACTS[fact].days === 'start' && periods.length > 0;
+
+/**
+ * The kind an act is on, read under the lock: its fact is its source's, so
+ * the caller is asked again of the membership the lock found, whatever was
+ * read before it.
+ */
+async function kindActedOn(client: PoolClient, experienceId: number, userId: number, kindId: number): Promise<FactKind> {
+  const [kind] = await factKindsOf(client, experienceId, [kindId]);
+  if (!kind) throw notFound('The place is not offered in that kind');
+  if (!await answersKind(client, userId, experienceId, kind.sourceId)) {
+    throw createError('You do not have curator permissions for this experience', 403);
+  }
+  return kind;
+}
 
 /**
  * The end the curator sent, or the one held where they left it as it was: the
@@ -124,12 +152,15 @@ export async function changeDatedFact(
   { params: { id: experienceId }, body, caller }: { params: z.output<typeof idParamSchema>; body: DatedFactChange; caller: Express.User },
 ): Promise<ClosuresChanged> {
   const rule = DATED_FACT_RULES[body.fact];
-  const { logRegionId } = await placeScope(experienceId, caller);
+  const kindId = body.of?.kindId;
+  if (kindId !== undefined && rule.kinds && !rule.kinds.ids.includes(kindId)) refuse({ status: 400, error: rule.kinds.none });
+  const { logRegionId } = await placeScope(experienceId, caller, kindId);
   const regionId = await loggedRegion(caller, experienceId, body.regionId, logRegionId);
   await inTransaction(async (client) => {
     const locked = await lockExperience(client, experienceId);
     if (!locked) throw notFound('Experience not found');
-    const held = (await heldPeriodsOf(client, experienceId))[body.fact];
+    const kind = kindId === undefined ? null : await kindActedOn(client, experienceId, caller.id, kindId);
+    const held = await rule.held(client, experienceId, kind);
     const periods = held?.periods ?? [];
     const move = moveOf(periods, body);
     if (!move) return refuse({ status: 409, error: `That ${rule.one} is no longer there. Reload to see it` });
@@ -141,10 +172,11 @@ export async function changeDatedFact(
     }
     const barred = now && rule.barred(move, await kindsOf(client, experienceId));
     if (barred) return refuse(barred);
-    const written = await rule.write(client, locked.lock, { periods: listAfter(periods, move), move, curatorId: caller.id });
+    const written = await rule.write(client, locked.lock, { periods: listAfter(periods, move), move, curatorId: caller.id, kind });
     if ('refusal' in written) return refuse(written.refusal);
     await logCurationAct(client, {
       experienceId, curatorId: caller.id, regionId, action: rule.action, reasonCode: body.reasonCode,
+      ...(kind ? { membership: { id: kind.id, kindId: kind.kindId } } : {}),
       details: { ...rule.logged(move), ...written.moved, ...(body.note ? { note: body.note } : {}) },
     });
   });

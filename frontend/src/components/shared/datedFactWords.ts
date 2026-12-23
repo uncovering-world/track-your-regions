@@ -8,6 +8,8 @@
 
 import type { DATED_FACTS, DatedFact } from '@tyr/shared/datedFacts';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
+import type { HeldDatedFact } from '../../api/datedFacts';
+import { roleWords } from '../../utils/experienceTypes';
 import { dayWords, type PickedDay } from './DayChoice';
 import { onTheDatesLine, wordsOfUse } from './noLongerWords';
 import { periodDays } from './stayWords';
@@ -47,12 +49,17 @@ export interface SpanWords extends FormWords {
 export interface StartWords extends FormWords {
   /** The choice of no day, offered where one is held, which takes it off. */
   none: string;
+  /** Whether the list of days is drawn while one is added too, where it holds no choice of none. */
+  listedOnAdd: boolean;
   /** What the button records: "founded 1830", "no founding". */
   records: (day: PickedDay | null) => string;
 }
 
 /** The facts whose periods are rows of their own (`DatedFactRows`). */
 export type SpanFact = { [F in DatedFact]: (typeof DATED_FACTS)[F]['days'] extends 'span' ? F : never }[DatedFact];
+type KindOfFact = NonNullable<HeldDatedFact['of']>;
+/** A fact of a kind (`ofKind`) is worded by the kind it is in. */
+type WordsFor<F extends DatedFact, Words> = (typeof DATED_FACTS)[F]['ofKind'] extends true ? (of: KindOfFact) => Words : Words;
 
 /** Whether the card's dates show the use (`onTheDatesLine`); a day not typed yet leaves it unsaid. */
 function shownOnCard({ from, ended, until }: TypedPeriod): boolean {
@@ -61,7 +68,7 @@ function shownOnCard({ from, ended, until }: TypedPeriod): boolean {
   return onTheDatesLine({ from: dated(from), ended, until: dated(until) });
 }
 
-export const DATED_FACT_WORDS: { readonly [F in DatedFact]: F extends SpanFact ? SpanWords : StartWords } = {
+export const DATED_FACT_WORDS: { readonly [F in DatedFact]: WordsFor<F, F extends SpanFact ? SpanWords : StartWords> } = {
   ruined: {
     row: () => 'In ruins',
     link: 'It stood in ruins…', addTitle: 'It stood in ruins', changeTitle: 'Change the ruin',
@@ -88,12 +95,27 @@ export const DATED_FACT_WORDS: { readonly [F in DatedFact]: F extends SpanFact ?
     removeHeading: 'Why? Its lists stay as they are',
   },
   founded: {
-    addTitle: 'Add a founding', changeTitle: 'Change the founding', since: 'Founded', none: 'No founding',
+    addTitle: 'Add a founding', changeTitle: 'Change the founding', since: 'Founded', none: 'No founding', listedOnAdd: true,
     records: (day) => (day ? `founded ${dayWords(day)}` : 'no founding'),
+  },
+  // In the words of the held-period card's no: a start taken off is one since it was built.
+  began: ({ kindId, kindName, type }) => {
+    const role = roleWords(kindId, kindName, type);
+    return {
+      addTitle: `When it became ${role}`, changeTitle: `Change when it became ${role}`,
+      since: `${role.charAt(0).toUpperCase()}${role.slice(1)} since`, none: 'Since it was built', listedOnAdd: false,
+      records: (day) => `${role} since ${day ? dayWords(day) : 'it was built'}`,
+    };
   },
 };
 
-/** What the form's one button records: "in ruins from 1945 until 2005", "founded 1830". */
+/** The words of a fact as the read gave it, its kind's where it is a fact of one. */
+export function wordsOf({ fact, of }: HeldDatedFact): SpanWords | StartWords {
+  const words = DATED_FACT_WORDS[fact];
+  return typeof words === 'function' ? words(of!) : words;
+}
+
+/** What the form's one button records: "in ruins from 1945 until 2005", "a memorial since 1966". */
 export function recordsWords(
   words: SpanWords | StartWords, { what, from, ended, until }: { what?: string; from: PickedDay | null; ended: boolean; until: PickedDay | null },
 ): string {

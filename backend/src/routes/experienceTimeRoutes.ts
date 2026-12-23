@@ -34,7 +34,7 @@ export const experienceTimeRoutes = [
   }),
   defineRoute({
     method: 'post', path: '/:id/standing', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: 'Record whether a place still stands, and when and how it ended, or take that back; or when it became what a kind offers it as',
+    summary: 'Record whether a place still stands, and when and how it ended, or take that back',
     params: idParamSchema,
     body: placeStandingBodySchema,
     response: ExperienceStandingResult,
@@ -103,7 +103,7 @@ export const experienceTimeRoutes = [
   }),
   defineRoute({
     method: 'post', path: '/:id/dated-facts', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: 'Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses, its founding',
+    summary: 'Add a period of a dated fact of a place, date or end one, or take one off: its ruins, its spans not in worship, its uses, its founding, its start in a kind',
     params: idParamSchema,
     body: datedFactChangeBodySchema,
     response: ClosuresChanged,

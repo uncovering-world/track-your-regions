@@ -36,7 +36,6 @@ describe('chosenDay', () => {
  */
 const DAYS_ASKED_APART: Readonly<Record<string, string>> = {
   'components/shared/PlaceDatesSection.tsx': 'Owed by #3353: when and how a place, or its time in a kind, ended',
-  'components/shared/KindStarts.tsx': 'Owed by #3353: when a place became what a kind offers it as',
   'components/curation/parts/PartListing.tsx': "Owed by #3353: a part's listing",
   'components/shared/PastPositionsRows.tsx': 'A past position is a point on the map with its days (#2893)',
   'components/shared/WorkCorrection.tsx': 'When a work was made is one date of the work, not periods of the place (#2651)',

@@ -19,6 +19,7 @@ export const DATED_FACTS = {
    */
   ruined: {
     days: 'span',
+    ofKind: false,
     named: false,
     endsUnknown: false,
     reasons: {
@@ -34,6 +35,7 @@ export const DATED_FACTS = {
    */
   secular: {
     days: 'span',
+    ofKind: false,
     named: false,
     endsUnknown: false,
     reasons: {
@@ -49,6 +51,7 @@ export const DATED_FACTS = {
    */
   used: {
     days: 'span',
+    ofKind: false,
     named: true,
     endsUnknown: true,
     reasons: {
@@ -63,6 +66,7 @@ export const DATED_FACTS = {
    */
   founded: {
     days: 'start',
+    ofKind: false,
     named: false,
     endsUnknown: false,
     reasons: {
@@ -71,9 +75,27 @@ export const DATED_FACTS = {
       remove: ['source-page', 'place-history', 'official-notice', 'other'],
     },
   },
+  /**
+   * When it became what a kind offers it as (#3133, ADR-0273): the Genbaku
+   * Dome, built in 1915, a memorial since 1966. Taken off where it was that
+   * since it was built.
+   */
+  began: {
+    days: 'start',
+    ofKind: true,
+    named: false,
+    endsUnknown: false,
+    reasons: {
+      add: ['place-history', 'own-website', 'official-notice', 'other'],
+      change: ['place-history', 'own-website', 'official-notice', 'other'],
+      remove: ['place-history', 'source-page', 'other'],
+    },
+  },
 } as const satisfies Record<string, {
   /** Which days its period takes: from one until another, or its start alone, and then the list holds one at most. */
   days: 'span' | 'start';
+  /** Whether it is a fact of one kind the place is in, which an act names, and not of the place. */
+  ofKind: boolean;
   /** Whether a period names what it was (`what`). */
   named: boolean;
   /** Whether a period may have ended on a day not known. */

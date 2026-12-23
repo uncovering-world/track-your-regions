@@ -1,22 +1,22 @@
 /**
  * The one form a curator dates a period in (#3353, ADR-0302), whatever the
- * fact: a ruin, a span not in worship, a use, a founding. It says the place
- * and what the fact means for a reader, asks what it was where a period has a
- * name, since when, until when or that it still holds, and how the curator
- * knows, and has one button that says what it records: "Save: in ruins from
- * 1945 until 2005", "Save: a mosque from 786 until 1236". A fact that is one
- * day alone, a founding, asks for that day, and its list of days offers none,
- * which takes the held one off: "Save: no founding". On a change it opens on
- * the period as it is held. Rendered while it is open, so each opening starts
- * anew.
+ * fact: a ruin, a span not in worship, a use, a founding, a start in a kind.
+ * It says the place and what the fact means for a reader, asks what it was
+ * where a period has a name, since when, until when or that it still holds,
+ * and how the curator knows, and has one button that says what it records:
+ * "Save: in ruins from 1945 until 2005", "Save: a mosque from 786 until 1236".
+ * A fact that is one day alone, a founding or a start, asks for that day, and
+ * its list of days offers none, which takes the held one off: "Save: no
+ * founding". On a change it opens on the period as it is held. Rendered while
+ * it is open, so each opening starts anew.
  */
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { DATED_FACTS, datedFactReasons, type DatedFactReason } from '@tyr/shared/datedFacts';
 import type { DatedFactChangeBody, HeldDatedFact, Period } from '../../api/datedFacts';
-import { DATED_FACT_WORDS, recordsWords, type SpanWords, type StartWords, type TypedPeriod } from './datedFactWords';
-import { chosenDay, DayChoice, typedOf, type DayPick } from './DayChoice';
+import { recordsWords, wordsOf, type StartWords, type TypedPeriod } from './datedFactWords';
+import { chosenDay, DayChoice, typedOf, type DayPick, type PickedDay } from './DayChoice';
 import { ReasonPick, saveLabel, type PickedReason } from './ReasonPick';
 
 /** How a period's end is given: a day, none since it still holds, or ended on a day not known. */
@@ -34,6 +34,8 @@ interface Props {
   busy: boolean;
   /** Why the last save was refused, where it was. */
   error: Error | null;
+  /** What the day chosen changes, where the fact shows it: a start's table of the place's lists. */
+  effect?: (from: PickedDay | null) => ReactNode;
   /** Record the period, or none, which takes the one the form changes off. */
   onSave: (period: SaidPeriod | null, why: PickedReason<DatedFactReason>) => void;
   onClose: () => void;
@@ -54,10 +56,11 @@ function untilOpened(editing: Period | null, addsStill: boolean, endsUnknown: bo
 
 /** What the list of days offers on a fact of one day: none, only where one is held to take off. */
 const daysOffered = (start: StartWords | null, changing: boolean) =>
-  (start ? { unknownLabel: changing ? start.none : null } : {});
+  (start ? { listed: changing || start.listedOnAdd, unknownLabel: changing ? start.none : null } : {});
 
-export function PeriodDialog({ held: { fact, choices }, name, editing, busy, error, onSave, onClose }: Props) {
-  const words: SpanWords | StartWords = DATED_FACT_WORDS[fact];
+export function PeriodDialog({ held, name, editing, busy, error, effect, onSave, onClose }: Props) {
+  const { fact, choices } = held;
+  const words = wordsOf(held);
   const [span, start] = 'none' in words ? [null, words] : [words, null];
   const { named, endsUnknown } = DATED_FACTS[fact];
   const [what, setWhat] = useState(editing?.what ?? '');
@@ -91,6 +94,7 @@ export function PeriodDialog({ held: { fact, choices }, name, editing, busy, err
       <DialogContent>
         <Typography variant="body2" sx={{ mb: 1 }}>{name}</Typography>
         {span && <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>{span.meaning(period, editing !== null)}</Typography>}
+        {from !== undefined && effect?.(from)}
         <Stack spacing={2} sx={{ mt: start ? 1 : 0 }}>
           {named && (
             <TextField select size="small" label="What it was" value={what} sx={{ maxWidth: 320 }} onChange={(e) => setWhat(e.target.value)}>

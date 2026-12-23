@@ -15,12 +15,12 @@ import { useDatedFact, type DatedFactProps } from './useDatedFact';
 
 export function FoundingEdit(props: DatedFactProps) {
   const edit = useDatedFact('founded', props);
-  const held = edit.unread ? undefined : edit.held;
+  const held = edit.unread ? undefined : edit.held.at(0);
   const period = held?.periods.at(0) ?? null;
   return (
     <>
       {held && (period || held.addable) && (
-        <Button size="small" variant="text" disabled={edit.busy} onClick={() => edit.open(period)}>
+        <Button size="small" variant="text" disabled={edit.busy} onClick={() => edit.open(held, period)}>
           {period ? 'Change the founding…' : 'Add a founding…'}
         </Button>
       )}
