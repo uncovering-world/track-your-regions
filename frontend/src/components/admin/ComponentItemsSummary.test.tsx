@@ -41,6 +41,23 @@ describe('the components summary of a run', () => {
       .toBe('https://www.wikidata.org/wiki/Q64810745');
   });
 
+  it('names apart the components whose number is on an item refused for them', () => {
+    render(<ComponentItemsSummary items={{
+      resolved: 3948, total: 6354, failedSites: 0, ambiguous: [], unresolvedSites: [],
+      notBelieved: [
+        { site: '1215', ref: '1215-004', name: 'Trewavas (A3ii)', item: 'Q64810745', label: 'Wendron Mining District' },
+        { site: '1660', ref: '1660-004', name: 'Trelleborg', item: 'Q2451282', label: 'Trelleborg', refused: true },
+      ],
+    }} />);
+
+    expect(screen.getByText('1 component left without an item, because Wikidata gives its number to another part of the site:')).toBeTruthy();
+    expect(screen.getByText('1 component left without an item, because the item with its number on Wikidata was refused for it or taken back:')).toBeTruthy();
+    const [another, refused] = screen.getAllByRole('table');
+    expect(another.textContent).toContain('1215-004Trewavas (A3ii)Wendron Mining District');
+    expect(another.textContent).not.toContain('1660-004');
+    expect(refused.textContent).toContain('1660-004TrelleborgTrelleborg');
+  });
+
   it('says nothing of such numbers for a run that found none, or ran before they were read', () => {
     const items = { resolved: 1, total: 1, failedSites: 0, ambiguous: [], unresolvedSites: [] };
     const { rerender } = render(<ComponentItemsSummary items={items} />);

@@ -596,6 +596,16 @@ describe('a confirmed component item taken back (#1317)', () => {
 });
 
 describe("the catalogue's own acts in the history (ADR-0086, ADR-0141)", () => {
+  it("says how sure Jev was where the catalogue took an item off a component, and names it for the place parted from it (ADR-0301)", () => {
+    expect(formatLogDetails(entry('component_items_answered', {
+      accepted: [], catalogue: 'reading',
+      refused: [{ recordId: 773, point: 'Trelleborg', item: 'Q2451282', label: 'Trelleborg', confidence: 0.99 }],
+    }))).toBe('Trelleborg: Trelleborg (Q2451282) not it, Jev sure at 0.99');
+    expect(catalogueActor({ action: 'separated', details: { kind: 'Archaeology', catalogue: 'other-place' } }))
+      .toBe('The catalogue, as the item is another place');
+    expect(catalogueActor({ action: 'separated', details: { kind: 'Archaeology' } })).toBeNull();
+  });
+
   it('names the catalogue for its merge and its acceptance of an exact component candidate, and nobody else', () => {
     expect(catalogueActor({ action: 'merged', details: { reason: 'equal_wikidata_item', mergeId: 1 } }))
       .toBe('The catalogue — one Wikidata item');
