@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: milion
+ids: {wikidata: Q1187329}
+statements:
+  name: Milion
+  alias: [Milyon taşı, Million Stone]
+  shape: point
+  location: {lat: 41.00804, lon: 28.97807}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://tr.wikipedia.org/wiki/Milyon_taşı", note: "at the north-western corner of Sultanahmet Square, by the article"}
+  construction:
+    - {from: "03XX", until: "03XX", source: "https://de.wikipedia.org/wiki/Milion", note: "early in the 4th century, under Constantine; the English article has it raised by Septimius Severus in the 3rd century and altered by Constantine"}
+    - {from: "1968~", until: "", source: "https://en.wikipedia.org/wiki/Milion", note: "a fragment found in the excavations of 1967 and 1968 set up again as a pillar"}
+  ruined: {from: "15XX~", source: "https://en.wikipedia.org/wiki/Milion", note: "the building was gone by the beginning of the 16th century"}
+  access: {value: open, source: "https://tr.wikipedia.org/wiki/Milyon_taşı", note: "beside the tram line, near the exit of the Basilica Cistern"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Milion"
+  stood: {from: "03XX", source: "https://de.wikipedia.org/wiki/Milion"}
+  picture: "Milion 2007.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Milion"
+  - "https://tr.wikipedia.org/wiki/Milyon_taşı"
+  - "https://de.wikipedia.org/wiki/Milion"
+notes: |
+  The zero milestone of the Eastern Roman Empire, from which the distances to its cities were measured, as from the Golden
+  Milestone in Rome. It was a building, a dome on four great arches with statues and paintings; one upright fragment is what a
+  visitor sees.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boukoleon-palace
+ids: {wikidata: Q1003322}
+statements:
+  name: Boukoleon Palace
+  alias: [Bukoleon Sarayı, Bucoleon Palace, House of Hormisdas, House of Justinian]
+  shape: point
+  location: {lat: 41.0025, lon: 28.97556}
+  outline: {osm: way/1184851395}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: historic-areas-of-istanbul, source: "https://tr.wikipedia.org/wiki/Bukoleon_Sarayı", note: "on the World Heritage list, by the article"}
+  construction:
+    - {from: "0408", until: "0450", source: "https://tr.wikipedia.org/wiki/Bukoleon_Sarayı", note: "probably under Theodosius II: the years of his reign the article prints"}
+    - {from: "0829", until: "0842", source: "https://tr.wikipedia.org/wiki/Bukoleon_Sarayı", note: "rebuilt by Theophilos, with a great front on the sea wall: the years of his reign"}
+    - {from: "0912", until: "0959", source: "https://tr.wikipedia.org/wiki/Bukoleon_Sarayı", note: "enlarged by Constantine VII: the years of his reign the article prints"}
+    - {from: "0969", until: "0969", source: "https://en.wikipedia.org/wiki/Boukoleon_Palace", note: "a wall around it, by Nikephoros II; the German article has his work about 967"}
+  use: {value: palace, until: "1261~", source: "https://en.wikipedia.org/wiki/Boukoleon_Palace", note: "of the emperors, those of the Latin Empire included; left for the Blachernae palace step by step after 1261"}
+  ruined: {from: "1453~", source: "https://en.wikipedia.org/wiki/Boukoleon_Palace", note: "in ruin when Mehmed II entered the city; parts were pulled down in 1873 for the railway, and in 1959 for the coast road by the Turkish article"}
+  access: {value: restricted, source: "https://tr.wikipedia.org/wiki/Bukoleon_Sarayı", note: "under restoration since 2021, the works seen on a free guided tour of the municipality once a month; visit.istanbul expected the end in 2025, and istanbulclues has it possibly still shut in March 2026. No page read says that it has opened"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boukoleon_Palace"
+  stood: {from: "0450~", source: "https://tr.wikipedia.org/wiki/Bukoleon_Sarayı"}
+  picture: "Bucoleon March 2008.JPG"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Boukoleon_Palace"
+  - "https://tr.wikipedia.org/wiki/Bukoleon_Sarayı"
+  - "https://de.wikipedia.org/wiki/Bukoleon-Palast"
+  - "https://visit.istanbul/boukoleon-palace"
+  - "https://www.hurriyetdailynews.com/byzantine-palace-to-become-open-air-museum-135501"
+  - "https://istanbulclues.com/istanbul-byzantine-monuments/"
+  - "https://www.thebyzantinelegacy.com/boukoleon"
+unmodelled:
+  - fact: "Justinian and Theodora lived in the Boukoleon Palace before his reign"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The sea front of the palace of the Byzantine emperors, on the old sea wall south of the Hippodrome: three doorways framed in marble that
+  opened on a balcony, seen from the coast road. The municipality plans an open-air museum here.
+  The harbour in front of it, now filled in, had the statue of a bull and a lion that gave the palace its name. Its two
+  lions are in the Istanbul Archaeology Museums. In 2021 the diggers found a Byzantine fountain, the oldest known in the city, by
+  the Turkish article.

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: little-hagia-sophia
+ids: {wikidata: Q1144576}
+statements:
+  name: Little Hagia Sophia
+  alias: [Küçük Ayasofya Camii, Church of Saints Sergius and Bacchus]
+  shape: point
+  location: {value: {lat: 41.00274, lon: 28.97222}, source: "https://www.openstreetmap.org/way/303179753"}
+  outline: {osm: way/303179753}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: historic-areas-of-istanbul, source: "https://en.wikipedia.org/wiki/Historic_Areas_of_Istanbul", note: "named among what the property includes"}
+  dedicated_to: {value: Q140013, source: "https://en.wikipedia.org/wiki/Little_Hagia_Sophia", note: "Saints Sergius and Bacchus, as a church"}
+  construction:
+    - {from: "0527~", until: "0536", source: "https://en.wikipedia.org/wiki/Little_Hagia_Sophia", note: "by Justinian; its years are disputed, some scholars favouring a start by 527 and others 532-536"}
+    - {from: "1506", until: "1513", source: "https://en.wikipedia.org/wiki/Little_Hagia_Sophia", note: "the portico and the madrasa, added when Hüseyin Ağa made it a mosque; the Turkish article has the change in 1497 and the German one in 1504"}
+    - {from: "1740", until: "1740", source: "https://de.wikipedia.org/wiki/Kleine_Hagia_Sophia", note: "a fountain for ablutions and a primary school, by Hacı Ahmed Pasha; the fountain was taken away in 1938"}
+    - {from: "1762", until: "1762", source: "https://en.wikipedia.org/wiki/Little_Hagia_Sophia", note: "the first minaret"}
+    - {until: "1956", source: "https://en.wikipedia.org/wiki/Little_Hagia_Sophia", note: "the minaret, demolished in 1940, built again"}
+  use:
+    - {value: church, from: "0536~", until: "1506~", source: "https://en.wikipedia.org/wiki/Little_Hagia_Sophia", note: "it stayed one after the conquest, until the reign of Bayezid II"}
+    - {value: mosque, from: "1506~", source: "https://en.wikipedia.org/wiki/Little_Hagia_Sophia", note: "between 1506 and 1513; 1497 by the Turkish article, 1504 by the German one"}
+    - {value: madrasa, from: "1506~", until: "", source: "https://en.wikipedia.org/wiki/Little_Hagia_Sophia", note: "beside the mosque; also a lodge of the Halveti dervishes, by The Byzantine Legacy"}
+    - {value: housing for refugees, until: "", source: "https://en.wikipedia.org/wiki/Little_Hagia_Sophia", note: "during the Balkan Wars"}
+    - {value: craft workshops, source: "https://tr.wikipedia.org/wiki/Küçük_Ayasofya_Camii", note: "in the madrasa, after its restoration"}
+  closure: {from: "2002", until: "2006-09", source: "https://de.wikipedia.org/wiki/Kleine_Hagia_Sophia", note: "for restoration, after which it was open to the public again"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "free; Saturday to Thursday 09:30-20:30, Friday 14:30-20:30 (entry of February 2025). Craft shops in the madrasa beside it"}
+  visible: something
+  address: "Küçük Ayasofya Caddesi 78"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Little_Hagia_Sophia"
+  stood: {from: "0536", source: "https://en.wikipedia.org/wiki/Little_Hagia_Sophia"}
+  picture: "Sergius and Bacchus.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Little_Hagia_Sophia"
+  - "https://tr.wikipedia.org/wiki/Küçük_Ayasofya_Camii"
+  - "https://de.wikipedia.org/wiki/Kleine_Hagia_Sophia"
+  - "https://en.wikipedia.org/wiki/Historic_Areas_of_Istanbul"
+  - "https://www.thebyzantinelegacy.com/sergius-bacchus"
+  - "https://istanbulclues.com/istanbul-byzantine-churches/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://www.openstreetmap.org/way/303179753"
+unmodelled:
+  - fact: "Little Hagia Sophia was long believed to be by the architects of Hagia Sophia, Isidore of Miletus and Anthemius of Tralles"
+    class: attributed-maker
+    missing: "a maker by attribution, and how sure it is"
+notes: |
+  Justinian's church of Saints Sergius and Bacchus, near the sea south of the Hippodrome, in use for prayer as a mosque.
+  On its architects the pages differ: the German article has the attribution as assumed for the likeness of the two buildings, the
+  English one has the notion of a small copy largely discredited.
+  The mosaics that adorned the church were destroyed when it became a mosque, by the German article.
+  The damage of the earthquakes of 1648 and 1763 was repaired in 1831.
+  The tomb of Hüseyin Ağa is close by. The railway of the 1860s
+  runs just south of it.

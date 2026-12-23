@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chora-church
+ids: {wikidata: Q849489}
+statements:
+  name: Chora Church
+  alias: [Kariye Mosque, Kariye Camii, Kariye Museum, Kariye Müzesi, Church of St Saviour in Chora]
+  shape: point
+  location: {lat: 41.03122, lon: 28.93903}
+  outline: {osm: relation/7614527}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: historic-areas-of-istanbul, source: "https://en.wikipedia.org/wiki/The_Chora", note: "within the Historic Areas of Istanbul, by the article"}
+  dedicated_to: {value: Q302, source: "https://tr.wikipedia.org/wiki/Kariye_Camii", note: "the church of the Holy Saviour in the country, by its Greek name"}
+  construction:
+    - {from: "0536", until: "0557", source: "https://tr.wikipedia.org/wiki/Kariye_Camii", note: "by some sources, in the time of Justinian; it fell unfinished in the earthquake of 6 October 557. The English article has a first church of the early 4th century, outside the walls of Constantine"}
+    - {from: "0557", until: "", source: "https://tr.wikipedia.org/wiki/Kariye_Camii", note: "a larger monastery in its place, by the same emperor"}
+    - {from: "0843~", until: "", source: "https://tr.wikipedia.org/wiki/Kariye_Camii", note: "enlarged with three new chapels under the abbot Michael Synkellos, after the council of 843"}
+    - {from: "1077", until: "1081", source: "https://en.wikipedia.org/wiki/The_Chora", note: "Maria Doukaina's church, of which most of the present fabric is"}
+    - {from: "1120", until: "", source: "https://tr.wikipedia.org/wiki/Kariye_Camii", note: "large parts built again by Isaac Komnenos; the other two articles tell of a partial collapse early in the 12th century"}
+    - {from: "1310~", until: "1321", source: "https://en.wikipedia.org/wiki/The_Chora", note: "for Theodore Metochites: the inside decorated from about 1310, the funerary chapel and the outer supports built between 1315 and 1321"}
+    - {from: "1511~", until: "1511~", source: "https://tr.wikipedia.org/wiki/Kariye_Camii", note: "a minaret in place of the bell tower and a marble mihrab, when it became a mosque"}
+  use:
+    - {value: church and monastery, until: "1511", source: "https://tr.wikipedia.org/wiki/Kariye_Camii", note: "it stayed a church for 58 years after the conquest"}
+    - {value: mosque, from: "1511", until: "1948", source: "https://tr.wikipedia.org/wiki/Kariye_Camii", note: "about 1500 by the English article; made a mosque by a grand vizier of Bayezid II"}
+    - {value: museum, from: "1958", until: "2020-08", source: "https://en.wikipedia.org/wiki/The_Chora", note: "named a museum in 1945, and opened to the public in 1958"}
+    - {value: mosque, from: "2024-05-06", source: "https://en.wikipedia.org/wiki/The_Chora"}
+  closure:
+    - {from: "1948", until: "1958", source: "https://tr.wikipedia.org/wiki/Kariye_Camii", note: "while the mosaics and frescoes were uncovered; it was then opened to visitors"}
+    - {from: "2020-08-21", until: "2024-05-06", source: "https://tr.wikipedia.org/wiki/Kariye_Camii", note: "handed to the Directorate of Religious Affairs by a decree of that day and taken into restoration"}
+  not_in_worship: {from: "1948", until: "2024-05-06", source: "https://en.wikipedia.org/wiki/The_Chora", note: "named a museum in 1945; prayers were held in it on 30 October 2020, for the first time after 72 years"}
+  access: {value: open, source: "https://istanbulclues.com/chora-church-kariye-museum-entrance-fee/", note: "20 euros, 09:00-18:00, shut to visitors all Friday; visitors must be out about half an hour before each call to prayer; no Museum Pass (page of March 2026)"}
+  visible: something
+  address: "Kariye Cami Sokak 18"
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Chora"
+  stood: {from: "03XX", source: "https://en.wikipedia.org/wiki/The_Chora", note: "of the early 4th century, by the English article; the Turkish one begins with the church of 536. Most of the fabric that stands is of 1077-1081"}
+  picture: "Chora Church 2024.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Chora"
+  - "https://tr.wikipedia.org/wiki/Kariye_Camii"
+  - "https://de.wikipedia.org/wiki/Chora-Kirche"
+  - "https://istanbulclues.com/chora-church-kariye-museum-entrance-fee/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+unmodelled:
+  - fact: "The main prayer hall of the Chora may be covered or kept from visitors around the prayer times while the rest is shown"
+    class: part-state
+    missing: "who may enter which part of a place"
+  - fact: "Theodore Metochites lived his last two years as a monk in the Chora and was buried in its chapel, and the scholar Maximus Planudes lived in it"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A Byzantine monastery church of 742.5 m2 in Edirnekapı, about a hundred metres from the Theodosian Walls by the Turkish article,
+  known for the mosaics and frescoes that Theodore Metochites had made in the early 14th century.
+  He died on 13 March 1332 by the Turkish article and on 13 May 1331 by the German one, and was buried in the funerary chapel.
+  The Anastasis fresco there has a file of its own.
+  Wikivoyage, in August 2025, has visitors sent out about 15 minutes before each prayer and let in again about half an hour later on
+  the same ticket.
+  The grand vizier who made it a mosque is Hadım Ali Pasha in the English article and Atik Ali Paşa in the Turkish one.
+  The Turkish article dates later repairs: after the earthquake of 1766 by the architect İsmail Halife, in 1860 by Pelopidas
+  Kouppas, who cleaned part of the mosaics, in 1875-1876, and after the earthquake of 1894.

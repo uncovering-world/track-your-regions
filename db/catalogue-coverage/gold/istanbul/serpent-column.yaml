@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: serpent-column
+ids: {wikidata: Q588892}
+statements:
+  name: Serpent Column
+  alias: [Yılanlı Sütun, Serpentine Column, Plataean Tripod]
+  shape: point
+  location: {lat: 41.00562, lon: 28.97512}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: hippodrome, source: "https://en.wikipedia.org/wiki/Serpent_Column", note: "moved here to adorn the line down the middle of the racecourse"}
+  commemorates: {value: Q204636, source: "https://en.wikipedia.org/wiki/Serpent_Column", note: "the victory of the Greek cities over the Persians at Plataea in 479 BC"}
+  construction: {from: "0324", until: "0324", source: "https://en.wikipedia.org/wiki/Serpent_Column", note: "brought from Delphi by Constantine and set up here; probably 331 by the German article"}
+  use: {value: fountain, until: "", source: "https://en.wikipedia.org/wiki/Serpent_Column", note: "by a later emperor; travellers describe it from 1422"}
+  access: {value: open, source: "https://de.wikipedia.org/wiki/Schlangensäule", note: "in the open in a shallow pit, at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Serpent_Column"
+  stood: {from: "0324~", source: "https://en.wikipedia.org/wiki/Serpent_Column", note: "its years in the city; the Turkish article has the guess that it came to this spot only in the 9th century"}
+  picture: "The Serpent Column.jpg"
+kinds:
+  monuments-and-memorials: {type: column}
+  public-art: {type: sculpture}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Serpent_Column"
+  - "https://tr.wikipedia.org/wiki/Yılanlı_Sütun"
+  - "https://de.wikipedia.org/wiki/Schlangensäule"
+  - "https://istanbulclues.com/hippodrome-of-constantinople-or-istanbul/"
+notes: |
+  Three bronze snakes wound into one shaft, cast in 478 BC to carry a golden tripod at the temple of Apollo in Delphi, with the names of
+  the Greek cities that had fought the Persians on its coils. The Phocians took the gold in 354 BC.
+  About 5 m of it is left, with neither foot nor heads. One jaw was missing within a
+  century of the conquest, by legend struck off by Mehmed II, and a chronicler has the heads fall on the night of 20 October 1700, 20 November by the Turkish article.
+  The upper jaw of one head is in the Istanbul Archaeology Museums. The base was dug free in 1855.
+  A copy has stood at Delphi since 2015.

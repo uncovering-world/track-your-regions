@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kalenderhane-mosque
+ids: {wikidata: Q1758501}
+statements:
+  name: Kalenderhane Mosque
+  alias: [Kalenderhane Camii, Church of Theotokos Kyriotissa]
+  shape: point
+  location: {lat: 41.01313, lon: 28.9603}
+  outline: {osm: way/110314231}
+  placed_in: Turkey > Istanbul > Fatih
+  dedicated_to: {value: Q345, source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "very probably the Theotokos Kyriotissa, by a word on two frescoes found in the 1970s"}
+  construction:
+    - {from: "05XX", until: "05XX", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "a hall church against the aqueduct, where a Roman bath had stood, which the German article dates about 400"}
+    - {from: "06XX~", until: "06XX~", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "a much larger church south of the first, possibly of the seventh century"}
+    - {from: "1197~", until: "1204~", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "the third church, which took in the sanctuary and the apse of the second; of the end of the twelfth century, perhaps after a fire of 1197"}
+    - {from: "1746", until: "1746", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "a mihrab, a minbar and a gallery, by which Hacı Beşir Ağa completed the change into a mosque"}
+    - {from: "1854", until: "1854", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "the gallery over the inner narthex taken away"}
+    - {from: "197X", until: "197X", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "the building brought back to its twelfth-century state by Cecil L. Striker and Doğan Kuban, the minaret and the mihrab built again; the Turkish article has the restoration in 1968"}
+  use:
+    - {value: church, until: "1204", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "Eastern Orthodox"}
+    - {value: Roman Catholic church, from: "1204", until: "1261", source: "https://de.wikipedia.org/wiki/Kalenderhane-Moschee", note: "of the Franciscans"}
+    - {value: dervish lodge, from: "1453~", until: "1746", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "of the Kalenderi, with a public kitchen"}
+    - {value: mosque, from: "1746", until: "193X", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque"}
+    - {value: madrasa, until: "193X", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "built beside it, with a school, by Arpa Emini Mustafa Efendi; pulled down since"}
+    - {value: mosque, from: "197X", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "opened for worship again after the restoration"}
+  not_in_worship: {from: "193X", until: "197X", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "left empty after lightning brought the minaret down"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-byzantine-churches/", note: "a working mosque: visits pause at prayer times, and Fridays can be more restricted (page of 2026)"}
+  visible: something
+  address: "16 Mart Şehitleri Caddesi 11"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque"
+  stood: {from: "1200~", source: "https://en.wikipedia.org/wiki/Kalenderhane_Mosque", note: "the third church on the ground; the end of the two before it is not dated"}
+  picture: "Kalenderhane Camii SE Istanbul.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Kalenderhane_Mosque"
+  - "https://tr.wikipedia.org/wiki/Kalenderhane_Camii"
+  - "https://de.wikipedia.org/wiki/Kalenderhane-Moschee"
+  - "https://istanbulclues.com/istanbul-byzantine-churches/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+notes: |
+  A Byzantine church with a Greek cross plan beside the eastern end of the aqueduct of Valens, in the Vefa quarter. Its name says
+  "the house of the Kalenderi", the dervishes to whom Mehmed II gave it. Much of its coloured marble wall lining is still there.
+  The two finds it is known for are no longer in it: a mosaic of the Presentation of Christ and frescoes of the life of Saint
+  Francis of the thirteenth century, the oldest known pictures of him, are in the Archaeology Museums, by the English article.
+  Its age is told in more than one way: the Turkish article also has the building taken for the 9th or 10th century by its plan.

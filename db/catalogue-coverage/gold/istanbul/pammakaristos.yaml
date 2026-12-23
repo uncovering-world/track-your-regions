@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pammakaristos
+ids: {wikidata: Q1420984}
+statements:
+  name: Pammakaristos Church
+  alias: [Fethiye Mosque, Fethiye Camii, Fethiye Museum, Church of Theotokos Pammakaristos]
+  shape: point
+  location: {lat: 41.02917, lon: 28.94639}
+  outline: {osm: way/136456159}
+  placed_in: Turkey > Istanbul > Fatih
+  dedicated_to: {value: Q345, source: "https://muze.gen.tr/muze-detay/fethiye", note: "the monastery of the Mother of God the All-Blessed; the side chapel is dedicated to Christ the Word, by the English article"}
+  construction:
+    - {from: "10XX~", until: "11XX~", source: "https://en.wikipedia.org/wiki/Pammakaristos_Church", note: "between the eleventh and twelfth centuries, by most scholars; Ernest Mamboury thought it of the 8th century"}
+    - {until: "1310~", source: "https://tr.wikipedia.org/wiki/Fethiye_Camii", note: "the funerary chapel on the south side, built by his widow Maria, as a nun Martha; the English article dates her shrine shortly after 1310"}
+    - {from: "1587~", until: "1591", source: "https://en.wikipedia.org/wiki/Pammakaristos_Church", note: "made over into a mosque: inner walls removed and a domed room built in place of the three apses; the Turkish article has the change about 1587, with a minaret, which the German one puts at the end of the 19th century"}
+  use:
+    - {value: monastery church, until: "1591", source: "https://en.wikipedia.org/wiki/Pammakaristos_Church"}
+    - {value: seat of the Ecumenical Patriarchate, from: "1456", until: "1587", source: "https://en.wikipedia.org/wiki/Pammakaristos_Church", note: "from about 1455 by the Turkish article"}
+    - {value: mosque, from: "1591", source: "https://en.wikipedia.org/wiki/Pammakaristos_Church", note: "about 1587 by the Turkish article, which also tells of years as a museum before it opened for worship again in the 1960s"}
+    - {value: madrasa, from: "1587~", until: "", source: "https://tr.wikipedia.org/wiki/Fethiye_Camii", note: "founded by the grand vizier Sinan Pasha"}
+    - {value: museum, from: "1949", source: "https://en.wikipedia.org/wiki/Pammakaristos_Church", note: "the side chapel alone"}
+  access: {value: open, source: "https://www.hurriyetdailynews.com/new-museum-site-to-open-at-istanbuls-fethiye-mosque-229764", note: "the mosque is in use for prayer; the chapel with the mosaics is shut and, with a cistern and the remains of a bath, was expected to open as a museum by the end of 2026 (page of 24 November 2026)"}
+  visible: something
+  address: "Fethiye Kapısı Sokak"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pammakaristos_Church"
+  stood: {from: "11XX~", source: "https://en.wikipedia.org/wiki/Pammakaristos_Church", note: "between the eleventh and twelfth centuries, by most scholars"}
+  picture: "Fethiye Camii 2.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Pammakaristos_Church"
+  - "https://tr.wikipedia.org/wiki/Fethiye_Camii"
+  - "https://de.wikipedia.org/wiki/Pammakaristos-Kirche"
+  - "https://www.hurriyetdailynews.com/new-museum-site-to-open-at-istanbuls-fethiye-mosque-229764"
+  - "https://istanbulclues.com/fethiye-museum-entrance-fee/"
+  - "https://muze.gen.tr/muze-detay/fethiye"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+unmodelled:
+  - fact: "The mosaic chapel of the Pammakaristos, the Fethiye Museum, is shut while the mosque beside it in the same building is open for prayer"
+    class: part-state
+    missing: "a closure of one part of a place"
+notes: |
+  The church of a Byzantine monastery in the Çarşamba quarter, the seat of the Patriarchate for 131 years after the conquest,
+  then a mosque named for Murad III's conquests in Georgia and Azerbaijan. A traveller comes for the mosaics of its side chapel.
+  Whether they can be seen is told in different ways. The English article has the restoration finished in 2024 with an
+  official opening for visitors. Later pages do not: istanbulclues found the museum shut on 28 April 2026, the guide
+  muze.gen.tr marks it closed, and the Hürriyet Daily News has the museum ground still to open on 24 November 2026. The newest page is
+  followed.
+  Michael Tarchaneiotes Glabas repaired the church thoroughly after 1261; he died about 1305.
+  A lost inscription named John Komnenos and his wife Anna Doukaina as the founders, by the Turkish article.

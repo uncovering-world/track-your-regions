@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: binbirdirek-cistern
+ids: {wikidata: Q2728644}
+statements:
+  name: Binbirdirek Cistern
+  alias: [Binbirdirek Sarnıcı, Cistern of Philoxenos, Filoksenos Sarnıcı]
+  shape: point
+  location: {lat: 41.0075, lon: 28.97444}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://en.wikipedia.org/wiki/Cistern_of_Philoxenos", note: "in the Sultanahmet district, by the article"}
+  construction:
+    - {from: "03XX", until: "05XX", source: "https://de.wikipedia.org/wiki/Philoxenos-Zisterne", note: "the 4th century by the old view, for a Philoxenos under Constantine, whom the Turkish article calls a senator; newer studies have it of the 5th or 6th century"}
+  use:
+    - {value: cistern, until: "1453~", source: "https://en.wikipedia.org/wiki/Cistern_of_Philoxenos", note: "it fell into disuse after the conquest"}
+    - {value: silk workshop, from: "14XX", until: "16XX", source: "https://de.wikipedia.org/wiki/Philoxenos-Zisterne", note: "until the palace above it was built"}
+    - {value: silk mill, from: "18XX", until: "18XX", source: "https://de.wikipedia.org/wiki/Philoxenos-Zisterne"}
+    - {value: warehouse, from: "19XX", until: "19XX", source: "https://de.wikipedia.org/wiki/Philoxenos-Zisterne"}
+    - {value: museum, source: "https://www.radarturkiye.com/etkinlik/16-nisan-binbirdirek-sarnici-cistern-of-philoxenos-mb42xk", note: "open by day as a museum, and let for weddings, shows and exhibitions, by its own site"}
+  access: {value: open, source: "https://www.radarturkiye.com/etkinlik/16-nisan-binbirdirek-sarnici-cistern-of-philoxenos-mb42xk", note: "by day as a museum, 10:00-17:00, with a ticket sold by Passo (page for 16 April 2026); it can be shut for an event. No page read gives the price"}
+  visible: something
+  address: "İmran Öktem Sokak 4"
+  website: "https://www.binbirdirek.com.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cistern_of_Philoxenos"
+  stood: {from: "05XX", source: "https://de.wikipedia.org/wiki/Philoxenos-Zisterne", note: "by the 6th century at the latest"}
+  picture: "Binbirdirek (Filoksenos) Sarnıcı.jpg"
+kinds:
+  archaeology: {type: site}
+  historic-waterworks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cistern_of_Philoxenos"
+  - "https://tr.wikipedia.org/wiki/Binbirdirek_Sarnıcı"
+  - "https://de.wikipedia.org/wiki/Philoxenos-Zisterne"
+  - "https://www.binbirdirek.com.tr/"
+  - "https://www.radarturkiye.com/etkinlik/16-nisan-binbirdirek-sarnici-cistern-of-philoxenos-mb42xk"
+  - "https://istanbulclues.com/istanbul-byzantine-monuments/"
+notes: |
+  The second largest covered cistern of the city, 64 by 56 m and dry, so that a visitor walks on its floor. Its name says "a thousand
+  and one columns"; there were 224, each of two shafts one on the other joined by a marble ring, and 212 are left. The floor
+  was raised, and a pit in the middle shows four of them at their full height.
+  The palace of Fazlı Pasha was built above it in the 17th century. In 1826 about a hundred Janissaries who had fled into it
+  drowned, by the English article.
+  It was restored under Justinian I, and for visitors by 2003. Radar Türkiye gives another address, Doktor Emin Paşa Sokağı 16.

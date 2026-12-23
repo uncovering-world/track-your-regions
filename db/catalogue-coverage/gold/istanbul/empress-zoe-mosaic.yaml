@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: empress-zoe-mosaic
+statements:
+  name: Empress Zoe mosaic
+  held_at: {value: hagia-sophia, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "on the eastern wall of the southern gallery"}
+  iconic: true
+  work_type: mosaic
+  depicts: [Q302, Q41659, Q30594]
+  picture: "Empress Zoe mosaic Hagia Sophia.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hagia_Sophia"
+  - "https://istanbulclues.com/hagia-sophia-entrance-fee-opening-hours/"
+  - "https://istanbulclues.com/hagia-sophia-mosaics/"
+unmodelled:
+  - fact: "The Empress Zoe mosaic of Hagia Sophia dates from the 11th century"
+    class: work-date
+    missing: "when a work was made, and how sure it is"
+notes: |
+  Christ on a throne between Constantine IX Monomachus, who holds a purse, and the Empress Zoe, who holds a scroll, the signs of
+  their gifts to the church. The three heads were scraped off and made again: perhaps an earlier husband of Zoe stood
+  where Constantine does.
+  Shown to visitors with a ticket for the upper galleries, the works in the building notwithstanding (istanbulclues, 19 December
+  2026).

@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yedikule-fortress
+ids: {wikidata: Q632795}
+statements:
+  name: Yedikule Fortress
+  alias: [Yedikule Hisarı, Yedikule Zindanları, Fortress of the Seven Towers, Castle of the Seven Towers]
+  shape: area
+  location: {lat: 40.99306, lon: 28.92333}
+  outline: {osm: way/1035943038}
+  placed_in: Turkey > Istanbul > Fatih
+  part_of:
+    - {value: theodosian-walls, role: component, source: "https://en.wikipedia.org/wiki/Yedikule_Fortress", note: "it encloses a section of the walls, with the twin towers of their Golden Gate"}
+    - {value: land-walls-walk, role: member, ordinal: 2, source: "https://en.wikivoyage.org/wiki/Istanbul", note: "the end of the walk"}
+  construction:
+    - {from: "0404~", until: "0413", source: "https://en.wikipedia.org/wiki/Walls_of_Constantinople", note: "the Golden Gate, built with the walls under Theodosius II by the view most scholars now hold; the older view has it a free-standing triumphal arch of Theodosius I, of 388-391"}
+    - {from: "1458", until: "1458", source: "https://en.wikipedia.org/wiki/Yedikule_Fortress", note: "three towers added to the four of the walls and the ground between them closed, for Mehmed II; the same article also has it raised around 1457"}
+  use:
+    - {value: treasury, from: "1458", until: "15XX", source: "https://en.wikipedia.org/wiki/Yedikule_Fortress", note: "moved to Topkapı Palace in the sixteenth century; the Turkish article has it here until 1789"}
+    - {value: prison, until: "1837", source: "https://en.wikipedia.org/wiki/Yedikule_Fortress", note: "its prisoners are listed from 1463, and the last was held in 1837; the Turkish article has the towers a state prison until 1800"}
+    - {value: gunpowder store, from: "1838~", until: "1895", source: "https://en.wikipedia.org/wiki/Yedikule_Fortress"}
+    - {value: menagerie, from: "1851", until: "", source: "https://tr.wikipedia.org/wiki/Yedikule_Zindanları"}
+    - {value: girls' school, from: "1871", until: "1875", source: "https://tr.wikipedia.org/wiki/Yedikule_Zindanları", note: "in place of the garrison's houses, by the English article"}
+    - {value: museum, from: "1895", source: "https://en.wikipedia.org/wiki/Yedikule_Fortress", note: "a museum since 1935 by the municipality's head of heritage, whom TRT Haber quotes"}
+  access: {value: open, source: "https://www.trthaber.com/haber/kultur-sanat/yedikule-hisarindaki-hazine-kulesinde-restorasyon-suruyor-953158.html", note: "visitors are let in while it is restored in stages (page of 5 August 2026). Wikivoyage, in February 2025, has Tuesday to Sunday 08:30-17:00 and 250 TL"}
+  visible: something
+  address: "Yedikule Meydanı Sokak 9"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yedikule_Fortress"
+  stood: {from: "1458", source: "https://en.wikipedia.org/wiki/Yedikule_Fortress"}
+  picture: "Istanbul asv2021-11 img61 Yedikule.jpg"
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yedikule_Fortress"
+  - "https://tr.wikipedia.org/wiki/Yedikule_Zindanları"
+  - "https://de.wikipedia.org/wiki/Yedikule"
+  - "https://en.wikipedia.org/wiki/Walls_of_Constantinople"
+  - "https://www.trthaber.com/haber/kultur-sanat/yedikule-hisarindaki-hazine-kulesinde-restorasyon-suruyor-953158.html"
+  - "https://www.hurriyetdailynews.com/restoration-begins-on-treasury-tower-at-istanbuls-yedikule-fortress-217160"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+unmodelled:
+  - fact: "The Treasury Tower of Yedikule Fortress is under restoration in 2026, with a lift and a viewing terrace planned, while the fortress around it is open"
+    class: part-state
+    missing: "works on one part of a place while the rest is open"
+  - fact: "Sultan Osman II was imprisoned and killed in Yedikule Fortress in 1622, David, the last emperor of Trebizond, was put to death there after 1463, and the writer François Pouqueville was held there from 1799 to 1801"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The Fortress of the Seven Towers: four towers of the Theodosian Walls around the Golden Gate, the emperors' way into the city in
+  triumph, and three of Mehmed II, joined by walls around a court of 1.5 ha, by the figure TRT Haber quotes. A mosque and a
+  fountain stand in the court, and an open-air theatre was built in it.
+  The tower where Osman II died bears his name, Genç Osman.
+  The tower of Ahmed III was brought down by earthquakes, by the Turkish article.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hippodrome
+ids: {wikidata: [Q387548, Q106715964]}
+statements:
+  name: Hippodrome of Constantinople
+  alias: [Sultanahmet Square, Sultanahmet Meydanı, Atmeydanı, Hipodrom]
+  shape: area
+  location: {lat: 41.00639, lon: 28.97583}
+  outline: {osm: way/1385142580}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: sultanahmet, source: "https://istanbulclues.com/hippodrome-of-constantinople-or-istanbul/", note: "in the quarter, by the page"}
+  construction:
+    - {until: "0203", source: "https://en.wikipedia.org/wiki/Hippodrome_of_Constantinople", note: "the first racecourse, of Septimius Severus"}
+    - {from: "0324", until: "0330", source: "https://de.wikipedia.org/wiki/Hippodrom_(Konstantinopel)", note: "built anew and larger by Constantine for his new capital, which was dedicated on 11 May 330"}
+  use:
+    - {value: racecourse, from: "0203", until: "1200", source: "https://en.wikipedia.org/wiki/Hippodrome_of_Constantinople", note: "the year of the last recorded chariot race"}
+    - {value: square, source: "https://en.wikipedia.org/wiki/Hippodrome_of_Constantinople", note: "the ground was never built over"}
+  ruined: {from: "1204~", source: "https://en.wikipedia.org/wiki/Hippodrome_of_Constantinople", note: "in ruin by 1453, after the city's sack in the Fourth Crusade; its stone was taken for other buildings"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-byzantine-monuments/", note: "an open square, no ticket"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hippodrome_of_Constantinople"
+  stood: {from: "0203", source: "https://en.wikipedia.org/wiki/Hippodrome_of_Constantinople"}
+  picture: "Sultanahmet Square (Hippodrome), Istanbul.jpg"
+kinds:
+  archaeology: {type: site}
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Hippodrome_of_Constantinople"
+  - "https://tr.wikipedia.org/wiki/Sultanahmet_Meydanı"
+  - "https://de.wikipedia.org/wiki/Hippodrom_(Konstantinopel)"
+  - "https://de.wikipedia.org/wiki/Historische_Bereiche_von_Istanbul"
+  - "https://istanbulclues.com/istanbul-byzantine-monuments/"
+  - "https://istanbulclues.com/hippodrome-of-constantinople-or-istanbul/"
+  - "https://en.wikipedia.org/wiki/Walled_Obelisk"
+notes: |
+  The racecourse of Constantinople, about 450 by 130 m by the English article and 429 by 119 m by the German one, for some
+  100,000 spectators; today the long square beside the Blue Mosque. The old track lies about 2 m below the ground, and
+  its course is marked in the paving. Of the building the curved southern end still stands.
+  Along the middle stand three monuments, each in a pit: the Obelisk of Theodosius, the Serpent Column and the Walled
+  Obelisk, a stone core of late antiquity which Constantine VII repaired in the 10th century, and whose gilded bronze plates were
+  lost to the Fourth Crusade. The German
+  Fountain is at the northern end. The first two and the fountain have files of their own, and state that they stand within
+  the square.
+  What was taken from it: the four gilded horses that are in Venice since 1204, and two bases of the statues of the charioteer
+  Porphyrius, now in the Archaeology Museums. In the Nika revolt of 532 about 30,000 people were killed, by the articles.
+  Wikidata has two items, one of the racecourse and one of the square; they are one ground, and one file.

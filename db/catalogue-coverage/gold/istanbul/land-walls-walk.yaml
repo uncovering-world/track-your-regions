@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: land-walls-walk
+statements:
+  name: Theodosian Walls walk
+  shape: line
+  location: {value: {lat: 41.01806, lon: 28.92333}, source: "https://de.wikipedia.org/wiki/Theodosianische_Mauer", note: "a point of the walls it follows"}
+  placed_in: Turkey > Istanbul > Fatih
+  length_km: {value: 7, source: "https://en.wikivoyage.org/wiki/Istanbul", note: "along and on the walls, from the Golden Horn to Yedikule Fortress"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul", note: "along streets and the open wall, with a ticket only for the fortress at its end; the remoter stretches may not be very safe"}
+  visible: something
+  picture: "Walls of Constantinople.JPG"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://de.wikipedia.org/wiki/Theodosianische_Mauer"
+  - "https://www.radarturkiye.com/blog/blakherna-dan-kalan-son-saray-tekfur-sarayi-ve-cinileri"
+notes: |
+  A walk along the Theodosian Walls, as Wikivoyage describes it: by ferry up the Golden Horn to Ayvansaray, then south along the
+  wall, on top of it where the stone can be climbed, to the Golden Gate and Yedikule Fortress. There is no marked trail.
+  On the way it passes the restored stretch with stairs at Hoca Çakır Caddesi, the breaches of the big roads, one of them with a
+  tram line back to Sultanahmet, the gate of Mevlanakapı and, past it, market gardens in the moat, where the outer side is the
+  better one to walk. People sleep rough between the walls. Bus 80 goes back to Eminönü from the square outside the fortress.
+  Tekfur Palace is a stop by Radar Türkiye, which tells its visitors to go on along the walls to Eğrikapı and Ayvansaray.

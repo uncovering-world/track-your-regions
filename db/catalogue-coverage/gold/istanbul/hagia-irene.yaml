@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hagia-irene
+ids: {wikidata: Q736676}
+statements:
+  name: Hagia Irene
+  alias: [Aya İrini, Azize İrini, Hagia Eirene, Saint Irene, Αγία Ειρήνη]
+  shape: point
+  location: {lat: 41.00972, lon: 28.98111}
+  outline: {osm: relation/4742554}
+  placed_in: Turkey > Istanbul > Fatih
+  within: {value: topkapi-palace, source: "https://istanbulclues.com/hagia-irene-museum-church-history/", note: "in the First Courtyard, near the main entrance of the palace, with a ticket of its own"}
+  construction:
+    - {from: "0324", until: "0337", source: "https://tr.wikipedia.org/wiki/Aya_İrini", note: "the first church, under Constantine: the years of his reign the article prints; the guide muze.gen.tr has 330"}
+    - {from: "0532", until: "0548", source: "https://en.wikipedia.org/wiki/Hagia_Irene", note: "Justinian's rebuilding after the fire of 532; the Turkish article has it begun in 532 and says its end is not known for certain"}
+    - {from: "0740", until: "", source: "https://de.wikipedia.org/wiki/Hagia_Irene", note: "largely built anew under Constantine V, after the earthquake of 740"}
+    - {from: "1703", until: "1730", source: "https://muze.gen.tr/muze-detay/ayairini", note: "the entry portico, by Ahmed III: the years of his reign, by the English article"}
+  use:
+    - {value: church, until: "1453", source: "https://en.wikipedia.org/wiki/Hagia_Irene", note: "the church of the Patriarchate before Hagia Sophia was finished in 360"}
+    - {value: arsenal, from: "1453", until: "1826", source: "https://en.wikipedia.org/wiki/Hagia_Irene", note: "of the Janissaries"}
+    - {value: military museum, from: "1726", until: "", source: "https://en.wikipedia.org/wiki/Hagia_Irene", note: "under Ahmed III"}
+    - {value: museum, from: "1846", until: "1875", source: "https://de.wikipedia.org/wiki/Hagia_Irene", note: "of old arms and antiquities, set up by Ahmed Fethi Paşa; the antiquities moved to the Çinili Köşk"}
+    - {value: military museum, from: "1908", until: "1949", source: "https://tr.wikipedia.org/wiki/Aya_İrini", note: "until 1978 by the English article, 1940 by the guide muze.gen.tr"}
+    - {value: concert hall, from: "1973", source: "https://tr.wikipedia.org/wiki/Aya_İrini", note: "many arts events, above all the festivals of the foundation İKSV"}
+    - {value: museum, from: "2014-01", source: "https://en.wikipedia.org/wiki/Hagia_Irene", note: "open to the public every day but Tuesday since then; before, during events or by special permission"}
+  not_in_worship: {from: "1453", source: "https://en.wikipedia.org/wiki/Hagia_Irene"}
+  access: {value: open, source: "https://istanbulclues.com/hagia-irene-museum-church-history/", note: "09:00-17:30, shut on Tuesdays; 1,050 TL, or 2,750 TL with Topkapı Palace and its Harem; the Museum Pass Istanbul is valid (page of July 2026). The guide muze.gen.tr has it open until 18:00, the ticket office until 17:00"}
+  visible: something
+  address: "Topkapı Sarayı, First Courtyard"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hagia_Irene"
+  stood:
+    - {from: "0330~", until: "0532", reason: destroyed, source: "https://muze.gen.tr/muze-detay/ayairini", note: "of wood, burnt in the Nika revolt"}
+    - {from: "0548", source: "https://en.wikipedia.org/wiki/Hagia_Irene", note: "damaged in the earthquake of 20 October 740"}
+  picture: "Hagia Irene, Istanbul (52112279404) (cropped).jpg"
+kinds:
+  places-of-worship: {type: church}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hagia_Irene"
+  - "https://tr.wikipedia.org/wiki/Aya_İrini"
+  - "https://de.wikipedia.org/wiki/Hagia_Irene"
+  - "https://istanbulclues.com/hagia-irene-museum-church-history/"
+  - "https://muze.gen.tr/muze-detay/ayairini"
+unmodelled:
+  - fact: "Inside Hagia Irene scaffolding hides much of the central space, the cross in the apse included, in July 2026"
+    class: part-state
+    missing: "works that hide one part of a place while the rest is open"
+notes: |
+  A church dedicated to Holy Peace, beside Hagia Sophia, enclosed in the walls of Topkapı Palace after 1453. It was never made a
+  mosque. The guide muze.gen.tr has the first church built on top of an older temple.
+  The military collections in it had several beginnings: the German article also has an imperial museum in 1869.
+  Concerts of the Istanbul music festival have been held in it since 1980.
