@@ -3,11 +3,8 @@
  * most cities first, and the committed register read whole.
  */
 import { describe, expect, it } from 'vitest';
-import { readCoverageFiles } from '../catalogueCoverage/files.js';
-import { repoFile } from '../../testSupport/repoFile.js';
+import { WHOLE_GOLD_MS, wholeGold } from '../../testSupport/wholeGold.js';
 import { renderGaps, tallyGaps, type Gap } from './gaps.js';
-import { goldRegistry } from './registry.js';
-import { validateGold } from './validate.js';
 
 const gap = (subject: string, name: string, fact = `${subject} ${name}`): Gap => ({ fact, subject, class: name });
 
@@ -40,8 +37,8 @@ describe('tallyGaps', () => {
 });
 
 describe('the committed gap register', () => {
-  it('files every gap under a defined class, and every class holds a gap', () => {
-    const gold = validateGold(repoFile('db', 'catalogue-coverage', 'gold'), goldRegistry(), readCoverageFiles(repoFile('db', 'catalogue-coverage')));
+  it('files every gap under a defined class, and every class holds a gap', { timeout: WHOLE_GOLD_MS }, () => {
+    const gold = wholeGold();
     expect(gold.problems.filter((problem) => /gap/.test(problem))).toEqual([]);
     const rows = tallyGaps(gold.gaps, gold.gapClasses);
     expect(rows.reduce((sum, row) => sum + row.facts, 0)).toBe(gold.gaps.length);

@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readCoverageFiles } from '../../catalogueCoverage/files.js';
 import { repoFile } from '../../../testSupport/repoFile.js';
+import { WHOLE_GOLD_MS, wholeGold } from '../../../testSupport/wholeGold.js';
 import { endsAgree } from '../edtf.js';
 import { goldRegistry } from '../registry.js';
 import { validateGold, type GoldRead, type GoldSubject } from '../validate.js';
@@ -271,9 +272,9 @@ describe('compareCity', () => {
     expect(text).not.toMatch(/\n\| [^|]+ \| agree \|/);
   });
 
-  it('expects a place within every place it reaches through within and part_of, save its direct whole', () => {
+  it('expects a place within every place it reaches through within and part_of, save its direct whole', { timeout: WHOLE_GOLD_MS }, () => {
     expect(expectedWithin(gold.subjects.get('berlin/neues-museum')!, gold.subjects)).toEqual([]);
-    const rome = validateGold(repoFile('db', 'catalogue-coverage', 'gold'), registry, coverage).subjects;
+    const rome = wholeGold().subjects;
     const titus = expectedWithin(rome.get('rome/arch-of-titus')!, rome);
     expect(titus).toContain('rome/parco-archeologico-del-colosseo');
     expect(titus).not.toContain('rome/roman-forum');
@@ -294,8 +295,8 @@ describe('compareCity', () => {
     expect(expectedWithin(inner, subjects)).toEqual(['berlin/c']);
   });
 
-  it('reads every statement of Rome\'s gold, against an empty catalogue', () => {
-    const rome = validateGold(repoFile('db', 'catalogue-coverage', 'gold'), registry, coverage);
+  it('reads every statement of Rome\'s gold, against an empty catalogue', { timeout: WHOLE_GOLD_MS }, () => {
+    const rome = wholeGold();
     const alignment = align('rome', rome.subjects, []);
     const result = compareCity('rome', rome.subjects, rome.declared.get('rome')!, registry, alignment, LIVE, (key) => key);
     expect(alignment.found).toEqual([]);
