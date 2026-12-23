@@ -162,8 +162,12 @@ export function staysOf(
   const standing = listingsKept?.at(-1);
   const readEnd = reading.listing.ended ? reading.listing.until : null;
   const delistedOn = standing?.ended ? standing.until : readEnd;
-  const closed = (stay: HeritagePeriod): HeritagePeriod =>
-    (stay.ended ? stay : { ...stay, ended: true, until: delistedOn });
+  // A stay said to begin after the site left the List did not end with the listing: its end is not known.
+  const closed = (stay: HeritagePeriod): HeritagePeriod => {
+    if (stay.ended) return stay;
+    const withListing = delistedOn !== null && spanOf(stay).first <= periodOf(delistedOn).last;
+    return { ...stay, ended: true, until: withListing ? delistedOn : null };
+  };
   const theirs = curators(stored);
   const ours = runs(stored).map(({ from, ended, until }) => ({ from, ended, until }));
   const candidates: HeritagePeriod[] = [
@@ -330,10 +334,14 @@ function decideStays(
  * record holds. A stay the curator added that UNESCO does not state asks
  * nothing (Cologne Cathedral's 2004 -> 2006); one the curator moved or took
  * out that UNESCO still states does (Aleppo's open stay from 2013, which a
- * curator dated 2012).
+ * curator dated 2012). And so does an open stay that is the curator's word
+ * where the dataset reads the site in no danger: it is read as a stay that
+ * ended, or *In Danger* would stay on the card for good once UNESCO took the
+ * site off that list.
  */
 function claimedStaysQuestion(stored: HeldHeritage, reading: HeritageReading, listings: readonly StoredListing[]): StoredStay[] | null {
-  const theirs = staysOf(reading, runs(stored.stays), listings);
+  const lapsed = reading.openStay ? [] : curators(stored.stays).filter((stay) => !stay.ended);
+  const theirs = staysOf(reading, [...runs(stored.stays), ...lapsed.map((stay) => ({ ...stay, sourceId: UNESCO_SOURCE_ID }))], listings);
   const unheld = theirs.filter((stay) => !stored.stays.some((kept) => samePeriods([kept], [stay])));
   return unheld.length === 0 ? null : theirs;
 }

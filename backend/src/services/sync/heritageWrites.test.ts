@@ -232,6 +232,28 @@ describe('the danger stays the run proposes', () => {
     expect(decision.claimed[0].significance).toBe('major');
   });
 
+  it('asks about an open stay a curator confirmed once UNESCO takes the site off: *In Danger* would stay for good', () => {
+    const theirs: StoredStay = { ...open(day(2013)), sourceId: CURATOR_SOURCE_ID, decidedBy: 7 };
+    const read = (openStay: HeritagePeriod | null) => decideHeritage(
+      { ...nothing, inscription: { criteria: ['(iii)', '(iv)'], areaHa: 364 }, stays: [theirs] },
+      reading(1986, { criteria: ['(iii)', '(iv)'], areaHa: 364, openStay, stated: [] }), { ...ungated, claimed: ['heritage.danger'] },
+    );
+    expect(read(open(day(2013))).claimed).toEqual([]);
+    const taken = read(null);
+    expect(taken.stays).toBeUndefined();
+    expect(taken.claimed.map((c) => [c.field, c.new])).toEqual([['heritage.danger', [{ from: day(2013), ended: true, until: null }]]]);
+  });
+
+  it('proposes no end before the start of a stay a curator dated after the delisting', () => {
+    // Liverpool left the List on 21 July 2021; a curator says it is in danger since 2024.
+    const theirs: StoredStay = { ...open(day(2024)), sourceId: CURATOR_SOURCE_ID, decidedBy: 7 };
+    const delisted = reading(2004, { listing: { from: day(2004), ended: true, until: day(2021, 7, 21), ending: 'delisted' }, stated: [] });
+    const asked = (stay: StoredStay) => decideHeritage({ ...nothing, stays: [stay] }, delisted, { ...ungated, claimed: ['heritage.danger'] })
+      .claimed.map((c) => c.new);
+    expect(asked(theirs)).toEqual([[closed(day(2024), null)]]);
+    expect(asked({ ...theirs, from: day(2012) })).toEqual([[closed(day(2012), day(2021, 7, 21))]]);
+  });
+
   it('leaves UNESCO\'s stays beside a curator\'s that overlaps none of them (statements-107)', () => {
     // A site in danger 1991 to 1998 by UNESCO's word, and 2012 to 2014 by a curator's.
     const theirs: StoredStay = { ...closed(day(2012), day(2014)), sourceId: CURATOR_SOURCE_ID, decidedBy: 7 };

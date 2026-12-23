@@ -36,7 +36,7 @@ export function DatedFactRows({ fact, ...props }: DatedFactProps & { fact: SpanF
   return (
     <>
       {held && words && (held.periods.length > 0 || words.nothing) && (
-        <Box component="dl" sx={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 2, rowGap: 0.25, m: 0, mt: 0.5 }}>
+        <Box component="dl" sx={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 2, rowGap: 0.25, m: 0, mt: 0.5, alignItems: 'baseline' }}>
           {held.periods.length === 0 && (
             <>
               <Typography component="dt" variant="body2" color="text.secondary">{words.row()}</Typography>
@@ -47,19 +47,20 @@ export function DatedFactRows({ fact, ...props }: DatedFactProps & { fact: SpanF
           {held.periods.map((period, row) => (
             <Box key={`${row}:${keyOfUse(period)}`} sx={{ display: 'contents' }}>
               <Typography component="dt" variant="body2" color="text.secondary">{words.row(period.what)}</Typography>
-              <Stack component="dd" direction="row" spacing={1} alignItems="center" sx={{ m: 0 }} flexWrap="wrap" useFlexGap>
+              <Stack component="dd" direction="row" spacing={1} alignItems="baseline" sx={{ m: 0 }} flexWrap="wrap" useFlexGap>
                 <Typography variant="body2">
                   {periodDays(period.from, period.ended, period.until)}{sourceOf(held, period)}
                 </Typography>
+                {/* The two answers go to the next line together where the source's name leaves them no room. */}
                 {answers && (
-                  <>
+                  <Stack direction="row" spacing={1} sx={{ ml: -0.625 }}>
                     <Button size="small" variant="text" disabled={edit.busy || !nameable(period)} onClick={() => edit.open(held, period)}>Change…</Button>
                     <ReasonedButton
                       label="Remove" heading={words.removeHeading} reasons={datedFactReasons(fact, 'remove')} size="small" variant="text"
                       words={words.reasons} disabled={edit.busy}
                       onRecord={(reasonCode, note) => edit.save(held, period, null, { reasonCode, note })}
                     />
-                  </>
+                  </Stack>
                 )}
               </Stack>
             </Box>
