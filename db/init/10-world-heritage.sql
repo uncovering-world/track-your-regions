@@ -288,8 +288,9 @@ CREATE INDEX IF NOT EXISTS idx_component_item_proposals_open
 -- Jev's judgement of a candidate item for a component (#1272, ADR-0087), or of the item a component
 -- holds by its World Heritage number (heldQuestion in asked, ADR-0301): same, the item is the
 -- component; other, another place; null, an answer the client refused. One row per question, for
--- the question as recorded in asked (everything it is built from, askedSql or heldItemAsked), and
--- stale once any of that changes or the question is worded anew; input_tokens is the question's
+-- the question as recorded in asked (everything it is built from, or for the second question about a
+-- held item, ADR-0305, the first one it confirms and the names it told), and stale once any of that
+-- changes or the question is worded anew; input_tokens is the question's
 -- share of what its call cost, Jev being priced per input token. Shown to a curator, and applied
 -- only as ADR-0264, ADR-0271 and ADR-0301 say: a sure same, or a sure other standing apart, is the
 -- catalogue's answer. Writer: controllers/experience/componentItemSuggestions.ts, under the site's
