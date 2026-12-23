@@ -6,7 +6,7 @@ vi.mock('../../../db/index.js', () => ({ pool: {} }));
 /** Freud's flat at Berggasse 19 in Vienna: about 75 m to a thousandth of a degree of longitude there. */
 const FLAT: House = { externalId: 'Q990033492', lon: 16.363, lat: 48.2185, people: ['Q9215', 'Q990033493'] };
 const marker = (id: number, over: Partial<LifePlace> = {}): LifePlace => ({
-  placeId: id, externalId: `node/${id}`, lon: 16.363, lat: 48.2185, people: ['Q9215'], admitted: true, pinned: false, ...over,
+  placeId: id, externalId: `node/${id}`, lon: 16.363, lat: 48.2185, people: ['Q9215'], admitted: true, pinned: false, apartFrom: [], ...over,
 });
 const found = (...markers: LifePlace[]) => markersOfHouse(FLAT, markers).map(({ placeId }) => placeId);
 

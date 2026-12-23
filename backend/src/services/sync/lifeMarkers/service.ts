@@ -180,13 +180,15 @@ async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers
   const photos = await photoWordsOf(markers, progress);
   if (progress.cancel) throw new Error('Sync cancelled');
   const houses = await placesOfSource(LIFE_HOMES_SOURCE_ID);
+  const places = await placesOfSource(LIFE_MARKERS_SOURCE_ID);
   // A preview joins nothing, and shows the marker of a house as leaving.
-  if (!progress.dryRun) await joinMarkers(houses.filter(({ admitted }) => admitted), await placesOfSource(LIFE_MARKERS_SOURCE_ID));
+  if (!progress.dryRun) await joinMarkers(houses.filter(({ admitted }) => admitted), places);
+  const apart = new Map(places.map(({ externalId, apartFrom }) => [externalId, apartFrom]));
   const { chosen, standing, waiting, photosWaiting, silent, studied, why } = await chooseFrom(markers, await heldMarkers(), {
     store: databaseReadings,
     isCancelled: () => progress.cancel,
     onAsked: (asked, of) => { progress.statusMessage = `Reading what the markers say of each person: ${asked} of ${of}`; },
-  }, { photos, houses }, candidates => studiesAmong(state, candidates, progress));
+  }, { photos, houses, apart }, candidates => studiesAmong(state, candidates, progress));
   if (progress.cancel) throw new Error('Sync cancelled');
   state.who = await whoTheyWere(chosen.flatMap(({ lives }) => lives.map(({ person }) => person.wikidata)));
   const photosStanding = standing.filter(({ inscription }) => inscription === null).length;
