@@ -11,10 +11,9 @@ import {
   membershipAdmittedSql,
   membershipCandidateSql,
   membershipOfferedSql,
-  membershipShownSql,
-  membershipListedSql,
+  membershipCrowdedSql,
+  shownSql,
   noLongerSql,
-  listKeptOutsideSql,
   membershipVisibleSql,
   placeAdmittedSql,
   placeOfferedSql,
@@ -22,6 +21,7 @@ import {
   componentRecordSql,
   kindRecordSql,
 } from './membership.js';
+import { TODAY, listKeptOutsideSql, listedSql, standsSql } from './readDays.js';
 
 const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
 
@@ -36,19 +36,27 @@ describe('the membership-level predicates', () => {
   it('show a membership only while it stands in its kind, and still offer it (#1719)', () => {
     // Frick Madison's Art Museums membership ended in 2024: out of the kind's lists and counts, its card still open.
     expect(membershipCandidateSql('x')).toBe(`${membershipAdmittedSql('x')} AND x.stands_today`);
-    expect(membershipShownSql('x')).toContain('x.stands_today');
+    expect(shownSql('x', TODAY)).toContain('x.stands_today');
     expect(membershipOfferedSql('x')).not.toContain('stands_today');
   });
 
   it('show a membership only while it is listed, and keep in a section only what is gone or delisted from a list kept outside (ADR-0217 d6, d7)', () => {
     // Liverpool, delisted on 21 July 2021: out of World Heritage Sites' list and count, under "No longer listed".
-    expect(membershipShownSql('x')).toContain(membershipListedSql('x'));
-    expect(membershipListedSql('x')).toBe("x.source_membership = 'present'");
-    const section = collapse(noLongerSql('x'));
+    expect(shownSql('x', TODAY)).toContain(listedSql('x', TODAY));
+    const section = collapse(noLongerSql('x', TODAY));
     expect(section).toContain(collapse(membershipOfferedSql('x')));
     expect(section).toContain("AND (x.gone OR NOT x.source_membership = 'present')");
     // A membership the kind's own rule stopped listing is in no section (ADR-0224 d1).
     expect(section).toContain(`AND (x.source_membership = 'present' OR ${listKeptOutsideSql('x')})`);
+  });
+
+  it('show a membership on past days as offered, standing and listed then, and not crowded out today', () => {
+    const days = { first: 'd1', last: 'd2' };
+    const sql = shownSql('x', days);
+    for (const term of [membershipOfferedSql('x'), standsSql('x', days), listedSql('x', days), `NOT ${membershipCrowdedSql('x')}`]) {
+      expect(sql).toContain(term);
+    }
+    expect(sql).not.toContain('stands_today');
   });
 
   it('compose the offered one from the two, on the same alias, in a kind', () => {

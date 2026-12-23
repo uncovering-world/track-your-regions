@@ -31,7 +31,8 @@ vi.mock('../../db/index.js', () => ({
 
 import { pool } from '../../db/index.js';
 import { hasPinSql } from '../../db/readerPredicates.js';
-import { placeKindsSql, placeShownSql, shownKindsByPlaceSql } from '../../db/membership.js';
+import { placeShownKindsSql, placeShownSql, shownKindsByPlaceSql } from '../../db/membership.js';
+import { TODAY } from '../../db/readDays.js';
 import { namingLivesSql } from '../../db/lifePlaceNames.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceReadRoutes } from '../../routes/experienceRoutes.js';
@@ -69,7 +70,7 @@ describe('getWorldPoints', () => {
     it.each([
       ['the place holds a pin', () => hasPinSql('e')],
       ['a leaf of a whole is one a reader is shown, as its count counts it', () => `wl.offered AND ${hasPinSql('lf')}`],
-      ['some membership of it is admitted, passed, standing and not crowded out', () => placeShownSql('e')],
+      ['some membership of it is admitted, passed, standing and not crowded out', () => placeShownSql('e', TODAY)],
     ])('asks whether %s', async (_question, fragment) => {
       const { sql } = await ask();
       expect(sql).toContain(fragment());
@@ -150,15 +151,15 @@ describe('getWorldPoints', () => {
     });
 
     it("reads a marker's every kind, and the overview none (#1262)", async () => {
-      expect((await ask({ detail: 'markers' })).sql).toContain(placeKindsSql('e', true));
-      expect((await ask()).sql).not.toContain(placeKindsSql('e', true));
+      expect((await ask({ detail: 'markers' })).sql).toContain(placeShownKindsSql('e', TODAY));
+      expect((await ask()).sql).not.toContain(placeShownKindsSql('e', TODAY));
     });
 
     it("reads a serial site's kinds once a site for its parts' markers, not once a point (#2301)", async () => {
       const [own, parts] = (await ask({ detail: 'markers' })).sql.split('UNION ALL');
-      expect(own).toContain(placeKindsSql('e', true));
-      expect(parts).not.toContain(placeKindsSql('e', true));
-      expect(parts).toContain(`LEFT JOIN ${shownKindsByPlaceSql('SELECT whole_id FROM whole_leaves')} wk ON wk.experience_id = e.id`);
+      expect(own).toContain(placeShownKindsSql('e', TODAY));
+      expect(parts).not.toContain(placeShownKindsSql('e', TODAY));
+      expect(parts).toContain(`LEFT JOIN ${shownKindsByPlaceSql('SELECT whole_id FROM whole_leaves', TODAY)} wk ON wk.experience_id = e.id`);
       expect(parts).toContain(`COALESCE(wk.kinds, '[]'::json) AS kinds`);
       expect((await ask()).sql).not.toContain(' wk ');
     });

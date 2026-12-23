@@ -19,6 +19,7 @@ import type { QueryResult } from 'pg';
 import { CLAIM_KEY_BY_FAMILY, CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
 import { answeredValueSql } from '../../services/sync/makerWrites.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
+import { TODAY } from '../../db/readDays.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { claimKeySql, conflictChangeOpenSql } from './reviewQueuePredicates.js';
 import type { QueueQueryContext } from './reviewQueueContents.js';
@@ -157,7 +158,7 @@ export async function queryConflicts(
              ) AS proposed
       FROM experience_sync_changes ch
       JOIN experiences e ON e.id = ch.experience_id
-      ${rowKindJoinSql('e', 'mk', 'kd')}
+      ${rowKindJoinSql('e', 'mk', 'kd', TODAY)}
       JOIN experience_sync_logs l ON l.id = ch.sync_log_id
       -- conflictChangeOpenSql (reviewQueuePredicates.ts) is the newest-row,
       -- landed-run test; its docblock has the reasoning for the staleness

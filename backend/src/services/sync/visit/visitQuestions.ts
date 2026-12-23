@@ -45,7 +45,8 @@
  */
 
 import { pool } from '../../../db/index.js';
-import { MEMBERSHIPS, admissionPinnedSql, membershipOfferedSql, membershipStandsTodaySql } from '../../../db/membership.js';
+import { MEMBERSHIPS, admissionPinnedSql, membershipOfferedSql } from '../../../db/membership.js';
+import { TODAY, standsSql } from '../../../db/readDays.js';
 import { usedByAGuide } from '../../dumps/wikivoyage/usageTables.js';
 import { jevConfigured } from '../../jev/jevClient.js';
 import { OSM_BATCH, OsmDoorFailedError, readOsmObjects, type OsmDoor } from '../osm/readOsmObjects.js';
@@ -156,7 +157,7 @@ export async function offeredPlaces(sourceId: number): Promise<OfferedPlace[]> {
        FROM ${MEMBERSHIPS} m
        JOIN experiences e ON e.id = m.experience_id
       WHERE m.source_id = $1 AND ${membershipOfferedSql('m')} AND NOT ${admissionPinnedSql('m')}
-        AND ${membershipStandsTodaySql('m')}
+        AND ${standsSql('m', TODAY)}
         AND e.missing_since IS NULL AND m.external_id ~ '^Q[0-9]+$'
         AND NOT EXISTS (SELECT 1 FROM experience_visit_questions q WHERE q.membership_id = m.id)
         AND NOT ${answeredStandsSql('e')}

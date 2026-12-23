@@ -10,8 +10,9 @@ import {
   MEMBERSHIPS, componentRecordSql, membershipAdmittedSql, partRecordSql, placeOfferedSql,
 } from '../../../db/membership.js';
 import {
-  hasPinSql, hideLostSql, partRecordShownSql, placeOrPartOfferedSql,
+  hasPinSql, partRecordShownSql, placeOrPartOfferedSql,
 } from '../../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../../db/readDays.js';
 import { partItemSettledSql, partsAnItemHoldsSql } from '../../../db/placeWholes.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
@@ -26,7 +27,7 @@ const FAR_APART_M = 1000;
  * record in the whole `rec` is not turned down. A curator who turns the copy's
  * line down settles the row (ADR-0053).
  */
-const standingLineSql = (rec: string, part: string) => `${hideLostSql(part)} AND ${membershipAdmittedSql(rec)}`;
+const standingLineSql = (rec: string, part: string) => `${placeStandsSql(part, TODAY)} AND ${membershipAdmittedSql(rec)}`;
 
 /**
  * Two parts of one whole under one reference, standing at one spot.

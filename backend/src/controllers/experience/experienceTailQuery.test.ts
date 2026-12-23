@@ -8,6 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { membershipCrowdedSql, membershipOfferedSql, placeOfferedSql, placeShownSql } from '../../db/membership.js';
 import { placedInReaderRegionsSql } from '../../db/readerPredicates.js';
+import { TODAY } from '../../db/readDays.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
 import { buildRegionTailQueries, regionTailCountsQuery } from './experienceTailQuery.js';
 
@@ -27,7 +28,7 @@ describe('the tail of a crowded city', () => {
     expect(query).toContain(membershipCrowdedSql('tm'));
     expect(query).toContain(membershipOfferedSql('tm'));
     // Never the shown set: those are the list's.
-    expect(query).not.toContain(placeShownSql('e'));
+    expect(query).not.toContain(placeShownSql('e', TODAY));
   });
 
   it('ranks the best known first within each kind, across its types', () => {

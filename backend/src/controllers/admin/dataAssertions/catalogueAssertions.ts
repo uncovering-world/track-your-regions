@@ -52,10 +52,11 @@
  * assertion: it reports clear while the screens disagree.
  */
 
-import { placeOrPartOfferedSql, hideLostSql } from '../../../db/readerPredicates.js';
+import { placeOrPartOfferedSql } from '../../../db/readerPredicates.js';
 import {
   MEMBERSHIPS, componentRecordSql, placeHoldsKindSql, placeOfferedSql,
 } from '../../../db/membership.js';
+import { TODAY, placeStandsSql } from '../../../db/readDays.js';
 import { pinsShownSql } from '../../../db/placePins.js';
 import { answeringPlaceOfSql } from '../../../db/placeWholes.js';
 import { heldWaitingSql } from '../../experience/waitingCounts.js';
@@ -119,7 +120,7 @@ const listedWithNowhereToGo: CatalogueAssertion = {
                e.name AS experience_name,
                (SELECT count(*) FROM ${pinsShownSql('e.id', 'held', 'pinned')}) AS places_held
           FROM experiences e
-         WHERE ${hideLostSql()}
+         WHERE ${placeStandsSql('e', TODAY)}
            AND ${placeOfferedSql()}
            AND NOT EXISTS (SELECT 1 FROM ${pinsShownSql('e.id', 'shown')})
          ORDER BY e.name`,

@@ -6,7 +6,8 @@
  * transaction and rolling it back (#822).
  */
 import { describe, it, expect } from 'vitest';
-import { membershipShownSql } from '../../db/membership.js';
+import { shownSql } from '../../db/membership.js';
+import { TODAY } from '../../db/readDays.js';
 import {
   countedMembershipSql, countedMembershipsSql, countedPlacesSql, kindCountSql,
 } from './experienceCounts.js';
@@ -23,16 +24,16 @@ describe('a kind counts its memberships', () => {
     // The questions every list under a kind's header asks, so the number
     // labels the list it sits above: the membership's admission, gate and
     // crowding (ADR-0172), and whether it stands in the kind today.
-    expect(countedMembershipSql('m')).toBe(membershipShownSql('m'));
-    expect(countedMembershipSql('x')).toContain('NOT EXISTS (SELECT 1 FROM membership_crowding crowded WHERE crowded.membership_id = x.id)');
-    expect(countedMembershipSql('x')).toContain("x.admission <> 'refused'");
-    expect(countedMembershipSql('x')).toContain('x.stands_today');
+    expect(countedMembershipSql('m', TODAY)).toBe(shownSql('m', TODAY));
+    expect(countedMembershipSql('x', TODAY)).toContain('NOT EXISTS (SELECT 1 FROM membership_crowding crowded WHERE crowded.membership_id = x.id)');
+    expect(countedMembershipSql('x', TODAY)).toContain("x.admission <> 'refused'");
+    expect(countedMembershipSql('x', TODAY)).toContain('x.stands_today');
   });
 
   it('spells the whole count as one subquery over the membership table', () => {
     const sql = collapse(kindCountSql('s.kind_id'));
     expect(sql).toMatch(/^\(SELECT COUNT\(DISTINCT km\.id\) FROM source_records km JOIN experiences ke ON ke\.id = km\.experience_id WHERE km\.kind_id = s\.kind_id AND /);
-    expect(sql).toContain(collapse(countedMembershipSql('km')));
+    expect(sql).toContain(collapse(countedMembershipSql('km', TODAY)));
     // Not off the place's source column: the count is of memberships in the
     // kind, which is what a place in two kinds counts once in each of.
     expect(sql).not.toContain('source_id');

@@ -84,8 +84,8 @@ const ROUTE_REGISTRY_RULES = [
 /**
  * A reader predicate spelled out rather than composed (#791). Whether a row is
  * one a reader may see is asked by a named fragment — `publishedContentSql`
- * and `hideLostSql` in `src/db/readerPredicates.ts`, `placeOfferedSql` and
- * `membershipVisibleSql` in `src/db/membership.ts` — and those two files are
+ * in `src/db/readerPredicates.ts`, `placeOfferedSql` and `membershipVisibleSql`
+ * in `src/db/membership.ts`, `placeStandsSql` in `src/db/readDays.ts` — and those files are
  * the only ones that may spell the SQL. A copy elsewhere is the one that
  * misses the next term the question gains. Read in a string's text or a
  * template's literal parts, so a TypeScript comment naming the predicate is
@@ -106,8 +106,8 @@ const ROUTE_REGISTRY_RULES = [
  * another table's `location` tested for being there is named apart or left
  * to the join that already asks it.
  */
-const READER_PREDICATE = 'A reader predicate is composed, not spelled: use publishedContentSql / hideLostSql / '
-  + 'partRecordShownSql (src/db/readerPredicates.ts), the experiences.gone column, or membershipVisibleSql / placeOfferedSql / placeShownSql / membershipCandidateSql (src/db/membership.ts) '
+const READER_PREDICATE = 'A reader predicate is composed, not spelled: use publishedContentSql / '
+  + 'partRecordShownSql (src/db/readerPredicates.ts), placeStandsSql / standsSql (src/db/readDays.ts), the experiences.gone column, or membershipVisibleSql / placeOfferedSql / placeShownSql / membershipCandidateSql (src/db/membership.ts) '
   + '(#791, #2584).';
 const READER_PREDICATE_TEXT = "/curation_state\\s*<>\\s*'pending'|\\bstands_today\\b|\\bsays\\s*=\\s*'stood'/";
 const RECORD_SHAPE = 'A record\'s shape is composed, not spelled: use shownByPartsSql / hasPinSql (src/db/readerPredicates.ts), '
@@ -825,7 +825,7 @@ export default [
   // The two modules the reader predicates are spelled in (#791): every entry
   // above but that one, since a later block's options replace an earlier one's.
   {
-    files: ['src/db/readerPredicates.ts', 'src/db/membership.ts'],
+    files: ['src/db/readDays.ts', 'src/db/readerPredicates.ts', 'src/db/membership.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(READER_PREDICATE_RULES),
     },

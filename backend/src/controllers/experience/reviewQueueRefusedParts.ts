@@ -41,6 +41,7 @@ import {
   MEMBERSHIPS, membershipAdmittedSql, membershipToAnswerSql, partRecordSql, recordAnswererSql, recordsAnsweredUnderSql,
   rowKindJoinSql,
 } from '../../db/membership.js';
+import { TODAY } from '../../db/readDays.js';
 import { type AnsweredQueryContext, CONTENTS_ROWS_SHOWN } from './reviewQueueContents.js';
 import { someoneVisitedPointSql } from '../../db/visits.js';
 import { claimedSql } from '../../db/claims.js';
@@ -125,7 +126,7 @@ export async function queryRefusedParts(
            NULL::jsonb AS proposed
     FROM refused_part_holders h
     JOIN experiences e ON e.id = h.id
-    ${rowKindJoinSql('e', 'mk', 'kd')}
+    ${rowKindJoinSql('e', 'mk', 'kd', TODAY)}
     -- The membership the take-back answers through, joined the way the writer
     -- reads it so the two ask about the same row (#1264): the one the contents
     -- belong to, else the waiting one.

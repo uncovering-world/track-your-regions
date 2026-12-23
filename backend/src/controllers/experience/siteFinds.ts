@@ -20,8 +20,9 @@ import { MEMBERSHIPS, membershipOfferedSql, placeOfferedSql, rowKindJoinSql } fr
 import { WORLD_HERITAGE_KIND_ID } from '../../db/inscription.js';
 import { ARCHAEOLOGY_KIND_ID } from '../../services/sync/findSiteProposals.js';
 import {
-  hideLostSql, offeredLinkSql, publishedContentSql,
+  offeredLinkSql, publishedContentSql,
 } from '../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../db/readDays.js';
 
 /**
  * The museums showing the treasure `find`, as a `FROM … WHERE` a caller
@@ -32,7 +33,7 @@ import {
 export function venuesShowingSql(find: string): string {
   return `FROM experience_treasures sl
            JOIN experiences sv ON sv.id = sl.experience_id
-           ${rowKindJoinSql('sv', 'svm', 'svk')}
+           ${rowKindJoinSql('sv', 'svm', 'svk', TODAY)}
            WHERE sl.treasure_id = ${find}.id
              -- The link: still placed by the source (ADR-0044) and passed by a
              -- curator (ADR-0025). Not widened for anyone: a link is a claim a
@@ -41,7 +42,7 @@ export function venuesShowingSql(find: string): string {
              AND ${publishedContentSql('sl')}
              -- The museum: accepted by a kind, passed, and still standing.
              AND ${placeOfferedSql('sv')}
-             AND ${hideLostSql('sv')}`;
+             AND ${placeStandsSql('sv', TODAY)}`;
 }
 
 /**

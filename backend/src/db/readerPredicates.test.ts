@@ -7,14 +7,13 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { membershipCrowdedSql, placeAdmittedSql, placeOfferedSql, placeVisibleSql } from './membership.js';
+import { membershipCrowdedSql, noLongerSql, placeAdmittedSql, placeOfferedSql, placeVisibleSql } from './membership.js';
 import {
   FIRST_VISIT_DAY_SQL,
   placeOrPartOfferedSql,
   placeClaimableSql,
   hasPinSql,
   pinGroundSql,
-  hideLostSql,
   lifecycleSelectSql,
   offeredLinkSql,
   placedLinkSql,
@@ -27,42 +26,10 @@ import {
   readerRegionMembershipSql,
   readableByIdSql,
   shownByPartsSql,
-  listedOnDaysSql,
-  noLongerOnDaySql,
   notYetListedSql,
-  offeredOnDaySql,
-  shownOnDaySql,
-  standsOnDaysSql,
   yearDaysSql,
 } from './readerPredicates.js';
-
-describe('hideLostSql', () => {
-  it('hides only what no longer exists', () => {
-    const sql = hideLostSql();
-
-    expect(sql).toContain('stands_today');
-    // `former` is a claim about the source's catalogue, not about the world:
-    // the place is still there and still worth going to
-    expect(sql).not.toContain('source_membership');
-    // A run's flag is an observation, not a verdict — nothing public may hang
-    // on it, or a source outage would empty the map
-    expect(sql).not.toContain('missing_since');
-  });
-
-  it('qualifies the column, so it can join a query with more than one table', () => {
-    expect(hideLostSql('ex')).toBe('ex.stands_today');
-  });
-
-  it('hides a place whose periods say it does not stand today, a curator\'s lost among them (#1719, #2584)', () => {
-    expect(hideLostSql('e')).toBe('e.stands_today');
-  });
-});
-
-describe('the place that is gone', () => {
-  it('comes bare, since some callers push it into a conditions array', () => {
-    expect(hideLostSql().trimStart()).not.toMatch(/^AND/);
-  });
-});
+import { TODAY, placeStandsSql } from './readDays.js';
 
 describe('lifecycleSelectSql', () => {
   it('carries both axes, since a card labels one and history needs the other', () => {
@@ -167,7 +134,7 @@ describe('partOfferedSql', () => {
     const sql = partOfferedSql('x');
     expect(sql).toContain('WHERE po.part_id = x.id');
     expect(sql).toContain(placeOfferedSql('pw'));
-    expect(sql).toContain(`${hasPinSql('x')} AND ${hideLostSql('x')}`);
+    expect(sql).toContain(`${hasPinSql('x')} AND ${placeStandsSql('x', TODAY)}`);
     expect(sql).toContain("read_rec.curation_state <> 'pending'");
     expect(placeOrPartOfferedSql('x')).toBe(`(${placeOfferedSql('x')} OR ${sql})`);
   });
@@ -226,34 +193,8 @@ describe('the reads as of a past year', () => {
     expect(days).toEqual({ first: 'day_index($4::int, 1, 1)', last: 'day_index($4::int, 12, 31)' });
   });
 
-  it('asks the place and its kind stood on the days by their outer days, no period standing at every date', () => {
-    const sql = standsOnDaysSql('m', days);
-    expect(sql).toContain('sp.kind_id IS NULL');
-    expect(sql).toContain('sp.kind_id = m.kind_id');
-    expect(sql.match(/period_meets\(sp\.from_first, sp\.ended, sp\.until_last, day_index\(\$4::int, 1, 1\), day_index\(\$4::int, 12, 31\)\)/g)).toHaveLength(2);
-    expect(sql.match(/NOT EXISTS/g)).toHaveLength(2);
-    // Not today's column: a past date is read off the periods.
-    expect(sql).not.toContain('stands_today');
-  });
-
-  it("reads a list kept outside the catalogue by its listing periods, and the catalogue's own kinds by today's listing", () => {
-    const sql = listedOnDaysSql('m', days);
-    expect(sql).toContain('list_kept_outside');
-    expect(sql).toContain('period_meets(rl.from_first, rl.ended, rl.until_last');
-    expect(sql).toContain("source_membership = 'present'");
-  });
-
-  it('offers a membership on the days as admitted and passed, standing and listed then, and shows it only if not crowded out', () => {
-    const offered = offeredOnDaySql('m', days);
-    expect(offered).toContain(standsOnDaysSql('m', days));
-    expect(offered).toContain(listedOnDaysSql('m', days));
-    expect(offered).not.toContain('stands_today');
-    expect(shownOnDaySql('m', days).startsWith(offered)).toBe(true);
-    expect(shownOnDaySql('m', days)).toContain('NOT ');
-  });
-
   it('puts a membership under no longer there or listed by what ended before the days, and under not yet by a listing after them', () => {
-    const gone = noLongerOnDaySql('m', days);
+    const gone = noLongerSql('m', days);
     expect(gone).toContain('gp.until_last < day_index($4::int, 1, 1)');
     expect(gone).toContain('rl.until_last < day_index($4::int, 1, 1)');
     const notYet = notYetListedSql('m', days);
@@ -264,7 +205,7 @@ describe('the reads as of a past year', () => {
   });
 
   it('leaves out of both sections what a crowded city crowds out today, as the list does, whose pins the region holds none of', () => {
-    for (const section of [noLongerOnDaySql('m', days), notYetListedSql('m', days)]) {
+    for (const section of [noLongerSql('m', days), notYetListedSql('m', days)]) {
       expect(section).toContain(`NOT ${membershipCrowdedSql('m')}`);
     }
   });

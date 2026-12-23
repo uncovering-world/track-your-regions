@@ -579,7 +579,7 @@ COMMENT ON FUNCTION refresh_place_shape_regions(integer[], integer) IS 'Rewrites
 -- cascade has not reached yet, is no row. The planner reads the walk as some forty times its size,
 -- and joined or hashed every test below over the whole catalogue for a refresh of one whole (65 ms
 -- for the Rock Art's 758 leaves); each is a probe per row instead, written as a scalar subquery so no
--- plan turns it into a join. offered: a reader is shown the leaf: it stands today (hideLostSql), and
+-- plan turns it into a join. offered: a reader is shown the leaf: it stands today (placeStandsSql), and
 -- where a record places it in a whole, one such record is listed (partRecordListedSql,
 -- backend/src/db/membership.ts): a World Heritage line read and still given, a cast its source still
 -- names, a curator's word. A leaf no record places in a whole, a Wikidata statement's part, is

@@ -3266,9 +3266,9 @@ CREATE TRIGGER trg_source_record_fits_scheme
 -- and is LANGUAGE sql in this file, so they must exist when it is created.
 
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS stands_today BOOLEAN NOT NULL DEFAULT true;
-COMMENT ON COLUMN experiences.stands_today IS 'Whether the place stands today: its stood periods that name no kind are none, or one is open and has begun (ADR-0217 decisions 2 and 5). Derived from place_periods by refresh_standing() and the standing sweep, and stands_today_is_derived() refuses any other value. A reader asks it through hideLostSql (db/readerPredicates.ts).';
+COMMENT ON COLUMN experiences.stands_today IS 'Whether the place stands today: its stood periods that name no kind are none, or one is open and has begun (ADR-0217 decisions 2 and 5). Derived from place_periods by refresh_standing() and the standing sweep, and stands_today_is_derived() refuses any other value. A reader asks it through placeStandsSql (db/readDays.ts).';
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS stands_today BOOLEAN NOT NULL DEFAULT true;
-COMMENT ON COLUMN source_records.stands_today IS 'Whether the membership stands today: its place does, and its kind''s own stood periods are none or one is open and has begun (Frick Madison''s Art Museums membership, ended 3 March 2024: false). True on a record in a whole. Derived like experiences.stands_today and guarded by record_stands_is_derived(); a reader asks it through membershipShownSql, placeShownSql and membershipCandidateSql (db/membership.ts).';
+COMMENT ON COLUMN source_records.stands_today IS 'Whether the membership stands today: its place does, and its kind''s own stood periods are none or one is open and has begun (Frick Madison''s Art Museums membership, ended 3 March 2024: false). True on a record in a whole. Derived like experiences.stands_today and guarded by record_stands_is_derived(); a reader asks it through standsSql (db/readDays.ts).';
 
 -- The memberships a reader may be shown: admitted and passed, the predicate
 -- membershipAdmittedSql and membershipVisibleSql spell (db/membership.ts), so
@@ -3279,7 +3279,7 @@ COMMENT ON COLUMN source_records.stands_today IS 'Whether the membership stands 
 -- or the crowding, which are asked of other tables, nor on the standing, which
 -- a card and search do not ask; id is carried so a read's crowding check stays
 -- inside the index, and stands_today and source_membership so a list's, a
--- count's and the map's (membershipShownSql: standing and listed) does too:
+-- count's and the map's (shownSql: standing and listed) does too:
 -- without them every probe fetched the membership from the heap. Declared
 -- after stands_today, which it carries.
 CREATE INDEX IF NOT EXISTS idx_source_records_reader

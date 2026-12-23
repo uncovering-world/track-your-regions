@@ -23,7 +23,8 @@ import { tidyLabelSql } from '../../../services/sync/labelFold.js';
 
 import { count, text } from './assertion.js';
 import type { CatalogueAssertion } from './assertion.js';
-import { hasPinSql, hideLostSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { hasPinSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../../db/readDays.js';
 import { claimedSql } from '../../../db/claims.js';
 
 /**
@@ -563,7 +564,7 @@ const archaeologySiteTwinOfWorldHeritage: CatalogueAssertion = {
                                AND ${membershipAdmittedSql('m')}
           -- The index-served prefilter first, in degrees, and then the metre
           -- test that decides.
-          JOIN experiences wp ON ${hasPinSql('wp')} AND ${hideLostSql('wp')}
+          JOIN experiences wp ON ${hasPinSql('wp')} AND ${placeStandsSql('wp', TODAY)}
                              AND ST_DWithin(e.pin, wp.pin, 0.01)
                              AND ST_DWithin(e.pin::geography, wp.pin::geography, 100)
           -- The pin's own place, and the wholes that show it as a leaf.

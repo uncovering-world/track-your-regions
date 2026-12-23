@@ -22,8 +22,9 @@
 import { periodOf, type LinkEnding, type PlaceEnding } from '@tyr/shared/lifetime';
 import type { VisitReferent } from '@tyr/shared/visits';
 import {
-  FIRST_VISIT_DAY_SQL, hasPinSql, linkSeenOnVisitSql, placeClaimableSql, publishedContentSql, stoodPeriodSql,
+  FIRST_VISIT_DAY_SQL, hasPinSql, linkSeenOnVisitSql, placeClaimableSql, publishedContentSql,
 } from './readerPredicates.js';
+import { stoodPeriodSql } from './readDays.js';
 import { placeStandsAtSql } from './placePins.js';
 
 /** A trip's date as the traveller gave it: a year, a month within it and a day within that, each optional. */

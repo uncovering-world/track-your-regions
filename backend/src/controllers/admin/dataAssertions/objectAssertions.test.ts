@@ -11,7 +11,8 @@ import {
   COMMEMORATIVE_FLOOR, MEMORIAL_LIFTED_KILLS,
 } from '../../../services/sync/publicArt/classes.js';
 import { tidyLabelSql } from '../../../services/sync/labelFold.js';
-import { hasPinSql, hideLostSql } from '../../../db/readerPredicates.js';
+import { hasPinSql } from '../../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../../db/readDays.js';
 import { objectAssertions } from './objectAssertions.js';
 
 const byId = (id: string) => {
@@ -267,7 +268,7 @@ describe('an archaeology site that is already a World Heritage row', () => {
   });
 
   it("measures to the pins the World Heritage row shows, its leaves' included, since a serial site has none (ADR-0210)", () => {
-    expect(sql).toContain(`JOIN experiences wp ON ${hasPinSql('wp')} AND ${hideLostSql('wp')}`);
+    expect(sql).toContain(`JOIN experiences wp ON ${hasPinSql('wp')} AND ${placeStandsSql('wp', TODAY)}`);
     expect(sql).toContain('SELECT wl.whole_id FROM whole_leaves wl WHERE wl.leaf_id = wp.id AND wl.offered) pp');
     expect(sql).toContain('JOIN experiences w ON w.id = pp.place_id');
     // A site already the row's part is the merge done, not a pair waiting for it.

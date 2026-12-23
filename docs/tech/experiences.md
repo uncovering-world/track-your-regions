@@ -270,12 +270,21 @@ sweep missed for a day or a year opens it at the next; the backend runs it at bo
 (`standsBy`, `@tyr/shared/lifetime`): a museum with no period that its item now says opens on
 1 May 2027 is asked, not filled, since the view takes it off today's lists until that day.
 
-The readers read them: `hideLostSql` (`db/readerPredicates.ts`) hides a place that does not stand
-today, and the membership's own `stands_today` (`db/membership.ts`), asked by `membershipShownSql`
-and `placeShownSql`, keeps a membership whose standing ended out of a kind's lists, the map and the
-counts, while its card still opens; a membership's standing includes its place's, so a reader that
-asks a membership's never asks `hideLostSql` beside it. Every reader of whether a place is gone reads
-the column (`e.gone`), whether its run read it so (Nelson's Pillar, 1809 to 1966) or a curator
+**Whether a place stands and whether its source lists it is one question each, asked of a day**
+(ADR-0283 decision 2.4, #3352, `db/readDays.ts`). Every read hands over its days: `TODAY`, or a past
+span (`yearDaysSql`, every day of a year), never left out, so a list, its count, its sections and its
+marks answer for one date. `placeStandsSql` asks a place, `standsSql` its membership in a kind, which
+stands only where its place does, so a read that asks a membership's never asks the place's beside
+it, and `listedSql` whether the membership's source lists it. What a screen holds is made of these in
+`db/membership.ts`: `shownSql` and `placeShownSql` for a list, the map and a count, `noLongerSql` for
+a kind's section. Today reads the derived columns, and a past span the periods by their outer days
+(*The lists as of a past year*, below). Today is not the past rule asked of today's date: a place demolished
+this year may have stood on any day of the year, so the list of the year holds it, and it does not
+stand today.
+
+`placeStandsSql` hides a place that does not stand, and a membership whose standing ended leaves a
+kind's lists, the map and the counts, while its card still opens. Every reader of whether a place
+is gone reads the column (`e.gone`), whether its run read it so (Nelson's Pillar, 1809 to 1966) or a curator
 judged it lost. A gone place a kind offers is in that kind's section at the end of its list
 (§ The section of what no longer stands), never in the list or its count; a read answers `gone` on
 each row (`lifecycleSelectSql`), which the curation dialog reads. A source's
@@ -1515,7 +1524,7 @@ no whole is nested yet.
 `whole_leaves_expected(wholes)` (NULL for every whole) is the rule: a walk down that carries its
 path, never steps onto a place already on it and stops at eight levels, since part relations are
 derived from records with no loop guard of their own; `offered` is whether a reader is shown the
-leaf — it stands (`hideLostSql`), a record that places it in a whole is listed where one does
+leaf — it stands (`placeStandsSql`), a record that places it in a whole is listed where one does
 (`partRecordListedSql`), and some source's record of it is read (`partReadSql`) — held to those by
 `placeRegionsSchema.test.ts`, and decides whether a part is shown in its whole, never where it is. `place_ancestors(places)` is the walk up, the same way.
 `refresh_whole_leaves(places)` is the table's one writer: it rewrites the rows of the places and
@@ -1615,7 +1624,7 @@ asked by are `partRecordShownSql` (`readerPredicates.ts`), `partRecordUnreadSql`
 - **A reader asks whether a part is shown of its record** too (`partOfferedSql`): read, not turned
   down and not judged former, a line the list withdrew included (`partRecordListedSql`;
   `partRecordShownSql` is the form that also asks whether the part still stands, which a by-id read
-  does not); the part has a pin and stands (`hideLostSql`; a curator's *lost* is written on its
+  does not); the part has a pin and stands (`placeStandsSql`; a curator's *lost* is written on its
   standing), and some source's record of it is read (`partReadSql`): one not waiting for a curator,
   of any source but the curators', so an arrival a curator named a part before anyone passed it
   waits. A part no source records in its whole, one a curator's word or a Wikidata statement made
@@ -7049,7 +7058,7 @@ decision 5, ADR-0228). Jev's readings (`visitReading.ts`) tell *gone* — it sto
 it, and it was demolished, destroyed, removed, toppled or taken away — from *nothing*, a place that
 was never a sight: buried, built over, under water, off limits, a tunnel no traveller rides or walks
 through. A
-membership that no longer stands in its kind today (`membershipStandsTodaySql`) is not read at all:
+membership that no longer stands in its kind today (`standsSql`) is not read at all:
 its end is already the answer, and it stays under "No longer there". Re-asked on 2026-12-16 with the
 stored places and leads, the seven-way question changed Public art's 19 questions of sync log 20 so:
 the seven places the time model already reads gone (the Stalin Monument, the Colossus of Rhodes, 5
@@ -7789,7 +7798,7 @@ Royal Cemetery at Ur — because following that relation is a source read of the
 and this read is built from rows the two doors already write; a spot that is a city (Rome), a
 region (Nubia) or a place of worship (the Ramesseum, a source-4 row by the same id) stays words.
 Every row of the answer is one a reader may open: the museum admitted, passed and still standing
-(`placeOfferedSql`, `hideLostSql`), the link still placed and passed
+(`placeOfferedSql`, `placeStandsSql`), the link still placed and passed
 (`offeredLinkSql`, `publishedContentSql`), the work passed — never widened for a curator, since a
 link is a claim a reader acts on — and a find no such museum holds is not listed. A museum in two
 kinds is two rows until #755, so the venues are one per `external_id`, the row of the site's own
@@ -7809,7 +7818,7 @@ empty list. A site that
 no longer stands is not one of them: a dig flooded by a dam or built over is shown to a reader who
 asks for what is gone, and its finds are still in a museum, so its card lists them and its row
 counts them — the museum, not the site, is what has to stand. The way back stays words: a find
-on its museum's list names a lost dig without a link (`found_at_site` keeps `hideLostSql`),
+on its museum's list names a lost dig without a link (`found_at_site` keeps `placeStandsSql`),
 because a region's list holds a lost place only for a reader who asked for what is gone, and a
 link would send everyone else to a card the list cannot open.
 
@@ -9983,7 +9992,7 @@ Maggiore, and crowds out 51 more of its churches.
 - **`membership_crowding` holds only the crowded-out**, with how many outrank each. Absent means
   shown. A membership whose fame was measured after the last refresh has no score yet. It is
   neither crowded out nor counted as better known.
-- **Who reads it.** `membershipShownSql` and `placeShownSql` are the
+- **Who reads it.** `shownSql` and `placeShownSql` are the
   offered predicates less the crowded-out. They are composed into:
   - the region list and its count (`experienceRegionQuery.ts`);
   - the region locations;
@@ -10004,8 +10013,8 @@ Maggiore, and crowds out 51 more of its churches.
   rejected from the region.
 - **Kinds.** A place crowded out of one kind and shown in another is a row of the other: the kind a
   row is shown under takes a shown membership first (`shownMembershipSql`), and a list's or a map
-  marker's kinds leave the crowded one out (`membershipShownSql`, read per row by
-  `placeKindsSql(experience, true)` and once a site for a serial site's parts' markers by
+  marker's kinds leave the crowded one out (`shownSql`, read per row by
+  `placeShownKindsSql` and once a site for a serial site's parts' markers by
   `shownKindsByPlaceSql`, #2301).
 - **A curator sorts a crowded city in one window** ([ADR-0180](../decisions/0180-a-curator-keeps-a-place-of-a-crowded-city-in-its-list-or-its-shadow.md), [ADR-0183](../decisions/0183-a-crowded-city-is-answered-on-its-regions-list-and-a-place-in-its-own-circle.md), #2282, #2358).
   What a curator decides is what a region's page shows, and an answer is a pin on the place
@@ -10364,7 +10373,7 @@ whether it still exists, but whether *this kind* accepts it. The works-first mus
 importer refuses an archaeological collection, a natural history museum, a church or a painted
 wall — and Wikidata goes on listing every one of them, so neither of the other two axes can
 say it without asserting something false. The refusal's hiding is a separate question from
-`hideLostSql()` for the same reason they are separate columns: a kind's section shows what is
+`placeStandsSql` for the same reason they are separate columns: a kind's section shows what is
 gone and what its list kept outside no longer names, and it must leave a refusal out
 (`noLongerSql` asks `membershipOfferedSql`, ADR-0224 decision 1). The verdict is the membership's since #822 (§ Kinds and sources), so the
 fragment asks whether *some* membership of the place is admitted (`placeAdmittedSql`,
@@ -10395,7 +10404,7 @@ list, count and map feed composes `placeShownSql`, the same less a crowded city'
 `publishedContentSql()` gates a content row — a treasure link, a treasure — because
 ADR-0025's split is load-bearing: a published museum may hold newly-written, unread paintings, and
 a predicate that only checked the experience would publish them the moment a run wrote them. Both
-live beside `hideLostSql` and `partOfferedSql` in `db/readerPredicates.ts`, unconditional everywhere a list,
+live beside `partOfferedSql` in `db/readerPredicates.ts`, unconditional everywhere a list,
 count, search or map feed applies them — there is no `?includeUnread=true`, because a reader has
 no legitimate reason to ask for what nobody has checked. A kind's section asks it too
 (`noLongerSql` composes `membershipOfferedSql`): a place both gone and unread is in no section.
@@ -10542,19 +10551,19 @@ one.
 An object a run merely flagged looks completely ordinary. That is the point of leaving both
 verdicts to a curator: a source outage must not change what anyone sees.
 
-`hideLostSql()` and `lifecycleSelectSql()` live in `db/readerPredicates.ts` rather than
+`placeStandsSql` (`db/readDays.ts`) and `lifecycleSelectSql` (`db/readerPredicates.ts`) are not
 inline, because the predicate goes
 into a dozen queries built by string concatenation and the one that forgets it is the one that
 lies. The rule holds by construction since #791: a literal `curation_state <> 'pending'`,
-`stands_today` or a read of a standing period (`says = 'stood'`) in a statement anywhere but `db/readerPredicates.ts` and
-`db/membership.ts` fails the backend lint (`READER_PREDICATE_RULES` in
-`backend/eslint.config.mjs`), the sync writers included. Two traps it has already caught: `searchExperiences` needs brackets round its two name
+`stands_today` or a read of a standing period (`says = 'stood'`) in a statement anywhere but
+`db/readDays.ts`, `db/readerPredicates.ts` and `db/membership.ts` fails the backend lint
+(`READER_PREDICATE_RULES` in `backend/eslint.config.mjs`), the sync writers included. Two traps it has already caught: `searchExperiences` needs brackets round its two name
 alternatives (unbracketed, `OR` binds looser than the lifecycle `AND` and every lost object
 matching by trigram comes straight back), and the by-region **count** has to carry the same
 rule as the list or the page says one number and shows another. `listKinds` carries both
 predicates in its per-kind `experience_count` for the same reason — without them it
 reported 128 experiences in *Art Museums* where the catalogue offers 101 — the 27 rows that
-kind's own rule turned down (#503). Both, though the `hideLostSql()` half changes nothing
+kind's own rule turned down (#503). Both, though the `placeStandsSql` half changes nothing
 today: measured 2026-08-09, all three kinds hold zero `lost` rows, so the whole 128→101 gap
 is refusals. It is still the half to have, because the vision promises that what no longer exists
 leaves "the lists, the map and the counts" (`docs/vision/vision.md`, *Places that changed*), and
@@ -10564,7 +10573,7 @@ default, and a count that labels a kind rather than a page does not move when a 
 the list.**
 
 **The section of what no longer stands** (ADR-0217 decision 7, #2649). A kind's list holds
-what stands and is listed today (`membershipShownSql`, decision 6), and so do its count and its
+what stands and is listed today (`shownSql`, decision 6), and so do its count and its
 markers. What the region held once ends the kind's list as a folded section of its own: a
 membership is in it when it is offered (`membershipOfferedSql`), and either it no longer stands
 (`source_records.gone`, which counts the place's own end) or its kind no longer lists it — and
@@ -10598,19 +10607,19 @@ to this one: `POST /api/users/me/past-lists/regions/:regionId` and
 `POST /api/users/me/past-lists/region-counts` (`controllers/experience/pastListController.ts`,
 body `types/pastLists.ts`), the same reads as today's (`readRegionList`, `readRegionCounts` in
 `experienceQueryController.ts`) with the year bound as a parameter (`yearDaysSql`, every day of
-it), and a hidden world view answers 404 to anyone but an admin, as today's do (`scope`). One body decides what a past list holds, its counts and its sections alike:
-`offeredOnDaySql` in `db/readerPredicates.ts` — offered as today (admission and the gate are not
+it), and a hidden world view answers 404 to anyone but an admin, as today's do (`scope`). The
+predicates are today's, handed the year's days (§ A place's periods). What a past list holds
+(`shownSql`) is offered as today (admission and the gate are not
 dated, since the catalogue's own curation is not history), its place and its standing in the
-kind standing on one of the days by the stood periods' outer days (`standsOnDaysSql`, a level
+kind standing on one of the days by the stood periods' outer days (`standsSql`, a level
 with no stood period standing at every date, so a date that does not settle it offers the place,
 decision 6), and listed then: on a list kept outside the catalogue by its listing periods'
-outer days (`listedOnDaysSql`), on the catalogue's own kinds by today's listing. Not crowded out
-on top of that is `shownOnDaySql`, the twin of `membershipShownSql`, which the list, its count,
-the kinds column (`rowKindJoinSql`, `placeKindsSql`, taking the predicate as `ShownSql`) and the
-tree's counts (`countedMembershipSql`) all read. Today passes no year and reads the derived
-columns as before.
+outer days (`listedSql`), on the catalogue's own kinds by today's listing, and not crowded out
+of a crowded city today. The list, its count, the kinds column (`rowKindJoinSql`,
+`placeShownKindsSql`) and the tree's counts (`countedMembershipSql`) all ask it of the list's
+days.
 
-The sections are relative to the year (`noLongerOnDaySql`, `notYetListedSql`,
+The sections are relative to the year (`noLongerSql`, `notYetListedSql`,
 `noLongerSection.ts`): *No longer there* holds what had ended before it in the place or the kind,
 *No longer listed* what a list kept outside had struck off before it while it stood, and a past
 read adds a third, *Not yet listed* (`notYet`, each with the first listing after the year as
@@ -10623,7 +10632,7 @@ Machu Picchu under *Not yet listed* (inscribed in 1983); Australia as of 1960 ha
 House anywhere and as of 1980 holds it under *Not yet listed*; Dublin's Monuments & memorials as
 of 1960 list Nelson's Pillar; the Cathedral of Christ the Saviour as of 1980 is under *No longer
 there*; Pyongyang as of 2019 lists the Arch of Reunification. `pastLists.db.test.ts` holds
-those, the counts against the list kind by kind, and the place level of `standsOnDaysSql` to one
+those, the counts against the list kind by kind, and `placeStandsSql` to one
 answer with `place_stood_within()`, the rule a dated trip is held to, which the read spells as two
 `EXISTS` rather than calls: a SQL function whose body holds a subquery is never inlined, and the
 United Kingdom's list as of 2015 took 245 ms through it against 54 ms spelled. A past list read
@@ -14660,7 +14669,7 @@ Heritage Sites, so a site UNESCO delisted is in that kind's section, "No longer 
 ended on the day the curator chose, § A site's history on the lists), takes it out of the kind as a curator's refusal
 (`NO_LONGER_LISTED_REASON`), which the kept-out list takes back. A place's `kinds` carry each
 kind's own listing (`source_membership`, `placeKindsSql`; #1289): a list carries only the kinds
-that list the place (`membershipShownSql`), so Dresden Elbe Valley is in the World Heritage Sites'
+that list the place (`shownSql`), so Dresden Elbe Valley is in the World Heritage Sites'
 section and in the lists of a kind that still lists it, while the place's own `former` means every
 source has dropped it. The writer refuses a
 kind's verdict once the place itself reads missing: that question is the place's card then. "Lost" is not asked of a

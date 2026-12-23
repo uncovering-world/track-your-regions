@@ -19,6 +19,7 @@
  */
 
 import { componentRecordSql, MEMBERSHIPS, membershipOfferedSql } from './membership.js';
+import { TODAY, listedSql } from './readDays.js';
 
 /** World Heritage Sites, the kind whose membership holds a site's inscription. */
 export const WORLD_HERITAGE_KIND_ID = 1;
@@ -29,7 +30,7 @@ export const UNESCO_SOURCE_ID = 1;
 const shownRecord = (experience: string): { from: string; where: string } => ({
   from: `${MEMBERSHIPS} wh`,
   where: `wh.experience_id = ${experience}.id AND wh.kind_id = ${WORLD_HERITAGE_KIND_ID}
-              AND ${membershipOfferedSql('wh')} AND wh.source_membership = 'present'`,
+              AND ${membershipOfferedSql('wh')} AND ${listedSql('wh', TODAY)}`,
 });
 
 /** Whether the site stands on the List of World Heritage in Danger today, as a `boolean`: a stay is open. */

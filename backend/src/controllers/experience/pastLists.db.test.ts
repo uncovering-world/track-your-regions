@@ -5,7 +5,8 @@ import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { writeListings, type StoredListing } from '../../db/listingWriter.js';
 import { writeConditions, writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
-import { stoodAtLevelOnDaysSql, yearDaysSql } from '../../db/readerPredicates.js';
+import { placeStandsSql } from '../../db/readDays.js';
+import { yearDaysSql } from '../../db/readerPredicates.js';
 import { readRegionCounts, readRegionList } from './experienceQueryController.js';
 import { markVisited } from './experienceVisitController.js';
 import { addTrip } from './tripController.js';
@@ -275,6 +276,35 @@ describe('a place whose dates do not settle the year (ADR-0217 decision 6)', () 
   });
 });
 
+describe('a place that is in no list for another reason than its dates (#3352)', () => {
+  /** Every row the region answers as of `year`, or today: its list and each section of it. */
+  const rows = async (year?: number) => {
+    const { list, notYet } = await readRegionList({
+      regionId: region.id, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+    });
+    return [...list.experiences, ...list.noLonger, ...notYet].map(row => row.id);
+  };
+  const counted = async (year?: number) => (await readRegionCounts(region.worldViewId, region.parentId ?? undefined, year))
+    .find(entry => entry.region_id === region.id)?.kind_counts;
+
+  it('shows the Cathedral of Christ the Saviour, crowded out today, in no list, count or section, today or as of a year', async () => {
+    const worship = await sourceOf('Places of worship');
+    expect([await rows(), await rows(1980), await rows(2005)].map(ids => ids.includes(SAVIOUR))).toEqual([true, true, true]);
+    await pool.query(`UPDATE source_records SET crowding_pin = 'shadow' WHERE experience_id = $1`, [SAVIOUR]);
+    for (const year of [1900, 1980, 2005, undefined]) {
+      expect([year, (await rows(year)).includes(SAVIOUR), (await counted(year))?.[worship.kindId]]).toEqual([year, false, undefined]);
+    }
+  });
+
+  it('reads today apart from the year it is in: a place that ended this year is gone today, and on the list of the year', async () => {
+    const year = new Date().getFullYear();
+    await seed(EUSTON, await sourceOf('Monuments & memorials'), [stood(on(1837), on(year))]);
+    const [today, inYear] = [await read(), await read(year)];
+    expect([today.list.includes(NAMES[EUSTON]), today.noLonger.includes(NAMES[EUSTON])]).toEqual([false, true]);
+    expect([inYear.list.includes(NAMES[EUSTON]), inYear.noLonger.includes(NAMES[EUSTON])]).toEqual([true, false]);
+  });
+});
+
 describe("a place's marks on a list as of a past year (#3254, ADR-0274 decision 5)", () => {
   it('marks Hagia Sophia "Not in worship since 1935" as of 1950, and not today, a mosque since 2020', async () => {
     const worship = await sourceOf('Places of worship');
@@ -323,12 +353,12 @@ describe('the standing of a place on a past day', () => {
   it('answers at the place\'s level as the rule a dated trip is held to, place_stood_within(), for every year and place', async () => {
     const days = yearDaysSql('y.year');
     const { rows } = await pool.query<{ id: number; year: number; spelled: boolean; called: boolean }>(
-      `SELECT m.experience_id AS id, y.year,
-              ${stoodAtLevelOnDaysSql('m', 'place', days)} AS spelled,
-              place_stood_within(m.experience_id, ${days.first}, ${days.last}) AS called
-         FROM source_records m
+      `SELECT e.id, y.year,
+              ${placeStandsSql('e', days)} AS spelled,
+              place_stood_within(e.id, ${days.first}, ${days.last}) AS called
+         FROM experiences e
         CROSS JOIN (VALUES (1808), (1809), (1931), (1932), (1966), (1967), (1972), (1973), (1999), (2000), (2024), (2025)) AS y(year)
-        WHERE m.experience_id = ANY($1::int[]) AND m.kind_id IS NOT NULL`,
+        WHERE e.id = ANY($1::int[])`,
       [PLACES],
     );
     expect(rows).toHaveLength(PLACES.length * 12);

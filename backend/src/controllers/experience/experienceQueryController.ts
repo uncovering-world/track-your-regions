@@ -26,6 +26,7 @@ import {
   descriptionAdaptedSql, descriptionSourceSql, KINDS, MEMBERSHIPS, noLongerSql, placeKindsSql, placeListedTodaySql,
   placeNoLongerSql, placeOfferedSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
 } from '../../db/membership.js';
+import { TODAY } from '../../db/readDays.js';
 import { namingLivesSql } from '../../db/lifePlaceNames.js';
 import { shownNameSql, wholeOfSql } from '../../db/placeWholes.js';
 import { claimedSql } from '../../db/claims.js';
@@ -214,9 +215,9 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
     -- The point shape_rule() tests an outline and a line against: the coordinate, else the reference point.
     CROSS JOIN LATERAL (SELECT COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) AS point) here
     CROSS JOIN LATERAL shape_rule(e.id, e.boundary, e.path, here.point, e.shape, e.shape_pinned_at IS NOT NULL) ruled
-    ${rowKindJoinSql('e')}
+    ${rowKindJoinSql('e', 'm', 'k', TODAY)}
     LEFT JOIN experiences pw ON pw.id = ${wholeOfSql('e.id')}
-    ${rowKindJoinSql('pw', 'wm', 'wk')}
+    ${rowKindJoinSql('pw', 'wm', 'wk', TODAY)}
     JOIN LATERAL (SELECT first_rec.source_id, first_rec.external_id FROM ${MEMBERSHIPS} first_rec
                    WHERE first_rec.experience_id = e.id
                    ORDER BY first_rec.kind_id IS NULL, first_rec.id LIMIT 1) src ON true
@@ -474,13 +475,13 @@ export async function searchExperiences(
         similarity(e.name, $1) as relevance,
         -- In a crowded city's tail (ADR-0172): found, never counted, so the
         -- answer says so rather than leading to a list that does not hold it.
-        ${placeListedTodaySql('e')} AND NOT ${placeShownSql('e')} AS in_tail,
+        ${placeListedTodaySql('e')} AND NOT ${placeShownSql('e', TODAY)} AS in_tail,
         -- Found only in a kind's section (ADR-0217 decision 7): which kind's,
         -- and what ended, so the answer is marked as the section marks it.
         CASE WHEN NOT ${placeListedTodaySql('e')} THEN
-          (SELECT ${noLongerMarkSql('nm', 'e')}::jsonb || jsonb_build_object('kind_id', nm.kind_id, 'kind_name', nk.name)
+          (SELECT ${noLongerMarkSql('nm', 'e', TODAY)}::jsonb || jsonb_build_object('kind_id', nm.kind_id, 'kind_name', nk.name)
              FROM ${MEMBERSHIPS} nm JOIN ${KINDS} nk ON nk.id = nm.kind_id
-            WHERE nm.experience_id = e.id AND ${noLongerSql('nm')}
+            WHERE nm.experience_id = e.id AND ${noLongerSql('nm', TODAY)}
             ORDER BY nk.display_priority, nk.id LIMIT 1)
         END AS no_longer,
         -- Named rather than repeated: the order is stated twice — once here,
@@ -488,13 +489,13 @@ export async function searchExperiences(
         -- spellings of one rule are two things to keep in step.
         (e.name ILIKE $2) as name_contains
       FROM experiences e
-      ${rowKindJoinSql('e', 'em', 'ek')}
+      ${rowKindJoinSql('e', 'em', 'ek', TODAY)}
       -- The two name matches are alternatives to each other, not to the
       -- lifecycle filter: without the brackets, OR would re-admit every
       -- object whose name happens to match by trigram. Today's catalogue, and
       -- what a kind's section holds, marked.
       WHERE (e.name ILIKE $2 OR e.name % $1)
-        AND (${placeListedTodaySql()} OR ${placeNoLongerSql()})
+        AND (${placeListedTodaySql()} OR ${placeNoLongerSql('e', TODAY)})
       -- A name that contains the query outranks one the trigram index merely
       -- thought similar; name_contains is never null, so DESC puts those
       -- first exactly as the CASE it replaces did.
@@ -572,7 +573,7 @@ export async function readRegionCounts(
   worldViewId: number, parentRegionId: number | undefined, year?: number,
 ): Promise<RegionExperienceCounts> {
   const params: number[] = parentRegionId ? [worldViewId, parentRegionId] : [worldViewId];
-  const days = year === undefined ? undefined : yearDaysSql(`$${params.length + 1}`);
+  const days = year === undefined ? TODAY : yearDaysSql(`$${params.length + 1}`);
   // As of a past year, a place that moved is counted where it stood then (#2893).
   const levelSql = `SELECT id FROM regions WHERE world_view_id = $1 AND ${parentRegionId ? 'parent_region_id = $2' : 'parent_region_id IS NULL'}`;
   // Get counts broken down by kind for regions at the requested level.
@@ -594,7 +595,7 @@ export async function readRegionCounts(
       m.kind_id,
       ${countedMembershipsSql('m')} as count
     FROM regions r
-    JOIN ${days ? placementsOnDaysSql(levelSql, '$1', days) : 'experience_regions'} er ON r.id = er.region_id
+    JOIN ${days === TODAY ? 'experience_regions' : placementsOnDaysSql(levelSql, '$1', days)} er ON r.id = er.region_id
     JOIN experiences e ON er.experience_id = e.id
     JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
     LEFT JOIN experience_rejections rej ON rej.experience_id = e.id AND rej.region_id = r.id

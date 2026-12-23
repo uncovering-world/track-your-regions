@@ -14,7 +14,7 @@
  */
 
 import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
-import { stoodPeriodSql } from '../../db/readerPredicates.js';
+import { stoodPeriodSql } from '../../db/readDays.js';
 import type { PlaceTime } from '../../api/responses/experiences.js';
 import { PLACE_FOUNDED, PLACE_RUINED, PLACE_SECULAR, PLACE_SITED } from '@tyr/shared/lifetime';
 

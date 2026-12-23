@@ -34,7 +34,8 @@ import { ExperienceLocationDetail, RegionExperienceLocation, RegionExperienceLoc
 import { placeShownSql } from '../../db/membership.js';
 import { pinRoughSql } from '../../db/placePins.js';
 import { tickableSql } from '../../db/visits.js';
-import { hideLostSql, placeOrPartOfferedSql, readableByIdSql } from '../../db/readerPredicates.js';
+import { placeOrPartOfferedSql, readableByIdSql } from '../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../db/readDays.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes, experienceReadRoutes } from '../../routes/experienceRoutes.js';
 import { userRoutes } from '../../routes/userRoutes.js';
@@ -233,7 +234,7 @@ describe('the pins a reader is shown', () => {
       const sql = pinRead();
       // The rows the list shows (#521), and a pin only while its place is shown.
       expect(sql).toMatch(/e\.id IN \(SELECT experience_id FROM region_places\)/);
-      expect(sql).toContain(placeShownSql());
+      expect(sql).toContain(placeShownSql('e', TODAY));
       // The whole's leaves a reader is shown, as its "k of N" counts them, with no relaxation.
       expect(sql).toContain('wl.offered AND lf.pin IS NOT NULL');
       expect(sql).not.toMatch(/::boolean/);
@@ -352,7 +353,7 @@ describe('the by-id relaxation on /:id/locations', () => {
     const [listSql, listParams] = mockedQuery.mock.calls[1] as [string, unknown[]];
     // A leaf a reader is shown, or an unread one that still stands: never one
     // gone from the world, nor one whose every record in a whole is withdrawn.
-    expect(listSql).toContain(`(wl.offered AND lf.pin IS NOT NULL OR lf.pin IS NOT NULL AND ${hideLostSql('lf')}`);
+    expect(listSql).toContain(`(wl.offered AND lf.pin IS NOT NULL OR lf.pin IS NOT NULL AND ${placeStandsSql('lf', TODAY)}`);
     expect(listSql).toContain("lf_rec.admission <> 'refused' AND lf_rec.source_membership = 'present'");
     expect(listParams).toEqual([1]);
   });

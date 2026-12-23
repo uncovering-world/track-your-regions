@@ -61,7 +61,8 @@ import type { WorldPointsResponse } from '../../api/responses/worldPoints.js';
 import type { worldPointsQuerySchema } from '../../types/index.js';
 import type { PointsDetail } from './worldPointsVocabulary.js';
 import { pool } from '../../db/index.js';
-import { catalogueKindJoinSql, kindMembershipJoinSql, placeKindsSql, placeShownSql, shownKindsByPlaceSql } from '../../db/membership.js';
+import { catalogueKindJoinSql, kindMembershipJoinSql, placeShownKindsSql, placeShownSql, shownKindsByPlaceSql } from '../../db/membership.js';
+import { TODAY } from '../../db/readDays.js';
 import { bboxIntersectsSql, parseBbox } from '../../db/bboxEnvelopes.js';
 import { nameInKind, namingLivesSql, type NamingLife } from '../../db/lifePlaceNames.js';
 import { overPlacePins, pinNameSql, pinRoughSql, type PlacePinArm } from '../../db/placePins.js';
@@ -203,7 +204,7 @@ function selectSql(
       ...(kindId === FAMOUS_PEOPLES_PLACES_KIND_ID ? [`${namingLivesSql('e')} AS naming_lives`] : []),
       'm.kind_id',
       'm.type',
-      kindsJoined ? `COALESCE(wk.kinds, '[]'::json) AS kinds` : `${placeKindsSql('e', true)} AS kinds`,
+      kindsJoined ? `COALESCE(wk.kinds, '[]'::json) AS kinds` : `${placeShownKindsSql('e', TODAY)} AS kinds`,
       // Whether the source placed it only roughly (#1912), which the pin draws as a ring.
       `${pinRoughSql(source.pin)} IS NOT NULL AS approximate`,
     );
@@ -244,10 +245,10 @@ export async function getWorldPoints(
   // Capitoline Museums are an archaeology pin on the Archaeology map. Without a
   // kind the pin is the kind the place is shown under, read for every place at
   // once (`catalogueKindJoinSql`), since this read is the whole catalogue's.
-  let kindJoin = catalogueKindJoinSql();
+  let kindJoin = catalogueKindJoinSql('e', 'm', 'k', TODAY);
   if (kindId !== null) {
     params.push(kindId);
-    kindJoin = kindMembershipJoinSql('e', 'm', 'k', `$${params.length}`);
+    kindJoin = kindMembershipJoinSql('e', 'm', 'k', `$${params.length}`, TODAY);
   }
   let inBox: ((source: PlacePinArm) => string) | null = null;
   if (box) {
@@ -261,7 +262,7 @@ export async function getWorldPoints(
   }
 
   const whereOf = (source: PlacePinArm) =>
-    [source.where, placeShownSql('e'), ...(inBox ? [inBox(source)] : [])].join('\n        AND ');
+    [source.where, placeShownSql('e', TODAY), ...(inBox ? [inBox(source)] : [])].join('\n        AND ');
   const rowCap = detail === 'overview' ? OVERVIEW_ROWS : MAX_POINTS;
   // A serial site's markers are its parts' pins, each carrying the site's
   // kinds: read once a site, not once a part (#2301).
@@ -270,7 +271,7 @@ export async function getWorldPoints(
         ${selectSql(detail, source.wholes === undefined ? 0 : 1, source, { kindsJoined: kindsJoined(source.wholes), kindId })}
       FROM ${source.from}
       ${kindJoin}
-      ${kindsJoined(source.wholes) ? `LEFT JOIN ${shownKindsByPlaceSql(source.wholes!)} wk ON wk.experience_id = e.id` : ''}
+      ${kindsJoined(source.wholes) ? `LEFT JOIN ${shownKindsByPlaceSql(source.wholes!, TODAY)} wk ON wk.experience_id = e.id` : ''}
       WHERE ${whereOf(source)}
       LIMIT ${rowCap + 1}`;
   // Each arm is capped as the read is, and the cap is what keeps the arms out

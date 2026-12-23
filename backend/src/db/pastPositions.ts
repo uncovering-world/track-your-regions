@@ -19,7 +19,7 @@
  */
 
 import { MEMBERSHIPS, partRecordSql } from './membership.js';
-import type { ReadDays } from './readerPredicates.js';
+import { listedAfterSql, type PastDays } from './readDays.js';
 import { readerRegionMembershipSql } from './readerPredicates.js';
 
 /**
@@ -31,12 +31,12 @@ import { readerRegionMembershipSql } from './readerPredicates.js';
  * it moved on some day of. One whose start is not known covers every day
  * before its end.
  */
-const coversSql = (p: string, days: ReadDays): string =>
+const coversSql = (p: string, days: PastDays): string =>
   `(${p}.from_year IS NULL OR public.date_last(${p}.from_year, ${p}.from_month, ${p}.from_day, ${p}.from_span) <= ${days.first})
    AND public.date_first(${p}.until_year, ${p}.until_month, ${p}.until_day, ${p}.until_span) >= ${days.last}`;
 
 /** The place `experience` stood at a past position on every one of the days, so its site today was no site of it then. */
-function awayEveryDaySql(experience: string, days: ReadDays): string {
+function awayEveryDaySql(experience: string, days: PastDays): string {
   return `EXISTS (SELECT 1 FROM place_periods away
                    WHERE away.experience_id = ${experience} AND away.says = 'sited' AND ${coversSql('away', days)})`;
 }
@@ -47,10 +47,6 @@ function awayEveryDaySql(experience: string, days: ReadDays): string {
  */
 export const heldPartSql = (record: string): string =>
   `(${partRecordSql(record)} AND EXISTS (SELECT 1 FROM experience_parts held WHERE held.whole_id = ${record}.whole_id AND held.part_id = ${record}.experience_id))`;
-
-/** A part's record `record` whose List took it in only after the days: Christiansfeld's fellow Gracehill, in 2024, as of 2015. */
-const joinedAfterSql = (record: string, days: ReadDays): string =>
-  `EXISTS (SELECT 1 FROM record_listings pl WHERE pl.record_id = ${record}.id AND pl.from_first > ${days.last})`;
 
 /**
  * The serial site `site` was in the region `region` by no part the List held
@@ -63,8 +59,10 @@ const joinedAfterSql = (record: string, days: ReadDays): string =>
  * French Way of 1993, which no part names, was. The pairs of such a site and
  * region are read once, from the sites with a later part, and each placement
  * asks that set; those sites are an array, so the plan reads it once too.
+ * A part joined later where its record's listing begins after the days
+ * (`listedAfterSql`): Christiansfeld's fellow Gracehill, in 2024, as of 2015.
  */
-export function notYetListedThereSql(site: string, region: string, days: ReadDays): string {
+export function notYetListedThereSql(site: string, region: string, days: PastDays): string {
   return `(${site}, ${region}) IN (
              SELECT here.whole_id, hr.region_id
                FROM ${MEMBERSHIPS} here JOIN experience_regions hr ON hr.experience_id = here.experience_id
@@ -72,9 +70,9 @@ export function notYetListedThereSql(site: string, region: string, days: ReadDay
                 AND here.whole_id = ANY(ARRAY(SELECT DISTINCT late.whole_id FROM record_listings pl JOIN ${MEMBERSHIPS} late ON late.id = pl.record_id
                                                     WHERE pl.from_first > ${days.last} AND ${partRecordSql('late')}))
                 AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} listed
-                             WHERE listed.whole_id = here.whole_id AND ${heldPartSql('listed')} AND NOT ${joinedAfterSql('listed', days)})
+                             WHERE listed.whole_id = here.whole_id AND ${heldPartSql('listed')} AND NOT ${listedAfterSql('listed', days)})
               GROUP BY here.whole_id, hr.region_id
-             HAVING bool_and(${joinedAfterSql('here', days)}))`;
+             HAVING bool_and(${listedAfterSql('here', days)}))`;
 }
 
 /**
@@ -90,7 +88,7 @@ export function notYetListedThereSql(site: string, region: string, days: ReadDay
  * which asks for them with `everyPart`.
  */
 export function placementsOnDaysSql(
-  regionsSql: string, worldViewSql: string, days: ReadDays, { everyPart = false }: { everyPart?: boolean } = {},
+  regionsSql: string, worldViewSql: string, days: PastDays, { everyPart = false }: { everyPart?: boolean } = {},
 ): string {
   return `(SELECT er.experience_id, er.region_id, er.listing
              FROM experience_regions er
@@ -109,7 +107,7 @@ export function placementsOnDaysSql(
  * rows. A set the statement reads once, never a subquery per place.
  */
 export function placedOnDaysInReaderRegionsSql(
-  regionsSql: string, worldViewSql: string, days: ReadDays, experienceAlias = 'e',
+  regionsSql: string, worldViewSql: string, days: PastDays, experienceAlias = 'e',
 ): string {
   return `${experienceAlias}.id IN (SELECT er.experience_id FROM ${placementsOnDaysSql(regionsSql, worldViewSql, days)} er
                                      WHERE ${readerRegionMembershipSql('er')})`;
@@ -121,7 +119,7 @@ export function placedOnDaysInReaderRegionsSql(
  * where it stood at today's site on some of them (the year it moved draws it
  * there). What a past read's row carries for the map to draw it at (`stood_at`).
  */
-export function stoodAtOnDaysSql(experienceAlias: string, days: ReadDays): string {
+export function stoodAtOnDaysSql(experienceAlias: string, days: PastDays): string {
   return `(SELECT jsonb_build_object('longitude', ST_X(p.location), 'latitude', ST_Y(p.location))
              FROM place_periods p
             WHERE p.experience_id = ${experienceAlias}.id AND p.says = 'sited' AND ${coversSql('p', days)}

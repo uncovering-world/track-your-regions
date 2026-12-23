@@ -30,6 +30,7 @@ import { sitePointsSql } from '../../db/placePins.js';
 import { candidateHoldsSql } from '../../db/placeWholes.js';
 import { candidateOtherSitesSql, referenceCarriersSql } from '../../db/componentItemSites.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
+import { TODAY } from '../../db/readDays.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { componentItemsOpenSql, openProposalSql } from './reviewQueuePredicates.js';
 
@@ -90,7 +91,7 @@ export async function queryComponentItems(ids: number[]): Promise<QueryResult> {
            ${CANDIDATES} AS component_items,
            ${SITE_POINTS} AS site_points
       FROM experiences e
-      ${rowKindJoinSql('e', 'mk', 'kd')}
+      ${rowKindJoinSql('e', 'mk', 'kd', TODAY)}
      WHERE e.id = ANY($1::int[])
        AND ${componentItemsOpenSql('e')}
      ORDER BY e.id

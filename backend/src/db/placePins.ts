@@ -30,7 +30,8 @@ import { claimedSql } from './claims.js';
 import {
   MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID, componentRecordSql, kindRecordSql, membershipAdmittedSql,
 } from './membership.js';
-import { hasPinSql, hideLostSql, shownByPartsSql } from './readerPredicates.js';
+import { hasPinSql, shownByPartsSql } from './readerPredicates.js';
+import { TODAY, placeStandsSql } from './readDays.js';
 
 /** One way a place shows a pin: the tables it is read from, the place it is shown by, and the place it is the pin of. */
 export interface PlacePinArm {
@@ -65,7 +66,7 @@ export interface PlacePinArm {
 function leafPinnedSql(leaf: string): string {
   const rec = `${leaf}_rec`;
   const inWhole = `${rec}.experience_id = ${leaf}.id AND ${rec}.whole_id <> ${rec}.experience_id`;
-  return `${hasPinSql(leaf)} AND ${hideLostSql(leaf)}
+  return `${hasPinSql(leaf)} AND ${placeStandsSql(leaf, TODAY)}
       AND (NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ${rec} WHERE ${inWhole})
            OR EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ${rec}
                        WHERE ${inWhole} AND ${membershipAdmittedSql(rec)} AND ${rec}.source_membership = 'present'))`;

@@ -4,6 +4,7 @@ import { pool } from '../../db/index.js';
 import {
   placeHoldsKindSql, placeKindsSql, placeOfferedSql, placeSourceIdsSql, placeVisibleSql, shownMembershipSql,
 } from '../../db/membership.js';
+import { TODAY } from '../../db/readDays.js';
 import { answeringPlaceOfSql } from '../../db/placeWholes.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { claimRecordItem } from './componentItemAnswers.js';
@@ -138,7 +139,7 @@ describe('a part holds its record in its whole (ADR-0198)', () => {
     }>(
       `SELECT ${placeOfferedSql('e')} AS offered, ${placeVisibleSql('e')} AS visible,
               ${placeHoldsKindSql('e.id')} AS kinded, ${placeKindsSql('e')} AS kinds,
-              ${shownMembershipSql('e.id')} AS shown, ${placeSourceIdsSql('e')} AS sources,
+              ${shownMembershipSql('e.id', TODAY)} AS shown, ${placeSourceIdsSql('e')} AS sources,
               ${answeringPlaceOfSql('e.id')} AS answering,
               e.source_membership AS listing, e.missing_since IS NOT NULL AS missing
          FROM experiences e WHERE e.id = $1`,

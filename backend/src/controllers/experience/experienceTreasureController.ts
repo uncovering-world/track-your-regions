@@ -11,7 +11,6 @@ import { pool } from '../../db/index.js';
 import type { TreasuresRow, UserVisitsRow } from '../../db/schema.generated.js';
 import { MEMBERSHIPS, linkKindsSql, membershipOfferedSql, placeOfferedSql, rowKindJoinSql } from '../../db/membership.js';
 import {
-  hideLostSql,
   readableByIdSql,
   linkHeldSinceFirstVisitDaySql,
   linkSeenOnVisitSql,
@@ -20,6 +19,7 @@ import {
   venueCountSql,
   venuesSql,
 } from '../../db/readerPredicates.js';
+import { TODAY, placeStandsSql } from '../../db/readDays.js';
 import { treasureOf, type TreasureRow } from './experienceAnswerRows.js';
 import { maySeeUnreadExperience } from './experienceScope.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
@@ -103,7 +103,7 @@ export async function getExperienceTreasures(
                 'id', site.id, 'name', site.name, 'kind_id', sk.id,
                 'regions', ${readerRegionsJsonSql('site.id')})
          FROM experiences site
-         ${rowKindJoinSql('site', 'sm', 'sk')}
+         ${rowKindJoinSql('site', 'sm', 'sk', TODAY)}
         -- The Archaeology membership's type and id (ADR-0084).
         WHERE EXISTS (SELECT 1 FROM ${MEMBERSHIPS} site_member
                        WHERE site_member.experience_id = site.id
@@ -111,7 +111,7 @@ export async function getExperienceTreasures(
                          AND site_member.external_id = t.found_at_item
                          AND ${membershipOfferedSql('site_member')})
           AND ${placeOfferedSql('site')}
-          AND ${hideLostSql('site')}
+          AND ${placeStandsSql('site', TODAY)}
         ORDER BY site.id
         LIMIT 1) AS found_at_site,
       -- The site a curator confirmed the work comes from, where its item names
@@ -123,13 +123,13 @@ export async function getExperienceTreasures(
                 'regions', ${readerRegionsJsonSql('site.id')})
          FROM find_site_links fsl
          JOIN experiences site ON site.id = fsl.site_id
-         ${rowKindJoinSql('site', 'sm', 'sk')}
+         ${rowKindJoinSql('site', 'sm', 'sk', TODAY)}
         WHERE fsl.treasure_id = t.id AND fsl.state = 'confirmed'
           -- Only where the item names no find spot: one a later run reads
           -- off the item is the row's own claim, and the link stands behind it.
           AND t.found_at_item IS NULL
           AND ${placeOfferedSql('site')}
-          AND ${hideLostSql('site')}
+          AND ${placeStandsSql('site', TODAY)}
         ORDER BY site.id
         LIMIT 1) AS from_site
     FROM treasures t

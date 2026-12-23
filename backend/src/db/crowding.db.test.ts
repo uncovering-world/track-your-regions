@@ -14,6 +14,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { placeOfferedSql, placeShownSql } from './membership.js';
+import { TODAY } from './readDays.js';
 
 const WORSHIP = 4;
 const BASE = 9_201_000;
@@ -169,7 +170,7 @@ describe('a crowded city shows the ten best known of a type (ADR-0172)', () => {
       `INSERT INTO place_periods (experience_id, says, ordinal, from_year, source_id)
        VALUES ($1, 'stood', 1, 2090, 4)`, [BASE + 2]);
     const read = await pool.query<{ id: number; gone: boolean; shown: boolean }>(
-      `SELECT e.id, e.gone, ${placeShownSql('e')} AS shown FROM experiences e
+      `SELECT e.id, e.gone, ${placeShownSql('e', TODAY)} AS shown FROM experiences e
         WHERE e.id = ANY($1::int[]) ORDER BY e.id`, [[BASE + 1, BASE + 2]]);
     expect(read.rows).toEqual([{ id: BASE + 1, gone: true, shown: false }, { id: BASE + 2, gone: false, shown: false }]);
   });
@@ -192,8 +193,8 @@ describe('a crowded city shows the ten best known of a type (ADR-0172)', () => {
       `SELECT e.id FROM experiences e WHERE e.id >= $1 AND e.id < $2 AND ${predicate} ORDER BY 1`,
       [BASE, BASE + 1000])).rows.map(row => row.id);
     expect(await read(placeOfferedSql('e'))).toContain(BASE + 12);
-    expect(await read(placeShownSql('e'))).not.toContain(BASE + 12);
-    expect(await read(placeShownSql('e'))).toContain(BASE + 10);
+    expect(await read(placeShownSql('e', TODAY))).not.toContain(BASE + 12);
+    expect(await read(placeShownSql('e', TODAY))).toContain(BASE + 10);
   });
 
   it('shows a place holding a work, and counts it among none of the ten', async () => {

@@ -130,7 +130,7 @@ export const ASKS_THE_END: VisitReading = 'gone';
  * would raise the question the curator answered. A reading of another
  * question may ask again. A gone answer needs no such test: it ends the
  * place's standing, and a membership that no longer stands is not read
- * (`membershipStandsTodaySql`).
+ * (`standsSql`).
  */
 export function answeredStandsSql(e = 'e'): string {
   return `EXISTS (SELECT 1 FROM experience_visit_questions sq

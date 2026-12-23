@@ -9,6 +9,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { membershipAdmittedSql, placeShownInKindSql } from '../../db/membership.js';
+import { TODAY } from '../../db/readDays.js';
 import { placedInReaderRegionsSql } from '../../db/readerPredicates.js';
 import { buildRegionQueries, notRejectedInSql } from './experienceRegionQuery.js';
 
@@ -229,8 +230,8 @@ describe('one kind\'s list (#3410)', () => {
       const plain = buildRegionQueries({ ...kind, includeChildren });
       expect(plain.params).toEqual([7, 5000, 0, 1]);
       expect(plain.countParams).toEqual([7, 1]);
-      expect(collapse(plain.query)).toContain(collapse(placeShownInKindSql('e', '$4')));
-      expect(collapse(plain.countQuery)).toContain(collapse(placeShownInKindSql('e', '$2')));
+      expect(collapse(plain.query)).toContain(collapse(placeShownInKindSql('e', '$4', TODAY)));
+      expect(collapse(plain.countQuery)).toContain(collapse(placeShownInKindSql('e', '$2', TODAY)));
       expect(plain.query.indexOf('km.kind_id = $4')).toBeLessThan(plain.query.indexOf('LIMIT $2'));
     }
   });

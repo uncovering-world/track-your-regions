@@ -16,11 +16,12 @@ import { queueItemOf, type QueueRow } from './reviewQueueItem.js';
 import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
 import {
-  KINDS, MEMBERSHIPS, actOnMembershipSql, admissionAnsweredSql, admissionWhySql, listKeptOutsideSql, placeSourceIdsSql, rowKindJoinSql,
+  KINDS, MEMBERSHIPS, actOnMembershipSql, admissionAnsweredSql, admissionWhySql, placeSourceIdsSql, rowKindJoinSql,
 } from '../../db/membership.js';
 import type { reviewQueueMapQuerySchema, reviewQueueQuerySchema } from '../../types/index.js';
 import { CURATOR_SCOPED_REGIONS_CTE, curatorPlaceScopeExists } from '../../middleware/auth.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
+import { TODAY, listKeptOutsideSql } from '../../db/readDays.js';
 import {
   objectContextSelectSql, countedWorksSelectSql,
 } from './reviewQueueContext.js';
@@ -430,7 +431,7 @@ export async function getReviewQueue(
            ${lifecycleSelectSql()}, ${objectContextSelectSql()}, ${keptListingSiteSql('e')} AS kept_listing_site,
            'missing' AS kind, NULL::jsonb AS proposed
     FROM experiences e
-    ${rowKindJoinSql('e', 'mk', 'kd')}
+    ${rowKindJoinSql('e', 'mk', 'kd', TODAY)}
     WHERE ${missingOpenSql('e')}
       ${sourceFilter}
       AND ${scopeFilter}

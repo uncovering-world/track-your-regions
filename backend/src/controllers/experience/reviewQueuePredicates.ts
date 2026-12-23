@@ -21,7 +21,7 @@ import { hasChangeFieldSql } from '../../db/changeFields.js';
 import { roughRecordOpenSql } from '../../services/sync/pointHints.js';
 import {
   MEMBERSHIPS, admissionAnsweredSql, admissionPinnedSql, membershipAdmittedSql, membershipCrowdedSql, membershipOfferedSql,
-  membershipStandsTodaySql, placeHoldsKindSql, placeOfferedSql, kindRecordSql, partRecordSql, partRecordWithdrawnSql, recordsAnsweredUnderSql,
+  placeHoldsKindSql, placeOfferedSql, kindRecordSql, partRecordSql, partRecordWithdrawnSql, recordsAnsweredUnderSql,
 } from '../../db/membership.js';
 import { claimedSql } from '../../db/claims.js';
 import { ASKS_THE_END, answeredStandsSql, keptAsAWholeSql } from '../../services/sync/visit/visitSuggestions.js';
@@ -29,9 +29,9 @@ import { openViewFieldsSql } from '../../db/sourceViews.js';
 import { CHANGESET_LANDED_SQL } from '../../services/sync/syncLogMarkers.js';
 import {
   componentRecordAskedSql,
-  hideLostSql,
   placeOrPartOfferedSql,
 } from '../../db/readerPredicates.js';
+import { TODAY, placeStandsSql, standsSql } from '../../db/readDays.js';
 import {
   heldFieldExistsSql, heldPartExistsSql,
 } from './waitingCounts.js';
@@ -156,7 +156,7 @@ export function heldOpenSql(e = 'e', m = 'm', ch = 'ch'): string {
  * `rec` is the record and `part` its place.
  */
 export function withdrawnPartRecordOpenSql(rec = 'rec', part = 'part'): string {
-  return `(${partRecordSql(rec)} AND ${partRecordWithdrawnSql(rec)} AND ${hideLostSql(part)})`;
+  return `(${partRecordSql(rec)} AND ${partRecordWithdrawnSql(rec)} AND ${placeStandsSql(part, TODAY)})`;
 }
 
 /**
@@ -480,7 +480,7 @@ export function pinQuestionOpenSql(m = 'm'): string {
  */
 export function visitQuestionOpenSql(q = 'q', m = 'm', e = 'e'): string {
   return `${q}.answer IS NULL AND ${q}.membership_id = ${m}.id
-    AND ${membershipOfferedSql(m)} AND NOT ${admissionPinnedSql(m)} AND ${membershipStandsTodaySql(m)}
+    AND ${membershipOfferedSql(m)} AND NOT ${admissionPinnedSql(m)} AND ${standsSql(m, TODAY)}
     AND ${e}.missing_since IS NULL
     AND NOT (${q}.reading = '${ASKS_THE_END}' AND ${answeredStandsSql(e)})
     AND NOT ${keptAsAWholeSql(e)}`;
