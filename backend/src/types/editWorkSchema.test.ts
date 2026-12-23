@@ -61,6 +61,15 @@ describe('editWorkBodySchema', () => {
     expect(parse({ made: { year: 1889, month: 6, day: 18 } }).success).toBe(true);
   });
 
+  it('takes the last date of a range beside the first, held to the same rule (#3354)', () => {
+    const day = (year: number) => ({ year, month: null, day: null });
+    expect(parse({ made: { ...day(1494), until: day(1498) } }).success).toBe(true);
+    expect(parse({ made: { ...day(1494), until: { ...day(1498), kept: true } } }).success).toBe(true);
+    expect(parse({ made: { ...day(1494), until: { year: 1498, month: 2, day: 30 } } }).success).toBe(false);
+    expect(parse({ made: { ...day(1494), until: day(9999) } }).success).toBe(false);
+    expect(parse({ made: { ...day(1494), until: { ...day(1498), circa: true } } }).success).toBe(false);
+  });
+
   it('takes no span or circa, which a source states and a curator never types', () => {
     expect(parse({ made: { year: 1550, month: null, day: null, span: 'century' } }).success).toBe(false);
     expect(parse({ made: { year: -100, month: null, day: null, circa: true } }).success).toBe(false);

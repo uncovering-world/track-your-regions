@@ -953,6 +953,17 @@
       "version": 1,
       "live": "place_periods of says 'founded': one date, with no end"
     },
+    "made": {
+      "datatype": "none",
+      "scope": "work",
+      "many": false,
+      "timed": true,
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "treasures.made_*: one date, or a first and a last (made_until_*)"
+    },
     "not_in_worship": {
       "datatype": "none",
       "scope": "place",

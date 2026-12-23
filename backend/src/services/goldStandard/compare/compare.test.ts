@@ -16,7 +16,7 @@ import { endsAgree } from '../edtf.js';
 import { goldRegistry } from '../registry.js';
 import { validateGold, type GoldRead, type GoldSubject } from '../validate.js';
 import { align, foldName, goldPoint, nameSimilarity } from './align.js';
-import { commonsFile, edtfEnd, periodOf } from './catalogue.js';
+import { commonsFile, edtfEnd, madeStatement, periodOf } from './catalogue.js';
 import { compareField, goldStatements } from './fields.js';
 import { compareCity, expectedWithin, renderCityReport, table, type Case, type FieldReport } from './report.js';
 import type { CatalogueSubject } from './types.js';
@@ -358,6 +358,17 @@ describe('the catalogue\'s periods and pictures in the gold\'s form', () => {
     expect(edtfEnd({ year: 1840, span: 'decade', circa: false })).toBe('184X');
     expect(edtfEnd({ year: 1850, span: 'century', circa: true })).toBe('18XX~');
     expect(edtfEnd({ year: 1900, span: 'century', circa: false })).toBe('18XX');
+  });
+
+  it('writes when a work was made as one date or a range, and compares both ends (#3354)', () => {
+    const on = (year: number) => ({ year, month: null, day: null, span: null, circa: false });
+    const made = goldRegistry().fields.made;
+    const pieta = [{ from: '1498', until: '1499' }];
+    expect(madeStatement(on(1498))).toEqual({ from: '1498' });
+    expect(madeStatement({ ...on(1498), until: on(1499) })).toEqual({ from: '1498', until: '1499' });
+    expect(compareField(made, pieta, [madeStatement({ ...on(1498), until: on(1499) })])?.outcome).toBe('agree');
+    expect(compareField(made, pieta, [madeStatement({ ...on(1498), until: on(1500) })])?.outcome).toBe('review');
+    expect(compareField(made, pieta, [madeStatement(on(1498))])?.outcome).toBe('review');
   });
 
   it('gives an open period no until, and one ended at a day not known an empty one', () => {

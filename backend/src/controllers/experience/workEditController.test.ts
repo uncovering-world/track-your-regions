@@ -284,6 +284,34 @@ describe('editWork', () => {
     });
   });
 
+  it('dates a work to a range as one claim, and keeps the circa of an end left as it was (#3354)', async () => {
+    foundAndPermitted();
+    const { client, queries } = makeClient();
+    mockedConnect.mockResolvedValueOnce(client);
+
+    await answerRoute(patchWorksEdit, request({ made: { year: -100, month: null, day: null, kept: true, until: { year: -90, month: null, day: null } } }) as never, makeRes() as never);
+
+    const write = only(queries, 'UPDATE treasures');
+    expect(write.params.slice(10)).toEqual([-100, null, null, null, true, -90, null, null, null, false]);
+    expect(write.params[6]).toEqual(['made']);
+    expect(JSON.parse(String(only(queries, 'experience_curation_log').params[4])).made.new).toEqual({
+      year: -100, month: null, day: null, span: null, circa: true, until: { year: -90, month: null, day: null, span: null, circa: false },
+    });
+  });
+
+  it('refuses a last date before the first, and writes nothing', async () => {
+    foundAndPermitted();
+    const { client, queries } = makeClient();
+    mockedConnect.mockResolvedValueOnce(client);
+
+    const res = makeRes();
+
+    await answerRoute(patchWorksEdit, request({ made: { year: 1498, month: null, day: null, until: { year: 1494, month: null, day: null } } }) as never, res as never);
+
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(queries.filter(({ sql }) => sql.includes('UPDATE treasures'))).toEqual([]);
+  });
+
   it('writes a new picture and the credit for it in the one statement', async () => {
     foundAndPermitted();
     mockedCredit.mockResolvedValue(CREDIT);

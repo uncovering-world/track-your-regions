@@ -242,7 +242,8 @@ export const componentRecordParamsSchema = z.object({
  *
  * `made` accepts null for the same reason: a date withdrawn is an answer. It is a
  * year, or its month, or its day, as precisely as the curator knows it, and never
- * a span or circa (#2651). Its floor is the oldest tools (`EARLIEST_MADE_YEAR`): a
+ * a span or circa (#2651), with the last date beside it where the work is dated to a
+ * range (#3354). Its floor is the oldest tools (`EARLIEST_MADE_YEAR`): a
  * curator cannot be refused the Clacton Spear's 400,000 BC the catalogue shows.
  *
  * `imageUrl` is `safeImageUrlSchema`, the same field `editExperienceBodySchema`

@@ -49,6 +49,7 @@ snapshot of 2026-11-28 seeded it. A line the snapshot does not hold, or holds ot
 - `ruined`, ADR-0267;
 - `founded`, #3105;
 - `not_in_worship`, #3133 and ADR-0274;
+- `made`, #3354 and ADR-0306;
 - `within`, which takes no role only_inside, #3181.
 
 Each line gives the field's shape in the model: datatype, scope, whether it holds many values and whether
@@ -210,7 +211,7 @@ Each field has a class in the gold, which the field table states and the compari
 | class | fields | how the catalogue is held to it |
 | --- | --- | --- |
 | strict | names, shape, location, periods (`stood`, `construction`, `occurrence`, `season`, `closure`, `ruined`, `not_in_worship`), uses, access, the relations, kinds and types, World Heritage fields, maker, `iconic` | the gold states it whole. A catalogue value beyond it or other than it is an extraction error |
-| acceptable | alias, description, subtitle, picture, Wikipedia article, website, address, outline, line, length, stops, arrival points, buffer outline, what it depicts, commemorates or is dedicated to, classifications, season rule, when it was `founded` | several values are equally right. The gold states the ones it accepts or a rule. A catalogue value it says nothing of goes to review |
+| acceptable | alias, description, subtitle, picture, Wikipedia article, website, address, outline, line, length, stops, arrival points, buffer outline, what it depicts, commemorates or is dedicated to, classifications, season rule, when it was `founded`, when a work was `made` | several values are equally right. The gold states the ones it accepts or a rule. A catalogue value it says nothing of goes to review |
 | machinery | admission, tier, crowding, editions, readers, guide editions, OSM tags, component reference, list ordinal, kind answer, a source's named countries | a means of the pipeline, never stated. What it leads to, whether a place is shown, is asked of the screen |
 
 The gold is right by assumption, and every difference is adjudicated: if the gold was wrong, it is
@@ -637,6 +638,10 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     year the business began as `founded`, and the years at this address as its `use`.
   - The catalogue holds a founding of an institution alone, which its curator dates on an art museum's card.
     So the field is `acceptable`, and a quarter's founding is held to nothing yet.
+- **A work states when it was made (`made`)**, as its museum or another page dates it: `from` alone for one date, `from`
+  and `until` for a range. The *Pietà* of 1498-1499 is `{from: "1498", until: "1499"}`. The range says neither how long
+  the making took nor how sure the date is (ADR-0306). A work made again later states its first making, and the rest is prose.
+  - A city's files state it once the city declares the field. The date of a work written before is prose of the class `work-date`.
 - **A place that stands only as remains states its ruin.** A ruin is a period of the place (ADR-0267):
   - `ruined` runs from the date a page gives, or from one not known, and stays open while the remains stand.
     The Colosseum is in ruins since the earthquake of 1349, and Tusculum since the Romans destroyed it on

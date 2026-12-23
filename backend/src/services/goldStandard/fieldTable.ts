@@ -400,6 +400,13 @@ export const GOLD_FIELDS: Readonly<Record<string, FieldLine>> = {
     goldClass: 'acceptable', model: 'stores', gold: 'shape', version: 1,
     live: 'place_periods of says \'founded\': one date, with no end',
   },
+  // when a work was made (ADR-0306): `from` alone is one date, `from` and `until` the range its source gives;
+  // acceptable, since a museum's label and Wikidata may each date one work their own way
+  made: {
+    datatype: 'none', scope: 'work', many: false, timed: true,
+    goldClass: 'acceptable', model: 'stores', gold: 'shape', version: 1,
+    live: 'treasures.made_*: one date, or a first and a last (made_until_*)',
+  },
   // a period of a place of worship's condition, held like a ruin (#3133, ADR-0274 decision 1)
   not_in_worship: {
     datatype: 'none', scope: 'place', many: true, timed: true,

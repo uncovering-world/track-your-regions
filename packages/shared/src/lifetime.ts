@@ -795,6 +795,33 @@ export function madeDateFrom(first: PlaceDate, last: PlaceDate | null): MadeDate
   return statedAfter(first, last) ? null : { ...first, until: last };
 }
 
+/** A day a curator gives: a year, or its month, or its day. `kept` where it is the stored day, left as the form showed it. */
+export type GivenDay = Pick<PlaceDate, 'year' | 'month' | 'day'> & { kept?: true };
+
+/** A made date as a curator's form sends it: one day, or the first and the last. */
+export interface GivenMade extends GivenDay {
+  until?: GivenDay;
+}
+
+/**
+ * What a curator's correction makes of the made date `held` (#3354): each day
+ * as given, exact. An end the curator left as it was (`kept`) keeps its span
+ * and its circa, as an end of a place's period does (ADR-0302 decision 4). The
+ * same day typed again is the curator's word that it is exact: about 1494 to
+ * about 1498, its first date typed as 1494, is 1494 to about 1498. Null where
+ * the last date is before the first (`madeDateFrom`).
+ */
+export function correctedMade(held: MadeDate | null, given: GivenMade): MadeDate | null {
+  const same = (day: GivenDay, was: PlaceDate | undefined): boolean =>
+    day.year === was?.year && day.month === was.month && day.day === was.day;
+  const endOf = (end: GivenDay, was: PlaceDate | undefined): PlaceDate => {
+    const { year, month, day } = end;
+    const kept = end.kept === true && same(end, was);
+    return { year, month, day, span: kept ? was?.span ?? null : null, circa: kept && was?.circa === true };
+  };
+  return madeDateFrom(endOf(given, held ?? undefined), given.until ? endOf(given.until, held?.until) : null);
+}
+
 /** Whether two made dates are the same, the last date of each with the first. */
 export function sameMadeDate(a: MadeDate | null, b: MadeDate | null): boolean {
   return samePlaceDate(a, b) && samePlaceDate(a?.until ?? null, b?.until ?? null);

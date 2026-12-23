@@ -31795,6 +31795,57 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "kept": {
+                    "description": "This end is as it was: it keeps its century or its \"about\".",
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "until": {
+                    "description": "The last date, only where the work is dated to a range.",
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "kept": {
+                        "description": "This end is as it was: it keeps its century or its \"about\".",
+                        "type": "boolean",
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [

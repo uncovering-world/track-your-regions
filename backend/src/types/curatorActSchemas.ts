@@ -373,14 +373,22 @@ export const visitQuestionAnswerBodySchema = z.object({
 /**
  * When a work was made, as precisely as the curator knows it (#2651): a year, or its month, or its
  * day, from the oldest tools on (`EARLIEST_MADE_YEAR`, so the Clacton Spear's 400,000 BC is
- * sayable). Never a span or circa, which a source states and a curator does not type: strict, so
- * either is refused rather than dropped.
+ * sayable). `until` is the last date of a range (#3354), sent whole with the first; none, one date.
+ * Never a span or circa, which a source states and a curator does not type: strict, so
+ * either is refused rather than dropped. `kept` marks an end the curator left as the form showed
+ * it, which keeps the span and circa it is held with (`correctedMade`).
  */
-export const workMadeDaySchema = z.strictObject({
+const workMadeDay = z.strictObject({
   year: z.number().int(),
   month: z.number().int().min(1).max(12).nullable(),
   day: z.number().int().min(1).max(31).nullable(),
-}).refine((d) => isPastDay(d, EARLIEST_MADE_YEAR), { message: 'A work is made on a day that exists and is not still ahead' });
+  kept: z.literal(true).optional().describe('This end is as it was: it keeps its century or its "about".'),
+});
+const madeInThePast = { message: 'A work is made on a day that exists and is not still ahead' };
+export const workMadeDaySchema = workMadeDay.extend({
+  until: workMadeDay.refine((d) => isPastDay(d, EARLIEST_MADE_YEAR), madeInThePast).optional()
+    .describe('The last date, only where the work is dated to a range.'),
+}).refine((d) => isPastDay(d, EARLIEST_MADE_YEAR), madeInThePast);
 
 /** What a use may say (#3133): a type of a kind's vocabulary (`@tyr/shared/placeTypes`). Not in worship is a condition (#3254). */
 const USE_VALUES = Object.values(TYPE_VOCABULARIES).flatMap((vocabulary) => vocabulary.map((entry) => entry.value)) as unknown as [string, ...string[]];

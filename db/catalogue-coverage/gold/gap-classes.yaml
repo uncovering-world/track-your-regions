@@ -19,10 +19,10 @@
   definition: >-
     A maker held by attribution, or two rival ones, apart from a maker known for certain.
 - class: work-date
-  verdict: asked
-  issues: [3354]
+  verdict: prose
   definition: >-
-    When a work was made. A construction is a place's field, and a work has no period of its own.
+    When a work was made, in a file written before a work had the field `made`. A city that declares the field
+    states the date there.
 - class: first-date
   verdict: asked
   issues: [1676]
