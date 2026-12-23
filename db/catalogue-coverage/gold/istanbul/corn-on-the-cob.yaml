@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: corn-on-the-cob
+statements:
+  name: Corn on the cob from a cart
+  alias: [Mısır, Haşlanmış mısır, Közde mısır]
+  shape: none
+  placed_in: {value: Turkey, source: "https://en.wikipedia.org/wiki/Turkish_cuisine", note: "as közde mısır, roasted; boiled as well"}
+  held_at:
+    - {value: eminonu, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "and round the Spice Bazaar (page of February 2026)"}
+    - {value: sultanahmet, source: "https://istanbulclues.com/best-street-food-istanbul/"}
+    - {value: kadikoy, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "handcarts on the seafront"}
+    - {value: uskudar, source: "https://istanbulclues.com/best-street-food-istanbul/"}
+    - {value: besiktas, source: "https://istanbulclues.com/best-street-food-istanbul/"}
+    - {value: spice-bazaar, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "round it"}
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Haşlanmış_mısır"
+  picture: "Corn seller in Istiklal avenue.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Turkish_cuisine"
+  - "https://en.wikipedia.org/wiki/Corn_on_the_cob"
+  - "https://tr.wikipedia.org/wiki/Haşlanmış_mısır"
+  - "https://tr.wikipedia.org/wiki/Közlenmiş_mısır"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+unmodelled:
+  - fact: "Corn on the cob is sold in many countries, and a traveller in Istanbul expects its carts"
+    class: belongs-elsewhere
+    missing: "one country's form of a food many countries sell: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Corn carts stand by the ferry piers, markets and squares of Istanbul, in Üsküdar and Beşiktaş among others"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A cob from the boiling pot or from the charcoal, with little more than salt, eaten while walking. The carts are out all
+  year, though the corn is freshest in its season. In February 2026 one cost 50 to 60 lira. Some stalls sell the grains in a cup with butter or spices.
+  Q5171058 is the cob as the whole world eats it, with India's, Japan's and Latin America's forms, a wider thing than
+  this line, and is not written. The page is the Turkish one of the boiled cob; the grilled one has another.

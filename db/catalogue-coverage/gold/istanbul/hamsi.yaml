@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hamsi
+statements:
+  name: Hamsi
+  alias: [Black Sea anchovy]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/European_anchovy", note: "the staple of the kitchen of its Black Sea coast"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/European_anchovy", note: "as hamsiya, fried and eaten along the shore with beer"}
+  held_at:
+    - {value: pandeli, source: "https://istanbultourstudio.com/things-to-do/pandeli-restaurant", note: "in a pilaf"}
+  season: {value: "held:12/02", source: "https://yummyistanbul.com/istanbul-food-calendar/", note: "the winter months, as the guide's calendar gives them"}
+  season_rule: {value: "A fish of winter; the boats of the eastern Black Sea go out for it from the second week of October", source: "https://tr.wikipedia.org/wiki/Hamsi"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/European_anchovy"
+  picture: "Pan-fried anchovies (Hamsi Tava) in Turkey.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/European_anchovy"
+  - "https://tr.wikipedia.org/wiki/Hamsi"
+  - "https://tr.wikipedia.org/wiki/Hamsi_balığı_tavası"
+  - "https://en.wikipedia.org/wiki/Turkish_cuisine"
+  - "https://istanbultourstudio.com/things-to-do/pandeli-restaurant"
+  - "https://yummyistanbul.com/istanbul-food-calendar/"
+unmodelled:
+  - fact: "Hamsi is a food of Turkey's Black Sea coast that a traveller in Istanbul expects in winter"
+    class: belongs-elsewhere
+    missing: "a dish of a whole region at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Hamsi is widely sold and fried in Turkey's coastal towns, Istanbul among them, wherever fish is cooked"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  The small anchovy of the Black Sea, 12 to 15 cm long, eaten in winter: rolled in maize flour and fried, cooked in rice,
+  put into baked goods. Along that coast it even goes into sweets.
+  A recipe for fried hamsi, threaded on reeds or small skewers, stands in the Melceü't-Tabbâhîn, the first printed Turkish cookbook.
+  The line is of the food. Q188387 is the fish, the European anchovy of the Atlantic and the Mediterranean too, and Q19979570
+  is only the fried dish; the first is wider than the line and the second narrower, and neither is written.

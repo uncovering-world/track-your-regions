@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balik-ekmek
+ids: {wikidata: Q17355815}
+statements:
+  name: Balık ekmek
+  alias: [Fish sandwich, Fish bread]
+  shape: none
+  placed_in: {value: Turkey > Istanbul, source: "https://en.wikipedia.org/wiki/Balık_ekmek", note: "typically served on the square of Eminönü, straight from the boat it is prepared on"}
+  held_at:
+    - {value: eminonu, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "along the waterfront, throughout the day (page of February 2026)"}
+    - {value: galata-bridge, source: "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula", note: "on its lower level, near the pier of Eminönü"}
+    - {value: karakoy, source: "https://yummyistanbul.com/fish-sandwich-istanbul-balik-ekmek/", note: "the other shore of the Golden Horn"}
+    - {value: kadikoy, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "at kiosks by the ferry pier"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Balık_ekmek"
+  picture: "Fish sandwich, Istanbul, Turkey.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Balık_ekmek"
+  - "https://tr.wikipedia.org/wiki/Balık_ekmek"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://yummyistanbul.com/fish-sandwich-istanbul-balik-ekmek/"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+unmodelled:
+  - fact: "Balık ekmek is sold at Eminönü, in Karaköy, by the pier of Kadıköy and at Yeniköy on the Bosphorus"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Grilled fish, mostly mackerel, in half a loaf with lettuce, onion and lemon; watch for bones. Turnip juice or pickle
+  juice from the stands nearby goes with it. It is a meal of the day: after dark the sellers at Eminönü are hard to find. In February 2026 it cost 260 to 300 lira there.
+  The fish is not the Bosphorus's: much of the mackerel is imported frozen, and the honest answer comes from the seller.
+  Whether it still comes from boats is told two ways. Wikivoyage has it that fishermen may no longer sell straight off
+  the boat and names two shops under the bridge; two guides of 2026 still have boats moored at Eminönü grilling it.
+  Both articles call it a dish of the Turkish kitchen, and neither names another town for it.

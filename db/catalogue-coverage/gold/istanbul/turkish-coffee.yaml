@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: turkish-coffee
+ids: {wikidata: Q43022}
+statements:
+  name: Turkish coffee
+  alias: [Türk kahvesi]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Turkish_coffee"}
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Turkish_coffee", note: "also called Egyptian coffee"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Turkish_coffee", note: "also called Syrian coffee"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Turkish_coffee", note: "as Greek coffee"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Turkish_coffee", note: "as Armenian coffee"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Turkish_coffee", note: "as Bosnian coffee, made a little differently"}
+    - {value: Serbia, source: "https://en.wikipedia.org/wiki/Turkish_coffee"}
+    - {value: Slovenia, source: "https://en.wikipedia.org/wiki/Turkish_coffee"}
+    - {value: North Macedonia, source: "https://en.wikipedia.org/wiki/Turkish_coffee"}
+    - {value: Montenegro, source: "https://en.wikipedia.org/wiki/Turkish_coffee"}
+    - {value: Croatia, source: "https://en.wikipedia.org/wiki/Turkish_coffee"}
+  held_at:
+    - {value: grand-bazaar, source: "https://yummyistanbul.com/best-turkish-coffee-in-istanbul/", note: "Şark Kahvesi, on its main artery since 1958, brewed in hot sand"}
+    - {value: corlulu-ali-pasa-medresesi, source: "https://istanbulclues.com/best-turkish-coffee-istanbul/", note: "cooked over a coal fire"}
+    - {value: pierre-loti-hill, source: "https://istanbulclues.com/best-turkish-coffee-istanbul/", note: "with the view over the Golden Horn"}
+    - {value: istiklal-avenue, source: "https://istanbulclues.com/best-turkish-coffee-istanbul/", note: "Mandabatmaz, there since 1967"}
+    - {value: kadikoy-market, source: "https://istanbulclues.com/best-turkish-coffee-istanbul/", note: "Fazıl Bey'in Türk Kahvesi, first opened there"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Turkish_coffee"
+  picture: "Turkish coffee in Istanbul.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Turkish_coffee"
+  - "https://tr.wikipedia.org/wiki/Türk_kahvesi"
+  - "https://istanbulclues.com/best-turkish-coffee-istanbul/"
+  - "https://yummyistanbul.com/best-turkish-coffee-in-istanbul/"
+  - "https://yummyistanbul.com/turkish-drinks/"
+unmodelled:
+  - fact: "Turkish coffee is made across the Middle East, the Balkans and the Caucasus, and a traveller in Istanbul expects it"
+    class: belongs-elsewhere
+    missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Istanbul's visitor looks for it"
+  - fact: "Turkish coffee is served in coffee houses all over Istanbul, Fazıl Bey's in Kadıköy among the best known"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Coffee was drunk in Istanbul by 1539"
+    class: first-date
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+notes: |
+  Very finely ground coffee brought just to the boil in a small pot, the cezve, and poured with its foam and its grounds
+  into a small cup. The sugar is ordered with it: sade is none, orta a middling amount, şekerli sweet. Water comes
+  with it and is drunk first, and something sweet, often Turkish delight. The grounds stay in the cup, and fortunes are told from them.
+  The first coffee house of Istanbul was opened in 1554, or 1551, by Hakem of Aleppo and Shems of Damascus; the
+  Turkish article has the coffee houses spread from Tahtakale. The Czech, Slovak, Polish and
+  Lithuanian turek is ground coffee with boiling water poured over it in the cup, another drink, so those countries are not placed. Where the way of making it began is disputed between the
+  Yemen, Damascus and the Ottomans.
+  Kurukahveci Mehmet Efendi, grinding since 1871, is where people buy the coffee to take home.
+  The culture of Turkish coffee was put on UNESCO's list of living heritage in 2013, by the Turkish article.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ayran
+ids: {wikidata: Q192892}
+statements:
+  name: Ayran
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Ayran", note: "a national drink"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Ayran", note: "served in most restaurants"}
+    - {value: Cyprus, source: "https://en.wikipedia.org/wiki/Ayran", note: "of sour sheep's yoghurt, with mint"}
+    - {value: Afghanistan, source: "https://en.wikipedia.org/wiki/Ayran", note: "a summer drink with mint, cucumber and lime"}
+    - {value: Armenia, source: "https://tr.wikipedia.org/wiki/Ayran"}
+    - {value: Azerbaijan, source: "https://tr.wikipedia.org/wiki/Ayran"}
+    - {value: Iran, source: "https://tr.wikipedia.org/wiki/Ayran"}
+    - {value: Lebanon, source: "https://tr.wikipedia.org/wiki/Ayran"}
+  held_at:
+    - {value: taksim-square, source: "https://en.wikivoyage.org/wiki/Istanbul/Galata", note: "in cartons, at the snack stalls on the corner of İstiklal Avenue"}
+    - {value: hurrem-sultan-hamami, source: "https://www.hurremsultanhamami.com/en/hammam-rituals", note: "from its restaurant"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ayran"
+  picture: "Some ayran in copper cups.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ayran"
+  - "https://tr.wikipedia.org/wiki/Ayran"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://yummyistanbul.com/turkish-drinks/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://www.hurremsultanhamami.com/en/hammam-rituals"
+unmodelled:
+  - fact: "Ayran is a drink of all Turkey and many other countries that a traveller in Istanbul expects with a kebab"
+    class: belongs-elsewhere
+    missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Istanbul's visitor looks for it"
+  - fact: "The spicy ayran of Malatya has been a registered geographical indication since 11 April 2022"
+    class: product-label
+    missing: "a protected name of a drink and when it was granted"
+  - fact: "Ayran is named in the 11th century in the Turkic dictionary of Mahmud al-Kashgari"
+    class: first-date
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+notes: |
+  Yoghurt beaten with cold water and salt. It goes with kebabs, börek, lahmacun and pide. Nearly every restaurant has it
+  in a carton; the foamy yayık ayranı is the better one.
+  In 2013 Recep Tayyip Erdoğan spoke for it as the national drink, against beer.
+  For the other countries of the Balkans, Greece and Romania among them, the English article gives only the name each has
+  for it, and says of the whole region that it is made of yoghurt, water and salt alone; they are not placed.

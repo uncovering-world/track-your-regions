@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: asure
+ids: {wikidata: Q136922}
+statements:
+  name: Aşure
+  alias: [Ashure, "Noah's pudding"]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Ashure", note: "made in Muharrem and shared with the neighbours"}
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Ashure", note: "of wheat, milk, sugar and nuts, for the day of Ashura"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Ashure", note: "as anoushabour, for Christmas and the New Year"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Ashure", note: "as hašure"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Ashure", note: "as ashoure"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Ashure"}
+  held_at:
+    - {value: istiklal-avenue, source: "https://yummyistanbul.com/asure-noahs-pudding/", note: "Saray Muhallebicisi, there since 1949"}
+  season_rule: {value: "Made in the month of Muharrem, which moves through the year; today it is eaten in every season", source: "https://en.wikipedia.org/wiki/Ashure"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ashure"
+  picture: {value: "Aşure.jpg", note: "taken in Ankara"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ashure"
+  - "https://tr.wikipedia.org/wiki/Aşure"
+  - "https://yummyistanbul.com/asure-noahs-pudding/"
+unmodelled:
+  - fact: "Aşure is made at home on the tenth of Muharrem, a day of the Islamic calendar that moves through the year"
+    class: moving-season
+    missing: "a season set by a lunar calendar; season holds fixed dates of the year"
+  - fact: "Aşure is a dish of Turkey, Egypt, Armenia and the Balkans that a traveller in Istanbul expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Aşure is served by pudding shops all over Istanbul besides Saray Muhallebicisi"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A pudding of wheat, beans, chickpeas, dried fruit and nuts, with pomegranate or cinnamon on top. By the legend Noah's
+  family made it from what was left in the ark when it came to rest. The name is the Arabic for tenth.
+  Families cook it in great pots and send bowls to neighbours, whatever their faith. Alevis make it with twelve
+  ingredients.
+  Istanbul has a kind of its own, süzme saray aşuresi, the palace's strained one, which the Turkish article calls one of
+  the best known; the most famous was Pertevniyal Sultan's, of 1870.
+  Sephardic Jews make it for Tu BiShvat. The koliva of the Greeks, which the Turkish article sets beside it, is another dish.

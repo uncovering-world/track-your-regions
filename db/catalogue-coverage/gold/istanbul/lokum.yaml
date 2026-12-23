@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lokum
+ids: {wikidata: Q182339}
+statements:
+  name: Turkish delight
+  alias: [Lokum, Rahat lokum]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://tr.wikipedia.org/wiki/Lokum"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Turkish_delight", note: "as loukoumi, famously of Patras and Syros, served with coffee"}
+    - {value: Cyprus, source: "https://en.wikipedia.org/wiki/Turkish_delight", note: "the loukoumi of Yeroskipou has a protected name"}
+    - {value: Romania, source: "https://en.wikipedia.org/wiki/Turkish_delight", note: "as rahat, also baked into cakes"}
+    - {value: Serbia, source: "https://en.wikipedia.org/wiki/Turkish_delight", note: "as ratluk, with tea and coffee"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Turkish_delight"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Turkish_delight", note: "as lokhum, a filling of cookies"}
+    - {value: Palestine, source: "https://en.wikipedia.org/wiki/Turkish_delight", note: "made in Ramallah, Nablus, Gaza City and Hebron"}
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Turkish_delight", note: "as malban, a filling of the feast's cookies"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Turkish_delight", note: "a sign of hospitality there, as in Turkey and Greece"}
+  held_at:
+    - {value: haci-bekir, source: "https://yummyistanbul.com/best-turkish-delight-in-istanbul/", note: "made since 1777 and still sold in the first shop"}
+    - {value: hafiz-mustafa, source: "https://yummyistanbul.com/best-turkish-delight-in-istanbul/"}
+    - {value: istiklal-avenue, source: "https://en.wikivoyage.org/wiki/Istanbul", note: "shops that sell it by the kilogram"}
+    - {value: kadikoy-market, source: "https://yummyistanbul.com/best-turkish-delight-in-istanbul/", note: "Şekerci Cafer Erol, there since 1945"}
+    - {value: spice-bazaar, source: "https://yummyistanbul.com/best-turkish-delight-in-istanbul/", note: "Malatya Pazarı, there since 1942"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Turkish_delight"
+  picture: "Turkish delight from Istanbul.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Turkish_delight"
+  - "https://tr.wikipedia.org/wiki/Lokum"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://yummyistanbul.com/best-turkish-delight-in-istanbul/"
+unmodelled:
+  - fact: "Turkish delight is a sweet of all Turkey and its neighbours that a traveller expects to buy in Istanbul"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Turkish delight is sold by sweet shops all over Istanbul, among them Cafer Erol in Kadıköy"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Hacı Bekir, a confectioner of Istanbul, is often credited with the invention of Turkish delight, and historians of sweets doubt it"
+    class: attributed-maker
+    missing: "a maker by a doubted tradition; maker holds one known for certain"
+  - fact: "The loukoumi of Yeroskipou in Cyprus has a protected geographical indication, and the lokum of Afyon and Osmaneli is registered in Turkey; no page read gives the years"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+  - fact: "Turkish delight has been made in Anatolia since the 15th century, by some of the sources of the Turkish article"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Cubes of sugar and starch boiled to a soft jelly, scented with rose or lemon, or full of pistachios, and dusted with
+  sugar. Bought fresh from the tray it is better than the packed box, and it comes with a cup of Turkish coffee.
+  Hacı Bekir came to Istanbul in 1776. He made the sweet famous; the Oxford Companion to Food finds no real evidence that
+  he invented it, and by the Turkish article lokum was known in Anatolia from about the 15th century.
+  The Turkish article gives only the word for Bosnia, Libya, Tunisia and Saudi Arabia, and the English one only the word
+  for Hungary, Croatia, Russia and Israel; Hadji Bey of Ireland, making it since 1902, is one firm; Britain's and Canada's chocolate bars with the sweet inside are another thing. None of these is placed.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kumpir
+ids: {wikidata: Q15427731}
+statements:
+  name: Kumpir
+  alias: [Turkish baked potato, Compire]
+  shape: none
+  placed_in: {value: Turkey, source: "https://tr.wikipedia.org/wiki/Kumpir", note: "the potato with butter, kaşar cheese, sausage and Russian salad took its present form there"}
+  held_at:
+    - {value: ortakoy, source: "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus", note: "a speciality of the quarter"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kumpir"
+  picture: "Salep and stuffed potato, Ortaköy.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kumpir"
+  - "https://tr.wikipedia.org/wiki/Kumpir"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://istanbulclues.com/istanbul-ortakoy-neighborhood/"
+unmodelled:
+  - fact: "Kumpir is eaten in Turkey and the Balkans, and a traveller in Istanbul expects it at Ortaköy"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Kumpir is sold at many cafés throughout Istanbul besides the row of counters at Ortaköy"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Kumpir became known in Turkey as the name of the filled potato in the 1990s"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A large potato baked in an oven of its own, cut open and mashed in its skin with butter and cheese, then heaped with
+  what the buyer points at: Russian salad, bulgur salad, mushrooms, olives, sweetcorn, red cabbage with yoghurt.
+  At Ortaköy the counters stand in a row from the shore to the main street, and people eat by the water. In February
+  2026 one cost 350 to 600 lira there.
+  The word is a German dialect's for the potato, which came to Anatolia with the Turks of the Balkans. The English
+  article calls it a popular fast food of the Balkans without naming a country, and the Turkish one tells of a potato
+  baked in foil with salad in the former Yugoslavia: no country of today is named, and none is placed.
+  The picture was taken at Ortaköy, and shows a cup of salep beside the potato.

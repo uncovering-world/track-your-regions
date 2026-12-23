@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pide
+ids: {wikidata: Q96741829}
+statements:
+  name: Pide
+  alias: [İçli pide]
+  shape: none
+  placed_in: {value: Turkey, source: "https://en.wikipedia.org/wiki/İçli_pide", note: "particularly popular in Aydın and the Black Sea region"}
+  held_at:
+    - {value: kadikoy-market, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "in and near the fish market, Pide Sun among others"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/İçli_pide"
+  picture: "2019-07-27 Turkish pide with cheese at Istanbul restaurant.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/İçli_pide"
+  - "https://tr.wikipedia.org/wiki/İçli_pide"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://yummyistanbul.com/best-pide-istanbul/"
+unmodelled:
+  - fact: "Pide is a dish of all Turkey that a traveller in Istanbul expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Pide is baked all over Istanbul, among others at Tarihi Hocapaşa Pidecisi in Sirkeci, its oven at work since 1964"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The pide of Bozdoğan in Aydın has been a registered geographical indication since 23 October 2024"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+notes: |
+  A long flatbread shaped like a boat, filled with cheese, minced or diced meat, sucuk or egg, and baked in a wood-fired
+  stone oven. It is a cheap sit-down meal, cooked to order and often shared. Near the sights, Hocapaşa Street in Sirkeci
+  is the place for it.
+  The Turkish article calls Georgia's khachapuri the kind with
+  cheese; it is a dish of its own, and Georgia is not placed.

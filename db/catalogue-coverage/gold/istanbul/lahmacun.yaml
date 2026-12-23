@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lahmacun
+ids: {wikidata: Q1414887}
+statements:
+  name: Lahmacun
+  alias: [Turkish pizza, Lahmajun, Lahmajo, لحم بعجين]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Lahmacun", note: "at home in the southeast, with garlic in Antep and onion in Urfa"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Lahmacun", note: "in Aleppo with pomegranate molasses; the oldest recipe is from there"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Lahmacun"}
+    - {value: Palestine, source: "https://en.wikipedia.org/wiki/Lahmacun"}
+    - {value: Jordan, source: "https://en.wikipedia.org/wiki/Lahmacun"}
+    - {value: Iraq, source: "https://en.wikipedia.org/wiki/Lahmacun", note: "common in Mosul at any time of day"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Lahmacun", note: "as lahmajo, brought to Yerevan in the 1960s"}
+    - {value: Azerbaijan, source: "https://tr.wikipedia.org/wiki/Lahmacun"}
+    - {value: Israel, source: "https://tr.wikipedia.org/wiki/Lahmacun"}
+    - {value: Netherlands, source: "https://en.wikipedia.org/wiki/Lahmacun", note: "as Turkish pizza, rolled up with salad and garlic sauce"}
+  held_at:
+    - {value: hamdi-restaurant, source: "https://istanbulclues.com/best-street-food-istanbul/"}
+    - {value: ciya-sofrasi, source: "https://istanbulclues.com/best-street-food-istanbul/"}
+    - {value: kadikoy-market, source: "https://yummyistanbul.com/best-lahmacun-in-istanbul/", note: "Borsam Taşfırın, from a wood-fired oven"}
+    - {value: besiktas, source: "https://yummyistanbul.com/best-lahmacun-in-istanbul/", note: "Çıtır, from a wood-fired oven"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lahmacun"
+  picture: "Lahmacun in Kadikoy.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lahmacun"
+  - "https://tr.wikipedia.org/wiki/Lahmacun"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://yummyistanbul.com/best-lahmacun-in-istanbul/"
+unmodelled:
+  - fact: "Lahmacun is a dish of Turkey and its neighbours that a traveller in Istanbul expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Lahmacun is baked all over Istanbul, among others at Öz Kilis in Fatih"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Lahmacun came to Istanbul in the 1950s with migrants from Turkey's southeast"
+    class: first-date
+    missing: "the date a dish is first known in a city; construction is a building's period, and a dish has no field for it"
+  - fact: "Antep's lahmacun has had a protected geographical indication of the European Union since 2025"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+  - fact: "The oldest known recipe of lahmacun is in a cookbook compiled in Aleppo in the 13th century"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A round of dough rolled very thin, spread with minced meat, tomato, parsley and spices and baked in a stone oven. It is
+  eaten rolled up, with parsley and a squeeze of lemon. It carries no cheese, whatever its nickname of Turkish pizza.
+  A cookbook compiled in Aleppo in the 13th century holds the oldest known recipe; the name is Arabic, meat with dough.
+  An informant told an anthropologist that fifty years earlier nobody in Istanbul knew what it was. The Turkish article has it
+  spread over the country after the 1960s.

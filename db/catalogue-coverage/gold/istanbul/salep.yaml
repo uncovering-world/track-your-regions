@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: salep
+ids: {wikidata: Q693187}
+statements:
+  name: Salep
+  alias: [Sahlep, Sahlab]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Salep", note: "a traditional winter drink"}
+    - {value: Egypt, source: "https://ar.wikipedia.org/wiki/سحلب_(مشروب)", note: "as sahlab, well known there above all"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Salep", note: "sold hot on the streets in the cold months"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Salep", note: "sold hot on the streets in the cold months"}
+  held_at:
+    - {value: istiklal-avenue, source: "https://yummyistanbul.com/istanbul-in-winter/", note: "from street sellers in winter"}
+  season_rule: {value: "A hot drink of the cold months", source: "https://en.wikipedia.org/wiki/Salep", note: "December to February in the calendar of yummyistanbul.com"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Salep"
+  picture: "A cup of salep in Istanbul.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Salep"
+  - "https://tr.wikipedia.org/wiki/Salep"
+  - "https://ar.wikipedia.org/wiki/سحلب_(مشروب)"
+  - "https://yummyistanbul.com/istanbul-food-calendar/"
+  - "https://yummyistanbul.com/istanbul-in-winter/"
+  - "https://yummyistanbul.com/turkish-drinks/"
+unmodelled:
+  - fact: "Salep is a winter drink of Turkey, Egypt, Greece, Albania and the Levant that a traveller in Istanbul expects"
+    class: belongs-elsewhere
+    missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Istanbul's visitor looks for it"
+  - fact: "Salep is sold in Istanbul by street vendors and sweet shops in winter"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The salep of Bucak in Burdur has been a registered geographical indication since 10 August 2021"
+    class: product-label
+    missing: "a protected name of a drink and when it was granted"
+notes: |
+  Hot milk thickened with the ground tubers of wild orchids, sweetened, with cinnamon on top.
+  A kilogram of the flour takes from 1,000 to 4,000 tubers, and the picking is killing the orchids off in parts of Turkey,
+  Greece and Iran. Turkey forbids its export, and many instant mixes are made with artificial flavouring.
+  The same flour gives Maraş ice cream its stretch. The English and Turkish articles open with the
+  flour, the Arabic one with the drink. The Levant and the Hejaz are named as regions, and are not placed.

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boza
+ids: {wikidata: Q744983}
+statements:
+  name: Boza
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Boza", note: "of millet, wheat or maize"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Boza"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Boza", note: "made all year"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Boza"}
+    - {value: Hungary, source: "https://en.wikipedia.org/wiki/Boza"}
+    - {value: North Macedonia, source: "https://en.wikipedia.org/wiki/Boza"}
+    - {value: Romania, source: "https://en.wikipedia.org/wiki/Boza"}
+    - {value: Serbia, source: "https://en.wikipedia.org/wiki/Boza"}
+    - {value: Kosovo, source: "https://en.wikipedia.org/wiki/Boza"}
+    - {value: Montenegro, source: "https://en.wikipedia.org/wiki/Boza"}
+    - {value: Poland, source: "https://en.wikipedia.org/wiki/Boza", note: "in Białystok since the 1910s, of millet groats with raisins and lemon"}
+    - {value: Kazakhstan, source: "https://tr.wikipedia.org/wiki/Boza"}
+    - {value: Kyrgyzstan, source: "https://tr.wikipedia.org/wiki/Boza"}
+  held_at:
+    - {value: vefa-bozacisi, source: "https://yummyistanbul.com/turkish-drinks/", note: "serving it since 1876"}
+  season: {value: "held:09-15/05-15", source: "https://tr.wikipedia.org/wiki/Boza", note: "with refrigeration it is now made in summer as well, by the English article"}
+  season_rule: {value: "A winter drink, from the middle of September to the middle of May", source: "https://tr.wikipedia.org/wiki/Boza"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boza"
+  picture: "Boza in Vefa (6385861403).jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Boza"
+  - "https://tr.wikipedia.org/wiki/Boza"
+  - "https://yummyistanbul.com/turkish-drinks/"
+  - "https://yummyistanbul.com/istanbul-in-winter/"
+unmodelled:
+  - fact: "Boza is a drink of many countries that a traveller in Istanbul expects in winter"
+    class: belongs-elsewhere
+    missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Istanbul's visitor looks for it"
+  - fact: "Boza is sold in Istanbul by street vendors and shops in winter besides Vefa Bozacısı"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Boza is first written of in 1073, as buχsum, in the Turkic dictionary of Mahmud al-Kashgari"
+    class: first-date
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+  - fact: "Velimeşe's boza, from Thrace, is a registered geographical indication, and no page read gives the year"
+    class: product-label
+    missing: "a protected name of a drink and when it was granted"
+notes: |
+  Millet or another grain fermented to a thick, slightly sour drink with about 1% of alcohol, served under
+  cinnamon and roasted chickpeas. It keeps for only a few days.
+  In the 17th century Evliya Çelebi counted 300 boza shops in Istanbul with over a thousand people at work. Selim II and
+  Mehmed IV forbade it. The sweet kind without alcohol won in the 19th century, and in 1876 two brothers opened the shop
+  at Vefa, the only one of that time still in business.
+  The hero of Orhan Pamuk's novel of 2014, A Strangeness in My Mind, sells boza in the streets.
+  The Volga, the Caucasus and North Africa are named as regions without a country, and are not placed.

@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: doner
+ids: {wikidata: Q20734}
+statements:
+  name: Döner kebab
+  alias: [Döner, Döner kebap, Doner kebab]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "on a plate, over rice, in bread or rolled in lavaş"}
+    - {value: Germany > Berlin, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "the sandwich with much salad and sauces, grown up there from the 1970s and eaten all over Germany"}
+    - {value: Austria, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "shops in all its cities"}
+    - {value: Belgium, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "served since the 1970s"}
+    - {value: Finland, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "often sold by late-night pizzerias"}
+    - {value: France, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "in bread with french fries; in Paris also called sandwich grec"}
+    - {value: Netherlands, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "in kapsalon, over french fries under melted cheese and salad"}
+    - {value: United Kingdom, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "with salad and sauce, especially after a night out"}
+    - {value: Canada, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "as donair, the official food of Halifax, with a sweet sauce"}
+    - {value: Australia, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "in the halal snack pack, with chips and sauces"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "usually of mutton or lamb, in lavaş or bread"}
+    - {value: Japan, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "mostly of chicken"}
+    - {value: Vietnam, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "of pork, with sour vegetables and chilli sauce"}
+  held_at:
+    - {value: grand-bazaar, source: "https://yummyistanbul.com/best-doner-kebab-in-istanbul/", note: "Dönerci Şahin Usta, which sells nothing else"}
+    - {value: pandeli, source: "https://istanbultourstudio.com/things-to-do/pandeli-restaurant", note: "cooked over charcoal"}
+    - {value: besiktas, source: "https://yummyistanbul.com/best-doner-kebab-in-istanbul/", note: "Karadeniz Döner Asım Usta"}
+    - {value: sultanahmet, source: "https://yummyistanbul.com/best-doner-kebab-in-istanbul/", note: "Sedef Büfe on Divanyolu, there since 1974"}
+    - {value: taksim-square, source: "https://en.wikivoyage.org/wiki/Istanbul/Galata", note: "at the snack stalls on the corner of İstiklal Avenue"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Doner_kebab"
+  picture: "Döner in Istanbul (01.10.2008).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Doner_kebab"
+  - "https://tr.wikipedia.org/wiki/Döner"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://istanbultourstudio.com/things-to-do/pandeli-restaurant"
+  - "https://yummyistanbul.com/best-doner-kebab-in-istanbul/"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+unmodelled:
+  - fact: "Döner is a dish of all Turkey that a traveller in Istanbul expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Döner is sold by thousands of shops in Istanbul, among them Karadeniz Döner in Beşiktaş"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The upright spit of döner is credited to İskender Efendi of Bursa in the 1850s, or to Hamdi Usta of Kastamonu around 1830"
+    class: attributed-maker
+    missing: "two rival makers of a dish; maker holds one known for certain"
+  - fact: "Döner in bread has been sold in Istanbul since the middle of the 1960s at the latest"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Bursa's döner kebab has been a registered geographical indication since 17 June 2022"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+notes: |
+  Seasoned meat stacked on an upright spit, turned before the heat and shaved off in thin slices. Istanbul's own turn is
+  the kaşarlı dürüm döner, rolled with grated cheese and toasted. In February 2026 a portion in the centre cost 250 to 450
+  lira; a sandwich far below the usual price is one to pass by, a guide warns.
+  Bursa is most often held to be where the upright spit began. Istanbul took to döner about a century later, most
+  famously through Beyti Güler, whose restaurant opened in 1945.
+  The Greek gyros, the Arab shawarma and Mexico's al pastor come from the same spit and are dishes of their own, so
+  their countries are not placed. The rolled döner has a file of its own, `durum`.

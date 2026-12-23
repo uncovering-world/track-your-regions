@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: raki
+ids: {wikidata: Q638290}
+statements:
+  name: Rakı
+  alias: [Raki, Türk rakısı, "Lion's milk"]
+  shape: none
+  placed_in: {value: Turkey, source: "https://en.wikipedia.org/wiki/Rakı", note: "a national drink, twice distilled, with aniseed"}
+  held_at:
+    - {value: nevizade-sokak, source: "https://en.wikivoyage.org/wiki/Istanbul/Galata", note: "in its meyhanes, with fish"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rakı"
+  picture: {value: "Rakı toasting.jpg", note: "taken in Diyarbakır, by its coordinates"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rakı"
+  - "https://tr.wikipedia.org/wiki/Rakı"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Galata"
+  - "https://yummyistanbul.com/turkish-raki/"
+  - "https://yummyistanbul.com/turkish-drinks/"
+unmodelled:
+  - fact: "Rakı is a drink of all Turkey that a traveller in Istanbul expects in its meyhanes"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Rakı is served in meyhanes all over Istanbul"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The name rakı has been a registered geographical indication in Turkey since 2009"
+    class: product-label
+    missing: "a protected name of a drink and when it was granted"
+  - fact: "The word rakı is first found in a poem of Fuzuli finished between 1510 and 1514"
+    class: first-date
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+notes: |
+  A grape spirit distilled a second time with aniseed, 40 to 50% strong. Water turns it milk white, which gives it the
+  name of lion's milk. It is drunk slowly through a long evening of meze, then fish or the grill, from a narrow glass
+  with another of water beside it.
+  Until the end of the 19th century it was made at home. A first private works opened at the Umurca farm in 1901, and the
+  state's in İzmir in 1944.
+  The raki and rakija of Crete and the Balkans share the name and have no aniseed; they are other drinks, and their
+  countries are not placed.

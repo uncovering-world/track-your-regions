@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baklava
+ids: {wikidata: Q187495}
+statements:
+  name: Baklava
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Baklava", note: "with pistachios, walnuts, hazelnuts or almonds by region; Gaziantep is famous for it"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Baklava", note: "mostly with walnuts or almonds and cinnamon"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Baklava", note: "as pakhlava; Gavar has its own"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Baklava", note: "with rose water, saffron or cardamom; Yazd, Tabriz and Qazvin are known for it"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Baklava", note: "as paxlava, made mostly for feasts such as Nowruz"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Baklava"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Baklava"}
+    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Baklava", note: "as baklawa, of another dough and with almonds"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Baklava", note: "made for religious feasts and the New Year"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Baklava", note: "as ružice"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Baklava", note: "in the winter holidays"}
+    - {value: Romania, source: "https://en.wikipedia.org/wiki/Baklava"}
+    - {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Baklava", note: "a sweet and salty pastry of 10 to 12 layers"}
+  held_at:
+    - {value: karakoy-gulluoglu, source: "https://istanbulclues.com/best-baklava-shop-istanbul/"}
+    - {value: hamdi-restaurant, source: "https://istanbulclues.com/best-baklava-shop-istanbul/"}
+    - {value: hafiz-mustafa, source: "https://istanbulclues.com/best-baklava-shop-istanbul/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Baklava"
+  picture: "Baklava, Istanbul (2251578144).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Baklava"
+  - "https://tr.wikipedia.org/wiki/Baklava"
+  - "https://istanbulclues.com/best-baklava-shop-istanbul/"
+unmodelled:
+  - fact: "Baklava is a sweet of Turkey and many other countries that a traveller in Istanbul expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Baklava is sold by sweet shops all over Istanbul besides Karaköy Güllüoğlu"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Antep baklava has been registered in Turkey since 2008 and has had a protected geographical indication of the European Union since 2013"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+  - fact: "Baklava is first named in a poem of Kaygusuz Abdal, of the 15th century"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Many sheets of dough thin as paper, with butter and nuts between them, baked and soaked in syrup. Gaziantep's, with
+  its own pistachios, is the one Turks think of first.
+  Its Turkish form was probably worked out in the kitchens of Topkapı Palace. On the 15th of Ramadan the sultan gave
+  trays of it to the Janissaries, who carried them to their barracks in the Baklava Alayı, the baklava procession.
+  Both articles set out rival origins, in Rome and Byzantium, among the Turks of Central Asia and in Persia.
+  The Crimean Tatars' baklava and that of the Maghreb outside Algeria are named without a country, and are not placed.

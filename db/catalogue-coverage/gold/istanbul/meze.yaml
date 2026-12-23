@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: meze
+ids: {wikidata: Q818674}
+statements:
+  name: Meze
+  alias: [Mezze, Mezes]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Meze", note: "with rakı, or as the start of a meal"}
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Egyptian_cuisine", note: "commonly called salatat, at the start of a meal"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Palestine, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Jordan, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Cyprus, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Meze", note: "with ouzo or tsipouro"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Serbia, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Croatia, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Montenegro, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: North Macedonia, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Romania, source: "https://en.wikipedia.org/wiki/Meze", note: "as mezelic"}
+  held_at:
+    - {value: nevizade-sokak, source: "https://istanbulclues.com/best-meyhane-restaurants-in-istanbul/", note: "Ney'le Mey'le, a restaurant of meze (guide of April 2025)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Meze"
+  picture: "Meze Lido Restaurant Adalar.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Meze"
+  - "https://tr.wikipedia.org/wiki/Meze"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+  - "https://yummyistanbul.com/turkish-raki/"
+  - "https://istanbulclues.com/best-meyhane-restaurants-in-istanbul/"
+unmodelled:
+  - fact: "Meze is a way of eating of Turkey, Egypt, Iran, the Levant and the Balkans that a traveller in Istanbul expects at a meyhane"
+    class: belongs-elsewhere
+    missing: "a way of eating of many countries that a city's travellers expect: its countries are placed, and nothing says that Istanbul's visitor looks for it"
+  - fact: "Meze is served in every meyhane of Istanbul"
+    class: one-of-many-places
+    missing: "a food served in an open set of places, of which held_at names only those with a file"
+notes: |
+  Small dishes set out to share: white cheese, melon, haydari, a hot pepper paste, aubergine salad, stuffed vine leaves,
+  octopus, fried squid. In a meyhane the cold ones come first, then the hot, then the fish or the grill, and nobody is
+  meant to be full of them: they go with rakı and talk.
+  By the Turkish article Istanbul's meze owes most to the kitchens of its Greeks, Armenians and Jews: topik, pilaki,
+  lakerda and stuffed mussels came from them.
+  The word is Persian by way of Turkish. The picture was taken on Büyükada.

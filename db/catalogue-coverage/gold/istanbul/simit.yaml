@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: simit
+ids: {wikidata: Q903997}
+statements:
+  name: Simit
+  alias: [Gevrek, Koulouri, Turkish bagel]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Simit", note: "sold from trolleys and from trays carried on the head"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Simit", note: "as koulouri, still regularly eaten"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Simit", note: "as bokegh, a traditional Christmas bread"}
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Simit", note: "eaten with boiled eggs or duggah, a mixture of herbs"}
+    - {value: Saudi Arabia, source: "https://en.wikipedia.org/wiki/Simit", note: "breaks the fast in the mosques of Mecca and Medina, with yoghurt or buttermilk"}
+  held_at:
+    - {value: eminonu, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "from a street stall (page of February 2026)"}
+    - {value: karakoy, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "Tarihi Karaköy Galata Simitçisi"}
+    - {value: cihangir, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "Tarihi Boğazkesen Fırını"}
+    - {value: sultanahmet, source: "https://istanbulclues.com/best-street-food-istanbul/", note: "Çiğdem Pastanesi"}
+    - {value: kadikoy, source: "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy", note: "handcarts on the seafront"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Simit"
+  picture: "Seyyar Simit Arabası İstanbul 29-02-2025.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Simit"
+  - "https://tr.wikipedia.org/wiki/Simit"
+  - "https://istanbulclues.com/best-street-food-istanbul/"
+  - "https://yummyistanbul.com/street-food-istanbul/"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Kadıköy"
+unmodelled:
+  - fact: "Simit is eaten all over Turkey and in other countries, and a traveller in Istanbul expects it at every corner"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Turkey it is not listed in Istanbul, and placing it in Istanbul would claim it as Istanbul's"
+  - fact: "Simit is sold from red carts and by bakeries across Istanbul, among them houses in Karaköy, Şişli, Cihangir and Sultanahmet"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Simit is recorded in Istanbul from 1525"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "İzmir's gevrek has been a registered geographical indication since 21 January 2021"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+notes: |
+  A ring of bread dipped in water and molasses and crusted with sesame. It is a morning food: the earlier it is bought,
+  the fresher it is. It is eaten plain or with white cheese, and a glass of tea goes with it. In February 2026 one cost 20 to 25 lira.
+  In 1593 its weight and price were fixed in Üsküdar, and Evliya Çelebi counted 70 simit bakeries in the city in the
+  1630s. The English article takes it back to a ring bread of the Byzantines, sold in Constantinople.
+  In İzmir it is called gevrek, crisp; Ankara's is smaller and crisper.
+  For Bulgaria and Serbia the Turkish article gives only their words for it, and Romania's covrigi are a bread like it,
+  so the three are not placed.
