@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {whc: "412", wikidata: Q15924695}
+statements:
+  name: Historic Centre of Mexico City and Xochimilco
+  alias: [Centro histórico de México y Xochimilco]
+  shape: none
+  placed_in: Mexico > Mexico City
+  picture: "Sonnenaufgang bei Xochimilco (UNESCO-Welterbestätte) in Mexiko.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1987-12-11", source: "https://es.wikipedia.org/wiki/Museo_del_Templo_Mayor", note: "the infobox; the committee's eleventh session, by https://en.wikipedia.org/wiki/Historic_center_of_Mexico_City"}
+    criterion: [ii, iii, iv, v]
+    area_ha: {value: 3010.86, source: "https://en.wikipedia.org/wiki/Templo_Mayor", note: "the infobox"}
+sources:
+  - "https://en.wikipedia.org/wiki/Historic_center_of_Mexico_City"
+  - "https://en.wikipedia.org/wiki/Templo_Mayor"
+  - "https://es.wikipedia.org/wiki/Museo_del_Templo_Mayor"
+notes: |
+  The World Heritage property 412. By its component records it has the Historic Centre of Mexico City (412-001) and
+  the grounds of Xochimilco (412-002, and 412-003 twice). A traveller meets it at its parts, which lie far from each
+  other, so its shape is none and it has no point. The old city, centro-historico, is the first component.
+  No page read gives a buffer zone.

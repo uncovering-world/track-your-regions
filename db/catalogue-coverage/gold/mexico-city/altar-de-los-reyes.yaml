@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: altar-de-los-reyes
+ids: {wikidata: Q6106641}
+statements:
+  name: Altar of the Kings
+  alias: [Altar de los Reyes, Retablo de los Reyes, Altarpiece of the Kings]
+  held_at: {value: catedral-metropolitana, source: "https://www.inah.gob.mx/images/boletines/2026/116/Boletin_116.pdf"}
+  maker:
+    - {value: Jerónimo de Balbás, role: artist, source: "https://www.inah.gob.mx/images/boletines/2026/116/Boletin_116.pdf"}
+    - {value: Juan Rodríguez Juárez, role: artist, source: "https://www.inah.gob.mx/images/boletines/2026/116/Boletin_116.pdf", note: "its two large oil paintings, the Adoration of the Kings and the Assumption of the Virgin"}
+    - {value: Francisco Martínez, role: artist, source: "https://es.wikipedia.org/wiki/Retablo_de_los_Reyes", note: "the gilding, from 1736"}
+    - {value: Sebastián de Santiago, role: artist, source: "https://es.wikipedia.org/wiki/Retablo_de_los_Reyes", note: "the sculptures"}
+  iconic: true
+  work_type: altarpiece
+  depicts:
+    - {value: Q488841, source: "https://www.inah.gob.mx/images/boletines/2026/116/Boletin_116.pdf", note: "the Adoration of the Kings, which gives it its name"}
+    - {value: Q162691, source: "https://www.inah.gob.mx/images/boletines/2026/116/Boletin_116.pdf", note: "the Assumption"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Retablo_de_los_Reyes"
+  picture: "Catedral Metropolitana, México D.F., México, 2013-10-16, DD 93.JPG"
+kinds:
+  notable-works: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Retablo_de_los_Reyes"
+  - "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México"
+  - "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral"
+  - "https://www.inah.gob.mx/images/boletines/2026/116/Boletin_116.pdf"
+unmodelled:
+  - fact: "The Altar of the Kings in Mexico City's cathedral was built from 1718 to 1725, gilded from 1736 and first used in 1737"
+    class: work-date
+    missing: "when a work was made, and how sure it is"
+notes: |
+  The altarpiece that fills the apse of the cathedral, behind the high altar: cedar and ayacahuite wood under gold
+  leaf, 25 m high, 13.20 m wide and 7.65 m deep (INAH, March 2026). Its posts are estípites, the inverted pyramids of
+  the Churrigueresque, which Balbás brought to New Spain; the statues are of saints who were kings, queens, princes or
+  emperors. The fire of 1967 reached it. It was treated in 2006, by INAH's bulletin, and cleaned and stabilised from
+  11 February to 13 March 2026 from a scaffold of eleven levels.
+  The remains of the heroes of Independence, Miguel Hidalgo and Ignacio Allende among them, lay in it from 1824 to
+  1925. The Spanish article on the cathedral has them in the crypt of the archbishops first and in the chapel of San
+  José from 1885.

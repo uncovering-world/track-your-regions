@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-de-iturbide
+ids: {wikidata: Q130898}
+statements:
+  name: Palacio de Iturbide
+  alias: [Palace of Iturbide, Iturbide Palace, Palacio de Cultura Banamex, Palacio de Cultura Citibanamex, "Casa de los Marqueses de Jaral de Berrio", "Palacio de los Condes de San Mateo de Valparaíso"]
+  shape: point
+  location: {lat: 19.43352, lon: -99.13906}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Palacio_de_Iturbide"}
+  part_of: {value: centro-historico-walk-zocalo-calle-madero-bellas-artes-alameda, role: member, ordinal: 5, source: "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"}
+  construction:
+    - {from: "1779", until: "1785", source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide"}
+    - {from: "1855", until: "1855", source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide", note: "remodelled as a hotel"}
+    - {from: "1965", until: "1972", source: "https://es.wikipedia.org/wiki/Palacio_de_Iturbide", note: "restored for exhibitions by the bank that bought it"}
+  maker:
+    - {value: Francisco Antonio Guerrero y Torres, role: architect, source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide"}
+    - {value: Agustín Durán, role: architect, source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide", note: "he finished it for his brother-in-law"}
+    - {value: Ricardo Legorreta, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_de_Iturbide", note: "the restoration that ended in 1972"}
+  use:
+    - {value: palace, from: "1785", until: "1823", source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide", note: "of the builder's family, who lent it to viceroys and other guests; the end is that of Iturbide's stay"}
+    - {value: "residence and office of the emperor Agustín de Iturbide", from: "1821", until: "1823", source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide"}
+    - {value: College of Mining, until: "", source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide", note: "early in the 19th century"}
+    - {value: hotel, from: "1855", until: "", source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide", note: "for more than a hundred years"}
+    - {value: "seat of the bank's cultural foundation", from: "1972", source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide"}
+    - {value: museum, from: "2004-01-19", source: "https://es.wikipedia.org/wiki/Palacio_de_Iturbide", note: "the Palacio de Cultura Banamex"}
+  closure: {from: "2002", until: "2004-01-19", source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide", note: "for two years of restoration, by the article's word that it was reopened; the day is of https://es.wikipedia.org/wiki/Palacio_de_Iturbide"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/banamex-palace-iturbide/?lang=en", note: "daily 10:00-19:00 (page of May 2026); https://en.wikivoyage.org/wiki/Mexico_City/Centro has it free"}
+  visible: something
+  address: "Avenida Francisco I. Madero 17, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Palace_of_Iturbide"
+  stood: {from: "1785", source: "https://en.wikipedia.org/wiki/Palace_of_Iturbide"}
+  picture: "Facade - Palacio de Iturbide - Mexico 2024.jpg"
+kinds:
+  palaces-and-residences: {}
+  famous-peoples-places: {type: residence}
+  historical-sites: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Palace_of_Iturbide"
+  - "https://es.wikipedia.org/wiki/Palacio_de_Iturbide"
+  - "https://mexicocity.cdmx.gob.mx/venues/banamex-palace-iturbide/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "Agustín de Iturbide, the first emperor of Mexico, lived in the Palacio de Iturbide in Mexico City from 1821 to 1823"
+    class: person-tie
+    missing: "who lived in a place and when: the gold has no field for it"
+notes: |
+  A baroque palace of red tezontle and carved stone, called the masterpiece of its age's town architecture in Mexico,
+  with two towers and a courtyard of eighteen arches. The Marquis of Jaral de Berrio had it built as a wedding gift
+  for his daughter, it is said to keep her dowry from being squandered by her husband. From its balcony Iturbide took
+  the crown of the first Mexican Empire in May 1822, on the 15th by the Spanish article. The bank's foundation holds
+  temporary exhibitions of art in it; the gallery between the towers is closed to the public.
+  Before the palace the ground was the accountant Gonzalo Juárez de Córdoba's in the 16th century, and then the nuns'
+  of Saint Bridget.

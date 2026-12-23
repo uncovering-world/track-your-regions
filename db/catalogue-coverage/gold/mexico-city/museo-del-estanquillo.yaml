@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-del-estanquillo
+ids: {wikidata: Q6034430}
+statements:
+  name: Museo del Estanquillo
+  alias: [Museum of the Little Shop, Estanquillo Museum, Edificio La Esmeralda]
+  shape: point
+  location: {lat: 19.43331, lon: -99.13613}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Museo_del_Estanquillo"}
+  part_of: {value: centro-historico-walk-zocalo-calle-madero-bellas-artes-alameda, role: member, ordinal: 3, source: "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"}
+  construction:
+    - {from: "1890", until: "1892-11-27", source: "https://es.wikipedia.org/wiki/Museo_del_Estanquillo", note: "the La Esmeralda building; the end is its opening, by https://mexicocity.cdmx.gob.mx/venues/estanquillo-museum/?lang=en"}
+    - {until: "2006-11-23", source: "https://mexicocity.cdmx.gob.mx/venues/estanquillo-museum/?lang=en", note: "restored and fitted for the museum; the day of the opening is of https://es.wikipedia.org/wiki/Museo_del_Estanquillo"}
+  maker:
+    - {value: Eleuterio Méndez, role: architect, source: "https://es.wikipedia.org/wiki/Museo_del_Estanquillo"}
+    - {value: Francisco Serrano, role: architect, source: "https://es.wikipedia.org/wiki/Museo_del_Estanquillo"}
+    - {value: Gabriel Mérigo Basurto, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/estanquillo-museum/?lang=en", note: "the restoration for the museum"}
+  use:
+    - {value: "jewellery shop, La Esmeralda", from: "1892-11-27", until: "", source: "https://mexicocity.cdmx.gob.mx/venues/estanquillo-museum/?lang=en", note: "for more than fifty years"}
+    - {value: government office, until: "", source: "https://es.wikipedia.org/wiki/Museo_del_Estanquillo", note: "in the 20th century, after the jeweller"}
+    - {value: bank, until: "", source: "https://es.wikipedia.org/wiki/Museo_del_Estanquillo", note: "after the government office"}
+    - {value: "nightclub, La Opulencia", until: "", source: "https://es.wikipedia.org/wiki/Museo_del_Estanquillo"}
+    - {value: art gallery, until: "", source: "https://mexicocity.cdmx.gob.mx/venues/estanquillo-museum/?lang=en"}
+    - {value: clothes shop, until: "", source: "https://mexicocity.cdmx.gob.mx/venues/estanquillo-museum/?lang=en", note: "a French boutique"}
+    - {value: museum, from: "2006-11-23", source: "https://es.wikipedia.org/wiki/Museo_del_Estanquillo", note: "on the upper floors; a shop below"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/estanquillo-museum/?lang=en", note: "Monday, Wednesday, Thursday and Sunday 10:00-14:00 and 15:00-18:00 (page of March 2026); https://es.wikipedia.org/wiki/Museo_del_Estanquillo has it free, Wednesday to Monday 10:00-18:00"}
+  visible: something
+  address: "Isabel la Católica 26, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_del_Estanquillo"
+  stood: {from: "1892", source: "https://mexicocity.cdmx.gob.mx/venues/estanquillo-museum/?lang=en"}
+  picture: "MuseoEstanquillo20230702 ohs01.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museo_del_Estanquillo"
+  - "https://es.wikipedia.org/wiki/Museo_del_Estanquillo"
+  - "https://mexicocity.cdmx.gob.mx/venues/estanquillo-museum/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/tag/alameda-madero/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled: []
+notes: |
+  What the writer Carlos Monsiváis collected for more than thirty years: photographs, cartoons, prints, miniatures and
+  models of Mexican life, some 20,000 objects by the English article and the city's page, 12,000 by the Spanish one.
+  He gave it the name himself: an estanquillo is a small shop that sells a bit of everything. It is on the upper
+  floors of a former jeweller's at the corner of Madero and Isabel la Católica, across from La Profesa. A café on the
+  roof terrace looks over the old city.

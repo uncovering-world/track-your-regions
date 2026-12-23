@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-la-ciudad-de-mexico
+ids: {wikidata: Q1402600}
+statements:
+  name: Museo de la Ciudad de México
+  alias: [Museum of the City of Mexico, "Palacio de los Condes de Santiago de Calimaya", "Palace of the Counts of Santiago de Calimaya"]
+  shape: point
+  location: {lat: 19.42916, lon: -99.13212}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México"}
+  construction:
+    - {from: "1536", until: "", source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México", note: "the first house, like a fort, of Juan Gutiérrez Altamirano, by the introduction; its history has him come in 1527. Pulled down for the present one"}
+    - {from: "1776", until: "1779", source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México", note: "the palace of today"}
+    - {from: "1960", until: "1964-10-31", source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México", note: "the old rooms made into the halls of the museum; the end is its opening"}
+  maker:
+    - {value: Francisco Antonio Guerrero y Torres, role: architect, source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México", note: "the palace"}
+    - {value: Pedro Ramírez Vázquez, role: architect, source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México", note: "the museum's rooms"}
+  use:
+    - {value: palace, from: "1779", until: "", source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México", note: "the family lived in it until the city bought it, in 1964 by this article; https://mexicocity.cdmx.gob.mx/venues/museum-of-the-city-of-mexico/?lang=en has the counts leave in 1781 and the city buy it in 1960"}
+    - {value: "tenement and shops", until: "", source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México", note: "from the end of the 19th century, in rented rooms"}
+    - {value: museum, from: "1964-10-31", source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México"}
+  closure: {from: "1992", until: "1997", source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México", note: "taken apart for a guest house of the city that was never made; https://mexicocity.cdmx.gob.mx/venues/museum-of-the-city-of-mexico/?lang=en has it reopened in 1997"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/museum-of-the-city-of-mexico/?lang=en", note: "Tuesday to Sunday 10:00-18:00 (page of May 2026)"}
+  visible: something
+  address: "José María Pino Suárez 30, Centro"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México"
+  stood: {from: "1779", source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México"}
+  picture: "Museo de la Ciudad de México. Fotografía Viviana Martínez 2017.jpg"
+kinds:
+  history-museums: {}
+  architecture: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_de_México"
+  - "https://mexicocity.cdmx.gob.mx/venues/museum-of-the-city-of-mexico/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled:
+  - fact: "The painter Joaquín Clausell lived and had his studio in the palace of the Counts of Santiago de Calimaya, today the Museo de la Ciudad de México, at the turn of the 20th century, and painted its walls"
+    class: person-tie
+    missing: "who worked in a place and when: the gold has no field for it"
+notes: |
+  The museum of the city's life and history, mostly in temporary exhibitions, in the baroque palace of the Counts of
+  Santiago de Calimaya, a family of the circle of Cortés. It stands three blocks south of the Zócalo. At its corner a
+  serpent's head carved before the conquest is set into the wall. Upstairs is the studio of the painter Joaquín
+  Clausell with the mural The Tower of the Thousand Windows. Wikivoyage thinks the building may be more interesting
+  than the collection.

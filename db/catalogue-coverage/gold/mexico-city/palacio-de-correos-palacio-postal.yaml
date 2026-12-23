@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-de-correos-palacio-postal
+ids: {wikidata: Q978161}
+statements:
+  name: Palacio de Correos de México
+  alias: [Palacio Postal, Postal Palace, Correo Mayor, Quinta Casa de Correos]
+  shape: point
+  location: {lat: 19.43569, lon: -99.1404}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México"}
+  construction:
+    - {from: "1902-09-14", until: "1907-02-17", source: "https://es.wikipedia.org/wiki/Palacio_Postal", note: "from the first stone to the opening"}
+    - {from: "195X", until: "", source: "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México", note: "two bridges to the Bank of Mexico next door and changes to the part it used, which overloaded the steel frame"}
+    - {from: "1993", until: "2000", source: "https://es.wikipedia.org/wiki/Palacio_Postal", note: "by https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México the bank's additions taken off, the frame mended after the earthquake of 1985 and the inside made again with the help of the architect's plans"}
+  maker:
+    - {value: Adamo Boari, role: architect, source: "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México"}
+    - {value: Gonzalo Garita, role: builder, source: "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México", note: "the military engineer who supervised the works"}
+    - {value: Bartolomé Gallotti, role: artist, source: "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México", note: "the frescoes on gold ground in the meeting room"}
+  use:
+    - {value: post office, from: "1907", source: "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México", note: "in continuous operation"}
+    - {value: offices of the Bank of Mexico, from: "195X", until: "198X", source: "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México", note: "in a large part of the building"}
+    - {value: naval history museum, from: "2004-11-23", until: "2013", source: "https://es.wikipedia.org/wiki/Palacio_Postal", note: "on the top floor; the end is of https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México"}
+    - {value: postal museum, source: "https://mexicocity.cdmx.gob.mx/venues/postal-palace/?lang=en", note: "tools of the trade and old documents, on the second floor"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/postal-palace/?lang=en", note: "a working post office: Monday to Friday 8:00-16:00, Saturday 8:00-12:00 (page of March 2026); https://en.wikivoyage.org/wiki/Mexico_City/Centro gives longer hours and has it free"}
+  visible: something
+  address: "Tacuba 1, Centro"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México"
+  stood: {from: "1907", source: "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México"}
+  picture: "Palacio Postal Version 2.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_México"
+  - "https://es.wikipedia.org/wiki/Palacio_Postal"
+  - "https://mexicocity.cdmx.gob.mx/venues/postal-palace/?lang=en"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled: []
+notes: |
+  The main post office, on the Eje Central near the Palacio de Bellas Artes, in a mix of Plateresque, Venetian Gothic,
+  Art Nouveau and more, each floor with windows of another style. Inside are the main stairway of two ramps that meet
+  and part, and window frames of bronze and iron made in Florence. It was the fifth house of the post, hence Quinta
+  Casa de Correos. The Hospital de Terceros of the Franciscans stood on the ground, pulled down in 1900 by the Spanish
+  article and in 1902 by the English one. The earthquake of 1985 damaged the building heavily.

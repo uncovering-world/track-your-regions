@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-historico
+ids: {wikidata: Q2146288}
+statements:
+  name: Centro Histórico
+  alias: [Centro Histórico de la Ciudad de México, Historic center of Mexico City, Centro]
+  shape: area
+  location: {lat: 19.43278, lon: -99.13306}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  part_of:
+    - {value: historic-centre-of-mexico-city-and-xochimilco, role: component, source: "https://es.wikipedia.org/wiki/Centro_Histórico_de_la_Ciudad_de_México", note: "the first component of the property, 412-001"}
+    - {value: camino-real-de-tierra-adentro, role: component, source: "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro", note: "1351-000, where the road to the north begins"}
+  founded: {from: "1325~", source: "https://en.wikipedia.org/wiki/Historic_center_of_Mexico_City", note: "about that year, as Tenochtitlan, the Aztec capital; the Spaniards rebuilt it after they took it in 1521"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Historic_center_of_Mexico_City"
+  picture: "15-07-12-Mexico-D-F-RalfR-N3S 9012.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Historic_center_of_Mexico_City"
+  - "https://es.wikipedia.org/wiki/Centro_Histórico_de_la_Ciudad_de_México"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+  - "https://en.wikipedia.org/wiki/Camino_Real_de_Tierra_Adentro"
+unmodelled: []
+notes: |
+  The old city, on the ground of the Aztec capital: the Zócalo with the cathedral and the Palacio Nacional, the ruin
+  of the Templo Mayor beside them, and the streets round them with buildings of the 16th to the 20th century. A
+  presidential decree of 11 April 1980 drew it at 9.7 km2; it has 668 blocks and some 1,500 listed buildings. Its
+  bounds are República de Honduras in the north, José María Izazaga in the south, Anillo de Circunvalación in the east
+  and Paseo de la Reforma in the west.
+  The survey line files it under World Heritage too. The property 412 also holds Xochimilco, far to the south, so it
+  has a file of its own, historic-centre-of-mexico-city-and-xochimilco; the item of this file is that of the component
+  412-001. What stands in the quarter states `within` this file.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-de-santo-domingo
+ids: {wikidata: Q9060963}
+statements:
+  name: Plaza de Santo Domingo
+  alias: [Santo Domingo Square]
+  shape: area
+  location: {lat: 19.43722, lon: -99.13389}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Plaza_de_Santo_Domingo_(Ciudad_de_México)"}
+  construction: {from: "1890", until: "1890", source: "https://mexicocity.cdmx.gob.mx/venues/plaza-de-santo-domingo/?lang=en", note: "the fountain with the statue of Josefa Ortiz de Domínguez in the middle"}
+  maker: {value: Enrique Alciati, role: artist, source: "https://es.wikipedia.org/wiki/Plaza_de_Santo_Domingo_(Ciudad_de_México)", note: "the statue"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/plaza-de-santo-domingo/?lang=en", note: "a public square, a walk from the north-west corner of the Zócalo"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Plaza_de_Santo_Domingo_(Ciudad_de_México)"
+  stood: true
+  picture: "Fuente de la Plaza de Santo Domingo.JPG"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://es.wikipedia.org/wiki/Plaza_de_Santo_Domingo_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/plaza-de-santo-domingo/?lang=en"
+  - "https://mexicocity.cdmx.gob.mx/venues/portal-de-santo-domingo/?lang=en"
+unmodelled: []
+notes: |
+  A colonial square north of the Zócalo, much smaller, with the church of Santo Domingo at its north end. The arcade
+  on its west, the Portal de los Evangelistas, is where scribes wrote letters for those who could not from the 19th
+  century on, with quill and then typewriter; printers of invitations, theses and forms work there now, and of forged
+  papers, says the Spanish article. The old customs house on the east is part of the Museo Vivo del Muralismo, and the
+  palace of the Inquisition, built by Pedro de Arrieta from 1732 to 1736, is a museum of medicine. When the conquerors
+  shared the city out this ground was left open, and the Dominicans had the plot to its north. It is thought to be the
+  site of Cuauhtémoc's house. The Inquisition held autos de fe here, and General Santiago Vidaurri was shot on the
+  square on 8 July 1867.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-de-sonora
+ids: {wikidata: Q5548562}
+statements:
+  name: Mercado de Sonora
+  alias: [Mercado Sonora, Sonora Market, Mercado Merced Sonora, "Witches' Market"]
+  shape: point
+  location: {lat: 19.42221, lon: -99.12468}
+  placed_in: Mexico > Mexico City > Venustiano Carranza
+  founded: {from: "1957-09-23", source: "https://en.wikipedia.org/wiki/Mercado_de_Sonora", note: "by the city, the day it was opened"}
+  construction:
+    - {until: "1957-09-23", source: "https://mercadosonora.com.mx/historia/"}
+    - {until: "1974", source: "https://mercadosonora.com.mx/historia/", note: "its present form after many additions: two halls, 10,262 m2"}
+  use: {value: market, from: "1957-09-23", source: "https://en.wikipedia.org/wiki/Mercado_de_Sonora"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/mercado-sonora/?lang=en", note: "a public market (page of March 2024); daily 8:00-17:00 by https://en.wikivoyage.org/wiki/Mexico_City/Centro. No page read tells that the fire beside it in April 2026 shut it"}
+  visible: something
+  address: "Fray Servando Teresa de Mier 419, Merced Balbuena"
+  website: "https://mercadosonora.com.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mercado_de_Sonora"
+  stood: {from: "1957", source: "https://en.wikipedia.org/wiki/Mercado_de_Sonora"}
+  picture: "MercadoSonoraMexicoCity.JPG"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mercado_de_Sonora"
+  - "https://es.wikipedia.org/wiki/Mercado_de_Sonora"
+  - "https://mercadosonora.com.mx/historia/"
+  - "https://mexicocity.cdmx.gob.mx/venues/mercado-sonora/?lang=en"
+  - "https://www.adn40.mx/ciudad/2026-04-22/incendio-en-mercado-de-sonora-deja-evacuados-edificios-danados-y-locales-calcinados/"
+  - "https://mexico.quadratin.com.mx/incendio-mercado-de-sonora/"
+  - "https://www.cronica.com.mx/metropoli/2026/04/21/incendio-en-la-merced-reporte-al-momento-de-lo-que-ocurre-en-los-puestos-semifijos-cerca-del-mercado-de-sonora/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Centro"
+unmodelled: []
+notes: |
+  The witches' market: medicinal herbs, amulets, candles and figures of Santa Muerte in the aisles at the back of the
+  long hall, and pottery, toys, costumes and party goods in the rest. Before the Day of the Dead it fills with sugar
+  skulls and paper skeletons. It is busiest on Saturday. Live animals, for which it was known too, may not be sold
+  there since 1 January 2026.
+  On the night of 21 April 2026 fire took some 50 street stalls in front of the market, spread to the buildings beside
+  them, and 200 people were led out; the firemen needed more than eight hours. The reports speak of the stalls outside
+  and not of the halls. A fire inside is told of November 2021. The Spanish infobox puts it in the Centro Histórico;
+  it stands in Merced Balbuena, in the borough of Venustiano Carranza, so no `within` is stated.

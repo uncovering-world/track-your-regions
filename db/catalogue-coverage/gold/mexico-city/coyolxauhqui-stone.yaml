@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: coyolxauhqui-stone
+ids: {wikidata: Q3903548}
+statements:
+  name: Coyolxauhqui Stone
+  alias: [Coyolxāuhqui Stone, Monolito de Coyolxauhqui]
+  held_at: {value: museo-del-templo-mayor, source: "https://es.wikipedia.org/wiki/Museo_del_Templo_Mayor"}
+  found_at: {value: templo-mayor, source: "https://en.wikipedia.org/wiki/Coyolxauhqui_Stone", note: "on 21 February 1978, at the foot of the stairs on Huitzilopochtli's side"}
+  iconic: true
+  work_type: sculpture
+  depicts: {value: Q936324, source: "https://en.wikipedia.org/wiki/Coyolxauhqui_Stone", note: "the goddess Coyolxauhqui, cut to pieces by her brother Huitzilopochtli"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coyolxauhqui_Stone"
+  picture: "CoyolxauhquiDisk cropped.JPG"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coyolxauhqui_Stone"
+  - "https://es.wikipedia.org/wiki/Museo_del_Templo_Mayor"
+  - "https://en.wikipedia.org/wiki/Templo_Mayor"
+  - "https://www.inah.gob.mx/images/boletines/2024/84/Boletin%2084.pdf"
+unmodelled:
+  - fact: "The Coyolxauhqui Stone was carved about 1473, by the English article's infobox, or in 1438 by its text, which names the reign of Axayacatl, 1469-1481"
+    class: work-date
+    missing: "when a work was made, and how sure it is"
+notes: |
+  A round stone in high relief, 3.25 m across (3.4 m in the infobox) and of eight tonnes (INAH, 2024). The victims
+  thrown down the stairs of the temple fell on it. Workers of the electricity company struck it while they dug in the
+  street, and the find set off the excavation of the whole Templo Mayor.
