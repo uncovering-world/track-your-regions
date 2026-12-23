@@ -42,6 +42,8 @@ export interface GoldRead {
   problems: string[];
   /** each city's declared fields, by the field's name, at the version it was annotated at */
   declared: Map<string, Record<string, number>>;
+  /** the cities whose gold is complete, by slug, sorted */
+  complete: string[];
   /** what the files say the model could not hold, and the classes it is filed under, empty where their file failed its schema */
   gaps: { fact: string; subject: string; class: string }[];
   gapClasses: GapClass[];
@@ -124,7 +126,7 @@ function readCityFile(dir: string, city: string, files: string[], problems: stri
 
 /** Every problem the gold folder holds, and the subjects it read. */
 export function validateGold(goldDir: string, registry: GoldRegistry, coverage: CoverageFiles): GoldRead {
-  const read: GoldRead = { subjects: new Map(), problems: [], declared: new Map(), gaps: [], gapClasses: [] };
+  const read: GoldRead = { subjects: new Map(), problems: [], declared: new Map(), complete: [], gaps: [], gapClasses: [] };
   const schema = goldFileSchema(registry, goldKinds(coverage));
   const regions = new Set(coverage.regions.map((region) => region.slug));
   // eslint-disable-next-line security/detect-non-literal-fs-filename -- the repository's gold folder
@@ -143,6 +145,7 @@ export function validateGold(goldDir: string, registry: GoldRegistry, coverage: 
   checkCities(named, cities, coverage, problems);
   checkDeclarations(subjects, cities, registry, problems);
   for (const [city, held] of cities) read.declared.set(city, held.fields);
+  read.complete = [...cities].filter(([, held]) => held.complete).map(([city]) => city).sort();
   checkRelationSources(subjects, problems);
   checkGaps(goldDir, read);
   return read;

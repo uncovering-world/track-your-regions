@@ -18,13 +18,12 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { defaultCoverageDir, readCoverageFiles } from '../services/catalogueCoverage/files.js';
-import { compareCity } from '../services/goldStandard/compare/report.js';
 import { goldApi, reader, readCards } from '../services/goldStandard/publicReads.js';
 import { drawStrata, listedPlaces, sheetPlaces } from '../services/goldStandard/quality/draw.js';
 import { renderScore, scoreSheet } from '../services/goldStandard/quality/score.js';
 import { parseSheet, renderSheet, SheetError, type Sheet } from '../services/goldStandard/quality/sheet.js';
 import { viewCity, viewWants } from '../services/goldStandard/view/view.js';
-import { cityOrExit, CityReadError, readCity } from './goldStandardCompare.js';
+import { cityOrExit, CityReadError, readCity, reportOf } from './goldStandardCompare.js';
 import { listIds, readOwnLists } from './goldStandardView.js';
 
 const USAGE = 'npm run gold:quality -- --city <slug> draw --sha <sha> [--seed N] | score [--sheet <path>]';
@@ -72,8 +71,7 @@ async function draw(city: string, argv: string[]): Promise<void> {
   const lists = await readOwnLists(get, cards);
   const view = viewCity(read.city, read.subjects, read.registry, read.alignment,
     { cards, lists: new Map([...lists].map(([id, list]) => [id, listIds(list)])), works: new Map() });
-  const compare = compareCity(read.city, read.subjects, read.declared, read.registry, read.alignment, read.liveKinds,
-    (key) => read.names.get(Number(key.split(':')[1])) ?? key);
+  const compare = reportOf(read);
 
   const circle = { lat: region.lat, lon: region.lon, radius_km: region.radius_km };
   const { strata, drawn } = drawStrata(listedPlaces([...lists.values()], circle), seed);

@@ -3,8 +3,8 @@
  *
  *   npm run gold:compare -- --city rome      print the city's report in Markdown
  *
- * It reads the gold folder, which `gold:check` must pass first, and the live
- * database in one `BEGIN READ ONLY` transaction, which it rolls back. Its result
+ * It reads the gold folder, whose files must hold to the format `gold:check` checks, and the live
+ * database in one read-only transaction, which it rolls back. Its result
  * never blocks a merge: it reads a database every run changes, so it belongs to
  * a measurement slot (ADR-0270 decision 3). On the dev stack that slot is the
  * keeper's to give.
@@ -16,7 +16,7 @@ import { defaultCoverageDir, readCoverageFiles } from '../services/catalogueCove
 import { align, goldPoint, type Alignment } from '../services/goldStandard/compare/align.js';
 import { readCommonGround } from '../services/goldStandard/compare/commonGround.js';
 import { placeNames, readCatalogue, type CatalogueScope } from '../services/goldStandard/compare/catalogue.js';
-import { compareCity, renderCityReport, type LiveKinds } from '../services/goldStandard/compare/report.js';
+import { compareCity, renderCityReport, type CityReport, type LiveKinds } from '../services/goldStandard/compare/report.js';
 import type { CatalogueSubject } from '../services/goldStandard/compare/types.js';
 import { statementsOf } from '../services/goldStandard/fileSchema.js';
 import { goldRegistry, type GoldRegistry } from '../services/goldStandard/registry.js';
@@ -89,10 +89,11 @@ export class CityReadError extends Error {
 }
 
 /**
- * Read a city's gold and the catalogue around it, and align the two. The database is read in one `BEGIN READ ONLY`
- * transaction, rolled back; the pool is ended, so a caller reads the database through this alone.
+ * Read the cities' gold and the catalogue around each, and align the two. The database is read in one read-only
+ * transaction at one snapshot, rolled back, so every city is held to one state of it; the pool is ended, so a caller
+ * reads the database through this alone. With no city named, every complete one is read.
  */
-export async function readCity(city: string): Promise<CityRead> {
+export async function readCities(wanted?: string[]): Promise<CityRead[]> {
   const coverageDir = defaultCoverageDir();
   const coverage = readCoverageFiles(coverageDir);
   const registry = goldRegistry();
@@ -100,11 +101,11 @@ export async function readCity(city: string): Promise<CityRead> {
   if (gold.problems.length > 0) {
     throw new CityReadError(`The gold standard has ${gold.problems.length} problem(s): run npm run gold:check first.`, 1);
   }
-  const declared = gold.declared.get(city);
-  if (!declared) {
-    throw new CityReadError(`No gold city ${city}: the cities are the folders of db/catalogue-coverage/gold/ with a city.yaml.`, 2);
+  const cities = wanted ?? gold.complete;
+  const unknown = cities.find((city) => !gold.declared.has(city));
+  if (unknown !== undefined) {
+    throw new CityReadError(`No gold city ${unknown}: the cities are the folders of db/catalogue-coverage/gold/ with a city.yaml.`, 2);
   }
-  const own = [...gold.subjects.values()].filter((subject) => subject.city === city);
   const kindSlugs = new Map(coverage.kinds.filter((kind) => kind.experience_kind_id !== null)
     .map((kind) => [kind.experience_kind_id as number, kind.slug]));
   const liveOf = (form: string): Set<string> => new Set(coverage.kinds.filter((kind) => kind.status === 'live' && kind.form === form).map((kind) => kind.slug));
@@ -115,22 +116,35 @@ export async function readCity(city: string): Promise<CityRead> {
   config({ path: resolve(process.cwd(), '../.env') });
   const { pool } = await import('../db/index.js');
   const client = await pool.connect();
-  let catalogue: CatalogueSubject[];
-  let names: Map<number, string>;
-  let alignment: Alignment;
+  const reads: CityRead[] = [];
   try {
-    await client.query('BEGIN READ ONLY');
-    catalogue = await readCatalogue(client, scopeOf(own, namedElsewhere(own, gold.subjects)), kindSlugs);
-    names = await placeNames(client, relationTargets(catalogue));
-    alignment = align(city, gold.subjects, catalogue);
-    await readCommonGround(client, alignment.found);
+    await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    for (const city of cities) {
+      const own = [...gold.subjects.values()].filter((subject) => subject.city === city);
+      const catalogue = await readCatalogue(client, scopeOf(own, namedElsewhere(own, gold.subjects)), kindSlugs);
+      const names = await placeNames(client, relationTargets(catalogue));
+      const alignment = align(city, gold.subjects, catalogue);
+      await readCommonGround(client, alignment.found);
+      for (const held of catalogue.filter((subject) => subject.sort === 'place')) names.set(held.id, held.name);
+      reads.push({ city, subjects: gold.subjects, declared: gold.declared.get(city)!, registry, alignment, liveKinds, kindSlugs, names });
+    }
   } finally {
     await client.query('ROLLBACK');
     client.release();
     await pool.end();
   }
-  for (const held of catalogue.filter((subject) => subject.sort === 'place')) names.set(held.id, held.name);
-  return { city, subjects: gold.subjects, declared, registry, alignment, liveKinds, kindSlugs, names };
+  return reads;
+}
+
+/** One city's reading. */
+export async function readCity(city: string): Promise<CityRead> {
+  return (await readCities([city]))[0]!;
+}
+
+/** A city's comparison, from its reading. */
+export function reportOf(read: CityRead): CityReport {
+  return compareCity(read.city, read.subjects, read.declared, read.registry, read.alignment, read.liveKinds,
+    (key) => read.names.get(Number(key.split(':')[1])) ?? key);
 }
 
 /** The value of `--city`, or the process ended with how to name one. */
@@ -145,9 +159,7 @@ export function cityOrExit(argv: string[], command: string): string {
 
 async function main(): Promise<void> {
   const read = await readCity(cityOrExit(process.argv, 'gold:compare'));
-  const report = compareCity(read.city, read.subjects, read.declared, read.registry, read.alignment, read.liveKinds,
-    (key) => read.names.get(Number(key.split(':')[1])) ?? key);
-  process.stdout.write(renderCityReport(report));
+  process.stdout.write(renderCityReport(reportOf(read)));
 }
 
 // Only run main() when invoked directly, not when imported by a spec.
