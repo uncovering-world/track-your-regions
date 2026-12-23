@@ -72,6 +72,42 @@
    "kind": "invariant"
   },
   {
+   "trigger": "periods_hold_apart",
+   "table": "place_periods",
+   "function": "periods_hold_apart",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "periods_hold_apart",
+   "table": "record_periods",
+   "function": "periods_hold_apart",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "periods_hold_apart",
+   "table": "record_listings",
+   "function": "periods_hold_apart",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "periods_hold_apart",
+   "table": "record_danger_periods",
+   "function": "periods_hold_apart",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "periods_hold_apart",
+   "table": "experience_treasure_periods",
+   "function": "periods_hold_apart",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "periods_hold_apart",
+   "table": "experience_treasure_period_views",
+   "function": "periods_hold_apart",
+   "kind": "invariant"
+  },
+  {
    "trigger": "trg_danger_periods_hold",
    "table": "record_danger_periods",
    "function": "danger_periods_hold",

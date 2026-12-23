@@ -270,8 +270,8 @@ export function linkViewsOf(
     const venue = s.venue === null ? null : venueOf(s.venue);
     if (venue !== null && s.held) byVenue.set(venue, [...byVenue.get(venue) ?? [], s]);
   }
-  // A list the writer would refuse (two periods sharing a day, as a span's
-  // stated year can make them) is read as nothing, so the run never fails on it.
+  // A list the writer would refuse (two periods whose stated dates overlap,
+  // `linkPeriodsFault`) is read as nothing, so the run never fails on it.
   const sound = (periods: LinkPeriod[]): boolean => linkPeriodsFault(periods, day) === null;
   const views = new Map<string, LinkPeriod[]>();
   for (const venue of here) {

@@ -1,12 +1,12 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { latestDayOnEarth, periodOf, type PlaceDate } from '@tyr/shared/lifetime';
+import { latestDayOnEarth, periodOf, statedAfter, type PlaceDate } from '@tyr/shared/lifetime';
 import { pool } from './index.js';
 
 /**
  * The day arithmetic's two statements held to each other (#1719, ADR-0217):
- * `periodOf` in `@tyr/shared/lifetime`, by which the writers write a period's
- * outer days and a trip's, and its SQL twins `date_first()`, `date_last()`
- * and `current_day_index()`, by which `period_ok()` checks them and the
+ * `periodOf` in `@tyr/shared/lifetime`, by which the writers write a trip's
+ * outer days, and its SQL twins `date_first()`, `date_last()`
+ * and `current_day_index()`, by which the schema generates a period's and the
  * standing derivation reads today. A date the two count differently would be
  * refused by the schema as the writer writes it.
  */
@@ -55,5 +55,24 @@ describe('current_day_index() is the latest day on Earth (#1719)', () => {
     const { rows: [row] } = await pool.query<{ today: number; at: Date }>('SELECT current_day_index() AS today, now() AS at');
     const day = latestDayOnEarth(row.at);
     expect(row.today).toBe(periodOf(on(day.year, { month: day.month, day: day.day })).first);
+  });
+});
+
+describe('date_stated_after() is statedAfter (#3352)', () => {
+  const PAIRS = DATES.flatMap(([, a]) => DATES.map(([, b]) => [a, b] as const));
+
+  it('orders every two of the dates the same way', async () => {
+    const { rows } = await pool.query<{ later: boolean }>(
+      `SELECT date_stated_after((p.a ->> 'year')::int, (p.a ->> 'month')::smallint, (p.a ->> 'day')::smallint, p.a ->> 'span',
+                                (p.b ->> 'year')::int, (p.b ->> 'month')::smallint, (p.b ->> 'day')::smallint, p.b ->> 'span') AS later
+         FROM jsonb_to_recordset($1::jsonb) AS p(at int, a jsonb, b jsonb) ORDER BY p.at`,
+      [JSON.stringify(PAIRS.map(([a, b], at) => ({ at, a, b })))],
+    );
+    expect(rows.map((row) => row.later)).toEqual(PAIRS.map(([a, b]) => statedAfter(a, b)));
+  });
+
+  it('says nothing of a date that is not known', async () => {
+    const { rows: [row] } = await pool.query('SELECT date_stated_after(NULL, NULL, NULL, NULL, 1990, NULL, NULL, NULL) AS later');
+    expect(row).toEqual({ later: null });
   });
 });

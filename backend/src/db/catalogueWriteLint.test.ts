@@ -136,7 +136,7 @@ describe('the catalogue lint rules', () => {
   it.each([
     ['a closing in a geometry computation', 'export const q = `UPDATE regions SET geom = $2, ended = true WHERE id = $1`;\n', 'src/controllers/worldView/geometryCompute.ts'],
     ['a period in the hull generator', "export const q = 'UPDATE regions SET until_year = $2 WHERE id = $1';\n", 'src/services/hull/generator.ts'],
-    ['a beginning in a controller', 'export const q = `update regions r set from_first = $2 where r.id = $1`;\n', 'src/controllers/worldView/lint-fixture.ts'],
+    ['a beginning in a controller', 'export const q = `update regions r set from_year = $2 where r.id = $1`;\n', 'src/controllers/worldView/lint-fixture.ts'],
     ['an insert of a closed region', 'export const q = `INSERT INTO regions (name, ended, until_year) VALUES ($1, true, 2024)`;\n', 'src/controllers/worldView/geometryComputeSSE.ts'],
   ])('refuses a region\'s period written outside setRegionPeriod (#2891): %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => REGION_PERIOD_WRITE.test(m))).toBe(true);

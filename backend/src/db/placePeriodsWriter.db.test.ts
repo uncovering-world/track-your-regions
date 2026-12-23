@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { latestDayOnEarth, outerDaysOf, periodOf, type PlaceDate } from '@tyr/shared/lifetime';
+import { latestDayOnEarth, periodOf, type PlaceDate } from '@tyr/shared/lifetime';
 import { pool } from './index.js';
 import { lockExperience, type LockedExperience } from './experienceWriter.js';
 import { writePlacePeriods, writeRecordPeriods, type SourcedDate, type SourcedPeriod } from './placePeriodsWriter.js';
@@ -121,12 +121,11 @@ afterAll(async () => {
 describe('a place\'s standing periods (#2578)', () => {
   it('holds the gap of a place destroyed and rebuilt, which stands today', async () => {
     await stood(CATHEDRAL, CATHEDRAL_STOOD);
-    const days = CATHEDRAL_STOOD.map(outerDaysOf);
     expect(await placePeriods(CATHEDRAL)).toEqual([
       { says: 'stood', ordinal: 1, from_year: 1883, ended: true, until_year: 1931, until_month: 12, until_day: 5,
-        ending: 'destroyed', from_first: days[0].fromFirst, until_last: days[0].untilLast, source_id: source },
+        ending: 'destroyed', from_first: periodOf(on(1883)).first, until_last: periodOf(on(1931, { month: 12, day: 5 })).last, source_id: source },
       { says: 'stood', ordinal: 2, from_year: 2000, ended: false, until_year: null, until_month: null, until_day: null,
-        ending: null, from_first: days[1].fromFirst, until_last: null, source_id: source },
+        ending: null, from_first: periodOf(on(2000)).first, until_last: null, source_id: source },
     ]);
     expect(await standsToday(CATHEDRAL)).toBe(true);
     // Nobody stood in the cathedral in 1980; a trip of 1925 or of 2010 finds it.

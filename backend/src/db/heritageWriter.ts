@@ -22,7 +22,6 @@
  */
 
 import type { PoolClient } from 'pg';
-import { outerDaysOf } from '@tyr/shared/lifetime';
 import type { HeritageCriterion } from '@tyr/shared/heritage';
 import type { LockedExperience } from './experienceWriter.js';
 import { listingsOf, type StoredListing } from './listingWriter.js';
@@ -68,16 +67,15 @@ const PERIOD_COLUMNS = [
   ['from_circa', 'boolean'], ['from_property', 'text'], ['from_statement', 'text'], ['ended', 'boolean'],
   ['until_year', 'integer'], ['until_month', 'smallint'], ['until_day', 'smallint'], ['until_span', 'text'],
   ['until_circa', 'boolean'], ['until_property', 'text'], ['until_statement', 'text'],
-  ['from_first', 'integer'], ['until_last', 'integer'], ['source_id', 'integer'], ['decided_by', 'integer'],
+  ['source_id', 'integer'], ['decided_by', 'integer'],
 ] as const;
 
-/** A stay as the row its table holds, numbered. A period's outer days come from `outerDaysOf`, the one statement of that rule. */
+/** A stay as the row its table holds, numbered. */
 function rowOf(period: StoredStay, ordinal: number): Record<string, unknown> {
   requireDecider(period);
-  const { fromFirst, untilLast } = outerDaysOf(period);
   return {
     ordinal, ...dateColumns('from', period.from), ended: period.ended, ...dateColumns('until', period.until),
-    from_first: fromFirst, until_last: untilLast, source_id: period.sourceId, decided_by: period.decidedBy, decided_at: period.decidedAt ?? null,
+    source_id: period.sourceId, decided_by: period.decidedBy, decided_at: period.decidedAt ?? null,
   };
 }
 

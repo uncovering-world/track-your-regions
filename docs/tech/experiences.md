@@ -202,6 +202,19 @@ by. They are generated from the date by `periodOf`'s SQL twins `date_first()` an
 the twin of `latestDayOnEarth`, today at UTC+14. A read as of a date compares them: a trip of 1980 falls after the `until_last` of the
 cathedral's first period and before the `from_first` of its second.
 
+**One rule holds the periods of a list apart**, in every table that keeps lists of periods (#3352,
+ADR-0283 decision 2): a place's and a record's periods, a listing, a stay on the Danger List, a
+work's time at a place and each source's view of it, an event's time at its venue. Of two periods
+of a list the one with the lower ordinal comes first: it has ended, and no date of the two is stated
+the other way round (`statedAfter`). A date that is not known holds nothing apart and refuses nothing:
+a painting stolen on a day nobody knows and back in 1995 is two periods. So are two within one year:
+a place destroyed in 2010 and open again from 2010. `comesBefore` in `@tyr/shared/lifetime` states the
+rule, and the deferred trigger `periods_hold_apart()` (`db/init/01-schema.sql`) holds each table to
+it, whose own trigger names the columns that make a list. Of what a place says, standing, a ruin and a time not
+in worship hold apart, a past position does in whatever order the list has, and uses and closures may overlap.
+`periodsHoldApart.db.test.ts` asks the same cases of every table and of `comesBefore`, and
+fails for a table of periods that comes without the trigger or with outer days it does not generate.
+
 **The shape is held three times, each by what it can say.**
 
 - The schema: `period_ok()` is the one CHECK of a period on both tables (each end a date by
@@ -2064,9 +2077,9 @@ one period that ended with the work lost; a link with no period is here at every
 every link of a work its source does not date. Each source's own view sits beside it
 (`experience_treasure_period_views`), written on every pass, as a place's periods are (§ A place's
 periods). Both are written only by `db/linkPeriodsWriter.ts`, under the place's lock, and the
-schema holds them to one history (`link_periods_hold()`): two periods share no day, the earlier
-ending before the later begins (Guernica's link to MoMA may hold 1939 to 1981 and, had it come
-back, a period from 1992, never a second one from 1958), and no start or end lies after today.
+schema holds them to one history: two periods hold apart by the rule of every list of periods
+(§ A place's periods; Guernica's link to MoMA may hold 1939 to 1981 and, had it come
+back, a period from 1992, never a second one from 1958), and no start or end lies after today (`link_periods_hold()`).
 **Whether the work is there today** (`experience_treasures.here_today`) is derived from them by a
 trigger (`refresh_link_here_today()`): with no period, or with one still open. Every reader-facing
 read of a museum's works, the crowding of a crowded city (`place_shows_works`) and the works
@@ -2090,7 +2103,7 @@ so a work back at a museum after years elsewhere holds both. Periods that share 
 of two ends on one day the statement's own end time stands, with its cause. How a stay a statement
 ends itself ended is read off what held the work on that day (`successorAt`), so a loan over
 before it never makes a later loss read as a move. A list the writer
-would refuse (two periods sharing a day, as a century's stated year can make them) is read as
+would refuse (two periods whose stated dates overlap) is read as
 nothing rather than failing the run. A departure with no date gives nothing: a work its source merely stopped
 placing is marked missing and hidden, as before. A work the run reads as gone from a venue on a
 stated day is linked there under the museum's lock, in the transaction that writes its periods
@@ -4649,7 +4662,7 @@ sent as a stored stay states it keeps that stay and whoever stated it, and any o
 curator's (source 11, with `decided_by`), which the schema's hold accepts only beside the
 `heritage.danger` claim. The body refuses an area of 0 or less, a stay whose until is before its
 from or begins before 1972 or on a day ahead, two open stays and a correction with no reason;
-`danger_periods_hold()` refuses overlapping stays at the commit, answered as a 409. The act is
+`periods_hold_apart()` refuses overlapping stays at the commit, answered as a 409. The act is
 logged as `edited`, with the membership, the reason and each fact's old and new value, which the
 place's history and its audit rows write in words (`heritageValueText`), under the region the
 curator has open only where the place lies in it and their scope covers it (`loggedRegion`).
@@ -11214,7 +11227,7 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | DELETE | `/api/experiences/:id/remove-from-region/:regionId` | Full removal (any assignment type). Keeps rejection as guard against spatial recompute; `?reasonCode=`, a region act's, **required**, and optional `&note=`. The entry records how the place was assigned there |
 | PATCH | `/api/experiences/:id/edit` | Editable fields (`name`, descriptions, `type`, `imageUrl`, `tags`, `websiteUrl`, `wikipediaUrl`, `descriptionAdapted`, `commemorates`). The two links are stored in `metadata.website` / `metadata.wikipediaUrl` via JSONB merge, and an `imageUrl` change writes `metadata.imageCredit` in the same statement, each a per-key metadata claim; `commemorates` is the curator's whole list of whom the place commemorates, stored as `{ via: 'curator', subjects }` and claimed, an empty list included (§ Whom or what a place commemorates). An empty string **clears** a field: the column is stored as `NULL` (`clearedToNull` — what every other writer stores for "nothing", and the catalogue holds no `''` in these columns), a metadata link as `null`, and the clearing is claimed like any other edit so the next run does not write the source's value back (#696). **A field it sets answers the held proposal for that field** (`settleHeldByEdit`, `heldSettledByEdit.ts`, #2293). The edit still claims the field, which says "this value is mine now", and [ADR-0038](../decisions/0038-a-held-proposal-is-answered-per-field.md) keeps that apart from a refusal. Beside the claim, every open held row of the place's own fields that the edit wrote, on any membership's pending proposal, is recorded in `experience_held_decisions` by value under the edit's lock: *published* where the stored value is the one proposed, *refused* otherwise. A membership left with nothing open loses its pointer (`clearAnsweredHeldPointers`). A changeset names the object's picture `imageUrl`, the column's field in `CURATED_KEY_BY_FIELD`. The credit is one answer with the picture (ADR-0038 decision 1a, `pictureCreditPartner`): wherever the edit set the picture, it takes the picture row's answer, and is refused where the run proposed a credit alone for the picture the edit replaced, so it is never published later under the curator's photograph. The one credit left asked is the run's beside the run's own picture, published by the edit where the edit could name nobody. A type is answered on the membership the edit wrote it on alone. The `edited` log row names what it answered (`heldSettled`) |
 | GET | `/api/experiences/:id/heritage` | What the List says of a World Heritage Site (#2648, `heritageCorrectionController.ts`): `PlaceHeritage`, `{ heritage: { membership_id, facts, claimed } \| null }`: the facts as the review cards read them (`heritageFactsSql`), off the place's World Heritage membership, and which of `criteria`, `area`, `danger` a curator claimed; null for a place UNESCO does not hold. Curator only, scoped through `resolveExperienceScope` on UNESCO's source (403 otherwise), `no-store` |
-| PUT | `/api/experiences/:id/heritage` | `{ criteria?, areaHa?, stays?, reasonCode, note?, regionId? }`: a curator's correction of the criteria, the inscribed area and the Danger List stays, at least one of them; `reasonCode` from `HERITAGE_CORRECTION_REASON_CODES`, **required**. Writes the facts that changed under the place's lock and claims each on the membership; 409 where nothing changed or two stays overlap (`danger_periods_hold()`), 404 for a place UNESCO does not hold. Answers `HeritageCorrected`, the record as it now stands and the fields corrected; logs `edited` (§ A site's history on the lists). Curator only, scoped as the read, `authenticatedLimiter` |
+| PUT | `/api/experiences/:id/heritage` | `{ criteria?, areaHa?, stays?, reasonCode, note?, regionId? }`: a curator's correction of the criteria, the inscribed area and the Danger List stays, at least one of them; `reasonCode` from `HERITAGE_CORRECTION_REASON_CODES`, **required**. Writes the facts that changed under the place's lock and claims each on the membership; 409 where nothing changed or two stays overlap (`periods_hold_apart()`), 404 for a place UNESCO does not hold. Answers `HeritageCorrected`, the record as it now stands and the fields corrected; logs `edited` (§ A site's history on the lists). Curator only, scoped as the read, `authenticatedLimiter` |
 | GET | `/api/experiences/:id/curation-log` | Latest curation actions, filtered to the caller's curator scope (see Curation Guarantees) — the place's own and those about every entry a standing merge folded into it, down a chain (`LOG_PLACES_CTE`, `curationLogController.ts`, #1366), each of the latter naming the folded entry (`folded_id`, `folded_name`), and each act one click took on many places naming its batch and how many places the click took that act on (`batch`, #957); a folded entry's copy of a `merged` / `merge_undone` row is left out where the merge's survivor is one of the entries read, which holds the same row; an earlier merge of the entry into another place, since undone, stays. Each entry names the membership it is about (`membership_id`) and the reason the curator gave (`reason_code`), which a History row reads: a keep-out's *Why* says the reason, and its *Take back this answer* names the membership (#3084). A keep-out's row offers it while the entry says the keep-out still stands (`takeable`, `keepOutStandsSql` in `db/membership.ts`): no answer about its membership came after it and the membership is still this place's, asked of the whole log, so an answer logged under a region outside the caller's scope settles it though the read leaves that answer out |
 | GET | `/api/experiences/commemorates/search` | `?q=` (2–200 characters) — the people and events a name finds on Wikidata, for the edit's `commemorates`: `{ candidates: [{ item, label, description, articleUrl }] }`, best first, at most eight; 502 where Wikidata does not answer (#2144, `commemorationSearch.ts`, `searchLimiter`) |
 | GET | `/api/experiences/review/regions/search` | The regions a curator may narrow the feed to, found by name across every public world view (#1920, `reviewRegionSearchController.ts`): `?query=` of two characters or more, answered `ReviewRegionSearchResults` — `[{ id, name, path, worldViewId, worldView }]`, best first, at most ten, with the matching `GET /api/world-views/:id/regions/search` uses (`runRegionSearch`). No count per result; the feed's total counts the picked one. `requireAuth + requireCurator`, `authenticatedLimiter` |
