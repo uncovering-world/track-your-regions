@@ -1183,8 +1183,8 @@ every limit, and holding it to the rules would need the allowlist the rules refu
   the domain files a second time, each in one transaction, the way `db:migrate` re-applies them
   (`db/migrations/README.md` § Applying them). It runs plpgsql_check over the domain files' PL/pgSQL functions,
   named by signature so a legacy overload is never read, with every warning class on, and asks what
-  a dump and restore need of their tables and domains, the target model's `grants-831` and
-  `grants-832`: a function a constraint, an index, a default, a generated column or a trigger's
+  a dump and restore need of every table and domain, `01-schema.sql`'s among them, the target model's
+  `grants-831` and `grants-832`: a function a constraint, an index, a default, a generated column or a trigger's
   condition reaches, by name or through a SQL-standard body, names the tables, types, functions and
   operators of the database's own schemas with their schema or pins its search path, and each such
   expression is created again under an empty one (a domain's CHECK as `NOT VALID`, which still
@@ -1194,13 +1194,15 @@ every limit, and holding it to the rules would need the allowlist the rules refu
   `db:restore` clones the development database (`scripts/db-cli.sh`), and compares the two
   (`scripts/sql-gate/inventory.sql`): every error `pg_restore` went past, every schema, relation,
   constraint, trigger, function, type and database setting one side lacks, and every table whose row
-  count differs. This step reads `01-schema.sql`'s objects too, since a clone restores all of them: a
+  count differs. The tables hold only the rows the schema files write, so a CHECK that fails on a real
+  row alone is the step before's to find. This step reads `01-schema.sql`'s objects too, since a clone restores all of them: a
   trigger whose condition compares geometries with `IS DISTINCT FROM` is one a restore cannot create
   (#2652). `npm run sql:db` first runs `--self-test` over
   `scripts/sql-gate/fixtures/db/`: a clean file and one for each failure, so it always needs Docker;
   the repository run alone, with no domain file, starts no container and says so. It also runs on a
-  change to `01-schema.sql` (the `schema` input), which it loads as the base, restores whole, and
-  otherwise checks only where a domain object reaches it: a domain function may read a legacy table, and plpgsql_check is the only lane that sees such a read go stale, since
+  change to `01-schema.sql` (the `schema` input), which it loads as the base and asks for a restore as it
+  does the domain files, while plpgsql_check reads it only where a domain object reaches it: a domain
+  function may read a legacy table, and plpgsql_check is the only lane that sees such a read go stale, since
   `check_function_bodies` checks a PL/pgSQL body's syntax alone.
 
 **What stayed in the snapshot.** `db-fields.mjs` generates the schema's values from model registries

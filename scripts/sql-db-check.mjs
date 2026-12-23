@@ -12,14 +12,14 @@
  *      ON_ERROR_STOP, then the domain files a second time, each in one transaction, as db:migrate
  *      re-applies them to a database that holds them (ADR-0227);
  *   2. runs plpgsql_check over the PL/pgSQL functions the domain files create (plpgsql-check.sql);
- *   3. asks what a restore needs of the tables and domains they create (restore-check.sql): every
+ *   3. asks what a restore needs of every table and domain, the legacy schema's too (restore-check.sql): every
  *      function a constraint, an index, a default or a trigger's condition reaches is schema-qualified
  *      or pins its search_path, and each of those expressions is created again under an empty one;
  *   4. dumps the whole database with pg_dump, restores it with pg_restore into an empty one, as a
  *      clone of the development database is made, and compares what the two hold (inventory.sql):
  *      every schema, relation, constraint, trigger, function and type, and every table's row count.
- * 01-schema.sql is loaded as the base a domain file builds on: steps 2 and 3 list none of its objects,
- * and read a legacy function only where a domain object reaches it; step 4 restores it whole. With no domain file the
+ * 01-schema.sql is loaded as the base a domain file builds on: step 2 lists none of its objects, and
+ * reads a legacy function only where a domain object reaches it; steps 3 and 4 read it whole. With no domain file the
  * repository's run needs no container and says so. Exit 1 on any finding, 2 when the run itself fails.
  */
 import { spawnSync } from 'node:child_process';
@@ -29,7 +29,7 @@ import { join } from 'node:path';
 
 import { unwrap } from './sql-gate/meter.mjs';
 import { parsePlPgSQLSync, parseSync } from './sql-gate/pg.mjs';
-import { domainFiles } from './sql-gate/targets.mjs';
+import { domainFiles, LEGACY_SCHEMA } from './sql-gate/targets.mjs';
 import { repoFile } from './repo-root.mjs';
 
 const GATE_DIR = repoFile('scripts', 'sql-gate');
@@ -57,6 +57,7 @@ export const CASES = [
     /unqualified: in_range\(integer\) names [^\n]*rate\+limits/,
   ], dump: null },
   { dir: 'unqualified-workbench', load: null, plpgsql: /relation "caps" does not exist/, restore: /unqualified: under_cap\(integer\) names caps/, dump: null },
+  { dir: 'unqualified-legacy', load: null, plpgsql: null, restore: /unqualified: current_day_index\(\) names day_index\(\)/, dump: null },
   { dir: 'not-restored-generated', load: null, plpgsql: null, restore: /not restored: generated moved: operator /, dump: /not restored: table public\.shapes$/m },
   { dir: 'not-restored', load: null, plpgsql: null, restore: /not restored: constraint shapes_check: operator /, dump: [
     /pg_restore: error: [^\n]*operator is not unique: public\.geometry = public\.geometry/, /not restored: table public\.shapes$/m, /not restored: constraint public\.shapes shapes_check$/m,
@@ -98,7 +99,7 @@ const NAMED = {
 };
 
 /**
- * What the domain files create, schema-qualified: their functions by signature (so a legacy overload
+ * What the files create, schema-qualified: their functions by signature (so a legacy overload
  * of the same name is never read), their tables and their domains.
  */
 export function createdBy(paths) {
@@ -205,12 +206,12 @@ function load(id, db, all, domain) {
   return null;
 }
 
-/** What the domain files create, or the run's failure, naming the file the parser refused. */
-function namesIn(mount, domain) {
+/** What the files create, or the run's failure, naming the file the parser refused. */
+function namesIn(mount, files) {
   try {
-    return createdBy(domain.map((name) => join(mount, name)));
+    return createdBy(files.map((name) => join(mount, name)));
   } catch (error) {
-    throw new RunFailure('reading what the domain files create: ' + error.message);
+    throw new RunFailure('reading what the files create: ' + error.message);
   }
 }
 
@@ -287,11 +288,13 @@ function checkFiles(id, db, mount, all, domain) {
   const loaded = load(id, db, all, domain);
   if (loaded) return { load: loaded, plpgsql: null, restore: null, dump: null };
   const names = namesIn(mount, domain);
+  // A restore brings back every table, the legacy schema's too.
+  const restored = namesIn(mount, all);
   return {
     load: null,
     // Passed as JSON arrays: a quoted identifier may hold any separator.
     plpgsql: check(id, db, 'plpgsql-check.sql', { fns: JSON.stringify([...names.functions]) }, 'PLPGSQL_CHECK CLEAN'),
-    restore: check(id, db, 'restore-check.sql', { tables: JSON.stringify([...names.tables]), types: JSON.stringify([...names.types]) }, 'RESTORE_CHECK CLEAN'),
+    restore: check(id, db, 'restore-check.sql', { tables: JSON.stringify([...restored.tables]), types: JSON.stringify([...restored.types]) }, 'RESTORE_CHECK CLEAN'),
     dump: dumpAndRestore(id, db),
   };
 }
@@ -331,7 +334,7 @@ function selfTest() {
   withServer(FIXTURES, (id) => {
     for (const c of CASES) {
       const files = readdirSync(join(FIXTURES, c.dir)).filter((n) => n.endsWith('.sql')).sort().map((n) => c.dir + '/' + n);
-      const found = checkFiles(id, c.dir.replaceAll('-', '_'), FIXTURES, files, files);
+      const found = checkFiles(id, c.dir.replaceAll('-', '_'), FIXTURES, files, files.filter((n) => !n.endsWith('/' + LEGACY_SCHEMA)));
       const wrong = ['load', 'plpgsql', 'restore', 'dump'].filter((step) => !asExpected(c[step], found[step]));
       console.log((wrong.length ? 'FAIL ' : 'ok   ') + c.dir + (wrong.length ? ': ' + wrong.map((s) => s + ' found ' + JSON.stringify(found[s])).join('; ') : ''));
       failed += wrong.length ? 1 : 0;
