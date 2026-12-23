@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kuzguncuk
+ids: {wikidata: Q2555555}
+statements:
+  name: Kuzguncuk
+  alias: [Khrysokeramos, Kosinitza]
+  shape: area
+  location: {lat: 41.03667, lon: 29.02972}
+  outline: {osm: relation/9463313}
+  placed_in: Turkey > Istanbul > Üsküdar
+  access: {value: open, source: "https://visit.istanbul/kuzguncuk", note: "streets, a community garden and a grove with a restaurant of the city"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kuzguncuk"
+  picture: "Selfie time in Istanbul streets (16428058798).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kuzguncuk"
+  - "https://tr.wikipedia.org/wiki/Kuzguncuk"
+  - "https://de.wikipedia.org/wiki/Kuzguncuk"
+  - "https://visit.istanbul/kuzguncuk"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+unmodelled:
+  - fact: "The poets Can Yücel and Oktay Rıfat, the politicians Mehmet Ali Aybar and Nihat Sargın, the journalist Pavlos Palaiologos and the actors Hülya Koçyiğit and Uğur Yücel are named among the people of Kuzguncuk"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A quiet village in a valley on the Asian shore, north of Üsküdar, with streets of wooden houses under plane trees,
+  which film makers like as a ready-made set. The main street is İcadiye Caddesi; Perihan Abla Sokağı is named after a
+  television series shot in it. The bostan, a market garden in the middle, is worked by the neighbours, and the Fethi
+  Pasha Grove lies above.
+  It was the first Jewish settlement on the Asian side, by the Turkish article, for some the last stop before the Holy
+  Land. A tombstone of 1562 is the oldest trace.
+  Greeks and Armenians lived here too: two synagogues, of the 1840s and of 1878, an Armenian church and two Greek ones
+  still stand. There was no mosque in the middle until 1952, when one was built in the yard of the Armenian church,
+  partly with that congregation's money. Most of the minorities left after the pogrom of 1955 and the founding of
+  Israel.
+  The synagogues are closed to visitors (Wikivoyage).

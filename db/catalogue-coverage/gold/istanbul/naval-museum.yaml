@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: naval-museum
+ids: {wikidata: Q11787082}
+statements:
+  name: Istanbul Naval Museum
+  alias: [Naval Museum, İstanbul Deniz Müzesi, Deniz Müzesi]
+  shape: point
+  location: {value: {lat: 41.04099, lon: 29.00587}, source: "https://www.openstreetmap.org/way/498861869"}
+  outline: {osm: way/498861869}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  within: {value: besiktas, source: "https://en.wikipedia.org/wiki/Istanbul_Naval_Museum", note: "near the ferry pier of Beşiktaş"}
+  construction:
+    - {from: "2008", until: "2013", source: "https://en.wikipedia.org/wiki/Istanbul_Naval_Museum", note: "the new exhibition building, opened on 4 October 2013"}
+  maker:
+    - {value: Teğet Mimarlık, role: architect, source: "https://tr.wikipedia.org/wiki/İstanbul_Deniz_Müzesi", note: "the new building, by a competition"}
+  use:
+    - {value: treasury, until: "1961~", source: "https://www.turkishmuseums.com/museum/detail/22321-istanbul-naval-museum/22321/4", note: "the older building"}
+    - {value: museum, from: "1961", source: "https://tr.wikipedia.org/wiki/İstanbul_Deniz_Müzesi", note: "in a building that had been the treasury before (turkishmuseums.com)"}
+  access: {value: open, source: "https://istanbul-tourist-information.com/istanbul-naval-museum/", note: "weekdays 09:00-17:00, weekends 10:00-18:00 (guide for 2026)"}
+  season_rule: {value: "every day but Monday; shut on 1 January and on the first day of the religious holidays", source: "https://www.turkishmuseums.com/museum/detail/22321-istanbul-naval-museum/22321/4"}
+  visible: something
+  address: "Sinanpaşa Mah. Beşiktaş Cad. 6/1, Beşiktaş"
+  website: "http://denizmuzesi.dzkk.tsk.tr/"
+  founded: {from: "1897", source: "https://en.wikipedia.org/wiki/Istanbul_Naval_Museum", note: "by Hasan Hüsnü Pasha, minister of the navy, in the dockyard on the Golden Horn"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Istanbul_Naval_Museum"
+  stood: true
+  picture: "IstanbulNavalMuseum01.JPG"
+kinds:
+  history-museums: {}
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Istanbul_Naval_Museum"
+  - "https://tr.wikipedia.org/wiki/İstanbul_Deniz_Müzesi"
+  - "https://www.turkishmuseums.com/museum/detail/22321-istanbul-naval-museum/22321/4"
+  - "https://istanbul-tourist-information.com/istanbul-naval-museum/"
+  - "https://istanbulclues.com/istanbul-naval-museum-entrance-fee-hours/"
+  - "https://www.openstreetmap.org/way/498861869"
+unmodelled: []
+notes: |
+  The museum of the Turkish navy, by the pier of Beşiktaş and next to the tomb of the admiral Barbaros Hayreddin. The
+  rowed caiques of the sultans fill the two upper floors of the new building. The Kadırga, an Ottoman galley of the late
+  16th or early 17th century, is the only original galley left in the world, by the English article. Pieces of the chain
+  that closed the Golden Horn are in the basement.
+  It holds some 20,000 objects and was the first military museum of the country.
+  It began in 1897 in the dockyard on the Golden Horn, was taken to Anatolia for safety in the Second World War, was
+  open in the buildings of the Dolmabahçe Mosque from 27 September 1948, and came here in 1961. One guide has the museum
+  open again in Dolmabahçe Palace in 1960, which the articles do not. The caiques were shown from 1971 in a former depot beside it, until
+  the new building. No page read gives the older building a year. What a ticket costs in 2026 no page read says for
+  certain.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yalis
+statements:
+  name: Yalıs of the Bosphorus
+  alias: [yalı, yalılar, waterfront mansions]
+  shape: none
+  is_class: true
+  placed_in: {value: Turkey > Istanbul, source: "https://en.wikipedia.org/wiki/Yalı"}
+  use:
+    - {value: residence, source: "https://en.wikipedia.org/wiki/Yalı", note: "summer houses of the court and the rich; many are lived in today"}
+  access: {value: restricted, source: "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/", note: "private houses, seen from a boat (page of April 2026); a few are open as something else, such as the Sadberk Hanım Museum"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yalı"
+  picture: "Yalıs in Sarıyer.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yalı"
+  - "https://tr.wikipedia.org/wiki/Yalı"
+  - "https://de.wikipedia.org/wiki/Yalı"
+  - "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/"
+  - "https://en.wikipedia.org/wiki/Sadberk_Hanım_Museum"
+unmodelled:
+  - fact: "Yalıs stand all along both shores of the Bosphorus: the English article counts 620 of the 18th to the 20th century, the Turkish one some 360 that have come down to us"
+    class: one-of-many-places
+    missing: "a kind of building met at an open set of places, of which the gold names only the few it has files for"
+notes: |
+  The wooden mansions that stand with their feet in the Bosphorus. A yalı has two or three floors, a boathouse, wide
+  bays over the water and a garden behind; its hall runs from the shore side to the garden. Viziers and other rich
+  Ottomans spent the summer in them. Muslim families painted theirs between dried rose and dark red, others in darker
+  colours (Turkish article).
+  The oldest left is that of the grand vizier Amcazade Köprülü Hüseyin Pasha, of 1699, near Kanlıca on the Asian shore,
+  of which the reception hall stands. On the European shore it is the Şerifler Yalısı at Emirgan, of 1780. Fires, new
+  owners, the shore roads and ships that ran into them have taken many; they are among the dearest houses in the
+  country.
+  A yalı was a second house, as against the konak in the city and the köşk in a garden.

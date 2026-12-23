@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kucuksu-pavilion
+ids: {wikidata: Q1755906}
+statements:
+  name: Küçüksu Pavilion
+  alias: [Küçüksu Kasrı, Göksu Kasrı, Göksu Pavilion, Littlewater Pavilion]
+  shape: point
+  location: {lat: 41.07833, lon: 29.06472}
+  outline: {osm: way/230687140}
+  placed_in: Turkey > Istanbul > Beykoz
+  construction:
+    - {from: "1751", until: "1752", source: "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri", note: "the first pavilion, of wood, for Mahmud I"}
+    - {from: "1856", until: "1857", source: "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri", note: "today's, of stone and brick, for Abdülmecid I, who had the wooden one pulled down"}
+  maker:
+    - {value: Yusuf Efendi, role: architect, source: "https://tr.wikipedia.org/wiki/Küçüksu_Kasrı", note: "the wooden pavilion"}
+    - {value: Nigoğayos Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Küçüksu_Pavilion", note: "the Turkish article names him alone, as Nikoğos"}
+    - {value: Garabet Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Küçüksu_Pavilion", note: "his father"}
+  use:
+    - {value: royal pavilion, from: "1752", until: "", source: "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri", note: "for the sultans' rest and hunting"}
+    - {value: state guest house, from: "1927~", until: "", source: "https://tr.wikipedia.org/wiki/Küçüksu_Kasrı", note: "Atatürk, İsmet İnönü and Celal Bayar stayed in it, and Admiral Mountbatten in 1953"}
+    - {value: museum, from: "1983", source: "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri", note: "a palace museum; the English article has it open to the public since a restoration in 1944"}
+  access: {value: open, source: "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri", note: "ticket office 09:00-17:00; 300 TL for foreigners in December 2026, and the picnic ground beside it 500 TL"}
+  season_rule: {value: "every day but Monday; shut on 1 January and on the first day of Ramazan Bayramı and Kurban Bayramı", source: "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri"}
+  visible: something
+  address: "Göksu Mah. Küçüksu Cad. No:12 Küçüksu/Beykoz"
+  website: "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Küçüksu_Pavilion"
+  stood:
+    - {from: "1752", until: "1856~", reason: demolished, source: "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri", note: "the wooden pavilion; its keeper gives no year for the demolition, and the new one was begun in 1856"}
+    - {from: "1857", source: "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri"}
+  picture: "Exterior view of Küçüksu Palace (1).jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri"
+  - "https://en.wikipedia.org/wiki/Küçüksu_Pavilion"
+  - "https://tr.wikipedia.org/wiki/Küçüksu_Kasrı"
+  - "https://de.wikipedia.org/wiki/Küçüksu-Palast"
+unmodelled: []
+notes: |
+  A small, richly carved lodge of 15 by 27 m on the Asian shore, between the streams Göksu and Küçüksu, whose meadow was
+  a garden of the sultans and then the city's favourite picnic ground. They came for the day, and there is no bed in it,
+  by the German article. Four rooms open on a hall on each floor, each fireplace is of another Italian marble, and an
+  iron railing takes the place of the high wall of the other palaces. A double marble stair with a fountain faces the
+  water. Séchan, a stage decorator of the Vienna opera, did the rooms, and Abdülaziz had the front made richer. It was
+  restored in 1980-1983 (German article) and again in 1994 (Turkish article).
+  Beside it stands the fountain Selim III built in 1806 for his mother, Mihrişah.
+  It was a villa in Baku in the James Bond film The World Is Not Enough.

@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yoros-castle
+ids: {wikidata: Q1015617}
+statements:
+  name: Yoros Castle
+  alias: [Yoros Kalesi, Genoese Castle, Ceneviz Kalesi]
+  shape: area
+  location: {lat: 41.17861, lon: 29.09444}
+  outline: {osm: way/403116670}
+  placed_in: Turkey > Istanbul > Beykoz
+  within: {value: anadolu-kavagi, source: "https://en.wikipedia.org/wiki/Yoros_Castle", note: "on the hill above the village, whose name the whole area has"}
+  construction:
+    - {from: "12XX", until: "12XX", source: "https://www.aydinlik.com.tr/haber/istanbulun-icinde-bir-tarih-yoros-kalesinin-gecmisine-yolculuk-578621", note: "by the Byzantines, against the Latins; the German article gives it to Michael VIII, and 1262 in its infobox"}
+    - {from: "1453~", until: "", source: "https://en.wikipedia.org/wiki/Yoros_Castle", note: "walls strengthened by Mehmed II, who added a customs office and a quarantine station"}
+    - {from: "1481~", until: "1512~", source: "https://en.wikipedia.org/wiki/Yoros_Castle", note: "a mosque inside, under Bayezid II; lost"}
+    - {from: "1624~", until: "1640~", source: "https://de.wikipedia.org/wiki/Burgruine_Yoros", note: "towers and garrison houses, for Murad IV, against the Cossacks"}
+    - {from: "1754", until: "1757", source: "https://en.wikipedia.org/wiki/Yoros_Castle", note: "strengthened under Osman III: the years are his reign's"}
+    - {from: "1783", until: "", source: "https://en.wikipedia.org/wiki/Yoros_Castle", note: "more watchtowers, under Abdülhamid I"}
+  use:
+    - {value: fortification, from: "12XX", until: "18XX", source: "https://de.wikipedia.org/wiki/Burgruine_Yoros", note: "Byzantine, Genoese and Ottoman; left in the 19th century"}
+    - {value: customs post, from: "1453~", until: "", source: "https://en.wikipedia.org/wiki/Yoros_Castle"}
+    - {value: quarantine station, from: "1453~", until: "", source: "https://en.wikipedia.org/wiki/Yoros_Castle"}
+  closure:
+    - {from: "2018", until: "2021", source: "https://en.wikipedia.org/wiki/Yoros_Castle", note: "for excavations"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus", note: "a climb from the pier of Anadolu Kavağı (entry of November 2026, which gives no hours or price). The ground round it is military and shut"}
+  visible: something
+  address: "Fener Yolu, Anadolu Kavağı"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yoros_Castle"
+  stood: {from: "12XX", source: "https://www.aydinlik.com.tr/haber/istanbulun-icinde-bir-tarih-yoros-kalesinin-gecmisine-yolculuk-578621"}
+  ruined: {from: "18XX", source: "https://de.wikipedia.org/wiki/Burgruine_Yoros", note: "it decayed after 1783; walls and some towers are left"}
+  picture: "Anadolu Kavağı with Yoros Castle in Istanbul, Turkey 002.jpg"
+kinds:
+  archaeology: {type: site}
+  castles-and-fortresses: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yoros_Castle"
+  - "https://tr.wikipedia.org/wiki/Yoros_Kalesi"
+  - "https://de.wikipedia.org/wiki/Burgruine_Yoros"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+  - "https://www.aydinlik.com.tr/haber/istanbulun-icinde-bir-tarih-yoros-kalesinin-gecmisine-yolculuk-578621"
+unmodelled: []
+notes: |
+  Temples of Zeus and other gods stood here before, on ground the Greeks called Hieron, the holy place.
+  A ruined castle on the hill above the village of Anadolu Kavağı, where the Bosphorus opens to the Black Sea. People
+  climb to it mainly for the view (Wikivoyage), which since 2016 has the third bridge in it. Walls and some towers are
+  left, with Greek inscriptions and the sign of the Palaiologos family. By the Turkish article it is by far the largest
+  castle around Istanbul.
+  Byzantium, Genoa and the Ottomans fought over it: Bayezid I took it in 1391, the Genoese had it from 1414, and Mehmed
+  II drove them out, so the name Genoese Castle is that of its holders, not of its builders. A chain could be drawn from
+  it to the other shore.
+  Finds of 2013-2014, 661 of them, were stolen from its store in 2015. Where the name comes from is not settled: a holy
+  place, a fair wind or a mountain, all from Greek.

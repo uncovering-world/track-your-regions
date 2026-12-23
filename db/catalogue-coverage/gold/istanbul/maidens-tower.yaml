@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maidens-tower
+ids: {wikidata: Q848397}
+statements:
+  name: Maiden's Tower
+  alias: [Kız Kulesi, "Leander's Tower", "Leander Tower", "Πύργος της Κόρης"]
+  shape: point
+  location: {lat: 41.02111, lon: 29.00417}
+  outline: {osm: way/103821246}
+  placed_in: Turkey > Istanbul > Üsküdar
+  within: {value: bosphorus, source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "on an islet at the southern entrance of the strait"}
+  construction:
+    - {from: "1110", until: "1110", source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "a tower of wood with a stone wall, for Alexios I Komnenos; the city's guide, visit.istanbul, gives it to Manuel I"}
+    - {from: "1453~", until: "1481~", source: "https://visit.istanbul/maidens-tower", note: "a new fort for Mehmed II"}
+    - {from: "1509~", until: "", source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "rebuilt after the earthquake of 1509"}
+    - {from: "1721~", until: "1725", source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "rebuilt after a fire, by order of the grand vizier Damad İbrahim Pasha"}
+    - {from: "1763", until: "1763", source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "rebuilt in stone"}
+    - {from: "1832", until: "1833", source: "https://muze.gov.tr/muze-detay?SectionId=KZK02&DistId=MRK", note: "most of what is seen today, under Mahmud II; the Turkish article has the foundations and much of the ground floor from the time of Mehmed II"}
+  use:
+    - {value: customs post, from: "-0408~", until: "", source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "for ships from the Black Sea, probably set up by Alcibiades; before the tower"}
+    - {value: fortification, from: "1110", until: "", source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "a chain ran from it to the European shore; a garrison held it in 1453, and the Ottomans kept a watch in it"}
+    - {value: lighthouse, from: "1725", source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "under the lighthouse administration since 1857, by the city's guide"}
+    - {value: quarantine station, from: "1829~", until: "", source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "1830-1831 by the city's guide; for cholera, and in 1836-1837 for plague"}
+    - {value: telegraph station, until: "", source: "https://de.wikipedia.org/wiki/Leanderturm", note: "an optical telegraph"}
+    - {value: home for retired naval officers, until: "", source: "https://de.wikipedia.org/wiki/Leanderturm"}
+    - {value: radar station, from: "1959", until: "1983~", source: "https://visit.istanbul/maidens-tower", note: "for ships, and from 1964 under the ministry of defence"}
+    - {value: restaurant, from: "2000", until: "2020~", source: "https://tr.wikipedia.org/wiki/Kız_Kulesi", note: "let to a company until the Ministry of Culture and Tourism took the tower over in 2020"}
+    - {value: museum, from: "2023-05-11", source: "https://tr.wikipedia.org/wiki/Kız_Kulesi", note: "kept by the ministry as a monument to visit"}
+  closure:
+    - {from: "2021", until: "2023-05-11", source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "for restoration; the day is the Turkish article's"}
+  access: {value: open, source: "https://muze.gov.tr/muze-detay?SectionId=KZK02&DistId=MRK", note: "every day 09:00-18:00, last tickets 17:00; 35 euros (December 2026). Boats from Salacak and from Karaköy, by the weather"}
+  visible: something
+  address: "Salacak Mah. Harem Sahil Yolu Cd. No:26/1, Üsküdar (the pier)"
+  website: "https://kizkulesi.gov.tr/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maiden's_Tower"
+  stood:
+    - {from: "1110", until: "1509", reason: destroyed, source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "by an earthquake"}
+    - {from: "1509~", until: "1721", reason: destroyed, source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "by fire"}
+    - {from: "1725", source: "https://en.wikipedia.org/wiki/Maiden's_Tower", note: "made anew in stone in 1763 and largely again in 1832-1833"}
+  picture: "Istanbul asv2020-02 img53 Maiden's Tower.jpg"
+kinds:
+  towers: {type: fortified-tower}
+  lighthouses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Maiden's_Tower"
+  - "https://tr.wikipedia.org/wiki/Kız_Kulesi"
+  - "https://de.wikipedia.org/wiki/Leanderturm"
+  - "https://muze.gov.tr/muze-detay?SectionId=KZK02&DistId=MRK"
+  - "https://visit.istanbul/maidens-tower"
+unmodelled: []
+notes: |
+  A small tower on a rock in the mouth of the Bosphorus, 200 m off Salacak, and one of the emblems of the city.
+  The legend has a sultan or an emperor lock his daughter in it to save her from a snake, which came to her in a basket
+  of fruit. Travellers of the 18th century moved the story of Hero and Leander here from the Dardanelles, hence its
+  second name.
+  The restoration of 1995-2000 made it a restaurant; that of 2021-2023 took later additions away, put steel ties in the
+  walls and lighter floors in place of concrete.
+  Both infoboxes give 1110 as the start and 1725 as the completion; the ministry's page is the one that dates today's
+  building.
+  It was on the back of the 10 lira note from 1966 to 1981, and stands in the James Bond film The World Is Not Enough.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mecidiye-pavilion-beykoz
+ids: {wikidata: Q6073463}
+statements:
+  name: Beykoz Mecidiye Pavilion
+  alias: [Beykoz Mecidiye Kasrı, Beykoz Kasrı, Mecidiye Kasrı]
+  shape: point
+  location: {value: {lat: 41.13794, lon: 29.08153}, source: "https://www.openstreetmap.org/way/734444059"}
+  outline: {osm: way/734444059}
+  placed_in: Turkey > Istanbul > Beykoz
+  construction:
+    - {from: "1845", until: "1854", source: "https://www.millisaraylar.gov.tr/Lokasyon/8/Beykoz-Mecidiye-Kasri", note: "begun by Mehmed Ali Pasha, governor of Egypt, as a gift to Sultan Abdülmecid I, and finished by his son Said Pasha"}
+  use:
+    - {value: royal pavilion, from: "1854", until: "", source: "https://www.millisaraylar.gov.tr/Lokasyon/8/Beykoz-Mecidiye-Kasri", note: "for the sultans' days out, and later for guests of state"}
+    - {value: orphanage, from: "1918~", until: "", source: "https://tr.wikipedia.org/wiki/Beykoz_Kasrı"}
+    - {value: hospital, from: "192X", until: "", source: "https://www.millisaraylar.gov.tr/Lokasyon/8/Beykoz-Mecidiye-Kasri", note: "for trachoma, a disease of the eyes"}
+    - {value: preventorium, from: "1953", until: "1963", source: "https://www.millisaraylar.gov.tr/Lokasyon/8/Beykoz-Mecidiye-Kasri"}
+    - {value: "children's hospital", from: "1963", until: "1997~", source: "https://www.millisaraylar.gov.tr/Lokasyon/8/Beykoz-Mecidiye-Kasri", note: "for diseases of the chest; the house went to the National Palaces on 23 December 1997, and by the Turkish article was handed over empty in 1999"}
+    - {value: museum, from: "2017-04-11", source: "https://www.millisaraylar.gov.tr/Lokasyon/8/Beykoz-Mecidiye-Kasri"}
+  access: {value: open, source: "https://www.millisaraylar.gov.tr/Lokasyon/8/Beykoz-Mecidiye-Kasri", note: "ticket office 09:00-17:00; 300 TL for foreigners in December 2026, the garden alone 50 TL"}
+  season_rule: {value: "every day but Monday; shut on 1 January and on the first day of Ramazan Bayramı and Kurban Bayramı", source: "https://www.millisaraylar.gov.tr/Lokasyon/8/Beykoz-Mecidiye-Kasri"}
+  visible: something
+  address: "Gazi Yunus Sk. No:51 Yalıköy/Beykoz"
+  website: "https://www.millisaraylar.gov.tr/Lokasyon/8/Beykoz-Mecidiye-Kasri"
+  wikipedia_url: "https://tr.wikipedia.org/wiki/Beykoz_Kasrı"
+  stood: {from: "1854", source: "https://www.millisaraylar.gov.tr/Lokasyon/8/Beykoz-Mecidiye-Kasri"}
+  picture: "Beykoz Mecidiye Pavilion.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://www.millisaraylar.gov.tr/Lokasyon/8/Beykoz-Mecidiye-Kasri"
+  - "https://tr.wikipedia.org/wiki/Beykoz_Kasrı"
+  - "https://www.openstreetmap.org/way/734444059"
+unmodelled: []
+notes: |
+  A two-storey pavilion faced with stone from Italy and white marble of the country, at the top of a wooded park that
+  climbs in terraces from the shore at Hünkâr İskelesi. By its keeper it was the first building of the Bosphorus in
+  masonry and in the new style, older than the palaces of Dolmabahçe and Beylerbeyi.
+  No page read names its architect. Abdülmecid cared little for it; Abdülaziz came often in summer, watched wrestling on
+  the meadow and on 15 October 1869 gave a banquet here for Empress Eugénie. A small garden house called the mountain
+  bath, its walls set with oyster shells, kept its guests cool.
+  The restoration took 2010-2016 by the National Palaces, 2005-2011 by the Turkish article.

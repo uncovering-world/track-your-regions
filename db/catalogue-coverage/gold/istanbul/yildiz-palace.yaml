@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yildiz-palace
+ids: {wikidata: Q911734}
+statements:
+  name: Yıldız Palace
+  alias: [Yıldız Sarayı, Star Palace, Yıldız Sarây-ı Hümâyûnu]
+  shape: area
+  location: {lat: 41.04944, lon: 29.01111}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  construction:
+    - {from: "1798", until: "1808", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the first pavilion, for the mother of Selim III"}
+    - {from: "1866", until: "1866", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the Büyük Mabeyn, for Sultan Abdülaziz"}
+    - {from: "1877", until: "1879", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the first part of the Şale, like a Swiss chalet"}
+    - {until: "1880", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the palace of Abdülhamid II, by the infobox"}
+    - {from: "1889", until: "1889", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the second part of the Şale, for the visit of Wilhelm II, and the theatre"}
+    - {until: "1895", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the porcelain factory, in what is now Yıldız Park, opened in that year"}
+    - {from: "1898", until: "1898", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the third part of the Şale, of stone, for the emperor's second visit"}
+    - {from: "1901", until: "1901", source: "https://istanbulclues.com/yildiz-palace-entrance-fee-opening-hours/", note: "the Küçük Mabeyn"}
+  maker:
+    - {value: Sarkis Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the Büyük Mabeyn, the Malta Pavilion and the first two parts of the Şale"}
+    - {value: Raimondo D'Aronco, role: architect, source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the third part of the Şale, and other new buildings for Abdülhamid II"}
+  use:
+    - {value: royal pavilion, from: "1808~", until: "1877", source: "https://www.haber7.com/yasam/haber/3443465-yildiz-sarayi-ziyarete-acildi-yildiz-sarayinin-tarihsel-ozellikleri-konumu-ve-eserleri", note: "Abdülaziz spent summers in it"}
+    - {value: royal residence, from: "1877-04-07", until: "1922", source: "https://www.haber7.com/yasam/haber/3443465-yildiz-sarayi-ziyarete-acildi-yildiz-sarayinin-tarihsel-ozellikleri-konumu-ve-eserleri", note: "the day Abdülhamid II moved in, for good from January 1878; the seat of government too until 1909, and the last sultan, Vahdeddin, lived here"}
+    - {value: casino, from: "1925", until: "", source: "https://tr.wikipedia.org/wiki/Yıldız_Parkı", note: "the Şale, let to an Italian; ended when Atatürk stepped in"}
+    - {value: war academy, from: "193X", until: "1978", source: "https://tr.wikipedia.org/wiki/Yıldız_Parkı", note: "the buildings on the top of the hill"}
+    - {value: state guest house, until: "", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "for visiting heads of state, after the casino"}
+    - {value: city museum, until: "2024", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the Istanbul City Museum"}
+    - {value: museum, from: "1977", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "a museum in part of the palace since it went to the Ministry of Culture; the palace as a whole since 19 July 2024"}
+  closure:
+    - {from: "2018", until: "2024-07-19", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "for restoration, by the Turkish article from 2019; the day is that of the opening ceremony, and visitors came in from the next (https://www.haber7.com/yasam/haber/3443465-yildiz-sarayi-ziyarete-acildi-yildiz-sarayinin-tarihsel-ozellikleri-konumu-ve-eserleri)"}
+  access: {value: open, source: "https://www.millisaraylar.gov.tr/Lokasyon/5/Yildiz-Sarayi", note: "ticket offices 09:00-17:00; 900 TL for foreigners in December 2026. The Müzekart is not taken in the Harem, the Has Bahçe and the Küçük Mabeyn"}
+  season_rule: {value: "every day but Wednesday; shut on 1 January and on the first day of Ramazan Bayramı and Kurban Bayramı", source: "https://www.millisaraylar.gov.tr/Lokasyon/5/Yildiz-Sarayi", note: "in its first weeks as a museum it was shut on Mondays instead"}
+  visible: something
+  address: "Yıldız Sarayı Müzesi, Yıldız, 34349 Beşiktaş"
+  website: "https://www.millisaraylar.gov.tr/Lokasyon/5/Yildiz-Sarayi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yıldız_Palace"
+  stood: {from: "1808~", source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the first pavilion; the palace of Abdülhamid II is of 1880 by the infobox"}
+  picture: "İstanbul 5717.jpg"
+kinds:
+  palaces-and-residences: {}
+  famous-peoples-places: {type: place-of-death}
+sources:
+  - "https://en.wikipedia.org/wiki/Yıldız_Palace"
+  - "https://tr.wikipedia.org/wiki/Yıldız_Sarayı"
+  - "https://de.wikipedia.org/wiki/Yıldız-Palast"
+  - "https://tr.wikipedia.org/wiki/Yıldız_Parkı"
+  - "https://www.millisaraylar.gov.tr/Lokasyon/5/Yildiz-Sarayi"
+  - "https://www.cnnturk.com/turkiye/yildiz-sarayi-ziyarete-aciliyor-2132355"
+  - "https://www.haber7.com/yasam/haber/3443465-yildiz-sarayi-ziyarete-acildi-yildiz-sarayinin-tarihsel-ozellikleri-konumu-ve-eserleri"
+  - "https://www.turkiyegazetesi.com.tr/kultur-sanat/yildiz-sarayinin-ziyaret-gunleri-degisti-1062630"
+  - "https://istanbulclues.com/yildiz-palace-entrance-fee-opening-hours/"
+  - "https://tr.wikipedia.org/wiki/Dolmabahçe_Sarayı"
+unmodelled:
+  - fact: "The Büyük Mabeyn, the Küçük Mabeyn, the Çit Kasrı, the library of Abdülhamid II and the Has Bahçe of Yıldız Palace could be visited for the first time from July 2024"
+    class: part-state
+    missing: "since when single buildings of a palace can be entered, where they have no files of their own"
+  - fact: "Sultan Mehmed V died in Yıldız Palace"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Not one building but pavilions, offices and workshops in gardens on the hill above Beşiktaş and Ortaköy, 500,000 m2
+  with Yıldız Park, which was its outer garden and has a file. Abdülhamid II left Dolmabahçe for it and ruled from it
+  for 33 years; when he was deposed in 1909 a crowd looted it and burnt a part. Midhat Pasha was tried in it.
+  The English article is behind on one point: it has the Büyük Mabeyn shut to the public, for the president's use since
+  2015.
+  The survey's "Yıldız Şale" names one pavilion of it. Turkey has the palace on its tentative list for World Heritage.

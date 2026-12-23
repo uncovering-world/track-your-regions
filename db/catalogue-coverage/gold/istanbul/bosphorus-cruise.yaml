@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bosphorus-cruise
+statements:
+  name: Bosphorus cruise
+  alias: [Long Bosphorus Tour, Uzun Boğaz Turu, Bosphorus ferry to Anadolu Kavağı]
+  shape: none
+  is_class: true
+  placed_in: {value: Turkey > Istanbul, source: "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/"}
+  held_at:
+    - {value: bosphorus, source: "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/"}
+    - {value: eminonu, source: "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/", note: "the city line Şehir Hatları and Turyol leave from there"}
+    - {value: anadolu-kavagi, source: "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/", note: "where the long cruise turns round, with some three hours ashore"}
+  access: {value: open, source: "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/", note: "by ticket, all year. The city line's long cruise leaves Eminönü at 10:35, takes some 6 hours and costs 640 TL; its short one leaves at 14:40, takes 2 hours and costs 340 TL, in summer only by the price list of the same page. Turyol goes every hour for 1.5 hours, 250 TL (prices of April 2026)"}
+  picture: "Boszporusz körtúra - Isztambul, 2014.10.24 (1).JPG"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://istanbulclues.com/istanbul-bosphorus-cruise-tours/"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://turkeytravelplanner.com/go/Istanbul/Sights/Bosphorus/index.html"
+unmodelled:
+  - fact: "Several firms run Bosphorus cruises, from Eminönü, Kabataş and other piers, by day, at sunset and with dinner"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The boat trip most visitors to Istanbul take: up the strait between Europe and Asia past palaces, wooden yalıs and the
+  two fortresses, and under the bridges. The long cruise of the city line goes as far as Anadolu Kavağı near the Black
+  Sea, where people have lunch and climb to Yoros Castle before the boat turns back at 15:00. The short ones do not land
+  and turn round part of the way. Dentur's boats leave from Kabataş.
+  At weekends the open decks of the long cruise fill up, and Wikivoyage advises being there early. The ordinary ferry
+  from Eminönü to Sarıyer and Rumeli Kavağı sails the same water for the price of a city ticket.

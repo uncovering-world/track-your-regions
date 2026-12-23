@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fatih-sultan-mehmet-bridge
+ids: {wikidata: Q369967}
+statements:
+  name: Fatih Sultan Mehmet Bridge
+  alias: [Fatih Sultan Mehmet Köprüsü, FSM Köprüsü, Second Bosphorus Bridge, İkinci Köprü, İkinci Boğaziçi Köprüsü]
+  shape: line
+  location: {lat: 41.0913, lon: 29.062}
+  line: {osm: way/23235398}
+  length_km: {value: 1.51, source: "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge"}
+  placed_in:
+    - Turkey > Istanbul > Beykoz
+    - Turkey > Istanbul > Sarıyer
+  construction:
+    - {from: "1985", until: "1988-05-29", source: "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge", note: "the first stone was laid on 29 May 1985 and work began on 4 December, by the Turkish article"}
+  maker:
+    - {value: Freeman Fox & Partners, role: designer, source: "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge"}
+    - {value: BOTEK Bosphorus Technical Consulting Corp., role: designer, source: "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge"}
+    - {value: William Brown, role: designer, source: "https://de.wikipedia.org/wiki/Fatih-Sultan-Mehmet-Brücke", note: "of Freeman Fox & Partners"}
+    - {value: IHI Corporation, role: builder, source: "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge"}
+    - {value: Mitsubishi Heavy Industries, role: builder, source: "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge"}
+    - {value: Nippon Kokan, role: builder, source: "https://tr.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Köprüsü"}
+    - {value: Impregilo, role: builder, source: "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge"}
+    - {value: STFA, role: builder, source: "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge"}
+  use:
+    - {value: road bridge, from: "1988-07-03", source: "https://tr.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Köprüsü", note: "for a toll; the English article has it opened on 3 June"}
+  access: {value: restricted, source: "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge", note: "by car or bus; nobody may walk over it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge"
+  stood: {from: "1988-05-29", source: "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge"}
+  picture: "Fatih Sultan Mehmet Bridge1.JPG"
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge"
+  - "https://tr.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Köprüsü"
+  - "https://de.wikipedia.org/wiki/Fatih-Sultan-Mehmet-Brücke"
+unmodelled: []
+notes: |
+  The second bridge over the Bosphorus, some 5 km north of the first, by the fortress of Rumeli Hisarı: it crosses near
+  the narrowest water, where Mehmed II, whose name it has, put up his castle to close the strait. The span between its
+  towers is 1,090 m, 16 m more than the first one's, and the road hangs 64 m above the water.
+  Unlike the first, its towers stand up on the slopes and not at the water's edge. It carries the motorway from Edirne
+  to Ankara and some 150,000 vehicles a day.

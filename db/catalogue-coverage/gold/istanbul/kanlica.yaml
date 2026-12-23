@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kanlica
+ids: {wikidata: Q6645927}
+statements:
+  name: Kanlıca
+  shape: area
+  location: {lat: 41.1, lon: 29.06583}
+  outline: {osm: relation/9578450}
+  placed_in: Turkey > Istanbul > Beykoz
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus", note: "a pier with cafés; ferries call"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kanlıca"
+  picture: "Kanlıca Pier.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kanlıca"
+  - "https://tr.wikipedia.org/wiki/Kanlıca"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+unmodelled: []
+notes: |
+  A village on the Asian shore just north of the Fatih Sultan Mehmet Bridge, known for its yoghurt, which is eaten by
+  the pier with powdered sugar on top.
+  Old wooden yalıs line the water. The Khedive Palace stands on the hill behind.
+  The İskender Pasha Mosque by the pier was built by Sinan in 1559-1560; it was pulled down for a wider road, and
+  today's is of the 20th century (Wikivoyage).
+  In the cemetery above the water lie the musicians Barış Manço and Kayahan and the journalist Sedat Simavi.
+  The yearly swim across the Bosphorus, 6.5 km, starts from the pier.

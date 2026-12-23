@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sariyer
+ids: {wikidata: Q857107}
+statements:
+  name: Sarıyer
+  alias: [Sarıyar, Simas]
+  shape: area
+  location: {lat: 41.16694, lon: 29.05722}
+  placed_in: Turkey > Istanbul > Sarıyer
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul", note: "the ordinary ferry from Eminönü stops here, and from the pier bus 150 goes to Rumelifeneri and boats to Anadolu Kavağı"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sarıyer"
+  picture: "Sariyer.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sarıyer"
+  - "https://tr.wikipedia.org/wiki/Sarıyer"
+  - "https://de.wikipedia.org/wiki/Sarıyer"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+  - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"
+unmodelled: []
+notes: |
+  The old fishing village near the northern end of the Bosphorus on the European side, with a fish market and a long row
+  of fish restaurants that the city comes to at weekends. Boats cross from it to Anadolu Kavağı.
+  In the 18th century people of the court began to build yalıs on this shore, and in the 19th the embassies their summer
+  houses. It stayed quiet until the 1950s, when it was a holiday place.
+  The name is read in many ways; the one the Turkish article finds sound is the yellow slope, after the clay of the
+  hills behind. Its first name was Simas.
+  Wikidata's item is the whole district, from Rumeli Hisarı to the Black Sea, with 350,454 people in 2022, and its point
+  lies up the hill. This file is of the village by the pier, and the point is the English article's.

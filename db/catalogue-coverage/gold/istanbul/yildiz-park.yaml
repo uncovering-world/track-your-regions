@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yildiz-park
+ids: {wikidata: Q1818005}
+statements:
+  name: Yıldız Park
+  alias: [Yıldız Parkı, Yıldız Korusu]
+  shape: area
+  location: {lat: 41.04833, lon: 29.01556}
+  outline: {osm: relation/6606776}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  construction:
+    - {from: "1861", until: "1876", source: "https://www.haber7.com/yasam/haber/3443465-yildiz-sarayi-ziyarete-acildi-yildiz-sarayinin-tarihsel-ozellikleri-konumu-ve-eserleri", note: "the Malta and Çadır pavilions, for Abdülaziz: the years are his reign's"}
+    - {from: "1877", until: "", source: "https://tr.wikipedia.org/wiki/Yıldız_Parkı", note: "the grove behind Çırağan Palace enlarged into the walled outer garden of Yıldız Palace"}
+  maker:
+    - {value: Sarkis Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Yıldız_Palace", note: "the Malta pavilion"}
+    - {value: G. Le Roy, role: designer, source: "https://de.wikipedia.org/wiki/Yıldız-Park", note: "a French landscape architect, by the German article"}
+  use:
+    - {value: hunting ground, from: "15XX", until: "", source: "https://en.wikipedia.org/wiki/Yıldız_Park", note: "of the sultans, from Süleyman I"}
+    - {value: palace garden, until: "", source: "https://en.wikipedia.org/wiki/Yıldız_Park", note: "kept for the palace under Abdülhamid II"}
+    - {value: public park, from: "1941", source: "https://de.wikipedia.org/wiki/Yıldız-Palast", note: "the Turkish article has the name after 1940 and the grove the city's in the 1930s"}
+  access: {value: open, source: "https://visit.istanbul/yildiz-park", note: "free, every day from early in the morning until late at night"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yıldız_Park"
+  stood: {from: "1941", source: "https://de.wikipedia.org/wiki/Yıldız-Palast"}
+  picture: "Yildiz Park 02.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Yıldız_Park"
+  - "https://tr.wikipedia.org/wiki/Yıldız_Parkı"
+  - "https://de.wikipedia.org/wiki/Yıldız-Park"
+  - "https://visit.istanbul/yildiz-park"
+  - "https://www.millisaraylar.gov.tr/Lokasyon/5/Yildiz-Sarayi"
+  - "https://de.wikipedia.org/wiki/Yıldız-Palast"
+  - "https://www.haber7.com/yasam/haber/3443465-yildiz-sarayi-ziyarete-acildi-yildiz-sarayinin-tarihsel-ozellikleri-konumu-ve-eserleri"
+  - "https://en.wikipedia.org/wiki/Yıldız_Palace"
+unmodelled:
+  - fact: "The deposed Sultan Murad V was held for a time in the Malta pavilion of Yıldız Park"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The wooded slope between Yıldız Palace and Çırağan Palace, once the outer garden of the one and the back garden of the
+  other, now the city's park for picnics and views of the Bosphorus. One gate is on Çırağan Caddesi, by the shore, the
+  other on Palanga Caddesi above. The Malta and the Çadır pavilions serve food; the porcelain factory still works in it;
+  the Şale pavilion is the National Palaces'. The palace's keeper counts the park as the third part of the palace, but
+  it has gates of its own and no ticket, and a walk in it is no visit to the palace. A hanging bridge of 122 m crosses a
+  pond.
+  How large it is each page tells in its own way: 368,751 m2 (Turkish article), 46.7 ha (visit.istanbul), 25 acres
+  (English article), 160 ha (German article). The Touring and Automobile Club kept it from 1979 to 1994. The city's
+  guide has Abdülhamid open it to the public in the 19th century; the English article has it kept for the palace in his
+  time.

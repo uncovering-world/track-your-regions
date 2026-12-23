@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rumeli-hisari
+ids: {wikidata: Q90801}
+statements:
+  name: Rumeli Hisarı
+  alias: [Rumelihisarı, Rumeli Fortress, Rumelian Fortress, Roumeli Hissar, Boğazkesen, Yenice Hisar, Kulle-i Cedide]
+  shape: area
+  location: {lat: 41.08472, lon: 29.05611}
+  outline: {osm: relation/7318154}
+  placed_in: Turkey > Istanbul > Sarıyer
+  construction:
+    - {from: "1452-03", until: "1452-08", source: "https://muze.gov.tr/muze-detay?DistId=MRK&SectionId=HIS01", note: "for Mehmed II, in some 90 days; the English article has the building begin on 15 April"}
+    - {from: "1955-05-16", until: "1958-05-29", source: "https://en.wikipedia.org/wiki/Rumelihisarı", note: "the open-air stage, built in the restoration of those years, by https://tr.wikipedia.org/wiki/Rumeli_Hisarı"}
+    - {from: "2013~", until: "2015", source: "https://tr.wikipedia.org/wiki/Rumeli_Hisarı", note: "the mosque inside, built anew beside what is left of the old minaret, where the open-air stage had been"}
+  use:
+    - {value: fortification, from: "1452", until: "18XX", source: "https://en.wikipedia.org/wiki/Rumelihisarı", note: "to close the Bosphorus before the siege of Constantinople; its guns later saluted the sultan"}
+    - {value: customs post, from: "1453", until: "", source: "https://en.wikipedia.org/wiki/Rumelihisarı"}
+    - {value: prison, from: "15XX", until: "", source: "https://muze.gov.tr/muze-detay?DistId=MRK&SectionId=HIS01", note: "in the 17th century mostly for foreign prisoners of war, by the English article"}
+    - {value: residential, from: "18XX", until: "1953", source: "https://en.wikipedia.org/wiki/Rumelihisarı", note: "a quarter of small wooden houses within the walls"}
+    - {value: theatre, from: "195X", until: "200X", source: "https://tr.wikipedia.org/wiki/Rumeli_Hisarı", note: "on the open-air stage"}
+    - {value: museum, from: "1960", source: "https://en.wikipedia.org/wiki/Rumelihisarı", note: "since 1968 by the ministry's page"}
+    - {value: concert venue, from: "1989", until: "2008", source: "https://tr.wikipedia.org/wiki/Rumeli_Hisarı", note: "the Rumeli Hisarı concerts, on the open-air stage laid out in the 1950s; stopped in 2006 and held for the last time in 2008"}
+  closure: {from: "2020~", source: "https://www.gzt.com/gundem/fatih-sultan-mehmet-rekor-surede-bitirmisti-rumeli-hisarinda-bitmeyen-restorasyon-icin-yargi-hamlesi-4260605", note: "for restoration: shut for six and a half years by the page of 13 September 2026"}
+  access: {value: none, source: "https://www.gzt.com/gundem/fatih-sultan-mehmet-rekor-surede-bitirmisti-rumeli-hisarinda-bitmeyen-restorasyon-icin-yargi-hamlesi-4260605", note: "the whole site is shut for restoration, with no day of reopening; seen from the shore road and the water. The ministry's page still lists it as open in December 2026, for 6 euros"}
+  visible: something
+  address: "Yahya Kemal Caddesi No: 42, Rumelihisarı Mahallesi, 34470 Sarıyer"
+  website: "https://muze.gov.tr/muze-detay?DistId=MRK&SectionId=HIS01"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rumelihisarı"
+  stood: {from: "1452", source: "https://en.wikipedia.org/wiki/Rumelihisarı"}
+  picture: "Twierdza Rumeli Istambuł RB1.jpg"
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rumelihisarı"
+  - "https://tr.wikipedia.org/wiki/Rumeli_Hisarı"
+  - "https://de.wikipedia.org/wiki/Rumeli_Hisarı"
+  - "https://muze.gov.tr/muze-detay?DistId=MRK&SectionId=HIS01"
+  - "https://www.rumelihisari.info/"
+  - "https://www.turkiyegazetesi.com.tr/kultur-sanat/rumeli-hisarinin-hali-konfederasyonu-isyan-ettirdi-bizansin-isgal-edemedigi-yeri-sant-1815721"
+  - "https://visit.istanbul/rumeli-fortress"
+  - "https://www.gzt.com/gundem/fatih-sultan-mehmet-rekor-surede-bitirmisti-rumeli-hisarinda-bitmeyen-restorasyon-icin-yargi-hamlesi-4260605"
+unmodelled: []
+notes: |
+  The fortress Mehmed II put up at the narrowest point of the Bosphorus, across from the older Anadolu Hisarı, to cut
+  Constantinople off from the Black Sea in the year before he took it. Three great towers, joined by walls that climb
+  the hill, carry the names of the viziers who answered for them: Çandarlı Halil, Zağanos and Saruca Pasha. The largest
+  is 28 m high and the walls are up to 7 m thick; the whole covers 31,250 m2.
+  Cannon, cannonballs and a piece of the chain said to have closed the Golden Horn stand in the garden. It is seen best
+  from the water and from the shore road (rumelihisari.info).
+  The earthquake of 1509 and a fire in 1746 damaged it, and Selim III had it mended. The architects Cahide Tamer, Selma
+  Emler and Mualla Eyüboğlu Anhegger led the restoration of the 1950s, for which the houses inside were pulled down; the
+  English article dates the works from 16 May 1955 to 29 May 1958.
+  The city has restored it since about 2020 or 2021, by the Turkish article since 2022.

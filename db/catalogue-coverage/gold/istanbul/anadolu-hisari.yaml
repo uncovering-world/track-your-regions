@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: anadolu-hisari
+ids: {wikidata: Q81650}
+statements:
+  name: Anadolu Hisarı
+  alias: [Anadoluhisarı, Anatolian Fortress, Anatolian Citadel, Anadolu Citadel, Güzelce Hisar, Akçahisar]
+  shape: point
+  location: {lat: 41.08194, lon: 29.06694}
+  placed_in: Turkey > Istanbul > Beykoz
+  construction:
+    - {from: "1393", until: "1394", source: "https://en.wikipedia.org/wiki/Anadoluhisarı", note: "for Bayezid I; the Turkish article gives 1395"}
+    - {from: "1451~", until: "1452~", source: "https://tr.wikipedia.org/wiki/Anadolu_Hisarı", note: "the outer walls, added by Mehmed II while he built Rumeli Hisarı"}
+  use:
+    - {value: fortification, from: "1394", until: "16XX", source: "https://www.arkitera.com/en/project/anatolian-citadel-museum/", note: "a watch on the strait, last against Cossack raids"}
+    - {value: customs post, from: "1453~", until: "", source: "https://en.wikipedia.org/wiki/Anadoluhisarı"}
+    - {value: prison, from: "1453~", until: "", source: "https://en.wikipedia.org/wiki/Anadoluhisarı", note: "a military one"}
+    - {value: museum, from: "2023", source: "https://www.arkitera.com/en/project/anatolian-citadel-museum/", note: "the city's Anadolu Hisarı Müzesi, on the anniversary of the conquest"}
+  closure:
+    - {from: "199X", until: "2023", source: "https://www.sozcu.com.tr/600-yillik-anadolu-hisari-restore-edildi-muze-oluyor-wp6981501"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus", note: "10:00-17:30, 10 euros (entry of November 2026). The English article still has it shut to the public"}
+  season_rule: {value: "every day but Monday", source: "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Anadoluhisarı"
+  stood: {from: "1394", source: "https://en.wikipedia.org/wiki/Anadoluhisarı"}
+  picture: "Anadolu Hisarı in 2024 (cropped).jpg"
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Anadoluhisarı"
+  - "https://tr.wikipedia.org/wiki/Anadolu_Hisarı"
+  - "https://de.wikipedia.org/wiki/Anadolu_Hisarı"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+  - "https://www.arkitera.com/en/project/anatolian-citadel-museum/"
+  - "https://www.sozcu.com.tr/600-yillik-anadolu-hisari-restore-edildi-muze-oluyor-wp6981501"
+unmodelled: []
+notes: |
+  A small castle where the stream Göksu runs into the Bosphorus, at its narrowest point and across from Rumeli Hisarı.
+  By the English article it is the oldest Turkish building left in Istanbul. Bayezid I built it to blockade
+  Constantinople; Mehmed II, his great-grandson, took the city from both castles.
+  A square main tower, 25 m high, stands within its walls, and the whole covers 7,000 m2. A road runs through the middle
+  of it.
+  It was restored in 1991-1993 and again by the city from 2021, which opened the wall walks and terraces to visitors.
+  Half an hour is enough for it (Wikivoyage). Old wooden houses stand round it.

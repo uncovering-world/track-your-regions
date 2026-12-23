@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khedive-palace
+ids: {wikidata: Q6401196}
+statements:
+  name: Khedive Palace
+  alias: [Hıdiv Kasrı, Hidiv Kasrı, "Khedive's Palace", "Khedive's Pavilion", "Khedive's Mansion", Çubuklu Palace, Çubuklu Sarayı]
+  shape: point
+  location: {lat: 41.105, lon: 29.0738}
+  outline: {osm: way/312153675}
+  placed_in: Turkey > Istanbul > Beykoz
+  construction:
+    - {until: "1907", source: "https://tr.wikipedia.org/wiki/Hidiv_Kasrı", note: "for Abbas Hilmi Pasha, the last khedive of Egypt, who had bought two wooden yalıs here in 1903 and pulled them down"}
+  maker:
+    - {value: Delfo Seminati, role: architect, source: "https://tr.wikipedia.org/wiki/Hidiv_Kasrı"}
+  use:
+    - {value: summer residence, from: "1907", until: "1937", source: "https://tr.wikipedia.org/wiki/Hidiv_Kasrı", note: "of the khedive, whose family stayed until the city bought it"}
+    - {value: hotel, from: "1984", until: "", source: "https://tr.wikipedia.org/wiki/Hidiv_Kasrı", note: "on the upper floors, by the English article"}
+    - {value: restaurant, from: "1984", source: "https://en.wikipedia.org/wiki/Khedive's_Palace", note: "in the halls, run by the Touring and Automobile Club until 1994; since the works that began about 2021 Beltur, the city's firm, serves only in the garden (https://beltur.istanbul/tr/toplanti-ve-davetler/detay/hidiv-kasri)"}
+  access: {value: restricted, source: "https://beltur.istanbul/tr/toplanti-ve-davetler/detay/hidiv-kasri", note: "the house is shut for restoration and only the restaurant in its garden, Hıdiv Yol Boyu, serves (page read in December 2026); Wikivoyage says too that the house has been closed for years"}
+  visible: something
+  address: "Çubuklu Mahallesi, Hıdiv Kasrı Caddesi, 34805 Beykoz"
+  website: "https://beltur.istanbul/tr/toplanti-ve-davetler/detay/hidiv-kasri"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khedive's_Palace"
+  stood: {from: "1907", source: "https://en.wikipedia.org/wiki/Khedive's_Palace"}
+  picture: "Khedive Palace in 2026.jpg"
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Khedive's_Palace"
+  - "https://tr.wikipedia.org/wiki/Hidiv_Kasrı"
+  - "https://de.wikipedia.org/wiki/Khedivenpalast"
+  - "https://beltur.istanbul/tr/toplanti-ve-davetler/detay/hidiv-kasri"
+  - "https://en.wikivoyage.org/wiki/Istanbul/Asian_Bosphorus"
+  - "https://visit.istanbul/hidiv-ismail-pasha-grove"
+unmodelled:
+  - fact: "The house of the Khedive Palace has been shut for restoration since about 2021, while its grove and a restaurant in the garden are open"
+    class: part-state
+    missing: "the closure of the building of a place while its grounds are open"
+  - fact: "The English article has the Khedive Palace designed by Antonio Lasciac working with Delfo Seminati; the Turkish and the German one name Seminati alone"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  A summer house in Art Nouveau on a wooded hill above Çubuklu, with a square tower that is seen from the other shore.
+  Its halls lie in a ring round a pool; a fountain in the entrance rises to a roof of stained glass, and the lift was
+  worked by steam. The grove has steep walking paths and one of Istanbul's largest rose gardens, and the city holds a
+  part of its tulip festival in it in April. Its size is 188,651 m2 by the Turkish article and 270 dönüm by Beltur; the
+  270 acres of the English article and of visit.istanbul put the wrong unit to that figure.
+  The khedive's second wife, Javidan Hanım, wrote that she saw to the inside and laid out the gardens. The house stood
+  empty and neglected until the Touring and Automobile Club, under Çelik Gülersoy, restored it for 1984; it was restored
+  again in 1994-1996, and the German article gives 2014-2016 instead.
+  visit.istanbul calls the grove Hidiv İsmail Pasha's, after an earlier khedive, and says that he bought it; the
+  articles give it to Abbas Hilmi.

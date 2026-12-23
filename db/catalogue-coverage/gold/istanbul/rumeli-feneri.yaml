@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rumeli-feneri
+ids: {wikidata: Q1891764}
+statements:
+  name: Rumelifeneri
+  alias: [Rumeli Feneri, Fanarion, Fanarakion]
+  shape: area
+  location: {lat: 41.23333, lon: 29.11667}
+  placed_in: Turkey > Istanbul > Sarıyer
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Istanbul", note: "bus 150 from the pier of Sarıyer, about every 25 minutes"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rumelifeneri,_Istanbul"
+  picture: "Rumeli Feneri, Sarıyer p2.JPG"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rumelifeneri,_Istanbul"
+  - "https://tr.wikipedia.org/wiki/Rumelifeneri"
+  - "https://tr.wikipedia.org/wiki/Rumeli_Feneri"
+  - "https://en.wikivoyage.org/wiki/Istanbul"
+unmodelled: []
+notes: |
+  A fishing village on the cliffs where the Bosphorus meets the Black Sea, some 25 km from the centre, with a fishing
+  harbour and fish restaurants for a day out. It is named after its lighthouse, 30 m high, which shines from 58 m above
+  the sea and marks the northern end of the strait with the one at Anadolufeneri.
+  It was first lit on 15 May 1856, for the French and British ships of the Crimean war, and the tomb of Sarı Saltuk is
+  inside the tower. An older light here is told of since the 15th century.
+  A fort begun in 1768 or 1769 stands outside the village, in ruins. The rocks before the harbour are the Clashing Rocks
+  of the Argonauts, in the story.
+  Before the First World War Greeks lived here, some 900 of them, round a church of Saint George; by the Turkish article
+  nearly all who live here today descend from people of Rize who came after the war of 1877-1878.

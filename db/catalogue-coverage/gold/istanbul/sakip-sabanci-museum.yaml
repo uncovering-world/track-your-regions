@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sakip-sabanci-museum
+ids: {wikidata: Q3395851}
+statements:
+  name: Sakıp Sabancı Museum
+  alias: [Sakıp Sabancı Müzesi, SSM, Atlı Köşk]
+  shape: point
+  location: {value: {lat: 41.10602, lon: 29.05563}, source: "https://www.openstreetmap.org/node/554083364"}
+  placed_in: Turkey > Istanbul > Sarıyer
+  construction:
+    - {from: "1923~", until: "1927", source: "https://tr.wikipedia.org/wiki/Sakıp_Sabancı_Müzesi", note: "the house of today, for Prince Mehmed Ali Hasan of Egypt, in place of an older yalı"}
+  maker:
+    - {value: Edouard De Nari, role: architect, source: "https://tr.wikipedia.org/wiki/Sakıp_Sabancı_Müzesi"}
+  use:
+    - {value: residence, from: "1927", until: "1999", source: "https://en.wikipedia.org/wiki/Sakıp_Sabancı_Museum", note: "a summer house of the Egyptian princes, then from 1951 of the Sabancı family"}
+    - {value: museum, from: "2002-06", source: "https://en.wikipedia.org/wiki/Sakıp_Sabancı_Museum", note: "of Sabancı University, which has had the house since 1998"}
+  access: {value: open, source: "https://www.sakipsabancimuzesi.org/en/visit", note: "10:00-18:00, last entry 17:30; 450 TL, free on Tuesdays (December 2026)"}
+  season_rule: {value: "every day but Monday; shut on 1 January and on the first days of Ramazan Bayramı and Kurban Bayramı", source: "https://www.sakipsabancimuzesi.org/en/visit"}
+  visible: something
+  address: "Sakıp Sabancı Caddesi No:42, Emirgan, 34467 Istanbul"
+  website: "https://www.sakipsabancimuzesi.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sakıp_Sabancı_Museum"
+  stood: {from: "1927", source: "https://tr.wikipedia.org/wiki/Sakıp_Sabancı_Müzesi", note: "the house"}
+  picture: "SSM Atli Kosk.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sakıp_Sabancı_Museum"
+  - "https://tr.wikipedia.org/wiki/Sakıp_Sabancı_Müzesi"
+  - "https://de.wikipedia.org/wiki/Sakıp_Sabancı_Müzesi"
+  - "https://www.sakipsabancimuzesi.org/en/visit"
+  - "https://www.openstreetmap.org/node/554083364"
+unmodelled:
+  - fact: "Hacı Ömer Sabancı lived in the Atlı Köşk until he died in 1966, and Sakıp Sabancı from 1969 to 1999"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  An art museum in a family house in a garden above the shore at Emirgan, with a modern gallery beside it for the
+  exhibitions that made its name: Picasso in 2005, then Rodin, Dalí and Monet. Its own collection is of Ottoman
+  calligraphy, some 400 pieces, and of Turkish painting of the 19th and 20th centuries. The rooms on the ground floor
+  are kept as the Sabancı family lived in them.
+  The name Atlı Köşk, the house with the horse, comes from a bronze of 1864 by Louis Daumas that Hacı Ömer Sabancı put
+  in the garden.
+  An older house on the ground belonged to pashas; Abdülhamid II gave it to Nikola of Montenegro, in 1884 or 1889, and
+  it was that country's embassy until 1913. By the Turkish article it was pulled down for De Nari's house; the English
+  one has De Nari redesign it.

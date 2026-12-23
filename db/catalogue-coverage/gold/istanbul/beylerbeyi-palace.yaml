@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beylerbeyi-palace
+ids: {wikidata: Q794349}
+statements:
+  name: Beylerbeyi Palace
+  alias: [Beylerbeyi Sarayı]
+  shape: point
+  location: {lat: 41.0425, lon: 29.04}
+  outline: {osm: way/61736367}
+  placed_in: Turkey > Istanbul > Üsküdar
+  construction:
+    - {from: "1829", until: "1832", source: "https://www.millisaraylar.gov.tr/Lokasyon/4/Beylerbeyi-Sarayi", note: "the Marble Pavilion in the garden, a hunting lodge of Mahmud II"}
+    - {until: "1832", source: "https://tr.wikipedia.org/wiki/Beylerbeyi_Sarayı", note: "the first palace, of wood, for Mahmud II"}
+    - {from: "1863-08-06", until: "1865-04-21", source: "https://tr.wikipedia.org/wiki/Beylerbeyi_Sarayı", note: "the palace of Abdülaziz: the building was done in 1864, and it was opened on 21 April 1865 with its furniture in place. The English article has it built from 1861"}
+  maker:
+    - {value: Sarkis Balyan, role: architect, source: "https://tr.wikipedia.org/wiki/Beylerbeyi_Sarayı"}
+    - {value: Agop Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Beylerbeyi_Palace", note: "his brother; the Turkish article names Sarkis alone"}
+  use:
+    - {value: royal residence, from: "1832", until: "", source: "https://tr.wikipedia.org/wiki/Beylerbeyi_Sarayı", note: "a summer palace"}
+    - {value: state guest house, from: "1865", until: "", source: "https://en.wikipedia.org/wiki/Beylerbeyi_Palace", note: "Empress Eugénie and Franz Joseph stayed in 1869, and the Shah of Iran, by the Turkish article, in 1934"}
+    - {value: hospital, from: "1877~", until: "", source: "https://tr.wikipedia.org/wiki/Beylerbeyi_Sarayı", note: "refugees and then wounded soldiers were lodged here in the Russo-Turkish war"}
+    - {value: place of house arrest, from: "1912~", until: "1918-02-10", source: "https://tr.wikipedia.org/wiki/Beylerbeyi_Sarayı", note: "of the deposed Abdülhamid II"}
+    - {value: museum, source: "https://tr.wikipedia.org/wiki/Beylerbeyi_Sarayı", note: "a palace museum; the pages read do not give the year it opened"}
+  access: {value: open, source: "https://www.millisaraylar.gov.tr/Lokasyon/4/Beylerbeyi-Sarayi", note: "ticket office 09:00-17:00; 800 TL for foreigners in December 2026, the garden alone 100 TL. The main building can be visited"}
+  season_rule: {value: "every day but Monday; shut on 1 January and on the first day of Ramazan Bayramı and Kurban Bayramı", source: "https://www.millisaraylar.gov.tr/Lokasyon/4/Beylerbeyi-Sarayi"}
+  visible: something
+  address: "Beylerbeyi Mah. Abdullah Ağa Cad. No:12, Beylerbeyi/Üsküdar"
+  website: "https://www.millisaraylar.gov.tr/Lokasyon/4/Beylerbeyi-Sarayi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beylerbeyi_Palace"
+  stood:
+    - {from: "1832", until: "1861", reason: demolished, source: "https://tr.wikipedia.org/wiki/Beylerbeyi_Sarayı", note: "the wooden palace, unused after a fire in 1851; the palace's keeper has it burn down"}
+    - {from: "1865", source: "https://en.wikipedia.org/wiki/Beylerbeyi_Palace"}
+  picture: "Bosfor B17-35.jpg"
+kinds:
+  palaces-and-residences: {}
+  famous-peoples-places: {type: place-of-death}
+sources:
+  - "https://www.millisaraylar.gov.tr/Lokasyon/4/Beylerbeyi-Sarayi"
+  - "https://en.wikipedia.org/wiki/Beylerbeyi_Palace"
+  - "https://tr.wikipedia.org/wiki/Beylerbeyi_Sarayı"
+  - "https://de.wikipedia.org/wiki/Beylerbeyi-Palast"
+  - "https://visit.istanbul/beylerbeyi-palace"
+unmodelled:
+  - fact: "The two sea pavilions of Beylerbeyi Palace, its upper terraces and the Yellow, the Marble and the Stable pavilions are shut to visitors, while the main building is open"
+    class: part-state
+    missing: "the closure of parts of a palace while the rest is open"
+  - fact: "Sultan Abdülhamid II spent his last six years under house arrest in Beylerbeyi Palace and died there on 10 February 1918"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The sultans' summer palace on the Asian shore, today beside the Bosphorus Bridge, with 24 rooms and 6 halls. It is
+  seen best from the water, where two small bathing pavilions stand on the quay, one for the harem and one for the men.
+  A pool lies in the hall of the ground floor, and Abdülaziz, who loved the sea, had ships painted on the ceilings.
+  Egyptian mats cover the floors. Eugénie liked a window of her room so well that she had it copied in the Tuileries.
+  About 70 dönüm of terraced garden are left.
+  A wooden palace of Mahmud II stood here before; a fire broke out in it in 1851 with Abdülmecid inside, and it was
+  pulled down.
+  Vedat Tek repaired the palace in 1909. A world conference of women met in it in 1935, by the German article.
+  The city's guide, visit.istanbul, puts it in the reign of Abdülmecid I and names Garabet and Nigoğayos Balyan as its
+  architects; the articles and the palace's keeper do not.

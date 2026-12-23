@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ortakoy
+ids: {wikidata: Q2249546}
+statements:
+  name: Ortaköy
+  alias: [Ayios Fokas, Arkheion]
+  shape: area
+  location: {lat: 41.04806, lon: 29.02361}
+  placed_in: Turkey > Istanbul > Beşiktaş
+  access: {value: open, source: "https://istanbulclues.com/istanbul-ortakoy-neighborhood/", note: "a square on the water and the lanes behind it (page of January 2025)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ortaköy"
+  picture: "Istanbul - Ortaköy.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ortaköy"
+  - "https://tr.wikipedia.org/wiki/Ortaköy,_Beşiktaş"
+  - "https://de.wikipedia.org/wiki/Ortaköy_(Istanbul)"
+  - "https://istanbulclues.com/istanbul-ortakoy-neighborhood/"
+unmodelled:
+  - fact: "The architect Bruno Taut lived in exile in a hillside house above Ortaköy"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The Balyan family of architects, the writer Hagop Baronyan and the poet Mıgırdıç Beşiktaşlıyan lived in Ortaköy, and the British writer Emilia Hornby rented a house there during the Crimean War"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The old village at the European foot of the Bosphorus Bridge. Its square on the water, with the Ortaköy Mosque on one
+  side and the bridge above, is where Istanbul takes its photographs; stalls sell handicrafts, and kumpir, a stuffed
+  baked potato, belongs to it. Cafés, bars and clubs keep it awake at night. The city's district council laid the square
+  out as it is between 1989 and 1992.
+  A mosque, the Greek church of Ayios Fokas and the Etz Ahayim synagogue stand close together, for Turks, Greeks,
+  Armenians and Jews lived in it side by side until the middle of the 20th century. The synagogue goes back to the 17th
+  century, to families burned out near the Grand Bazaar in 1618.
+  The church and the monastery before it gave the place its Byzantine name.
+  The Esma Sultan Yalısı, burnt out in 1975, has been an event venue since 2001, new inside its burnt walls.
+  An attack on the nightclub Reina on 1 January 2017 killed 39.
+  Wikidata's point lies up the hill from the square; the three articles' point is used.

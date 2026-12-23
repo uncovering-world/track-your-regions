@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: golden-horn
+ids: {wikidata: Q179839}
+statements:
+  name: Golden Horn
+  alias: [Haliç, Altın Boynuz, Chrysokeras, Χρυσοκέρας]
+  shape: area
+  location: {lat: 41.02917, lon: 28.96111}
+  outline: {osm: relation/2791545}
+  placed_in:
+    - Turkey > Istanbul > Beyoğlu
+    - Turkey > Istanbul > Eyüpsultan
+    - Turkey > Istanbul > Fatih
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Golden_Horn", note: "parks and paths along the shores; an hourly ferry from Üsküdar and Karaköy goes up it, and tram T5 follows its south-western shore from Eminönü"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Golden_Horn"
+  picture: "Istanbul panorama (16293921746).jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Golden_Horn"
+  - "https://tr.wikipedia.org/wiki/Haliç"
+  - "https://de.wikipedia.org/wiki/Goldenes_Horn_(Türkei)"
+  - "https://istanbulclues.com/istanbul-golden-horn-map/"
+unmodelled: []
+notes: |
+  The inlet of the Bosphorus that parts the old city from Galata and Beyoğlu, 7.5 km long and 750 m across at its mouth:
+  the harbour that Byzantium, Constantinople and the Ottoman city lived by. Two streams, the Alibey and the Kağıthane,
+  run into its head beyond Eyüp. Four bridges cross it: the Galata, the metro, the Atatürk and the Haliç bridge.
+  Eminönü, Fener, Balat and Eyüp lie on its south-western shore.
+  A chain closed its mouth. The Rus dragged their boats round it overland in the 10th century, the Venetians broke it in
+  1204, and Mehmed II had ships drawn over the hill of Galata into the Horn in 1453.
+  Factories fouled it until the 1980s, when the mayor Bedrettin Dalan began to clean it; it was cleaner by the 2000s
+  (Turkish article).
+  The name is that of its shape and of the riches or the evening light on it; Haliç means estuary. The ferry of the
+  survey's alias is a way to see it, not the place.
