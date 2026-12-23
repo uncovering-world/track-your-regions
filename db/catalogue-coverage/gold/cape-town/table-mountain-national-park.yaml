@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: table-mountain-national-park
+ids: {wikidata: Q1818952}
+statements:
+  name: Table Mountain National Park
+  alias:
+    - TMNP
+    - Tafelberg Nasionale Park
+    - {value: Cape Peninsula National Park, from: "1998-05-29", until: "2004-05", source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "its first name, from the proclamation to the renaming"}
+  shape: area
+  location: {value: {lat: -33.96667, lon: 18.425}, source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "on Table Mountain itself, the northern of the park's three sections; Wikidata's point, -34.15, 18.37778, is the middle of a park in pieces"}
+  placed_in: South Africa > Western Cape > Cape Town
+  part_of: {value: cape-floral-region-protected-areas, role: component, source: "https://www.sanbi.org/gardens/kirstenboch/natural-vegetation/beyond-the-garden/", note: "one of the protected areas of the World Heritage property"}
+  access:
+    value: open
+    source: "https://www.sanews.gov.za/node/78849"
+    note: "sunrise to sunset. Many parts have no fence and no gate, by GroundUp, and most ask no fee, by Wikivoyage. A fee is taken at Cape of Good Hope with Cape Point, R592 for a foreign adult, at Boulders, R282, and at Newlands, Oudekraal, Silvermine and Tokai, R230, from 1 November 2026 to 31 October 2027 (https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/)"
+  visible: something
+  website: {value: "https://www.sanparks.org/parks/table-mountain", source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park"
+  picture: "P1000280 Table Mountain from slopes of Lion's Head.jpg"
+  outline: {osm: relation/338191}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1818952"
+  - "https://en.wikipedia.org/wiki/Table_Mountain_National_Park"
+  - "https://af.wikipedia.org/wiki/Tafelberg-_Nasionale_Park"
+  - "https://en.wikivoyage.org/wiki/Table_Mountain_National_Park"
+  - "https://www.sanbi.org/gardens/kirstenboch/natural-vegetation/beyond-the-garden/"
+  - "https://www.sanews.gov.za/node/78849"
+  - "https://www.riotimesonline.com/kruger-cape-point-park-fees-1-november-2026/"
+  - "https://www.groundup.org.za/article/sanparks-deploys-boots-on-ground-to-deal-with-crime-on-table-mountain/"
+unmodelled:
+  - fact: "Table Mountain National Park was proclaimed on 29 May 1998; Table Mountain had been a national monument since 1957"
+    class: designation
+    missing: "the declaration of a national park and of a national monument, with their years"
+  - fact: "Orange Kloof, in the northern section of Table Mountain National Park, is specially protected and not open to the public"
+    class: part-state
+    missing: "the state of a part of a park that is shut while the rest is open"
+notes: |
+  The mountains of the Cape Peninsula from Signal Hill to Cape Point, 221 square kilometres by Wikivoyage, kept for their fynbos.
+  The park is not one piece: the city's suburbs part it into three sections, Table Mountain, Silvermine-Tokai and Cape Point.
+  It is an area with one point, on the mountain it is named for, and no `stood`: the land was there before the proclamation.
+  A place inside it says so from its own side, with `within`; the gate and the fee of a piece belong to that piece's file, and
+  here the note of `access` only names them. The cableway and Kirstenbosch set their own prices, and Kirstenbosch is not
+  officially part of the park. A Wild Card waives the park's daily fees.
+  Rangers for visitors' safety were raised from 16 to 40 in 2025, after robberies on the paths; the park asked in December 2025
+  that people walk in groups. SANParks' own site refuses programs and was not opened: its address is the one of the park.

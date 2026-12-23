@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boomslang-canopy-walkway
+statements:
+  name: Boomslang tree canopy walkway
+  alias: [The Boomslang, Centenary Tree Canopy Walkway]
+  shape: point
+  location: {value: {lat: -33.98997, lon: 18.42988}, source: "https://www.openstreetmap.org/way/295960731", note: "on OpenStreetMap's drawing of the walkway; no page read gives its coordinates"}
+  placed_in: South Africa > Western Cape > Cape Town
+  part_of: {value: kirstenbosch, role: feature, source: "https://www.sanbi.org/gardens/kirstenboch/tours/tree-canopy-walkway/"}
+  construction: {from: "2013-06", until: "2014-05-16", source: "https://www.sanbi.org/gardens/kirstenboch/tours/tree-canopy-walkway/"}
+  maker:
+    - {value: Mark Thomas Architects, role: architect, source: "https://www.sanbi.org/gardens/kirstenboch/tours/tree-canopy-walkway/"}
+    - {value: Henry Fagan & Partners, role: designer, source: "https://www.sanbi.org/gardens/kirstenboch/tours/tree-canopy-walkway/", note: "the engineers"}
+  stood: {from: "2014-05-17", source: "https://www.sanbi.org/gardens/kirstenboch/tours/tree-canopy-walkway/", note: "the day it was opened"}
+  access: {value: open, source: "https://www.sanbi.org/gardens/kirstenboch/tours/tree-canopy-walkway/", note: "in the garden's hours; wheelchairs can go on it, with help on the steep paths to it, best from Gate 3"}
+  visible: something
+  website: "https://www.sanbi.org/gardens/kirstenboch/tours/tree-canopy-walkway/"
+  picture: "Boomslang Kirstenbosch 1.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.sanbi.org/gardens/kirstenboch/tours/tree-canopy-walkway/"
+  - "https://www.sanbi.org/gardens/kirstenboch/visitor-information/information/"
+  - "https://www.openstreetmap.org/way/295960731"
+notes: |
+  A curved bridge of steel and timber, 130 m long, that winds from the forest floor through the trees of Kirstenbosch's Arboretum and
+  out above them, up to 12 m over the ground, with views of the mountains, the garden and the Cape Flats. It was made
+  after a snake's skeleton and is called after the tree snake. It was built for the garden's hundredth year.
+  No Wikidata item was found, and no page gives its own point: the one on the picture is the garden's.

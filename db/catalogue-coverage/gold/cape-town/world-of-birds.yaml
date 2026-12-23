@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: world-of-birds
+ids: {wikidata: Q8036586}
+statements:
+  name: World of Birds
+  alias: [World of Birds Wildlife Sanctuary and Monkey Park]
+  shape: area
+  location: {lat: -34.0175, lon: 18.3625}
+  address: "Valley Road, Hout Bay"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: hout-bay, source: "https://en.wikipedia.org/wiki/World_of_Birds_Wildlife_Sanctuary_and_Monkey_Park"}
+  founded: {from: "197X", source: "https://worldofbirds.co.za/history/", note: "by Walter Mangold"}
+  stood: {from: "197X", source: "https://worldofbirds.co.za/history/"}
+  use: {value: bird park, from: "197X", source: "https://worldofbirds.co.za/history/"}
+  closure: {from: "2020-03", until: "", source: "https://worldofbirds.co.za/history/", note: "for months, in the pandemic"}
+  access: {value: open, source: "https://worldofbirds.co.za/plan-your-visit/", note: "every day of the year 09:00-17:00, last entry 16:00; R145, R60 for ages 3 to 18, R90 for pensioners and students, free in a wheelchair (page of 2026)"}
+  visible: something
+  website: "https://worldofbirds.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/World_of_Birds_Wildlife_Sanctuary_and_Monkey_Park"
+  picture: "World of Birds (Jul 2018) 01.jpg"
+  outline: {osm: way/374096174}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q8036586"
+  - "https://en.wikipedia.org/wiki/World_of_Birds_Wildlife_Sanctuary_and_Monkey_Park"
+  - "https://worldofbirds.co.za/"
+  - "https://worldofbirds.co.za/history/"
+  - "https://worldofbirds.co.za/plan-your-visit/"
+notes: |
+  A park of more than 100 aviaries that one walks through, among 1,250 birds of 140 species by its own page, with monkeys, meerkats
+  and reptiles; the English article still counts 330 species of birds. It takes in and heals injured wild birds.
+  In the Monkey Jungle, open 11:30-13:00 and 14:00-15:30, small monkeys of the New World come right up to the visitors and take what is loose, so
+  things go into a closed bag.
+  Penguins are fed at 11:30 and 15:30. Walter Mangold founded it, and the family of Hendrik Louw has run it since 2023.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: skeleton-gorge
+ids: {wikidata: Q32021079}
+statements:
+  name: Skeleton Gorge
+  alias: [Skeleton Gorge trail, Smuts Track]
+  shape: line
+  location: {value: {lat: -33.98, lon: 18.41861}, source: "https://www.wikidata.org/wiki/Q32021079", note: "in the gorge above Kirstenbosch"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain, source: "https://en.wikipedia.org/wiki/Table_Mountain"}
+  access: {value: open, source: "https://www.sanbi.org/gardens/kirstenboch/visitor-information/safety-on-the-mountain/", note: "it starts in Kirstenbosch, where the garden's ticket is paid (https://www.sanbi.org/gardens/kirstenboch/visitor-information/information/); the garden asks that one goes in a group and keeps to the marked path"}
+  visible: something
+  picture: "View from Skeleton Gorge 2018b.jpg"
+  line: {osm: relation/7057847}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q32021079"
+  - "https://en.wikipedia.org/wiki/Table_Mountain"
+  - "https://en.wikipedia.org/wiki/Kirstenbosch_National_Botanical_Garden"
+  - "https://www.sanbi.org/gardens/kirstenboch/visitor-information/safety-on-the-mountain/"
+  - "https://www.sanbi.org/gardens/kirstenboch/visitor-information/information/"
+  - "https://umhambi.blogspot.com/2026/05/table-mountain-cableway-maintenance.html"
+  - "https://iol.co.za/capeargus/news/2024-04-30-kirstenbosch-gardens-and-skeleton-gorge-under-close-watch-for-fires/"
+unmodelled:
+  - fact: "The prime minister Jan Smuts regularly walked up Table Mountain by Skeleton Gorge"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it"
+notes: |
+  The way up Table Mountain from Kirstenbosch, through a ravine to the lower Back Table. On to Maclear's Beacon, the highest
+  point, it is called the Smuts Track, after Jan Smuts, who was a keen hiker. The garden names it and Nursery Ravine as the only
+  safe ways up and down behind Kirstenbosch. Clouds can cover the top with no warning in summer too.
+  A fire burnt near it in April 2024; in May 2026 it was named among the open paths.

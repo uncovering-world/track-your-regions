@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: table-mountain-aerial-cableway
+ids: {wikidata: Q7673149}
+statements:
+  name: Table Mountain Aerial Cableway
+  alias: [Table Mountain cable car, Tafelbergse Sweefspoor, Tafelberg-kabelspoor]
+  shape: line
+  location: {value: {lat: -33.9533, lon: 18.40325}, source: "https://en.wikipedia.org/wiki/Table_Mountain_Aerial_Cableway", note: "the lower station, on Tafelberg Road"}
+  address: "Tafelberg Road, Cape Town, 8001"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain, source: "https://en.wikipedia.org/wiki/Table_Mountain", note: "from Tafelberg Road to the plateau at the top"}
+  length_km: {value: 1.2, source: "https://www.ewn.co.za/table-mountain-aerial-cableway-company-says-half-a-day-of-maintenance-lost-due-to-fire/", note: "the length of the cables that carry the cars"}
+  construction:
+    - {from: "1996", until: "1997-10-04", source: "https://af.wikipedia.org/wiki/Tafelberg", note: "rebuilt with round cars for 65 people whose floor turns; the day is the one the new cars were first used"}
+    - {from: "1974", source: "https://en.wikipedia.org/wiki/Table_Mountain", note: "the second refurbishment"}
+    - {from: "1958", source: "https://en.wikipedia.org/wiki/Table_Mountain", note: "the first refurbishment"}
+    - {from: "1926", until: "1929", source: "https://en.wikipedia.org/wiki/Table_Mountain_Aerial_Cableway", note: "construction began soon after the plans were presented in 1926"}
+  maker:
+    - {value: Trygve Strømsøe, role: designer, source: "https://en.wikipedia.org/wiki/Table_Mountain_Aerial_Cableway", note: "the Norwegian engineer who had the idea and drew the plans"}
+    - {value: Adolf Bleichert & Co., role: builder, source: "https://en.wikipedia.org/wiki/Table_Mountain_Aerial_Cableway", note: "the cableway of 1929"}
+    - {value: Garaventa, role: builder, source: "https://en.wikipedia.org/wiki/Table_Mountain_Aerial_Cableway", note: "the cableway of 1997"}
+  stood: {from: "1929-10-04", source: "https://en.wikipedia.org/wiki/Table_Mountain_Aerial_Cableway", note: "the day it was opened"}
+  use: {value: cable car, from: "1929-10-04", source: "https://en.wikipedia.org/wiki/Table_Mountain_Aerial_Cableway"}
+  closure: {from: "2026-07-27", until: "2026-08-09", source: "https://umhambi.blogspot.com/2026/05/table-mountain-cableway-maintenance.html", note: "the yearly maintenance, planned in winter; the end is the planned one"}
+  access: {value: open, source: "https://deeparrival.com/news/table-mountain-cableway-tickets-online-only-december-15-2026/", note: "every day when wind and cloud allow; first car up at 7:30 from 1 December 2026 to 31 January 2027. Since 15 December 2026 standard tickets are sold online only: R475 there and back, R230 for ages 4 to 17, valid for seven days, and used on another day, rescheduled or refunded when it cannot run"}
+  visible: something
+  website: "https://www.tablemountain.net/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Table_Mountain_Aerial_Cableway"
+  picture: "Table Mountain Aerial Cableway 2016.jpg"
+  line: {osm: way/913810869}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7673149"
+  - "https://en.wikipedia.org/wiki/Table_Mountain_Aerial_Cableway"
+  - "https://af.wikipedia.org/wiki/Tafelbergse_Sweefspoor"
+  - "https://en.wikipedia.org/wiki/Table_Mountain"
+  - "https://af.wikipedia.org/wiki/Tafelberg"
+  - "https://www.tablemountain.net/"
+  - "https://www.tablemountain.net/llms.txt"
+  - "https://deeparrival.com/news/table-mountain-cableway-tickets-online-only-december-15-2026/"
+  - "https://www.citysightseeing.co.za/en/cape-town/table-mountain-aerial-cableway"
+  - "https://umhambi.blogspot.com/2026/05/table-mountain-cableway-maintenance.html"
+  - "https://www.bizcommunity.com/article/tmacc-broadens-access-to-table-mountain-as-tourism-grows-308178a"
+  - "https://iol.co.za/weekend-argus/2026-07-28-table-mountain-aerial-cableway-announces-two-week-maintenance-shutdown/"
+  - "https://www.ewn.co.za/table-mountain-aerial-cableway-company-says-half-a-day-of-maintenance-lost-due-to-fire/"
+notes: |
+  A cable car of four to five minutes from 302 metres above the sea, on Tafelberg Road, to 1,067 metres at the western end of Table
+  Mountain's flat top. Each of its cars turns once around on the way. About a million people a year ride it, and
+  there are paths, a café and lookouts at the top. Since April 2026 a path for wheelchairs and prams leads towards the edge.
+  It stops for wind and cloud, so the seven days of a ticket matter. The pages differ about the last car up in this high season:
+  20:00 by the notice of November 2026, 19:00 by the cableway's own page on 23 December 2026, when it was running.
+  Parking on Tafelberg Road is short in the season, and a free shuttle runs from Kloof Nek.
+  The company's lease of 99 years ran out in November 2025 and was renewed for three years while the park seeks the next operator.
+  In August 2026 the two carrying cables were replaced.

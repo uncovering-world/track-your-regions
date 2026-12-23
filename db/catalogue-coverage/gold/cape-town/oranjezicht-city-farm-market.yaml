@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oranjezicht-city-farm-market
+statements:
+  name: Oranjezicht City Farm Market
+  alias: [OZCF Market]
+  shape: point
+  address: "Corner of Granger Bay Boulevard and Dock Road, V&A Waterfront"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: victoria-and-alfred-waterfront, source: "https://ozcf.co.za/ozcfmarket/"}
+  season_rule: {value: "Every Saturday and Sunday morning, and on Wednesday evening except in June and July", source: "https://ozcf.co.za/ozcfmarket/"}
+  use: {value: farmers' market, from: "2025-12-06", source: "https://capetowner.co.za/2025-12-16-oranjezicht-city-farm-market-s-exciting-new-chapter-at-v-a-waterfront/", note: "at this address; at Granger Bay from 2015"}
+  founded: {from: "2013", source: "https://ozcf.co.za/ozcfmarket/"}
+  stood: {from: "2025-12-06", source: "https://capetowner.co.za/2025-12-16-oranjezicht-city-farm-market-s-exciting-new-chapter-at-v-a-waterfront/", note: "the day it opened at the Breakwater Pavilion; the market itself is of 2013"}
+  access: {value: open, source: "https://ozcf.co.za/ozcfmarket/", note: "Saturday 08:00-14:30, Sunday 08:30-14:30, Wednesday 16:00-21:30 but not in June and July (page of December 2026)"}
+  visible: something
+  website: "https://ozcf.co.za/ozcfmarket/"
+  picture: "Oranjezicht City Farm Market Day.JPG"
+kinds:
+  markets: {}
+sources:
+  - "https://ozcf.co.za/ozcfmarket/"
+  - "https://ozcf.co.za/insight/"
+  - "https://capetowner.co.za/2025-12-16-oranjezicht-city-farm-market-s-exciting-new-chapter-at-v-a-waterfront/"
+  - "https://www.bizcommunity.com/article/oranjezicht-city-farm-market-finds-a-new-home-at-va-waterfront-407879a"
+notes: |
+  A weekend food market of more than 40 farmers and 80 food traders, with 8,000 to 12,000 visitors a weekend.
+  It was begun by the Oranjezicht City Farm, a small farm of 2012 on the slope of Table Mountain, and
+  has been run apart from it since 2017 under the farm's name.
+  It moved across the road on 6 December 2025, so older guides give the open ground at Granger Bay. The market is not in the
+  suburb of Oranjezicht. The picture is older than both moves. No Wikidata item was found.

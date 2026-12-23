@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: devils-peak
+ids: {wikidata: Q917040}
+statements:
+  name: Devil's Peak
+  alias:
+    - Duiwelspiek
+    - Duiwelsberg
+    - {value: Windberg, until: "", source: "https://af.wikipedia.org/wiki/Duiwelspiek", note: "its first official name"}
+    - {value: Charles Mountain, until: "", source: "https://en.wikipedia.org/wiki/Devil's_Peak_(Cape_Town)"}
+    - {value: Duivels Kop, until: "", source: "https://en.wikipedia.org/wiki/Devil's_Peak_(Cape_Town)"}
+  shape: area
+  location: {value: {lat: -33.95475, lon: 18.43926}, source: "https://en.wikipedia.org/wiki/Devil's_Peak_(Cape_Town)", note: "the Afrikaans article gives the point of Lion's Head"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "in its northern section"}
+  construction: {from: "1796", source: "https://en.wikipedia.org/wiki/Table_Mountain", note: "the King's Blockhouse, one of three blockhouses ordered that year; it is still in good condition"}
+  access: {value: open, source: "https://www.sanews.gov.za/node/78849", note: "sunrise to sunset, as the whole national park. On 25 November 2026 a fire shut all paths between the end of Tafelberg Road and Rhodes Memorial (https://www.sanews.gov.za/south-africa/firefighting-operations-underway-devils-peak-and-noordhoek-wetlands); no page read says when they opened again"}
+  visible: something
+  website: {value: "https://www.sanparks.org/parks/table-mountain", source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Devil's_Peak_(Cape_Town)"
+  picture: "Devils Peak from Lions Head.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q917040"
+  - "https://en.wikipedia.org/wiki/Devil's_Peak_(Cape_Town)"
+  - "https://af.wikipedia.org/wiki/Duiwelspiek"
+  - "https://en.wikipedia.org/wiki/Table_Mountain"
+  - "https://en.wikipedia.org/wiki/Table_Mountain_National_Park"
+  - "https://www.sanews.gov.za/node/78849"
+  - "https://www.sanews.gov.za/south-africa/firefighting-operations-underway-devils-peak-and-noordhoek-wetlands"
+notes: |
+  The pointed peak to the left of Table Mountain as one looks from the harbour, 1,000 metres high. Rhodes Memorial and the
+  University of Cape Town stand on its eastern slopes, and old blockhouses and cannon higher up. Several ravines lead up to the
+  saddle between it and Table Mountain, and one path goes from there to the top; Second Waterfall Ravine has cost lives and is to be left alone.
+  Its article names crime as a threat to walkers in January 2026 and advises to go up through Newlands Forest.
+  The legend: a pipe smoker, Jan van Hunks, smoked against the devil, and their smoke is the cloth of cloud on Table Mountain.
+  On 26 May 1971 three aircraft of the air force flew into the peak in low cloud, and all 11 aboard died.

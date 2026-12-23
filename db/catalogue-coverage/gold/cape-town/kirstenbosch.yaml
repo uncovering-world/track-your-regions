@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kirstenbosch
+ids: {wikidata: Q289277}
+statements:
+  name: Kirstenbosch National Botanical Garden
+  alias: [Kirstenbosch, Kirstenbosch Botanical Gardens, "Kirstenbosch- Nasionale Botaniese Tuin"]
+  shape: area
+  location: {value: {lat: -33.9875, lon: 18.4325}, source: "https://en.wikipedia.org/wiki/Kirstenbosch_National_Botanical_Garden", note: "in the lower, planted part of the garden"}
+  address: "Rhodes Drive, Newlands"
+  placed_in: South Africa > Western Cape > Cape Town
+  part_of: {value: cape-floral-region-protected-areas, role: component, source: "https://www.sanbi.org/gardens/kirstenboch/natural-vegetation/beyond-the-garden/", note: "beside the national park, and in the World Heritage property with it"}
+  construction:
+    - {from: "1913", until: "192X", source: "https://www.sanbi.org/gardens/kirstenboch/history/history/", note: "the garden laid out: the main lawn, the cycads, the Main Pond and the rockeries, in the first ten to fifteen years"}
+    - {from: "1898", source: "https://en.wikipedia.org/wiki/Kirstenbosch_National_Botanical_Garden", note: "the Camphor Avenue, planted while the land was Cecil Rhodes's"}
+    - {from: "1811", until: "1812", source: "https://www.sanbi.org/gardens/kirstenboch/history/history/", note: "Colonel Bird's Bath, the bird-shaped pool round the spring in the Dell"}
+    - {from: "1660", source: "https://en.wikipedia.org/wiki/Kirstenbosch_National_Botanical_Garden", note: "the hedge of wild almond ordered by Jan van Riebeeck; pieces of it still grow in the garden"}
+  stood: {from: "1913-07-01", source: "https://www.sanbi.org/gardens/kirstenboch/history/history/", note: "the day the estate was handed to the garden's trustees"}
+  use: {value: botanical garden, from: "1913-07-01", source: "https://www.sanbi.org/gardens/kirstenboch/history/history/"}
+  access: {value: open, source: "https://www.sanbi.org/gardens/kirstenboch/visitor-information/information/", note: "every day, 08:00-19:00 from September to March, 08:00-18:00 from April to August. R270 for an adult from outside Africa, R110 for a resident of South Africa, R40 for ages 6 to 17; no cash (page of November 2026)"}
+  visible: something
+  website: "https://www.sanbi.org/gardens/kirstenbosch/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kirstenbosch_National_Botanical_Garden"
+  picture: "Kirstenbosch - View from the Botanical Gardens.jpg"
+  outline: {osm: relation/2034100}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://www.wikidata.org/wiki/Q289277"
+  - "https://en.wikipedia.org/wiki/Kirstenbosch_National_Botanical_Garden"
+  - "https://af.wikipedia.org/wiki/Kirstenbosch-_Nasionale_Botaniese_Tuin"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://www.sanbi.org/gardens/kirstenbosch/"
+  - "https://www.sanbi.org/gardens/kirstenboch/history/history/"
+  - "https://www.sanbi.org/gardens/kirstenboch/natural-vegetation/beyond-the-garden/"
+  - "https://www.sanbi.org/gardens/kirstenboch/visitor-information/information/"
+  - "https://www.sanbi.org/gardens/kirstenboch/tours/tree-canopy-walkway/"
+unmodelled:
+  - fact: "Harold Pearson, the first director of Kirstenbosch, lived in the garden and was buried in it in 1916; Cecil Rhodes owned the land from 1895 and left it to the nation"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor the one it commemorates: lived there, is buried there, owned it"
+  - fact: "Van Riebeeck's Hedge at Kirstenbosch is a Provincial Heritage Site, and Kirstenbosch was the International Garden of the Year in 2015"
+    class: designation
+    missing: "a province's listing of a part of a garden, and an award"
+notes: |
+  The garden of South Africa's own plants on the eastern slope of Table Mountain, the first botanical garden in the world made
+  for the flora of its own country. Of its 200 hectares 50 are planted and the rest is forest and fynbos on the mountainside; the
+  articles give larger figures. It has a conservatory, known for its proteas outdoors, and Zimbabwean stone sculpture on show.
+  The Boomslang walkway, the summer concerts and the climb by Skeleton Gorge start inside it and have files of their own.
+  It lies beside the national park, not in it. The World Heritage property has it as a part, by the garden's own page.

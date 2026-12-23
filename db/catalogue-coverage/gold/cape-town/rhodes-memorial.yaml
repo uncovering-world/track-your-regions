@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rhodes-memorial
+ids: {wikidata: Q3429602}
+statements:
+  name: Rhodes Memorial
+  alias: [Rhodes-gedenkteken]
+  shape: point
+  location: {lat: -33.95236, lon: 18.45908}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: devils-peak, source: "https://en.wikipedia.org/wiki/Rhodes_Memorial", note: "on its lower slopes, in the national park"}
+  construction: {from: "1905", until: "1908", source: "https://af.wikipedia.org/wiki/Rhodes-gedenkteken", note: "finished in 1912 by https://en.wikipedia.org/wiki/Rhodes_Memorial"}
+  maker:
+    - {value: Herbert Baker, role: architect, source: "https://en.wikipedia.org/wiki/Rhodes_Memorial"}
+    - {value: Francis Edward Masey, role: architect, source: "https://af.wikipedia.org/wiki/Rhodes-gedenkteken", note: "with Baker"}
+    - {value: George Frederic Watts, role: artist, source: "https://en.wikipedia.org/wiki/Rhodes_Memorial", note: "the horseman, Physical Energy"}
+    - {value: John Macallan Swan, role: artist, source: "https://en.wikipedia.org/wiki/Rhodes_Memorial", note: "the eight lions and the bust of Rhodes"}
+  stood: {from: "1912-07-05", source: "https://af.wikipedia.org/wiki/Rhodes-gedenkteken", note: "the day it was unveiled"}
+  commemorates: [Q19825]
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Rhodes_Memorial", note: "by daylight; the area is closed from sunset to sunrise for safety"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rhodes_Memorial"
+  picture: "Rhodes memorial.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3429602"
+  - "https://en.wikipedia.org/wiki/Rhodes_Memorial"
+  - "https://af.wikipedia.org/wiki/Rhodes-gedenkteken"
+  - "https://de.wikipedia.org/wiki/Rhodes_Memorial"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://novanews.co.za/peoplespost/?p=50142"
+  - "https://www.sanews.gov.za/south-africa/firefighting-operations-underway-devils-peak-and-noordhoek-wetlands"
+  - "https://groundup.org.za/article/violent-crime-on-table-mountain-crime-is-increasing-volunteers-warn/"
+unmodelled:
+  - fact: "The tea room of Rhodes Memorial burnt down in the mountain fire of April 2021 and was not yet rebuilt in August 2025"
+    class: part-state
+    missing: "the state of a part of a place that is lost while the rest is open"
+notes: |
+  A granite monument like a Greek temple on the lower slopes of Devil's Peak, at the spot Cecil Rhodes liked best, with a wide view
+  north-east over the city. Forty-nine steps, one for each year of his life, go up between eight bronze lions to his bust; at
+  their foot is the bronze horseman. Under the bust are lines of Rudyard Kipling's poem on his burial.
+  Rhodes was prime minister of the Cape Colony and a leading man of British rule in southern Africa, and the monument is disputed.
+  The nose of the bust was sawn off in September 2015 and its head in July 2020; the head was found and put back.
+  Paths to Devil's Peak start behind it; a fire shut them on 25 November 2026, and no page read says when they opened again. Wikivoyage advises to go in company and to carry nothing of value.
+  Of the tea room no page of 2026 was found. The memorial's own site is empty and is not named here.

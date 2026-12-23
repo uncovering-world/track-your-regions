@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: platteklip-gorge
+ids: {wikidata: Q58179876}
+statements:
+  name: Platteklip Gorge
+  alias: [Platteklip Gorge trail]
+  shape: line
+  location: {value: {lat: -33.96172, lon: 18.40822}, source: "https://www.wikidata.org/wiki/Q58179876", note: "the upper part of the gorge"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain, source: "https://en.wikipedia.org/wiki/Table_Mountain"}
+  length_km: {value: 3, source: "https://en.wikivoyage.org/wiki/Cape_Town", note: "from the foot to the upper cable station, all uphill"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cape_Town", note: "from Tafelberg Road, by daylight. The page names R20 a person a day in one entry (November 2025) and no fee in another"}
+  visible: something
+  picture: "Table Mountain, Cape Town (MP) 2018 095.jpg"
+  line: [{osm: way/23750040}, {osm: way/221908338}, {osm: way/221908339}, {osm: way/479583040}]
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q58179876"
+  - "https://en.wikipedia.org/wiki/Table_Mountain"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://en.wikivoyage.org/wiki/Table_Mountain_National_Park"
+  - "https://umhambi.blogspot.com/2026/05/table-mountain-cableway-maintenance.html"
+notes: |
+  The direct way up Table Mountain from the city: a steep gully in the middle of the front face, 600 metres of climb on rock
+  steps from Tafelberg Road to the plateau, about two and a half hours. It faces north, with little shade before the afternoon, and is
+  very hot in summer. Many walk up and ride down, but the cableway does not run in strong wind, so one asks before starting.

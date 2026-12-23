@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sea-point-pavilion
+ids: {wikidata: Q125565491}
+statements:
+  name: Sea Point Pavilion
+  alias: [Sea Point Swimming Pool, Sea Point pools]
+  shape: area
+  location: {lat: -33.91785, lon: 18.38449}
+  address: "Lower Beach Road, Sea Point"
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {until: "1950", source: "https://www.theheritageportal.co.za/article/meandering-along-sea-point-promenade", note: "the pavilion of today, in the place of the first"}
+    - {until: "1914", source: "https://www.theheritageportal.co.za/article/meandering-along-sea-point-promenade", note: "the first pavilion"}
+  maker: {value: Jacob Cornelis Jongens, role: architect, source: "https://www.theheritageportal.co.za/article/meandering-along-sea-point-promenade", note: "the building of 1950 and its deck"}
+  stood: {from: "1914", source: "https://www.theheritageportal.co.za/article/meandering-along-sea-point-promenade", note: "the first pavilion; the one of today took its place in 1950"}
+  use: {value: swimming pools, from: "1914", source: "https://swimhistory.co.za/index.php/iconic-pools/sea-point-pavillion"}
+  access: {value: open, source: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/swimming-pools/sea-point-swimming-pool/", note: "every day 07:00-19:00, out 15 minutes before closing. R39, R22 for ages 3 to 15, free from 60; paid by card only (page of 2026)"}
+  visible: something
+  website: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/swimming-pools/sea-point-swimming-pool/"
+  picture: "Sea Point Pools.jpg"
+  outline: {osm: way/192936475}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q125565491"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/swimming-pools/sea-point-swimming-pool/"
+  - "https://www.theheritageportal.co.za/article/meandering-along-sea-point-promenade"
+  - "https://swimhistory.co.za/index.php/iconic-pools/sea-point-pavillion"
+  - "https://en.wikipedia.org/wiki/Sea_Point"
+notes: |
+  Four open-air pools at the edge of the Atlantic, on the Sea Point Promenade: one of Olympic size with sea water, one for
+  diving and two for small children to splash in, with a lawn and kiosks. The entrance is in the Art Deco style.
+  It is the easy place to swim on this shore, where the open sea is 11 to 16 degrees.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lions-head
+ids: {wikidata: Q1718867}
+statements:
+  name: Lion's Head
+  alias:
+    - Leeukop
+    - {value: Leeuwen Kop, from: "16XX", source: "https://en.wikipedia.org/wiki/Lion's_Head_(Cape_Town)", note: "the Dutch name of the 17th century"}
+    - {value: Sugar Loaf, from: "16XX", source: "https://en.wikipedia.org/wiki/Lion's_Head_(Cape_Town)", note: "the English name of the 17th century"}
+  shape: area
+  location: {lat: -33.93472, lon: 18.38917}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://en.wikipedia.org/wiki/Lion's_Head_(Cape_Town)"}
+  access: {value: open, source: "https://www.sanews.gov.za/node/78849", note: "sunrise to sunset, as the whole national park"}
+  visible: something
+  website: {value: "https://www.sanparks.org/parks/table-mountain", source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lion's_Head_(Cape_Town)"
+  picture: "Lion's Head, South Africa 2011-02-06 16-11-16.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Table_Mountain_National_Park"
+  - "https://www.wikidata.org/wiki/Q1718867"
+  - "https://en.wikipedia.org/wiki/Lion's_Head_(Cape_Town)"
+  - "https://af.wikipedia.org/wiki/Leeukop"
+  - "https://www.sanews.gov.za/node/78849"
+  - "https://umhambi.blogspot.com/2026/04/lions-head-jeep-track-closed-until-june.html"
+  - "https://capetowner.co.za/2026-01-09-lion-s-head-and-signal-hill-hiking-trails-reopen-after-fire/"
+  - "https://www.ewn.co.za/2026/11/23/hiker-safety-in-focus-as-mugging-incidents-spark-security-outcry-on-lion-s-head"
+notes: |
+  A peak of 669 metres between Table Mountain and Signal Hill, with which it makes the shape of a lying lion. The walk to the top
+  takes about an hour, with views of the city and of the Atlantic shore, and is popular at full moon. The park's hours, sunrise
+  to sunset, leave the moonlight walk outside them.
+  In the third week of November 2026 seven people were robbed there in four robberies on two evenings.
+  The Jeep Track, one of the ways up, was closed for repairs from 20 April 2026 and was open again by 30 June. A fire in
+  January 2026 shut the paths for a short time.
+  On its lower slopes are kramats, the tombs of Malay leaders. A gold mine was dug on it in 1897 and given up the next year.

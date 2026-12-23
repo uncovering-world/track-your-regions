@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: llandudno-beach
+statements:
+  name: Llandudno Beach
+  shape: area
+  location: {value: {lat: -34.00815, lon: 18.34112}, source: "https://www.openstreetmap.org/relation/3081126", note: "inside OpenStreetMap's outline of the beach; no page read gives its coordinates"}
+  address: "Llandudno Road, Llandudno"
+  placed_in: South Africa > Western Cape > Cape Town
+  access: {value: open, source: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/llandudno-beach/", note: "lifeguards of the club every day from 1 December to 31 March; no dogs 09:00-18:00 from November to March (page of 2026)"}
+  visible: something
+  website: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/llandudno-beach/"
+  picture: "Llandudno Beach, Cape Town, Western Cape Province (6252672943).jpg"
+  outline: {osm: relation/3081126}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q456564"
+  - "https://en.wikipedia.org/wiki/Llandudno,_Western_Cape"
+  - "https://af.wikipedia.org/wiki/Llandudno"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/llandudno-beach/"
+  - "https://www.bizcommunity.com/article/8-cape-town-beaches-secure-blue-flag-status-for-202627-292607a"
+  - "https://www.openstreetmap.org/relation/3081126"
+unmodelled:
+  - fact: "Llandudno Beach has the Blue Flag for the season 2026/27"
+    class: designation
+    missing: "an award given for a season, with its years"
+notes: |
+  A cove between large granite boulders below one of the city's richest suburbs, with mountains over it: a place for the sunset
+  and for surfing. Vendors sell snacks on busy days, and the suburb has no shops and no street lights, so one brings what one needs.
+  From it a path goes to Sandy Bay, an isolated beach still liked by nudists. The Khoisan used the caves among the rocks; a
+  heap of shells near them was dug out in 1953.
+  The Wikidata item and the articles are on the suburb, and so is their point: no page read gives one on the sand.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kirstenbosch-summer-sunset-concerts
+statements:
+  name: Kirstenbosch Summer Sunset Concerts
+  alias: [Summer Sunset Concerts]
+  shape: none
+  placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://en.wikipedia.org/wiki/Kirstenbosch_National_Botanical_Garden"}
+  held_at: {value: kirstenbosch, source: "https://www.sanbi.org/event/kirstenbosch-summer-sunset-concerts-2026/", note: "on the lawn of the concert area"}
+  season: {value: "held:11/03", source: "https://www.sanbi.org/event/kirstenbosch-summer-sunset-concerts-2026/"}
+  season_rule: {value: "Every Sunday evening from late November to the end of March or early April, and on New Year's Eve", source: "https://en.wikivoyage.org/wiki/Cape_Town"}
+  occurrence: {from: "2026-11-22", until: "2027-03-28", source: "https://www.sanbi.org/event/kirstenbosch-summer-sunset-concerts-2026/"}
+  access: {value: open, source: "https://www.sanbi.org/event/kirstenbosch-summer-sunset-concerts-2026/", note: "by ticket; gates at 16:00 and music from 17:15 or 17:30 to 19:00, on 31 December gates at 19:00 and music from 20:30 until after midnight"}
+  visible: something
+  website: "https://www.sanbi.org/event/kirstenbosch-summer-sunset-concerts-2026/"
+  picture: "Kirstenbosch Gardens Concert Stage-33.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.sanbi.org/event/kirstenbosch-summer-sunset-concerts-2026/"
+  - "https://en.wikipedia.org/wiki/Kirstenbosch_National_Botanical_Garden"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+notes: |
+  Concerts of South African bands and singers, and now and then the Cape Town Philharmonic, before an audience that picnics on the grass
+  below the mountain. One brings a blanket, food and drink: no alcohol is sold, and the garden is non-smoking. By
+  Wikivoyage they are played in rain too, with no money back, and children under 6 need no ticket. No Wikidata item was found.

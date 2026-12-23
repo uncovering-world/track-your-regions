@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mariners-wharf
+ids: {wikidata: Q6764354}
+statements:
+  name: Mariner's Wharf
+  shape: point
+  location: {lat: -34.0475, lon: 18.3482}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: hout-bay, source: "https://en.wikipedia.org/wiki/Mariner's_Wharf", note: "between the beach and the entrance of the harbour"}
+  construction:
+    - {until: "1991", source: "https://en.wikipedia.org/wiki/Mariner's_Wharf", note: "the Wharfside Grill added on the upper floor"}
+    - {until: "1979", source: "https://en.wikipedia.org/wiki/Mariner's_Wharf"}
+  stood: {from: "1979", source: "https://en.wikipedia.org/wiki/Mariner's_Wharf"}
+  use:
+    - {value: "fish market, restaurants and shops", from: "1984-11-22", source: "https://en.wikipedia.org/wiki/Mariner's_Wharf"}
+    - {value: "building of a fishing company", from: "1979", until: "1984", source: "https://en.wikipedia.org/wiki/Mariner's_Wharf"}
+  closure: {until: "2020-05", source: "https://en.wikipedia.org/wiki/Mariner's_Wharf", note: "for the pandemic; it was opened again one part at a time"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Mariner's_Wharf", note: "a restaurant, a fish shop and gift shops; no page of 2026 with its hours was found"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mariner's_Wharf"
+  picture: "Mariner's Wharf.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6764354"
+  - "https://en.wikipedia.org/wiki/Mariner's_Wharf"
+  - "https://en.wikipedia.org/wiki/Hout_Bay"
+  - "https://en.wikipedia.org/wiki/Duiker_Island"
+  - "https://en.wikivoyage.org/wiki/Hout_Bay"
+notes: |
+  The big fish house at the harbour of Hout Bay: a market of fresh and smoked fish built around the hull of the trawler Kingfisher, a
+  counter for fish and chips, and upstairs the Wharfside Grill with 350 seats and a deck over the beach.
+  Stanley Dorman, whose family fished in the bay, put it up in 1979 for his boats and turned it into this in 1984, with the Fisherman's Wharf of San Francisco
+  in mind. The boats to the seals of Duiker Island leave from it, by the island's article.
+  Its own site was empty in December 2026 and is not named here.

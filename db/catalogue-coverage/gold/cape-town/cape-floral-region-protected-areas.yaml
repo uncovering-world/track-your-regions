@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-floral-region-protected-areas
+ids: {wikidata: Q1974274, whc: "1007"}
+statements:
+  name: Cape Floral Region Protected Areas
+  alias: [Cape Floristic Region, Cape Floral Kingdom, Kaapse floraryk]
+  shape: none
+  placed_in:
+    - {value: South Africa > Western Cape, source: "https://worldheritageoutlook.iucn.org/node/1130", note: "Table Mountain National Park and Kirstenbosch, in Cape Town, among them"}
+    - {value: South Africa > Eastern Cape, source: "https://worldheritageoutlook.iucn.org/node/1130"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cape_Floristic_Region"
+  picture: "Flora at Cape Peninsula.JPG"
+kinds:
+  world-heritage:
+    type: natural
+    listed: {from: "2004", source: "https://en.wikipedia.org/wiki/Cape_Floristic_Region", note: "extended in 2015, by the article's infobox"}
+    criterion: [ix, x]
+    area_ha: {value: 1094742, source: "https://en.wikipedia.org/wiki/Cape_Floristic_Region", note: "the article's infobox"}
+    buffer_ha: {value: 798514, source: "https://en.wikipedia.org/wiki/Cape_Floristic_Region", note: "the article's infobox"}
+sources:
+  - "https://www.wikidata.org/wiki/Q1974274"
+  - "https://en.wikipedia.org/wiki/Cape_Floristic_Region"
+  - "https://af.wikipedia.org/wiki/Kaapse_floraryk"
+  - "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_South_Africa"
+  - "https://worldheritageoutlook.iucn.org/node/1130"
+  - "https://www.sanbi.org/gardens/kirstenboch/natural-vegetation/beyond-the-garden/"
+notes: |
+  The World Heritage property 1007: a serial site of 13 complexes of protected areas in two provinces, less than half a per cent of
+  Africa and home to nearly a fifth of its plants. Its shape is none: a site of listed components, met at each, holds no
+  point of its own (ADR-0255 decision 1), and the article's point, 34.17 S 18.375 E, is only that of Table Mountain's park.
+  Two of its parts are in Cape Town and name the property from their side with the role component: Table Mountain National
+  Park and Kirstenbosch. A part that charges at a gate says so in its own file.
+  The article names eight parts: Table Mountain National Park, the wildernesses of Cederberg, Groot Winterhoek and
+  Boosmansbos, the Boland mountains, De Hoop, the Swartberg and Baviaanskloof. The list of the 13 of today was not found on a
+  page open to programs. The Wikidata item is the plant region's, which is wider than the property, with the property's number on it.
+  UNESCO's own page was not read: it is closed to programs.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sea-point-promenade
+statements:
+  name: Sea Point Promenade
+  alias: [Mouille Point promenade]
+  shape: line
+  location: {value: {lat: -33.90888, lon: 18.39296}, source: "https://www.openstreetmap.org/way/59972883", note: "on OpenStreetMap's drawing of the promenade; no page read gives its coordinates"}
+  length_km: {value: 4.8, source: "https://www.capetownetc.com/news/coct-launches-survey-to-shape-the-future-of-sea-point-promenade/", note: "the stretch along the sea wall"}
+  address: "Beach Road, Sea Point"
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "2024-05", until: "2025-07", source: "https://www.ewn.co.za/city-completes-sea-point-promenade-granger-bay-parking-and-landscaping-upgrade", note: "an upgrade of the promenade and of the car park at Granger Bay; a piece at Rocklands Beach was still to be repaired"}
+    - {from: "2012", until: "2019-01", source: "https://www.theheritageportal.co.za/article/meandering-along-sea-point-promenade", note: "the sea wall made stronger, in two phases; the first, from Three Anchor Bay to the Mouille Point lighthouse, was done in 2015"}
+    - {from: "1926", until: "193X", source: "https://www.theheritageportal.co.za/article/meandering-along-sea-point-promenade", note: "the wall from Rocklands to Granger Bay, over about ten years"}
+    - {from: "192X", source: "https://www.theheritageportal.co.za/article/meandering-along-sea-point-promenade", note: "the first stretch of the sea wall, at Rocklands, in the early 1920s"}
+  stood: {from: "192X", source: "https://www.theheritageportal.co.za/article/meandering-along-sea-point-promenade", note: "laid out on the ground filled in behind the sea wall"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Sea_Point", note: "a paved public walk along the shore"}
+  visible: something
+  picture: "Sea Point Promenade (17919667120).jpg"
+  line: {osm: relation/17649153}
+kinds:
+  squares-and-streets: {type: promenade}
+sources:
+  - "https://en.wikipedia.org/wiki/Sea_Point"
+  - "https://en.wikipedia.org/wiki/Mouille_Point"
+  - "https://en.wikipedia.org/wiki/Green_Point,_Cape_Town"
+  - "https://www.theheritageportal.co.za/article/meandering-along-sea-point-promenade"
+  - "https://www.ewn.co.za/city-completes-sea-point-promenade-granger-bay-parking-and-landscaping-upgrade"
+  - "https://www.capetownetc.com/news/coct-launches-survey-to-shape-the-future-of-sea-point-promenade/"
+  - "https://www.capetown.gov.za/Media-and-news/City%20is%20asking%20promenade%20users%20for%20input%20on%20Sea%20Point%20sea%20wall%20this%20week"
+  - "https://swimhistory.co.za/index.php/iconic-pools/sea-point-pavillion"
+  - "https://www.openstreetmap.org/way/59972883"
+notes: |
+  A paved walk along the Atlantic, with lawns beside it, from Sea Point through Three Anchor Bay to Mouille Point and Granger Bay,
+  where people stroll and run. The land was left free because a railway ran there until 1929.
+  Mouille Point promenade is its northern stretch: the survey makes them one line, and so does the file.
+  The pools of Sea Point Pavilion lie on it and have a file of their own. The rocks by Queen's Beach show granite pushed into older
+  rock, which Charles Darwin came to see.
+  In November 2024 the city asked its users about the future of the wall, about a hundred years old. No Wikidata item was found.
