@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-tretyakov-gallery
+ids: {wikidata: Q55654333}
+statements:
+  name: New Tretyakov Gallery
+  alias: [Новая Третьяковка, Tretyakov Gallery on Krymsky Val, Третьяковская галерея на Крымском Валу]
+  shape: point
+  location: {lat: 55.73453, lon: 37.60486}
+  placed_in: Russia > Moscow
+  within: {value: muzeon-park-of-arts, source: "https://ru.wikipedia.org/wiki/Новая_Третьяковка"}
+  stood: {from: "1977", source: "https://ru.wikipedia.org/wiki/Новая_Третьяковка", note: "the artists' half, handed over first; the whole house in 1985, though the head of the same article says 1983"}
+  construction:
+    - {from: "1965", until: "1985", source: "https://ru.wikipedia.org/wiki/Новая_Третьяковка", note: "one house for two owners, the State Picture Gallery and the Union of Artists"}
+  maker:
+    - {value: Yuri Sheverdyaev, role: architect, source: "https://ru.wikipedia.org/wiki/Новая_Третьяковка"}
+    - {value: Nikolai Sukoyan, role: architect, source: "https://ru.wikipedia.org/wiki/Новая_Третьяковка"}
+  use:
+    - {value: art museum, from: "1986", source: "https://ru.wikipedia.org/wiki/Новая_Третьяковка", note: "of the Tretyakov Gallery, with which the State Picture Gallery was joined; the whole house since 2019. Both articles on the Tretyakov Gallery put the joining in 1985"}
+    - {value: exhibition hall, from: "1979-11", until: "2019-04", source: "https://ru.wikipedia.org/wiki/Центральный_дом_художника", note: "the Central House of Artists, in the other half"}
+  access: {value: open, source: "https://www.tretyakovgallery.ru/for-visitors/museums/novaya-tretyakovka/", note: "10:00-21:00. It is to shut to visitors in March 2027 for a rebuilding; the director said in September 2026 that the design was not ready and no day of reopening could be named (https://msk1.ru/text/culture/2026/09/16/76645496/)"}
+  season_rule: {value: "every day but Monday", source: "https://www.tretyakovgallery.ru/for-visitors/museums/novaya-tretyakovka/"}
+  visible: something
+  address: "Krymsky Val 10"
+  website: "https://www.tretyakovgallery.ru/for-visitors/museums/novaya-tretyakovka/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/New_Tretyakov_Gallery"
+  picture: "Новая Третьяковка.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/New_Tretyakov_Gallery"
+  - "https://ru.wikipedia.org/wiki/Новая_Третьяковка"
+  - "https://ru.wikipedia.org/wiki/Центральный_дом_художника"
+  - "https://en.wikipedia.org/wiki/Tretyakov_Gallery"
+  - "https://ru.wikipedia.org/wiki/Третьяковская_галерея"
+  - "https://www.tretyakovgallery.ru/for-visitors/museums/novaya-tretyakovka/"
+  - "https://msk1.ru/text/culture/2026/09/16/76645496/"
+  - "https://moskvichmag.ru/gorod/novaya-tretyakovka-na-krymskom-valu-zakroetsya-v-marte-2027-goda/"
+unmodelled: []
+notes: |
+  The Tretyakov's house for the 20th and 21st centuries: the Russian avant-garde, Socialist Realism, the severe style, the underground
+  and what came after. A long low house on a colonnade, drawn like a pavilion in a park and turned to the river embankment.
+  Kandinsky's Composition VII and Petrov-Vodkin's Bathing of a Red Horse belong to the gallery.
+  The first permanent display opened after 1996. The English article has the house shut for rebuilding from 2023, which was put off.
+  The Central House of Artists, which shared the building for forty years, is not a place to visit any more.
+  Wikidata's point lies some 70 m north-east of the one that the Russian article gives, which is followed here.

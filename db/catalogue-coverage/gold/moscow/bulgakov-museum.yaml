@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bulgakov-museum
+ids: {wikidata: Q4146884}
+statements:
+  name: Bulgakov Museum
+  alias: [Mikhail Bulgakov Museum, Музей Михаила Булгакова, Музей М. А. Булгакова, Odd Flat, Нехорошая квартира, Pigit House, Дом Пигита]
+  shape: point
+  location: {lat: 55.76682, lon: 37.59364}
+  placed_in: Russia > Moscow
+  stood: {from: "1903", source: "https://ru.wikipedia.org/wiki/Музей_Михаила_Булгакова", note: "the block of flats that the museum's rooms are in"}
+  construction:
+    - {from: "1902", until: "1903", source: "https://ru.wikipedia.org/wiki/Музей_Михаила_Булгакова", note: "a house to let, in the Art Nouveau style, for Ilya Pigit, the owner of a tobacco factory"}
+  maker:
+    - {value: Edmund Yuditsky, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_Михаила_Булгакова"}
+    - {value: Antonin Milkov, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_Михаила_Булгакова"}
+  use:
+    - {value: memorial museum, from: "2007-03-26", source: "https://ru.wikipedia.org/wiki/Музей_Михаила_Булгакова", note: "in flat 50, of the city; a Bulgakov Foundation had the rooms before, by this article from 1994"}
+    - {value: "artists' squat", from: "1986~", until: "1996", source: "https://ru.wikipedia.org/wiki/Музей_Михаила_Булгакова", note: "in emptied flats of the front part, one of the centres of the city's unofficial art"}
+    - {value: office, from: "1983", until: "", source: "https://ru.wikipedia.org/wiki/Музей_Михаила_Булгакова", note: "a design institute, in flat 50; one of its workers made the first display about Bulgakov"}
+    - {value: dwelling, from: "1903", source: "https://ru.wikipedia.org/wiki/Музей_Михаила_Булгакова", note: "flats of the well-to-do and painters' studios; from 1918 a workers' commune, then rooms shared by many families, emptied from the 1960s on"}
+    - {value: hostel, until: "", source: "https://ru.wikipedia.org/wiki/Музей_Михаила_Булгакова", note: "of the Higher Women's Courses, in the flats of entrance 6, the museum's"}
+  closure:
+    - {from: "2026-12-07", until: "2026-12-21", source: "https://www.mos.ru/news/item/180473073/", note: "to make two of the rooms anew; open again on 22 December"}
+  access: {value: open, source: "https://www.bulgakovmuseum.ru/visit", note: "12:00-19:00, on Thursday 14:00-21:00; 500 roubles, 250 reduced"}
+  season_rule: {value: "every day but Monday; shut from 31 December 2026 to 10 January 2027", source: "https://www.bulgakovmuseum.ru/visit"}
+  visible: something
+  address: "Bolshaya Sadovaya ulitsa 10, flat 50"
+  website: "https://www.bulgakovmuseum.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bulgakov_Museum_in_Moscow"
+  picture: "Moscow, Bolshaya Sadovaya 10 May 2009 02.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/Bulgakov_Museum_in_Moscow"
+  - "https://ru.wikipedia.org/wiki/Музей_Михаила_Булгакова"
+  - "https://ru.wikipedia.org/wiki/Нехорошая_квартира"
+  - "https://www.bulgakovmuseum.ru/"
+  - "https://www.bulgakovmuseum.ru/visit"
+  - "https://www.mos.ru/news/item/180473073/"
+  - "https://travelbelka.ru/ekskursii/mesta/muzey-bulgakova/"
+unmodelled:
+  - fact: "Mikhail Bulgakov lived in a room of flat 50 from the autumn of 1921 to the autumn of 1924, and in flat 34 of the same house from August to November 1924"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The painter Pyotr Konchalovsky worked in a studio of this house from 1910 and in another from 1917, and after him his son Mikhail, until 1996"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The shared flat where Bulgakov had one room and wrote The White Guard, and which he made the bad flat of The Master and Margarita. Go through the arch
+  into the yard, to entrance 6, and up to the fourth floor; readers have written over the walls of the stairs since the Soviet years.
+  Another museum, the Bulgakov House, has the ground floor of the same building, with a theatre and a door of its own. It is not this one.
+  The museum has a second flat at Bolshaya Pirogovskaya ulitsa 35a, where the writer lived from 1927 to 1934, open since December 2021, and a centre by the Arbat.

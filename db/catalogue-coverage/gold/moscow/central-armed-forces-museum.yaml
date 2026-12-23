@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-armed-forces-museum
+ids: {wikidata: Q190689}
+statements:
+  name: Central Armed Forces Museum
+  alias: [Central Museum of the Armed Forces, Museum of the Soviet Army, Центральный музей Вооружённых сил, Red Army Museum]
+  founded: {from: "1919-12-23", source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил", note: "as a museum of the Red Army, in the trading rows on Red Square; it moved in 1922 to Prechistenka 12, in 1924 to Vozdvizhenka and in 1927 to the House of the Red Army, by the English article in 1928"}
+  shape: area
+  location: {lat: 55.78472, lon: 37.61722}
+  placed_in: Russia > Moscow
+  stood: {from: "1965-05-08", source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил"}
+  construction:
+    - {from: "1957~", until: "1965-05-08", source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил", note: "1957 is the year of the decision to build"}
+  maker:
+    - {value: Boris Barkhin, role: architect, source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил"}
+    - {value: Nikolai Gaigarov, role: architect, source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил"}
+    - {value: Aksyonov, role: designer, source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил", note: "an engineer; the article gives no first name"}
+    - {value: Belokurov, role: designer, source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил", note: "an engineer; the article gives no first name"}
+    - {value: Yevgeny Rosenblum, role: designer, source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил", note: "the display of 1965"}
+    - {value: Yu. K. Korolyov, role: artist, source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил", note: "the mosaic Army and People in the main hall"}
+  use: {value: military museum, from: "1965", source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил"}
+  access: {value: open, source: "https://www.inyourpocket.com/russia/moscow-ru/venues/tsentralynyy-muzey-vooruzhennyh-sil-rf", note: "10:00-17:00; on Saturday to 19:00, from 11:00 by the Russian line of the page and from 10:00 by the English one. The page has no date, no page read names the price, and the museum's own site did not open"}
+  season_rule: {value: "Wednesday to Sunday", source: "https://www.inyourpocket.com/russia/moscow-ru/venues/tsentralynyy-muzey-vooruzhennyh-sil-rf"}
+  visible: something
+  address: "ulitsa Sovetskoy Armii 2, building 1"
+  website: {value: "http://www.cmaf.ru/", source: "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил", note: "not opened: its certificate was refused in December 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Central_Armed_Forces_Museum"
+  picture: "Moscow Armed Forces Museum.jpg"
+  outline: {osm: relation/2792560}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Central_Armed_Forces_Museum"
+  - "https://ru.wikipedia.org/wiki/Центральный_музей_Вооружённых_сил"
+  - "https://www.inyourpocket.com/russia/moscow-ru/venues/tsentralynyy-muzey-vooruzhennyh-sil-rf"
+unmodelled: []
+notes: |
+  The army's own museum, in 24 halls from the troops of the Tsars to the wars of our day. The Victory Banner raised over the Reichstag in 1945 is
+  kept here, and so is wreckage of the American U-2 spy plane of Gary Powers. Military machines stand in the open beside the house.
+  The English article dates the beginning to a show in the same trading rows that Lenin opened on 25 May 1919.

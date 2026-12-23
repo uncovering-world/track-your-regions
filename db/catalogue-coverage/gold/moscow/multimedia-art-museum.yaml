@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: multimedia-art-museum
+ids: {wikidata: Q4306979}
+statements:
+  name: Multimedia Art Museum
+  alias: [MAMM, Мультимедиа Арт Музей, МАММ, Moscow House of Photography, Московский дом фотографии]
+  founded: {from: "1996", source: "https://en.wikipedia.org/wiki/Multimedia_Art_Museum,_Moscow", note: "as the Moscow House of Photography"}
+  shape: point
+  location: {lat: 55.7416, lon: 37.5987}
+  placed_in: Russia > Moscow
+  stood: {from: "2010", source: "https://en.wikipedia.org/wiki/Multimedia_Art_Museum,_Moscow", note: "the present house, on the ground of the Moscow House of Photography"}
+  construction:
+    - {from: "2005", until: "2010", source: "https://en.wikipedia.org/wiki/Multimedia_Art_Museum,_Moscow"}
+  use: {value: art museum, from: "2010-10", source: "https://en.wikipedia.org/wiki/Multimedia_Art_Museum,_Moscow", note: "of photography and new media; before the rebuilding the Moscow House of Photography had this address"}
+  closure:
+    - {from: "2022", until: "2024-04-13", source: "https://ru.wikipedia.org/wiki/Мультимедиа-арт-музей", note: "for repairs"}
+  access: {value: open, source: "https://mamm.art/museum/tickets/", note: "12:00-21:00, the ticket office to 20:30. 900 roubles, 450 for students and school pupils, 100 for pensioners. A guide's page had 700 roubles in August 2026 (https://travelbelka.ru/ekskursii/mesta/mamm/)"}
+  season_rule: {value: "every day but Monday", source: "https://travelbelka.ru/ekskursii/mesta/mamm/"}
+  visible: something
+  address: "ulitsa Ostozhenka 16"
+  website: "https://mamm.art/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Multimedia_Art_Museum,_Moscow"
+  picture: "Multimedia Art Museum, Moscow 2022 May.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Multimedia_Art_Museum,_Moscow"
+  - "https://ru.wikipedia.org/wiki/Мультимедиа-арт-музей"
+  - "https://mamm.art/museum/tickets/"
+  - "https://travelbelka.ru/ekskursii/mesta/mamm/"
+unmodelled: []
+notes: |
+  Floors of photography, film and new media joined by an open staircase and a glass lift, with no display that stays: every floor holds a show of its own, and
+  one ticket opens them all. A guide of 2026 counts seven floors; the English article counts four of exhibitions.
+  A museum of the city, and by the English article the first state art institution of Russia given to photography.

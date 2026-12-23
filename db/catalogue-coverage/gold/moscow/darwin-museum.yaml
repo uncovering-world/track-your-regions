@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: darwin-museum
+ids: {wikidata: Q1107243}
+statements:
+  name: Darwin Museum
+  alias: [State Darwin Museum, Государственный Дарвиновский музей, Дарвиновский музей]
+  founded: {from: "1907", source: "https://ru.wikipedia.org/wiki/Государственный_Дарвиновский_музей", note: "by Alexander Kohts, from his own collection, at the Higher Women's Courses in Merzlyakovsky pereulok"}
+  shape: point
+  location: {lat: 55.69068, lon: 37.56144}
+  placed_in: Russia > Moscow
+  stood: {from: "1995", source: "https://ru.wikipedia.org/wiki/Государственный_Дарвиновский_музей", note: "the year in which the first display opened in the new house"}
+  construction:
+    - {from: "1974", until: "1994~", source: "https://ru.wikipedia.org/wiki/Государственный_Дарвиновский_музей", note: "the main block, slowed for twenty years by want of money"}
+    - {from: "1996", until: "2007", source: "https://ru.wikipedia.org/wiki/Государственный_Дарвиновский_музей", note: "the second block, of six floors, with stores and halls for shows"}
+  maker:
+    - {value: I. K. Bartoshevich, role: architect, source: "https://ru.wikipedia.org/wiki/Государственный_Дарвиновский_музей", note: "with his workshop at Mosproekt-3"}
+    - {value: E. V. Kozlov, role: designer, source: "https://ru.wikipedia.org/wiki/Государственный_Дарвиновский_музей", note: "the chief engineer"}
+  use: {value: science museum, from: "1995", source: "https://ru.wikipedia.org/wiki/Государственный_Дарвиновский_музей", note: "of evolution"}
+  access: {value: open, source: "https://www.darwinmuseum.ru/projects/constant-exp/info", note: "10:00-18:00, the block of shows on Thursday 13:00-21:00; 600 roubles, 300 reduced, with all the shows 790 and 490"}
+  season_rule: {value: "every day but Monday; shut on 31 December 2026 and 1 January 2027, open every day from 2 to 10 January", source: "https://www.darwinmuseum.ru/projects/constant-exp/info"}
+  visible: something
+  address: "ulitsa Vavilova 57"
+  website: "https://www.darwinmuseum.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/State_Darwin_Museum"
+  picture: "Darvinovskiy museum.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/State_Darwin_Museum"
+  - "https://ru.wikipedia.org/wiki/Государственный_Дарвиновский_музей"
+  - "https://www.darwinmuseum.ru/"
+  - "https://www.darwinmuseum.ru/projects/constant-exp/info"
+unmodelled: []
+notes: |
+  The theory of evolution told with stuffed animals, bones, paintings and sculptures, many made for the museum, which Alexander Kohts led until his
+  death in 1964. A skeleton of a dodo is among the rarest
+  things. Figures of mammoths and dinosaurs stand in the open before the house.
+  A house built for the museum from 1960 on 2nd Frunzenskaya ulitsa was given, when nearly done, to the ballet school of the Bolshoi.

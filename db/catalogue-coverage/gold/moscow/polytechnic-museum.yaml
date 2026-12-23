@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: polytechnic-museum
+ids: {wikidata: Q1577987}
+statements:
+  name: Polytechnic Museum
+  alias: [Политехнический музей, Политех, Museum of Applied Knowledge, Музей прикладных знаний]
+  founded: {from: "1872", source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "out of the Polytechnic Exhibition of that year; opened on 12 December in a hired house on Prechistenka"}
+  shape: area
+  location: {lat: 55.75774, lon: 37.62949}
+  placed_in: Russia > Moscow
+  stood: {from: "1877-05-30", source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the middle block; the whole house in 1907"}
+  construction:
+    - {from: "1874", until: "1877-05-30", source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the middle block"}
+    - {from: "1887-05-30", until: "1896", source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the south wing"}
+    - {from: "1903", until: "1907", source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the north wing with the Great Auditorium; built by 1906 and fitted out within a year"}
+    - {from: "2013", until: "2026-12", source: "https://www.mos.ru/news/item/179728073/", note: "the rebuilding, with two floors under the ground; leave to use the house was given in December 2026"}
+  maker:
+    - {value: Nikolai Shokhin, role: architect, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the plan of the house, and a hand in the south wing"}
+    - {value: Ippolito Monighetti, role: architect, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the front of the middle block"}
+    - {value: Alexander Kaminsky, role: architect, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the main door and stairs"}
+    - {value: I. A. Sytenko, role: designer, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the engineer of the south wing"}
+    - {value: V. A. Babin, role: designer, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "an engineer of the south wing"}
+    - {value: August Weber, role: architect, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the south wing"}
+    - {value: I. P. Mashkov, role: architect, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "both wings"}
+    - {value: S. N. Tikhomirov, role: architect, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the south wing"}
+    - {value: Fyodor Schechtel, role: architect, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the south wing"}
+    - {value: Alexander Semyonov, role: designer, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the idea of the north wing"}
+    - {value: Z. I. Ivanov, role: architect, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the north wing"}
+    - {value: N. A. Alekseyev, role: architect, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the north wing"}
+    - {value: Georgy Makayev, role: designer, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the engineer who drew the north wing"}
+    - {value: V. I. Yeramishantsev, role: builder, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the north wing"}
+    - {value: Vladimir Voeikov, role: builder, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the north wing"}
+    - {value: Junya Ishigami, role: architect, source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "the winner of the contest of 2011 for the rebuilding"}
+    - {value: Anna Belova, role: architect, source: "https://msk1.ru/text/gorod/2026/10/19/76710419/", note: "the restoration"}
+  use:
+    - {value: science museum, from: "1877-05-30", source: "https://ru.wikipedia.org/wiki/Политехнический_музей"}
+    - {value: shops, from: "1896~", until: "", source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "in the lower floors of the wings, let for thirty and thirty-six years to the traders who paid for the building"}
+    - {value: hospital, from: "1914~", until: "", source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "in the First World War, with a ward of 60 beds"}
+  closure:
+    - {from: "2013-01-10", source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "for the rebuilding, and shut still in December 2026 (https://www.mos.ru/news/item/179728073/)"}
+    - {from: "1941~", until: "1943-05", source: "https://ru.wikipedia.org/wiki/Политехнический_музей", note: "in the war, while the staff made travelling shows; in the air raids of 1941 a shell hit the house and destroyed a part of the collection"}
+  access: {value: none, source: "https://moskvichmag.ru/gorod/husnullin-nakonets-obyavil-o-zavershenii-rekonstruktsii-politeha/", note: "in December 2026 the works were declared done and the rooms were being fitted out; no day of opening was named. The museum's stores are shown by guided tour at the Technopolis Moskva in Tekstilshchiki, Tuesday to Sunday, 700 roubles (https://travelbelka.ru/ekskursii/mesta/politehnicheskiy-muzey/)"}
+  visible: something
+  address: "Novaya ploshchad 3/4"
+  website: "https://polymus.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Polytechnic_Museum"
+  picture: "Polytechnical Museum after reconstruction.jpg"
+  outline: {osm: relation/8888875}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Polytechnic_Museum"
+  - "https://ru.wikipedia.org/wiki/Политехнический_музей"
+  - "https://polymus.ru/"
+  - "https://www.mos.ru/news/item/179728073/"
+  - "https://www.m24.ru/news/08122026/973493"
+  - "https://msk1.ru/text/gorod/2026/10/19/76710419/"
+  - "https://moskvichmag.ru/gorod/husnullin-nakonets-obyavil-o-zavershenii-rekonstruktsii-politeha/"
+  - "https://travelbelka.ru/ekskursii/mesta/politehnicheskiy-muzey/"
+unmodelled: []
+notes: |
+  One of the oldest museums of technology in the world, in a long house by Lubyanskaya ploshchad, shut since 2013. A traveller of
+  December 2026 sees the fronts: the middle one with Russian and Byzantine ornament, the south one plainer, the north one of 1907.
+  The house burnt in 1905, and its west front was whole again only by 1912; a fire of April 2004 damaged two floors.
+  More than 200,000 things are in the open store, among them a Russo-Balt car.
+  Blok, Mayakovsky and Bunin read their verse in the Great Auditorium, and it is believed that the victory of the Soviets in Moscow was declared there in 1917.
+  On Saturdays at 13:00 the museum leads a walk round the house.

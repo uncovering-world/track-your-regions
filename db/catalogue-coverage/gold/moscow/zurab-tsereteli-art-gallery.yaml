@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zurab-tsereteli-art-gallery
+ids: {wikidata: Q65149776}
+statements:
+  name: Zurab Tsereteli Art Gallery
+  alias: [Галерея искусств Зураба Церетели, House of the Dolgorukovs on Prechistenka, Дом Долгоруковых]
+  shape: point
+  location: {lat: 55.74133, lon: 37.59385}
+  placed_in: Russia > Moscow
+  stood: {from: "1788", source: "https://ru.wikipedia.org/wiki/Галерея_искусств_Зураба_Церетели"}
+  construction:
+    - {until: "1788", source: "https://ru.wikipedia.org/wiki/Галерея_искусств_Зураба_Церетели", note: "the main house, for General Mikhail Krechetnikov"}
+    - {from: "1788", until: "1793", source: "https://ru.wikipedia.org/wiki/Галерея_искусств_Зураба_Церетели", note: "the Ionic portico, the side blocks and the front yard"}
+    - {from: "1812", source: "https://ru.wikipedia.org/wiki/Галерея_искусств_Зураба_Церетели", note: "the front of the main house made over in the Empire style after the fire"}
+  use:
+    - {value: art gallery, from: "2001", source: "https://ru.wikipedia.org/wiki/Галерея_искусств_Зураба_Церетели", note: "of the Russian Academy of Arts"}
+    - {value: military offices, from: "1917~", until: "", source: "https://ru.wikipedia.org/wiki/Галерея_искусств_Зураба_Церетели", note: "the halls were cut up by partitions and the great stairs rebuilt"}
+    - {value: military academy, from: "1921", until: "", source: "https://tonkosti.ru/Галерея_искусств_Зураба_Церетели", note: "of the Red Army"}
+    - {value: school, from: "1868", until: "1917~", source: "https://ru.wikipedia.org/wiki/Галерея_искусств_Зураба_Церетели", note: "for girls, later the Alexander and Maria Institute, with a house church of the Intercession"}
+    - {value: dwelling, from: "1795", until: "", source: "https://ru.wikipedia.org/wiki/Галерея_искусств_Зураба_Церетели", note: "of the Dolgorukov family"}
+  access: {value: open, source: "https://rah.ru/", note: "12:00-20:00, on Tuesday and Friday to 21:00, the ticket office an hour less; the last Wednesday of the month is free. 400 roubles, 200 reduced (https://tonkosti.ru/Галерея_искусств_Зураба_Церетели, October 2026)"}
+  season_rule: {value: "every day but Monday; shut on 31 December 2026 and on 1, 4 and 7 January 2027", source: "https://rah.ru/news/detail.php?ID=57872"}
+  visible: something
+  address: "ulitsa Prechistenka 19"
+  website: "https://rah.ru/museums/halls.php?ID=15"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Галерея_искусств_Зураба_Церетели"
+  picture: "Moscow, Prechistenka 19 2015 3.JPG"
+kinds:
+  art-museums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Галерея_искусств_Зураба_Церетели"
+  - "https://rah.ru/museums/halls.php?ID=15"
+  - "https://rah.ru/"
+  - "https://rah.ru/news/detail.php?ID=58989"
+  - "https://rah.ru/news/detail.php?ID=57872"
+  - "https://tonkosti.ru/Галерея_искусств_Зураба_Церетели"
+unmodelled:
+  - fact: "In December 2026 and January 2027 the hall of the Apple is shut on single days, among them 22 and 23 December, while the rest of the gallery is open"
+    class: part-state
+    missing: "works in one part of a place while the rest is open"
+notes: |
+  The sculptor Zurab Tsereteli, who died in 2025, filled a nobleman's town house with his own bronzes, enamels and paintings, and led the
+  Academy of Arts that owns it. The Apple, a work in two storeys, has a hall to itself.
+  The halls and the house church were restored from 1998 to 2001.
+  The Moscow Museum of Modern Art on Petrovka is another foundation of his, and his studio museum on Bolshaya Gruzinskaya ulitsa a third.

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-museum-of-modern-art
+ids: {wikidata: Q4304214}
+statements:
+  name: Moscow Museum of Modern Art
+  alias: [MMOMA, Московский музей современного искусства, ММОМА, Gubin House, Особняк Губина]
+  shape: point
+  location: {lat: 55.76703, lon: 37.61428}
+  placed_in: Russia > Moscow
+  stood: {from: "1799", source: "https://ru.wikipedia.org/wiki/Особняк_Губина"}
+  construction:
+    - {from: "1793", until: "1799", source: "https://ru.wikipedia.org/wiki/Особняк_Губина", note: "the town mansion of Mikhail Gubin, a merchant and factory owner; the museum's Russian article has it built in 1793. Kazakov may have used parts of an older house"}
+    - {from: "1823", until: "1828", source: "https://ru.wikipedia.org/wiki/Особняк_Губина", note: "rebuilt after the damage done while the French held Moscow"}
+    - {until: "1922", source: "https://ru.wikipedia.org/wiki/Особняк_Губина", note: "refitted for the medical institute"}
+  maker:
+    - {value: Matvey Kazakov, role: architect, source: "https://ru.wikipedia.org/wiki/Особняк_Губина"}
+    - {value: Vladimir Adamovich, role: architect, source: "https://ru.wikipedia.org/wiki/Особняк_Губина", note: "the refitting of about 1922, and the repair of the front in the 1930s"}
+  use:
+    - {value: art museum, from: "1999-12-15", source: "https://ru.wikipedia.org/wiki/Московский_музей_современного_искусства"}
+    - {value: medical institute, from: "1922~", until: "1995", source: "https://ru.wikipedia.org/wiki/Особняк_Губина", note: "for tuberculosis and orthopaedics; later a physiotherapists' society and the research institute of rheumatology. The article on the museum has an institute here from 1920, and gives the end (https://ru.wikipedia.org/wiki/Московский_музей_современного_искусства)"}
+    - {value: barracks, from: "1917~", until: "1922~", source: "https://ru.wikipedia.org/wiki/Особняк_Губина", note: "army units, after the house was taken over by the state"}
+    - {value: school, from: "1904", until: "", source: "https://ru.wikipedia.org/wiki/Особняк_Губина", note: "for girls, of Varvara Pototskaya"}
+    - {value: school, from: "1871", until: "1904", source: "https://mmoma.ru/know/building/petrovka", note: "Franz Kreiman's gymnasium for boys. The poet Valery Bryusov was a pupil until he was put out of it (https://ru.wikipedia.org/wiki/Особняк_Губина); the museum's article has a gymnasium here from 1880"}
+    - {value: boarding school, until: "1871", source: "https://ru.wikipedia.org/wiki/Особняк_Губина", note: "of one Zimmermann"}
+  access: {value: open, source: "https://mmoma.ru/know/building/petrovka", note: "12:00-21:00, the ticket office half an hour less; the third Sunday of the month is free (https://rah.ru/). No page read names the price of December 2026"}
+  season_rule: {value: "every day but Monday", source: "https://mmoma.ru/know/building/petrovka"}
+  visible: something
+  address: "ulitsa Petrovka 25"
+  website: "https://mmoma.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Museum_of_Modern_Art"
+  picture: "Petrovka25 MMOMA.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Museum_of_Modern_Art"
+  - "https://ru.wikipedia.org/wiki/Московский_музей_современного_искусства"
+  - "https://ru.wikipedia.org/wiki/Особняк_Губина"
+  - "https://mmoma.ru/know/building"
+  - "https://rah.ru/"
+  - "https://mmoma.ru/know/building/petrovka"
+unmodelled:
+  - fact: "The rebuilding of the Gubin mansion in 1823-1828 is ascribed, not surely, to the architect Osip Bove"
+    class: attributed-maker
+    missing: "a maker who is only supposed"
+notes: |
+  Shows of the art of the 20th and 21st centuries in a merchant's mansion across the street from the Vysokopetrovsky Monastery.
+  Tsereteli bought the house in 1995 and founded the museum. It keeps no display that stays; the shows change.
+  Its other houses are named by the museum: Yermolayevsky pereulok 17, Gogolevsky bulvar 10, the studio museums of Tsereteli and of Dmitry Nalbandyan and
+  the Vadim Sidur museum, each with shows and tickets of its own.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zoological-museum-of-moscow-university
+ids: {wikidata: Q1974813}
+statements:
+  name: Zoological Museum of Moscow University
+  alias: [Moscow Zoological Museum, Зоологический музей МГУ, Зоологический музей Московского государственного университета]
+  founded: {from: "1791", source: "https://ru.wikipedia.org/wiki/Зоологический_музей_Московского_государственного_университета", note: "as the university's Cabinet of Natural History"}
+  shape: point
+  location: {lat: 55.75578, lon: 37.60905}
+  placed_in: Russia > Moscow
+  stood: {from: "1902", source: "https://ru.wikipedia.org/wiki/Зоологический_музей_Московского_государственного_университета"}
+  construction:
+    - {from: "1898", until: "1902", source: "https://en.wikipedia.org/wiki/Zoological_Museum_of_Moscow_University"}
+    - {from: "1971", until: "1980", source: "https://ru.wikipedia.org/wiki/Зоологический_музей_Московского_государственного_университета", note: "a capital repair, with more room for the stores, after an underground arm of the Neglinnaya had washed at the footings"}
+  maker:
+    - {value: Konstantin Bykovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Зоологический_музей_Московского_государственного_университета"}
+  use:
+    - {value: science museum, from: "1911", source: "https://ru.wikipedia.org/wiki/Зоологический_музей_Московского_государственного_университета", note: "the year in which the upper hall opened to the public; the lower one followed in 1933"}
+    - {value: dwelling, from: "1902", until: "", source: "https://ru.wikipedia.org/wiki/Зоологический_музей_Московского_государственного_университета", note: "of the university's professors of zoology and anatomy, in the wings"}
+  closure:
+    - {from: "2026-12-20", until: "2026-12-22", source: "https://zmmu.msu.ru/o-muzee/muzej-zakryit-20-22-dekabrya", note: "for technical reasons"}
+    - {from: "1971", until: "", source: "https://ru.wikipedia.org/wiki/Зоологический_музей_Московского_государственного_университета", note: "for the repair, done by 1980, and five years more to set out the display"}
+  access: {value: open, source: "http://zmmu.org/", note: "10:00-18:00, on Thursday 12:00-20:00, the last way in an hour before; 500 roubles, 200 for pupils and students, 300 for pensioners"}
+  season_rule: {value: "every day but Monday; shut on 31 December 2026 and 1 January 2027, open every day from 2 to 10 January", source: "http://zmmu.org/"}
+  visible: something
+  address: "Bolshaya Nikitskaya ulitsa 6"
+  website: "https://zmmu.msu.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zoological_Museum_of_Moscow_University"
+  picture: "Moscow MSU Zoological Museum asv2021-07 img01.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zoological_Museum_of_Moscow_University"
+  - "https://ru.wikipedia.org/wiki/Зоологический_музей_Московского_государственного_университета"
+  - "https://zmmu.msu.ru/"
+  - "https://zmmu.msu.ru/o-muzee/muzej-zakryit-20-22-dekabrya"
+  - "http://zmmu.org/"
+unmodelled: []
+notes: |
+  Two halls of animals set out by kind and one on how their bodies are built and came to be: some 8,500 on show out of ten million.
+  Look for two that nobody will see alive: the whole skeleton of a Steller's sea cow and a stuffed passenger pigeon.
+  The house was built for the museum, with beasts and birds carved among its ornament. All its animals are of kinds that lived in
+  historic times; the fossils went to the Paleontological Museum.

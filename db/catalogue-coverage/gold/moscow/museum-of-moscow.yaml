@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-moscow
+ids: {wikidata: Q1958047}
+statements:
+  name: Museum of Moscow
+  alias: [Museum of the History of Moscow, Музей Москвы, Музей истории Москвы, Provision Warehouses, Провиантские склады]
+  founded: {from: "1896", source: "https://ru.wikipedia.org/wiki/Музей_Москвы", note: "as the Museum of City Economy, in the Krestovsky water towers; later in Leontyevsky pereulok, the Sukharev Tower and a church on Novaya ploshchad"}
+  shape: area
+  location: {value: {lat: 55.73652, lon: 37.59308}, source: "https://www.openstreetmap.org/relation/6011324", note: "inside OpenStreetMap's outline of the warehouses; the article's point, 55.73667, 37.59186, lies 80 m west of it"}
+  placed_in: Russia > Moscow
+  stood: {from: "1835", source: "https://ru.wikipedia.org/wiki/Провиантские_склады_(Москва)", note: "the army's Provision Warehouses, three store blocks round a yard with a guardhouse"}
+  construction:
+    - {from: "1829", until: "1835", source: "https://ru.wikipedia.org/wiki/Провиантские_склады_(Москва)", note: "other sources, by the article, have 1829-1831 or 1830-1835"}
+  maker:
+    - {value: Vasily Stasov, role: architect, source: "https://ru.wikipedia.org/wiki/Провиантские_склады_(Москва)", note: "his model design of 1821 for an army food store, sent from Saint Petersburg; the houses were long given to Domenico Gilardi"}
+    - {value: Fyodor Shestakov, role: architect, source: "https://ru.wikipedia.org/wiki/Провиантские_склады_(Москва)", note: "who built it"}
+  use:
+    - {value: history museum, from: "2008", source: "https://ru.wikipedia.org/wiki/Провиантские_склады_(Москва)", note: "first shows; the houses were given to the museum in 2009, and it moved in whole in 2011"}
+    - {value: army garage, from: "193X", until: "200X", source: "https://ru.wikipedia.org/wiki/Провиантские_склады_(Москва)", note: "of the General Staff"}
+    - {value: warehouse, from: "1835", until: "", source: "https://ru.wikipedia.org/wiki/Провиантские_склады_(Москва)", note: "of food for the troops in the barracks of the city"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/muzey-moskvy/", note: "11:00-21:00, the ticket office to 20:00. 500 roubles for the History of Moscow and 500 for the shows, 250 reduced"}
+  season_rule: {value: "every day but Monday", source: "https://travelbelka.ru/ekskursii/mesta/muzey-moskvy/"}
+  visible: something
+  address: "Zubovsky bulvar 2"
+  website: "https://mosmuseum.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Moscow"
+  picture: "Proviantskiye sklady 08 by shakko.jpg"
+  outline: {osm: relation/6011324}
+kinds:
+  history-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_Moscow"
+  - "https://ru.wikipedia.org/wiki/Музей_Москвы"
+  - "https://ru.wikipedia.org/wiki/Провиантские_склады_(Москва)"
+  - "https://mosmuseum.ru/"
+  - "https://msk1.ru/text/gorod/2025/09/29/76042108/"
+  - "https://travelbelka.ru/ekskursii/mesta/muzey-moskvy/"
+  - "https://www.openstreetmap.org/relation/6011324"
+unmodelled: []
+notes: |
+  The city's own museum, from the finds of its archaeologists to the Soviet years, in army warehouses of the 1830s: heavy plain blocks in the Empire style
+  with walls that lean in and doors that narrow upwards. Inside the main block the ramp of the army garage is still there.
+  In December 2024 the museum took the section on Stalin's repressions, with the Shakhty trial of 1928, out of the display on the history of Moscow;
+  the things of people arrested in the House on the Embankment stayed, without the labels written by the Gulag History Museum.
+  In September 2025 the city sought a builder to restore seven of the houses; no page read says that the museum has shut for it.
+  The branches (the Museum of Archaeology, Lefortovo and others) are places of their own.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paleontological-museum
+ids: {wikidata: Q1327180}
+statements:
+  name: Orlov Paleontological Museum
+  alias: [Moscow Paleontological Museum, Палеонтологический музей имени Ю. А. Орлова, Палеонтологический музей РАН]
+  founded: {from: "1937", source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова", note: "in Moscow, in a riding hall of the Neskuchnoye estate; its collection began in the Kunstkamera of Saint Petersburg in 1716. That first house was shut in the war, until 1944, and again from 1954 for want of room"}
+  shape: point
+  location: {lat: 55.62395, lon: 37.51431}
+  placed_in: Russia > Moscow
+  stood: {from: "1987", source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова"}
+  construction:
+    - {from: "1972", until: "1987", source: "https://en.wikipedia.org/wiki/Moscow_Paleontological_Museum", note: "the Russian article has the design approved in 1968 and the works begun five years later"}
+  maker:
+    - {value: Yuri Platonov, role: architect, source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова"}
+    - {value: V. M. Kogan, role: architect, source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова"}
+    - {value: V. P. Nagikh, role: architect, source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова"}
+    - {value: L. A. Yakovenko, role: architect, source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова"}
+    - {value: Alexander Belashov, role: artist, source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова", note: "the sculptor of the ceramic Tree of Life inside a tower"}
+    - {value: V. A. Duvidov, role: artist, source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова"}
+    - {value: M. P. Miturich-Khlebnikov, role: artist, source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова"}
+    - {value: M. V. Shakhovskaya, role: artist, source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова", note: "ceramics"}
+    - {value: Valery Malolyotkov, role: artist, source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова", note: "the ceramics of the first hall"}
+    - {value: Pyotr Stepanov, role: artist, source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова", note: "the sculptor of the carved limestone in the hall of the dinosaurs' age"}
+  use: {value: science museum, from: "1987", source: "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова", note: "of the Paleontological Institute of the Academy of Sciences"}
+  access: {value: open, source: "https://www.paleo.ru/museum/visitors/", note: "10:00-18:00, the last way in at 17:15; 600 roubles, 300 reduced"}
+  season_rule: {value: "Wednesday to Sunday", source: "https://www.paleo.ru/museum/visitors/"}
+  visible: something
+  address: "Profsoyuznaya ulitsa 123"
+  website: "https://www.paleo.ru/museum/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Paleontological_Museum"
+  picture: "Палеонтологический музей Орлова (20221008133939).jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Paleontological_Museum"
+  - "https://ru.wikipedia.org/wiki/Палеонтологический_музей_имени_Ю._А._Орлова"
+  - "https://www.paleo.ru/museum/"
+  - "https://www.paleo.ru/museum/visitors/"
+unmodelled: []
+notes: |
+  Dinosaurs, mammoths and the beasts before the dinosaurs, more than five thousand things in six halls, in a red-brick castle with four
+  towers in the south-west of the city. One tower holds a ceramic Tree of Life of 500 square metres on its inner wall.
+  Among them are a mammoth from the Gydan Peninsula and seven skeletons of ancient reptiles dug by Vladimir Amalitsky on the Northern Dvina.
+  The building won its makers a State Prize in 1993. The museum was named in 1966 after the zoologist Yuri Orlov, who had led it since 1945.

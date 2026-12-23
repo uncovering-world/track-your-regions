@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pushkin-memorial-apartment-on-the-arbat
+ids: {wikidata: Q4290194}
+statements:
+  name: Pushkin Memorial Apartment on the Arbat
+  alias: [Memorial Flat of A. S. Pushkin, Мемориальная квартира А. С. Пушкина на Арбате, Музей-квартира А. С. Пушкина, House of the Khitrovo Family, Дом Хитрово]
+  shape: point
+  location: {lat: 55.7475, lon: 37.58581}
+  placed_in: Russia > Moscow
+  within: {value: arbat-street, source: "https://ru.wikipedia.org/wiki/Мемориальная_квартира_Пушкина_на_Арбате"}
+  stood: {from: "1780", source: "https://ru.wikipedia.org/wiki/Мемориальная_квартира_Пушкина_на_Арбате"}
+  construction:
+    - {from: "1777", until: "1780", source: "https://ru.wikipedia.org/wiki/Мемориальная_квартира_Пушкина_на_Арбате", note: "a stone house with cellars, for Sergei Neronov"}
+    - {until: "1816", source: "https://ru.wikipedia.org/wiki/Мемориальная_квартира_Пушкина_на_Арбате", note: "built again after the fire of 1812, which left almost nothing of it"}
+  use:
+    - {value: memorial museum, from: "1986-02-18", source: "https://ru.wikipedia.org/wiki/Мемориальная_квартира_Пушкина_на_Арбате", note: "decided on in 1972; a branch of the State Pushkin Museum"}
+    - {value: dwelling, until: "197X", source: "https://ru.wikipedia.org/wiki/Мемориальная_квартира_Пушкина_на_Арбате", note: "shared flats made after the Revolution, 33 families by 1970"}
+    - {value: theatre, from: "1921", until: "1921", source: "https://ru.wikipedia.org/wiki/Мемориальная_квартира_Пушкина_на_Арбате", note: "for a few months, an amateur theatre of the Red Army with a hall for 250 upstairs"}
+    - {value: shops, until: "", source: "https://ru.wikipedia.org/wiki/Мемориальная_квартира_Пушкина_на_Арбате", note: "workshops and shops on the ground floor, under the merchants Patrikeyev, who had the house from 1874 to 1914"}
+    - {value: dwelling, from: "1780", until: "", source: "https://ru.wikipedia.org/wiki/Мемориальная_квартира_Пушкина_на_Арбате", note: "of the Neronovs and, from 1806, the Khitrovos, who let the upper floor"}
+  closure:
+    - {from: "2023-09-21", until: "2024-06-06", source: "https://www.pushkinmuseum.ru/filialy/memorialnaya-kvartira-a-s-pushkina-na-arbate/", note: "for a restoration and a new display"}
+  access: {value: open, source: "https://www.pushkinmuseum.ru/posetitelyam/rezhim-raboty-i-kontakty/", note: "10:00-18:00, on Thursday 13:00-21:00, the ticket office half an hour less; free on the Wednesday of the third week of the month. 400 roubles, 200 reduced (https://www.pushkinmuseum.ru/posetitelyam/stoimost-biletov/)"}
+  season_rule: {value: "Wednesday to Sunday", source: "https://www.pushkinmuseum.ru/posetitelyam/rezhim-raboty-i-kontakty/"}
+  visible: something
+  address: "Arbat 53"
+  website: "https://www.pushkinmuseum.ru/filialy/memorialnaya-kvartira-a-s-pushkina-na-arbate/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Мемориальная_квартира_Пушкина_на_Арбате"
+  picture: "Moscow, Arbat 53k1.JPG"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Мемориальная_квартира_Пушкина_на_Арбате"
+  - "https://www.pushkinmuseum.ru/filialy/memorialnaya-kvartira-a-s-pushkina-na-arbate/"
+  - "https://www.pushkinmuseum.ru/posetitelyam/rezhim-raboty-i-kontakty/"
+  - "https://www.pushkinmuseum.ru/posetitelyam/stoimost-biletov/"
+unmodelled:
+  - fact: "Alexander Pushkin hired the upper floor on 23 January 1831 and lived there with his wife Natalia Goncharova for about three months after their wedding on 18 February 1831"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Leave to build here was given in 1752 on a design that the article gives to the architect Semyon Karin and the museum to Vasily Obukhov; no page says whether the house of 1777 follows it"
+    class: attributed-maker
+    missing: "a maker who is only supposed"
+notes: |
+  The flat where Pushkin gave his stag party and began his married life, before the couple left for Tsarskoye Selo on 15 May 1831.
+  Since the reopening of June 2024 the display has twenty halls on three levels: the history of the Arbat in the basement, literary
+  Moscow on the ground floor, the poet's rooms above, furnished as rooms of his time.
+  From the autumn of 1884 to May 1885 Anatoly Tchaikovsky had the same rooms, and his brother the composer saw in the New Year there with him.

@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: melnikov-house
+ids: {wikidata: Q4165336}
+statements:
+  name: Melnikov House
+  alias: [Дом Мельникова, House and Studio of Konstantin Melnikov, Дом-мастерская архитектора К. С. Мельникова]
+  shape: point
+  location: {lat: 55.74807, lon: 37.58945}
+  placed_in: Russia > Moscow
+  stood: {from: "1929", source: "https://ru.wikipedia.org/wiki/Дом_Мельникова"}
+  construction:
+    - {from: "1927-09", until: "1929", source: "https://ru.wikipedia.org/wiki/Дом_Мельникова", note: "the design was passed on 19 June 1927"}
+  maker:
+    - {value: Konstantin Melnikov, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_Мельникова", note: "for himself and his family"}
+    - {value: Narine Tyutcheva, role: architect, source: "https://www.bfm.ru/news/625400", note: "the restoration that ended in 2026, with her office Rozhdestvenka"}
+  use:
+    - {value: memorial museum, from: "2014-12-03", source: "https://ru.wikipedia.org/wiki/Дом_Мельникова", note: "of Konstantin and Viktor Melnikov, a branch of the Shchusev Museum of Architecture"}
+    - {value: dwelling, from: "1929", until: "2014~", source: "https://ru.wikipedia.org/wiki/Дом_Мельникова", note: "of Melnikov to his death in 1974, then of his son Viktor, a painter, and the family"}
+  closure:
+    - {from: "2022", until: "2026-12-03", source: "https://expert.ru/ru/urban/object/muzey/dom-melnikova-snova-vstrechaet-gostey", note: "for the restoration, from the autumn; the day of the reopening is in https://www.bfm.ru/news/625400"}
+  access: {value: restricted, source: "https://muar.ru/dom-melnikova/", note: "by guided tour only, with a ticket in one's own name and at most five guests, up to three times a day (https://www.bfm.ru/news/625400); a tour for a group of five costs 25,000 roubles (https://muar.ru/dom-melnikova/ekskursii/ekskursii-po-domu-melnikova2626/), and no page read names the price of one place. The garden is free, 10:00-20:00"}
+  season_rule: {value: "the garden every day but Tuesday; the house six days a week", source: "https://expert.ru/ru/urban/object/muzey/dom-melnikova-snova-vstrechaet-gostey"}
+  visible: something
+  address: "Krivoarbatsky pereulok 10"
+  website: "https://muar.ru/dom-melnikova/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Melnikov_House"
+  picture: "Melnikov House, May 2021.jpg"
+kinds:
+  architecture: {}
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Melnikov_House"
+  - "https://ru.wikipedia.org/wiki/Дом_Мельникова"
+  - "https://muar.ru/dom-melnikova/"
+  - "https://muar.ru/dom-melnikova/ekskursii/ekskursii-po-domu-melnikova2626/"
+  - "https://www.bfm.ru/news/625400"
+  - "https://expert.ru/ru/urban/object/muzey/dom-melnikova-snova-vstrechaet-gostey"
+  - "https://msk1.ru/text/culture/2026/08/06/76572653/"
+unmodelled:
+  - fact: "Konstantin Melnikov lived in this house from 1929 to his death in 1974"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The painter Viktor Melnikov, the son of the architect, lived in this house with his family and worked in the studio on the third floor"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Two white round towers set one into the other, with rows of six-sided windows, off the Arbat: a private house that an architect built for himself in
+  the middle of Moscow when the state was putting up blocks for communal life.
+  The restoration, paid for by the builders LSR, was done by August 2026 and the house opened again on 3 December 2026. The furniture, brushes and papers of the
+  Melnikovs are back in the rooms. Tickets for February go on sale on 12 January 2027.
+  A bomb that fell near by on 23 July 1941 broke some of the windows.
+  Without a ticket one sees the house well from the garden.

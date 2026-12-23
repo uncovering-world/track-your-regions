@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: winzavod
+ids: {wikidata: Q4111511}
+statements:
+  name: Winzavod
+  alias: [Vinzavod, Winzavod Center for Contemporary Art, Винзавод, Центр современного искусства Винзавод, Moscow Bavaria, Московская Бавария]
+  shape: area
+  location: {lat: 55.756, lon: 37.66445}
+  placed_in: Russia > Moscow
+  stood: {from: "1810", source: "https://ru.wikipedia.org/wiki/Винзавод", note: "as a brewery; the manor house on its ground is older, sold to a merchant in 1805, and no page read dates it"}
+  construction:
+    - {from: "1810", source: "https://ru.wikipedia.org/wiki/Винзавод", note: "the first brewery, of the merchant Nikifor Prokofyev"}
+    - {from: "1821", source: "https://ru.wikipedia.org/wiki/Винзавод", note: "a wing to the house with a brewery of two floors, a malt house, and stores for malt across the lane"}
+    - {from: "18XX", source: "https://en.wikipedia.org/wiki/Moscow_Contemporary_Art_Center_Vinzavod", note: "seven industrial buildings of the late 19th century, in which the galleries are"}
+  use:
+    - {value: art centre, from: "2007", source: "https://winzavod.ru/history/", note: "galleries, studios, shops and cafés"}
+    - {value: winery, from: "1889", until: "200X", source: "https://ru.wikipedia.org/wiki/Винзавод", note: "founded by the merchants Travnikov beside the brewery; in Soviet times the Moscow works of grape and dessert wines, bankrupt in 2001"}
+    - {value: school, from: "1909", until: "", source: "https://ru.wikipedia.org/wiki/Винзавод", note: "a town school of four classes, in the manor house"}
+    - {value: picture gallery, from: "1861", until: "", source: "https://ru.wikipedia.org/wiki/Винзавод", note: "of Vasily Kokorev, with more than 500 paintings, until he went bankrupt"}
+    - {value: factory, until: "1858", source: "https://ru.wikipedia.org/wiki/Винзавод", note: "of sealing wax, tar and corks, of N. F. Mamontov"}
+    - {value: brewery, from: "1810", until: "", source: "https://ru.wikipedia.org/wiki/Винзавод", note: "from 1873 of the company Moscow Bavaria"}
+  access: {value: open, source: "https://winzavod.ru/history/", note: "the shows and galleries 12:00-20:00, the information centre 12:00-21:00. The grounds are free, and so are the galleries as a rule; some shows are by ticket, and a few halls and shops keep hours of their own (https://travelbelka.ru/ekskursii/mesta/vinzavod/)"}
+  season_rule: {value: "the grounds every day, the galleries every day but Monday", source: "https://winzavod.ru/history/"}
+  visible: something
+  address: "4th Syromyatnichesky pereulok 1, building 6"
+  website: "https://winzavod.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Contemporary_Art_Center_Vinzavod"
+  picture: "Vinzavod 01.jpg"
+  outline: {osm: relation/12872031}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moscow_Contemporary_Art_Center_Vinzavod"
+  - "https://ru.wikipedia.org/wiki/Винзавод"
+  - "https://winzavod.ru/history/"
+  - "https://winzavod.ru/visitors/"
+  - "https://travelbelka.ru/ekskursii/mesta/vinzavod/"
+unmodelled: []
+notes: |
+  A yard of brick workshops and wine vaults behind the Kursky railway station, given to contemporary art since 2007: some thirteen
+  galleries that sell, studios, halls for great shows, a bookshop and bars.
+  Founded by the businessman Roman Trotsenko and led in its first years by Sofia Trotsenko. The kitchens, shops and cafés are open on Monday too, but not the art.
+  The pages differ on the brewery's early owners: the centre's own history starts it with Friedrich Danielson and one A. Kron, and dates
+  Kokorev's purchase to 1855, the Russian article to 1851.
+  ArtPlay is a few minutes' walk away.

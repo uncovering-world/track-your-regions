@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: artplay
+ids: {wikidata: Q47484307}
+statements:
+  name: ArtPlay
+  alias: [Artplay Design Center, Центр дизайна Artplay, ARTPLAY]
+  founded: {from: "2003", source: "https://ru.wikipedia.org/wiki/Центр_дизайна_Artplay", note: "on Miusskaya Square; it moved to the Krasnaya Roza silk works before it came here"}
+  shape: area
+  location: {lat: 55.7518, lon: 37.6695}
+  placed_in: Russia > Moscow
+  stood: {from: "18XX", source: "https://ru.wikipedia.org/wiki/Центр_дизайна_Artplay", note: "the works, of the end of the 19th century"}
+  construction:
+    - {from: "18XX", source: "https://ru.wikipedia.org/wiki/Центр_дизайна_Artplay", note: "the foundry and gauge works opened by Fyodor Gakental at the end of the 19th century"}
+  use:
+    - {value: design centre, from: "2008", source: "https://ru.wikipedia.org/wiki/Центр_дизайна_Artplay", note: "offices of architects and designers, showrooms, a school, exhibition halls"}
+    - {value: factory, from: "18XX", until: "", source: "https://ru.wikipedia.org/wiki/Центр_дизайна_Artplay", note: "of pressure gauges, in Soviet times the Manometr works; its rooms lay in ruin by 2008"}
+  access: {value: open, source: "https://artplay.ru/contacts", note: "the grounds 8:00-23:00; the shows, shops and cafés keep hours and prices of their own"}
+  season_rule: {value: "every day", source: "https://artplay.ru/contacts"}
+  visible: something
+  address: "Nizhnyaya Syromyatnicheskaya ulitsa 10"
+  website: "https://artplay.ru/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Центр_дизайна_Artplay"
+  picture: "ArtPlay - panoramio (3).jpg"
+  outline: {osm: relation/8855724}
+kinds:
+  art-museums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Центр_дизайна_Artplay"
+  - "https://artplay.ru/"
+  - "https://artplay.ru/contacts"
+unmodelled:
+  - fact: "Fyodor Gakental, who opened the works, lived and worked in a house here that still stands"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A former works behind the Kursky railway station, let to about 450 tenants, most of them in architecture and design. What a
+  traveller comes for are the shows of moving images made from famous paintings, the yards and the cafés; it is no museum with a collection.
+  Those shows have had 4,000 square metres of their own here since early 2015, the Centre of Digital Art.
+  Winzavod is a few minutes' walk away. From 2016 to 2020 ArtPlay also ran a part of the Pluton works next door.
+  Wikidata's point lies some 200 m north of the one that the article gives, which is followed here.

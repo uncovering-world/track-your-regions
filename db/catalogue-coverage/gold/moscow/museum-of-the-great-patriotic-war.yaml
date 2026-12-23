@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-the-great-patriotic-war
+ids: {wikidata: Q190694}
+statements:
+  name: Museum of the Great Patriotic War
+  alias: [Victory Museum, Музей Победы, Central Museum of the Great Patriotic War, Центральный музей Великой Отечественной войны]
+  founded: {from: "1986-03-04", source: "https://ru.wikipedia.org/wiki/Музей_Победы", note: "the article on the park has 1993 (https://ru.wikipedia.org/wiki/Парк_Победы_(Москва))"}
+  shape: area
+  location: {lat: 55.73056, lon: 37.50389}
+  placed_in: Russia > Moscow
+  within: {value: poklonnaya-hill, source: "https://en.wikipedia.org/wiki/Museum_of_the_Great_Patriotic_War,_Moscow"}
+  stood: {from: "1995-05-09", source: "https://en.wikipedia.org/wiki/Museum_of_the_Great_Patriotic_War,_Moscow"}
+  construction:
+    - {from: "1986-03-03", until: "1995-05-09", source: "https://en.wikipedia.org/wiki/Museum_of_the_Great_Patriotic_War,_Moscow", note: "the Russian article on the park puts the start of the works in the later 1980s"}
+  maker:
+    - {value: Anatoly Polyansky, role: architect, source: "https://en.wikipedia.org/wiki/Museum_of_the_Great_Patriotic_War,_Moscow"}
+  use: {value: history museum, from: "1995-05-09", source: "https://en.wikipedia.org/wiki/Museum_of_the_Great_Patriotic_War,_Moscow", note: "opened by President Yeltsin for the 50th anniversary of the victory"}
+  access: {value: open, source: "https://travelbelka.ru/ekskursii/mesta/muzey-pobedy/", note: "10:00-21:00, tickets to 19:30; from 19 to 30 December 2026 and from 2 to 9 January 2027 from 9:30. 450 roubles, and the dioramas and the displays Feat of the People and Battle for Moscow only with a guide, at a price of their own (https://victorymuseum.ru/for-visitors/prices/)"}
+  season_rule: {value: "every day but Monday; every day in the winter holidays but 1 January", source: "https://victorymuseum.ru/playbill/events/grafik-raboty-muzeya-pobedy-na-novogodnikh-prazdnikakh-2027/"}
+  visible: something
+  address: "ploshchad Pobedy 3"
+  website: "https://victorymuseum.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_the_Great_Patriotic_War,_Moscow"
+  picture: "Museum of the Great Patriotic War Moscow.jpg"
+  outline: {osm: relation/2219994}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_the_Great_Patriotic_War,_Moscow"
+  - "https://ru.wikipedia.org/wiki/Музей_Победы"
+  - "https://ru.wikipedia.org/wiki/Парк_Победы_(Москва)"
+  - "https://victorymuseum.ru/playbill/events/grafik-raboty-muzeya-pobedy-na-novogodnikh-prazdnikakh-2027/"
+  - "https://victorymuseum.ru/for-visitors/prices/"
+  - "https://travelbelka.ru/ekskursii/mesta/muzey-pobedy/"
+unmodelled:
+  - fact: "The display Path to Victory is shut from the evening of 18 December 2026 to 9 January 2027 while the rest of the museum is open"
+    class: part-state
+    missing: "works in one part of a place while the rest is open"
+notes: |
+  The museum of the Soviet Union's war of 1941-1945, on Poklonnaya Hill at the head of the Victory Park: a Hall of Glory with the names
+  of more than 11,800 Heroes cut in marble, a Hall of Memory and Sorrow, and six dioramas of battles, from Moscow to Berlin, which are a part of the display
+  Path to Victory.
+  Since 2022 the Hall of Commanders has also held a show called Ordinary Nazism, which the Russian article describes as given to
+  justifying the Russian invasion of Ukraine.

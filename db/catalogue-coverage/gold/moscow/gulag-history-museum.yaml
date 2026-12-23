@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gulag-history-museum
+ids: {wikidata: Q4306293}
+statements:
+  name: Gulag History Museum
+  alias: [State Museum of Gulag History, Музей истории ГУЛАГа, Государственный музей истории ГУЛАГа, ГМИГ]
+  founded: {from: "2001-07-31", source: "https://ru.wikipedia.org/wiki/Музей_истории_ГУЛАГа", note: "by a decree of the city, at the wish of Anton Antonov-Ovseyenko, a writer who spent more than thirteen years in the camps; the first house was at ulitsa Petrovka 16"}
+  shape: point
+  location: {lat: 55.77707, lon: 37.6139}
+  placed_in: Russia > Moscow
+  stood: {from: "1906", source: "https://ru.wikipedia.org/wiki/Музей_истории_ГУЛАГа", note: "the house, which stands; the museum in it is no more"}
+  construction:
+    - {until: "1906", source: "https://ru.wikipedia.org/wiki/Музей_истории_ГУЛАГа", note: "a house of flats to let"}
+    - {from: "2012", until: "2014", source: "https://ru.wikipedia.org/wiki/Музей_истории_ГУЛАГа", note: "rebuilt inside for the museum, the brick front sheathed in copper that was meant to blacken"}
+  maker:
+    - {value: Nikolai Zherikhov, role: architect, source: "https://ru.wikipedia.org/wiki/Музей_истории_ГУЛАГа", note: "the house of 1906"}
+  use:
+    - {value: history museum of the Gulag, from: "2015", until: "2026-02-20", source: "https://ru.wikipedia.org/wiki/Музей_истории_ГУЛАГа", note: "shut to visitors from 14 November 2024; on 20 February 2026 the city said that it would get another name and another subject"}
+    - {value: dwelling, from: "1906", until: "199X", source: "https://ru.wikipedia.org/wiki/Музей_истории_ГУЛАГа", note: "flats to let, then shared flats and a hostel, with a car repair shop; empty in the 1990s"}
+  closure: {from: "2024-11-14", source: "https://msk1.ru/text/gorod/2024/11/13/74331788/", note: "for breaches of the fire rules, as the museum said, and for a time. It never opened again (https://msk1.ru/text/culture/2026/02/20/76274549/)"}
+  access: {value: none, source: "https://msk1.ru/text/culture/2026/02/20/76274549/", note: "the Gulag museum is closed for good. The Museum of Memory in the same house shows two of its parts on an entry ticket and the whole display by guided tour only, 12:00-20:00 from Tuesday to Sunday (https://www.mos.ru/news/item/175442073/)"}
+  visible: something
+  address: "1st Samotyochny pereulok 9, building 1"
+  website: "https://gmig.ru/"
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Музей_истории_ГУЛАГа"
+  picture: "Музей истории ГУЛАГа.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Музей_истории_ГУЛАГа"
+  - "https://gmig.ru/"
+  - "https://msk1.ru/text/gorod/2024/11/13/74331788/"
+  - "https://msk1.ru/text/culture/2026/02/20/76274549/"
+  - "https://msk1.ru/text/culture/2026/06/24/76494062/"
+  - "https://moskvichmag.ru/gorod/segodnya-muzeya-pamyati-otkryvaetsya-dlya-posetitelej/"
+  - "https://www.mos.ru/news/item/175442073/"
+unmodelled: []
+notes: |
+  It was the museum of the victims of Stalin's repressions, by the Russian article the only state institution in the country given wholly to
+  them (2020). Its display of letters, prisoners' things and recorded voices opened on 10 December 2018, a Garden of Memory with a watchtower from a camp in the Magadan region in October 2021.
+  What happened to it, in the order of the pages: on 14 November 2024 it shut, for fire safety as it was said. In 2025 its director
+  since 2012, Roman Romanov, was dismissed; by Meduza, as the article cites it, because he would not take a section on political repression out of a show at the
+  Museum of Moscow. On 20 February 2026 the city's department of culture announced the new name and subject. The old display was taken down in April, and the Museum of
+  Memory, about the victims of the genocide of the Soviet people in the Great Patriotic War, opened in the house on 22 June 2026.
+  Novaya Gazeta, cited by the article, calls this the replacing of one memory by another; the city calls the new museum the first national one on its subject.
+  The new museum is another museum in the same house. The link between the two is not written as a replacement, because no file stands for the
+  new one.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-soviet-arcade-machines
+ids: {wikidata: Q16895567}
+statements:
+  name: Museum of Soviet Arcade Machines
+  alias: [Музей советских игровых автоматов, 15kop, 15 Kopeks Museum]
+  founded: {from: "2007-04-13", source: "https://ru.wikipedia.org/wiki/Музей_советских_игровых_автоматов", note: "by Alexander Stakhanov, Alexander Vugman and Maxim Pinigin, in the shelter under a students' hostel; it has moved five times since"}
+  shape: point
+  location: {lat: 55.76389, lon: 37.624}
+  placed_in: Russia > Moscow
+  stood: {from: "1895", source: "https://ru.wikipedia.org/wiki/Улица_Рождественка", note: "the house, which the Institute of Oriental Studies has now"}
+  construction:
+    - {from: "1895", until: "1895", source: "https://ru.wikipedia.org/wiki/Улица_Рождественка", note: "a manor of the 18th century rebuilt as a house to let, for A. N. Pribylov"}
+  maker:
+    - {value: I. A. Ivanov-Schitz, role: architect, source: "https://ru.wikipedia.org/wiki/Улица_Рождественка", note: "so the article on the street; the museum names another"}
+    - {value: Alexander Vivien, role: architect, source: "https://15kop.ru/msk", note: "so the museum; the article on the street names another"}
+  use:
+    - {value: museum of games, from: "2020", source: "https://15kop.ru/msk", note: "in 500 square metres of the house"}
+    - {value: research institute, source: "https://ru.wikipedia.org/wiki/Улица_Рождественка", note: "of Oriental studies, of the Academy of Sciences; in the house since some year of the 20th century"}
+    - {value: hotel, until: "", source: "https://ru.wikipedia.org/wiki/Улица_Рождественка", note: "the Berlin"}
+    - {value: dwelling, from: "1895", until: "", source: "https://ru.wikipedia.org/wiki/Улица_Рождественка", note: "flats to let"}
+  access: {value: open, source: "https://15kop.ru/tickets", note: "11:00-21:00. 1,250 roubles, 1,100 for pupils, students and pensioners, 4,400 for a family of four, with fifteen coins for fifteen games and a guided tour (https://travelbelka.ru/ekskursii/mesta/muzey-igrovyh-avtomatov/)"}
+  season_rule: {value: "every day", source: "https://15kop.ru/tickets"}
+  visible: something
+  address: "ulitsa Rozhdestvenka 12"
+  website: "https://15kop.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Soviet_Arcade_Machines"
+  picture: "Morskoy Boy.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_Soviet_Arcade_Machines"
+  - "https://ru.wikipedia.org/wiki/Музей_советских_игровых_автоматов"
+  - "https://ru.wikipedia.org/wiki/Улица_Рождественка"
+  - "https://15kop.ru/msk"
+  - "https://15kop.ru/tickets"
+  - "https://15kop.ru/contacts"
+  - "https://travelbelka.ru/ekskursii/mesta/muzey-igrovyh-avtomatov/"
+unmodelled: []
+notes: |
+  Forty-two game machines made in the Soviet Union from the 1970s on, all to be played with old 15-kopeck coins: Sea Battle, Basketball, Sniper. Beside them are thirteen
+  vending machines, one for soda water among them, and a photo booth that works.
+  The games were made by secret defence factories: twenty-two of them shared the orders.
+  Older guides send people to Baumanskaya, Kuznetsky Most or the VDNKh grounds, where the museum was before 2020. The museum has a second house in Saint Petersburg, on Konyushennaya
+  ploshchad, and Wikidata's point is that one's.
