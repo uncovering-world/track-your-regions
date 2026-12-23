@@ -148,7 +148,8 @@ CREATE INDEX IF NOT EXISTS house_articles_wiki ON workbench.house_articles (wiki
 
 -- The item of each title those articles link and name, a redirect's title giving the item of the
 -- article it leads to. A title of a page with no item, or of no page, has no row.
--- Writer: services/dumps/houseArticles/articleTables.ts. Reader: services/sync/lifeHomes/articleStore.ts.
+-- Writer: services/dumps/houseArticles/articleTables.ts. Readers: services/sync/lifeHomes/articleStore.ts
+-- and services/dumps/wikidata/askedItems.ts, whose items the Wikidata copy keeps.
 CREATE UNLOGGED TABLE IF NOT EXISTS workbench.house_article_links (
     wiki  varchar(40) NOT NULL,
     title text NOT NULL,

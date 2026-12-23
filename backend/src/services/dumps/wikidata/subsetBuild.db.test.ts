@@ -71,6 +71,8 @@ vi.mock('../read.js', async (importOriginal) => ({
 }));
 
 const disk = vi.hoisted(() => ({ free: Number.MAX_SAFE_INTEGER }));
+// Leonardo is on the real lists, which would keep him by themselves.
+vi.mock('../../famousPeople/people.js', () => ({ readFamousPeople: () => new Map() }));
 vi.mock('../localCopies.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../localCopies.js')>()),
   diskOf: async () => ({ device: 1, blocks: 1, bsize: 1, free: disk.free }),
@@ -531,6 +533,24 @@ describe('deriving the subset again from the entities in place (#1526)', () => {
       delete process.env.DB_DISK_DIR;
     }
     expect(await nextTables()).toEqual([]);
+  });
+
+  it('keeps a person an article about a house links, whom no rule of the scope reaches (ADR-0300)', async () => {
+    expect(await ids('wikidata_entities')).not.toContain(`Q${LEONARDO}`);
+    // An item the dump does not hold is looked for and not found.
+    await pool.query(
+      "INSERT INTO house_article_links (wiki, title, item) VALUES ('enwiki', 'Leonardo da Vinci', $1), ('frwiki', 'Léonard de Vinci', $1), ('enwiki', 'Greta Holm', 'Q99768040')",
+      [`Q${LEONARDO}`],
+    );
+    try {
+      await build();
+      const { rows } = await pool.query("SELECT value_item FROM wikidata_claims WHERE subject = $1 AND property = 'P31'", [`Q${LEONARDO}`]);
+      expect(rows).toEqual([{ value_item: 'Q5' }]);
+      const { rows: [{ counts }] } = await pool.query('SELECT counts FROM wikidata_subset_builds ORDER BY swapped_at DESC LIMIT 1');
+      expect(counts.asked).toBe(2);
+    } finally {
+      await pool.query('TRUNCATE house_article_links');
+    }
   });
 
   it('refuses over entities a crash of the database emptied, though the record says a subset is in place', async () => {
