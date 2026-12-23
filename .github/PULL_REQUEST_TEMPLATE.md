@@ -36,6 +36,13 @@ tie. No line where there is no issue. -->
 
 <!-- What the diff does not show: the reasons, the measurements, what was deleted. -->
 
+### What it did to the lists
+
+<!-- Where the order of the missing kinds moved: npm run kinds:rank -- --since origin/main. Remove it elsewhere. -->
+
+- **Kinds that moved:** <!-- each, with its old place and its new one -->
+- **Their issues:** <!-- what /coverage-check kinds corrected, filed or put to the maintainer -->
+
 ### After the merge
 
 <!-- The steps for a running copy, in order, each with its command. Remove where there is none. -->
