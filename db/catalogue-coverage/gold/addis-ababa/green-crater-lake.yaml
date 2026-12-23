@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: green-crater-lake
+ids: {wikidata: Q24028209}
+statements:
+  name: Green Crater Lake
+  alias: [Hora Arenguade, Arenguade, Green Lake, Hora-Hoda, Lake Verde]
+  shape: area
+  location: {value: {lat: 8.69931, lon: 38.97726}, source: "https://www.keybiodiversityareas.org/site/factsheet/6268", note: "Wikidata's point; the bird area of this lake has 8.6960, 38.9770"}
+  placed_in: Ethiopia > Oromia > East Shewa
+  access: {value: open, source: "https://www.keybiodiversityareas.org/site/factsheet/6268", note: "down steep crater walls, which herders use with their cattle; no page read tells of a road to it, a guide or a ticket. The British government's advice, read on 23 December 2026, is against all but essential travel to East Shewa, save within 10 km of the expressway from Addis Ababa as far as Bishoftu; no page read says on which side of that line the lake is"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bishoftu"
+  picture: {rule: "the green water inside the crater, from the rim", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/26555352}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q24028209"
+  - "https://en.wikipedia.org/wiki/Bishoftu"
+  - "https://www.keybiodiversityareas.org/site/factsheet/6268"
+  - "https://ejol.aau.edu.et/index.php/SINET/article/download/7021/7416/16352"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A small crater lake in the country south of Bishoftu, green from the alga Spirulina that fills its alkaline water. It is 32 metres deep, and its walls rise almost 200 metres above it.
+  One goes for the colour and for the flamingos, which some years are many and some few: the register of bird areas has over 25,000 in November 1995, 2,000 of them dead of a cause never found, and 25 in October 1996. No newer count was found.
+  Hora Arenguade and Hora-Hoda are its names in a study of the lakes near by.

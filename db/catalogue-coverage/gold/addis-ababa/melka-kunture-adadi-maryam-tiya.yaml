@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: melka-kunture-adadi-maryam-tiya
+statements:
+  name: Day trip to Melka Kunture, Adadi Maryam and Tiya
+  alias: [Butajira road day trip]
+  shape: line
+  placed_in:
+    - {value: Ethiopia > Oromia, source: "https://www.melkakunture.it/howto.html"}
+    - {value: Ethiopia > Central Ethiopia > East Gurage, source: "https://de.wikipedia.org/wiki/Tiya", note: "at its end, Tiya"}
+  access: {value: open, source: "https://gowithguide.com/ethiopia/tour/addis-ababa-adadi-maryam-rock-hewn-church-tiya-stelae-22817", note: "by hired car or with a guide; each stop has a fee of its own. A guide's page of 2026 asks 300 dollars for two for Adadi Maryam and Tiya, 11 hours with the car, lunch and the entrances. The British government's advice of 23 December 2026 does not name this road, but tells of violence between armed groups and the security forces across Oromia, Shewa above all, and of unrest in the Gurage zone at its end"}
+  picture: {value: "Standing stones at Tiya.jpg", note: "the last stop"}
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.melkakunture.it/howto.html"
+  - "https://gowithguide.com/ethiopia/tour/addis-ababa-adadi-maryam-rock-hewn-church-tiya-stelae-22817"
+  - "https://en.wikivoyage.org/wiki/Ziway"
+  - "https://de.wikipedia.org/wiki/Tiya"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A day by road south from Addis Ababa towards Butajira, from stone tools of 1.7 million years to a church and gravestones of the Middle Ages. There are three stops: the prehistoric site of Melka Kunture, 50 km from the city; the rock-cut church of Adadi Maryam, 17 km from there and 13 km off the main road; and the stelae of Tiya, 40 km from Melka Kunture.
+  Wikivoyage gives the same three stops the other way round, on the way back from Ziway by the Butajira road.

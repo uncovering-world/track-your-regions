@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bishoftu
+ids: {wikidata: Q740499}
+statements:
+  name: Bishoftu
+  alias: [Debre Zeit, Debre Zeyit, Bishooftuu, Biscioftu, ቢሾፍቱ, ደብረ ዘይት]
+  shape: area
+  location: {lat: 8.75, lon: 38.98333}
+  placed_in: Ethiopia > Oromia > Bishoftu
+  access: {value: open, source: "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks", note: "a town. The British government's advice, read on 23 December 2026, is against all but essential travel to East Shewa, but it leaves out the expressway from Addis Ababa and 10 km on either side of it as far as Bishoftu. A tour firm, Brilliant Ethiopia, writes on its undated page that it runs no trips to Ethiopia for now"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bishoftu"
+  picture: {value: "Lake Hora.JPG", note: "a crater lake of the town"}
+  outline: {osm: way/26555355}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q740499"
+  - "https://en.wikipedia.org/wiki/Bishoftu"
+  - "https://fr.wikipedia.org/wiki/Bishoftu_(ville)"
+  - "https://de.wikipedia.org/wiki/Bishoftu"
+  - "https://it.wikipedia.org/wiki/Biscioftù"
+  - "https://am.wikipedia.org/wiki/ደብረ_ዘይት"
+  - "https://www.hrw.org/report/2017/09/19/fuel-fire/security-force-response-2016-irreecha-cultural-festival"
+  - "https://en.wikipedia.org/wiki/Kuriftu_Resorts_&_Spa"
+  - "https://en.wikivoyage.org/wiki/Bishoftu"
+  - "https://www.brilliant-ethiopia.com/bishoftu"
+  - "https://fr.allafrica.com/stories/202610050224.html"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled:
+  - fact: "Haile Selassie had a palace in Bishoftu, named Fairfield after his house of exile in Bath, and spent his weekends there"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject"
+notes: |
+  The resort town of the crater lakes, 1,920 metres up. One goes for the lakes, for a meal or a night above the water, and for the water park that Kuriftu Resort opened on 31 August 2019. It is 39 to 48 km from Addis Ababa, by the page, on the expressway and the railway to Djibouti.
+  Five lakes lie round it: Bishoftu, Hora, Babogaya (or Bishoftu Guda), Kuriftu and Chelekleka, which dries out for part of the year. The green lake Arenguade is near by.
+  The town was called Debre Zeit, the Mount of Olives, until the late 1990s by the Italian article and a tour firm; the French one has Bishoftu official again in 1990.
+  No year of founding is stated, since the pages disagree. The English article says that no definite town existed until after the Second World War, though a Swedish memoir of 1935 names a village, and an Italian farm colony laid its first stone on 9 December 1937; its infobox has "1800s". By the French article the village grew when it became a railway station in 1913.
+  The air force moved here in 1946.
+  Irreecha, the Oromo thanksgiving, is kept at Lake Hora. On 2 October 2016 security forces used tear gas and firearms on the crowd, and people died in the stampede that followed, by Human Rights Watch. The government counted 55 dead, the opposition 678; Human Rights Watch writes of scores, possibly hundreds, and says that no independent count was made.
+  On 10 March 2019 Ethiopian Airlines flight 302 crashed near the town with 157 people aboard, all of whom died. Work on a new international airport beside the town began on 10 January 2026.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: abijatta-shalla-national-park
+ids: {wikidata: Q321200}
+statements:
+  name: Abijatta-Shalla National Park
+  alias: [Abijatta-Shalla Lakes National Park, Abiata-Shala National Park, Parc national d'Abijatta-Shalla]
+  shape: area
+  location: {value: {lat: 7.5, lon: 38.5}, source: "https://fr.wikipedia.org/wiki/Parc_national_d'Abijatta-Shalla", note: "the bird area of the park has 7.5410, 38.5160; its gate on the highway is at 7.5275, 38.6662 by Wikivoyage"}
+  placed_in: {value: Ethiopia > Oromia, source: "https://en.wikipedia.org/wiki/Abijatta-Shalla_National_Park"}
+  founded: {from: "1963", source: "https://fr.wikipedia.org/wiki/Parc_national_d'Abijatta-Shalla", note: "the English article's infobox has 1974"}
+  access: {value: open, source: "https://news.mongabay.com/2025/12/ethiopian-youth-groups-restore-rift-valley-lake-livelihoods/", note: "by a gate on the highway 47 km south of Ziway; there is no lodge inside. In 2015 a foreigner paid 90 birr; no page read gives the price now. The British government's advice, read on 23 December 2026, is against all but essential travel to East Shewa this far south and to West Arsi"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Abijatta-Shalla_National_Park"
+  picture: "Flamingoes on Lake Abiyatta.jpg"
+  outline: {osm: way/243390012}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q321200"
+  - "https://en.wikipedia.org/wiki/Abijatta-Shalla_National_Park"
+  - "https://fr.wikipedia.org/wiki/Parc_national_d'Abijatta-Shalla"
+  - "https://de.wikipedia.org/wiki/Abijatta-Shalla-Nationalpark"
+  - "https://it.wikipedia.org/wiki/Parco_nazionale_di_Abiata-Sciala"
+  - "https://en.wikipedia.org/wiki/Lake_Abijatta"
+  - "https://en.wikipedia.org/wiki/Lake_Shala"
+  - "https://en.wikivoyage.org/wiki/Abijatta_Shalla_Lakes_National_Park"
+  - "https://www.keybiodiversityareas.org/site/factsheet/6282"
+  - "https://eastafrica.wetlands.org/?p=4181"
+  - "https://www.wetlands.org/?p=7944"
+  - "https://news.mongabay.com/2025/12/ethiopian-youth-groups-restore-rift-valley-lake-livelihoods/"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  Two soda lakes side by side in the Rift Valley, 200 km south of Addis Ababa: Abijatta, shallow and known for its flamingos, and Shalla in an old crater, 266 metres deep and Ethiopia's deepest. The park has 887 square kilometres, 482 of them water. Hot springs come up on the shores, and gazelles, kudus, warthogs and ostriches live in a fenced core of the park.
+  Lake Abijatta has shrunk, since the water that fed it from Lake Ziway is pumped to farms and a soda ash factory drew on the lake itself. Wetlands International wrote in 2016 that it had gone from 170 square kilometres to under 100. Most of the flamingos had gone by then, with 25,000 at the last count. In December 2025 the news site Mongabay reported that the water was beginning to rise and that most kinds of birds were seen in greater numbers again, by the park's warden.
+  The dried mud at its edge can give way under a car.
+  Many people live in and round the park with their herds: well over 50,000 inside it by Wetlands International in 2016. The same report of 2025 counts more than 200 kudus, from about 50 in 2018.

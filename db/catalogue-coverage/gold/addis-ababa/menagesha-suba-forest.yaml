@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: menagesha-suba-forest
+ids: {wikidata: Q124606936}
+statements:
+  name: Menagesha Suba Forest
+  alias: [Menagesha State Forest, Suba Menagesha National Park, Suba Forest Park, Menagesha National Forest]
+  shape: area
+  location: {value: {lat: 8.97674, lon: 38.54454}, source: "https://www.openstreetmap.org/relation/4096699", note: "a point well inside the ground the map draws; Wikidata has 8.99176, 38.56129 and the bird area 8.9880, 38.5760"}
+  placed_in: {value: Ethiopia > Oromia > West Shewa, source: "https://www.keybiodiversityareas.org/site/factsheet/6265"}
+  within: {value: mount-wechecha, source: "https://www.keybiodiversityareas.org/site/factsheet/6265", note: "on its south-western slopes"}
+  founded: {from: "1955", source: "https://www.keybiodiversityareas.org/site/factsheet/6265", note: "the year the logging ended and strict protection was put in place, by the register of bird areas. The 15th century is what tour firms give, for Emperor Zera Yaqob's replanting"}
+  access: {value: open, source: "https://gowithguide.com/ethiopia/tour/addis-ababa-suba-menagesha-national-preserved-forest-22742", note: "for walks, birds and picnics; the guide advises to carry birr for the entrance, and no page read gives its price. A day trip with a guide, the entrance and lunch cost 295 dollars for one person and 173 each for two to four, by an undated page of Pleasure Ethiopia. The British government's advice, read on 23 December 2026, is against all travel to West Shewa north of the A4, the Ambo road, and against all but essential travel on that road; the forest lies south of it, and the advice does not name the Jimma road, the other way in"}
+  visible: something
+  picture: {value: "Suba Menagesha National Park (52004842323).jpg", note: "a wooded cone, under the name of the park"}
+  outline: {osm: relation/4096699}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.openstreetmap.org/relation/4096699"
+  - "https://www.wikidata.org/wiki/Q124606936"
+  - "https://www.keybiodiversityareas.org/site/factsheet/6265"
+  - "https://gowithguide.com/ethiopia/tour/addis-ababa-suba-menagesha-national-preserved-forest-22742"
+  - "https://www.pleasureethiopia.com/activities/menagesha-suba-forest/"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  An old forest of juniper, wild olive and some podocarpus on the slope of Mount Wechecha, 25 to 30 km west of Addis Ababa. One goes to walk under junipers some 30 metres tall, and to see colobus monkeys and highland birds, three of them found only in Ethiopia.
+  By the register of bird areas the forest was already worn down in the 15th century, and Emperor Zera Yaqob had it planted again with juniper; tour firms call it the oldest park in Africa for that. Much wood was cut in the 1900s, trees were planted from 1949, and logging ended in 1955. Since 1991 people have cut the trees again.
+  The state forest covers 9,248 hectares by the same register, not all of it trees: in 1990 the natural forest was 2,720 and the plantations 1,316, and the rest was fields, pasture and bare land. The bird area is drawn with 9,557, the size of the government's forest priority area.

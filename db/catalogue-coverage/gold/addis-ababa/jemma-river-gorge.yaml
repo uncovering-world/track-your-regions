@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jemma-river-gorge
+ids: {wikidata: Q4783797}
+statements:
+  name: Jemma River Gorge
+  alias: [Jemma Valley, Jemma Gorge]
+  shape: area
+  placed_in:
+    - {value: Ethiopia > Oromia > North Shewa, source: "https://en.wikipedia.org/wiki/Jamma_River"}
+    - {value: Ethiopia > Amhara > North Shewa, source: "https://en.wikipedia.org/wiki/Jamma_River"}
+  access: {value: open, source: "https://www.pleasureethiopia.com/activities/debre-libanos-and-jemma-valleygorge-105-kms", note: "seen from the edge on a day out to Debre Libanos, or on a short walk down. The British government's advice, read on 23 December 2026, is against all travel to Amhara, on the A3 road in North Shewa and to the country south and west of it, and against all but essential travel to the rest of that zone"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jamma_River"
+  picture: {value: "Canyon by Debre Libanos, Ethiopia - panoramio.jpg", note: "the gorge at Debre Libanos"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4783797"
+  - "https://en.wikipedia.org/wiki/Jamma_River"
+  - "https://fr.wikipedia.org/wiki/Jamma_(rivière)"
+  - "https://www.keybiodiversityareas.org/site/factsheet/6249"
+  - "https://www.pleasureethiopia.com/activities/debre-libanos-and-jemma-valleygorge-105-kms"
+  - "https://gowithguide.com/ethiopia/tour/addis-ababa-debre-libanos-monastery-12393"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  The deep valley of the Jemma, which joins the Blue Nile, cut through basalt and then through sandstone and limestone. Most visitors look into it from the cliffs about Debre Libanos, some 100 km north of Addis Ababa, where the ground falls away by some 600 metres by a tour firm.
+  Bird watchers go down to the river, 1,300 metres up at the crossing against 2,000 at the edge, for Harwood's francolin, which is known from this valley and its neighbours.
+  Wikidata's item is the river, and its point is the mouth, some 70 km from Debre Libanos. The bird area's point stands for the valleys of the Jemma and the Jara, some 55 km to the north-east. No page read gives the point of the gorge by Debre Libanos, so none is stated.

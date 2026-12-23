@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tullu-gudo
+ids: {wikidata: Q24027654}
+statements:
+  name: Tullu Gudo
+  alias: [Tulu Gudo, Tulu Guddo, Debre Tsion]
+  shape: area
+  location: {value: {lat: 7.94083, lon: 38.85722}, source: "https://fr.wikipedia.org/wiki/Tulu_Gudo", note: "Wikidata's point; the article has 7.941377, 38.858716"}
+  placed_in: {value: Ethiopia > Oromia > Arsi, source: "https://fr.wikipedia.org/wiki/Tulu_Gudo", note: "by its infobox; the boats leave from Ziway in East Shewa"}
+  within: {value: lake-ziway, source: "https://fr.wikipedia.org/wiki/Lac_Ziway", note: "the largest of its islands"}
+  use: {value: monastery, source: "https://fr.wikipedia.org/wiki/Tulu_Gudo", note: "Maryam Tsion, whose old house is in ruins; no page read gives a year for it"}
+  access: {value: open, source: "https://www.brilliant-ethiopia.com/lake-ziway", note: "by boat from the jetty at Ziway; no page read says who may enter the monastery, how one dresses or what it costs. The British government's advice, read on 23 December 2026, is against all but essential travel to Arsi and to East Shewa this far south"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Tulu_Gudo"
+  picture: "Landscape on Tulu Gudo Island Lake Ziway December 2017 - 1.jpg"
+  outline: {osm: way/1095702210}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q24027654"
+  - "https://fr.wikipedia.org/wiki/Tulu_Gudo"
+  - "https://fr.wikipedia.org/wiki/Lac_Ziway"
+  - "https://en.wikipedia.org/wiki/Lake_Ziway"
+  - "https://de.wikipedia.org/wiki/Zway_(See)"
+  - "https://www.brilliant-ethiopia.com/lake-ziway"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  The largest of the volcanic islands of Lake Ziway, reached by boat, with three villages of farmers and fishermen, 500 to 1,000 people in 2017, and the monastery of Maryam Tsion.
+  By the tradition of the Ethiopian church the Ark of the Covenant was hidden here from Queen Judith, in the 10th century by the French article and round the 9th by the English one. The tour firm Brilliant Ethiopia tells another tale, of Solomon and the Queen of Sheba, and has the Ark here for more than 70 years before it went to Axum. These are traditions and no findings.
+  The same firm writes that the monastery keeps more than 80 manuscripts, and that one is shown the small tomb where the Ark is said to have lain.

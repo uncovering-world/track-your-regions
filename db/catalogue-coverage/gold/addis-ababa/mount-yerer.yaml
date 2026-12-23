@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-yerer
+ids: {wikidata: Q24031143}
+statements:
+  name: Mount Yerer
+  alias: [Yerer, Yerer Mountain, Erer, Mount Erer]
+  shape: area
+  location: {lat: 8.8967, lon: 38.9683}
+  placed_in: Ethiopia > Oromia > East Shewa
+  access: {value: open, source: "https://addisfortune.news/?p=17051", note: "hiking clubs of Addis Ababa took groups there for a day, for 600 to 1,000 birr with lunch, by an article of 2021. No page read names a ticket or a marked path. The British government's advice, read on 23 December 2026, is against all but essential travel to East Shewa, save within 10 km of the expressway from Addis Ababa as far as Bishoftu; no page read says on which side of that line the mountain is"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bishoftu"
+  picture: {value: "Mount Yerer, September 2022.jpg", note: "in September 2022"}
+  outline: {osm: way/93001386}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q24031143"
+  - "https://en.wikipedia.org/wiki/Bishoftu"
+  - "https://fr.wikipedia.org/wiki/Bishoftu_(ville)"
+  - "https://addisfortune.news/?p=17051"
+  - "https://mountainfyi.com/mountain/yerer-mountain/"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A steep mountain between Addis Ababa and Bishoftu, shaped by the same volcanoes as the lakes of Bishoftu, by the French article on the town. The hikers of the capital go up it on day trips.
+  A site of mountain data gives it 2,970 metres. No better page was found for its height or its paths.

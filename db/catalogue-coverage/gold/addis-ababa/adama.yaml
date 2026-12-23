@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: adama
+ids: {wikidata: Q351427}
+statements:
+  name: Adama
+  alias: [Nazret, Nazreth, Nazareth, Adaamaa, አዳማ]
+  shape: area
+  location: {lat: 8.55, lon: 39.26667}
+  placed_in: Ethiopia > Oromia > Adama
+  founded: {from: "1917", source: "https://de.wikipedia.org/wiki/Adama_(Äthiopien)", note: "when the railway from Djibouti to Addis Ababa came through"}
+  access: {value: open, source: "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks", note: "a town. The British government's advice, read on 23 December 2026, is against all but essential travel to East Shewa, from which it leaves out the expressway from Addis Ababa to Adama but not the town"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Adama"
+  picture: "AdamaHotels.jpg"
+  outline: {osm: relation/7098959}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q351427"
+  - "https://en.wikipedia.org/wiki/Adama"
+  - "https://fr.wikipedia.org/wiki/Adama_(Éthiopie)"
+  - "https://de.wikipedia.org/wiki/Adama_(Äthiopien)"
+  - "https://it.wikipedia.org/wiki/Adama"
+  - "https://en.wikivoyage.org/wiki/Adama"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A busy town in the Rift Valley 99 km south-east of Addis Ababa, at the end of the toll expressway. People of the capital come at weekends for the warmth, the hotels and the bars, and one changes here for the baths of Sodere, about 25 km south.
+  Emperor Haile Selassie had it named Nazret after Nazareth, after the Second World War by the English article; it was given back its Oromo name in 2000. It was the capital of Oromia from 2000 to 2005.
+  The town grew with the sugar plantations on the Awash from 1954. No page read names a sight in it: Wikivoyage has only the climb of the hills round it, Kechema among them. A wind farm of 102 turbines stands in the plain, by the French article.

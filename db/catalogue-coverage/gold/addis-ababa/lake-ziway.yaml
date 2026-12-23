@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-ziway
+ids: {wikidata: Q231817}
+statements:
+  name: Lake Ziway
+  alias: [Lake Zway, Lake Dembel, Lake Batu, Hora-Dambal, Hora Dambal, ዝዋይ ሐይቅ]
+  shape: area
+  location: {lat: 8.0, lon: 38.83}
+  placed_in:
+    - Ethiopia > Oromia > East Shewa
+    - {value: Ethiopia > Central Ethiopia, source: "https://en.wikipedia.org/wiki/Lake_Ziway", note: "at its edge: the article has it on the border of the Southern Nations, whose part here has been Central Ethiopia since August 2023"}
+    - {value: Ethiopia > Oromia > Arsi, source: "https://fr.wikipedia.org/wiki/Tulu_Gudo", note: "the zone of its largest island, by that article's infobox"}
+  access: {value: open, source: "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks", note: "one reaches the water at the end of Jetty Road in the town of Ziway, for a fee of 20 birr for a foreigner in 2015; no page read gives the sum now. The British government's advice, read on 23 December 2026, is against all but essential travel to East Shewa this far south"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lake_Ziway"
+  picture: "Lake Ziway.jpg"
+  outline: {osm: relation/2315585}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q231817"
+  - "https://en.wikipedia.org/wiki/Lake_Ziway"
+  - "https://fr.wikipedia.org/wiki/Lac_Ziway"
+  - "https://de.wikipedia.org/wiki/Zway_(See)"
+  - "https://it.wikipedia.org/wiki/Lago_Zuai"
+  - "https://fr.wikipedia.org/wiki/Tulu_Gudo"
+  - "https://en.wikipedia.org/wiki/Lake_Langano"
+  - "https://en.wikipedia.org/wiki/Central_Ethiopia_Regional_State"
+  - "https://en.wikivoyage.org/wiki/Ziway"
+  - "https://www.keybiodiversityareas.org/site/factsheet/6275"
+  - "https://www.brilliant-ethiopia.com/lake-ziway"
+  - "https://gowithguide.com/ethiopia/tour/addis-ababa-lake-ziway-22818"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A wide, shallow freshwater lake in the Rift Valley about 160 km south of Addis Ababa, 440 square kilometres large and 9 metres deep at most. One goes for its birds, its hippos and the boat to its islands. Marabou storks, ibises and pelicans gather by the jetty, and fried tilapia is eaten beside it.
+  Its Oromo name is Hora Dambal, and the town on its western shore is also called Batu.
+  The islands are the home of the Zay. Tradition has it that Christians fled to them from Ahmad ibn Ibrahim in the 16th century and kept their faith and their old books there until Menelik II conquered the shores. The Orthodox Epiphany and the Oromo feast of Irreecha are kept on the shore, by the Italian article.
+  Bathing is another matter: the English article on Lake Langano calls that lake the only freshwater one in Ethiopia free of bilharzia.
+  Farms draw water from the lake, among them a rose farm that the French article calls the largest in the world, and its level falls.

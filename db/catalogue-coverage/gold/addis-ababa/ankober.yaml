@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ankober
+ids: {wikidata: Q557397}
+statements:
+  name: Ankober
+  alias: [Ankobar, Gorobela, አንኮበር]
+  shape: area
+  location: {value: {lat: 9.596307, lon: 39.734341}, source: "https://de.wikipedia.org/wiki/Ankober", note: "Wikidata's point, 9.5667, 39.9, lies some 18 km to the east, below the escarpment"}
+  placed_in: {value: Ethiopia > Amhara > North Shewa, source: "https://en.wikipedia.org/wiki/Ankober"}
+  founded: {from: "17XX", source: "https://de.wikipedia.org/wiki/Ankober", note: "as the capital of Shewa, by Amha Iyasus between 1750 and 1775; the Amharic article credits his forerunner Abiye with founding the town earlier in the century"}
+  access: {value: open, source: "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks", note: "a town. The British government's advice, read on 23 December 2026, is against all travel to the whole of Amhara, for fighting between militias and the security forces. No page of 2026 on the town itself was found"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ankober"
+  picture: {value: "Vegetable seller in Ankober 1.jpg", note: "the market"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q557397"
+  - "https://en.wikipedia.org/wiki/Ankober"
+  - "https://fr.wikipedia.org/wiki/Ankober"
+  - "https://de.wikipedia.org/wiki/Ankober"
+  - "https://am.wikipedia.org/wiki/አንኮበር"
+  - "https://www.simienecotours.com/trip-ankober-great-african-rift-valley/"
+  - "https://addisfortune.news/ankober-in-my-mind-imbued-venture-of-history"
+  - "https://www.routard.com/fr/guide/afrique/ethiopie/amhara/debre-birham"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled:
+  - fact: "The explorer Jules Borelli met Arthur Rimbaud at Ankober on 9 February 1887"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject"
+notes: |
+  The old capital of Shewa, a small town 2,465 metres up on the edge of the highlands, where the ground falls away by 2,000 metres to the plain of the Afar. It is 140 to 175 km from Addis Ababa by the pages, the last 42 from Debre Berhan. One goes for that view, for the churches of the kings and for the hill of the palace. The market is on Saturday.
+  From the 18th century it was the seat of the rulers of Shewa, until Menelik II moved to Entoto in 1878. The Shewans set the town on fire in the 1850s so that it should not fall to Emperor Tewodros II, and it was built again.
+  Of Menelik's palace one stone wall of about 1.5 metres is left, by the guidebook writer Philip Briggs in the English article. Ankober Palace Lodge on the hill is a replica of the palace, with a dining hall and about seven bungalows, reached by a steep walk, and not the palace itself. A tour firm sells two days there from Addis Ababa for 320 US dollars a head for two people, on a page without a date.
+  The first church, St George's, is of the 1750s by the German article. A small museum by the church of Medhane Alem shows church treasures and Menelik's wedding robe. In the 1890s and later the town was where Menelik II kept his prisoners, the last king of Kaffa among them.
+  The Ankober serin, a small finch, was found here in 1979 and lives on these cliffs.

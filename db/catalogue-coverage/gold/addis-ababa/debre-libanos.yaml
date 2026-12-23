@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: debre-libanos
+ids: {wikidata: Q2511832}
+statements:
+  name: Debre Libanos
+  alias: [Debre Libanos Monastery, Debre Atsbo, Debra Libanòs, ደብረ ሊባኖስ]
+  shape: area
+  location: {value: {lat: 9.71194, lon: 38.8475}, source: "https://en.wikipedia.org/wiki/Debre_Libanos"}
+  placed_in: {value: Ethiopia > Oromia > North Shewa, source: "https://en.wikipedia.org/wiki/Debre_Libanos"}
+  founded: {from: "1284", source: "https://en.wikipedia.org/wiki/Debre_Libanos", note: "by Saint Tekle Haymanot, as Debre Atsbo; called Debre Libanos since the 15th century"}
+  construction: {from: "1961?", source: "https://en.wikipedia.org/wiki/Debre_Libanos", note: "the church over the saint's tomb, ordered by Haile Selassie. The Amharic article has the foundation stone laid on 24 Ginbot 1952 of the Ethiopian calendar, which is not converted here"}
+  stood: {from: "196X", source: "https://fr.wikipedia.org/wiki/Monastère_de_Debré_Libanos", note: "the present main church, begun in the early 1960s. By the Amharic article it was consecrated on 9 Hidar 1955 of the Ethiopian calendar, in the third year of the work, though further down it prints 1952. The Church of the Cross is slightly older"}
+  maker:
+    - {value: Hector Corfiato, role: architect, source: "https://en.wikipedia.org/wiki/Debre_Libanos", note: "of the rebuilt church"}
+    - {value: E.O. Hevezi, role: artist, source: "https://en.wikipedia.org/wiki/Debre_Libanos", note: "of the mosaics on the front, with G.J. Bajo; the article gives them the stained glass too, which a tour firm gives to Afewerk Tekle"}
+    - {value: G.J. Bajo, role: artist, source: "https://en.wikipedia.org/wiki/Debre_Libanos", note: "of the mosaics on the front, with E.O. Hevezi"}
+  use: {value: monastery, from: "1284", source: "https://en.wikipedia.org/wiki/Debre_Libanos"}
+  dedicated_to: [Q2915175]
+  access: {value: open, source: "https://www.pleasureethiopia.com/activities/debre-libanos-and-jemma-valleygorge-105-kms", note: "visitors are shown the church, its museum and the cave, in long sleeves and with a scarf over the hair for women, by a tour firm. The French article says that women may not enter, without a source. No page read gives the hours or a price at the gate; a guide from Addis Ababa asked 250 dollars for two for the day. The British government's advice, read on 23 December 2026, is against all travel on the A3 road in North Shewa, which is the road here, and to the country south and west of it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Debre_Libanos"
+  picture: "Debre Libanos Monastery Ethiopia Oct19 D72 12186.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://www.wikidata.org/wiki/Q2511832"
+  - "https://en.wikipedia.org/wiki/Debre_Libanos"
+  - "https://fr.wikipedia.org/wiki/Monastère_de_Debré_Libanos"
+  - "https://it.wikipedia.org/wiki/Debra_Libanòs"
+  - "https://am.wikipedia.org/wiki/ደብረ_ሊባኖስ"
+  - "https://it.wikipedia.org/wiki/Massacro_di_Debra_Libanòs"
+  - "https://de.wikipedia.org/wiki/Massaker_von_Debre_Libanos"
+  - "https://boundlessethiopia.com/destinations/addis-ababa-and-around/the-gojjam-road/"
+  - "https://www.pleasureethiopia.com/activities/debre-libanos-and-jemma-valleygorge-105-kms"
+  - "https://gowithguide.com/ethiopia/tour/addis-ababa-debre-libanos-monastery-12393"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  One of the holiest monasteries of the Ethiopian Orthodox Church, 100 to 120 km north of Addis Ababa, on a ledge between a cliff and the gorge of the Gur. For centuries its abbot, the ichege, was the second man of the church.
+  One sees the church with its mosaics and coloured windows over the tomb of Tekle Haymanot, the museum, and on a short steep path the cave where he prayed. Pilgrims take holy water from the spring in it. He is painted with wings and one leg, since the other is said to have dropped off after years of standing in prayer.
+  Who made the windows the pages do not agree on: the English article has Hevezi and Bajo, a tour firm the painter Afewerk Tekle.
+  The monastery was burnt by the army of Ahmad ibn Ibrahim, on 21 July 1531 by the English and Italian articles and 14 July 1532 by the French one, and was not wholly built again until after a visit of Emperor Iyasu in 1699. The Amharic article counts churches here under five rulers before the present one, since the ground slides.
+  In May 1937 Italian officers and their colonial troops murdered its people. Rodolfo Graziani, the viceroy, ordered it after an attempt on his life in Addis Ababa on 19 February, for which he blamed the monks without proof, and General Pietro Maletti carried it out.
+  On 21 May, by Graziani's own message to Rome, 297 monks and 23 laymen were shot; 129 deacons followed some days later, which made 449 by the Italian count.
+  Ian Campbell and Degife Gabre-Tsadik, who asked witnesses in the 1990s, put the dead at 1,423 to 2,033, by the Italian article. The English article has 1,700 to 2,100, killed on 21 and 26 May, and the German one 1,800 to 2,200 between 19 and 26 May, the sick and disabled first. The survivors were sent to camps; 360 went to Danane near Mogadishu. A tomb in the shape of a cross beside the car park holds the bones.

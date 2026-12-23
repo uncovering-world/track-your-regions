@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: melka-kunture
+ids: {wikidata: Q3063392, whc: "13"}
+statements:
+  name: Melka Kunture and Balchit
+  alias: [Melka Kunture, Melka Kunture Prehistoric Site, "Melka Kunture and Balchit: Archaeological and Palaeontological Sites in the Highland Area of Ethiopia", መልካ ቁንጥሬ]
+  shape: area
+  location: {lat: 8.7025, lon: 38.60833}
+  placed_in: {value: Ethiopia > Oromia > Melka Awash, source: "https://en.wikipedia.org/wiki/Melka_Kunture", note: "across the Awash from that village"}
+  part_of: {value: melka-kunture-adadi-maryam-tiya, role: member, ordinal: 1, source: "https://www.melkakunture.it/howto.html"}
+  access: {value: open, source: "https://www.melkakunture.it/howto.html", note: "\"permanently open and can be visited all over the year\", by the archaeologists' own site, with guides on the spot. A page of 2026 gives the entrance as about 10 US dollars, but the visitor it quotes for it is telling of Adadi Maryam. The British government's advice of 23 December 2026 does not name this part of Oromia, but tells of violence between armed groups and the security forces across the region, Shewa above all"}
+  visible: something
+  website: "https://www.melkakunture.it/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Melka_Kunture"
+  picture: {value: "Museum at Melka Kunture Prehistoric Site (29048291891).jpg", note: "one of the museum's round houses"}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2024", source: "https://en.wikipedia.org/wiki/Melka_Kunture", note: "on 26 July by the Italian article"}
+    criterion: [iii, iv, v]
+  archaeology: {type: site}
+sources:
+  - "https://www.wikidata.org/wiki/Q3063392"
+  - "https://en.wikipedia.org/wiki/Melka_Kunture"
+  - "https://fr.wikipedia.org/wiki/Melka_Kunture"
+  - "https://de.wikipedia.org/wiki/Melka_Kunture_und_Balchit:_Archäologische_und_paläontologische_Stätten_im_Hochland_von_Äthiopien"
+  - "https://it.wikipedia.org/wiki/Melka_Kunture"
+  - "https://en.wikivoyage.org/wiki/Melka_Awash"
+  - "https://www.melkakunture.it/"
+  - "https://www.melkakunture.it/museum.html"
+  - "https://www.melkakunture.it/howto.html"
+  - "https://airial.travel/attractions/ethiopia/melka-kunture-archaeological-site-8BzwXEm9"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  Digs and a museum on the upper Awash, 50 km south of Addis Ababa by road, where people and their forebears made stone tools for 1.7 million years. One sees four round houses of the local kind with tools and bones, and a path to two camps laid open where they were found, some 800,000 years old. The river runs through a gorge and over falls near by.
+  Fossils of Homo erectus and of archaic Homo sapiens came to light here; the Italian article tells of a child's jaw, found in 1981, that a study of 2023 dates to 1.95 million years. The layers left by volcanoes date the camps. At Balchit, a little less than 7 km away, lies the obsidian the tools were made of.
+  The World Heritage site is six grounds: Gombore Garaba, where the museum stands, Simbiro, Balchit, Kella, Wofi and Atebella. The German article gives hectares for four of them, Simbiro 6.9623, Balchit 6.0146, Wofi 4.35 and Atebella 6.7843, and none for the whole, so no area is stated.
+  Gerard Dekker, a Dutch hydrologist, found the site in 1963. Gérard Bailloud surveyed it in 1964, Jean Chavaillon led the French digs from 1965 to 1982 and from 1993 to 1995, and a mission from Rome has worked here since 1999, with Spain since 2019.
+  Its remains are floors and scatters of tools, not a building, so no standing or ruin is dated.

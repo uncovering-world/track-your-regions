@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-wechecha
+ids: {wikidata: Q24025325}
+statements:
+  name: Mount Wechecha
+  alias: [Wechecha, Wochecha, Wachacha]
+  shape: area
+  location: {value: {lat: 8.98333, lon: 38.58333}, source: "https://www.wikidata.org/wiki/Q24025325", note: "the item has a second point, 8.98, 38.59361, about a kilometre away"}
+  placed_in: {value: Ethiopia > Oromia > West Shewa, source: "https://www.keybiodiversityareas.org/site/factsheet/6265", note: "said there of the forest on its south-western slopes"}
+  access: {value: open, source: "https://www.keybiodiversityareas.org/site/factsheet/6265", note: "reached by the Jimma road or the Ambo road, and visited through the forest of Suba on its slope; no page read describes a path to the top. The British government's advice, read on 23 December 2026, is against all travel to West Shewa north of the A4, the Ambo road, and against all but essential travel on that road; the mountain lies south of it, and the advice does not name the Jimma road"}
+  visible: something
+  picture: "Vista aérea del Monte Wechecha y el Parque Suba Menagesha 1.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q24025325"
+  - "https://www.keybiodiversityareas.org/site/factsheet/6265"
+  - "https://en.wikipedia.org/wiki/Melka_Kunture"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A massive extinct volcano west of Addis Ababa, 3,385 metres high by the register of bird areas, steep and cut by ravines, above the plain of Becho.
+  One goes there for the old forest of Menagesha Suba on its south-western side. No article on the mountain itself was found.

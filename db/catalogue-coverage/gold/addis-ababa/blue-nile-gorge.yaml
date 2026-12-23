@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blue-nile-gorge
+ids: {wikidata: Q21504189}
+statements:
+  name: Blue Nile Gorge
+  alias: [Abay Gorge, Abbay Gorge, Abay Canyon, Blue Nile Canyon, Gorges du Nil Bleu]
+  shape: area
+  location: {value: {lat: 10.07503, lon: 38.19039}, source: "https://en.wikipedia.org/wiki/List_of_bridges_in_Ethiopia", note: "the old bridge at the bottom, where the road from Addis Ababa crosses; the canyon itself is about 400 km long"}
+  placed_in:
+    - {value: Ethiopia > Oromia, source: "https://www.thereporterethiopia.com/11846/", note: "the southern side, at Goha Tsion"}
+    - {value: Ethiopia > Amhara, source: "https://www.thereporterethiopia.com/11846/", note: "the northern side, at Dejen"}
+  construction:
+    - {until: "1948", source: "https://en.wikipedia.org/wiki/List_of_bridges_in_Ethiopia", note: "the old bridge, a concrete arch 210 metres long; built by the Italian government as war reparations, by the French article on Dejen"}
+    - {from: "2005", until: "2008-09-10", source: "https://fr.wikipedia.org/wiki/Dejen", note: "the new bridge beside it, 303 metres long, paid for by Japan and opened that day; the contract with Kajima was reported in August 2005"}
+  maker: {value: Kajima Corporation, role: builder, source: "https://www.bridgeweb.com/Kajima-signs-Ethiopian-bridge-and-road-accord/744", note: "of the new bridge and of the road between Goha Tsion and Dejen"}
+  access: {value: open, source: "https://www.thereporterethiopia.com/11846/", note: "seen from the main road to Gojjam, which winds down to the bridges and up again; a landslide of the rains blocked it for a week in August 2021. In August 2021 a European Union note told of a checkpoint of the Oromo Liberation Army near the bridge. No page of 2026 on the road here was found. The British government's advice, read on 23 December 2026, is against all travel on the A3 road in North Shewa and to the whole of Amhara, and tells of attacks on vehicles and closures along that road"}
+  visible: something
+  picture: {value: "Bridges across the Blue Nile Gorge2.jpg", note: "the two bridges"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q21504189"
+  - "https://en.wikipedia.org/wiki/Blue_Nile"
+  - "https://fr.wikipedia.org/wiki/Nil_Bleu"
+  - "https://de.wikipedia.org/wiki/Blauer_Nil"
+  - "https://it.wikipedia.org/wiki/Nilo_Azzurro"
+  - "https://en.wikipedia.org/wiki/Dejen"
+  - "https://fr.wikipedia.org/wiki/Dejen"
+  - "https://en.wikipedia.org/wiki/List_of_bridges_in_Ethiopia"
+  - "https://www.bridgeweb.com/Kajima-signs-Ethiopian-bridge-and-road-accord/744"
+  - "https://www.thereporterethiopia.com/11846/"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  The canyon of the Blue Nile, called the Abay in Ethiopia, about 400 km long and up to 1,500 metres deep by the English article, 1,200 by the German and French ones. From Addis Ababa one sees it on the road to Gojjam between Goha Tsion and Dejen, which drops to the river and climbs the other side, nearly 1,500 metres of height over 40 km.
+  Two bridges stand side by side at the bottom. Before the first, people crossed at the ford of Shefartak.
+  The new one, called Hidasie, is hung from low towers by cables; its middle span is 145 metres.
+  John Blashford-Snell led the first full descent of the river by boat in 1968, with 60 British and Ethiopian soldiers and scientists, at the wish of Haile Selassie.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tiya
+ids: {wikidata: [Q6130080, Q224673], whc: "12"}
+statements:
+  name: Tiya
+  alias: [Tiya Stelae Field, Tiya Archaeological Site, Site archéologique de Tiya, ጢያ, የጢያ ትክል ድንጋይ]
+  shape: area
+  location: {value: {lat: 8.43492, lon: 38.61211}, source: "https://fr.wikipedia.org/wiki/Tiya_(site_archéologique)"}
+  placed_in: {value: Ethiopia > Central Ethiopia > East Gurage, source: "https://de.wikipedia.org/wiki/Tiya", note: "in the Southern Nations region until 2023"}
+  part_of: {value: melka-kunture-adadi-maryam-tiya, role: member, ordinal: 3, source: "https://www.melkakunture.it/howto.html"}
+  stood: {from: "11XX?", source: "https://fr.wikipedia.org/wiki/Tiya_(site_archéologique)", note: "12th or 13th century, by radiocarbon on a bone and on wood; UNESCO allows the 10th to the 15th"}
+  construction: {from: "11XX?", until: "12XX?", source: "https://fr.wikipedia.org/wiki/Tiya_(site_archéologique)", note: "the graves and their stones"}
+  use: {value: burial ground, from: "11XX?", until: "", source: "https://fr.wikipedia.org/wiki/Tiya_(site_archéologique)"}
+  access: {value: open, source: "https://airial.travel/attractions/ethiopia/tiya/tiya-stelae-ethiopia-U6B1wSqA", note: "in daylight, for a small fee that the page of 2026 does not state, and a guide's fee to agree on; half a kilometre from the village. The British government's advice of 23 December 2026 is not against travel here, but it tells of unrest in the Gurage zone, some of it violent, and of armed groups in Oromia, which the road crosses"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tiya_(archaeological_site)"
+  picture: "Tiya vue d'ensemble.JPG"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1980"}
+    criterion: [i, iv]
+  archaeology: {type: site}
+sources:
+  - "https://www.wikidata.org/wiki/Q6130080"
+  - "https://www.wikidata.org/wiki/Q224673"
+  - "https://en.wikipedia.org/wiki/Tiya_(archaeological_site)"
+  - "https://fr.wikipedia.org/wiki/Tiya_(site_archéologique)"
+  - "https://de.wikipedia.org/wiki/Tiya"
+  - "https://it.wikipedia.org/wiki/Tiya"
+  - "https://am.wikipedia.org/wiki/ጢያ"
+  - "https://am.wikipedia.org/wiki/የጢያ_ትክል_ድንጋይ"
+  - "https://en.wikipedia.org/wiki/Central_Ethiopia_Regional_State"
+  - "https://en.wikivoyage.org/wiki/Tiya"
+  - "https://www.melkakunture.it/howto.html"
+  - "https://airial.travel/attractions/ethiopia/tiya/tiya-stelae-ethiopia-U6B1wSqA"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A field of carved gravestones beside a village on the Butajira road, some 80 to 90 km south of Addis Ababa. Most bear swords, points up or head to foot, and with them signs that nobody can read; the number of swords may stand for the enemies or dangerous beasts the dead man had killed. One walks among them in half an hour or two.
+  There are 46 stones by the French article, 38 of them carved, in three groups; other pages count 36 standing and 32 carved. The tallest was 5 metres high and bears 19 swords. Its top is not here: it stands in the grounds of the Institute of Ethiopian Studies in Addis Ababa.
+  Each stone stood at a grave. The digs of Roger Joussaume in 1982, 1990 and 1991 opened 45 graves with 54 people, most of them between 20 and 30 years old.
+  What stands today was set up again. In 1977 one stone alone was upright; by the French article the broken ones were glued and all were raised in 1998, by the German one nine were mended and raised in the 1980s. The ground gets wet and the stones lean and crack: in 2018 most were in a fragile state.
+  Europeans first described the stones in 1905. People of the area call such stones Gran's stones, after Ahmad ibn Ibrahim of the 16th century, but they are older than he was.
+  No page read gives the hectares of the World Heritage site. Older pages have Tiya in the Southern Nations; Central Ethiopia was formed on 19 August 2023.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-kuriftu
+statements:
+  name: Lake Kuriftu
+  alias: [Lake Koriftu]
+  shape: area
+  location: {value: {lat: 8.77903, lon: 39.00032}, source: "https://www.openstreetmap.org/way/26555347", note: "the middle of the lake as the map draws it"}
+  placed_in: {value: Ethiopia > Oromia > Bishoftu, source: "https://ejol.aau.edu.et/index.php/SINET/article/download/7021/7416/16352", note: "in the locality known as Babogaya, on the outskirts of Bishoftu"}
+  construction: {source: "https://ejol.aau.edu.et/index.php/SINET/article/download/7021/7416/16352", note: "\"originally formed by diverting seasonally running waters into an empty crater over 30 years ago\", in a paper of 2007"}
+  access: {value: open, source: "https://www.brilliant-ethiopia.com/bishoftu", note: "by the resort and water park on the shore; no page read gives their prices or says whether one can reach the water without them. The British government's advice of 23 December 2026 leaves the expressway and 10 km on either side of it, as far as Bishoftu, out of its warning for East Shewa"}
+  visible: something
+  picture: {rule: "the lake itself, seen from its shore or from the resort's terraces", note: "no picture of it was found on Commons in December 2026; there is one of the resort's buildings"}
+  outline: {osm: way/26555347}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.openstreetmap.org/way/26555347"
+  - "https://ejol.aau.edu.et/index.php/SINET/article/download/7021/7416/16352"
+  - "https://en.wikipedia.org/wiki/Bishoftu"
+  - "https://en.wikipedia.org/wiki/Kuriftu_Resorts_&_Spa"
+  - "https://www.brilliant-ethiopia.com/bishoftu"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks"
+unmodelled: []
+notes: |
+  A small, shallow lake on the outskirts of Bishoftu, in the quarter called Babogaya. One goes for the resort on its shore, which has its name, and for the resort's water park, open since 31 August 2019.
+  It is no natural crater lake like its neighbours. By a study of 2007 it is an artificial lake, made by leading seasonal streams into an empty crater, with a surface of 0.4 square kilometres and a depth of 6 metres.
+  Kuriftu Resorts, a chain, was founded in 2002. The English article gives the water park 72,000 square metres and Brilliant Ethiopia 30,000.
