@@ -85,12 +85,12 @@ const pointers = async (id: number) => Object.fromEntries((await pool.query<{ so
 
 const asked = (delta: ContentsDelta) => delta.changed.flatMap(entry => entry.fields.filter(f => f.held).map(f => f.field));
 
-/** The work at the museum, published by a curator, as each kind's run placed it. */
+/** The work at the museum as each kind's run placed it, seen by readers: published by a curator where it arrived held. */
 async function ghent(kinds: [Source, Admission][]): Promise<void> {
   await place(GHENT, GHENT_QID, 'Museum of Fine Arts Ghent', kinds);
   for (const [source] of kinds) await works(source, WORK);
-  await pool.query("UPDATE treasures SET curation_state = 'verified' WHERE external_id = $1", [WORK_QID]);
-  await pool.query("UPDATE experience_treasures SET curation_state = 'verified' WHERE experience_id = $1", [GHENT]);
+  await pool.query("UPDATE treasures SET curation_state = 'verified' WHERE external_id = $1 AND curation_state = 'pending'", [WORK_QID]);
+  await pool.query("UPDATE experience_treasures SET curation_state = 'verified' WHERE experience_id = $1 AND curation_state = 'pending'", [GHENT]);
 }
 
 const works = (source: Source, work: ProcessedContent) => upsertVenueTreasures(
@@ -136,5 +136,40 @@ describe("a work's change on a refused membership (#2393)", () => {
     expect(asked(outcome)).toEqual(['made']);
     expect(await year()).toBe(1510);
     expect(await pointers(GHENT)).toEqual({ [artMuseums.id]: logs[artMuseums.id], [archaeology.id]: null });
+  });
+});
+
+describe("a range that adds a last date to a work's one date (ADR-0306 decision 9)", () => {
+  const one = (made: number) => ({ year: made, month: null, day: null, span: null, circa: false });
+  const RANGED: ProcessedContent = { ...WORK, made: { ...one(1510), until: one(1516) } };
+  const lastYear = async () => (await pool.query<{ made_until_year: number | null }>(
+    'SELECT made_until_year FROM treasures WHERE external_id = $1', [WORK_QID],
+  )).rows[0].made_until_year;
+
+  it('is written on a work readers see with nobody asked, filed as passed, and the next run files nothing', async () => {
+    const { artMuseums } = sources;
+    await ghent([[artMuseums, 'admitted']]);
+
+    const outcome = await works(artMuseums, RANGED);
+
+    expect(outcome.changed.flatMap(entry => entry.fields)).toMatchObject([
+      { field: 'made', new: RANGED.made, held: false, curatedConflict: false, passedTheGate: 'first-date' },
+    ]);
+    expect(await lastYear()).toBe(1516);
+    expect(await pointers(GHENT)).toEqual({ [artMuseums.id]: null });
+    expect((await works(artMuseums, RANGED)).changed).toEqual([]);
+  });
+
+  it("is asked where a curator once answered the work's date on a card", async () => {
+    const { artMuseums } = sources;
+    await ghent([[artMuseums, 'admitted']]);
+    await pool.query(
+      `INSERT INTO experience_held_decisions (experience_id, treasure_id, field, answer, value)
+       SELECT $1, id, 'made', 'refused', $3::jsonb FROM treasures WHERE external_id = $2`,
+      [GHENT, WORK_QID, JSON.stringify(RANGED.made)],
+    );
+
+    expect(asked(await works(artMuseums, RANGED))).toEqual(['made']);
+    expect(await lastYear()).toBeNull();
   });
 });

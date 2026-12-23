@@ -19,7 +19,7 @@ import type { FieldChange, GatePass } from './changeSet.js';
 import { filedAs, gateVerdict, type StatedChange } from './gate.js';
 import { sameLabel } from '@tyr/shared/labels';
 import { sameLabelSet } from './labelFold.js';
-import { samePlaceDate, type PlaceDate } from '@tyr/shared/lifetime';
+import { comparePlaceDates, sameMadeDate, type MadeDate } from '@tyr/shared/lifetime';
 
 /** A list line as the diff sees it. `ref` and `ordinal` are identity, so neither is here. */
 export interface LineSnapshot {
@@ -34,7 +34,7 @@ export interface WorkSnapshot {
   /** Every maker the source names, in no asserted order. Empty where none is recorded (#720). */
   artists: string[];
   /** When it was made, as precisely as the source states it (`treasures.made_*`, #2651). */
-  made: PlaceDate | null;
+  made: MadeDate | null;
   imageUrl: string | null;
 }
 
@@ -118,13 +118,26 @@ export function lineChanges(
 }
 
 /**
+ * The class a work's date passes the gate by (`first-date`, ADR-0306 decision
+ * 9), where a range only adds a last date to the one date shown: that date lies
+ * in the range or meets it at its own precision, so the *Mona Lisa*'s "about
+ * 1503" becomes 1503 to 1506 unasked. A range the shown date does not meet, a
+ * range in place of a range or of a last date taken away is a curator's
+ * question, and so is any date of a work whose date one has answered.
+ */
+function madePass(before: MadeDate | null, after: MadeDate | null, answered: boolean): Extract<GatePass, 'first-date'> | undefined {
+  if (answered || !before || before.until || !after?.until) return undefined;
+  return comparePlaceDates(before, after) >= 0 && comparePlaceDates(before, after.until) <= 0 ? 'first-date' : undefined;
+}
+
+/**
  * What a run would change about one work it already holds.
  *
  * `artists` is the major one, and it is the only field here a traveller plans
  * around: a work whose attribution changed is a different reason to stand in front
  * of it. A title is usually a translation settling down, and a made date and a
  * photograph are description. The made date is compared whole, its precision
- * included (`samePlaceDate`): a work restated from its century to 1503 moved.
+ * included (`sameMadeDate`): a work restated from its century to 1503 moved.
  *
  * The makers are compared as a **set** (#720). The source states them in an order
  * and can restate them in another, and a run that reordered co-authors has changed
@@ -134,12 +147,14 @@ export function lineChanges(
  * question of the same pair, so the row cannot move while the record says it did.
  *
  * `held` as on `lineChanges`: whether a reader sees the work under a gated source.
+ * `madeAnswered`: a curator answered a proposed date of it (`madePass`).
  */
 export function workChanges(
   before: WorkSnapshot,
   after: WorkSnapshot,
   curatedFields: readonly string[] = [],
   held = false,
+  madeAnswered = false,
 ): FieldChange[] {
   const changes: StatedChange[] = [];
 
@@ -149,14 +164,14 @@ export function workChanges(
   if (!sameLabelSet(before.artists, after.artists)) {
     changes.push(plain('artists', before.artists, after.artists, 'major'));
   }
-  if (!samePlaceDate(before.made ?? null, after.made ?? null)) {
+  if (!sameMadeDate(before.made ?? null, after.made ?? null)) {
     changes.push(plain('made', before.made ?? null, after.made ?? null, 'minor'));
   }
   if ((before.imageUrl ?? null) !== (after.imageUrl ?? null)) {
     changes.push(plain('image_url', before.imageUrl, after.imageUrl, 'minor'));
   }
 
-  return underClaims(changes, curatedFields, held);
+  return underClaims(changes, curatedFields, held, { made: madePass(before.made, after.made, madeAnswered) });
 }
 
 /**

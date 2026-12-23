@@ -56,7 +56,7 @@ import { ICONIC_SITELINKS, ICONIC_RELEASE } from './tier1.js';
 import type { TreasureCredits, TreasureWriteRun } from './treasureWriter.js';
 import type { ProcessedContent } from '../types.js';
 import { creditOnFilePage, type ImageCredit, type StoredCredit } from '../imageCredit.js';
-import { scriptedCatalogue } from './treasureWriter.fixtures.js';
+import { madeRow, scriptedCatalogue } from './treasureWriter.fixtures.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const mockedTransaction = inTransaction as unknown as ReturnType<typeof vi.fn>;
@@ -231,7 +231,7 @@ describe('a work arrives marked as unread', () => {
   it('keeps the fields a curator claimed, and follows the source everywhere else', async () => {
     catalogue.holds([{
       external_id: 'Q12418', name: 'La Gioconda', artists: ['Leonardo'], image_url: null, curated_fields: ['name', 'made', 'image_url'],
-      made_year: 1506, made_month: null, made_day: null, made_span: null, made_circa: false, held: true,
+      ...madeRow(1506), held: true,
     }]);
     scriptWorks('already linked');
 
@@ -256,7 +256,7 @@ describe('a work arrives marked as unread', () => {
     catalogue.holds([{
       external_id: 'Q12418', name: 'Mona Lisa',
       artists: ['Ivan Shishkin', 'Konstantin Savitsky'],
-      made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
+      ...madeRow(1503), image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
     catalogue.writes({ id: 900, name: 'Mona Lisa' });
@@ -278,7 +278,7 @@ describe('a work arrives marked as unread', () => {
     catalogue.holds([{
       external_id: 'Q12418', name: 'Mona Lisa',
       artists: ['Antonio del Pollaiuolo', 'Piero del Pollaiuolo'],
-      made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
+      ...madeRow(1503), image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
     catalogue.writes({ id: 900, name: 'Mona Lisa' });
@@ -294,7 +294,7 @@ describe('a work arrives marked as unread', () => {
   it('replaces the makers where a name really was added or dropped', async () => {
     catalogue.holds([{
       external_id: 'Q12418', name: 'Mona Lisa', artists: ['Ivan Shishkin'],
-      made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
+      ...madeRow(1503), image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
     catalogue.writes({ id: 900, name: 'Mona Lisa' });
@@ -468,7 +468,7 @@ describe('the works delta a museum run reports', () => {
     // `INSERT … ON CONFLICT` and `RETURNING` gives back the new values.
     catalogue.holds([{
       external_id: 'Q12418', name: 'La Gioconda', artists: ['Leonardo'],
-      made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
+      ...madeRow(1503), image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
     catalogue.writes({ id: 900, name: 'Mona Lisa' });
@@ -491,7 +491,7 @@ describe('the works delta a museum run reports', () => {
   it('names a claimed work by what the catalogue calls it, not by the source', async () => {
     catalogue.holds([{
       external_id: 'Q12418', name: 'La Gioconda', artists: ['Leonardo da Vinci'],
-      made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
+      ...madeRow(1503), image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: ['name'],
     }]);
     // The claim held, so the statement wrote the stored name back over itself.
@@ -788,7 +788,7 @@ describe('a visible work under a gated source', () => {
   /** The Wine Glass as stored, and the source's offer against it. */
   const GLASS = {
     external_id: 'Q12418', name: 'The Wine Glass', artists: ['Johannes Vermeer'],
-    made_year: 1660, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: FILE, image_credit: CREDIT, curated_fields: [] as string[],
+    ...madeRow(1660), image_url: FILE, image_credit: CREDIT, curated_fields: [] as string[],
   };
   const offer = (overrides: Partial<ProcessedContent> = {}) => artwork({
     name: 'The Wine Glass', artists: ['Jan Vermeer van Haarlem the Elder'],

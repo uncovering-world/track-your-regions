@@ -61,6 +61,13 @@ describe('findReason', () => {
     expect(findReason(work({ qid: 'Q736832', label: 'Chōjū-jinbutsu-giga', made: { year: 1150, month: null, day: null, span: null, circa: false }, type: 'emakimono', typeQid: 'Q1190781' }),
       { classes: ['Q1190781'], discoveryPlace: { qid: 'Q34600', label: 'Kyoto' } }, trees)).toBeNull();
   });
+  it('reads a range as made before AD 500 only by its last date: the Iron Crown, 4th to 10th century, is no find', () => {
+    const at = (year: number) => ({ year, month: null, day: null, span: 'century' as const, circa: false });
+    const dated = (until: number) => findReason(work({ qid: 'Q545902', label: 'Iron Crown', made: { ...at(400), until: at(until) }, type: 'crown', typeQid: 'Q3816838' }),
+      { classes: ['Q3816838'], discoveryPlace: null }, trees);
+    expect(dated(1000)).toBeNull();
+    expect(dated(499)).toBe('made before AD 500');
+  });
   it('a find class on the pool row alone is enough when the facts did not arrive', () => {
     expect(findReason(work({ qid: 'Q5', type: 'hoard', typeQid: 'Q164099' }), undefined, trees)).toBe('hoard');
   });
@@ -109,8 +116,8 @@ describe('keptInAnArchaeologyMuseum (ADR-0229)', () => {
     expect(keptInAnArchaeologyMuseum(work({ qid: 'Q478807', label: 'Chimera of Arezzo' }),
       { classes: ['Q860861'], discoveryPlace: null }, trees, sculpture)).toBe(true);
   });
-  it('keeps one made before 1500, the Coatlicue (about 1487), and a relief, by the closure', () => {
-    expect(keptInAnArchaeologyMuseum(work({ qid: 'Q1622223', made: { ...made(1487), circa: true } }),
+  it('keeps one that may be made before 1500, the Coatlicue (1487 to 1520), and a relief, by the closure', () => {
+    expect(keptInAnArchaeologyMuseum(work({ qid: 'Q1622223', made: { ...made(1487), until: made(1520) } }),
       { classes: ['Q860861'], discoveryPlace: null }, trees, sculpture)).toBe(true);
     expect(keptInAnArchaeologyMuseum(work({ type: 'relief sculpture', typeQid: 'Q245117' }),
       { classes: ['Q245117'], discoveryPlace: null }, trees, sculpture)).toBe(true);
@@ -119,6 +126,8 @@ describe('keptInAnArchaeologyMuseum (ADR-0229)', () => {
     expect(keptInAnArchaeologyMuseum(work({ qid: 'Q766487', made: made(1624) }),
       { classes: ['Q860861'], discoveryPlace: null }, trees, sculpture)).toBe(false);
     expect(keptInAnArchaeologyMuseum(work({ made: made(1500) }),
+      { classes: ['Q860861'], discoveryPlace: null }, trees, sculpture)).toBe(false);
+    expect(keptInAnArchaeologyMuseum(work({ made: { ...made(1502), until: made(1520) } }),
       { classes: ['Q860861'], discoveryPlace: null }, trees, sculpture)).toBe(false);
   });
   it('keeps a span only when all of it is before 1500: the 15th century, held as +1500, and the 1490s', () => {

@@ -10,7 +10,7 @@
  * (`@tyr/shared/lifetime`), the one list both sides read.
  */
 
-import { readsAbout, spanWords } from '@tyr/shared/dateWords';
+import { madeDateWords, readsAbout, spanWords, type MadeDateSaid } from '@tyr/shared/dateWords';
 import { comparePlaceDates, ENDING_WORDS, samePlaceDate, type PlaceDate, type PlaceEnding } from '@tyr/shared/lifetime';
 import type { HeldPeriod } from '../../api/curation';
 import { dayWords } from './DayChoice';
@@ -28,14 +28,13 @@ export function dateCoreWords(date: Pick<PeriodDate, 'year' | 'month' | 'day' | 
 }
 
 /**
- * When a work was made, as a reader reads it (#2651): "1503", "16th century",
- * "about 100 BC". As precisely as its source states it, never more: a work
- * dated to its century reads the century. Null where it holds none.
+ * When a work was made, as a reader reads it (#2651, #3354): "1503", "16th
+ * century", "about 100 BC", "1494–1498" (`madeDateWords`). As precisely as its
+ * source states it, never more: a work dated to its century reads the century.
+ * Null where it holds none.
  */
-export function madeWords(made: Pick<PeriodDate, 'year' | 'month' | 'day' | 'span' | 'circa'> | null | undefined): string | null {
-  if (!made) return null;
-  const words = dateCoreWords(made);
-  return made.circa && !readsAbout(made) ? `about ${words}` : words;
+export function madeWords(made: MadeDateSaid | null | undefined): string | null {
+  return made ? madeDateWords(made, dayWords) : null;
 }
 
 /** One end of a period as a curator's screen reads it. */

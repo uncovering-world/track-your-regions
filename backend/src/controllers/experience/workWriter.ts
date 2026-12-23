@@ -38,8 +38,8 @@
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { placedLinkSql } from '../../db/readerPredicates.js';
-import { MADE_COLUMNS, madeJsonSql, madeParams } from '../../db/workColumns.js';
-import type { PlaceDate } from '@tyr/shared/lifetime';
+import { MADE_COLUMNS, madeBinds, madeJsonSql, madeParams } from '../../db/workColumns.js';
+import type { MadeDate } from '@tyr/shared/lifetime';
 import { linkAnsweredBySql, linkNotRefusedSql, unreadLinkSql } from './waitingCounts.js';
 
 /** `AND <column> = ANY($2)` where the caller named works, nothing where it meant all of them. */
@@ -232,7 +232,7 @@ export interface StoredWork {
   name: string;
   artists: string[];
   /** When it was made, as `madeJsonSql` builds it. */
-  made: PlaceDate | null;
+  made: MadeDate | null;
   image_url: string | null;
   curated_fields: string[];
 }
@@ -269,7 +269,7 @@ export interface WorkCorrection {
   name?: string;
   artists?: string[];
   /** When it was made, as precisely as the curator knows it; `null` for unknown. */
-  made?: PlaceDate | null;
+  made?: MadeDate | null;
   /** The new picture, `null` for removing it. */
   picture?: string | null;
   /** The photograph's credit, written with the picture; `null` for none. */
@@ -282,7 +282,7 @@ export interface WorkCorrection {
 export async function correctWork(
   client: PoolClient, lock: LockedExperience, treasureId: number, change: WorkCorrection,
 ): Promise<void> {
-  const made = madeParams(change.made ?? null);
+  const binds = madeBinds(11);
   await client.query(
     `UPDATE treasures
         SET name = COALESCE($2, name),
@@ -291,12 +291,8 @@ export async function correctWork(
             -- COALESCE cannot tell it from "leave this alone". The boolean says
             -- which of the two the request was.
             artists = CASE WHEN $3::boolean THEN $4::varchar(500)[] ELSE artists END,
-            -- When it was made: the five columns move together, as one claim.
-            made_year = CASE WHEN $5::boolean THEN $6::integer ELSE made_year END,
-            made_month = CASE WHEN $5::boolean THEN $12::smallint ELSE made_month END,
-            made_day = CASE WHEN $5::boolean THEN $13::smallint ELSE made_day END,
-            made_span = CASE WHEN $5::boolean THEN $14::varchar ELSE made_span END,
-            made_circa = CASE WHEN $5::boolean THEN $15::boolean ELSE made_circa END,
+            -- When it was made: its first date and its last move together, as one claim.
+            ${MADE_COLUMNS.map((column, i) => `${column} = CASE WHEN $5::boolean THEN ${binds[i]} ELSE ${column} END`).join(',\n            ')},
             image_url = CASE WHEN $8::boolean THEN $9::varchar(1000) ELSE image_url END,
             -- The credit moves in the same statement as the photograph it
             -- belongs to, so no moment exists in which the row holds one
@@ -312,14 +308,14 @@ export async function correctWork(
             -- moving is one nothing downstream can tell has changed.
             updated_at = NOW()
       WHERE id = $1
-        AND EXISTS (SELECT 1 FROM experience_treasures et WHERE et.treasure_id = $1 AND et.experience_id = $11)`,
+        AND EXISTS (SELECT 1 FROM experience_treasures et WHERE et.treasure_id = $1 AND et.experience_id = $6)`,
     [treasureId, change.name ?? null,
       change.artists !== undefined, change.artists ?? [],
-      change.made !== undefined, made[0],
+      change.made !== undefined, lock.id,
       change.curatedFields,
       change.picture !== undefined, change.picture ?? null,
       JSON.stringify({ imageCredit: change.credit }),
-      lock.id, made[1], made[2], made[3], made[4]],
+      ...madeParams(change.made ?? null)],
   );
 }
 
@@ -365,9 +361,10 @@ export async function writeHeldWorkFields(
         : `metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object('imageCredit', ${bind(JSON.stringify(value))}::jsonb)`;
     }
     if (!isHeldWorkField(field)) throw new Error(`A held work field this writer does not know: ${String(field)}`);
-    // When it was made is five columns, written together from the date the run proposed.
+    // When it was made is written whole, its first date and its last, from what the run proposed.
     if (field === 'made') {
-      return MADE_COLUMNS.map((column, i) => `${column} = ${bind(madeParams(value as PlaceDate | null)[i])}`).join(', ');
+      const made = madeParams(value as MadeDate | null);
+      return MADE_COLUMNS.map((column, i) => `${column} = ${bind(made[i])}`).join(', ');
     }
     // The column is the field's own name, and Postgres infers each parameter's
     // type from the column it is assigned to.

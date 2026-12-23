@@ -434,8 +434,18 @@ export const Experience = z.strictObject({
 }).describe("One object in a region's list.");
 export type Experience = z.infer<typeof Experience>;
 
-/** When a work was made, to the precision its source states (`treasures.made_*`, #2651): 1503, the 16th century, about 100 BC. */
-export const MadeDate = EndDay.describe('When the work was made, as precisely as its source states it (#2651).');
+const madeDate = EndDay.extend({
+  until: EndDay.optional().describe('The last date, only where the source dates the work to a range: the Last Supper, 1494 to 1498.'),
+}).describe('When the work was made, as precisely as its source states it (#2651): one date, or the first date of a range'
+  + ' and its last (#3354). A range says neither how long the making took nor how sure the date is.');
+type MadeDateShape = typeof madeDate;
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- an interface, not an alias, so the declarations of answers that hold many cards name it and stay under what the compiler serialises
+export interface MadeDateSchema extends MadeDateShape {}
+/**
+ * When a work was made, to the precision its source states (`treasures.made_*`, #2651, ADR-0306): the 16th century,
+ * about 100 BC, or a range, 1494 to 1498.
+ */
+export const MadeDate: MadeDateSchema = madeDate;
 
 export const NoLongerMark = z.strictObject({
   cause: z.enum(['place', 'kind', 'delisted']).describe(

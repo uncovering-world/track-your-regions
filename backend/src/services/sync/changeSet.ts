@@ -120,8 +120,9 @@ export type FieldSignificance = 'major' | 'minor';
  * (`named-object`, ADR-0242 decision 3, #2816).
  * A view of the place's periods that only fills in what the place holds
  * passes as well (`first-date`, ADR-0217 decision 3), decided by
- * `lifetimeWrites.ts`, and so does a list of makers where the place shows
- * none (`first-makers`), decided by `makerWrites.ts`. A name where the place
+ * `lifetimeWrites.ts`; so does a range that only adds a last date to a work's
+ * one date (`first-date` too, ADR-0306, `madePass`), and a list of makers where
+ * the place shows none (`first-makers`), decided by `makerWrites.ts`. A name where the place
  * holds its own Wikidata item as its name (`first-name`, #3164) fills a name a
  * reader never had: an id is never a name. A Wikipedia article where the place
  * shows none (`first-article`, #1964) gives a reader a page to open and takes

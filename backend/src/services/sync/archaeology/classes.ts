@@ -237,7 +237,7 @@ export const ANCIENT_CUTOFF_YEAR = 500;
 /**
  * The date under which a sculpture the find rule refuses is kept all the same,
  * in a museum of archaeology only (ADR-0229, `keptInAnArchaeologyMuseum`): the
- * Coatlicue, about 1487, and the Statue of Tara, about 800, stand in museums a
+ * Coatlicue, 1487 to 1520, and the Statue of Tara, about 800, stand in museums a
  * traveller visits for their archaeology. Not a fifth way in: the work is a
  * find nowhere else, and it is placed only in a museum already admitted for
  * its nature, so it admits none.

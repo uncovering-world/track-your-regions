@@ -46,8 +46,8 @@ import { readsSubset } from '../subset/reader.js';
 import { liveTimeOf } from '../wikidataYears.js';
 import { madeDateOf, type StatedDate } from '../statedDate.js';
 import { statementTimeOf } from './linkPeriods.js';
-import { CIRCA, earlierBound } from '../subset/standing.js';
-import type { PlaceDate } from '@tyr/shared/lifetime';
+import { boundsOfBoth, CIRCA, type InceptionBounds } from '../subset/standing.js';
+import type { MadeDate, PlaceDate } from '@tyr/shared/lifetime';
 import {
   subsetEntityDetails, subsetEntityEdges, subsetMuseumParts, subsetVenueStatements, subsetWorkPool,
 } from '../subset/museum.js';
@@ -111,7 +111,7 @@ export interface PoolWork {
    */
   creators: string[];
   /** When it was made, as precisely as its best-rank inception states it (`madeDateOf`, #2651). */
-  made: PlaceDate | null;
+  made: MadeDate | null;
   /** The class the work was collected under, as a reader sees it: `painting`, `fresco`, `icon`. */
   type: string;
   /**
@@ -186,6 +186,13 @@ export const POOL_BANDS: Band[] = [
   { min: POOL_MIN_SITELINKS, max: 12 },
 ];
 
+/** The qualifiers that bound an inception, each with the name its time is asked by. */
+const INCEPTION_BOUNDS = { P1319: 'inceptionEarliest', P1326: 'inceptionLatest', P580: 'inceptionStart', P582: 'inceptionEnd' } as const;
+
+/** What a pool query selects of an inception: `POOL_DETAILS` binds each. */
+export const INCEPTION_COLUMNS = ['?inception ?inceptionPrecision ?inceptionCirca',
+  ...Object.values(INCEPTION_BOUNDS).map((name) => `?${name} ?${name}Precision`)].join(' ');
+
 /**
  * Everything about a work that is not why it was collected.
  *
@@ -197,24 +204,27 @@ export const POOL_DETAILS = `
       OPTIONAL { ?w wdt:P18 ?img }
       OPTIONAL { ?w wdt:P170 ?creator . FILTER(STRSTARTS(STR(?creator), "${ENTITY_PREFIX}Q")) }
       # The best-ranked inception with its precision, so a BC year comes back in the item's own numbering (#2564),
-      # and whether it is circa: the made date as precisely as it is stated (#2651), and its earliest date,
-      # which a time coarser than a year is read from (#2724).
+      # and whether it is circa: the made date as precisely as it is stated (#2651), and the dates that bound it,
+      # its earliest and latest and its start and end, which the range it reads is made of (ADR-0306).
       OPTIONAL { ?w p:P571 ?inceptionStatement . ?inceptionStatement a wikibase:BestRank ;
                  psv:P571 [ wikibase:timeValue ?inception ; wikibase:timePrecision ?inceptionPrecision ] .
                  OPTIONAL { ?inceptionStatement pq:P1480 ?inceptionCirca . FILTER(?inceptionCirca = wd:${CIRCA}) }
-                 OPTIONAL { ?inceptionStatement pqv:P1319 [ wikibase:timeValue ?inceptionEarliest ;
-                                                            wikibase:timePrecision ?inceptionEarliestPrecision ] } }
+                 ${Object.entries(INCEPTION_BOUNDS).map(([property, name]) => `OPTIONAL { ?inceptionStatement pqv:${property} [
+                   wikibase:timeValue ?${name} ; wikibase:timePrecision ?${name}Precision ] }`).join('\n                 ')} }
       SERVICE wikibase:label { bd:serviceParam wikibase:language "${LABEL_LANGS}" }`;
 
 /**
  * The inception a pool row states (`StatedDate`): the service writes a Julian
  * day as the Gregorian day it is, so a time read here is never Julian.
  */
-function liveInceptionOf(row: SparqlBinding): StatedDate | null {
+function liveInceptionOf(row: SparqlBinding): (StatedDate & InceptionBounds) | null {
   const time = liveTimeOf(row.inception, row.inceptionPrecision);
   return time && {
     time, julian: false, circa: row.inceptionCirca?.value !== undefined,
     earliest: liveTimeOf(row.inceptionEarliest, row.inceptionEarliestPrecision),
+    latest: liveTimeOf(row.inceptionLatest, row.inceptionLatestPrecision),
+    start: liveTimeOf(row.inceptionStart, row.inceptionStartPrecision),
+    end: liveTimeOf(row.inceptionEnd, row.inceptionEndPrecision),
   };
 }
 
@@ -222,14 +232,14 @@ const sameTime = (a: StatedDate['time'], b: StatedDate['time']): boolean =>
   a.year === b.year && a.month === b.month && a.day === b.day && a.precision === b.precision;
 
 /**
- * A later row of a work's first inception: each of its earliest dates arrives
- * a row of its own, so the one it is read from is chosen across them
- * (`earlierBound`), never by which row the service sends first.
+ * A later row of a work's first inception: each of the dates that bound it
+ * arrives a row of its own, so the ones it is read from are chosen across them
+ * (`boundsOfBoth`), never by which row the service sends first.
  */
-function addInceptionRow(inception: StatedDate | null, row: SparqlBinding): void {
+function addInceptionRow(inception: (StatedDate & InceptionBounds) | null, row: SparqlBinding): void {
   const more = liveInceptionOf(row);
   if (!inception || !more || !sameTime(inception.time, more.time)) return;
-  inception.earliest = earlierBound(inception.earliest ?? null, more.earliest ?? null);
+  Object.assign(inception, boundsOfBoth(inception, more));
 }
 
 /**
@@ -244,7 +254,7 @@ function addInceptionRow(inception: StatedDate | null, row: SparqlBinding): void
  */
 function bandedPoolQuery(rootQid: string, band: Band, limit: number): string {
   return `${HINT_PREFIX}
-    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel ?inception ?inceptionPrecision ?inceptionCirca ?inceptionEarliest ?inceptionEarliestPrecision WHERE {
+    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel ${INCEPTION_COLUMNS} WHERE {
       hint:Query hint:optimizer "None" .
       ?w wikibase:sitelinks ?sl .
       hint:Prior hint:rangeSafe true .
@@ -264,7 +274,7 @@ function bandedPoolQuery(rootQid: string, band: Band, limit: number): string {
  */
 function classPoolQuery(classQids: string[], limit: number): string {
   return `
-    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel ?inception ?inceptionPrecision ?inceptionCirca ?inceptionEarliest ?inceptionEarliestPrecision ?cls ?clsLabel WHERE {
+    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel ${INCEPTION_COLUMNS} ?cls ?clsLabel WHERE {
       VALUES ?cls { ${values(classQids)} }
       ?w wdt:P31 ?cls ; wikibase:sitelinks ?sl .
       FILTER(?sl >= ${POOL_MIN_SITELINKS})${POOL_DETAILS}
@@ -352,7 +362,7 @@ export function parsePool(rows: SparqlBinding[], fallbackType: string, fallbackQ
   const works = new Map<string, PoolWork>();
   const seenCreators = new Map<string, Set<string>>();
   // The first inception a work's rows state, its made date read once all its bounds are in (`madeDateOf`).
-  const inceptions = new Map<string, StatedDate | null>();
+  const inceptions = new Map<string, (StatedDate & InceptionBounds) | null>();
   for (const row of rows) {
     const uri = row.w?.value;
     if (!uri) continue;

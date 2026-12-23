@@ -39225,6 +39225,69 @@
           },
           "circa": {
             "type": "boolean"
+          },
+          "until": {
+            "description": "The last date, only where the source dates the work to a range: the Last Supper, 1494 to 1498.",
+            "type": "object",
+            "properties": {
+              "year": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "A year before the common era is negative."
+              },
+              "month": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "day": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "span": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "decade",
+                      "century",
+                      "millennium"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "A decade, century or millennium stated by one of its years."
+              },
+              "circa": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "year",
+              "month",
+              "day",
+              "span",
+              "circa"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -39235,7 +39298,7 @@
           "circa"
         ],
         "additionalProperties": false,
-        "description": "When the work was made, as precisely as its source states it (#2651)."
+        "description": "When the work was made, as precisely as its source states it (#2651): one date, or the first date of a range and its last (#3354). A range says neither how long the making took nor how sure the date is."
       },
       "ManualExperienceCreated": {
         "type": "object",

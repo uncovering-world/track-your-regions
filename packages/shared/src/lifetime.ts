@@ -771,3 +771,29 @@ export function samePlaceDate(a: PlaceDate | null, b: PlaceDate | null): boolean
   if (a === null || b === null) return a === b;
   return a.year === b.year && a.month === b.month && a.day === b.day && a.span === b.span && a.circa === b.circa;
 }
+
+/**
+ * When a work was made (`treasures.made_*`, #3354, ADR-0306): one date, or the
+ * range its source dates it to, with the last date beside the first. The
+ * Last Supper is dated from 1494 to 1498. The range says neither how long the
+ * making took nor how sure the date is, since a source writes both alike. A
+ * work with no `until` holds one date.
+ */
+export interface MadeDate extends PlaceDate {
+  until?: PlaceDate;
+}
+
+/**
+ * The made date two dates of a work are: the range from `first` to `last`, one
+ * date where the two are the same or no last one is given, and null where the
+ * last is stated before the first (`statedAfter`), which no work holds.
+ */
+export function madeDateFrom(first: PlaceDate, last: PlaceDate | null): MadeDate | null {
+  if (!last || samePlaceDate(first, last)) return { ...first };
+  return statedAfter(first, last) ? null : { ...first, until: last };
+}
+
+/** Whether two made dates are the same, the last date of each with the first. */
+export function sameMadeDate(a: MadeDate | null, b: MadeDate | null): boolean {
+  return samePlaceDate(a, b) && samePlaceDate(a?.until ?? null, b?.until ?? null);
+}

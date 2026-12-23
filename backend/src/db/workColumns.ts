@@ -2,46 +2,78 @@
  * The work's own columns that hold more than one value (`db/init/06-works.sql`,
  * #2651), spelled once for every reader and writer.
  *
- * When it was made: a date of the period block (`PlaceDate`,
- * `@tyr/shared/lifetime`) in five columns, `made_year` to `made_circa`, that
- * move together as one claim (`made`). The Mona Lisa's is about 1503, the
- * earliest year its inception is bounded by (#2724); a bronze stated to its
- * century and bounded by nothing holds the century and never a year it was not
- * given.
+ * When it was made: a made date (`MadeDate`, `@tyr/shared/lifetime`) in ten
+ * columns that move together as one claim (`made`), `made_year` to `made_circa`
+ * for its one date or its first, and `made_until_year` to `made_until_circa`
+ * for the last of a range (#3354, ADR-0306). The *Last Supper* holds 1494 and
+ * 1498; a bronze stated to its century and bounded by nothing holds the century
+ * and never a year it was not given.
  *
  * Where it was dug up: the item and its label (`found_at_item`,
  * `found_at_label`), which the Rosetta Stone holds as Fort Julien.
  */
 
-import type { DateSpan, PlaceDate } from '@tyr/shared/lifetime';
+import type { DateSpan, MadeDate, PlaceDate } from '@tyr/shared/lifetime';
 
-/** The five columns, in the order `madeParams` binds them. */
-export const MADE_COLUMNS = ['made_year', 'made_month', 'made_day', 'made_span', 'made_circa'] as const;
+/** The type each part of a date is held in, in the order `dateParams` binds them. */
+const PART_TYPES = [['year', 'integer'], ['month', 'smallint'], ['day', 'smallint'], ['span', 'varchar'], ['circa', 'boolean']] as const;
 
-/** A made date as its five columns bind, every one null (circa false) where none is stated. */
-export function madeParams(made: PlaceDate | null): [number | null, number | null, number | null, DateSpan | null, boolean] {
-  return made ? [made.year, made.month, made.day, made.span, made.circa] : [null, null, null, null, false];
+/** The columns of a made date with their types, in the order `madeParams` binds them. */
+const MADE_TYPES = (['made', 'made_until'] as const).flatMap((end) =>
+  PART_TYPES.map(([part, type]) => [`${end}_${part}` as const, type] as const));
+
+export const MADE_COLUMNS = MADE_TYPES.map(([column]) => column);
+
+type DateParam = number | DateSpan | boolean | null;
+
+const dateParams = (date: PlaceDate | null | undefined): DateParam[] =>
+  (date ? [date.year, date.month, date.day, date.span, date.circa] : [null, null, null, null, false]);
+
+/** A made date as its columns bind, every one null (circa false) where a date is not stated. */
+export const madeParams = (made: MadeDate | null): DateParam[] => [...dateParams(made), ...dateParams(made?.until)];
+
+/** The placeholders of `madeParams` bound from `$first` on, each cast to its column's type. */
+export const madeBinds = (first: number): string[] => MADE_TYPES.map(([, type], i) => `$${first + i}::${type}`);
+
+/** The made columns as a row is read. */
+export interface MadeRow {
+  made_year: number | null; made_month: number | null; made_day: number | null; made_span: string | null; made_circa: boolean;
+  made_until_year: number | null; made_until_month: number | null; made_until_day: number | null;
+  made_until_span: string | null; made_until_circa: boolean;
 }
 
-/** A row's five columns as the date, or null where it holds no year. */
-export function madeOfRow(row: {
-  made_year: number | null; made_month: number | null; made_day: number | null; made_span: string | null; made_circa: boolean;
-}): PlaceDate | null {
+/** A row's columns as the made date, or null where it holds no year. */
+export function madeOfRow(row: MadeRow): MadeDate | null {
   if (row.made_year === null) return null;
-  return {
-    year: row.made_year, month: row.made_month, day: row.made_day,
-    span: row.made_span as DateSpan | null, circa: row.made_circa,
+  const made: MadeDate = {
+    year: row.made_year, month: row.made_month, day: row.made_day, span: row.made_span as DateSpan | null, circa: row.made_circa,
   };
+  if (row.made_until_year === null) return made;
+  return {
+    ...made,
+    until: {
+      year: row.made_until_year, month: row.made_until_month, day: row.made_until_day,
+      span: row.made_until_span as DateSpan | null, circa: row.made_until_circa,
+    },
+  };
+}
+
+/** The date held in the columns `prefix` starts, as JSON. */
+function dateJsonSql(prefix: string): string {
+  const parts = PART_TYPES.map(([part]) => `'${part}', ${prefix}_${part}`);
+  return `jsonb_build_object(${parts.join(', ')})`;
 }
 
 /**
  * The made date of the work aliased `alias` as one JSON value, in the shape
- * `PlaceDate` names, or SQL NULL where the work holds none: what a read that
- * answers the date whole selects.
+ * `MadeDate` names (`until` only on a range), or SQL NULL where the work holds
+ * none: what a read that answers the date whole selects.
  */
-export const madeJsonSql = (alias: string): string => `CASE WHEN ${alias}.made_year IS NULL THEN NULL
-  ELSE json_build_object('year', ${alias}.made_year, 'month', ${alias}.made_month, 'day', ${alias}.made_day,
-                         'span', ${alias}.made_span, 'circa', ${alias}.made_circa) END`;
+export function madeJsonSql(alias: string): string {
+  const [first, last] = ['made', 'made_until'].map((end) => dateJsonSql(`${alias}.${end}`));
+  return `CASE WHEN ${alias}.made_year IS NOT NULL THEN ${first}
+  || CASE WHEN ${alias}.made_until_year IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('until', ${last}) END END`;
+}
 
 /**
  * The find spot of the work aliased `alias` as `{ qid, label }`, or SQL NULL

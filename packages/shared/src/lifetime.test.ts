@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compareApproximate } from './approximateDates.js';
 import {
-  bridgedStanding, comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth,
+  bridgedStanding, comparePlaceDates, madeDateFrom, sameMadeDate, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth,
   longGapsOf, periodsFault, positionOrder, positionsFault, conditionOrder, conditionsFault, isCondition, PLACE_RUINED, PLACE_SECULAR, samePlaceDate,
   samePeriod, standsBy, startOrder, keyOfUse, type PlaceDate, type PlacePeriod,
 } from './lifetime.js';
@@ -451,5 +451,32 @@ describe('a list of uses (#3133)', () => {
     expect(samePeriod(span, use('mosque', date(1453, { circa: true }), date(1931), 'Q32815'))).toBe(false);
     expect(samePeriod(use('church', date(537), date(1453)), use('church', date(537), date(1453)))).toBe(true);
     expect(samePeriod(use(null, null, date(1420)), use(null, null, date(1420)))).toBe(true);
+  });
+});
+
+describe('when a work was made: one date, or a range (#3354, ADR-0306)', () => {
+  it('is a range from the first date to the last, the Last Supper from 1494 to 1498', () => {
+    expect(madeDateFrom(date(1494), date(1498))).toEqual({ ...date(1494), until: date(1498) });
+    expect(madeDateFrom(date(-150), date(-125))).toEqual({ ...date(-150), until: date(-125) });
+  });
+
+  it('is one date where no last one is given or both are the same', () => {
+    expect(madeDateFrom(date(1503), null)).toEqual(date(1503));
+    expect(madeDateFrom(date(1503), date(1503))).toEqual(date(1503));
+    expect(madeDateFrom(date(1503), date(1503, { circa: true }))).toEqual({ ...date(1503), until: date(1503, { circa: true }) });
+  });
+
+  it('is none where the last date is before the first', () => {
+    expect(madeDateFrom(date(1498), date(1494))).toBeNull();
+    expect(madeDateFrom(date(-125), date(-150))).toBeNull();
+  });
+
+  it('is the same as another only with the same last date', () => {
+    const range = { ...date(1494), until: date(1498) };
+    expect(sameMadeDate(range, { ...date(1494), until: date(1498) })).toBe(true);
+    expect(sameMadeDate(range, date(1494))).toBe(false);
+    expect(sameMadeDate(range, { ...date(1494), until: date(1498, { circa: true }) })).toBe(false);
+    expect(sameMadeDate(null, null)).toBe(true);
+    expect(sameMadeDate(date(1494), null)).toBe(false);
   });
 });

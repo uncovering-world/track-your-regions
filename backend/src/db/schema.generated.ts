@@ -1897,6 +1897,11 @@ export interface TreasuresRow {
   made_day: number | null;
   made_span: string | null;
   made_circa: boolean;
+  made_until_year: number | null;
+  made_until_month: number | null;
+  made_until_day: number | null;
+  made_until_span: string | null;
+  made_until_circa: boolean;
   found_at_item: string | null;
   found_at_label: string | null;
   image_url: string | null;
@@ -2817,6 +2822,7 @@ export const COLUMN_WIDTHS = {
     treasure_type: 50,
     artists: 500,
     made_span: 10,
+    made_until_span: 10,
     found_at_item: 20,
     found_at_label: 500,
     image_url: 1000,
@@ -3123,6 +3129,7 @@ export const CHECK_VALUES = {
     curated_fields: ["name", "artists", "made", "image_url"],
     curation_state: ["pending", "auto", "verified"],
     made_span: ["decade", "century", "millennium"],
+    made_until_span: ["decade", "century", "millennium"],
   },
   wikidata_claims: {
     rank: ["-1"],

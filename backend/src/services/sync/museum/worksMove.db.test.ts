@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { pool } from '../../../db/index.js';
+import { MADE_COLUMNS, madeJsonSql } from '../../../db/workColumns.js';
 import { upsertVenueTreasures } from './treasureWriter.js';
 import type { ProcessedContent } from '../types.js';
 
@@ -22,7 +23,7 @@ type Venue = keyof typeof VENUES;
 
 const WORKS = {
   monaLisa: { externalId: 'Q12418', name: 'Mona Lisa', treasureType: 'painting', artists: ['Leonardo da Vinci'],
-    made: { year: 1503, month: null, day: null, span: 'decade', circa: false }, imageUrl: null, sitelinksCount: 140 },
+    made: { year: 1503, month: null, day: null, span: null, circa: false, until: { year: 1506, month: null, day: null, span: null, circa: false } }, imageUrl: null, sitelinksCount: 140 },
   // A work Wikidata dates to its century only: no item of the dev catalogue is named, so the fixture's.
   altarpiece: { externalId: 'Q9503001', name: 'Altarpiece of the 16th Century', treasureType: 'painting', artists: [],
     made: { year: 1550, month: null, day: null, span: 'century', circa: false }, imageUrl: null, sitelinksCount: 25 },
@@ -82,7 +83,7 @@ async function run(venue: Venue, source: Source, works: ProcessedContent[]): Pro
 }
 
 const work = async (externalId: string) => (await pool.query(
-  `SELECT made_year, made_month, made_day, made_span, made_circa, found_at_item, found_at_label, metadata
+  `SELECT ${MADE_COLUMNS.join(', ')}, ${madeJsonSql('treasures')} AS made, found_at_item, found_at_label, metadata
      FROM treasures WHERE external_id = $1`, [externalId],
 )).rows[0];
 
@@ -120,14 +121,16 @@ afterAll(async () => {
 });
 
 describe('a work as the works domain file holds it', () => {
-  it('holds the Mona Lisa made in 1503 to the decade, as Wikidata states it', async () => {
+  it('holds the Mona Lisa made from 1503 to 1506, as Wikidata states it (#3354)', async () => {
     expect(await work(WORKS.monaLisa.externalId)).toMatchObject({
-      made_year: 1503, made_month: null, made_day: null, made_span: 'decade', made_circa: false, metadata: null,
+      made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false,
+      made_until_year: 1506, made_until_month: null, made_until_day: null, made_until_span: null, made_until_circa: false, metadata: null,
+      made: WORKS.monaLisa.made,
     });
   });
 
   it('holds a work dated to its century as the century, never a year', async () => {
-    expect(await work(WORKS.altarpiece.externalId)).toMatchObject({ made_year: 1550, made_span: 'century' });
+    expect(await work(WORKS.altarpiece.externalId)).toMatchObject({ made_year: 1550, made_span: 'century', made_until_year: null, made: WORKS.altarpiece.made });
   });
 
   it('holds where the Pergamon Altar was found, and that the venue placed it there', async () => {

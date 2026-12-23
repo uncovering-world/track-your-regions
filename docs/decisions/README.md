@@ -377,6 +377,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0302](0302-a-curators-correction-of-a-dated-fact-goes-by-one-path.md) | A curator's correction of a dated fact goes by one path | Accepted | 2026-12-23 |
 | [0303](0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md) | A run asks an outside service only what was not read before, and at most fifty times | Accepted | 2026-12-23 |
 | [0305](0305-an-item-held-by-number-is-refused-only-on-two-sure-readings.md) | An item held by number is refused only on two sure readings | Accepted | 2026-12-23 |
+| [0306](0306-a-work-holds-the-range-of-dates-its-source-gives.md) | A work holds the range of dates its source gives | Accepted | 2026-12-23 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
