@@ -16,10 +16,14 @@
  * shut, stands in ruins or holds no services, whatever kind it is offered in.
  * A closure shows while it is in force today: it has begun, and it has no end
  * or its last day is today or later (`periodInForceSql`). One past its end
- * stops showing on the day after, with no run and no sweep. A condition shows
- * on the list's date: today, by the same rule, or a year a list is read as of,
- * on that year's days, so Hagia Sophia as of 1950 reads "Not in worship since
- * 1935" and today none.
+ * stops showing on the day after, with no run and no sweep. A list read as of a
+ * past year reads both on that year's days. A closure shows where the place was
+ * surely closed on every day of the year, as a dated trip is held to it
+ * (`venue_closed_on()`): the Pergamon Museum, closed from 23 October 2023 until
+ * 2027, shows it as of 2025 and not as of 2023, when it was open until October,
+ * and one whose start is not known shows in no past year (#3310). A condition
+ * shows where it meets a day of the year: Hagia Sophia as of 1950 reads "Not in
+ * worship since 1935" and today none.
  */
 
 import { pool } from '../../db/index.js';
@@ -73,15 +77,23 @@ interface SeasonRow {
 }
 
 /**
- * The closures in force of these places, the one with no end first and then
- * the one that ends last, as a place closed for now reads "Closed for now"
- * whatever reopening is announced.
+ * The closures of these places on the list's date: in force today, or surely
+ * all through the year bound as `$2`. The one with no end is first and then the
+ * one that ends last, as a place closed for now reads "Closed for now" whatever
+ * reopening is announced.
  */
-export const CLOSURE_MARKS_SQL = `
+export function closureMarksSql(asOfYear: boolean): string {
+  const days = yearDaysSql('$2');
+  const onDate = asOfYear
+    ? `c.from_year IS NOT NULL AND date_last(c.from_year, c.from_month, c.from_day, c.from_span) <= ${days.first}
+      AND (NOT c.ended OR date_first(c.until_year, c.until_month, c.until_day, c.until_span) >= ${days.last})`
+    : periodInForceSql('c');
+  return `
   SELECT c.experience_id, c.until_year, c.until_month, c.until_day, c.what
     FROM place_periods c
-   WHERE c.experience_id = ANY($1::int[]) AND c.says = 'closed' AND c.kind_id IS NULL AND ${periodInForceSql('c')}
+   WHERE c.experience_id = ANY($1::int[]) AND c.says = 'closed' AND c.kind_id IS NULL AND ${onDate}
    ORDER BY c.experience_id, c.ended, c.until_last DESC`;
+}
 
 /**
  * The conditions of these places on the list's date, one branch per condition
@@ -111,8 +123,8 @@ export const SEASON_MARKS_SQL = `
 /**
  * The marks of each of these places that holds one, read in three small
  * statements by their ids; in two without the conditions, for a card. The
- * conditions are read on `year`'s days where the list is read as of it, and
- * on today otherwise; a closure and a season are today's.
+ * closures and the conditions are read on `year`'s days where the list is read
+ * as of it, and on today otherwise. A season is of every year.
  */
 export async function marksOf(
   placeIds: readonly number[], { year, withConditions = true }: { year?: number; withConditions?: boolean } = {},
@@ -120,12 +132,12 @@ export async function marksOf(
   const marks = new Map<number, PlaceMarks>();
   if (placeIds.length === 0) return marks;
   const ids = [...new Set(placeIds)];
-  const conditionParams = year === undefined ? [ids] : [ids, year];
+  const onDate = year === undefined ? [ids] : [ids, year];
   const [closures, seasons, conditions] = await Promise.all([
-    pool.query<ClosureRow>(CLOSURE_MARKS_SQL, [ids]),
+    pool.query<ClosureRow>(closureMarksSql(year !== undefined), onDate),
     pool.query<SeasonRow>(SEASON_MARKS_SQL, [ids]),
     withConditions
-      ? pool.query<ConditionRow>(conditionMarksSql(year !== undefined), conditionParams)
+      ? pool.query<ConditionRow>(conditionMarksSql(year !== undefined), onDate)
       : { rows: [] as ConditionRow[] },
   ]);
   const of = (id: number): PlaceMarks => {

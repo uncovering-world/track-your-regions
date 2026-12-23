@@ -1390,7 +1390,13 @@ ruins since 1943" and "Not in worship since 1952" (`ruin` and `secular` on a row
 `ConditionMark` each, worded by `conditionLabel`). A list read as of a past year reads the two
 conditions on that year's days (`period_meets` over `yearDaysSql`), the one begun last where two
 meet the year, so Hagia Sophia as of 1950 reads "Not in worship since 1935" and today, a mosque
-since 2020, no mark; a closure and a season stay today's on every read. A place's own card does
+since 2020, no mark. It reads a closure on the year's days too, and marks it where the place was surely
+closed on every one of them, as a dated trip is held to it (`venue_closed_on()`): under a closure
+from 23 October 2023 until 2027 the Pergamon Museum is marked as of 2025 and not as of 2023, and one
+whose start is not known marks no past year (`closureMarksSql`, #3310). The place's card opened from
+such a list says its row's closure (`OpeningMarksLine`). A crowded city's tail is today's whatever the
+year (ADR-0172), so under a past year the web keeps of its rows' marks only what holds then too: no
+closure, and a condition that had begun by that year (`asOfYear`, `useRegionTail`). A season is of every year. A place's own card does
 not repeat a condition as a chip: its dates line right below says it to the day ("In ruins since
 22 Nov 1943", "Not in worship 1935–2020"), from `time.ruined` and `time.secular`, so the card's
 answer carries no condition mark. The region read and the tail read the marks in three statements

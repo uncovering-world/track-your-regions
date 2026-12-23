@@ -4,9 +4,12 @@
  * place holds neither, as most places do.
  */
 
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { HoverMarks, OpeningMarks, OpeningMarksLine } from './OpeningMarks';
+import { showYear } from './pastYear';
+
+afterEach(() => act(() => showYear(null)));
 
 describe('OpeningMarks', () => {
   it("draws the Pergamon Museum's closure and a season beside it", () => {
@@ -57,8 +60,21 @@ describe('OpeningMarks', () => {
   });
 
   it('draws nothing where the place holds neither', () => {
-    const { container } = render(<OpeningMarksLine closure={null} season={null} />);
+    const { container } = render(<OpeningMarksLine row={{}} details={{ closure: null, season: null }} />);
     expect(container.innerHTML).toBe('');
+  });
+
+  it("says the place's closure today, and as of a past year the one its row holds for that year (#3310)", () => {
+    const renovation = { until: { year: 2027, month: null, day: null }, why: 'renovation' as const };
+    const repair = { until: { year: 1998, month: null, day: null }, why: 'repair' as const };
+    const details = { closure: renovation, season: null };
+    const { rerender } = render(<OpeningMarksLine row={{ closure: renovation }} details={details} />);
+    expect(screen.getByText('Closed until 2027')).toBeTruthy();
+    act(() => showYear(1995));
+    rerender(<OpeningMarksLine row={{}} details={details} />);
+    expect(screen.queryByText(/^Closed/)).toBeNull();
+    rerender(<OpeningMarksLine row={{ closure: repair }} details={details} />);
+    expect(screen.getByText('Closed until 1998')).toBeTruthy();
   });
 });
 

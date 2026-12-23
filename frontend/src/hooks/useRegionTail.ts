@@ -15,6 +15,10 @@
  * and its kind's tail is opened for it once, as the list opens a card's group
  * once (`expansionForSelection`), so a reader who folds it afterwards is not
  * overruled.
+ *
+ * **A tail is today's**, whatever year the lists are read as of (ADR-0172), and
+ * so are the marks its rows arrive with. As of a past year a row keeps only
+ * what is true of that year too (`asOfYear`).
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -23,6 +27,7 @@ import {
   fetchRegionTail, type Experience, type ExperiencesByRegionResponseCrowdedOutItem, type RegionTailResponse,
 } from '../api/experiences';
 import { queryKeys } from '../api/queryKeys';
+import { usePastYear } from '../components/shared/pastYear';
 
 export type CrowdedOutCount = ExperiencesByRegionResponseCrowdedOutItem;
 
@@ -50,6 +55,22 @@ const STALE_MS = 300_000;
 /** Stable, so `useQueries` hands back the same array while no answer changes. */
 const answersOf = (results: Array<QueryObserverResult<RegionTailResponse>>) =>
   results.map(result => ({ data: result.data, failed: result.isError }));
+
+/**
+ * A tail's answer under a list as of `year`: a closure says nothing of a past
+ * year, since the row does not carry when it began, so it goes; and a condition
+ * that holds today held then only where it had begun by that year. The year stays
+ * in the tab: it travels in the body of a traveller's own read alone, never in
+ * an address, which the tail's would be.
+ */
+function asOfYear(tail: RegionTailResponse, year: number | null): RegionTailResponse {
+  if (year === null) return tail;
+  const held = (mark: Experience['ruin']) => (mark?.since && mark.since.year > year ? undefined : mark);
+  return {
+    ...tail,
+    experiences: tail.experiences.map(row => ({ ...row, closure: undefined, ruin: held(row.ruin), secular: held(row.secular) })),
+  };
+}
 
 export function useRegionTail(opts: {
   regionId: number | null;
@@ -88,6 +109,8 @@ export function useRegionTail(opts: {
   }, [regionId]);
   const toggle = useCallback((kindId: number) => setOpen(kindId, !open.has(kindId)), [open, setOpen]);
 
+  const year = usePastYear();
+  const select = useCallback((tail: RegionTailResponse) => asOfYear(tail, year), [year]);
   const openKinds = useMemo(() => [...open], [open]);
   const answers = useQueries({
     queries: openKinds.map(kindId => ({
@@ -95,6 +118,7 @@ export function useRegionTail(opts: {
       queryFn: () => fetchRegionTail(regionId!, kindId, includeChildren),
       enabled: regionId !== null,
       staleTime: STALE_MS,
+      select,
     })),
     combine: answersOf,
   });
@@ -135,6 +159,7 @@ export function useRegionTail(opts: {
     queryFn: () => fetchRegionTail(regionId!, lookupKindId, includeChildren),
     enabled: lookupNeeded && regionId !== null,
     staleTime: STALE_MS,
+    select,
   });
   const lookedUp = lookupNeeded ? lookup.data?.experiences.find(exp => exp.id === selectedExperienceId) : undefined;
   const card = inOpenTail ?? lookedUp ?? null;

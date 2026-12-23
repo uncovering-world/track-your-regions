@@ -1,11 +1,12 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import { writeClosure } from '../../db/placePeriodsWriter.js';
+import { writeClosure, type SourcedDate } from '../../db/placePeriodsWriter.js';
 import { withdrawTimeProposals, writeTimeProposals, type ReadProposal } from '../../db/timeProposalWriter.js';
 import { experiencesByRegionQuerySchema } from '../../types/index.js';
 import { getExperience, getExperiencesByRegion } from './experienceQueryController.js';
 import { answerTimeProposalUnderLock } from './timeProposals.js';
+import { marksOf } from './closureMarks.js';
 import { changePlaceClosure, getPlaceClosures } from './closuresController.js';
 
 /**
@@ -58,6 +59,29 @@ async function closureId(): Promise<number> {
     "SELECT id FROM place_periods WHERE experience_id = $1 AND kind_id IS NULL AND says = 'closed'", [PLACE],
   );
   return result.rows[0].id;
+}
+
+/** A day as a closure states it. */
+const on = (year: number, month: number | null = null, day: number | null = null): SourcedDate =>
+  ({ year, month, day, span: null, circa: false, property: null, statement: null });
+
+/** The place's closure for a renovation, as a curator records it: until a day, or with no end known. */
+async function closed(from: SourcedDate | null, until: SourcedDate | null): Promise<void> {
+  const client = await pool.connect();
+  let unusable: Error | undefined;
+  try {
+    await client.query('BEGIN');
+    const locked = (await lockExperience(client, PLACE))!;
+    await writeClosure(client, locked.lock, null, {
+      from, ended: until !== null, until, ending: null, what: 'renovation',
+    }, userId);
+    await client.query('COMMIT');
+  } catch (error) {
+    unusable = await rollbackQuietly(client);
+    throw error;
+  } finally {
+    client.release(unusable);
+  }
 }
 
 async function listed() {
@@ -136,24 +160,7 @@ describe('a closure OpenStreetMap proposes, and its mark (#2649)', () => {
   });
 
   it('shows no mark for a closure whose end has passed, with no run and no sweep', async () => {
-    const client = await pool.connect();
-    let unusable: Error | undefined;
-    try {
-      await client.query('BEGIN');
-      const locked = (await lockExperience(client, PLACE))!;
-      const day = (year: number, month: number, d: number) => ({
-        year, month, day: d, span: null, circa: false, property: null, statement: null,
-      });
-      await writeClosure(client, locked.lock, null, {
-        from: day(2025, 1, 15), ended: true, until: day(2025, 2, 12), ending: null, what: 'renovation',
-      }, userId);
-      await client.query('COMMIT');
-    } catch (error) {
-      unusable = await rollbackQuietly(client);
-      throw error;
-    } finally {
-      client.release(unusable);
-    }
+    await closed(on(2025, 1, 15), on(2025, 2, 12));
     expect((await listed()).row?.closure).toBeUndefined();
     expect((await getExperience({ params: { id: PLACE }, caller: undefined })).closure).toBeNull();
   });
@@ -215,6 +222,35 @@ describe('a closure OpenStreetMap proposes, and its mark (#2649)', () => {
       .rejects.toMatchObject({ statusCode: 409 });
     const { rows } = await pool.query("SELECT ordinal, from_year FROM place_periods WHERE experience_id = $1 AND says = 'closed'", [PLACE]);
     expect(rows).toEqual([{ ordinal: 1, from_year: NEXT }]);
+  });
+});
+
+describe('the closure on a list read as of a past year (#3310)', () => {
+  const markedIn = async (years: readonly number[]) => {
+    const marks = await Promise.all(years.map(async (year) => (await marksOf([PLACE], { year })).get(PLACE)?.closure));
+    return years.filter((_year, at) => marks[at]);
+  };
+
+  it('marks the Pergamon Museum in the years it was shut from end to end, and in none before', async () => {
+    await closed(on(2023, 10, 23), on(2027));
+    expect(await markedIn([1995, 2022, 2023, 2024, 2025, 2026])).toEqual([2024, 2025, 2026]);
+    expect((await marksOf([PLACE], { year: 2024 })).get(PLACE)?.closure).toEqual({ until: { year: 2027, month: null, day: null }, why: 'renovation' });
+  });
+
+  it('takes the year of a start or an end stated by its year alone for one it may have been open in', async () => {
+    await closed(on(2016), on(2019));
+    expect(await markedIn([2015, 2016, 2017, 2018, 2019, 2020])).toEqual([2017, 2018]);
+  });
+
+  it('marks no past year where the start is not known, and still marks today', async () => {
+    await closed(null, on(NEXT));
+    expect(await markedIn([1995, 2020])).toEqual([]);
+    expect((await listed()).row?.closure).toEqual({ until: { year: NEXT, month: null, day: null }, why: 'renovation' });
+  });
+
+  it('marks every year after its start while no end is known', async () => {
+    await closed(on(2018, 3), null);
+    expect(await markedIn([2017, 2018, 2019, 2024])).toEqual([2019, 2024]);
   });
 });
 
