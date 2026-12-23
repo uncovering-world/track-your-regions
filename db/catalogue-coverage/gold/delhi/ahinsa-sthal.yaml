@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ahinsa-sthal
+ids: {wikidata: Q25543168}
+statements:
+  name: Ahinsa Sthal
+  alias: [Bhagwan Mahavir Ahinsa Sthal, अहिंसा स्थल]
+  shape: point
+  location: {lat: 28.52028, lon: 77.19}
+  placed_in: India > Delhi
+  within: {value: lal-kot-and-qila-rai-pithora, source: "https://www.openstreetmap.org/way/632857886", note: "by its point, inside OpenStreetMap's outline"}
+  construction: {until: "1980~", source: "https://audiala.com/en/india/new-delhi/ahinsa-sthal", note: "by the Digambar Jain community"}
+  access: {value: open, source: "https://jainstavan.in/temple/bhagwan-mahavir-ahinsa-sthal-mehrauli-new-delhi", note: "8:00 to 20:00 by a directory of Jain temples; about 6:00 to 20:00, or 19:00 in winter, and free by Audiala; shoes come off at the gate and leather stays outside, by Audiala"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ahinsa_Sthal"
+  stood: {from: "1980~", source: "https://audiala.com/en/india/new-delhi/ahinsa-sthal"}
+  dedicated_to: [Q9422]
+  picture: "Ahinsa Sthal 1.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Ahinsa_Sthal"
+  - "https://hi.wikipedia.org/wiki/अहिंसा_स्थल"
+  - "https://audiala.com/en/india/new-delhi/ahinsa-sthal"
+  - "https://jainstavan.in/temple/bhagwan-mahavir-ahinsa-sthal-mehrauli-new-delhi"
+  - "https://en.wikivoyage.org/wiki/Delhi/South"
+  - "https://www.openstreetmap.org/way/632857886"
+notes: |
+  A Jain shrine in the open air, on a small hill in a garden beside the Mehrauli Archaeological Park. The name means place
+  of non-violence. On the top sits Mahavira, the last of the 24 teachers of the Jains, in the lotus position, cut from one block of granite
+  at Karkala in the south of India. The figure is 13 feet 6 inches high, on a lotus of 2 feet 8 inches.
+  Steps lead up to it.
+  No page read says whether people of other faiths may go in.

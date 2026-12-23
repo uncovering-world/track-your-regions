@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q2335256}
+statements:
+  name: Jahanpanah
+  alias: [جهان پناه]
+  shape: area
+  location: {value: {lat: 28.53139, lon: 77.21972}, source: "https://de.wikipedia.org/wiki/Jahanpanah", note: "at the Khirki mosque, inside the city; the point of the item and of the English article lies about 2.8 km south-east of it"}
+  placed_in: India > Delhi
+  founded: {from: "1326", source: "https://en.wikipedia.org/wiki/Jahanpanah", note: "by Muhammad bin Tughluq, as the fourth city of Delhi, in 1326 to 1327; 1334 in the English article on Delhi's gates"}
+  construction: {from: "1326", until: "1327", source: "https://en.wikipedia.org/wiki/Jahanpanah", note: "a wall with 13 gates round the ground between the older cities; by the German article it was finished only in parts"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Jahanpanah", note: "neither the city nor its fort has survived; pieces of the wall and single buildings stand among the houses of today. No page says since when"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Jahanpanah", note: "no gate and no ticket is told of: the remains lie scattered in the south of Delhi, and each is visited by itself"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jahanpanah"
+  stood: {from: "1327", source: "https://en.wikipedia.org/wiki/Jahanpanah"}
+  picture: "Octagonal pavilion and hypostyle hall.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Jahanpanah"
+  - "https://de.wikipedia.org/wiki/Jahanpanah"
+  - "https://en.wikipedia.org/wiki/Gates_of_Delhi"
+  - "https://en.wikivoyage.org/wiki/Delhi/South"
+notes: |
+  The city Muhammad bin Tughluq laid out between Siri and Lal Kot; the name is Persian for refuge of the world. The colonies of south
+  Delhi have grown over it. What a traveller finds of it is the Begumpur mosque, the palace mound Bijay Mandal, the
+  Khirki mosque and, near it, the Satpula, a weir with seven arches in the city wall. The first three have files of their own and are within this one.

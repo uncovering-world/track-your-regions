@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: deer-park
+ids: {wikidata: Q5250803}
+statements:
+  name: Deer Park
+  alias: [Aditya Nath Jha Deer Park, A. N. Jha Deer Park]
+  shape: area
+  location: {lat: 28.5566, lon: 77.1959}
+  placed_in: India > Delhi
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Deer_Park,_Delhi", note: "free, every day, 5:00 to 20:00 in summer and 5:30 to 19:00 in winter; free by delhi2go of October 2026 too"}
+  visible: something
+  website: "https://delhitourism.gov.in/entertainment/deer_park.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Deer_Park,_Delhi"
+  stood: true
+  picture: "Deer Park (Hauz Khas), Delhi.jpg"
+  outline: {osm: relation/6013399}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Deer_Park,_Delhi"
+  - "https://delhitourism.gov.in/entertainment/deer_park.html"
+  - "https://delhi2go.in/blog/hauz-khas-village-guide"
+  - "https://www.thedelhitours.com/blog/hauz-khas-village-delhi/"
+  - "https://www.verdictum.in/supreme-court/new-delhi-nature-society-v-director-horticulture-dda-ors-2026-insc-419-1612980"
+  - "https://chinmaye.com/2019/07/11/siri/"
+unmodelled: []
+notes: |
+  A large wooded park beside Hauz Khas Village, joined to a rose garden and to the District Park with the Hauz Khas lake.
+  People come to walk and run. One enters from the village, from Green Park or from Safdarjung Enclave.
+  The deer enclosure, said to have room for about 38 animals, held hundreds. The Supreme Court allowed
+  their move to Rajasthan in April 2026, and by October most were reported gone. A page of October 2026 calls any
+  deer a bonus; another, of December, still lists spotted deer with peacocks and rabbits.
+  Old tombs stand among the trees, among them the Bagh-i-Alam ka Gumbad, the Kali Gumti and the domeless Munda Gumbad, which is
+  said to have once stood in the middle of the lake.

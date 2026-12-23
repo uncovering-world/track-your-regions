@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alai-minar
+ids: {wikidata: Q62915972}
+statements:
+  name: Alai Minar
+  alias: [अला-इ-मीनार]
+  shape: point
+  location: {lat: 28.52568, lon: 77.18562}
+  placed_in: India > Delhi
+  part_of: {value: qutb-minar-and-its-monuments, role: feature, source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex"}
+  construction: {from: "1296", until: "1316~", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "1296 is the first year of Alauddin Khalji's reign, a bound and not a date; the work was given up soon after his death in 1316, with the core of the first storey up"}
+  access: {value: open, source: "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings", note: "on the way in of the Qutb complex, the India Biennale pass until 21 March 2027; seen from outside"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Qutb_Minar_complex"
+  stood: {from: "1316~", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "as the unfinished stump"}
+  picture: "Alai Minar 04.jpg"
+kinds:
+  towers: {type: minaret}
+sources:
+  - "https://en.wikipedia.org/wiki/Qutb_Minar_complex"
+  - "https://hi.wikipedia.org/wiki/कुतुब_परिसर"
+  - "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings"
+notes: |
+  The stump of a tower that Alauddin Khalji meant to raise twice as high as the Qutb Minar, 145 m, for the mosque he was
+  enlarging. It stands north of the mosque: a core of rubble 25 m high (24.5 m in the Hindi article), which was to be faced
+  with dressed stone. No later ruler of his house took it up.

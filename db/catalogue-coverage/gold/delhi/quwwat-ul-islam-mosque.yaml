@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quwwat-ul-islam-mosque
+ids: {wikidata: Q10648170}
+statements:
+  name: Quwwat-ul-Islam Mosque
+  alias: [Qutub Mosque, Great Mosque of Delhi, Qubbat-ul-Islam Mosque, कुव्वत-उल-इस्लाम मस्जिद]
+  shape: point
+  location: {lat: 28.525, lon: 77.18528}
+  placed_in: India > Delhi
+  part_of: {value: qutb-minar-and-its-monuments, role: feature, source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex"}
+  construction:
+    - {from: "1193", until: "", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "for Qutb-ud-din Aibak, with parts of 27 temples; 1192 and four years of work in the Hindi article, 1198 at Delhi Tourism"}
+    - {from: "1196", until: "1196", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "the screen of stone arches before the prayer hall"}
+    - {from: "1210", until: "1220", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "enlarged by Iltutmish: cloisters, and three more arches to the screen; about 1225 to 1230 in the German article, 1230 in the Hindi one"}
+    - {from: "1296", until: "1316", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "enlarged by Alauddin Khalji, who meant to make it 288 by 135 m, with a court on the east in 1300; the work stopped at his death"}
+  use: {value: Friday mosque, from: "1193", until: "", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "in ruins today: the arches of the screen and pillared cloisters stand, the prayer hall behind the screen is gone. No page says since when"}
+  not_in_worship: {source: "https://en.wikipedia.org/wiki/Qutb_Minar", note: "a protected monument, whose status the Archaeological Survey holds not to allow worship; since when is not told"}
+  access: {value: open, source: "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings", note: "on the way in of the Qutb complex, the India Biennale pass until 21 March 2027"}
+  visible: something
+  wikipedia_url: "https://de.wikipedia.org/wiki/Quwwat-ul-Islam-Moschee"
+  stood: {from: "1193", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex"}
+  picture: "Quwwatul-Islam Mosque 12.jpg"
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Qutb_Minar_complex"
+  - "https://hi.wikipedia.org/wiki/कुतुब_परिसर"
+  - "https://de.wikipedia.org/wiki/Quwwat-ul-Islam-Moschee"
+  - "https://en.wikipedia.org/wiki/Qutb_Minar"
+  - "https://delhitourism.gov.in/tourist_place/qutab_minar.html"
+  - "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings"
+notes: |
+  The first mosque built in Delhi after the Ghurid conquest, by the English article. The commander Qutb-ud-din Aibak had 27 Hindu and Jain temples
+  pulled down, and it was built with their carved columns and other stones: the inscription at the main eastern entrance records
+  it. A visitor sees those columns, set one on another, all round the courtyard; the figures of people and animals were removed as far as could be done (the German article).
+  By the Archaeological Survey it was raised over the remains of a temple.
+  The first court measured about 43 by 32 m and had cloisters round it. On its west side stands what is left of the tall
+  screen, whose middle arch is 16 m high; Indian masons built the pointed arches by laying each course a little further
+  out than the last. The iron pillar stands before the screen, and the tower south-west of the mosque.
+  Alauddin's plan had four gates, of which only the southern, the Alai Darwaza, was built; he died in 1316.

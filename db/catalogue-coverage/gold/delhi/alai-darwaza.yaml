@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alai-darwaza
+ids: {wikidata: Q61638119}
+statements:
+  name: Alai Darwaza
+  alias: [Alai Gate, अलाई दरवाज़ा, علائی دروازه]
+  shape: point
+  location: {lat: 28.52425, lon: 77.18572}
+  placed_in: India > Delhi
+  part_of:
+    - {value: qutb-minar-and-its-monuments, role: feature, source: "https://en.wikipedia.org/wiki/Alai_Darwaza", note: "the infobox"}
+    - {value: quwwat-ul-islam-mosque, role: feature, source: "https://en.wikipedia.org/wiki/Alai_Darwaza", note: "its southern gateway"}
+  construction:
+    - {from: "1311", until: "1311", source: "https://en.wikipedia.org/wiki/Alai_Darwaza", note: "for Sultan Alauddin Khalji; the inscriptions have 710 AH"}
+    - {from: "19XX", until: "19XX", source: "https://de.wikipedia.org/wiki/Alai_Darwaza", note: "the dome, fallen in an earthquake at an unknown time, built anew under the British in the early 20th century"}
+  use: {value: gate of the mosque, from: "1311", until: "", source: "https://en.wikipedia.org/wiki/Alai_Darwaza"}
+  access: {value: open, source: "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings", note: "on the way in of the Qutb complex, the India Biennale pass until 21 March 2027"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Alai_Darwaza"
+  stood: {from: "1311", source: "https://en.wikipedia.org/wiki/Alai_Darwaza"}
+  picture: "Alai Darwaza.JPG"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Alai_Darwaza"
+  - "https://hi.wikipedia.org/wiki/अलाई_दरवाजा"
+  - "https://de.wikipedia.org/wiki/Alai_Darwaza"
+  - "https://de.wikipedia.org/wiki/Quwwat-ul-Islam-Moschee"
+  - "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings"
+notes: |
+  A square, domed gatehouse of red sandstone inlaid with white marble: one room, 10.5 m wide inside and 17.2 m outside, with an
+  arched door on each side, windows of pierced stone and bands of Arabic writing. Its walls are 3.4 m thick.
+  By its articles it is the first building in India put up and adorned by Islamic methods, and it had the country's first true dome.
+  Alauddin meant to give the enlarged mosque four gates, and only this one was finished before he died in 1316.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanskriti-museums
+ids: {wikidata: Q7419019}
+statements:
+  name: Sanskriti Museum of Indian Textiles & Everyday Art
+  alias: [Sanskriti Museums, Sanskriti Kendra Museums]
+  shape: point
+  location: {lat: 28.5940, lon: 77.2450}
+  placed_in: India > Delhi
+  within: {value: humayuns-tomb-museum, source: "https://www.outlooktraveller.com/News/a-new-museum-in-delhi-explores-200-years-of-indian-craft-and-everyday-life", note: "a gallery of that museum since 1 August 2026, for five years to begin with"}
+  founded: {from: "1984", source: "https://en.wikipedia.org/wiki/Sanskriti_Museums", note: "the Museum of Everyday Art, the first of three; the article also has 1990 for the museums, and Delhi Tourism 1979"}
+  stood: {from: "2024", source: "https://the.akdn/en/resources-media/whats-new/news-release/new-museum-celebrates-the-rich-cultural-heritage-of-delhi", note: "the building it is in now"}
+  use: {value: museum, from: "2026-08-01", source: "https://www.outlooktraveller.com/News/a-new-museum-in-delhi-explores-200-years-of-indian-craft-and-everyday-life", note: "in its new rooms"}
+  access: {value: open, source: "https://www.outlooktraveller.com/News/a-new-museum-in-delhi-explores-200-years-of-indian-craft-and-everyday-life", note: "Tuesday to Sunday 10:00 to 18:00, last entry 17:30, shut on Mondays and national holidays; ₹50, and 50 visitors an hour are let in"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sanskriti_Museums"
+  picture: {rule: "The new gallery with the textiles and household things", note: "the pictures on Commons are of the old buildings at Anandagram"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sanskriti_Museums"
+  - "https://delhitourism.gov.in/entertainment/sanskriti_kendra_terracotta.html"
+  - "https://openthemagazine.com/art-culture/the-sanskriti-museum-of-indian-textiles-and-everyday-art-reopens-in-delhi-preserving-memories-of-the-past-and-traditional-design-heritage"
+  - "https://the.akdn/en/resources-media/whats-new/in-the-media/the-sanskriti-museum-of-indian-textiles-and-everyday-art-reopens-in-delhi-preserv"
+  - "https://www.outlooktraveller.com/News/a-new-museum-in-delhi-explores-200-years-of-indian-craft-and-everyday-life"
+  - "https://the.akdn/en/resources-media/whats-new/news-release/new-museum-celebrates-the-rich-cultural-heritage-of-delhi"
+notes: |
+  More than 2,000 household things and 500 textiles that the collector O. P. Jain brought together: toys, locks, kitchen tools, brass
+  pots, shrines and saris, shown along the stages of a life from childhood on.
+  Guides still send people to Anandagram, an artists' village on the road from Mehrauli to Gurgaon near Arjan Garh metro station, where the Sanskriti Foundation
+  had three museums: everyday art, textiles and terracotta. The collection was given to the nation in 2023, and the first two are now shown at the museum of
+  Humayun's Tomb, for five years to begin with.
+  That museum lies between the tomb and Sunder Nursery. The point is that museum's, a judgement; Wikidata's fits neither it nor
+  Anandagram.
+  What is left to see at Anandagram no page read says; its museum of terracotta, of over 1,500 pieces, may still be there.

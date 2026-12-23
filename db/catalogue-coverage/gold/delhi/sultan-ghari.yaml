@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sultan-ghari
+ids: {wikidata: Q7636649}
+statements:
+  name: Sultan Ghari
+  alias: [Sultan Garhi, Sultan Ghari's Tomb, सुल्तान ग़ारी, سلطان غاری]
+  shape: point
+  location: {lat: 28.53333, lon: 77.13694}
+  placed_in: India > Delhi
+  construction:
+    - {from: "1231", until: "1231", source: "https://en.wikipedia.org/wiki/Sultan_Ghari", note: "by Iltutmish for his eldest son; the first line of the same article has 1233"}
+    - {from: "1351", until: "1388", source: "https://en.wikipedia.org/wiki/Sultan_Ghari", note: "the marble front of the west wall, dated to the reign of Firuz Shah Tughlaq; bounds, not dates"}
+  use:
+    - {value: tomb and shrine, from: "1231", source: "https://en.wikipedia.org/wiki/Sultan_Ghari", note: "the people of the villages round it, Hindus and Muslims, revere the dead prince as a saint"}
+    - {value: madrasa in the verandahs, until: "", source: "https://en.wikipedia.org/wiki/Sultan_Ghari", note: "the page gives no years"}
+  access: {value: open, source: "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/", note: "with a ticket of the Archaeological Survey: the usual ones are sold again since 9 December 2026, after some days when only the India Biennale pass was taken. No page read gives the price or the hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sultan_Ghari"
+  stood: {from: "1231", source: "https://en.wikipedia.org/wiki/Sultan_Ghari"}
+  commemorates: [Q6967194]
+  picture: "Octogal tomb with Mihrab on the west side.JPG"
+kinds:
+  tombs-and-mausoleums: {}
+  places-of-worship: {type: shrine}
+sources:
+  - "https://en.wikipedia.org/wiki/Sultan_Ghari"
+  - "https://en.wikivoyage.org/wiki/Delhi/South"
+  - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
+unmodelled:
+  - fact: "Every year on the 17th day of the Islamic month Ziqad pilgrims from all parts of Delhi come to Sultan Ghari for the urs, the death day of prince Nasiruddin"
+    class: moving-season
+    missing: "a feast set by the Islamic calendar"
+notes: |
+  The first Islamic mausoleum of Delhi, by the English article and Wikivoyage, built by the sultan Iltutmish for his son Nasiruddin Mahmud,
+  who was killed after ruling Bengal for eighteen months. From outside it looks like a small fort: a raised square with a
+  tower at each corner. In the court lies an eight-sided roof, and under it, down steep stairs, the crypt; ghari means
+  cave. The west wall is a prayer wall with a niche of marble.
+  Its pillars and lintels came from an older Hindu temple, their carving chipped off; the article puts that temple on the same site, in
+  700 to 1100. Thursday is the day of worship.
+  It stands about 8 km west of the Qutb complex, by Vasant Kunj, among the ruins of a village and of a mosque of Tughlaq times. Beside it
+  is a domed kiosk, the grave of another son of Iltutmish; a second one has been destroyed.

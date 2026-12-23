@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-balban
+ids: {wikidata: Q7818610}
+statements:
+  name: Tomb of Balban
+  alias: [Tomb of Ghiyas ud din Balban, Balban's Tomb, गयासुद्दीन बलबन का मकबरा, बलबन का मकबरा]
+  shape: point
+  location: {lat: 28.5194, lon: 77.1886}
+  placed_in: India > Delhi
+  part_of: {value: mehrauli-archaeological-park, role: feature, source: "https://en.wikipedia.org/wiki/Tomb_of_Balban"}
+  construction: {from: "1287~", until: "1287~", source: "https://en.wikipedia.org/wiki/Tomb_of_Balban"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Tomb_of_Balban", note: "the dome is gone; the walls and their arches stand. No page says since when"}
+  access: {value: open, source: "https://www.thedelhitours.com/blog/mehrauli-archaeological-park-delhi/", note: "in the park, whose hours and fee are told in the park's file"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tomb_of_Balban"
+  stood: {from: "1287~", source: "https://en.wikipedia.org/wiki/Tomb_of_Balban"}
+  commemorates: [Q374288]
+  picture: "Balban Khan's Tomb & Jamali Kamali mosque ag57.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tomb_of_Balban"
+  - "https://hi.wikipedia.org/wiki/बलबन_का_मकबरा"
+  - "https://www.thedelhitours.com/blog/mehrauli-archaeological-park-delhi/"
+  - "https://thepatriot.in/heritage/iconic-balban-tomb-to-see-multiphase-restoration-48651"
+notes: |
+  The tomb of Ghiyas ud din Balban, sultan of Delhi from 1266 to 1287, in rubble masonry. By its articles the first true Islamic
+  arch in India was built here, and according to many the first dome too, which has not survived. It was found in the middle of
+  the 20th century, amid the ruins of a late medieval settlement.
+  The broken oblong building to the east is said to be the grave of his son Muhammad, called Khan Shahid, who died fighting the
+  Mongols near Multan in 1285; scholars question that (The Delhi Tours).
+  In May 2024 the Archaeological Survey began to restore the tomb in three phases: the floor and a path, the arches, the upper part.

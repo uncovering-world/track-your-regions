@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hauz-khas-complex
+ids: {wikidata: Q4496635}
+statements:
+  name: Hauz Khas Complex
+  alias: ["Firoz Shah's madrasa and tomb", Hauz Khas Fort, हौज़ ख़ास परिसर]
+  shape: area
+  location: {value: {lat: 28.55315, lon: 77.19353}, source: "https://en.wikivoyage.org/wiki/Delhi/South", note: "the point of the item and of the articles lies in the lake, about 250 m to the north-west"}
+  placed_in: India > Delhi
+  construction: {from: "1352", until: "1354", source: "https://en.wikipedia.org/wiki/Hauz_Khas_Complex", note: "the college, the mosque, the tomb and six domed pavilions, for Firuz Shah Tughlaq"}
+  use:
+    - {value: Islamic college, from: "1352", until: "", source: "https://en.wikipedia.org/wiki/Hauz_Khas_Complex", note: "no page says when the teaching ended"}
+  ruined: {source: "https://delhitourism.gov.in/dt/explore_the_city/hauz_khas_fort.html", note: "the college in part; the tomb and the long wings stand. No page says since when"}
+  access: {value: open, source: "https://www.thedelhitours.com/blog/hauz-khas-village-delhi/", note: "10:30 to 19:00 every day by Delhi Tourism, 10:00 to 18:00 by delhi2go and the English article. From 4 December 2026 to 21 March 2027 only on an India Biennale pass, from 100 rupees for a day; no ordinary ticket is sold (page of 18 December 2026)"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/explore_the_city/hauz_khas_fort.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hauz_Khas_Complex"
+  stood: {from: "1354", source: "https://en.wikipedia.org/wiki/Hauz_Khas_Complex"}
+  commemorates: [Q455442]
+  picture: "Feroze Sha's tomb with adjoining Madrasa.JPG"
+  outline: {osm: way/153152576}
+kinds:
+  historic-colleges: {}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hauz_Khas_Complex"
+  - "https://hi.wikipedia.org/wiki/हौज़_खास_परिसर"
+  - "https://en.wikivoyage.org/wiki/Delhi/South"
+  - "https://delhitourism.gov.in/dt/explore_the_city/hauz_khas_fort.html"
+  - "https://www.thedelhitours.com/blog/hauz-khas-village-delhi/"
+  - "https://delhi2go.in/blog/hauz-khas-village-guide"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+unmodelled:
+  - fact: "A part of the buildings of Hauz Khas was shut to visitors in September 2026 for urgent repairs, while the rest stayed open"
+    class: part-state
+    missing: "a part of a monument that is closed while the rest is open"
+notes: |
+  A college of the 14th century on the bank of a royal tank: two long wings of rooms and balconies over the water, meeting
+  at the domed tomb of the sultan Firuz Shah Tughlaq, who died in 1388. A small mosque closes the north wing. Domed pavilions,
+  thought to be graves, stand in the garden behind. Many call it Hauz Khas Fort, though it was never a fort.
+  The tank is older: Alauddin Khalji (1296 to 1316) had it dug for his city Siri, and Firuz Shah had it cleared of silt.
+  Timur camped beside it in 1398. The lake of today is much smaller than the tank was, and lies outside the ticket, in the park.
+  The gate is at the end of the lane through Hauz Khas Village. A ticket has been asked since 2019: outside the months of the
+  Biennale it is 20 rupees for Indians and 250 for foreigners. The village and the
+  Deer Park, both free, are files of their own.

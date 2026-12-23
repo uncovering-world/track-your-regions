@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khirki-masjid
+ids: {wikidata: Q6401780}
+statements:
+  name: Khirki Masjid
+  alias: [Khirki Mosque, The Mosque of Windows, खिड़की मस्जिद]
+  shape: point
+  location: {lat: 28.53135, lon: 77.21971}
+  placed_in: India > Delhi
+  within: {value: jahanpanah, source: "https://en.wikipedia.org/wiki/Khirki_Mosque", note: "built in that city"}
+  construction:
+    - {from: "1351~", until: "1354~", source: "https://en.wikipedia.org/wiki/Khirki_Mosque", note: "for Khan-i-Jahan Junan Shah, prime minister of Firuz Shah Tughlaq, whose name is on the east gate. The year is a scholar's conjecture; others have 1375, or 1380 as the Hindi article"}
+    - {from: "2023-12", until: "2024-12", source: "https://thepatriot.in/reports/asi-restores-9-domes-of-khirki-masjid-after-decades-of-neglect-62559/amp", note: "nine fallen domes in the north-east corner built again, with their pillars and arches"}
+  use: {value: mosque, from: "1354~", until: "", source: "https://en.wikipedia.org/wiki/Khirki_Mosque"}
+  ruined: {until: "2024-12", source: "https://thepatriot.in/reports/asi-restores-9-domes-of-khirki-masjid-after-decades-of-neglect-62559/amp", note: "the north-east corner alone, whose nine domes had fallen long ago; the rest stood. Pillars still waited for repair afterwards"}
+  not_in_worship: {source: "https://en.wikipedia.org/wiki/Khirki_Mosque", note: "a former mosque, a protected monument; no page says when prayer ended"}
+  access: {value: open, source: "https://delhiagratourpackages.com/blog/khirki-masjid-delhi", note: "free, daily in daylight, about 7:00 to 19:00 (page of 23 October 2026). The Patriot of December 2024 tells that it had been sealed after some people went in to pray without leave, and gives no date"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khirki_Mosque"
+  stood: {from: "1354~", source: "https://en.wikipedia.org/wiki/Khirki_Mosque"}
+  picture: "Main south entrance.jpg"
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Khirki_Mosque"
+  - "https://hi.wikipedia.org/wiki/खिड़की_मस्जिद,_दिल्ली"
+  - "https://de.wikipedia.org/wiki/Khirki-Moschee_(Delhi)"
+  - "https://thepatriot.in/reports/asi-restores-9-domes-of-khirki-masjid-after-decades-of-neglect-62559/amp"
+  - "https://thepatriot.in/heritage/delhi-asi-faces-fresh-funding-crunch-conservation-projects-stalled-65976"
+  - "https://delhiagratourpackages.com/blog/khirki-masjid-delhi"
+notes: |
+  A mosque that looks like a small fort: a square of 52 m on a raised base, a round tower at each corner, gates on three sides.
+  It is roofed over, which is rare for a mosque of India, and light comes through four small courts and the stone lattices
+  that gave it its name; khirki is Urdu for window. Inside stand 180 square pillars under 81 small domes.
+  It stands in the lanes of Khirki village, across the main road from the Select Citywalk mall in Saket; the
+  nearest metro station is Malviya Nagar. One enters by the south gate.
+  Repairs begun about 2009 coated parts of it in pink plaster and were stopped after heritage experts protested. In 2018 workers clearing the ground found
+  254 old copper coins. In February 2025 the last part of the work, twelve pillars, stood still for want of money.

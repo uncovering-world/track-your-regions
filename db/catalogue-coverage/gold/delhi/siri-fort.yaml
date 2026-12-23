@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: siri-fort
+ids: {wikidata: Q12069185}
+statements:
+  name: Siri Fort
+  alias: [Siri, सीरी किला]
+  shape: area
+  location: {lat: 28.5524, lon: 77.2235}
+  placed_in: India > Delhi
+  founded: {from: "1303", source: "https://en.wikipedia.org/wiki/Siri_Fort", note: "by Alauddin Khalji, as the second city of Delhi"}
+  construction: {from: "1297~", until: "1307~", source: "https://en.wikipedia.org/wiki/Siri_Fort", note: "the German article has the same years; the English one also says about 1303, the year the Mongols besieged it"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Siri_Fort", note: "stretches of the wall are left, and of its seven gates the south-eastern one. Sher Shah Suri (1540 to 1545) and others carried its stones away for their own buildings"}
+  access: {value: open, source: "https://chinmaye.com/2019/07/11/siri/", note: "the stretches of wall near Shahpur Jat, in a park at Panchsheel Park and by the Children's Museum were walked to in 2019; no page read tells of a gate, a ticket or hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Siri_Fort"
+  stood: {from: "1307~", source: "https://en.wikipedia.org/wiki/Siri_Fort"}
+  picture: "Siri Fort wall at Panchsheel Park.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Siri_Fort"
+  - "https://hi.wikipedia.org/wiki/सीरी_किला"
+  - "https://de.wikipedia.org/wiki/Siri_(Delhi)"
+  - "https://chinmaye.com/2019/07/11/siri/"
+  - "https://en.wikipedia.org/wiki/Children's_Museum,_Siri_Fort"
+  - "https://en.wikipedia.org/wiki/Siri_Fort_Sports_Complex"
+notes: |
+  What is left of the walled city that Alauddin Khalji built against the Mongols: pieces of thick rubble wall, with a covered
+  passage inside them, holes for arrows and flame-shaped battlements. The city was oval; its ruins are spread over
+  about 1.7 square km. Its water came from the tank at Hauz Khas.
+  Legend explains the name by the heads, sir, of some 8,000 Mongol soldiers put under its walls.
+  A traveller who asks for Siri Fort today is often sent to the auditorium or to the sports complex, built on part of the
+  ground for the Asian Games of 1982. Beside them the Archaeological Survey keeps a Children's Museum of replica sculptures, opened in May 2011.
+  Shahpur Jat, with a few old buildings of its own, is the village inside the old city.

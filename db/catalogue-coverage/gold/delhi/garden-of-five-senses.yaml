@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garden-of-five-senses
+ids: {wikidata: Q5522390}
+statements:
+  name: Garden of Five Senses
+  alias: [The Garden of the Five Senses]
+  shape: area
+  location: {value: {lat: 28.51334, lon: 77.19799}, source: "https://en.wikipedia.org/wiki/Garden_of_Five_Senses", note: "it agrees with the 0.97 km from Saket metro station that a local guide gives; the item's point is half a kilometre north"}
+  placed_in: India > Delhi
+  construction: {until: "2003-02", source: "https://en.wikipedia.org/wiki/Garden_of_Five_Senses", note: "over three years, for the city's tourism corporation"}
+  maker: {value: Pradeep Sachdeva, role: architect, source: "https://en.wikipedia.org/wiki/Garden_of_Five_Senses"}
+  access: {value: open, source: "https://southdelhirentwala.com/south-delhi/garden-of-five-senses-south-delhi/", note: "every day from 9:00, to 19:00 in summer and to 18:00 from October to March; 50 rupees for adults and 20 for children (page of 2026). A hotel's page of May 2026 has 35 rupees, 40 at weekends, and closes at 18:00, in winter at 17:30 (https://www.jaypeehotels.com/blog/garden-of-five-senses-delhi)"}
+  visible: something
+  website: "https://delhitourism.gov.in/tourist_place/garden_of_five_senses.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Garden_of_Five_Senses"
+  stood: {from: "2003-02", source: "https://en.wikipedia.org/wiki/Garden_of_Five_Senses", note: "its opening"}
+  picture: "Sun clock inside the Garden of Five Senses.jpg"
+  outline: {osm: way/414336477}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Garden_of_Five_Senses"
+  - "https://delhitourism.gov.in/tourist_place/garden_of_five_senses.html"
+  - "https://southdelhirentwala.com/south-delhi/garden-of-five-senses-south-delhi/"
+  - "https://en.wikivoyage.org/wiki/Delhi/South"
+  - "https://www.jaypeehotels.com/blog/garden-of-five-senses-delhi"
+notes: |
+  A modern garden of 20 acres on rocky ground in the village of Said-ul-Ajaib, made to be touched, smelled and heard as well as seen.
+  Steel birds on tall pillars stand at the entrance. A spiral walk leads up past a formal garden in the Mughal manner, water-lily pools, courts of bamboo, cactus
+  and herbs, hundreds of ceramic chimes and an amphitheatre. A stone copy of the Maya arch of Labná, a gift of friendship with Mexico, was opened on
+  16 September 2013. A local guide of January 2026 found the fountains,
+  channels and lily pools often dry, and little left of the food court beyond snack stalls.
+  Festivals are held in it, among them the Garden Tourism Festival in February. The nearest metro station is Saket.

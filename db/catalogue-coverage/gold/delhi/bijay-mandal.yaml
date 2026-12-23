@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bijay-mandal
+ids: {wikidata: Q41514733}
+statements:
+  name: Bijay Mandal
+  alias: [Bijai Mandal, Bari Manzil]
+  shape: point
+  location: {lat: 28.54072, lon: 77.20606}
+  placed_in: India > Delhi
+  within: {value: jahanpanah, source: "https://en.wikipedia.org/wiki/Jahanpanah"}
+  construction:
+    - {from: "1296?", until: "1316?", source: "https://en.wikipedia.org/wiki/Jahanpanah", note: "the stone hall, plausibly of Alauddin Khalji, whose reign gives the bounds"}
+    - {from: "1325", until: "1351", source: "https://en.wikipedia.org/wiki/Jahanpanah", note: "the tower beside it, of Muhammad bin Tughluq, whose reign gives the bounds"}
+  use:
+    - {value: palace of Muhammad bin Tughluq, from: "1327~", until: "", source: "https://en.wikipedia.org/wiki/Jahanpanah", note: "inferred to be the Hazar Sutan, the palace of a thousand pillars that Ibn Battuta described"}
+    - {value: dwelling of the holy man Sheikh Hasan Tahir, from: "150X~", until: "", source: "https://en.wikipedia.org/wiki/Jahanpanah", note: "at the beginning of the 16th century"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Jahanpanah", note: "the pillared palace is gone; the mound, stone rooms and the eight-sided tower on top stand. No page says since when"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/unexplored_delhi/bijay_mandal.html", note: "sunrise to sunset every day; the page is undated"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/unexplored_delhi/bijay_mandal.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jahanpanah"
+  stood: {from: "13XX", source: "https://delhitourism.gov.in/dt/unexplored_delhi/bijay_mandal.html"}
+  picture: "Octagonal pavilion from Begampur mosque.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Jahanpanah"
+  - "https://de.wikipedia.org/wiki/Jahanpanah"
+  - "https://delhitourism.gov.in/dt/unexplored_delhi/bijay_mandal.html"
+  - "https://delhitourism.gov.in/aboutus/tughlakabad.html"
+  - "https://en.wikipedia.org/wiki/Hauz_Khas_Complex"
+  - "https://en.wikipedia.org/wiki/Tughlaqabad_Fort"
+notes: |
+  A mound of rubble masonry with an eight-sided tower on top, among the housing of south Delhi. Its purpose is debated: a palace, a
+  hall of audience, a tower from which the sultan watched his troops. Beside it stands a domed building whose
+  purpose is unknown. One climbs it for the view at sunrise and sunset, as Delhi Tourism has it.
+  The painted wooden hall of the thousand pillars no longer exists; digs of 1934 found bases of wooden pillars laid to it.
+  Its vaults gave up treasure to the diggers of the Archaeological Survey. The Begumpur mosque is close by, to the south.
+  The tower mound in the citadel of Tughlaqabad bears the same name.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chhatarpur-temple
+ids: {wikidata: Q12414975}
+statements:
+  name: Chhatarpur Temple
+  alias: [Chhatarpur Mandir, Shri Adya Katyayani Shaktipeeth Mandir, छतरपुर मन्दिर]
+  shape: area
+  location: {value: {lat: 28.50194, lon: 77.17944}, source: "https://en.wikipedia.org/wiki/Chhatarpur_Temple", note: "the Hindi article has it too; the item's point is about 950 m to the south-east"}
+  placed_in: India > Delhi
+  founded: {from: "1974", source: "https://en.wikipedia.org/wiki/Chhatarpur_Temple", note: "by Baba Sant Nagpal; the temple's own page has him move to the site in the mid-seventies"}
+  construction: {from: "1974~", until: "", source: "https://www.chhattarpurmandir.org/", note: "it grew over three decades by its own page. The article's table says completed in 1970, before its own year of founding"}
+  access: {value: open, source: "https://www.chhattarpurmandir.org/religious.asp", note: "open round the clock during the Navratra festivals. The site lists 6:00 to 21:00 from Monday to Thursday and 10:30 to 17:30 from Friday to Sunday beside its telephone numbers, which may be the office's hours; people of any religion are welcome, by the temple"}
+  visible: something
+  website: "https://www.chhattarpurmandir.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chhatarpur_Temple"
+  stood: {from: "197X~", source: "https://www.chhattarpurmandir.org/"}
+  dedicated_to: [Q25087]
+  picture: "Chattarpur Temple.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Chhatarpur_Temple"
+  - "https://hi.wikipedia.org/wiki/आद्या_कात्यायिनी_मंदिर,_दिल्ली"
+  - "https://www.chhattarpurmandir.org/"
+  - "https://www.chhattarpurmandir.org/temple.asp"
+  - "https://www.chhattarpurmandir.org/history.asp"
+  - "https://www.chhattarpurmandir.org/religious.asp"
+  - "https://www.chhattarpurmandir.org/contact.asp"
+unmodelled:
+  - fact: "In the Chhatarpur Temple the hall of the goddess Mahishasurmardini opens only at full moons and during the two Navratra festivals, and the shrine of Ashtbhuji at Navratra alone; the rest of the temple is open all year"
+    class: part-state
+    missing: "opening days of one part of a place"
+notes: |
+  A town of white marble temples and gardens in the south of Delhi, over 70 acres by its own page, for Katyayani, a form of the goddess
+  Durga. There are more than 20 temples, large and small, in different styles of India; one group was built by artists brought from
+  the south. A bedroom with a bed and dressing table of silver is kept for the goddess behind glass. At an old tree
+  people tie threads for a wish.
+  The founder, a holy man who came from Karnataka, died in 1998, and his shrine is in the grounds.
+  The great days are the two Navratra festivals, in March or April and in September or October, when hundreds of thousands come.
+  Chhatarpur metro station is at the edge of the grounds.

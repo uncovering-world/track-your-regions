@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: surajkund
+ids: {wikidata: Q7351431}
+statements:
+  name: Surajkund
+  alias: [Suraj Kund, सूरजकुंड]
+  shape: area
+  location: {lat: 28.48374, lon: 77.28289}
+  placed_in: India > Haryana
+  construction:
+    - {from: "09XX", until: "09XX", source: "https://en.wikipedia.org/wiki/Surajkund", note: "said to be the work of king Surajpal of the Tomar dynasty; another tale has the year 686"}
+    - {from: "1351", until: "1388", source: "https://en.wikipedia.org/wiki/Surajkund", note: "the steps and terraces rebuilt in stone and lime under Firuz Shah Tughlaq, whose reign gives the bounds"}
+    - {from: "192X", until: "192X", source: "https://en.wikipedia.org/wiki/Surajkund", note: "major repairs"}
+  access: {value: open, source: "https://www.incredibleindia.gov.in/en/haryana/faridabad/surajkund-lake", note: "the undated page sends visitors to the steps all year. No dated page tells of hours or a ticket; in September 2026 the tank stood in a draft list of monuments to charge for (UNI)"}
+  visible: something
+  website: "https://www.incredibleindia.gov.in/en/haryana/faridabad/surajkund-lake"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Surajkund"
+  stood: {from: "09XX", source: "https://en.wikipedia.org/wiki/Surajkund"}
+  picture: "Surajkund panoramic.jpg"
+  outline: {osm: way/213101581}
+kinds:
+  historic-waterworks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Surajkund"
+  - "https://hi.wikipedia.org/wiki/सूरजकुण्ड"
+  - "https://www.incredibleindia.gov.in/en/haryana/faridabad/surajkund-lake"
+  - "https://www.uniindia.com/north-india/centre-proposes-revised-list-of-ticketed-asi-monuments-30-in-category-a-136-in-category-b/173558"
+  - "https://www.newsonair.gov.in/vice-president-c-p-radhakrishnan-to-inaugurate-39th-surajkund-international-crafts-mela-2026"
+  - "https://www.nationpress.com/national/haryana-cmo-opens-surajkund-2027-bookings"
+  - "https://www.indembassybern.gov.in/page/40th-surajkund-international-crafts-mela-2027/"
+  - "https://tripunder.com/blog/surajkund-mela-2027/"
+notes: |
+  An old rain-water tank with stone steps in a half circle, shaped like a rising sun, about 130 m across. The name means lake of the
+  sun; a temple of the sun stood beside it, and carved stones of it have been found. The water comes with the monsoon and is
+  gone by summer.
+  It lies in Faridabad, in Haryana, about 8 km from south Delhi.
+  Most people know the name from the crafts fair held each February since 1987 on the ground beside the tank, with about a thousand craft huts, food and
+  music. In 2026 it ran until 15 February and cost 120 rupees on weekdays and 180 at weekends. For 2027 the dates
+  disagree: 5 to 21 February by the state's stall bookings, 1 to 14 February by an Indian embassy. The nearest metro station
+  is Badarpur Border, about 4 km off.

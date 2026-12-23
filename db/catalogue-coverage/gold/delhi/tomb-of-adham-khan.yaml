@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-adham-khan
+ids: {wikidata: Q4150017}
+statements:
+  name: Tomb of Adham Khan
+  alias: [Adham Khan's Tomb, Bhul Bhulaiya, आधम ख़ान का मकबरा, ادھم خان کا مزار]
+  shape: point
+  location: {lat: 28.52305, lon: 77.18196}
+  placed_in: India > Delhi
+  within: {value: lal-kot-and-qila-rai-pithora, source: "https://en.wikipedia.org/wiki/Tomb_of_Adham_Khan", note: "it stands on the walls of Lal Kot"}
+  construction: {from: "1562", until: "1562", source: "https://en.wikipedia.org/wiki/Tomb_of_Adham_Khan", note: "believed to be by order of Akbar; 1561 in the Hindi article, 1566 in the English article on Mehrauli"}
+  use:
+    - {value: residence of a British officer, from: "183X", until: "", source: "https://en.wikipedia.org/wiki/Tomb_of_Adham_Khan"}
+    - {value: "rest house, then police station and post office", until: "", source: "https://en.wikipedia.org/wiki/Tomb_of_Adham_Khan", note: "until Lord Curzon had it cleared; no page gives the years"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/unexplored_delhi/adham_khan%27s_tomb.html", note: "at all hours, every day; the page is undated"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/unexplored_delhi/adham_khan%27s_tomb.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tomb_of_Adham_Khan"
+  stood: {from: "1562", source: "https://en.wikipedia.org/wiki/Tomb_of_Adham_Khan"}
+  commemorates: [Q356542, Q16146719]
+  picture: "Adam Khan's Tomb.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tomb_of_Adham_Khan"
+  - "https://hi.wikipedia.org/wiki/आधम_ख़ान_का_मकबरा"
+  - "https://en.wikipedia.org/wiki/Mehrauli"
+  - "https://delhitourism.gov.in/dt/unexplored_delhi/adham_khan%27s_tomb.html"
+notes: |
+  The domed, eight-sided tomb of a Mughal general and of his mother Maham Anga, the emperor Akbar's wet nurse. In 1562 Adham Khan killed
+  Akbar's favourite general, Ataga Khan, and Akbar had him thrown from the wall of Agra Fort; his mother died of grief after forty days of
+  mourning. By the articles the eight sides, the form of Lodi tombs, may have been chosen to mark a traitor.
+  It stands south-west of the Qutb Minar, opposite the Mehrauli bus terminus, outside the archaeological park. People call it
+  the Bhul Bhulaiya, the maze, for the passages in its thick walls, in which visitors lose their way.
+  In the 1830s a British officer named Blake made his home in it and took out the graves for his dining hall. Lord Curzon had the building
+  restored; Adham Khan's grave is back under the dome, his mother's is not (the English article; the Hindi one has both graves rebuilt).

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-ghiyasuddin-tughlaq
+ids: {wikidata: Q41651605}
+statements:
+  name: Tomb of Ghiyasuddin Tughlaq
+  alias: [Mausoleum of Ghiyath al-Din Tughluq, घियास उद दीन तुगलक का मकबरा]
+  shape: point
+  location: {lat: 28.50909, lon: 77.26154}
+  placed_in: India > Delhi
+  part_of: {value: tughlaqabad-fort, role: component, source: "https://en.wikipedia.org/wiki/Tughlaqabad_Fort", note: "a fortified outpost of the city, joined to it by a causeway; it has a gate of its own, across the Mehrauli-Badarpur road"}
+  construction: {from: "1320", until: "1325", source: "https://en.wikipedia.org/wiki/Tughlaqabad_Fort", note: "1320 is the first year of the sultan's reign and 1325 the year of his death: bounds, not dates. The German article on the Alai Darwaza has the tomb about 1325"}
+  access: {value: open, source: "https://www.thedelhitours.com/blog/tughlakabad-fort-delhi/", note: "visitors report that the ticket of the fort often covers it (page of 14 December 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tughlaqabad_Fort"
+  stood: {from: "1325~", source: "https://de.wikipedia.org/wiki/Alai_Darwaza"}
+  commemorates: [Q1391172]
+  picture: "Mausoleum of Ghiyath al-Din Tughluq.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tughlaqabad_Fort"
+  - "https://hi.wikipedia.org/wiki/तुग़लक़ाबाद"
+  - "https://de.wikipedia.org/wiki/Tughlaqabad"
+  - "https://de.wikipedia.org/wiki/Alai_Darwaza"
+  - "https://delhitourism.gov.in/aboutus/tughlakabad.html"
+  - "https://www.thedelhitours.com/blog/tughlakabad-fort-delhi/"
+  - "https://dailypioneer.com/news/asi-restricts-entry-at-several-monuments-for-repair-works"
+  - "https://www.tribuneindia.com/news/delhi/cursed-by-saint-tughlaqabad-fort-gets-few-visitors"
+notes: |
+  A small square tomb with sloping walls of red sandstone and a dome covered in white marble, inside a five-sided fort of
+  its own. It stood in an artificial lake, now dry land, and was reached from the city by a causeway of 27 arches. The British cut the
+  causeway for the Mehrauli-Badarpur road, so a visitor crosses the traffic to get to it.
+  Of its three graves the middle one is the sultan's. The English article gives the others to his wife and his son Muhammad bin Tughluq;
+  The Delhi Tours, after the encyclopedia Sahapedia, thinks of another son, Mehmood Khan, and perhaps his wife, and calls the names open.
+  A smaller, eight-sided tomb in a bastion of the enclosure holds Zafar Khan, by the writing over its door; his grave was there first.
+  In September 2026 the visitors' facilities at the tomb were being renewed (The Pioneer).

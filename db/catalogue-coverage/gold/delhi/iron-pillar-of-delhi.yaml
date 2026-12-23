@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iron-pillar-of-delhi
+ids: {wikidata: Q543419}
+statements:
+  name: Iron Pillar of Delhi
+  alias: [Delhi Iron Pillar, Mehrauli Iron Pillar, लौह स्तंभ, दिल्ली का लौह स्तम्भ]
+  shape: point
+  location: {lat: 28.52466, lon: 77.18507}
+  placed_in: India > Delhi
+  part_of: {value: qutb-minar-and-its-monuments, role: feature, source: "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi", note: "the infobox"}
+  within: {value: quwwat-ul-islam-mosque, source: "https://delhitourism.gov.in/tourist_place/qutab_minar.html", note: "in the courtyard of the mosque"}
+  founded: {from: "0402~", source: "https://en.wikipedia.org/wiki/Qutb_Minar_complex", note: "first set up elsewhere, before a temple of Vishnu at Udayagiri by this page. The pillar's own article has the reign of Chandragupta II, about 375 to 415, and in its infobox the 5th century"}
+  access: {value: open, source: "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings", note: "on the way in of the Qutb complex, the India Biennale pass until 21 March 2027; a fence keeps visitors off the pillar"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi"
+  stood: {from: "10XX?", source: "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi", note: "in Delhi: brought in the 11th century by the Tomar king Anangpal, as this article's first lines have it; about 1200 by Aibak or in the 13th century by Iltutmish, as others hold. The article on the complex has the 10th century"}
+  dedicated_to: [Q11380]
+  commemorates: [Q844536]
+  picture: "Iron Pillar, Delhi, May 2008.jpg"
+kinds:
+  monuments-and-memorials: {type: column}
+sources:
+  - "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi"
+  - "https://hi.wikipedia.org/wiki/लौह_स्तंभ"
+  - "https://en.wikipedia.org/wiki/Qutb_Minar_complex"
+  - "https://delhitourism.gov.in/tourist_place/qutab_minar.html"
+  - "https://delhigpt.in/blog/how-to-visit-qutub-minar-tickets-timings"
+  - "https://mapsofindia.com/my-india/history/know-about-the-history-of-delhis-iron-pillar"
+notes: |
+  A pillar of wrought iron, 7.21 m from top to base and more than six tonnes in weight, known for how little it has
+  rusted: iron rich in phosphorus has grown a thin film that protects it.
+  Its oldest inscription, in Sanskrit, says that it was set up as a standard of the god Vishnu on a hill called Vishnupada, for
+  a king named Chandra. He is generally taken for Chandragupta II of the Gupta dynasty.
+  It was made elsewhere, and where is debated. Meera Dass and R. Balasubramaniam (2004), and after them Michael Willis
+  (2009), place the hill at the Udayagiri caves; J. F. Fleet had proposed Mathura. Who brought it is not settled either:
+  Alexander Cunningham named Anangpal, from a short inscription of 1052 on the pillar whose reading later scholars contest; Finbarr
+  Barry Flood (2009) names Iltutmish, who sacked Vidisha.
+  A dent about 4 m above the ground was made by a cannonball. No document of the time tells of it; historians generally
+  lay it to Nadir Shah's invasion of 1739.
+  Visitors used to put their arms round the pillar behind their backs for luck, until the fence went up round its lower half in
+  1997 (Maps of India).

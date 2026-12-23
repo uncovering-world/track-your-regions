@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dilkusha
+ids: {wikidata: Q6823353}
+statements:
+  name: Dilkusha
+  alias: [Dilkhusha, Tomb of Muhammad Quli Khan, Quli Khan's Tomb, Metcalfe House]
+  shape: point
+  location: {lat: 28.5225, lon: 77.1869}
+  placed_in: India > Delhi
+  part_of: {value: mehrauli-archaeological-park, role: feature, source: "https://en.wikipedia.org/wiki/Mehrauli_Archaeological_Park", note: "as Quli Khan's tomb"}
+  construction:
+    - {from: "16XX?", until: "16XX?", source: "https://en.wikipedia.org/wiki/Metcalfe_House", note: "the tomb; the same article also calls it a tomb of the 16th century"}
+    - {from: "184X", until: "184X", source: "https://delhitourism.gov.in/dt/explore_the_city/Mehrauli-Archaeological-Park.html", note: "Thomas Metcalfe turned the tomb into an English country house, with two wings, and laid out follies, a boathouse and a guest house round it"}
+  use:
+    - {value: tomb, from: "16XX?", until: "", source: "https://en.wikipedia.org/wiki/Metcalfe_House"}
+    - {value: country retreat of Thomas Metcalfe, from: "184X", until: "", source: "https://delhitourism.gov.in/dt/explore_the_city/Mehrauli-Archaeological-Park.html", note: "also let to honeymoon couples"}
+  ruined: {from: "1857", source: "https://en.wikivoyage.org/wiki/Delhi/South", note: "the house, wrecked in the revolt of 1857; of its two wings only the ruins of one are seen, while the tomb at its core stands"}
+  access: {value: open, source: "https://www.thedelhitours.com/blog/mehrauli-archaeological-park-delhi/", note: "in the park, whose hours and fee are told in the park's file"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Metcalfe_House"
+  stood: {from: "16XX?", source: "https://en.wikipedia.org/wiki/Metcalfe_House"}
+  picture: "Metclafes counrty house called Dilkusha at Qutub1.JPG"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Metcalfe_House"
+  - "https://en.wikipedia.org/wiki/Mehrauli_Archaeological_Park"
+  - "https://delhitourism.gov.in/dt/explore_the_city/Mehrauli-Archaeological-Park.html"
+  - "https://www.thedelhitours.com/blog/mehrauli-archaeological-park-delhi/"
+  - "https://www.millenniumpost.in/delhi/dda-conservation-completed-on-14-structures-at-mehrauli-heritage-park-687187"
+  - "https://en.wikivoyage.org/wiki/Delhi/South"
+unmodelled:
+  - fact: "Thomas Metcalfe, the British agent at the last Mughal emperor's court, kept Dilkusha as his country retreat from the 1840s; he died in Delhi in 1853"
+    class: person-tie
+    missing: "a person who lived in a place that is in the gold for another reason"
+notes: |
+  An eight-sided Mughal tomb of Muhammad Quli Khan, brother of Adham Khan, that a British official made into a house. The name, delight of the
+  heart in Urdu, is his. The hall over the grave became the dining hall. From it one sees the Qutb Minar.
+  Round it stand what he added or changed: a boathouse by a small lake, made of an older tomb; a round dining room, now Café
+  Stone; the guest house, now the Mehrauli Interpretation Centre; a domed kiosk and stepped follies. The boathouse, the round building and
+  the guest house have been restored lately, and in December 2026 the servants' quarter was still to be done.
+  Metcalfe's other house, his town house near the Civil Lines, bears the same English name; it is an office of the defence ministry's researchers, closed to visitors.

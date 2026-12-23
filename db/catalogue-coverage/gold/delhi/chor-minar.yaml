@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chor-minar
+ids: {wikidata: Q5104929}
+statements:
+  name: Chor Minar
+  alias: [Tower of Thieves]
+  shape: point
+  location: {lat: 28.54767, lon: 77.20596}
+  placed_in: India > Delhi
+  construction: {from: "1296", until: "1316", source: "https://en.wikipedia.org/wiki/Hauz_Khas_Complex", note: "the reign of Alauddin Khalji, in which the tower's own article puts it: bounds, not dates"}
+  access: {value: open, source: "https://delhitourism.gov.in/dt/unexplored_delhi/chor_minar.html", note: "10:00 to 17:00 every day; the page is undated"}
+  visible: something
+  website: "https://delhitourism.gov.in/dt/unexplored_delhi/chor_minar.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chor_Minar"
+  stood: {from: "1306~", source: "https://en.wikipedia.org/wiki/Hauz_Khas_Complex", note: "a year inside the reign of 1296 to 1316"}
+  picture: "Tower of Thieves.JPG"
+kinds:
+  towers: {type: tower}
+sources:
+  - "https://en.wikipedia.org/wiki/Chor_Minar"
+  - "https://en.wikipedia.org/wiki/Hauz_Khas_Complex"
+  - "https://delhitourism.gov.in/dt/unexplored_delhi/chor_minar.html"
+  - "https://chinmaye.com/2019/07/11/siri/"
+unmodelled:
+  - fact: "The stair inside the Chor Minar was locked in 2019, so visitors see the tower from outside"
+    class: part-state
+    missing: "an inside that is shut while the tower is seen from outside"
+notes: |
+  A tower of rubble on a platform with arched niches, with 225 holes in its side, in the housing colony Hauz Khas Enclave.
+  The name means tower of thieves. By local legend the heads of thieves were set on spears in the holes. Another story has
+  the heads of 8,000 Mongol prisoners of the raid of Ali Beg in 1305 shown there. The English article calls it a minaret;
+  no page tells of a mosque beside it.

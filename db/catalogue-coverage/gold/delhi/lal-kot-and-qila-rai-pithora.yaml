@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lal-kot-and-qila-rai-pithora
+ids: {wikidata: Q14512138}
+statements:
+  name: Lal Kot and Qila Rai Pithora
+  alias: [Lal Kot, Qila Rai Pithora, Rai Pithora's Fort, किला राय पिथौरा]
+  shape: area
+  location: {value: {lat: 28.5201, lon: 77.1994}, source: "https://commons.wikimedia.org/wiki/File:Outer_Wall_of_Lal_kot_and_Rai_Pithora.jpg", note: "where this photograph of the wall was taken, at the longest stretch a visitor walks along; Wikidata's point lies about 900 m north of it, the articles' point about 2 km west"}
+  placed_in: India > Delhi
+  construction:
+    - {from: "1052~", until: "1060~", source: "https://en.wikipedia.org/wiki/Qila_Rai_Pithora", note: "Lal Kot, believed to be the work of the Tomar king Anangpal II"}
+    - {from: "1180~", until: "", source: "https://en.wikivoyage.org/wiki/Delhi/South", note: "enlarged by Prithviraj Chauhan and named after him. The English article tells that later excavations cast doubt on the split into two forts"}
+  founded: {from: "1052~", source: "https://en.wikipedia.org/wiki/Qila_Rai_Pithora", note: "the first city of Delhi, by this page"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Qila_Rai_Pithora", note: "pieces of the walls are left, scattered over the south of Delhi; no page says since when"}
+  access: {value: open, source: "https://indiago.app/en/delhi/sanjay-van/", note: "the walls in Sanjay Van, free, dawn to dusk; one may climb them (page checked on 8 October 2026). No page read gives the hours of the other pieces"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Qila_Rai_Pithora"
+  stood: {from: "1060~", source: "https://en.wikipedia.org/wiki/Qila_Rai_Pithora"}
+  picture: "Outer Wall of Lal kot and Rai Pithora.jpg"
+  outline: {osm: way/632857886}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Qila_Rai_Pithora"
+  - "https://hi.wikipedia.org/wiki/किला_राय_पिथौरा"
+  - "https://en.wikivoyage.org/wiki/Delhi/South"
+  - "https://indiago.app/en/delhi/sanjay-van/"
+  - "https://www.millenniumpost.in/delhi/dda-conservation-completed-on-14-structures-at-mehrauli-heritage-park-687187"
+  - "https://commons.wikimedia.org/wiki/File:Outer_Wall_of_Lal_kot_and_Rai_Pithora.jpg"
+notes: |
+  The walls of the oldest of Delhi's walled cities. Pieces stand in Saket, in Mehrauli round the Qutb complex, in Sanjay
+  Van, at Kishangarh and in Vasant Kunj. By the English article the walls of Lal Kot were 60 feet high and 30 feet thick
+  and ran for more than two miles; the larger Qila Rai Pithora and it together came to six and a half km.
+  Prithviraj Chauhan, whom Persian writers call Rai Pithora, lost Delhi to the Ghurids in 1192. Qutb al-Din Aibak ruled from the fort, and
+  the mosque and the Qutb Minar were built inside it. The name Qila Rai Pithora is first met in a text of the 16th century.
+  In December 2026 two stretches of the fortification and an old well in Sanjay Van had been conserved (Millennium Post).
+  The tomb of Adham Khan stands on the walls.
