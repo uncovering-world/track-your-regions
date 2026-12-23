@@ -2582,8 +2582,8 @@ one year late.
 (`WikidataReaderControls`, `PUT /api/admin/sync/sources/:sourceId/wikidata-reader`).
 The subset is offered only for a source every question of which has a twin
 (`SUBSET_READY_SOURCES`, among them Public Art, Art Museums, Places of worship,
-Archaeology and Famous people's houses, which asks live only of the listed people, not all of whom
-the subset keeps; UNESCO's own Wikidata questions in `unescoWikidata.ts` have no
+Archaeology and Famous people's houses, which asks live only what the listed people are
+called, and where those the subset was built without lived; UNESCO's own Wikidata questions in `unescoWikidata.ts` have no
 twins), since a run that
 read some answers from the subset and the rest live would mix two dates of
 Wikidata. Such a run is handed `subsetOnlyDoor()` by `wikidataRunDoor`
@@ -6679,8 +6679,9 @@ panel, reads places from the local Wikidata subset, and is outside the place pas
 **The places read** (`homePlaces` in `places.ts`) are those with a point on earth that any of four ways leads to:
 
 - a listed person's own statement names the building as where they were born, died, lived or worked
-  (`P19`, `P20`, `P551`, `P937`, `statements.ts`). The subset keeps some of these people and not all, so this
-  is asked of the live query service, 400 people a question. A place of study is not asked: a university is no home;
+  (`P19`, `P20`, `P551`, `P937`, `statements.ts`). The local subset keeps every listed person its dump
+  holds. One it was built without is asked of the live query service, 400 people a question, since they
+  would read as somebody with no statements. A place of study is not asked: a university is no home;
 - English Wikipedia files the article under biographical, literary or historic house museums, or under
   somebody's birthplaces or homes (`candidates.ts`);
 - the item is of a house museum's class, or is a museum described in words for a home, and three or more
