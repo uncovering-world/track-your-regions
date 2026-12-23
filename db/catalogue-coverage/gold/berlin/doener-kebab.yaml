@@ -9,6 +9,17 @@ statements:
   placed_in:
     - {value: Germany > Berlin, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "the sandwich in flatbread with salad and sauces, made popular in West Berlin in the 1970s by Turkish immigrants"}
     - {value: Turkey, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "the meat turned on an upright spit, a dish of the 19th century"}
+    - {value: Austria, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "shops in all its cities"}
+    - {value: Belgium, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "served since the 1970s"}
+    - {value: Finland, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "often sold by late-night pizzerias"}
+    - {value: France, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "in bread with french fries; in Paris also called sandwich grec"}
+    - {value: Netherlands, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "in kapsalon, over french fries under melted cheese and salad"}
+    - {value: United Kingdom, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "with salad and sauce, especially after a night out"}
+    - {value: Canada, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "as donair, the official food of Halifax, with a sweet sauce"}
+    - {value: Australia, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "in the halal snack pack, with chips and sauces"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "usually of mutton or lamb, in lavaş or bread"}
+    - {value: Japan, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "mostly of chicken"}
+    - {value: Vietnam, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "of pork, with sour vegetables and chilli sauce"}
   wikipedia_url: https://en.wikipedia.org/wiki/Doner_kebab
   picture: "Döner Kebab, Berlin, 2010 (01).jpg"
 kinds:
