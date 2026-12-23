@@ -1103,6 +1103,12 @@
    "when": "never: no run asks Commons for the photos beside a marker (ADR-0300 decision 6), and the rows kept from before are read"
   },
   {
+   "table": "life_marker_addresses",
+   "writer": "services/sync/lifeMarkers/addressStore.ts",
+   "reader": "nothing",
+   "when": "a build of the OpenStreetMap layer, once the new layer is swapped in: replaced whole, one row per marker of a listed person the layer before it held"
+  },
+  {
    "table": "life_act_readings",
    "writer": "services/sync/lifeMarkers/actsStore.ts",
    "reader": "services/sync/lifeMarkers/actsStore.ts",
