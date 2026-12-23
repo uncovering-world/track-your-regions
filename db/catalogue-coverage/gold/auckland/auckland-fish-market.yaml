@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-fish-market
+ids: {wikidata: Q122962032}
+statements:
+  name: Auckland Fish Market
+  shape: point
+  location: {lat: -36.8413, lon: 174.75633}
+  address: "22-32 Jellicoe Street, Wynyard Quarter, Auckland"
+  placed_in: New Zealand > Auckland
+  within: {value: wynyard-quarter, source: "https://www.aucklandnz.com/explore/auckland-fish-market"}
+  construction: {until: "2018~", source: "https://concreteplayground.com/auckland/?p=701899", note: "gutted and rebuilt as a market with places to eat; a page of 18 December 2018 has it just open"}
+  maker: {value: Izzard Design, role: designer, source: "https://concreteplayground.com/auckland/?p=701899", note: "the rebuilding of 2018"}
+  stood: true
+  access: {value: open, source: "https://www.aucklandnz.com/explore/auckland-fish-market", note: "Sunday to Wednesday 7:00-17:00, Thursday to Saturday 7:00-19:00 (page of December 2026)"}
+  visible: something
+  website: {value: "https://www.sanford.co.nz/afm/", source: "https://en.wikivoyage.org/wiki/Auckland/Central", note: "its terms refuse programs, so its pages were not used"}
+  picture: "Auckland Fish Market and Seafood School in New Zealand (50871571371).jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.aucklandnz.com/explore/auckland-fish-market"
+  - "https://concreteplayground.com/auckland/?p=701899"
+  - "https://www.wikidata.org/wiki/Q122962032"
+  - "https://en.wikivoyage.org/wiki/Auckland/Central"
+unmodelled: []
+notes: |
+  A fishmonger's hall with counters to eat at, in Wynyard Quarter by the water. Over a hundred kinds of fish are sold, and the kitchens round a courtyard serve oysters, mussels, lobster and Asian dishes. There is a cooking school for seafood.
+  The market has gone on for more than a century, by the city's tourist page; the magazine Concrete Playground wrote of more than 90 years in 2018. No page read says when it came to this house or when the house was built.
+  It belonged to the fishing company Sanford in 2018; the company's own site bars programs, so it was not read.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wynyard-loop-tram
+ids: {wikidata: Q140314665}
+statements:
+  name: Auckland Dockline Tram
+  alias: [Wynyard Loop tram, Auckland Dockline Tramway]
+  shape: line
+  length_km: {value: 1.5, source: "https://www.motat.nz/experiences/auckland-dockline-tram", note: "a loop"}
+  location: {value: {lat: -36.8407, lon: 174.756}, source: "https://en.wikivoyage.org/wiki/Auckland/Central"}
+  placed_in: New Zealand > Auckland
+  within: {value: wynyard-quarter, source: "https://www.motat.nz/experiences/auckland-dockline-tram"}
+  access: {value: open, source: "https://www.motat.nz/experiences/auckland-dockline-tram", note: "on Sundays, long weekends and public holidays 10:00-16:00, and on Saturdays in January 2027; a ticket for the day from the driver, 4 dollars, a child 2, children under 5 free; the city's transport card is not taken, and there is no ramp for wheelchairs, which someone must lift aboard (page of December 2026)"}
+  visible: something
+  website: "https://www.motat.nz/experiences/auckland-dockline-tram"
+  picture: "Auckland Dockline Tram, PA01.jpg"
+  line: {osm: relation/12296949}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://www.motat.nz/experiences/auckland-dockline-tram"
+  - "https://en.wikivoyage.org/wiki/Auckland/Central"
+  - "https://en.wikipedia.org/wiki/Wynyard_Quarter"
+  - "https://www.aucklandnz.com/events/all-events/live-day-trams"
+  - "https://www.wikidata.org/wiki/Q140314665"
+unmodelled:
+  - fact: "The tram in Wynyard Quarter has run since 6 August 2011"
+    class: first-date
+    missing: "the date a line began; a line that is no building states no stood"
+notes: |
+  Two heritage trams make a loop round Wynyard Quarter, with four stops and a few words from the driver on the way. The transport museum MOTAT runs them for the council.
+  The cars are of the 1920s and are lent by the tram museum in Bendigo, Australia, by the article on the quarter.
+  The line was built for the Rugby World Cup of 2011. It stopped in July 2018, when the streets were being rebuilt; the council then voted the money to bring it back before the America's Cup of 2021. When the streets are crowded the trams may not run.
+  Its Wikidata item has no English name.

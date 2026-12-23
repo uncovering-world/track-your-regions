@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: skywalk-and-skyjump
+statements:
+  name: SkyWalk and SkyJump
+  alias: [SkyWalk, SkyJump]
+  shape: none
+  placed_in: {value: New Zealand > Auckland, source: judgement, note: "the tower's"}
+  held_at: {value: sky-tower, source: "https://www.bungy.co.nz/auckland/sky-tower"}
+  access: {value: open, source: "https://www.bungy.co.nz/auckland/sky-tower", note: "every day 9:30-16:00; SkyWalk 215 dollars, a child 175, SkyJump 280, a child 240, both from 10 years of age, with a pass for the tower (page of December 2026); the city's tourist page has 9:30-18:00"}
+  website: "https://www.bungy.co.nz/auckland/sky-tower"
+  picture: "NZL-Auckl-Skytower-Basejumping.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.bungy.co.nz/auckland/sky-tower"
+  - "https://www.bungy.co.nz/auckland/sky-tower/skywalk"
+  - "https://www.bungy.co.nz/auckland/sky-tower/skyjump"
+  - "https://www.bungy.co.nz/auckland/sky-tower/skyride"
+  - "https://www.aucklandnz.com/explore/aj-hackett-bungy-nz-skywalk"
+  - "https://www.aucklandnz.com/explore/aj-hackett-bungy-nz-skyjump"
+  - "https://www.aucklandnz.com/explore/aj-hackett-bungy-nz-skyride"
+  - "https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)"
+unmodelled: []
+notes: |
+  Both are done from the outside of the Sky Tower, 192 metres above the street. On the SkyWalk one goes round the tower on a ledge without a handrail, in a harness, with a guide who has one lean out over the edge. The SkyJump is a drop on a wire to the square below, at up to 85 kilometres an hour, over in less than ten seconds.
+  The newest is the SkyRide, since June 2026, for 330 dollars: one is lifted up the outside of the tower and let down fast.
+  The jump may have to wait when the wind stays above 70 kilometres an hour. The firm has worked at the tower since the early 2000s; no page read gives the year of either.

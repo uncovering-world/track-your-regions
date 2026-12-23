@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mission-bay
+ids: {wikidata: Q3316720}
+statements:
+  name: Mission Bay
+  alias:
+    - {value: Mission Bay Beach, source: "https://en.wikivoyage.org/wiki/Auckland/Central", note: "the beach"}
+  shape: area
+  location: {lat: -36.84817, lon: 174.83059}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1919", source: "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand", note: "when the land began to be divided into plots; a second part followed in 1925"}
+  construction:
+    - {until: "1858", source: "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand", note: "the stone buildings of the mission, of lava rock from Rangitoto"}
+  maker:
+    - {value: Reader Wood, role: architect, source: "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand", note: "the mission's stone buildings"}
+    - {value: George Tole, role: architect, source: "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand", note: "the Trevor Moss Davis Memorial Fountain"}
+    - {value: Richard Gross, role: artist, source: "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand", note: "the same fountain, with its three bronze sea monsters"}
+  use:
+    - {value: restaurant, source: "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand", note: "the mission's building, let as one since Heritage New Zealand took it over in 1974"}
+    - {value: museum, from: "1928", until: "", source: "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand", note: "the mission's building, found unsuitable to show things in"}
+    - {value: "flying school (New Zealand Flying School)", from: "1915-11", until: "1924", source: "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand"}
+    - {value: "Anglican mission station (Melanesian Mission)", from: "184X", until: "1867", source: "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand", note: "set up at the end of the 1840s and moved to Norfolk Island in 1867"}
+    - {value: "naval training school, then industrial school", from: "1867~", until: "", source: "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand", note: "in the buildings of the mission's St Andrew's College after the mission had left"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/mission-bay", note: "a public beach with a promenade; kayaks and paddleboards for hire"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/mission-bay"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand"
+  picture: "Mission Bay Beach - Auckland 2017.jpg"
+kinds:
+  beaches-and-swimming: {}
+  neighbourhoods: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Auckland/Central"
+  - "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand"
+  - "https://www.aucklandnz.com/explore/mission-bay"
+  - "https://en.wikipedia.org/wiki/Waitematā_Harbour"
+  - "https://www.wikidata.org/wiki/Q3316720"
+unmodelled: []
+notes: |
+  A long sandy beach that looks across to the volcano Rangitoto, with a row of cafés and restaurants behind it. Tāmaki Drive runs past, and one can walk along the shore to St Heliers or Ōrākei.
+  In the middle of Selwyn Reserve stands the big fountain that Eliot Davis gave in memory of his son Trevor, who died in 1947. It is of Sicilian marble, and is lit at night.
+  The bay has its name from the mission, whose school taught boys from the islands of Melanesia. Its stone building became a museum in 1928, and Heritage New Zealand took it over in 1974.
+  In the winter of 1860 the governor, Thomas Gore Browne, called 200 Māori chiefs to the mission's buildings for a month, the Kohimarama Conference. By the article he wanted them to reject the Māori King Movement and to justify the government's war in Taranaki; the Treaty of Waitangi was talked over there as well.
+  No page read says whether the beach is patrolled. Wikivoyage calls the swimming safe and tells one to look at the SafeSwim site after heavy rain. After heavy rain the harbour's beaches often carry a health warning, for the sewers of the western suburbs overflow, by the article on the harbour.

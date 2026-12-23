@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coast-to-coast-walkway
+statements:
+  name: Coast to Coast Walkway
+  shape: line
+  length_km: {value: 16, source: "https://www.aucklandnz.com/explore/coast-to-coast-walkway", note: "15.5 by the state's walking access body, https://www.herengaanuku.govt.nz/track/coast-to-coast-walkway/pdfPreview, which starts it at the ferry terminal"}
+  location: {value: {lat: -36.8433652, lon: 174.7600701}, source: "https://www.aucklandnz.com/explore/coast-to-coast-walkway", note: "its northern end, at Te Wero Bridge in the Viaduct"}
+  placed_in: New Zealand > Auckland
+  access: {value: open, source: "https://www.aucklandnz.com/explore/coast-to-coast-walkway", note: "at any time, marked all the way; about five hours, and it can be walked in parts"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/coast-to-coast-walkway"
+  picture: {rule: "walkers or a waymark on the walkway, in a park or on one of the hills it crosses", note: "no picture of it was found on Commons in December 2026"}
+  line: {osm: relation/30023}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.aucklandnz.com/explore/coast-to-coast-walkway"
+  - "https://onehunga.net.nz/coast-to-coast"
+  - "https://www.herengaanuku.govt.nz/track/coast-to-coast-walkway/pdfPreview"
+unmodelled: []
+notes: |
+  A walk across the whole city, from the Waitematā Harbour to the Manukau Harbour. It runs from the Viaduct through Albert Park, the Domain, over Maungawhau / Mount Eden, through Cornwall Park and over Maungakiekie / One Tree Hill to Taumanu Reserve in Onehunga.
+  The two hills make it steep in places. Dogs must be on a leash in Cornwall Park. The business association of Onehunga reckons with five to six hours.
+  It is a piece of Te Araroa, the trail down the length of New Zealand, and follows its markers.
+  The land it crosses was shaped by 600 years of Māori life, by the same association. No Wikidata item of it was found, and no page read says when it was laid out.

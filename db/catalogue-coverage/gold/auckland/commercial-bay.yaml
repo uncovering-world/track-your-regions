@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: commercial-bay
+ids: {wikidata: Q122973348}
+statements:
+  name: Commercial Bay
+  shape: area
+  location: {lat: -36.84378, lon: 174.76628}
+  address: "7 Queen Street, Auckland"
+  placed_in: New Zealand > Auckland
+  within: {value: queen-street, source: "https://www.aucklandnz.com/explore/commercial-bay", note: "at its harbour end"}
+  construction: {from: "2016", until: "2020", source: "https://en.wikipedia.org/wiki/Commercial_Bay_(skyscraper)", note: "the shopping lanes and the office tower above them; a first shop, H&M, opened in August 2018, by the article on the centre"}
+  maker:
+    - {value: Woods Bagot, role: architect, source: "https://en.wikipedia.org/wiki/Commercial_Bay_(skyscraper)", note: "the tower, with Warren and Mahoney"}
+    - {value: Warren and Mahoney, role: architect, source: "https://www.archdaily.com/986085/commercial-bay-retail-precinct-warren-and-mahoney-plus-nh-architecture", note: "the shopping precinct"}
+    - {value: NH Architecture, role: architect, source: "https://www.archdaily.com/986085/commercial-bay-retail-precinct-warren-and-mahoney-plus-nh-architecture", note: "the shopping precinct"}
+    - {value: Fletcher Construction, role: builder, source: "https://en.wikipedia.org/wiki/Commercial_Bay_(skyscraper)"}
+  use: {value: shopping centre, from: "2020-06-11", source: "https://en.wikipedia.org/wiki/Commercial_Bay_(skyscraper)"}
+  stood: {from: "2020-06-11", source: "https://en.wikipedia.org/wiki/Commercial_Bay_(skyscraper)", note: "opened by the prime minister Jacinda Ardern; the table of the article on the centre has 28 June"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/commercial-bay", note: "Monday to Wednesday 10:00-18:00, Thursday to Saturday 10:00-19:00, Sunday 10:00-17:00 (page of December 2026)"}
+  visible: something
+  website: {value: "https://www.commercialbay.co.nz/", source: "https://en.wikipedia.org/wiki/Commercial_Bay_Shopping_Centre", note: "its terms cannot be read by a program, so its pages were not used"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Commercial_Bay_Shopping_Centre"
+  picture: "H&M store, Auckland PA01.jpg"
+  outline: {osm: way/1486395920}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Commercial_Bay_(skyscraper)"
+  - "https://www.archdaily.com/986085/commercial-bay-retail-precinct-warren-and-mahoney-plus-nh-architecture"
+  - "https://www.aucklandnz.com/explore/commercial-bay"
+  - "https://en.wikipedia.org/wiki/Commercial_Bay_Shopping_Centre"
+  - "https://en.wikipedia.org/wiki/Queen_Street,_Auckland"
+  - "https://wam.studio/work/commercial-bay-retail"
+  - "https://www.wikidata.org/wiki/Q122973348"
+unmodelled: []
+notes: |
+  Shopping lanes open to the air, on three levels, between the foot of Queen Street and the ferries: more than 100 shops and places to eat, across from Waitematā Station.
+  The office tower above, 180.1 metres, is the tallest building in the country; only the Sky Tower is higher.
+  The Downtown Shopping Centre stood here from 1975 and was pulled down in 2016. The tunnels of the new city railway run under the tower, and some of its columns do not reach the ground because of them.
+  The name is that of the bay that was here before the shore was filled in.

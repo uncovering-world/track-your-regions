@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spark-arena
+ids: {wikidata: Q3622077}
+statements:
+  name: Spark Arena
+  alias:
+    - {value: Vector Arena, from: "2007", until: "2017-04", source: "https://en.wikipedia.org/wiki/Spark_Arena"}
+    - {value: Auckland City Arena, until: "2007", source: "https://en.wikipedia.org/wiki/Spark_Arena", note: "while it was planned and built"}
+  shape: area
+  location: {lat: -36.8471738, lon: 174.7769451}
+  address: "42-80 Mahuhu Crescent, Parnell, Auckland 1010"
+  placed_in: New Zealand > Auckland
+  within: {value: parnell, source: "https://en.wikipedia.org/wiki/Spark_Arena"}
+  construction: {from: "2004-06-07", until: "2007", source: "https://en.wikipedia.org/wiki/Spark_Arena", note: "the German article has it begun in 2006"}
+  maker:
+    - {value: Peddle Thorp, role: architect, source: "https://en.wikipedia.org/wiki/Spark_Arena"}
+    - {value: Crawford Architects, role: architect, source: "https://en.wikipedia.org/wiki/Spark_Arena"}
+    - {value: Mainzeal, role: builder, source: "https://en.wikipedia.org/wiki/Spark_Arena"}
+  use: {value: arena for concerts and sports, from: "2007", source: "https://en.wikipedia.org/wiki/Spark_Arena"}
+  stood: {from: "2007-03-24", source: "https://en.wikipedia.org/wiki/Spark_Arena", note: "the day of the first concert"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/spark-arena", note: "to an event with its ticket; about ten minutes on foot from Waitematā Station, no public parking"}
+  visible: something
+  website: "https://www.sparkarena.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Spark_Arena"
+  picture: "Spark Arena 20220220 131032.jpg"
+  outline: {osm: way/23904050}
+kinds:
+  sports-venues: {}
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Spark_Arena"
+  - "https://www.aucklandnz.com/explore/spark-arena"
+  - "https://www.sparkarena.co.nz/"
+  - "https://de.wikipedia.org/wiki/Spark_Arena"
+  - "https://www.wikidata.org/wiki/Q3622077"
+unmodelled: []
+notes: |
+  The largest indoor hall of New Zealand, for more than 12,000 people, near the harbour between Parnell and the centre. The big foreign bands play here, and there are musicals, basketball, netball and boxing.
+  The basketball club New Zealand Breakers has played finals and league games here since the season of 2011-12.

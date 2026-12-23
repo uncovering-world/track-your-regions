@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: silo-park
+statements:
+  name: Silo Park
+  shape: area
+  location: {value: {lat: -36.84018, lon: 174.7558}, source: "https://www.aucklandnz.com/explore/silo-park"}
+  address: "corner of Jellicoe and Beaumont Streets, Wynyard Quarter, Auckland"
+  placed_in: New Zealand > Auckland
+  within: {value: wynyard-quarter, source: "https://www.silopark.co.nz/location"}
+  maker:
+    - {value: Michio Ihara, role: artist, source: "https://www.silopark.co.nz/art-trail", note: "Wind Tree of 1972, a work of steel over a pool, moved to the quarter in 2011"}
+    - {value: Tessa Harris, role: artist, source: "https://www.silopark.co.nz/art-trail", note: "Te Nukuao, three sails of a voyaging canoe that give shelter"}
+  use:
+    - {value: "public park, with exhibitions and films", from: "2011-08", source: "https://en.wikipedia.org/wiki/Wynyard_Quarter", note: "opened with the quarter"}
+    - {value: cement store, until: "", source: "https://www.silopark.co.nz/history", note: "the silos, which stood by a railway line that is gone"}
+  construction: {from: "2010", until: "2011-08", source: "https://en.wikipedia.org/wiki/Wynyard_Quarter", note: "the old silos made into a park"}
+  stood: {from: "2011-08", source: "https://en.wikipedia.org/wiki/Wynyard_Quarter", note: "when it was opened with the quarter"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/silo-park", note: "24 hours a day; the films are free, on summer evenings (page of December 2026)"}
+  visible: something
+  website: "https://www.silopark.co.nz/"
+  picture: "Wynyard Quarter, Auckland, 1010, New Zealand - panoramio.jpg"
+  outline: {osm: way/586137000}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.aucklandnz.com/explore/silo-park"
+  - "https://www.silopark.co.nz/location"
+  - "https://www.silopark.co.nz/art-trail"
+  - "https://en.wikipedia.org/wiki/Wynyard_Quarter"
+  - "https://www.silopark.co.nz/history"
+  - "https://www.silopark.co.nz/"
+  - "https://www.aucklandnz.com/explore/silo-6"
+  - "https://www.aucklandnz.com/events/all-events/silo-cinema-bookworm"
+unmodelled: []
+notes: |
+  A park on the waterfront round seven old cement silos. Six stand in a cluster, called Silo 6, and hold exhibitions; the seventh, 35 metres tall, stands alone, and in summer films are shown against its wall.
+  There are lawns, a basketball court and works of art, among them Wind Tree, whose steel bars swing in the wind above a pool.
+  No Wikidata item of it was found; the one named Silo Park is of a park in Concrete, in the state of Washington.

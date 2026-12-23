@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: orbit-restaurant
+statements:
+  name: Orbit 360° Dining
+  alias: [Orbit]
+  shape: point
+  location: {value: {lat: -36.8483898, lon: 174.7622386}, source: "https://www.aucklandnz.com/explore/orbit-360-dining"}
+  address: "Level 52, Sky Tower, corner of Victoria and Federal Streets, Auckland"
+  placed_in: New Zealand > Auckland
+  within: {value: sky-tower, source: "https://www.aucklandnz.com/explore/orbit-360-dining", note: "on level 52"}
+  construction: {until: "2026-08", source: "https://asgam.com/2026/08/11/skycity-relaunching-sky-tower-revolving-restaurant-in-auckland-amidst-financial-consolidation/", note: "the room made over"}
+  use: {value: restaurant, source: "https://www.aucklandnz.com/explore/orbit-360-dining"}
+  stood: true
+  access: {value: open, source: "https://www.aucklandnz.com/explore/orbit-360-dining", note: "dinner every day 17:00-21:00, lunch Friday to Sunday 11:30-15:00; a set menu; to be booked (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/orbit-360-dining"
+  picture: {rule: "the dining room high in the Sky Tower, with the city through its windows", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.aucklandnz.com/explore/orbit-360-dining"
+  - "https://asgam.com/2026/08/11/skycity-relaunching-sky-tower-revolving-restaurant-in-auckland-amidst-financial-consolidation/"
+  - "https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)"
+unmodelled: []
+notes: |
+  The only revolving restaurant of New Zealand, 190 metres up in the Sky Tower. The room turns once in an hour, so that a diner sees the whole city, the harbour and the gulf.
+  It was opened again in August 2026 after its room and its menu had been made over. No page read gives the year it first opened.

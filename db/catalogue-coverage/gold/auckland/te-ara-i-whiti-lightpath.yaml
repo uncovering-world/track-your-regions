@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: te-ara-i-whiti-lightpath
+ids: {wikidata: Q118228607}
+statements:
+  name: Te Ara I Whiti / Lightpath
+  alias: [Te Ara I Whiti, The Lightpath, Pink Path]
+  shape: line
+  length_km: {value: 0.7, source: "https://worldlandscapearchitect.com/redundant-motorway-infrastructure-turned-into-a-sculptural-and-playful-cycle-path", note: "the pink deck"}
+  location: {value: {lat: -36.85945, lon: 174.75716}, source: "https://www.wikidata.org/wiki/Q118228607", note: "its southern end, by Canada Street; the city's tourist page puts its point 600 metres off, at the northern end by Union Street"}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "2015-12-03", source: "https://en.wikipedia.org/wiki/Nelson_Street_Cycleway", note: "the off-ramp made into a path, with a new bridge of 160 metres to Canada Street"}
+  maker:
+    - {value: Monk Mackenzie, role: architect, source: "https://www.aucklandnz.com/explore/te-ara-i-whiti-the-lightpath"}
+    - {value: LandLAB, role: designer, source: "https://www.aucklandnz.com/explore/te-ara-i-whiti-the-lightpath"}
+    - {value: Katz Maihi, role: artist, source: "https://www.aucklandnz.com/explore/te-ara-i-whiti-the-lightpath"}
+    - {value: GHD, role: designer, source: "https://en.wikipedia.org/wiki/Nelson_Street_Cycleway", note: "the engineers"}
+    - {value: Novare Design, role: designer, source: "https://en.wikipedia.org/wiki/Nelson_Street_Cycleway", note: "the bridge to Canada Street"}
+  use:
+    - {value: path for walking and cycling, from: "2015-12-03", source: "https://en.wikipedia.org/wiki/Nelson_Street_Cycleway"}
+    - {value: motorway off-ramp, until: "2005", source: "https://en.wikipedia.org/wiki/Nelson_Street_Cycleway"}
+  stood: {from: "2015-12-03", source: "https://en.wikipedia.org/wiki/Nelson_Street_Cycleway", note: "as a path"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Nelson_Street_Cycleway", note: "on foot or by bicycle, from Upper Queen Street or Union Street"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/te-ara-i-whiti-the-lightpath"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nelson_Street_Cycleway"
+  picture: "Nelson Street Cycleway 025.JPG"
+  line: [{osm: way/290776105}, {osm: way/290776106}, {osm: way/290776108}, {osm: way/341356646}, {osm: way/1098188827}]
+kinds:
+  cycling-routes: {}
+sources:
+  - "https://worldlandscapearchitect.com/redundant-motorway-infrastructure-turned-into-a-sculptural-and-playful-cycle-path"
+  - "https://www.wikidata.org/wiki/Q118228607"
+  - "https://en.wikipedia.org/wiki/Nelson_Street_Cycleway"
+  - "https://www.aucklandnz.com/explore/te-ara-i-whiti-the-lightpath"
+unmodelled: []
+notes: |
+  A bright pink path above the motorway junction, on an old off-ramp that no car had used since 2005. Māori patterns run over the surface and the screens, and 300 lights along the edge pulse as people go by.
+  The name means the path of light. It won the transport prize of the World Architecture Festival in Berlin in 2016.
+  It is the first piece of the Nelson Street Cycleway, which was carried on down to the harbour in December 2017 and early 2023, and it joins the Northwestern Cycleway at Upper Queen Street. The article is on the whole cycleway.

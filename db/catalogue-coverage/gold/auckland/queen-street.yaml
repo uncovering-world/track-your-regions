@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: queen-street
+ids: {wikidata: Q765971}
+statements:
+  name: Queen Street
+  shape: line
+  length_km: {value: 1.7, source: "https://en.wikipedia.org/wiki/Queen_Street,_Auckland", note: "from Customs Street to Karangahape Road; the text of the same article has almost three"}
+  location: {lat: -36.8498, lon: 174.765}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {from: "2006", until: "2008", source: "https://en.wikipedia.org/wiki/Queen_Street,_Auckland", note: "new paving, trees and street furniture"}
+    - {until: "1902", source: "https://en.wikipedia.org/wiki/Queen_Street,_Auckland", note: "asphalt, the first of any street in the country"}
+    - {until: "1843", source: "https://en.wikipedia.org/wiki/Queen_Street,_Auckland", note: "a first surface of broken stone"}
+  maker: {value: Felton Mathew, role: designer, source: "https://en.wikipedia.org/wiki/Queen_Street,_Auckland", note: "the surveyor whose plan it follows"}
+  stood: {from: "1841", source: "https://en.wikipedia.org/wiki/Queen_Street,_Auckland", note: "when the first wooden houses went up along it"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/queen-street", note: "a street, open at any time"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/queen-street"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Queen_Street,_Auckland"
+  picture: "1-NZ-Street-of-Auckland.jpg"
+  line: [{osm: way/51185933}, {osm: way/52729127}, {osm: way/52729793}, {osm: way/53119724}, {osm: way/117903495}, {osm: way/120759816}, {osm: way/448066398}, {osm: way/448066400}, {osm: way/448067166}, {osm: way/448067167}, {osm: way/448069948}, {osm: way/448069949}, {osm: way/450043910}, {osm: way/600802558}, {osm: way/620733914}, {osm: way/620733915}, {osm: way/620733916}, {osm: way/620733917}, {osm: way/620918961}, {osm: way/781449828}, {osm: way/822848016}, {osm: way/1054950663}, {osm: way/1054952877}, {osm: way/1054952879}, {osm: way/1060960693}, {osm: way/1090895533}, {osm: way/1189277859}, {osm: way/1189277860}, {osm: way/1192544911}, {osm: way/1192548092}, {osm: way/1192548093}, {osm: way/1192548094}, {osm: way/1192548100}, {osm: way/1192548107}, {osm: way/1192548109}, {osm: way/1192548110}, {osm: way/1192548111}, {osm: way/1192548112}, {osm: way/1192548114}, {osm: way/1250664764}, {osm: way/1387937287}, {osm: way/1422399732}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Queen_Street,_Auckland"
+  - "https://www.aucklandnz.com/explore/queen-street"
+  - "https://www.wikidata.org/wiki/Q765971"
+unmodelled: []
+notes: |
+  The main street of the centre, from the ferries uphill to Karangahape Road. Shops, banks and offices line the lower half; the Civic theatre, Aotea Square and the Town Hall come further up.
+  Older buildings of its lower half: the Strand Arcade of 1900 by Arthur Pollard Wilson, the Dilworth Building of 1927 by Gummer and Ford, and the front of the Bank of New Zealand of 1865.
+  It was laid over a stream, the Waihorotiu, which the town made into a canal and then, from the 1870s, covered. The street is named after Queen Victoria.
+  Trams ran here from 1902 to 1956. The street has seen many marches; in 1932 one of the unemployed turned into a riot, and there was another riot beside it on Aotea Square in 1984.
+  On 20 July 2023 a gunman killed two people on a building site at its lower end and died himself.

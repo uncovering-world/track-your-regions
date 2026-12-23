@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: odyssey-sensory-maze
+statements:
+  name: Odyssey Sensory Maze
+  alias: [Odyssey Maze]
+  shape: point
+  location: {value: {lat: -36.85137, lon: 174.763906}, source: "https://www.aucklandnz.com/explore/odyssey-maze"}
+  address: "lower basement, Metro Centre, 291-297 Queen Street, Auckland"
+  placed_in: New Zealand > Auckland
+  within: {value: queen-street, source: "https://www.aucklandnz.com/explore/odyssey-maze"}
+  construction: {until: "2024-02~", source: "https://concreteplayground.com/auckland/?p=941630", note: "built anew with 19 rooms; a page of 19 February 2024 has it just open"}
+  use: {value: indoor maze, from: "2024-02~", source: "https://concreteplayground.com/auckland/?p=941630", note: "as built anew; an earlier one was destroyed by the floods of 2023"}
+  stood: true
+  access: {value: open, source: "https://www.aucklandnz.com/explore/odyssey-maze", note: "Sunday to Thursday 10:00-21:00, Friday and Saturday 10:00-22:00 (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/odyssey-maze"
+  picture: {rule: "one of the lit rooms of the maze, or its door in the Metro Centre", note: "no picture of it was found on Commons in December 2026"}
+kinds: {}
+sources:
+  - "https://www.aucklandnz.com/explore/odyssey-maze"
+  - "https://concreteplayground.com/auckland/?p=941630"
+unmodelled:
+  - fact: "Odyssey Sensory Maze in Auckland is an indoor maze of 19 rooms with light, sound and scent, where visitors look for the way out"
+    class: no-kind
+    missing: "a kind for a hall of one thrill or sport that is no theme park"
+notes: |
+  An indoor maze in a basement on Queen Street. One looks for the way out through 19 rooms with lights, sounds, scents and illusions: a spaceship, moving lava, a cave of glow-worms, an Egyptian pyramid and a doom room made to frighten.
+  The first maze was destroyed by the floods of 2023, and the owners built the whole anew.
+  The building was called Sky World Entertainment Centre in 2024, and the city's tourist page has it as Metro Centre. No page read says when the first maze was opened, and no Wikidata item was found.

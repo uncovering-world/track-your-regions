@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: herne-bay
+ids: {wikidata: Q5742317}
+statements:
+  name: Herne Bay
+  shape: area
+  location: {lat: -36.847, lon: 174.726}
+  placed_in: New Zealand > Auckland
+  construction: {until: "1928", source: "https://en.wikipedia.org/wiki/Herne_Bay,_New_Zealand", note: "Williamson House, at 237 Jervois Road"}
+  maker: {value: James Walter Chapman-Taylor, role: architect, source: "https://en.wikipedia.org/wiki/Herne_Bay,_New_Zealand", note: "Williamson House"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/herne-bay", note: "a suburb between the shore and Ponsonby"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/herne-bay"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Herne_Bay,_New_Zealand"
+  picture: "Jervois Road,Herne Bay (14143345805).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.aucklandnz.com/explore/herne-bay"
+  - "https://en.wikipedia.org/wiki/Herne_Bay,_New_Zealand"
+  - "https://www.wikidata.org/wiki/Q5742317"
+unmodelled: []
+notes: |
+  A wealthy suburb of large wooden villas above the harbour, with small beaches below and the cafés and shops of Jervois Road. In 2015 and again in 2021 it was ranked the dearest suburb of New Zealand.
+  From the 1850s well-to-do families built marine villas here that were reached by boat, each with its own jetty. Their grounds were cut up round 1900 and filled with the houses one sees today.
+  It is named after the seaside resort in Kent. No page read gives a year in which it began.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: duck-island
+statements:
+  name: Duck Island
+  alias: [Duck Island Ice Cream]
+  shape: point
+  location: {value: {lat: -36.85439, lon: 174.74508}, source: "https://www.aucklandnz.com/explore/duck-island"}
+  address: "1/182 Ponsonby Road, Ponsonby, Auckland"
+  placed_in: New Zealand > Auckland
+  within: {value: ponsonby, source: "https://www.aucklandnz.com/explore/duck-island"}
+  founded: {from: "2015", source: "https://www.duckislandicecream.co.nz/scoop-stores", note: "the firm, whose first shop was opened in Hamilton East on the first day of that winter"}
+  use: {value: ice cream parlour, source: "https://www.duckislandicecream.co.nz/scoop-stores"}
+  stood: true
+  access: {value: open, source: "https://www.aucklandnz.com/explore/duck-island", note: "Sunday to Wednesday 11:00-22:30, Thursday to Saturday 11:00-23:30 (page of December 2026)"}
+  visible: something
+  website: "https://www.duckislandicecream.co.nz/"
+  picture: {rule: "the shop at 182 Ponsonby Road, or a scoop served there", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.aucklandnz.com/explore/duck-island"
+  - "https://www.duckislandicecream.co.nz/scoop-stores"
+  - "https://www.duckislandicecream.co.nz/"
+  - "https://www.duckislandicecream.co.nz/about-us"
+  - "https://www.duckislandicecream.co.nz/homepage"
+unmodelled:
+  - fact: "Duck Island sells its ice cream in four shops of Auckland, at Ponsonby, Newmarket, Britomart and Takapuna, and in other cities"
+    class: one-of-many-places
+    missing: "a business with several shops of one name: the file can stand at one of them only"
+notes: |
+  Ice cream in odd and lovely flavours: white chocolate and miso, toasted marshmallow, fairy bread. A large part of the list is without milk.
+  Friends, cooks among them, began it in the Waikato in 2015, so its first home is not here. The file stands at the shop on Ponsonby Road, the one the city's tourist page gives as its address, though its text says Takapuna; the firm's own list has a shop at both.
+  No page read says when this shop was opened, and no Wikidata item of the firm was found.

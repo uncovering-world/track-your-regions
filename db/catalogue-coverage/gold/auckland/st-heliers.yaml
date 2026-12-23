@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-heliers
+ids: {wikidata: Q7401357}
+statements:
+  name: St Heliers
+  alias: [St Heliers Bay]
+  shape: area
+  location: {lat: -36.854, lon: 174.863}
+  placed_in: New Zealand > Auckland
+  founded: {from: "188X", source: "https://en.wikipedia.org/wiki/St_Heliers", note: "a land company bought the bay in November 1881, and a model seaside suburb was planned in the middle of the 1880s"}
+  construction: {until: "185X~", source: "https://en.wikipedia.org/wiki/St_Heliers", note: "the homestead Glen Orchard, believed to be of the 1850s"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/st-heliers", note: "a suburb at the end of Tāmaki Drive, with a public beach; about 60 minutes on foot from Mission Bay"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/st-heliers"
+  wikipedia_url: "https://en.wikipedia.org/wiki/St_Heliers"
+  picture: "St Heliers.jpg"
+kinds:
+  neighbourhoods: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/St_Heliers"
+  - "https://www.aucklandnz.com/explore/st-heliers"
+  - "https://www.wikidata.org/wiki/Q7401357"
+unmodelled: []
+notes: |
+  A seaside suburb with a village of cafés behind a sandy beach, at the eastern end of Tāmaki Drive. Families come for the rock pools at low tide and the playground.
+  Achilles Point, a cliff beyond the beach, was named in 1940 for the ship HMS Achilles, which fought the German Admiral Graf Spee in December 1939. The Point-to-Point Walkway leads through bush, mangroves and farmland to Point England in three to four hours.
+  The name was proposed by Major Walmsley, who ran a stud farm here from 1879 and was reminded of Saint Helier in Jersey, by the article. The land company built a pier of 460 metres in 1882 and then failed; day trippers came by boat all the same.
+  The road along the shore came in 1932. The run Round the Bays ends here each year. No page read says whether the beach is patrolled.

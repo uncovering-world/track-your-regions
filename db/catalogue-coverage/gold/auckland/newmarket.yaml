@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: newmarket
+ids: {wikidata: Q664903}
+statements:
+  name: Newmarket
+  alias: [{value: Te Tī Tūtahi, lang: mi, source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand"}]
+  shape: area
+  location: {lat: -36.869862, lon: 174.777578}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1841-06", source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand", note: "when the land was first divided into plots; the name came later, from the livestock market"}
+  construction:
+    - {from: "2008", until: "2010-01", source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand", note: "the railway station, opened on 14 January 2010"}
+    - {until: "1969", source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand", note: "the steel sculpture on Lumsden Green"}
+    - {until: "1966", source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand", note: "the viaduct of the Southern Motorway"}
+    - {from: "1939", until: "1940", source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand", note: "the Olympic Pool, much altered since by a cinema built over it"}
+    - {until: "1910", source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand", note: "the former post office on Broadway"}
+  maker:
+    - {value: Opus International Consultants, role: architect, source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand", note: "the station of 2010"}
+    - {value: Marte Szirmay, role: artist, source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand", note: "the sculpture on Lumsden Green"}
+    - {value: N. F. Alcock, role: designer, source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand", note: "the Olympic Pool; the borough's engineer"}
+    - {value: John Campbell, role: architect, source: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand", note: "the former post office"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/te-ti-tutahi-newmarket", note: "a quarter of the city"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/te-ti-tutahi-newmarket"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand"
+  picture: "Broadway In Newmarket.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand"
+  - "https://www.aucklandnz.com/explore/te-ti-tutahi-newmarket"
+  - "https://www.aucklandnz.com/explore/newmarket-shopping"
+  - "https://www.wikidata.org/wiki/Q664903"
+unmodelled: []
+notes: |
+  A shopping quarter with more than 600 stores: Broadway is its main street, fashion and cafés are in Teed Street and the lanes, and there is the big Westfield mall.
+  Livestock was sold here from the 1850s, at what was then the new market. It was a borough of its own from 1885 to 1989.
+  The Māori name means the cabbage tree standing alone, after a tree that stood here until 1908.
+  The Olympic Pool, an art deco building opened in 1940, was used for the British Empire Games of 1950.
+  The old mansion Highwic is in this quarter and has a file of its own.

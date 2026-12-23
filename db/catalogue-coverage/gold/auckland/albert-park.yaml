@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: albert-park
+ids: {wikidata: Q4710966}
+statements:
+  name: Albert Park
+  shape: area
+  location: {lat: -36.8507, lon: 174.7675}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {until: "1953", source: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland", note: "the floral clock near the Princes Street exit"}
+    - {until: "1941", source: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland", note: "air raid tunnels under the park, sealed before the war was over"}
+    - {from: "1900", until: "1901", source: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland", note: "the bandstand"}
+    - {until: "1900", source: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland", note: "the marble Love breaking the sword of hate"}
+    - {until: "1897", source: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland", note: "the bronze statue of Queen Victoria"}
+    - {until: "1881", source: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland", note: "the cast iron fountain, brought from Great Britain"}
+  maker:
+    - {value: James Slater, role: designer, source: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland", note: "winner of the competition for the park's design in 1881"}
+    - {value: Francis J Williamson, role: artist, source: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland", note: "the bronze Queen Victoria of 1897, and the marble Sir George Grey, moved here from outside the Town Hall"}
+    - {value: Andrea Carlo Lucchesi, role: artist, source: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland", note: "the marble Love breaking the sword of hate, 1900"}
+  use:
+    - {value: public park, from: "188X", source: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland", note: "trees were planted in 1880, the design was chosen in 1881, and the layout has changed little since 1882"}
+    - {value: "barracks (Albert Barracks)", from: "1845", until: "1870", source: "https://www.aucklandnz.com/explore/albert-park", note: "the year they were built; the English article has the decision to close them in 1870"}
+    - {value: "Māori village (Rangipuke)", until: "", source: "https://www.aucklandnz.com/explore/albert-park", note: "before the European settlement"}
+  stood: {from: "188X", source: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland", note: "the decade in the article's table"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/albert-park", note: "24 hours a day (page of December 2026)"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/albert-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Albert_Park,_Auckland"
+  picture: "Albert Park fountain.JPG"
+  outline: {osm: relation/9636962}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Albert_Park,_Auckland"
+  - "https://www.aucklandnz.com/explore/albert-park"
+  - "https://de.wikipedia.org/wiki/Albert_Park_(Auckland)"
+  - "https://www.wikidata.org/wiki/Q4710966"
+unmodelled:
+  - fact: "Thomas Pearson, superintendent of the city's parks, lived in the caretaker's cottage in Albert Park after 1906 and died there in 1931"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A Victorian park on a hill just above Queen Street, with paths that lead off from a central fountain, old trees, statues and a bandstand. The university and the art gallery are beside it.
+  Rangipuke, a Māori village, stood here, with the fortified Te Horotiu Pā at the north-west. The English article also names a Waiohua settlement, Mangahekea, that Ngāti Whātua sacked in the 1740s.
+  A piece of the garrison's ground, 15 acres, was set aside for the park when the barracks went. By the German article the city council took the area over in 1879 and the barracks were pulled down in 1880.
+  The tunnels of 1941 run below. They have been closed since the war.

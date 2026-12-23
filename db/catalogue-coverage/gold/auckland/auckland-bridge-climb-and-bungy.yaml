@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-bridge-climb-and-bungy
+statements:
+  name: Auckland Bridge Climb and Bungy
+  alias: [Auckland Bridge Climb, Auckland Bridge Bungy]
+  shape: none
+  placed_in: {value: New Zealand > Auckland, source: judgement, note: "the bridge's"}
+  held_at: {value: auckland-harbour-bridge, source: "https://www.bungy.co.nz/auckland/auckland-bridge"}
+  access: {value: open, source: "https://www.bungy.co.nz/auckland/auckland-bridge", note: "every day, not on Christmas Day: the bungy 9:00-16:30, the climb 9:30-16:30; the climb 165 dollars, a child 125, from 7 years of age; the bungy 260 dollars, from 10; to be booked, from the house at 105 Curran Street Extension, Westhaven Marina (page of December 2026)"}
+  website: "https://www.bungy.co.nz/auckland/auckland-bridge"
+  picture: {rule: "climbers in their suits on the arch of the bridge, or a jumper below it", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.bungy.co.nz/auckland/auckland-bridge"
+  - "https://www.bungy.co.nz/auckland/auckland-bridge/auckland-bridge-climb"
+  - "https://www.bungy.co.nz/auckland/auckland-bridge/auckland-bridge-bungy"
+  - "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge"
+  - "https://en.wikipedia.org/wiki/A._J._Hackett"
+unmodelled: []
+notes: |
+  Two ways to know the Harbour Bridge closely, both run by the firm of A. J. Hackett. A guide leads one over the arch to its top, about two hours in all; or one jumps 40 metres from a pod hung under the arch, down to the harbour, and may touch the water.
+  The firm gives the top as 64 metres above the water on one page and as 67 on another. It is the only bungy jump in Auckland. Friends may watch from the pod for 20 dollars.
+  As the bridge has no footpath, a tour like this is the only way to walk on it. No page read gives the year in which either was opened. Hackett himself jumped from this bridge in the late 1980s, before he had a firm, and a film of 2002 shows the first bungy jump from it, by the articles on him and on the bridge.

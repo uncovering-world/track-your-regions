@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: harbour-cruise-on-the-waitemata
+statements:
+  name: Harbour cruise on the Waitematā
+  alias: [Auckland harbour cruise]
+  shape: none
+  is_class: true
+  placed_in: {value: New Zealand > Auckland, source: "https://www.aucklandnz.com/explore/viaduct-waterfront"}
+  held_at:
+    - {value: waitemata-harbour, source: "https://www.exploregroup.co.nz/auckland/auckland-harbour-sailing/"}
+    - {value: viaduct-harbour, source: "https://www.exploregroup.co.nz/auckland/auckland-harbour-sailing/", note: "where the boats of Explore leave"}
+    - {value: new-zealand-maritime-museum, source: "https://www.aucklandnz.com/events/all-events/ted-ashby-sailings", note: "where the scow Ted Ashby leaves"}
+  access: {value: open, source: "https://www.aucklandnz.com/events/all-events/ted-ashby-sailings", note: "by ticket; the Ted Ashby Tuesday to Sunday at 11:30 and 13:30, one hour. Explore sails at 15:15, on some summer days at 10:30 too, for an hour and a half, 115 dollars, 70 for those of 5 to 15, by https://www.exploregroup.co.nz/auckland/auckland-harbour-sailing/ (pages of December 2026)"}
+  picture: "Ted Ashby (55029576783).jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.aucklandnz.com/explore/viaduct-waterfront"
+  - "https://www.exploregroup.co.nz/auckland/auckland-harbour-sailing/"
+  - "https://www.aucklandnz.com/events/all-events/ted-ashby-sailings"
+  - "https://en.wikipedia.org/wiki/New_Zealand_Maritime_Museum"
+  - "https://www.exploregroup.co.nz/auckland/auckland-harbour-dinner-sailing/"
+  - "https://www.exploregroup.co.nz/auckland/auckland-harbour-dining-cruise/"
+  - "https://www.aucklandnz.com/events/all-events/breeze-sailing"
+unmodelled:
+  - fact: "Several boats take people out on the Waitematā Harbour, from the Viaduct, the Maritime Museum and other wharves"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  An hour or an evening on the water, past the skyline and under the Harbour Bridge. The Maritime Museum takes people out on the Ted Ashby, a copy of a scow of the late 19th century that was built for the museum in 1993, and on some days on the brigantine Breeze.
+  The firm Explore sails with yachts of 50 feet from the Viaduct, in the afternoon or, until 8 January 2027, with a dinner of two and a half hours for 180 dollars. From 9 January the dinner is on its boat Peretū, of three levels, with a dining room and an open deck, for 195. Children under five are not taken to the dinners.

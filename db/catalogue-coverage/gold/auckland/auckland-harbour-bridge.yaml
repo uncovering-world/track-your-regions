@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-harbour-bridge
+ids: {wikidata: Q758638}
+statements:
+  name: Auckland Harbour Bridge
+  shape: line
+  line: {osm: way/302049182}
+  length_km: {value: 1.02, source: "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge", note: "1,020 metres; the German article has 1.15 km"}
+  location: {lat: -36.82944, lon: 174.74639}
+  placed_in: New Zealand > Auckland
+  construction:
+    - {from: "1967", until: "1969-09", source: "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge", note: "two more lanes hung on each side, the clip-ons; the eastern pair was ready in January 1969, and both were opened on 23 September"}
+    - {from: "1954-10", until: "1959-04", source: "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge", note: "the bridge of four lanes"}
+  maker:
+    - {value: Freeman Fox & Partners, role: designer, source: "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge", note: "the German article names Gilbert Roberts and William Brown of the firm"}
+    - {value: Dorman Long, role: builder, source: "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge"}
+    - {value: Cleveland Bridge & Engineering Company, role: builder, source: "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge"}
+    - {value: Ishikawajima-Harima Heavy Industries, role: builder, source: "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge", note: "the clip-ons"}
+  stood: {from: "1959-05-30", source: "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge", note: "the day it was opened"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge", note: "for motor traffic, without a toll since 1984; on foot only on a guided tour. The northbound clip-on lanes close from 26 December 2026 to 11 January 2027 for resurfacing and structural work, by https://www.1news.co.nz/2026/12/24/motorists-warned-harbour-bridge-roadworks-could-add-an-hour-to-journeys/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge"
+  picture: "Auckland Harbour Bridge Watchman.jpg"
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Auckland_Harbour_Bridge"
+  - "https://www.aucklandnz.com/explore/auckland-harbour-bridge"
+  - "https://de.wikipedia.org/wiki/Auckland_Harbour_Bridge"
+  - "https://www.1news.co.nz/2026/12/24/motorists-warned-harbour-bridge-roadworks-could-add-an-hour-to-journeys/"
+  - "https://www.bungy.co.nz/auckland/auckland-bridge"
+  - "https://www.wikidata.org/wiki/Q758638"
+unmodelled: []
+notes: |
+  Eight lanes over the Waitematā between the city and the North Shore, over a steel arch. Its longest span is 243.8 metres.
+  It was opened with four lanes, and without the footpaths that a royal commission had asked for. Ten years later the Japanese firm Ishikawajima-Harima hung two lanes on each side; people call them the Nippon clip-ons.
+  There is still no way over on foot or by bicycle: plans of 2016 and 2021 were not built. The city's tourist page says that one may cross on foot or by bike, which the article does not bear out.
+  A climb over the arch and a bungy jump from under it have a file of their own. Since November 2017 coloured lights play on it on special occasions.

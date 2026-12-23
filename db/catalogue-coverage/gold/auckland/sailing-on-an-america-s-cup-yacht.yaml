@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sailing-on-an-america-s-cup-yacht
+statements:
+  name: "Sailing on an America's Cup yacht"
+  alias: ["America's Cup Sailing Experience"]
+  shape: none
+  placed_in: {value: New Zealand > Auckland, source: "https://www.exploregroup.co.nz/auckland/americas-cup-sailing-experience/"}
+  held_at:
+    - {value: waitemata-harbour, source: "https://www.exploregroup.co.nz/auckland/americas-cup-sailing-experience/"}
+    - {value: viaduct-harbour, source: "https://www.exploregroup.co.nz/auckland/americas-cup-sailing-experience/", note: "where one checks in, at the firm's kiosk at the end of Quay Street"}
+  access: {value: open, source: "https://www.exploregroup.co.nz/auckland/americas-cup-sailing-experience/", note: "two hours, to be booked, from 10 years of age; November to March at 11:00 and 14:00, April to October at 13:00, changed with the tides; 215 dollars, 165 for those of 10 to 15 (page of December 2026)"}
+  website: "https://www.exploregroup.co.nz/auckland/americas-cup-sailing-experience/"
+  picture: "12-metre class America's Cup sailboats, Auckland - 1120.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.exploregroup.co.nz/auckland/americas-cup-sailing-experience/"
+  - "https://www.aucklandnz.com/explore/explore-groups-americas-cup-sailing-experience"
+  - "https://en.wikivoyage.org/wiki/Auckland/Central"
+unmodelled: []
+notes: |
+  Two hours on the harbour in a real racing yacht of the America's Cup, NZL 41, with a crew that lets guests steer and work the grinders. No one needs to have sailed before; one may also just sit and look.
+  The firm Explore runs it. The yacht has been given an electric motor.
+  Auckland was the host of the cup in 2000 and in 2021.

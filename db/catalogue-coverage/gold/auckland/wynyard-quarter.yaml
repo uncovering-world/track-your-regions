@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wynyard-quarter
+ids: {wikidata: Q16903758}
+statements:
+  name: Wynyard Quarter
+  alias: [Tank Farm, Western Reclamation]
+  shape: area
+  location: {lat: -36.8412, lon: 174.756}
+  placed_in: New Zealand > Auckland
+  founded: {from: "2011-08", source: "https://en.wikipedia.org/wiki/Wynyard_Quarter", note: "when the new quarter was opened to the public"}
+  construction:
+    - {from: "2010", until: "2011-08", source: "https://en.wikipedia.org/wiki/Wynyard_Quarter", note: "Jellicoe Street, North Wharf, Silo Park and the footbridge to the Viaduct"}
+    - {until: "1930", source: "https://en.wikipedia.org/wiki/Wynyard_Quarter", note: "the last part of the land won from the harbour"}
+  use:
+    - {value: "storage of petrol and other liquids (the Tank Farm)", from: "193X", source: "https://www.silopark.co.nz/history", note: "a good part of the ground was still covered by tanks in 2012, by the English article; no page read says when the last went"}
+    - {value: timber trade, until: "193X", source: "https://www.silopark.co.nz/history"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/wynyard-quarter", note: "ten minutes on foot from the ferry terminal by way of the footbridge Wynyard Crossing, by https://www.silopark.co.nz/location"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/wynyard-quarter"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wynyard_Quarter"
+  picture: "North Wharf And People Crowds.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wynyard_Quarter"
+  - "https://www.silopark.co.nz/history"
+  - "https://www.aucklandnz.com/explore/wynyard-quarter"
+  - "https://www.silopark.co.nz/location"
+  - "https://www.aucklandnz.com/explore/karanga-plaza-harbour-pool-(brownys-pool)"
+  - "https://www.wikidata.org/wiki/Q16903758"
+unmodelled: []
+notes: |
+  A former industrial wharf turned into a quarter of restaurants, offices and flats on the water, west of the Viaduct. The restaurants stand in a row on North Wharf; behind them are the fish market, a playground and Silo Park with its cement silos.
+  The ground was won from the harbour bit by bit and finished in 1930. It served the timber trade, then tanks of petrol and chemicals.
+  The first streets were ready for the Rugby World Cup of 2011, and the building goes on.
+  At Karanga Plaza there is a pool in the harbour for swimming. An old tram makes a loop round the quarter on Sundays and has a file of its own.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ponsonby
+ids: {wikidata: Q7227974}
+statements:
+  name: Ponsonby
+  alias:
+    - {value: Te Rimu Tahi, lang: mi, source: "https://en.wikipedia.org/wiki/Ponsonby,_New_Zealand", note: "the lone rimu tree, after one that is said to have stood where Ponsonby Road meets Karangahape Road"}
+    - {value: Dedwood, from: "1845", until: "1873", source: "https://en.wikipedia.org/wiki/Ponsonby,_New_Zealand", note: "of the part now called Three Lamps"}
+  shape: area
+  location: {lat: -36.8524, lon: 174.739}
+  placed_in: New Zealand > Auckland
+  founded: {from: "1845", source: "https://en.wikipedia.org/wiki/Ponsonby,_New_Zealand", note: "when the land was first divided into plots"}
+  construction:
+    - {until: "1912", source: "https://en.wikipedia.org/wiki/Ponsonby,_New_Zealand", note: "the post office at Three Lamps"}
+    - {from: "1905", until: "1906", source: "https://en.wikipedia.org/wiki/Ponsonby,_New_Zealand", note: "the Leys Institute, a library and a gymnasium"}
+  maker:
+    - {value: Robert Martin Watt, role: architect, source: "https://en.wikipedia.org/wiki/Ponsonby,_New_Zealand", note: "the Leys Institute"}
+    - {value: John Campbell, role: architect, source: "https://en.wikipedia.org/wiki/Ponsonby,_New_Zealand", note: "the post office"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/ponsonby", note: "a quarter of the city, to the west of the centre"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/ponsonby"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ponsonby,_New_Zealand"
+  picture: "Upper Ponsonby Road Three Lamps.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ponsonby,_New_Zealand"
+  - "https://www.aucklandnz.com/explore/ponsonby"
+  - "https://www.aucklandnz.com/explore/ponsonby-road"
+  - "https://www.aucklandnz.com/explore/ponsonby-central"
+  - "https://www.wikidata.org/wiki/Q7227974"
+unmodelled:
+  - fact: "The painter Charles Blomfield lived at 40 Wood Street in Ponsonby, and the suffragist Amey Daldy, the dancer Freda Stark and the singer Lorde lived in the suburb"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A suburb on a ridge west of the centre, known for the bars, restaurants and small shops of its main street, Ponsonby Road, with the food hall Ponsonby Central and, at its northern end, the corner called Three Lamps.
+  It was a working-class suburb until better-off people began to move in, in the 1970s. Many families from the Pacific islands had settled here, and the Polynesian Panthers were founded here in 1971. From 1973 to 1979 immigration raids at dawn were aimed above all at Pacific Islanders, by the English article.
+  At Three Lamps stand the Leys Institute of 1905-1906, a library and a gymnasium by Robert Martin Watt, and the post office of 1912 by John Campbell.
+  The houses of Franklin Road have been hung with lights before Christmas since 1992.

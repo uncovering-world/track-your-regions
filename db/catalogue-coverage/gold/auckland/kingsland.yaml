@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kingsland
+ids: {wikidata: Q6413252}
+statements:
+  name: Kingsland
+  alias: [{value: Ngā Anawai, lang: mi, source: "https://en.wikipedia.org/wiki/Kingsland,_New_Zealand", note: "of much of its ground, for the caves with water in the lava"}]
+  shape: area
+  location: {lat: -36.8719, lon: 174.745}
+  placed_in: New Zealand > Auckland
+  founded: {from: "188X", source: "https://en.wikipedia.org/wiki/Kingsland,_New_Zealand", note: "when John McElwain's farm was sold in plots; 227 were laid out in 1882"}
+  construction:
+    - {until: "1915", source: "https://en.wikipedia.org/wiki/Kingsland,_New_Zealand", note: "the Theatre Royal, now a shop"}
+    - {until: "1914", source: "https://en.wikipedia.org/wiki/Kingsland,_New_Zealand", note: "the Portland Buildings"}
+    - {until: "1911", source: "https://en.wikipedia.org/wiki/Kingsland,_New_Zealand", note: "the post office; the same article has 1912 in its history"}
+    - {until: "1897", source: "https://en.wikipedia.org/wiki/Kingsland,_New_Zealand", note: "Trinity Methodist Church"}
+  maker: {value: John Campbell, role: architect, source: "https://en.wikipedia.org/wiki/Kingsland,_New_Zealand", note: "the post office"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/kingsland", note: "a suburb with its own railway station, beside Eden Park"}
+  visible: something
+  website: "https://www.aucklandnz.com/explore/kingsland"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kingsland,_New_Zealand"
+  picture: "W part of Kingsland from above Bond St.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kingsland,_New_Zealand"
+  - "https://www.aucklandnz.com/explore/kingsland"
+  - "https://www.aucklandnz.com/collections/top-spots-in-kingsland"
+  - "https://www.wikidata.org/wiki/Q6413252"
+unmodelled: []
+notes: |
+  A small village of cafés, bars and odd shops on New North Road, with historic shop fronts, wooden bungalows and street art. It fills up on match nights, for the stadium Eden Park is next to it.
+  The railway came in 1880 and the tram in 1903. The shops are mostly from before the First World War and the years between the wars, and signs on their walls tell their stories.
+  The Northwestern Motorway cut the suburb off from its neighbours to the north in the 1970s.

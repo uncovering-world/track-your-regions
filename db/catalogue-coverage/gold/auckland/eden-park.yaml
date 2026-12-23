@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eden-park
+ids: {wikidata: Q312411}
+statements:
+  name: Eden Park
+  shape: area
+  location: {lat: -36.87528, lon: 174.745}
+  address: "42 Reimers Avenue, Kingsland, Auckland"
+  placed_in: New Zealand > Auckland
+  within: {value: kingsland, source: "https://www.aucklandnz.com/explore/eden-park-stadium-tour", note: "on the boundary with Mount Eden, by the English article"}
+  construction:
+    - {from: "2008", until: "2010-10", source: "https://en.wikipedia.org/wiki/Eden_Park", note: "a south stand of three tiers in place of the old south and west stands, and an east stand in place of the terraces"}
+    - {until: "1958", source: "https://en.wikipedia.org/wiki/Eden_Park", note: "the former South Stand"}
+    - {until: "1956", source: "https://en.wikipedia.org/wiki/Eden_Park", note: "the former West Stand"}
+    - {until: "1914", source: "https://en.wikipedia.org/wiki/Eden_Park", note: "a second stand, for members"}
+    - {until: "1913", source: "https://en.wikipedia.org/wiki/Eden_Park", note: "the first grandstand, for 2,500 people"}
+  maker:
+    - {value: HOK Sport (now Populous), role: architect, source: "https://en.wikipedia.org/wiki/Eden_Park", note: "the rebuilding for the World Cup of 2011"}
+    - {value: Connell Wagner (now Aurecon), role: designer, source: "https://en.wikipedia.org/wiki/Eden_Park", note: "the engineers of the same rebuilding"}
+    - {value: Arekatera Maihi, role: artist, source: "https://en.wikipedia.org/wiki/Kingsland,_New_Zealand", note: "the four carvings at the main gates"}
+  use:
+    - {value: rugby ground, from: "1913", source: "https://en.wikipedia.org/wiki/Eden_Park"}
+    - {value: cricket ground, from: "1903", source: "https://en.wikipedia.org/wiki/Eden_Park"}
+  stood: {from: "1903", source: "https://www.aucklandnz.com/explore/eden-park-stadium-tour", note: "the year the ground was opened; the English article's table has 1900, when sport was first played here"}
+  access: {value: open, source: "https://edenpark.co.nz/tours", note: "a guided tour of 90 minutes Thursday to Sunday at 14:00, 55 dollars an adult, children of 5 and under free (page of November 2026); to a match or a concert with its ticket"}
+  visible: something
+  website: "https://edenpark.co.nz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eden_Park"
+  picture: "Eden Park at Dusk, 2013.jpg"
+  outline: {osm: way/96906574}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://www.aucklandnz.com/explore/eden-park-stadium-tour"
+  - "https://en.wikipedia.org/wiki/Eden_Park"
+  - "https://edenpark.co.nz/tours"
+  - "https://edenpark.co.nz/"
+  - "https://edenpark.co.nz/about"
+  - "https://www.aucklandnz.com/explore/eden-park"
+  - "https://www.aucklandnz.com/explore/eden-park-rooftop-walk"
+  - "https://de.wikipedia.org/wiki/Eden_Park"
+  - "https://www.wikidata.org/wiki/Q312411"
+  - "https://en.wikipedia.org/wiki/Kingsland,_New_Zealand"
+unmodelled: []
+notes: |
+  New Zealand's national stadium, with room for close to 50,000: rugby in winter, cricket in summer, and concerts. Kingsland station is right next to it.
+  The All Blacks have not lost a test here since 1994, by the English article. It held the final of the first Rugby World Cup in 1987 and that of 2011, and was the first stadium to hold two.
+  In 1981 a light plane dropped flour bombs on the field during the last test against South Africa, as part of the protests against the tour and apartheid.
+  The opening and the athletics of the British Empire Games of 1950 were here. Concerts came back in 2021, with the band Six60.
+  A walk on the roof, 34 metres above the field, is sold as well. A further rebuilding in three stages, called Eden Park 2.1, is planned; the West Stand is being redeveloped, by the park's own page.

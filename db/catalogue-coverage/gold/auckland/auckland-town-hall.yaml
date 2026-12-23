@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auckland-town-hall
+ids: {wikidata: Q1391825}
+statements:
+  name: Auckland Town Hall
+  shape: point
+  location: {lat: -36.852686, lon: 174.763491}
+  address: "301-317 Queen Street, Auckland"
+  placed_in: New Zealand > Auckland
+  within: {value: queen-street, source: "https://www.aucklandlive.co.nz/venue/auckland-town-hall", note: "next to Aotea Square"}
+  construction:
+    - {from: "2008", until: "2010-03-21", source: "https://en.wikipedia.org/wiki/Auckland_Town_Hall", note: "the organ, taken down and built anew"}
+    - {from: "1969", until: "1970", source: "https://en.wikipedia.org/wiki/Auckland_Town_Hall", note: "the organ, much altered"}
+    - {from: "1957", until: "1960", source: "https://en.wikipedia.org/wiki/Auckland_Town_Hall", note: "offices altered, and a carved wooden sound reflector put up in the large hall"}
+    - {from: "1909-02-24", until: "1911", source: "https://en.wikipedia.org/wiki/Auckland_Town_Hall"}
+  maker:
+    - {value: J. J. & E. J. Clark, role: architect, source: "https://www.heritage.org.nz/list-details/549/Listing", note: "of Melbourne"}
+    - {value: Ferguson and Malcolm, role: builder, source: "https://www.heritage.org.nz/list-details/549/Listing"}
+    - {value: Norman and Beard, role: builder, source: "https://en.wikipedia.org/wiki/Auckland_Town_Hall", note: "the organ of 1911, of Norwich"}
+    - {value: Edwin Lemare, role: designer, source: "https://en.wikipedia.org/wiki/Auckland_Town_Hall", note: "the organ of 1911"}
+    - {value: Orgelbau Klais, role: builder, source: "https://en.wikipedia.org/wiki/Auckland_Town_Hall", note: "the organ as rebuilt, with parts of that of 1911; unveiled on 21 March 2010"}
+  use:
+    - {value: hall for concerts and meetings, from: "1911", source: "https://en.wikipedia.org/wiki/Auckland_Town_Hall", note: "home of the orchestra Auckland Philharmonia since February 2016"}
+    - {value: offices of the city council, from: "1911", until: "1965", source: "https://www.heritage.org.nz/list-details/549/Listing", note: "moved to a building of their own on Greys Avenue; the council still debates here"}
+  stood: {from: "1911-12-14", source: "https://en.wikipedia.org/wiki/Auckland_Town_Hall", note: "the day it was opened"}
+  access: {value: open, source: "https://www.aucklandlive.co.nz/venue/auckland-town-hall", note: "to a concert with its ticket, from 90 minutes before; there are guided tours, by https://www.aucklandnz.com/events/all-events/auckland-town-hall-tours"}
+  visible: something
+  website: "https://www.aucklandlive.co.nz/venue/auckland-town-hall"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auckland_Town_Hall"
+  picture: "Aucklandtownhall.jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://www.aucklandlive.co.nz/venue/auckland-town-hall"
+  - "https://en.wikipedia.org/wiki/Auckland_Town_Hall"
+  - "https://www.heritage.org.nz/list-details/549/Listing"
+  - "https://www.aucklandnz.com/events/all-events/auckland-town-hall-tours"
+  - "https://www.aucklandnz.com/explore/auckland-town-hall"
+  - "https://de.wikipedia.org/wiki/Auckland_Town_Hall"
+  - "https://www.wikidata.org/wiki/Q1391825"
+unmodelled: []
+notes: |
+  A wedge of pale stone with a clock tower at its point, on a three-cornered plot beside Aotea Square. The council's chamber was in front; behind are two halls, and the Great Hall is held to have some of the finest acoustics in the world.
+  The Great Hall follows the old Gewandhaus of Leipzig, by the German article. Its organ has more than 5,000 pipes and is the largest musical instrument of the country.
+  It was the first town hall built as such in Auckland, by Heritage New Zealand. It received the survivors of Gallipoli in 1915; the Beatles and the Rolling Stones played here.
+  The inside was restored from 1994 to 1997, for the masonry did not meet the rules on earthquakes; the outside followed in 2007.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sky-tower
+ids: {wikidata: Q722125}
+statements:
+  name: Sky Tower
+  alias: [Auckland Sky Tower]
+  shape: point
+  location: {lat: -36.84847, lon: 174.76231}
+  address: "corner of Victoria and Federal Streets, Auckland"
+  placed_in: New Zealand > Auckland
+  construction: {from: "1994", until: "1997", source: "https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)", note: "in two years and nine months"}
+  maker:
+    - {value: Gordon Moller, role: architect, source: "https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)", note: "of Craig Craig Moller; Les Dykstra was the project architect"}
+    - {value: Beca Group, role: designer, source: "https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)", note: "the engineers of its structure"}
+    - {value: Fletcher Construction, role: builder, source: "https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)"}
+  use: {value: observation and broadcasting tower, from: "1997", source: "https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)"}
+  stood: {from: "1997-08-03", source: "https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)", note: "the day it was opened"}
+  access: {value: open, source: "https://www.aucklandnz.com/explore/sky-tower-skycity-auckland", note: "Monday to Thursday 9:30-20:00, Friday to Sunday 9:30-20:30 (page of December 2026), with all three decks on one ticket; 47 dollars an adult, by https://en.wikivoyage.org/wiki/Auckland/Central, for the tower's own page cannot be read by a program"}
+  visible: something
+  website: {value: "https://www.skycityauckland.co.nz/attractions/sky-tower/", source: "https://en.wikivoyage.org/wiki/Auckland/Central", note: "its terms cannot be read by a program, so its pages were not used"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)"
+  picture: "Auckland Sky Tower closeup.jpg"
+kinds:
+  towers: {type: observation-tower}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)"
+  - "https://www.aucklandnz.com/explore/sky-tower-skycity-auckland"
+  - "https://de.wikipedia.org/wiki/Sky_Tower_(Auckland)"
+  - "https://www.wikidata.org/wiki/Q722125"
+  - "https://en.wikivoyage.org/wiki/Auckland/Central"
+unmodelled: []
+notes: |
+  At 328 metres the tallest structure of New Zealand, and until 2022 the tallest free-standing one of the southern hemisphere, by the English article. It belongs to the SkyCity casino.
+  It has three decks. The main one is at 186 metres and has pieces of glass floor; the Sky Deck at 220 metres is the highest.
+  The revolving restaurant Orbit, and the walk round the outside and the jump down on a wire, have files of their own.
+  Its lights change colour for feasts and causes, and there are fireworks from it at New Year.
