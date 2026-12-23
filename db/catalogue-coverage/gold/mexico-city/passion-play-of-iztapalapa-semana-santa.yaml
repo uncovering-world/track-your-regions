@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: passion-play-of-iztapalapa-semana-santa
+ids: {wikidata: Q15265616}
+statements:
+  name: Passion Play of Iztapalapa
+  alias: [Pasión de Cristo en Iztapalapa, Semana Santa en Iztapalapa, Representación de la Pasión]
+  shape: none
+  placed_in: Mexico > Mexico City > Iztapalapa
+  season: {value: "held:03/04", source: "https://en.wikipedia.org/wiki/Passion_Play_of_Iztapalapa", note: "Holy Week, from Palm Sunday"}
+  occurrence: {from: "2026-03-29", until: "2026-04-05", source: "https://www.infobae.com/mexico/2026/02/19/asi-fue-la-entrega-del-certificado-por-la-unesco-a-la-pasion-de-cristo-en-iztapalapa-cdmx-como-patrimonio-cultural-de-la-humanidad/", note: "Good Friday, the great day, on 3 April"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/04/03/semana-santa-2026-itinerario-de-la-pasion-de-cristo-en-iztapalapa-para-este-viernes-santo/", note: "in the streets"}
+  address: "Jardín Cuitláhuac and Cerro de la Estrella, Iztapalapa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Passion_Play_of_Iztapalapa"
+  picture: "A tradition for the people of Iztapalapa.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Passion_Play_of_Iztapalapa"
+  - "https://es.wikipedia.org/wiki/Pasión_de_Cristo_en_Iztapalapa"
+  - "https://www.infobae.com/mexico/2026/02/19/asi-fue-la-entrega-del-certificado-por-la-unesco-a-la-pasion-de-cristo-en-iztapalapa-cdmx-como-patrimonio-cultural-de-la-humanidad/"
+  - "https://www.infobae.com/mexico/2026/04/03/semana-santa-2026-itinerario-de-la-pasion-de-cristo-en-iztapalapa-para-este-viernes-santo/"
+  - "https://www.infobae.com/mexico/2026/04/03/en-vivo-la-pasion-de-cristo-en-iztapalapa-hoy-viernes-santo-2026-sigue-el-viacrucis-minuto-a-minuto/"
+unmodelled:
+  - fact: "The Passion Play of Iztapalapa in Mexico City was first held in 1843"
+    class: first-date
+    missing: "the date an event was first held"
+notes: |
+  A whole borough plays the last days of Christ. On Good Friday the trial is acted at noon in the square of the Jardín
+  Cuitláhuac, and then Jesus, a young man of the quarter, carries his cross through the streets and up the Cerro de la
+  Estrella, with crowds of Nazarenes behind him, barefoot, under crosses of their own. In 2026 the crucifixion was set
+  for 15:00, and all was over just before 17:00.
+  Only people of the eight old quarters of Iztapalapa may act. It goes back to a cholera epidemic, after which the
+  village thanked the Lord of the Little Cave; the Spanish article has the epidemic in 1833, the English one in 1843.
+  The hill has been its Calvary since 1920. It was held behind closed doors from 1926 to 1929, and without a crowd in
+  2020 and 2021. In 2026 the borough counted 2,848,690 people in four days. UNESCO put the play on its list of living
+  heritage on 10 December 2025.
+  The hill and the square have no file in this gold, so held_at is not stated.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zona-arqueologica-de-mixcoac
+ids: {wikidata: Q6171621}
+statements:
+  name: Zona Arqueológica de Mixcoac
+  alias: [Mixcoac Archaeological Zone, Mixcoac, Pirámide de Mixcoac]
+  shape: area
+  location: {lat: 19.38628, lon: -99.18989}
+  placed_in: Mexico > Mexico City > Benito Juárez
+  construction: {from: "0900~", until: "1521~", source: "https://mexicocity.cdmx.gob.mx/venues/mixcoac-archaeological-site/", note: "what is seen is of the last age of the town, after the Tepanecs came; by the Spanish article the Mexica built it shortly before 1521"}
+  stood: {from: "0900~", source: "https://mexicocity.cdmx.gob.mx/venues/mixcoac-archaeological-site/"}
+  ruined: {from: "1521~", source: "https://es.wikipedia.org/wiki/Zona_arqueológica_de_Mixcoac", note: "the Spaniards destroyed the town nearly to its foundations"}
+  use: {value: temple, until: "1521~", source: "https://mexicocity.cdmx.gob.mx/venues/mixcoac-archaeological-site/", note: "to Mixcóatl"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/07/08/los-destinos-arqueologicos-que-puedes-visitar-sin-salir-de-cdmx-durante-estas-vacaciones-de-verano/", note: "Tuesday to Sunday 9:00-17:00, free (July 2026); first opened to the public in August 2019"}
+  visible: something
+  address: "Calle Pirámide 7, San Pedro de los Pinos"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Zona_arqueológica_de_Mixcoac"
+  picture: "Main pyramid - Archeological Zone of Mixcoac - Mexico 2024 (5).jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://es.wikipedia.org/wiki/Zona_arqueológica_de_Mixcoac"
+  - "https://mexicocity.cdmx.gob.mx/venues/mixcoac-archaeological-site/"
+  - "https://www.infobae.com/mexico/2026/07/08/los-destinos-arqueologicos-que-puedes-visitar-sin-salir-de-cdmx-durante-estas-vacaciones-de-verano/"
+  - "https://www.inah.gob.mx/boletines/invierten-6-2-mdp-en-las-zonas-arqueologicas-de-cuicuilco-cerro-de-las-estrella-y-mixcoac"
+unmodelled: []
+notes: |
+  One of the smallest archaeological sites in the country, beside the ring road: a stepped shrine to Mixcóatl, the god
+  of the hunt, whose name means cloud serpent and stands for the Milky Way, with platforms, a court and the footings
+  of houses. Hunters are thought to have called here before they went to the hill of Zacatepec.
+  People lived here from the time of Teotihuacan, 400 to 600, by the city's page, and from 900 BC by the Spanish
+  article. The town stood on the shore of Lake Texcoco.
+  INAH renewed the fence, the guards' house and the toilets from 13 April 2026; the works were to end on 30 May. Some
+  400 people come in a month. The metro stations San Antonio and San Pedro de los Pinos are near.

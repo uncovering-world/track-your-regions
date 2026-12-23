@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-del-chocolate
+ids: {wikidata: Q135431658}
+statements:
+  name: Museo del Chocolate
+  alias: [MUCHO, MUCHO Mundo Chocolate, Mundo Chocolate, Mundo Chocolate Museo]
+  shape: point
+  location: {lat: 19.42938, lon: -99.15718}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: colonia-juarez, source: "https://www.infobae.com/mexico/2026/10/22/aprende-a-hacer-chocolate-en-metate-en-la-cdmx-cuanto-cuesta-y-donde-sera/"}
+  founded: {from: "2010", source: "https://www.infobae.com/mexico/2026/09/23/la-noche-de-museos-tendra-sabor-y-aroma-a-chocolate-y-vino-con-catas-talleres-y-exhibiciones-en-el-mucho-fechas-horario-y-como-asistir/"}
+  construction: {until: "1909", source: "https://www.infobae.com/mexico/2026/09/23/la-noche-de-museos-tendra-sabor-y-aroma-a-chocolate-y-vino-con-catas-talleres-y-exhibiciones-en-el-mucho-fechas-horario-y-como-asistir/", note: "the house"}
+  stood: {from: "1909", source: "https://www.infobae.com/mexico/2026/09/23/la-noche-de-museos-tendra-sabor-y-aroma-a-chocolate-y-vino-con-catas-talleres-y-exhibiciones-en-el-mucho-fechas-horario-y-como-asistir/"}
+  use:
+    - {value: private house, until: "", source: "https://mexicocity.cdmx.gob.mx/venues/mundo-chocolate-mucho/"}
+    - {value: museum, from: "2012-03", source: "https://es.wikipedia.org/wiki/Colonia_Juárez_(Ciudad_de_México)"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/09/23/la-noche-de-museos-tendra-sabor-y-aroma-a-chocolate-y-vino-con-catas-talleres-y-exhibiciones-en-el-mucho-fechas-horario-y-como-asistir/", note: "September 2026; daily 11:00-17:00 by the city's page, https://mexicocity.cdmx.gob.mx/venues/mundo-chocolate-mucho/"}
+  visible: something
+  address: "Milán 45, corner of Roma, Juárez"
+  website: "https://www.mucho.org.mx/"
+  picture: "Museo del Chocolate - Mexico 2024.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Colonia_Juárez_(Ciudad_de_México)"
+  - "https://www.infobae.com/mexico/2026/10/22/aprende-a-hacer-chocolate-en-metate-en-la-cdmx-cuanto-cuesta-y-donde-sera/"
+  - "https://www.infobae.com/mexico/2026/09/23/la-noche-de-museos-tendra-sabor-y-aroma-a-chocolate-y-vino-con-catas-talleres-y-exhibiciones-en-el-mucho-fechas-horario-y-como-asistir/"
+  - "https://mexicocity.cdmx.gob.mx/venues/mundo-chocolate-mucho/"
+  - "https://www.mucho.org.mx/"
+unmodelled: []
+notes: |
+  A small private museum of cacao and chocolate in nine rooms of a house of 1909: how cacao was used before the
+  Spaniards came, how it reached Europe, how the factories made it, with old cups, pots and wrappers. One closed room
+  has walls hung with bars of chocolate, for the smell. A tasting is part of the visit, and there are a shop and
+  classes: in October 2026 visitors ground cacao on a metate.

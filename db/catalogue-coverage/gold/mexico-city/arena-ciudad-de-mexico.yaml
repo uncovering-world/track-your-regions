@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arena-ciudad-de-mexico
+ids: {wikidata: Q6826206}
+statements:
+  name: Arena Ciudad de México
+  alias: [Arena CDMX, Mexico City Arena]
+  shape: area
+  location: {lat: 19.49631, lon: -99.17543}
+  placed_in: Mexico > Mexico City > Azcapotzalco
+  construction: {from: "2009-03-18", until: "2012-02-25", source: "https://en.wikipedia.org/wiki/Mexico_City_Arena", note: "the end is the day it was opened"}
+  maker:
+    - {value: KMD Architects, role: architect, source: "https://en.wikipedia.org/wiki/Mexico_City_Arena", note: "with the promoter Avalanz"}
+    - {value: Grupo Garza Ponce, role: builder, source: "https://es.wikipedia.org/wiki/Arena_Ciudad_de_México"}
+    - {value: Corey, role: builder, source: "https://es.wikipedia.org/wiki/Arena_Ciudad_de_México"}
+    - {value: ADIPPSA, role: builder, source: "https://es.wikipedia.org/wiki/Arena_Ciudad_de_México"}
+  stood: {from: "2012", source: "https://en.wikipedia.org/wiki/Mexico_City_Arena"}
+  use: {value: arena, from: "2012-02-25", source: "https://en.wikipedia.org/wiki/Mexico_City_Arena", note: "for concerts and sport; the home of the basketball team Capitanes since 2022"}
+  access: {value: restricted, source: "https://www.arenacdmx.com/", note: "with a ticket for a concert or a match (December 2026)"}
+  visible: something
+  address: "Avenida de las Granjas 800, Santa Bárbara"
+  website: "https://www.arenacdmx.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mexico_City_Arena"
+  picture: "ACMX16.JPG"
+kinds:
+  entertainment-venues: {}
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mexico_City_Arena"
+  - "https://es.wikipedia.org/wiki/Arena_Ciudad_de_México"
+  - "https://www.arenacdmx.com/"
+  - "https://mexicocity.cdmx.gob.mx/venues/mexico-city-arena/"
+unmodelled: []
+notes: |
+  A covered hall for up to 22,300 people, with a front that is one great screen of lights. Luis Miguel opened it. The
+  world's touring singers play here, and so do the Capitanes, the first team of the NBA's G League from outside the
+  United States and Canada; the NBA itself has come for single games. Triplemanía, the greatest night of the wrestling
+  company AAA, has been held here since 2012, and Miss Universe was in 2024.
+  The slaughterhouse of Ferrería was on the ground before. The metro station Ferrería/Arena Ciudad de México and the
+  suburban train's stop Fortuna are a walk away.

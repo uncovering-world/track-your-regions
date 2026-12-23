@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zona-rosa
+ids: {wikidata: Q181649}
+statements:
+  name: Zona Rosa
+  alias: [Pink Zone]
+  shape: area
+  location: {lat: 19.42578, lon: -99.16414}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: colonia-juarez, source: "https://en.wikipedia.org/wiki/Zona_Rosa,_Mexico_City", note: "24 of the colonia's 99 blocks"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/zona-rosa/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zona_Rosa,_Mexico_City"
+  picture: "Copenhague Zona Rosa May2015.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zona_Rosa,_Mexico_City"
+  - "https://es.wikipedia.org/wiki/Zona_Rosa_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/venues/zona-rosa/"
+  - "https://mexicocity.cdmx.gob.mx/venues/zona-rosa-lgbt/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Zona_Rosa"
+unmodelled:
+  - fact: "The writers Carlos Fuentes and Carlos Monsiváis and the painter José Luis Cuevas lived, worked and went out in the Zona Rosa in Mexico City in the 1960s"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+notes: |
+  The part of Colonia Juárez between Paseo de la Reforma, Insurgentes and Avenida Chapultepec, for shopping, eating
+  and going out. The pages do not agree on its western edge: Florencia by the Spanish article, Varsovia by the English
+  one, Sevilla by Wikivoyage.
+  Amberes is the street of the gay bars, and the first Pride march was held in 1978. The blocks round Hamburgo, Praga,
+  Berna and Biarritz are Pequeño Seúl, the Korean quarter. Génova is for people on foot, and the Mercado Insurgentes
+  sells crafts.
+  The streets were laid out for the rich before the Revolution, but most houses are of the 1920s and 1930s. In the
+  1950s and 1960s galleries, bookshops and restaurants moved in, and painters and writers with them. The name is of
+  the mid-1960s, and both the painter José Luis Cuevas and the writer Luis Guillermo Piazza claimed it; it is not told
+  as a founding here. On a roof in 1967 Cuevas showed a mural that lasted only a short time, a protest against the
+  great murals of the State.
+  Trade fell off after the earthquake of 1985. The borough renewed 15 streets from 2017, and more work was done before
+  the World Cup of 2026.

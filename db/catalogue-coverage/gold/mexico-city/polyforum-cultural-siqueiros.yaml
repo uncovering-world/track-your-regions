@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: polyforum-cultural-siqueiros
+ids: {wikidata: Q2265075}
+statements:
+  name: Polyforum Cultural Siqueiros
+  alias: [Polyforum Siqueiros, Siqueiros Cultural Polyforum, Poliforum Cultural Siqueiros]
+  shape: point
+  location: {lat: 19.39333, lon: -99.17361}
+  placed_in: Mexico > Mexico City > Benito Juárez
+  construction:
+    - {until: "1970", source: "https://en.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros", note: "the wall round the grounds, painted on its inner side"}
+    - {until: "1971-12-15", source: "https://en.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros", note: "the day it was inaugurated; it was meant to be ready for the Olympic Games of 1968"}
+    - {from: "2011", until: "2011", source: "https://en.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros", note: "two galleries made into one; the rest of the works stopped for want of money"}
+  maker:
+    - {value: David Alfaro Siqueiros, role: designer, source: "https://en.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros", note: "designed and decorated by him"}
+    - {value: Ramón Miquelajáuregui, role: architect, source: "https://es.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros", note: "the infobox; the English article makes him one of three architects of the whole complex, with Joaquín Álvarez and Guillermo Rossell de la Lama"}
+    - {value: Enrique Monaco, role: builder, source: "https://es.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros", note: "head of the works, by the infobox"}
+  stood: {from: "1971-12-15", source: "https://en.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros"}
+  use: {value: arts centre, from: "1971-12-15", source: "https://en.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros", note: "with a round theatre and galleries"}
+  access: {value: restricted, source: "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=532", note: "group visits by appointment only, to the outside panels and the mural (record of 4 December 2026, which has its museum closed for works)"}
+  visible: something
+  address: "Avenida de los Insurgentes Sur 701, Nápoles"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros"
+  picture: "PolyforumSiqueiros06.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros"
+  - "https://es.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros"
+  - "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=532"
+  - "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=1242"
+  - "https://mexicocity.cdmx.gob.mx/venues/polyforum-cultural-siqueiros/"
+  - "https://www.mexicodesconocido.com.mx/rutas-del-muralismo-mexicano-2026.html"
+  - "https://www.razon.com.mx/cultura/2026/05/26/por-mundial-horarios-extendidos-en-museos-mas-seguridad-y-281-actividades/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Del_Valle"
+unmodelled:
+  - fact: "The site museum of the Polyforum Cultural Siqueiros in Mexico City, with models and photographs of the mural, was closed for works in December 2026"
+    class: part-state
+    missing: "the closure of one part of a place that has no file of its own"
+notes: |
+  A building that is a painting: twelve great panels by Siqueiros face the street, and the hall upstairs, the Foro
+  Universal, is painted all over with La Marcha de la Humanidad, which has a file of its own. Below it is a round
+  theatre.
+  Manuel Suárez y Suárez, a businessman, paid for it as part of a hotel project that is the World Trade Center now. A
+  statue in the grounds, by Gabriel Ponzanelli, shows him with the painter.
+  In June and July 2026, round the World Cup, the state's arts institute led tours that ended here, called Siqueiros
+  total. La Razón wrote in May 2026 that the building needs repairs and that the tours were a chance to take them up
+  again. The daily hours and the light and sound show that older pages give did not hold in December 2026.
+  The Metrobús stop Polyforum is at the door.

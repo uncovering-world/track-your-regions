@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: condesa
+ids: {wikidata: Q1020125}
+statements:
+  name: Condesa
+  alias: [La Condesa, Colonia Condesa]
+  shape: area
+  location: {lat: 19.4125, lon: -99.1694}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  founded: {from: "1902", source: "https://en.wikipedia.org/wiki/Condesa", note: "the colonia was established; its building began in 1902 by https://es.wikipedia.org/wiki/Avenida_Ámsterdam_(Ciudad_de_México) too; the Spanish article, https://es.wikipedia.org/wiki/Colonia_Condesa_(Ciudad_de_México), says 1927, the year its neighbour the Hipódromo was finished"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Condesa"
+  picture: "Fountain at Plaza Popcatépetl, col. Hipódromo, Condesa, Mexico City.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Condesa"
+  - "https://es.wikipedia.org/wiki/Colonia_Condesa_(Ciudad_de_México)"
+  - "https://es.wikipedia.org/wiki/Avenida_Ámsterdam_(Ciudad_de_México)"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+  - "https://mexicocity.cdmx.gob.mx/venues/colonia-condesa/"
+  - "https://www.infobae.com/mexico/2024/05/15/que-le-paso-a-la-plaza-condesa/"
+unmodelled:
+  - fact: "The photographer Tina Modotti lived in the house El Barco at Veracruz 42 in the Condesa in Mexico City from 1924 to 1926"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "The writer Alfonso Reyes lived and worked for 20 years in his house at Benjamín Hill 122 in the Condesa, built in 1939; it is a museum, the Capilla Alfonsina"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "The composer Agustín Lara, the painter Juan Soriano and the dancer Pilar Rioja lived in the Condesa in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place other than as its maker"
+  - fact: "Dolores del Río, Cantinflas, José Emilio Pacheco, Juan José Arreola, Fernando Vallejo, Francisco Gabilondo Soler and Teodoro González de León lived in the Condesa in Mexico City"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A green quarter of cafés, bars and restaurants with tables on the pavement, and of blocks of flats in the Art Deco
+  style. What people call La Condesa is three colonias: Condesa, Hipódromo and Hipódromo Condesa. Avenida Ámsterdam
+  and the Parque México, the two places every visitor sees, are in the Hipódromo.
+  The land was the hacienda of the Countess of Miravalle, hence the name. The Jockey Club opened a race track here in
+  October 1910 and closed it in 1924. The company that bought it kept the oval of the course, which is Avenida
+  Ámsterdam today. A great bullring, El Toreo, stood from 1907 where a department store is now; its last fight was on
+  19 May 1946.
+  Many Jewish families from Eastern Europe settled here in the 1920s and after. The earthquake of 1985 emptied the
+  quarter, restaurants filled it again in the 1990s, and the earthquake of 2017 brought down two buildings on its edge
+  and within it. The concert hall El Plaza Condesa was damaged by it and is gone: its demolition ended in January
+  2024.
+  Buildings to look for are the Edificio Condesa of 1911, by Thomas Sinclair Gore, the Edificio San Martín and the
+  Edificio Basurto.

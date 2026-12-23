@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dia-de-muertos-day-of-the-dead
+ids: {wikidata: Q309256}
+statements:
+  name: Día de Muertos
+  alias: [Day of the Dead, Desfile de Día de Muertos, Día de los Muertos]
+  shape: none
+  placed_in: {value: Mexico > Mexico City, source: "https://mexicocity.cdmx.gob.mx/e/dia-de-muertos-en-la-ciudad-de-mexico/", note: "the feast is kept all over Mexico"}
+  held_at:
+    - {value: zocalo-plaza-de-la-constitucion, source: "https://mexicocity.cdmx.gob.mx/e/dia-de-muertos-en-la-ciudad-de-mexico/", note: "the great offering, 29 October to 2 November 2026, and the end of the parade"}
+    - {value: paseo-de-la-reforma, source: "https://mexicocity.cdmx.gob.mx/e/dia-de-muertos-en-la-ciudad-de-mexico/", note: "the parade, 31 October 2026"}
+    - {value: san-andres-mixquic, source: "https://mexicocity.cdmx.gob.mx/e/dia-de-muertos-en-la-ciudad-de-mexico/", note: "31 October to 2 November 2026"}
+  season: {value: "held:10-31/11-02", source: "https://mexicocity.cdmx.gob.mx/e/dia-de-muertos-en-la-ciudad-de-mexico/", note: "the city's own programme begins in the middle of October; the parade was on a Saturday in 2016 and in 2026"}
+  occurrence: {from: "2026-10-31", until: "2026-11-02", source: "https://mexicocity.cdmx.gob.mx/e/dia-de-muertos-en-la-ciudad-de-mexico/"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/e/dia-de-muertos-en-la-ciudad-de-mexico/", note: "free in the streets"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Day_of_the_Dead"
+  picture: "Gran Desfile del Día de Muertos entre El Caballito y avenida Juárez.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Day_of_the_Dead"
+  - "https://es.wikipedia.org/wiki/Día_de_Muertos"
+  - "https://mexicocity.cdmx.gob.mx/e/dia-de-muertos-en-la-ciudad-de-mexico/"
+  - "https://www.infobae.com/mexico/2026/11/01/gran-desfile-de-dia-de-muertos-en-cdmx-reune-a-mas-de-16-millones-de-personas/"
+  - "https://mexicocity.cdmx.gob.mx/day-of-the-dead-ofrendas/"
+unmodelled:
+  - fact: "The Day of the Dead is a feast of all Mexico that travellers to Mexico City come to see"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country or a wider region that a city's travellers expect"
+  - fact: "The parade of the Day of the Dead in Mexico City was first held on 29 October 2016"
+    class: first-date
+    missing: "the date an event was first held"
+  - fact: "Offerings for the Day of the Dead are set up in homes, markets, museums and squares all over Mexico City"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+notes: |
+  For two nights the dead come home. Families build an offering with candles, bread, water, orange cempasúchil flowers
+  and what the dead person liked to eat, and sit by the graves.
+  In the city there are three things to see. On the Zócalo stands a giant offering, in 2026 round a Catrina 32 m high.
+  The parade, with floats, skeletons and bands, went on 31 October 2026 at 14:00 from the Diana down Reforma to the
+  Zócalo; the head of the city's government spoke of more than 1.6 million people, her own departments of about
+  1,006,000. It is young: the James Bond film Spectre invented it for its first scene, and a year later, in 2016, the
+  city held one. The old way is in Mixquic, where the graveyard is lit with candles on the night of 2 November. Ask
+  before taking pictures there, and do not step on the graves.
+  The Procession of the Catrinas was on 25 October, and flower growers sell cempasúchil on Reforma from the middle of
+  the month.
+  UNESCO has the feast on its list of living heritage; the list is of 2008.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: desfile-de-alebrijes
+ids: {wikidata: Q6826202}
+statements:
+  name: Desfile de Alebrijes Monumentales
+  alias: [Desfile de Alebrijes, Alebrijes Parade, Mexico City Alebrije Parade, La Noche de los Alebrijes]
+  shape: none
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  held_at:
+    - {value: zocalo-plaza-de-la-constitucion, source: "https://www.infobae.com/mexico/2026/09/27/alebrijes-monumentales-regresan-a-paseo-de-la-reforma-cuando-sera-el-desfile-y-hasta-que-fecha-podras-visitar-las-figuras-gigantes/", note: "the start"}
+    - {value: paseo-de-la-reforma, source: "https://www.infobae.com/mexico/2026/09/27/alebrijes-monumentales-regresan-a-paseo-de-la-reforma-cuando-sera-el-desfile-y-hasta-que-fecha-podras-visitar-las-figuras-gigantes/", note: "to the Diana, and the show of the figures afterwards"}
+  season: {value: "held:10/10", source: "https://en.wikipedia.org/wiki/Mexico_City_Alebrije_Parade", note: "a Saturday"}
+  occurrence: {from: "2026-10-17", until: "2026-10-17", source: "https://www.infobae.com/mexico/2026/09/27/alebrijes-monumentales-regresan-a-paseo-de-la-reforma-cuando-sera-el-desfile-y-hasta-que-fecha-podras-visitar-las-figuras-gigantes/", note: "from 12:00; the figures stayed on Reforma until 8 November"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/09/27/alebrijes-monumentales-regresan-a-paseo-de-la-reforma-cuando-sera-el-desfile-y-hasta-que-fecha-podras-visitar-las-figuras-gigantes/", note: "free"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mexico_City_Alebrije_Parade"
+  picture: "Alebrije monumental.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mexico_City_Alebrije_Parade"
+  - "https://es.wikipedia.org/wiki/Desfile_de_alebrijes_en_Ciudad_de_México"
+  - "https://www.infobae.com/mexico/2026/09/27/alebrijes-monumentales-regresan-a-paseo-de-la-reforma-cuando-sera-el-desfile-y-hasta-que-fecha-podras-visitar-las-figuras-gigantes/"
+  - "https://www.infobae.com/mexico/2026/10/17/el-desfile-de-alebrijes-monumentales-cambia-de-ruta-donde-sera-y-a-que-hora-hoy-sabado-17-de-octubre/"
+unmodelled:
+  - fact: "The parade of alebrijes was first held in Mexico City in 2007"
+    class: first-date
+    missing: "the date an event was first held"
+notes: |
+  Giant beasts of papier-mâché, part dragon, part bird, part whatever the maker dreamt, are pushed through the centre
+  to music. Alebrijes come from Pedro Linares of Mexico City, who made them small; those of the parade have been up to
+  four metres high, five by the Spanish article; the rules of 2026 allowed 2.6 m. The Museo de Arte Popular has held
+  it since 2007, with a contest for the best. The 18th, in 2026, had some 300 figures from 11 states and went from the
+  Zócalo by Cinco de Mayo and Juárez to the Diana. For three weeks afterwards the figures stand on the pavements of
+  Reforma, and can be seen at any hour.

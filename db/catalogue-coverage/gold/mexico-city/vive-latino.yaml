@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vive-latino
+ids: {wikidata: Q3297575}
+statements:
+  name: Vive Latino
+  alias: [Amazon Vive Latino, Festival Iberoamericano de Cultura Musical Vive Latino]
+  shape: none
+  placed_in: Mexico > Mexico City > Iztacalco
+  held_at: {value: autodromo-hermanos-rodriguez, source: "https://www.infobae.com/mexico/2026/09/10/vive-latino-confirma-fechas-y-sede-para-la-edicion-2027/", note: "in the Estadio GNP Seguros, the former Foro Sol, which stands inside the race track"}
+  season: {value: "held:03/03", source: "https://www.infobae.com/mexico/2026/09/10/vive-latino-confirma-fechas-y-sede-para-la-edicion-2027/", note: "a weekend in the middle of the month"}
+  occurrence: {from: "2026-03-14", until: "2026-03-15", source: "https://www.infobae.com/mexico/2026/09/10/vive-latino-confirma-fechas-y-sede-para-la-edicion-2027/"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/09/10/vive-latino-confirma-fechas-y-sede-para-la-edicion-2027/", note: "by ticket"}
+  website: "https://www.vivelatino.com.mx/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vive_Latino"
+  picture: "Escenario Doritos Vive Latino 2017.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Vive_Latino"
+  - "https://www.infobae.com/mexico/2026/09/10/vive-latino-confirma-fechas-y-sede-para-la-edicion-2027/"
+  - "https://mexicocity.cdmx.gob.mx/venues/foro-sol/"
+unmodelled:
+  - fact: "Vive Latino was first held in Mexico City in November 1998"
+    class: first-date
+    missing: "the date an event was first held"
+notes: |
+  Two days of music on five stages, the city's great festival of rock in Spanish and of much else: ska, hip hop,
+  reggae, electronic music. The 26th edition, in March 2026, had 160,000 people, with Lenny Kravitz, The Smashing
+  Pumpkins, Juanes, Los Fabulosos Cadillacs and Maldita Vecindad. Tents, food, comedy and a wrestling ring belong to
+  it.
+  OCESA has held it each year since 1998 but for 1999, 2002 and 2021. The next is announced for 13 and 14 March 2027.

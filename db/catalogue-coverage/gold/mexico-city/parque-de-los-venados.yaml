@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-de-los-venados
+ids: {wikidata: Q6062815}
+statements:
+  name: Parque de los Venados
+  alias: [Parque Francisco Villa, Parque de los Venados (Francisco Villa)]
+  shape: area
+  location: {lat: 19.37213, lon: -99.15608}
+  placed_in: Mexico > Mexico City > Benito Juárez
+  construction: {from: "1952", until: "1953", source: "https://es.wikipedia.org/wiki/Parque_de_los_Venados"}
+  maker: {value: Juan Manuel Magallanes, role: designer, source: "https://es.wikipedia.org/wiki/Parque_de_los_Venados", note: "the engineer to whom the plan was given"}
+  stood: {from: "1957-07-18", source: "https://es.wikipedia.org/wiki/Parque_de_los_Venados", note: "the day it was opened to the public, four years after the works"}
+  use: {value: public park, from: "1957-07-18", source: "https://es.wikipedia.org/wiki/Parque_de_los_Venados"}
+  access: {value: open, source: "https://www.cronica.com.mx/tendencias/2026/10/03/amazon-pet-fest-mexico-cuando-y-donde-sera-el-festival-para-celebrar-el-vinculo-con-las-mascotas/", note: "a public park; a free pet festival was held in it on 3 and 4 October 2026"}
+  visible: something
+  address: "Avenida División del Norte, Portales"
+  commemorates: {value: Q192278, source: "https://es.wikipedia.org/wiki/Parque_de_los_Venados", note: "Francisco Villa, by its official name"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Parque_de_los_Venados"
+  picture: "Parque de los Venados 02.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://es.wikipedia.org/wiki/Parque_de_los_Venados"
+  - "https://www.cronica.com.mx/tendencias/2026/10/03/amazon-pet-fest-mexico-cuando-y-donde-sera-el-festival-para-celebrar-el-vinculo-con-las-mascotas/"
+  - "https://mexicocity.cdmx.gob.mx/venues/francisco-villa-park-parque-de-los-venados/"
+unmodelled: []
+notes: |
+  A big park for families in the south of the city, named after the bronze deer on two of its fountains. In its middle
+  is a small funfair, there since the opening, and in its grounds are the Joaquín Gallo planetarium, the Hermanos
+  Soler theatre, a dog run and large playgrounds.
+  It has 95,000 m2 in 18 gardens, with 2,682 trees of 39 species. A brickworks was here before. The bronze of Pancho
+  Villa on horseback, by Julián Martínez Soto, came around 1980 from a roundabout that was taken away for line 3 of
+  the metro.
+  The metro station Parque de los Venados, on line 12, is beside it.

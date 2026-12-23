@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dia-de-reyes
+ids: {wikidata: Q10265934}
+statements:
+  name: Día de Reyes and the rosca de reyes
+  alias: [Día de Reyes, Día de los Reyes Magos, Three Kings' Day, Wise Men's Day]
+  shape: none
+  placed_in: {value: Mexico > Mexico City, source: "https://www.infobae.com/mexico/2026/01/04/la-ciudad-de-mexico-celebrara-el-dia-de-reyes-con-mega-rosca-y-actividades-gratuitas/", note: "the feast is kept all over Mexico"}
+  held_at: {value: angel-de-la-independencia, source: "https://www.cronica.com.mx/metropoli/2026/01/05/con-mega-rosca-en-el-angel-concluye-el-ciclo-de-celebraciones-de-fin-de-ano/", note: "the giant rosca of January 2026; it was on the Zócalo before, and the place for 2027 was not known in December 2026, by https://mexiconewsdaily.com/mexico-city-plus/mnd-local-cdmx-escape-games-diplo-run/"}
+  season: {value: "held:01-05/01-06", source: "https://www.infobae.com/mexico/2026/01/04/la-ciudad-de-mexico-celebrara-el-dia-de-reyes-con-mega-rosca-y-actividades-gratuitas/"}
+  occurrence: {from: "2026-01-05", until: "2026-01-06", source: "https://www.infobae.com/mexico/2026/01/04/la-ciudad-de-mexico-celebrara-el-dia-de-reyes-con-mega-rosca-y-actividades-gratuitas/", note: "the giant rosca on 5 January from 11:00; the smaller ones in the boroughs on 4, 5 and 6 January"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/01/04/la-ciudad-de-mexico-celebrara-el-dia-de-reyes-con-mega-rosca-y-actividades-gratuitas/", note: "free"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Día_de_los_Reyes_Magos"
+  picture: "Rosca de reyes tradicional de Ciudad de México 1.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.infobae.com/mexico/2026/01/04/la-ciudad-de-mexico-celebrara-el-dia-de-reyes-con-mega-rosca-y-actividades-gratuitas/"
+  - "https://www.cronica.com.mx/metropoli/2026/01/05/con-mega-rosca-en-el-angel-concluye-el-ciclo-de-celebraciones-de-fin-de-ano/"
+  - "https://mexiconewsdaily.com/mexico-city-plus/mnd-local-cdmx-escape-games-diplo-run/"
+  - "https://www.infobae.com/mexico/2026/12/17/la-foto-con-los-reyes-magos-cambia-de-sede-en-cdmx-donde-y-a-partir-de-cuando-puedes-ir-a-tomartela/"
+  - "https://www.cronica.com.mx/metropoli/2025/12/29/romeria-de-los-reyes-magos-en-la-alameda-fechas-horarios-y-todo-lo-que-debes-de-saber/"
+unmodelled:
+  - fact: "Three Kings' Day with its rosca is a feast of all Mexico that travellers to Mexico City meet"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country or a wider region that a city's travellers expect"
+  - fact: "The rosca de reyes is cut all over Mexico City for Three Kings' Day, on the night of 5 January by the Spanish article"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+notes: |
+  The day when Mexican children get their presents, brought by Melchor, Gaspar and Baltasar. People share a rosca, a
+  ring of sweet bread.
+  The city cuts a giant one for everybody. In January 2026 it was at the Ángel, with 15 smaller ones in the boroughs:
+  250 m long and 24,000 pieces as it was announced, 400 m and some 28,000 by Mexico News Daily afterwards.
+  The fair of the Kings, with rides, stalls and photographs with the three, is held up to the day. In the season of
+  2025-26 it was on Avenida Hidalgo beside the Alameda by La Crónica; infobae has it moving from the Monumento a la
+  Revolución. From 19 December 2026 to 7 January 2027 it is on Avenida Arcos de Belén, by the metro station Balderas.

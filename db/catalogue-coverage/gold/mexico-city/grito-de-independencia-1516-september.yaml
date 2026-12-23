@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grito-de-independencia-1516-september
+ids: {wikidata: Q111654241}
+statements:
+  name: Grito de Independencia
+  alias: [El Grito, Independence Day, Día de la Independencia, "Independence Day 'Yell'"]
+  shape: none
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  held_at:
+    - {value: zocalo-plaza-de-la-constitucion, source: "https://www.infobae.com/mexico/2026/09/16/video-asi-fue-el-segundo-grito-de-independencia-de-claudia-sheinbaum-como-presidenta-de-mexico/", note: "the crowd on 15 September, and the start of the parade on the 16th"}
+    - {value: palacio-nacional, source: "https://www.infobae.com/mexico/2026/09/16/video-asi-fue-el-segundo-grito-de-independencia-de-claudia-sheinbaum-como-presidenta-de-mexico/", note: "the president on the balcony"}
+    - {value: paseo-de-la-reforma, source: "https://en.wikipedia.org/wiki/Independence_Day_(Mexico)", note: "the parade on the 16th"}
+  season: {value: "held:09-15/09-16", source: "https://en.wikipedia.org/wiki/Independence_Day_(Mexico)"}
+  season_rule: {value: "15 September at 23:00 the Grito, 16 September in the morning the parade", source: "https://en.wikipedia.org/wiki/Independence_Day_(Mexico)"}
+  occurrence: {from: "2026-09-15", until: "2026-09-16", source: "https://www.infobae.com/mexico/2026/09/16/en-vivo-desfile-militar-del-16-de-septiembre-sigue-los-drones-blindados-y-el-pase-de-lista-de-claudia-sheinbaum/"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/09/16/video-asi-fue-el-segundo-grito-de-independencia-de-claudia-sheinbaum-como-presidenta-de-mexico/", note: "on the square, with music from 19:00"}
+  commemorates: {value: Q1145411, source: "https://en.wikipedia.org/wiki/Independence_Day_(Mexico)", note: "the call to arms of Miguel Hidalgo in Dolores in 1810"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Independence_Day_(Mexico)"
+  picture: "GritoIndependencia20240915 ohs08.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Independence_Day_(Mexico)"
+  - "https://es.wikipedia.org/wiki/Día_de_la_Independencia_de_México"
+  - "https://en.wikipedia.org/wiki/Grito_de_Dolores"
+  - "https://www.infobae.com/mexico/2026/09/16/video-asi-fue-el-segundo-grito-de-independencia-de-claudia-sheinbaum-como-presidenta-de-mexico/"
+  - "https://www.infobae.com/mexico/2026/09/16/en-vivo-desfile-militar-del-16-de-septiembre-sigue-los-drones-blindados-y-el-pase-de-lista-de-claudia-sheinbaum/"
+  - "https://mexicocity.cdmx.gob.mx/7-ways-to-celebrate-el-grito-in-the-mexican-capital/"
+unmodelled:
+  - fact: "The Grito is shouted on the night of 15 September on squares all over Mexico and in the bars and restaurants of Mexico City, as well as on the Zócalo"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+  - fact: "Independence Day with its Grito is a feast of all Mexico that travellers to Mexico City meet"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country or a wider region that a city's travellers expect"
+notes: |
+  On the night before Independence Day the president comes out on the balcony of the Palacio Nacional, rings the bell
+  that Hidalgo rang and calls out the names of the heroes. The Zócalo answers each with "¡Viva!", and then there are
+  fireworks. In 2026 Claudia Sheinbaum, the first woman to do it, gave it for the second time.
+  On the morning of the 16th the army marches from the Zócalo along Reforma to the Campo Marte, 15,458 strong in 2026.
+  People who stay away from the crowd keep the night in a restaurant or a cantina, with pozole and chiles en nogada.
+  Much is closed on the 16th.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ecobici
+ids: {wikidata: Q5817067}
+statements:
+  name: Ecobici
+  shape: none
+  placed_in: {value: Mexico > Mexico City, source: "https://mexicocity.cdmx.gob.mx/e/getting-around/ecobici/", note: "above all in Cuauhtémoc, Benito Juárez and Miguel Hidalgo"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/e/getting-around/ecobici/", note: "daily 5:00-0:30, with the app, a bank card and a photograph of a passport; a day 134 pesos, three days 263, seven days 441, for rides of up to 45 minutes"}
+  website: "https://ecobici.cdmx.gob.mx"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ecobici_(Mexico_City)"
+  picture: "Ecobici 2023 02.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ecobici_(Mexico_City)"
+  - "https://es.wikipedia.org/wiki/Ecobici_(Ciudad_de_México)"
+  - "https://mexicocity.cdmx.gob.mx/e/getting-around/ecobici/"
+  - "https://www.infobae.com/mexico/2026/12/02/ecobici-llega-a-seis-nuevas-alcaldias-de-cdmx-conoce-la-ampliacion-del-servicio-con-mil-500-bicicletas/"
+  - "https://www.cronica.com.mx/metropoli/2026/12/02/ecobici-llegara-a-las-periferias-cdmx-tendra-15-mil-bicicletas-publicas/"
+unmodelled:
+  - fact: "Ecobici has lent bicycles in Mexico City since 16 February 2010"
+    class: first-date
+    missing: "the date an activity or a line began; a line that is no building states no stood"
+  - fact: "Ecobici's bicycles are taken from and left at 687 stations in Mexico City, with 424 more announced in December 2026"
+    class: one-of-many-places
+    missing: "the open set of places where a custom is met"
+notes: |
+  The city's public bicycles: take one from a dock, ride, and leave it at any other. It suits the flat, green quarters
+  where visitors stay, Roma, Condesa, Juárez and Polanco, and the cycle path of Paseo de la Reforma.
+  For a longer ride, put the bicycle in a dock before the 45 minutes are over, wait two minutes and take one again.
+  It began with 85 stations and 1,114 bicycles. In December 2026 it had 9,308 and was to grow to 15,000; the first
+  1,500 new ones were handed over on 2 December, and stations are to come in the outer boroughs of the south, the east
+  and the north. Both articles have 689 stations since August 2024.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fuente-de-las-cibeles
+ids: {wikidata: Q129506}
+statements:
+  name: Fuente de Cibeles
+  alias: [Fuente de las Cibeles, Glorieta de las Cibeles, Fountain of Cybele]
+  shape: point
+  location: {lat: 19.42, lon: -99.16639}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: roma, source: "https://en.wikipedia.org/wiki/Fuente_de_Cibeles_(Mexico_City)"}
+  construction:
+    - {until: "1980-09-05", source: "https://en.wikipedia.org/wiki/Fuente_de_Cibeles_(Mexico_City)", note: "the day it was inaugurated"}
+    - {until: "2011-01-21", source: "https://es.wikipedia.org/wiki/Fuente_de_Cibeles_(México)", note: "restored, with missing pieces put back; the day it was opened again"}
+  replica_of: {value: world/fuente-de-cibeles-madrid, source: "https://es.wikipedia.org/wiki/Fuente_de_Cibeles_(México)", note: "an exact copy; in bronze by the English article, where Madrid's is of marble and stone"}
+  stood: {from: "1980-09-05", source: "https://en.wikipedia.org/wiki/Fuente_de_Cibeles_(Mexico_City)"}
+  access: {value: open, source: "https://mexicocity.cdmx.gob.mx/venues/cibeles/", note: "on a public square, with a street market round it at weekends"}
+  visible: something
+  depicts: {value: Q188236, source: "https://en.wikipedia.org/wiki/Fuente_de_Cibeles_(Mexico_City)", note: "the goddess Cybele in a carriage drawn by two lions"}
+  address: "Plaza Villa de Madrid, at Oaxaca, Durango, Medellín and El Oro, Roma Norte"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fuente_de_Cibeles_(Mexico_City)"
+  picture: "FuenteDeLasCibelesp4v2.jpg"
+kinds:
+  public-art: {type: fountain}
+sources:
+  - "https://en.wikipedia.org/wiki/Fuente_de_Cibeles_(Mexico_City)"
+  - "https://es.wikipedia.org/wiki/Fuente_de_Cibeles_(México)"
+  - "https://es.wikipedia.org/wiki/Fuente_de_Cibeles"
+  - "https://mexicocity.cdmx.gob.mx/venues/cibeles/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+unmodelled: []
+notes: |
+  Madrid's goddess in her carriage, in the middle of a roundabout in Roma Norte. The Spaniards who live in Mexico gave
+  her to the city as a sign of the bond between the two capitals. President José López Portillo unveiled her with the
+  mayor of Madrid, Enrique Tierno Galván.
+  She is 12.5 m long and 5.5 m high and weighs some 12 tonnes. The square was the Plaza Miravalle until then. The
+  infobox of the English article gives Ventura Rodríguez as her artist: he drew the fountain in Madrid, whose figures
+  are by Francisco Gutiérrez and Roberto Michel. No page read says who cast this one, so no maker is stated.
+  Cafés and restaurants stand round the circle, and the sightseeing buses stop here.

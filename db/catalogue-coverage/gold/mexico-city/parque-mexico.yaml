@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-mexico
+ids: {wikidata: Q3376971}
+statements:
+  name: Parque México
+  alias: [Parque San Martín, Parque General San Martín]
+  shape: area
+  location: {lat: 19.41222, lon: -99.16917}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: condesa, source: "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"}
+  construction:
+    - {until: "1927-12-13", source: "https://en.wikipedia.org/wiki/Parque_México", note: "the opening"}
+    - {until: "1928", source: "https://es.wikipedia.org/wiki/Parque_México", note: "the open-air theatre, Foro Lindbergh"}
+    - {from: "2008", until: "2008", source: "https://es.wikipedia.org/wiki/Parque_México", note: "renewed, with new lights and watering, and the theatre restored"}
+    - {from: "2013-10", until: "", source: "https://es.wikipedia.org/wiki/Parque_México", note: "painted anew, and the Foro Lindbergh restored"}
+  maker:
+    - {value: Leonardo Noriega, role: architect, source: "https://en.wikipedia.org/wiki/Parque_México", note: "the city's page, https://mexicocity.cdmx.gob.mx/venues/parque-mexico/, says it was designed in 1925 by José Luis Cuevas, who planned the quarter"}
+    - {value: Javier Stávoli, role: designer, source: "https://en.wikipedia.org/wiki/Parque_México", note: "the engineer"}
+    - {value: José María Fernández Urbina, role: artist, source: "https://es.wikipedia.org/wiki/Parque_México", note: "the Fuente de los Cántaros"}
+    - {value: Roberto Montenegro, role: artist, source: "https://es.wikipedia.org/wiki/Parque_México", note: "the reliefs of the Foro Lindbergh"}
+  stood: {from: "1927-12-13", source: "https://en.wikipedia.org/wiki/Parque_México"}
+  use: {value: public park, from: "1927", source: "https://mexicocity.cdmx.gob.mx/venues/parque-mexico/"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/02/27/temporada-de-jacarandas-2026-cuando-inicia-y-donde-verlas-en-cdmx/", note: "a public park; named in 2026 among the places to see the jacarandas"}
+  visible: something
+  address: "Avenida México, Hipódromo"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parque_México"
+  picture: "Vista aérea del Parque México 08.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Parque_México"
+  - "https://es.wikipedia.org/wiki/Parque_México"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+  - "https://mexicocity.cdmx.gob.mx/venues/parque-mexico/"
+  - "https://www.infobae.com/mexico/2026/02/27/temporada-de-jacarandas-2026-cuando-inicia-y-donde-verlas-en-cdmx/"
+unmodelled: []
+notes: |
+  The park in the middle of the Hipódromo, the heart of what people call La Condesa: ponds with ducks, winding paths,
+  a clock tower, and benches roofed like cottages. Many people walk their dogs here.
+  It lies where the race track of the Jockey Club was. Its best known piece is the Foro Lindbergh, an open-air theatre
+  with five great pillars and pergolas, named after the airman who visited Mexico in 1927. Its reliefs are by Roberto
+  Montenegro. At the entrance is the Fuente de los Cántaros, a woman with two jars, by José María Fernández Urbina,
+  Hernández in the text of both articles; Luz Jiménez, who also sat for Diego Rivera, was the model.
+  Its official name is of General San Martín, as a courtesy to Argentina. Its size is told in three ways: nine
+  hectares, 88,000 m2 in the English infobox, 36,500 m2 on the city's page. A bust of Einstein and a plaque of 2015
+  remember the Armenian genocide.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zona-maco-art-fair
+ids: {wikidata: Q24730661}
+statements:
+  name: Zona Maco
+  alias: [ZⓈONAMACO, México Arte Contemporáneo, Zona Maco art fair]
+  shape: none
+  placed_in: Mexico > Mexico City > Miguel Hidalgo
+  season: {value: "held:02/02", source: "https://en.wikipedia.org/wiki/Zona_Maco", note: "five days early in the month"}
+  occurrence: {from: "2026-02-04", until: "2026-02-08", source: "https://www.infobae.com/mexico/2026/01/16/zona-maco-2026-fechas-precios-sede-y-todo-para-no-perderte-la-feria-de-arte-en-cdmx/"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/01/16/zona-maco-2026-fechas-precios-sede-y-todo-para-no-perderte-la-feria-de-arte-en-cdmx/", note: "by ticket"}
+  address: "Centro Banamex, Avenida del Conscripto 311, Lomas de Sotelo"
+  website: "https://zsonamaco.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zona_Maco"
+  picture: "Zona Maco 2017 HJ2A7233 (32792130155).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zona_Maco"
+  - "https://www.infobae.com/mexico/2026/01/16/zona-maco-2026-fechas-precios-sede-y-todo-para-no-perderte-la-feria-de-arte-en-cdmx/"
+  - "https://zsonamaco.com/"
+  - "https://www.cronica.com.mx/cultura/2026/02/07/lo-mejor-de-zona-maco-2026/"
+  - "https://mexiconewsdaily.com/culture/zona-maco-2026-is-mexico-citys-biggest-art-week-yet/"
+unmodelled:
+  - fact: "The art fair Zona Maco in Mexico City was founded by Zélika García in 2003 by the English article, in 2002 by infobae"
+    class: first-date
+    missing: "the date an event was first held"
+notes: |
+  The largest art fair of Latin America. In 2026 more than 228 galleries from the Americas, Europe and Asia showed
+  contemporary and modern art, design, antiques and photographs, each in a section of its own.
+  Its days are the city's Art Week: museums and galleries have openings, and exhibitions, talks and parties fill Roma,
+  Condesa, Polanco and Juárez. The first edition, called Muestra, was in Monterrey in 2002, and the fair came to
+  Mexico City in 2003. The next is announced for 3-7 February 2027.
+  It has been held in this place since 2008. The centre has no file in this gold, so held_at is not stated.

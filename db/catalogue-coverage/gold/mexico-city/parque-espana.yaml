@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-espana
+ids: {wikidata: Q580662}
+statements:
+  name: Parque España
+  shape: area
+  location: {lat: 19.415, lon: -99.17139}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: condesa, source: "https://mexicocity.cdmx.gob.mx/venues/parque-espana/", note: "the Spanish article puts it between the Condesa and Roma"}
+  construction:
+    - {until: "1921-09-21", source: "https://es.wikipedia.org/wiki/Parque_España_(Ciudad_de_México)", note: "the opening"}
+    - {from: "2008", until: "2008", source: "https://en.wikipedia.org/wiki/Parque_España_(Mexico_City)", note: "renewed; playgrounds were added"}
+  maker:
+    - {value: José Luis Cuevas Pietrasanta, role: architect, source: "https://en.wikipedia.org/wiki/Parque_España_(Mexico_City)", note: "not the painter of the same name"}
+    - {value: Javier Sánchez, role: architect, source: "https://en.wikipedia.org/wiki/Parque_España_(Mexico_City)", note: "the playgrounds of 2008"}
+  stood: {from: "1921-09-21", source: "https://es.wikipedia.org/wiki/Parque_España_(Ciudad_de_México)"}
+  use:
+    - {value: public park, from: "1921-09-21", source: "https://es.wikipedia.org/wiki/Parque_España_(Ciudad_de_México)"}
+    - {value: football ground, until: "", source: "https://es.wikipedia.org/wiki/Parque_España_(Ciudad_de_México)", note: "home ground of the Real Club España; no year is given"}
+  access: {value: open, source: "https://www.infobae.com/mexico/2026/11/19/morena-discute-en-congreso-de-la-cdmx-llamar-a-la-alcaldia-cuauhtemoc-a-rendir-cuentas-por-envenenamiento-de-perros-en-parque-espana/", note: "a public park"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parque_España_(Mexico_City)"
+  picture: "PathParqueEspana2.JPG"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://es.wikipedia.org/wiki/Parque_España_(Ciudad_de_México)"
+  - "https://en.wikipedia.org/wiki/Parque_España_(Mexico_City)"
+  - "https://mexicocity.cdmx.gob.mx/venues/parque-espana/"
+  - "https://www.infobae.com/mexico/2026/11/19/morena-discute-en-congreso-de-la-cdmx-llamar-a-la-alcaldia-cuauhtemoc-a-rendir-cuentas-por-envenenamiento-de-perros-en-parque-espana/"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+unmodelled: []
+notes: |
+  A shady park on the line between the Condesa and Roma, the smaller neighbour of the Parque México. It was opened for
+  the hundred years since Mexico's war of independence ended, with a minister of the king of Spain there. The mayor
+  Herminio Pérez Abreu planted an ahuehuete that day.
+  The monument to President Lázaro Cárdenas is an open hand in abstract form: the Spanish republicans whom he let into
+  the country gave it in 1974. There are a small lake with ducks, a library named after Carlos Fuentes and an area for
+  dogs.
+  In October 2026 dogs were poisoned in the park, and at least four of them died.

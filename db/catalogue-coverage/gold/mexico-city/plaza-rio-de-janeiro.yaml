@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-rio-de-janeiro
+ids: {wikidata: Q6079786}
+statements:
+  name: Plaza Río de Janeiro
+  alias: [Plaza Roma, Parque Río de Janeiro, Parque Roma, Parque Orizaba]
+  shape: area
+  location: {lat: 19.42111, lon: -99.16034}
+  placed_in: Mexico > Mexico City > Cuauhtémoc
+  within: {value: roma, source: "https://en.wikipedia.org/wiki/Colonia_Roma", note: "the old heart of the quarter"}
+  construction:
+    - {until: "1903", source: "https://es.wikipedia.org/wiki/Plaza_Río_de_Janeiro", note: "laid out with the quarter"}
+    - {until: "1976", source: "https://es.wikipedia.org/wiki/Plaza_Río_de_Janeiro", note: "done over by the city; the statue was set up"}
+  stood: {from: "1903", source: "https://es.wikipedia.org/wiki/Plaza_Río_de_Janeiro"}
+  maker: {value: Juan Álvarez Ordóñez, role: architect, source: "https://mexicocity.cdmx.gob.mx/venues/plaza-rio-de-janeiro/", note: "the page calls him the architect of the park, and says no more of when or how"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma", note: "a public square"}
+  visible: something
+  address: "Orizaba and Durango, Roma Norte"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Plaza_Río_de_Janeiro"
+  picture: "Plaza Río de Janeiro Colonia Roma.JPG"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Colonia_Roma"
+  - "https://es.wikipedia.org/wiki/Plaza_Río_de_Janeiro"
+  - "https://en.wikipedia.org/wiki/Plaza_Río_de_Janeiro"
+  - "https://en.wikivoyage.org/wiki/Mexico_City/Condesa_and_Roma"
+  - "https://mexicocity.cdmx.gob.mx/venues/plaza-rio-de-janeiro/"
+unmodelled: []
+notes: |
+  A leafy square in Roma Norte with a bronze copy of Michelangelo's David over a fountain. Around it stand old
+  mansions and newer blocks of flats. Best known is the Edificio Río de Janeiro of 1908, of red brick, by the engineer
+  R. A. Pigeon, called the Casa de las Brujas: the roof of its corner tower is like a witch's hat. Francisco J.
+  Serrano changed its ground floor and inside in the 1930s, in the Art Deco style.
+  The square was the Parque Roma first, then the Parque Orizaba. José Vasconcelos gave it its present name in 1922,
+  the year Brazil kept a hundred years of independence.
+  By the city's page little is known of the statue's origin, and it was supposedly the architect Juan Álvarez Ordóñez
+  who set it up.

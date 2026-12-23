@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: autodromo-hermanos-rodriguez
+ids: {wikidata: Q173099}
+statements:
+  name: Autódromo Hermanos Rodríguez
+  alias: [Autódromo Ricardo Rodríguez, Hermanos Rodríguez Race Track, Autódromo Magdalena Mixhuca]
+  shape: area
+  location: {lat: 19.4042, lon: -99.08875}
+  placed_in: Mexico > Mexico City > Iztacalco
+  length_km: {value: 4.304, source: "https://en.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez", note: "the Grand Prix circuit, 17 turns"}
+  construction:
+    - {until: "1959", source: "https://es.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez"}
+    - {from: "1980", until: "1980", source: "https://es.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez"}
+    - {from: "1985", until: "1985", source: "https://es.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez", note: "the first turn changed"}
+    - {from: "2001", until: "2002", source: "https://en.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez", note: "led through the stadium inside the last curve"}
+    - {until: "2015", source: "https://en.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez", note: "made over for the return of Formula One"}
+  maker:
+    - {value: Óscar Fernández Gómez Daza, role: designer, source: "https://es.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez", note: "his thesis as a student"}
+    - {value: Manuel Medina, role: architect, source: "https://es.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez", note: "the works of 1980"}
+    - {value: Hermann Tilke, role: designer, source: "https://en.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez", note: "the works for 2015"}
+    - {value: D3 Motorsport Development, role: designer, source: "https://en.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez", note: "the works of 2001-2002"}
+  stood: {from: "1959", source: "https://en.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez"}
+  use: {value: motor racing circuit, from: "1959", source: "https://es.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez", note: "the first race was on 20 December 1959; the English infobox has it opened on 20 November, the Spanish one on 12 May"}
+  access: {value: restricted, source: "https://www.infobae.com/mexico/deportes/2026/11/02/gran-premio-de-la-ciudad-de-mexico-rompe-record-de-asistencia-todo-lo-que-dejo-el-fin-de-semana/", note: "with a ticket for a race, a concert or a festival (November 2026)"}
+  visible: something
+  commemorates: [{value: Q171766, source: "https://en.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez", note: "Ricardo Rodríguez"}, {value: Q171452, source: "https://en.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez", note: "Pedro Rodríguez"}]
+  wikipedia_url: "https://en.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez"
+  picture: "Formula 1 2016 -i---i- (30061627393).jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez"
+  - "https://es.wikipedia.org/wiki/Autódromo_Hermanos_Rodríguez"
+  - "https://www.infobae.com/mexico/deportes/2026/11/02/gran-premio-de-la-ciudad-de-mexico-rompe-record-de-asistencia-todo-lo-que-dejo-el-fin-de-semana/"
+  - "https://mexicocity.cdmx.gob.mx/venues/hermanos-rodriguez-race-track/"
+  - "https://mexicocity.cdmx.gob.mx/venues/foro-sol/"
+unmodelled:
+  - fact: "The racing driver Ricardo Rodríguez died in practice at the Autódromo Hermanos Rodríguez in Mexico City in 1962"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The race track of the Mexico City Grand Prix, in the sports park Magdalena Mixhuca near the airport. The air is thin
+  at 2,238 m, so the cars reach over 360 km/h on the straight.
+  It keeps the memory of two brothers, both racing drivers. Ricardo Rodríguez died here in practice in 1962, aged 20,
+  and Pedro in a race in Germany in 1971. The English article dates the present name to 1979, the Spanish one to
+  President Echeverría, soon after Pedro's death.
+  The track runs through a stadium, the old Foro Sol, called Estadio GNP Seguros now: the city's busiest open-air
+  place for concerts, with room for over 60,000 people, and the home of Vive Latino. The city owns the track and OCESA
+  runs it. The metro stations Velódromo, Ciudad Deportiva and Puebla are along it.
