@@ -129,7 +129,11 @@ Write the per-source record, which source named which entry, to `sources.jsonl` 
 
 ### 11. Check, and report
 
+The new list moves the order of the missing kinds. Make the file again and commit it with the list:
+
 ```bash
+npm run kinds:rank -- --write
+npm run kinds:rank -- --since origin/main     # the kinds this list moved
 npx vitest run --root backend src/services/catalogueCoverage/files.test.ts
 ./scripts/catalogue-coverage.sh load
 ./scripts/catalogue-coverage.sh report --region <slug>
@@ -137,4 +141,4 @@ npx vitest run --root backend src/services/catalogueCoverage/files.test.ts
 
 The spec reads the committed files and names every wrong line. The load and the report are the first look at the catalogue, which is why they come last.
 
-Tell the user: how many entries, how many by type, which sources were read and which could not be, how many entries have your own list as one of only two sources and how many the source from inside the country, the kinds added to the register and the definitions reworded, the entries left unsorted, and what the report says for the region. Commit through `/commit`: the list and any register change together, as data, apart from code, and the new lines of `docs/sources/site-access.md` and the source records with them.
+Tell the user: how many entries, how many by type, which sources were read and which could not be, how many entries have your own list as one of only two sources and how many the source from inside the country, the kinds added to the register and the definitions reworded, the entries left unsorted, and what the report says for the region. End with `/coverage-check kinds`, which brings the issues of the kinds that moved into step. Commit through `/commit`: the list and any register change together, as data, apart from code, and the new lines of `docs/sources/site-access.md` and the source records with them.

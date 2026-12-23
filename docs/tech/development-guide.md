@@ -1292,6 +1292,7 @@ below it, folded (#3372). `.github/PULL_REQUEST_TEMPLATE.md` has the sections in
 |---|---|
 | *Where to start* | The file or the rule to read first, and what is easy to misread. |
 | *How it works* | What the diff does not show: the reasons, the measurements with their commands, what was deleted, how a decision record and an issue were reconciled, the reason for a surface over the budget (§ Review Surface). |
+| *What it did to the lists* | Owed where the order of the missing kinds moved (`npm run kinds:rank -- --since origin/main`), and left out elsewhere: which kinds moved, and what `/coverage-check kinds` did about their issues (ADR-0307). "*Kinds that moved:* tombs-and-mausoleums went from place 33 to 32. *Their issues:* its counts are corrected in its issue, and the epic is in the new order." |
 | *After the merge* | A numbered list for whoever keeps a running copy, in the order of the work: a migration and whether it rewrites rows, `db:migrate`, a restart, a build, a run, a measurement, a setting. Each with its command and what to see when it worked. Left out where the change needs only the pull. |
 | *Answers* | The questions below. |
 
@@ -1304,7 +1305,8 @@ and a tick are no answers. What a hook or CI checks is not asked.
 **Two things hold the form.** `/pr-create` runs both before it opens a pull request:
 
 - `node scripts/pr-description.mjs <file> --title "<title>"` checks what a script can: the sections and the
-  answers are there, the first part keeps its length and names nothing from the code. A contribution by hand
+  answers are there, the first part keeps its length and names nothing from the code. It compares the branch with `origin/main`
+  (`--base` names another) and asks for *What it did to the lists* where a kind moved. A contribution by hand
   is not held up by it, since no check on GitHub runs it.
 - The agent `plain-reader`, which has read nothing of the project, reads the part for a person. It says what
   changes and for whom, and lists every word it did not understand. The text is rewritten until the first is
@@ -1568,7 +1570,7 @@ The project's workflows are skills, one `SKILL.md` each in `.claude/skills/<name
 | `/issue-upload` | Batch-create issues from a markdown file — the same type, fields, hierarchy and Epic mark per item, with a file ledger that lets an interrupted run resume, plus a lookup of recently created issues shown for adoption before the batch is confirmed, which covers the one gap the ledger cannot (a create that succeeded while its file mark failed); a line is cleaned up only once its placement, its Epic mark and — for an adopted issue — its hierarchy, labels and type have all landed |
 | `/review-dependabot` | Review Dependabot PRs and security alerts |
 | `/coverage-survey <region>` | Compile a region's survey list for catalogue coverage — a list written before the catalogue is looked at, from Wikivoyage, guides' open pages and UNESCO's lists; identifiers from the lookup, never from memory; every entry filed under a kind of the register (`docs/tech/catalogue-coverage.md`) |
-| `/coverage-check [region…]` | Load the survey lists and read the coverage report — what moved since the last one, which absent places are defects and whose, what stands at the spot of a place a kind lacks, which proposed kind the surveys ask for most; proposes issues and priorities and changes neither on its own |
+| `/coverage-check [region… \| kinds]` | With `kinds`, and no database: bring the issues of the missing kinds into step with `missing-kinds.md` — counts, examples, missing issues, their order under the epic — and propose splits and joins. Otherwise load the survey lists and read the coverage report — what moved since the last one, which absent places are defects and whose, what stands at the spot of a place a kind lacks, and what is unsorted; proposes issues and priorities and changes neither on its own |
 | `/gold-annotate <city>` | Write a surveyed reference city's gold standard — one YAML file per place or work in the model's shape, block by block as Rome was written, from sources and never from the catalogue; relations sourced beyond Wikidata; every fact the model cannot hold filed in the gap register under its class; `gold:check` green, every file re-read against its sources and corrected by a second reader, and the comparison read only for errors in the gold (`docs/tech/gold-standard.md`) |
 
 ### Typical workflows

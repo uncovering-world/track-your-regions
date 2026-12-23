@@ -17,12 +17,13 @@ not hold.
 ## The files
 
 `db/catalogue-coverage/` is the source of truth. Every file is JSON Lines, one record per
-line, changed through a pull request, save the YAML of `gold/` and `quality/`, which the reader
-and the load never read.
+line, changed through a pull request. The two that are not are the YAML of `gold/` and `quality/`,
+which the reader and the load never read, and `missing-kinds.md`, which is generated.
 
 ```
 db/catalogue-coverage/
 ├── kinds.jsonl                  ← the register of kinds of experience, live and proposed
+├── missing-kinds.md             ← the kinds the product lacks, in the order the lists ask for them; generated (§ The order of the missing kinds)
 ├── regions.jsonl                ← the surveyed regions
 ├── expectations/<region>.jsonl  ← what a traveller expects in that region
 ├── judgements.jsonl             ← why each gap between the lists and the catalogue stands, judged once (ADR-0116)
@@ -51,10 +52,13 @@ kind like any other and has its own record.
 | `issue` | The issue that owns building the kind, or `null` |
 | `vision` | The heading that describes the kind in `docs/vision/PROPOSED-EXPERIENCE-CATEGORIES.md`, or `null` |
 | `in_venue` | `true` when a member exists only inside a place; `false` for a kind a traveller browses a region by |
+| `waits_for` | On a proposed kind: the issue that has to close before it can be built. Absent where nothing stands in the way. Where several do, the one that comes last; the kind's own issue holds them all as blockers |
+| `pipeline` | On a proposed kind: the built way of filling a kind that it fits, `place-pass`, a place kind declared by Wikidata's classes (`declaredKind.ts`). Absent where it needs a new one. The museums' way fits no proposed kind: it admits a venue for a famous work it holds, and a history museum is visited for its story (#882) |
+| `covered_by` | On a proposed kind: the kind of the register that holds its members, so that it is not built. Absent otherwise |
 
-A record says what the kind is. It never says when the kind is built: that the kind is
-planned is its `issue`, and priority, order and milestone live in that issue
-(`docs/README.md` § Where things live).
+A record says what the kind is and what its place among the missing kinds is computed from
+(§ The order of the missing kinds, ADR-0307). That the kind is planned is its `issue`, and
+priority and milestone live in that issue (`docs/README.md` § Where things live).
 
 `form` is why a kind of place and a kind of dish sit in one register and are still told
 apart. The catalogue's records are places today, so a proposed kind whose form is `food` or
@@ -270,7 +274,8 @@ It refuses:
   of the wrong shape;
 - in the register: a slug used twice; a live kind of place with no `experience_kind_id`; a
   proposed kind, or a kind that holds no place, with one; two kinds claiming the same
-  `experience_kind_id`;
+  `experience_kind_id`; a live kind with `waits_for`, `pipeline` or `covered_by`; a proposed kind
+  of neither a place nor a work with no `waits_for`; a `covered_by` the register lacks;
 - a region with no list, and a list with no region;
 - in a list: a slug used twice; a Wikidata id used twice, as an entry's `wikidata` or in its
   `same_as`; a UNESCO id used twice; a kind the register does not have; the same kind twice on one entry; a kind whose
@@ -341,6 +346,42 @@ Two regions may hold the same place: Nara is a day trip from more than one city.
   the same cause names the same issue. A finding that turns out to be the list's fault corrects
   the list instead. A judgement is removed when the report calls it stale, or when the issue it
   names has closed.
+
+## The order of the missing kinds
+
+`missing-kinds.md` ranks every kind the product does not have by how much the surveys ask for it
+(ADR-0307). `rankMissingKinds` in `backend/src/services/catalogueCoverage/missingKinds.ts` is the
+one place that applies the rule, over the lists and the register alone:
+
+1. **Demand first.** A kind's demand is the number of entries filed under it that are filed under no
+   live kind. A palace filed under Archaeology too is not missing. Where two demands are equal, the
+   kind more regions ask for goes first.
+2. **Reuse second.** Among kinds within 10 % of each other, one with a `pipeline` goes before one
+   without. Parks & gardens (283 entries) stands ahead of Historic hotels, cafes & restaurants (309).
+   The 10 % are taken from the first kind of the group.
+3. **Left off**, with the reason: a kind fewer than three regions ask for, and one another kind
+   covers.
+
+A kind that waits for something keeps its place and names the issue it waits for. The sentence above
+the table says which kind is the next that can be built: the first that waits for nothing.
+
+```bash
+npm run kinds:rank                            # the gate: fails where the file is stale, and names the kinds that moved
+npm run kinds:rank -- --write                 # make the file again
+npm run kinds:rank -- --since origin/main     # what this branch moved since it left main
+node scripts/kind-issues.mjs check            # the register's issues, and those under #599, held to the order; reads GitHub
+node scripts/kind-issues.mjs order            # put the issues under #599 in the order
+```
+
+The gate holds the text of the file, so a corrected coordinate or note turns nothing red. Where two
+branches both changed a list, the second makes the file again.
+
+**The issues follow.** #599 is the epic of the missing kinds. It is never closed, and it holds one
+issue for each kind of the order and nothing else. `/coverage-check kinds` corrects the issues of the
+kinds that moved, and a pull request in which a kind moved says what was done about them, in the
+section *What it did to the lists* (`docs/tech/development-guide.md` § The description of a pull
+request). The rule cannot say that one kind is really two, or two are one. That is proposed to the
+maintainer with named places.
 
 ## The tables
 
@@ -432,7 +473,9 @@ anything is read, Wikivoyage, the open pages of commercial guides, one of them i
 visitors to the region read, a source written from inside the country, UNESCO's lists, then
 the merge, the identifiers, the kinds, and the file. `/coverage-check` loads the lists, reads the
 report and says what each finding asks for: a defect and its issue, a place to record under
-`same_as`, an entry to sort, a proposed kind whose issue the surveys speak for. Both are
+`same_as`, an entry to sort. `/coverage-check kinds` needs no database: it brings the issues of the
+missing kinds into step with their order. What the gold standard finds beside a missing kind is
+`/gold-review`'s (#3473). Both are
 `SKILL.md` files under `.claude/skills/`, and the procedure is stated there and nowhere else.
 
 ## What the report says
@@ -598,10 +641,10 @@ more than one door: an artwork at the museums' line, a find at the finds' line o
 (`findEnterSitelinks`). So a work is under the editions line only below the lowest of them.
 
 **What the surveys expect of each proposed kind.** For every kind the product does not have:
-how many expectations are filed under it, in how many regions, how many of them a reader
+how many expectations are filed under it, in how many regions, how many of them the order counts, how many a reader
 already sees through another kind, the most named examples, what a member of the kind is,
-whether it exists only inside a place, and its issue. Kinds asked for by the most regions come first. This is the evidence for what to
-build next; it changes no priority (ADR-0081 decision 8).
+whether it exists only inside a place, and its issue. They stand in the order of `missing-kinds.md`
+(§ The order of the missing kinds).
 
 **What each live kind lacks.** For every live kind: how many of the expectations filed under it
 and demanded of it the kind itself offers, how many more are its lists' tails, the absent

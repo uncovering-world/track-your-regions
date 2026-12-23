@@ -1,7 +1,7 @@
 # ADR-0079: Each kind of project information has one home, and drafts stay local
 
 **Date:** 2026-10-01
-**Status:** Accepted
+**Status:** Accepted — decision 1 narrowed by ADR-0307
 
 ---
 

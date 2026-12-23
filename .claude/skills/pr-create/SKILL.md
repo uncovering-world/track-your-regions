@@ -208,6 +208,8 @@ When the branch touches an ADR (§ 2.7), *How it works* lists the issues found i
 
 When the branch adds a place kind to the pass, or changes the classes of one, *How it works* carries the table of the surroundings dry run (`npm --prefix backend run surroundings:dry-run`, `docs/tech/filling-a-kind.md` § 11.3). It takes 19 minutes and 2.3 GB against the development database, so ask the dev stack's keeper to run it before the PR opens (ADR-0223 decision 2), and put the table it prints into the PR. The table lists the places of other kinds the change moves in or out of the surroundings tier. If a row shows a city losing a sight a traveller would expect, such as its cathedral or main square, put it to the user before opening.
 
+When the branch moved the order of the missing kinds (`npm run kinds:rank -- --since origin/main` names the kinds), *What it did to the lists* names them and says what `/coverage-check kinds` did about their issues. Where that has not been run, run it before opening: the script below refuses a description without the section (ADR-0307).
+
 *After the merge* is read off the file list:
 
 | The branch changes | Step |

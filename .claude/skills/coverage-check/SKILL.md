@@ -1,15 +1,17 @@
 ---
 name: coverage-check
-description: "Check Catalogue Coverage: Load the survey lists, print what the catalogue holds of what a traveller expects, and say what each finding asks for."
+description: "Check Catalogue Coverage: Load the survey lists, print what the catalogue holds of what a traveller expects, and say what each finding asks for. With `kinds`: bring the issues of the missing kinds into step with their order, with no database."
 ---
 
 # Check Catalogue Coverage
 
-Compare the catalogue with the survey lists and turn the report into decisions (ADR-0081): which absent places are defects, which wait for a tier or a kind, and which proposed kind the surveys ask for most. Run it after a sync, after a change of an admission rule, after a new survey list, and before choosing which kind to build next.
+Compare the catalogue with the survey lists and turn the report into decisions (ADR-0081): which absent places are defects, and which wait for a tier or a kind. Run it after a sync, after a change of an admission rule and after a new survey list.
+
+**`/coverage-check kinds`** is another job and needs no database: it runs § The missing kinds below and nothing else. Run it when the gate `kinds:rank` names a kind that moved, or a kind was added, split or joined. It keeps the issues of missing kinds only: whatever else a reference city's gold finds is `/gold-review`'s (#3473).
 
 ## Arguments
 
-$ARGUMENTS — optional: region slugs to narrow the check to, separated by spaces. With none, every surveyed region is read.
+$ARGUMENTS — optional: `kinds`, or region slugs to narrow the check to, separated by spaces. With none, every surveyed region is read.
 
 ## Prerequisites
 
@@ -72,12 +74,7 @@ A place with no Wikidata id on the line cannot be judged; say so. A region the m
 
 ### 6. What the surveys expect of proposed kinds
 
-Read the ordering: the kinds the most regions ask for come first. For each of the first ten:
-
-- **It has an issue.** Read the issue's Priority and milestone (`gh issue view <n>`, and the fields as `/feature` § 1 reads them). Where the ordering and the priority disagree, say so and propose the change. Do not change a priority: the report is evidence, and the maintainer decides (ADR-0081 decision 8).
-- **It has no issue.** Propose one: a Low Epic with no milestone, in the words of `/issue-create`, its Description opening with the named examples the report gives and the count of regions. File it only when the user says so, then write its number into the kind's `issue` in `kinds.jsonl`.
-
-Say for each kind what a member of it is. A kind of dish, festival or route asks for more than a new sync, because a catalogue record is a place today; say that where it applies.
+They stand in the order of `db/catalogue-coverage/missing-kinds.md`, which the lists give and no run changes. Run `node scripts/kind-issues.mjs check`: where it names anything, the issues are out of step, and § The missing kinds is owed.
 
 ### 7. Unsorted, held, shadowed, and the tail
 
@@ -88,4 +85,15 @@ Say for each kind what a member of it is. A kind of dish, festival or route asks
 
 ### 8. Report
 
-Tell the user, in this order: the share offered and what moved since the last report; the judgements made, by cause, and the defects among them with their issues; what each region offers that no guide names, how many were judged and how many findings stand; the stale judgements removed; the proposed kinds in the report's order with their issues and any change of priority proposed; what was changed in the list files. Changes to the ledger and the list files are committed through `/commit`, as data.
+Tell the user, in this order: the share offered and what moved since the last report; the judgements made, by cause, and the defects among them with their issues; what each region offers that no guide names, how many were judged and how many findings stand; the stale judgements removed; whether the missing kinds' issues agree with their order; what was changed in the list files. Changes to the ledger and the list files are committed through `/commit`, as data.
+
+## The missing kinds
+
+For `/coverage-check kinds`. The rule and the file are `docs/tech/catalogue-coverage.md` § The order of the missing kinds (ADR-0307).
+
+1. **See what moved.** `npm run kinds:rank -- --since origin/main` on a branch, or `--since <commit>` for the last time this ran. Then `node scripts/kind-issues.mjs check`, which reads GitHub: exit 2 means it was not read, and nothing below is claimed from it.
+2. **Correct the issue of each kind that moved, or whose counts did.** Read it whole, every comment included. In its Description put right the count of entries, of regions and the named examples, from the file. Its decisions, its requirements and its borders stay as they are. A comment says what changed and why, in two sentences ("Cairo's list adds six tombs: 42 entries in 8 regions. The kind goes from place 33 to 29."). Where a count and a decision of the issue now disagree, ask the maintainer and change neither.
+3. **Look for one kind that is two, and two that are one.** Read the entries of the kinds that moved, by name, and ask how a traveller looks for them and how travel products sort them (Google Places, OpenStreetMap, Wikivoyage's sections). A hotel to sleep in and a cafe to sit in are looked for apart. Propose it to the maintainer with three named places on each side, one question at a time, and do nothing before the answer. After it, the register, the filings of every list and the issues change together. `covered_by` marks a kind that another now holds.
+4. **File what is missing.** A ranked kind with no issue gets one through `/issue-create`: an Epic, sub-issue of #599, its Description opening with the examples of the file and its counts, and a blocked-by link to the issue in `waits_for`. File it after step 3, so that no issue is filed for a kind about to be split or joined. Its Priority and milestone are the maintainer's: ask once for all the new ones. The number goes into the kind's `issue` in `kinds.jsonl`, and `npm run kinds:rank -- --write` follows.
+5. **Put them in order, from `main`.** On a branch, stop here and come back once it is merged: two open branches would put the epic in two orders. In a checkout of `origin/main`, `node scripts/kind-issues.mjs order`, then `check` again until it finds nothing. A kind it says waits for a closed issue can be built now, or waits for something else: the kind's own issue says which. An open issue of #599 that is no kind moves out to the epic it serves.
+6. **Say what was done**: which kinds moved, whose issues were corrected or filed, what is asked of the maintainer. In a pull request this is the section *What it did to the lists*.
