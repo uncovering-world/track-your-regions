@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: table-mountain
+ids: {wikidata: Q213360}
+statements:
+  name: Table Mountain
+  alias: [Tafelberg, Hoerikwaggo, "Huriǂoaxa", {value: Taboa do Cabo, from: "1503", source: "https://en.wikipedia.org/wiki/Table_Mountain", note: "the name António de Saldanha gave it"}]
+  shape: area
+  location: {value: {lat: -33.96218, lon: 18.40988}, source: "https://en.wikipedia.org/wiki/Table_Mountain", note: "on the flat top, near the gorge called Platteklip"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "in its northern section"}
+  part_of: {value: hoerikwaggo-trail, role: member, ordinal: 3, source: "https://de.wikipedia.org/wiki/Hoerikwaggo_Trail", note: "where the trail ends, coming from Cape Point"}
+  construction:
+    - {from: "1896", until: "1907", source: "https://en.wikipedia.org/wiki/Table_Mountain", note: "five reservoirs on the Back Table, for the city's water"}
+    - {until: "1865", source: "https://en.wikipedia.org/wiki/Table_Mountain", note: "Maclear's Beacon, the stone cairn on the highest point"}
+  access: {value: open, source: "https://www.sanews.gov.za/node/78849", note: "sunrise to sunset, as the whole national park; on foot by the paths, or by the cableway for a ticket"}
+  visible: something
+  website: {value: "https://www.sanparks.org/parks/table-mountain", source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Table_Mountain"
+  picture: "Table Mountain DanieVDM.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q213360"
+  - "https://en.wikipedia.org/wiki/Table_Mountain"
+  - "https://af.wikipedia.org/wiki/Tafelberg"
+  - "https://en.wikipedia.org/wiki/Table_Mountain_National_Park"
+  - "https://de.wikipedia.org/wiki/Hoerikwaggo_Trail"
+  - "https://www.sanews.gov.za/node/78849"
+  - "https://www.sanbi.org/gardens/kirstenboch/visitor-information/safety-on-the-mountain/"
+  - "https://iol.co.za/capeargus/news/2026-01-21-safety-concerns-rise-after-couple-attacked-on-table-mountain-hiking-trail/"
+  - "https://www.ewn.co.za/table-mountain-aerial-cableway-company-says-half-a-day-of-maintenance-lost-due-to-fire/"
+unmodelled:
+  - fact: "Table Mountain was declared a national monument in 1957 and was named one of the New7Wonders of Nature in November 2011"
+    class: designation
+    missing: "a nation's listing of a mountain and a title won in a public vote, with their years"
+notes: |
+  The flat mountain over the city: a level top about three kilometres from side to side, edged by cliffs, with Devil's Peak to the
+  east and Lion's Head to the west. The highest point, Maclear's Beacon, is 1,086 metres up at the eastern end, 19 metres higher
+  than the upper cable station at the western one. A south-east wind lays a cloud on the top, called the tablecloth.
+  Of the 2,285 plant species of the peninsula's mountains 1,500 grow in the 57 square kilometres of the mountain and its Back Table.
+  Platteklip Gorge is the direct way up from the city, Skeleton Gorge the one from Kirstenbosch, and both have their own files.
+  Mist and cold can come without warning at any time of the year. On 18 January 2026 a couple was robbed on the path called The Glen,
+  and the park asks walkers to go in groups. Fires burnt parts of it in 2006, 2015 and 2021, and one came within metres of the lower cable station on
+  2 August 2026.
+  In 1503 António de Saldanha was the first European to climb it. The constellation Mensa, the table, is named after it.

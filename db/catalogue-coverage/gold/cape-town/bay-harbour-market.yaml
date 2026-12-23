@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bay-harbour-market
+statements:
+  name: Bay Harbour Market
+  alias: [The Bay Harbour Market, Hout Bay Harbour Market]
+  shape: point
+  location: {value: {lat: -34.05529, lon: 18.3471}, source: "https://www.openstreetmap.org/node/4427622691", note: "OpenStreetMap's node of the market; no page read gives its coordinates"}
+  address: "31 Harbour Road, Hout Bay"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: hout-bay, source: "https://www.bayharbour.co.za/"}
+  season_rule: {value: "From Wednesday to Sunday and on public holidays, all year but Christmas Day", source: "https://www.bayharbour.co.za/december-2026-gig-guide/"}
+  founded: {from: "2011", source: "https://www.bayharbour.co.za/community/"}
+  use: {value: market, from: "2011", source: "https://www.bayharbour.co.za/community/"}
+  stood: true
+  access: {value: open, source: "https://www.bayharbour.co.za/december-2026-gig-guide/", note: "09:30-17:00, on Friday until 21:00; closed on Christmas Day. No pets (pages of December 2026)"}
+  visible: something
+  website: "https://www.bayharbour.co.za/"
+  picture: {rule: "the stalls inside the hall, or its front on Harbour Road", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.bayharbour.co.za/"
+  - "https://www.bayharbour.co.za/community/"
+  - "https://www.bayharbour.co.za/contact-us/"
+  - "https://www.bayharbour.co.za/december-2026-gig-guide/"
+  - "https://www.openstreetmap.org/node/4427622691"
+notes: |
+  A market in a fish factory at the working harbour of Hout Bay: crafts, art, clothes and jewellery, food from many countries and four bars.
+  Bands play on Friday from 19:00 to 21:00 and on Saturday and Sunday from 14:00 to 16:00. Guide dogs may come in with their papers.
+  No Wikidata item was found, and no page read gives its point.

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-town-stadium
+ids: {wikidata: Q173559}
+statements:
+  name: Cape Town Stadium
+  alias:
+    - Kaapstad-stadion
+    - Inkundla yezemidlalo yaseKapa
+    - {value: DHL Stadium, from: "2021-06", source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium", note: "the name bought by the sponsor"}
+    - {value: Green Point Stadium, until: "2010", source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium", note: "while it was planned and built, and during the World Cup; also the name of the older stadium beside it"}
+  shape: area
+  location: {value: {lat: -33.90346, lon: 18.41115}, source: "https://af.wikipedia.org/wiki/Kaapstad-stadion"}
+  address: "Fritz Sonnenberg Road, Green Point"
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {from: "2023", source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium", note: "a new pitch, half grass and half synthetic"}
+    - {from: "2007-03-26", until: "2009-12-14", source: "https://af.wikipedia.org/wiki/Kaapstad-stadion"}
+  maker:
+    - {value: GMP Architects, role: architect, source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium"}
+    - {value: Louis Karol Architects, role: architect, source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium"}
+    - {value: Point Architects, role: architect, source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium", note: "a joint practice of four firms"}
+    - {value: Murray & Roberts, role: builder, source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium"}
+    - {value: WBHO, role: builder, source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium"}
+  stood: {from: "2009-12-14", source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium", note: "the day it was handed to the city"}
+  use: {value: "rugby and football stadium", from: "2010-01-23", source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium", note: "the day of the first match"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium", note: "by ticket, for matches and concerts; no page read of 2026 speaks of tours on other days"}
+  visible: something
+  website: "https://www.dhlstadium.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cape_Town_Stadium"
+  picture: "Cape Town Stadium wza2.jpg"
+  outline: {osm: way/626140250}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q173559"
+  - "https://en.wikipedia.org/wiki/Cape_Town_Stadium"
+  - "https://af.wikipedia.org/wiki/Kaapstad-stadion"
+  - "https://www.dhlstadium.co.za/"
+  - "https://www.capetown.gov.za/media-and-news/dhl-stadium-wins-a-gold-international-award/"
+notes: |
+  The stadium between Signal Hill and the sea, built for the football World Cup of 2010, when eight matches were played in it, a
+  semi-final among them. It held 64,100 people then and holds 57,367 since 2021.
+  It is the home of the Stormers and Western Province in rugby. South Africa's round of the seven-a-side rugby series has been played in it since 2015.
+  Beside it a piece of the older Green Point Stadium, first built in 1897, lives on as an athletics ground.

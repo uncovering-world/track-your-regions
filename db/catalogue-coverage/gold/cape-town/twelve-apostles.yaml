@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: twelve-apostles
+ids: {wikidata: Q245170}
+statements:
+  name: Twelve Apostles
+  alias:
+    - Twaalf Apostels
+    - Gewelberge
+    - {value: Kasteelbergen, until: "", source: "https://en.wikipedia.org/wiki/Twelve_Apostles_(mountains)", note: "the Castle Mountains, under the Dutch East India Company"}
+    - {value: Gevelbergen, until: "", source: "https://en.wikipedia.org/wiki/Twelve_Apostles_(mountains)", note: "the Gable Mountains, under the Dutch East India Company"}
+  shape: area
+  location: {lat: -33.98472, lon: 18.37333}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "in its northern section"}
+  access: {value: open, source: "https://www.sanews.gov.za/node/78849", note: "sunrise to sunset, as the whole national park"}
+  visible: something
+  website: {value: "https://www.sanparks.org/parks/table-mountain", source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Twelve_Apostles_(mountains)"
+  picture: "Afrika 2006 028.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q245170"
+  - "https://en.wikipedia.org/wiki/Twelve_Apostles_(mountains)"
+  - "https://af.wikipedia.org/wiki/Twaalf_Apostels"
+  - "https://en.wikipedia.org/wiki/Table_Mountain_National_Park"
+  - "https://www.sanews.gov.za/node/78849"
+notes: |
+  The row of peaks behind Camps Bay, 6 km long and reaching almost to Hout Bay, about 750 metres high on average. They are eighteen by
+  both articles on them and seventeen by the one on the national park, never twelve. Afrikaans names four of them after Peter,
+  Paul, Luke and Judas. There are 26 paths on them, ten of them much used, and the best liked goes up the ravine Kasteelspoort.

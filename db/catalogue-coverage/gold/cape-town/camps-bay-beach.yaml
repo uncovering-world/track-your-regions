@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camps-bay-beach
+ids: {wikidata: Q131611716}
+statements:
+  name: Camps Bay Beach
+  alias: [Camps Bay, Kampsbaai]
+  shape: area
+  location: {value: {lat: -33.949667, lon: 18.378028}, source: "https://www.wikidata.org/wiki/Q131611716", note: "the beach's own item; the articles' point, -33.95, 18.38333, is the suburb's"}
+  address: "Victoria Road, Camps Bay"
+  placed_in: South Africa > Western Cape > Cape Town
+  part_of: {value: cape-peninsula-round-trip, role: member, ordinal: 10, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"}
+  construction: {from: "1901", source: "https://en.wikipedia.org/wiki/Camps_Bay", note: "the tidal pools and a pavilion for concerts, made with the tramway that brought day visitors"}
+  access: {value: open, source: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/camps-bay-beach/", note: "lifeguards all summer; no dogs 09:00-18:00 from November to March; few places to park, and partly fit for disabled visitors (page of 2026)"}
+  visible: something
+  website: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/camps-bay-beach/"
+  picture: "Camps Bay Beach ..., Cape Town.jpg"
+  outline: {osm: way/5087973}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q131611716"
+  - "https://en.wikipedia.org/wiki/Camps_Bay"
+  - "https://af.wikipedia.org/wiki/Kampsbaai"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/camps-bay-beach/"
+  - "https://www.bizcommunity.com/article/8-cape-town-beaches-secure-blue-flag-status-for-202627-292607a"
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+unmodelled:
+  - fact: "Camps Bay Beach has the Blue Flag for the season 2026/27, and has had it since 2008"
+    class: designation
+    missing: "an award given for a season, with its years"
+notes: |
+  A wide beach of white sand under the Twelve Apostles, with a street of cafés and restaurants across the road, where
+  people sit at sunset. It is sheltered from the southerly winds of summer, by the city's page. Glen Beach at its northern end is the one for surfing.
+  Beach volleyball tournaments and other events are held on it.
+  The road and the tram that brought day visitors are of 1887 and 1901; both articles are on the suburb, not on the beach.

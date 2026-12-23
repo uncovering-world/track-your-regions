@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maidens-cove
+ids: {wikidata: Q93287185}
+statements:
+  name: Maiden's Cove
+  shape: area
+  location: {lat: -33.94444, lon: 18.37222}
+  address: "off Victoria Road, Camps Bay"
+  placed_in: South Africa > Western Cape > Cape Town
+  access: {value: open, source: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/tidal-pools/maidens-cove-1-tidal-pool/", note: "a public shore with tidal pools, and with places to picnic and to braai (page of 2026)"}
+  visible: something
+  website: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/tidal-pools/maidens-cove-1-tidal-pool/"
+  picture: "Sunset Maiden's Cove South Africa.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q93287185"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/tidal-pools/maidens-cove-1-tidal-pool/"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/tidal-pools/"
+  - "https://www.capetownmagazine.com/tidal-pools"
+  - "https://www.capetown.gov.za/media-and-news/city-no-longer-opposes-maiden-s-cove-review-application/"
+notes: |
+  A rocky shore between Clifton and Glen Beach with tidal pools to swim in, grass for a picnic and a view of the Twelve Apostles at
+  sunset. The pool is shallow and sandy, which suits children.
+  The city meant to sell and lease the land for building; residents went to court in April 2018, and in October 2018 the city stopped
+  opposing them. No page read gives the year the pools were made.

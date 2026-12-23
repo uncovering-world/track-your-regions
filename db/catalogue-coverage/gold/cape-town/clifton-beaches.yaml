@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: clifton-beaches
+ids: {wikidata: Q131613024}
+statements:
+  name: Clifton beaches
+  alias: [Clifton Beach, Cliftonstrand, Clifton 1st to 4th Beach]
+  shape: area
+  location: {value: {lat: -33.9375, lon: 18.37722}, source: "https://www.wikidata.org/wiki/Q131613024", note: "the beach's own item; the suburb's point is -33.93994, 18.37588"}
+  address: "Victoria Road, Clifton"
+  placed_in: South Africa > Western Cape > Cape Town
+  access: {value: open, source: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/clifton-4th-beach/", note: "down flights of stairs from Victoria Road, so not for wheelchairs. At 4th Beach lifeguards from December to the end of March, and no dogs from November to March (page of 2026)"}
+  visible: something
+  website: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/clifton-4th-beach/"
+  picture: "Clifton 4th Beach, Cape Town, Western Cape Province (6252674275).jpg"
+  outline: [{osm: relation/3081609}, {osm: relation/3081611}, {osm: relation/3081612}, {osm: relation/3081610}]
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q131613024"
+  - "https://www.wikidata.org/wiki/Q2979103"
+  - "https://en.wikipedia.org/wiki/Clifton,_Cape_Town"
+  - "https://af.wikipedia.org/wiki/Clifton"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/clifton-4th-beach/"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/clifton-1st-beach/"
+  - "https://www.bizcommunity.com/article/8-cape-town-beaches-secure-blue-flag-status-for-202627-292607a"
+unmodelled:
+  - fact: "Clifton 4th Beach has the Blue Flag for the season 2026/27"
+    class: designation
+    missing: "an award given for a season, with its years"
+notes: |
+  Four small beaches of white sand side by side, parted by granite boulders and counted from 1st in the north to 4th in the south, well
+  sheltered from the south-east wind of summer. The water is cold, 12 to 16 degrees. The 4th is the busiest, with families and
+  yachts off the shore; the 1st has the strongest waves, the surfers and the fewest people.
+  Winter storms strip the sand and summer brings it back. Under apartheid the beach was for white people only, until the
+  early 1990s. In 1794 the slave ship São José ran aground off it, and two hundred of the enslaved lost their lives.
+  Two Wikidata items are named: Q131613024 is the beach, Q2979103 the suburb.

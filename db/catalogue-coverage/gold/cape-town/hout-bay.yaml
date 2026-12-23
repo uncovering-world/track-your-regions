@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hout-bay
+ids: {wikidata: Q1013375}
+statements:
+  name: Hout Bay
+  alias:
+    - Houtbaai
+    - Hout Bay harbour
+    - {value: Chapman's Chaunce, from: "1607", source: "https://en.wikipedia.org/wiki/Hout_Bay", note: "its first name on a map, after an English mate sent ashore"}
+  shape: area
+  location: {value: {lat: -34.04309, lon: 18.35564}, source: "https://www.openstreetmap.org/node/262720634", note: "OpenStreetMap's node of the town; the English article's point, -34.03333, 18.35, is on the slope north of it"}
+  placed_in: South Africa > Western Cape > Cape Town
+  part_of: {value: cape-peninsula-round-trip, role: member, ordinal: 9, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"}
+  construction:
+    - {until: "1968", source: "https://en.wikipedia.org/wiki/Hout_Bay", note: "the north breakwater of the harbour"}
+    - {until: "1937", source: "https://en.wikipedia.org/wiki/Hout_Bay", note: "the south breakwater"}
+    - {from: "1895", source: "https://en.wikipedia.org/wiki/Hout_Bay", note: "the church of St Peter the Fisherman, which still stands"}
+    - {from: "1781", source: "https://en.wikipedia.org/wiki/Hout_Bay", note: "three French forts; the west fort at the harbour is one of them"}
+  access: {value: open, source: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/hout-bay-beach/", note: "a town; its beach is a kilometre long, with a car park for 150 (page of 2026)"}
+  visible: something
+  website: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/hout-bay-beach/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hout_Bay"
+  picture: "Aerial of Hout Bay Harbour, Cape Town, Western Cape Province (6253198444).jpg"
+kinds:
+  harbours-and-marinas: {}
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1013375"
+  - "https://en.wikipedia.org/wiki/Hout_Bay"
+  - "https://af.wikipedia.org/wiki/Houtbaai"
+  - "https://en.wikivoyage.org/wiki/Hout_Bay"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/hout-bay-beach/"
+  - "https://groundup.org.za/article/new-lease-life-for-hout-bay-harbour-promises-public-works-minister/"
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+  - "https://www.openstreetmap.org/node/262720634"
+notes: |
+  A town in a valley of the peninsula with mountains on three sides, and a harbour where tuna, snoek and crayfish are still
+  landed. People come for fish and chips, for the boats to the seals of Duiker Island, for the market and for the drive over Chapman's
+  Peak, which have files of their own. It fills with cars at weekends and in the Christmas holidays.
+  Three roads lead out: to Llandudno and Camps Bay, over Constantia Nek, and by Chapman's Peak Drive to Noordhoek, which is a
+  toll road and often shut. The wave called Dungeons, off the coast, is one of the biggest that are surfed in winter.
+  Its name is Dutch for wood: the forest of the valley was cut for the first settlement of 1652. A bronze leopard on the rocks at Flora
+  Bay, by Ivan Mitford-Barberton, stands for those that once lived in it.
+  In 2023 the state promised repairs to the harbour, which had suffered from crime and vandalism; no page read says that they are done.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: signal-hill
+ids: {wikidata: Q2094786}
+statements:
+  name: Signal Hill
+  alias:
+    - Lion's Rump
+    - Seinheuwel
+    - Vlaeberg
+    - {value: The Lion's Flank, until: "", source: "https://en.wikipedia.org/wiki/Signal_Hill_(Cape_Town)", note: "a name no longer used"}
+    - {value: Leeuwen Staart, from: "16XX", source: "https://en.wikipedia.org/wiki/Lion's_Head_(Cape_Town)", note: "the Dutch name of the 17th century, the lion's tail"}
+  shape: area
+  location: {lat: -33.91778, lon: 18.40278}
+  address: "Signal Hill Road"
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "its northern end"}
+  access: {value: open, source: "https://www.sanews.gov.za/node/78849", note: "sunrise to sunset, as the whole national park; a road goes to the top, where there is a car park"}
+  visible: something
+  website: {value: "https://www.sanparks.org/parks/table-mountain", source: "https://en.wikipedia.org/wiki/Table_Mountain_National_Park", note: "it refuses programs and was not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Signal_Hill_(Cape_Town)"
+  picture: "SignallHill.JPG"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2094786"
+  - "https://en.wikipedia.org/wiki/Signal_Hill_(Cape_Town)"
+  - "https://af.wikipedia.org/wiki/Seinheuwel"
+  - "https://en.wikipedia.org/wiki/Lion's_Head_(Cape_Town)"
+  - "https://en.wikipedia.org/wiki/Table_Mountain_National_Park"
+  - "https://en.wikivoyage.org/wiki/Cape_Town"
+  - "https://www.sanews.gov.za/node/78849"
+notes: |
+  The low, flat-topped hill beside Lion's Head that people drive up to watch the sunset over the Atlantic, with a view of
+  the city centre too. Paragliders start from it. Flags on it once gave ships the weather and orders for anchoring, and a time ball was
+  dropped on it every day until 1934; the gun that is still fired at noon has a file of its own, noon-gun.
+  Several kramats, tombs of Muslim missionaries and leaders, stand on the hill, the most conspicuous under a green dome.
+  With a patch on Devil's Peak it holds the last of a kind of scrubland, the Peninsula Shale Renosterveld.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: green-point-park
+ids: {wikidata: Q19904137}
+statements:
+  name: Green Point Park
+  alias: [Green Point Urban Park, Green Point Park and Biodiversity Showcase Garden]
+  shape: area
+  location: {lat: -33.90416, lon: 18.4012}
+  address: "Bay Road, Green Point"
+  placed_in: South Africa > Western Cape > Cape Town
+  construction:
+    - {until: "2011~", source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium", note: "the park, finished within a year of the World Cup of 2010"}
+    - {from: "2012", source: "https://www.capetownmagazine.com/green-point-park", note: "the outdoor labyrinth"}
+  stood: {from: "2011~", source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium", note: "finished within a year of the World Cup of 2010"}
+  use: {value: public park, source: "https://en.wikipedia.org/wiki/Green_Point_Park"}
+  access: {value: open, source: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/regional-parks/green-point-park-and-biodiversity-showcase-garden/", note: "07:00-19:00, free; from 09:00 by the English article. Dogs on leads (page of 2026)"}
+  visible: something
+  website: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/regional-parks/green-point-park-and-biodiversity-showcase-garden/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Green_Point_Park"
+  picture: "Green Point Park Cape Town.jpg"
+  outline: {osm: way/44948367}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.wikidata.org/wiki/Q19904137"
+  - "https://en.wikipedia.org/wiki/Green_Point_Park"
+  - "https://en.wikipedia.org/wiki/Cape_Town_Stadium"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/regional-parks/green-point-park-and-biodiversity-showcase-garden/"
+  - "https://www.capetownmagazine.com/green-point-park"
+notes: |
+  The park beside the stadium, behind Mouille Point, promised to the city with the World Cup and laid out on the old common.
+  It has 25,000 indigenous plants of 300 species, and its Biodiversity Showcase Garden also tells how the Khoikhoi herders lived;
+  there is a walk through a wetland. For children there are play parks for the small and for the bigger ones, and no
+  alcohol is allowed. Lion's Head and Signal Hill stand over it.

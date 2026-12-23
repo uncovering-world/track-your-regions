@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bloubergstrand
+ids: {wikidata: Q2907090}
+statements:
+  name: Bloubergstrand
+  alias: [Blouberg]
+  shape: area
+  location: {value: {lat: -33.79734, lon: 18.46102}, source: "https://www.openstreetmap.org/node/262719335", note: "OpenStreetMap's node of the suburb behind the beach; the map draws no beach of the name"}
+  placed_in: South Africa > Western Cape > Cape Town
+  access: {value: open, source: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/big-bay-beach/", note: "a public shore; at Big Bay, its part for surfing, there are wheelchairs for the beach (page of 2026)"}
+  visible: something
+  website: "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/big-bay-beach/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bloubergstrand"
+  picture: "Bloubergstrand wza.jpg"
+kinds:
+  beaches-and-swimming: {}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2907090"
+  - "https://en.wikipedia.org/wiki/Bloubergstrand"
+  - "https://af.wikipedia.org/wiki/Bloubergstrand"
+  - "https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-recreational-facilities/beaches/big-bay-beach/"
+  - "https://www.bizcommunity.com/article/8-cape-town-beaches-secure-blue-flag-status-for-202627-292607a"
+  - "https://www.openstreetmap.org/node/262719335"
+unmodelled:
+  - fact: "Big Bay at Bloubergstrand is a pilot site of the Blue Flag in the season 2026/27"
+    class: designation
+    missing: "an award given for a season, with its years"
+  - fact: "Ons Huisie, the first house of Bloubergstrand, is a Provincial Heritage Site and was a National Monument before"
+    class: designation
+    missing: "a province's or a nation's listing of a building"
+  - fact: "The children's writer Helena Lochner lived at the end of Stadler Road in Bloubergstrand from the 1940s, and her ashes are buried there"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it"
+notes: |
+  A long beach of white sand on Table Bay, 15 km north of the city centre, where the picture of Table Mountain across the water is
+  taken. The wind that blows most of the year makes it one of the world's best-known places for kitesurfing, above all at Big Bay.
+  The water is cold. Robben Island lies 6.9 km off it.
+  In 1806 the British landed near it for the Battle of Blaauwberg, which gave them the Cape. Under apartheid beach and
+  suburb were for white people only, until 1991. Ons Huisie, a house already drawn in 1853, is a restaurant.
+  The Wikidata item and the articles are on the suburb with its beach, and no page read says which of their points is on the sand.

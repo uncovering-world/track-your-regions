@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hoerikwaggo-trail
+ids: {wikidata: Q25389004}
+statements:
+  name: Hoerikwaggo Trail
+  shape: line
+  length_km: {value: 73, source: "https://de.wikipedia.org/wiki/Hoerikwaggo_Trail", note: "one way, in four or five days"}
+  placed_in: South Africa > Western Cape > Cape Town
+  within: {value: table-mountain-national-park, source: "https://capepoint.co.za/?p=5710"}
+  access: {value: restricted, source: "https://iol.co.za/news/south-africa/western-cape/2025-07-23-sanparks-defends-its-management-against-savetablemountain-petition/", note: "walked in parts. In July 2025 the park had tenders out to renew the trail and the Orange Kloof camp; in January 2020 only one of the four camps was open (https://www.capetownetc.com/news/kommetjie-tented-camp-closes-due-to-safety-concerns/), and by https://de.wikipedia.org/wiki/Hoerikwaggo_Trail fires have cut the trail. No page of 2026 says that the whole of it can be walked. The entrance to Cape Point is paid"}
+  visible: something
+  wikipedia_url: "https://de.wikipedia.org/wiki/Hoerikwaggo_Trail"
+  picture: {rule: "walkers on the trail between Cape Point and Table Mountain, or one of its tented camps", note: "no picture of the trail was found on Commons in December 2026"}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q25389004"
+  - "https://de.wikipedia.org/wiki/Hoerikwaggo_Trail"
+  - "https://capepoint.co.za/?p=5710"
+  - "https://en.wikipedia.org/wiki/Table_Mountain"
+  - "https://www.capetownetc.com/news/kommetjie-tented-camp-closes-due-to-safety-concerns/"
+  - "https://iol.co.za/news/south-africa/western-cape/2025-07-23-sanparks-defends-its-management-against-savetablemountain-petition/"
+unmodelled:
+  - fact: "Of the four tented camps of the Hoerikwaggo Trail in Cape Town only one was still open in January 2020, and the Orange Kloof camp was to be renewed in July 2025"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  A walk of five days and four nights along the mountains of the peninsula, from Cape Point north to the Platteklip Wash Houses
+  above the city. The nights were in tented camps for up to 12 people at Smitswinkel, Slangkop, Silvermine and Orange Kloof, where one
+  cooked for oneself; ask the park which of them is open. It has no signs of its own, so a map is needed.
+  By the English article on Table Mountain its guided walks had ended by 2017 and only some of its camps were running.
+  Its stops say so from their own side: Cape Point is the first, Silvermine the second and Table Mountain the last.
+  The name is the Khoisan one of Table Mountain.

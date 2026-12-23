@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chapmans-peak-drive
+ids: {wikidata: Q21156258}
+statements:
+  name: Chapman's Peak Drive
+  alias: [Chapmanspiek-rylaan, Chappies]
+  shape: line
+  location: {value: {lat: -34.06811, lon: 18.36983}, source: "https://www.wikidata.org/wiki/Q21156258", note: "about the middle of the road; the German article gives its end at Hout Bay, -34.05294, 18.37841"}
+  length_km: {value: 9, source: "https://de.wikipedia.org/wiki/Chapman’s_Peak_Drive", note: "from Hout Bay to Noordhoek, in 114 bends"}
+  placed_in: South Africa > Western Cape > Cape Town
+  part_of: {value: cape-peninsula-round-trip, role: member, ordinal: 8, source: "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"}
+  within: {value: table-mountain-national-park, source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html"}
+  construction:
+    - {from: "2008-06", until: "2009-10-09", source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html", note: "major repairs"}
+    - {until: "2003-12-20", source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html", note: "rebuilt with catch fences against falling rock, and with a tunnel and a half-tunnel by https://de.wikipedia.org/wiki/Chapman’s_Peak_Drive"}
+    - {from: "1977", source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html", note: "a bridge in place of a section that was washed away"}
+    - {from: "1962", source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html", note: "a section made wider"}
+    - {from: "1915", until: "1922-05-06", source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html", note: "cut into the cliff by convict labour"}
+  stood: {from: "1922-05-06", source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html", note: "the day the whole road was opened; the part to the Lookout was opened in 1919"}
+  use:
+    - {value: toll road, from: "2003-12-20", source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html"}
+    - {value: public road, from: "1922-05-06", until: "2000-01", source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html"}
+  closure:
+    - {from: "2026-04-24", until: "2026-05-06", source: "https://umhambi.blogspot.com/2026/04/rockfall-closes-chapmans-peak-drive.html", note: "after a rockfall"}
+    - {from: "2008-06", until: "2009-10-09", source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html"}
+    - {from: "1977-05-14", until: "", source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html", note: "after a large section was washed away; the page does not say when it opened again"}
+    - {from: "2000-01", until: "2003-12-20", source: "https://www.chapmanspeakdrive.co.za/the-drive/history.html", note: "after deaths by falling rock and a fire above the road"}
+  access: {value: open, source: "https://www.chapmanspeakdrive.co.za/tariff/standard.html", note: "a toll each way, R68 for a car and R45 for a motorcycle. It is shut in high wind, heavy rain and for repairs (https://www.chapmanspeakdrive.co.za/terms.html), and its own site tells visitors the state of the day"}
+  visible: something
+  website: "https://www.chapmanspeakdrive.co.za/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chapman's_Peak"
+  picture: "Chapmans Peak Drive 3.jpg"
+  line: [{osm: way/13856321}, {osm: way/29999218}, {osm: way/61927123}, {osm: way/305028091}, {osm: way/305028092}, {osm: way/305028093}, {osm: way/305028094}, {osm: way/305028095}, {osm: way/305028096}, {osm: way/316242586}, {osm: way/755009825}, {osm: way/755009826}, {osm: way/755009828}, {osm: way/1020489833}, {osm: way/1164669180}, {osm: way/1215519721}, {osm: way/1215519723}, {osm: way/1215519724}, {osm: way/1215519726}, {osm: way/1215530638}, {osm: way/1215530639}, {osm: way/1215547389}, {osm: way/1215554331}, {osm: way/1215710078}, {osm: way/1215710085}, {osm: way/1228472321}, {osm: way/1228472322}]
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q21156258"
+  - "https://en.wikipedia.org/wiki/Chapman's_Peak"
+  - "https://de.wikipedia.org/wiki/Chapman’s_Peak_Drive"
+  - "https://af.wikipedia.org/wiki/Houtbaai"
+  - "https://www.chapmanspeakdrive.co.za/"
+  - "https://www.chapmanspeakdrive.co.za/the-drive/history.html"
+  - "https://www.chapmanspeakdrive.co.za/tariff/standard.html"
+  - "https://www.chapmanspeakdrive.co.za/tariff/day-pass.html"
+  - "https://www.chapmanspeakdrive.co.za/terms.html"
+  - "https://umhambi.blogspot.com/2026/04/rockfall-closes-chapmans-peak-drive.html"
+  - "https://www.wheregoesrose.com/cape-point-peninsula-day-trip/"
+notes: |
+  A road cut into the cliffs over the Atlantic between Hout Bay and Noordhoek, with places to stop for the view of Hout Bay, the Sentinel
+  and Noordhoek's beach. A free Day Pass, from the Hout Bay side only, lets one drive the first 2.7 km to the picnic places, the lookouts
+  and the paths, from 06:00 to 20:00 between October and March and from 07:00 to 18:30 between April and September.
+  The road rests on granite and is cut through the sandstone above it, and geologists come to see where the two meet.
+  It was ordered by the administrator of the Cape, Sir Frederic de Waal, and the geologist Charl Marais led the building, by the German article. The articles date its reopening as a toll road 2004 and 2005; the road's
+  own history gives 20 December 2003. The Cape Town Cycle Tour and the Two Oceans Marathon run along it.
+  The English article is on the mountain, Chapman's Peak, and has a section on the road.
