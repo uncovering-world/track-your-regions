@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: merkato
+ids: {wikidata: Q2920069}
+statements:
+  name: Merkato
+  alias: [Addis Mercato, Mercato, Addis Merkato, መርካቶ, አዲስ መርካቶ]
+  shape: area
+  location: {lat: 9.03056, lon: 38.7389}
+  placed_in: Ethiopia > Addis Ababa
+  use: {value: market, from: "1936", source: "https://de.wikipedia.org/wiki/Mercato_(Addis_Abeba)", note: "the Italian administration moved the African trade west to it from that year; the English article has the 1930s"}
+  stood: {from: "1936", source: "https://de.wikipedia.org/wiki/Mercato_(Addis_Abeba)", note: "laid out by the Italian administration from that year"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "Monday to Saturday; no page read gives the hours. Prices are bargained for, and a foreigner is asked for more"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Addis_Mercato"
+  picture: {value: "MercatoAddisAbeba08.jpg", note: "in 2008"}
+  outline: {osm: relation/21143260}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Addis_Mercato"
+  - "https://de.wikipedia.org/wiki/Mercato_(Addis_Abeba)"
+  - "https://it.wikipedia.org/wiki/Addis_Merkato"
+  - "https://am.wikipedia.org/wiki/መርካቶ"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://addisfortune.news/tag/mercato"
+  - "https://addisfortune.news/hundreds-evicted-overnight-in-atena-tera-as-city-eyes-modernisation"
+unmodelled: []
+notes: |
+  A quarter of traders in Addis Ketema, west of Piazza, which the English and the Italian article call the largest open-air market in Africa. It is
+  divided into teras, streets that each sell one sort of thing: coffee, chicken, iron, cloth, baskets. A visitor goes for the coffee, the spices, the cloth and the basketry (the German article), and to see
+  a market at work: most of it is wholesale, scrap metal and furniture too, and no shopping street for tourists (the English one). Wikivoyage warns of pickpockets, and of brokers who lead a visitor to
+  certain shops for a share.
+  The German article gives it some 1.7 square kilometres, more than 7,000 firms in a study of 2014, and 250,000 people who live or work there; the English one has 13,000
+  people in 7,100 businesses.
+  The city's old market lay in Arada, by the church of St George, where the City Hall is now. The Italian occupiers kept that place for Europeans, called it Piazza and sent
+  the others west, on a street grid that is still there in part. Plans to rebuild the quarter with a Malaysian firm in 1999 and with German money from 2003 were given up.
+  Parts are being cleared again. Addis Fortune told on 7 September 2025 of Shemiz Tera, a garment market of 4,000 square metres fenced off overnight, from which nearly 500
+  households had their income; the head of the district's land office said that people were told from June. On 21 November 2026 it told of 29 shops on Fitawrari Habtegiorgis Street, in the
+  Fiche Genet area, pulled down by officials and police at dawn on Sunday 15 November, the day after their keepers were told to clear them.

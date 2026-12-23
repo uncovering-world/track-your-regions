@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: traditional-dinner-with-dance
+statements:
+  name: Dinner with music and eskista dancing
+  shape: none
+  is_class: true
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://en.wikivoyage.org/wiki/Addis_Ababa"}
+  held_at:
+    - {value: 2000-habesha, source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/dining/2000-habesha-cultural-restaurant-122430", note: "from 8 pm"}
+    - {value: yod-abyssinia, source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/dining/yod-abyssinia-122404", note: "from 7:30 pm"}
+  access: {value: open, source: "https://shebamiles.ethiopianairlines.com/partners/dining/yod-abyssinia-traditional-restaurant", note: "to whoever dines, at Yod Abyssinia every day; no page read gives a price"}
+  picture: {value: "Ethiopia IMG 4746 Addis Abeba (38762530174).jpg", note: "dancers at Yod Abyssinia in December 2017"}
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://en.wikipedia.org/wiki/Eskista"
+  - "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/dining/2000-habesha-cultural-restaurant-122430"
+  - "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/dining/yod-abyssinia-122404"
+  - "https://shebamiles.ethiopianairlines.com/partners/dining/yod-abyssinia-traditional-restaurant"
+  - "https://addisfortune.news/in-addis-abeba-tourist-numbers-rise-but-tables-stay-empty"
+unmodelled:
+  - fact: "Dinners with traditional music and dance are given in several cultural restaurants of Addis Ababa"
+    class: one-of-many-places
+    missing: "a subject met at an open set of places, of which only two have a file; held_at is stated whole, and no source closes the list"
+notes: |
+  Injera and stews at the table, and on the stage live music and the dances of Ethiopia's peoples. The best known is eskista, "dancing shoulders", an Amhara dance in which the shoulders, the chest
+  and the neck do the work.
+  It is a show for guests, Ethiopian and foreign. At a wedding the same dance is danced for joy, and people stick money on the best dancer's forehead.
+  Addis Fortune wrote on 24 May 2025 that the houses with such shows had fewer guests than before, Yod Abyssinia among them.

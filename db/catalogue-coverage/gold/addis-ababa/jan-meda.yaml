@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jan-meda
+ids: {wikidata: Q124466041}
+statements:
+  name: Jan Meda
+  alias: [Jan Meda Sport Ground, Jan Meda Race Ground, Janhoy Meda, Jan-Meda]
+  shape: area
+  location: {lat: 9.04288, lon: 38.76887}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {source: "https://en.wikipedia.org/wiki/Jan_Meda", note: "laid out for Menelik II after the battle of Adwa in 1896; no page read gives the year"}
+  use:
+    - {value: "ground for sports and feasts", source: "https://en.wikipedia.org/wiki/Jan_Meda", note: "horse races and polo first, under Menelik II"}
+    - {value: vegetable market, from: "2020", until: "2020-12?", source: "https://www.ena.et/en/?p=19627", note: "for some months of the pandemic; in December 2020 it was being cleared. The page is dated December 14 of 2013, a year of the Ethiopian calendar"}
+  access: {value: open, source: "https://www.ena.et/web/eng/w/eng_8145101", note: "at Timkat, for all; no page read tells whether the field may be walked on other days"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jan_Meda"
+  picture: {value: "Timkat priests.jpg", note: "priests on the field at Timkat, 19 January 2015"}
+  outline: {osm: way/44049520}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jan_Meda"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.ena.et/en/?p=19627"
+  - "https://www.ena.et/web/eng/w/eng_8145101"
+  - "https://www.ena.et/web/eng/w/eng_8148124"
+unmodelled: []
+notes: |
+  A wide field in the north-east of the city, where one goes for Timkat, the Epiphany, on 19 January: priests bring the arks of the churches to it, and it was so in 2026 (the state news agency). The name is
+  "the king's field". By the English article Menelik II had it laid out to mark the victory of Adwa of 1896, and he and his court raced horses and played polo on it.
+  In the 1960s and 1970s teams of the army and the police played ye-gena, a stick game of Christmas, there. The Jan Meda International Cross Country is run on it.
+  The English article gives it 2.5 hectares, but the ground OpenStreetMap draws under its name is of some 28.

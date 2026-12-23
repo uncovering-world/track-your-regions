@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomoca
+ids: {wikidata: Q48729712}
+statements:
+  name: Tomoca
+  alias: [Tomoca Coffee, TO.MO.CA, Torrefazione Moderna Café]
+  shape: point
+  location: {value: {lat: 9.03091, lon: 38.75084}, source: "https://www.openstreetmap.org/way/1535018953", note: "the house in Wavel Street, as the map has it"}
+  placed_in: Ethiopia > Addis Ababa
+  within: {value: piazza, source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/cafes/tomoca-122405"}
+  founded: {from: "1953-02-08", source: "https://en.wikipedia.org/wiki/Tomoca_Coffee"}
+  stood: {source: "https://en.wikipedia.org/wiki/Tomoca_Coffee", note: "no page read dates the house, nor says since when the bar is in it"}
+  use: {value: coffee roastery and bar, source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/cafes/tomoca-122405"}
+  access: {value: open, source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/cafes/tomoca-122405", note: "daily 6:30 am to 8:30 pm, for a coffee at a standing table or a bag of beans (guide online in December 2026, the entry without a date)"}
+  visible: something
+  website: "https://tomocacoffee.com/"
+  address: {value: "Wavel Street, Piazza", source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/cafes/tomoca-122405", note: "written Wawel there"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tomoca_Coffee"
+  picture: {value: "Tomoca, Since 1953, Addis (12586053334).jpg", note: "in February 2014"}
+kinds:
+  historic-hotels-and-restaurants: {}
+  shops: {}
+sources:
+  - "https://www.openstreetmap.org/way/1535018953"
+  - "https://en.wikipedia.org/wiki/Tomoca_Coffee"
+  - "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/cafes/tomoca-122405"
+  - "https://tomocacoffee.com/"
+unmodelled: []
+notes: |
+  The old coffee bar of Piazza, where the city drinks its macchiato standing up and the beans are roasted in the house. The name is short for the Italian "modern coffee roasting".
+  A family firm that had 22 branches in Addis Ababa in 2015, by its article, and has had one in Tokyo since 2015 and one in Nairobi since September 2020; the bar meant is the one in Wavel Street. Guests may ask for the light, the medium or the dark roast; the dark
+  one is the house's own way.
+  No page read tells whether the clearing of Piazza touched it.

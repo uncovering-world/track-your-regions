@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: africa-hall
+ids: {wikidata: Q2826149}
+statements:
+  name: Africa Hall
+  shape: area
+  location: {value: {lat: 9.014529, lon: 38.766267}, source: "https://it.wikipedia.org/wiki/Africa_Hall", note: "the French article's too; the English one's, 9.0147, 38.762, is some 500 m to the west"}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "1961-02", source: "https://en.wikipedia.org/wiki/Africa_Hall"}
+  construction:
+    - {from: "1959-08", until: "1961-02", source: "https://en.wikipedia.org/wiki/Africa_Hall", note: "in eighteen months (the Italian article)"}
+    - {from: "1971", until: "1975", source: "https://en.wikipedia.org/wiki/Africa_Hall", note: "enlarged with a block of 800 offices and a library"}
+  maker:
+    - {value: Arturo Mezzedimi, role: architect, source: "https://it.wikipedia.org/wiki/Africa_Hall"}
+    - {value: Luigi Varnero, role: builder, source: "https://addisfortune.news/historic-africa-halls-57-million-renovation-eyes-tourists"}
+    - {value: Studio Valle Progettazioni, role: architect, source: "https://it.wikipedia.org/wiki/Africa_Hall", note: "of the enlargement; the English article has it design the conference centre beside the hall"}
+    - {value: Afewerk Tekle, role: artist, source: "https://en.wikipedia.org/wiki/Africa_Hall", note: "of the stained-glass window, Total Liberation of Africa"}
+  use: {value: seat of the United Nations Economic Commission for Africa, from: "1961", source: "https://fr.wikipedia.org/wiki/Africa_Hall"}
+  access: {value: restricted, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "nobody is let in without an appointment (an entry with no date). African Business wrote on 25 October 2024 that the hall was reopened to the public, Addis Fortune that it looked set to open; no page of late 2025 or 2026 that could be read says how a visitor gets in, or gives hours or a price"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Africa_Hall"
+  picture: {value: "Aankomst in Afrika Hall nr 18 , nr 17 Beatrix en Claus lopen door het geb, Bestanddeelnr 922-0446.jpg", note: "the great hall on 27 January 1969"}
+kinds:
+  architecture: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Africa_Hall"
+  - "https://it.wikipedia.org/wiki/Africa_Hall"
+  - "https://fr.wikipedia.org/wiki/Africa_Hall"
+  - "https://en.wikipedia.org/wiki/Arturo_Mezzedimi"
+  - "https://it.wikipedia.org/wiki/Arturo_Mezzedimi"
+  - "https://en.wikipedia.org/wiki/Organisation_of_African_Unity"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://addisfortune.news/historic-africa-halls-57-million-renovation-eyes-tourists"
+  - "https://african.business/2024/10/arts-culture/historic-africa-hall-reopens-after-massive-renovation"
+  - "https://www.architecturalrecord.com/articles/17979-2026-world-monuments-fund-knoll-modernism-prize-goes-to-the-uns-africa-hall-in-ethiopia"
+unmodelled: []
+notes: |
+  The hall where the leaders of 32 African countries founded the Organisation of African Unity on 25 May 1963, the forerunner of the African Union. Haile Selassie had it built for the United Nations'
+  commission for Africa and gave it to them in 1961; it was declared a Monument to African History in 2015.
+  Afewerk Tekle's window, a triptych of 150 square metres, shows the nations of Africa that unite against poverty and disease.
+  The building was restored between 2014 and 2024, for 57 million dollars by Addis Fortune, and in January 2026 the work, by the Australian firm Architectus, was the first in Africa to win the World
+  Monuments Fund's Knoll Modernism Prize (Architectural Record).
+  Beside it is the commission's conference centre, a building of its own. The hall's own website, which has a form for visits, could not be read.

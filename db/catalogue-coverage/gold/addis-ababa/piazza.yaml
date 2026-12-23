@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piazza
+statements:
+  name: Piazza
+  alias: [Piassa, Arada]
+  shape: area
+  location: {value: {lat: 9.03235, lon: 38.75322}, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "a house on Cunningham Street, in the middle of the quarter"}
+  placed_in: Ethiopia > Addis Ababa
+  founded: {from: "189X", source: "https://www.thereporterethiopia.com/5800/", note: "it grew round Menelik II's residence"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "streets of the city; Wikivoyage warns of pickpockets and of a trick in which somebody spits on a visitor and helps to wipe it off"}
+  visible: something
+  picture: {value: "HagerFikirTheatre.jpg", note: "the Hager Fikir Theatre in April 2006; it still played in June 2026 (The Reporter)"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://en.wikipedia.org/wiki/Addis_Ababa"
+  - "https://en.wikipedia.org/wiki/Addis_Mercato"
+  - "https://en.wikipedia.org/wiki/Arada_(district)"
+  - "https://www.thereporterethiopia.com/5800/"
+  - "https://www.voaafrica.com/a/ethiopians-lament-destruction-of-addis-ababa-neighborhood/7573601.html"
+  - "https://mg.co.za/news/africa/2024-05-21-the-complex-history-of-addis-ababa-s-piassa-is-being-erased/"
+  - "https://www.modernghana.com/news/1339794/demolitions-in-ethiopia-are-giving-rise-to-a-new.html"
+  - "https://repository.essex.ac.uk/44076/1/When%20Heritage%20Falls%20Apart%20Spatial%20Justice%20and%20Contested%20Urban%20Futures.pdf"
+  - "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/cafes/tomoca-122405"
+  - "https://www.thereporterethiopia.com/51040/"
+unmodelled: []
+notes: |
+  The old heart of the city, called Arada first, where one walks past the merchants' houses of stone and wood and stops for a macchiato. A guidebook of 2018 to its old houses has three walks, the first of them from the
+  Taitu Hotel (The Reporter, 23 June 2018); since then many of them have gone. It grew round Menelik II's residence and a great market at the turn of the 20th century, where Indian, Armenian, Greek, French and Ethiopian
+  houses traded; the Italian occupiers of the 1930s kept the market for Europeans and named the place Piazza. The Arada of the maps is a whole district of the city and larger.
+  Much of it is gone. In spring 2024 the city cleared street after street for its Corridor Development Project, which was to bring wider streets, cycle lanes and new buildings. AFP wrote that people were given
+  a day and a half to leave; the Mail & Guardian that some had a few days; a researcher in September 2024 that thousands of households were moved within weeks. The Reporter, cited by AFP from official data,
+  counted 56 listed buildings pulled down in whole or in part. The head of the heritage authority answered that "the age of a building alone does not automatically render it eligible for heritage status".
+  A study by Matteo Baraldo of the University of Essex, of 2026, counts a loss of over a third of the built heritage of Arada in its text and of 25% in its database, mostly of houses of 1888 to 1920, 31 of them in the first quarter of 2024. It reports about 11,000 people
+  moved and nearly 2,000 houses pulled down, and fenced plots that still waited for investors.
+  What a visitor goes for still stood by the newest page read of each: St George's cathedral, the Taitu Hotel, the Hager Fikir Theatre without its old gate, and the Tomoca coffee bar. The
+  Adwa Victory Memorial is a new neighbour. No Wikidata item of the quarter was found.

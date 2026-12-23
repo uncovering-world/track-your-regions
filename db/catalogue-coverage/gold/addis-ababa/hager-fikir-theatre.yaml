@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hager-fikir-theatre
+ids: {wikidata: Q582193}
+statements:
+  name: Hager Fikir Theatre
+  alias: [Hager Fikr Theatre, Hager Fiker Theatre, Hager-Fikir-Theater, Teatro Hager Fikir, "ሃገር ፍቅር ቲያትር", "ሀገር ፍቅር ቴአትር"]
+  shape: point
+  location: {lat: 9.03769, lon: 38.7545}
+  placed_in: Ethiopia > Addis Ababa
+  within: {value: piazza, source: "https://de.wikipedia.org/wiki/Hager-Fikir-Theater"}
+  founded: {from: "1935", source: "https://en.wikipedia.org/wiki/Hager_Fikir_Theatre", note: "as an association; it played in the open on Menelik Square first"}
+  stood: {source: "https://it.wikipedia.org/wiki/Teatro_Hager_Fikir", note: "its first hall was built some years before 1941 as a billiard room for Italian officers; no page read gives the year"}
+  construction: {until: "1955", source: "https://de.wikipedia.org/wiki/Hager-Fikir-Theater", note: "enlarged and rebuilt; the Italian article dates the front's portico to it. The older hall was an Italian night club, or in the Italian article a billiard room for officers"}
+  use: {value: theatre, from: "1942", source: "https://de.wikipedia.org/wiki/Hager-Fikir-Theater"}
+  access: {value: open, source: "https://www.thereporterethiopia.com/51040/", note: "only on Sundays, with two performances, in June 2026. A ticket of the theatres run by the government had gone from about 80 to nearly 200 birr; its own price is on no page read"}
+  visible: something
+  address: John Melly Street, Piazza
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hager_Fikir_Theatre"
+  picture: {value: "HagerFikirTheatre.jpg", note: "in 2006"}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hager_Fikir_Theatre"
+  - "https://de.wikipedia.org/wiki/Hager-Fikir-Theater"
+  - "https://it.wikipedia.org/wiki/Teatro_Hager_Fikir"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.fanabc.com/english/?p=36629"
+  - "https://mg.co.za/news/africa/2024-05-21-the-complex-history-of-addis-ababa-s-piassa-is-being-erased/"
+  - "https://addisfortune.news/?p=40875"
+  - "https://www.thereporterethiopia.com/51040/"
+unmodelled: []
+notes: |
+  The oldest theatre of Ethiopia, "love of the country" by name. One goes for plays, Ethiopian ones and Shakespeare or Moliere too, for music and dance, and for the front with its columns and coloured glass. A patriotic society founded it in 1935, as Italy was about to invade, and its first shows were songs, war chants and verse in the open air. By the English article the occupiers
+  jailed, tortured and killed its members.
+  After the war it got its house in Piazza. It has a large hall of about 900 seats and the first, small one. Aster Aweke, Tilahun Gessesse and Frew Hailu began on its stage, and it toured the villages. Under the Derg its
+  director, Tesfaye Gesesse, was arrested in 1975 over a play.
+  It was renovated for more than 30 million birr and reopened in October 2022. The house was spared when Piazza was cleared in 2024, but the city pulled down its historic gate and an outbuilding in which, by the Mail & Guardian, the Italian
+  occupiers tortured people; the director said they had asked for the decision in writing. Works nearby then kept it
+  shut for eight months; on 4 May 2025 Addis Fortune wrote that it would play again the month after.

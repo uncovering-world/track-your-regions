@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ghion-hotel
+ids: {wikidata: Q111857700}
+statements:
+  name: Ghion Hotel
+  shape: area
+  location: {lat: 9.01338, lon: 38.76103}
+  placed_in: Ethiopia > Addis Ababa
+  founded: {from: "1951", source: "https://ghionhotel.com.et/index.php/about-us", note: "the hotel, 1943 of the Ethiopian calendar; 1958 in Addis Fortune, and 1960 for the state enterprise that runs it"}
+  stood: {source: "https://ghionhotel.com.et/index.php/about-us", note: "older than the hotel, for it was built as a prince's residence; no page read gives the year"}
+  use:
+    - {value: residence of a prince, until: "", source: "https://ghionhotel.com.et/index.php/about-us", note: "built by Haile Selassie for his son Sahle Selassie"}
+    - {value: hotel, from: "1951", source: "https://ghionhotel.com.et/index.php/about-us"}
+  access: {value: open, source: "https://ghionhotel.com.et/index.php/about-us", note: "for guests of its rooms, restaurants, garden and pool; the page gives no price"}
+  visible: something
+  website: "https://ghionhotel.com.et/"
+  address: Ras Desta Damtew Street
+  picture: {rule: "the hotel's front or its garden, with the building in view", note: "no picture of it was found on Commons in December 2026, but for royal guests in the garden in 1969"}
+  outline: {osm: way/50807895}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://ghionhotel.com.et/index.php/about-us"
+  - "https://ghionhotel.com.et/"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://addisfortune.news/?p=23889"
+  - "https://www.thereporterethiopia.com/39903/"
+  - "https://ethiopianrun.org/our-races/great-ethiopian-run-10km/"
+unmodelled: []
+notes: |
+  A state hotel in the middle of the city, in grounds of over 123,000 square metres between the National Palace and Meskel Square. The garden is what people come for: weddings are held in it, and there is a pool of Olympic size.
+  The hotel's own page calls it a house of four stars in one paragraph and of two in another. In 2022 it had 191 rooms.
+  By 2022 the government had tried for a decade to sell it, in vain; it came off the list of firms for sale in 2014. In May 2024 the state's holding company said that it was close to selling a share of it, and of the Hilton, to foreign investors;
+  no page read tells of a sale, and the hotel's page counts it as the holding's still.
+  One of the starts of the Great Ethiopian Run is opposite its main gate. No page read names an architect.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: azmari-bet-evening
+statements:
+  name: An evening in an azmari bet
+  alias: [Azmari bet]
+  shape: none
+  is_class: true
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://www.africanews.com/2023/07/17/historic-ethiopian-cabaret-club-saved-from-demolition/"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "Wikivoyage names Yewedale in Zewditu Street, Kazanchis, without a date; no page read says which house plays in 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Azmari"
+  picture: {value: "Massinko Player, Trad Night Club, Addis Ababa (7083330919).jpg", note: "in April 2012"}
+kinds:
+  shows-and-performances: {}
+  intangible-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Azmari"
+  - "https://fr.wikipedia.org/wiki/Azmari"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.africanews.com/2023/07/17/historic-ethiopian-cabaret-club-saved-from-demolition/"
+  - "https://www.thereporterethiopia.com/42918/"
+  - "https://fendika.org/support"
+unmodelled:
+  - fact: "An azmari is heard in several bars and tej houses of Addis Ababa, Yewedale among them"
+    class: one-of-many-places
+    missing: "a subject met at an open set of places, none of which has a file"
+notes: |
+  A small bar where an azmari, a man or a woman, sings to the masenqo, a fiddle of one string, and makes up the verses on the spot, in praise or in
+  mockery. The singers of such a house used to live on the guests' tips.
+  The art comes from the Amhara highlands and is told of since the middle of the 15th century; they were allowed to mock the great, emperors too.
+  Few such houses are left. In 2023 Africanews called Fendika, in Kazanchis, the last of 17. It was pulled down on 23 October 2024, when the city cleared the quarter; its owner, the dancer Melaku Belay, moved its evenings to the Hyatt
+  Regency hotel (The Reporter, 14 December 2024) and collects money to build again on the old spot, where the city allows only 20 floors and more.

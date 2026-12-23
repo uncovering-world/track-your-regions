@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: friendship-park
+ids: {wikidata: [Q113556137, Q113946302]}
+statements:
+  name: Friendship Park
+  alias: [Sheger Park, Friendship Square, "ሸገር ፓርክ"]
+  shape: area
+  location: {value: {lat: 9.02447, lon: 38.75983}, source: "https://www.wikidata.org/wiki/Q113556137", note: "the point of the English article and of the second item, 9.056595, 38.738989, is some 4 km to the north-west"}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "2020-09-10", source: "https://en.wikipedia.org/wiki/Sheger_Park", note: "its opening"}
+  construction: {until: "2020-09", source: "https://en.wikipedia.org/wiki/Sheger_Park"}
+  access: {value: open, source: "https://kanatelevision.com/news/friendship-park-nears-a-billion-birr-in-revenue-in-48-months/", note: "150 birr, the same for residents and foreigners, less for children and students; 200 birr for a car. It is the price set at the opening, told in August 2026; no page read gives the hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sheger_Park"
+  picture: {value: "AddisView.jpg", note: "in October 2020"}
+  outline: {osm: way/906864463}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Sheger_Park"
+  - "https://en.wikipedia.org/wiki/Beautifying_Sheger"
+  - "https://www.wikidata.org/wiki/Q113556137"
+  - "https://www.wikidata.org/wiki/Q113946302"
+  - "https://kanatelevision.com/news/friendship-park-nears-a-billion-birr-in-revenue-in-48-months/"
+  - "https://www.fanabc.com/english/?p=53315"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+unmodelled: []
+notes: |
+  A new park in the middle of the city, its main gate opposite the Sheraton: an artificial lake, flower beds, an amphitheatre and fountains lit at night. It is where the city marries, graduates and holds its national days.
+  It is the first piece of Beautifying Sheger, the prime minister's plan for the city's rivers, for a part of which China's government promised the money. Kana gives the park 46 hectares, over 74,000 seedlings planted, and more than 500 visitors a day;
+  by the same page the ground was almost wholly built up in 2002.
+  Unity Park, in the palace grounds, is next to it. The walk by the river from Piazza to Bole passes it; in February 2026 there was still building work along the way (Wikivoyage).

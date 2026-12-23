@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shiro-meda-market
+statements:
+  name: Shiro Meda Market
+  alias: [Shiromeda, Shiromeda Market, Shero Meda, Chiromeda]
+  shape: area
+  location: {value: {lat: 9.06541, lon: 38.76016}, source: "https://en.wikivoyage.org/wiki/Addis_Ababa"}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {source: "https://en.wikipedia.org/wiki/Dorze_people", note: "weavers settled the quarter in the late 1880s; no page read dates the market"}
+  access: {value: open, source: "https://www.thereporterethiopia.com/?p=47319", note: "rows of small shops, trading in October 2025; no page read gives days or hours. Prices are bargained for"}
+  visible: something
+  picture: {value: "Shiro Meda clothing market.jpg", note: "in February 2017, before the corridor works"}
+  outline: {osm: way/206859386}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://en.wikipedia.org/wiki/Dorze_people"
+  - "https://en.wikipedia.org/wiki/Smart_City_Project"
+  - "https://www.thereporterethiopia.com/?p=47319"
+  - "https://addisfortune.news/threadbare-traditions-weaving-unravels-fast"
+unmodelled: []
+notes: |
+  The market of the weavers, up the hill past the American embassy at the foot of Entoto: white cotton dresses and shawls, and pots. Wikivoyage recommends it to whoever finds Merkato too much.
+  By the English article on the Dorze, the quarter began as a settlement of Dorze weavers, whom Menelik II's court brought along from Ankober in the late 1880s and gave land there.
+  It is changing. The street from Arat Kilo to Entoto Maryam was among the corridors that the city rebuilt, and Addis Fortune wrote on 19 January 2025 that shops which had thrived there were gone, and that weavers worked in a building allotted to
+  them, mostly empty; a roll of thread had gone from 30 to 300 birr. The Reporter, on 11 October 2025, found rows of shops in a quarter "undergoing a dramatic facelift", and traders who lose to
+  machine-made copies from China: ask whether a cloth is woven by hand.

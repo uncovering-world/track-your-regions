@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: african-union-headquarters
+ids: {wikidata: [Q4655013, Q17620982]}
+statements:
+  name: African Union Headquarters
+  alias: [African Union Conference Center and Office Complex, AU Conference Center and Office Complex, AUCC]
+  shape: area
+  location: {lat: 9.0, lon: 38.74417}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "2012-01-28", source: "https://en.wikipedia.org/wiki/African_Union_Conference_Center_and_Office_Complex", note: "its inauguration"}
+  construction:
+    - {from: "2009", until: "2012-01-28", source: "https://en.wikipedia.org/wiki/African_Union_Conference_Center_and_Office_Complex", note: "in three years"}
+    - {until: "2016-10", source: "https://en.wikipedia.org/wiki/African_Union_Conference_Center_and_Office_Complex", note: "the Peace and Security Building"}
+  maker:
+    - {value: Tongji University, role: designer, source: "https://en.wikipedia.org/wiki/African_Union_Conference_Center_and_Office_Complex"}
+    - {value: China Architecture Design and Research Group, role: architect, source: "https://en.wikipedia.org/wiki/African_Union_Conference_Center_and_Office_Complex"}
+    - {value: China State Construction Engineering, role: builder, source: "https://en.wikipedia.org/wiki/African_Union_Conference_Center_and_Office_Complex"}
+  use: {value: seat of the African Union, from: "2012", source: "https://en.wikipedia.org/wiki/African_Union_Conference_Center_and_Office_Complex"}
+  access: {value: restricted, source: "https://au.int/fr/visitez-les-quartiers-generaux-de-lua", note: "a visit is asked for beforehand on the Union's website; school groups of up to 25, from the age of 6. No price is given. Entry is under strict security (Hallpax)"}
+  visible: something
+  website: "https://au.int/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/African_Union_Conference_Center_and_Office_Complex"
+  picture: {value: "African Union Conference Centre building.jpg", note: "in 2015"}
+  outline: {osm: way/42656182}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/African_Union_Conference_Center_and_Office_Complex"
+  - "https://en.wikipedia.org/wiki/African_Union"
+  - "https://au.int/fr/visitez-les-quartiers-generaux-de-lua"
+  - "https://airial.travel/attractions/ethiopia/addis-ababa/african-union-headquarters-a4zdF_WA"
+  - "https://www.hallpax.com/blog/a-guide-to-the-african-union-conference-center-aucc"
+unmodelled: []
+notes: |
+  A tower of 20 storeys beside a hall for 2,505 people, where Africa's heads of state meet. Most people see it from the street: a guide's page of 2026 says that tourists are generally not let in. The tower is 99.9 metres high for the day the Union was declared, 9 September 1999; seen whole, the design stands for two hands
+  that embrace, Africa's and China's.
+  China's government gave the 200 million dollars that it cost. Of the 1,200 people who built it about half were Ethiopian and half Chinese, and most of the materials came from China. The Peace and Security Building beside
+  it was a gift of 30 million euros from Germany's government.
+  It stands on the ground of Alem Bekagn, a prison that held political prisoners under the Italians, Haile Selassie and Mengistu. Survivors criticised the choice of the place, and that the Union did not acknowledge the torture there.
+  In January 2018 Le Monde reported that the building's computers had sent files to Shanghai every night; China and the head of the Union's commission denied it.

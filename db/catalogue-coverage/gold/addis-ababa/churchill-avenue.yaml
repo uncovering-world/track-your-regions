@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: churchill-avenue
+statements:
+  name: Churchill Avenue
+  alias: [Churchill Road, Churchill Street, Winston Churchill Avenue]
+  shape: line
+  location: {value: {lat: 9.0220, lon: 38.7519}, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "its crossing with Zambia Street, near the Tiglachin monument, about half way"}
+  placed_in: Ethiopia > Addis Ababa
+  construction: {from: "196X", until: "196X", source: "https://www.sah.org/publications/sah-blog/sah-blog/2014/12/04/the-new-flower-addis-ababa-and-the-project-of-african-modernity", note: "its present course"}
+  stood: {source: "https://en.wikipedia.org/wiki/Addis_Ababa_City_Hall", note: "older than its present course, for this article speaks of its re-routing; no page read gives the first year"}
+  maker: {value: L. De Marien, role: designer, source: "https://www.sah.org/publications/sah-blog/sah-blog/2014/12/04/the-new-flower-addis-ababa-and-the-project-of-african-modernity", note: "a French planner, who laid it out"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "a street, open at any time"}
+  visible: something
+  picture: {value: "Churchill Avenue, Addis Ababa.jpg", note: "in July 2023, before the corridor works"}
+  line: [{osm: way/22337890}, {osm: way/42656150}, {osm: way/42656154}, {osm: way/42656169}, {osm: way/757843854}, {osm: way/757843855}, {osm: way/757843866}, {osm: way/758195503}, {osm: way/758195504}, {osm: way/758195505}, {osm: way/758195506}, {osm: way/758195507}, {osm: way/758195511}, {osm: way/758195512}, {osm: way/758195513}, {osm: way/758195569}, {osm: way/761303513}, {osm: way/761303514}, {osm: way/1173033212}, {osm: way/1431101949}, {osm: way/1431101950}, {osm: way/1431101953}, {osm: way/1431101954}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.sah.org/publications/sah-blog/sah-blog/2014/12/04/the-new-flower-addis-ababa-and-the-project-of-african-modernity"
+  - "https://en.wikipedia.org/wiki/Addis_Ababa_City_Hall"
+  - "https://en.wikipedia.org/wiki/Monument_to_the_Lion_of_Judah"
+  - "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Addis_Ababa"
+  - "https://en.wikipedia.org/wiki/Tiglachin_Monument"
+  - "https://en.wikipedia.org/wiki/Smart_City_Project"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.thereporterethiopia.com/51040/"
+  - "https://www.ena.et/en/?p=19627"
+unmodelled: []
+notes: |
+  The broad avenue that goes down from the City Hall and St George's cathedral, on their hill in Piazza, to the Lion of Judah and the old railway station. On the way it passes the Tiglachin
+  monument, the National Theatre, with the main ticket office of Ethiopian Airlines near it, and the Commercial Bank of Ethiopia. Souvenir shops lie off it and Zambia Street (Wikivoyage).
+  The Society of Architectural Historians' writer calls it monumental and says that the Champs-Elysees inspired it. The City Hall at its upper end is by the English article a consequence of the avenue's new course.
+  The city's corridor works of the second phase took it in with Kasanchis, Meskel Square, Mexico Square and Arat Kilo. No page read says what they changed on it, nor how long the avenue is. In June 2026 The
+  Reporter found the National Theatre lit and nearly empty.

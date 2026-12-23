@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hiking-on-entoto
+statements:
+  name: Hiking on Entoto
+  shape: none
+  placed_in: {value: Ethiopia > Addis Ababa, source: "https://en.wikivoyage.org/wiki/Addis_Ababa"}
+  held_at:
+    - {value: mount-entoto, source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "between the churches on the ridge"}
+    - {value: entoto-park, source: "https://www.fanabc.com/english/?p=53315", note: "on its paths"}
+  access: {value: open, source: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security", note: "the page, read in December 2026, names Entoto among the areas of the city where crime has increased, robberies at knifepoint among it, and says not to go alone if possible. No page read names a ticket for the ridge; the park has one"}
+  picture: {value: "ET Addis asv2018-01 img28 Entoto.jpg", note: "the view from the mountain in January 2018"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.fanabc.com/english/?p=53315"
+  - "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security"
+  - "https://www.entoto-natural-park.org/2018/05/safety-and-security.html"
+  - "https://airial.travel/attractions/ethiopia/addis-ababa/entoto-park-addis-ababa-tJujHPQQ"
+  - "https://en.wikipedia.org/wiki/Mount_Entoto"
+unmodelled: []
+notes: |
+  Two walks go by this name. One is on the open ridge, between the churches of St Mary and St Raguel, with the city below. The other is on the paved paths of Entoto Park, behind a gate and for a
+  fee: 1,000 birr for a foreigner by visitors quoted in 2026.
+  The mountain has gorges and cliffs too. A private site on the natural park asks walkers not to go alone in the creek beds, to take at least two litres of water a head, and to keep off the river banks after heavy rain.
+  The mountain is 3,200 metres high: who has just flown in should go slowly.

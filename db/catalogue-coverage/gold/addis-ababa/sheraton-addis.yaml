@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sheraton-addis
+ids: {wikidata: Q17108144}
+statements:
+  name: Sheraton Addis
+  shape: area
+  location: {lat: 9.02027, lon: 38.76002}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {from: "1998-02-28", source: "https://en.wikipedia.org/wiki/Sheraton_Addis", note: "its opening"}
+  construction: {until: "1998", source: "https://en.wikipedia.org/wiki/Sheraton_Addis"}
+  maker: {value: Kosek Ivo, role: architect, source: "https://en.wikipedia.org/wiki/Sheraton_Addis"}
+  use: {value: hotel, from: "1998", source: "https://en.wikipedia.org/wiki/Sheraton_Addis"}
+  access: {value: open, source: "https://www.thereporterethiopia.com/51114/", note: "for guests of the hotel, its restaurants and its bars; a renovation of the whole house was being prepared in 2025 and 2026, and no page read says that it is shut"}
+  visible: something
+  website: "https://www.marriott.com/hotels/travel/addlc-sheraton-addis-a-luxury-collection-hotel-addis-ababa/"
+  address: Taitu Avenue
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sheraton_Addis"
+  picture: {value: "Sheraton Hotel, Addis Ababa (2058298419).jpg", note: "in 2007"}
+  outline: {osm: way/383637412}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sheraton_Addis"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://addisinsight.net/2025/08/04/sheraton-addis-reaches-key-renovation-milestone-as-marriott-approves-mock-up-room"
+  - "https://addisinsight.net/2026/06/10/ifc-approves-80m-loan-to-upgrade-sheraton-addis-and-build-new-luxury-hotel/"
+  - "https://www.thereporterethiopia.com/51114/"
+  - "https://kanatelevision.com/news/friendship-park-nears-a-billion-birr-in-revenue-in-48-months/"
+unmodelled: []
+notes: |
+  A hotel of great luxury between the National Palace and Menelik's old one, with 293 rooms and villas and the entrance of Friendship Park before it. In spite of its name it belongs to Marriott's Luxury Collection.
+  Sheikh Mohammed Al Amoudi had it built, through his company MIDROC, for over 200 million dollars; more than 500 families were moved for it. Beyonce, Rihanna and the Black Eyed Peas sang at its New Year's nights.
+  Marriott approved the first new room of a full renovation in August 2025, and in June 2026 the International Finance Corporation lent the owner 80 million dollars for it and for a second Sheraton in the city.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bole-road
+statements:
+  name: Bole Road
+  alias: [Africa Avenue, Airport Road]
+  shape: line
+  location: {value: {lat: 9.0047, lon: 38.7669}, source: "https://en.wikipedia.org/wiki/Dembel_City_Center", note: "the Dembel City Center, which stands along it"}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {source: "https://en.wikipedia.org/wiki/Dembel_City_Center", note: "no page read tells when it was laid out; this article's mall has stood on it since 2002"}
+  access: {value: open, source: "https://fanabc.com/english/?p=63687", note: "a street, open at any time"}
+  visible: something
+  picture: {value: "Bole Road, Addis Ababa (2).jpg", note: "in July 2023, before the corridor works"}
+  line: [{osm: way/24287795}, {osm: way/25382412}, {osm: way/25382413}, {osm: way/30665684}, {osm: way/152100513}, {osm: way/152100517}, {osm: way/160456972}, {osm: way/162046430}, {osm: way/167446073}, {osm: way/194608194}, {osm: way/202553223}, {osm: way/202553225}, {osm: way/223141397}, {osm: way/240081391}, {osm: way/240081392}, {osm: way/240081393}, {osm: way/283557724}, {osm: way/283562278}, {osm: way/283562279}, {osm: way/283562280}, {osm: way/283562282}, {osm: way/568327865}, {osm: way/568327866}, {osm: way/568327867}, {osm: way/568327868}, {osm: way/742468633}, {osm: way/742524930}, {osm: way/742524931}, {osm: way/742524938}, {osm: way/757711363}, {osm: way/772742266}, {osm: way/772742268}, {osm: way/1096216042}, {osm: way/1096253618}, {osm: way/1098307219}, {osm: way/1098307220}, {osm: way/1098307221}, {osm: way/1173008675}, {osm: way/1173008685}, {osm: way/1205481776}, {osm: way/1229908300}, {osm: way/1230640000}, {osm: way/1355346496}, {osm: way/1355346497}, {osm: way/1415651335}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Dembel_City_Center"
+  - "https://www.ena.et/web/eng/w/eng_4903413"
+  - "https://fanabc.com/english/?p=63687"
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+unmodelled: []
+notes: |
+  The street of offices, malls, hotels and cafes from Meskel Square to the airport. Wikivoyage counts its cafes, with those of Piazza, among the good and cheap ones, and says that the walk from the airport to
+  Meskel Square, 5½ km, is nearly flat and on good pavements.
+  Dembel, of 2002, was one of the first malls of the Western sort in the country (its article).
+  The prime minister's office told on 2 August 2024 what the corridor works between Bole Bridge and Meskel Square had made of it: 4.3 km of roadworks, 10 km of pavements, 13.2 km of cycle lanes, more than ten small parks and squares, and over 500 roadside buildings
+  repaired. These are the government's own figures.
+  No page read gives its length, and no Wikidata item of it was found.

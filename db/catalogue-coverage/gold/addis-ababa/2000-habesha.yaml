@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: 2000-habesha
+statements:
+  name: 2000 Habesha Cultural Restaurant
+  alias: [Habesha 2000]
+  shape: point
+  location: {value: {lat: 9.00139, lon: 38.78145}, source: "https://en.wikivoyage.org/wiki/Addis_Ababa"}
+  placed_in: Ethiopia > Addis Ababa
+  stood: {source: "https://en.wikivoyage.org/wiki/Addis_Ababa", note: "no page read dates the house or the restaurant"}
+  use: {value: restaurant with a show, source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/dining/2000-habesha-cultural-restaurant-122430"}
+  access: {value: open, source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/dining/2000-habesha-cultural-restaurant-122430", note: "daily 10 am to 11 pm; the show begins at 8 pm (guide online in December 2026, the entry without a date). No dated page of 2025 or 2026 says that it trades, though Addis Fortune of 6 September 2026 tells a way by it; none gives a price"}
+  visible: something
+  address: {value: "Namibia Street, Bole", source: "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/dining/2000-habesha-cultural-restaurant-122430", note: "TeleBole Road, between the Atlas Hotel and Edna Mall, in Wikivoyage"}
+  picture: {rule: "the restaurant's stage with its dancers, or its front", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Addis_Ababa"
+  - "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/dining/2000-habesha-cultural-restaurant-122430"
+  - "https://www.arrivalguides.com/en/Travelguide/ADDISABABA/barsandnightlife/tobia-teje-house-122501"
+  - "https://fendika.org/support"
+  - "https://addisfortune.news/dispute-over-signatures-put-savor-addis-in-paralysis"
+unmodelled: []
+notes: |
+  One of the city's cultural restaurants: singing and dancing in traditional dress on a stage at night, and a large buffet of stews, injera and shiro. Wikivoyage praises its meatless dishes of the fasting days, and its waiters, most of whom dance.
+  The brave may try gored gored, cubes of spiced raw beef.
+  The guide with its hours also lists a music house that was pulled down in 2024, so its entries may be old. The restaurant's old web address has passed to a gambling site and is not given.
