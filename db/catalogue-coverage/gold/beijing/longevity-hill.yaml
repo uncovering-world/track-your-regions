@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: longevity-hill
+ids: {wikidata: Q2282148}
+statements:
+  name: Longevity Hill
+  alias: [万寿山, Wanshou Shan, Wanshoushan]
+  shape: area
+  location: {lat: 39.99876, lon: 116.26628}
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/万寿山_(北京)"}
+  part_of: {value: summer-palace, role: feature, source: "https://zh.wikipedia.org/wiki/万寿山_(北京)"}
+  construction:
+    - {from: "1750", until: "1764", source: "https://zh.wikipedia.org/wiki/颐和园", note: "the hill heaped higher with the earth of the lake, and Qianlong's halls and temples on it, burnt in 1860"}
+    - {from: "1884", until: "1895", source: "https://zh.wikipedia.org/wiki/颐和园", note: "the buildings on its front, under Cixi"}
+  access: {value: open, source: "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562531.html", note: "with the ticket of the Summer Palace, 30 yuan from April to October and 20 from November to March, concessions half; the sights on it with a ticket of their own 8:00-17:30, closing at 18:00, from November to March 8:30-16:30 and 17:00"}
+  season_rule: {value: "Open every day; from November to March its sights with a ticket of their own are closed on Mondays, except on important holidays", source: "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562531.html"}
+  visible: something
+  address: "Summer Palace, 19 Xinjian Gongmen Road, Haidian District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/万寿山_(北京)"
+  picture: "Summer Palace in Beijing2022 Spring.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Summer_Palace"
+  - "https://zh.wikipedia.org/wiki/万寿山_(北京)"
+  - "https://zh.wikipedia.org/wiki/颐和园"
+  - "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562531.html"
+  - "https://www.chinanews.com.cn/cul/2024/01-11/10143902.shtml"
+unmodelled:
+  - fact: "As of March 2026 the western courtyards of Longevity Hill in the Summer Palace, the Bronze Pavilion among them, are closed to visitors"
+    class: part-state
+    missing: "a closing of a part of a place that has no file of its own"
+notes: |
+  The hill of the Summer Palace, about 60 m high, with the halls and the Tower of Buddhist Incense up its front and a quiet back. A line runs from the lake through the Hall of Dispelling Clouds and the tower, 41 m high on a stone terrace of 42 m, to the ridge.
+  The Tower of Buddhist Incense took the place of a pagoda that Qianlong had begun and ordered down at its eighth storey. On the back slope stands a temple in the Tibetan manner.
+  It was Golden Hill under the Liao and the Jin and Jar Hill since the Yuan; Qianlong gave it the name of today in 1751 for his mother's sixtieth birthday.

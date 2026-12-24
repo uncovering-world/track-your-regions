@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: summer-palace
+ids: {wikidata: Q4132, whc: "880"}
+statements:
+  name: Summer Palace
+  alias: [颐和园, Yiheyuan, Yihe Garden, New Summer Palace, 清漪园, Qingyiyuan, "Summer Palace, an Imperial Garden in Beijing"]
+  shape: area
+  location: {lat: 39.9975, lon: 116.2689}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1750", until: "1764", source: "https://zh.wikipedia.org/wiki/颐和园", note: "as Qingyi Yuan, the Garden of Clear Ripples, laid out by the Qianlong Emperor for his mother's sixtieth birthday round a lake dug wider and a hill heaped higher; the German article begins in 1751"}
+    - {from: "1884", until: "1895", source: "https://zh.wikipedia.org/wiki/颐和园", note: "built again under the Empress Dowager Cixi, mostly the front of the hill, with a wall round the lake; the German article begins in 1885. It got its name of today in 1888 (https://en.wikipedia.org/wiki/Summer_Palace)"}
+    - {from: "1986", until: "1990-09", source: "https://www.news.cn/local/20261121/8ee8331d3be24886ab17fda3e6834328/c.html", note: "Suzhou Street, the shopping street on the water behind the hill, burnt in 1860; 64 shop houses"}
+    - {until: "1992", source: "https://zh.wikipedia.org/wiki/颐和园", note: "Jingming Tower on the West Causeway, burnt in 1860"}
+    - {until: "2003", source: "https://zh.wikipedia.org/wiki/颐和园", note: "the quarter of ploughing and weaving in the west, taken back from a paper mill of the army and built up anew"}
+  use:
+    - {value: imperial garden, from: "1764", until: "1860", source: "https://zh.wikipedia.org/wiki/颐和园", note: "Qianlong came for the day and never slept here"}
+    - {value: imperial residence, from: "1888", until: "1912", source: "https://en.wikipedia.org/wiki/Summer_Palace", note: "where Cixi lived and held court; the year is that of the new name"}
+    - {value: public park, from: "1914", source: "https://en.wikipedia.org/wiki/Summer_Palace", note: "opened with a ticket by the former imperial family, to whom it belonged from 1912; the city's since 1924, when Puyi was driven out of the palace. The Chinese article has it open as a park since 1953; the German one says it was closed in 1908 and opened again in 1924"}
+    - {value: school of the Communist Party, from: "1949~", until: "", source: "https://en.wikipedia.org/wiki/Summer_Palace", note: "for a short time after 1949"}
+  access: {value: open, source: "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562531.html", note: "page of March 2026: from April to October the gates let in 6:00-19:00 and the park closes at 20:00, the sights with a ticket of their own 8:00-17:30, closing at 18:00; from November to March 6:30-18:00 and 19:00, those sights 8:30-16:30 and 17:00. 30 yuan, concessions 15, from November to March 20 and 10. Booked one to seven days ahead on the park's WeChat account with the passport, or bought at the ticket office. A ticket for all the sights inside is 60 yuan from April to October and 50 from November to March (https://en.wikivoyage.org/wiki/Beijing/Haidian)"}
+  season_rule: {value: "Open every day; from November to March the sights with a ticket of their own are closed on Mondays, except on important holidays", source: "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562531.html"}
+  visible: something
+  address: "19 Xinjian Gongmen Road, Haidian District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Summer_Palace"
+  stood:
+    - {from: "1764", until: "1860-10-18", reason: destroyed, source: "https://de.wikipedia.org/wiki/Neuer_Sommerpalast_(Peking)", note: "burnt by British and French troops on 17 and 18 October; the English article has December. Some things outlived the fire, such as the Bronze Pavilion of 1755"}
+    - {from: "1895", source: "https://zh.wikipedia.org/wiki/颐和园", note: "damaged and plundered in 1900 by the troops of the Eight-Nation Alliance and restored two years later (https://en.wikipedia.org/wiki/Summer_Palace); the German article has it destroyed again and built again"}
+  picture: "Longevity Hill of the Summer Palace.jpg"
+  outline: {osm: way/29228773}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1998-12-02", source: "https://zh.wikipedia.org/wiki/颐和园"}
+    criterion: [i, ii, iii]
+    area_ha: {value: 297, source: "https://zh.wikipedia.org/wiki/颐和园"}
+    buffer_ha: {value: 5595, source: "https://zh.wikipedia.org/wiki/颐和园", note: "5,545 in the English article"}
+  palaces-and-residences: {}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Summer_Palace"
+  - "https://zh.wikipedia.org/wiki/颐和园"
+  - "https://de.wikipedia.org/wiki/Neuer_Sommerpalast_(Peking)"
+  - "https://www.news.cn/local/20261121/8ee8331d3be24886ab17fda3e6834328/c.html"
+  - "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562531.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Haidian"
+  - "https://www.chinanews.com.cn/cul/2024/01-11/10143902.shtml"
+  - "https://www.news.cn/culture/20261221/f5a43c4945624220a494ff80572b792c/c.html"
+unmodelled:
+  - fact: "The Empress Dowager Cixi lived in the Summer Palace in Beijing, in the Hall of Joyful Longevity rebuilt in 1887"
+    class: person-tie
+    missing: "a person's stay at a place that was not made for her memory"
+  - fact: "The Guangxu Emperor was held prisoner by Cixi in the Hall of Jade Ripples of the Summer Palace after the Hundred Days' Reform of 1898"
+    class: person-tie
+    missing: "a person's confinement at a place"
+  - fact: "Consort Zhen of the Guangxu Emperor was confined by Cixi in the West Four Hall of the Summer Palace in Beijing"
+    class: person-tie
+    missing: "a person's confinement at a place"
+  - fact: "The Kuoru Pavilion by the Seventeen-Arch Bridge of the Summer Palace in Beijing has been shut off since 2019 for the swifts that nest in it"
+    class: part-state
+    missing: "a closing of a part of a garden that has no file of its own"
+notes: |
+  The summer seat of the last Qing court: palace halls by the east gate, a hill of about 60 m with temples up its front, and a lake that takes three quarters of the 297 ha.
+  Before it, by the articles, came a palace of the Jin on the hills nearby, ordered in 1153, a temple of 1494 below the hill and a garden of the Zhengde Emperor by the lake. Qianlong's garden cost over 4.8 million taels of silver. In 1873 the Tongzhi Emperor ordered it built again, and had to stop in 1874 when his ministers stood against the cost.
+  Whose money paid for the works of 1884 to 1895 is told in two ways. The English article has reports of up to 22 million taels meant for the navy, and other sources that say six million at most, and that from interest; the Chinese article has funds raised in the navy's name.
+  The Tower of Buddhist Incense, 41 m high, crowns the front of the hill; below it lies the hall of 1892 where Cixi took the wishes for her birthday. Of the halls by the gate, those of Benevolence and Longevity, Jade Ripples and Joyful Longevity were first built in 1750, burnt in 1860 and rebuilt in 1886, 1892 and 1887. The theatre in the Garden of Virtue and Harmony is 21 m high. The Garden of Harmonious Pleasures in the north-east was made in 1751 after a garden in Wuxi and has its name since 1811.
+  The boat of stone at the end of the corridor lost its wooden cabin in 1860 and got one in a Western manner, painted like marble.
+  The windows of the Bronze Pavilion, carried off after 1860 and 1900, came back in 1993 (ten of them), 1995 and January 2024.
+  By the English article the western courtyards of the hill, the Bronze Pavilion among them, were closed in March 2026 with no plan to open them; the Chinese article adds halls let as villas and a hotel in the courts on the east side, and a restaurant in the Hall for Listening to Orioles.
+  Suzhou Street was under repair for 765 days from October 2024 and has been whole again since November 2026. By the Chinese article it was first made in 1762.
+  The park was called the People's Park from 22 August 1966 until 1971. A national monument since 1961. By Xinhua, in December 2026, it has 879 old buildings and over 38,000 works of its collection, and over 1.01 million foreign guests came by the end of November 2026.

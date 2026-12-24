@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: peking-university
+ids: {wikidata: Q16952}
+statements:
+  name: Peking University
+  alias: [Beijing University, 北京大学, Beijing Daxue, 北大, Beida, 燕园, Yanyuan]
+  shape: area
+  location: {lat: 39.98972, lon: 116.30528}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1921", until: "1926", source: "https://zh.wikipedia.org/wiki/燕京大学", note: "the campus round Weiming Lake, on gardens of Qing princes, for Yenching University"}
+    - {until: "1975", source: "https://zh.wikipedia.org/wiki/北京大学", note: "a new library, then the largest of a university in China; teaching halls had come in the 1950s"}
+    - {until: "2001-04", source: "https://zh.wikipedia.org/wiki/北京大学", note: "the south wall, pulled down in March 1993 for a street of shops and built up again"}
+  maker:
+    - {value: Henry Murphy, role: architect, source: "https://zh.wikipedia.org/wiki/北京大学", note: "Henry Killam Murphy, of the campus as a whole, in Chinese forms on a Western plan"}
+    - {value: Talbot Hamlin, role: architect, source: "https://en.wikipedia.org/wiki/Peking_University", note: "some of the buildings, by this article of 1919 to 1922"}
+  use:
+    - {value: Yenching University, from: "1926", until: "1941-12-08", source: "https://zh.wikipedia.org/wiki/燕京大学", note: "a private Christian university. Japanese troops came in the day after Pearl Harbor and arrested the American teachers"}
+    - {value: Yenching University, from: "1945", until: "1952", source: "https://zh.wikipedia.org/wiki/燕京大学", note: "closed when the universities were ordered anew after the Soviet pattern"}
+    - {value: Peking University, from: "1952", source: "https://zh.wikipedia.org/wiki/北京大学", note: "in the middle of the city before, from 1918 in the Red Building"}
+  access: {value: open, source: "https://www.amsm.pku.edu.cn/cg/kfsj.htm", note: "read in December 2026: visitors come in on weekends and public holidays, and in part of the summer (13 July to 16 August in 2026), after booking by name up to seven days ahead in the WeChat mini-programme 参观北大. By a report of July 2026 places are given out at once from 8:00 to 17:00, and by lot from 17:00 to 21:45 for up to eight days ahead; nothing is charged, and offers of paid entry are false (https://xinwen.bjd.com.cn/content/s6a54690fe4b0e45f3fd48aac.html). The city's page has 8:00-11:00 and 13:00-16:00 (https://english.beijing.gov.cn/specials/ticketing/index.html)"}
+  visible: something
+  address: "5 Yiheyuan Road, Haidian District, Beijing"
+  website: "https://www.pku.edu.cn/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Peking_University"
+  founded: {from: "1898", source: "https://zh.wikipedia.org/wiki/北京大学", note: "as the Imperial University of Peking"}
+  stood: {from: "1926", source: "https://zh.wikipedia.org/wiki/燕京大学", note: "the campus of today"}
+  picture: "PekingUniversityPic6.jpg"
+  outline: {osm: way/1330709889}
+kinds:
+  universities-and-libraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Peking_University"
+  - "https://en.wikipedia.org/wiki/Yenching_University"
+  - "https://zh.wikipedia.org/wiki/燕京大学"
+  - "https://zh.wikipedia.org/wiki/北京大学"
+  - "https://zh.wikipedia.org/wiki/燕园"
+  - "https://zh.wikipedia.org/wiki/未名湖"
+  - "https://de.wikipedia.org/wiki/Peking-Universität"
+  - "https://www.amsm.pku.edu.cn/cg/kfsj.htm"
+  - "https://xinwen.bjd.com.cn/content/s6a54690fe4b0e45f3fd48aac.html"
+  - "https://english.beijing.gov.cn/specials/ticketing/index.html"
+  - "https://www.pku.edu.cn/visit.html"
+unmodelled:
+  - fact: "John Leighton Stuart lived and worked on the campus of Yenching University in Beijing, now Peking University's, as its head"
+    class: person-tie
+    missing: "a person's stay and work at a place that was not made for his memory"
+notes: |
+  The first state university of modern China, and the park-like campus it took over in 1952: Weiming Lake, which got its name in 1931, the Boya Pagoda, a red west gate with stone lions and a painted ceiling, and halls in a Chinese manner.
+  The journalist Edgar Snow has his grave on the south bank of the lake.
+  Under Cai Yuanpei, its head from 1916 to 1927, it was the source of the New Culture Movement and of the protests of 4 May 1919. In the war it went to Kunming, where it was one university with Tsinghua and Nankai.
+  The poster that Mao called the first of the Marxist-Leninist big-character posters was put up here on 25 May 1966. By the Chinese article more than sixty people of the university, well-known scholars among them, died unnatural deaths in the Cultural Revolution, and from 16 May 1968 218 cadres and teachers were locked up and ill-treated in a yard called the ox pen.
+  The table tennis hall of the Olympic Games of 2008 is on the campus and serves for sports of all kinds.
+  The old campus is a national monument since 2001.
+  The Sackler museum in its west has a file of its own.

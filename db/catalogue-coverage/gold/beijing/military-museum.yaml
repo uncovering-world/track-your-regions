@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: military-museum
+ids: {wikidata: Q1789184}
+statements:
+  name: Military Museum of the Chinese People's Revolution
+  alias: [Beijing Military Museum, 中国人民革命军事博物馆, 军事博物馆, Junshi Bowuguan, 军博]
+  shape: area
+  location: {lat: 39.90767, lon: 116.31772}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1958-08-12", until: "1959-07-29", source: "https://news.bjd.com.cn/2024/09/21/10908939.shtml", note: "the Chinese article has October 1958 for the beginning, the English one August 1960 for the end"}
+    - {from: "2012-09-21", until: "2017-07", source: "https://news.bjd.com.cn/2024/09/21/10908939.shtml", note: "made larger from 60,000 to 159,000 square metres by the English article; the Chinese one, which has the day of the beginning, says 150,000"}
+  maker:
+    - {value: Ouyang Can, role: architect, source: "https://news.bjd.com.cn/2024/09/21/10908939.shtml"}
+    - {value: Engineering company of the General Logistics Department of the People's Liberation Army, role: builder, source: "https://news.bjd.com.cn/2024/09/21/10908939.shtml"}
+  use:
+    - {value: museum, from: "1960-08-01", source: "https://en.wikipedia.org/wiki/Military_Museum_of_the_Chinese_People's_Revolution"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/military-museum.htm", note: "read in December 2026: free, booked ahead; 9:00-17:00, last entry 16:00; Wikivoyage, of 2023, has it shut on Mondays. Booking is by name in the WeChat account 中国人民革命军事博物馆, up to eight days ahead, and one shows the document one booked with (https://xinwen.bjd.com.cn/content/s6a43e0a7e4b0e45f3fd3def0.html, of June 2026)"}
+  closure:
+    - {from: "2012-05", until: "2017-07-21", source: "https://zh.wikipedia.org/wiki/中国人民革命军事博物馆", note: "the halls, for the rebuilding; the big weapons stood on the square meanwhile. The end is the opening of the first great show in the new house"}
+    - {from: "2026-09-20", until: "2026-09-23", source: "https://www.bjnews.com.cn/detail/1789171895129578.html", note: "for works in the house; open again on the 23rd"}
+  visible: something
+  address: "9 Fuxing Road, Haidian District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Military_Museum_of_the_Chinese_People's_Revolution"
+  founded: {from: "1958-09-21", source: "https://zh.wikipedia.org/wiki/中国人民革命军事博物馆"}
+  stood: {from: "1959-07-29", source: "https://news.bjd.com.cn/2024/09/21/10908939.shtml"}
+  picture: "Military Museum of the Chinese People's Revolution 201709.jpg"
+  outline: {osm: way/921948038}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Military_Museum_of_the_Chinese_People's_Revolution"
+  - "https://zh.wikipedia.org/wiki/中国人民革命军事博物馆"
+  - "https://de.wikipedia.org/wiki/Militärmuseum_Peking"
+  - "https://www.travelchinaguide.com/attraction/beijing/military-museum.htm"
+  - "https://xinwen.bjd.com.cn/content/s6a43e0a7e4b0e45f3fd3def0.html"
+  - "https://www.bjnews.com.cn/detail/1785203241129755.html"
+  - "https://www.bjnews.com.cn/detail/1789171895129578.html"
+  - "https://news.bjd.com.cn/2024/09/21/10908939.shtml"
+  - "https://zh.wikipedia.org/wiki/张开济"
+unmodelled:
+  - fact: "The German article gives the house of the Military Museum in Beijing to the architect Zhang Kaiji, a Beijing newspaper to Ouyang Can"
+    class: attributed-maker
+    missing: "a maker one page names against another"
+notes: |
+  The army's own museum, in one of the Ten Great Buildings put up for the tenth birthday of the People's Republic: 95 m high, with the emblem of the army on top. In the hall of weapons stand rockets, tanks and aircraft, Chinese, Soviet, and American and Japanese ones taken in war.
+  In 2017 it had over 340,000 things by the Chinese article, in 2024 210,000 sets of things by the newspaper, which counts 43 halls. Outside stand a missile boat, a rocket and ten iron guns of the Qing. It was shown to a chosen public in October 1959. Free since 1 March 2008.
+  In summer 2026 it was also open on four evenings. A branch in Tongzhou is to open in 2027.

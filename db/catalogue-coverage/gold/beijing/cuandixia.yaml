@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cuandixia
+ids: {wikidata: Q954362}
+statements:
+  name: Cuandixia
+  alias: [Cuandixia Village, Chuandixia, 爨底下村, 爨底下, 川底下村]
+  shape: area
+  location: {lat: 39.99694, lon: 115.63833}
+  placed_in: China > Beijing
+  access: {value: open, source: "https://www.bjnews.com.cn/detail/1775741279129950.html", note: "page of 9 April 2026: free since it opened again on 29 April 2024; 35 yuan before. Cars stay at the entrance of the valley, 10 yuan from 18 April 2026; from there one walks or takes a shuttle for 40 yuan"}
+  closure: {from: "2023-07", until: "2024-04-29", source: "https://www.bjnews.com.cn/detail/1775741279129950.html", note: "after a great flood"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cuandixia"
+  founded: {from: "1578~", source: "https://zh.wikipedia.org/wiki/爨底下村", note: "when soldiers and their families were set here to guard the pass; by tradition under the Yongle Emperor, 1403 to 1424 (https://de.wikipedia.org/wiki/Cuandixia)"}
+  picture: "Cuandixia Village.jpg"
+  outline: {osm: way/325359006}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cuandixia"
+  - "https://zh.wikipedia.org/wiki/爨底下村"
+  - "https://de.wikipedia.org/wiki/Cuandixia"
+  - "https://www.bjnews.com.cn/detail/1775741279129950.html"
+unmodelled: []
+notes: |
+  A village of stone and grey brick courts stepped up a slope at about 650 m, in the mountains west of Beijing, kept much as it was under the Qing. All its families are named Han. Many keep guest rooms.
+  By tradition the Han came from Shanxi under the Ming; the German article puts it in the Yongle years. The Chinese article holds that the village grew out of a garrison: the pass above it, Cuanli Kou, was fortified in 1515, and soldiers with their families were set here after 1578. A post road laid in 1519 later brought merchants: eight shops and three or four inns for mule drivers in the best days, under Kangxi and Qianlong.
+  On the hill to the east stands the temple of the Dragon King and Guan Yu, of 1715.
+  The first character of the name, a cooking stove, is so rare that the state's register writes the village with another.
+  A city monument since 2001, a national one since 2006.

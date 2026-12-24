@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jietai-temple
+ids: {wikidata: Q1688939}
+statements:
+  name: Jietai Temple
+  alias: [Ordination Terrace Temple, 戒台寺, Jietai Si, 戒坛寺, Jietan Temple]
+  shape: area
+  location: {lat: 39.86888, lon: 116.08025}
+  placed_in: China > Beijing
+  construction:
+    - {until: "0622", source: "https://en.wikipedia.org/wiki/Jietai_Temple", note: "as Huiju Temple; the same article also has the years 581 to 600"}
+    - {until: "1069", source: "https://en.wikipedia.org/wiki/Jietai_Temple", note: "the ordination altar and its hall, under the Liao"}
+  use:
+    - {value: temple, from: "0622", source: "https://en.wikipedia.org/wiki/Jietai_Temple"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/jietai-temple.htm", note: "page of July 2026: 8:00-17:30 from April to October, to 17:00 from November to March; 45 yuan, with Tanzhe Temple 80, children under 1.2 m free. A newspaper of November 2024 has 8:30-17:00 in spring and summer and to 16:30 in autumn and winter (https://xinwen.bjd.com.cn/content/s67287007d5de417e57f1fa1d.html). No page read says how to dress"}
+  visible: something
+  address: {value: "Ma'an Mountain, Yongding Town, Mentougou District, Beijing", source: "https://xinwen.bjd.com.cn/content/s67287007d5de417e57f1fa1d.html"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jietai_Temple"
+  founded: {from: "0622", source: "https://en.wikipedia.org/wiki/Jietai_Temple"}
+  stood: {from: "1069", source: "https://en.wikipedia.org/wiki/Jietai_Temple", note: "the altar hall, renewed under every later dynasty"}
+  picture: "Jietai Temple (20150117134744).JPG"
+  outline: {osm: way/510058918}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Jietai_Temple"
+  - "https://zh.wikipedia.org/wiki/戒台寺"
+  - "https://de.wikipedia.org/wiki/Jietai-Tempel"
+  - "https://www.travelchinaguide.com/attraction/beijing/jietai-temple.htm"
+  - "https://xinwen.bjd.com.cn/content/s67287007d5de417e57f1fa1d.html"
+  - "https://www.bjmtg.gov.cn/bjmtg/c103054/201909/1034943.shtml"
+unmodelled:
+  - fact: "Prince Gong, dismissed by the Empress Dowager Cixi, lived withdrawn in Jietai Temple in Beijing for ten years from 1884"
+    class: person-tie
+    missing: "a person's stay at a place that was not made for his memory"
+notes: |
+  The temple with the largest altar for ordaining monks left in China: a square terrace of stone, 3.5 m high, of the Ming by the Chinese article, with 113 small figures round it that were all made anew in the 1980s. The monk Fajun set up the first here under the Liao, and monks came from all over to take their vows.
+  It is as well known for its old, crooked pines, ten of which have names, and for lilacs, at their best from the middle of April to the middle of May.
+  It was mended under the Zhengtong Emperor of the Ming and made larger under Kangxi and Qianlong.
+  A national monument since 1996 by the Chinese article, since 1994 by the German one.
+  No page read tells whether monks live here in 2026; the English article calls it a tourist attraction now.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-tv-tower
+ids: {wikidata: Q190377}
+statements:
+  name: Central Radio & TV Tower
+  alias: [Central TV Tower, Central Radio and Television Tower, CCTV Tower, 中央广播电视塔, 中央电视塔, Zhongyang Dianshita]
+  shape: point
+  location: {lat: 39.91809, lon: 116.30041}
+  placed_in: China > Beijing
+  construction: {from: "1987", until: "1992", source: "https://en.wikipedia.org/wiki/Central_Radio_and_Television_Tower"}
+  maker: {value: "Design Institute of the Ministry of Radio, Film and Television", role: architect, source: "https://zh.wikipedia.org/wiki/中央广播电视塔", note: "the German article says so too"}
+  use:
+    - {value: broadcasting tower, from: "1992-09-30", source: "https://zh.wikipedia.org/wiki/中央广播电视塔"}
+    - {value: observation tower, from: "1994-10", source: "https://zh.wikipedia.org/wiki/中央广播电视塔"}
+  access: {value: open, source: "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260320_4562520.html", note: "page of March 2026: 8:30-21:30, the tower shuts at 22:00; 90 yuan, children from 1.2 to 1.4 m 45, older people and the disabled 50"}
+  visible: something
+  address: "11 Middle Road of West 3rd Ring Road, Haidian District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Central_Radio_and_Television_Tower"
+  stood: {from: "1992", source: "https://en.wikipedia.org/wiki/Central_Radio_and_Television_Tower"}
+  picture: "Central TV Tower from Yuyuantan (20211022101512).jpg"
+kinds:
+  towers: {type: observation-tower}
+sources:
+  - "https://en.wikipedia.org/wiki/Central_Radio_and_Television_Tower"
+  - "https://zh.wikipedia.org/wiki/中央广播电视塔"
+  - "https://de.wikipedia.org/wiki/Zentraler_Fernsehturm_Peking"
+  - "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260320_4562520.html"
+  - "https://english.beijing.gov.cn/specials/ticketing/index.html"
+unmodelled:
+  - fact: "The English article on the Central Radio & TV Tower in Beijing names Paulus Snoeren as its designer, which neither the Chinese nor the German one does"
+    class: attributed-maker
+    missing: "a maker one page names and others do not"
+notes: |
+  A concrete tower of 405 m with a body like a Chinese lantern high up, in which are a deck, at 238 m by the English article, and a turning restaurant. It was the tallest thing in Beijing until China Zun passed it in 2018.
+  The concrete stood in 1990; the works were accepted in October 1997.
+  Its foot has held an aquarium since May 1998, by the Chinese article. Every year since 1994, in the week of the Double Ninth festival, there is a race up its 1,484 steps.

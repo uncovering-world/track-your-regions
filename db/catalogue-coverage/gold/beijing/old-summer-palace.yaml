@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-summer-palace
+ids: {wikidata: Q907894}
+statements:
+  name: Old Summer Palace
+  alias: [Yuanmingyuan, Yuanmingyuan Ruins Park, Yuanmingyuan Park, 圆明园, 圆明园遗址公园, Garden of Perfect Brightness]
+  shape: area
+  location: {lat: 40.01205, lon: 116.30679}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1707", until: "", source: "https://www.yuanmingyuanpark.cn/pw/mmp/202312/t20231228_4634632.html", note: "a garden given by the Kangxi Emperor to his fourth son, later the Yongzheng Emperor. The Chinese article calls 1709 the most widespread date and tells of others"}
+    - {from: "1725", until: "", source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "enlarged by Yongzheng, with the halls of audience"}
+    - {from: "1737", until: "1744", source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "enlarged by the Qianlong Emperor, to the forty views"}
+    - {from: "1738", until: "1749", source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "the Garden of Eternal Spring in the east; another passage of the article has it mostly done in 1751"}
+    - {from: "1747", until: "1759", source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "the Western mansions in the north of that garden, with their fountains"}
+    - {from: "1772", until: "", source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "the Garden of Elegant Spring in the south-east, made of several small gardens"}
+    - {from: "1809", until: "", source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "the Garden of Elegant Spring enlarged to the west"}
+    - {from: "2002", until: "2011", source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "Zhengjue Temple, the one group of buildings that outlived 1860 and 1900, made whole again"}
+  maker:
+    - {value: Giuseppe Castiglione, role: architect, source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "the Western mansions, with the other two; a painter and Jesuit"}
+    - {value: Michel Benoist, role: architect, source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "the Western mansions"}
+    - {value: Jean Denis Attiret, role: architect, source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "the Western mansions"}
+  use:
+    - {value: imperial garden, from: "1725", until: "1860", source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "the emperors lived and ruled here for more of the year than in the Forbidden City; a prince's garden before"}
+    - {value: farmland, from: "1904~", until: "19XX", source: "https://zh.wikipedia.org/wiki/圆明园遗址公园", note: "the first works and dwellers came in some time after 1904; in the 1960s most of the ground was tilled by the villages round it"}
+    - {value: public park, from: "1988-06-29", source: "https://www.yuanmingyuanpark.cn/pw/mmp/202312/t20231228_4634632.html"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/ticketing/index.html", note: "read in December 2026: from April to October tickets 7:00-19:00, closed at 21:00; from November to March 7:00-17:30 and 19:30. The gate 10 yuan, concessions 5; with the Western mansions and the model 25 and 10. No booking. Under 18 and from 60 up free, and everybody on the second Saturday of June, the third Saturday of September and 18 October, by the park's own page of 2020 (https://www.yuanmingyuanpark.cn/pw/mmp/202004/t20200430_4402175.html)"}
+  visible: something
+  address: "28 Tsinghua West Road, Haidian District, Beijing"
+  website: "https://www.yuanmingyuanpark.cn/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Old_Summer_Palace"
+  stood: {from: "1707", source: "https://www.yuanmingyuanpark.cn/pw/mmp/202312/t20231228_4634632.html", note: "the year it was begun; ruins since 1860"}
+  ruined: {from: "1860-10-18", source: "https://en.wikipedia.org/wiki/Old_Summer_Palace", note: "burnt for three days on the order of Lord Elgin, after French and British troops had looted it from 6 October. What was left was wrecked in 1900 and after"}
+  picture: "Yuanmingyuan Haiyantang 20130126.JPG"
+  outline: {osm: way/24827108}
+kinds:
+  parks-and-gardens: {type: park}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Old_Summer_Palace"
+  - "https://zh.wikipedia.org/wiki/圆明园遗址公园"
+  - "https://zh.wikipedia.org/wiki/圆明园"
+  - "https://de.wikipedia.org/wiki/Yu_Yuan_(Peking)"
+  - "https://www.yuanmingyuanpark.cn/pw/mmp/202312/t20231228_4634632.html"
+  - "https://english.beijing.gov.cn/specials/ticketing/index.html"
+  - "https://www.yuanmingyuanpark.cn/pw/mmp/202004/t20200430_4402175.html"
+  - "https://www.yuanmingyuanpark.cn/"
+  - "https://www.travelchinaguide.com/attraction/beijing/yuanmingyuan.htm"
+unmodelled:
+  - fact: "The Yongzheng Emperor and the Daoguang Emperor of the Qing died at the Old Summer Palace in Beijing"
+    class: person-tie
+    missing: "a ruler's death at a place"
+  - fact: "The road along the west side of the Garden of Elegant Spring in the Old Summer Palace is closed for repair from 17 November 2026, for a planned 60 days"
+    class: part-state
+    missing: "a closing of a part of a park that has no file of its own"
+notes: |
+  Three gardens of the Qing emperors in one, 352 ha by the park's own page: lakes, hills, paths and the footings of halls. The stones most visitors come for are those of the Western mansions in the north-east, European palaces with fountains.
+  1860, in the words of the articles: French and British troops took the garden on 6 October and looted it. The Chinese article adds that robbers of the neighbourhood set fires that night. When it was known that members of an Anglo-French delegation had been put to death or tortured in prison, Elgin had the palace burnt, as a warning. The French commander, Cousin-Montauban, refused to take part. By the English article some 300 eunuchs and maids died in locked rooms, and 13 buildings stayed whole. Victor Hugo called the two powers robbers; his bust has stood here since 2010.
+  The Tongzhi Emperor began to rebuild it in 1873 and stopped in 1874 for want of money. The Eight-Nation Alliance is blamed for the wreck of 1900; the Chinese article says there is no proof of it, and that some scholars blame bannermen, eunuchs and rogues of the neighbourhood. For decades afterwards marble and bricks were carted off for houses, tombs and roads. The Cultural Revolution did more harm.
+  The office that looks after it was set up on 17 November 1976. The lake Fuhai was cleared in 1984, the nine islands round the emperor's rooms were opened in 2008 (cleared in 2009, by another passage of the Chinese article). The lining of the lake beds with a membrane in 2005 raised a storm of protest.
+  Of the twelve bronze heads of the water clock the horse came back on 1 December 2020 and is shown here; seven stone columns followed in October 2023.
+  Stones of the garden stand elsewhere in the city since 1910 to 1937: at the Summer Palace, in Zhongshan Park, at the old campus of Yenching University and in front of the old library. In 1793 the gifts of the British envoy Macartney were set out in its hall of audience.
+  Zhengjue Temple is the Yuanmingyuan Museum. A gate in the north was opened in 2026, with a free green belt of 10 ha outside it.
+  National monument since January 1988. Whether to rebuild the palace has been argued over since the 1980s.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: big-bell-temple
+ids: {wikidata: Q1242684}
+statements:
+  name: Big Bell Temple
+  alias: [Dazhong Temple, Great Bell Temple, 大钟寺, Dazhong Si, 觉生寺, Juesheng Si, 大钟寺古钟博物馆, Big Bell Temple Ancient Bell Museum]
+  shape: area
+  location: {lat: 39.96783, lon: 116.33196}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1733", until: "1734", source: "https://zh.wikipedia.org/wiki/大钟寺", note: "at the order of the Yongzheng Emperor"}
+    - {until: "1743", source: "https://zh.wikipedia.org/wiki/大钟寺", note: "the bell tower, built round the bell"}
+    - {until: "1994", source: "https://zh.wikipedia.org/wiki/大钟寺", note: "the garden with nine bell pavilions"}
+  use:
+    - {value: temple, from: "1734", until: "", source: "https://zh.wikipedia.org/wiki/大钟寺", note: "the last abbot known was there until 1938 at least; by 1957 nobody looked after it"}
+    - {value: factory, until: "1980", source: "https://zh.wikipedia.org/wiki/大钟寺", note: "no page read has its beginning; the end is the year an office for its relics was set up"}
+    - {value: museum, from: "1985-10-04", source: "https://zh.wikipedia.org/wiki/大钟寺", note: "of old bells"}
+  access: {value: open, source: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1729028/1729037/1729027/743736573/index.html", note: "page of August 2025: Tuesday to Sunday 9:00-17:00, tickets until 16:30, no booking; 30 yuan, students 15, free from 60 years up and, on Wednesdays, for the first 200. Since 15 November 2026 everybody, free or not, first fetches a ticket at the window (https://xinwen.bjd.com.cn/content/s6af7dee5d5de4aef0109428e.html)"}
+  season_rule: {value: "Closed on Mondays", source: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1729028/1729037/1729027/743736573/index.html"}
+  closure: {until: "2026-11-15", source: "https://xinwen.bjd.com.cn/content/s6ae4518ae4b039a8e2f2fd3a.html", note: "for work on its pipes. The notice of 30 October prolongs a closing already running and does not say since when"}
+  visible: something
+  not_in_worship: {source: "https://zh.wikipedia.org/wiki/大钟寺", note: "a museum since 1985; no page read says when worship ended"}
+  address: "A31 North Third Ring Road West, Haidian District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Big_Bell_Temple"
+  stood: {from: "1734", source: "https://zh.wikipedia.org/wiki/大钟寺"}
+  picture: "Big Bell Temple Entrance.jpg"
+  outline: {osm: way/42411602}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Big_Bell_Temple"
+  - "https://zh.wikipedia.org/wiki/大钟寺"
+  - "https://zh.wikipedia.org/wiki/永樂大鐘"
+  - "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1729028/1729037/1729027/743736573/index.html"
+  - "https://xinwen.bjd.com.cn/content/s6af7dee5d5de4aef0109428e.html"
+  - "https://xinwen.bjd.com.cn/content/s6ae4518ae4b039a8e2f2fd3a.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Haidian"
+unmodelled: []
+notes: |
+  A temple of the emperors that got its everyday name from the giant Yongle Bell brought to it in 1743, and since 1985 a museum of bells: over 400 of them, large and small, most of the Ming and the Qing, with a copy of the bronze chimes of Marquis Yi.
+  Its real name is Juesheng, awakening to life. From 1787 emperors had prayers for rain said here. A temple fair was held in the first half of the first month, one of the eight well-known ones; the Chinese articles tell of its return at the museum, with the bell struck on the first three days of the year, but no page on a fair of 2026 was found.
+  A city monument since 28 October 1957, a national one since 1996. When the museum began, almost nothing but the big bell was left of the temple's own things.
+  The bell has a file of its own.

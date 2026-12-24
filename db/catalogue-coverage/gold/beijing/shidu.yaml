@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shidu
+ids: {wikidata: Q10904667}
+statements:
+  name: Shidu
+  alias: [Ten Ferries, Shidu Scenic Area, 十渡, 十渡风景名胜区, 房山十渡]
+  shape: area
+  location: {lat: 39.63488, lon: 115.59797}
+  placed_in: China > Beijing
+  access: {value: open, source: "https://www.bjnews.com.cn/detail/1723021159129516.html", note: "a road runs through the gorge past villages. By this page of August 2024 guest houses, the water park and the bungee tower worked again a year after the flood. No page read has hours or a ticket for the whole"}
+  closure:
+    - {from: "2023-07", until: "2024-07~", source: "https://www.bjnews.com.cn/detail/1723021159129516.html", note: "roads and bridges broken by the flood of the end of July 2023"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shidu,_Beijing"
+  picture: "Mountain teeth (3049760598).jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shidu,_Beijing"
+  - "https://zh.wikipedia.org/wiki/房山十渡风景名胜区"
+  - "https://zh.wikipedia.org/wiki/十渡镇"
+  - "https://www.bjnews.com.cn/detail/1723021159129516.html"
+  - "https://news.bjd.com.cn/2025/07/27/11249094.shtml"
+unmodelled: []
+notes: |
+  A gorge of the Juma River in the far south-west of Beijing, about 20 km long, where the way once crossed the water by ten ferries: hence the name, tenth ferry. The steep limestone hills on both sides are rare in the north of China, by the Chinese article. The ferries are low bridges now.
+  City people come for rafts, boats, bungee jumping, cable cars and nights in village houses; the Chinese article tells of critics who find all that too loud for the place. In winter the river stays open in many reaches, and watchers come for its birds; black storks breed here.
+  In heavy rain its sights are shut, as Gushan Village and Donghu Harbour were on 27 July 2025.
+  Two pilots were killed when a helicopter crashed near by on 6 July 2022.

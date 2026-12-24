@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tanzhe-temple
+ids: {wikidata: Q1815062}
+statements:
+  name: Tanzhe Temple
+  alias: [Temple of the Pool and the Wild Mulberry, 潭柘寺, Tanzhe Si, 岫云寺, 岫云禅寺]
+  shape: area
+  location: {lat: 39.90417, lon: 116.02417}
+  placed_in: China > Beijing
+  within: {value: western-hills, source: "https://en.wikipedia.org/wiki/Tanzhe_Temple"}
+  construction:
+    - {until: "0307?", source: "https://en.wikipedia.org/wiki/Tanzhe_Temple", note: "as Jiafu Temple. The Chinese article has only the Western Jin, 265 to 316"}
+    - {from: "1661", until: "1722", source: "https://zh.wikipedia.org/wiki/潭柘寺", note: "built again under Kangxi, who named it Xiuyun; the years are those of his reign (https://www.travelchinaguide.com/attraction/beijing/jietai-temple.htm)"}
+  use:
+    - {value: temple, from: "0307?", source: "https://en.wikipedia.org/wiki/Tanzhe_Temple"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/tanzhe-temple.htm", note: "page of July 2026: 8:00-17:00 from April to October, to 16:30 from November to March; 55 yuan, with Jietai Temple 80, children under 1.2 m free. A notice of April 2025 has 8:30-16:30, 50 yuan, students and older people 25 (https://xinwen.bjd.com.cn/content/s67ee3689e4b068c68f11e4c0.html). No page read says how to dress"}
+  visible: something
+  address: {value: "Tanzhesi Town, Mentougou District, Beijing", source: "https://en.wikipedia.org/wiki/Tanzhe_Temple"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tanzhe_Temple"
+  founded: {from: "0307?", source: "https://en.wikipedia.org/wiki/Tanzhe_Temple"}
+  stood: {from: "1722~", source: "https://zh.wikipedia.org/wiki/潭柘寺", note: "by the end of Kangxi's reign, under whom it was built again; most of the halls are of the Ming and the Qing"}
+  picture: "Tanzhe Si.jpg"
+  outline: {osm: way/537178957}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Tanzhe_Temple"
+  - "https://zh.wikipedia.org/wiki/潭柘寺"
+  - "https://de.wikipedia.org/wiki/Tanzhe-Tempel"
+  - "https://www.travelchinaguide.com/attraction/beijing/jietai-temple.htm"
+  - "https://www.travelchinaguide.com/attraction/beijing/tanzhe-temple.htm"
+  - "https://xinwen.bjd.com.cn/content/s67ee3689e4b068c68f11e4c0.html"
+  - "https://xinwen.bjd.com.cn/content/s67287007d5de417e57f1fa1d.html"
+  - "https://www.bjmtg.gov.cn/bjmtg/c103054/201909/1034943.shtml"
+unmodelled:
+  - fact: "Princess Miaoyan, a daughter of Kublai Khan, is said to have become a nun in Tanzhe Temple in Beijing"
+    class: person-tie
+    missing: "a person's stay at a place that was not made for her memory"
+notes: |
+  Held to be the oldest temple of Beijing: "first came Tanzhe Temple, then the city", goes the saying. Its name is of the pool behind it and the zhe trees, a wild mulberry, on the hill.
+  The founding under the Western Jin is the account of all pages read, and none names a record of the time; hence the question mark. The temple was called Longquan under the Tang and Da Wanshou under the Jin.
+  Two huge ginkgos, the Emperor Tree and its consort, stand in the middle court. In a pavilion water winds through a channel in the floor, on which cups of wine were floated. A stone fish that rings when struck hangs before the Dragon King Hall. It is told that Princess Miaoyan of the Yuan, who became a nun here, left her footprints in a brick.
+  Monks hold their services in the great hall, by the English article.
+  Below the temple is a wood of monks' pagodas of the Jin, Yuan, Ming and Qing; its lower part was opened again in August 2024. A national monument since 2001.

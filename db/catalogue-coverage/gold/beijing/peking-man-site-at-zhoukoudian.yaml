@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: peking-man-site-at-zhoukoudian
+ids: {wikidata: Q499552, whc: "449"}
+statements:
+  name: Peking Man Site at Zhoukoudian
+  alias: [Zhoukoudian Peking Man Site, Zhoukoudian, 周口店遗址, 周口店北京人遗址, Zhoukoudian Yizhi]
+  shape: area
+  location: {lat: 39.68896, lon: 115.92483}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1953", source: "https://zh.wikipedia.org/wiki/周口店遗址", note: "a show room of 300 square metres by the site"}
+    - {until: "1972", source: "https://www.beijing.gov.cn/renwen/bjgk/fsgk/fswl/202303/t20230302_2927717.html", note: "an exhibition hall of 1,000 square metres; the Chinese article has 1971"}
+    - {from: "2011-07", until: "2014-05", source: "https://www.beijing.gov.cn/renwen/bjgk/fsgk/fswl/202303/t20230302_2927717.html", note: "the site museum of today, ten minutes on foot from the caves"}
+  use:
+    - {value: excavation, from: "1921", source: "https://en.wikipedia.org/wiki/Zhoukoudian_Peking_Man_Site", note: "the Chinese article has digging from 1918; stopped by the war in 1937 and taken up again in 1949"}
+    - {value: sight open to visitors, from: "1953", source: "https://zh.wikipedia.org/wiki/周口店遗址", note: "the year of the first show rooms beside it"}
+  website: {value: "http://www.zkd.cn/", source: "https://zh.wikipedia.org/wiki/周口店遗址", note: "not opened: its site refuses programs"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/pekingman.htm", note: "page of September 2026: 8:30-16:30 from April to October, 9:00-16:00 from November to March, tickets until half an hour before; 30 yuan, and 30 more for the museum, which is shut on Mondays. A page of April 2026 has 9:00-16:30 (https://xinwen.bjd.com.cn/content/s69f1a26fe4b0cd719ea14bb0.html)"}
+  visible: something
+  address: {value: "1 Zhoukoudian Street, Fangshan District, Beijing", source: "https://xinwen.bjd.com.cn/content/s69f1a26fe4b0cd719ea14bb0.html"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zhoukoudian_Peking_Man_Site"
+  picture: "Zhoukoudian Entrance.JPG"
+  outline: {osm: way/497789504}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1987-12", source: "https://de.wikipedia.org/wiki/Zhoukoudian", note: "at the meeting of 7 to 11 December"}
+    criterion: [iii, vi]
+    area_ha: {value: 480, source: "https://zh.wikipedia.org/wiki/周口店遗址"}
+    buffer_ha: {value: 888, source: "https://zh.wikipedia.org/wiki/周口店遗址"}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Zhoukoudian_Peking_Man_Site"
+  - "https://en.wikipedia.org/wiki/Peking_Man"
+  - "https://zh.wikipedia.org/wiki/周口店遗址"
+  - "https://de.wikipedia.org/wiki/Zhoukoudian"
+  - "https://www.travelchinaguide.com/attraction/beijing/pekingman.htm"
+  - "https://xinwen.bjd.com.cn/content/s69f1a26fe4b0cd719ea14bb0.html"
+  - "https://govt.chinadaily.com.cn/s/201811/30/WS5c00dade498eefb3fe46d693/zhoukoudian-site-museum.html"
+  - "https://www.beijing.gov.cn/renwen/bjgk/fsgk/fswl/202303/t20230302_2927717.html"
+  - "https://news.bjd.com.cn/2025/07/27/11249094.shtml"
+unmodelled: []
+notes: |
+  Limestone caves on Dragon Bone Hill, about 50 km south-west of Beijing, where people of an early kind, called Peking Man, lived hundreds of thousands of years ago; the English article gives datings from 700,000 to 200,000 years. Their fossils, their stone tools and layers of ash are what made the place known.
+  Johan Gunnar Andersson was led here in 1921, and Otto Zdansky dug out two teeth. On 2 December 1929 Pei Wenzhong found the first whole skullcap; three more came in 1936 under Jia Lanpo. More than 40 individuals had been found when the war stopped the work in 1937. By the English article Japanese soldiers tortured and killed workers at the site.
+  Most of the fossils were lost in 1941 on the way to safety, and have not been found; casts had been made before. In a higher cave a later people of our own kind had lived and buried its dead.
+  The site museum stands about ten minutes away with a ticket of its own: a house of 8,093 square metres opened on 18 May 2014, with finds and casts. Its forerunners at the site were of 1953 and 1972.
+  It is protected by the state since 1961, and has no date of building, so no stood is stated.

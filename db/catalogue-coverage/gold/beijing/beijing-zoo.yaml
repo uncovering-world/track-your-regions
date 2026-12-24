@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beijing-zoo
+ids: {wikidata: Q220083}
+statements:
+  name: Beijing Zoo
+  alias: [北京动物园, Beijing Dongwuyuan, 万牲园, Wanshengyuan]
+  shape: area
+  location: {lat: 39.93861, lon: 116.33333}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1906", until: "1908", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "the farm for trials with its small zoo, on two gardens and two temples; Changguan Lou, the baroque palace in it, and Changchun Tang are of 1908"}
+    - {until: "1934", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "Lamarck Hall, for the study of plants, paid with the French share of the Boxer indemnity"}
+    - {until: "1946", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "Monkey Hill, pulled down in 2007 for a road bridge; the English article has 1942"}
+    - {from: "1952", until: "", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "Bear Hill"}
+    - {until: "1956", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "Lion and Tiger Hill"}
+    - {until: "1979", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "the house of amphibians and reptiles"}
+    - {until: "1983", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "the pheasantry"}
+    - {until: "1990", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "the panda house for the Asian Games"}
+    - {from: "1992", until: "1994", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "the house of rhinoceroses and hippopotamuses"}
+    - {from: "1996", until: "1998", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "the new elephant house"}
+    - {until: "2003", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "the science hall"}
+    - {until: "2008", source: "https://en.wikipedia.org/wiki/Beijing_Zoo", note: "the panda house for the Olympic Games"}
+    - {from: "2023-12", until: "2026-07", source: "https://en.wikipedia.org/wiki/Beijing_Zoo", note: "the new panda house of 13,000 square metres"}
+  use:
+    - {value: imperial garden, from: "1747", until: "18XX", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "Leshan Yuan in the east of the ground, a prince's villa before, where the Qianlong Emperor stopped on his way; let to growers of lotus and reeds late in the Qing"}
+    - {value: trial farm with a zoo and gardens, from: "1906", until: "1949", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "its menagerie, the Garden of Ten Thousand Beasts, let visitors in from 1908"}
+    - {value: public park, from: "1950-03-01", until: "1955-04-01", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "the Western Suburbs Park, with animals"}
+    - {value: zoo, from: "1955-04-01", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "under the name of today"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/ticketing/index.html", note: "read in December 2026: 7:30-18:00 from April to October, to 17:00 from November to March, the panda house from 8:00; 15 yuan, with the pandas 19, concessions 7.5; from November to March 10, 14 and 5. Children under 1.2 m free (https://www.travelchinaguide.com/attraction/beijing/zoo.htm)"}
+  visible: something
+  address: "137 Xizhimen Outer Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Zoo"
+  founded: {from: "1906", source: "https://zh.wikipedia.org/wiki/北京动物园"}
+  stood: {from: "1908", source: "https://zh.wikipedia.org/wiki/北京动物园", note: "the year it first sold tickets"}
+  picture: "Gate of Beijing Zoo (20210219172711).jpg"
+  outline: {osm: way/29222967}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Zoo"
+  - "https://zh.wikipedia.org/wiki/北京动物园"
+  - "https://de.wikipedia.org/wiki/Zoo_Peking"
+  - "https://english.beijing.gov.cn/specials/ticketing/index.html"
+  - "https://www.travelchinaguide.com/attraction/beijing/zoo.htm"
+  - "https://www.news.cn/local/20260716/68e42109a274403e9e7eef200b4ee472/c.html"
+unmodelled:
+  - fact: "Song Jiaoren, a leader of the Nationalist Party, lived in the hall Changchun Tang on the ground of today's Beijing Zoo while he was a minister in 1912"
+    class: person-tie
+    missing: "a person's stay at a place that was not made for his memory"
+  - fact: "The palace Changguan Lou in Beijing Zoo and the panda house of 2008 are not open to visitors"
+    class: part-state
+    missing: "a closing of a part of a zoo that has no file of its own"
+notes: |
+  China's first zoo open to the public, and the pandas' home in Beijing: by the English article about 500 species and more than 5,000 animals, by the city's page about 400. It has ten pandas; five moved into the new house opened on 16 July 2026.
+  The Viceroy Duanfang bought most of the first animals in Germany. The Empress Dowager Cixi and the Guangxu Emperor came twice each, and the baroque palace Changguan Lou was made for such visits; the Chinese article has it that both died soon after it was finished and that it was never used. The day the menagerie opened is 16 June 1908 in the English article and 18 June in the German one.
+  In the Japanese war the only elephant starved, and in 1943 the army had the lions, tigers and leopards poisoned. It was opened again in 1946 with ten monkeys and a few birds. Early in 1949 thirteen monkeys, an emu and, by the English article, three parrots were left.
+  Pandas have been shown since 1955. Ming Ming, born in 1963, was the first bred in captivity; on 8 September 1978 came the first by artificial insemination.
+  The Japanese army kept stores in it in 1945.
+  The gate of 1906 with its carved dragons is still there, but since 21 October 2020 visitors go in by a new one west of it. The dragons were smashed in the Cultural Revolution and put back in 1987. A tower for Song Jiaoren of 1916 and the tomb of four men who died for the republic were wrecked in 1966.
+  Sun Yat-sen was received here three times, on 29 and 31 August and on 1 September 1912.
+  A plan of 2004 to move the zoo out of the city was given up.
+  The garden Leshan Yuan, part of the ground, has been a city monument since 1984.
+  The aquarium inside has its own gate and ticket and a file of its own.

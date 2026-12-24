@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marco-polo-bridge
+ids: {wikidata: Q1060121}
+statements:
+  name: Marco Polo Bridge
+  alias: [Lugou Bridge, 卢沟桥, Lugou Qiao, Lugouqiao, 广利桥]
+  shape: point
+  length_km: {value: 0.268, source: "https://zh.wikipedia.org/wiki/卢沟桥", note: "with the ramps; the bridge itself 212.75 m. The English article has 266.5 m, the German one 235"}
+  location: {lat: 39.84904, lon: 116.21289}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1189", until: "1192", source: "https://zh.wikipedia.org/wiki/卢沟桥"}
+    - {until: "1698", source: "https://de.wikipedia.org/wiki/Marco-Polo-Brücke", note: "arches carried off by a flood in the 17th century, built again on the old footings in the same number; the English article has a rebuilding after a flood, the Chinese one only repairs, and holds footings, parts of the body and some carvings for the Jin's"}
+    - {from: "1967-09", until: "1968-12", source: "https://zh.wikipedia.org/wiki/卢沟桥", note: "widened by a metre on each side for motor traffic, with a roadway of concrete"}
+  use:
+    - {value: road bridge, from: "1192", until: "1985-08-24", source: "https://zh.wikipedia.org/wiki/卢沟桥", note: "closed to motors and carts that day"}
+    - {value: sight open to visitors, from: "1987", source: "https://zh.wikipedia.org/wiki/卢沟桥"}
+  access: {value: open, source: "https://www.beijing.gov.cn/renwen/whrl/rdtj/202112/t20211207_2555555.html", note: "page of December 2021: 7:30-19:00, last entry 18:30, in winter 8:00-17:30, last entry 17:00; 20 yuan, students 10, free under 18 and from 60 years up; booked and paid online. Free for all on 15 August and 3 September 2026 (https://www.bjft.gov.cn/xwdt/jcdt/bmdt/202608/t20260817_221981.shtml, https://www.bjnews.com.cn/detail/1788408684129376.html)"}
+  closure: {until: "2025-07-08", source: "https://www.bjnews.com.cn/detail/1751976303129120.html", note: "for repairs; the page does not say since when"}
+  visible: something
+  address: "Wanping, Fengtai District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Marco_Polo_Bridge"
+  stood: {from: "1192", source: "https://zh.wikipedia.org/wiki/卢沟桥"}
+  picture: "Lugou Bridge 1.jpg"
+  line: {osm: way/27035564}
+kinds:
+  bridges-and-engineering: {type: bridge}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Marco_Polo_Bridge"
+  - "https://en.wikipedia.org/wiki/Marco_Polo_Bridge_incident"
+  - "https://zh.wikipedia.org/wiki/卢沟桥"
+  - "https://zh.wikipedia.org/wiki/宛平城"
+  - "https://de.wikipedia.org/wiki/Marco-Polo-Brücke"
+  - "https://www.beijing.gov.cn/renwen/whrl/rdtj/202112/t20211207_2555555.html"
+  - "https://www.bjft.gov.cn/xwdt/jcdt/bmdt/202608/t20260817_221981.shtml"
+  - "https://www.bjnews.com.cn/detail/1788408684129376.html"
+  - "https://www.bjnews.com.cn/detail/1751976303129120.html"
+  - "https://xinwen.bjd.com.cn/content/s686cd194e4b0aabe0a035c3e.html"
+  - "https://news.bjd.com.cn/2026/02/21/11594513.shtml"
+unmodelled: []
+notes: |
+  The oldest long stone bridge of many arches of Beijing: eleven, over the Yongding River, with 281 posts, each crowned by lions, big ones with small ones on and under them. Nobody agrees on their number: counts of today go from 482 to 501, the city's page has 501, an old book 368, and the English article 627 at the beginning. Most are of the Ming and the Qing, few of the Jin. Stone lions lie at the eastern end of the railings and stone elephants at the western one. Marco Polo praised it. "Morning moon over Lugou", on Qianlong's stele of 1751, is one of the eight old views of Beijing.
+  The Ming and the Qing repaired the bridge twelve times, from 1412 to 1787. The roofs over the steles were taken off in 1935 and 1936. In 1908 the railings were taken off so that the coffin of the Guangxu Emperor could pass, and put back.
+  By the English article Japanese and Chinese troops exchanged fire outside Wanping at about 23:00 on 7 July 1937, during a Japanese exercise at night; what exactly started it is not known. A Japanese soldier was missing, the Chinese refused to let the Japanese in to look for him, and he came back soon. By the Chinese article the Japanese then shelled Wanping and the bridge. Both hold it for the beginning of the full war between the two countries.
+  The works of 1967 and 1968 were undone in a restoration from 1986 to 15 June 1987, when posts and railings came back to their old places.
+  Since 8 July 2025 the modern barriers before the stone railings are gone.
+  The English article says that there is often no water under the bridge. A museum of the bridge at its northern side is open since 10 September 2008.
+  A national monument since 1961; its legends are on the state's list of living heritage since 2014.

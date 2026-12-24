@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fragrant-hills
+ids: {wikidata: Q943688}
+statements:
+  name: Fragrant Hills
+  alias: [Xiangshan, Xiangshan Park, Fragrant Hills Park, 香山, 香山公园, Xiangshan Gongyuan, 静宜园, Jingyi Yuan]
+  shape: area
+  location: {lat: 39.991, lon: 116.17969}
+  placed_in: China > Beijing
+  within: {value: western-hills, source: "https://zh.wikipedia.org/wiki/香山_(北京)", note: "a spur of the range"}
+  construction:
+    - {until: "1186", source: "https://zh.wikipedia.org/wiki/香山公园", note: "a travelling palace of the Jin beside the temple Yongan"}
+    - {from: "1677", until: "1735", source: "https://zh.wikipedia.org/wiki/香山公园", note: "the palace of the Qing, begun under Kangxi and enlarged under Yongzheng"}
+    - {from: "1745", until: "1747", source: "https://zh.wikipedia.org/wiki/香山公园", note: "Qianlong's garden Jingyi Yuan with its 28 views"}
+    - {until: "1780", source: "https://en.wikipedia.org/wiki/Fragrant_Hills", note: "Zhao Miao, a temple in the Tibetan manner for the visit of the Panchen Lama"}
+    - {from: "2002-07", until: "2003", source: "https://zh.wikipedia.org/wiki/香山公园", note: "Qinzheng Hall, built again"}
+    - {from: "2012", until: "", source: "https://zh.wikipedia.org/wiki/香山公园", note: "Xiangshan Temple, built again"}
+  use:
+    - {value: imperial garden, from: "1677", until: "", source: "https://zh.wikipedia.org/wiki/香山公园", note: "the palaces of the Jin, Yuan and Ming stood here before"}
+    - {value: orphanage, from: "1917~", until: "", source: "https://zh.wikipedia.org/wiki/香山公园", note: "founded by Xiong Xiling after the floods of 1917; villas of the rich stood beside it"}
+    - {value: seat of the Central Committee of the Communist Party, from: "1949-03-25", until: "1949", source: "https://zh.wikipedia.org/wiki/香山公园", note: "until it moved into the city"}
+    - {value: public park, from: "1956", source: "https://zh.wikipedia.org/wiki/香山公园"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938680.html", note: "page of 9 November 2026: from April to 15 November 6:00-19:30, last entry 18:30, 10 yuan, half price 5; from 16 November to March 6:00-19:00, last entry 18:00, 5 yuan, half price 2.5. People from abroad can book with a passport in the WeChat account Fragrant Hills Park Services"}
+  visible: something
+  address: "40 Maimai Street, Xiangshan, Haidian District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fragrant_Hills"
+  stood: {from: "1956", source: "https://zh.wikipedia.org/wiki/香山公园", note: "the park"}
+  picture: "北京，香山红叶 - panoramio.jpg"
+  outline: {osm: relation/8758884}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Fragrant_Hills"
+  - "https://zh.wikipedia.org/wiki/香山_(北京)"
+  - "https://zh.wikipedia.org/wiki/香山公园"
+  - "https://zh.wikipedia.org/wiki/静宜园"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938680.html"
+  - "https://www.bjnews.com.cn/detail/1792120955129651.html"
+unmodelled:
+  - fact: "The cable car of Fragrant Hills in Beijing is out of service while it is being renewed, by a page of October 2026"
+    class: part-state
+    missing: "a closing of a part of a park that has no file of its own"
+  - fact: "Mao Zedong lived in Shuangqing Villa in Beijing's Fragrant Hills in 1949"
+    class: person-tie
+    missing: "a person's stay at a place that was not made for his memory"
+notes: |
+  The hills where Beijing goes for red leaves in October and November: 188 ha, 96 per cent wood, with 5,800 old trees, up to 575 m at Incense Burner Peak, by another article 557 m. About 100,000 smoke trees make the red.
+  By the articles British and French troops burnt the garden in 1860, and the troops of the Eight-Nation Alliance laid it waste again in 1900. The studio Jianxin Zhai and Zhao Miao were left; six of the 28 views were built again between 1984 and 2012.
+  The Fragrant Hills Hotel inside is by I. M. Pei.
+  In 1913 a society was founded here out of which the Catholic Fu Jen University grew.
+  Biyun Temple in the north has been part of the park since 1979. The places of 1949 were opened as a memorial on 13 September 2019.
+  In 2013 a man fell to his death from the cable car, and in November 2023 there was a like accident.
+  The Red Leaf Festival of 2026 was opened on 16 October by a newspaper, on the 17th by the city's page.

@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: badachu
+ids: {wikidata: Q798803}
+statements:
+  name: Badachu
+  alias: [Badachu Park, Eight Great Sites, Eight Great Sites Park, 八大处, 八大处公园, 西山八大处, Badachu Gongyuan]
+  shape: area
+  location: {lat: 39.955, lon: 116.17778}
+  placed_in: China > Beijing
+  within: {value: western-hills, source: "https://en.wikipedia.org/wiki/Western_Hills"}
+  construction:
+    - {from: "0766", until: "0779", source: "https://zh.wikipedia.org/wiki/灵光寺_(北京)", note: "Lingguang Temple, under its first name"}
+    - {until: "1071", source: "https://zh.wikipedia.org/wiki/灵光寺_(北京)", note: "the old pagoda of the Buddha's tooth, shot to pieces in 1900; its base is left"}
+    - {from: "1428", until: "", source: "https://zh.wikipedia.org/wiki/灵光寺_(北京)", note: "Cuiwei Temple, set before the pagoda when a princess was buried here; lost in 1900"}
+    - {from: "1478", until: "", source: "https://zh.wikipedia.org/wiki/灵光寺_(北京)", note: "Lingguang Temple, made larger"}
+    - {until: "1780", source: "https://www.travelchinaguide.com/attraction/beijing/badachu.htm", note: "Baozhu Temple, by the cave, on the top of Pingpo Hill"}
+    - {until: "1919", source: "https://zh.wikipedia.org/wiki/灵光寺_(北京)", note: "Lingguang Temple, built again with alms gathered for almost twenty years"}
+    - {from: "1959", until: "1964", source: "https://zh.wikipedia.org/wiki/灵光寺_(北京)", note: "the new pagoda for the tooth, of 13 storeys and 51 m, consecrated on 25 June 1964; with it the gate hall and two side halls"}
+    - {from: "2000", until: "2005", source: "https://zh.wikipedia.org/wiki/灵光寺_(北京)", note: "Lingguang Temple: the hall of the Jade Buddha of 2000, the wall of the Heart Sutra of 2001, the wall of the 500 arhats of 2004, the hall of Dizang of 2005"}
+    - {until: "2010", source: "https://zh.wikipedia.org/wiki/灵光寺_(北京)", note: "the hall before the pagoda, built anew in teak given by Burma"}
+  use:
+    - {value: temples, from: "0779~", until: "", source: "https://zh.wikipedia.org/wiki/八大处", note: "the date is of Lingguang Temple; the eight are of the Sui, Tang, Ming and Qing. After 1949 worship ended in them little by little"}
+    - {value: public park, source: "https://zh.wikipedia.org/wiki/八大处", note: "laid out after 1949, after repairs"}
+    - {value: temple, from: "198X", source: "https://zh.wikipedia.org/wiki/八大处", note: "Lingguang Temple alone, of the Buddhist Association of China"}
+  access: {value: open, source: "https://www.bjsjs.gov.cn/sjsfc/sjslycx/202502/t20250206_476028.shtml", note: "page of 5 January 2026: from 6:00 every day, last ticket at 18:30 from 16 March to August, at 18:00 to 15 November and at 17:30 in winter; 10 yuan, half price 5. The gates shut an hour after the last ticket, and children under 1.2 m go in free; a cable car up is 68 yuan, 35 for them, the slide down 98 and 50 (https://www.travelchinaguide.com/attraction/beijing/badachu.htm, of July 2026). The tooth is shown only in set weeks: in September 2023 from 9:00 to 16:00, with a slip given out free in the temple to 4,000 people a day (https://peking.bjd.com.cn/content/s64f9b5eae4b03b71707db0a1.html). No page read says how to dress"}
+  visible: something
+  address: "Badachu Park, Shijingshan District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Badachu"
+  stood: {from: "06XX", source: "https://en.wikipedia.org/wiki/Badachu", note: "the box of the article: created in the 7th century; the Chinese article has temples of the Sui, Tang, Ming and Qing, and no year"}
+  picture: "Lingguang Temple, Badachu (20250427095256).jpg"
+  outline: {osm: relation/8771005}
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Western_Hills"
+  - "https://en.wikipedia.org/wiki/Badachu"
+  - "https://zh.wikipedia.org/wiki/灵光寺_(北京)"
+  - "https://zh.wikipedia.org/wiki/八大处"
+  - "https://de.wikipedia.org/wiki/Badachu"
+  - "https://www.bjsjs.gov.cn/sjsfc/sjslycx/202502/t20250206_476028.shtml"
+  - "https://www.travelchinaguide.com/attraction/beijing/badachu.htm"
+  - "https://peking.bjd.com.cn/content/s64f9b5eae4b03b71707db0a1.html"
+  - "https://peking.bjd.com.cn/content/s6989a0c7e4b0cd719e9d6bc1.html"
+  - "https://www.beijing.gov.cn/fwcj/calendar/yyhd/697b03c1cb5f765399bf1092.html"
+  - "https://m.bjnews.com.cn/detail/1707356273129751.html"
+unmodelled:
+  - fact: "The Buddha's tooth in Lingguang Temple at Badachu in Beijing is shown only in set weeks of the year, to 4,000 people a day"
+    class: part-state
+    missing: "a season of a part of a sight that has no file of its own"
+  - fact: "Chang'an Temple, the first of the eight of Badachu in Beijing, is not open to visitors"
+    class: part-state
+    missing: "a closing of a part of a sight that has no file of its own"
+notes: |
+  Eight temples and nunneries on three hills at the city's western edge, in a wooded park of 332 ha, up to 464 m high. The second, Lingguang Temple, keeps a tooth held to be the Buddha's, one of the goals of Buddhist pilgrims from many countries.
+  The guide holds Zhengguo Temple, on a hill of its own, for the oldest, over 1,200 years. Dabei Temple has eighteen arhats of sandalwood powder by Liu Yuan of the Yuan, and the emperors Kangxi and Qianlong stayed in Xiangjie Temple. All eight were harmed by foreign troops in 1900. By the Chinese article the troops shelled Lingguang Temple, where Boxers had an altar, on 17 September 1900, chased them, plundered it and burnt what was left. In 1901 the monks found the tooth in the ruins of the old pagoda, in a stone box with writing of a monk of the Northern Han.
+  In the Cultural Revolution the statues were badly damaged. Monks looked after the new pagoda again from 1979; it is a key temple of the state since 1983.
+  The tooth has been lent to Burma, Ceylon, Hong Kong and Thailand, last to Thailand from 4 December 2024 to 15 February 2025. The King of Thailand came to the temple on 15 November 2025.
+  Since 2014 a temple fair is held here at the Spring Festival, by the Chinese article the first for a hundred years; in 2026 the park sold its tickets for it from 17 to 23 February. There is also a tea festival in spring and a climb at the Double Ninth.
+  A city monument since 1957; its legends are on the state's list of living heritage since 2021. The park was given to the district of Shijingshan in 1986.

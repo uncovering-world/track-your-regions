@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tsinghua-university
+ids: {wikidata: Q16955}
+statements:
+  name: Tsinghua University
+  alias: [清华大学, Qinghua Daxue, 清华园, Tsinghuayuan]
+  shape: area
+  location: {lat: 40.0, lon: 116.32667}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1909", until: "1911", source: "https://zh.wikipedia.org/wiki/清华大学", note: "the first halls and the gate, on the ground of a garden of the Qing"}
+    - {from: "1916", until: "1920", source: "https://zh.wikipedia.org/wiki/清华大学", note: "library, gymnasium, science building and Grand Auditorium"}
+    - {from: "1930", until: "1936", source: "https://zh.wikipedia.org/wiki/清华大学", note: "the west gate, the observatory, houses for students, the library and the gymnasium enlarged"}
+    - {until: "1991", source: "https://zh.wikipedia.org/wiki/清华大学", note: "the Second Gate, once the main gate, pulled down by Red Guards on 24 August 1966 and built again with money of old students"}
+  maker:
+    - {value: Henry Murphy, role: architect, source: "https://en.wikipedia.org/wiki/Tsinghua_University", note: "Henry Killam Murphy: the plan of 1914 with his partner Dana (https://zh.wikipedia.org/wiki/清华大学), the auditorium, gymnasium, science building and the east of the Old Library"}
+    - {value: Yang Tingbao, role: architect, source: "https://en.wikipedia.org/wiki/Tsinghua_University", note: "the observatory, the life sciences building, a house for students, the middle and west of the Old Library"}
+    - {value: Shen Liyuan, role: architect, source: "https://en.wikipedia.org/wiki/Tsinghua_University", note: "the halls of mechanical engineering, chemistry and aviation"}
+    - {value: Zhuang Jun, role: architect, source: "https://en.wikipedia.org/wiki/Tsinghua_University", note: "the civil engineering hall and houses for teachers and students"}
+  use:
+    - {value: garden of Qing princes, from: "1707", until: "19XX", source: "https://zh.wikipedia.org/wiki/清华园", note: "first of the third son of the Kangxi Emperor; Tsinghua Garden since 1852. Taken back by the court after Boxers had met in it, and left to run wild. Its western part, burnt in 1860, was added to the school in 1913"}
+    - {value: school preparing students for America, from: "1911", until: "1929-06", source: "https://zh.wikipedia.org/wiki/清华大学", note: "paid with the part of the Boxer indemnity that the United States gave back; its last class left on 21 June 1929"}
+    - {value: university, from: "1925", until: "1937", source: "https://zh.wikipedia.org/wiki/清华大学", note: "beside the school at first; national university from 1928. In the war it went to Changsha and Kunming"}
+    - {value: Japanese army hospital, from: "1939", until: "1945", source: "https://zh.wikipedia.org/wiki/清华大学", note: "the library was a ward and the gymnasium a stable"}
+    - {value: university, from: "1946", source: "https://zh.wikipedia.org/wiki/清华大学"}
+  access: {value: open, source: "https://www.tsinghua.edu.cn/zjqh/syxx/xycg.htm", note: "2026: free, but booked by name in the university's WeChat account 清华大学, under 参观清华. In through the south side of the west gate with the document one booked with; 8:00-11:00 and 13:00-16:00. The winter opening was 22 January to 22 February 2026, the summer one 4 July to 11 August. The inner teaching ground and the dormitories are closed to visitors"}
+  season_rule: {value: "Closed to visitors on Mondays", source: "https://www.tsinghua.edu.cn/zjqh/syxx/xycg.htm"}
+  visible: something
+  address: "Tsinghua University, Haidian District, Beijing"
+  website: "https://www.tsinghua.edu.cn/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tsinghua_University"
+  founded: {from: "1911", source: "https://zh.wikipedia.org/wiki/清华大学"}
+  stood: {from: "1911", source: "https://zh.wikipedia.org/wiki/清华大学", note: "the first halls"}
+  picture: "Thu gate.JPG"
+  outline: {osm: relation/7469216}
+kinds:
+  universities-and-libraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tsinghua_University"
+  - "https://zh.wikipedia.org/wiki/清华大学"
+  - "https://zh.wikipedia.org/wiki/清华园"
+  - "https://de.wikipedia.org/wiki/Tsinghua-Universität"
+  - "https://www.tsinghua.edu.cn/zjqh/syxx/xycg.htm"
+  - "https://english.beijing.gov.cn/specials/ticketing/index.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Haidian"
+unmodelled:
+  - fact: "The scholars Liang Qichao, Wang Guowei, Chen Yinke and Zhao Yuanren taught at the Institute of Chinese Studies of Tsinghua in Beijing from 1925"
+    class: person-tie
+    missing: "a person's work at a place that was not made for his memory"
+notes: |
+  One of China's two best-known universities, on wide lawns with an American auditorium, a white arched gate and older Chinese halls. The Second Gate, the Grand Auditorium and the lotus pond by the Chinese halls are what visitors look for. In 2010 Forbes had its campus among the most beautiful in the world, the only one in Asia, by the English article.
+  The school opened in spring 1911; the English article gives 29 April, the Chinese one a trial opening on 30 March.
+  A colossal statue of Mao, by the Chinese article the first in the country, stood in place of the Second Gate from 1967 to 29 August 1987. The fights of two Red Guard factions in 1968 left 18 dead; on 27 July five workers of a team sent in to end them were killed.
+  The oldest hall, the Gongzi Hall of 1762, was the heart of the garden and is where the president has his offices.
+  Over 40 per cent of the buildings were damaged in the Japanese war.
+  Wang Guowei drowned himself in the lake of the Summer Palace in 1927.
+  The Tsinghua University Art Museum on the campus has a ticket of its own, 50 yuan by the city's page.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-summer-palace-temple-fair
+statements:
+  name: Old Summer Palace Temple Fair
+  alias: [圆明园皇家庙会, 圆明园庙会, Yuanmingyuan Royal Temple Fair]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://www.chinanews.com.cn/cul/2013/02-06/4553410.shtml"}
+  held_at: {value: old-summer-palace, source: "https://www.chinanews.com.cn/cul/2013/02-06/4553410.shtml"}
+  season: {value: "held:01/02~", source: "https://www.chinanews.com.cn/cul/2013/02-06/4553410.shtml", note: "it went with the Chinese New Year"}
+  season_rule: {value: "at the Spring Festival, in 2013 until the sixth day of the new year", source: "https://www.chinanews.com.cn/cul/2013/02-06/4553410.shtml"}
+  occurrence: {from: "2013-02-06", until: "2013-02", source: "https://www.chinanews.com.cn/cul/2013/02-06/4553410.shtml", note: "the latest edition under this name that a page read tells of. Another festival has come in its place at the same time of the year: see the notes"}
+  picture: {rule: "the stalls or the parade in Qing dress of the fair held in the ruins park from 2010", note: "no picture of it was found on Commons in December 2026; those of 17 February 2026 show the lantern festival"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.chinanews.com.cn/cul/2013/02-06/4553410.shtml"
+  - "https://www.chinanews.com.cn/cul/news/2010/01-25/2089322.shtml"
+  - "https://www.beijing.gov.cn/fwcj/calendar/dh/697c4af2cb5f765399bf13b0.html"
+  - "https://www.bjnews.com.cn/detail/1794904629129656.html"
+  - "https://xinwen.bjd.com.cn/content/s678e135ee4b08edd28f40e15.html"
+  - "https://m.bjnews.com.cn/detail/1707356273129751.html"
+  - "https://news.bjd.com.cn/2026/02/21/11594513.shtml"
+  - "https://www.bjnews.com.cn/detail/1797966244189304.html"
+unmodelled:
+  - fact: "The first temple fair of the Old Summer Palace in Beijing was held at the Spring Festival of 2010"
+    class: first-date
+    missing: "the date a repeated event was first held; occurrence holds the days of one edition"
+notes: |
+  A New Year fair in the park of the ruins, first held in 2010 as the "royal temple fair". In 2013 it had a street of stalls after the one Qianlong kept in the garden, where one paid with copper coins bought at the gate.
+  Whether a fair belongs in a place of national shame was argued over in the papers before the first one. The park's office answered that the emperors had held shows, lanterns and a market street here themselves.
+  No page read has a fair of this name after 2013. The park kept the New Year otherwise: with a garden party from 10 to 24 February 2024 and from 22 January to 4 February 2025, and with its first lantern festival, lights and a market in the evening, from 10 February to 3 March 2026, broken off for a storm on 21 February.
+  A lantern festival for 2027 was announced on 17 November 2026; the city's list of 22 December has shows of light at Yuanmingyuan among the events of that Spring Festival.

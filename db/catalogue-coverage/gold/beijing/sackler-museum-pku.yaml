@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sackler-museum-pku
+ids: {wikidata: Q18651841}
+statements:
+  name: Arthur M. Sackler Museum of Art and Archaeology
+  alias: [Arthur M. Sackler Museum of Art and Archaeology at Peking University, Peking University Sackler Museum, 北京大学赛克勒考古与艺术博物馆, 赛克勒博物馆]
+  shape: point
+  location: {value: {lat: 39.994225, lon: 116.299907}, source: "https://en.wikivoyage.org/wiki/Beijing/Haidian", note: "Wikidata's point, 39.9955, 116.3059, is on China's shifted map; set right it falls on this one"}
+  placed_in: China > Beijing
+  within: {value: peking-university, source: "https://zh.wikipedia.org/wiki/北京大学赛克勒考古与艺术博物馆", note: "in the west of the campus"}
+  construction: {from: "1986", until: "1993", source: "https://zh.wikipedia.org/wiki/北京大学赛克勒考古与艺术博物馆"}
+  use:
+    - {value: museum, from: "1993-05-27", source: "https://www.amsm.pku.edu.cn/jj1/bwgjj.htm"}
+  access: {value: open, source: "https://www.amsm.pku.edu.cn/cg/kfsj.htm", note: "read in December 2026: Tuesday to Sunday 9:00-17:00, last entry 16:30; free, with an identity card or passport. Only for those let onto the campus, which takes visitors on weekends and public holidays, booked up to seven days ahead in the WeChat mini-programme 参观北大"}
+  season_rule: {value: "Closed on Mondays; the days of the Spring Festival are announced", source: "https://www.amsm.pku.edu.cn/cg/kfsj.htm"}
+  visible: something
+  address: "Peking University, 5 Yiheyuan Road, Haidian District, Beijing"
+  website: "https://www.amsm.pku.edu.cn/"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/北京大学赛克勒考古与艺术博物馆"
+  founded: {from: "1993", source: "https://www.amsm.pku.edu.cn/jj1/bwgjj.htm"}
+  stood: {from: "1993", source: "https://www.amsm.pku.edu.cn/jj1/bwgjj.htm", note: "the year it opened"}
+  picture: "Arthur M. Sackler Museum, Peking University.JPG"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://zh.wikipedia.org/wiki/北京大学赛克勒考古与艺术博物馆"
+  - "https://en.wikivoyage.org/wiki/Beijing/Haidian"
+  - "https://www.amsm.pku.edu.cn/jj1/bwgjj.htm"
+  - "https://www.amsm.pku.edu.cn/cg/kfsj.htm"
+unmodelled: []
+notes: |
+  The first museum of archaeology at a Chinese university, by its own page, in a house with Chinese roofs in the west of the campus: over 10,000 things of stone, clay, bronze and porcelain, most of them pieces from digs of every age of China's past that teachers use.
+  The university built it with Arthur M. Sackler and Jillian Sackler. The museum keeps his name in December 2026, in English and in Chinese.

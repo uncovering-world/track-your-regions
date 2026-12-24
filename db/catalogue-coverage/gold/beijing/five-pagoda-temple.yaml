@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: five-pagoda-temple
+ids: {wikidata: Q1208573}
+statements:
+  name: Five Pagoda Temple
+  alias: [Zhenjue Temple, 真觉寺, Zhenjue Si, 五塔寺, Wuta Si, 大正觉寺, 北京石刻艺术博物馆, Beijing Art Museum of Stone Carvings]
+  shape: area
+  location: {lat: 39.94417, lon: 116.32417}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1473", source: "https://www.bjstoneartmuseum.org.cn/about/lishiyange/", note: "begun under the Yongle Emperor or, by another account on the same page, under Xuande; long left lying"}
+    - {from: "1761", until: "", source: "https://www.bjstoneartmuseum.org.cn/about/lishiyange/", note: "halls added and all roofed in yellow for the seventieth birthday of Qianlong's mother"}
+    - {from: "1937", until: "1938", source: "https://www.bjstoneartmuseum.org.cn/about/lishiyange/", note: "a new wall, gate house and rooms to the south"}
+  use:
+    - {value: temple, from: "1473", until: "", source: "https://www.bjstoneartmuseum.org.cn/about/lishiyange/", note: "in the first years of the Republic only the pagoda stood, among rubble"}
+    - {value: museum, from: "1987", source: "https://www.bjstoneartmuseum.org.cn/about/lishiyange/", note: "of carved stones: steles, tomb figures, pieces of lost buildings"}
+  access: {value: open, source: "https://www.bjstoneartmuseum.org.cn/CN/service/canguanmenpiao/", note: "read in December 2026: Tuesday to Sunday 9:00-17:00, last entry 16:30; 20 yuan, students of Chinese schools up to a first degree 10; free under 18 and, on Wednesdays, for 200 people who booked from 17:00 on the Wednesday before. Tickets in the museum's WeChat account, on Meituan and Dianping or at the window"}
+  season_rule: {value: "Closed on Mondays, public holidays aside; in the school holidays of summer 2026 on Tuesdays instead", source: "https://www.bjstoneartmuseum.org.cn/CN/service/kaifangshijian/"}
+  closure: {until: "2026-07-12", source: "https://www.bjstoneartmuseum.org.cn/CN/news/benguankuaixun/2026/0712/1945.html", note: "for a rainstorm; the notice does not say since when"}
+  visible: something
+  not_in_worship: {source: "https://www.bjstoneartmuseum.org.cn/about/lishiyange/", note: "its halls gone by the first years of the Republic, a museum now"}
+  address: {value: "24 Wutasi Village, Haidian District, Beijing", source: "https://zh.wikipedia.org/wiki/真觉寺"}
+  website: {value: "https://www.bjstoneartmuseum.org.cn/", source: "https://www.bjstoneartmuseum.org.cn/CN/news/benguangonggao/2026/1223/2125.html", note: "to stop on 1 January 2027; the notice of 23 December 2026 gives a new address under the site of the city's heritage bureau"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zhenjue_Temple"
+  stood: {from: "1473", source: "https://www.bjstoneartmuseum.org.cn/about/lishiyange/", note: "the pagoda"}
+  picture: "北京五塔寺塔2024.3.jpg"
+  outline: {osm: way/1568246772}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Zhenjue_Temple"
+  - "https://zh.wikipedia.org/wiki/真觉寺"
+  - "https://de.wikipedia.org/wiki/Diamantthron-Pagode_des_Zhenjue_Si"
+  - "https://www.bjstoneartmuseum.org.cn/about/lishiyange/"
+  - "https://www.bjstoneartmuseum.org.cn/CN/service/canguanmenpiao/"
+  - "https://www.bjstoneartmuseum.org.cn/CN/service/kaifangshijian/"
+  - "https://www.bjstoneartmuseum.org.cn/CN/news/benguankuaixun/2026/0712/1945.html"
+  - "https://www.bjstoneartmuseum.org.cn/CN/news/benguangonggao/2026/1223/2125.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Haidian"
+unmodelled: []
+notes: |
+  Five small pagodas on one high stone block, after the great temple of Bodh Gaya in India: a rare form in China. The block is 7.7 m high, 18.6 m long and 15.73 m wide, brick inside and marble outside, carved all over; stairs in it lead up to the pagodas. Two ginkgos over 300 years old stand before it.
+  It was also repaired in 1751.
+  By tradition a monk from the west gave the Yongle Emperor five golden Buddhas and the plan of the block.
+  Of the old temple only the pagoda stands. How the halls went is told in several ways: burnt in 1860 by the British and French, again in 1900, or, in the Chinese article's second telling, sold in 1927 to a merchant for 2,500 yuan and pulled down for their wood. The museum has only a fire at the end of the Qing, after years of war.
+  A temple of the Yuan of 1270, lost at that dynasty's end, stood on the ground before.
+  A national monument since 1961. The zoo used the ground until the 1980s.

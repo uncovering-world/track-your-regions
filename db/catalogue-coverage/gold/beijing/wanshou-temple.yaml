@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wanshou-temple
+ids: {wikidata: Q2063448}
+statements:
+  name: Wanshou Temple
+  alias: [Longevity Temple, 万寿寺, Wanshou Si, 万寿寺博物馆, 北京艺术博物馆, Beijing Art Museum]
+  shape: area
+  location: {lat: 39.94528, lon: 116.30523}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1577", until: "1578", source: "https://zh.wikipedia.org/wiki/万寿寺_(北京)"}
+    - {from: "1678", until: "1685", source: "https://zh.wikipedia.org/wiki/万寿寺_(北京)", note: "after the fire of 1659, larger; the year of the end is that in which the middle was built up again"}
+    - {from: "1751", until: "1761", source: "https://zh.wikipedia.org/wiki/万寿寺_(北京)", note: "twice enlarged for birthdays of Qianlong's mother"}
+    - {from: "1893", until: "1894", source: "https://zh.wikipedia.org/wiki/万寿寺_(北京)", note: "for Cixi's sixtieth birthday, with the Thousand Buddha Pavilion built again"}
+    - {from: "2002", until: "2003", source: "https://zh.wikipedia.org/wiki/万寿寺_(北京)", note: "the Wanshou Pavilion, burnt on 28 April 1937, and the hall lost in 1982 built again"}
+  use:
+    - {value: temple, from: "1578", until: "1957", source: "https://zh.wikipedia.org/wiki/万寿寺_(北京)"}
+    - {value: museum of literature, from: "1985", until: "2000", source: "https://zh.wikipedia.org/wiki/万寿寺_(北京)", note: "in the west part, on loan"}
+    - {value: museum, from: "1986-05", source: "https://zh.wikipedia.org/wiki/万寿寺_(北京)", note: "of art; the first part opened then, the house was founded in August 1987"}
+  access: {value: open, source: "https://xinwen.bjd.com.cn/content/s6a45d62de4b0e45f3fd3f219.html", note: "page of 2 July 2026: Tuesday to Sunday 9:00-17:00, tickets until 16:30; 20 yuan, no booking. Who pays half or nothing, and how the free places on Wednesdays are booked, stands in the museum's WeChat account"}
+  season_rule: {value: "Closed on Mondays", source: "https://xinwen.bjd.com.cn/content/s6a45d62de4b0e45f3fd3f219.html"}
+  closure: {from: "2017", until: "2022-09-16", source: "https://en.wikipedia.org/wiki/Wanshou_Temple", note: "for repairs of the whole; the year they began is on https://xinwen.bjd.com.cn/content/s6a45d62de4b0e45f3fd3f219.html"}
+  visible: something
+  not_in_worship: {from: "1957", source: "https://zh.wikipedia.org/wiki/万寿寺_(北京)", note: "the last abbot handed it to the government"}
+  address: {value: "121 Wanshousi Road, Haidian District, Beijing", source: "https://en.wikipedia.org/wiki/Wanshou_Temple"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wanshou_Temple"
+  stood: {from: "1578", source: "https://zh.wikipedia.org/wiki/万寿寺_(北京)", note: "a fire in the second month of 1659 took most of it, but not the houses in the east"}
+  picture: "Gate of Wanshou Temple 2007.JPG"
+  outline: {osm: way/888093516}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wanshou_Temple"
+  - "https://zh.wikipedia.org/wiki/万寿寺_(北京)"
+  - "https://xinwen.bjd.com.cn/content/s6a45d62de4b0e45f3fd3f219.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Haidian"
+unmodelled: []
+notes: |
+  The temple of long life by the old waterway to the Summer Palace, where the court of the Qing held prayers for birthdays, now a museum of old art: paintings, porcelain, bronzes, carvings, embroidery. Three rows of courts, one of them a small travelling palace; the empress dowager Cixi came 52 times.
+  The mother of the Wanli Emperor paid for it first, with the eunuch Feng Bao and others of the court. The Yongle Bell hung here from 1607 until it went to the temple now named after it.
+  Under the Republic the palace part was in turn offices, a camp for prisoners of the First World War, a school, a sanatorium and a house for drug addicts; from 1949 soldiers and a nursery used the ground. Most of the statues were taken away or broken about 1958 and 1967.
+  A city monument since 1979, a national one since 2006.
+  On 2 July 2026 the Beijing Art Museum here took the name Wanshou Temple Museum; a new house for the Beijing Art Museum is being built in Tongzhou.
