@@ -179,6 +179,15 @@
   match:
     - {field: maker, outcome: [only in the catalogue]}
 
+- cause: website-taken-over
+  finding: A place's official website leads to a gambling site, since its domain lapsed and somebody else took it
+  verdict: asked
+  issues: [3542]
+  match:
+    - field: website
+      outcome: [review]
+      subjects: [dakar/african-renaissance-monument, delhi/kalkaji-mandir]
+
 - cause: another-acceptable-value
   finding: The catalogue shows another picture, article, site, outline or line than the ones the gold names, or one where the gold names none
   verdict: accepted

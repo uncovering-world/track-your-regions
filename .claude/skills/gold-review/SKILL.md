@@ -43,6 +43,8 @@ Write the cause in `db/catalogue-coverage/gold/findings.yaml`, narrow causes abo
 - `kinds`: the places are missing because their kind is only proposed. `/coverage-check kinds` ranks those; nothing is filed here.
 - `accepted`: nothing is done, with the reason.
 
+The websites under `another-acceptable-value` are held against the lapsed domains of `docs/sources/site-access.md`: one that somebody else has taken over goes to `website-taken-over` by its subject.
+
 A group under *Single records* gets no cause and no issue.
 
 ### 3. Read what moved
