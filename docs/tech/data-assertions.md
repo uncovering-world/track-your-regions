@@ -74,7 +74,7 @@ accepted debt, and a fresh checkout of the code inherits none.
 |---|---|---|
 | places | An object offered to readers with no place a reader can see | invariant |
 | places | Visits recorded against a place no reader-facing read offers | watch |
-| places | A place closed with no end that nobody has checked for six months | invariant |
+| places | A closure with no end that nobody has checked for six months | invariant |
 | places | A World Heritage site with an outline far larger than the property | invariant |
 | places | A World Heritage site with an outline far smaller than the property | watch |
 | places | Two sources whose outlines of one place disagree | watch |
@@ -654,9 +654,11 @@ puts it in front of a curator.
 every closure of a place that has begun, has no end, and was confirmed by a curator more than six
 months ago (`OPEN_CLOSURE_RECHECK`). A closure with an end stops showing the day after it, read at
 the read (`docs/tech/experiences.md` § A place's closures and seasons); one with none reads
-"Closed for now" on every list until a curator ends it, and a museum closed for renovation reopens
-without anyone telling the catalogue. The remedy is the curate dialog's Closures and seasons: end
-it, or give it the end the place now announces.
+"Closed for now" on every list until a curator ends it. One of a named part of the place (ADR-0321)
+is on no list: its line on the open place's card stays as long, and the check's line names the part
+("Pyramid of Menkaure: the inside of the pyramid, closed with no end since …"). A museum closed for
+renovation reopens without anyone telling the catalogue. The remedy is the curate dialog's Closures
+and seasons: end it, or give it the end the place now announces.
 
 **The membership rule** (`place-without-membership`) states what every reader rests on since
 the place and its membership in a kind came apart (#822, ADR-0045 decision 4).
