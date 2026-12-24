@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ikseon-dong
+ids: {wikidata: Q16188499}
+statements:
+  name: Ikseon-dong
+  alias: [Ikseon-dong Hanok Village, Ikseon-dong Hanok Street, 익선동, 익선동 한옥거리]
+  shape: area
+  location: {lat: 37.57428, lon: 126.98984}
+  placed_in: South Korea > Seoul
+  founded: {from: "1929", source: "https://en.wikipedia.org/wiki/Ikseon-dong", note: "the year the builder Jeong Se-gwon began to lay out lanes of small hanok here, on the ground of Wanhwa Palace, and the next year on that of Nudong Palace. The city's page of June 2025 has him buy the land in the early 1920s"}
+  access: {value: open, source: "https://english.visitseoul.net/editorspicks/Ikseon-dong-Where-Tradition-Meets-Trend-in-the-Heart-of-Seoul_/47107", note: "lanes of cafes, restaurants and shops, each with its own hours; the page is of June 2025"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Ikseon-dong
+  picture: "Ikseon-dong 익선동 October 1 2020 1.jpg"
+  outline: {osm: relation/8063748}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ikseon-dong"
+  - "https://ko.wikipedia.org/wiki/익선동"
+  - "https://english.visitseoul.net/editorspicks/Ikseon-dong-Where-Tradition-Meets-Trend-in-the-Heart-of-Seoul_/47107"
+  - "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=186687"
+unmodelled:
+  - fact: "Chang Myon, later prime minister, lived in a hanok of Ikseon-dong, lot 166-53, from 1932 to 1936 (https://en.wikipedia.org/wiki/Ikseon-dong)"
+    class: person-tie
+    missing: "where a person lived, and when"
+notes: |
+  A block of low tiled houses on lanes laid out as a grid, a few steps from Jongno 3-ga station, one of the oldest quarters of hanok in Seoul: the city calls it its first planned housing estate. The builder sold the houses to Koreans only.
+  Singers of pansori lived here. After the war it was known for restaurants with female entertainers; in one of them, Ojin-am, North and South prepared their joint statement of 4 July 1972. It shut in 2010 and was pulled down.
+  From the late 1970s gay bars opened between here and Nagwon-dong, and the area is still a home of theirs.
+  A plan of 2004 to clear the quarter was given up for good in May 2018. From late 2014 cafes and shops moved into the houses and crowds with them: by a report of 2017 rents had risen fourfold in six years, and in January 2018, 37 of the 119 hanok were still homes.

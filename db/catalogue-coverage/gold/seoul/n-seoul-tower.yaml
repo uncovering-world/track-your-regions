@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: n-seoul-tower
+ids: {wikidata: Q69134}
+statements:
+  name: N Seoul Tower
+  alias: [Namsan Seoul Tower, YTN Seoul Tower, Namsan Tower, Seoul Tower, N서울타워, 남산서울타워, YTN서울타워]
+  shape: point
+  location: {lat: 37.55122, lon: 126.98828}
+  placed_in: South Korea > Seoul
+  within: {value: namsan, source: "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower", note: "on its top"}
+  stood: {from: "1975-07-30", source: "https://ko.wikipedia.org/wiki/YTN서울타워", note: "the day the whole was finished; the shaft was done on 3 December 1971, still bare inside"}
+  construction: {from: "1969-12", until: "1975-07-30", source: "https://ko.wikipedia.org/wiki/YTN서울타워", note: "December 1969 is from the English article"}
+  maker:
+    - {value: Jang Jong-ryul, role: architect, source: "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower"}
+    - {value: Hyundai Engineering & Construction, role: builder, source: "https://ko.wikipedia.org/wiki/YTN서울타워", note: "the page names the firm beside the architect and writes its name in Hangul"}
+  use:
+    - {value: broadcasting tower, from: "1975", source: "https://ko.wikipedia.org/wiki/YTN서울타워"}
+    - {value: observation tower, from: "1980-10-15", source: "https://ko.wikipedia.org/wiki/YTN서울타워", note: "until then the public was kept out, for the view it gives of the president's house"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/Namsan-Seoul-Tower/ENP000036", note: "every day of the year, Monday to Friday 10:00-22:30, Saturday and Sunday 10:00-23:00, last entry half an hour before the end; the decks 29,000 won, for children 23,000. Page of October 2026; the city's page on the park, of the same month, still has 21,000 and 16,000 won (https://english.visitseoul.net/area/NamsanPark/ENP003631). By the English article the lower floors are free, and children of 3 to 12 and people over 65 pay 30% less. It is to shut for works from January to March 2027 (https://www.koreatimes.co.kr/southkorea/20261203/namsan-tower-to-close-temporarily-for-renovation)"}
+  visible: something
+  address: "105 Namsangongwon-gil, Yongsan-gu, Seoul"
+  website: {value: "https://www.seoultower.co.kr", source: "https://ko.wikipedia.org/wiki/YTN서울타워", note: "no fact here is from it"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Namsan_Seoul_Tower
+  picture: "Namsan Tower, Seoul - Namsan2299.jpg"
+kinds:
+  towers: {type: observation-tower}
+sources:
+  - "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower"
+  - "https://ko.wikipedia.org/wiki/YTN서울타워"
+  - "https://de.wikipedia.org/wiki/N_Seoul_Tower"
+  - "https://english.visitseoul.net/attractions/Namsan-Seoul-Tower/ENP000036"
+  - "https://english.visitseoul.net/area/NamsanPark/ENP003631"
+  - "https://www.koreatimes.co.kr/southkorea/20261203/namsan-tower-to-close-temporarily-for-renovation"
+unmodelled: []
+notes: |
+  The tower on top of Namsan, 236.7 m high, so that its tip is 479.7 m above the sea; three private broadcasters put it up to carry their signals, and it is a sign of the city. From its decks one sees all of Seoul; the restaurant near the top turns once in 48 minutes. The news channel YTN has owned it since December 1999; the N in the name dates from the works of 2005, after which it opened anew in December.
+  In December 2026 it is open. Its owner is to shut it from January 2027 for three months of works, while the eating places of Seoul Tower Plaza at its foot stay open. The love locks, which couples have hung on its fences since 2006, are to be taken away, on 31 December 2026 by the Korean article. The English article has the works in January to March 2026, and cites for it the news of December 2026 that says next year.

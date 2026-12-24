@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gyeongnidan-gil
+ids: {wikidata: Q20980654}
+statements:
+  name: Gyeongnidan-gil
+  alias: [Hoenamu-ro, Gyeongridan Street, 경리단길, 회나무로, 經理團길]
+  shape: line
+  location: {value: {lat: 37.53982, lon: 126.99131}, source: "https://english.visitseoul.net/shopping/Gyeongnidangil/ENP041784"}
+  placed_in: {value: "South Korea > Seoul", source: "https://en.wikipedia.org/wiki/Gyeongnidan-gil"}
+  within: {value: itaewon, source: "https://en.wikipedia.org/wiki/Gyeongnidan-gil", note: "a street of Itaewon-dong"}
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Gyeongnidangil/ENP041784", note: "a street, at any hour; page of November 2026"}
+  visible: something
+  address: "Hoenamu-ro, Itaewon-dong, Yongsan-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Gyeongnidan-gil
+  picture: "Itaewon Gyeongnidan-gil 1.jpg"
+  line: [{osm: way/37403459}, {osm: way/1346149787}, {osm: way/516166422}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Gyeongnidan-gil"
+  - "https://ko.wikipedia.org/wiki/경리단길"
+  - "https://english.visitseoul.net/shopping/Gyeongnidangil/ENP041784"
+  - "https://www.koreatimes.co.kr/southkorea/globalcommunity/20190528/small-restaurants-struggling-to-revive-gyeongnidan-gil"
+  - "https://english.visitseoul.net/editorspicks/2026-Haebangchon/ENNpz4wpc"
+unmodelled: []
+notes: |
+  The street from the army's finance office to the Hyatt hotel, and the lanes off it, with bars, cafés and restaurants. Its name in the register of streets is Hoenamu-ro; people call it after the army's paymasters, Gyeongnidan, who had their seat on it from 1969.
+  Foreigners from the garrison near by lived here first, and kitchens to their taste followed. By May 2019 most shop fronts at its lower end were dark, by a newspaper that wrote of owners fighting its decline.
+  The city's guide of autumn 2026 ends an evening walk from Haebangchon in it, among busy bars and restaurants. The footbridge at Noksapyeong Station on the way to it looks straight at Namsan.

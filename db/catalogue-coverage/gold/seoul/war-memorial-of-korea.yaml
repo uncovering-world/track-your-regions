@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: war-memorial-of-korea
+ids: {wikidata: Q489764}
+statements:
+  name: War Memorial of Korea
+  alias: [Korean War Memorial, 전쟁기념관, 戰爭記念館]
+  shape: area
+  location: {lat: 37.5365, lon: 126.9771}
+  placed_in: South Korea > Seoul
+  founded: {from: "1994-06-10", source: "https://en.wikipedia.org/wiki/War_Memorial_of_Korea", note: "the day it opened"}
+  stood: {from: "1993-12", source: "https://en.wikipedia.org/wiki/War_Memorial_of_Korea"}
+  construction: {from: "1990-09-28", until: "1993-12", source: "https://ko.wikipedia.org/wiki/전쟁기념관_(대한민국)", note: "from the ceremony of the first spade"}
+  use: {value: museum, from: "1994-06-10", source: "https://en.wikipedia.org/wiki/War_Memorial_of_Korea", note: "of war and of the army, and a memorial to the fallen"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/WarMemorialofKorea/ENP000859", note: "Tuesday to Sunday 9:30-17:40, free; page of September 2026. The Korean article and the national tourist office's page have 9:30-18:00, and that page the last entry an hour before the end (https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111400). Special exhibitions have a price"}
+  season_rule: {value: "Closed on Mondays and on the day after a public holiday", source: "https://english.visitseoul.net/attractions/WarMemorialofKorea/ENP000859", note: "the Korean article has it: when a Monday falls in a run of holidays, on the day after the last of them; the national tourist office's page: on the next working day when a Monday is a holiday"}
+  visible: something
+  address: "29 Itaewon-ro, Yongsan-gu, Seoul"
+  website: {value: "https://www.warmemo.or.kr", source: "https://ko.wikipedia.org/wiki/전쟁기념관_(대한민국)", note: "not opened: its certificate fails"}
+  wikipedia_url: https://en.wikipedia.org/wiki/War_Memorial_of_Korea
+  picture: "Korea-Seoul-War Memorial of Korea-01.jpg"
+  outline: {osm: way/229891123}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/War_Memorial_of_Korea"
+  - "https://ko.wikipedia.org/wiki/전쟁기념관_(대한민국)"
+  - "https://de.wikipedia.org/wiki/Koreanische_Kriegsgedenkstätte"
+  - "https://english.visitseoul.net/attractions/WarMemorialofKorea/ENP000859"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111400"
+unmodelled: []
+notes: |
+  The country's museum of its wars, on the ground of the old army headquarters: some 10,000 things on show out of 33,000, from the oldest times to the troops sent abroad in our day, the war of 1950 to 1953 above all. Outside stand tanks, guns, aircraft and missiles.
+  In the open galleries on both sides of the front black marble slabs bear the names of the dead, some 200,000 of the Korean and the United Nations forces by the Korean article.
+  The Statue of Brothers in the grounds shows two brothers, one a soldier of the South and one of the North, who meet on the battlefield and embrace. The permanent halls have been free since 2010. The city's page reckons three hours for a visit.

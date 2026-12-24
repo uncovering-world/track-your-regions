@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoullo-7017
+ids: {wikidata: Q30275918}
+statements:
+  name: Seoullo 7017
+  alias: [Seoullo 7017 Skygarden, Seoul Skygarden, 서울로 7017, 서울역고가도로]
+  shape: line
+  location: {lat: 37.5567, lon: 126.9716}
+  placed_in: South Korea > Seoul
+  length_km: {value: 1.024, source: "https://ko.wikipedia.org/wiki/서울로_7017"}
+  stood: {from: "1970", source: "https://ko.wikipedia.org/wiki/서울로_7017", note: "as a road bridge; its stretch between Toegye-ro and Dongja-dong was done in March of that year"}
+  construction:
+    - {until: "1970", source: "https://ko.wikipedia.org/wiki/서울로_7017", note: "the road bridge"}
+    - {from: "2016-05", until: "2017-04", source: "https://ko.wikipedia.org/wiki/서울로_7017", note: "the road bridge made into a walk with gardens"}
+  founded: {from: "2017-05-20", source: "https://ko.wikipedia.org/wiki/서울로_7017", note: "the day the garden walk opened"}
+  maker: {value: MVRDV, role: architect, source: "https://en.wikipedia.org/wiki/Seoullo_7017", note: "of the garden walk; a firm from Rotterdam"}
+  use:
+    - {value: road bridge, from: "1970", until: "2015-12-13", source: "https://ko.wikipedia.org/wiki/서울로_7017", note: "closed to cars for the danger that it would fall"}
+    - {value: public park, from: "2017-05-20", source: "https://ko.wikipedia.org/wiki/서울로_7017"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/Seoullo-7017/ENP023496", note: "at any hour, all year, free; page of September 2026"}
+  visible: something
+  address: "432 Cheongpa-ro, Jung-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Seoullo_7017
+  picture: "Seoullo 7017 02.jpg"
+  line: [{osm: way/218926712}, {osm: way/550625236}]
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Seoullo_7017"
+  - "https://ko.wikipedia.org/wiki/서울로_7017"
+  - "https://de.wikipedia.org/wiki/Seoullo_7017"
+  - "https://english.visitseoul.net/attractions/Seoullo-7017/ENP023496"
+  - "https://mediahub.seoul.go.kr/archives/2015293"
+unmodelled: []
+notes: |
+  A road bridge of 1970 over the tracks of Seoul Station that was made into a walk with trees and flowers, 17 m above the street, after the pattern of the High Line in New York. The two halves of its number are the years 1970 and 2017; seventeen ways lead on to it.
+  In 2006 the city decided to pull it down; an inspection of 2012 gave it until the end of 2015; in 2014 the city began to look for another use of it.
+  Whether it will stay is open. In August 2025 the city denied a report that it leaned to pulling the walk down: nothing had been looked into or decided, but the plan it was making for the ground round the station might also look at what the walk is for. No page read, to December 2026, tells of a decision.

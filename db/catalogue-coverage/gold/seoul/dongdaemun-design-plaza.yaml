@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dongdaemun-design-plaza
+ids: {wikidata: Q5295847}
+statements:
+  name: Dongdaemun Design Plaza
+  alias: [DDP, 동대문 디자인 플라자, 동대문디자인플라자]
+  shape: area
+  location: {lat: 37.5669, lon: 127.0094}
+  placed_in: South Korea > Seoul
+  stood: {from: "2013-11-30", source: "https://ko.wikipedia.org/wiki/동대문_디자인_플라자", note: "the day it was finished, by the infobox"}
+  construction: {from: "2009-04-29", until: "2013-11-30", source: "https://ko.wikipedia.org/wiki/동대문_디자인_플라자", note: "the infobox has the start on 31 March 2009"}
+  founded: {from: "2014-03-21", source: "https://english.visitseoul.net/attractions/Dongdaemun-Design-Plaza-en/ENP024679", note: "the day it opened; the Korean article has the 22nd"}
+  maker:
+    - {value: Zaha Hadid, role: architect, source: "https://en.wikipedia.org/wiki/Dongdaemun_Design_Plaza"}
+    - {value: Samoo Architects & Engineers, role: architect, source: "https://en.wikipedia.org/wiki/Dongdaemun_Design_Plaza", note: "a Korean firm, named beside Hadid by the English, the Korean and the German article"}
+  use: {value: exhibition centre, from: "2014-03-21", source: "https://english.visitseoul.net/attractions/Dongdaemun-Design-Plaza-en/ENP024679", note: "for design, fashion shows, fairs and conferences, with shops"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/Dongdaemun-Design-Plaza-en/ENP024679", note: "10:00-20:00, each hall with its own hours; page of October 2026. The house is free, the exhibitions go by their own prices (https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=67162)"}
+  season_rule: {value: "Closed on 1 January, on the day of the Lunar New Year and at Chuseok", source: "https://english.visitseoul.net/attractions/Dongdaemun-Design-Plaza-en/ENP024679", note: "Sallimteo, the wing of the shops, also on the 3rd Monday of each month (https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=67162)"}
+  visible: something
+  address: "281 Eulji-ro, Jung-gu, Seoul"
+  website: {value: "http://www.ddp.or.kr", source: "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=67162", note: "not opened: its certificate fails"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Dongdaemun_Design_Plaza
+  picture: "Dongdaemun Design Plaza at night, Seoul, Korea.jpg"
+  outline: {osm: relation/10647068}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dongdaemun_Design_Plaza"
+  - "https://ko.wikipedia.org/wiki/동대문_디자인_플라자"
+  - "https://english.visitseoul.net/attractions/Dongdaemun-Design-Plaza-en/ENP024679"
+  - "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=67162"
+  - "https://en.wikipedia.org/wiki/Dongdaemun_Stadium"
+  - "https://de.wikipedia.org/wiki/Dongdaemun_History_&_Culture_Park"
+unmodelled: []
+notes: |
+  A curved silver building of no regular form beside Dongdaemun Market, clad in 45,133 panels of aluminium: halls for exhibitions and shows, a design museum, a design market. It covers 25,104 m². At the event Seoul Light its outer walls are a screen for shows of light.
+  The stadium of 1925 stood here, where almost 250,000 people met on 15 August 1945 (the German article has the 16th) at the end of Japanese rule. When it was pulled down from December 2007 remains of the old city were found under it.
+  They are shown in the Dongdaemun History & Culture Park on the same ground, open since October 2009, with a stretch of the city wall and its water gate Igansumun.

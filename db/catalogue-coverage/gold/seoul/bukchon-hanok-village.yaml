@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bukchon-hanok-village
+ids: {wikidata: Q490981}
+statements:
+  name: Bukchon Hanok Village
+  alias: [Bukchon, 북촌 한옥마을, 북촌]
+  shape: area
+  location: {lat: 37.58306, lon: 126.98361}
+  placed_in: South Korea > Seoul
+  access: {value: open, source: "https://www.koreatimes.co.kr/www/art/2025/02/141_393188.html", note: "free, but people live here, and the red zone behind Jeongdok Library may be visited from 10:00 to 17:00 only. Since 1 March 2025 a tourist found there at another hour can be fined 100,000 won; residents, their guests, customers of the shops, guests of the houses and people who only pass through are exempt. The same hours in February 2026 (https://www.koreatimes.co.kr/amp/lifestyle/travel-food/20260215/why-seouls-bukchon-hanok-village-now-closes-to-tourists-after-5-pm/) and on the city's page of September 2026, which asks for quiet, groups of ten at most and no photographs into the houses (https://english.visitseoul.net/attractions/Bukchon-Hanok-Village/ENP000261)"}
+  visible: something
+  address: "Round 37 Gyedong-gil, Jongno-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Bukchon_Hanok_Village
+  picture: "Bukchon Hanok Village 01.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.koreatimes.co.kr/www/art/2025/02/141_393188.html"
+  - "https://www.koreatimes.co.kr/southkorea/society/20241030/seouls-bukchon-hanok-village-to-restrict-visits-to-resolve-overtourism"
+  - "https://www.koreatimes.co.kr/amp/lifestyle/travel-food/20260215/why-seouls-bukchon-hanok-village-now-closes-to-tourists-after-5-pm/"
+  - "https://english.visitseoul.net/attractions/Bukchon-Hanok-Village/ENP000261"
+  - "https://en.wikipedia.org/wiki/Bukchon_Hanok_Village"
+  - "https://ko.wikipedia.org/wiki/북촌_한옥마을"
+unmodelled:
+  - fact: "Park Yeong-hyo and Kim Ok-gyun, reformers of the last years of Joseon, lived in large houses in Bukchon (https://en.wikipedia.org/wiki/Bukchon_Hanok_Village)"
+    class: person-tie
+    missing: "where a person lived"
+notes: |
+  The north village, above Cheonggyecheon and Jongno, on a slope between Gyeongbokgung and Changdeokgung: lanes of tiled houses in which people live. Officials and nobles had their homes here; the register of 1906 counts 43.6% of the people as such.
+  Most of what stands is younger. From about 1920 the builder Jeong Se-gwon cut large plots into small ones and put up hanok with glass windows and electric light, where Japanese settlers were buying land, and such houses were built until the early 1960s. A rule of 1983 forbade new high houses; when it was loosened in 1991 and 1994 many hanok were pulled down for blocks of flats. Since 2001 the city has helped owners to keep them.
+  Some 6.4 million visitors came in a year, to some 6,100 residents: in 2023 by a newspaper of October 2024, in 2024 by the English article. The steep lane of the photographs is Bukchon-ro 11-gil, which is in the red zone. The hours were first tried in November 2024.
+  A bus of more than 16 seats without leave pays 300,000 won on a stretch of 2.3 km, for good since February 2026.
+  The file is of the quarter, which lies in Gahoe-dong, Samcheong-dong, Wonseo-dong, Jae-dong and Gye-dong, by the Korean article.

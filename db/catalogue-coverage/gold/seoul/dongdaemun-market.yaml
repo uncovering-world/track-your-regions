@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dongdaemun-market
+ids: {wikidata: Q492127}
+statements:
+  name: Dongdaemun Market
+  alias: [Dongdaemun Fashion Town, 동대문시장, 東大門市場]
+  shape: area
+  location: {lat: 37.57041, lon: 127.00896}
+  placed_in: South Korea > Seoul
+  founded: {from: "1905-07", source: "https://en.wikipedia.org/wiki/Dongdaemun_Market", note: "in Yeji-dong, as what is now Gwangjang Market, by whose name the first market went too"}
+  construction:
+    - {until: "1970", source: "https://english.visitseoul.net/area/DongdaemunShoppingComplex/ENP000170", note: "the Dongdaemun Shopping Complex, of cloth and trimmings; the Korean article has it open in 1969"}
+    - {until: "1985", source: "https://english.visitseoul.net/area/DongdaemunShoppingComplex/ENP000170", note: "Dongdaemun Shopping Town, the fourth house of the Shopping Complex"}
+    - {from: "1998", until: "1999", source: "https://en.wikipedia.org/wiki/Dongdaemun_Market", note: "the high malls Migliore, Doosan Tower and Geopyeong Freya, built in 1998 and 1999"}
+  use: {value: market, from: "1905-07", source: "https://en.wikipedia.org/wiki/Dongdaemun_Market"}
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Dongdaemun-Market/ENP000061", note: "somewhere in it at any hour: each mall and shop has its own times (page of November 2026). In the Shopping Complex cloth is sold 8:00-18:00 and trimmings 9:30-19:00 (https://english.visitseoul.net/area/DongdaemunShoppingComplex/ENP000170); by the English article the malls for shoppers open from 10:00 to 5:00, and those for the trade from about 20:00 to the next morning"}
+  season_rule: {value: "Most shops of the Shopping Complex closed on Sundays, the whole house on the 2nd and 4th Sundays, in the summer holidays, at the Lunar New Year, at Chuseok and on New Year's Day; the malls keep their own days", source: "https://english.visitseoul.net/area/DongdaemunShoppingComplex/ENP000170"}
+  visible: something
+  address: "Round 253 Jangchungdan-ro, Jung-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Dongdaemun_Market
+  picture: "Korea-Seoul-Dongdaemun Market-01.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dongdaemun_Market"
+  - "https://ko.wikipedia.org/wiki/동대문시장"
+  - "https://ko.wikipedia.org/wiki/동대문종합시장"
+  - "https://english.visitseoul.net/shopping/Dongdaemun-Market/ENP000061"
+  - "https://english.visitseoul.net/area/DongdaemunShoppingComplex/ENP000170"
+unmodelled: []
+notes: |
+  Not one market but a whole district of clothes, round Dongdaemun, the old east gate from which it has its name: markets and shopping centres, with 26 malls, 30,000 shops and 50,000 makers by the city's count.
+  It is known for its nights: the houses for the trade are busiest late in the evening and until early morning. As much as eighty percent of the cloth traded in Korea, by the city's page, passes through the Shopping Complex.
+  The market began as today's Gwangjang Market, was destroyed in the Korean War and grew after it, with Pyeonghwa Market and others near by; it has been a special zone for tourists since 2002. The Dongdaemun Design Plaza stands across the main street, on the ground of the old stadium.
+  No page read tells of a closing or of works on the whole market in 2026.

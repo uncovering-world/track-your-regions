@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: insadong
+ids: {wikidata: Q488678}
+statements:
+  name: Insadong
+  alias: [Insa-dong, 인사동, 仁寺洞]
+  shape: area
+  location: {lat: 37.573, lon: 126.986}
+  placed_in: South Korea > Seoul
+  construction: {until: "2000", source: "https://ko.wikipedia.org/wiki/인사동", note: "the main street, Insadong-gil, laid anew with stone seats and a run of water"}
+  maker: {value: Kim Jin-ae, role: architect, source: "https://ko.wikipedia.org/wiki/인사동", note: "of the street as it was laid in 2000; the page writes her name in Hangul"}
+  access: {value: open, source: "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=186687", note: "streets, at any hour; the main street is free of cars on Sundays by the city's page of November 2026 (https://english.visitseoul.net/shopping/Insa-dong/ENP000080)"}
+  visible: something
+  address: "Round 39-1 Insadong-gil, Jongno-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Insa-dong
+  picture: "Insadong-gil Mar 2025 05.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Insa-dong"
+  - "https://ko.wikipedia.org/wiki/인사동"
+  - "https://english.visitseoul.net/shopping/Insa-dong/ENP000080"
+  - "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=186687"
+  - "https://mediahub.seoul.go.kr/archives/2019402"
+unmodelled: []
+notes: |
+  The old quarter of antiques, paper, brushes and paintings, along Insadong-gil, 0.7 km long and 12 m wide, and the lanes off it. Under Japanese rule Korean families of means had to sell their belongings and the trade in antiques grew here; galleries and framers came from the 1970s. Tea houses and restaurants stand in the lanes, buskers play in the street, and shop signs are in Korean letters, that of Starbucks too.
+  In Taehwagwan here 33 leaders signed and read the declaration of independence of 1 March 1919, by the city's magazine of September 2026, and a hall under a new building keeps lanes, a well and drains of the town of 500 years ago where they were dug up; it is open Tuesday to Sunday 9:00-18:00, free. By the Korean article one count has 90% of the wares sold in Insadong made in China.
+  The name joins those of two older districts, Gwanin-bang and Daesa-dong. A fire set on the evening of 17 February 2013 burnt out 19 shops, most of them of wood.
+  The legal ward of the name is smaller than what visitors call Insadong: Ssamziegil and much of the street lie in the ward Gwanhun-dong. The file is of the quarter.

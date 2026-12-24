@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gilsangsa
+ids: {wikidata: Q12586829}
+statements:
+  name: Gilsangsa
+  alias: [Gilsangsa Temple, 길상사, 吉祥寺]
+  shape: area
+  location: {lat: 37.59913, lon: 126.99427}
+  placed_in: South Korea > Seoul
+  stood: {source: "https://ko.wikipedia.org/wiki/길상사_(서울)", note: "the houses of a restaurant, Daewongak, made into a temple in the 1990s; no page read says when they were built"}
+  founded: {from: "1995-06-13", source: "https://ko.wikipedia.org/wiki/길상사_(서울)", note: "the day it was entered in the Jogye Order as Daebeopsa, a branch of Songgwangsa; Gilsangsa since 1997. The English article gives 14 December 1997, the day of the opening service"}
+  maker: {value: Choi Jong-tae, role: artist, source: "https://ko.wikipedia.org/wiki/길상사_(서울)", note: "of the stone Gwaneum in the grounds; the page writes his name in Hangul"}
+  use:
+    - {value: restaurant, until: "1995", source: "https://ko.wikipedia.org/wiki/길상사_(서울)", note: "Daewongak, a house of the kind called yojeong; the year it was given to the monk Beopjeong"}
+    - {value: Buddhist temple, from: "1995-06-13", source: "https://ko.wikipedia.org/wiki/길상사_(서울)"}
+  access: {value: open, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=81446", note: "9:00-18:00, all year, by the national tourist office's page, which bears no date; the city's page of September 2026 says the hours go by the services. A temple stay is offered at weekends. No page read asks for a kind of dress"}
+  visible: something
+  address: "68 Seonjam-ro 5-gil, Seongbuk-gu, Seoul"
+  website: {value: "https://www.gilsangsa.or.kr", source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=81446", note: "not opened"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Gilsangsa
+  picture: "길상사(吉祥寺, Gilsangsa Temple) 091122 1.jpg"
+  outline: {osm: way/779522133}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Gilsangsa"
+  - "https://ko.wikipedia.org/wiki/길상사_(서울)"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=81446"
+  - "https://english.visitseoul.net/attractions/Gilsangsa-Temple/ENP003255"
+unmodelled:
+  - fact: "The monk Beopjeong, founder of Gilsangsa, died there on 11 March 2010 (https://ko.wikipedia.org/wiki/길상사_(서울))"
+    class: person-tie
+    missing: "where a person died, and when"
+notes: |
+  A Buddhist temple in Seongbuk-dong that was one of the grand restaurants with female entertainers where powerful men used to meet. Its owner, Kim Yeong-han, a former gisaeng, had read the monk Beopjeong's Non-Possession and for some ten years begged him to take the property, worth 100 billion won, for a temple; he gave way in 1995. Asked if she was sorry for the money, she said it was not worth one line of Baek Seok, the poet she had loved.
+  She died on 14 November 1999 and wished her ashes strewn here on a day of snow. A hall shows Beopjeong's portrait and what he left.
+  The Gwaneum in the grounds was made by a Catholic sculptor and looks like his Mary in Hyehwa-dong's church; Cardinal Kim Sou-hwan spoke at the opening. Red spider lilies flower in autumn.

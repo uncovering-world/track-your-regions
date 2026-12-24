@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dragon-hill-spa
+statements:
+  name: Dragon Hill Spa
+  alias: [Dragon Hill Spa and Resort, 드래곤힐스파]
+  shape: point
+  location: {value: {lat: 37.52731, lon: 126.96466}, source: "https://en.wikivoyage.org/wiki/Seoul/Yongsan"}
+  placed_in: {value: "South Korea > Seoul", source: "https://en.wikivoyage.org/wiki/Seoul/Yongsan"}
+  stood: {source: "https://en.wikivoyage.org/wiki/Seoul/Yongsan", note: "the page gives no year for the house"}
+  use: {value: public bath, source: "https://en.wikivoyage.org/wiki/Seoul/Yongsan", note: "a jjimjilbang, a Korean bath house with rooms to sweat and to sleep in; whether it still is one no page read settles"}
+  visible: something
+  address: "by Exit 1 of Yongsan Station, Yongsan-gu, Seoul"
+  picture: {rule: "a photograph of the house from the street", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Seoul/Yongsan"
+unmodelled: []
+notes: |
+  A bath house beside Yongsan Station, with rooms in gaudy styles, made very much for tourists: signs in English, Chinese and Japanese, a swimming pool, screen golf and a cinema on the roof. By Wikivoyage one paid 12,000 won for 12 hours, day or night.
+  Whether it is open in December 2026 no page that we may read settles, and so the file has no access. Wikivoyage still lists it, and marks the link to its site as dead since November 2026.

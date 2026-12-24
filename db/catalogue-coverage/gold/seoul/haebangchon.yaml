@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haebangchon
+ids: {wikidata: Q5638147}
+statements:
+  name: Haebangchon
+  alias: [HBC, Freedom Village, Liberated Village, 해방촌, 解放村]
+  shape: area
+  location: {value: {lat: 37.54608, lon: 126.98557}, source: "https://english.visitseoul.net/attractions/Haebangchon-Alleyway/ENP028659", note: "a point on Sinheung-ro, its main street; the point of the item on Wikidata lies elsewhere"}
+  placed_in: South Korea > Seoul
+  access: {value: open, source: "https://english.visitseoul.net/attractions/Haebangchon-Alleyway/ENP028659", note: "streets of a quarter where people live, at any hour; page of September 2026. In Sinheung Market each shop has its own hours (https://english.visitseoul.net/shopping/Haebangchon-Shinheung-Market/ENP037951)"}
+  visible: something
+  address: "Round 90 Sinheung-ro, Yongsan-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Haebangchon
+  picture: "Seoul Yongsan Haebangchon 20250206.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Haebangchon"
+  - "https://ko.wikipedia.org/wiki/해방촌"
+  - "https://english.visitseoul.net/attractions/Haebangchon-Alleyway/ENP028659"
+  - "https://english.visitseoul.net/shopping/Haebangchon-Shinheung-Market/ENP037951"
+  - "https://english.visitseoul.net/editorspicks/2026-Haebangchon/ENNpz4wpc"
+  - "https://mediahub.seoul.go.kr/archives/2019761"
+unmodelled: []
+notes: |
+  The "liberated village", on the steep south side of Namsan: lanes of old houses, small cafés, bookshops, workshops and foreign kitchens, with wide views over the city. People who came home from abroad after 1945, others from the north and then refugees of the Korean War built huts here, on what had been a shooting range of the Japanese army.
+  The 108 steps up from Huam-dong were made in 1943 as the way to a shrine of the Japanese; the shrine is gone, and since 2018 a small inclined lift runs beside them.
+  Knitting sweaters was the trade of the quarter from the 1960s to the 1980s. Its Sinheung Market emptied when the workshops shut in the 1990s and was brought back by the city from 2015: owners and tenants signed an accord on rents in 2016, and a light roof called Cloud took the place of the slates. The roof won the first prize of the city's architecture award in 2024.
+  The file is of the quarter: most of the administrative ward Yongsan 2-ga-dong and a part of Yongsan 1-ga-dong.

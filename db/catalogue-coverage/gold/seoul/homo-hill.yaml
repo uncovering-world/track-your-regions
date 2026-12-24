@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: homo-hill
+ids: {wikidata: Q65046052}
+statements:
+  name: Homo Hill
+  alias: [The Hill, LGBTQ Street, Gay Hill]
+  shape: line
+  placed_in: {value: "South Korea > Seoul", source: "https://en.wikipedia.org/wiki/Homo_Hill"}
+  within: {value: itaewon, source: "https://en.wikipedia.org/wiki/Homo_Hill"}
+  length_km: {value: 0.11, source: "https://en.wikipedia.org/wiki/Homo_Hill", note: "360 feet"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Homo_Hill", note: "a lane with bars and clubs; the article has no date for its count of them"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Homo_Hill
+  picture: {rule: "a photograph of the lane itself, with no guest who can be known", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Homo_Hill"
+  - "https://en.wikipedia.org/wiki/Itaewon"
+  - "https://www.koreatimes.co.kr/lifestyle/others/20120425/story-of-the-hill"
+unmodelled: []
+notes: |
+  A lane in Itaewon with some 10 to 15 bars and clubs for gay, lesbian, bisexual and trans people, with painted walls and ground; the English article on Itaewon calls it the gay village of Seoul. It grew out of the streets of bars for American soldiers, those of Hooker Hill.
+  A newspaper wrote in 2012 that Korean gay culture sprouted from this hill, and called Always Homme the oldest gay bar in town.
+  The name is a nickname, and some take it for an insult: most people in Korea say The Hill, or LGBTQ Street.
+  No page of 2025 or 2026 that we may read says which of the bars are open today.

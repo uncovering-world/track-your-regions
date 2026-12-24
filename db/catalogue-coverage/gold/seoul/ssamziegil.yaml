@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ssamziegil
+ids: {wikidata: Q16099393}
+statements:
+  name: Ssamziegil
+  alias: [Ssamzigil, Ssamzi-gil, Ssamzie-gil, 쌈지길, 인사동 쌈지길]
+  shape: point
+  location: {value: {lat: 37.57423, lon: 126.98485}, source: "https://ko.wikipedia.org/wiki/인사동_쌈지길"}
+  placed_in: {value: South Korea > Seoul, source: "https://ko.wikipedia.org/wiki/인사동_쌈지길"}
+  within: {value: insadong, source: "https://en.wikipedia.org/wiki/Insa-dong"}
+  stood: {from: "2004-12-21", source: "https://ko.wikipedia.org/wiki/인사동_쌈지길", note: "the day its use was approved"}
+  maker: {value: Choi Moon-gyu, role: architect, source: "https://ko.wikipedia.org/wiki/인사동_쌈지길", note: "of the office Ga.A, for the firm Ssamzie; the page writes the names in Hangul"}
+  use: {value: shopping centre, from: "2004", source: "https://english.visitseoul.net/shopping/Ssamzi-gil/ENP037934", note: "of crafts"}
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Ssamzi-gil/ENP037934", note: "10:30-20:30, by the page of November 2026; free (https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=44678)"}
+  season_rule: {value: "Closed on New Year's Day and at Chuseok", source: "https://english.visitseoul.net/shopping/Ssamzi-gil/ENP037934", note: "the national tourist office's page, undated, has it open all year"}
+  visible: something
+  address: "44 Insadong-gil, Jongno-gu, Seoul"
+  wikipedia_url: https://ko.wikipedia.org/wiki/인사동_쌈지길
+  picture: "Ssamzigil in Insadong.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/인사동_쌈지길"
+  - "https://english.visitseoul.net/shopping/Ssamzi-gil/ENP037934"
+  - "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=44678"
+  - "https://en.wikipedia.org/wiki/Insa-dong"
+unmodelled: []
+notes: |
+  A house of some 70 small shops of crafts and design in Insadong, built as if it were one lane: a gentle ramp winds round an open court over four floors, past every door, to a garden on the roof.
+  The twelve shops that stood along Insadong-gil were kept. Ssamzi is a Korean word for a pouch, gil for a road. Visitors can make pottery, leather or soap in classes of a day, for a fee.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: culture-station-seoul-284
+statements:
+  name: Culture Station Seoul 284
+  alias: [Old Seoul Station, Former Seoul Station, Gyeongseong Station, Keijō Station, 문화역서울284, 구 서울역사, 舊서울驛舍]
+  shape: point
+  location: {value: {lat: 37.55596, lon: 126.97158}, source: "https://english.visitseoul.net/attractions/Culture-Station-Seoul-284/ENP000450"}
+  placed_in: {value: "South Korea > Seoul", source: "https://english.visitseoul.net/attractions/Culture-Station-Seoul-284/ENP000450"}
+  stood: {from: "1925-09-30", source: "https://ko.wikipedia.org/wiki/서울역", note: "the day the station was finished; the English article has November 1925"}
+  construction:
+    - {from: "1922-06", until: "1925-09-30", source: "https://ko.wikipedia.org/wiki/서울역", note: "meant to be done in 1923; the great earthquake of Kantō in Japan put it off and cut its cost"}
+    - {until: "1958-01", source: "https://ko.wikipedia.org/wiki/서울역", note: "a waiting hall added on the south side"}
+  founded: {from: "2011-08-09", source: "https://ko.wikipedia.org/wiki/서울역", note: "as a house of culture; by the English article the name Culture Station Seoul 284 was launched on 2 April 2012"}
+  maker: {value: Tsukamoto Yasushi, role: architect, source: "https://en.wikipedia.org/wiki/Seoul_Station", note: "professor in Tokyo; by the Korean article it is not clear which architect had charge of the building of it"}
+  use:
+    - {value: railway station, from: "1925-09-30", until: "2003-12", source: "https://ko.wikipedia.org/wiki/서울역", note: "much of its work went to a new house over the tracks in 1988"}
+    - {value: arts centre, from: "2011-08-09", source: "https://ko.wikipedia.org/wiki/서울역"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/Culture-Station-Seoul-284/ENP000450", note: "Tuesday to Sunday 10:00-18:00, free, though some shows and concerts have a price; page of September 2026. The national tourist office's page, which bears no date, has 11:00-19:00, last entry an hour before the end, and says the house is shut while a show is being set up (https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=86336). A show of digital art ran in it at the start of December 2026 (https://www.koreatimes.co.kr/lifestyle/arts-theater/20261202/in-age-of-ai-can-we-still-trust-what-we-see)"}
+  season_rule: {value: "Closed on Mondays", source: "https://english.visitseoul.net/attractions/Culture-Station-Seoul-284/ENP000450"}
+  visible: something
+  address: "1 Tongil-ro, Jung-gu, Seoul"
+  website: {value: "https://www.seoul284.org", source: "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=86336", note: "its main page gave an error in December 2026"}
+  picture: "문화역서울284 2024.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/서울역"
+  - "https://en.wikipedia.org/wiki/Seoul_Station"
+  - "https://english.visitseoul.net/attractions/Culture-Station-Seoul-284/ENP000450"
+  - "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=86336"
+  - "https://www.koreatimes.co.kr/lifestyle/arts-theater/20261202/in-age-of-ai-can-we-still-trust-what-we-see"
+unmodelled: []
+notes: |
+  The old main station of Seoul, red brick with a dome of Byzantine form over its hall, built by the South Manchuria Railway as the gate of Korea on the line from Japan to Manchuria and on to Europe. It was called the second station of the East, after Tokyo's; its designer was a pupil of the man who drew that one.
+  It had a waiting room for Koreans, of the third class, and others for the Japanese, for ladies and for guests of honour. The upper floor held a restaurant.
+  Wikipedia tells of it in its article on Seoul Station; no item of its own was found on Wikidata.
+  The war of 1950 destroyed much of it. Trains have used the new station beside it since December 2003, and the old one was put back into its first form for exhibitions, concerts and talks. The number in its name is that of its listing as a historic site, of 25 September 1981.

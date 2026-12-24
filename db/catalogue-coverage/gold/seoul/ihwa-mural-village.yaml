@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ihwa-mural-village
+ids: {wikidata: Q12613230}
+statements:
+  name: Ihwa Mural Village
+  alias: [Ihwa-dong Mural Village, 이화 벽화마을, 이화동 벽화마을]
+  shape: area
+  location: {lat: 37.57775, lon: 127.00468}
+  placed_in: South Korea > Seoul
+  stood: {from: "2006-12", source: "https://ko.wikipedia.org/wiki/이화_벽화마을", note: "the paintings; the houses under them are older. Many of the first ones are gone"}
+  construction:
+    - {from: "2006-09", until: "2006-12", source: "https://ko.wikipedia.org/wiki/이화_벽화마을", note: "the first paintings and sculptures, the Naksan Project of the ministry of culture's campaign Art in the City, by artists, students, volunteers and people of the quarter"}
+    - {from: "2013", until: "2013", source: "https://en.wikipedia.org/wiki/Ihwa_Mural_Village", note: "another 60 works, by artists and students of five universities"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/IhwaMuralVillage/ENPz90c1l", note: "free; streets where people live, with signs that ask for quiet. The page, of October 2026, names no hours"}
+  visible: something
+  address: "Round 70-11 Ihwajang-gil, Jongno-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Ihwa_Mural_Village
+  picture: "Ihwa Mural Village, Ihwa-dong.jpg"
+kinds:
+  public-art: {type: street-art}
+sources:
+  - "https://en.wikipedia.org/wiki/Ihwa_Mural_Village"
+  - "https://ko.wikipedia.org/wiki/이화_벽화마을"
+  - "https://english.visitseoul.net/nature/IhwaMuralVillage/ENPz90c1l"
+  - "https://mediahub.seoul.go.kr/archives/2000295"
+  - "https://mediahub.seoul.go.kr/archives/2001045"
+unmodelled: []
+notes: |
+  Painted walls and stairs on the steep lanes below Naksan Park and the city wall, a poor hillside where refugees built after the Korean War and people sewed for Dongdaemun Market.
+  The paintings brought crowds, and the crowds noise and litter. By the English article nearly half of the first works, by the Korean one more than half, went about a year after the start, because residents asked for it; a pair of white wings, known from television, was taken down by its own painter in 2010. In April 2016 residents painted the two best known works, the flower stairs and the fish stairs, over in grey: traces of the paint can be made out on the steps, wrote the city's magazine in January 2021. It found paintings still here and there in the lanes, among them a camel with Namsan, new wings and a woman at a sewing machine.
+  No page of 2026 says how many are left. The iron man and dog who walk into the sky stand at the edge of Naksan Park.

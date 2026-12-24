@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: myeongdong
+ids: {wikidata: Q484407}
+statements:
+  name: Myeong-dong
+  alias: [Myeongdong, 명동, 明洞]
+  shape: area
+  location: {lat: 37.5637, lon: 126.984}
+  placed_in: South Korea > Seoul
+  use: {value: shopping area, source: "https://en.wikipedia.org/wiki/Myeong-dong", note: "it filled with department stores, boutiques and restaurants after the Korean War and drew the young in the 1970s, by the article"}
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067", note: "streets, open every day; each shop has its own hours. Page of November 2026"}
+  visible: something
+  address: "Round 27 Myeong-dong 8-gil, Jung-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Myeong-dong
+  picture: "Myeongdong2.JPG"
+  outline: [{osm: relation/8121868}, {osm: relation/8121867}]
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Myeong-dong"
+  - "https://ko.wikipedia.org/wiki/명동"
+  - "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067"
+unmodelled: []
+notes: |
+  One of the main shopping quarters of Seoul: shops of fashion and Korean cosmetics, department stores and street stalls, and by day some 1.5 to 2 million people, by the city's page. The main street and most of the lanes are kept free of cars but for deliveries early and late.
+  In Joseon times the ground was called Myeongnyebang; from 1914 it was Meiji-cho, after the emperor of Japan, and since 1946 it has its present name. Until the 1970s the brokers sat here and it was the centre of the country's economy, by the Korean article; banks and insurers still have their seats in it.
+  Myeongdong Cathedral is its landmark, and was the place of many of the demonstrations of the 1980s and 1990s. The Myeongdong Theater is here too. Many visitors come from Japan and China, most of all in the week of spring holidays both countries have.
+  The file is of the shopping streets, the two legal wards Myeong-dong 1-ga and 2-ga; the administrative ward of the same name, of 0.99 km², takes in many others.

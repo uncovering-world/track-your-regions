@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: namsangol-hanok-village
+ids: {wikidata: Q496420}
+statements:
+  name: Namsangol Hanok Village
+  alias: [Namsan Hanok Village, 남산골한옥마을, 南山골韓屋마을]
+  shape: area
+  location: {lat: 37.55917, lon: 126.99389}
+  placed_in: South Korea > Seoul
+  within: {value: namsan, source: "https://english.visitseoul.net/attractions/Namsangol-Hanok-Village/ENP000276", note: "at its northern foot"}
+  stood: {from: "1998-04-18", source: "https://ko.wikipedia.org/wiki/남산골한옥마을", note: "the day it opened, with five houses moved here from other parts of the city"}
+  construction: {until: "1998-04-18", source: "https://ko.wikipedia.org/wiki/남산골한옥마을", note: "the five houses put up again here, in the work begun in 1989; the day it opened"}
+  founded: {from: "1998-04-18", source: "https://ko.wikipedia.org/wiki/남산골한옥마을"}
+  use: {value: open-air museum, from: "1998-04-18", source: "https://ko.wikipedia.org/wiki/남산골한옥마을", note: "with weddings of the old form at weekends, feasts of the year and crafts"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/Namsangol-Hanok-Village/ENP000276", note: "Tuesday to Sunday, 9:00-21:00 in April to October, 9:00-20:00 in November to March; free. Page of September 2026"}
+  season_rule: {value: "Closed on Mondays", source: "https://english.visitseoul.net/attractions/Namsangol-Hanok-Village/ENP000276", note: "the English article has Tuesdays, after a page of 2008"}
+  visible: something
+  address: "28 Toegye-ro 34-gil, Jung-gu, Seoul"
+  website: {value: "https://www.hanokmaeul.co.kr/", source: "https://ko.wikipedia.org/wiki/남산골한옥마을", note: "not opened"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Namsangol_Hanok_Village
+  picture: "20150816남산골 한옥마을DSC01972.jpg"
+  outline: {osm: relation/5498014}
+kinds:
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Namsangol_Hanok_Village"
+  - "https://ko.wikipedia.org/wiki/남산골한옥마을"
+  - "https://english.visitseoul.net/attractions/Namsangol-Hanok-Village/ENP000276"
+unmodelled: []
+notes: |
+  Five houses of the Joseon time, taken from other parts of Seoul and put up again in a garden with a stream and a pavilion: the house of the parents of Queen Yun, wife of Sunjong; the memorial house of her father Yun Taek-yeong; and the houses of Min Yeong-hui, of the family of Empress Myeongseong, of Kim Chun-yeong, an officer, and of Lee Seung-eop, a master carpenter who worked on Gyeongbokgung. The rooms are furnished after the rank of each owner.
+  The valley was known for its beauty and was a place to go in the heat of summer. In the 20th century it was shut ground of the army's command for the defence of the capital, until the city took it over in the work begun in 1989 to give Namsan its old look back.
+  In the garden a time capsule was buried in 1994, for the 600 years of the capital.
