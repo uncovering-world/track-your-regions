@@ -8,7 +8,7 @@ import { Header } from './components/Header';
 import { NavigationPane } from './components/NavigationPane';
 import { MainDisplay, setExplorationModeListener } from './components/MainDisplay';
 import { DiscoverPage } from './components/discover/DiscoverPage';
-import { AuthCallbackHandler, FinishSignUpPage } from './components/auth';
+import { AuthCallbackHandler } from './components/auth';
 import { useSignedInAgain } from './components/auth/useSignedInAgain';
 import { LoadingSpinner } from './components/shared/LoadingSpinner';
 import { ChunkBoundary } from './components/shared/ChunkBoundary';
@@ -31,6 +31,9 @@ import { AppAddressProvider } from './hooks/useAppAddress';
 const AdminDashboard = lazyChunk(() => import('./components/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
 const ReviewPage = lazyChunk(() => import('./components/curation/ReviewPage').then(m => ({ default: m.ReviewPage })));
 const AccountPage = lazyChunk(() => import('./components/auth/AccountPage').then(m => ({ default: m.AccountPage })));
+// A letter's link opens these two, and nothing else on the site does.
+const FinishSignUpPage = lazyChunk(() => import('./components/auth/FinishSignUpPage').then(m => ({ default: m.FinishSignUpPage })));
+const ResetPasswordPage = lazyChunk(() => import('./components/auth/ResetPasswordPage').then(m => ({ default: m.ResetPasswordPage })));
 const PrivacyPage = lazyChunk(() => import('./components/site/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
 const LegalNoticePage = lazyChunk(() => import('./components/site/LegalNoticePage').then(m => ({ default: m.LegalNoticePage })));
 
@@ -180,7 +183,7 @@ function AccountContent() {
 function Landing({ children }: { children: ReactNode }) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      {children}
+      <ChunkBoundary fallback={<LoadingSpinner />}>{children}</ChunkBoundary>
       <SiteFooter />
     </Box>
   );
@@ -241,6 +244,7 @@ function ThemedApp() {
             <Routes>
               <Route path="/auth/callback" element={<Landing><AuthCallbackHandler /></Landing>} />
               <Route path="/verify-email" element={<Landing><FinishSignUpPage /></Landing>} />
+              <Route path="/reset-password" element={<Landing><ResetPasswordPage /></Landing>} />
               <Route path="/account" element={<AccountContent />} />
               <Route path="/privacy" element={<TextPage><PrivacyPage PageLink={Link} /></TextPage>} />
               <Route path="/legal-notice" element={<TextPage><LegalNoticePage PageLink={Link} /></TextPage>} />

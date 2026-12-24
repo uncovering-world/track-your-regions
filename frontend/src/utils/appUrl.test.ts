@@ -58,7 +58,7 @@ describe('parseAppUrl', () => {
   });
 
   it('answers null for pages that are not places', () => {
-    for (const pathname of ['/account', '/admin', '/admin/world-views', '/review', '/auth/callback', '/verify-email', '/privacy', '/legal-notice']) {
+    for (const pathname of ['/account', '/admin', '/admin/world-views', '/review', '/auth/callback', '/verify-email', '/reset-password', '/privacy', '/legal-notice']) {
       expect(parseAppUrl(pathname, '')).toBeNull();
     }
   });

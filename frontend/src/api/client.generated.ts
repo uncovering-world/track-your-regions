@@ -56,7 +56,7 @@ export interface RegisterBody {
 }
 
 /**
- * What asking to sign up answers, the same whether or not the address has an account.
+ * What asking for a letter answers, to sign up or for a forgotten password: the same whether or not the address has an account.
  */
 export interface AuthMessage {
   message: string;
@@ -203,6 +203,51 @@ export interface PasswordChanged {
   /** The short-lived access token, held in memory and sent as a Bearer token. The refresh token is not in the body: it is set as an httpOnly cookie. */
   accessToken: string;
   /** The sentence to show, which says the other sessions were signed out. */
+  message: string;
+}
+
+export interface ForgotPasswordBody {
+  /**
+     * @maxLength 254
+     * @pattern ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+     */
+  email: string;
+}
+
+export interface PasswordResetLinkBody {
+  /**
+     * @minLength 1
+     * @maxLength 128
+     */
+  token: string;
+}
+
+/**
+ * A link from a letter about a forgotten password that still works. Asking uses nothing up.
+ */
+export interface PasswordResetLink {
+  /** The address of the account whose password the link changes. */
+  email: string;
+}
+
+export interface ResetPasswordBody {
+  /**
+     * @minLength 1
+     * @maxLength 128
+     */
+  token: string;
+  /**
+     * @minLength 8
+     * @maxLength 128
+     */
+  password: string;
+}
+
+/**
+ * A forgotten password replaced: every refresh token revoked, every such link of the account ended, and no session started.
+ */
+export interface PasswordReset {
+  /** The sentence that says so. */
   message: string;
 }
 
@@ -15846,6 +15891,120 @@ return apiFetch<PasswordChanged>(getPostAuthChangePasswordUrl(),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(changePasswordBody)
+  }
+);}
+
+
+
+export const getPostAuthForgotPasswordUrl = () => {
+
+
+
+
+  return `/api/auth/forgot-password`
+}
+
+/**
+ * @summary Ask for a new password: send the address a letter with a link, or one saying why it holds none
+ */
+export const postAuthForgotPassword = async (forgotPasswordBody: ForgotPasswordBody, options?: Parameters<typeof apiFetch>[1]): Promise<AuthMessage> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<AuthMessage>(getPostAuthForgotPasswordUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(forgotPasswordBody)
+  }
+);}
+
+
+
+export const getPostAuthPasswordResetLinkUrl = () => {
+
+
+
+
+  return `/api/auth/password-reset-link`
+}
+
+/**
+ * @summary Read whose password a letter's link changes, without using it
+ */
+export const postAuthPasswordResetLink = async (passwordResetLinkBody: PasswordResetLinkBody, options?: Parameters<typeof apiFetch>[1]): Promise<PasswordResetLink> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<PasswordResetLink>(getPostAuthPasswordResetLinkUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(passwordResetLinkBody)
+  }
+);}
+
+
+
+export const getPostAuthResetPasswordUrl = () => {
+
+
+
+
+  return `/api/auth/reset-password`
+}
+
+/**
+ * @summary Change the password to the one a link's holder chose, and sign the account out everywhere
+ */
+export const postAuthResetPassword = async (resetPasswordBody: ResetPasswordBody, options?: Parameters<typeof apiFetch>[1]): Promise<PasswordReset> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<PasswordReset>(getPostAuthResetPasswordUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(resetPasswordBody)
   }
 );}
 

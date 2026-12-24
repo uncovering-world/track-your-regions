@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Link, MemoryRouter } from 'react-router';
+import { PASSWORD_RESET_LINK_HOURS } from '@tyr/shared/auth';
 import type { SiteDetails } from '../../api/client.generated';
 
 const { getSite } = vi.hoisted(() => ({ getSite: vi.fn() }));
@@ -81,6 +82,11 @@ describe('the privacy page', () => {
       const row = within(table).getByRole('row', { name: (words) => words.startsWith(name) });
       for (const host of hosts) expect(within(row).getByText(host)).toBeInTheDocument();
     }
+  });
+
+  it('says how long a hash of a letter’s link is kept, by the link’s own hours and the six until a cleanup', () => {
+    show(<PrivacyPage PageLink={Link} />, NAMED);
+    expect(keptOf('Forgotten password')).toHaveTextContent(`Until your password changes, or ${PASSWORD_RESET_LINK_HOURS + 6} hours at most`);
   });
 
   it('leads to the two sections of the Account page', () => {

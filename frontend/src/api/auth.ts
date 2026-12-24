@@ -3,13 +3,14 @@
  */
 
 import type {
-  CodeExchangeAnswer, DeletionRequested, MyAccount, PasswordChanged, PublicUser, SessionStarted, SignInAnswer, SignUpLink,
+  CodeExchangeAnswer, DeletionRequested, MyAccount, PasswordChanged, PasswordResetLink, PublicUser, SessionStarted, SignInAnswer, SignUpLink,
 } from './client.generated';
 import { accountMadeAs, API_URL, ApiError, refuseAnotherAccount } from './fetchUtils';
 import {
   getAuthMe, getGetAuthAppleUrl, getGetAuthGoogleUrl, getUsersMe, postAuthCancelDeletion, postAuthChangePassword,
-  postAuthDeleteAccount, postAuthEraseAccount, postAuthExchangeCode, postAuthFinishSignUp, postAuthLogin, postAuthLogout, postAuthRegister,
-  postAuthSignUpLink, type ChangePasswordBody, type FinishSignUpBody,
+  postAuthDeleteAccount, postAuthEraseAccount, postAuthExchangeCode, postAuthFinishSignUp, postAuthForgotPassword, postAuthLogin, postAuthLogout,
+  postAuthPasswordResetLink, postAuthRegister, postAuthResetPassword, postAuthSignUpLink,
+  type ChangePasswordBody, type FinishSignUpBody, type ResetPasswordBody,
 } from './client.generated';
 import type { LoginCredentials } from '../types/auth';
 
@@ -26,6 +27,7 @@ export type ChangePasswordInput = ChangePasswordBody;
 
 /** What the form behind a sign-up letter's link sends: the link's token, a name and a password. */
 export type FinishSignUpInput = FinishSignUpBody;
+export type ResetPasswordInput = ResetPasswordBody;
 
 /**
  * The calls that need no session go with the token in hand, never freshened or
@@ -57,6 +59,21 @@ export async function readSignUpLink(token: string): Promise<SignUpLink> {
 /** Make the account and start its session. A refusal goes on as the `ApiError` it is: the page tells a dead link from a refused password. */
 export async function finishSignUp(input: FinishSignUpInput): Promise<SessionStarted> {
   return postAuthFinishSignUp(input, AS_HELD);
+}
+
+/** Ask for a letter to a person who forgot the password, the first or another. The answer is the same whatever the address. */
+export async function forgotPassword(email: string): Promise<void> {
+  await postAuthForgotPassword({ email }, AS_HELD);
+}
+
+/** Whose password a letter's link changes. It uses nothing up, and a dead link is refused with 400. */
+export async function readPasswordResetLink(token: string): Promise<PasswordResetLink> {
+  return postAuthPasswordResetLink({ token }, AS_HELD);
+}
+
+/** Change a forgotten password by the letter's link. It signs nobody in, and a refusal goes on as the `ApiError` it is, as `finishSignUp`'s does. */
+export async function resetPassword(input: ResetPasswordInput): Promise<void> {
+  await postAuthResetPassword(input, AS_HELD);
 }
 
 /** A session, or for an account its owner asked to delete, that it waits to be erased (#1176). */

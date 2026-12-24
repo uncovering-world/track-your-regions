@@ -2,8 +2,8 @@ import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH, PASSWORDS_DIFFER } from '../.
 import { PasswordField } from '../shared/PasswordField';
 
 /**
- * A password a person chooses and types a second time, for the two forms that
- * set one. The form asks `newPasswordProblem` before it sends anything.
+ * A password a person chooses and types a second time, for every form that
+ * sets one. The form asks `newPasswordProblem` before it sends anything.
  */
 export function NewPasswordFields({ label, password, confirmation, onPassword, onConfirmation, disabled }: {
   label: 'Password' | 'New password';
