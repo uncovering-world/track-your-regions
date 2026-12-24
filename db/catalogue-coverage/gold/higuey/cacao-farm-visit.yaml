@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cacao-farm-visit
+statements:
+  name: Visit to a cacao farm
+  shape: none
+  is_class: true
+  placed_in: {value: Dominican Republic > La Altagracia > Higüey, source: "https://www.routard.com/fr/guide/ameriques/republique-dominicaine/el-oriente/la-otra-banda", note: "about La Otra Banda, a district of the town"}
+  picture: {rule: "cacao pods or drying beans on a farm near Higüey", note: "no picture from there was found on Commons in December 2026"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://www.routard.com/fr/guide/ameriques/republique-dominicaine/el-oriente/la-otra-banda"
+unmodelled:
+  - fact: "Several farms about La Otra Banda show visitors how they grow and work their cacao"
+    class: one-of-many-places
+    missing: "an activity done at many places, none of which has a file"
+notes: |
+  Some farms and cacao plantations round La Otra Banda, on the road from Higüey to Punta Cana, open their doors now and then and show how they work. Routard names none of them and says to ask on the spot, since little is to be found online; its page has no date.
+  No page read names a farm, a price or a day, so access is not stated.

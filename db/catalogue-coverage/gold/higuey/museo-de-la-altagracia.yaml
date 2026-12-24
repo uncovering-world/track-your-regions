@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-la-altagracia
+ids: {osm: way/263829769}
+statements:
+  name: Museo de la Altagracia
+  alias: [Museo de La Altagracia Alejandro E. Grullón E.]
+  shape: point
+  location: {value: {lat: 18.61656, lon: -68.71464}, source: "https://www.openstreetmap.org/way/263829769"}
+  placed_in: Dominican Republic > La Altagracia > Higüey
+  address: {value: "Arzobispo Nouel Street, in the gardens of the basilica, Higüey", source: "https://casadecampoliving.com/?p=325270"}
+  founded: {from: "2012-07-26", source: "https://casadecampoliving.com/?p=325270", note: "the day it was opened"}
+  stood: {from: "2012-07", source: "https://www.diariolibre.com/actualidad/ciudad/museo-de-la-altagracia-llevara-nombre-de-alejandro-e-grullon-e-HA30473756"}
+  construction: {from: "2009-06", until: "2012-07", source: "https://www.diariolibre.com/actualidad/ciudad/museo-de-la-altagracia-llevara-nombre-de-alejandro-e-grullon-e-HA30473756", note: "the first stone was laid on 9 June 2009 by El Nuevo Diario"}
+  maker: {value: Pedro Borrell, role: architect, source: "https://www.diariolibre.com/actualidad/ciudad/museo-de-la-altagracia-llevara-nombre-de-alejandro-e-grullon-e-HA30473756"}
+  use: {value: museum, from: "2012-07-26", source: "https://casadecampoliving.com/?p=325270"}
+  visible: something
+  picture: {value: "Hilaris Santuario.jpg", note: "one of the painted ovals, with the old sanctuary; no picture of the building was found on Commons in December 2026"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.diariolibre.com/actualidad/ciudad/museo-de-la-altagracia-llevara-nombre-de-alejandro-e-grullon-e-HA30473756"
+  - "https://casadecampoliving.com/?p=325270"
+  - "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/"
+  - "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)"
+  - "https://www.openstreetmap.org/way/263829769"
+unmodelled: []
+notes: |
+  A museum in the gardens of the basilica, on the cult of the Virgin of Altagracia. Its treasure is sixteen oval oil paintings on wood, the medallions, which Diego José Hilaris painted in the last third of the 18th century for the priest of the old sanctuary.
+  There are Peruvian, European and Dominican paintings, over sixty pieces of gold- and silversmiths' work of the 17th to the 20th century, and some of the thousands of votive offerings, most of silver or gold, that pilgrims gave in thanks for graces received.
+  It has 1,800 square metres. Diario Libre counts six rooms and one for changing exhibitions; Casa de Campo Living has seven. From a lookout one sees the basilica (El Nuevo Diario). Carlos León and Jorge Ruiz arranged the display, and Sergio Barbieri did the research on the art. In December 2021 it was opened anew under the name of the banker Alejandro E. Grullón E., who had begun the work with the bishop.
+  No page of 2025 or 2026 says that it is open, on which days or for how much, so its access is not stated.

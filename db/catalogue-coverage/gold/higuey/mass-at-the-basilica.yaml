@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mass-at-the-basilica
+statements:
+  name: Mass at the Basílica de la Altagracia
+  alias: [Misa en la Basílica de Higüey]
+  shape: none
+  placed_in: Dominican Republic > La Altagracia > Higüey
+  held_at: {value: basilica-de-la-altagracia, source: "https://diariolibre.com/especiales/reportajes/besar-a-la-virgen-la-altagracia-en-higuey-peregrinos-y-exvotos-una-muestra-de-fe-GA16522206"}
+  access: {value: open, source: judgement, note: "a mass of a cathedral is for anyone; no page read gives the hours of the ordinary ones"}
+  picture: {value: "Higuey Basilica Interior.jpg", note: "people in the pews on 7 March 2026"}
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://diariolibre.com/especiales/reportajes/besar-a-la-virgen-la-altagracia-en-higuey-peregrinos-y-exvotos-una-muestra-de-fe-GA16522206"
+  - "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/"
+  - "https://presidencia.gob.do/noticias/presidente-abinader-participa-en-misa-por-dia-de-nuestra-senora-de-la-altagracia"
+unmodelled: []
+notes: |
+  Mass in the national sanctuary, among people who have come from all over the country to thank the Virgin or to ask her for something. By El Nuevo Diario thousands of believers and onlookers come every day.
+  Before or after it one joins the line that leads up behind the high altar to the painting. The church's bookshop sells Bibles, songbooks, rosaries, holy pictures and crucifixes (Diario Libre).
+  The great mass of the year is that of 21 January, at which presidents of the country have been; in 2020 a mass in Creole went before it.

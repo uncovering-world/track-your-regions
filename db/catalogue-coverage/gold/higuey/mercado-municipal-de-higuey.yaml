@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-municipal-de-higuey
+statements:
+  name: Mercado Municipal de Higüey
+  alias: [Higüey Municipal Market]
+  shape: point
+  placed_in: Dominican Republic > La Altagracia > Higüey
+  stood: {from: "2026-02-16", source: "https://presidencia.gob.do/noticias/el-presidente-abinader-inaugura-moderno-mercado-municipal-en-higuey", note: "the new market, on the day it was opened; it had been waited for over 13 years"}
+  construction: {until: "2026-02-16", source: "https://presidencia.gob.do/noticias/el-presidente-abinader-inaugura-moderno-mercado-municipal-en-higuey", note: "the day it was opened; no page read says when its building began"}
+  use: {value: market, from: "2026-02-16", source: "https://presidencia.gob.do/noticias/el-presidente-abinader-inaugura-moderno-mercado-municipal-en-higuey"}
+  access: {value: open, source: "https://presidencia.gob.do/noticias/el-presidente-abinader-inaugura-moderno-mercado-municipal-en-higuey", note: "at work since 16 February 2026; no page read gives its hours"}
+  visible: something
+  picture: {rule: "the pavilions or the stalls of the market opened in 2026", note: "Commons had only stalls of 2006 in December 2026, from before the new market"}
+kinds:
+  markets: {}
+sources:
+  - "https://presidencia.gob.do/noticias/el-presidente-abinader-inaugura-moderno-mercado-municipal-en-higuey"
+  - "https://www.routard.com/fr/guide/ameriques/republique-dominicaine/el-oriente/la-otra-banda"
+unmodelled: []
+notes: |
+  The town's market, in a house of its own since February 2026: six pavilions, one for crafts, one for meat, one for grain and tins and three for vegetables and other produce, with 212 shops and some 218 stalls for the more than 200 traders who had worked in poor conditions before. It cost 335 million pesos, and has room for 142 cars and 73 motorcycles.
+  Routard's page on La Otra Banda sends travellers to the local market of Higüey for the life of a Dominican town.
+  No page read says where it stands, and the map does not show it, so it has no point.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-de-ponce-de-leon
+ids: {osm: way/342113784}
+statements:
+  name: Museo Casa Fuerte Juan Ponce de León
+  alias: [Casa de Ponce de León, Juan Ponce de León Stronghold Museum, Fuerte Ponce de León]
+  shape: point
+  location: {value: {lat: 18.44161, lon: -68.67878}, source: "https://www.openstreetmap.org/way/342113784"}
+  placed_in: {value: Dominican Republic > La Altagracia > San Rafael del Yuma, source: "https://casadecampoliving.com/josefina-pichardo-and-the-revitalization-of-the-juan-ponce-de-leon-stronghold-museum/"}
+  stood: {from: "1506", source: "https://diariodigitalrd.com/2024/09/06/museo-juan-ponce-de-leon-historia-viva-de-la-conquista.html", note: "built between 1505 and 1506; Casa de Campo Living has 1505"}
+  construction: {from: "1505", until: "1506", source: "https://diariodigitalrd.com/2024/09/06/museo-juan-ponce-de-leon-historia-viva-de-la-conquista.html"}
+  use:
+    - {value: residence, from: "1506", until: '', source: "https://diariodigitalrd.com/2024/09/06/museo-juan-ponce-de-leon-historia-viva-de-la-conquista.html", note: "of Juan Ponce de León with his wife and daughters; no page read gives the year they left"}
+    - {value: museum, source: "https://casadecampoliving.com/josefina-pichardo-and-the-revitalization-of-the-juan-ponce-de-leon-stronghold-museum/", note: "no page read says since when"}
+  visible: something
+  picture: {rule: "the stone house of Ponce de León near San Rafael del Yuma", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-houses: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://casadecampoliving.com/josefina-pichardo-and-the-revitalization-of-the-juan-ponce-de-leon-stronghold-museum/"
+  - "https://diariodigitalrd.com/2024/09/06/museo-juan-ponce-de-leon-historia-viva-de-la-conquista.html"
+  - "https://eldia.com.do/museos-por-doquier/"
+  - "https://es.wikipedia.org/wiki/San_Rafael_del_Yuma"
+  - "https://en.wikipedia.org/wiki/Boca_de_Yuma"
+  - "https://www.openstreetmap.org/way/342113784"
+unmodelled:
+  - fact: "Juan Ponce de León lived in the stone house near San Rafael del Yuma, built between 1505 and 1506, before he left for Florida"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The stone house of the conquistador who took Puerto Rico and reached Florida, built when he was put over the land of Higüey by the governor Nicolás de Ovando. It stands three kilometres from San Rafael del Yuma and 24 from Higüey.
+  Below are the things found when it was repaired, Taíno ones among them, and his study; above, the dining room, living room and bedroom of a Spanish household. The furniture and armour are of the late 15th and early 16th century.
+  The staff said in 2023 that it may have been a fort as well as a house: the walls are thick, the windows few, and a rider could come in by the high door. The Spanish article on the town calls it a ruin.
+  In 2011 it was open from Tuesday to Sunday, 9:00 to 17:00, for 50 pesos, students and children for 10 (El Día). In August 2023 its rooms were being arranged anew, and one had to book. No page of 2025 or 2026 says whether it is open, so its access is not stated.

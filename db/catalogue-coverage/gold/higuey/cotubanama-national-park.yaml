@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cotubanama-national-park
+ids: {wikidata: Q585251, osm: relation/11177640}
+statements:
+  name: Cotubanamá National Park
+  alias: [Parque Nacional Cotubanamá, Parque Nacional del Este, East National Park]
+  shape: area
+  location: {value: {lat: 18.279068, lon: -68.701663}, source: "https://en.wikipedia.org/wiki/Cotubanamá_National_Park", note: "some 6 km north of Wikidata's point"}
+  placed_in:
+    - {value: Dominican Republic > La Altagracia, source: "https://en.wikipedia.org/wiki/Cotubanamá_National_Park"}
+    - {value: Dominican Republic > La Romana, source: "https://en.wikipedia.org/wiki/Cotubanamá_National_Park", note: "110 km² of the west"}
+  founded: {from: "1975-09-16", source: "https://de.wikipedia.org/wiki/Cotubanamá-Nationalpark", note: "by decree 1311 (the English article); named for the Taíno chief Cotubanamá since 2014"}
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-dominican-republic/visit-parque-nacional-cotubanama/", note: "about 10-12 US dollars for a foreign adult, by that page of 14 December 2026; the gates are at Guaraguao near Bayahibe and at Boca de Yuma, the nearer one to Higüey"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cotubanamá_National_Park"
+  picture: "Nationalpark Del Este.jpg"
+  outline: {osm: relation/11177640}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cotubanamá_National_Park"
+  - "https://de.wikipedia.org/wiki/Cotubanamá-Nationalpark"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_del_Este"
+  - "https://www.takeyourbackpack.com/backpacking-in-dominican-republic/visit-parque-nacional-cotubanama/"
+  - "https://showcaves.com/english/do/caves/Berna.html"
+  - "https://www.civitatis.com/es/boca-de-yuma/tour-parque-nacional-cotubanama/"
+unmodelled: []
+notes: |
+  The south-eastern tip of the country and the sea about it: dry and moist forest, mangroves, a limestone coast, and caves with Taíno pictures and carvings. The island of Saona, with the white beaches most visitors come for by boat from Bayahibe, belongs to it. So does the small island of Catalinita.
+  From Higüey one goes in at Boca de Yuma, where a three-hour walk with a guide leads through the forest to the Cueva de Berna and other caves.
+  Manatees and dolphins live in its waters, and 112 kinds of birds have been noted (the Spanish article). The dry months, late November to April, are the easiest.
+  The English article gives it 791.9 km² with the sea, of which 41,894 hectares are land, 10,650 of them the island of Saona; the Spanish one has 796 km². The map's outline has some 800.

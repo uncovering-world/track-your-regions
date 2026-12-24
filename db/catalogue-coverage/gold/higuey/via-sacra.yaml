@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: via-sacra
+statements:
+  name: Vía Sacra
+  alias: [Boulevard de la Peregrinación, Bulevar de la Peregrinación]
+  shape: line
+  location: {value: {lat: 18.61431, lon: -68.71368}, source: "https://www.openstreetmap.org/way/1431067424", note: "a point of the avenue between the two churches"}
+  length_km: {value: 0.362, source: "https://presidencia.gob.do/noticias/presidente-abinader-inaugura-boulevard-de-la-peregrinacion-y-reconstruccion-de-calles", note: "the paved stretch of the avenue Agustín Guerrero"}
+  placed_in: Dominican Republic > La Altagracia > Higüey
+  stood: {source: "https://presidencia.gob.do/noticias/presidente-abinader-inaugura-boulevard-de-la-peregrinacion-y-reconstruccion-de-calles", note: "the avenue Agustín Guerrero, older than the walk; no page read says since when"}
+  construction: {until: "2024-09-13", source: "https://diariodigitalrd.com/2024/09/13/abinader-inaugura-boulevard-y-via-sacra-en-higuey.html", note: "the paving of the walk and its fourteen slabs with reliefs, opened that day"}
+  access: {value: open, source: "https://presidencia.gob.do/noticias/presidente-abinader-inaugura-boulevard-de-la-peregrinacion-y-reconstruccion-de-calles", note: "a street"}
+  visible: something
+  picture: {rule: "the paved walk with its slabs between San Dionisio and the basilica", note: "no picture of it was found on Commons in December 2026"}
+  line: [{osm: way/1255253055}, {osm: way/1431067424}]
+kinds:
+  squares-and-streets: {type: promenade}
+sources:
+  - "https://presidencia.gob.do/noticias/presidente-abinader-inaugura-boulevard-de-la-peregrinacion-y-reconstruccion-de-calles"
+  - "https://diariodigitalrd.com/2024/09/13/abinader-inaugura-boulevard-y-via-sacra-en-higuey.html"
+  - "https://dr1.com/news/?p=223318"
+  - "https://www.openstreetmap.org/way/1255253055"
+  - "https://www.openstreetmap.org/way/1431067424"
+unmodelled: []
+notes: |
+  The pilgrims' walk from the old sanctuary of San Dionisio to the basilica, along the avenue Agustín Guerrero. Its fourteen slabs show the seven sorrows and the seven joys of Mary, and were a gift of the firm Grupo SID.
+  President Luis Abinader opened it on 13 September 2024. The works laid 5,120 metres of pavement round about and made the small park of Monseñor Adolfo Nouel anew.
